@@ -1,0 +1,360 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.xyzPlotJOGL.view;
+
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.geom.Rectangle2D;
+import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.Locale;
+import java.util.Observable;
+import java.util.Observer;
+
+import javax.swing.BorderFactory;
+import javax.swing.JMenu;
+import javax.swing.JPanel;
+import javax.swing.JToolBar;
+import javax.swing.WindowConstants;
+import javax.swing.event.InternalFrameEvent;
+import javax.swing.event.InternalFrameListener;
+
+import br.ufmg.dees.insane.commons.InsaneConstants;
+import br.ufmg.dees.insane.commons.InsaneProperties;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.PrintableGridCanvasJOGL;
+import br.ufmg.dees.insane.util.plotModel.PlotModel;
+import br.ufmg.dees.insane.xyzPlotJOGL.controller.XYZPlotControllerJOGL;
+
+
+/**
+ * @author Samuel Silva Penna
+ */
+public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implements ActionListener, InternalFrameListener, Observer {
+	
+	private static final long serialVersionUID = 1L;
+
+	private Locale currentLocale;
+	private InsaneProperties properties = new InsaneProperties();
+	private IViewJOGL view = new XYZPlotViewJOGL(this);
+	private JPanel drawArea = new JPanel();
+	private PlotModel model;
+	private NumberFormat numberFormat;
+	
+	/**
+	 * The constructor method. <br>
+	 * Calls the init() method throwing an exception.
+	 */
+	public InternalInterfaceXYZPlotJOGL() {
+		try {
+			init();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	/**
+	 *  It's called by the constructor. <br>
+	 *  Sets Panels, components and provides a window listener.
+	 *  @throws Exception An Exception can be thrown
+	 */
+	private void init() throws Exception {
+		setUpFormat();
+		this.setFonts();
+		this.setTitle("INSANE XYZPLOT " + InsaneProperties.getVersion());
+		this.setMaximizable(true);
+		this.setClosable(true);
+		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+		this.getContentPane().setLayout(new BorderLayout());
+		this.drawArea.setLayout(new GridLayout());
+		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		this.drawArea.add(((IViewJOGL) this.view).getDrawingAreaJOGL(), BorderLayout.CENTER);
+		this.getContentPane().add(drawArea, BorderLayout.CENTER);
+		this.setInitialInterface();
+		((XYZPlotControllerJOGL)((IViewJOGL) this.view).getControllerJOGL()).init();
+	}
+
+	/** 
+	 * Sets the Model.
+	 * @param mdl The Model to be set.
+	 */
+	public void setModel(PlotModel mdl) {
+		this.model = mdl;
+		((XYZPlotControllerJOGL) ((XYZPlotViewJOGL) this.view).getControllerJOGL()).setPlotModel(mdl);
+		
+		((IViewJOGL) this.view).getControllerJOGL().init();
+		Rectangle2D.Double limits = ((IViewJOGL) this.view).getControllerJOGL().findMinMax();
+		double w = Math.abs(limits.width - limits.x);
+		double h = Math.abs(limits.height - limits.y);
+		double d = 0.0;
+		if (w >= h) {
+			d = w;
+		} else {
+			d = h;
+		}
+		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 40.0);
+		((IViewJOGL) this.view).getViewStateJOGL().setLimits(1.1 * w, 1.1 * h, 10 * d);
+		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(1.1 * w, 1.1 * h, 10 * d);
+		
+		///((XYZPlotControllerJOGL) this.view.getControllerJOGL()).init();
+		//((XYPlotController) this.view.getController()).setDefaultView();
+
+//		this.view.getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
+//		this.view.getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
+//		
+//		this.view.getDrawingArea().setClickedCommand(new SelectCommand(this));
+//		this.view.getDrawingArea().setRightClickedCommand(new RedrawCommand(this));
+//
+//		Rectangle2D.Double limits = ((XYPlotViewState) this.view.getViewState()).getLimits();
+//		this.view.getViewState().setInitialLimits(new Rectangle2D.Double(limits.x + 0.1 * limits.x, limits.y + 0.1 * limits.x, 1.1 * limits.width, 1.1 * limits.height));
+//		this.view.getDrawingArea().setZoom(limits);
+//		
+//		(this.view).getDrawingArea().setPrecision(((XYPlotViewState) this.view.getViewState()).getPrecision());
+//		(this.view).getDrawingArea().setSnap(false);
+//		(this.view).getDrawingArea().setGridColor(((XYPlotViewState) this.view.getViewState()).getGridColor());
+//		(this.view).getDrawingArea().setGrid(((XYPlotViewState) this.view.getViewState()).isGridOn());
+//		(this.view).getDrawingArea().setGrid(false);
+//		(this.view).getDrawingArea().setGridIncs(((XYPlotViewState) this.view.getViewState()).getGridXInc(), ((XYPlotViewState) this.view.getViewState()).getGridYInc());
+//		(this.view).getDrawingArea().setBackground(((XYPlotViewState) this.view.getViewState()).getBgcolor());
+
+		((PrintableGridCanvasJOGL) ((XYZPlotViewJOGL) this.view).getDrawingAreaJOGL()).setDistort(true);
+		((XYZPlotViewJOGL) this.view).getDrawingAreaJOGL().display();
+		//((XYZPlotControllerJOGL) this.view.getControllerJOGL()))mdl;
+	}
+
+	/**
+	 * Returns the properties.
+	 * @return  The properties.
+	 */
+	public InsaneProperties getProperties() {
+		return properties;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public XYZPlotViewJOGL getView() {
+		return (XYZPlotViewJOGL)this.view;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void setInitialInterface() {
+		
+	}
+
+	/** 
+	 * Adds a Command to the undoList.
+	 * @param cmd a the desired command
+	 */
+	public void addToUndo(Command cmd) {
+
+	}
+
+	/** 
+	 * Adds a Command to the redoList.
+	 * @param cmd a the desired command
+	 */
+	public void addToRedo(Command cmd) {
+
+	}
+
+	/** 
+	 * Disables the redo command.
+	 */
+	public void nothingToRedo() {
+
+	}
+
+	/** 
+	 * Disables the undo command.
+	 */
+	public void nothingToUndo() {
+
+	}
+
+	/**
+	 * Sets the Status Bar coord text.
+	 * @param x The first "X" coordinate.
+	 * @param y The second "Y" coordinate.
+	 */
+	public void setCoord(String x, String y) {
+		InsaneInterface owner = ((InsaneInterface) this.getOwner());
+		owner.setCoord(x, y, "0");
+	}
+
+	/**
+	 * Sets the Status Bar message.
+	 * @param str The text to be shown
+	 */
+	public void setMessage(String str) {
+	}
+
+	/**
+	 * Sets the number formater.
+	 */
+	private void setUpFormat() {
+		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat.setMaximumFractionDigits(0);
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void actionPerformed(ActionEvent evt) {
+		CommandHolder obj = (CommandHolder) evt.getSource();
+		obj.getCommand().execute();
+	}
+
+	/** 
+	 * Sets the StateButtons of this Interface. 
+	 */
+	public void stateButtons() {
+		InsaneInterface frame = (InsaneInterface) this.getOwner();
+		frame.getStatusBar().setEnabled(false);
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void update(Observable arg0, Object arg1) {
+		try {
+			this.getView().getController().fit();
+		} catch (Exception e) {
+
+		}
+	}
+
+	/**
+	 * The method return the model.
+	 * @return Returns The model.
+	 */
+	public PlotModel getModel() {
+		return model;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public int getModule() {
+		return InsaneConstants.MODULE_POSTPROCESSOR;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<JToolBar> getEastToolBarList() {
+		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+		return tbs;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<JMenu> getMenuList() {
+		//Setting Menus
+		ArrayList<JMenu> menus = new ArrayList<JMenu>();
+
+		
+
+		return menus;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<JToolBar> getNorthToolBarList() {
+		//Setting tool bar
+		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+
+		return tbs;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<JToolBar> getWestToolBarList() {
+		//Setting tool bar
+		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+
+		return tbs;
+	}
+
+	/**
+	 * Sets all labels.
+	 * @param currentLocale current locale
+	 */
+	public void setAllLabels(Locale currentLocale) {
+
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void setStateUndoRedo() {
+	
+	}
+
+	/**
+	 * @return the currentLocale
+	 */
+	public Locale getCurrentLocale() {
+		return currentLocale;
+	}
+
+	/**
+	 * @param currentLocale the currentLocale to set
+	 */
+	public void setCurrentLocale(Locale currentLocale) {
+		this.currentLocale = currentLocale;
+	}
+
+	public void internalFrameActivated(InternalFrameEvent arg0) {
+		this.getView().getDrawingAreaJOGL().display();
+	}
+
+	public void internalFrameClosed(InternalFrameEvent arg0) {
+		this.getView().getDrawingAreaJOGL().display();
+	}
+
+	public void internalFrameClosing(InternalFrameEvent arg0) {
+		this.getView().getDrawingAreaJOGL().display();
+	}
+
+	public void internalFrameDeactivated(InternalFrameEvent arg0) {
+		this.getView().getDrawingAreaJOGL().display();
+	}
+
+	public void internalFrameDeiconified(InternalFrameEvent arg0) {
+		this.getView().getDrawingAreaJOGL().display();
+	}
+
+	public void internalFrameIconified(InternalFrameEvent arg0) {
+		this.getView().getDrawingAreaJOGL().display();
+	}
+
+	public void internalFrameOpened(InternalFrameEvent arg0) {
+		this.getView().getDrawingAreaJOGL().display();
+	}
+
+}
