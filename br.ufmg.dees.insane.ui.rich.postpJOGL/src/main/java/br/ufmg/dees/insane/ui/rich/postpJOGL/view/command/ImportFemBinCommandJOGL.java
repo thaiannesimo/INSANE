@@ -51,7 +51,7 @@ public class ImportFemBinCommandJOGL implements Command {
 
 	private InsaneInterface owner;
 	private JFileChooser fileChooser = new JFileChooser();
-	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "isn" }, "INSANE Files");
+	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "INSANE Files");
 	//private PostpModel postpModelMesh;
 	private boolean validFile;
 

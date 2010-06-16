@@ -142,10 +142,10 @@ public class PostpJOGLController extends ControllerJOGL {
 		modalAnalysisComposer = new ModalAnalysisComposer(this.view, this.model);
 		modalAnalysisComposer.reset();
 		this.addComposer(modalAnalysisComposer);
-//
-//		degenerationComposer = new DegenerationComposer(this.view, this.model);
-//		this.addComposer(degenerationComposer);
-//
+
+		degenerationComposer = new DegenerationComposer(this.view, this.model);
+		this.addComposer(degenerationComposer);
+
 		nodalLoadsComposer = new NodalLoadsComposer(this.view, this.model);
 		this.addComposer(nodalLoadsComposer);
 

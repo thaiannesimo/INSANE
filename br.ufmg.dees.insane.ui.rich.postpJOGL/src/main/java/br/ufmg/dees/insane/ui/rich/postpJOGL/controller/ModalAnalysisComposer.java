@@ -36,11 +36,13 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.MeshVisualizable;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewState;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -51,7 +53,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  */
 public class ModalAnalysisComposer implements Composable {
 
-	private IView view;
+	private IViewJOGL view;
 	private ArrayList<Draw> verticesStateDraw = new ArrayList<Draw>();
 	private ArrayList<Draw> edgesOnMeshStateDraw = new ArrayList<Draw>();
 	public static final String EDGES_COMPOSER = "EDGES_COMPOSER";
@@ -78,11 +80,11 @@ public class ModalAnalysisComposer implements Composable {
 	 * @param model the mopdel
 	 */
 	public ModalAnalysisComposer(IView view, HalfEdgeDataStructure model) {
-		this.view = view;
+		this.view = (IViewJOGL)view;
 		this.edges = model.getEdges();
 		this.vertices = model.getVertices(); 
 		//this.postpViewState = ((PostpViewState) view.getViewState());
-		this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
+		this.meshVisualizable = ((PostpViewStateJOGL) this.view.getViewStateJOGL()).getMeshVisualizable();
 	}
 
 	/** {@inheritDoc} */

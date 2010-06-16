@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
 /**
  * This command calls a dialog to set processor parameters.
  * 
- * @author Ferreira, Reginaldo & Pitangueira, Roque & Cordeiro, Debora & Belem, Carlos
+ * @author Samuel Penna, Pitangueira, Roque & Cordeiro, Debora & Belem, Carlos
  * @since 13/01/2010
  */
 public class ProcessorCommandJOGL implements Command {
@@ -129,7 +129,7 @@ public class ProcessorCommandJOGL implements Command {
 		pXML.setSolution(solution);
 		pXML.init();
 		pXML.getModel().addObserver(pXML);
-		PersistenceAsXML.setPath("Área de Trabalho");
+		PersistenceAsXML.setPath("Area de Trabalho");
 		PersistenceAsXML.setFileName("model");
 		//PersistenceAsXML.setPath(frame.getPath());
 		//PersistenceAsXML.setFileName(aux);
@@ -141,7 +141,7 @@ public class ProcessorCommandJOGL implements Command {
 		pInsane.setCombinable(intFrame.getCombinable());
 		/***************************************************/
 		pXML.getModel().addObserver(pInsane);
-		PersistenceAsInsane.setPath("Área de Trabalho");
+		PersistenceAsInsane.setPath("Area de Trabalho");
 		PersistenceAsInsane.setFileName("model");
 		PersistenceAsInsane.setSimpleName("model");
 		//PersistenceAsInsane.setPath(frame.getPath());

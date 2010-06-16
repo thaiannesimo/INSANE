@@ -30,6 +30,8 @@ import java.awt.Font;
 import java.io.Serializable;
 import java.util.ArrayList;
 
+import com.sun.opengl.util.GLUT;
+
 /**
  * A class representing the visualization properties.
  * @author Samuel Penna, Roque Pitangueira & Fernandez, Luiz
@@ -48,15 +50,13 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 	private boolean isLabelOn;
 	private boolean isOn;
 	private byte labelPlace;
-
 	private boolean isCoordsOn;
 	private boolean isMeshOn;
 	private boolean isSelectable;
-
 	private byte markType;
 	private int markSize;
-	
 	private ArrayList<Object> invisibleList;
+	private int fontOpenGL;
 
 	/**
 	 * The class constructor.
@@ -83,6 +83,7 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 		isSelectable = true;
 		markType = (byte) 1;
 		markSize = 10;
+		fontOpenGL = GLUT.BITMAP_HELVETICA_12;
 	}
 
 	/** {@inheritDoc} */
@@ -288,6 +289,22 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 	 */
 	public void setInvisibleList(ArrayList<Object> invisibleList) {
 		this.invisibleList = invisibleList;
+	}
+
+	/**
+	 * Return the int.
+	 * @return the fontOpenGL the int.
+	 */
+	public int getFontOpenGL() {
+		return fontOpenGL;
+	}
+
+	/**
+	 * Set the int to fontOpenGL.
+	 * @param fontOpenGL the fontOpenGL to set
+	 */
+	public void setFontOpenGL(int fontOpenGL) {
+		this.fontOpenGL = fontOpenGL;
 	}
 
 }

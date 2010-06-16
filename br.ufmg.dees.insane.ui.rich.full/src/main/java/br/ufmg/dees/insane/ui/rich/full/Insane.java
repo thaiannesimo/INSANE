@@ -107,7 +107,7 @@ public class Insane {
 
 		frame.getitemLearnSolutionXMLFiles().setCommand(new ImportLearnCommand(frame));
 		frame.getItemFemBinaryFiles().setCommand(new ImportFemBinCommand(frame));
-		frame.getItemPostpXMLFiles().setCommand(new ImportPostpXMLCommand(frame));
+		frame.getItemPostpXMLFiles().setCommand(new ImportFemBinCommandJOGL(frame));
 		frame.getItemImportSettings().setCommand(new ImportSettingsCommand(frame));
 
 		frame.getItemLoadFemBinFiles().setCommand(new LoadFemModelBinCommand(frame));

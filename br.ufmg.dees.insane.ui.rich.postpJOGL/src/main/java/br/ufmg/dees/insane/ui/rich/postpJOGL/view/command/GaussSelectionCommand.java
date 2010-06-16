@@ -29,7 +29,8 @@ import java.awt.Color;
 import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.SelectCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectClearCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
@@ -59,17 +60,6 @@ public class GaussSelectionCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		// Color c = new Color(238, 238, 238);
-		// this.state = (PostpViewStateJOGL)
-		// (((IViewJOGL)this.parent.getView()).getViewStateJOGL());
-		// if (this.state.isGaussSelected()) {
-		// this.state.setGaussSelected(false);
-		// InternalInterfacePostp.getGaussSelectionButton().setBackground(c);
-		// } else {
-		// this.state.setGaussSelected(true);
-		// InternalInterfacePostp.getGaussSelectionButton().setBackground(Color.cyan);
-		// }
-
 		this.state = (PostpViewStateJOGL) (((IViewJOGL) this.parent.getView()).getViewStateJOGL());
 		this.state.getFaceVisualizable().setSelectable(false);
 		this.state.getEdgeVisualizable().setSelectable(false);
@@ -79,8 +69,9 @@ public class GaussSelectionCommand implements Command {
 		InternalInterfacePostpJOGL.getNodeSelectButton().setBackground(Color.LIGHT_GRAY);
 		InternalInterfacePostpJOGL.getDegenerationSelectButton().setBackground(Color.CYAN);
 		InternalInterfacePostpJOGL.getElementSelectButton().setBackground(Color.LIGHT_GRAY);
-		((IViewJOGL)this.parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SelectCommand(parent));
-		((IViewJOGL)this.parent.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SelectCommandJOGL(parent));
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new SelectClearCommand(parent));
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 
 	}
 

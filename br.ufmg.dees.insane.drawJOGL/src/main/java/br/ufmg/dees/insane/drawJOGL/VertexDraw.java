@@ -78,11 +78,11 @@ public class VertexDraw extends Draw {
 		this.getColor().getRGBColorComponents(colors);
 		gl.glColor3f(colors[0], colors[1], colors[2]);
         
-        gl.glPointSize(1);
-        double x = point.getX();
+		gl.glPointSize(size);
+		gl.glBegin(GL.GL_POINTS);
+		double x = point.getX();
 		double y = point.getY();
 		double z = point.getZ();
-		gl.glBegin(GL.GL_POINTS);
 		gl.glVertex3d(x, y, z);
 		gl.glEnd();
 		gl.glFlush();
@@ -110,21 +110,17 @@ public class VertexDraw extends Draw {
 	@Override
 	public boolean contains(Point p) {
 		shape = new Polygon();
-		
 		Point pv = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(point);
-	
 		shape.addPoint(pv.x + tol, pv.y + tol);
 		shape.addPoint(pv.x + tol, pv.y - tol);
 		shape.addPoint(pv.x - tol, pv.y - tol);
 		shape.addPoint(pv.x - tol, pv.y + tol);
-				
 		return shape.contains(p);
 	}
 	
 	/** {@inheritDoc} */
 	
 	public boolean contains(IPoint3d p) {
-		
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
 		Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
@@ -132,7 +128,6 @@ public class VertexDraw extends Draw {
 		double delta = aux.distance(aux2) / 2.0;
 		
 		GeneralPath gp = new GeneralPath();
-			
 		gp.moveTo(point.getX() + delta, point.getY() + delta);
 		gp.lineTo(point.getX() + delta, point.getY() - delta);
 		gp.lineTo(point.getX() - delta, point.getY() - delta);

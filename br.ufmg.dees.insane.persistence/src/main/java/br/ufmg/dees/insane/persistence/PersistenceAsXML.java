@@ -6704,6 +6704,18 @@ public class PersistenceAsXML implements Persistence, Observer {
 								OMElement elmElmDegeneration = fac.createOMElement("ElmDegeneration", "http://www.dees.ufmg.br",null);
 								elmElmDegeneration.addAttribute("label", "" + dg.getLabel(), null);
 
+								// Creating elements "IPCoord"
+								OMElement elmIPCoord = fac.createOMElement("IPCoord", "http://www.dees.ufmg.br",null);
+								fmt.applyPattern("0.000E00");
+								IVector ipCoords = elm.getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble());
+								for (int i = 0; i < ipCoords.getSize(); i++) {
+									elmIPCoord.addChild(fac.createOMText(String.valueOf(fmt.format(ipCoords.getElement(i)))));
+									if (i != ipCoords.getSize() - 1) {
+										elmIPCoord.addChild(fac.createOMText(" "));
+									}
+								}
+								elmElmDegeneration.addChild(elmIPCoord);
+								
 								elmElmDegenerationList.addChild(elmElmDegeneration);
 								// Creating elements "GeneralizedStrains"
 								OMElement elmSectionStrain = fac.createOMElement("GeneralizedStrains","http://www.dees.ufmg.br",null);
