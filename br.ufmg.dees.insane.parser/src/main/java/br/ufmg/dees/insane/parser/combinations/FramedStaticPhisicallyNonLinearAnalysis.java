@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.EulerPoint;
+import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
@@ -92,7 +93,6 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-	
 	private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;
 	private ContinuousPointModel continuousPointModel;
 	
@@ -104,8 +104,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		super.setMaterialsMap(new HashMap<String, Material>());
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
 		this.setConstitutiveModel(new OnePointConstModel());
-		continuousPointModel = new EulerPoint();
-	
+		
 		this.addMaterial("Material", "ConcreteEC2", this.getValidMaterialMap("ConcreteEC2"));
 		HalfEdgeDataStructure data = new HalfEdgeDataStructure();
 		Vertex v1 = new Vertex("v1", new IPoint3d(-1.0,-1.0,0.0));
@@ -143,7 +142,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		super.setLoadCombinations(combinationList);
 		super.setLoadCases(new ArrayList<LoadCaseUtil>());
 	}
-	
+			
 	/**
 	 * @return the label of this class.
 	 */
@@ -151,6 +150,20 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		return "Framed Static Phisically Non-Linear Analysis";
 	}
 
+	/**
+	 * A method to set the analysis model.
+	 * @param s the AnalysisModel label
+	 */
+	public void setAnalysisModel(String s) {
+		super.setAnalysisModel(s);
+		
+		if (this.getAnalysisModel() instanceof EulerSpaceFrame) {
+			continuousPointModel = new EulerPoint();
+		} else if (this.getAnalysisModel() instanceof TimoSpaceFrame){
+			continuousPointModel = new TimoPoint();
+		}
+	}
+	
 	/** {@inheritDoc} */
 	protected ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE() {
 		ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
@@ -240,7 +253,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 				matPoint.setCm(this.getConstitutiveModel());
 				//matPoint.setCm(new OnePointConstModel());
 				matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("materialLabel")));
-				matPoint.setPoint(new IPoint3d(((IPoint3d) f.getValue("point")).getZ(), ((IPoint3d) f.getValue("point")).getY(), -((IPoint3d) f.getValue("point")).getX()));
+				matPoint.setPoint(new IPoint3d(((IPoint3d) f.getValue("point")).getZ(), ((IPoint3d) f.getValue("point")).getY(), ((IPoint3d) f.getValue("point")).getX()));
 				matPoint.setVolume((Double) f.getValue("dz"), (Double) f.getValue("dy"),(Double) f.getValue("dx"));
 				matPoints.add(matPoint);
 			}

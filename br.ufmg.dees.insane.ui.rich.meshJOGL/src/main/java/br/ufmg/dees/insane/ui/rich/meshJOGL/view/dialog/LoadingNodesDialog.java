@@ -365,7 +365,8 @@ private static final long		serialVersionUID	= 1L;
 			}
 			
 		} else if (e.getSource() == loadings) {
-			updateValues();			
+			updateValues();	
+			btnModify.setEnabled(true);
 		}
 		
 	}

@@ -41,6 +41,7 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
 	 * Constructor.
 	 */
 	public DomainDiscretizedGeometricProperties() {
+		
 	}
 
 	/**
@@ -147,7 +148,7 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
 		ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
 		while (gs.hasNext()) {
 			g = gs.next();
-			inertiaY += g.getVolume().volume() * g.getPoint().getZ() * g.getPoint().getZ();
+			inertiaY += g.getVolume().getDy()*g.getVolume().getDz()*g.getVolume().getDz()*g.getVolume().getDz()/12.0 + g.getVolume().volume() * g.getPoint().getZ() * g.getPoint().getZ();
 		}
 		return (inertiaY);
 	}
@@ -160,7 +161,7 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
 		ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
 		while (gs.hasNext()) {
 			g = gs.next();
-			inertiaZ += g.getVolume().volume() * g.getPoint().getY() * g.getPoint().getY();
+			inertiaZ += g.getVolume().getDz()*g.getVolume().getDy()*g.getVolume().getDy()*g.getVolume().getDy()/12.0 + g.getVolume().volume() * g.getPoint().getY() * g.getPoint().getY();
 		}
 		return (inertiaZ);
 	}

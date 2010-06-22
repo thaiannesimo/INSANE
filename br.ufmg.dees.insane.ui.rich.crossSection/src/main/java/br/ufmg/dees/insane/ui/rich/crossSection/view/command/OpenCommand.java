@@ -85,6 +85,7 @@ public class OpenCommand implements Command {
 			if (retVal == JFileChooser.APPROVE_OPTION) {
 				// Checks if the file exists and is readable
 				File file = fileChooser.getSelectedFile();
+				
 				if (file.exists() && file.isFile() && file.canRead()) {
 					validFile = true;
 				} else {
