@@ -62,6 +62,7 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 	private int fontOpenGL;
 	private boolean isTemperatureOn;
 	private boolean isCrossSectionOn;
+	private double offSetFactor;
 
 	/**
 	 * The Constructor method for this class.
@@ -302,6 +303,22 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 	 */
 	public void setCrossSectionOn(boolean isCrossSectionOn) {
 		this.isCrossSectionOn = isCrossSectionOn;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the offSetFactor the double.
+	 */
+	public double getOffSetFactor() {
+		return offSetFactor;
+	}
+
+	/**
+	 * Set the double to offSetFactor.
+	 * @param offSetFactor the offSetFactor to set
+	 */
+	public void setOffSetFactor(double offSetFactor) {
+		this.offSetFactor = offSetFactor;
 	}
 	
 }

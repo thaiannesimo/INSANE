@@ -103,8 +103,6 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.DiagramSelectionComman
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.DiscontinuosElementsContourSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.DisplayCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.EdgesSettingsCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.EigenvaluesElementsCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.EigenvaluesNodalsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ElementsSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.FaceSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GaussSelectionCommand;
@@ -113,7 +111,6 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GenerateReportCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GraphicCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.InformationCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ListDataCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.MeshStateListCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.MeshStateOnCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.MeshStateScaleCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ModelSelectionCommand;
@@ -146,8 +143,6 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ShowRestraintsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ShowSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.StepBackwardCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.StepForwardCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.VectorResultsElementsCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.VectorResultsNodalsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.VerticesSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ViewGlobalAxisCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ViewLocalAxisCommand;
@@ -179,17 +174,16 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	/********************************************************************************/
 	
 	// Results commands
-	private final Command meshStateListCmd = new MeshStateListCommand(this);
 	private final Command meshStateOnCommand = new MeshStateOnCommand(this);
 	private final Command meshStateScaleCommand = new MeshStateScaleCommand(this);
 	private final Command nodalPlotContoursCmd = new NodalContourSelectionCommand(this);
-	private final Command eigevaluesNodalsCmd = new EigenvaluesNodalsCommand(this);
-	private final Command vectorsResultsNodalsCmd = new VectorResultsNodalsCommand(this);
+//	private final Command eigevaluesNodalsCmd = new EigenvaluesNodalsCommand(this);
+//	private final Command vectorsResultsNodalsCmd = new VectorResultsNodalsCommand(this);
 //	private final Command elementsPlotContoursCmd = new ElementsContourSelectionCommand(this);
 	private final Command diagramCmd = new DiagramSelectionCommand(this);
 	private final Command discontinuosElementsPlotContoursCmd = new DiscontinuosElementsContourSelectionCommand(this);
-	private final Command eigevaluesElementsCmd = new EigenvaluesElementsCommand(this);
-	private final Command vectorsResultsElementssCmd = new VectorResultsElementsCommand(this);
+//	private final Command eigevaluesElementsCmd = new EigenvaluesElementsCommand(this);
+//	private final Command vectorsResultsElementssCmd = new VectorResultsElementsCommand(this);
 	private final Command graphicCmd = new GraphicCommand(this);
 
 	// File commands
@@ -321,11 +315,11 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 	// Menu View Results
 	private static JMenu menuResults = new JMenu("Results");
 	private static CmdMenu itemNodalPlotContours = new CmdMenu("Nodal Contours");
-	private static CmdMenu itemNodalEigenvalues = new CmdMenu("Compose Eigenvalues Results");
-	private static CmdMenu itemNodalVector = new CmdMenu("Compose Vectors Results");
-	private static CmdMenu itemElementsPlotContours = new CmdMenu("Smootheness Contours");
-	private static CmdMenu itemElementEigenvalues = new CmdMenu("Compose Eigenvalues");
-	private static CmdMenu itemElementVector = new CmdMenu("Compose Vectors Results");
+//	private static CmdMenu itemNodalEigenvalues = new CmdMenu("Compose Eigenvalues Results");
+//	private static CmdMenu itemNodalVector = new CmdMenu("Compose Vectors Results");
+//	private static CmdMenu itemElementsPlotContours = new CmdMenu("Smootheness Contours");
+//	private static CmdMenu itemElementEigenvalues = new CmdMenu("Compose Eigenvalues");
+//	private static CmdMenu itemElementVector = new CmdMenu("Compose Vectors Results");
 	private static CmdMenu itemDiscontinuousElementsPlotContours = new CmdMenu("Discontinuos Contours");
 	private static CmdMenu itemGraph = new CmdMenu("Graphic");
 	private static CmdMenu itemMeshState = new CmdMenu("Mesh State");
@@ -406,11 +400,11 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 	private static JToolBar resultsToolBar = new JToolBar();
 	private static CmdButton nodalResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressRes.gif")));
-	private static CmdButton nodalVectorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Vector.gif")));
-	private static CmdButton nodalTensorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Tensor.gif")));
-	private static CmdButton elementsResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressElementRes.gif")));
-	private static CmdButton elementsVectorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VectorElement.gif")));
-	private static CmdButton elementsTensorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TensorElement.gif")));
+//	private static CmdButton nodalVectorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Vector.gif")));
+//	private static CmdButton nodalTensorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Tensor.gif")));
+//	private static CmdButton elementsResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressElementRes.gif")));
+//	private static CmdButton elementsVectorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VectorElement.gif")));
+//	private static CmdButton elementsTensorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TensorElement.gif")));
 	private static CmdButton elementsDiscontinuousResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressDicon.gif")));
 	private static CmdButton diagramResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Form.gif")));
 	private static CmdButton meshStateButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MeshState.gif")));
@@ -472,6 +466,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 		this.addInternalFrameListener(this);
 		this.setInitialInterface();
+		setDefault();
 	}
 
 	/**
@@ -524,8 +519,8 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		}
 
 		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 40.0);
-		((IViewJOGL) this.view).getViewStateJOGL().setLimits(1.1 * w, 1.1 * h, 10 * d);
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(1.1 * w, 1.1 * h, 10 * d);
+		((IViewJOGL) this.view).getViewStateJOGL().setLimits(1.0 * w, 1.0 * h, 10 * d);
+		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(1.0 * w, 1.0 * h, 10 * d);
 
 		((IViewJOGL) intFrame.getView()).getControllerJOGL().computeBarycenter();
 		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setBasePoint(((IViewJOGL) intFrame.getView()).getControllerJOGL().getBarycenter());
@@ -568,6 +563,9 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getNodalsPlotContoursViewState().setIsOn(false);
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
+		
+		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getElementsPlotContoursViewState().setIsOn(false);
+		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getElementsPlotContoursViewState().setContourMeshStateOnOff(false);
 
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getScaleColorsViewState().setIsOn(false);
 	}
@@ -583,7 +581,6 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 //		if (this.halfEdgeModelList != null) {
 //			((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
 //		}
-		PostpModel ppm = this.getPostpModel();
 		this.model = model;
 		((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setModel(model);
 		// ((PostpController) this.view.getController()).setIntFrame(this);
@@ -693,20 +690,20 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		itemNodalPlotContours.removeListeners();
 		itemNodalPlotContours.addActionListener(this);
 
-		menuResults.add(itemNodalVector);
-		// itemNodalVector.setCommand(vectorsResultsNodalsCmd);
-		itemNodalVector.setMnemonic(KeyEvent.VK_I);
-		itemNodalVector.removeListeners();
-		itemNodalVector.addActionListener(this);
-
-		menuResults.add(itemNodalEigenvalues);
-		// itemNodalEigenvalues.setCommand(eigevaluesNodalsCmd);
-		itemNodalEigenvalues.setMnemonic(KeyEvent.VK_I);
-		itemNodalEigenvalues.removeListeners();
-		itemNodalEigenvalues.addActionListener(this);
-
-		menuResults.addSeparator();
-
+//		menuResults.add(itemNodalVector);
+//		// itemNodalVector.setCommand(vectorsResultsNodalsCmd);
+//		itemNodalVector.setMnemonic(KeyEvent.VK_I);
+//		itemNodalVector.removeListeners();
+//		itemNodalVector.addActionListener(this);
+//
+//		menuResults.add(itemNodalEigenvalues);
+//		// itemNodalEigenvalues.setCommand(eigevaluesNodalsCmd);
+//		itemNodalEigenvalues.setMnemonic(KeyEvent.VK_I);
+//		itemNodalEigenvalues.removeListeners();
+//		itemNodalEigenvalues.addActionListener(this);
+//
+//		menuResults.addSeparator();
+//
 //		menuResults.add(itemElementsPlotContours);
 //		itemElementsPlotContours.setCommand(elementsPlotContoursCmd);
 //		itemElementsPlotContours.setMnemonic(KeyEvent.VK_R);
@@ -719,17 +716,17 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		itemDiscontinuousElementsPlotContours.removeListeners();
 		itemDiscontinuousElementsPlotContours.addActionListener(this);
 
-		menuResults.add(itemElementEigenvalues);
-		itemElementEigenvalues.setCommand(eigevaluesElementsCmd);
-		itemElementEigenvalues.setMnemonic(KeyEvent.VK_R);
-		itemElementEigenvalues.removeListeners();
-		itemElementEigenvalues.addActionListener(this);
-
-		menuResults.add(itemElementVector);
-		itemElementVector.setCommand(vectorsResultsElementssCmd);
-		itemElementVector.setMnemonic(KeyEvent.VK_R);
-		itemElementVector.removeListeners();
-		itemElementVector.addActionListener(this);
+//		menuResults.add(itemElementEigenvalues);
+//		itemElementEigenvalues.setCommand(eigevaluesElementsCmd);
+//		itemElementEigenvalues.setMnemonic(KeyEvent.VK_R);
+//		itemElementEigenvalues.removeListeners();
+//		itemElementEigenvalues.addActionListener(this);
+//
+//		menuResults.add(itemElementVector);
+//		itemElementVector.setCommand(vectorsResultsElementssCmd);
+//		itemElementVector.setMnemonic(KeyEvent.VK_R);
+//		itemElementVector.removeListeners();
+//		itemElementVector.addActionListener(this);
 
 		menuResults.addSeparator();
 
@@ -740,7 +737,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		itemGraph.addActionListener(this);
 
 		menuResults.add(itemMeshState);
-		itemMeshState.setCommand(meshStateListCmd);
+		itemMeshState.setCommand(meshStateOnCommand);
 		itemMeshState.setMnemonic(KeyEvent.VK_D);
 		itemMeshState.removeListeners();
 		itemMeshState.addActionListener(this);
@@ -796,11 +793,13 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 
 		menuWindow.add(itemCascade);
 		itemCascade.setCommand(cascadeViewCmd);
+		itemCascade.removeListeners();
 		itemCascade.addActionListener(this);
 		itemCascade.setMnemonic(KeyEvent.VK_C);
 
 		menuWindow.add(itemTile);
 		itemTile.setCommand(tileViewCmd);
+		itemTile.removeListeners();
 		itemTile.addActionListener(this);
 		itemTile.setMnemonic(KeyEvent.VK_T);
 
@@ -1080,42 +1079,42 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		nodalResultsButton.removeListeners();
 		nodalResultsButton.addActionListener(this);
 
-		resultsToolBar.add(nodalVectorButton);
-		setDimensionButtons(nodalVectorButton);
-		nodalVectorButton.setToolTipText("Nodal Vector Results");
-		nodalVectorButton.setCommand(vectorsResultsNodalsCmd);
-		nodalVectorButton.removeListeners();
-		nodalVectorButton.addActionListener(this);
-
-		resultsToolBar.add(nodalTensorButton);
-		setDimensionButtons(nodalTensorButton);
-		nodalTensorButton.setToolTipText("Nodal Tensor Results");
-		nodalTensorButton.setCommand(eigevaluesNodalsCmd);
-		nodalTensorButton.removeListeners();
-		nodalTensorButton.addActionListener(this);
-
-		resultsToolBar.addSeparator();
-
+//		resultsToolBar.add(nodalVectorButton);
+//		setDimensionButtons(nodalVectorButton);
+//		nodalVectorButton.setToolTipText("Nodal Vector Results");
+//		nodalVectorButton.setCommand(vectorsResultsNodalsCmd);
+//		nodalVectorButton.removeListeners();
+//		nodalVectorButton.addActionListener(this);
+//
+//		resultsToolBar.add(nodalTensorButton);
+//		setDimensionButtons(nodalTensorButton);
+//		nodalTensorButton.setToolTipText("Nodal Tensor Results");
+//		nodalTensorButton.setCommand(eigevaluesNodalsCmd);
+//		nodalTensorButton.removeListeners();
+//		nodalTensorButton.addActionListener(this);
+//
+//		resultsToolBar.addSeparator();
+//
 //		resultsToolBar.add(elementsResultsButton);
 //		setDimensionButtons(elementsResultsButton);
 //		elementsResultsButton.setToolTipText("Element Results");
 //		elementsResultsButton.setCommand(elementsPlotContoursCmd);
 //		elementsResultsButton.removeListeners();
 //		elementsResultsButton.addActionListener(this);
-
-		resultsToolBar.add(elementsVectorButton);
-		setDimensionButtons(elementsVectorButton);
-		elementsVectorButton.setToolTipText("Element Results");
-		elementsVectorButton.setCommand(vectorsResultsElementssCmd);
-		elementsVectorButton.removeListeners();
-		elementsVectorButton.addActionListener(this);
-
-		resultsToolBar.add(elementsTensorButton);
-		setDimensionButtons(elementsTensorButton);
-		elementsTensorButton.setToolTipText("Element Results");
-		elementsTensorButton.setCommand(eigevaluesElementsCmd);
-		elementsTensorButton.removeListeners();
-		elementsTensorButton.addActionListener(this);
+//
+//		resultsToolBar.add(elementsVectorButton);
+//		setDimensionButtons(elementsVectorButton);
+//		elementsVectorButton.setToolTipText("Element Results");
+//		elementsVectorButton.setCommand(vectorsResultsElementssCmd);
+//		elementsVectorButton.removeListeners();
+//		elementsVectorButton.addActionListener(this);
+//
+//		resultsToolBar.add(elementsTensorButton);
+//		setDimensionButtons(elementsTensorButton);
+//		elementsTensorButton.setToolTipText("Element Results");
+//		elementsTensorButton.setCommand(eigevaluesElementsCmd);
+//		elementsTensorButton.removeListeners();
+//		elementsTensorButton.addActionListener(this);
 
 		resultsToolBar.add(elementsDiscontinuousResultsButton);
 		setDimensionButtons(elementsDiscontinuousResultsButton);
@@ -1725,12 +1724,12 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		menuResults.setText(bundle.getString("uiMenuResults"));
 
 		itemNodalPlotContours.setText(bundle.getString("uiItemNodalContours"));
-		itemNodalEigenvalues.setText(bundle.getString("uiItemNodalEigenvalues"));
-		itemNodalVector.setText(bundle.getString("uiItemNodalVector"));
-
-		itemElementsPlotContours.setText(bundle.getString("uiItemElementContours"));
-		itemElementEigenvalues.setText(bundle.getString("uiItemElementEigenvalues"));
-		itemElementVector.setText(bundle.getString("uiElementVector"));
+//		itemNodalEigenvalues.setText(bundle.getString("uiItemNodalEigenvalues"));
+//		itemNodalVector.setText(bundle.getString("uiItemNodalVector"));
+//
+//		itemElementsPlotContours.setText(bundle.getString("uiItemElementContours"));
+//		itemElementEigenvalues.setText(bundle.getString("uiItemElementEigenvalues"));
+//		itemElementVector.setText(bundle.getString("uiElementVector"));
 		itemDiscontinuousElementsPlotContours.setText(bundle.getString("uiItemDiscontinuous"));
 
 		itemGraph.setText(bundle.getString("uiItemGraph"));
@@ -1772,7 +1771,7 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		// Setting resultsToolBar
 		resultsToolBar.setName(bundle.getString("resultsToolBarName"));
 		nodalResultsButton.setToolTipText(bundle.getString("toolTipNodalResults"));
-		elementsResultsButton.setToolTipText(bundle.getString("toolTipElementResults"));
+//		elementsResultsButton.setToolTipText(bundle.getString("toolTipElementResults"));
 		meshStateButton.setToolTipText(bundle.getString("toolTipMeshState"));
 		graphButton.setToolTipText(bundle.getString("toolTipAddGraph"));
 		infoButton.setToolTipText(bundle.getString("toolTipInformation"));

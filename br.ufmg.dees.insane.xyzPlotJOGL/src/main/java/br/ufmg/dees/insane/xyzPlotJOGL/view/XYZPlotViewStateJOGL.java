@@ -194,11 +194,11 @@ public class XYZPlotViewStateJOGL extends ViewStateJOGL implements Serializable 
 	 */
 	public SequenceVisualizable getSequencesVisualizable(int i) {
 		SequenceVisualizable visualizable;
-		if(this.sequencesView.get(i)==null){
+		if(this.sequencesView.size()>0){
+			visualizable = this.sequencesView.get(i);
+		} else{
 			visualizable = new SequenceVisualizable();
 			this.sequencesView.add(i, visualizable);
-		} else{
-			visualizable = this.sequencesView.get(i);
 		}
 		return visualizable;
 	}
@@ -207,8 +207,16 @@ public class XYZPlotViewStateJOGL extends ViewStateJOGL implements Serializable 
 	 * Set the ArrayList<SequenceViewState> to sequencesView.
 	 * @param sequencesView the sequencesView to set
 	 */
-	public void setSequenceVisualizable(int i,SequenceVisualizable visualizable) {
+	public void setSequenceVisualizable(int i, SequenceVisualizable visualizable) {
 		this.sequencesView.add(i, visualizable);
+	}
+	
+	/**
+	 * Set the ArrayList<SequenceViewState> to sequencesView.
+	 * @param sequencesView the sequencesView to set
+	 */
+	public void addSequenceVisualizable(SequenceVisualizable visualizable) {
+		this.sequencesView.add(visualizable);
 	}
 
 	public void setDefaultView(){

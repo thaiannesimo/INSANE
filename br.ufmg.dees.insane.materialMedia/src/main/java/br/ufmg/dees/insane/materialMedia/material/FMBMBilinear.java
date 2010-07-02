@@ -81,11 +81,9 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
 		double x = 0.0;
 
 		if (e11 > 0.0) {
-
 			if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
 				e11 = et;
 			}
-
 			if (e11 <= et) {
 				x = e0;
 			}
@@ -99,11 +97,9 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
 		}
 
 		if (e11 < 0.0) {
-
 			if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZERO()) {
 				e11 = ec;
 			}
-
 			if (Math.abs(e11) < ec) {
 				x = e0;
 			}
@@ -120,13 +116,64 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
 			x = e0;
 		}
 
-		if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
-			x = FractureMechanicsBasedMaterials.getZERO();
-		}
-
 		return x;
 	}
+	
+	/**{@inheritDoc} */
+	@Override
+	public double getDamageT(double e11) {
+		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
+		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+		double e2 = this.getMaterialValues(FractureMechanicsBasedMaterials.E2).doubleValue();
+		double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
+		double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
+		double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+		double et = ft / e0;
+		this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
+		double ec = fc / e0;
+		this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
+		double eut = et + (2.0 * gf) / (ft * h);
+		double euc = ec + fc / e2;
+		double x = 0.0;
 
+		if (e11 > 0.0) {
+			if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
+				e11 = et;
+			}
+			if (e11 <= et) {
+				x = 0.0;
+			}
+			if (e11 > et) {
+				x = (ft*(e11-eut))/(e0*(e11*e11)*(et-eut))  - ((ft)/(e0*e11*(et-eut)));
+			}
+
+			if (Math.abs(e11) > eut) {
+				x = 0.0;
+			}
+		}
+
+		if (e11 < 0.0) {
+			if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZERO()) {
+				e11 = ec;
+			}
+			if (Math.abs(e11) < ec) {
+				x = 0.0;
+			}
+			if (Math.abs(e11) > ec) {
+				x = (e2/(e0*(-e11))) - (e2*((-e11)+ec*((e0/e2)+1.0)))/(e0*((-e11)*(-e11)));
+			}
+			if (Math.abs(e11) > euc) {
+				x = 0.0;
+			}
+		}
+
+		if (e11 == 0.0) {
+			x = 0.0;
+		}
+		
+		return x;
+	}
+	
 	/**{@inheritDoc} */
 	@Override
 	protected double getPs(double e11) {
@@ -145,11 +192,9 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
 		double x = 0;
 
 		if (e11 > 0.0) {
-
 			if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
 				e11 = et;
 			}
-
 			if (e11 <= et) {
 				x = e0;
 			}
@@ -162,11 +207,9 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
 		}
 
 		if (e11 < 0.0) {
-
 			if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZERO()) {
 				e11 = ec;
 			}
-
 			if (Math.abs(e11) < ec) {
 				x = e0;
 			}
@@ -176,7 +219,6 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
 			if (Math.abs(e11) > euc) {
 				x = FractureMechanicsBasedMaterials.getZERO();
 			}
-
 		}
 
 		if (e11 == 0.0) {
@@ -185,6 +227,60 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
 
 		if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
 			x = FractureMechanicsBasedMaterials.getZERO();
+		}
+
+		return x;
+	}
+	
+	/**{@inheritDoc} */
+	@Override
+	public double getDamageS(double e11) {
+		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
+		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+		double e2 = this.getMaterialValues(FractureMechanicsBasedMaterials.E2).doubleValue();
+		double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
+		double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
+		double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();
+		double et = ft / e0;
+		this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
+		double ec = fc / e0;
+		this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
+		double eut = et + (2.0 * gf) / (ft * h);
+		double euc = ec + fc / e2;
+		double x = 0;
+
+		if (e11 > 0.0) {
+			if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
+				e11 = et;
+			}
+			if (e11 <= et) {
+				x = 0.0;
+			}
+			if (e11 > et) {
+				x = 1.0 - (1.0 / e0) * (ft * (eut - e11)) / (e11 * (eut - et));
+			}
+			if (Math.abs(e11) > eut) {
+				x = 1.0;
+			}
+		}
+
+		if (e11 < 0.0) {
+			if (Math.abs(-e11 - ec) <= FractureMechanicsBasedMaterials.getZERO()) {
+				e11 = ec;
+			}
+			if (Math.abs(e11) < ec) {
+				x = 0.0;
+			}
+			if (Math.abs(e11) > ec) {
+				x = 1.0 - (1.0 / e0) * ((-e2) * (-e11 - ec * (1.0 - (e0 / (-e2))))) / (-e11);
+			}
+			if (Math.abs(e11) > euc) {
+				x = 1.0;
+			}
+		}
+
+		if (e11 == 0.0) {
+			x = 0.0;
 		}
 
 		return x;

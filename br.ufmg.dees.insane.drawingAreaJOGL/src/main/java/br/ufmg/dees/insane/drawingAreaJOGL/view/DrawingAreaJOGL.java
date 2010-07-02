@@ -975,8 +975,18 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl = dr.getGL();
 
 		// initializing the shade aspect, shade style, and zbuffer (depth test).
-		gl.glDepthFunc(GL.GL_LEQUAL);
 		gl.glEnable(GL.GL_DEPTH_TEST);
+		gl.glDepthFunc(GL.GL_LEQUAL);
+		
+//		gl.glDepthFunc(GL.GL_NEVER);
+//		gl.glDepthFunc(GL.GL_LESS);
+//		gl.glDepthFunc(GL.GL_EQUAL);
+//		gl.glDepthFunc(GL.GL_LEQUAL);
+//		gl.glDepthFunc(GL.GL_GREATER);
+//		gl.glDepthFunc(GL.GL_NOTEQUAL);
+//		gl.glDepthFunc(GL.GL_GEQUAL);
+//		gl.glDepthFunc(GL.GL_ALWAYS);
+
 		// gl.glShadeModel(GL.GL_SMOOTH);
 		gl.glShadeModel(GL.GL_FLAT);
 		gl.glHint(GL.GL_PERSPECTIVE_CORRECTION_HINT, GL.GL_NICEST);

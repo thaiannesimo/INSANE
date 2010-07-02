@@ -27,10 +27,14 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
 import java.util.ArrayList;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.ContoursDiscontinuousElementResultsDialog;
 
 /**
  * Command to set the element result dialog.
@@ -40,7 +44,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 public class DiscontinuosElementsContourSelectionCommand implements Command {
 
 	private InternalInterfacePostpJOGL parent;
-	private StepPostp model;
+	private HalfEdgeDataStructure model;
 	private PostpModel postpModel;
 
 	/**
@@ -53,6 +57,35 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
+		if (parent != null) {
+			ArrayList<String> keys = new ArrayList<String>();
+			this.model = this.parent.getModel();
+			
+			for (int i = 0; i < this.model.getVertices().size(); i++) {
+				Vertex v = this.model.getVertices().get(i);
+				for (int j = 0; j < v.getKeys().size(); j++) {
+					String key = v.getKeys().get(j);
+					if (v.getValue(key) instanceof Double) {
+						// add the keys if only the keys wasn't add yet.
+						if (!this.checkKey(keys, key)) {
+							keys.add(key);
+						}
+					}
+				}
+			}
+			String[] keysString = new String[keys.size()];
+			for (int k = 0; k < keys.size(); k++) {
+				keysString[k] = keys.get(k);
+			}
+			ContoursDiscontinuousElementResultsDialog dlg = new ContoursDiscontinuousElementResultsDialog(parent, keysString);
+			dlg.setPostpModel(this.postpModel);
+		} else {
+			String message = "Select a Frame!";
+			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
+		}
+		
+		
+		
 //		if (this.parent != null) {
 //			ArrayList<String> keys = new ArrayList<String>();
 //			this.model = this.parent.getModel();
@@ -104,22 +137,6 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
 	/** {@inheritDoc} */
 	public void redo() {
 
-	}
-
-	/**
-	 * The method return the model.
-	 * @return Returns The model.
-	 */
-	public StepPostp getModel() {
-		return model;
-	}
-
-	/**
-	 * The method set the field model from the parameter model.
-	 * @param model The model to set.
-	 */
-	public void setModel(StepPostp model) {
-		this.model = model;
 	}
 
 	/**

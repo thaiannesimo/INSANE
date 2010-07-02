@@ -98,9 +98,10 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner. 
 	 * @param previous A HashMap with constitutive variables that must be stored.
 	 * @return The matrix of the dual internal variable for the informed internal variable.
+	 * @throws Exception 
 	 * @throws Exception unsupported operation exception.
 	 */
-	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 	

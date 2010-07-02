@@ -227,6 +227,82 @@ public class Axisymmetric extends Plane implements Serializable {
 		return s;
 	}
 	
+//	/** {@inheritDoc} */
+//	@Override
+//	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
+// 
+//        //                [ l1    m1    n1 ] eigenvector 1
+//		// eigenVectors = [ l2    m2    n2 ] eigenvector 2
+//		// 				  [ l3    m3    n3 ] eigenvector 3
+//		
+//		// transfomation = [  l1*l1        m1*m1        0.0          l1*m1   	]
+//		//  			   [  l2*l2        m2*m2        0.0          l2*m2   	]
+//		//   			   [   0.0		    0.0	        1.0   	      0.0   	]
+//		//				   [ 2*l1*l2	  2*m1*m2	   2*n1*n2		l1*m2+l2*m1	]
+//		
+//		IMatrix te = new IMatrix(4, 4);
+//		te.setZero();
+//		te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
+//		te.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
+//		te.setElement(0, 2, 1.0);
+//		te.setElement(0, 3, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
+//
+//		te.setElement(1, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
+//		te.setElement(1, 1, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
+//		te.setElement(1, 2, 1.0);
+//		te.setElement(1, 3, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+//
+//		te.setElement(2, 0, 0.0);
+//		te.setElement(2, 1, 0.0);
+//		te.setElement(2, 2, 1.0);
+//		te.setElement(2, 3, 0.0);
+//
+//		te.setElement(3, 0, 2.0 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+//		te.setElement(3, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
+//		te.setElement(3, 2, 0.0);
+//		te.setElement(3, 3, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+//		
+//		return te;
+//	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
+ 
+        //                [ l1    m1    n1 ] eigenvector 1
+		// eigenVectors = [ l2    m2    n2 ] eigenvector 2
+		// 				  [ l3    m3    n3 ] eigenvector 3
+		
+		// transfomation = [  l1*l1        m1*m1        n1*n1          l1*m1    ]
+		//  			   [  l2*l2        m2*m2        n2*n2          l2*m2   	]
+		//   			   [  l3*l3		   m3*m3	    n3*n3   	   l3*m3   	]
+		//				   [ 2*l1*l2	  2*m1*m2	   2*n1*n2		l1*m2+l2*m1 ]
+
+		IMatrix te = new IMatrix(4, 4);
+		te.setZero();
+		te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
+		te.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
+		te.setElement(0, 2, eigenVectors.getElement(0, 2) * eigenVectors.getElement(0, 2));
+		te.setElement(0, 3, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
+
+		te.setElement(1, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
+		te.setElement(1, 1, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
+		te.setElement(1, 2, eigenVectors.getElement(1, 2) * eigenVectors.getElement(1, 2));
+		te.setElement(1, 3, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+
+		te.setElement(2, 0, eigenVectors.getElement(2, 0) * eigenVectors.getElement(2, 0));
+		te.setElement(2, 1, eigenVectors.getElement(2, 1) * eigenVectors.getElement(2, 1));
+		te.setElement(2, 2, eigenVectors.getElement(2, 2) * eigenVectors.getElement(2, 2));
+		te.setElement(2, 3, eigenVectors.getElement(2, 0) * eigenVectors.getElement(2, 1));
+
+		te.setElement(3, 0, 2.0 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+		te.setElement(3, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
+		te.setElement(3, 2, 2.0 * eigenVectors.getElement(0, 2) * eigenVectors.getElement(1, 2));
+		te.setElement(3, 3, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+		
+		return te;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {

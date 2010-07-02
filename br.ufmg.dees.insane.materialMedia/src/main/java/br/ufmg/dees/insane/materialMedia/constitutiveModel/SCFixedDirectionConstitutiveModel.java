@@ -147,7 +147,7 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 		} else {
 			cv.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, previous.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX));
 			IVector localStrain;
-			if (Math.abs(am.getPrincipalDirection(e)) < SmearedCrackingConstitutiveModel.ZERO) {
+//			if (Math.abs(am.getPrincipalDirection(e)) < SmearedCrackingConstitutiveModel.ZERO) {
 //				IMatrix aux = am.getActiveInternalVariablesTensor(e);
 //				aux.trim(2, 2);
 //				IEigenvalueDecomposition ev = new IEigenvalueDecomposition(aux);
@@ -157,14 +157,14 @@ public class SCFixedDirectionConstitutiveModel extends SmearedCrackingConstituti
 //					eigenvalues.setElement(i, valuesk.getElement(i, i));
 //				}
 //				localStrain = eigenvalues;
-				
+//				
 //				JacobiMethod j5 = new JacobiMethod(am.getActiveInternalVariablesTensor(e));
 //				localStrain = j5.getEigenvalues();
-				
-				localStrain = am.getPrincipalValues(e);
-			} else {
+//				
+//				localStrain = am.getPrincipalValues(e);
+//			} else {
 				localStrain = ((IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX)).mul(e);
-			}
+//			}
 			cv.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, localStrain);
 		}
 		

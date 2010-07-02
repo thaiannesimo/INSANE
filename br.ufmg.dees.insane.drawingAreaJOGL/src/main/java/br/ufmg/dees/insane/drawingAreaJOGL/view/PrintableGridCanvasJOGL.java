@@ -77,9 +77,9 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 	private double zLimMin = 0.0;
 	private double zLimMax = 0.0;
 	// World dimesions
-	private double xDim;
-	private double yDim;
-	private double zDim;
+	private double xDim = 1.0;
+	private double yDim = 1.0;
+	private double zDim = 1.0;
 	// World origin
 	private double oX;
 	private double oY;
@@ -263,6 +263,20 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 		limits[3] = xDim;
 		limits[4] = yDim;
 		limits[5] = zDim;
+		return limits;
+	}
+	
+	/**
+	 * @return the limits.
+	 */
+	public double[] getLimitsDistort() {
+		double[] limits = new double[6];
+		limits[0] = xLimMin;
+		limits[1] = xLimMax;
+		limits[2] = yLimMin;
+		limits[3] = yLimMax;
+		limits[4] = zLimMin;
+		limits[5] = zLimMax;
 		return limits;
 	}
 

@@ -74,6 +74,7 @@ public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 		currentStep = 0;
 		diagramViewState = new DiagramVisualizable();
 		nodalsPlotContoursViewState = new ContoursNodalResultsVisualizable();
+		elementsPlotContoursViewState = new ContoursElementsResultsVisualizable();
 		scaleColorsViewState = new ScaleColorsVisualizable();
 		meshVisualizable = new MeshVisualizable();
 	}

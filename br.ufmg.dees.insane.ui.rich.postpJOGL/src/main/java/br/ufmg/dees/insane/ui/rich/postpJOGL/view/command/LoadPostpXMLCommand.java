@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.LoadPostpXMLFileDialog;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.LoadXMLFileDialog;
 
 /**
  * This class is an implementation of the interface Command. 
@@ -74,7 +74,7 @@ public class LoadPostpXMLCommand implements Command {
 
 		/** {@inheritDoc} */
 		public void run() {
-			LoadPostpXMLFileDialog dlg = new LoadPostpXMLFileDialog(this.parent);
+			LoadXMLFileDialog dlg = new LoadXMLFileDialog(this.parent);
 			dlg.setVisible(true);
 		}
 	}

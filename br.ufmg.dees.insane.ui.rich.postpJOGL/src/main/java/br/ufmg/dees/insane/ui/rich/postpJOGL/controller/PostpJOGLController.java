@@ -72,6 +72,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	private FacesComposer facesComposer;
 	private FacesStateComposer facesStateComposer;
 	private ContoursNodalResultsComposer contoursNodalResultsComposer;
+	private ContoursElementResultsComposer contoursElementsResultsComposer;
 	private DiagramsComposer diagramsComposer;
 	private NodalLoadsComposer nodalLoadsComposer;
 	private EdgesComposer edgesComposer;
@@ -129,6 +130,9 @@ public class PostpJOGLController extends ControllerJOGL {
 
 		contoursNodalResultsComposer = new ContoursNodalResultsComposer(this.view, this.model);
 		this.addComposer(contoursNodalResultsComposer);
+		
+		contoursElementsResultsComposer = new ContoursElementResultsComposer(this.view, this.model);
+		this.addComposer(contoursElementsResultsComposer);
 
 //		diagramsComposer = new DiagramsComposer(this.view, this.model);
 //		this.addComposer(diagramsComposer);
@@ -153,14 +157,14 @@ public class PostpJOGLController extends ControllerJOGL {
 //		 this.modelFemMesh);
 //		 this.addComposer(elementValuesComposer);
 
+		facesStateComposer = new FacesStateComposer(this.view, this.model);
+		this.addComposer(facesStateComposer);
+		
 		edgesStateComposer = new EdgesStateComposer(this.view, this.model);
 		this.addComposer(edgesStateComposer);
 
 		 verticesStateComposer = new VerticesStateComposer(this.view, this.model);
 		 this.addComposer(verticesStateComposer);
-
-		facesStateComposer = new FacesStateComposer(this.view, this.model);
-		this.addComposer(facesStateComposer);
 
 //		scaleColorsComposer = new ScaleColorsComposer(this.view, this.model);
 //		this.addComposer(scaleColorsComposer);
@@ -190,6 +194,15 @@ public class PostpJOGLController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public void compose() {
+		
+		boolean temp = true; 
+		boolean reset = false;
+		if(this.view.getViewStateJOGL().isInAction()){
+			temp = this.view.getViewStateJOGL().getEdgeVisualizable().isOn();
+			this.view.getViewStateJOGL().getEdgeVisualizable().setIsOn(true);
+			reset = true;
+		}
+		
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
 			Composable composable = it.next();
@@ -197,6 +210,15 @@ public class PostpJOGLController extends ControllerJOGL {
 				composable.compose();
 			}
 		}
+		
+		if(reset){
+			this.view.getViewStateJOGL().getEdgeVisualizable().setIsOn(temp);
+			 reset = false;
+		}
+		
+		
+		
+		
 	}
 
 	/** {@inheritDoc} */
@@ -209,6 +231,14 @@ public class PostpJOGLController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public void display(GLAutoDrawable drawable) {
+		boolean temp = true; 
+		boolean reset = false;
+		if(this.view.getViewStateJOGL().isInAction()){
+			temp = this.view.getViewStateJOGL().getEdgeVisualizable().isOn();
+			this.view.getViewStateJOGL().getEdgeVisualizable().setIsOn(true);
+			reset = true;
+		}
+		
 		// axisDrawGlobal(drawable);
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
@@ -217,6 +247,12 @@ public class PostpJOGLController extends ControllerJOGL {
 				composable.display(drawable);
 			}
 		}
+		
+		if(reset){
+			this.view.getViewStateJOGL().getEdgeVisualizable().setIsOn(temp);
+			 reset = false;
+		}
+		
 	}
 
 	/** {@inheritDoc} */

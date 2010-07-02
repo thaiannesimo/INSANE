@@ -48,12 +48,17 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.command.SetWheelMoveMouseCommand;
+import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.PrintableGridCanvasJOGL;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyzPlotJOGL.controller.XYZPlotControllerJOGL;
+import br.ufmg.dees.insane.xyzPlotJOGL.view.command.AddSequencesCommand;
+import br.ufmg.dees.insane.xyzPlotJOGL.view.command.SaveSequencesAsCommand;
 
 
 /**
@@ -69,6 +74,16 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	private JPanel drawArea = new JPanel();
 	private PlotModel model;
 	private NumberFormat numberFormat;
+	
+	// Commands
+	private final Command saveSequencesAsCommandCmd = new SaveSequencesAsCommand(this);
+	private final Command addSequencesCommandCmd = new AddSequencesCommand(this);
+	
+	
+	private static JToolBar settingsBar = new JToolBar();
+	//Buttons
+	private static CmdButton saveSeqs = new CmdButton("SaveSeqs");
+	private static CmdButton addSeqs = new CmdButton("LoadSeqs");
 	
 	/**
 	 * The constructor method. <br>
@@ -128,8 +143,8 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		///((XYZPlotControllerJOGL) this.view.getControllerJOGL()).init();
 		//((XYPlotController) this.view.getController()).setDefaultView();
 
-//		this.view.getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
-//		this.view.getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
+		this.view.getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
+		//this.view.getDrawingAreaJOGL().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
 //		
 //		this.view.getDrawingArea().setClickedCommand(new SelectCommand(this));
 //		this.view.getDrawingArea().setRightClickedCommand(new RedrawCommand(this));
@@ -146,6 +161,8 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 //		(this.view).getDrawingArea().setGridIncs(((XYPlotViewState) this.view.getViewState()).getGridXInc(), ((XYPlotViewState) this.view.getViewState()).getGridYInc());
 //		(this.view).getDrawingArea().setBackground(((XYPlotViewState) this.view.getViewState()).getBgcolor());
 
+//		((IViewJOGL) this.view).getViewStateJOGL().setBgcolor(Color.white);
+//		((PrintableGridCanvasJOGL) ((XYZPlotViewJOGL) this.view).getDrawingAreaJOGL()).setBackground(Color.WHITE);
 		((PrintableGridCanvasJOGL) ((XYZPlotViewJOGL) this.view).getDrawingAreaJOGL()).setDistort(true);
 		((XYZPlotViewJOGL) this.view).getDrawingAreaJOGL().display();
 		//((XYZPlotControllerJOGL) this.view.getControllerJOGL()))mdl;
@@ -278,8 +295,6 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		//Setting Menus
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
 
-		
-
 		return menus;
 	}
 
@@ -289,6 +304,23 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		//Setting tool bar
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
+		//Setting settings bar
+		settingsBar.removeAll();
+		
+		settingsBar.add(saveSeqs);
+		saveSeqs.setToolTipText("Save Sequences");
+		saveSeqs.setCommand(saveSequencesAsCommandCmd);
+		saveSeqs.removeListeners();
+		saveSeqs.addActionListener(this);
+		
+		settingsBar.add(addSeqs);
+		addSeqs.setToolTipText("Add Sequences");
+		addSeqs.setCommand(addSequencesCommandCmd);
+		addSeqs.removeListeners();
+		addSeqs.addActionListener(this);
+		
+		tbs.add(settingsBar);
+		
 		return tbs;
 	}
 

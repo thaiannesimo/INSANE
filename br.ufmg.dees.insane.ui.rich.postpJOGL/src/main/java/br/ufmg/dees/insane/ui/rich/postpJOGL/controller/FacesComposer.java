@@ -104,7 +104,7 @@ public class FacesComposer implements Composable {
 	/** {@inheritDoc} */
 	public synchronized void compose() {
 //		if (meshVisualizable.isMeshOnOff() && !(this.view.getViewStateJOGL().isInAction())) {
-		if (meshVisualizable.isMeshOnOff()) {
+		if (meshVisualizable.isMeshOnOff()&& !(this.view.getViewStateJOGL().isInAction()) ) {
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
 				facesCompose();
 			} else {
@@ -157,13 +157,8 @@ public class FacesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		GL gl = dr.getGL();
-//		if (faceVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
-		if (faceVisualizable.isOn()) {
-			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-			gl.glPolygonOffset(1.0f, 1.0f);
+		if (faceVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
 			facesDraw(dr);
-			//gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 		}
 	}
 
@@ -298,8 +293,11 @@ public class FacesComposer implements Composable {
 			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 			gl.glPolygonOffset(1f, 1f);
+//			double[] factor = new double[10];
+//			gl.glGetDoublev(GL.GL_POLYGON_OFFSET_FACTOR,factor,0);
 			face.draw(gl);
 			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+//			this.view.getViewStateJOGL().getEdgeVisualizable().setOffSetFactor(factor[0]);
 
 		}
 

@@ -91,7 +91,9 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 	 * @param dr The JOGL Graphics.
 	 */
 	public synchronized void display(GLAutoDrawable dr) {
-		drawGrid(dr);
+		drawBackground(dr);
+		drawSecondaryGrid(dr);
+		drawPrimaryGrid(dr);
 		drawSequences(dr);
 		drawMainMarks(dr);
 		drawSeondaryMarks(dr);
@@ -188,7 +190,37 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		return new IPoint3d(x,y,z);
 	}
 	
-	public void drawGrid(GLAutoDrawable dr) {
+	public void drawBackground(GLAutoDrawable dr) {
+		GL gl = dr.getGL();
+		
+		
+		gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+		gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+		gl.glPolygonOffset(1f, 1f);
+		
+		
+		IPoint3d pMin = toView(new IPoint3d(xMin,yMin,zMin));
+		IPoint3d pMax = toView(new IPoint3d(xMax,yMax,zMax));
+		
+		float[] colors = new float[3];
+		(new Color(31, 31, 31)).getRGBColorComponents(colors);
+		gl.glBegin(GL.GL_POLYGON);
+		
+		
+		gl.glColor4f(colors[0], colors[1], colors[2], 0.25f);
+		
+		gl.glVertex3d(pMin.getX(), pMin.getY(), pMin.getZ());
+		gl.glVertex3d(pMax.getX(), pMin.getY(), pMin.getZ());
+		gl.glVertex3d(pMax.getX(), pMax.getY(), pMin.getZ());
+		gl.glVertex3d(pMin.getX(), pMax.getY(), pMin.getZ());
+		gl.glEnd();
+		
+		gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+		
+		
+	}
+	
+	public void drawPrimaryGrid(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
 
 		gl.glEnable(GL.GL_BLEND);
@@ -196,14 +228,16 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
 		gl.glLineWidth(0.1f);
 
+		Color color = new Color(200, 200, 200);
+		
 		double xGridInc = Math.abs(xMax - xMin) / 20;
 		double yGridInc = Math.abs(yMax - yMin) / 20;
-		double zGridInc = Math.abs(zMax - zMin) / 20;
+		//double zGridInc = Math.abs(zMax - zMin) / 20;
 
 		// Desenhando o grid X
 		gl.glBegin(GL.GL_LINES);
 		float[] colors = new float[3];
-		(Color.GREEN).getRGBColorComponents(colors);
+		color.getRGBColorComponents(colors);
 		gl.glColor4f(colors[0], colors[1], colors[2], 0.25f);
 		int cont = 0;
 		for (double xmn = this.xMin; (xmn+ xGridInc*cont) < this.xMax; xmn = xmn + xGridInc) {
@@ -231,7 +265,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		// Desenhando o grid Y
 		gl.glBegin(GL.GL_LINES);
 		colors = new float[3];
-		(Color.GREEN).getRGBColorComponents(colors);
+		color.getRGBColorComponents(colors);
 		gl.glColor4f(colors[0], colors[1], colors[2], 0.25f);
 		cont = 0;
 		for (double ymn = this.yMin; (ymn + yGridInc*cont) < this.yMax; ymn = ymn + yGridInc) {
@@ -259,6 +293,80 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 
 	}
 	
+	public void drawSecondaryGrid(GLAutoDrawable dr) {
+		GL gl = dr.getGL();
+
+		gl.glEnable(GL.GL_BLEND);
+		gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
+		gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
+		gl.glLineWidth(0.1f);
+
+		Color color = new Color(175, 00, 00);
+		
+		double xGridInc = Math.abs(xMax - xMin) / 20;
+		double yGridInc = Math.abs(yMax - yMin) / 20;
+		//double zGridInc = Math.abs(zMax - zMin) / 20;
+		
+		
+		// Desenhando o grid X
+		gl.glBegin(GL.GL_LINES);
+		float[] colors = new float[3];
+		color.getRGBColorComponents(colors);
+		gl.glColor4f(colors[0], colors[1], colors[2], 0.25f);
+		int cont = 0;
+		for (double xmn = this.xMin+ xGridInc; (xmn+ xGridInc*cont) < this.xMax; xmn = xmn + xGridInc) {
+			double xi = xmn + xGridInc * cont;
+			double yi = this.yMin;
+			double zi = 0.0;
+			IPoint3d pi = toView(new IPoint3d(xi,yi,zi));
+			gl.glVertex3d(pi.getX(), pi.getY(), pi.getZ());
+
+			double xf = xmn + xGridInc * cont;
+			double yf = this.yMax;
+			double zf = 0;
+			IPoint3d pf = toView(new IPoint3d(xf,yf,zf));
+			gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
+			
+			cont++;
+		}
+//		//fechando gridX
+//		IPoint3d p1 = toView(new IPoint3d(this.xMax, this.yMin,0.0));
+//		IPoint3d p2 = toView(new IPoint3d(this.xMax, this.yMax,0.0));
+//		gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+//		gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+		gl.glEnd();
+
+		// Desenhando o grid Y
+		gl.glBegin(GL.GL_LINES);
+		colors = new float[3];
+		color.getRGBColorComponents(colors);
+		gl.glColor4f(colors[0], colors[1], colors[2], 0.25f);
+		cont = 0;
+		for (double ymn = this.yMin + yGridInc; (ymn + yGridInc*cont) < this.yMax; ymn = ymn + yGridInc) {
+			double xi = this.xMin;
+			double yi = ymn + yGridInc * cont;
+			double zi = 0.0;
+			IPoint3d pi = toView(new IPoint3d(xi,yi,zi));
+			gl.glVertex3d(pi.getX(), pi.getY(), pi.getZ());
+
+			double xf = this.xMax;
+			double yf = ymn + yGridInc * cont;
+			double zf = 0;
+			IPoint3d pf = toView(new IPoint3d(xf,yf,zf));
+			gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
+			
+			cont++;
+		}
+//		//fechando gridY
+//		p1 = toView(new IPoint3d(this.xMin, this.yMax,0.0));
+//		p2 = toView(new IPoint3d(this.xMax, this.yMax,0.0));
+//		gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+//		gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+		gl.glEnd();
+		gl.glDisable(GL.GL_BLEND);
+
+	}
+	
 	public void drawMainMarks(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
 
@@ -269,11 +377,11 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 
 		double xGridInc = Math.abs(xMax - xMin) / 20;
 		double yGridInc = Math.abs(yMax - yMin) / 20;
-		double zGridInc = Math.abs(zMax - zMin) / 20;
+		//double zGridInc = Math.abs(zMax - zMin) / 20;
 		
 		double dx = Math.abs(xMax - xMin) / 200;
 		double dy = Math.abs(yMax - yMin) / 200;
-		double dz = Math.abs(zMax - zMin) / 200;
+		//double dz = Math.abs(zMax - zMin) / 200;
 
 		// Desenhando o grid X
 		gl.glBegin(GL.GL_LINES);
@@ -342,11 +450,11 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 
 		double xGridInc = Math.abs(xMax - xMin) / 20;
 		double yGridInc = Math.abs(yMax - yMin) / 20;
-		double zGridInc = Math.abs(zMax - zMin) / 20;
+		//double zGridInc = Math.abs(zMax - zMin) / 20;
 		
 		double dx = Math.abs(xMax - xMin) / 150;
 		double dy = Math.abs(yMax - yMin) / 150;
-		double dz = Math.abs(zMax - zMin) / 150;
+		//double dz = Math.abs(zMax - zMin) / 150;
 
 		// Desenhando o grid X
 		gl.glBegin(GL.GL_LINES);
@@ -401,7 +509,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		PlotModel model = xyzPlotModel;
 		GL gl = dr.getGL();
 		int cont = 0;
-
+		gl.glLineWidth(1.5f);
 		for (int i = 0; i < model.getSequencesList().size(); i++) {
 			ISequence seq = model.getSequencesList().get(i);
 
@@ -442,7 +550,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		
 		double xGridInc = Math.abs(xMax - xMin) / 20;
 		double yGridInc = Math.abs(yMax - yMin) / 20;
-		double zGridInc = Math.abs(zMax - zMin) / 20;
+		//double zGridInc = Math.abs(zMax - zMin) / 20;
 		
 		double dx = Math.abs(xMax - xMin) / 200;
 		double dy = Math.abs(yMax - yMin) / 200;

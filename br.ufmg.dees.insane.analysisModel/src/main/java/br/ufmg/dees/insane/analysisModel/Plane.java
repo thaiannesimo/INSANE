@@ -222,9 +222,9 @@ public abstract class Plane extends AnalysisModel {
 	@Override
 	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
  
-        //                [ l1    l2    l3 ]
-		// eigenVectors = [ m1    m2    m3 ]
-		// 				  [ n1    n2    n3 ]
+        //                [ l1    m1    n1 ] eigenvector 1
+		// eigenVectors = [ l2    m2    n2 ] eigenvector 2
+		// 				  [ l3    m3    n3 ] eigenvector 3
 		
 		//                 [ l1*l1        m1*m1       l1*m1   ]
 		// transfomation = [ l2*l2        m2*m2       l2*m2   ]
@@ -240,8 +240,8 @@ public abstract class Plane extends AnalysisModel {
 		te.setElement(1, 1, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
 		te.setElement(1, 2, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
 
-		te.setElement(2, 0, 2 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
-		te.setElement(2, 1, 2 * eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+		te.setElement(2, 0, 2.0 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+		te.setElement(2, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
 		te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
 
 		return te;

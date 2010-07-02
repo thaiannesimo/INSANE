@@ -29,6 +29,10 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCAxisymmetricFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStrainFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStressFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCSolidFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLemaitre;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamage;
@@ -38,6 +42,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstit
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents a unified constitutive model. 
@@ -68,10 +73,33 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> mp) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+		Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs())); 
+		return am.getReducedTensor(secantOperator);
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+		Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv)); 
+		IMatrix c = am.getReducedTensor(secantOperator);
+		if(cv.containsKey(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX)){
+			IMatrix t = new IMatrix((IMatrix)cv.get(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX));
+			IMatrix tt = new IMatrix(t);
+			tt.transpose();
+			tt.mul(c);
+			tt.mul(t);
+			c = tt;
+		}
+		
+		IMatrix rt = new IMatrix(c);
+		rt.transpose();
+		c.add(rt);
+		c.scale(0.5);
+		
+		return c;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
@@ -80,16 +108,19 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+		this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
+		IMatrix secantTensor = this.mountCs(am, mat, cv);
+		IVector stress = secantTensor.mul(e);
+		return stress;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+		this.getFilter().init(previous, cv, am, mat);
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
@@ -167,8 +198,22 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			return filter;
 		} else if(constModel.equals("SLFOCM_CarolPseudoRankine")){
 			
-		} else if(constModel.equals("MLFOCM_SmearedCracking")){
-			
+		} else if(constModel.equals("MLFOCM_SCM_FD_PlaneStress")){ 
+			// MLFOCM_SCM_FD_EPT = Multiple Loading Function Orthotropic Constitutive Model Fixed Direction PlaneStresds
+			filter = new MLFOCMFixedSCPlaneStressFilter();
+			return filter;
+		} else if(constModel.equals("MLFOCM_SCM_FD_PlaneStrain")){ 
+			// MLFOCM_SCM_FD_EPD = Multiple Loading Function Orthotropic Constitutive Model Fixed Direction EPD
+			filter = new MLFOCMFixedSCPlaneStrainFilter();
+			return filter;
+		} else if(constModel.equals("MLFOCM_SCM_FD_Axisymmetric")){ 
+			// MLFOCM_SCM_FD_SOLID = Multiple Loading Function Orthotropic Constitutive Model Fixed Direction Axisymmetric
+			filter = new MLFOCMFixedSCAxisymmetricFilter();
+			return filter;
+		} else if(constModel.equals("MLFOCM_SCM_FD_Solid")){ 
+			// MLFOCM_SCM_FD_SOLID = Multiple Loading Function Orthotropic Constitutive Model Fixed Direction SOLID
+			filter = new MLFOCMFixedSCSolidFilter();
+			return filter;
 		} else if(constModel.equals("MLFOCM_PrattBazantMicroplane")){
 			
 		} else{

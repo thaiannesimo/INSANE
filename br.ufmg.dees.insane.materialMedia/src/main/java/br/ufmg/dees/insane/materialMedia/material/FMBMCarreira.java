@@ -110,6 +110,50 @@ public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Ser
 
 	/**{@inheritDoc} */
 	@Override
+	public double getDamageT(double e11) {
+		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
+		double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
+		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+		double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
+		double et = this.getMaterialValues(FractureMechanicsBasedMaterials.E_T).doubleValue();
+
+		double kc;
+		if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
+			kc = 1.0 / (1.0 - (fc / (e0 * ec)));
+		} else {
+			kc = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC).doubleValue();
+		}
+
+		double kt;
+		if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT) == null) {
+			kt = 1.0 / (1.0 - (ft / (e0 * et)));
+		} else {
+			kt = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT).doubleValue();
+		}
+
+		double x = 0.0;
+		// Tracao
+		if (e11 > 0.0) {
+			x = (ft * (kt * kt) * Math.pow(e11 / et, kt - 1.0)) / (e0 * (et * et) * Math.pow(kt - 1.0 + Math.pow((e11) / et, kt), 2));
+		}
+		// Compressão
+		if (e11 < 0) {
+			x = (fc * (kc * kc) * Math.pow(((-e11) / ec), kc - 1.0)) / (e0 * (ec * ec) * Math.pow(kc - 1.0 + Math.pow((-e11) / ec, kc), 2));
+		}
+
+		if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZERO()) {
+			x = 0.0;
+		}
+
+		if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
+			x = FractureMechanicsBasedMaterials.getZERO();
+		}
+
+		return x;
+	}
+	
+	/**{@inheritDoc} */
+	@Override
 	protected double getPs(double e11) {
 		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
 		double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
@@ -146,6 +190,52 @@ public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Ser
 
 		if (Math.abs(x) < FractureMechanicsBasedMaterials.getZERO()) {
 			x = FractureMechanicsBasedMaterials.getZERO();
+		}
+
+		return x;
+	}
+	
+	/**{@inheritDoc} */
+	@Override
+	public double getDamageS(double e11) {
+		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
+		double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
+		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
+		double ft = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
+		double et = this.getMaterialValues(FractureMechanicsBasedMaterials.E_T).doubleValue();
+
+		double kc;
+		if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC) == null) {
+			kc = 1.0 / (1.0 - (fc / (e0 * ec)));
+		} else {
+			kc = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KC).doubleValue();
+		}
+
+		double kt;
+		if (this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT) == null) {
+			kt = 1.0 / (1.0 - (ft / (e0 * et)));
+		} else {
+			kt = this.getMaterialValues().get(FractureMechanicsBasedMaterials.KT).doubleValue();
+		}
+
+		double x = 0;
+		
+		// Tração
+		if (e11 > 0) {
+			x = 1.0 - (1.0 / (e0 * (e11))) * ((ft * kt * (e11 / et)) / (kt - 1.0 + Math.pow(e11 / et, kt)));
+		}
+
+		if (e11 == 0) {
+			x = 0.0;
+		}
+
+		// Compressão
+		if (e11 < 0.0) {
+			x = 1.0 - (1.0 / (e0 * (-e11))) * ((fc * kc * ((-e11) / ec)) / (kc - 1.0 + Math.pow((-e11) / ec, kc)));
+		}
+
+		if (Math.abs(e11) < FractureMechanicsBasedMaterials.getZERO()) {
+			x = 0.0;
 		}
 
 		return x;

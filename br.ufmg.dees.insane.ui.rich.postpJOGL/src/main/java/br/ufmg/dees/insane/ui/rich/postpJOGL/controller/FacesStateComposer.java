@@ -205,12 +205,8 @@ public class FacesStateComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		GL gl = dr.getGL();
-		if (faceStateVisualizable.isOn()) {
-			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-			gl.glPolygonOffset(0.9f, 1.0f);
+		if (faceStateVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
 			facesDraw(dr);
-			//gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 		}
 	}
 
@@ -233,7 +229,7 @@ public class FacesStateComposer implements Composable {
 
 			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-			gl.glPolygonOffset(1f, 1f);
+			gl.glPolygonOffset(0.8f, 0.8f);
 			face.draw(gl);
 			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 

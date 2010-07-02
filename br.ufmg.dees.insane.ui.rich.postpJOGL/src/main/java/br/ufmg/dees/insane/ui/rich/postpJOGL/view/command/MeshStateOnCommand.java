@@ -58,15 +58,32 @@ public class MeshStateOnCommand implements Command {
 	public void execute() {
 		PostpViewStateJOGL state = (PostpViewStateJOGL) ((PostpJOGLView) ((IViewJOGL) this.parent.getView())).getViewStateJOGL();
 		if (state.isDeformedOn()) {
+			state.getMeshVisualizable().setMeshOnOff(true);
+			state.getVertexVisualizable().setIsOn(true);
+			state.getEdgeVisualizable().setIsOn(true);
+			state.getFaceVisualizable().setIsOn(true);
+			state.getRestraintsVisualizable().setIsOn(true);
+			
 			state.setDeformedOn(false);
 			state.getMeshVisualizable().setMeshStateOnOff(false);
+			state.getVertexStateVisualizable().setIsOn(false);
 			state.getEdgeStateVisualizable().setIsOn(false);
 			state.getFaceStateVisualizable().setIsOn(false);
+			state.getRestraintsStateVisualizable().setIsOn(false);
 		} else {
+			state.getMeshVisualizable().setMeshOnOff(false);
+			state.getVertexVisualizable().setIsOn(false);
+			state.getEdgeVisualizable().setIsOn(false);
+			state.getFaceVisualizable().setIsOn(false);
+			state.getRestraintsVisualizable().setIsOn(false);
+			
 			state.setDeformedOn(true);
 			state.getMeshVisualizable().setMeshStateOnOff(true);
+			state.getVertexStateVisualizable().setIsOn(true);
 			state.getEdgeStateVisualizable().setIsOn(true);
 			state.getFaceStateVisualizable().setIsOn(true);
+			state.getRestraintsStateVisualizable().setIsOn(true);
+			
 			state.getMeshVisualizable().setXKey("Displacement-Dx");
 			state.getMeshVisualizable().setYKey("Displacement-Dy");
 			state.getMeshVisualizable().setZKey("Displacement-Dz");

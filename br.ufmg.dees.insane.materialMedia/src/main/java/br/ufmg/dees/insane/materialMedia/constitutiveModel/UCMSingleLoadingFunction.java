@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMFixedEPTScalarDamageFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
@@ -49,29 +48,6 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs())); 
-		return am.getReducedTensor(secantOperator);
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv)); 
-		IMatrix c = am.getReducedTensor(secantOperator);
-		if(cv.containsKey(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX)){
-			IMatrix t = new IMatrix((IMatrix)cv.get(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX));
-			IMatrix tt = new IMatrix(t);
-			tt.transpose();
-			tt.mul(c);
-			tt.mul(t);
-			c = tt;
-		}
-		return c;
-	}
-	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
@@ -93,21 +69,6 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 			r = tt;
 		}
 		return r;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
-		IMatrix secantTensor = this.mountCs(am, mat, cv);
-		IVector stress = secantTensor.mul(e);
-		return stress;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-		this.getFilter().init(previous, cv, am, mat);
 	}
 
 	/** {@inheritDoc} */

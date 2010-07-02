@@ -142,7 +142,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 		double f = curEQVStrain - kcur;
 		double kp = kcur - kprev;
 		double fp = f - ((Double) previous.get(SLFICMSimoJu.LOADING_FUNCTION));
-
+ 
 		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
 			// Elastic behavior
 			curSDAMAGE = 0.0;

@@ -73,7 +73,7 @@ import br.ufmg.dees.insane.analysisModel.MZCKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.MZCPlaneShell;
 import br.ufmg.dees.insane.analysisModel.PlaneFrame;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PlaneStrainCosserat;
+import br.ufmg.dees.insane.analysisModel.PlaneStrainSmearedCracking;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.PlaneStressMfree;
 import br.ufmg.dees.insane.analysisModel.PlaneStressMicroplane;
@@ -116,6 +116,10 @@ import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.iterativeStrategy.DisplacementControl;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.loads.DomainLoad;
+import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
+import br.ufmg.dees.insane.util.loads.LoadingUtil;
+import br.ufmg.dees.insane.util.loads.PointLoadUtil;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
@@ -134,10 +138,10 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	private HalfEdgeDataStructure heModel;
 	private LinkedList<PlanarSubdivision> solidsList = new LinkedList<PlanarSubdivision>();
 	private HashMap<String, Vertex> verticesMap = new HashMap<String, Vertex>();
-	
 	private LinkedList<Vertex> vertices = new LinkedList<Vertex>();
 	private LinkedList<Edge> edges = new LinkedList<Edge>();
 	private LinkedList<Face> faces = new LinkedList<Face>();
+	
 	
 	private StringPointValues dofLabels;
 
@@ -731,11 +735,18 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 					heModel.setValue("GlobalAnalysisModel", "PlaneStrain");
 					PlaneStrain anl = new PlaneStrain();
 					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("PlaneStrainCosserat")) {
-					heModel.setValue("GlobalAnalysisModel", "PlaneStrainCosserat");
-					PlaneStrainCosserat anl = new PlaneStrainCosserat();
+				} 
+				else if (text.equals("PlaneStrainSmearedCracking")) {
+					heModel.setValue("GlobalAnalysisModel", "PlaneStrainSmearedCracking");
+					PlaneStrainSmearedCracking anl = new PlaneStrainSmearedCracking();
 					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("PlaneStress")) {
+				}
+//				else if (text.equals("PlaneStrainCosserat")) {
+//					heModel.setValue("GlobalAnalysisModel", "PlaneStrainCosserat");
+//					PlaneStrainCosserat anl = new PlaneStrainCosserat();
+//					this.dofLabels = anl.getDOFLabels();
+//				} 
+				else if (text.equals("PlaneStress")) {
 					heModel.setValue("GlobalAnalysisModel", "PlaneStress");
 					PlaneStress anl = new PlaneStress();
 					this.dofLabels = anl.getDOFLabels();
@@ -2624,8 +2635,17 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								solid.setValue("ConstitutiveModel"+"-"+label, "SLFICM_SIDamage");
 							} else if (text.equals("SLFOCM_SODamage_EPT")) {
 								solid.setValue("ConstitutiveModel"+"-"+label, "SLFOCM_SODamage_EPT");
-							}else {
-								throw new Exception("Invalid ConstitutiveModel");
+							} else if (text.equals("MLFOCM_SCM_FD_PlaneStress")) {
+								solid.setValue("ConstitutiveModel"+"-"+label, "MLFOCM_SCM_FD_PlaneStress");
+							} else if (text.equals("MLFOCM_SCM_FD_PlaneStrain")) {
+								solid.setValue("ConstitutiveModel"+"-"+label, "MLFOCM_SCM_FD_PlaneStrain");
+							} else if (text.equals("MLFOCM_SCM_FD_Solid")) {
+								solid.setValue("ConstitutiveModel"+"-"+label, "MLFOCM_SCM_FD_Axisymmetric");
+							} else if (text.equals("MLFOCM_SCM_FD_Axisymmetric")) {
+								solid.setValue("ConstitutiveModel"+"-"+label, "MLFOCM_SCM_FD_Solid");
+							} else {
+								solid.setValue("ConstitutiveModel"+"-"+label, text);
+								//throw new Exception("Invalid ConstitutiveModel");
 							}
 						} // end of Read "<ConstitutiveModel>"
 
@@ -2649,8 +2669,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								solid.setValue("AnalysisModel"+"-"+label, "PlaneStressMfree");
 							} else if (text.equals("PlaneStrain")) {
 								solid.setValue("AnalysisModel"+"-"+label, "PlaneStrain");
-							} else if (text.equals("PlaneStrainCosserat")) {
-								solid.setValue("AnalysisModel"+"-"+label, "PlaneStrainCosserat");
+							} else if (text.equals("PlaneStrainSmearedCracking")) {
+								solid.setValue("AnalysisModel"+"-"+label, "PlaneStrainSmearedCracking");
 							}else if (text.equals("ReissnerMindlinPlate")) {
 								solid.setValue("AnalysisModel"+"-"+label, "ReissnerMindlinPlate");
 							} else if (text.equals("Heterosis")) {
@@ -2784,13 +2804,28 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 											int cont = stk.countTokens();
 											for (int i = 0; i < cont; i++) {
 												String key = intVar.getPointValue(i);
+												double token = Double.parseDouble(stk.nextToken());
 												if(v.getValues().containsKey(key)){
-													double value = (Double)v.getValue(key)+Double.parseDouble(stk.nextToken());
+													double value = (Double)v.getValue(key)+ token;
 													v.setValue(key, value);
 												} else{
-													double value = Double.parseDouble(stk.nextToken());
+													double value = token;
 													v.setValue(key, value);
 												}
+												
+												if(solid.getValues().containsKey(key)){
+													double value = token;
+													ArrayList<Double> elmIntVar = (ArrayList<Double>)solid.getValue(key);
+													elmIntVar.add(value);
+													solid.setValue(key, elmIntVar);
+												} else{
+													double value = token;
+													ArrayList<Double> elmIntVar = new ArrayList<Double>();
+													elmIntVar.add(value);
+													solid.setValue(key, elmIntVar);
+												}
+												
+												
 											}
 										} // End of <NodalGeneralizedStrains>
 										
@@ -2801,12 +2836,25 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 											int cont = stk.countTokens();
 											for (int i = 0; i < cont; i++) {
 												String key = intDualVar.getPointValue(i);
+												double token = Double.parseDouble(stk.nextToken());
 												if(v.getValues().containsKey(key)){
-													double value = (Double)v.getValue(key)+Double.parseDouble(stk.nextToken());
+													double value = (Double)v.getValue(key)+token;
 													v.setValue(key, value);
 												} else{
-													double value = Double.parseDouble(stk.nextToken());
+													double value = token;
 													v.setValue(key, value);
+												}
+												
+												if(solid.getValues().containsKey(key)){
+													double value = token;
+													ArrayList<Double> elmDualIntVar = (ArrayList<Double>)solid.getValue(key);
+													elmDualIntVar.add(value);
+													solid.setValue(key, elmDualIntVar);
+												} else{
+													double value = token;
+													ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
+													elmDualIntVar.add(value);
+													solid.setValue(key, elmDualIntVar);
 												}
 												
 											}
@@ -2862,7 +2910,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								if (!(elmDGVal == null) && (elmDGVal.getLocalName().trim().equals("ElmDegeneration"))) {
 									Iterator dgIter = elmDGVal.getChildElements();
 
-									String gpID = (elmDGVal.getAttributeValue(new QName(null, "label"))).trim();
+									String gpID = label+(elmDGVal.getAttributeValue(new QName(null, "label"))).trim();
 									gaussPoint.setId(gpID);
 									while (dgIter.hasNext()) {
 										OMElement dgValue = (OMElement) dgIter.next();
@@ -2909,17 +2957,22 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 				} // end of while (ElementListIter.hasNext())
 				this.heModel.setSolidList(solidsList);
 				
+				//Smoothing node internal variables and dual variables by node average.
 				for (int i = 0; i < vertices.size(); i++) {
 					Vertex v = vertices.get(i);
 					double cont = v.getFacesID().size();
 					for(int j=0;j<intVar.getSize();j++){
 						String key = intVar.getPointValue(j);
-						double value = ((Double)v.getValue(key))/cont;
-						v.getValues().put(new String(key),new Double(value));
+						if(v.getValues().containsKey(key)){
+							double value = ((Double)v.getValue(key))/cont;
+							v.getValues().put(new String(key),new Double(value));
+							key = intDualVar.getPointValue(j);
+							value = ((Double)v.getValue(key))/cont;
+							v.getValues().put(new String(key),new Double(value));
+						}else{
+							v.getValues().put(new String(key),0.0);
+						}
 						
-						key = intDualVar.getPointValue(j);
-						value = ((Double)v.getValue(key))/cont;
-						v.getValues().put(new String(key),new Double(value));
 					}
 				}
 
@@ -2930,75 +2983,63 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 
 	}
 
-//	/**
-//	 * This method fill the loadings.
-//	 * @param fileName the with data.
-//	 * @throws Exception The exception.
-//	 */
-//	@SuppressWarnings("unchecked")
-//	public void fillLoadingsFromFile(String fileName) throws Exception {
-//		// All the classes which will be instantiated are declared here
+	/**
+	 * This method fill the loadings.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillLoadingsFromFile(String fileName, OMElement root, String ns) throws Exception {
+		// All the classes which will be instantiated are declared here
 //		Node node;
 //
 //		Element elm;
 //
-//		Loading load;
+		LoadingUtil load;
 //
 //		LoadCombination loadComb;
 //
 //		ScalarFunction scalarFunction;
 //
-//		LoadCase loadCas;
+		LoadCaseUtil loadCas;
 //
-//		PointLoad ptLoad;
+		PointLoadUtil ptLoad;
 //
 //		ElementLoad elmLoad;
-//
-//		// ***********************************************************************************************************
-//		// do a xml schema validation with sax.
-//		// see: http://www.herongyang.com/xml/xsd_validation.html
-//		// or see:
-//		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
-//		// ***********************************************************************************************************
-//		try {
-//			// getting the root element: "Insane"
-//			OMElement root = readXmlFile(fileName);
-//			PersistenceHalfEdgeAsXML.fileName = fileName;
-//
-//			// ns= main namespace: needed when finding getFirstChildWithName;
-//			String ns = root.getNamespace().getNamespaceURI();
-//			String text;
-//
-//			OMElement xmlElement;
-//
-//			// ***TAGS FOR LOADING DATA INPUT***
-//			// Read "<LoadingList ...>"
-//			OMElement loadingListElement = root.getFirstChildWithName(new QName(ns, "LoadingList"));
-//			if (!(loadingListElement == null)) {
-//				Iterator loadingListIter = loadingListElement.getChildElements();
-//				while (loadingListIter.hasNext()) {
-//					OMElement loadingNode = (OMElement) loadingListIter.next();
-//					// read each Loading
-//					if (!(loadingNode == null) && (loadingNode.getLocalName().trim().equals("Loading"))) {
-//						load = new Loading();
-//						load.setLabel(loadingNode.getAttributeValue(new QName(null, "label")).trim());
-//						// read all Loads
-//						Iterator loadIter = loadingNode.getChildElements();
-//						while (loadIter.hasNext()) {
-//							// Read each "<NodeLoad ...>"
-//							xmlElement = (OMElement) loadIter.next();
-//							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("NodeLoad"))) {
-//								text = xmlElement.getText().trim();
-//								node = model.getNode(xmlElement.getAttributeValue(new QName(null, "node")).trim());
-//								StringTokenizer stk = new StringTokenizer(text, " ");
-//								DoublePointValues dpv = new DoublePointValues();
-//								int cont = stk.countTokens();
-//								for (int i = 0; i < cont; i++) {
-//									dpv.addPointValue(Double.parseDouble(stk.nextToken()));
-//								}
-//								load.setNodalValues(node, dpv);
-//							} // end of Read each "<NodeLoad ...>"
-//
+
+		try {
+			String text;
+
+			OMElement xmlElement;
+
+			// ***TAGS FOR LOADING DATA INPUT***
+			// Read "<LoadingList ...>"
+			OMElement loadingListElement = root.getFirstChildWithName(new QName(ns, "LoadingList"));
+			if (!(loadingListElement == null)) {
+				Iterator loadingListIter = loadingListElement.getChildElements();
+				while (loadingListIter.hasNext()) {
+					OMElement loadingNode = (OMElement) loadingListIter.next();
+					// read each Loading
+					if (!(loadingNode == null) && (loadingNode.getLocalName().trim().equals("Loading"))) {
+						load = new LoadingUtil(loadingNode.getAttributeValue(new QName(null, "label")).trim());
+						// read all Loads
+						Iterator loadIter = loadingNode.getChildElements();
+						while (loadIter.hasNext()) {
+							// Read each "<NodeLoad ...>"
+							xmlElement = (OMElement) loadIter.next();
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("NodeLoad"))) {
+								text = xmlElement.getText().trim();
+								String nodeID = xmlElement.getAttributeValue(new QName(null, "node")).trim();
+								Vertex v = verticesMap.get(nodeID);
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								DoublePointValues dpv = new DoublePointValues();
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+								}
+								v.setValue("Load", dpv);
+							} // end of Read each "<NodeLoad ...>"
+
 //							// Read <InitialEquivalentNodalLoad>
 //							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("InitialEquivalentNodalLoad"))) {
 //								Element elmElm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
@@ -3015,35 +3056,37 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 //								iniEqLoad.setLoad(dpv);
 //								load.addInitialEquivalentNodalLoad(iniEqLoad);
 //							} // End of <InitialEquivalentNodalLoad>
-//
-//							// Read each "<PointLoad ...>"
-//							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("PointLoad"))) {
-//								text = xmlElement.getText().trim();
-//								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
-//								ptLoad = new PointLoad();
-//								OMElement coords = xmlElement.getFirstChildWithName(new QName(ns, "Point"));
-//								if (!(coords == null)) {
-//									text = coords.getText().trim();
-//									StringTokenizer stk = new StringTokenizer(text, " ");
-//									double x = Double.parseDouble(stk.nextToken());
-//									double y = Double.parseDouble(stk.nextToken());
-//									double z = Double.parseDouble(stk.nextToken());
-//									ptLoad.setCoord(new IPoint3d(x, y, z));
-//								}
-//								OMElement loadValue = xmlElement.getFirstChildWithName(new QName(ns, "Load"));
-//								if (!(loadValue == null)) {
-//									text = loadValue.getText().trim();
-//									StringTokenizer stk = new StringTokenizer(text, " ");
-//									DoublePointValues dpv = new DoublePointValues();
-//									int cont = stk.countTokens();
-//									for (int i = 0; i < cont; i++) {
-//										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
-//									}
-//									ptLoad.setLoad(dpv);
-//								}
-//								load.addPointLoad(elm, ptLoad);
-//							} // end of Read each "<PointLoad ...>"
-//
+
+							// Read each "<PointLoad ...>"
+							DomainLoad domainLoad = new DomainLoad();
+							String elmID = "";
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("PointLoad"))) {
+								text = xmlElement.getText().trim();
+								elmID = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+								ptLoad = new PointLoadUtil();
+								OMElement coords = xmlElement.getFirstChildWithName(new QName(ns, "Point"));
+								if (!(coords == null)) {
+									text = coords.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									double x = Double.parseDouble(stk.nextToken());
+									double y = Double.parseDouble(stk.nextToken());
+									double z = Double.parseDouble(stk.nextToken());
+									ptLoad.setCoord(new IPoint3d(x, y, z));
+								}
+								OMElement loadValue = xmlElement.getFirstChildWithName(new QName(ns, "Load"));
+								if (!(loadValue == null)) {
+									text = loadValue.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									DoublePointValues dpv = new DoublePointValues();
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+									}
+									ptLoad.setLoad(dpv);
+								}
+								domainLoad.getList().add(ptLoad);
+							} // end of Read each "<PointLoad ...>"
+
 //							// Read each "<LineLoad ...>"
 //							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineLoad"))) {
 //								text = xmlElement.getText().trim();
@@ -3170,15 +3213,15 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 //								}
 //								load.setElmThermalLoad(elm, dpv);
 //							} // end of Read each "<ThermalLoad ...>"
-//
-//						} // end of while (loadIter.hasNext())
-//						model.add(load);
-//					} // end of each Loading
-//				} // end of while (LoadingListIter.hasNext())
-//			} // end of LoadingListElement
-//
-//			// ***TAGS FOR LOADCOMBINATIONS DATA INPUT***
-//
+
+						} // end of while (loadIter.hasNext())
+						//model.add(load);
+					} // end of each Loading
+				} // end of while (LoadingListIter.hasNext())
+			} // end of LoadingListElement
+
+			// ***TAGS FOR LOADCOMBINATIONS DATA INPUT***
+
 //			// Read "<ScalarFunctions ...>"
 //			OMElement scalarFunctionsElement = root.getFirstChildWithName(new QName(ns, "ScalarFunctions"));
 //			if (!(scalarFunctionsElement == null)) {
@@ -3289,10 +3332,10 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 //					} // end of each LoadCombination
 //				} // end of while (LoadCombinationIter.hasNext()) {
 //			} // end of LoadCombinationsElement
-//		} catch (Exception e) {
-//			System.out.println("Error fill loadings.");
-//		}
-//	}
+		} catch (Exception e) {
+			System.out.println("Error fill loadings.");
+		}
+	}
 	
 	// ***********************************************************************************************************
 
@@ -3485,6 +3528,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 			// If it doesn't just put it on the list.
 			if (this.checkVertex(vertices.get(i), planarSubdivision.getVertexList())) {
 				Vertex v = (this.searchVertex(vertices.get(i), planarSubdivision.getVertexList()));
+				//this.addVertex(v);
 //				Vertex v = this.verticesMap.get(vertices.get(i).getId());
 				int cont = vertices.indexOf(vertices.get(i));
 				vertices.remove(vertices.get(i));
@@ -3532,6 +3576,15 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 		planarSubdivision.getFaceList().add(new Face(faceId, loop));
 		this.faces.add(face);
 	}
+	
+//	/**
+//	 * @param v vertex added in list.
+//	 */
+//	private void addVertex(Vertex v){
+//		if(!this.vertices.contains(v)){
+//			this.vertices.add(v);
+//		}
+//	}
 	
 	/**
 	 * Returns the vertex.

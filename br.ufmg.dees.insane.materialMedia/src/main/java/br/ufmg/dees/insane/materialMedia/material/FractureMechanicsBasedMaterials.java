@@ -117,6 +117,21 @@ public abstract class FractureMechanicsBasedMaterials extends Material {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt() {
+		double et;
+		double ec;
+		if (this.getMaterialValues(FractureMechanicsBasedMaterials.E_C) != null) {
+			ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C);
+		} else {
+			ec = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C) / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+			this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
+		}
+
+		if (this.getMaterialValues(FractureMechanicsBasedMaterials.E_T) != null) {
+			et = this.getMaterialValues(FractureMechanicsBasedMaterials.E_T);
+		} else {
+			et = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T) / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+			this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
+		}
 		return getPs();
 	}
 
@@ -169,6 +184,22 @@ public abstract class FractureMechanicsBasedMaterials extends Material {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPs() {
+		double et;
+		double ec;
+		if (this.getMaterialValues(FractureMechanicsBasedMaterials.E_C) != null) {
+			ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C);
+		} else {
+			ec = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C) / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+			this.setMaterialValues(FractureMechanicsBasedMaterials.E_C, ec);
+		}
+
+		if (this.getMaterialValues(FractureMechanicsBasedMaterials.E_T) != null) {
+			et = this.getMaterialValues(FractureMechanicsBasedMaterials.E_T);
+		} else {
+			et = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T) / this.getMaterialValues(FractureMechanicsBasedMaterials.E0);
+			this.setMaterialValues(FractureMechanicsBasedMaterials.E_T, et);
+		}
+		
 		IMatrix ps = new IMatrix(6, 6);
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
 		double e1 = e0;
@@ -240,7 +271,7 @@ public abstract class FractureMechanicsBasedMaterials extends Material {
 
 		return ps;
 	}
-
+	
 	/**
 	 * Return an specified secant material properties.
 	 * @param e strain.
@@ -254,7 +285,25 @@ public abstract class FractureMechanicsBasedMaterials extends Material {
 	 * @return an tangent material properties
 	 */
 	protected abstract double getPt(double e);
+	
+	/**
+	 * Return value of the damage variable.
+	 * @param e strain.
+	 * @return the damage variable.
+	 */
+	public double getDamageS(double e)throws Exception {
+		throw new UnsupportedOperationException("Material model not valid!");
+	}
 
+	/**
+	 * Return the derivative damage variable.
+	 * @param e strain.
+	 * @return the derivative damage variable.
+	 */
+	public double getDamageT(double e)throws Exception {
+		throw new UnsupportedOperationException("Material model not valid!");
+	}
+	
 	/**The method return the isC12.
 	 * @return the isC12
 	 */

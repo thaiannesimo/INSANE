@@ -278,9 +278,9 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 
 			// setting the contours configurations (on/off)
-//			this.state.getElementsPlotContoursViewState().setIsOn(false);
-//			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
-//			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
+			this.state.getElementsPlotContoursViewState().setIsOn(false);
+			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
+			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
 			this.state.getNodalsPlotContoursViewState().setIsOn(true);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
 
@@ -303,9 +303,9 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 
 			// setting the contours configurations (on/off)
-//			this.state.getElementsPlotContoursViewState().setIsOn(false);
-//			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
-//			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
+			this.state.getElementsPlotContoursViewState().setIsOn(false);
+			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
+			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
 			this.state.getNodalsPlotContoursViewState().setIsOn(true);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
 

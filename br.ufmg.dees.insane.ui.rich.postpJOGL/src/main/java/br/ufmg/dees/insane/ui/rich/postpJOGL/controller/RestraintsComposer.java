@@ -81,7 +81,7 @@ public class RestraintsComposer implements Composable {
 	/** {@inheritDoc} */
 
 	public void compose() {
-		if (this.restraintsVisualizable.isOn() && !this.postpViewState.isInAction()) {
+		if (this.restraintsVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
 			if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
 				restraintsCompose();
 			} else {
@@ -266,7 +266,7 @@ public class RestraintsComposer implements Composable {
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
 		//gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
-		if (this.restraintsVisualizable.isOn() && !this.view.getViewState().isInAction()) {
+		if (this.restraintsVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
 			// Draws supports
 			Draw draw;
 			ListIterator<Draw> sts = restraintsDraw.listIterator();

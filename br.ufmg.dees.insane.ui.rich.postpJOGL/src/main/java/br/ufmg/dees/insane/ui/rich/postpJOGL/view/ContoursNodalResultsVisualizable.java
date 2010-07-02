@@ -187,8 +187,7 @@ public class ContoursNodalResultsVisualizable implements Visualizable, Serializa
 
 	/** {@inheritDoc} */
 	public void setIsOn(boolean isOn) {
-		// TODO Auto-generated method stub
-		
+		this.isOn = isOn;
 	}
 
 	/**

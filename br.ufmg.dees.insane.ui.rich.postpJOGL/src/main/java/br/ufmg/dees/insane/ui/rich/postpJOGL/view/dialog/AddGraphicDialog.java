@@ -250,7 +250,7 @@ public class AddGraphicDialog extends JDialog {
 			createPane.setEnabled(true);
 			String text = "";
 			for(int i=0;i<this.selection.size();i++){
-				text +=this.selection.get(i).getId()+";"; 
+				text +=this.selection.get(i).getId(); 
 			}
 			nodeLabelField.setText(text);
 		}

@@ -164,6 +164,8 @@ public abstract class ControllerJOGL {
 		return b;
 	}
 
+	//public synchronized void display(GLAutoDrawable dr) {
+	
 	/**
 	 * Creates all drawings necessary to display the model.
 	 */

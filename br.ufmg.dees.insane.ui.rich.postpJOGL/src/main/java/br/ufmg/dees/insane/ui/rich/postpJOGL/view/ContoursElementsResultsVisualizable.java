@@ -190,14 +190,6 @@ public class ContoursElementsResultsVisualizable implements Visualizable, Serial
 	}
 
 	/**
-	 * The method sets the isOn to isOn.  
-	 * @param isOn the isOn to set
-	 */
-	public void setOn(boolean isOn) {
-		this.isOn = isOn;
-	}
-
-	/**
 	 * The method return the keyValue.
 	 * @return the keyValue
 	 */
@@ -279,8 +271,7 @@ public class ContoursElementsResultsVisualizable implements Visualizable, Serial
 	
 	/** {@inheritDoc} */
 	public void setIsOn(boolean isOn) {
-		// TODO Auto-generated method stub
-
+		this.isOn = isOn;
 	}
 
 	/**

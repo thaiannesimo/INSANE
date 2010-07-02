@@ -29,21 +29,19 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMFixedEPTScalarDamageFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents a unified constitutive model with multiples loading function. 
  * @author Samuel Silva Penna  
  * @since 12/05/2010
  */
-public class UCMMultipleLoadingFunction extends ConstitutiveModel implements Serializable {
+public class UCMMultipleLoadingFunction extends UnifiedConstitutiveModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-
-	private ConstitutiveModelFilter filter; 
 
 	/**Constructs this Constitutive Model.*/
 	public UCMMultipleLoadingFunction() {
@@ -52,58 +50,34 @@ public class UCMMultipleLoadingFunction extends ConstitutiveModel implements Ser
 
 	/** {@inheritDoc} */
 	@Override
-	public String getLabel() {
-		return "UnifiedConstitutiveModel";
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> mp) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		Tensor tangentOperator; 
+		Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv)); 
+		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
+		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
+		Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv);
+		Tensor delta= new Tensor(damageGrad.mijVECnkl(loadingGrad));
+		Tensor deltaL = new Tensor(hardSoft.nmDOTnmijkl(delta));
+		tangentOperator =  new Tensor(secantOperator.add2(deltaL)); 
+		IMatrix r = am.getReducedTensor(tangentOperator); 
+		if(cv.containsKey(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX)){
+			IMatrix t = new IMatrix((IMatrix)cv.get(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX));
+			IMatrix tt = new IMatrix(t);
+			tt.transpose();
+			tt.mul(r);
+			tt.mul(t);
+			r = tt;
+		}
+
+		IMatrix rt = new IMatrix(r);
+		rt.transpose();
+		r.add(rt);
+		r.scale(0.5);
+		
+		return r;
+//		return this.mountCs(am, mat, cv);
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-		throw new UnsupportedOperationException("Constituive model not valid!");
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-		throw new UnsupportedOperationException("Constituive model not valid!");
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfPreviousVariables() {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfVariables() {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
-	
 	/** {@inheritDoc} */
 	@Override
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {
@@ -120,20 +94,6 @@ public class UCMMultipleLoadingFunction extends ConstitutiveModel implements Ser
 	@Override
 	public boolean isCombinable(AnalysisModel am) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
-
-	/**
-	 * @return the filter
-	 */
-	public ConstitutiveModelFilter getFilter() {
-		return filter;
-	}
-
-	/**
-	 * @param filter the filter to set
-	 */
-	public void setFilter(ConstitutiveModelFilter filter) {
-		this.filter = filter;
 	}
 
 }

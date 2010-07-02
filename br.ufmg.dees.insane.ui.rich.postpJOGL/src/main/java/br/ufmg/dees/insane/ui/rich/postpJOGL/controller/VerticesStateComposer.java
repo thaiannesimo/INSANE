@@ -87,17 +87,14 @@ public class VerticesStateComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-
 	public synchronized void compose() {
-		if (!this.view.getViewState().isInAction()) {
-			if (this.meshVisualizable.isMeshStateOnOff() && vertexStateVisualizable.isOn()) {
-				if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
-					 composeVerticesStateDraw();
-				} else {
-					 composeVerticesStateSelection();
-				}
-
+		if (this.meshVisualizable.isMeshStateOnOff() && vertexStateVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
+			if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
+				composeVerticesStateDraw();
+			} else {
+				composeVerticesStateSelection();
 			}
+
 		}
 	}
 
@@ -129,12 +126,12 @@ public class VerticesStateComposer implements Composable {
 					valueZ = (Double) vertex.getValue(keyZ);
 				}
 
-				double x = vertex.getCoords().getX() + valueX * meshVisualizable.getXScale();
-				double y = vertex.getCoords().getY() + valueY * meshVisualizable.getYScale();
-				double z = vertex.getCoords().getZ() + valueZ * meshVisualizable.getZScale();
+				double x = coords.getX() + valueX * meshVisualizable.getXScale();
+				double y = coords.getY() + valueY * meshVisualizable.getYScale();
+				double z = coords.getZ() + valueZ * meshVisualizable.getZScale();
 				
 				IPoint3d p = new IPoint3d(x,y,z);
-				PointDraw pD = new PointDraw(coords, (IViewJOGL) this.view, new Vertex(vertex.getId(),p));
+				PointDraw pD = new PointDraw(p, (IViewJOGL) this.view, new Vertex(vertex.getId(),p));
 				pD.setSize(1);
 				verticesStateDraw.add(pD);
 			}
@@ -179,11 +176,9 @@ public class VerticesStateComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
-		if (!this.view.getViewState().isInAction()) {
-			if (meshVisualizable.isMeshStateOnOff()) {
-				if (this.vertexStateVisualizable.isOn()) {
-					verticesStateDraw(drawable);
-				}
+		if (this.meshVisualizable.isMeshStateOnOff() && vertexStateVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
+			if (this.vertexStateVisualizable.isOn()) {
+				verticesStateDraw(drawable);
 			}
 		}
 	}

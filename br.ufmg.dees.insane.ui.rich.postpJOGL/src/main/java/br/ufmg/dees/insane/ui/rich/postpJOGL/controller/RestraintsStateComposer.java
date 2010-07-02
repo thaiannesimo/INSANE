@@ -83,7 +83,7 @@ public class RestraintsStateComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void compose() {
-		if (this.meshVisualizable.isMeshStateOnOff() && this.restraintsStateVisualizable.isOn() && !this.postpViewState.isInAction()) {
+		if (this.meshVisualizable.isMeshStateOnOff() && this.restraintsStateVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
 			if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
 				restraintsOnMeshStateCompose();
 			} else {
@@ -296,11 +296,7 @@ public class RestraintsStateComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-
-		//gl.glDisable(GL.GL_DEPTH_TEST);
-		gl.glEnable(GL.GL_BLEND);
-		gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
-		if (this.restraintsStateVisualizable.isOn() && !this.view.getViewState().isInAction()) {
+		if (this.restraintsStateVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
 			// Draws supports
 			Draw draw;
 			ListIterator<Draw> sts = restraintsOnMeshStateDraw.listIterator();
@@ -309,8 +305,6 @@ public class RestraintsStateComposer implements Composable {
 				draw.draw(gl);
 			}
 		}
-		gl.glDisable(GL.GL_BLEND);
-		//gl.glEnable(GL.GL_DEPTH_TEST);
 	}
 
 	/** {@inheritDoc} */

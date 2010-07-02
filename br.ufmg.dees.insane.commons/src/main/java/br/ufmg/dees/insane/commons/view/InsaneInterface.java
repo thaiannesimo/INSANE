@@ -47,7 +47,6 @@ import javax.swing.JMenu;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
-import javax.swing.ToolTipManager;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
@@ -547,28 +546,34 @@ public class InsaneInterface extends Interface {
 		menuFile.addSeparator();
 
 		menuImport.add(itemLearnSolutionXMLFiles);
+		itemLearnSolutionXMLFiles.removeListeners();
 		itemLearnSolutionXMLFiles.addActionListener(this);
 		itemLearnSolutionXMLFiles.setMnemonic(KeyEvent.VK_Q);
 
 		menuImport.add(itemFemBinaryFiles);
+		itemFemBinaryFiles.removeListeners();
 		itemFemBinaryFiles.addActionListener(this);
 		itemFemBinaryFiles.setMnemonic(KeyEvent.VK_F);
 
 		menuImport.add(itemPostpXMLFiles);
+		itemPostpXMLFiles.removeListeners();
 		itemPostpXMLFiles.addActionListener(this);
 		itemPostpXMLFiles.setMnemonic(KeyEvent.VK_P);
 
 		menuImport.addSeparator();
 
 		menuImport.add(itemImportSettings);
+		itemImportSettings.removeListeners();
 		itemImportSettings.addActionListener(this);
 		itemImportSettings.setMnemonic(KeyEvent.VK_I);
 
 		menuLoad.add(itemLoadFemBinFiles);
+		itemLoadFemBinFiles.removeListeners();
 		itemLoadFemBinFiles.addActionListener(this);
 		itemLoadFemBinFiles.setMnemonic(KeyEvent.VK_T);
 
 		menuLoad.add(itemLoadPostpXMLFile);
+		itemLoadPostpXMLFile.removeListeners();
 		itemLoadPostpXMLFile.addActionListener(this);
 		itemLoadPostpXMLFile.setMnemonic(KeyEvent.VK_U);
 

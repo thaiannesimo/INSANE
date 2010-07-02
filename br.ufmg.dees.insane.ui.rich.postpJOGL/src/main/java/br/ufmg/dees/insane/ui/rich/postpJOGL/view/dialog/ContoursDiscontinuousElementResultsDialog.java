@@ -298,7 +298,7 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 
 			// setting the contours configurations (on/off)
 			this.state.getElementsPlotContoursViewState().setIsOn(true);
-			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
+			this.state.getElementsPlotContoursViewState().setContourOnOff(true);
 			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(true);
 			this.state.getNodalsPlotContoursViewState().setIsOn(false);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
