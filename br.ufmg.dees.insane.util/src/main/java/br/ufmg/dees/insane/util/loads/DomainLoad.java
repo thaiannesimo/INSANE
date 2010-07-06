@@ -43,20 +43,20 @@ public class DomainLoad implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	private String id;
-	private ArrayList<PointLoadUtil> list;
+	private ArrayList<PointLoad> list;
 	
 
 	/**
 	 * @return the list
 	 */
-	public ArrayList<PointLoadUtil> getList() {
+	public ArrayList<PointLoad> getList() {
 		return list;
 	}
 
 	/**
 	 * @param list the list to set
 	 */
-	public void setList(ArrayList<PointLoadUtil> list) {
+	public void setList(ArrayList<PointLoad> list) {
 		this.list = list;
 	}
 	

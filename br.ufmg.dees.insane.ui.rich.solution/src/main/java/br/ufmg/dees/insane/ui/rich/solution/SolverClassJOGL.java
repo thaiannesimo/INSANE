@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 /**
  * This Class starts the solver in case of non-synchronized process.

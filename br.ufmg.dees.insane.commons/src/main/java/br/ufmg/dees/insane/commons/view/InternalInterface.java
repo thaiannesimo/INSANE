@@ -38,7 +38,6 @@ import javax.swing.JMenu;
 import javax.swing.JPanel;
 import javax.swing.JToolBar;
 import javax.swing.UIManager;
-import javax.swing.event.InternalFrameListener;
 import javax.swing.plaf.FontUIResource;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;

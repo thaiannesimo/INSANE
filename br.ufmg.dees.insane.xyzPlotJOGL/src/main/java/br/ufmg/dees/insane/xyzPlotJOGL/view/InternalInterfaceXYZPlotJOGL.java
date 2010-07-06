@@ -48,7 +48,6 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.command.SetWheelMoveMouseCommand;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;

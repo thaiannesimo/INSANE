@@ -52,8 +52,6 @@ import javax.swing.JTextField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.load.LoadCase;
-import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.model.femModel.problemDriver.FrameGeometricallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearTL;
@@ -89,6 +87,8 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.util.eigenvalueSolver.EigenvalueSolver;
 import br.ufmg.dees.insane.util.eigenvalueSolver.InverseIteration;
 import br.ufmg.dees.insane.util.eigenvalueSolver.SubspaceIteration;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 /**
  * This is a dialog to define the solution type.

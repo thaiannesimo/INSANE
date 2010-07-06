@@ -32,8 +32,8 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
-import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ErrorDialog;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ElementLocalStiffnessDialog;
+import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ErrorDialog;
 
 /**
  * FrameElementLocalStiffnessCommand is a class responsible to create a dialog with frame element local stiffness matrix.

@@ -37,11 +37,11 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
-import br.ufmg.dees.insane.model.femModel.load.Loading;
+import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
@@ -89,7 +89,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	private final ArrayList<LoadCombination> loadCombinations = new ArrayList<LoadCombination>();
 
 	/** This FemModel's loading list. */
-	private final ArrayList<Loading> loadings = new ArrayList<Loading>();
+	private final ArrayList<FEMLoading> loadings = new ArrayList<FEMLoading>();
 
 	/** This FemModel's scalarFunction list. */
 	private final ArrayList<ScalarFunction> scalarFunctions = new ArrayList<ScalarFunction>();
@@ -207,15 +207,15 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 
 	/** {@inheritDoc} */
 	
-	public ArrayList<Loading> getLoadingList() {
+	public ArrayList<FEMLoading> getLoadingList() {
 		return (loadings);
 	}
 
 	/** {@inheritDoc} */
 	
-	public Loading getLoading(String a) {
-		Loading loading;
-		ListIterator<Loading> lcs = loadings.listIterator();
+	public FEMLoading getLoading(String a) {
+		FEMLoading loading;
+		ListIterator<FEMLoading> lcs = loadings.listIterator();
 		while (lcs.hasNext()) {
 			loading = lcs.next();
 			if (loading.getLabel().equals(a)) {
@@ -227,13 +227,13 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 
 	/** {@inheritDoc} */
 	
-	public void add(Loading a) {
+	public void add(FEMLoading a) {
 		if (loadings.isEmpty()) {
 			loadings.add(a);
 			return;
 		} else {
-			Loading lc;
-			ListIterator<Loading> lcs = loadings.listIterator();
+			FEMLoading lc;
+			ListIterator<FEMLoading> lcs = loadings.listIterator();
 			while (lcs.hasNext()) {
 				lc = lcs.next();
 				if (!lc.getLabel().equals(a.getLabel())) {
@@ -246,9 +246,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 
 	/** {@inheritDoc} */
 	
-	public void remove(Loading a) {
-		Loading lc;
-		ListIterator<Loading> lcs = loadings.listIterator();
+	public void remove(FEMLoading a) {
+		FEMLoading lc;
+		ListIterator<FEMLoading> lcs = loadings.listIterator();
 		while (lcs.hasNext()) {
 			lc = lcs.next();
 			if (lc.getLabel().equals(a.getLabel())) {

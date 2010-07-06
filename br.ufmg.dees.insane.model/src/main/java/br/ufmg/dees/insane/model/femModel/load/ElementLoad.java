@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.util.loads.PointLoad;
 
 /**
  * A class representing a distributed load.<br>

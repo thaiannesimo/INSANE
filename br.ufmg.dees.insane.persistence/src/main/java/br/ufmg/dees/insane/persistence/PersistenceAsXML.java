@@ -197,11 +197,8 @@ import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementVolumeLoad;
+import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
-import br.ufmg.dees.insane.model.femModel.load.LoadCase;
-import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
-import br.ufmg.dees.insane.model.femModel.load.Loading;
-import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.FlatShell;
@@ -316,6 +313,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IVolume;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -3874,7 +3874,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 		Element elm;
 
-		Loading load;
+		FEMLoading load;
 
 		LoadCombination loadComb;
 
@@ -3912,7 +3912,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					OMElement loadingNode = (OMElement) loadingListIter.next();
 					// read each Loading
 					if (!(loadingNode == null) && (loadingNode.getLocalName().trim().equals("Loading"))) {
-						load = new Loading();
+						load = new FEMLoading();
 						load.setLabel(loadingNode.getAttributeValue(new QName(null, "label")).trim());
 						// read all Loads
 						Iterator loadIter = loadingNode.getChildElements();
@@ -5343,21 +5343,21 @@ public class PersistenceAsXML implements Persistence, Observer {
 				}
 				
 				if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.H)) {
-					// Creating element "LC" comprimento característico
+					// Creating element "LC" comprimento caracterï¿½stico
 					OMElement elmgf = fac.createOMElement("LC", "http://www.dees.ufmg.br",null);
 					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.H))));
 					elmMaterial.addChild(elmgf);
 				}
 				
 				if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.BTH)) {
-					// Creating element "Bth" fator de retenção ao cisalhamento
+					// Creating element "Bth" fator de retenï¿½ï¿½o ao cisalhamento
 					OMElement elmgf = fac.createOMElement("Bth", "http://www.dees.ufmg.br",null);
 					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.BTH))));
 					elmMaterial.addChild(elmgf);
 				}
 				
 				if (material.getMaterialValues().containsKey(DamageMaterial.KAPPA_0)) {
-					// Creating element "LC" comprimento característico
+					// Creating element "LC" comprimento caracterï¿½stico
 					OMElement elmgf = fac.createOMElement("KAPPA_0", "http://www.dees.ufmg.br",null);
 					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(DamageMaterial.KAPPA_0))));
 					elmMaterial.addChild(elmgf);
@@ -6855,7 +6855,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			LoadCase loadcase;
 			ScalarFunction scalarFunction;
 			LoadCombination lcomb;
-			Loading loading;
+			FEMLoading loading;
 			PointLoad ptLoad;
 			ElementLoad elLoad;
 
@@ -6868,7 +6868,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			OMElement elmLoadingList = fac.createOMElement("LoadingList", "http://www.dees.ufmg.br",null);
 			root.addChild(elmLoadingList);
 
-			ListIterator<Loading> loadings = model.getLoadingList().listIterator();
+			ListIterator<FEMLoading> loadings = model.getLoadingList().listIterator();
 			while (loadings.hasNext()) {
 
 				loading = loadings.next();

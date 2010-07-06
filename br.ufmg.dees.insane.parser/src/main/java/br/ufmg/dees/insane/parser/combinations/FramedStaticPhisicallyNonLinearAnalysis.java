@@ -54,11 +54,8 @@ import br.ufmg.dees.insane.model.femModel.element.Bar;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
-import br.ufmg.dees.insane.model.femModel.load.LoadCase;
-import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
-import br.ufmg.dees.insane.model.femModel.load.Loading;
-import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
@@ -72,11 +69,12 @@ import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IVolume;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
-import br.ufmg.dees.insane.util.loads.LineLoad;
-import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
-import br.ufmg.dees.insane.util.loads.LoadCombinationUtil;
-import br.ufmg.dees.insane.util.loads.LoadingUtil;
-import br.ufmg.dees.insane.util.loads.PontualLoad;
+import br.ufmg.dees.insane.util.loads.DomainLineLoad;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.loads.DomainPontualLoad;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -135,12 +133,12 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		this.addDegeneration("CrossSection", "CrossSection", data);
 		
 		super.setProblemDriver(new Parametric());
-		super.setLoadings(new ArrayList<LoadingUtil>());
-		ArrayList<LoadCombinationUtil> combinationList = new ArrayList<LoadCombinationUtil>();
-		LoadCombinationUtil loadCombination = new LoadCombinationUtil("LoadCombination1");
+		super.setLoadings(new ArrayList<Loading>());
+		ArrayList<LoadCombination> combinationList = new ArrayList<LoadCombination>();
+		LoadCombination loadCombination = new LoadCombination("LoadCombination1");
 		combinationList.add(loadCombination);
 		super.setLoadCombinations(combinationList);
-		super.setLoadCases(new ArrayList<LoadCaseUtil>());
+		super.setLoadCases(new ArrayList<LoadCase>());
 	}
 			
 	/**
@@ -621,8 +619,8 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		
 		// setting the Loadings list
 		for (int i = 0; i < this.getLoadings().size(); i++) {
-			LoadingUtil loading = this.getLoadings().get(i);
-			Loading newLoading = new Loading();
+			Loading loading = this.getLoadings().get(i);
+			FEMLoading newLoading = new FEMLoading();
 					
 			newLoading.setLabel(loading.getId());
 					
@@ -648,13 +646,13 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 				ArrayList<ElementLoad> elementLoads = new ArrayList<ElementLoad>();
 				
 				for (int k = 0; k < domainLoads.size(); k++) {
-					if (domainLoads.get(k) instanceof PontualLoad) {
+					if (domainLoads.get(k) instanceof DomainPontualLoad) {
 						PointLoad pl = new PointLoad();
 						pl.setCoord(domainLoads.get(k).getList().get(0).getCoord());
 						pl.setLoad(domainLoads.get(k).getList().get(0).getLoads());
 						
 						pointLoads.add(pl);
-					} else if (domainLoads.get(k) instanceof LineLoad) {
+					} else if (domainLoads.get(k) instanceof DomainLineLoad) {
 						ElementLoad el = new ElementLineLoad();
 						
 						PointLoad pl1 = new PointLoad();
@@ -729,13 +727,13 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 			
 		// setting the LoadCombinations list
 		for (int i = 0; i < this.getLoadCombinations().size(); i++) {
-			LoadCombinationUtil loadComb = this.getLoadCombinations().get(i);
+			LoadCombination loadComb = this.getLoadCombinations().get(i);
 			LoadCombination newLoadComb = new LoadCombination();
 			
 			newLoadComb.setLabel(loadComb.getLabel());
 			
 			for (int j = 0; j < loadComb.getLoadCasesList().size(); j++) {
-				LoadCaseUtil loadCase = loadComb.getLoadCasesList().get(j);
+				LoadCase loadCase = loadComb.getLoadCasesList().get(j);
 				LoadCase newLoadCase = new LoadCase();
 				
 				newLoadCase.setLabel(loadCase.getLoading().getId());
@@ -777,7 +775,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		ArrayList<String> edgesWithTemp = new ArrayList<String>();
 
 		for (int j = 0; j < this.getLoadings().size(); j++) {
-			LoadingUtil l = this.getLoadings().get(j);
+			Loading l = this.getLoadings().get(j);
 			ArrayList<String> list = new ArrayList<String>();
 			list.addAll(l.getTemperature().keySet());
 			for (int k = 0; k < list.size(); k++) {

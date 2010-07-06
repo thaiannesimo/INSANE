@@ -59,15 +59,14 @@ import br.ufmg.dees.insane.commons.view.ThreePanelsTableLRR;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLineLoadCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingCommand;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
-import br.ufmg.dees.insane.util.loads.LineLoad;
-import br.ufmg.dees.insane.util.loads.LoadingUtil;
-import br.ufmg.dees.insane.util.loads.PointLoadUtil;
+import br.ufmg.dees.insane.util.loads.DomainLineLoad;
+import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
@@ -432,7 +431,7 @@ private static final long		serialVersionUID	= 1L;
 				
 				
 				for (int i = 0; i < lineLoadsList.size(); i++) {
-					if (lineLoadsList.get(i) instanceof LineLoad) {
+					if (lineLoadsList.get(i) instanceof DomainLineLoad) {
 						lineLoads.addItem(lineLoadsList.get(i).getId());
 					}
 				}						
@@ -457,11 +456,11 @@ private static final long		serialVersionUID	= 1L;
 	public void updateLineLoadsID() {
 		try {
 		lineLoadsID = new ArrayList<String>();
-		LoadingUtil l = combinable.getLoading((String) (loadings.getSelectedItem()));
+		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 		ArrayList<DomainLoad> values = l.getElementLoads().get(edgeList.get(0).getId());
 			
 			for (int i = 0; i < values.size(); i++) {
-				if (values.get(i) instanceof LineLoad) {
+				if (values.get(i) instanceof DomainLineLoad) {
 					lineLoadsID.add(values.get(i).getId());
 				}										
 		}
@@ -476,7 +475,7 @@ private static final long		serialVersionUID	= 1L;
 	 */
 	private void updateValues() {
 		try {
-			LoadingUtil l = combinable.getLoading((String) (loadings.getSelectedItem()));
+			Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 			DoublePointValues valuesA = new DoublePointValues();
 			DoublePointValues valuesB = new DoublePointValues(); 
 			
@@ -584,7 +583,7 @@ private static final long		serialVersionUID	= 1L;
 				if (control) {
 																		
 							for (int i = 0; i < edgeList.size(); i++) {
-								ArrayList<PointLoadUtil> pl = new ArrayList<PointLoadUtil>();
+								ArrayList<PointLoad> pl = new ArrayList<PointLoad>();
 								
 								DoublePointValues valuesA = new DoublePointValues();
 								DoublePointValues valuesB = new DoublePointValues();
@@ -596,19 +595,19 @@ private static final long		serialVersionUID	= 1L;
 								}
 								
 								//Point Load A
-								PointLoadUtil plA = new PointLoadUtil();
+								PointLoad plA = new PointLoad();
 								plA.setLoad(valuesA);
 								plA.setCoord(Double.parseDouble(fieldDistA.getText()), 0.0, 0.0);
 								pl.add(plA);
 								
 								//Point Load B
-								PointLoadUtil plB = new PointLoadUtil();
+								PointLoad plB = new PointLoad();
 								plB.setLoad(valuesB);
 								plB.setCoord(Double.parseDouble(fieldDistB.getText()), 0.0, 0.0);
 								pl.add(plB);
 								
 								//Creating the line load
-								LineLoad load = new LineLoad((String) lineLoads.getSelectedItem());
+								DomainLineLoad load = new DomainLineLoad((String) lineLoads.getSelectedItem());
 								load.setList(pl); 
 								load.setId((String) lineLoads.getSelectedItem());
 								

@@ -50,7 +50,6 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadFemModelBinCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ModelSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.OpenResultsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportFemBinCommandJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.LoadPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.OpenSolutionCommand;
 

@@ -34,11 +34,11 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
-import br.ufmg.dees.insane.model.femModel.load.Loading;
+import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
 /**
@@ -120,26 +120,26 @@ public interface Model {
 	 * Returns this Model's Loading list.
 	 * @return This Model's Loading list.
 	 */
-	public abstract ArrayList<Loading> getLoadingList();
+	public abstract ArrayList<FEMLoading> getLoadingList();
 
 	/** 
 	 * Returns the Loading with the specified label.
 	 * @param a The label of the desired Loading.
 	 * @return The Loading with the specified label.
 	 */
-	public abstract Loading getLoading(String a);
+	public abstract FEMLoading getLoading(String a);
 
 	/** 
 	 * Adds the specified LoadCase to the Loading list.
 	 * @param a The Loading to be added to the Loading list.
 	 */
-	public abstract void add(Loading a);
+	public abstract void add(FEMLoading a);
 
 	/** 
 	 * Removes the specified Loading.
 	 * @param a The Loading to be removed.
 	 */
-	public abstract void remove(Loading a);
+	public abstract void remove(FEMLoading a);
 
 	/** 
 	 * Returns the number of Elements of this Model.

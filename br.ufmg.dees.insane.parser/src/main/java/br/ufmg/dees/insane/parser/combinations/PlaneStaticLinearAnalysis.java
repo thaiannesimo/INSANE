@@ -41,44 +41,18 @@ import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.element.FrameElement;
-import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
-import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
-import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
-import br.ufmg.dees.insane.model.femModel.load.LoadCase;
-import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
-import br.ufmg.dees.insane.model.femModel.load.Loading;
-import br.ufmg.dees.insane.model.femModel.load.PointLoad;
-import br.ufmg.dees.insane.model.femModel.node.ElementNode;
-import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
-import br.ufmg.dees.insane.model.femModel.shape.LinearCubic1DCart;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.util.geometricProperties.DomainDiscretizedGeometricProperties;
-import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.geometry.IVolume;
-import br.ufmg.dees.insane.util.loads.DomainLoad;
-import br.ufmg.dees.insane.util.loads.LineLoad;
-import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
-import br.ufmg.dees.insane.util.loads.LoadCombinationUtil;
-import br.ufmg.dees.insane.util.loads.LoadingUtil;
-import br.ufmg.dees.insane.util.loads.PontualLoad;
-import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
-import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.Loading;
 
 /**
  * A class to combine the numerical core classes resulting in a framed static
@@ -105,12 +79,12 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 		this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
 		super.setProblemDriver(new Parametric());
-		super.setLoadings(new ArrayList<LoadingUtil>());
-		ArrayList<LoadCombinationUtil> combinationList = new ArrayList<LoadCombinationUtil>();
-		LoadCombinationUtil loadCombination = new LoadCombinationUtil("LoadCombination1");
+		super.setLoadings(new ArrayList<Loading>());
+		ArrayList<LoadCombination> combinationList = new ArrayList<LoadCombination>();
+		LoadCombination loadCombination = new LoadCombination("LoadCombination1");
 		combinationList.add(loadCombination);
 		super.setLoadCombinations(combinationList);
-		super.setLoadCases(new ArrayList<LoadCaseUtil>());
+		super.setLoadCases(new ArrayList<LoadCase>());
 		
 	}
 	
@@ -638,7 +612,7 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 		ArrayList<String> edgesWithTemp = new ArrayList<String>();
 
 		for (int j = 0; j < this.getLoadings().size(); j++) {
-			LoadingUtil l = this.getLoadings().get(j);
+			Loading l = this.getLoadings().get(j);
 			ArrayList<String> list = new ArrayList<String>();
 			list.addAll(l.getTemperature().keySet());
 			for (int k = 0; k < list.size(); k++) {

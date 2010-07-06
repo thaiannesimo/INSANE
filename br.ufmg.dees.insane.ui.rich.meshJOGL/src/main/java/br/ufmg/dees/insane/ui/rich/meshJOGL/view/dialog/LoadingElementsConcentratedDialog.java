@@ -64,9 +64,9 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewConcLoadCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingCommand;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
-import br.ufmg.dees.insane.util.loads.LoadingUtil;
-import br.ufmg.dees.insane.util.loads.PointLoadUtil;
-import br.ufmg.dees.insane.util.loads.PontualLoad;
+import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.loads.DomainPontualLoad;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
@@ -452,9 +452,9 @@ private static final long		serialVersionUID	= 1L;
 			if (control) {
 				
 				for (int i = 0; i < edgeList.size(); i++) {
-					PontualLoad pl = new PontualLoad((String) concLoads.getSelectedItem());
-					ArrayList<PointLoadUtil> list = new ArrayList<PointLoadUtil>();
-					PointLoadUtil pointLoad = new PointLoadUtil();
+					DomainPontualLoad pl = new DomainPontualLoad((String) concLoads.getSelectedItem());
+					ArrayList<PointLoad> list = new ArrayList<PointLoad>();
+					PointLoad pointLoad = new PointLoad();
 					pointLoad.setCoord(Double.parseDouble(fieldDistA.getText()), 0.0, 0.0);
 					DoublePointValues values = new DoublePointValues();
 				
@@ -492,7 +492,7 @@ private static final long		serialVersionUID	= 1L;
 	 */
 	public void updateValues() {
 		try {
-			LoadingUtil l = combinable.getLoading((String) (loadings.getSelectedItem()));
+			Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 			DoublePointValues valuesA = new DoublePointValues();
 			
 			for (int i = 0; i < l.getElementLoads().get(edgeList.get(0).getId()).size(); i++) {
@@ -524,11 +524,11 @@ private static final long		serialVersionUID	= 1L;
 	public void updateConcLoadsID() {
 		try {
 		concLoadID = new ArrayList<String>();
-		LoadingUtil l = combinable.getLoading((String) (loadings.getSelectedItem()));
+		Loading l = combinable.getLoading((String) (loadings.getSelectedItem()));
 		ArrayList<DomainLoad> values = l.getElementLoads().get(edgeList.get(0).getId());
 			
 			for (int i = 0; i < values.size(); i++) {
-				if (values.get(i) instanceof PontualLoad) {
+				if (values.get(i) instanceof DomainPontualLoad) {
 					concLoadID.add(values.get(i).getId());
 				}										
 		}
@@ -555,7 +555,7 @@ private static final long		serialVersionUID	= 1L;
 			
 			
 			for (int i = 0; i < concLoadsList.size(); i++) {
-				if (concLoadsList.get(i) instanceof PontualLoad) {
+				if (concLoadsList.get(i) instanceof DomainPontualLoad) {
 					concLoads.addItem(concLoadsList.get(i).getId());
 				}
 			}				

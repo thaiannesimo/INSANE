@@ -31,7 +31,7 @@ import java.util.Observer;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 /** 
  * A class defining a solution for the discretized equation Ax" + Bx' + Cx = R - F.

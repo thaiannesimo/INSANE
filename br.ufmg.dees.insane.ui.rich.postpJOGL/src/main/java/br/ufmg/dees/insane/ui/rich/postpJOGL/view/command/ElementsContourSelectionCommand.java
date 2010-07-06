@@ -27,13 +27,10 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
 import java.util.ArrayList;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.ContoursElementResultsSelectionDialog;
 
 /**
  * Command to set the element result dialog.

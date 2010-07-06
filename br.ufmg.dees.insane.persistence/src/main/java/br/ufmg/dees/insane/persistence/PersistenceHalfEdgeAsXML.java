@@ -117,9 +117,9 @@ import br.ufmg.dees.insane.solution.iterativeStrategy.DisplacementControl;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
-import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
-import br.ufmg.dees.insane.util.loads.LoadingUtil;
-import br.ufmg.dees.insane.util.loads.PointLoadUtil;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
@@ -1684,7 +1684,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	 */
 	@SuppressWarnings("unchecked")
 	public void fillCrossSetionsListFromFile(String fileName, OMElement root, String ns) throws Exception {
-		//todos os labels das degenerações existentes no modelo.
+		//todos os labels das degeneraï¿½ï¿½es existentes no modelo.
 		ArrayList<String> degenerationsList = new ArrayList<String>();
 		String label = "";
 
@@ -2995,15 +2995,15 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 //
 //		Element elm;
 //
-		LoadingUtil load;
+		Loading load;
 //
 //		LoadCombination loadComb;
 //
 //		ScalarFunction scalarFunction;
 //
-		LoadCaseUtil loadCas;
+		LoadCase loadCas;
 //
-		PointLoadUtil ptLoad;
+		PointLoad ptLoad;
 //
 //		ElementLoad elmLoad;
 
@@ -3021,7 +3021,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 					OMElement loadingNode = (OMElement) loadingListIter.next();
 					// read each Loading
 					if (!(loadingNode == null) && (loadingNode.getLocalName().trim().equals("Loading"))) {
-						load = new LoadingUtil(loadingNode.getAttributeValue(new QName(null, "label")).trim());
+						load = new Loading(loadingNode.getAttributeValue(new QName(null, "label")).trim());
 						// read all Loads
 						Iterator loadIter = loadingNode.getChildElements();
 						while (loadIter.hasNext()) {
@@ -3063,7 +3063,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("PointLoad"))) {
 								text = xmlElement.getText().trim();
 								elmID = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
-								ptLoad = new PointLoadUtil();
+								ptLoad = new PointLoad();
 								OMElement coords = xmlElement.getFirstChildWithName(new QName(ns, "Point"));
 								if (!(coords == null)) {
 									text = coords.getText().trim();

@@ -53,10 +53,10 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
-import br.ufmg.dees.insane.util.loads.LineLoad;
-import br.ufmg.dees.insane.util.loads.LoadCombinationUtil;
-import br.ufmg.dees.insane.util.loads.LoadingUtil;
-import br.ufmg.dees.insane.util.loads.PontualLoad;
+import br.ufmg.dees.insane.util.loads.DomainLineLoad;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.loads.DomainPontualLoad;
 
 /**
  * The class compose the nodal loads.
@@ -124,7 +124,7 @@ public class ElementLoadsComposer implements Composable {
 
 		try {
 			
-			LoadCombinationUtil loadCombinationUtil = null;
+			LoadCombination loadCombinationUtil = null;
 			// the directions
 			ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();
 			
@@ -133,7 +133,7 @@ public class ElementLoadsComposer implements Composable {
 					loadCombinationUtil = combinable.getLoadCombinations().get(f);
 					loadDraw = new ArrayList<Draw>();
 					for (int u = 0; u < loadCombinationUtil.getLoadCasesList().size(); u++) {
-						LoadingUtil loading;
+						Loading loading;
 						if (((AttributesViewState) view.getViewStateJOGL()).getVisibleLoads().get(loadCombinationUtil.getLabel()).contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
 							loading = loadCombinationUtil.getLoadCasesList().get(u).getLoading();
 
@@ -165,7 +165,7 @@ public class ElementLoadsComposer implements Composable {
 
 								for (int g = 0; g < values.size(); g++) {
 
-									if (values.get(g) instanceof PontualLoad) {
+									if (values.get(g) instanceof DomainPontualLoad) {
 
 										IPoint3d vo = this.toGlobal(new IPoint3d(values.get(g).getList().get(0).getCoord().getX(), values.get(g).getList().get(0).getCoord().getY(), values.get(g).getList().get(0).getCoord().getZ()), rot, edge);
 
@@ -305,7 +305,7 @@ public class ElementLoadsComposer implements Composable {
 											loadDraw.add(draw);
 										}
 
-									} else if (values.get(g) instanceof LineLoad) {
+									} else if (values.get(g) instanceof DomainLineLoad) {
 										// list with all the X
 										ArrayList<Double> listXLocal = new ArrayList<Double>();
 										// list with all the points that have a

@@ -52,8 +52,8 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
-import br.ufmg.dees.insane.util.loads.LoadCombinationUtil;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 /**
  * An abstract class extending JDialog representing a dialog on screen.
@@ -78,7 +78,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 	private JList usedLoadCasesList;
 	private JList notUsedLoadCasesList;
 	private Combinable combinable;
-	private LoadCombinationUtil loadCombination;
+	private LoadCombination loadCombination;
 	private int aux;
 	private AttributesViewState viewState;
 	private ArrayList<String> usedLoadCasesLabels = new ArrayList<String>();
@@ -176,7 +176,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 		try {
 			size = combinable.getLoadCombinations().size();
 		} catch (NullPointerException e) {
-			loadCombination = new LoadCombinationUtil();
+			loadCombination = new LoadCombination();
 		}
 
 		for (int i = 0; i < size; i++) {
@@ -219,7 +219,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 
 		notUsedLoadCasesList = new JList();
 
-		ArrayList<LoadCaseUtil> notUsedLoadCases = new ArrayList<LoadCaseUtil>();
+		ArrayList<LoadCase> notUsedLoadCases = new ArrayList<LoadCase>();
 
 		for (int i = 0; i < combinable.getLoadCombinations().get(aux).getLoadCasesList().size(); i++) {
 			if (!viewState.getVisibleLoads().get(loadCombination.getLabel()).contains(combinable.getLoadCombinations().get(aux).getLoadCasesList().get(i).getLabel())) {
@@ -288,7 +288,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 
 					usedLoadCasesList.setListData(usedLoadCasesLabels);
 
-					ArrayList<LoadCaseUtil> notUsedLoadCases = new ArrayList<LoadCaseUtil>();
+					ArrayList<LoadCase> notUsedLoadCases = new ArrayList<LoadCase>();
 			  		String[] notUsedLoadCasesLabels = new String[0];
 			  		if (combinable.getLoadCases() != null) {
 			  			for (int i = 0; i < combinable.getLoadCombinations().get(aux).getLoadCasesList().size(); i++) {
@@ -348,7 +348,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 					}
 				}
 				
-				ArrayList<LoadCaseUtil> lc = new ArrayList<LoadCaseUtil>();
+				ArrayList<LoadCase> lc = new ArrayList<LoadCase>();
 				for (int i = 0; i < viewState.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).size(); i++) {
 					lc.add(combinable.getLoadCase(viewState.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).get(i)));
 				}
@@ -372,7 +372,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 
 		  		usedLoadCasesList.setListData(usedLoadCasesLabels);
 		  		
-		  		ArrayList<LoadCaseUtil> notUsedLoadCases = new ArrayList<LoadCaseUtil>();
+		  		ArrayList<LoadCase> notUsedLoadCases = new ArrayList<LoadCase>();
 		  		for (int i = 0; i < combinable.getLoadCases().size(); i++) {
 		  			if (!viewState.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).contains(combinable.getLoadCases().get(i).getLabel())) {
 	  					notUsedLoadCases.add(combinable.getLoadCases().get(i));
@@ -408,7 +408,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 					}
 				}
 				
-				ArrayList<LoadCaseUtil> lc = new ArrayList<LoadCaseUtil>();
+				ArrayList<LoadCase> lc = new ArrayList<LoadCase>();
 				for (int i = 0; i < viewState.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).size(); i++) {
 					lc.add(combinable.getLoadCase(viewState.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).get(i)));
 				}
@@ -432,7 +432,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 
 		  		usedLoadCasesList.setListData(usedLoadCasesLabels);
 		  		
-		  		ArrayList<LoadCaseUtil> notUsedLoadCases = new ArrayList<LoadCaseUtil>();
+		  		ArrayList<LoadCase> notUsedLoadCases = new ArrayList<LoadCase>();
 		  		for (int i = 0; i < combinable.getLoadCases().size(); i++) {
 		  			if (!viewState.getVisibleLoads().get(combinable.getLoadCombinations().get(aux).getLabel()).contains(combinable.getLoadCases().get(i).getLabel())) {
 	  					notUsedLoadCases.add(combinable.getLoadCases().get(i));

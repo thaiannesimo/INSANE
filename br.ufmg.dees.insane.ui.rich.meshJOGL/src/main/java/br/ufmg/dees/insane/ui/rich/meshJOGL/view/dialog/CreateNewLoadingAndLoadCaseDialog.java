@@ -48,8 +48,8 @@ import br.ufmg.dees.insane.commons.view.ThreePanelsTableLLR;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
-import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
-import br.ufmg.dees.insane.util.loads.LoadingUtil;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 
 /**
@@ -150,12 +150,12 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 				if (!nameExist()) {
 					
 					// adding the LoadingUtil
-					LoadingUtil loading = new LoadingUtil(txtfLoading.getText());
+					Loading loading = new Loading(txtfLoading.getText());
 					
 					try {
 						combinable.getLoadings().add(loading);
 					} catch (NullPointerException e) {
-						combinable.setLoadings(new ArrayList<LoadingUtil>());
+						combinable.setLoadings(new ArrayList<Loading>());
 						combinable.getLoadings().add(loading);
 					}
 
@@ -167,7 +167,7 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 					}
 					
 					// adding the LoadCaseUtil
-					LoadCaseUtil loadCase = new LoadCaseUtil(txtfLoadCase.getText());
+					LoadCase loadCase = new LoadCase(txtfLoadCase.getText());
 					loadCase.setLoading(loading);
 					
 					ConstantFunction function = new ConstantFunction();
@@ -180,7 +180,7 @@ public class CreateNewLoadingAndLoadCaseDialog extends JDialog implements Action
 						combinable.getLoadCases().add(loadCase);
 						
 					} catch (NullPointerException e) {
-						combinable.setLoadCases(new ArrayList<LoadCaseUtil>());
+						combinable.setLoadCases(new ArrayList<LoadCase>());
 						combinable.getLoadCases().add(loadCase);
 					}
 					

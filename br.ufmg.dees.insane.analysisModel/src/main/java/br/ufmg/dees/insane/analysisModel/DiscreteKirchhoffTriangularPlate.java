@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.analysisModel;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;

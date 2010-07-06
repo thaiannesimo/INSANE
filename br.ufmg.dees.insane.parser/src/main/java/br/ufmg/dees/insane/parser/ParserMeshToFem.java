@@ -75,11 +75,8 @@ import br.ufmg.dees.insane.model.femModel.element.TriangularThinPlate;
 import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
-import br.ufmg.dees.insane.model.femModel.load.LoadCase;
-import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
-import br.ufmg.dees.insane.model.femModel.load.Loading;
-import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.FluidFlow;
@@ -131,6 +128,9 @@ import br.ufmg.dees.insane.model.prep.mesh.material.MeshVonMises;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshMicroplaneSection;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshThicknessSection;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -1370,7 +1370,7 @@ public class ParserMeshToFem {
 
 			System.out.println("Loading[" + i + "]: " + meshLoading.getLabel());
 
-			Loading femLoading = new Loading();
+			FEMLoading femLoading = new FEMLoading();
 			femLoading.setLabel(meshLoading.getLabel());
 			femLoading.setNodalValues(this.buildNodalLoadsMap(meshLoading));
 			femLoading.setElmPointLoads(this.buildElemPointLoadsMap(meshLoading));

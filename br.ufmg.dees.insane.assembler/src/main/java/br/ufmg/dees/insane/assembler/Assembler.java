@@ -28,11 +28,11 @@ package br.ufmg.dees.insane.assembler;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femModel.load.LoadCase;
-import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 /**
  * Assembler is the class responsible for assembling the matrix.

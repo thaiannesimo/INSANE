@@ -40,11 +40,11 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.report.Report;
-import br.ufmg.dees.insane.util.loads.LineLoad;
-import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
-import br.ufmg.dees.insane.util.loads.LoadingUtil;
-import br.ufmg.dees.insane.util.loads.PointLoadUtil;
-import br.ufmg.dees.insane.util.loads.PontualLoad;
+import br.ufmg.dees.insane.util.loads.DomainLineLoad;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.Loading;
+import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.loads.DomainPontualLoad;
 
 import com.itextpdf.text.BaseColor;
 import com.itextpdf.text.Chunk;
@@ -423,8 +423,8 @@ public class PlaneTrussStaticLinearReport extends Report {
 			
 			// for each Loading (contained in the active Load Combination)
 			for (int i = 0; i < super.getCombinable().getLoadCombination(super.getLoadComb()).getLoadCasesList().size(); i++) {
-				LoadingUtil loading = super.getCombinable().getLoadCombination(super.getLoadComb()).getLoadCasesList().get(i).getLoading();
-				LoadCaseUtil loadCase = super.getCombinable().getLoadCase(loading.getId());
+				Loading loading = super.getCombinable().getLoadCombination(super.getLoadComb()).getLoadCasesList().get(i).getLoading();
+				LoadCase loadCase = super.getCombinable().getLoadCase(loading.getId());
 				Chunk loadingsNodalLoadsMainTitle = new Chunk(loading.getId() + " - Fator de escala: " + loadCase.getScalarFunction().getAmplitude()); // 0 spaces
 				loadingsNodalLoadsMainTitle.setFont(super.getFont("bold"));
 				loadingsInfo.add(loadingsNodalLoadsMainTitle);
@@ -479,14 +479,14 @@ public class PlaneTrussStaticLinearReport extends Report {
 				elements.addAll(loading.getElementLoads().keySet());
 				
 				for (int j = 0; j < elements.size(); j++) {
-					PointLoadUtil load = null;
+					PointLoad load = null;
 					
 					// for each element
 					for (int k = 0; k < loading.getElementLoads().get(elements.get(j)).size(); k++) {
-						if (loading.getElementLoads().get(elements.get(j)).get(k) instanceof PontualLoad) {
+						if (loading.getElementLoads().get(elements.get(j)).get(k) instanceof DomainPontualLoad) {
 							// for each concentrated load
 							for (int l = 0; l < loading.getElementLoads().get(elements.get(j)).get(k).getList().size(); l++) {
-								load = (PointLoadUtil) loading.getElementLoads().get(elements.get(j)).get(k).getList().get(l);
+								load = (PointLoad) loading.getElementLoads().get(elements.get(j)).get(k).getList().get(l);
 								
 								double a = load.getLoads().getPoint().getX();
 								double fx = load.getLoads().getPointValue(0);
@@ -532,15 +532,15 @@ public class PlaneTrussStaticLinearReport extends Report {
 				tableDistributedLoads.setHeaderRows(2);
 
 				for (int j = 0; j < elements.size(); j++) {
-					PointLoadUtil loadA = null;
-					PointLoadUtil loadB = null;
+					PointLoad loadA = null;
+					PointLoad loadB = null;
 					
 					// for each element
 					for (int k = 0; k < loading.getElementLoads().get(elements.get(j)).size(); k++) {
 						// for each distributed load
-						if (loading.getElementLoads().get(elements.get(j)).get(k) instanceof LineLoad) {
-							loadA = (PointLoadUtil) loading.getElementLoads().get(elements.get(j)).get(k).getList().get(0);
-							loadB = (PointLoadUtil) loading.getElementLoads().get(elements.get(j)).get(k).getList().get(1);
+						if (loading.getElementLoads().get(elements.get(j)).get(k) instanceof DomainLineLoad) {
+							loadA = (PointLoad) loading.getElementLoads().get(elements.get(j)).get(k).getList().get(0);
+							loadB = (PointLoad) loading.getElementLoads().get(elements.get(j)).get(k).getList().get(1);
 							
 							double a = loadA.getCoord().getX();
 							double b = loadA.getCoord().getX();

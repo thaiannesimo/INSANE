@@ -49,8 +49,8 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
-import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
-import br.ufmg.dees.insane.util.loads.LoadingUtil;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 
 /**
@@ -120,12 +120,12 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				if (!nameExist()) {
-					LoadingUtil loading = new LoadingUtil(txtfName.getText());
+					Loading loading = new Loading(txtfName.getText());
 					combinable.getLoadings().add(loading);
 					
 					int x = loadingNames.size() + 1;
 					
-					LoadCaseUtil loadCase = new LoadCaseUtil(bundle2.getString("loadCase") + " " + x);
+					LoadCase loadCase = new LoadCase(bundle2.getString("loadCase") + " " + x);
 					loadCase.setLoading(loading);
 					
 					ConstantFunction function = new ConstantFunction();

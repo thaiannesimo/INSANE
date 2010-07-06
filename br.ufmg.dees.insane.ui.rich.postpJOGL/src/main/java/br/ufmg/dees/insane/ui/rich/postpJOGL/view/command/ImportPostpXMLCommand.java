@@ -28,16 +28,12 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 import java.io.File;
 
 import javax.swing.JFileChooser;
-import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.persistence.postpPersistence.PostpPersistenceAsXML;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to

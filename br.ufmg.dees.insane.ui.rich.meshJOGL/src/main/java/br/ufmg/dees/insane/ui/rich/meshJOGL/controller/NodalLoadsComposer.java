@@ -48,8 +48,8 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesView;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.loads.LoadCombinationUtil;
-import br.ufmg.dees.insane.util.loads.LoadingUtil;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
@@ -113,7 +113,7 @@ public class NodalLoadsComposer implements Composable {
 	private void nodalLoadsCompose() {
 		try {
 			
-			LoadCombinationUtil loadCombinationUtil = null;
+			LoadCombination loadCombinationUtil = null;
 
 			for (int f = 0; f < combinable.getLoadCombinations().size(); f++) {
 		
@@ -121,7 +121,7 @@ public class NodalLoadsComposer implements Composable {
 					loadCombinationUtil = combinable.getLoadCombinations().get(f);
 					nodalLoadDraw = new ArrayList<NodalLoadDraw>();
 					for (int u = 0; u < loadCombinationUtil.getLoadCasesList().size(); u++) {
-						LoadingUtil loading;
+						Loading loading;
 						if (((AttributesViewState) view.getViewStateJOGL()).getVisibleLoads().get(loadCombinationUtil.getLabel()).contains(loadCombinationUtil.getLoadCasesList().get(u).getLabel())) {
 							loading = loadCombinationUtil.getLoadCasesList().get(u).getLoading();
 							ArrayList<String> directions = combinable.getAnalysisModelDOFLabels().getPointValue();

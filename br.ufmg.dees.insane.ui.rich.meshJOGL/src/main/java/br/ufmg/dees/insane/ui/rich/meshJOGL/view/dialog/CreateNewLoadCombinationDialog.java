@@ -47,8 +47,8 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
-import br.ufmg.dees.insane.util.loads.LoadCombinationUtil;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 /**
  * A dialog to create a new loading. <br>
@@ -134,10 +134,10 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 			public void actionPerformed(ActionEvent event) {
 				if (!nameExist()) {
 					try {
-						combinable.getLoadCombinations().add(new LoadCombinationUtil(txtfName.getText()));
+						combinable.getLoadCombinations().add(new LoadCombination(txtfName.getText()));
 					} catch (NullPointerException e) {
-						combinable.setLoadCombinations(new ArrayList<LoadCombinationUtil>());
-						combinable.getLoadCombinations().add(new LoadCombinationUtil(txtfName.getText()));
+						combinable.setLoadCombinations(new ArrayList<LoadCombination>());
+						combinable.getLoadCombinations().add(new LoadCombination(txtfName.getText()));
 					}
 
 					String[] combinationLabels = null;
@@ -163,7 +163,7 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 					
 			  		usedLoadCasesList.setListData(usedLoadCasesLabels);
 			  		
-			  		ArrayList<LoadCaseUtil> notUsedLoadCases = new ArrayList<LoadCaseUtil>();
+			  		ArrayList<LoadCase> notUsedLoadCases = new ArrayList<LoadCase>();
 			  		String[] notUsedLoadCasesLabels = new String[0];
 			  		
 			  		if (combinable.getLoadCases() != null) {

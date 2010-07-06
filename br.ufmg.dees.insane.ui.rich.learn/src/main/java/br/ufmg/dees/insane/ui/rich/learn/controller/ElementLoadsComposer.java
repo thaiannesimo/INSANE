@@ -40,9 +40,7 @@ import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.ElementLoadDraw;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
-import br.ufmg.dees.insane.model.femModel.load.LoadCase;
-import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
-import br.ufmg.dees.insane.model.femModel.load.Loading;
+import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementAreaValue;
@@ -51,6 +49,8 @@ import br.ufmg.dees.insane.parser.parserValues.ParserElementPontualValue;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementVolumeValue;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarFunction.IValue;
 import br.ufmg.dees.insane.util.scalarFunction.IValue.PontualValue;
@@ -87,7 +87,7 @@ public class ElementLoadsComposer implements Composable {
 			LoadCase loadCase = loadComb.getLoadCasesList().get(i);
 
 			String loadCaseLabel = loadCase.getLabel();
-			Loading loading = learnModel.getFemModel().getLoading(loadCaseLabel);
+			FEMLoading loading = learnModel.getFemModel().getLoading(loadCaseLabel);
 
 			//Fill the elements point dual variable
 			for (int j = 0; j < loading.getElmPointLoads().keySet().size(); j++) {

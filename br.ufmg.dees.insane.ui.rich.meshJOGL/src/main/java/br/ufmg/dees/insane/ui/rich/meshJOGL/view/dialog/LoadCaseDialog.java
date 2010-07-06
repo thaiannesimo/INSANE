@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.commons.view.ThreePanelsTableLRR;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingAndLoadCaseCommand;
-import br.ufmg.dees.insane.util.loads.LoadCaseUtil;
+import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 
 /**
@@ -203,7 +203,7 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
         btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
 		btnOk.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				ArrayList<LoadCaseUtil> loadCases = combinable.getLoadCases();
+				ArrayList<LoadCase> loadCases = combinable.getLoadCases();
 				for (int i = 0; i < loadCases.size(); i++) {
 					loadCases.get(i).setScalarFunction(new ConstantFunction());
 					loadCases.get(i).getScalarFunction().setLabel("ConstantFunction");
