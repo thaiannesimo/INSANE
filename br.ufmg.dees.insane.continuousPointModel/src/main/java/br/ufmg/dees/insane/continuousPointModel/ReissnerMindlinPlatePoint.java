@@ -29,6 +29,7 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * A class representing an ReissnerMindlinPlatePoint analysis model.
@@ -175,4 +176,10 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
 		return "ReissnerMindlinPlatePoint";
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getReducedTensor(Tensor tensor){
+		return null;
+	}
+	
 }

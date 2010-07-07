@@ -29,6 +29,7 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /** 
  * A class representing EulerPoint.
@@ -168,4 +169,14 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
 		return "EulerPoint";
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getReducedTensor(Tensor tensor){
+		IMatrix r = new IMatrix(3,3);
+		r.setElement(0, 0, tensor.getElement(0, 0));
+		r.setElement(1, 1, tensor.getElement(0, 4));
+		r.setElement(2, 2, tensor.getElement(0, 8));
+		return r;
+	}
+	
 }

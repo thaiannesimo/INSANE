@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCAxisymmetricFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStrainFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStressFilter;
@@ -38,8 +39,10 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLe
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMFixedEPTScalarDamageFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSpaceFrameFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
@@ -80,6 +83,28 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 
 	/** {@inheritDoc} */
 	@Override
+	public IMatrix mountC(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
+		IMatrix pointCoords = new IMatrix(3, 1);
+		IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
+		pointCoords.setElement(0, 0, mpCoords.getX());
+		pointCoords.setElement(1, 0, mpCoords.getY());
+		pointCoords.setElement(2, 0, mpCoords.getZ());
+		IMatrix l = cpm.getInternalVariableOperator(null, null, null, pointCoords);
+		
+		Tensor elasticTensor = this.filter.getElasticTensor(null, mat, cv);
+		
+		IMatrix c = new IMatrix(l.getNumCol(), l.getNumCol());
+		IMatrix aux = new IMatrix(l.getNumCol(), l.getNumRow());
+		
+		IMatrix matProps = mat.getPs(cpm.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
+		aux.mulTransposeLeft(l, cpm.getReducedTensor(elasticTensor));
+		c.mul(aux, l);
+		cpm.modifyInternalVariableOperator(c, matProps);
+		return c;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv)); 
 		IMatrix c = am.getReducedTensor(secantOperator);
@@ -91,13 +116,32 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			tt.mul(t);
 			c = tt;
 		}
-		
 		IMatrix rt = new IMatrix(c);
 		rt.transpose();
 		c.add(rt);
 		c.scale(0.5);
-		
 		return c;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix mountCs(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
+		Tensor secantTensor = this.filter.getSecantTensor(null, mat, cv);
+		
+		IMatrix pointCoords = new IMatrix(3, 1);
+		IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
+		pointCoords.setElement(0, 0, mpCoords.getX());
+		pointCoords.setElement(1, 0, mpCoords.getY());
+		pointCoords.setElement(2, 0, mpCoords.getZ());
+		IMatrix l = cpm.getInternalVariableOperator(null, null, null, pointCoords);
+		
+		IMatrix cs = new IMatrix(l.getNumCol(), l.getNumCol());
+		IMatrix aux = new IMatrix(l.getNumCol(), l.getNumRow());
+		aux.mulTransposeLeft(l, cpm.getReducedTensor(secantTensor));
+		cs.mul(aux, l);
+		IMatrix matProps = mat.getPs(cpm.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
+		cpm.modifyInternalVariableOperator(cs, matProps);
+		return cs;
 	}
 	
 	/** {@inheritDoc} */
@@ -114,7 +158,24 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		IVector stress = secantTensor.mul(e);
 		return stress;
 	}
-
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+		this.getFilter().updateConstitutivesVariables(e, null, mat, cv, previous);
+		Tensor operator = new Tensor(this.getFilter().getSecantTensor(null, mat, cv)); 
+		IMatrix secantTensor = cpm.getReducedTensor(operator);
+		IVector stress = secantTensor.mul(e);
+		return stress;
+	}
+	
+	
+	/** {@inheritDoc} */
+	@Override
+	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+		this.getFilter().update(previous, cv);
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
@@ -123,9 +184,10 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	
 	/** {@inheritDoc} */
 	@Override
-	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-		this.getFilter().update(previous, cv);
+	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {
+		this.getFilter().init(previous, cv, cpm, mat);
 	}
+
 
 	/** {@inheritDoc} */
 	@Override
@@ -216,6 +278,9 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			return filter;
 		} else if(constModel.equals("MLFOCM_PrattBazantMicroplane")){
 			
+		} else if(constModel.equals("SLFOCM_SpaceFrame")){
+			filter = new SLFOCMSpaceFrameFilter();
+			return filter;
 		} else{
 			filter = null;
 		}

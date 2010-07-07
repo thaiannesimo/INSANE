@@ -152,7 +152,7 @@ import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteSun1993;
-import br.ufmg.dees.insane.materialMedia.material.DamageMaterial;
+import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.FMBMBilinear;
 import br.ufmg.dees.insane.materialMedia.material.FMBMBilinearCarreira;
@@ -1698,7 +1698,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMStandardTrilinear")) {
 							mat = new FMBMStandardTrilinear();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("DamageMaterial")) {
-							mat = new DamageMaterial();
+							mat = new ExponentialDamage();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteCohesiveCrack")) {
 							mat = new ConcreteCohesiveCrack();
 						} else {
@@ -2215,7 +2215,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(DamageMaterial.KAPPA_0, Double.parseDouble(text));
+							mat.setMaterialValues(ExponentialDamage.KAPPA_0, Double.parseDouble(text));
 						}
 
 						// Read "<E2 ...>"
@@ -2243,21 +2243,21 @@ public class PersistenceAsXML implements Persistence, Observer {
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(DamageMaterial.BETHA, Double.parseDouble(text));
+							mat.setMaterialValues(ExponentialDamage.BETHA, Double.parseDouble(text));
 						}
 
 						// Read "<Aph ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(DamageMaterial.ALPHA, Double.parseDouble(text));
+							mat.setMaterialValues(ExponentialDamage.ALPHA, Double.parseDouble(text));
 						}
 						
 						// Read "<KAPPA_0 ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(DamageMaterial.KAPPA_0, Double.parseDouble(text));
+							mat.setMaterialValues(ExponentialDamage.KAPPA_0, Double.parseDouble(text));
 						}
 						
 						// Read "<FractureEnergy ...>" used in materials ConcreteCohesiveCrack
@@ -2398,6 +2398,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 									} else if (text.equals("OnePointConstModel")) {
 										if (model.getConstitutiveModel(text) == null) {
 											cm = new OnePointConstModel();
+											model.add(cm);
+										}
+									} else if (text.equals("SLFOCM_SpaceFrame")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new UCMSingleLoadingFunction();
+											((UnifiedConstitutiveModel)cm).setLabel("SLFOCM_SpaceFrame");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFOCM_SpaceFrame");
+											((UnifiedConstitutiveModel)cm).setFilter(filter);
 											model.add(cm);
 										}
 									} else if (text.equals("VonMisesConstModel")) {
@@ -5356,10 +5364,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmMaterial.addChild(elmgf);
 				}
 				
-				if (material.getMaterialValues().containsKey(DamageMaterial.KAPPA_0)) {
+				if (material.getMaterialValues().containsKey(ExponentialDamage.KAPPA_0)) {
 					// Creating element "LC" comprimento caracter�stico
 					OMElement elmgf = fac.createOMElement("KAPPA_0", "http://www.dees.ufmg.br",null);
-					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(DamageMaterial.KAPPA_0))));
+					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ExponentialDamage.KAPPA_0))));
 					elmMaterial.addChild(elmgf);
 				}
 				

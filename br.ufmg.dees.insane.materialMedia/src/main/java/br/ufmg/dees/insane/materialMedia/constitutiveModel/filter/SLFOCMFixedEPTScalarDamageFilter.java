@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.material.DamageMaterial;
+import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -69,9 +69,20 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 
 	}
 
+	/**
+	 * @param am The analysis model.
+	 * @param mat The material model.
+	 * @param cv The constitutives variables.
+	 * @return the secant tensor.
+	 */
+	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
+		Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs())); 
+		return secantOperator;
+	}
+	
 	/** {@inheritDoc} */
 	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		IMatrix material = ((DamageMaterial) mat).getPs();
+		IMatrix material = ((ExponentialDamage) mat).getPs();
 		double w = (Double) cv.get(SLFOCMFixedEPTScalarDamageFilter.SDAMAGE);
 		double e0 = material.getElement(0, 0);
 		double v = material.getElement(0, 1);
@@ -81,7 +92,7 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 		double e2 = material.getElement(1, 1);
 		double k = 1.0 / (1.0 - (1.0 - w) * vxy * vyx);
 		double gxy = (e2 * e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
-		double bth = mat.getMaterialValues(DamageMaterial.BTH);
+		double bth = mat.getMaterialValues(ExponentialDamage.BTH);
 		double g = e0 / (2.0 * (1.0 + v));
 		if (gxy < bth * g) {
 			gxy = g * bth;
@@ -99,14 +110,14 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		IMatrix material = ((DamageMaterial) mat).getPs();
+		IMatrix material = ((ExponentialDamage) mat).getPs();
 		double w = (Double) cv.get(SLFOCMFixedEPTScalarDamageFilter.SDAMAGE);
-		double e0 = mat.getMaterialValues(DamageMaterial.E0);
-		double v = mat.getMaterialValues(DamageMaterial.POISSON);
+		double e0 = mat.getMaterialValues(ExponentialDamage.E0);
+		double v = mat.getMaterialValues(ExponentialDamage.POISSON);
 		double e1 = (1.0 - w) * material.getElement(0, 0);
 		double e2 = material.getElement(1, 1);
 		double gxy = (e2 * e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
-		double bth = mat.getMaterialValues(DamageMaterial.BTH);
+		double bth = mat.getMaterialValues(ExponentialDamage.BTH);
 		double g = e0 / (2.0 * (1.0 + v));
 		if (gxy < bth * g) {
 			gxy = g * bth;
@@ -208,7 +219,7 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 		cv.put(SLFOCMFixedEPTScalarDamageFilter.EQUIVALENT_STRAIN, eqvStrain);
 
 		// Computing the crack limit
-		double et = ((DamageMaterial) mat).getMaterialValues(DamageMaterial.KAPPA_0);
+		double et = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
 
 		// Checking if starts cracking
 		if (Math.abs(et) - Math.abs(eqvStrain) < SLFOCMFixedEPTScalarDamageFilter.ZERO && eqvStrain > 0.0) {
@@ -259,7 +270,7 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 		double curTDamage = 0.0;
 		double prevSDAMAGE = (Double) previous.get(SLFOCMFixedEPTScalarDamageFilter.SDAMAGE);
 
-		double k0 = ((DamageMaterial) mat).getMaterialValues(DamageMaterial.KAPPA_0);
+		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
 		double kcur = (Double) cv.get(SLFOCMFixedEPTScalarDamageFilter.KAPPA);
 		double kprev = (Double) previous.get(SLFOCMFixedEPTScalarDamageFilter.KAPPA);
 
@@ -275,8 +286,8 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
 			cv.put(SLFOCMFixedEPTScalarDamageFilter.IS_LOADING, new Boolean(true));
-			curSDAMAGE = ((DamageMaterial) mat).getDamageS(curEQVStrain);
-			curTDamage = ((DamageMaterial) mat).getDamageT(curEQVStrain);
+			curSDAMAGE = ((ExponentialDamage) mat).getDamageS(curEQVStrain);
+			curTDamage = ((ExponentialDamage) mat).getDamageT(curEQVStrain);
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
 			cv.put(SLFOCMFixedEPTScalarDamageFilter.IS_LOADING, new Boolean(false));
@@ -324,7 +335,7 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 		previous.put(SLFOCMFixedEPTScalarDamageFilter.SDAMAGE, new Double(0.0));
 		previous.put(SLFOCMFixedEPTScalarDamageFilter.TDAMAGE, new Double(0.0));
 
-		double k0 = ((DamageMaterial) mat).getMaterialValues(DamageMaterial.KAPPA_0);
+		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
 
 		previous.put(SLFOCMFixedEPTScalarDamageFilter.LOADING_FUNCTION, new Double(0.0));
 		previous.put(SLFOCMFixedEPTScalarDamageFilter.KAPPA, k0);

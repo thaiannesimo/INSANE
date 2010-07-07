@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.continuousPointModel;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * A class representing an analysis model for a material point.
@@ -134,4 +135,10 @@ public abstract class ContinuousPointModel {
 	 */
 	public abstract IMatrix getInternalVariablesTensor(IVector a, IMatrix b);
 
+	
+	/** Reduce a tensor to a matrix.
+	 * @param tensor the tensor to be reduced.
+	 * @return the matrix correspondent to tensor
+	 */
+	public abstract IMatrix getReducedTensor(Tensor tensor);
 }

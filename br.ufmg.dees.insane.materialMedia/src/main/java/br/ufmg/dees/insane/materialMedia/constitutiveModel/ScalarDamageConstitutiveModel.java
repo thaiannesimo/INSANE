@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
-import br.ufmg.dees.insane.materialMedia.material.DamageMaterial;
+import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -143,7 +143,7 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 		double curTDamage = 0.0;
 		double prevSDAMAGE = (Double) previous.get(ScalarDamageConstitutiveModel.SDAMAGE);
 		
-		double k0 = ((DamageMaterial) mat).getMaterialValues(DamageMaterial.KAPPA_0);
+		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
 		double kcur = (Double) cv.get(ScalarDamageConstitutiveModel.KAPPA);
 		double kprev = (Double) previous.get(ScalarDamageConstitutiveModel.KAPPA);
 		
@@ -159,8 +159,8 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage	
 			cv.put("IS_LOADING", new Boolean(true));
-			curSDAMAGE = ((DamageMaterial) mat).getDamageS(curEQVStrain);
-			curTDamage = ((DamageMaterial) mat).getDamageT(curEQVStrain);
+			curSDAMAGE = ((ExponentialDamage) mat).getDamageS(curEQVStrain);
+			curTDamage = ((ExponentialDamage) mat).getDamageT(curEQVStrain);
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
 			cv.put("IS_LOADING", new Boolean(false));

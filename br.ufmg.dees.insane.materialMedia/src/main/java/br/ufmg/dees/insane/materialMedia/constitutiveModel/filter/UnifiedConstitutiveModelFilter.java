@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
@@ -50,6 +51,16 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 
 	}
 
+	/**
+	 * @param am The analysis model.
+	 * @param mat The material model.
+	 * @param cv The constitutives variables.
+	 * @return the secant tensor.
+	 */
+	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
+		throw new UnsupportedOperationException("This is not a valid operation!");
+	}
+	
 	/**
 	 * @param am The analysis model.
 	 * @param mat The material model.
@@ -124,6 +135,17 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	 * @return the Hardening/Softening Potential tensor.
 	 */
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat){
+		throw new UnsupportedOperationException("This is not a valid operation!");
+	}
+	
+	/**
+	 * @param previous The previous constitutives variables.
+	 * @param cv The constitutives variables.
+	 * @param am The analysis model.
+	 * @param mat The material model.
+	 * @return the Hardening/Softening Potential tensor.
+	 */
+	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat){
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
 	

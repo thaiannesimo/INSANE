@@ -286,22 +286,20 @@ public abstract class FractureMechanicsBasedMaterials extends Material {
 	 */
 	protected abstract double getPt(double e);
 	
-	/**
-	 * Return value of the damage variable.
-	 * @param e strain.
-	 * @return the damage variable.
-	 */
-	public double getDamageS(double e)throws Exception {
-		throw new UnsupportedOperationException("Material model not valid!");
+	public double getDamageS(double eps) {
+		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
 
-	/**
-	 * Return the derivative damage variable.
-	 * @param e strain.
-	 * @return the derivative damage variable.
-	 */
-	public double getDamageT(double e)throws Exception {
-		throw new UnsupportedOperationException("Material model not valid!");
+	public double getDamageT(double eps) {
+		throw new UnsupportedOperationException("This is not a valid parameter!");
+	}
+
+	public double getDamageS(double eps, double alpha, double betha, double ko) {
+		throw new UnsupportedOperationException("This is not a valid parameter!");
+	}
+
+	public double getDamageT(double eps, double alpha, double betha, double ko) {
+		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
 	
 	/**The method return the isC12.

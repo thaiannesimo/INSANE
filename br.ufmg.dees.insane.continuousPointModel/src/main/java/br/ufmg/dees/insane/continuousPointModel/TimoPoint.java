@@ -29,6 +29,7 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /** 
  * A class representing TimoPoint.
@@ -172,5 +173,15 @@ public class TimoPoint extends ContinuousPointModel implements Serializable  {
 	public String getLabel() {
 		return "TimoshenkoPoint";
 	}
-
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getReducedTensor(Tensor tensor){
+		IMatrix r = new IMatrix(3,3);
+		r.setElement(0, 0, tensor.getElement(0, 0));
+		r.setElement(1, 1, tensor.getElement(0, 4));
+		r.setElement(2, 2, tensor.getElement(0, 8));
+		return r;
+	}
+	
 }

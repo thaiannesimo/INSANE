@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ScalarDamageConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.material.DamageMaterial;
+import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -101,7 +101,7 @@ public class SORotationalDamageFilter extends ConstitutiveModelFilter implements
 	 * @return the constitutive matrix.
 	 */
 	public IMatrix getEPTSecantMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		IMatrix material = ((DamageMaterial) mat).getPs();
+		IMatrix material = ((ExponentialDamage) mat).getPs();
 		double w = (Double) cv.get(ScalarDamageConstitutiveModel.SDAMAGE);
 
 		IMatrix d = new IMatrix(3, 3);
@@ -119,7 +119,7 @@ public class SORotationalDamageFilter extends ConstitutiveModelFilter implements
 		double k = 1.0 / (1.0 - (1.0 - w) * vxy * vyx);
 
 		double gxy = (e2 * e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
-		double bth = mat.getMaterialValues(DamageMaterial.BTH);
+		double bth = mat.getMaterialValues(ExponentialDamage.BTH);
 		double g = e0 / (2 * (1.0 + v));
 		if (gxy < bth * g) {
 			gxy = g * bth;
@@ -145,7 +145,7 @@ public class SORotationalDamageFilter extends ConstitutiveModelFilter implements
 	 * @return the constitutive matrix.
 	 */
 	public IMatrix getEPTTangetOperator(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		IMatrix material = ((DamageMaterial) mat).getPs();
+		IMatrix material = ((ExponentialDamage) mat).getPs();
 		double enn = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(0,0);
 		double ess = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(1,1);
 		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
@@ -157,7 +157,7 @@ public class SORotationalDamageFilter extends ConstitutiveModelFilter implements
 		double e2 = material.getElement(1, 1);
 		double gxy = (e2 * e1 * e0) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
 
-		double bth = mat.getMaterialValues(DamageMaterial.BTH);
+		double bth = mat.getMaterialValues(ExponentialDamage.BTH);
 		double g = e0 / (2.0 * (1.0 + v));
 		if (gxy < bth * g) {
 			gxy = g * bth;

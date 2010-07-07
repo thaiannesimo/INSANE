@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.material.DamageMaterial;
+import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -151,7 +151,7 @@ public class SLFICMSIDamage extends IsotropicConstitutiveModelFilter implements 
 		double curTDAMAGE = (Double)cv.get(SLFICMSIDamage.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFICMSIDamage.SDAMAGE);
 
-		double k0 = ((DamageMaterial) mat).getMaterialValues(DamageMaterial.KAPPA_0);
+		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
 		double kcur = (Double) cv.get(SLFICMSIDamage.KAPPA);
 		double kprev = (Double) previous.get(SLFICMSIDamage.KAPPA);
 
@@ -165,8 +165,8 @@ public class SLFICMSIDamage extends IsotropicConstitutiveModelFilter implements 
 			curTDAMAGE = 0.0;
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
-			curSDAMAGE = ((DamageMaterial) mat).getDamageS(curEQVStrain);
-			curTDAMAGE = ((DamageMaterial) mat).getDamageT(curEQVStrain);
+			curSDAMAGE = ((ExponentialDamage) mat).getDamageS(curEQVStrain);
+			curTDAMAGE = ((ExponentialDamage) mat).getDamageT(curEQVStrain);
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
 			curSDAMAGE = prevSDAMAGE;
@@ -205,7 +205,7 @@ public class SLFICMSIDamage extends IsotropicConstitutiveModelFilter implements 
 		previous.put(SLFICMSIDamage.STRAIN_EIGENVALUES, evP);
 
 		previous.put(SLFICMSIDamage.LOADING_FUNCTION, new Double(0.0));
-		double k0 = ((DamageMaterial) mat).getMaterialValues(DamageMaterial.KAPPA_0);
+		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
 		previous.put(SLFICMSIDamage.KAPPA, k0);
 
 		cv.put(SLFICMSIDamage.EQUIVALENT_STRAIN, new Double(0.0));

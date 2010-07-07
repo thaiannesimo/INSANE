@@ -29,9 +29,12 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMFixedEPTScalarDamageFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
@@ -69,6 +72,35 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 			r = tt;
 		}
 		return r;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+		Tensor tangentOperator; 
+		Tensor secantOperator = this.getFilter().getSecantTensor(null, mat, cv);
+		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(null, mat, cv));
+		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(null, mat, cv));
+		double hardSoft = this.getFilter().getHardeningSofteningPotential(null, mat, cv).getElement(0, 0);
+		Tensor delta= new Tensor(damageGrad.ijVECkl(loadingGrad));
+		Tensor deltaL = new Tensor(delta.scale(hardSoft));
+		tangentOperator =  new Tensor(secantOperator.add2(deltaL)); 
+		IMatrix r = cpm.getReducedTensor(tangentOperator); 
+			
+		IMatrix pointCoords = new IMatrix(3, 1);
+		IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
+		pointCoords.setElement(0, 0, mpCoords.getX());
+		pointCoords.setElement(1, 0, mpCoords.getY());
+		pointCoords.setElement(2, 0, mpCoords.getZ());
+		IMatrix l = cpm.getInternalVariableOperator(null, null, null, pointCoords);
+		IMatrix matProps = mat.getPt(cpm.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
+
+		IMatrix ct = new IMatrix(l.getNumCol(), l.getNumCol());
+		IMatrix aux = new IMatrix(l.getNumCol(), l.getNumRow());
+		aux.mulTransposeLeft(l, r);
+		ct.mul(aux, l);
+		cpm.modifyInternalVariableOperator(ct, matProps);
+		return ct;
 	}
 
 	/** {@inheritDoc} */

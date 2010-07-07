@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.continuousPointModel;
 
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
@@ -169,4 +170,11 @@ public class MicroplanePointMicrostretch extends MicroplanePoint {
 		devt = devt.ijklDOTl(iDev, n);		
 		return devt;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getReducedTensor(Tensor tensor){
+		return null;
+	}
+	
 }

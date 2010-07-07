@@ -127,7 +127,7 @@ public abstract class Material implements Serializable {
 	public IMatrix getPs(IMatrix e) {
 		throw new UnsupportedOperationException("Operation not supported");	
 	}
-	
+		
 	/** 
 	 * Returns an instance of Constitutive Model corresponding to this material.
 	 * @return An instance of Constitutive Model corresponding to this material.

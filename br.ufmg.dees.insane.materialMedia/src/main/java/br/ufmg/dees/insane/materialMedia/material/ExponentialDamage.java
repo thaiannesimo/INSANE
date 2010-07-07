@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Samuel Silva Penna
  * @since May 2009
  */
-public class DamageMaterial extends Material implements Serializable {
+public class ExponentialDamage extends Material implements Damagable, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -77,8 +77,8 @@ public class DamageMaterial extends Material implements Serializable {
 	/**
 	 * Constructs a Concrete bilinear Material.
 	 */
-	public DamageMaterial() {
-		this.setLabel("DamageMaterial");
+	public ExponentialDamage() {
+		this.setLabel("ExponentialDamage");
 		this.setMaterialValues(new HashMap<String, Double>(6, 1));
 		variables = new HashMap<String, Object>();
 	}
@@ -91,11 +91,11 @@ public class DamageMaterial extends Material implements Serializable {
 	 * @param ft ft
 	 * @param ni ni
 	 */
-	public DamageMaterial(double e0, double ni, double ko) {
-		this.setLabel("DamageMaterial");
+	public ExponentialDamage(double e0, double ni, double ko) {
+		this.setLabel("ExponentialDamage");
 		this.setMaterialValues(new HashMap<String, Double>(8, 1));
-		this.setMaterialValues(DamageMaterial.E0, e0);
-		this.setMaterialValues(DamageMaterial.KAPPA_0, ko);
+		this.setMaterialValues(ExponentialDamage.E0, e0);
+		this.setMaterialValues(ExponentialDamage.KAPPA_0, ko);
 		this.setMaterialValues(Material.POISSON, ni);
 	}
 
@@ -109,11 +109,11 @@ public class DamageMaterial extends Material implements Serializable {
 	@Override
 	public IMatrix getPs() {
 		IMatrix ps = new IMatrix(6, 6);
-		double e0 = this.getMaterialValues(DamageMaterial.E0).doubleValue();
+		double e0 = this.getMaterialValues(ExponentialDamage.E0).doubleValue();
 		double e1 = e0;
 		double e2 = e0;
 		double e3 = e0;
-		double v = this.getMaterialValues(DamageMaterial.POISSON).doubleValue();
+		double v = this.getMaterialValues(ExponentialDamage.POISSON).doubleValue();
 		double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
 		double g13 = (e0 * e1 * e3) / (e0 * e1 + e0 * e3 + 2.0 * v * e1 * e3);
 		double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
@@ -140,9 +140,9 @@ public class DamageMaterial extends Material implements Serializable {
 	 * @return an secant material properties
 	 */
 	public double getDamageS(double eps) {
-		double alpha = this.getMaterialValues(DamageMaterial.ALPHA).doubleValue();
-		double betha = this.getMaterialValues(DamageMaterial.BETHA).doubleValue();
-		double ko = this.getMaterialValues(DamageMaterial.KAPPA_0).doubleValue();
+		double alpha = this.getMaterialValues(ExponentialDamage.ALPHA).doubleValue();
+		double betha = this.getMaterialValues(ExponentialDamage.BETHA).doubleValue();
+		double ko = this.getMaterialValues(ExponentialDamage.KAPPA_0).doubleValue();
 		double w = 0;
 
 		if (eps > 0.0) {
@@ -171,9 +171,9 @@ public class DamageMaterial extends Material implements Serializable {
 	 * @return an tangent material properties
 	 */
 	public double getDamageT(double eps) {
-		double alpha = this.getMaterialValues(DamageMaterial.ALPHA).doubleValue();
-		double betha = this.getMaterialValues(DamageMaterial.BETHA).doubleValue();
-		double ko = this.getMaterialValues(DamageMaterial.KAPPA_0).doubleValue();
+		double alpha = this.getMaterialValues(ExponentialDamage.ALPHA).doubleValue();
+		double betha = this.getMaterialValues(ExponentialDamage.BETHA).doubleValue();
+		double ko = this.getMaterialValues(ExponentialDamage.KAPPA_0).doubleValue();
 		double w = 0;
 
 		if (eps > 0.0) {

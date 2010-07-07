@@ -688,6 +688,17 @@ public class MLFOCMFixedSCPlaneStrainFilter extends OrthotropicConstitutiveModel
 
 	}
 
+	/**
+	 * @param am The analysis model.
+	 * @param mat The material model.
+	 * @param cv The constitutives variables.
+	 * @return the secant tensor.
+	 */
+	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
+		Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs())); 
+		return secantOperator;
+	}
+	
 	/** {@inheritDoc} */
 	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		double w1 = (Double) cv.get(MLFOCMFixedSCAxisymmetricFilter.W_1);
@@ -1093,7 +1104,7 @@ public class MLFOCMFixedSCPlaneStrainFilter extends OrthotropicConstitutiveModel
 		double cDW3 = 0.0;
 		double ev1Cur = Math.abs(currentStrainEigenvalues.getElement(0,0));
 		double ev2Cur = Math.abs(currentStrainEigenvalues.getElement(1,1));
-		double ev3Cur = Math.abs(currentStrainEigenvalues.getElement(2,2));
+//		double ev3Cur = Math.abs(currentStrainEigenvalues.getElement(2,2));
 		
 		double aux = currentStrainEigenvalues.getElement(0,0);
 		if (aux > 0.0) {

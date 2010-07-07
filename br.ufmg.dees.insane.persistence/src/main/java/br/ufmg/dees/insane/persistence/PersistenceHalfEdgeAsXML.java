@@ -101,7 +101,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.material.Concrete;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
-import br.ufmg.dees.insane.materialMedia.material.DamageMaterial;
+import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -1612,7 +1612,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+DamageMaterial.KAPPA_0, Double.parseDouble(text));
+							heModel.setValue(label+"-"+ExponentialDamage.KAPPA_0, Double.parseDouble(text));
 						}
 						// Read "<E2 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E2"));
@@ -1636,19 +1636,19 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+DamageMaterial.BETHA, Double.parseDouble(text));
+							heModel.setValue(label+"-"+ExponentialDamage.BETHA, Double.parseDouble(text));
 						}
 						// Read "<Aph ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+DamageMaterial.ALPHA, Double.parseDouble(text));
+							heModel.setValue(label+"-"+ExponentialDamage.ALPHA, Double.parseDouble(text));
 						}
 						// Read "<KAPPA_0 ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+DamageMaterial.KAPPA_0, Double.parseDouble(text));
+							heModel.setValue(label+"-"+ExponentialDamage.KAPPA_0, Double.parseDouble(text));
 						}
 						// Read "<FractureEnergy ...>" used in materials ConcreteCohesiveCrack
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureEnergy"));

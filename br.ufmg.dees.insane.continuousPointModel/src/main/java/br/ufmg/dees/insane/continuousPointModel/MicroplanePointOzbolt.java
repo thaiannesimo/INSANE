@@ -25,7 +25,9 @@
  */
 package br.ufmg.dees.insane.continuousPointModel;
 
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /** 
  * A class representing MicroplanePointModel.
@@ -104,5 +106,10 @@ public class MicroplanePointOzbolt extends MicroplanePoint {
 		return v;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getReducedTensor(Tensor tensor){
+		return null;
+	}
 
 }

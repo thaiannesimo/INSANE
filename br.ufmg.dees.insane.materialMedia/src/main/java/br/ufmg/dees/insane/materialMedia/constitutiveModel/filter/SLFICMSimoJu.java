@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.material.DamageMaterial;
+import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
@@ -53,6 +53,17 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 
 	}
 
+	/**
+	 * @param am The analysis model.
+	 * @param mat The material model.
+	 * @param cv The constitutives variables.
+	 * @return the secant tensor.
+	 */
+	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
+		Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs())); 
+		return secantOperator;
+	}
+	
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
@@ -135,7 +146,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 		double curTDAMAGE = (Double)cv.get(SLFICMMazarsLemaitre.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFICMSimoJu.SDAMAGE);
 
-		double k0 = ((DamageMaterial) mat).getMaterialValues(DamageMaterial.KAPPA_0);
+		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
 		double kcur = (Double) cv.get(SLFICMSimoJu.KAPPA);
 		double kprev = (Double) previous.get(SLFICMSimoJu.KAPPA);
 
@@ -149,8 +160,8 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 			curTDAMAGE = 0.0;
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
-			curSDAMAGE = ((DamageMaterial) mat).getDamageS(curEQVStrain);
-			curTDAMAGE = ((DamageMaterial) mat).getDamageT(curEQVStrain);
+			curSDAMAGE = ((ExponentialDamage) mat).getDamageS(curEQVStrain);
+			curTDAMAGE = ((ExponentialDamage) mat).getDamageT(curEQVStrain);
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
 			curSDAMAGE = prevSDAMAGE;
@@ -187,7 +198,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 		previous.put(SLFICMSimoJu.STRAIN_TENSOR, strp);
 
 		previous.put(SLFICMSimoJu.LOADING_FUNCTION, new Double(0.0));
-		double k0 = ((DamageMaterial) mat).getMaterialValues(DamageMaterial.KAPPA_0);
+		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
 		previous.put(SLFICMSimoJu.KAPPA, k0);
 
 		cv.put(SLFICMSimoJu.SCALAR_VALUE, new Double(0.0));

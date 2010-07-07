@@ -33,7 +33,7 @@ import java.util.HashMap;
  * @author Samuel silva Penna
  * @since 08/07/2008
  *  */
-public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Serializable {
+public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Damagable, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -109,7 +109,6 @@ public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Ser
 	}
 
 	/**{@inheritDoc} */
-	@Override
 	public double getDamageT(double e11) {
 		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
 		double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
@@ -196,7 +195,6 @@ public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Ser
 	}
 	
 	/**{@inheritDoc} */
-	@Override
 	public double getDamageS(double e11) {
 		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
 		double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();

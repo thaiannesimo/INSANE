@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
  * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina
  * @since September 2007, last modified June 2008
  */
-public abstract class Concrete extends Material {
+public abstract class Concrete extends Material implements Damagable {
 	
 	private static final long serialVersionUID = 1L;
 	
@@ -100,6 +100,22 @@ public abstract class Concrete extends Material {
 	/** The Et of this Material.*/
     public static final String E_T = "et";
 	
+	public double getDamageS(double eps) {
+		throw new UnsupportedOperationException("This is not a valid parameter!");
+	}
+
+	public double getDamageT(double eps) {
+		throw new UnsupportedOperationException("This is not a valid parameter!");
+	}
+
+	public double getDamageS(double eps, double alpha, double betha, double ko) {
+		throw new UnsupportedOperationException("This is not a valid parameter!");
+	}
+
+	public double getDamageT(double eps, double alpha, double betha, double ko) {
+		throw new UnsupportedOperationException("This is not a valid parameter!");
+	}
+    
     /** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
