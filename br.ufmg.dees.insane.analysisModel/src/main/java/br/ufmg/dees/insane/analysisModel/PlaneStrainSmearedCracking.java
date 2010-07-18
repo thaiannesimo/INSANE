@@ -136,7 +136,7 @@ public class PlaneStrainSmearedCracking extends Plane implements Serializable {
 	
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getReducedTensor(Tensor tensor) {
+	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix s = new IMatrix(3,3);
 		s.setZero();
 		

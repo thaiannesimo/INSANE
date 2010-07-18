@@ -30,7 +30,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMFixedEPTScalarDamageFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -62,9 +62,9 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 		Tensor delta= new Tensor(damageGrad.ijVECkl(loadingGrad));
 		Tensor deltaL = new Tensor(delta.scale(hardSoft));
 		tangentOperator =  new Tensor(secantOperator.add2(deltaL)); 
-		IMatrix r = am.getReducedTensor(tangentOperator); 
-		if(cv.containsKey(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX)){
-			IMatrix t = new IMatrix((IMatrix)cv.get(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX));
+		IMatrix r = am.reduceToMatrix(tangentOperator); 
+		if(cv.containsKey(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX)){
+			IMatrix t = new IMatrix((IMatrix)cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
 			IMatrix tt = new IMatrix(t);
 			tt.transpose();
 			tt.mul(r);
@@ -78,14 +78,14 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 	@Override
 	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor tangentOperator; 
-		Tensor secantOperator = this.getFilter().getSecantTensor(null, mat, cv);
+		Tensor secantOperator = this.getFilter().getSecantTensor(cpm, mat, cv);
 		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(null, mat, cv));
-		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(null, mat, cv));
+		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
 		double hardSoft = this.getFilter().getHardeningSofteningPotential(null, mat, cv).getElement(0, 0);
 		Tensor delta= new Tensor(damageGrad.ijVECkl(loadingGrad));
 		Tensor deltaL = new Tensor(delta.scale(hardSoft));
 		tangentOperator =  new Tensor(secantOperator.add2(deltaL)); 
-		IMatrix r = cpm.getReducedTensor(tangentOperator); 
+		IMatrix r = cpm.reduceToMatrix(tangentOperator); 
 			
 		IMatrix pointCoords = new IMatrix(3, 1);
 		IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
@@ -94,10 +94,11 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 		pointCoords.setElement(2, 0, mpCoords.getZ());
 		IMatrix l = cpm.getInternalVariableOperator(null, null, null, pointCoords);
 		IMatrix matProps = mat.getPt(cpm.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
-
+		
 		IMatrix ct = new IMatrix(l.getNumCol(), l.getNumCol());
 		IMatrix aux = new IMatrix(l.getNumCol(), l.getNumRow());
 		aux.mulTransposeLeft(l, r);
+		//aux.mulTransposeLeft(l, cpm.getDualInternalVariableOperator(matProps));
 		ct.mul(aux, l);
 		cpm.modifyInternalVariableOperator(ct, matProps);
 		return ct;

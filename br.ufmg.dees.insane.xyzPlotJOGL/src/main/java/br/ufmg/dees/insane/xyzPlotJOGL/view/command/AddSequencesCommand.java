@@ -36,6 +36,7 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.FileSave;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.InternalInterfaceXYZPlotJOGL;
@@ -93,7 +94,7 @@ public class AddSequencesCommand implements Command {
 			JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
 
-		ArrayList<ISequence> currentSeqList = (parent).getModel().getSequencesList();
+		ArrayList<ISequence> currentSeqList = parent.getModel().getSequencesList();
 
 		FileSave file = (FileSave) objAux;
 		ArrayList<ISequence> seqList = file.getModel().getSequencesList();
@@ -101,9 +102,9 @@ public class AddSequencesCommand implements Command {
 			currentSeqList.add(seqList.get(i));
 		}
 		
-		(parent).getModel().setSequencesList(currentSeqList);
+		parent.getModel().setSequencesList(currentSeqList);
 		
-		(parent).setModel((parent).getModel());
+		parent.setModel((parent).getModel());
 		
 		for (int i = 0; i < seqList.size(); i++) {
 			((XYZPlotViewStateJOGL) (parent).getView().getViewStateJOGL()).addSequenceVisualizable(file.getState().getSequencesVisualizable(i));
@@ -111,9 +112,9 @@ public class AddSequencesCommand implements Command {
 		
 		
 		
-		(parent).getView().getDrawingArea().repaint();
-		(parent).getView().getDrawingArea().recompose();
-		(parent).getView().getController().fit();
+		((IViewJOGL)parent.getView()).getDrawingAreaJOGL().display();
+		((IViewJOGL)parent.getView()).getDrawingAreaJOGL().recompose();
+		//((IViewJOGL)parent.getView()).getControllerJOGL().fit();
 
 	}
 

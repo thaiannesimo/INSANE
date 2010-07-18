@@ -143,6 +143,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicr
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicrostretchVree;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbolt;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialMedia.degeneration.XFEMPrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Concrete;
@@ -152,8 +153,8 @@ import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteSun1993;
-import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
+import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.FMBMBilinear;
 import br.ufmg.dees.insane.materialMedia.material.FMBMBilinearCarreira;
 import br.ufmg.dees.insane.materialMedia.material.FMBMBilinearIngraffea;
@@ -168,6 +169,7 @@ import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
 import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Ozbolt;
@@ -1697,8 +1699,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat = new FMBMTrilinear();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMStandardTrilinear")) {
 							mat = new FMBMStandardTrilinear();
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("DamageMaterial")) {
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamage")) {
 							mat = new ExponentialDamage();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("MazarsDamage")) {
+							mat = new MazarsDamage();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteCohesiveCrack")) {
 							mat = new ConcreteCohesiveCrack();
 						} else {
@@ -2217,6 +2221,20 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.KAPPA_0, Double.parseDouble(text));
 						}
+						
+						// Read "<KAPPA_0_T ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0_T"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ExponentialDamage.KAPPA_0_T, Double.parseDouble(text));
+						}
+						
+						// Read "<KAPPA_0_C ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0_C"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ExponentialDamage.KAPPA_0_C, Double.parseDouble(text));
+						}
 
 						// Read "<E2 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E2"));
@@ -2245,12 +2263,40 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.BETHA, Double.parseDouble(text));
 						}
+						
+						// Read "<Betha_T ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha_T"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ExponentialDamage.BETHA_T, Double.parseDouble(text));
+						}
+						
+						// Read "<Betha_C ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha_C"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ExponentialDamage.BETHA_C, Double.parseDouble(text));
+						}
 
 						// Read "<Aph ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.ALPHA, Double.parseDouble(text));
+						}
+
+						// Read "<Aph_T ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph_T"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ExponentialDamage.ALPHA_T, Double.parseDouble(text));
+						}
+						
+						// Read "<Aph_C ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph_C"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ExponentialDamage.ALPHA_C, Double.parseDouble(text));
 						}
 						
 						// Read "<KAPPA_0 ...>" used in materials DamageMaterial
@@ -2364,6 +2410,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("CrossSection")) {
 							CrossSection csdg = new CrossSection();
 							dg = csdg;
+						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("Thickness")) {
+							Thickness csdg = new Thickness();
+							dg = csdg;
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
 							PrescribedDegeneration XFEMpdg = new XFEMPrescribedDegeneration();
 							dg = XFEMpdg;
@@ -2405,6 +2454,46 @@ public class PersistenceAsXML implements Persistence, Observer {
 											cm = new UCMSingleLoadingFunction();
 											((UnifiedConstitutiveModel)cm).setLabel("SLFOCM_SpaceFrame");
 											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFOCM_SpaceFrame");
+											((UnifiedConstitutiveModel)cm).setFilter(filter);
+											model.add(cm);
+										}
+									} else if (text.equals("SLFOCM_SpaceFrame")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new UCMSingleLoadingFunction();
+											((UnifiedConstitutiveModel)cm).setLabel("SLFOCM_SpaceFrame");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFOCM_SpaceFrame");
+											((UnifiedConstitutiveModel)cm).setFilter(filter);
+											model.add(cm);
+										}
+									} else if (text.equals("SLFOCM_Kirchhoff_Plate")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new UCMSingleLoadingFunction();
+											((UnifiedConstitutiveModel)cm).setLabel("SLFOCM_Kirchhoff_Plate");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFOCM_Kirchhoff_Plate");
+											((UnifiedConstitutiveModel)cm).setFilter(filter);
+											model.add(cm);
+										}
+									} else if (text.equals("SLFICM_ReissnerMindlin_Plate")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new UCMSingleLoadingFunction();
+											((UnifiedConstitutiveModel)cm).setLabel("SLFICM_ReissnerMindlin_Plate");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFICM_ReissnerMindlin_Plate");
+											((UnifiedConstitutiveModel)cm).setFilter(filter);
+											model.add(cm);
+										}
+									} else if (text.equals("MLFOCM_SCM_FD_KirchhoffPlate")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new UCMMultipleLoadingFunction();
+											((UnifiedConstitutiveModel)cm).setLabel("MLFOCM_SCM_FD_KirchhoffPlate");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("MLFOCM_SCM_FD_KirchhoffPlate");
+											((UnifiedConstitutiveModel)cm).setFilter(filter);
+											model.add(cm);
+										}
+									} else if (text.equals("MLFOCM_SCM_FD_ReissnerMindlinPlate")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new UCMMultipleLoadingFunction();
+											((UnifiedConstitutiveModel)cm).setLabel("MLFOCM_SCM_FD_ReissnerMindlinPlate");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("MLFOCM_SCM_FD_ReissnerMindlinPlate");
 											((UnifiedConstitutiveModel)cm).setFilter(filter);
 											model.add(cm);
 										}
@@ -2489,6 +2578,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 											((SIDamage) cm).setEquivalentStrain(eqv);
 											model.add(cm);
 										}
+									} else if (text.equals("SLFICM_Mazars")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new UCMSingleLoadingFunction();
+											((UnifiedConstitutiveModel)cm).setLabel("SLFICM_Mazars");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFICM_Mazars");
+											((UnifiedConstitutiveModel)cm).setFilter(filter);
+											model.add(cm);
+										}
 									} else if (text.equals("SLFICM_MazarsLemaitre")) {
 										if (model.getConstitutiveModel(text) == null) {
 											cm = new UCMSingleLoadingFunction();
@@ -2513,51 +2610,30 @@ public class PersistenceAsXML implements Persistence, Observer {
 											((UnifiedConstitutiveModel)cm).setFilter(filter);
 											model.add(cm);
 										}
-									} else if (text.equals("SLFICM_SIDamage")) {
+									} else if (text.equals("SLFICM_SIDamage_DeBorst")) {
 										if (model.getConstitutiveModel(text) == null) {
 											cm = new UCMSingleLoadingFunction();
-											((UnifiedConstitutiveModel)cm).setLabel("SLFICM_SIDamage");
-											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFICM_SIDamage");
+											((UnifiedConstitutiveModel)cm).setLabel("SLFICM_SIDamage_DeBorst");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFICM_SIDamage_DeBorst");
 											((UnifiedConstitutiveModel)cm).setFilter(filter);
 											model.add(cm);
 										}
-									} else if (text.equals("SLFOCM_SODamage_EPT")) {
+									} else if (text.equals("SLFOCM_SODamage_DeBorst")) {
 										if (model.getConstitutiveModel(text) == null) {
+											String cmLabel = "SLFOCM_SODamage_DeBorst"+"_"+model.getGlobalAnalysisModel().getLabel();
 											cm = new UCMSingleLoadingFunction();
-											((UnifiedConstitutiveModel)cm).setLabel("SLFOCM_SODamage_EPT");
-											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFOCM_SODamage_EPT");
+											((UnifiedConstitutiveModel)cm).setLabel("SLFOCM_SODamage_DeBorst");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter(cmLabel);
 											((UnifiedConstitutiveModel)cm).setFilter(filter);
 											model.add(cm);
 										}
-									} else if (text.equals("MLFOCM_SCM_FD_PlaneStress")) {
+									} 
+									else if (text.equals("MLFOCM_SCM_FD")) {
 										if (model.getConstitutiveModel(text) == null) {
+											String cmLabel = "MLFOCM_SCM_FD"+"_"+model.getGlobalAnalysisModel().getLabel();
 											cm = new UCMMultipleLoadingFunction();
-											((UnifiedConstitutiveModel)cm).setLabel("MLFOCM_SCM_FD_PlaneStress");
-											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("MLFOCM_SCM_FD_PlaneStress");
-											((UnifiedConstitutiveModel)cm).setFilter(filter);
-											model.add(cm);
-										}
-									} else if (text.equals("MLFOCM_SCM_FD_PlaneStrain")) {
-										if (model.getConstitutiveModel(text) == null) {
-											cm = new UCMMultipleLoadingFunction();
-											((UnifiedConstitutiveModel)cm).setLabel("MLFOCM_SCM_FD_PlaneStrain");
-											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("MLFOCM_SCM_FD_PlaneStrain");
-											((UnifiedConstitutiveModel)cm).setFilter(filter);
-											model.add(cm);
-										}
-									} else if (text.equals("MLFOCM_SCM_FD_Axisymmetric")) {
-										if (model.getConstitutiveModel(text) == null) {
-											cm = new UCMMultipleLoadingFunction();
-											((UnifiedConstitutiveModel)cm).setLabel("MLFOCM_SCM_FD_Axisymmetric");
-											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("MLFOCM_SCM_FD_Axisymmetric");
-											((UnifiedConstitutiveModel)cm).setFilter(filter);
-											model.add(cm);
-										}
-									}  else if (text.equals("MLFOCM_SCM_FD_Solid")) {
-										if (model.getConstitutiveModel(text) == null) {
-											cm = new UCMMultipleLoadingFunction();
-											((UnifiedConstitutiveModel)cm).setLabel("MLFOCM_SCM_FD_Solid");
-											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("MLFOCM_SCM_FD_Solid");
+											((UnifiedConstitutiveModel)cm).setLabel("MLFOCM_SCM_FD");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter(cmLabel);
 											((UnifiedConstitutiveModel)cm).setFilter(filter);
 											model.add(cm);
 										}
@@ -3521,7 +3597,15 @@ public class PersistenceAsXML implements Persistence, Observer {
 									((SIDamage) cm).setEquivalentStrain(eqv);
 									model.add(cm);
 								}
-							} else if (text.equals("SLFICM_MazarsLemaitre")) {
+							} else if (text.equals("SLFICM_Mazars")) {
+									if (model.getConstitutiveModel(text) == null) {
+										cm = new UCMSingleLoadingFunction();
+										((UnifiedConstitutiveModel)cm).setLabel("SLFICM_Mazars");
+										UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFICM_Mazars");
+										((UnifiedConstitutiveModel)cm).setFilter(filter);
+										model.add(cm);
+									}
+							 } else if (text.equals("SLFICM_MazarsLemaitre")) {
 								if (model.getConstitutiveModel(text) == null) {
 									cm = new UCMSingleLoadingFunction();
 									((UnifiedConstitutiveModel)cm).setLabel("SLFICM_MazarsLemaitre");
@@ -3545,51 +3629,30 @@ public class PersistenceAsXML implements Persistence, Observer {
 									((UnifiedConstitutiveModel)cm).setFilter(filter);
 									model.add(cm);
 								}
-							} else if (text.equals("SLFICM_SIDamage")) {
+							} else if (text.equals("SLFICM_SIDamage_DeBorst")) {
 								if (model.getConstitutiveModel(text) == null) {
 									cm = new UCMSingleLoadingFunction();
-									((UnifiedConstitutiveModel)cm).setLabel("SLFICM_SIDamage");
-									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFICM_SIDamage");
+									((UnifiedConstitutiveModel)cm).setLabel("SLFICM_SIDamage_DeBorst");
+									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFICM_SIDamage_DeBorst");
 									((UnifiedConstitutiveModel)cm).setFilter(filter);
 									model.add(cm);
 								}
-							} else if (text.equals("SLFOCM_SODamage_EPT")) {
+							} else if (text.equals("SLFOCM_SODamage_DeBorst")) {
 								if (model.getConstitutiveModel(text) == null) {
+									String cmLabel = "SLFOCM_SODamage_DeBorst"+"_"+model.getGlobalAnalysisModel().getLabel();
 									cm = new UCMSingleLoadingFunction();
-									((UnifiedConstitutiveModel)cm).setLabel("SLFOCM_SODamage_EPT");
-									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFOCM_SODamage_EPT");
+									((UnifiedConstitutiveModel)cm).setLabel("SLFOCM_SODamage_DeBorst");
+									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter(cmLabel);
 									((UnifiedConstitutiveModel)cm).setFilter(filter);
 									model.add(cm);
 								}
-							} else if (text.equals("MLFOCM_SCM_FD_PlaneStress")) {
+							} 
+							else if (text.equals("MLFOCM_SCM_FD")) {
 								if (model.getConstitutiveModel(text) == null) {
+									String cmLabel = "MLFOCM_SCM_FD"+"_"+model.getGlobalAnalysisModel().getLabel();
 									cm = new UCMMultipleLoadingFunction();
-									((UnifiedConstitutiveModel)cm).setLabel("MLFOCM_SCM_FD_PlaneStress");
-									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("MLFOCM_SCM_FD_PlaneStress");
-									((UnifiedConstitutiveModel)cm).setFilter(filter);
-									model.add(cm);
-								}
-							} else if (text.equals("MLFOCM_SCM_FD_PlaneStrain")) {
-								if (model.getConstitutiveModel(text) == null) {
-									cm = new UCMMultipleLoadingFunction();
-									((UnifiedConstitutiveModel)cm).setLabel("MLFOCM_SCM_FD_PlaneStrain");
-									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("MLFOCM_SCM_FD_PlaneStrain");
-									((UnifiedConstitutiveModel)cm).setFilter(filter);
-									model.add(cm);
-								}
-							} else if (text.equals("MLFOCM_SCM_FD_Axisymmetric")) {
-								if (model.getConstitutiveModel(text) == null) {
-									cm = new UCMMultipleLoadingFunction();
-									((UnifiedConstitutiveModel)cm).setLabel("MLFOCM_SCM_FD_Axisymmetric");
-									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("MLFOCM_SCM_FD_Axisymmetric");
-									((UnifiedConstitutiveModel)cm).setFilter(filter);
-									model.add(cm);
-								}
-							} else if (text.equals("MLFOCM_SCM_FD_Solid")) {
-								if (model.getConstitutiveModel(text) == null) {
-									cm = new UCMMultipleLoadingFunction();
-									((UnifiedConstitutiveModel)cm).setLabel("MLFOCM_SCM_FD_Solid");
-									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("MLFOCM_SCM_FD_Solid");
+									((UnifiedConstitutiveModel)cm).setLabel("MLFOCM_SCM_FD");
+									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter(cmLabel);
 									((UnifiedConstitutiveModel)cm).setFilter(filter);
 									model.add(cm);
 								}

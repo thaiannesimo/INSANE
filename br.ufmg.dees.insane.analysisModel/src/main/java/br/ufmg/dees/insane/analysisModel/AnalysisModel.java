@@ -97,18 +97,25 @@ public abstract class AnalysisModel implements Serializable {
 	 * @param tensor The tensor to be reduced.
 	 * @return The matrix representing the transformation between dual internal variable and the internal variable (D) 
 	 */
-	public IMatrix getReducedTensor(Tensor tensor) {
+	public IMatrix reduceToMatrix(Tensor tensor) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
 	/** 
 	 * Mounts the compliance matrix of the material properties for the analysis model type.
 	 * @param e The matrix of material properties.
-	 * @param eo Young modulus.
-	 * @param poisson Poisson modulus.
 	 * @return The matrix representing the transformation between dual internal variable and the internal variable (D) 
 	 */
-	public IMatrix getCompliance(IMatrix e, double eo, double poisson) {
+	public IMatrix getCompliance(IMatrix e) {
+		throw new UnsupportedOperationException("Operation not supported");	
+	}
+	
+	/** 
+	 * Mounts the compliance matrix of the material properties for the analysis model type.
+	 * @param e The matrix of material properties.
+	 * @return The matrix representing the transformation between dual internal variable and the internal variable (D) 
+	 */
+	public Tensor getComplianceTensor(IMatrix e) {
 		throw new UnsupportedOperationException("Operation not supported");	
 	}
 	

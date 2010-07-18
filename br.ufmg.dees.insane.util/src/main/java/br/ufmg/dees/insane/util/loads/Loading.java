@@ -55,6 +55,13 @@ public class Loading implements Serializable {
 	/** The constructor.
 	 * @param id the loading name
 	 */
+	public Loading() {
+
+	}	
+	
+	/** The constructor.
+	 * @param id the loading name
+	 */
 	public Loading(String id) {
 		this.id = id;
 		this.nodalLoads = new HashMap<String, DoublePointValues>();
@@ -62,7 +69,7 @@ public class Loading implements Serializable {
 		this.preStrains = new HashMap<String, DoublePointValues>();
 		this.initialEquivalentNodalLoads = new HashMap<String, DoublePointValues>();
 		this.temperature = new HashMap<String, DoublePointValues>(); 
-	}	
+	}
 	
 	/**
 	 * @return the temperature

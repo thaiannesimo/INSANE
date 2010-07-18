@@ -39,12 +39,28 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
  * @author Jamile Fuina
  * @since 12/06/2008
  */
-public class Steel extends Material {
+public class Steel extends Material implements Damagable {
 	
 	
 	private static final long serialVersionUID = 1L;
 	/** The yielding stress of this Material.*/
 	public static final String YIELDING = "YIELDING";
+	
+	public double getDamageS(double eps) {
+		throw new UnsupportedOperationException("This is not a valid parameter!");
+	}
+
+	public double getDamageT(double eps) {
+		throw new UnsupportedOperationException("This is not a valid parameter!");
+	}
+
+	public double getDamageS(double eps, double alpha, double betha, double ko) {
+		throw new UnsupportedOperationException("This is not a valid parameter!");
+	}
+
+	public double getDamageT(double eps, double alpha, double betha, double ko) {
+		throw new UnsupportedOperationException("This is not a valid parameter!");
+	}
 	
 	/** {@inheritDoc} */
 	@Override

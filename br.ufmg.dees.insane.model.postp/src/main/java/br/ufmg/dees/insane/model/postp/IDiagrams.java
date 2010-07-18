@@ -25,11 +25,21 @@
  */
 package br.ufmg.dees.insane.model.postp;
 
+import java.awt.Frame;
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.ListIterator;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.PointValueArray;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
 /**
  * 
@@ -42,8 +52,8 @@ public class IDiagrams implements Serializable {
 	
 	private String[] forceLabels;
 	private StringPointValues displacementLabels;
-	IVector globalDisp;
-	IMatrix t;
+	private IVector globalDisp;
+	private IMatrix t;
 
 	/** 
 	 * The default constructor. 
@@ -51,7 +61,7 @@ public class IDiagrams implements Serializable {
 	public IDiagrams() {
 		
 	}
-//
+
 //	/**
 //	 * Returns this FrameElement's displacement Diagrams.
 //	 * @param forceDiagrams The force diagrams
@@ -125,7 +135,7 @@ public class IDiagrams implements Serializable {
 //					forcesB.setPoint(force.get(i + 1));
 //				}
 //				double dX = forcesB.getPoint().getX() - forcesA.getPoint().getX();
-//				displacementsB = ((FrameElmAnalysis) this.getAnalysisModel()).getLocalSectionDisplacements(dX, forcesA, forcesB, localDisp, displacementsA, this.getPropertiesArray());
+//				displacementsB = this.getLocalSectionDisplacements(dX, forcesA, forcesB, localDisp, displacementsA, this.getPropertiesArray());
 //
 //				// put the displacements into the map
 //				for (int k = 0; k < displacementsB.getSize(); k++) {
@@ -206,7 +216,7 @@ public class IDiagrams implements Serializable {
 //		double x = 0.0;
 //		for (int i = 0; i < nPoints; i++) {
 //			// calculates the forces at section x
-//			IVector forces = ((FrameElmAnalysis) this.getAnalysisModel()).getLocalSectionForces(x, initialForces, pointForces, lineForces);
+//			IVector forces = this.getLocalSectionForces(x, initialForces, pointForces, lineForces);
 //			// puts the forces at section x into the map according with the
 //			// label
 //			for (int j = 0; j < forces.getSize(); j++) {
@@ -241,5 +251,40 @@ public class IDiagrams implements Serializable {
 //		return prop;
 //	}
 
+	/** 
+	 * Returns the forces in a cross section of a bar, accordingly to this AnalysisModel type.
+	 * @param x The position of the section, in local coordinate system.
+	 * @param ifs The forces at the ends of the bar.
+	 * @param pfs The point forces in the bar.
+	 * @param lfs The line (only linear) forces in the bar.
+	 * @return The forces in a cross section of a bar, accordingly to this AnalysisModel type.
+	 */
+	public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs, ArrayList<PointValueArray> lfs){
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Returns the displacements at a section B of a bar, given the data at section A.
+	 * @param dX The distance between the two sections.
+	 * @param fA The forces at section A.
+	 * @param fB The forces at section B.
+	 * @param dN The displacements of the nodes
+	 * @param dA The displacements at section A.
+	 * @param ps The geometric and material properties of the bar
+	 * @return The displacements at a section B of a bar, given the data at section A.
+	 */
+	public PointValues getLocalSectionDisplacements(double dX, PointValues fA, PointValues fB, IVector dN, PointValues dA, double[] ps) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	
+	/** 
+	 * Returns a list of points in it's final position.
+	 * @param displacementDiagrams The displacements of a set of points.
+	 * @return A list of points in it's final position.
+	 */
+	public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams){
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 	
 } //end of this class

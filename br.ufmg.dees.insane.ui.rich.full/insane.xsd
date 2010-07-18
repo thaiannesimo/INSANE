@@ -255,8 +255,14 @@
 				<xs:element minOccurs="0" ref="KC"/>
 				<xs:element minOccurs="0" ref="KT"/>
 				<xs:element minOccurs="0" ref="Betha"/>
+				<xs:element minOccurs="0" ref="Betha_T"/>
+				<xs:element minOccurs="0" ref="Betha_C"/>
 				<xs:element minOccurs="0" ref="Aph"/>
+				<xs:element minOccurs="0" ref="Aph_T"/>
+				<xs:element minOccurs="0" ref="Aph_C"/>
 				<xs:element minOccurs="0" ref="KAPPA_0"/>
+				<xs:element minOccurs="0" ref="KAPPA_0_T"/>
+				<xs:element minOccurs="0" ref="KAPPA_0_C"/>
 				<xs:element minOccurs="0" ref="FractureEnergy"/>
 				<xs:element minOccurs="0" ref="TensileStrength"/>
 				<xs:element minOccurs="0" ref="InitialCrackShearStiffness"/>
@@ -343,8 +349,14 @@
 	<xs:element name="KC" type="xs:double"/>
 	<xs:element name="KT" type="xs:double"/>
 	<xs:element name="Betha" type="xs:double"/>
+	<xs:element name="Betha_T" type="xs:double"/>
+	<xs:element name="Betha_C" type="xs:double"/>
 	<xs:element name="Aph" type="xs:double"/>
+	<xs:element name="Aph_T" type="xs:double"/>
+	<xs:element name="Aph_C" type="xs:double"/>
 	<xs:element name="KAPPA_0" type="xs:double"/>
+	<xs:element name="KAPPA_0_T" type="xs:double"/>
+	<xs:element name="KAPPA_0_C" type="xs:double"/>
 	<xs:element name="FractureEnergy" type="xs:double"/>
 	<xs:element name="TensileStrength" type="xs:double"/>
 	<xs:element name="InitialCrackShearStiffness" type="xs:double"/>

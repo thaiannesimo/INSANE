@@ -135,10 +135,25 @@ public abstract class ContinuousPointModel {
 	 */
 	public abstract IMatrix getInternalVariablesTensor(IVector a, IMatrix b);
 
+	/**
+	 * @param a the internal variable vector.
+	 * @return the active internal variable tensor.
+	 */
+	public IMatrix getActiveInternalVariablesTensor(IVector a) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * @param eigenVectors
+	 * @return The strain transformation matrix. 
+	 */
+	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 	
 	/** Reduce a tensor to a matrix.
 	 * @param tensor the tensor to be reduced.
 	 * @return the matrix correspondent to tensor
 	 */
-	public abstract IMatrix getReducedTensor(Tensor tensor);
+	public abstract IMatrix reduceToMatrix(Tensor tensor);
 }

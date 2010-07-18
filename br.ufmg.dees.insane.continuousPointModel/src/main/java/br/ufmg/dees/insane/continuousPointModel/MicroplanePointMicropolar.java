@@ -174,7 +174,7 @@ public class MicroplanePointMicropolar extends MicroplanePoint {
 	
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getReducedTensor(Tensor tensor){
+	public IMatrix reduceToMatrix(Tensor tensor){
 		return null;
 	}
 	

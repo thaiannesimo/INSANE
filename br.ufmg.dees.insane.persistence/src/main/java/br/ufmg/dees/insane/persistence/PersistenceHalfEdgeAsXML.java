@@ -101,8 +101,8 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.material.Concrete;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
-import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
+import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
@@ -116,13 +116,20 @@ import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.iterativeStrategy.DisplacementControl;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.loads.DomainLineLoad;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
+import br.ufmg.dees.insane.util.loads.DomainPontualLoad;
 import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
+import br.ufmg.dees.insane.util.scalarFunction.HarmonicFunction;
+import br.ufmg.dees.insane.util.scalarFunction.RampFunction;
+import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
 /**
  * 
@@ -203,7 +210,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 		fillMaterialsListFromFile(fileName, root, ns);
 		fillCrossSetionsListFromFile(fileName, root, ns);
 		fillElementsListFromFile(fileName, root, ns);
-		//fillLoadingsFromFile(fileName);
+		fillLoadingsFromFile(fileName, root, ns);
 	}
 
 	/**
@@ -211,7 +218,6 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
 	 */
-//	@SuppressWarnings("unchecked")
 	public void fillModelFromFile(String fileName, OMElement root, String ns) throws Exception {
 		// All the classes which will be instantiated are declared here
 		 heModel = new HalfEdgeDataStructure();
@@ -1104,8 +1110,10 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							heModel.setValue("Material"+"-"+label, "FMBMTrilinear");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMStandardTrilinear")) {
 							heModel.setValue("Material"+"-"+label, "FMBMStandardTrilinear");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("DamageMaterial")) {
-							heModel.setValue("Material"+"-"+label, "DamageMaterial");
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamage")) {
+							heModel.setValue("Material"+"-"+label, "ExponentialDamage");
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("MazarsDamage")) {
+							heModel.setValue("Material"+"-"+label, "MazarsDamage");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteCohesiveCrack")) {
 							heModel.setValue("Material"+"-"+label, "ConcreteCohesiveCrack");
 						} else {
@@ -1614,6 +1622,19 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							heModel.setValue(label+"-"+ExponentialDamage.KAPPA_0, Double.parseDouble(text));
 						}
+						// Read "<KAPPA_0_T ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0_T"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							heModel.setValue(label+"-"+ExponentialDamage.KAPPA_0_T, Double.parseDouble(text));
+						}
+						// Read "<KAPPA_0_C ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0_C"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							heModel.setValue(label+"-"+ExponentialDamage.KAPPA_0_C, Double.parseDouble(text));
+						}
+						
 						// Read "<E2 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E2"));
 						if (!(xmlElement == null)) {
@@ -1638,11 +1659,38 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							heModel.setValue(label+"-"+ExponentialDamage.BETHA, Double.parseDouble(text));
 						}
+						
+						// Read "<Betha_T ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha_T"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							heModel.setValue(label+"-"+ExponentialDamage.BETHA_T, Double.parseDouble(text));
+						}
+						
+						// Read "<Betha_C ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha_C"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							heModel.setValue(label+"-"+ExponentialDamage.BETHA_C, Double.parseDouble(text));
+						}
+						
 						// Read "<Aph ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							heModel.setValue(label+"-"+ExponentialDamage.ALPHA, Double.parseDouble(text));
+						}
+						// Read "<Aph_T ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph_T"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							heModel.setValue(label+"-"+ExponentialDamage.ALPHA_T, Double.parseDouble(text));
+						}
+						// Read "<Aph_C ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph_C"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							heModel.setValue(label+"-"+ExponentialDamage.ALPHA_C, Double.parseDouble(text));
 						}
 						// Read "<KAPPA_0 ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0"));
@@ -1684,7 +1732,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	 */
 	@SuppressWarnings("unchecked")
 	public void fillCrossSetionsListFromFile(String fileName, OMElement root, String ns) throws Exception {
-		//todos os labels das degenera��es existentes no modelo.
+		//todos os labels das degeneracoes existentes no modelo.
 		ArrayList<String> degenerationsList = new ArrayList<String>();
 		String label = "";
 
@@ -1722,6 +1770,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							heModel.setValue("Degeneration"+"-"+label, "MicroplaneDegenerationMicropolarSimo");
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("CrossSection")) {
 							heModel.setValue("Degeneration"+"-"+label, "CrossSection");
+						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("Thickness")) {
+							heModel.setValue("Degeneration"+"-"+label, "Thickness");
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
 							heModel.setValue("Degeneration"+"-"+label, "XFEMPrescribedDegeneration");
 						} else {
@@ -1753,6 +1803,16 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 									if (text.equals("LinearElasticConstModel")) {
 										
 									} else if (text.equals("OnePointConstModel")) {
+										
+									} else if (text.equals("SLFOCM_SpaceFrame")) {
+										
+									} else if (text.equals("SLFOCM_Kirchhoff_Plate")) {
+										
+									} else if (text.equals("SLFICM_ReissnerMindlin_Plate")) {
+										
+									} else if (text.equals("MLFOCM_SCM_FD_KirchhoffPlate")) {
+										
+									} else if (text.equals("MLFOCM_SCM_FD_ReissnerMindlinPlate")) {
 										
 									} else if (text.equals("VonMisesConstModel")) {
 										
@@ -1812,9 +1872,9 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "Area"));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
-									StringTokenizer stk1 = new StringTokenizer(text, " ");
-									double dy = Double.parseDouble(stk1.nextToken());
-									double dz = Double.parseDouble(stk1.nextToken());
+//									StringTokenizer stk1 = new StringTokenizer(text, " ");
+//									double dy = Double.parseDouble(stk1.nextToken());
+//									double dz = Double.parseDouble(stk1.nextToken());
 								
 								} // end of Read "<Area ...>"
 							} // end of Read each "<DegenerationPoint ...>"
@@ -2625,24 +2685,21 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							} else if (text.equals("SIDamage")) {
 								solid.setValue("ConstitutiveModel"+"-"+label, "SIDamage");
 								solid.setValue("EquivalenteStrain"+"-"+label, "MazarsEquivalenteStrain");
+							} else if (text.equals("SLFICM_Mazars")) {
+								solid.setValue("ConstitutiveModel"+"-"+label, "SLFICM_Mazars");
 							} else if (text.equals("SLFICM_MazarsLemaitre")) {
 								solid.setValue("ConstitutiveModel"+"-"+label, "SLFICM_MazarsLemaitre");
 							} else if (text.equals("SLFICM_SimoJu")) {
 								solid.setValue("ConstitutiveModel"+"-"+label, "SLFICM_SimoJu");
 							} else if (text.equals("SLFICM_Ju")) {
 								solid.setValue("ConstitutiveModel"+"-"+label, "SLFICM_Ju");
-							} else if (text.equals("SLFICM_SIDamage")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "SLFICM_SIDamage");
-							} else if (text.equals("SLFOCM_SODamage_EPT")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "SLFOCM_SODamage_EPT");
-							} else if (text.equals("MLFOCM_SCM_FD_PlaneStress")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "MLFOCM_SCM_FD_PlaneStress");
-							} else if (text.equals("MLFOCM_SCM_FD_PlaneStrain")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "MLFOCM_SCM_FD_PlaneStrain");
-							} else if (text.equals("MLFOCM_SCM_FD_Solid")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "MLFOCM_SCM_FD_Axisymmetric");
-							} else if (text.equals("MLFOCM_SCM_FD_Axisymmetric")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "MLFOCM_SCM_FD_Solid");
+							} else if (text.equals("SLFICM_SIDamage_DeBorst")) {
+								solid.setValue("ConstitutiveModel"+"-"+label, "SLFICM_SIDamage_DeBorst");
+							} else if (text.equals("SLFOCM_SODamage_DeBorst")) {
+								solid.setValue("ConstitutiveModel"+"-"+label, "SLFOCM_SODamage_DeBorst");
+							} 
+							else if (text.equals("MLFOCM_SCM_FD")) {
+								solid.setValue("ConstitutiveModel"+"-"+label, "MLFOCM_SCM_FD");
 							} else {
 								solid.setValue("ConstitutiveModel"+"-"+label, text);
 								//throw new Exception("Invalid ConstitutiveModel");
@@ -2982,7 +3039,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 		}
 
 	}
-
+	
 	/**
 	 * This method fill the loadings.
 	 * @param fileName the with data.
@@ -2991,23 +3048,26 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	@SuppressWarnings("unchecked")
 	public void fillLoadingsFromFile(String fileName, OMElement root, String ns) throws Exception {
 		// All the classes which will be instantiated are declared here
-//		Node node;
-//
-//		Element elm;
-//
-		Loading load;
-//
-//		LoadCombination loadComb;
-//
-//		ScalarFunction scalarFunction;
-//
+		ArrayList<Loading> loadingList = new ArrayList<Loading>();
+		
+		ArrayList<DomainLoad> domainLoads = new ArrayList<DomainLoad>();
+		
+		Loading loading;
+		
+		ArrayList<LoadCombination> loadCombs = new ArrayList<LoadCombination>();
+		
+		LoadCombination loadComb;
+
+		ArrayList<ScalarFunction> scalarFunctions = new ArrayList<ScalarFunction>();
+		
+		ScalarFunction scalarFunction;
+
 		LoadCase loadCas;
-//
+
 		PointLoad ptLoad;
-//
-//		ElementLoad elmLoad;
 
 		try {
+			
 			String text;
 
 			OMElement xmlElement;
@@ -3016,12 +3076,13 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 			// Read "<LoadingList ...>"
 			OMElement loadingListElement = root.getFirstChildWithName(new QName(ns, "LoadingList"));
 			if (!(loadingListElement == null)) {
+				loadingList = new ArrayList<Loading>();
 				Iterator loadingListIter = loadingListElement.getChildElements();
 				while (loadingListIter.hasNext()) {
 					OMElement loadingNode = (OMElement) loadingListIter.next();
 					// read each Loading
 					if (!(loadingNode == null) && (loadingNode.getLocalName().trim().equals("Loading"))) {
-						load = new Loading(loadingNode.getAttributeValue(new QName(null, "label")).trim());
+						loading = new Loading(loadingNode.getAttributeValue(new QName(null, "label")).trim());
 						// read all Loads
 						Iterator loadIter = loadingNode.getChildElements();
 						while (loadIter.hasNext()) {
@@ -3029,40 +3090,40 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							xmlElement = (OMElement) loadIter.next();
 							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("NodeLoad"))) {
 								text = xmlElement.getText().trim();
-								String nodeID = xmlElement.getAttributeValue(new QName(null, "node")).trim();
-								Vertex v = verticesMap.get(nodeID);
+								String nodeLabel = xmlElement.getAttributeValue(new QName(null, "node")).trim();
 								StringTokenizer stk = new StringTokenizer(text, " ");
 								DoublePointValues dpv = new DoublePointValues();
 								int cont = stk.countTokens();
 								for (int i = 0; i < cont; i++) {
 									dpv.addPointValue(Double.parseDouble(stk.nextToken()));
 								}
-								v.setValue("Load", dpv);
+								HashMap<String, DoublePointValues> nodalLoads = new HashMap<String, DoublePointValues>();
+								nodalLoads.put(nodeLabel, dpv);
+								loading.setNodalLoads(nodalLoads);
 							} // end of Read each "<NodeLoad ...>"
 
-//							// Read <InitialEquivalentNodalLoad>
-//							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("InitialEquivalentNodalLoad"))) {
-//								Element elmElm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
-//								InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
-//								iniEqLoad.setElement(elmElm);
-//								iniEqLoad.setNodeLabel(xmlElement.getAttributeValue(new QName(null, "node")).trim());
-//								text = xmlElement.getText().trim();
-//								StringTokenizer stk = new StringTokenizer(text, " ");
-//								DoublePointValues dpv = new DoublePointValues();
-//								int cont = stk.countTokens();
-//								for (int i = 0; i < cont; i++) {
-//									dpv.addPointValue(Double.parseDouble(stk.nextToken()));
-//								}
-//								iniEqLoad.setLoad(dpv);
-//								load.addInitialEquivalentNodalLoad(iniEqLoad);
-//							} // End of <InitialEquivalentNodalLoad>
+							// Read <InitialEquivalentNodalLoad>
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("InitialEquivalentNodalLoad"))) {
+								text = xmlElement.getText().trim();
+								//String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+								String nodeLabel = xmlElement.getAttributeValue(new QName(null, "node")).trim();
+								
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								DoublePointValues dpv = new DoublePointValues();
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+								}
+								HashMap<String, DoublePointValues> initialEquivalentNodalLoads = new HashMap<String, DoublePointValues>();
+								initialEquivalentNodalLoads.put(nodeLabel, dpv);
+								loading.setNodalLoads(initialEquivalentNodalLoads);
+								
+							} // End of <InitialEquivalentNodalLoad>
 
 							// Read each "<PointLoad ...>"
-							DomainLoad domainLoad = new DomainLoad();
-							String elmID = "";
 							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("PointLoad"))) {
 								text = xmlElement.getText().trim();
-								elmID = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+								String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
 								ptLoad = new PointLoad();
 								OMElement coords = xmlElement.getFirstChildWithName(new QName(ns, "Point"));
 								if (!(coords == null)) {
@@ -3084,257 +3145,284 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 									}
 									ptLoad.setLoad(dpv);
 								}
-								domainLoad.getList().add(ptLoad);
+								DomainPontualLoad domainPontualLoad = new DomainPontualLoad();
+								domainPontualLoad.getList().add(ptLoad);
+								domainLoads.add(domainPontualLoad);
+								loading.getElementLoads().put(elmLabel, domainLoads);
 							} // end of Read each "<PointLoad ...>"
 
-//							// Read each "<LineLoad ...>"
-//							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineLoad"))) {
-//								text = xmlElement.getText().trim();
-//								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
-//								elmLoad = new ElementLineLoad();
-//								Iterator elmLoadIter = xmlElement.getChildElements();
-//								while (elmLoadIter.hasNext()) {
-//									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
-//									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointLoad"))) {
-//										text = xmlElement2.getText().trim();
-//										ptLoad = new PointLoad();
-//										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
-//										if (!(coords == null)) {
-//											text = coords.getText().trim();
-//											StringTokenizer stk = new StringTokenizer(text, " ");
-//											double x = Double.parseDouble(stk.nextToken());
-//											double y = Double.parseDouble(stk.nextToken());
-//											double z = Double.parseDouble(stk.nextToken());
-//											ptLoad.setCoord(new IPoint3d(x, y, z));
-//										}
-//										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Load"));
-//										if (!(loadValue == null)) {
-//											text = loadValue.getText().trim();
-//											StringTokenizer stk = new StringTokenizer(text, " ");
-//											DoublePointValues dpv = new DoublePointValues();
-//											int cont = stk.countTokens();
-//											for (int i = 0; i < cont; i++) {
-//												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
-//											}
-//											ptLoad.setLoad(dpv);
-//										}
-//										elmLoad.add(ptLoad);
-//									}
-//								}
-//								elmLoad.initShape();
-//								load.addLineLoad(elm, elmLoad);
-//							} // end of Read each "<LineLoad ...>"
-//
-//							// Read each "<AreaLoad ...>"
-//							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("AreaLoad"))) {
-//								text = xmlElement.getText().trim();
-//								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
-//								elmLoad = new ElementAreaLoad();
-//								Iterator elmLoadIter = xmlElement.getChildElements();
-//								while (elmLoadIter.hasNext()) {
-//									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
-//									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointLoad"))) {
-//										text = xmlElement2.getText().trim();
-//										ptLoad = new PointLoad();
-//										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
-//										if (!(coords == null)) {
-//											text = coords.getText().trim();
-//											StringTokenizer stk = new StringTokenizer(text, " ");
-//											double x = Double.parseDouble(stk.nextToken());
-//											double y = Double.parseDouble(stk.nextToken());
-//											double z = Double.parseDouble(stk.nextToken());
-//											ptLoad.setCoord(new IPoint3d(x, y, z));
-//										}
-//										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Load"));
-//										if (!(loadValue == null)) {
-//											text = loadValue.getText().trim();
-//											StringTokenizer stk = new StringTokenizer(text, " ");
-//											DoublePointValues dpv = new DoublePointValues();
-//											int cont = stk.countTokens();
-//											for (int i = 0; i < cont; i++) {
-//												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
-//											}
-//											ptLoad.setLoad(dpv);
-//										}
-//										elmLoad.add(ptLoad);
-//									}
-//								}
-//								elmLoad.initShape();
-//								load.addAreaLoad(elm, elmLoad);
-//							} // end of Read each "<AreaLoad ...>"
-//
-//							// Read each "<VolumeLoad ...>"
-//							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("VolumeLoad"))) {
-//								text = xmlElement.getText().trim();
-//								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
-//								elmLoad = new ElementVolumeLoad();
-//								Iterator elmLoadIter = xmlElement.getChildElements();
-//								while (elmLoadIter.hasNext()) {
-//									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
-//									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointLoad"))) {
-//										text = xmlElement2.getText().trim();
-//										ptLoad = new PointLoad();
-//										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
-//										if (!(coords == null)) {
-//											text = coords.getText().trim();
-//											StringTokenizer stk = new StringTokenizer(text, " ");
-//											double x = Double.parseDouble(stk.nextToken());
-//											double y = Double.parseDouble(stk.nextToken());
-//											double z = Double.parseDouble(stk.nextToken());
-//											ptLoad.setCoord(new IPoint3d(x, y, z));
-//										}
-//										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Load"));
-//										if (!(loadValue == null)) {
-//											text = loadValue.getText().trim();
-//											StringTokenizer stk = new StringTokenizer(text, " ");
-//											DoublePointValues dpv = new DoublePointValues();
-//											int cont = stk.countTokens();
-//											for (int i = 0; i < cont; i++) {
-//												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
-//											}
-//											ptLoad.setLoad(dpv);
-//										}
-//										elmLoad.add(ptLoad);
-//									}
-//								}
-//								elmLoad.initShape();
-//								load.addVolumeLoad(elm, elmLoad);
-//							} // end of Read each "<AreaLoad ...>"
-//
-//							// Read each "<ThermalLoad ...>"
-//							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("ThermalLoad"))) {
-//								text = xmlElement.getText().trim();
-//								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
-//								StringTokenizer stk = new StringTokenizer(text, " ");
-//								DoublePointValues dpv = new DoublePointValues();
-//								int cont = stk.countTokens();
-//								for (int i = 0; i < cont; i++) {
-//									dpv.addPointValue(Double.parseDouble(stk.nextToken()));
-//								}
-//								load.setElmThermalLoad(elm, dpv);
-//							} // end of Read each "<ThermalLoad ...>"
+							// Read each "<LineLoad ...>"
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineLoad"))) {
+								ArrayList<PointLoad> pointsLoad = new ArrayList<PointLoad>();
+								text = xmlElement.getText().trim();
+								String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+								Iterator elmLoadIter = xmlElement.getChildElements();
+								while (elmLoadIter.hasNext()) {
+									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
+									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointLoad"))) {
+										text = xmlElement2.getText().trim();
+										ptLoad = new PointLoad();
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
+										if (!(coords == null)) {
+											text = coords.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											double x = Double.parseDouble(stk.nextToken());
+											double y = Double.parseDouble(stk.nextToken());
+											double z = Double.parseDouble(stk.nextToken());
+											ptLoad.setCoord(new IPoint3d(x, y, z));
+										}
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Load"));
+										if (!(loadValue == null)) {
+											text = loadValue.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											DoublePointValues dpv = new DoublePointValues();
+											int cont = stk.countTokens();
+											for (int i = 0; i < cont; i++) {
+												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+											}
+											ptLoad.setLoad(dpv);
+										}
+										pointsLoad.add(ptLoad);
+									}
+								}
+								DomainLineLoad domainLineLoad = new DomainLineLoad();
+								domainLineLoad.setList(pointsLoad);
+								domainLoads.add(domainLineLoad);
+								loading.getElementLoads().put(elmLabel, domainLoads);
+							} // end of Read each "<LineLoad ...>"
+
+							// Read each "<AreaLoad ...>"
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("AreaLoad"))) {
+								ArrayList<PointLoad> pointsLoad = new ArrayList<PointLoad>();
+								text = xmlElement.getText().trim();
+								String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+								Iterator elmLoadIter = xmlElement.getChildElements();
+								while (elmLoadIter.hasNext()) {
+									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
+									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointLoad"))) {
+										text = xmlElement2.getText().trim();
+										ptLoad = new PointLoad();
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
+										if (!(coords == null)) {
+											text = coords.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											double x = Double.parseDouble(stk.nextToken());
+											double y = Double.parseDouble(stk.nextToken());
+											double z = Double.parseDouble(stk.nextToken());
+											ptLoad.setCoord(new IPoint3d(x, y, z));
+										}
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Load"));
+										if (!(loadValue == null)) {
+											text = loadValue.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											DoublePointValues dpv = new DoublePointValues();
+											int cont = stk.countTokens();
+											for (int i = 0; i < cont; i++) {
+												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+											}
+											ptLoad.setLoad(dpv);
+										}
+										pointsLoad.add(ptLoad);
+									}
+								}
+								DomainLoad domainAreaLoad = new DomainLoad();
+								domainAreaLoad.setList(pointsLoad);
+								domainLoads.add(domainAreaLoad);
+								loading.getElementLoads().put(elmLabel, domainLoads);
+							} // end of Read each "<AreaLoad ...>"
+
+							// Read each "<VolumeLoad ...>"
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("VolumeLoad"))) {
+								ArrayList<PointLoad> pointsLoad = new ArrayList<PointLoad>();
+								text = xmlElement.getText().trim();
+								String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+								Iterator elmLoadIter = xmlElement.getChildElements();
+								while (elmLoadIter.hasNext()) {
+									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
+									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointLoad"))) {
+										text = xmlElement2.getText().trim();
+										ptLoad = new PointLoad();
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
+										if (!(coords == null)) {
+											text = coords.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											double x = Double.parseDouble(stk.nextToken());
+											double y = Double.parseDouble(stk.nextToken());
+											double z = Double.parseDouble(stk.nextToken());
+											ptLoad.setCoord(new IPoint3d(x, y, z));
+										}
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Load"));
+										if (!(loadValue == null)) {
+											text = loadValue.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											DoublePointValues dpv = new DoublePointValues();
+											int cont = stk.countTokens();
+											for (int i = 0; i < cont; i++) {
+												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+											}
+											ptLoad.setLoad(dpv);
+										}
+										pointsLoad.add(ptLoad);
+									}
+								}
+								DomainLoad domainVolumeLoad = new DomainLoad();
+								domainVolumeLoad.setList(pointsLoad);
+								domainLoads.add(domainVolumeLoad);
+								loading.getElementLoads().put(elmLabel, domainLoads);
+							} // end of Read each "<AreaLoad ...>"
+
+							// Read each "<ThermalLoad ...>"
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("ThermalLoad"))) {
+								text = xmlElement.getText().trim();
+								String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								DoublePointValues dpv = new DoublePointValues();
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+								}
+								
+								HashMap<String, DoublePointValues> thermalLoads = new HashMap<String, DoublePointValues>();
+								thermalLoads.put(elmLabel, dpv);
+								loading.setTemperature(thermalLoads);
+							} // end of Read each "<ThermalLoad ...>"
 
 						} // end of while (loadIter.hasNext())
-						//model.add(load);
+						loadingList.add(loading);
 					} // end of each Loading
 				} // end of while (LoadingListIter.hasNext())
 			} // end of LoadingListElement
 
 			// ***TAGS FOR LOADCOMBINATIONS DATA INPUT***
 
-//			// Read "<ScalarFunctions ...>"
-//			OMElement scalarFunctionsElement = root.getFirstChildWithName(new QName(ns, "ScalarFunctions"));
-//			if (!(scalarFunctionsElement == null)) {
-//				Iterator scalarFunctionsIter = scalarFunctionsElement.getChildElements();
-//				while (scalarFunctionsIter.hasNext()) {
-//					OMElement scalarFunctionNode = (OMElement) scalarFunctionsIter.next();
-//					// read each ScalarFunction
-//					if (!(scalarFunctionNode == null) && (scalarFunctionNode.getLocalName().trim().equals("ScalarFunction"))) {
-//						text = scalarFunctionNode.getAttributeValue(new QName(null, "type")).trim();
-//						String label = scalarFunctionNode.getAttributeValue(new QName(null, "label")).trim();
-//						scalarFunction = null;
-//						if (text.equals("ConstantFunction")) {
-//							if (model.getScalarFunction(label) == null) {
-//								scalarFunction = new ConstantFunction();
-//							}
-//						} else if (text.equals("RampFunction")) {
-//							if (model.getScalarFunction(label) == null) {
-//								scalarFunction = new RampFunction();
-//							}
-//						} else if (text.equals("HarmonicFunction")) {
-//							if (model.getScalarFunction(label) == null) {
-//								scalarFunction = new HarmonicFunction();
-//							}
-//						} else {
-//							throw new Exception("Invalid ScalarFunction Element");
-//						}
-//						scalarFunction.setLabel(label);
-//
-//						// Read "<Amplitude>"
-//						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Amplitude"));
-//						if (!(xmlElement == null)) {
-//							scalarFunction.setAmplitude(Double.parseDouble(xmlElement.getText().trim()));
-//						} // end of Read "<Amplitude>"
-//
-//						// Read "<PhaseAngle>"
-//						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "PhaseAngle"));
-//						if (!(xmlElement == null)) {
-//							scalarFunction.setPhaseAngle(Double.parseDouble(xmlElement.getText().trim()));
-//						} // end of Read "<PhaseAngle>"
-//
-//						// Read "<Period>"
-//						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Period"));
-//						if (!(xmlElement == null)) {
-//							scalarFunction.setPeriod(Double.parseDouble(xmlElement.getText().trim()));
-//						} // end of Read "<Period>"
-//
-//						// Read "<Frequency>"
-//						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Frequency"));
-//						if (!(xmlElement == null)) {
-//							((HarmonicFunction) scalarFunction).setFrequency(Double.parseDouble(xmlElement.getText().trim()));
-//						} // end of Read "<Frequency>"
-//
-//						// Read "<EndAmplitude>"
-//						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "EndAmplitude"));
-//						if (!(xmlElement == null)) {
-//							((RampFunction) scalarFunction).setEndAmplitude(Double.parseDouble(xmlElement.getText().trim()));
-//						} // end of Read "<EndAmplitude>"
-//
-//						// Read "<Duration>"
-//						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Duration"));
-//						if (!(xmlElement == null)) {
-//							((RampFunction) scalarFunction).setDuration(Double.parseDouble(xmlElement.getText().trim()));
-//						} // end of Read "<Duration>"
-//
-//						// Read "<FunctionStart>"
-//						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "FunctionStart"));
-//						if (!(xmlElement == null)) {
-//							scalarFunction.setStart(Double.parseDouble(xmlElement.getText().trim()));
-//						} // end of Read "<FunctionStart>"
-//
-//						// Read "<FunctionEnd>"
-//						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "FunctionEnd"));
-//						if (!(xmlElement == null)) {
-//							scalarFunction.setEnd(Double.parseDouble(xmlElement.getText().trim()));
-//						} // end of Read "<FunctionEnd>"
-//
-//						model.add(scalarFunction);
-//					} // end of read each ScalarFunction
-//				} // end of while (scalarFunctionsIter.hasNext())
-//			} // end of scalarFunctionsElement
-//
-//			// Read "<LoadCombinations ...>"
-//			OMElement loadCombinationsElement = root.getFirstChildWithName(new QName(ns, "LoadCombinations"));
-//			if (!(loadCombinationsElement == null)) {
-//				Iterator loadCombinationIter = loadCombinationsElement.getChildElements();
-//				while (loadCombinationIter.hasNext()) {
-//					OMElement loadCombinationNode = (OMElement) loadCombinationIter.next();
-//					// read each LoadCombination
-//					if (!(loadCombinationNode == null) && (loadCombinationNode.getLocalName().trim().equals("LoadCombination"))) {
-//						loadCas = null;
-//						loadComb = new LoadCombination();
-//						loadComb.setLabel(loadCombinationNode.getAttributeValue(new QName(null, "label")).trim());
-//						// read all LoadCases
-//						Iterator loadCaseIter = loadCombinationNode.getChildElements();
-//						while (loadCaseIter.hasNext()) {
-//							// Read each "<LoadCase ...>"
-//							xmlElement = (OMElement) loadCaseIter.next();
-//							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LoadCase"))) {
-//								text = xmlElement.getText().trim();
-//								loadCas = new LoadCase();
-//								loadCas.setLabel(xmlElement.getAttributeValue(new QName(null, "loading")).trim());
-//								loadCas.setIsIncremental(Boolean.parseBoolean(xmlElement.getAttributeValue(new QName(null, "inc")).trim()));
-//								loadCas.setScalarFunction(model.getScalarFunction(xmlElement.getAttributeValue(new QName(null, "scalarFunction")).trim()));
-//								loadComb.add(loadCas);
-//							} // end of Read each "<LoadCase ...>"
-//						} // end of while (LoadCaseIter.hasNext()) {
-//						model.add(loadComb);
-//					} // end of each LoadCombination
-//				} // end of while (LoadCombinationIter.hasNext()) {
-//			} // end of LoadCombinationsElement
+			// Read "<ScalarFunctions ...>"
+			OMElement scalarFunctionsElement = root.getFirstChildWithName(new QName(ns, "ScalarFunctions"));
+			if (!(scalarFunctionsElement == null)) {
+				scalarFunctions = new ArrayList<ScalarFunction>();
+				Iterator scalarFunctionsIter = scalarFunctionsElement.getChildElements();
+				while (scalarFunctionsIter.hasNext()) {
+					OMElement scalarFunctionNode = (OMElement) scalarFunctionsIter.next();
+					// read each ScalarFunction
+					if (!(scalarFunctionNode == null) && (scalarFunctionNode.getLocalName().trim().equals("ScalarFunction"))) {
+						text = scalarFunctionNode.getAttributeValue(new QName(null, "type")).trim();
+						String label = scalarFunctionNode.getAttributeValue(new QName(null, "label")).trim();
+						scalarFunction = null;
+						if (text.equals("ConstantFunction")) {
+								scalarFunction = new ConstantFunction();
+						} else if (text.equals("RampFunction")) {
+								scalarFunction = new RampFunction();
+						} else if (text.equals("HarmonicFunction")) {
+								scalarFunction = new HarmonicFunction();
+						} else {
+							throw new Exception("Invalid ScalarFunction Element");
+						}
+						scalarFunction.setLabel(label);
+
+						// Read "<Amplitude>"
+						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Amplitude"));
+						if (!(xmlElement == null)) {
+							scalarFunction.setAmplitude(Double.parseDouble(xmlElement.getText().trim()));
+						} // end of Read "<Amplitude>"
+
+						// Read "<PhaseAngle>"
+						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "PhaseAngle"));
+						if (!(xmlElement == null)) {
+							scalarFunction.setPhaseAngle(Double.parseDouble(xmlElement.getText().trim()));
+						} // end of Read "<PhaseAngle>"
+
+						// Read "<Period>"
+						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Period"));
+						if (!(xmlElement == null)) {
+							scalarFunction.setPeriod(Double.parseDouble(xmlElement.getText().trim()));
+						} // end of Read "<Period>"
+
+						// Read "<Frequency>"
+						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Frequency"));
+						if (!(xmlElement == null)) {
+							((HarmonicFunction) scalarFunction).setFrequency(Double.parseDouble(xmlElement.getText().trim()));
+						} // end of Read "<Frequency>"
+
+						// Read "<EndAmplitude>"
+						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "EndAmplitude"));
+						if (!(xmlElement == null)) {
+							((RampFunction) scalarFunction).setEndAmplitude(Double.parseDouble(xmlElement.getText().trim()));
+						} // end of Read "<EndAmplitude>"
+
+						// Read "<Duration>"
+						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Duration"));
+						if (!(xmlElement == null)) {
+							((RampFunction) scalarFunction).setDuration(Double.parseDouble(xmlElement.getText().trim()));
+						} // end of Read "<Duration>"
+
+						// Read "<FunctionStart>"
+						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "FunctionStart"));
+						if (!(xmlElement == null)) {
+							scalarFunction.setStart(Double.parseDouble(xmlElement.getText().trim()));
+						} // end of Read "<FunctionStart>"
+
+						// Read "<FunctionEnd>"
+						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "FunctionEnd"));
+						if (!(xmlElement == null)) {
+							scalarFunction.setEnd(Double.parseDouble(xmlElement.getText().trim()));
+						} // end of Read "<FunctionEnd>"
+
+						scalarFunctions.add(scalarFunction);
+					} // end of read each ScalarFunction
+				} // end of while (scalarFunctionsIter.hasNext())
+			} // end of scalarFunctionsElement
+			
+			// Read "<LoadCombinations ...>"
+			OMElement loadCombinationsElement = root.getFirstChildWithName(new QName(ns, "LoadCombinations"));
+			if (!(loadCombinationsElement == null)) {
+				Iterator loadCombinationIter = loadCombinationsElement.getChildElements();
+				while (loadCombinationIter.hasNext()) {
+					OMElement loadCombinationNode = (OMElement) loadCombinationIter.next();
+					// read each LoadCombination
+					if (!(loadCombinationNode == null) && (loadCombinationNode.getLocalName().trim().equals("LoadCombination"))) {
+						loadCas = null;
+						loadComb = new LoadCombination();
+						loadComb.setLabel(loadCombinationNode.getAttributeValue(new QName(null, "label")).trim());
+						// read all LoadCases
+						Iterator loadCaseIter = loadCombinationNode.getChildElements();
+						while (loadCaseIter.hasNext()) {
+							// Read each "<LoadCase ...>"
+							xmlElement = (OMElement) loadCaseIter.next();
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LoadCase"))) {
+								text = xmlElement.getText().trim();
+								loadCas = new LoadCase();
+								loadCas.setLabel(xmlElement.getAttributeValue(new QName(null, "loading")).trim());
+								loadCas.setIsIncremental(Boolean.parseBoolean(xmlElement.getAttributeValue(new QName(null, "inc")).trim()));
+								loadCas.setScalarFunction(getScalarFunction(scalarFunctions,xmlElement.getAttributeValue(new QName(null, "scalarFunction")).trim()));
+								loadComb.add(loadCas);
+							} // end of Read each "<LoadCase ...>"
+						} // end of while (LoadCaseIter.hasNext()) {
+						loadCombs.add(loadComb);
+					} // end of each LoadCombination
+				} // end of while (LoadCombinationIter.hasNext()) {
+			} // end of LoadCombinationsElement
+			
+			heModel.getValues().put("LoadingList",loadingList);
+			heModel.getValues().put("LoadCombinations",loadCombs);
+			heModel.getValues().put("ScalarFunctions",scalarFunctions);
+	
 		} catch (Exception e) {
 			System.out.println("Error fill loadings.");
 		}
+	}
+	
+	/**Return the specified ScalarFunction;
+	 * @param scalarFunctions the of scalar functions
+	 * @param label the label of the specific scalar function.
+	 * @return
+	 */
+	private ScalarFunction getScalarFunction(ArrayList<ScalarFunction> scalarFunctions, String label){
+		for(int i= 0; i< scalarFunctions.size();i++){
+			ScalarFunction sf = scalarFunctions.get(i);
+			if(sf.getLabel().equals(label)){
+				return sf;
+			}
+		}
+		return null;
 	}
 	
 	// ***********************************************************************************************************

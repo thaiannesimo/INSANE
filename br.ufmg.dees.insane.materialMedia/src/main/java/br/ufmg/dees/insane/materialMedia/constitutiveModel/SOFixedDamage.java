@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMFixedEPTScalarDamageFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SOFixedDamageFilter;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -131,8 +131,8 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 		
 		if (!((Boolean) previous.get(ScalarDamageConstitutiveModel.IS_DAMAGE)).booleanValue()) {
 			
-			cv.put(SLFOCMFixedEPTScalarDamageFilter.STRAIN_EIGENVALUES, eigenvalues);
-			cv.put(SLFOCMFixedEPTScalarDamageFilter.LOCAL_STRAINS, eigenvalues);
+			cv.put(SLFOCMSODamageDeBorstFilter.STRAIN_EIGENVALUES, eigenvalues);
+			cv.put(SLFOCMSODamageDeBorstFilter.LOCAL_STRAINS, eigenvalues);
 			
 			IMatrix ev = ievd.getV();
 			ev.transpose();

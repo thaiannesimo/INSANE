@@ -397,5 +397,41 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 		return x;
 	}	
 
+	public double getDamageS(double eps) {
+		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+		double e2 = this.getMaterialValues(BilinearPlasticIsotropic.ELASTICITY22).doubleValue();
+		double fy = this.getMaterialValues(Steel.YIELDING).doubleValue();
+		double ey = fy/e0;
+		double x = 0;
+		if (eps >  ey) {
+			x = 1.0 - ((1.0 / (e0 * eps)) * (fy + e2 * (eps - ey)));
+		}
+		if (eps >= -ey & eps <= ey) {
+			x = 0.0;
+		}
+		if (eps < -ey) {
+			x = 1.0 - ((1.0 / (e0 * (-eps))) * (fy + e2 * ((-eps) - ey)));
+		}
+		return x;
+	}
+
+	public double getDamageT(double eps) {
+		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+		double e2 = this.getMaterialValues(BilinearPlasticIsotropic.ELASTICITY22).doubleValue();
+		double fy = this.getMaterialValues(Steel.YIELDING).doubleValue();
+		double ey = fy/e0;
+		double x = 0;
+		if (eps >  ey) {
+			x = ((fy+e2*(eps-ey))/e0*eps*eps)-(e2/(e0*eps));
+		}
+		if (eps >= -ey & eps <= ey) {
+			x = 0.0;
+		}
+		if (eps < -ey) {
+			x = ((fy+e2*((-eps)-ey))/e0*(-eps)*(-eps))-e2/(e0*(-eps));
+		}
+		return x;
+	}
+
 	
 }

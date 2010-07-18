@@ -165,11 +165,67 @@ public class KirchhoffPlatePoint extends ContinuousPointModel implements Seriali
 	public String getLabel() {
 		return "KirchhoffPlatePoint";
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getActiveInternalVariablesTensor(IVector a) {
+		IMatrix tensor = new IMatrix(3, 3);
+		tensor.setZero();
+		tensor.setElement(0, 0, a.getElement(0));
+		tensor.setElement(0, 1, a.getElement(2) / 2.0);
+		tensor.setElement(1, 1, a.getElement(1));
+		tensor.setElement(1, 0, a.getElement(2) / 2.0);
+		return tensor;
+	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getReducedTensor(Tensor tensor){
-		return null;
+	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
+ 
+        //                [ l1    m1    n1 ] eigenvector 1
+		// eigenVectors = [ l2    m2    n2 ] eigenvector 2
+		// 				  [ l3    m3    n3 ] eigenvector 3
+		
+		//                 [ l1*l1        m1*m1       l1*m1   ]
+		// transfomation = [ l2*l2        m2*m2       l2*m2   ]
+		// 				   [ 2*l1*l2     2*m1*m2   l1*m2+l2*m1 ]
+
+		IMatrix te = new IMatrix(3, 3);
+		te.setZero();
+		te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
+		te.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
+		te.setElement(0, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
+
+		te.setElement(1, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
+		te.setElement(1, 1, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
+		te.setElement(1, 2, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
+
+		te.setElement(2, 0, 2.0 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
+		te.setElement(2, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
+		te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
+
+		return te;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix reduceToMatrix(Tensor tensor){
+		IMatrix s = new IMatrix(3,3);
+		s.setZero();
+		
+		s.setElement(0, 0, tensor.getElement(0, 0));
+		s.setElement(0, 1, tensor.getElement(1, 1));
+		s.setElement(0, 2, tensor.getElement(0, 1));
+		
+		s.setElement(1, 0, tensor.getElement(3, 3));
+		s.setElement(1, 1, tensor.getElement(4, 4));
+		s.setElement(1, 2, tensor.getElement(3, 4));
+		
+		s.setElement(2, 0, tensor.getElement(0, 3));
+		s.setElement(2, 1, tensor.getElement(1, 4));
+		s.setElement(2, 2, tensor.getElement(0, 4));
+		
+		return s;
 	}
 	
 }

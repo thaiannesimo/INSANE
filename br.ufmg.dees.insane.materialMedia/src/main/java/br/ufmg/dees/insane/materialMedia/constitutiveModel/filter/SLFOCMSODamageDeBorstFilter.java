@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * @author Samuel Silva Penna
  * @since 26/05/2010
  */
-public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveModelFilter implements Serializable {
+public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -65,7 +65,7 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 	public static final String IS_LOADING = "IS_LOADING";
 
 	/** Constructs this Constitutive Model. */
-	public SLFOCMFixedEPTScalarDamageFilter() {
+	public SLFOCMSODamageDeBorstFilter() {
 
 	}
 
@@ -83,7 +83,7 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 	/** {@inheritDoc} */
 	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		IMatrix material = ((ExponentialDamage) mat).getPs();
-		double w = (Double) cv.get(SLFOCMFixedEPTScalarDamageFilter.SDAMAGE);
+		double w = (Double) cv.get(SLFOCMSODamageDeBorstFilter.SDAMAGE);
 		double e0 = material.getElement(0, 0);
 		double v = material.getElement(0, 1);
 		double e1 = (1.0 - w) * material.getElement(0, 0);
@@ -111,7 +111,7 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		IMatrix material = ((ExponentialDamage) mat).getPs();
-		double w = (Double) cv.get(SLFOCMFixedEPTScalarDamageFilter.SDAMAGE);
+		double w = (Double) cv.get(SLFOCMSODamageDeBorstFilter.SDAMAGE);
 		double e0 = mat.getMaterialValues(ExponentialDamage.E0);
 		double v = mat.getMaterialValues(ExponentialDamage.POISSON);
 		double e1 = (1.0 - w) * material.getElement(0, 0);
@@ -123,7 +123,7 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 			gxy = g * bth;
 		}
 
-		Tensor strains = new Tensor((Tensor) cv.get(SLFOCMFixedEPTScalarDamageFilter.LOCAL_STRAINS));
+		Tensor strains = new Tensor((Tensor) cv.get(SLFOCMSODamageDeBorstFilter.LOCAL_STRAINS));
 		double enn = strains.getElement(0, 0);
 		double ess = strains.getElement(1, 1);
 		double ens = strains.getElement(0, 1) * 2.0;
@@ -136,7 +136,7 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 		
 		Tensor sD = new Tensor(4);
 		double dkde = 1.0;
-		if (((Boolean) cv.get(SLFOCMFixedEPTScalarDamageFilter.IS_LOADING)).booleanValue()) {
+		if (((Boolean) cv.get(SLFOCMSODamageDeBorstFilter.IS_LOADING)).booleanValue()) {
 			dkde = 0.0;
 		}
 		double d11 = dkde * e0 * (enn + v * ess) / Math.pow((1.0 - (1.0 - w) * v * v), 2);
@@ -163,7 +163,7 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 	/** {@inheritDoc} */
 	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor h = new Tensor(0);
-		double dwdk = ((Double) cv.get(SLFOCMFixedEPTScalarDamageFilter.TDAMAGE));
+		double dwdk = ((Double) cv.get(SLFOCMSODamageDeBorstFilter.TDAMAGE));
 		h.setElement(0, 0, dwdk);
 		return h;
 	}
@@ -199,8 +199,8 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 				
 		 strainEigenvalues = new Tensor(2);
 		 strainEigenvalues.setTensor(values);
-		 cv.put(SLFOCMFixedEPTScalarDamageFilter.STRAIN_EIGENVALUES, strainEigenvalues);
-		 cv.put(SLFOCMFixedEPTScalarDamageFilter.LOCAL_STRAINS, strainEigenvalues);
+		 cv.put(SLFOCMSODamageDeBorstFilter.STRAIN_EIGENVALUES, strainEigenvalues);
+		 cv.put(SLFOCMSODamageDeBorstFilter.LOCAL_STRAINS, strainEigenvalues);
 		 IMatrix ev = new IMatrix(ievd.getV());
 		 ev.transpose();
 		 IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
@@ -216,15 +216,15 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 //		cv.put(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX, transMatrix);
 		
 		eqvStrain = this.getEquivalentStrain(strainEigenvalues);
-		cv.put(SLFOCMFixedEPTScalarDamageFilter.EQUIVALENT_STRAIN, eqvStrain);
+		cv.put(SLFOCMSODamageDeBorstFilter.EQUIVALENT_STRAIN, eqvStrain);
 
 		// Computing the crack limit
 		double et = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
 
 		// Checking if starts cracking
-		if (Math.abs(et) - Math.abs(eqvStrain) < SLFOCMFixedEPTScalarDamageFilter.ZERO && eqvStrain > 0.0) {
-			cv.put(SLFOCMFixedEPTScalarDamageFilter.IS_DAMAGE, new Boolean(true));
-			previous.put(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX, transMatrix);
+		if (Math.abs(et) - Math.abs(eqvStrain) < SLFOCMSODamageDeBorstFilter.ZERO && eqvStrain > 0.0) {
+			cv.put(SLFOCMSODamageDeBorstFilter.IS_DAMAGE, new Boolean(true));
+			previous.put(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX, transMatrix);
 		}
 
 //		} else {
@@ -246,11 +246,11 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 //		}
 
 		// Computing the history variable.
-		double preMaxStrain = (Double) previous.get(SLFOCMFixedEPTScalarDamageFilter.KAPPA);
+		double preMaxStrain = (Double) previous.get(SLFOCMSODamageDeBorstFilter.KAPPA);
 		if (preMaxStrain <= eqvStrain) {
-			cv.put(SLFOCMFixedEPTScalarDamageFilter.KAPPA, eqvStrain);
+			cv.put(SLFOCMSODamageDeBorstFilter.KAPPA, eqvStrain);
 		} else {
-			cv.put(SLFOCMFixedEPTScalarDamageFilter.KAPPA, preMaxStrain);
+			cv.put(SLFOCMSODamageDeBorstFilter.KAPPA, preMaxStrain);
 		}
 		this.unLoadLaw(e, am, mat, cv, previous);
 	}
@@ -264,47 +264,47 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 	 * @param previous constitutive variables.
 	 */
 	protected void unLoadLaw(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		double curEQVStrain = (Double) cv.get(SLFOCMFixedEPTScalarDamageFilter.EQUIVALENT_STRAIN);
+		double curEQVStrain = (Double) cv.get(SLFOCMSODamageDeBorstFilter.EQUIVALENT_STRAIN);
 		double evCur = curEQVStrain;
 		double curSDAMAGE = 0.0;
 		double curTDamage = 0.0;
-		double prevSDAMAGE = (Double) previous.get(SLFOCMFixedEPTScalarDamageFilter.SDAMAGE);
+		double prevSDAMAGE = (Double) previous.get(SLFOCMSODamageDeBorstFilter.SDAMAGE);
 
 		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
-		double kcur = (Double) cv.get(SLFOCMFixedEPTScalarDamageFilter.KAPPA);
-		double kprev = (Double) previous.get(SLFOCMFixedEPTScalarDamageFilter.KAPPA);
+		double kcur = (Double) cv.get(SLFOCMSODamageDeBorstFilter.KAPPA);
+		double kprev = (Double) previous.get(SLFOCMSODamageDeBorstFilter.KAPPA);
 
 		double f = evCur - kcur;
 		double kp = kcur - kprev;
-		double fp = f - ((Double) previous.get(SLFOCMFixedEPTScalarDamageFilter.LOADING_FUNCTION));
+		double fp = f - ((Double) previous.get(SLFOCMSODamageDeBorstFilter.LOADING_FUNCTION));
 
 		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
 			// Elastic behavior
-			cv.put(SLFOCMFixedEPTScalarDamageFilter.IS_LOADING, new Boolean(true));
+			cv.put(SLFOCMSODamageDeBorstFilter.IS_LOADING, new Boolean(true));
 			curSDAMAGE = 0.0;
 			curTDamage = 0.0;
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
-			cv.put(SLFOCMFixedEPTScalarDamageFilter.IS_LOADING, new Boolean(true));
+			cv.put(SLFOCMSODamageDeBorstFilter.IS_LOADING, new Boolean(true));
 			curSDAMAGE = ((ExponentialDamage) mat).getDamageS(curEQVStrain);
 			curTDamage = ((ExponentialDamage) mat).getDamageT(curEQVStrain);
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
-			cv.put(SLFOCMFixedEPTScalarDamageFilter.IS_LOADING, new Boolean(false));
+			cv.put(SLFOCMSODamageDeBorstFilter.IS_LOADING, new Boolean(false));
 			curSDAMAGE = prevSDAMAGE;
 			curTDamage = 0.0;
 		} else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
 			// Reloading
-			cv.put(SLFOCMFixedEPTScalarDamageFilter.IS_LOADING, new Boolean(true));
+			cv.put(SLFOCMSODamageDeBorstFilter.IS_LOADING, new Boolean(true));
 			curSDAMAGE = prevSDAMAGE;
 			curTDamage = 0.0;
 		} else {
 			System.out.println("Tilt");
 		}
 
-		cv.put(SLFOCMFixedEPTScalarDamageFilter.LOADING_FUNCTION, f);
-		cv.put(SLFOCMFixedEPTScalarDamageFilter.SDAMAGE, curSDAMAGE);
-		cv.put(SLFOCMFixedEPTScalarDamageFilter.TDAMAGE, curTDamage);
+		cv.put(SLFOCMSODamageDeBorstFilter.LOADING_FUNCTION, f);
+		cv.put(SLFOCMSODamageDeBorstFilter.SDAMAGE, curSDAMAGE);
+		cv.put(SLFOCMSODamageDeBorstFilter.TDAMAGE, curTDamage);
 	}
 
 	/** {@inheritDoc} */
@@ -322,51 +322,51 @@ public class SLFOCMFixedEPTScalarDamageFilter extends OrthotropicConstitutiveMod
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		int nIV = am.getNumberOfInternalVariables();
 
-		cv.put(SLFOCMFixedEPTScalarDamageFilter.IS_LOADING, new Boolean(true));
+		cv.put(SLFOCMSODamageDeBorstFilter.IS_LOADING, new Boolean(true));
 
 		Tensor sEVp = new Tensor(2);
-		previous.put(SLFOCMFixedEPTScalarDamageFilter.STRAIN_EIGENVALUES, sEVp);
-		previous.put(SLFOCMFixedEPTScalarDamageFilter.LOCAL_STRAINS, sEVp);
-		previous.put(SLFOCMFixedEPTScalarDamageFilter.EQUIVALENT_STRAIN, new Double(0.0));
+		previous.put(SLFOCMSODamageDeBorstFilter.STRAIN_EIGENVALUES, sEVp);
+		previous.put(SLFOCMSODamageDeBorstFilter.LOCAL_STRAINS, sEVp);
+		previous.put(SLFOCMSODamageDeBorstFilter.EQUIVALENT_STRAIN, new Double(0.0));
 		IMatrix itmp = new IMatrix(nIV, nIV);
 		itmp.setIdentity();
-		previous.put(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX, itmp);
-		previous.put(SLFOCMFixedEPTScalarDamageFilter.IS_DAMAGE, new Boolean(false));
-		previous.put(SLFOCMFixedEPTScalarDamageFilter.SDAMAGE, new Double(0.0));
-		previous.put(SLFOCMFixedEPTScalarDamageFilter.TDAMAGE, new Double(0.0));
+		previous.put(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX, itmp);
+		previous.put(SLFOCMSODamageDeBorstFilter.IS_DAMAGE, new Boolean(false));
+		previous.put(SLFOCMSODamageDeBorstFilter.SDAMAGE, new Double(0.0));
+		previous.put(SLFOCMSODamageDeBorstFilter.TDAMAGE, new Double(0.0));
 
 		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
 
-		previous.put(SLFOCMFixedEPTScalarDamageFilter.LOADING_FUNCTION, new Double(0.0));
-		previous.put(SLFOCMFixedEPTScalarDamageFilter.KAPPA, k0);
+		previous.put(SLFOCMSODamageDeBorstFilter.LOADING_FUNCTION, new Double(0.0));
+		previous.put(SLFOCMSODamageDeBorstFilter.KAPPA, k0);
 
 		Tensor sEVc = new Tensor(2);
-		cv.put(SLFOCMFixedEPTScalarDamageFilter.STRAIN_EIGENVALUES, sEVc);
-		cv.put(SLFOCMFixedEPTScalarDamageFilter.LOCAL_STRAINS, sEVc);
-		cv.put(SLFOCMFixedEPTScalarDamageFilter.EQUIVALENT_STRAIN, new Double(0.0));
+		cv.put(SLFOCMSODamageDeBorstFilter.STRAIN_EIGENVALUES, sEVc);
+		cv.put(SLFOCMSODamageDeBorstFilter.LOCAL_STRAINS, sEVc);
+		cv.put(SLFOCMSODamageDeBorstFilter.EQUIVALENT_STRAIN, new Double(0.0));
 		IMatrix itmc = new IMatrix(nIV, nIV);
 		itmc.setIdentity();
-		cv.put(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX, itmc);
-		cv.put(SLFOCMFixedEPTScalarDamageFilter.SDAMAGE, new Double(0.0));
-		cv.put(SLFOCMFixedEPTScalarDamageFilter.TDAMAGE, new Double(0.0));
-		cv.put(SLFOCMFixedEPTScalarDamageFilter.IS_DAMAGE, new Boolean(false));
+		cv.put(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX, itmc);
+		cv.put(SLFOCMSODamageDeBorstFilter.SDAMAGE, new Double(0.0));
+		cv.put(SLFOCMSODamageDeBorstFilter.TDAMAGE, new Double(0.0));
+		cv.put(SLFOCMSODamageDeBorstFilter.IS_DAMAGE, new Boolean(false));
 
-		cv.put(SLFOCMFixedEPTScalarDamageFilter.LOADING_FUNCTION, new Double(0.0));
-		cv.put(SLFOCMFixedEPTScalarDamageFilter.KAPPA, k0);
+		cv.put(SLFOCMSODamageDeBorstFilter.LOADING_FUNCTION, new Double(0.0));
+		cv.put(SLFOCMSODamageDeBorstFilter.KAPPA, k0);
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-		previous.put(SLFOCMFixedEPTScalarDamageFilter.STRAIN_EIGENVALUES, cv.get(SLFOCMFixedEPTScalarDamageFilter.STRAIN_EIGENVALUES));
-		previous.put(SLFOCMFixedEPTScalarDamageFilter.LOCAL_STRAINS, cv.get(SLFOCMFixedEPTScalarDamageFilter.LOCAL_STRAINS));
-		previous.put(SLFOCMFixedEPTScalarDamageFilter.EQUIVALENT_STRAIN, cv.get(SLFOCMFixedEPTScalarDamageFilter.EQUIVALENT_STRAIN));
-		previous.put(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX, cv.get(SLFOCMFixedEPTScalarDamageFilter.TRANSFORMATION_MATRIX));
-		previous.put(SLFOCMFixedEPTScalarDamageFilter.IS_DAMAGE, cv.get(SLFOCMFixedEPTScalarDamageFilter.IS_DAMAGE));
-		previous.put(SLFOCMFixedEPTScalarDamageFilter.SDAMAGE, cv.get(SLFOCMFixedEPTScalarDamageFilter.SDAMAGE));
-		previous.put(SLFOCMFixedEPTScalarDamageFilter.TDAMAGE, cv.get(SLFOCMFixedEPTScalarDamageFilter.TDAMAGE));
-		previous.put(SLFOCMFixedEPTScalarDamageFilter.LOADING_FUNCTION, cv.get(SLFOCMFixedEPTScalarDamageFilter.LOADING_FUNCTION));
-		previous.put(SLFOCMFixedEPTScalarDamageFilter.KAPPA, cv.get(SLFOCMFixedEPTScalarDamageFilter.KAPPA));
+		previous.put(SLFOCMSODamageDeBorstFilter.STRAIN_EIGENVALUES, cv.get(SLFOCMSODamageDeBorstFilter.STRAIN_EIGENVALUES));
+		previous.put(SLFOCMSODamageDeBorstFilter.LOCAL_STRAINS, cv.get(SLFOCMSODamageDeBorstFilter.LOCAL_STRAINS));
+		previous.put(SLFOCMSODamageDeBorstFilter.EQUIVALENT_STRAIN, cv.get(SLFOCMSODamageDeBorstFilter.EQUIVALENT_STRAIN));
+		previous.put(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX, cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
+		previous.put(SLFOCMSODamageDeBorstFilter.IS_DAMAGE, cv.get(SLFOCMSODamageDeBorstFilter.IS_DAMAGE));
+		previous.put(SLFOCMSODamageDeBorstFilter.SDAMAGE, cv.get(SLFOCMSODamageDeBorstFilter.SDAMAGE));
+		previous.put(SLFOCMSODamageDeBorstFilter.TDAMAGE, cv.get(SLFOCMSODamageDeBorstFilter.TDAMAGE));
+		previous.put(SLFOCMSODamageDeBorstFilter.LOADING_FUNCTION, cv.get(SLFOCMSODamageDeBorstFilter.LOADING_FUNCTION));
+		previous.put(SLFOCMSODamageDeBorstFilter.KAPPA, cv.get(SLFOCMSODamageDeBorstFilter.KAPPA));
 
 	}
 	

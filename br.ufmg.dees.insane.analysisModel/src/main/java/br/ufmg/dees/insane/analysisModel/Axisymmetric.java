@@ -61,6 +61,82 @@ public class Axisymmetric extends Plane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
+	public IMatrix getCompliance(IMatrix e) {
+		IMatrix c = new IMatrix(4, 4);
+		c.setZero();
+
+		double ex  = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+		double vxz = e.getElement(0, 2);
+
+		double vyx = e.getElement(1, 0);
+		double ey  = e.getElement(1, 1);
+		double vyz = e.getElement(1, 2);
+
+		double vzx = e.getElement(2, 0);
+		double vzy = e.getElement(2, 1);
+		double ez  = e.getElement(2, 2);
+
+		double gxy = e.getElement(3, 3);
+
+		// all non-zero elastic constants are set
+		c.setElement(0, 0, 1.0/ex);
+		c.setElement(0, 1, -vyx/ey);
+		c.setElement(0, 2, -vzx/ez);
+
+		c.setElement(1, 0, -vxy/ex);
+		c.setElement(1, 1, 1.0/ ey);
+		c.setElement(1, 2, -vzy/ez);
+
+		c.setElement(2, 0, -vxz/ex);
+		c.setElement(2, 1, -vyz/ey);
+		c.setElement(2, 2,  1.0/ ey);
+
+		c.setElement(3, 3, 1.0/gxy);
+
+		return c;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public Tensor getComplianceTensor(IMatrix e) {
+		Tensor c = new Tensor(4);
+		c.setZero();
+
+		double ex  = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+		double vxz = e.getElement(0, 2);
+
+		double vyx = e.getElement(1, 0);
+		double ey  = e.getElement(1, 1);
+		double vyz = e.getElement(1, 2);
+
+		double vzx = e.getElement(2, 0);
+		double vzy = e.getElement(2, 1);
+		double ez  = e.getElement(2, 2);
+
+		double gxy = e.getElement(3, 3);
+
+		// all non-zero elastic constants are set
+		c.setElement(0, 0, 1.0/ex);
+		c.setElement(1, 1, -vyx/ey);
+		c.setElement(2, 2, -vzx/ez);
+
+		c.setElement(3, 3, -vxy/ex);
+		c.setElement(4, 4, 1.0/ ey);
+		c.setElement(5, 5, -vzy/ez);
+
+		c.setElement(6, 6, -vxz/ex);
+		c.setElement(7, 7, -vyz/ey);
+		c.setElement(8, 8,  1.0/ ey);
+
+		c.setElement(0, 4, 1.0/gxy);
+	
+		return c;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		int nNos = n.getSize();
 		IMatrix invertJacobian;
@@ -92,7 +168,7 @@ public class Axisymmetric extends Plane implements Serializable {
 
 		return (b);
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
@@ -200,7 +276,7 @@ public class Axisymmetric extends Plane implements Serializable {
 	
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getReducedTensor(Tensor tensor){
+	public IMatrix reduceToMatrix(Tensor tensor){
 		IMatrix s = new IMatrix(4,4);
 		s.setZero();
 		
