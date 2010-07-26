@@ -141,7 +141,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 	}
 	
 	/** {@inheritDoc} */
-	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+	public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		double w1 = (Double) cv.get(MLFOCMFixedSCPlaneStressFilter.W_1);
 		double w2 = (Double) cv.get(MLFOCMFixedSCPlaneStressFilter.W_2);
 
@@ -162,10 +162,6 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 		double dE1313Dw2 = (5 / 6)*(-(e0 * (w1 - 1.0)) / (w1 + w2 - 2 * v * (w1 - 1.0) * (w2 - 1.0) - 2.0)) - ((e0 * (w1 - 1.0) * (w2 - 1.0) * (2.0 * v * (w1 - 1.0) - 1.0)) / (Math.pow(w1 + w2 - 2 * v * (w1 - 1.0) * (w2 - 1.0) - 2.0, 2)));
 		double dE2323Dw1 = (5 / 6)*(-(e0 * (w2 - 1.0)) / (w1 + w2 - 2 * v * (w1 - 1.0) * (w2 - 1.0) - 2.0)) - ((e0 * (w1 - 1.0) * (w2 - 1.0) * (2.0 * v * (w2 - 1.0) - 1.0)) / (Math.pow(w1 + w2 - 2 * v * (w1 - 1.0) * (w2 - 1.0) - 2.0, 2)));
 		double dE2323Dw2 = (5 / 6)*(-(e0 * (w1 - 1.0)) / (w1 + w2 - 2 * v * (w1 - 1.0) * (w2 - 1.0) - 2.0)) - ((e0 * (w1 - 1.0) * (w2 - 1.0) * (2.0 * v * (w1 - 1.0) - 1.0)) / (Math.pow(w1 + w2 - 2 * v * (w1 - 1.0) * (w2 - 1.0) - 2.0, 2)));
-		
-		
-	//	double dE1212Dw1 = 0.0;
-	//	double dE1212Dw2 = 0.0;
 		
 		Tensor mnc = new Tensor(3);
 		mnc.setElement(0, 0, 1.0);
@@ -444,8 +440,6 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 			double fcur1 = e11 - kcur1;
 			double fprev1 = (Double) previous.get(MLFOCMFixedSCPlaneStressFilter.LOADING_FUNCTION_1);
 			double fp1 = fcur1 - fprev1;
-			double fpkp1 = fp1 * kp1;
-			double fkp1 = fcur1 * kp1;
 			if (fcur1 <= 0.0 && kp1 == 0.0 && fp1 >= 0.0 && kcur1 == kappa_0) {
 				// Elastic behavior
 				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(0, 0));
@@ -463,7 +457,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 				cW1 = (Double) previous.get(MLFOCMFixedSCPlaneStressFilter.W_1);
 				cDW1 = (Double) previous.get(MLFOCMFixedSCPlaneStressFilter.W_1);
 			} else {
-				System.out.println("Tilt: fpkp1: " + fpkp1 + " fkp1: " + fkp1);
+				//System.out.println("Tilt: fpkp1: " + fpkp1 + " fkp1: " + fkp1);
 			}
 			cv.put(MLFOCMFixedSCPlaneStressFilter.LOADING_FUNCTION_1, fcur1);
 			cv.put(MLFOCMFixedSCPlaneStressFilter.W_1, cW1);
@@ -477,8 +471,6 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 			double fcur1 = Math.abs(e11) - kcur1;
 			double fprev1 = (Double) previous.get(MLFOCMFixedSCPlaneStressFilter.LOADING_FUNCTION_1);
 			double fp1 = fcur1 - fprev1;
-			double fpkp1 = fp1 * kp1;
-			double fkp1 = fcur1 * kp1;
 			if (fcur1 <= 0.0 && kp1 == 0.0 && fp1 >= 0.0 && kcur1 == kappa_0) {
 				// Elastic behavior
 				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(0, 0));
@@ -496,7 +488,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 				cW1 = (Double) previous.get(MLFOCMFixedSCPlaneStressFilter.W_1);
 				cDW1 = (Double) previous.get(MLFOCMFixedSCPlaneStressFilter.W_1);
 			} else {
-				System.out.println("Tilt: fpkp1: " + fpkp1 + " fkp1: " + fkp1);
+			//	System.out.println("Tilt: fpkp1: " + fpkp1 + " fkp1: " + fkp1);
 			}
 			cv.put(MLFOCMFixedSCPlaneStressFilter.LOADING_FUNCTION_1, fcur1);
 			cv.put(MLFOCMFixedSCPlaneStressFilter.W_1, cW1);
@@ -518,8 +510,6 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 			double fcur2 = e22 - kcur2;
 			double fprev2 = (Double) previous.get(MLFOCMFixedSCPlaneStressFilter.LOADING_FUNCTION_2);
 			double fp2 = fcur2 - fprev2;
-			double fpkp2 = fp2*kp2;
-			double fkp2 = fcur2*kp2;
 			if (fcur2 <= 0.0 && kp2 == 0.0 && fp2 >= 0.0 && kcur2 == kappa_0) {
 				// Elastic behavior
 				cW2 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(1, 1));
@@ -537,7 +527,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 				cW2 = (Double) previous.get(MLFOCMFixedSCPlaneStressFilter.W_2);
 				cDW2 = (Double) previous.get(MLFOCMFixedSCPlaneStressFilter.W_2);
 			} else {
-				System.out.println("Tilt: fpkp2: "+fpkp2+" fkp2: "+fkp2);
+				//System.out.println("Tilt: fpkp2: "+fpkp2+" fkp2: "+fkp2);
 			}
 			cv.put(MLFOCMFixedSCPlaneStressFilter.LOADING_FUNCTION_2, fcur2);
 			cv.put(MLFOCMFixedSCPlaneStressFilter.W_2, cW2);
@@ -551,8 +541,6 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 			double fcur2 = Math.abs(e22) - kcur2;
 			double fprev2 = (Double) previous.get(MLFOCMFixedSCPlaneStressFilter.LOADING_FUNCTION_2);
 			double fp2 = fcur2 - fprev2;
-			double fpkp2 = fp2 * kp2;
-			double fkp2 = fcur2 * kp2;
 			if (fcur2 <= 0.0 && kp2 == 0.0 && fp2 >= 0.0 && kcur2 == kappa_0) {
 				// Elastic behavior
 				cW2 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(1, 1));
@@ -570,7 +558,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 				cW2 = (Double) previous.get(MLFOCMFixedSCPlaneStressFilter.W_2);
 				cDW2 = (Double) previous.get(MLFOCMFixedSCPlaneStressFilter.W_2);
 			} else {
-				System.out.println("Tilt: fpkp2: "+fpkp2+" fkp2: "+fkp2);
+				//System.out.println("Tilt: fpkp2: "+fpkp2+" fkp2: "+fkp2);
 			}
 			cv.put(MLFOCMFixedSCPlaneStressFilter.LOADING_FUNCTION_2, fcur2);
 			cv.put(MLFOCMFixedSCPlaneStressFilter.W_2, cW2);
@@ -695,7 +683,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 				cW1 =  (Double)previous.get(MLFOCMFixedSCPlaneStressFilter.W_1);
 				cDW1 = (Double)previous.get(MLFOCMFixedSCPlaneStressFilter.W_1);
 			} else {
-				System.out.println("Tilt");
+				//System.out.println("Tilt");
 				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(0, 0));
 				cDW1 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(0, 0));
 			}
@@ -726,7 +714,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 				cW1 =  (Double)previous.get(MLFOCMFixedSCPlaneStressFilter.W_1);
 				cDW1 = (Double)previous.get(MLFOCMFixedSCPlaneStressFilter.W_1);
 			} else {
-				System.out.println("Tilt");
+				//System.out.println("Tilt");
 				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(0, 0));
 				cDW1 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(0, 0));
 			}
@@ -760,7 +748,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 				cW2 =  (Double)previous.get(MLFOCMFixedSCPlaneStressFilter.W_2);
 				cDW2 = (Double)previous.get(MLFOCMFixedSCPlaneStressFilter.W_2);;
 			} else {
-				System.out.println("Tilt");
+				//System.out.println("Tilt");
 				cW2 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(1, 1));
 				cDW2 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(1, 1));
 			}
@@ -791,7 +779,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 				cW2 =  (Double)previous.get(MLFOCMFixedSCPlaneStressFilter.W_2);
 				cDW2 = (Double)previous.get(MLFOCMFixedSCPlaneStressFilter.W_2);
 			} else {
-				System.out.println("Tilt");
+				//System.out.println("Tilt");
 				cW2 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(1, 1));
 				cDW2 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(1, 1));
 			}

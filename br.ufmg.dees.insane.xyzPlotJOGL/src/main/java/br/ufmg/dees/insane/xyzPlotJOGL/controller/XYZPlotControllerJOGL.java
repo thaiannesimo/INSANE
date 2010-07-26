@@ -37,6 +37,7 @@ import java.util.Locale;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.drawJOGL.MarkDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -75,6 +76,9 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 	private double zLimMin = -100.0;
 	private double zLimMax = 100.0;
 	
+	private double scaleX = 1.0; 
+	private double scaleY = 1.0;  
+	
 	public XYZPlotControllerJOGL(IViewJOGL view){
 		this.view = view;
 	}
@@ -95,6 +99,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		drawSecondaryGrid(dr);
 		drawPrimaryGrid(dr);
 		drawSequences(dr);
+		drawPoints(dr);
 		drawMainMarks(dr);
 		drawSeondaryMarks(dr);
 		drawData(dr);
@@ -125,7 +130,6 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 				if (p.getZ() >= zmx) {
 					zmx = p.getZ();
 				}
-
 				if (p.getX() <= xmn) {
 					xmn = p.getX();
 				}
@@ -159,7 +163,6 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 			dz=0.0001;
 		}
 		
-		
 		this.xLimMin = xmn - dx;
 		this.xLimMax = xmx + dx;
 		this.yLimMin = ymn - dy;
@@ -184,6 +187,15 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 	}
 	
 	public IPoint3d toView(IPoint3d wp){
+		double w = (double)this.getView().getDrawingAreaJOGL().getWidth();
+		double h = (double)this.getView().getDrawingAreaJOGL().getHeight();
+		if(w>h){
+			scaleX = h/w;
+			scaleY = 1.0;
+		}else{
+			scaleX = 1.0;
+			scaleY = w/h;
+		}
 		double x = (wp.getX()-this.xLimMin)*( (1.0-(-1.0))/(this.xLimMax-this.xLimMin))+this.xLimMin;
 		double y = (wp.getY()-this.yLimMin)*( (1.0-(-1.0))/(this.yLimMax-this.yLimMin))+this.yLimMin;
 		double z = (wp.getZ()-this.zLimMin)*( (1.0-(-1.0))/(this.zLimMax-this.zLimMin))+this.zLimMin;
@@ -192,7 +204,6 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 	
 	public void drawBackground(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-		
 		
 		gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 		gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
@@ -206,7 +217,6 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		(new Color(31, 31, 31)).getRGBColorComponents(colors);
 		gl.glBegin(GL.GL_POLYGON);
 		
-		
 		gl.glColor4f(colors[0], colors[1], colors[2], 0.25f);
 		
 		gl.glVertex3d(pMin.getX(), pMin.getY(), pMin.getZ());
@@ -216,7 +226,6 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		gl.glEnd();
 		
 		gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-		
 		
 	}
 	
@@ -537,6 +546,38 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 				gl.glVertex3d(xf, yf, zf);
 			}
 			gl.glEnd();
+			cont++;
+		}
+	}
+	
+	public void drawPoints(GLAutoDrawable dr) {
+		PlotModel model = xyzPlotModel;
+		GL gl = dr.getGL();
+		int cont = 0;
+		gl.glLineWidth(1.5f);
+		for (int i = 0; i < model.getSequencesList().size(); i++) {
+			ISequence seq = model.getSequencesList().get(i);
+//			gl.glPointSize(5);
+//			gl.glBegin(GL.GL_POINTS);
+			float[] colors = new float[3];
+
+			if (cont > ColorSelection.colorList().length) {
+				cont = 0;
+			}
+			(ColorSelection.colorList()[cont]).getRGBColorComponents(colors);
+			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
+			List<IPoint3d> points = seq.getPointsList();
+			for (int j = 0; j < points.size(); j++) {
+				IPoint3d pi = toView(points.get(j));
+								
+				MarkDraw draw = new MarkDraw(pi, scaleX, scaleY, (byte)2, view, pi);
+				draw.setSize(5.0);
+				draw.setColor(ColorSelection.colorList()[cont]);
+				draw.draw(gl);
+				
+				//gl.glVertex3d(xi, yi, zi);
+			}
+			//gl.glEnd();
 			cont++;
 		}
 	}

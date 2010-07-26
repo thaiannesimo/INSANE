@@ -52,17 +52,6 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 	public SLFICMSimoJu() {
 
 	}
-
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return the secant tensor.
-	 */
-	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
-		Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs())); 
-		return secantOperator;
-	}
 	
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
@@ -171,7 +160,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 			curSDAMAGE = prevSDAMAGE;
 			curTDAMAGE = 0.0;
 		} else {
-			System.out.println("Tilt");
+			//System.out.println("Tilt");
 		}
 
 		cv.put(SLFICMSimoJu.LOADING_FUNCTION, f);

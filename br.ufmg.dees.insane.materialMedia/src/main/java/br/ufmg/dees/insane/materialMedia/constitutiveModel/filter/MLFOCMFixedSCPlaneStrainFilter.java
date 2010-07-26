@@ -688,17 +688,6 @@ public class MLFOCMFixedSCPlaneStrainFilter extends OrthotropicConstitutiveModel
 
 	}
 
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return the secant tensor.
-	 */
-	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
-		Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs())); 
-		return secantOperator;
-	}
-	
 	/** {@inheritDoc} */
 	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		double w1 = (Double) cv.get(MLFOCMFixedSCAxisymmetricFilter.W_1);
@@ -1133,7 +1122,7 @@ public class MLFOCMFixedSCPlaneStrainFilter extends OrthotropicConstitutiveModel
 				cW1 =  (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_1);
 				cDW1 = (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_1);
 			} else {
-				System.out.println("Tilt");
+				//System.out.println("Tilt");
 				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(0, 0));
 				cDW1 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(0, 0));
 			}
@@ -1164,7 +1153,7 @@ public class MLFOCMFixedSCPlaneStrainFilter extends OrthotropicConstitutiveModel
 				cW1 =  (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_1);
 				cDW1 = (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_1);
 			} else {
-				System.out.println("Tilt");
+				//System.out.println("Tilt");
 				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(0, 0));
 				cDW1 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(0, 0));
 			}
@@ -1198,7 +1187,7 @@ public class MLFOCMFixedSCPlaneStrainFilter extends OrthotropicConstitutiveModel
 				cW2 =  (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_2);
 				cDW2 = (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_2);;
 			} else {
-				System.out.println("Tilt");
+				//System.out.println("Tilt");
 				cW2 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(1, 1));
 				cDW2 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(1, 1));
 			}
@@ -1229,7 +1218,7 @@ public class MLFOCMFixedSCPlaneStrainFilter extends OrthotropicConstitutiveModel
 				cW2 =  (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_2);
 				cDW2 = (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_2);
 			} else {
-				System.out.println("Tilt");
+				//System.out.println("Tilt");
 				cW2 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(1, 1));
 				cDW2 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(1, 1));
 			}
@@ -1263,7 +1252,7 @@ public class MLFOCMFixedSCPlaneStrainFilter extends OrthotropicConstitutiveModel
 //				cW3 =  (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_3);
 //				cDW3 = (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_3);
 //			} else {
-//				System.out.println("Tilt");
+//				//System.out.println("Tilt");
 //				cW3 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(2, 2));
 //				cDW3 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(2, 2));
 //			}
@@ -1294,7 +1283,7 @@ public class MLFOCMFixedSCPlaneStrainFilter extends OrthotropicConstitutiveModel
 //				cW3 =  (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_3);
 //				cDW3 = (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_3);
 //			} else {
-//				System.out.println("Tilt");
+//				//System.out.println("Tilt");
 //				cW3 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(2, 2));
 //				cDW3 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(2, 2));
 //			}

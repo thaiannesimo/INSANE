@@ -55,24 +55,17 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 	
 	public static final String STRESS_TENSOR = "STRESS_TENSOR";
 	
-	public static final String ALPHA_T = "ALPHA_T";
+	public static final String ALPHA_S_T = "ALPHA_S_T";
 	
-	public static final String ALPHA_C = "ALPHA_C";
+	public static final String ALPHA_S_C = "ALPHA_S_C";
+	
+	public static final String ALPHA_T_T = "ALPHA_T_T";
+	
+	public static final String ALPHA_T_C = "ALPHA_T_C";
 
 	/** Constructs this Constitutive Model. */
 	public SLFICMMazars() {
 
-	}
-
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return the secant tensor.
-	 */
-	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
-		Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs())); 
-		return secantOperator;
 	}
 	
 	/** {@inheritDoc} */
@@ -86,13 +79,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-//		Tensor strainEigenvalues = new Tensor((Tensor) cv.get(SLFICMSIDamageDeBorstFilter.STRAIN_EIGENVALUES));
-//		for(int i = 0;i<strainEigenvalues.getTensor().getNumCol();i++){
-//			if(strainEigenvalues.getTensor().getElement(i,i)<0){
-//				strainEigenvalues.getTensor().setElement(i, i,0);
-//			}
-//		}
-		Tensor strainEigenvalues = this.getPositiveStrainsEigenvalues((Tensor) cv.get(SLFICMSIDamageDeBorstFilter.STRAIN_EIGENVALUES));
+		Tensor strainEigenvalues = getPositiveStrainsEigenvalues((Tensor) cv.get(SLFICMSIDamageDeBorstFilter.STRAIN_EIGENVALUES));
 		double eqvs = (Double) cv.get(SLFICMSIDamageDeBorstFilter.EQUIVALENT_STRAIN);
 		Tensor n;
 		if (eqvs > 0) {
@@ -139,11 +126,9 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 		for(int i=0;i<aux.getTensor().getNumRow();i++){
 			for(int j=0;j<aux.getTensor().getNumCol();j++){
 				double v = strainEigenvalues.getElement(i, j);
-				if(v>0){
-					aux.setElement(i, j, v);
-				} else{
+				if(v<0){
 					aux.setElement(i, j, 0.0);
-				}
+				} 
 			}
 		}
 		return aux;
@@ -202,17 +187,43 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 	 * @param cv
 	 * @return
 	 */
-	private double getAlphaCompression(Tensor tStrains, Tensor cStrains, HashMap<Object, Object> cv) {
-		double alphaC = 0.0;
-		IVector h = this.getActivationVector(tStrains, cStrains,-1);
+	private double getAlphaTangent(Tensor tStrains, Tensor cStrains, HashMap<Object, Object> cv) {
+		Tensor strainEigenvalues = new Tensor((Tensor) cv.get(SLFICMSIDamageDeBorstFilter.STRAIN_EIGENVALUES));
+		for(int i = 0;i<strainEigenvalues.getTensor().getNumCol();i++){
+			if(strainEigenvalues.getTensor().getElement(i,i)<0){
+				strainEigenvalues.getTensor().setElement(i, i,0);
+			}
+		}
+		
+		double alphaTT = 0.0;
+		IVector h = this.getActivationVector(tStrains, cStrains,1);
 		double eqvs = (Double)cv.get(SLFICMMazars.EQUIVALENT_STRAIN);
 		if(eqvs!=0){
 			for(int i=0;i<3;i++){
-				alphaC += h.getElement(i)*(cStrains.getElement(i, i)*(tStrains.getElement(i, i)+cStrains.getElement(i, i)) )*(1.0/(eqvs*eqvs));
+				alphaTT += h.getElement(i)*(tStrains.getElement(i, i)*(tStrains.getElement(i, i)+cStrains.getElement(i, i)) )*((-2.0*
+						strainEigenvalues.getElement(i, i))/(eqvs*eqvs*eqvs*eqvs));
 			}
 		}
-		return alphaC;
+		return alphaTT;
 	}
+	
+//	/**
+//	 * @param tStrains
+//	 * @param cStrains
+//	 * @param cv
+//	 * @return
+//	 */
+//	private double getAlphaCompression(Tensor tStrains, Tensor cStrains, HashMap<Object, Object> cv) {
+//		double alphaC = 0.0;
+//		IVector h = this.getActivationVector(tStrains, cStrains,-1);
+//		double eqvs = (Double)cv.get(SLFICMMazars.EQUIVALENT_STRAIN);
+//		if(eqvs!=0){
+//			for(int i=0;i<3;i++){
+//				alphaC += h.getElement(i)*(cStrains.getElement(i, i)*(tStrains.getElement(i, i)+cStrains.getElement(i, i)) )*(1.0/(eqvs*eqvs));
+//			}
+//		}
+//		return alphaC;
+//	}
 	
 	/**
 	 * @param positveStrains
@@ -231,12 +242,11 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 				}	
 			} else{
 				if (e <= 0) {
-					h.setElement(i, 1.0);
+					h.setElement(i, -1.0);
 				} else {
 					h.setElement(i, 0.0);
 				}
 			}
-			
 		}
 		return h;
 	}
@@ -276,18 +286,22 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 		Tensor cStrains = compliance.ijklDOTkl(negativeStress);
 		
 		double alphaT = this.getAlphaTension(tStrains, cStrains, cv);
+		double alphaTT = this.getAlphaTangent(tStrains, cStrains, cv);
 		if(alphaT>1.0){
 			alphaT = 1.0;
 		}
 		double alphaC = 1.0 - alphaT; 
+		double alphaCT = - alphaTT; 
 		//double alphaC = this.getAlphaCompression(tStrains, cStrains, cv);
 		if(alphaC>1.0){
 			alphaC = 1.0;
 		} else if(alphaC<0){
 			alphaC = 0.0;
 		}
-		cv.put(SLFICMMazars.ALPHA_T, alphaT);
-		cv.put(SLFICMMazars.ALPHA_C, alphaC);
+		cv.put(SLFICMMazars.ALPHA_S_T, alphaT);
+		cv.put(SLFICMMazars.ALPHA_S_C, alphaC);
+		cv.put(SLFICMMazars.ALPHA_T_T, alphaTT);
+		cv.put(SLFICMMazars.ALPHA_T_C, alphaCT);
 		
 		// Computing the historical variable.
 		double preMaxStrain = (Double) previous.get(SLFICMMazars.KAPPA);
@@ -311,14 +325,16 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 		double curEQVStrain = (Double) cv.get(SLFICMMazars.EQUIVALENT_STRAIN);
 		double curSDAMAGE = (Double)cv.get(SLFICMMazars.SDAMAGE);
 		double curTDAMAGE = (Double)cv.get(SLFICMMazars.TDAMAGE);
-		double prevSDAMAGE = (Double) previous.get(SLFICMMazars.SDAMAGE);
+//		double prevSDAMAGE = (Double) previous.get(SLFICMMazars.SDAMAGE);
 
 		double dST = 0.0;
 		double dSC = 0.0;
 		double dTT = 0.0;
 		double dTC = 0.0;
-		double alphaT = (Double)cv.get(SLFICMMazars.ALPHA_T);
-		double alphaC = (Double)cv.get(SLFICMMazars.ALPHA_C);
+		double alphaTS = (Double)cv.get(SLFICMMazars.ALPHA_S_T);
+		double alphaCS = (Double)cv.get(SLFICMMazars.ALPHA_S_C);
+//		double alphaTT = (Double)cv.get(SLFICMMazars.ALPHA_T_T);
+//		double alphaCT = (Double)cv.get(SLFICMMazars.ALPHA_T_C);
 		
 		double aT = mat.getMaterialValues(MazarsDamage.ALPHA_T);
 		double aC = mat.getMaterialValues(MazarsDamage.ALPHA_C);
@@ -326,15 +342,15 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 		double bC = mat.getMaterialValues(MazarsDamage.BETHA_C);
 		double koT = mat.getMaterialValues(MazarsDamage.KAPPA_0); 
 		double koC = koT; 
-		
-		double k0 = ((MazarsDamage) mat).getMaterialValues(MazarsDamage.KAPPA_0);
-		double kcur = (Double) cv.get(SLFICMMazars.KAPPA);
-		double kprev = (Double) previous.get(SLFICMMazars.KAPPA);
-
-		double f = curEQVStrain - kcur;
-		double kp = kcur - kprev;
-		double fp = f - ((Double) previous.get(SLFICMMazars.LOADING_FUNCTION));
-
+//		
+//		double k0 = ((MazarsDamage) mat).getMaterialValues(MazarsDamage.KAPPA_0);
+//		double kcur = (Double) cv.get(SLFICMMazars.KAPPA);
+//		double kprev = (Double) previous.get(SLFICMMazars.KAPPA);
+//
+//		double f = curEQVStrain - kcur;
+//		double kp = kcur - kprev;
+//		double fp = f - ((Double) previous.get(SLFICMMazars.LOADING_FUNCTION));
+//
 //		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
 //			// Elastic behavior
 //			curSDAMAGE = 0.0;
@@ -350,24 +366,23 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 //		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 //			// Unloading
 //			curSDAMAGE = prevSDAMAGE;
-//			curTDAMAGE = 0.0;
+//			curTDAMAGE = prevSDAMAGE;
 //		} else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
 //			// Reloading
 //			curSDAMAGE = prevSDAMAGE;
-//			curTDAMAGE = 0.0;
+//			curTDAMAGE = prevSDAMAGE;
 //		} else {
 //			System.out.println("Tilt");
 			dST = ((MazarsDamage) mat).getDamageS(curEQVStrain, aT, bT, koT);
 			dSC = ((MazarsDamage) mat).getDamageS(curEQVStrain, aC, bC, koC);
 			dTT = ((MazarsDamage) mat).getDamageT(curEQVStrain, aT, bT, koT);
 			dTC = ((MazarsDamage) mat).getDamageT(curEQVStrain, aC, bC, koC);
-			curSDAMAGE = alphaT*dST+alphaC*dSC;
-			curTDAMAGE = alphaT*dTT+alphaC*dTC;
-			curSDAMAGE = ((MazarsDamage) mat).getDamageS(curEQVStrain, aT, bT, koT);
-			curTDAMAGE = ((MazarsDamage) mat).getDamageT(curEQVStrain, aT, bT, koT);
+			curSDAMAGE = alphaTS * dST + alphaCS * dSC;
+			curTDAMAGE = alphaTS*dTT+alphaCS*dTC;
+		//	curTDAMAGE = alphaTT * dST + alphaTS * dTT + alphaCT * dSC + alphaCS * dTC;
 //		}
-
-		cv.put(SLFICMMazars.LOADING_FUNCTION, f);
+//
+//		cv.put(SLFICMMazars.LOADING_FUNCTION, f);
 		cv.put(SLFICMMazars.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMMazars.TDAMAGE, curTDAMAGE);
 	}
@@ -393,8 +408,10 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 		previous.put(SLFICMMazars.STRAIN_EIGENVALUES, strp);
 		previous.put(SLFICMMazars.STRESS_EIGENVALUES, strp);
 		
-		previous.put(SLFICMMazars.ALPHA_T, 0.0);
-		previous.put(SLFICMMazars.ALPHA_C, 0.0);
+		previous.put(SLFICMMazars.ALPHA_S_T, 0.0);
+		previous.put(SLFICMMazars.ALPHA_S_C, 0.0);
+		previous.put(SLFICMMazars.ALPHA_T_T, 0.0);
+		previous.put(SLFICMMazars.ALPHA_T_C, 0.0);
 
 		previous.put(SLFICMMazars.LOADING_FUNCTION, new Double(0.0));
 		double k0 = ((MazarsDamage) mat).getMaterialValues(MazarsDamage.KAPPA_0);
@@ -409,8 +426,10 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 		cv.put(SLFICMMazars.STRAIN_EIGENVALUES, strcv);
 		cv.put(SLFICMMazars.STRESS_EIGENVALUES, strcv);
 		
-		cv.put(SLFICMMazars.ALPHA_T, 0.0);
-		cv.put(SLFICMMazars.ALPHA_C, 0.0);
+		cv.put(SLFICMMazars.ALPHA_S_T, 0.0);
+		cv.put(SLFICMMazars.ALPHA_S_C, 0.0);
+		cv.put(SLFICMMazars.ALPHA_T_T, 0.0);
+		cv.put(SLFICMMazars.ALPHA_T_C, 0.0);
 
 		cv.put(SLFICMMazars.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFICMMazars.KAPPA, k0);

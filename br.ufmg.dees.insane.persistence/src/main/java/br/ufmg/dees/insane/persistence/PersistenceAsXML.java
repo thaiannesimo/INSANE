@@ -2457,14 +2457,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 											((UnifiedConstitutiveModel)cm).setFilter(filter);
 											model.add(cm);
 										}
-									} else if (text.equals("SLFOCM_SpaceFrame")) {
-										if (model.getConstitutiveModel(text) == null) {
-											cm = new UCMSingleLoadingFunction();
-											((UnifiedConstitutiveModel)cm).setLabel("SLFOCM_SpaceFrame");
-											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFOCM_SpaceFrame");
-											((UnifiedConstitutiveModel)cm).setFilter(filter);
-											model.add(cm);
-										}
 									} else if (text.equals("SLFOCM_Kirchhoff_Plate")) {
 										if (model.getConstitutiveModel(text) == null) {
 											cm = new UCMSingleLoadingFunction();
@@ -2628,6 +2620,15 @@ public class PersistenceAsXML implements Persistence, Observer {
 											model.add(cm);
 										}
 									} 
+									else if (text.equals("SLFOCM_Plasticity_VonMises")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new UCMSingleLoadingFunction();
+											((UnifiedConstitutiveModel)cm).setLabel("SLFOCM_Plasticity_VonMises");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFOCM_Plasticity_VonMises");
+											((UnifiedConstitutiveModel)cm).setFilter(filter);
+											model.add(cm);
+										}
+									}
 									else if (text.equals("MLFOCM_SCM_FD")) {
 										if (model.getConstitutiveModel(text) == null) {
 											String cmLabel = "MLFOCM_SCM_FD"+"_"+model.getGlobalAnalysisModel().getLabel();
@@ -3646,7 +3647,15 @@ public class PersistenceAsXML implements Persistence, Observer {
 									((UnifiedConstitutiveModel)cm).setFilter(filter);
 									model.add(cm);
 								}
-							} 
+							} else if (text.equals("SLFOCM_Plasticity_VonMises")) {
+								if (model.getConstitutiveModel(text) == null) {
+									cm = new UCMSingleLoadingFunction();
+									((UnifiedConstitutiveModel)cm).setLabel("SLFOCM_Plasticity_VonMises");
+									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFOCM_Plasticity_VonMises");
+									((UnifiedConstitutiveModel)cm).setFilter(filter);
+									model.add(cm);
+								}
+							}
 							else if (text.equals("MLFOCM_SCM_FD")) {
 								if (model.getConstitutiveModel(text) == null) {
 									String cmLabel = "MLFOCM_SCM_FD"+"_"+model.getGlobalAnalysisModel().getLabel();

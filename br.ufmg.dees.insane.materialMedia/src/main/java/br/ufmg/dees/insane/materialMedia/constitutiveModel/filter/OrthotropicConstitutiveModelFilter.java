@@ -26,6 +26,11 @@
 package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
 
 import java.io.Serializable;
+import java.util.HashMap;
+
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents a unified constitutive model filter.
@@ -49,6 +54,14 @@ public class OrthotropicConstitutiveModelFilter extends UnifiedConstitutiveModel
 
 	}
 
-	
+	/**
+	 * @param am The analysis model.
+	 * @param mat The material model.
+	 * @param cv The constitutives variables.
+	 * @return the secant tensor.
+	 */
+	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
+		return new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
+	}
 	
 }

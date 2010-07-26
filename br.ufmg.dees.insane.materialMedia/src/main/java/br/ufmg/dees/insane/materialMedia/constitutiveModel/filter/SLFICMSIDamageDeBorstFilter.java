@@ -196,7 +196,7 @@ public class SLFICMSIDamageDeBorstFilter extends IsotropicConstitutiveModelFilte
 			curSDAMAGE = prevSDAMAGE;
 			curTDAMAGE = 0.0;
 		} else {
-			System.out.println("Tilt");
+			//System.out.println("Tilt");
 		}
 
 		cv.put(SLFICMSIDamageDeBorstFilter.LOADING_FUNCTION, f);

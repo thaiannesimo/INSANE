@@ -135,9 +135,18 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		} else {
 			d = h;
 		}
-		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 40.0);
 		((IViewJOGL) this.view).getViewStateJOGL().setLimits(1.1 * w, 1.1 * h, 10 * d);
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(1.1 * w, 1.1 * h, 10 * d);
+		
+		
+//		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+//		Point auxView = ((IViewJOGL)this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
+//		Point auxView2 = new Point(auxView.x + 1, auxView.y + 1);
+//		IPoint3d aux2 = ((IViewJOGL)this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2);
+//		double delta = aux2.distance(aux);
+		
+		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d/800.0);
+		
 		
 		///((XYZPlotControllerJOGL) this.view.getControllerJOGL()).init();
 		//((XYPlotController) this.view.getController()).setDefaultView();
@@ -165,6 +174,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		((PrintableGridCanvasJOGL) ((XYZPlotViewJOGL) this.view).getDrawingAreaJOGL()).setDistort(true);
 		((XYZPlotViewJOGL) this.view).getDrawingAreaJOGL().display();
 		//((XYZPlotControllerJOGL) this.view.getControllerJOGL()))mdl;
+		
 	}
 
 	/**

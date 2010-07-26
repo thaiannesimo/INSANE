@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLe
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMReissnerMindlinPlate;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPlasticityVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSpaceFrameFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
@@ -121,10 +122,10 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			tt.mul(t);
 			c = tt;
 		}
-		IMatrix rt = new IMatrix(c);
-		rt.transpose();
-		c.add(rt);
-		c.scale(0.5);
+//		IMatrix rt = new IMatrix(c);
+//		rt.transpose();
+//		c.add(rt);
+//		c.scale(0.5);
 		return c;
 	}
 	
@@ -144,20 +145,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		IMatrix aux = new IMatrix(l.getNumCol(), l.getNumRow());
 		IMatrix matProps = mat.getPs(cpm.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
 		
-		
-		//double w = (Double) cv.get(SLFOCMSpaceFrameFilter.SDAMAGE);
-		//double e0 = 0.0;
-		//if(mat instanceof Steel){
-		//	e0 = mat.getMaterialValues(Steel.ELASTICITY);
-		//} else{
-		//	e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
-		//}
-		//double e1 = e0*(1.0-w);
-		
-		//IMatrix teste = cpm.reduceToMatrix(secantTensor);
-		//IMatrix teste2 = cpm.getDualInternalVariableOperator(matProps);
 		aux.mulTransposeLeft(l, cpm.reduceToMatrix(secantTensor));
-		//aux.mulTransposeLeft(l, cpm.getDualInternalVariableOperator(matProps));
 		cs.mul(aux, l);
 		cpm.modifyInternalVariableOperator(cs, matProps);
 		return cs;
@@ -182,8 +170,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
-		Tensor operator = new Tensor(this.getFilter().getSecantTensor(cpm, mat, cv)); 
-		IMatrix secantTensor = cpm.reduceToMatrix(operator);
+		IMatrix secantTensor = cpm.reduceToMatrix(this.getFilter().getSecantTensor(cpm, mat, cv));
 		IVector stress = secantTensor.mul(e);
 		return stress;
 	}
@@ -317,6 +304,9 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			return filter;
 		} else if(constModel.equals("MLFOCM_PrattBazantMicroplane")){
 			
+		} else if(constModel.equals("SLFOCM_Plasticity_VonMises")){
+			filter = new SLFOCMPlasticityVonMises();
+			return filter;
 		} else{
 			filter = null;
 		}

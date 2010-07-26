@@ -65,7 +65,7 @@ public class CrossSection extends Degeneration implements Serializable {
 		}
 		return aux;
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCt() throws Exception {
@@ -74,8 +74,6 @@ public class CrossSection extends Degeneration implements Serializable {
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MaterialPoint mpt = mps.next();
-			mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
-			mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(CrossSection.GENERALIZED_STRAINS)));
 			IMatrix aux4 = mpt.getCm().mountCt(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
 			aux4.setScale(mpt.getVolumeValue());
 			aux.add(aux4);
@@ -91,19 +89,24 @@ public class CrossSection extends Degeneration implements Serializable {
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MaterialPoint mpt = mps.next();
-			mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
-			mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(CrossSection.GENERALIZED_STRAINS)));
 			IMatrix aux4 = mpt.getCm().mountCs(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
 			aux4.setScale(mpt.getVolumeValue());
 			aux.add(aux4);
 		}
 		return aux;
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
 		this.getRepresentation().getConstitutiveVariables().put(CrossSection.GENERALIZED_STRAINS, v);
+		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
+		while (mps.hasNext()) {
+			MaterialPoint mpt = mps.next();
+			mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
+			IVector strains  = this.getMPInternalVariables(mpt.getLabel(), v);
+			mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, strains);
+		}
 		IMatrix aux = this.mountCs();
 		return aux.mul(v);
 	}

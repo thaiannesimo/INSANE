@@ -208,7 +208,7 @@ public class SLFICMKirchhoffPlate extends IsotropicConstitutiveModelFilter imple
 			curSDAMAGE = prevSDAMAGE;
 			curTDAMAGE = prevSDAMAGE;
 		} else {
-			System.out.println("Tilt");
+			//System.out.println("Tilt");
 		}
 
 		cv.put(SLFICMKirchhoffPlate.LOADING_FUNCTION, f);

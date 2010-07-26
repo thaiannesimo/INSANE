@@ -53,17 +53,6 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 
 	}
 
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return the secant tensor.
-	 */
-	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
-		Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs())); 
-		return secantOperator;
-	}
-	
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
@@ -162,7 +151,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 			curSDAMAGE = prevSDAMAGE;
 			curTDAMAGE = 0.0;
 		} else {
-			System.out.println("Tilt");
+			//System.out.println("Tilt");
 		}
 
 		cv.put(SLFICMMazarsLemaitre.LOADING_FUNCTION, f);

@@ -211,7 +211,7 @@ public class SLFICMReissnerMindlinPlate extends IsotropicConstitutiveModelFilter
 			curSDAMAGE = prevSDAMAGE;
 			curTDAMAGE = 0.0;
 		} else {
-			System.out.println("Tilt");
+			//System.out.println("Tilt");
 		}
 
 		cv.put(SLFICMReissnerMindlinPlate.LOADING_FUNCTION, f);

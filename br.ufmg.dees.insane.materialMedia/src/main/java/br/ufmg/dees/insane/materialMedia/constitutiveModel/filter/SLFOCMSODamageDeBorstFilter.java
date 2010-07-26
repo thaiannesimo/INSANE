@@ -68,17 +68,6 @@ public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFil
 	public SLFOCMSODamageDeBorstFilter() {
 
 	}
-
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return the secant tensor.
-	 */
-	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
-		Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs())); 
-		return secantOperator;
-	}
 	
 	/** {@inheritDoc} */
 	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
@@ -299,7 +288,7 @@ public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFil
 			curSDAMAGE = prevSDAMAGE;
 			curTDamage = 0.0;
 		} else {
-			System.out.println("Tilt");
+			//System.out.println("Tilt");
 		}
 
 		cv.put(SLFOCMSODamageDeBorstFilter.LOADING_FUNCTION, f);
