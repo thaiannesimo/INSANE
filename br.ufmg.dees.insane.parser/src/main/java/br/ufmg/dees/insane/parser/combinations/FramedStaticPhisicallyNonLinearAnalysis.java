@@ -64,6 +64,7 @@ import br.ufmg.dees.insane.model.femModel.shape.L2;
 import br.ufmg.dees.insane.model.femModel.shape.L3;
 import br.ufmg.dees.insane.model.femModel.shape.L4;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.iterativeStrategy.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.DisplacementControl;
@@ -230,6 +231,21 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 	protected String[] getSolutionValues() {
 		StaticEquilibriumPath sol = new StaticEquilibriumPath();
 		return sol.getKeys();
+	}
+	
+	/**
+	 * @return the analysis type list.
+	 */
+	protected Solution getSolution() {
+		IterativeStrategy[] is = new IterativeStrategy[1];
+		is[0] = this.getIterativeStrategy((String)this.getSolutionMap().get(StaticEquilibriumPath.ITERATIVE_STRATEGY));
+		is[0].setIterativeStrategy(this.getSolutionMap());
+		this.getSolutionMap().put(StaticEquilibriumPath.ITERATIVE_STRATEGY, is);
+		Step step = this.getStep((String)this.getSolutionMap().get("STEP"));
+		this.getSolutionMap().put(StaticEquilibriumPath.STEP, step);
+		StaticEquilibriumPath sep = new StaticEquilibriumPath();
+		sep.setStaticEquilibriumPath(this.getSolutionMap());
+		return sep;
 	}
 	
 	/** {@inheritDoc} */

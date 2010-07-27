@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -64,7 +65,16 @@ public abstract class Combinable implements Serializable {
 	
 	private HashMap<String, Material> materialsMap;
 	private HashMap<String, Degeneration> degenerationsMap;
+	private HashMap<String, Object> solutionMap;
 		
+	public HashMap<String, Object> getSolutionMap() {
+		return solutionMap;
+	}
+
+	public void setSolutionMap(HashMap<String, Object> solutionMap) {
+		this.solutionMap = solutionMap;
+	}
+
 	private ArrayList<Loading> loadings; 
 	private ArrayList<LoadCase> loadCases;
 	private ArrayList<LoadCombination> loadCombinations;
@@ -104,6 +114,13 @@ public abstract class Combinable implements Serializable {
 	 * @return the analysis type list.
 	 */
 	protected String[] getSolutionValues() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * @return the analysis type list.
+	 */
+	protected Solution getSolution() {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
@@ -672,6 +689,23 @@ public abstract class Combinable implements Serializable {
 			if(aux.equals(key)){
 				IterativeStrategy is = visl.get(i);
 			 return is.getKeys();
+			}
+		}
+		return null;
+	}
+	
+	/**
+	 * This method returns a Hash Map with the existing materials values.
+	 * @param key the material's name  
+	 * @return the map with the materials values
+	 */
+	public IterativeStrategy getIterativeStrategy(String key) {
+		ArrayList<IterativeStrategy> visl = this.getValidIterativeStrategyFromINSANE();
+		for(int i = 0; i<visl.size();i++){
+			String aux = visl.get(i).getClass().getName();
+			if(aux.equals(key)){
+				IterativeStrategy is = visl.get(i);
+			 return is;
 			}
 		}
 		return null;
