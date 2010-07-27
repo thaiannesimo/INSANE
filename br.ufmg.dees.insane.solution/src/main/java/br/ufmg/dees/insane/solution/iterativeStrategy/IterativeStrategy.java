@@ -82,5 +82,7 @@ public interface IterativeStrategy extends Serializable {
 	 * @param map
 	 */
 	public void setIterativeStrategy(HashMap<String, Object> map);
-
+	
+	public String[] getKeys();
+	
 }

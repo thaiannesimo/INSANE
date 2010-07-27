@@ -38,6 +38,8 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.LoadCase;
@@ -76,6 +78,34 @@ public abstract class Combinable implements Serializable {
 	 * @return the analysis type list.
 	 */
 	protected abstract ArrayList<Shape> getValidShapesFromINSANE();
+	
+	/**
+	 * @return the analysis type list.
+	 */
+	protected ArrayList<IterativeStrategy> getValidIterativeStrategyFromINSANE() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * @return the analysis type list.
+	 */
+	protected String[] getValidStepsFromINSANE() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * @return the analysis type list.
+	 */
+	protected Step getStep(String key) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * @return the analysis type list.
+	 */
+	protected String[] getSolutionValues() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 	
 	/**
 	 * @return the array list of materials.
@@ -615,7 +645,7 @@ public abstract class Combinable implements Serializable {
 	public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
 		this.constitutiveModel = constitutiveModel;
 	}
-
+	
 	/**
 	 * @return the shape
 	 */
@@ -628,6 +658,36 @@ public abstract class Combinable implements Serializable {
 	 */
 	public void setShape(Shape shape) {
 		this.shape = shape;
+	}
+	
+	/**
+	 * This method returns a Hash Map with the existing materials values.
+	 * @param key the material's name  
+	 * @return the map with the materials values
+	 */
+	public String[] getIterativeStrategyKeys(String key) {
+		ArrayList<IterativeStrategy> visl = this.getValidIterativeStrategyFromINSANE();
+		for(int i = 0; i<visl.size();i++){
+			String aux = visl.get(i).getClass().getName();
+			if(aux.equals(key)){
+				IterativeStrategy is = visl.get(i);
+			 return is.getKeys();
+			}
+		}
+		return null;
+	}
+	
+	/**
+	 * This method returns a String array list with the instanciable material classes.
+	 * @return m the string array list
+	 */
+	public ArrayList<String> getValidIterativeStrategyTypes() {
+		ArrayList<IterativeStrategy> materialList = this.getValidIterativeStrategyFromINSANE();
+		ArrayList<String> m = new ArrayList<String>();
+		for (int i = 0; i < materialList.size(); i++) {
+			m.add(materialList.get(i).getClass().getName());
+		}
+		return m;
 	}
 	
 }

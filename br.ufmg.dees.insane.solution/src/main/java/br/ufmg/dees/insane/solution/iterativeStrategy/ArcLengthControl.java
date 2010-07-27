@@ -56,6 +56,7 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 	 * Constructor method.
 	 */
 	public ArcLengthControl() {
+		
 	}
 
 	public void setIterativeStrategy(HashMap<String, Object> map) {

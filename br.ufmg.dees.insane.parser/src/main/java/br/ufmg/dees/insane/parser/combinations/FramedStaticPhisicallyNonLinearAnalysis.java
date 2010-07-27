@@ -64,17 +64,30 @@ import br.ufmg.dees.insane.model.femModel.shape.L2;
 import br.ufmg.dees.insane.model.femModel.shape.L3;
 import br.ufmg.dees.insane.model.femModel.shape.L4;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
+import br.ufmg.dees.insane.solution.iterativeStrategy.CilindricalArcLengthControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.DisplacementControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.GeneralizedDisplacementControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.InitialOrthogonalArcLengthControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.iterativeStrategy.LoadControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.OrthogonalResidueControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.UpdateOrthogonalArcLengthControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.WorkControl;
+import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
+import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.geometricProperties.DomainDiscretizedGeometricProperties;
 import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.IVolume;
-import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.DomainLineLoad;
+import br.ufmg.dees.insane.util.loads.DomainLoad;
+import br.ufmg.dees.insane.util.loads.DomainPontualLoad;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.loads.PointLoad;
-import br.ufmg.dees.insane.util.loads.DomainPontualLoad;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -171,7 +184,53 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		return anlModelList;
 	}
 	
-
+	/**
+	 * @return the analysis type list.
+	 */
+	protected ArrayList<IterativeStrategy> getValidIterativeStrategyFromINSANE() {
+		ArrayList<IterativeStrategy> iteStratList = new ArrayList<IterativeStrategy>();
+		iteStratList.add(new LoadControl());
+		iteStratList.add(new DisplacementControl());
+		iteStratList.add(new GeneralizedDisplacementControl());
+		iteStratList.add(new CilindricalArcLengthControl());
+		iteStratList.add(new UpdateOrthogonalArcLengthControl());
+		iteStratList.add(new InitialOrthogonalArcLengthControl());
+		iteStratList.add(new OrthogonalResidueControl());
+		iteStratList.add(new WorkControl());
+		
+		return iteStratList;
+	}
+	
+	/**
+	 * @return the analysis type list.
+	 */
+	protected String[] getValidStepsFromINSANE() {
+		String[] keys = new String[2];
+		keys[0] = "StandardNewtonRaphson";
+		keys[1] = "ModifiedNewtonRaphson";
+		return keys;
+	}
+	
+	/**
+	 * @return the analysis type list.
+	 */
+	protected Step getStep(String key) {
+		if(key.equals("StandardNewtonRaphson")){
+			return new StandardNewtonRaphson();
+		}
+		if(key.equals("ModifiedNewtonRaphson")){
+			return new ModifiedNewtonRaphson();
+		}
+		return null;
+	}
+	
+	/**
+	 * @return the analysis type list.
+	 */
+	protected String[] getSolutionValues() {
+		StaticEquilibriumPath sol = new StaticEquilibriumPath();
+		return sol.getKeys();
+	}
 	
 	/** {@inheritDoc} */
 	public void addMaterial(String label, String instance, HashMap<String, Double> map) {
@@ -221,10 +280,6 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 				
 		return  values;
 	}
-	
-	
-	
-	
 	
 	/**
 	 * Allows the degeneration creation. 
