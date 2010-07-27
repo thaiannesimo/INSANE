@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.solution.iterativeStrategy;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.solution.step.Step;
 
@@ -76,5 +77,10 @@ public interface IterativeStrategy extends Serializable {
 	 * @return the current step
 	 */
 	public abstract Step getStep();
+	
+	/**Initializes an iterative strategy from a map.
+	 * @param map
+	 */
+	public void setIterativeStrategy(HashMap<String, Object> map);
 
 }

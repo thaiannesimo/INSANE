@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.solution.iterativeStrategy;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -45,6 +47,8 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
 	private IVector sumdx;
 	private double aux1;
 	private int q = 1;
+	
+	public static String LOAD_FACTOR = "LOAD_FACTOR";
 
 	/**
 	 * Constructor method.
@@ -52,6 +56,16 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
 	public GeneralizedDisplacementControl() {
 	} 
 
+	public void setIterativeStrategy(HashMap<String, Object> map) {
+		this.loadFactor = (Double)map.get(GeneralizedDisplacementControl.LOAD_FACTOR);
+	}
+	
+	public String[] getKeys(){
+		String[] keys = new String[1];
+		keys[0] = GeneralizedDisplacementControl.LOAD_FACTOR;			
+		return keys;
+	}
+	
 	/**
 	 * @param loadFactor the displacement adopted to the Displacement Control Strategy
 	 */

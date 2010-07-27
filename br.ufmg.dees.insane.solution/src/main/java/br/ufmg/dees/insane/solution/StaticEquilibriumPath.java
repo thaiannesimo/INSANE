@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.solution;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.Beam;
@@ -62,6 +64,41 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 	private IterativeStrategy[] iterativeStrategy;
 	private LoadCombination loadCombination;
 
+	//public static String STEP = "STEP";
+	public static String NUM_MAX_STEPS = "NUM_MAX_STEPS";
+	public static String NUM_MAX_ITERATIONS = "NUM_MAX_ITERATIONS";
+	public static String TOLERANCE = "TOLERANCE";
+	public static String CONVERGENCE_TYPE = "CONVERGENCE_TYPE";
+	//public static String ITERATIVE_STRATEGY = "ITERATIVE_STRATEGY";
+	
+	public StaticEquilibriumPath(){
+		
+	}
+	
+	/**Initializes the solution from a map.
+	 * @param map
+	 */
+	public void setStaticEquilibriumPath(HashMap<String, Object> map){
+//		this.step = (Step)map.get(StaticEquilibriumPath.STEP);
+		this.setNumMaxSteps((Integer)map.get(StaticEquilibriumPath.NUM_MAX_STEPS));
+		this.setNumMaxIterations((Integer)map.get(StaticEquilibriumPath.NUM_MAX_ITERATIONS));
+		this.setTolerance((Double)map.get(StaticEquilibriumPath.TOLERANCE));
+		this.step.setConvType((Byte)map.get(StaticEquilibriumPath.CONVERGENCE_TYPE));
+//		this.setIterativeStrategy((IterativeStrategy[])map.get(StaticEquilibriumPath.ITERATIVE_STRATEGY));
+	}
+	
+	public String[] getKeys(){
+		String[] keys = new String[4];
+//		keys[0] = StaticEquilibriumPath.STEP;
+		keys[0] = StaticEquilibriumPath.NUM_MAX_STEPS;
+		keys[1] = StaticEquilibriumPath.NUM_MAX_ITERATIONS;
+		keys[2] = StaticEquilibriumPath.TOLERANCE;
+		keys[3] = StaticEquilibriumPath.CONVERGENCE_TYPE;
+//		keys[5] = StaticEquilibriumPath.ITERATIVE_STRATEGY;
+				
+		return keys;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public void execute() throws Exception {

@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.solution.iterativeStrategy;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -47,6 +49,8 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 	private IVector stepIncX;
 	private int q = 1;
 	private SignControl signControl;
+	
+	public static String LOAD_FACTOR = "LOAD_FACTOR";
 
 	/**
 	 * Constructor method.
@@ -54,6 +58,16 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 	public ArcLengthControl() {
 	}
 
+	public void setIterativeStrategy(HashMap<String, Object> map) {
+		this.loadFactor = (Double)map.get(ArcLengthControl.LOAD_FACTOR);
+	}
+	
+	public String[] getKeys(){
+		String[] keys = new String[1];
+		keys[0] = ArcLengthControl.LOAD_FACTOR;			
+		return keys;
+	}
+	
 	/**
 	 * @param loadFactor the displacement adopted to the Displacement Control Strategy
 	 */

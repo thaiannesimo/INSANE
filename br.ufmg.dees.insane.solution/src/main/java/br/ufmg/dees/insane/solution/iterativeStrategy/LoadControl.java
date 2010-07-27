@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.solution.iterativeStrategy;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.solution.step.Step;
 
@@ -40,12 +41,24 @@ public class LoadControl implements IterativeStrategy, Serializable {
 	private static final long serialVersionUID = 1L;
 
 	private double loadFactor;
+	
+	public static String LOAD_FACTOR = "LOAD_FACTOR";
 
 	/**
 	 * Constructor method.
 	 */
 	public LoadControl() {
 	} 
+	
+	public void setIterativeStrategy(HashMap<String, Object> map) {
+		this.loadFactor = (Double)map.get(LoadControl.LOAD_FACTOR);
+	}
+	
+	public String[] getKeys(){
+		String[] keys = new String[1];
+		keys[0] = LoadControl.LOAD_FACTOR;			
+		return keys;
+	}
 
 	/**
 	 * @param loadFactor the load factor adopted to the Load Control Strategy

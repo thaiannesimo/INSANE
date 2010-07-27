@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.solution.iterativeStrategy;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.Step;
 
@@ -40,12 +42,24 @@ public class OrthogonalResidueControl implements IterativeStrategy {
 	private Step step;
 	private double loadFactor;
 	private double lambda;
+	
+	public static String LOAD_FACTOR = "LOAD_FACTOR";
 
 	/**
 	 * Constructor method.
 	 */
 	public OrthogonalResidueControl() {
 	} 
+	
+	public void setIterativeStrategy(HashMap<String, Object> map) {
+		this.loadFactor = (Double)map.get(OrthogonalResidueControl.LOAD_FACTOR);
+	}
+	
+	public String[] getKeys(){
+		String[] keys = new String[1];
+		keys[0] = OrthogonalResidueControl.LOAD_FACTOR;			
+		return keys;
+	}
 
 	/**
 	 * @param loadFactor the load factor adopted to the Orthogonal Residue Control Strategy

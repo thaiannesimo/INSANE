@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.solution.iterativeStrategy;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -44,12 +46,24 @@ public class WorkControl implements IterativeStrategy {
 	private double workValue;
 	private double lambda;
 	private int q = 1;
+	
+	public static String LOAD_FACTOR = "LOAD_FACTOR";
 
 	/**
 	 * Constructor method.
 	 */
 	public WorkControl() {
 	}  
+	
+	public void setIterativeStrategy(HashMap<String, Object> map) {
+		this.loadFactor = (Double)map.get(WorkControl.LOAD_FACTOR);
+	}
+	
+	public String[] getKeys(){
+		String[] keys = new String[1];
+		keys[0] = WorkControl.LOAD_FACTOR;			
+		return keys;
+	}
 
 	/**
 	 * @param loadFactor the displacement adopted to the Displacement Control Strategy

@@ -43,7 +43,6 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLe
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMReissnerMindlinPlate;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPlasticityVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSpaceFrameFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
@@ -305,7 +304,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if(constModel.equals("MLFOCM_PrattBazantMicroplane")){
 			
 		} else if(constModel.equals("SLFOCM_Plasticity_VonMises")){
-			filter = new SLFOCMPlasticityVonMises();
+			//filter = new SLFOCMPlasticityVonMises();
 			return filter;
 		} else{
 			filter = null;

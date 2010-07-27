@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.solution.iterativeStrategy;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.solution.step.Step;
@@ -45,6 +46,9 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 	public static final int DIRECTION_X = 1;
 	public static final int DIRECTION_Y = 2;
 	public static final int DIRECTION_Z = 3;
+	public static String LOAD_FACTOR = "LOAD_FACTOR";
+	public static String NODE_CONTROL = "NODE_CONTROL";
+	public static String DIRECTION_CONTROL = "DIRECTION_CONTROL";
 	
 	private Step step;
 	private double loadFactor;
@@ -53,10 +57,27 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 	private int eqCtrl;
 	private double lambda;
 
+	
+	
 	/**
 	 * Constructor method.
 	 */
 	public DisplacementControl() {
+	}
+	
+	public void setIterativeStrategy(HashMap<String, Object> map) {
+		this.loadFactor = (Double)map.get(DisplacementControl.LOAD_FACTOR);
+		this.nodeControl = (String)map.get(DisplacementControl.NODE_CONTROL);
+		this.directionControl = (Integer)map.get(DisplacementControl.DIRECTION_CONTROL);
+	}
+	
+	public String[] getKeys(){
+		String[] keys = new String[3];
+		keys[0] = DisplacementControl.LOAD_FACTOR;	
+		keys[1] = DisplacementControl.NODE_CONTROL;	
+		keys[2] = DisplacementControl.DIRECTION_CONTROL;	
+		
+		return keys;
 	}
 	
 	/**
