@@ -58,7 +58,7 @@ import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
+import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.shape.HermiteL2;
 import br.ufmg.dees.insane.model.femModel.shape.L2;
 import br.ufmg.dees.insane.model.femModel.shape.L3;
@@ -123,6 +123,14 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		Vertex v2 = new Vertex("v2", new IPoint3d(1.0,-1.0,0.0));
 		Vertex v3 = new Vertex("v3", new IPoint3d(-1.0,1.0,0.0));
 		Vertex v4 = new Vertex("v4", new IPoint3d(1.0,1.0,0.0));
+		
+		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+		verticesList.add(v1);
+		verticesList.add(v2);
+		verticesList.add(v3);
+		verticesList.add(v4);
+		data.setVerticesList(verticesList);	
+		
 		LinkedList<HalfEdge> halfEdgeList = new LinkedList<HalfEdge>();
 		Edge e1 = new Edge(v1, v2);
 		Edge e2 = new Edge(v2, v3);
@@ -146,7 +154,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		data.setFacesList(fList);
 		this.addDegeneration("CrossSection", "CrossSection", data);
 		
-		super.setProblemDriver(new Parametric());
+		super.setProblemDriver(new PhysicallyNonLinear());
 		super.setLoadings(new ArrayList<Loading>());
 		ArrayList<LoadCombination> combinationList = new ArrayList<LoadCombination>();
 		LoadCombination loadCombination = new LoadCombination("LoadCombination1");
@@ -810,7 +818,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 				newLoadCase.setLabel(loadCase.getLoading().getId());
 				newLoadCase.setIsIncremental(loadCase.isIncremental());
 				newLoadCase.setScalarFunction(loadCase.getScalarFunction());
-				
+				newLoadCase.setIsIncremental(true);
 				model.add(loadCase.getScalarFunction());
 				
 				newLoadComb.add(newLoadCase);

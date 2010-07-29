@@ -65,6 +65,8 @@ public abstract class Combinable implements Serializable {
 	
 	private HashMap<String, Material> materialsMap;
 	private HashMap<String, Degeneration> degenerationsMap;
+	private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;
+	
 	private HashMap<String, Object> solutionMap;
 		
 	public HashMap<String, Object> getSolutionMap() {
@@ -676,6 +678,21 @@ public abstract class Combinable implements Serializable {
 	public void setShape(Shape shape) {
 		this.shape = shape;
 	}
+
+	/**
+	 * @return the degenerationsDataStructureMap
+	 */
+	public HashMap<String, HalfEdgeDataStructure> getDegenerationsDataStructureMap() {
+		return degenerationsDataStructureMap;
+	}
+
+	/**
+	 * @param degenerationsDataStructureMap the degenerationsDataStructureMap to set
+	 */
+	public void setDegenerationsDataStructureMap(HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap) {
+		this.degenerationsDataStructureMap = degenerationsDataStructureMap;
+	}
+	
 	
 	/**
 	 * This method returns a Hash Map with the existing materials values.
