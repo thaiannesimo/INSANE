@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
@@ -151,7 +152,7 @@ public class ProcessorCommandJOGL implements Command {
 		//final SolverClass solver = new SolverClass(intFrame.getOwner(), pXML, pInsane);
 		//final Solver solver = new Solver(pXML);
 		final Thread t1 = new Thread(console);
-		final InnerSolver s = new InnerSolver(pXML,femAssembler);
+		final InnerSolver s = new InnerSolver(pXML,femAssembler, intFrame);
 		console.setCurrentThread(s);
 		t1.start();
 		s.start();
@@ -215,40 +216,8 @@ public class ProcessorCommandJOGL implements Command {
 	
 }
 
-class InnerSolver extends Thread{
-	PersistenceAsXML pXML;
-	FemAssembler a;
 
-	public InnerSolver(PersistenceAsXML pXML, FemAssembler a) {
-		this.pXML = pXML;
-		this.a = a;
-	}
 
-	public void run() {
-
-		try {
-			Iterator<LoadCombination> it = pXML.getModel().getLoadCombinationsList().iterator();
-			while (it.hasNext()) {
-				a.assignInitialState();
-				LoadCombination loadCombination = it.next();
-				pXML.getSolution().setLoadCombination(loadCombination);
-				try {
-					pXML.getSolution().execute();
-				} catch (Exception e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
-			}
-
-		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-
-	}
-
-}
-	
 	
 	
 	

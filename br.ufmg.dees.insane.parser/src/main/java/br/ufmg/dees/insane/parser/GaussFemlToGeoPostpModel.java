@@ -62,7 +62,7 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 	private FemModel fem;
 	private GeoPostpModel geoPostpModel;
 	private ParserState parserState;
-	private Combinable combinalble;
+	private Combinable combinable;
 	
 	/**
 	 * The constructor: constructs a PostpModel from a FemModel.
@@ -91,7 +91,7 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 	public GaussFemlToGeoPostpModel(FemModel fem, ParserState parserState, Combinable combinable) throws Exception {
 		this.fem = fem;
 		this.parserState = parserState;
-		this.combinalble = combinable;
+		this.combinable = combinable;
 		this.fillPostpModel();
 	}
 
@@ -178,9 +178,9 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 						}
 					}
 						
-					if(dg instanceof CrossSection && this.combinalble != null){
+					if(dg instanceof CrossSection && this.combinable != null){
 						
-						HalfEdgeDataStructure data = ((FramedStaticPhisicallyNonLinearAnalysis)this.combinalble).getDegenerationsDataStructureMap().get((element.getDegenerations().get(j).getOriginalLabel()));
+						HalfEdgeDataStructure data = ((FramedStaticPhisicallyNonLinearAnalysis)this.combinable).getDegenerationsDataStructureMap().get((element.getDegenerations().get(j).getOriginalLabel()));
 						HalfEdgeDataStructure newData = data.clone();
 												 
 						for (int k = 0; k < newData.getFacesList().size(); k++) {
@@ -390,14 +390,14 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 	 * @return the combinalble
 	 */
 	public Combinable getCombinalble() {
-		return combinalble;
+		return combinable;
 	}
 
 	/**
 	 * @param combinalble the combinalble to set
 	 */
 	public void setCombinalble(Combinable combinalble) {
-		this.combinalble = combinalble;
+		this.combinable = combinalble;
 	}
 
 } // end of this class

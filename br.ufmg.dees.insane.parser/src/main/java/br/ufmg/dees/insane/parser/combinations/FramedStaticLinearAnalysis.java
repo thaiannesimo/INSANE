@@ -87,14 +87,13 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 	 */
 	private static final long serialVersionUID = 1L;
 	
-	private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;
-	
+
 	/**
-	 * Constructor default.
+	 * Constructor default. 
 	 */
 	public FramedStaticLinearAnalysis() {
 		this.setConstitutiveModel(new LinearElasticConstModel());
-		this.setDegenerationsDataStructureMap(new HashMap<String, HalfEdgeDataStructure>());
+		super.setDegenerationsDataStructureMap(new HashMap<String, HalfEdgeDataStructure>());
 		super.setMaterialsMap(new HashMap<String, Material>());
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
 		
@@ -232,7 +231,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 				MaterialPoint matPoint = new MaterialPoint();
 				matPoint.setMaterial(this.getMaterialsMap().get(f.getValue("materialLabel")));
 				matPoint.setPoint((IPoint3d) f.getValue("point"));
-				matPoint.setVolume((Double) f.getValue("dx"), (Double) f.getValue("dy"), (Double) f.getValue("dz"));
+				matPoint.setVolume((Double) f.getValue("dz"), (Double) f.getValue("dy"), (Double) f.getValue("dx"));
 				matPoints.add(matPoint);
 				
 			}
@@ -245,7 +244,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			data.getVerticesList().get(0).setValue("INERTIA_Z", ((HashMap<String, Object>) values).get("INERTIA_Z"));
 			data.getVerticesList().get(0).setValue("Centroid", ((HashMap<String, Object>) values).get("Centroid"));
 					
-			this.degenerationsDataStructureMap.put(label, data);
+			this.getDegenerationsDataStructureMap().put(label, data);
 			
 			((HashMap<String, Object>) values).remove("PRODUCT_OF_INERTIA_YZ");	
 			((HashMap<String, Object>) values).remove("MATERIAL");	
@@ -276,7 +275,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 			deg.setDegenerationValues2(this.getCrossSectionProperties(dataStructure));
 			deg.setMaterial(matPoints.get(0).getMaterial());
 			this.getDegenerationsMap().put(label, deg);
-			this.degenerationsDataStructureMap.put(label, dataStructure);
+			this.getDegenerationsDataStructureMap().put(label, dataStructure);
 		}
 	
 	}
@@ -912,19 +911,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		return msg;
 	}
 
-	/**
-	 * @return the degenerationsDataStructureMap
-	 */
-	public HashMap<String, HalfEdgeDataStructure> getDegenerationsDataStructureMap() {
-		return degenerationsDataStructureMap;
-	}
 
-	/**
-	 * @param degenerationsDataStructureMap the degenerationsDataStructureMap to set
-	 */
-	public void setDegenerationsDataStructureMap(HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap) {
-		this.degenerationsDataStructureMap = degenerationsDataStructureMap;
-	}
 
 	@Override
 	protected ArrayList<Shape> getValidShapesFromINSANE() {

@@ -53,7 +53,9 @@ public class ExportCrossSectionCommand implements Command {
 	 * 
 	 */
 	public void execute() {
-		intFrame.getCombinable().addDegeneration(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getName(), "CrossSection", intFrame.getModel().getDiscreteDataStructure());
+		
+		intFrame.getModel().getDiscreteDataStructure();
+		intFrame.getCombinable().addDegeneration(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getName(), "CrossSection", intFrame.getModel().getTranslatedDataStructure());
 		
 		try {
 			JInternalFrame auxFrame = ((InsaneInterface) intFrame.getOwner()).getInternalFrame("InternalInterfaceAttributes");

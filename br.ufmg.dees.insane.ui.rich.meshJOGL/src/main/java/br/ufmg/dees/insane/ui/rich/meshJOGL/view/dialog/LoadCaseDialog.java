@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 
 /**
  * An abstract class extending JDialog representing a dialog on screen.
- * @author Vilela, Carlos Henrique Belem
+ * @author Vilela, Carlos Henrique Belem; Cordeiro, Débora Coelho
  * @since 12 November 2009
  */
 public class LoadCaseDialog extends JDialog implements ActionListener { 
@@ -208,6 +208,7 @@ public class LoadCaseDialog extends JDialog implements ActionListener {
 					loadCases.get(i).setScalarFunction(new ConstantFunction());
 					loadCases.get(i).getScalarFunction().setLabel("ConstantFunction");
 					loadCases.get(i).getScalarFunction().setAmplitude(Double.parseDouble("" + ((ThreePanelsTableLLR) tableLoadCases).getComponentValue(i)));
+					
 				}
 				dispose();
 			}

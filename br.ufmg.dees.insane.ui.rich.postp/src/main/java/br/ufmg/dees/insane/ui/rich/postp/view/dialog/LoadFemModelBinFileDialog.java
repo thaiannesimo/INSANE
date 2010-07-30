@@ -523,7 +523,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 
 					FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
 					parserPostpModel.setParserState(parserState);
-
+					parserPostpModel.setCombinable(owner.getActiveFrame().getCombinable());
 					stepPostp = new StepPostp();
 					try {
 						stepPostp = parserPostpModel.getStepPostp();
@@ -571,6 +571,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 					parserState.setExtrapolatedInternalDualVariableOn(owner.getImportSettings().isExtrapolatedInternalDualVariableOn());
 
 					FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
+					parserPostpModel.setCombinable(owner.getActiveFrame().getCombinable());
 					parserPostpModel.setParserState(parserState);
 
 					stepPostp = new StepPostp();
@@ -596,13 +597,17 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 			LoadingSplashScreen.getInstance().finish();
 
 			intFrame = new InternalInterfacePostp();
+			//sets the combinable
+			intFrame.setCombinable(owner.getActiveInternalFrame().getCombinable());
+			
 			intFrame.validate();
 			intFrame.setPostpModel(postpModel);
 			intFrame.setModel(postpModel.getStepList().get(0));
 			owner.addInternalFrame(intFrame);
 			intFrame.toFront();
 			intFrame.getView().getController().fit();
-
+		
+			
 			loadDialog.dispose();
 			((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
 			((PostpViewState) intFrame.getView().getViewState()).setAllStepsOpt(allStepsCheckBox.isSelected());
@@ -715,12 +720,18 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 
 			intFrame = new InternalInterfacePostp();
 			intFrame.validate();
+			
+			//sets the combinable
+			intFrame.setCombinable(owner.getActiveInternalFrame().getCombinable());
+			
 			intFrame.setPostpModel(postpModel);
 			intFrame.setModel(postpModel.getStepList().get(0));
 			owner.addInternalFrame(intFrame);
 			intFrame.toFront();
 			intFrame.getView().getController().fit();
-
+			
+			
+			
 			loadDialog.dispose();
 			((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
 			((PostpViewState) intFrame.getView().getViewState()).setAllStepsOpt(allStepsCheckBox.isSelected());

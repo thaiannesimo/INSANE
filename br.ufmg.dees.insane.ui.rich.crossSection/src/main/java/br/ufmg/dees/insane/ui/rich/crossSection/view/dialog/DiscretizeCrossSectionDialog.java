@@ -336,14 +336,19 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 					
 				for (int h = 0; h < eList.size(); h++) {
 					if (eList.get(h).getValues().get("isIn") != null) {
+						if (!edgesList.contains(eList.get(h))) {
 						edgesList.add(eList.get(h));
+						}
 					}
 				}
 				
 				
 				for (int d = 0; d < vList.size(); d++) {
 					if (vList.get(d).getValues().get("isIn") != null) {
-						verticesList.add(vList.get(d));
+						if (!verticesList.contains(vList.get(d))) {
+							verticesList.add(vList.get(d));
+						}
+						
 					}
 				}
 				
@@ -365,9 +370,7 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				
 				dCS.setDiscreteDataStructure(dataStructure);
 				dCS.getMap().put("Points", pointList);
-				
-				
-				
+								
 				//Setting the material list...
 							
 				InternalInterfaceDiscreteCrossSection discreteIntFrame = new InternalInterfaceDiscreteCrossSection();

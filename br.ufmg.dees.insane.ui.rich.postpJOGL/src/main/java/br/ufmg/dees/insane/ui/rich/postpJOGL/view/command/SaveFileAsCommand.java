@@ -41,9 +41,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpFile;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
-import br.ufmg.dees.insane.xyzPlotJOGL.view.FileSave;
-import br.ufmg.dees.insane.xyzPlotJOGL.view.InternalInterfaceXYZPlotJOGL;
-import br.ufmg.dees.insane.xyzPlotJOGL.view.XYZPlotViewStateJOGL;
+import br.ufmg.dees.insane.xyplot.view.FileSave;
 
 /**
  * This class is a implementation of the interface Command. Its unabled to undo or redo. Its

@@ -69,8 +69,10 @@ public class NodalLoadsCommand implements Command, Cloneable {
 	
 		if (!selected.isEmpty()) {
 			new LoadingNodesDialog(intFrame, selected);
+			
 		} else {
 			new LoadingNodesDialog(intFrame, verticesList);
+			
 		}
 	}
 	

@@ -29,7 +29,9 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.ThreePanelsTableLLR;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.CreateNewLoadingAndLoadCaseDialog;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.CreateNewLoadingAndLoadCaseIncDialog;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadCaseDialog;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadCaseIncDialog;
 
 /**
  * A command to open the CreateNewLoadingAndLoadCaseDialog.
@@ -40,7 +42,10 @@ public class CreateNewLoadingAndLoadCaseCommand implements Command {
 	
 	private InternalInterface intFrame;
 	private LoadCaseDialog loadCaseDialog;
+	private LoadCaseIncDialog loadCaseIncDialog;
+	
 	private CreateNewLoadingAndLoadCaseDialog dlg; 
+	private CreateNewLoadingAndLoadCaseIncDialog dlgInc; 
 
 	/**
 	 * @param parent The parent InternalInterface
@@ -50,11 +55,28 @@ public class CreateNewLoadingAndLoadCaseCommand implements Command {
 		this.intFrame = parent;
 		this.loadCaseDialog = loadCaseDialog;
 	}
+	
+	/**
+	 * @param parent The parent InternalInterface
+	 * @param loadCaseDialog The LoadCaseDialog that invokes this command
+	 */
+	public CreateNewLoadingAndLoadCaseCommand(InternalInterface parent, LoadCaseIncDialog loadCaseIncDialog) {
+		this.intFrame = parent;
+		this.loadCaseIncDialog = loadCaseIncDialog;
+	}
 
 	/** {@inheritDoc} */
 	public void execute() {
-		dlg = new CreateNewLoadingAndLoadCaseDialog(intFrame, loadCaseDialog);
-		dlg.setVisible(true);
+		if (loadCaseDialog != null) {
+			dlg = new CreateNewLoadingAndLoadCaseDialog(intFrame, loadCaseDialog);
+			dlg.setVisible(true);
+		} else {
+
+			dlgInc = new CreateNewLoadingAndLoadCaseIncDialog(intFrame, loadCaseIncDialog);
+			dlgInc.setVisible(true);
+		}
+		
+		
 	}
 
 	/** Impossible to redo - Not implemented. */

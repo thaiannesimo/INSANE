@@ -65,8 +65,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.plotModel.Axis;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
-import br.ufmg.dees.insane.xyzPlotJOGL.view.InternalInterfaceXYZPlotJOGL;
-import br.ufmg.dees.insane.xyzPlotJOGL.view.XYZPlotViewStateJOGL;
 
 /**
  * A dialog used to create and show sequences in a graphic.

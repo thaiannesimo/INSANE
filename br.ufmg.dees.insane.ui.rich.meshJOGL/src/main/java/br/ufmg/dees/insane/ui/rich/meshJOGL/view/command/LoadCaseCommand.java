@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadCaseDialog;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadCaseIncDialog;
 
 /**
  * A command to open the "Load Combination" dialog.
@@ -49,7 +49,8 @@ public class LoadCaseCommand implements Command {
     
     /** {@inheritDoc} */
     public void execute() {
-    	LoadCaseDialog dlg = new LoadCaseDialog(intFrame);
+    
+    	LoadCaseIncDialog dlg = new LoadCaseIncDialog(intFrame);
 		dlg.setVisible(true);
 	}
 	

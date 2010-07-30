@@ -298,9 +298,26 @@ public class TwoPanelsTable extends Container {
     		obj = ((JCheckBox) listR.get(row + 1)).isSelected();
     	} else if (compType == COMPONENT_JTEXTFIELD) {
     		obj = Double.parseDouble(((JTextField) listR.get(row + 1)).getText());
+    		
     	}
 		return obj;
     }
+    
+    /**
+     * A method to get a specific component value from the right panel.
+     * @param row the row number
+     * @return the value of the component
+     */
+    public Object getComponentValueAsString(int row) {
+    	Object obj = null;
+    	
+    	if (compType == COMPONENT_JTEXTFIELD) {
+    		obj = (((JTextField) listR.get(row + 1)).getText());
+    		
+    	}
+		return obj;
+    }
+    
     
     /**
      * A method to set all components enabled/disabled.

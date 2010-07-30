@@ -1109,7 +1109,7 @@ public class ProcessorFullDialogJOGL extends JDialog implements ActionListener {
      * @return isPossible
      */
     private boolean checkAnalysisModel(String solutionAnalysis, String solutionType) {
-    	boolean isPossible = false;
+    	boolean isPossible = true;
     	FemModel model = intFrame.getFemModel();
 		String anModelId = model.getAnalysisModelsList().get(0).getLabel();
 

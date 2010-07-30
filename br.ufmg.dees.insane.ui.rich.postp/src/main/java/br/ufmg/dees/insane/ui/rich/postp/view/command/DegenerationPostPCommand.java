@@ -79,15 +79,7 @@ public class DegenerationPostPCommand implements Command {
 			dlg.setVisible(true);	
 		} else if (intFrame.getCombinable() instanceof FramedStaticPhisicallyNonLinearAnalysis){
 			
-//			ArrayList<Object> aux = this.intFrame.getView().getController().getSelection();
-//            PointModel selection = new PointModel();
-//			for (int i = 0; i < aux.size(); i++) {
-//				if (aux.get(i) instanceof PointModel) {
-//					selection = ((PointModel) aux.get(i));
-//				} else {
-//					selection = null;
-//				}
-//			}
+
 			
 			ArrayList<Object> aux = this.intFrame.getView().getController().getSelection();
             Vertex selection = new Vertex();

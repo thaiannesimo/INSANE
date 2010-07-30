@@ -68,15 +68,7 @@ public abstract class Combinable implements Serializable {
 	private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;
 	
 	private HashMap<String, Object> solutionMap;
-		
-	public HashMap<String, Object> getSolutionMap() {
-		return solutionMap;
-	}
-
-	public void setSolutionMap(HashMap<String, Object> solutionMap) {
-		this.solutionMap = solutionMap;
-	}
-
+	
 	private ArrayList<Loading> loadings; 
 	private ArrayList<LoadCase> loadCases;
 	private ArrayList<LoadCombination> loadCombinations;
@@ -101,7 +93,7 @@ public abstract class Combinable implements Serializable {
 	/**
 	 * @return the analysis type list.
 	 */
-	protected String[] getValidStepsFromINSANE() {
+	public String[] getValidStepsFromINSANE() {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
@@ -115,14 +107,21 @@ public abstract class Combinable implements Serializable {
 	/**
 	 * @return the analysis type list.
 	 */
-	protected String[] getSolutionValues() {
+	public String[] getSolutionValues() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	  
+	/**
+	 * @return the analysis type list.
+	 */
+	public Solution getSolution() {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
 	/**
 	 * @return the analysis type list.
 	 */
-	protected Solution getSolution() {
+	public String getSolutionName() {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
@@ -702,7 +701,7 @@ public abstract class Combinable implements Serializable {
 	public String[] getIterativeStrategyKeys(String key) {
 		ArrayList<IterativeStrategy> visl = this.getValidIterativeStrategyFromINSANE();
 		for(int i = 0; i<visl.size();i++){
-			String aux = visl.get(i).getClass().getName();
+			String aux = visl.get(i).getClass().getName().substring(47);
 			if(aux.equals(key)){
 				IterativeStrategy is = visl.get(i);
 			 return is.getKeys();
@@ -712,14 +711,14 @@ public abstract class Combinable implements Serializable {
 	}
 	
 	/**
-	 * This method returns a Hash Map with the existing materials values.
+	 * 
 	 * @param key the material's name  
 	 * @return the map with the materials values
 	 */
 	public IterativeStrategy getIterativeStrategy(String key) {
 		ArrayList<IterativeStrategy> visl = this.getValidIterativeStrategyFromINSANE();
 		for(int i = 0; i<visl.size();i++){
-			String aux = visl.get(i).getClass().getName();
+			String aux = visl.get(i).getClass().getName().substring(47);
 			if(aux.equals(key)){
 				IterativeStrategy is = visl.get(i);
 			 return is;
@@ -736,9 +735,18 @@ public abstract class Combinable implements Serializable {
 		ArrayList<IterativeStrategy> materialList = this.getValidIterativeStrategyFromINSANE();
 		ArrayList<String> m = new ArrayList<String>();
 		for (int i = 0; i < materialList.size(); i++) {
-			m.add(materialList.get(i).getClass().getName());
+			String name = materialList.get(i).getClass().getName();
+			m.add(name.substring(47));
 		}
 		return m;
+	}
+	
+	public HashMap<String, Object> getSolutionMap() {
+		return solutionMap;
+	}
+
+	public void setSolutionMap(HashMap<String, Object> solutionMap) {
+		this.solutionMap = solutionMap;
 	}
 	
 }

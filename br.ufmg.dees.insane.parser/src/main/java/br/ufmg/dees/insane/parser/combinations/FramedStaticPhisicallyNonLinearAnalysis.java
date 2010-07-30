@@ -213,12 +213,12 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 	/**
 	 * @return the analysis type list.
 	 */
-	protected String[] getValidStepsFromINSANE() {
+	public String[] getValidStepsFromINSANE() {
 		String[] keys = new String[2];
 		keys[0] = "StandardNewtonRaphson";
 		keys[1] = "ModifiedNewtonRaphson";
 		return keys;
-	}
+	}   
 	
 	/**
 	 * @return the analysis type list.
@@ -236,7 +236,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 	/**
 	 * @return the analysis type list.
 	 */
-	protected String[] getSolutionValues() {
+	public String[] getSolutionValues() {
 		StaticEquilibriumPath sol = new StaticEquilibriumPath();
 		return sol.getKeys();
 	}
@@ -244,17 +244,42 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 	/**
 	 * @return the analysis type list.
 	 */
-	protected Solution getSolution() {
+	public Solution getSolution() {
 		IterativeStrategy[] is = new IterativeStrategy[1];
 		is[0] = this.getIterativeStrategy((String)this.getSolutionMap().get(StaticEquilibriumPath.ITERATIVE_STRATEGY));
+		
+		this.getSolutionMap().put(LoadControl.LOAD_FACTOR, Double.parseDouble((String)(this.getSolutionMap().get(LoadControl.LOAD_FACTOR))));
+		
+		if (is[0] instanceof DisplacementControl) {
+				this.getSolutionMap().put(DisplacementControl.DIRECTION_CONTROL, Integer.parseInt((String)(this.getSolutionMap().get(DisplacementControl.DIRECTION_CONTROL))));
+		}
+	
+		
 		is[0].setIterativeStrategy(this.getSolutionMap());
+		
 		this.getSolutionMap().put(StaticEquilibriumPath.ITERATIVE_STRATEGY, is);
+		
 		Step step = this.getStep((String)this.getSolutionMap().get("STEP"));
 		this.getSolutionMap().put(StaticEquilibriumPath.STEP, step);
+		
+		this.getSolutionMap().put(StaticEquilibriumPath.NUM_MAX_ITERATIONS, Integer.parseInt((String)(this.getSolutionMap().get(StaticEquilibriumPath.NUM_MAX_ITERATIONS))));
+		this.getSolutionMap().put(StaticEquilibriumPath.NUM_MAX_STEPS, Integer.parseInt((String)(this.getSolutionMap().get(StaticEquilibriumPath.NUM_MAX_STEPS))));
+		this.getSolutionMap().put(StaticEquilibriumPath.CONVERGENCE_TYPE, Byte.parseByte((String)(this.getSolutionMap().get(StaticEquilibriumPath.CONVERGENCE_TYPE))));
+		this.getSolutionMap().put(StaticEquilibriumPath.TOLERANCE, Double.parseDouble((String)(this.getSolutionMap().get(StaticEquilibriumPath.TOLERANCE))));
 		StaticEquilibriumPath sep = new StaticEquilibriumPath();
 		sep.setStaticEquilibriumPath(this.getSolutionMap());
 		return sep;
 	}
+	
+
+	/**
+	 * @return the analysis type list.
+	 */
+	public String getSolutionName() {
+		return "StaticEquilibriumPath";
+	}
+	
+
 	
 	/** {@inheritDoc} */
 	public void addMaterial(String label, String instance, HashMap<String, Double> map) {
@@ -818,7 +843,9 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 				newLoadCase.setLabel(loadCase.getLoading().getId());
 				newLoadCase.setIsIncremental(loadCase.isIncremental());
 				newLoadCase.setScalarFunction(loadCase.getScalarFunction());
-				newLoadCase.setIsIncremental(true);
+				
+			
+				
 				model.add(loadCase.getScalarFunction());
 				
 				newLoadComb.add(newLoadCase);
