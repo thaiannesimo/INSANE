@@ -86,6 +86,7 @@ public class TestedeDesempenho {
 		nTests = 5;
 		tSol1 = new double[nTests];
 		tSol2 = new double[nTests];
+		System.out.println("Criou o objeto!");
 	}
 
 	/**
