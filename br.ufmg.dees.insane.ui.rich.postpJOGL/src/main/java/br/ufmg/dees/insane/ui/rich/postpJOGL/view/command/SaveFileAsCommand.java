@@ -42,6 +42,8 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpFile;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.xyplot.view.FileSave;
+import br.ufmg.dees.insane.xyzPlotJOGL.view.InternalInterfaceXYZPlotJOGL;
+import br.ufmg.dees.insane.xyzPlotJOGL.view.XYZPlotViewStateJOGL;
 
 /**
  * This class is a implementation of the interface Command. Its unabled to undo or redo. Its
@@ -198,7 +200,7 @@ public class SaveFileAsCommand implements Command {
 
 				FileSave file = new FileSave();
 				file.setModel(((InternalInterfaceXYZPlotJOGL) this.parent).getModel());
-				file.setState(((XYZPlotViewStateJOGL) ((InternalInterfaceXYZPlotJOGL) this.parent).getView().getViewStateJOGL()));
+				//file.setState(state)(((XYZPlotViewStateJOGL) ((InternalInterfaceXYZPlotJOGL) this.parent).getView().getViewStateJOGL()));
 
 				stream.writeObject(file);
 				serialStream.flush();

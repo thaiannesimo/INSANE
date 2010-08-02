@@ -99,14 +99,14 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 	/** {@inheritDoc} */
 	
 	public IVector getXP() {
-		dxp = sel.solverX(this.cuu, p);
+		dxp = sel.croutSolver(this.cuu, p);
 		return dxp;
 	}
 	
 	/** {@inheritDoc} */
 	
 	public IVector getXQ() throws Exception {
-		dxq = sel.solverX(this.cuu, q);
+		dxq = sel.croutSolver(this.cuu, q);
 		return dxq;
 	}
 

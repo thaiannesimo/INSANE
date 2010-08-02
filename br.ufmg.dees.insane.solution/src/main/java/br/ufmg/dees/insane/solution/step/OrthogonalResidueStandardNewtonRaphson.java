@@ -91,7 +91,7 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
 		csi = -aux2 / aux3;
 		incR.scale(csi);
 		this.getQ().add(aux1, incR);
-		this.setDx(this.getSel().solverX(this.getAssembler().getIncrementalCuu(), this.getQ()));
+		this.setDx(this.getSel().croutSolver(this.getAssembler().getIncrementalCuu(), this.getQ()));
 		this.correct(this.getDx());
 		return this.getDx();
 	}

@@ -984,6 +984,12 @@ public class UiRichPrep_pt extends ListResourceBundle {
        {"dlgSolution_msg305", "Verifique no hist\u00f3rico as combina\u00e7\u00f5es sem carregamento incremental."},
        
 		
+		// Framed Solver type
+		{"dlgSolverType_0", "Tipo de Solucionador"},
+		{"dlgSolverType_1", "M\u00e9todo de Cholesky"},
+		{"dlgSolverType_2", "M\u00e9todo dos Gradientes Conjugados"},
+		{"dlgSolverType_3", "Procedimento para MEFG"},
+
 		// Framed Attributes Dialog
 		{"dlgFramedAttr_msg0", "Atributos para elementos de barra"},
 		{"dlgFramedAttr_msg1", "Ts: Temperatura na fibra superior"},

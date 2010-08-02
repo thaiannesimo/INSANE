@@ -30,6 +30,8 @@ import java.util.Iterator;
 import java.util.Observable;
 import java.util.Observer;
 
+import no.uib.cipr.matrix.Matrix;
+import no.uib.cipr.matrix.Vector;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.BFSKirchhoffPlate;
@@ -58,6 +60,7 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.linearAlgebra.TestedeDesempenho;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 /**
@@ -73,6 +76,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	private final LinearEquationSystems sel = new LinearEquationSystems();
 	private Assembler assembler;
 	private LoadCombination loadCombination;
+	private int solverType;
 
 	/** {@inheritDoc} */
 	@Override
@@ -110,6 +114,15 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			sel.addToBVector(assembler.getEp());
 			sel.addToBVector(this.getCupXp());
 
+
+			double start = 0;
+			double end = 0;
+
+			//	System.out.println("Ordem da matriz:" + sel.getAMatrix().getNumCol());
+
+			//	start = System.currentTimeMillis();
+
+
 			// double start = 0;
 			// double end = 0;
 
@@ -117,7 +130,50 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			// sel.getAMatrix().getNumCol());
 
 			// start = System.currentTimeMillis();
-			sel.solverX();
+
+
+			if (solverType == 1) { //Cholesky method
+				start = System.currentTimeMillis();
+				sel.choleskySolver(cuu, sel.getBVector());
+				end = System.currentTimeMillis();
+				System.out.println("Cholesky Time: " + (end - start) + "ms.\n");
+
+
+				
+			} else if (solverType == 2) {//Crout method
+				start = System.currentTimeMillis();
+				sel.croutSolver(cuu, sel.getBVector());
+				end = System.currentTimeMillis();
+				System.out.println("Crout Time: " + (end - start) + "ms.\n");
+			} else if (solverType == 3) { //Pre-Conditioned Conjugate Gradients method
+				start = System.currentTimeMillis();
+				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
+				end = System.currentTimeMillis();
+				System.out.println("Gradientes Time: " + (end - start) + "ms.\n");
+
+			} else if (solverType == 4) { //Babuska Method
+				start = System.currentTimeMillis();
+				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector() ); //Implementar um Babuska com Gradientes Precondicionado com Cholesky incompleto!
+				end = System.currentTimeMillis();
+				System.out.println("solverBabuska Time: " + (end - start) + "ms.\n");
+			} else if (solverType == 5) { //Teste de Desemepenho
+				
+				TestedeDesempenho teste =  new TestedeDesempenho(sel);
+				teste.testeCholeskyXCrout();
+				teste.testeCholeskyXGradientesPC();
+				teste.testeGradientesPCXGradientesMTJ();
+				teste.testeGradientesPCXGradientesMTJ_PC_Jacobi();
+				teste.testeGradientesMTJ_PC_JacobiXGradientesMTJ_PC_ICP();
+				
+				
+				start = System.currentTimeMillis();
+				sel.babuskaSolverWithCholesky(cuu, sel.getBVector());
+				end = System.currentTimeMillis();
+				System.out.println("solverBabuskaCholesky Time: " + (end - start) + "ms.\n");
+			} else {
+				sel.croutSolver();
+			}
+
 			// end = System.currentTimeMillis();
 			// System.out.println("solverX Time: " + (end - start) + "ms.\n");
 
@@ -224,5 +280,41 @@ public class SteadyState extends Solution implements Observer, Serializable {
 		}
 		return false;
 	}
+
+	public int getSolverType() {
+		return solverType;
+	}
+
+	public void setSolverType(int solverType) {
+		this.solverType = solverType;
+	}
+
+	/**
+	 * @return the sel
+	 */
+	public LinearEquationSystems getSel() {
+		return sel;
+	}
+
+
+
+	public void iMatrixToMatrix(IMatrix iM, Matrix m){
+		for(int i = 0; i < m.numRows(); i++){
+			for(int j = 0; j < m.numColumns(); j++){
+				if (iM.getElement(i, j) != 0) {
+					m.set(i,j,iM.getElement(i, j));
+				}
+			}
+		}		
+	}
+
+	public void iVectorToVector(IVector iV, Vector v){
+		for(int i = 0; i < v.size(); i++){
+			if(iV.getElement(i)!=0)
+				v.set(i,iV.getElement(i));
+		}		
+	}
+
+
 
 }

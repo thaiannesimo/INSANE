@@ -106,7 +106,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     private int optionButton = CANCEL_OPTION;
     private JButton btnCancel, btnOk, btnCheck;
     private final InternalInterfaceMesh intFrame;
-	private JComboBox cmbSolutionAnalysis, cmbSolutionType, cmbConvType;
+	private JComboBox cmbSolutionAnalysis, cmbSolutionType, cmbSolverType, cmbConvType;
 	private JComboBox cmbStep, cmbDampingType, cmbModalProblem, cmbDirectionControl;
 	private JCheckBox chkBin, chkXml;
 	private JRadioButton rdbAuto, rdbInter, rdbRemote;
@@ -135,7 +135,10 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     private JTextField txtfNodeControl;
     private JTextField txtfActualDeltaTime;
     private JTextField txtfPrintStepIncr;
-
+    private JTextField txtBabuskaTol;
+    private JTextField txtBabuskaPerturbation;
+    private JTextField txtGradientesTol;
+    
     
     //private JTextField txtfModalDampingVector; 
     //private JTextField txtfConvergenceType;
@@ -157,7 +160,9 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     private double actualDeltaTime;
     private int printStepIncr;
     private byte convType = 1;
+    private String solverType;
     
+ 
 //  ****************************************************************************
 	
 	
@@ -169,7 +174,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.w = 700;
-    	this.h = 555;
+    	this.h = 720 ; //Alterado de 610 para 720 (Alexandre Lopes)
     	this.w2 = w / 2;
     	init();
     	this.setTitle(bundle.getString("dlgProcessor_msg0"));
@@ -236,6 +241,8 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 	    column1Panel.add(getProcessorModePanel());
 	    column1Panel.add(getSolutionAnalysisPanel());
 	    column1Panel.add(getSolutionTypePanel());
+	    column1Panel.add(getSolverTypePanel());
+	    column1Panel.add(getBabuskaParameters());
 	    column1Panel.add(getCheckPanel());
 	    column1Panel.add(getConvTypePanel());
 	    column1Panel.add(getStepPanel());
@@ -388,6 +395,105 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 //  ****************************************************************************
     
     /**
+     * Returns the solution type panel.
+     * @return solutionTypePanel
+     */
+    private JPanel getSolverTypePanel() {
+        
+    	Dimension dimSolPanel  = new Dimension(w2, 50);
+    	Dimension dimComboBox  = new Dimension(w2 - 20, 20);
+    	
+    	JPanel solverTypePanel = new JPanel();
+    	solverTypePanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+    	solverTypePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgSolverType_0")));
+    	this.setDimensionComponent(solverTypePanel, dimSolPanel);
+
+    	cmbSolverType = new JComboBox();
+    	cmbSolverType.addItem("Método de Crout");// Crout---------------------------------------------
+    	cmbSolverType.addItem(bundle.getString("dlgSolverType_1")); // Cholesky
+    	cmbSolverType.addItem(bundle.getString("dlgSolverType_2")); // Gradientes Conjugados
+    	cmbSolverType.addItem(bundle.getString("dlgSolverType_3")); // Babuska
+    	cmbSolverType.addItem("Teste de Desempenho");// Tese de desempenho - Aplicação TEMPORÁRIA!--------------------------
+    	cmbSolverType.setEnabled(true);
+    	cmbSolverType.addActionListener(this);
+    	
+		this.setDimensionComponent(cmbSolverType, dimComboBox);
+
+		solverTypePanel.add(cmbSolverType);
+        
+	    return solverTypePanel;
+    } 
+    
+//  ****************************************************************************
+    
+    /**
+     * Returns the solution type panel.
+     * @return solutionTypePanel
+     */
+    private JPanel getBabuskaParameters() {
+        
+    	Dimension dimParPanel     = new Dimension(w2, 120);
+    	
+    	Dimension dimPanelC1      = new Dimension(250, 120);
+    	Dimension dimLbl          = new Dimension(240, 20);
+    	
+    	Dimension dimPanelC2      = new Dimension(80, 120);
+    	Dimension dimTxtf         = new Dimension(70, 20);
+    	
+    	JPanel babuskaParametersPanel = new JPanel();
+    	babuskaParametersPanel.setLayout(new BoxLayout(babuskaParametersPanel, BoxLayout.X_AXIS));
+    	babuskaParametersPanel.setBorder(BorderFactory.createTitledBorder("Parametros BABUSKA"));
+    	this.setDimensionComponent(babuskaParametersPanel, dimParPanel);
+     	
+ 		JLabel lblTol = new JLabel("Babuska Tol"); 
+ 		this.setDimensionComponent(lblTol, dimLbl);
+ 		
+ 		JLabel lblPert = new JLabel("Babuska Perturb"); 
+ 		this.setDimensionComponent(lblPert, dimLbl); 
+ 		
+ 		JLabel lblGradTol = new JLabel("Gradients Tol"); 
+ 		this.setDimensionComponent(lblPert, dimLbl);
+ 		
+		txtBabuskaPerturbation = new JTextField();
+		this.setDimensionComponent(txtBabuskaPerturbation, dimTxtf);
+		
+		txtBabuskaTol = new JTextField();
+		this.setDimensionComponent(txtBabuskaTol, dimTxtf);
+		
+		txtGradientesTol = new JTextField();
+		this.setDimensionComponent(txtGradientesTol, dimTxtf);
+ 		
+		FlowLayout flow1;
+		flow1 = new FlowLayout();
+		flow1.setAlignment(FlowLayout.LEFT);
+		flow1.setVgap(7);
+
+		JPanel panelC1 = new JPanel();
+		this.setDimensionComponent(panelC1, dimPanelC1);
+		panelC1.setLayout(flow1);
+		panelC1.add(lblGradTol);
+		panelC1.add(lblTol);
+		panelC1.add(lblPert);		
+				
+		JPanel panelC2 = new JPanel();
+		this.setDimensionComponent(panelC2, dimPanelC2);
+		panelC2.setLayout(flow1);
+		panelC2.add(txtGradientesTol);
+		panelC2.add(txtBabuskaTol);
+		panelC2.add(txtBabuskaPerturbation);
+		
+		lockSolverParameters();
+
+		babuskaParametersPanel.add(panelC1);
+		babuskaParametersPanel.add(panelC2);
+ 
+	    return babuskaParametersPanel;    	
+    } 
+    
+//  ****************************************************************************
+    
+   
+    /**
      * Returns the temp panel.
      * @return tempPanel
      */
@@ -526,7 +632,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
      */
     private JPanel getParametersPanel() {
         
-    	Dimension dimParPanel     = new Dimension(w2 - 10, 435);
+    	Dimension dimParPanel     = new Dimension(w2 - 10, 485);
     	
     	Dimension dimPanelC1      = new Dimension(250, 410);
     	Dimension dimLbl          = new Dimension(240, 20);
@@ -770,6 +876,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 			this.lockAllParameters();
 			this.btnOk.setEnabled(false);
 			
+			
 		} else if (e.getSource() == btnCheck) {	
 			String solutionAnalysis = (String) cmbSolutionAnalysis.getSelectedItem();
 			String solutionType     = (String) cmbSolutionType.getSelectedItem();
@@ -789,8 +896,21 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 				JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 			}
 
+		} else if (e.getSource() == this.cmbSolverType) {//-----------------------					
+			setSolverType((String) this.cmbSolverType.getSelectedItem());
+			if ((((String) this.cmbSolverType.getSelectedItem()).trim().equals(bundle.getString("dlgSolverType_2")))) {
+				lockSolverParameters();
+				txtGradientesTol.setEnabled(true);				
+			} else if ((((String) this.cmbSolverType.getSelectedItem()).trim().equals(bundle.getString("dlgSolverType_3")))) {
+				unlockSolverParameters();
+			} else if ((((String) this.cmbSolverType.getSelectedItem()).trim().equals("Método de Crout"))) {
+					lockSolverParameters();
+			} else {
+				lockSolverParameters();
+			}
 			
-    	} else if (e.getSource() == btnOk) {
+			
+		} else if (e.getSource() == btnOk) {
 
     		boolean validValues = true;
     		
@@ -810,6 +930,8 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     			nodeControl 			= txtfNodeControl.getText();
     			actualDeltaTime         = Double.valueOf(txtfActualDeltaTime.getText());
     			printStepIncr           = Integer.valueOf(txtfPrintStepIncr.getText());
+    			
+    			
 
     		} catch (Exception ex) {
     			validValues = false;
@@ -831,6 +953,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     			this.makeDampingType();
     			this.makeDirectionControl();
     			this.makeSolution();
+
     			
     			if (!problemDriverKey.equals("All")) {
         			this.makeProblemDriver();
@@ -1312,6 +1435,36 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
         txtfActualDeltaTime.setEnabled(false);
         txtfPrintStepIncr.setEnabled(false);
     }
+    
+//  ****************************************************************************
+    
+    /**
+     * Locks all solution parameters.
+     */
+    private void lockSolverParameters() {
+        txtBabuskaPerturbation.setEnabled(false);
+        txtBabuskaTol.setEnabled(false);
+        txtGradientesTol.setEnabled(false);
+		txtBabuskaPerturbation.setText("1E-12");
+		txtBabuskaTol.setText("2E-20");
+		txtGradientesTol.setText("1E-12");//----------------------------------------------------------------------
+
+    }
+ 
+//  ****************************************************************************
+    
+    /**
+     * Unlocks all solution parameters.
+     */
+    private void unlockSolverParameters() {
+        txtBabuskaPerturbation.setEnabled(true);
+        txtBabuskaTol.setEnabled(true);
+        txtGradientesTol.setEnabled(true);
+		txtBabuskaPerturbation.setText("1E-12");
+		txtBabuskaTol.setText("2E-20");
+		txtGradientesTol.setText("1E-12");//----------------------------------------------------------------------
+
+    }
  
 //  ****************************************************************************
     
@@ -1783,6 +1936,27 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
         // Linear Static Analysis	
     	} else {
     		SteadyState sol = new SteadyState();
+
+			if (((String) this.cmbSolverType.getSelectedItem()).trim().equals(bundle.getString("dlgSolverType_1"))) {
+				sol.setSolverType(1); //Cholesky
+			} else if (((String) this.cmbSolverType.getSelectedItem()).trim().equals("Método de Crout")) {
+				sol.setSolverType(2);//Método de Crout
+			} else if (((String) this.cmbSolverType.getSelectedItem()).trim().equals(bundle.getString("dlgSolverType_2"))) {
+				sol.setSolverType(3); //Gradientes Conjugados
+				sol.getSel().setGradTol(Double.parseDouble(txtGradientesTol.getText()));
+			} else if (((String) this.cmbSolverType.getSelectedItem()).trim().equals(bundle.getString("dlgSolverType_3"))) {
+				sol.setSolverType(4); //Babuska
+				sol.getSel().setBabuskaTol(Double.parseDouble(txtBabuskaTol.getText()));//-----------------
+				sol.getSel().setBabuskaPerturb(Double.parseDouble(txtBabuskaPerturbation.getText()));//-----------------
+				sol.getSel().setGradTol(Double.parseDouble(txtGradientesTol.getText()));//--------------------
+			} else if (((String) this.cmbSolverType.getSelectedItem()).trim().equals("Teste de Desempenho")) {
+				sol.setSolverType(5);//Fazer teste de desempenho - Aplicação TEMPORÁRIA!
+			} else {
+        		sol.setSolverType(2);
+        		System.out.println("O SOLVER UTILIZADO FOI O DE CROUT POR DEFAULT.");
+        		System.out.println("VERIFICAR CLASSE ProcessorFullDialog ---> //Linear Static Analysis.");
+    		}
+ 		
     		this.solution = sol;
     	}
     } 
@@ -1844,6 +2018,20 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 	 */
 	public JCheckBox getChkXml() {
 		return chkXml;
+	}
+
+	/**
+	 * @param solverType solverType
+	 */
+	public void setSolverType(String solverType) {
+		this.solverType = solverType;
+	}
+
+	/**
+	 * @return solverType
+	 */
+	public String getSolverType() {
+		return solverType;
 	}
 	
 //  ****************************************************************************

@@ -274,9 +274,9 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 			for (int i = 0; i < this.getNumInternalVar(mat); i++) {
 				v.setElement(i + am.getNumberOfDualInternalVariables(), ((IVector) hm.get(ElastoPlasticConstModel.DFDQ)).getElement(i));
 			}
-			aux1 = sel.solverX(a, v);
+			aux1 = sel.croutSolver(a, v);
 			hm.put(ElastoPlasticConstModel.DENOM, v.dot(aux1));
-			aux2 = sel.solverX(a, r);
+			aux2 = sel.croutSolver(a, r);
 			ddg = (f - v.dot(aux2)) / ((Double) hm.get(ElastoPlasticConstModel.DENOM)).doubleValue();
 			for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
 				v.setElement(i, r.getElement(i) + ddg * ((IVector) hm.get(ElastoPlasticConstModel.DFDSIG)).getElement(i));
@@ -284,7 +284,7 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 			for (int i = 0; i < this.getNumInternalVar(mat); i++) {
 				v.setElement(i + am.getNumberOfDualInternalVariables(), r.getElement(i + am.getNumberOfDualInternalVariables()) + ddg * ((IVector) hm.get(ElastoPlasticConstModel.DFDQ)).getElement(i));
 			}
-			v = sel.solverX(a, v);
+			v = sel.croutSolver(a, v);
 			for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
 				dep = 0.0;
 				for (int j = 0; j < am.getNumberOfDualInternalVariables(); j++) {
