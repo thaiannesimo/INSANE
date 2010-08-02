@@ -67,7 +67,7 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
  * A class representing a Linear Solver.
  * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca, Felipe Felix,
  *         Alexandre Lopes
- * @since July 2005, last modified October 2007
+ * @since July 2005, last modified August 2010
  */
 public class SteadyState extends Solution implements Observer, Serializable {
 
@@ -114,50 +114,20 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			sel.addToBVector(assembler.getEp());
 			sel.addToBVector(this.getCupXp());
 
-
-			double start = 0;
-			double end = 0;
-
-			//	System.out.println("Ordem da matriz:" + sel.getAMatrix().getNumCol());
-
-			//	start = System.currentTimeMillis();
-
-
-			// double start = 0;
-			// double end = 0;
-
-			// System.out.println("Ordem da matriz:" +
-			// sel.getAMatrix().getNumCol());
-
-			// start = System.currentTimeMillis();
-
-
+			//Choice of the solver:
 			if (solverType == 1) { //Cholesky method
-				start = System.currentTimeMillis();
 				sel.choleskySolver(cuu, sel.getBVector());
-				end = System.currentTimeMillis();
-				System.out.println("Cholesky Time: " + (end - start) + "ms.\n");
-
-
 				
 			} else if (solverType == 2) {//Crout method
-				start = System.currentTimeMillis();
 				sel.croutSolver(cuu, sel.getBVector());
-				end = System.currentTimeMillis();
-				System.out.println("Crout Time: " + (end - start) + "ms.\n");
+				
 			} else if (solverType == 3) { //Pre-Conditioned Conjugate Gradients method
-				start = System.currentTimeMillis();
 				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
-				end = System.currentTimeMillis();
-				System.out.println("Gradientes Time: " + (end - start) + "ms.\n");
 
 			} else if (solverType == 4) { //Babuska Method
-				start = System.currentTimeMillis();
-				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector() ); //Implementar um Babuska com Gradientes Precondicionado com Cholesky incompleto!
-				end = System.currentTimeMillis();
-				System.out.println("solverBabuska Time: " + (end - start) + "ms.\n");
-			} else if (solverType == 5) { //Teste de Desemepenho
+				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector() ); 
 				
+			} else if (solverType == 5) { //Teste de Desemepenho
 				TestedeDesempenho teste =  new TestedeDesempenho(sel);
 				teste.testeCholeskyXCrout();
 				teste.testeCholeskyXGradientesPC();
@@ -165,23 +135,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				teste.testeGradientesPCXGradientesMTJ_PC_Jacobi();
 				teste.testeGradientesMTJ_PC_JacobiXGradientesMTJ_PC_ICP();
 				
+				sel.choleskySolver(cuu, sel.getBVector());
 				
-				start = System.currentTimeMillis();
-				sel.babuskaSolverWithCholesky(cuu, sel.getBVector());
-				end = System.currentTimeMillis();
-				System.out.println("solverBabuskaCholesky Time: " + (end - start) + "ms.\n");
 			} else {
 				sel.croutSolver();
 			}
 
-			// end = System.currentTimeMillis();
-			// System.out.println("solverX Time: " + (end - start) + "ms.\n");
-
-			// start = System.currentTimeMillis();
-			// sel.solverPCCG(cuu, sel.getBVector());
-			// end = System.currentTimeMillis();
-			// System.out.println("GRADIENTES Time: " + (end - start) +
-			// "ms.\n");
 
 			assembler.setXu(sel.getXVector());
 
