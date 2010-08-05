@@ -571,7 +571,11 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 					parserState.setExtrapolatedInternalDualVariableOn(owner.getImportSettings().isExtrapolatedInternalDualVariableOn());
 
 					FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
-					parserPostpModel.setCombinable(owner.getActiveFrame().getCombinable());
+					if(owner.getActiveFrame()!= null){
+						if(owner.getActiveFrame().getCombinable()!= null){
+						parserPostpModel.setCombinable(owner.getActiveFrame().getCombinable());
+						}
+					}
 					parserPostpModel.setParserState(parserState);
 
 					stepPostp = new StepPostp();
@@ -598,7 +602,11 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 
 			intFrame = new InternalInterfacePostp();
 			//sets the combinable
-			intFrame.setCombinable(owner.getActiveInternalFrame().getCombinable());
+			if(owner.getActiveFrame()!= null){
+				if(owner.getActiveFrame().getCombinable()!= null){
+					intFrame.setCombinable(owner.getActiveInternalFrame().getCombinable());
+				}
+			}
 			
 			intFrame.validate();
 			intFrame.setPostpModel(postpModel);

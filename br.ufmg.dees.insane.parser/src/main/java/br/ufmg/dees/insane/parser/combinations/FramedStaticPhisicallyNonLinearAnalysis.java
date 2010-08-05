@@ -637,7 +637,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 			element.setShape(this.getValidShapesFromINSANE().get(0));
 			
 			/*****************************************/
-			element.setConstitutiveModel(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getConstitutiveModels().get(0));
+			//element.setConstitutiveModel(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial().getConstitutiveModels().get(0));
 			element.addDegeneration((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")));
 			
 			/*****************************************/

@@ -498,7 +498,7 @@ public class ElementsComposer implements Composable {
 									(float) (((edgesList.get(i).getPi().getX() + edgesList.get(i).getPf().getX()) / 2) - 0.50f),
 									(float) (((edgesList.get(i).getPi().getY() + edgesList.get(i).getPf().getY()) / 2) - 0.05f),
 									(float) (((edgesList.get(i).getPi().getZ() + edgesList.get(i).getPf().getZ()) / 2) + 0.15f));
-							glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), crossSectionID);
+							//glut.glutBitmapString(edgeVisualizable.getFontOpenGL(), crossSectionID);
 						} else if (curve instanceof Circle) {
 							int pos = Math.abs(((Circle) curve).getAuxiliarPoints().length / 2);
 							gl.glColor3f(1.0f, 1.0f, 0.0f);

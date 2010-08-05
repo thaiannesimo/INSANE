@@ -386,6 +386,7 @@
                 <xs:element minOccurs="0" ref="radius"/>
                 <xs:element minOccurs="0" ref="MPmaterial"/>
                 <xs:element maxOccurs="unbounded" minOccurs="0" ref="DegenerationPoint"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="DegenerationGeometry"/>
                 <xs:element minOccurs="0" ref="GeometricProperties"/>
                 <xs:element minOccurs="0" ref="Position"/>
             </xs:choice>
@@ -438,6 +439,42 @@
     <xs:element name="InertiaZ" type="xs:double"/>
     <xs:element name="SectionThickness" type="xs:double"/>
     <xs:element name="Position" type="xs:integer"/>
+    
+    <xs:element name="DegenerationGeometry">
+        <xs:complexType>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+                <xs:element minOccurs="0" ref="DGVerticesList"/>
+                <xs:element minOccurs="0" ref="MaterialPointGeometry"/>
+            </xs:choice>
+            <xs:attribute name="label" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    
+    <xs:element name="DGVerticesList">
+        <xs:complexType>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+                <xs:element minOccurs="0" ref="DGVertex"/>
+            </xs:choice>
+        </xs:complexType>
+    </xs:element>
+    
+    <xs:element name="DGVertex">
+        <xs:complexType>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+                <xs:element minOccurs="0" ref="Coord"/>
+            </xs:choice>
+            <xs:attribute name="label" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    
+    <xs:element name="MaterialPointGeometry">
+        <xs:complexType>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+                <xs:element minOccurs="0" ref="Incidence"/>
+            </xs:choice>
+            <xs:attribute name="label" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
     
 <!-- XML Schema for NODE_LIST -->
 	
