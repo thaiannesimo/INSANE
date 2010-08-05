@@ -981,6 +981,12 @@ public class UiRichPrep extends ListResourceBundle {
         {"dlgSolution_msg304", " ] has not incremental load."},
         {"dlgSolution_msg305", "Verify at the history the combination without incremental load."},
 
+
+		// Framed Solver type
+		{"dlgSolverType_0", "Solver Type"},
+		{"dlgSolverType_1", "Cholesky Method"},
+		{"dlgSolverType_2", "Conjugate Gradients Method"},
+		{"dlgSolverType_3", "GFEM Procedure"},
 		
 		// Framed Attributes Dialog
 		{"dlgFramedAttr_msg0", "Attributes to frame elements"},

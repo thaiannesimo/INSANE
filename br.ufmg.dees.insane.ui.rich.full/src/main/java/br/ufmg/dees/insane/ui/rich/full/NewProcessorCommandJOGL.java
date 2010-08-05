@@ -110,7 +110,7 @@ public class NewProcessorCommandJOGL implements Command {
 		pXML.setSolution(solution);
 		pXML.init();
 		pXML.getModel().addObserver(pXML);
-		PersistenceAsXML.setPath("Area de Trabalho");
+		PersistenceAsXML.setPath(((InsaneInterface)this.intFrame.getOwner()).getPath());
 		PersistenceAsXML.setFileName("model");
 		//PersistenceAsXML.setPath(frame.getPath());
 		//PersistenceAsXML.setFileName(aux);
@@ -122,7 +122,7 @@ public class NewProcessorCommandJOGL implements Command {
 		pInsane.setCombinable(intFrame.getCombinable());
 		/***************************************************/
 		pXML.getModel().addObserver(pInsane);
-		PersistenceAsInsane.setPath("Area de Trabalho");
+		PersistenceAsInsane.setPath(((InsaneInterface)this.intFrame.getOwner()).getPath());
 		PersistenceAsInsane.setFileName("model");
 		PersistenceAsInsane.setSimpleName("model");
 		//PersistenceAsInsane.setPath(frame.getPath());

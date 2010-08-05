@@ -131,6 +131,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SaveFileAsGeoCommand;
@@ -539,6 +540,10 @@ public class InternalInterfaceGeoJOGL extends InsaneInternalInterface implements
 		//((GeoJOGLView) this.view).getDrawingAreaJOGL().setSnapOn(true);
 	}
 
+	public HalfEdgeDataStructure getModel(){	
+		return ((IViewJOGL)this.getView()).getControllerJOGL().getDataStructure();
+	}
+	
 	/** {@inheritDoc} */
 	public int getModule() {
 		return InsaneConstants.MODULE_GEOMETRY;

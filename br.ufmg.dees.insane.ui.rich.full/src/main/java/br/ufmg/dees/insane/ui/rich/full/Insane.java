@@ -94,7 +94,8 @@ public class Insane {
 	 * @param frame the containing frame
 	 */
 	private void initMenuFileCommands(InsaneInterface frame) {
-		frame.getItemNew().setCommand(new NewGeoModelCommand(frame));
+		//frame.getItemNew().setCommand(new NewGeoModelCommand(frame));
+		frame.getItemNew().setCommand(new NewJOGLModelCommand(frame));
 		frame.getItemOpen().setCommand(new OpenCommand(frame));
 		frame.getItemOpenGeometry().setCommand(new OpenGeometryCommand(frame));
 		frame.getItemOpenGeometryJOGL().setCommand(new OpenGeoJOGLCommand(frame));
