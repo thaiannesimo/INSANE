@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
 
 /**
  * A class representing MicroplaneMaterial.
@@ -120,6 +121,8 @@ public abstract class Concrete extends Material implements Damagable {
 	@Override
 	public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
 		if (a instanceof OnePointConstModel) {
+			return true;
+		} if (a instanceof UCMSingleLoadingFunction) {
 			return true;
 		}
 		return false;
