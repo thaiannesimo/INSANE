@@ -59,6 +59,7 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -445,7 +446,8 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 				InternalInterfaceCrossSection newIntFrame = new InternalInterfaceCrossSection();
 				newIntFrame.setCombinable(combinable);
 				intFrame.getOwner().addInternalFrame(newIntFrame);
-				((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setName(newName);
+				newIntFrame.setModelName(newName);
+				newIntFrame.setPath(((InsaneInternalInterface)intFrame).getPath());
 				dispose();
 							
 			} else {
@@ -502,8 +504,6 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 						frame.getStatusBar().addText(msg);
 						JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 					} else {
-						
-						intFrame.getCombinable().getDegenerationsMap().remove(listPanel.getSelectedValue());
 						degenerationsList.remove(matIndex);
 						listPanel.setListData(this.updatesDegenerationNames());
 						listPanel.repaint();
@@ -511,7 +511,6 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 					}
 				} else {
 					degenerationsList.remove(matIndex);
-					intFrame.getCombinable().getDegenerationsMap().remove(listPanel.getSelectedValue());
 					listPanel.setListData(this.updatesDegenerationNames());
 					listPanel.repaint();
 					listPanel.setSelectedIndex(0);
