@@ -39,7 +39,6 @@ import javax.swing.plaf.FontUIResource;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCommand;
-import br.ufmg.dees.insane.ui.rich.geo.view.command.NewGeoModelCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeometryCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoJOGLCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.ImportLearnCommand;

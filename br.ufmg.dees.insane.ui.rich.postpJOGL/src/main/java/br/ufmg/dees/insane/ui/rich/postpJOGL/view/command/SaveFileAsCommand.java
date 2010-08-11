@@ -43,7 +43,6 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpFile;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.xyplot.view.FileSave;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.InternalInterfaceXYZPlotJOGL;
-import br.ufmg.dees.insane.xyzPlotJOGL.view.XYZPlotViewStateJOGL;
 
 /**
  * This class is a implementation of the interface Command. Its unabled to undo or redo. Its
@@ -102,7 +101,7 @@ public class SaveFileAsCommand implements Command {
 						}
 						// Checks if the file exists
 						if (fileChooser.getSelectedFile().exists()) {
-							if (((IViewJOGL) ((InternalInterfacePostpJOGL) this.parent).getView()).getViewStateJOGL().getPath().equals(fileChooser.getSelectedFile().getPath())) {
+							if (((InternalInterfacePostpJOGL) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
 								validFile = true;
 							} else {
 								int value = 10;
@@ -118,9 +117,10 @@ public class SaveFileAsCommand implements Command {
 						return;
 					}
 				}
-				if (((IViewJOGL) ((InternalInterfacePostpJOGL) this.parent).getView()).getViewStateJOGL().getName() == "untitled.ipp") {
-					((IViewJOGL) ((InternalInterfacePostpJOGL) this.parent).getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
-				}
+				String modelName = fileChooser.getSelectedFile().getName();
+				String path = fileChooser.getSelectedFile().getPath();
+				((InternalInterfacePostpJOGL) this.parent).setModelName(modelName);
+				((InternalInterfacePostpJOGL) this.parent).setPath(path);
 				save();
 			}
 		} 
@@ -128,7 +128,7 @@ public class SaveFileAsCommand implements Command {
 			if (((InternalInterfaceXYZPlotJOGL) this.parent).getModel() != null) {
 				validFile = false;
 				while (!validFile) {
-					fileChooser.setCurrentDirectory(new File(((InternalInterfaceXYZPlotJOGL) this.parent).getView().getViewStateJOGL().getPath()));
+					fileChooser.setCurrentDirectory(new File(((InternalInterfaceXYZPlotJOGL) this.parent).getPath()));
 					fileChooser.setDialogTitle("Save as");
 					int retVal = fileChooser.showSaveDialog(parent);
 					if (retVal == JFileChooser.APPROVE_OPTION) {
@@ -149,7 +149,7 @@ public class SaveFileAsCommand implements Command {
 						}
 						// Checks if the file exists
 						if (fileChooser.getSelectedFile().exists()) {
-							if (((InternalInterfaceXYZPlotJOGL) this.parent).getView().getViewStateJOGL().getPath().equals(fileChooser.getSelectedFile().getPath())) {
+							if (((InternalInterfaceXYZPlotJOGL) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
 								validFile = true;
 							} else {
 								int value = 10;
@@ -165,9 +165,10 @@ public class SaveFileAsCommand implements Command {
 						return;
 					}
 				}
-				if (((InternalInterfaceXYZPlotJOGL) this.parent).getView().getViewStateJOGL().getName().equals("untitled.ipp")) {
-					((InternalInterfaceXYZPlotJOGL) this.parent).getView().getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
-				}
+				String modelName = fileChooser.getSelectedFile().getName();
+				String path = fileChooser.getSelectedFile().getPath();
+				((InternalInterfaceXYZPlotJOGL) this.parent).setModelName(modelName);
+				((InternalInterfaceXYZPlotJOGL) this.parent).setPath(path);
 				save();
 			}
 		}

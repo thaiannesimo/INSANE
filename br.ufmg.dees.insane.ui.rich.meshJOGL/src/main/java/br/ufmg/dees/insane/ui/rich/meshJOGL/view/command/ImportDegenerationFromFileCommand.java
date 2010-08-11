@@ -125,7 +125,7 @@ public class ImportDegenerationFromFileCommand implements Command {
 							
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
-				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getViewStateJOGL().getName());
+				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceCrossSection) intFrame).getModelName());
 				// ((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 			
 
@@ -152,7 +152,7 @@ public class ImportDegenerationFromFileCommand implements Command {
 				
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
-				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getViewStateJOGL().getName());
+				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceDiscreteCrossSection) intFrame).getModelName());
 		
 
 		}

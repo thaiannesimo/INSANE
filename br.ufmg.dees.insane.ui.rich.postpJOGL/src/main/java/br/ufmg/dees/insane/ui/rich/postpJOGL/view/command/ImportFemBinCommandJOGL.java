@@ -116,8 +116,8 @@ public class ImportFemBinCommandJOGL implements Command {
 		//System.out.println(hemodel.getId());
 		
 		InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
-		((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
-		((PostpJOGLView) intFrame.getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
+		intFrame.setPath(fileChooser.getSelectedFile().getPath());
+		intFrame.setModelName(fileChooser.getSelectedFile().getName());
 		intFrame.validate();
 		PostpModel postpModel = new PostpModel();
 		StepPostp step = new StepPostp();

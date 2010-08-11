@@ -121,7 +121,7 @@ public class OpenCommand implements Command {
 				intFrame.setCombinable(((CrossSectionFile) objAux).getCombinable());
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
-				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getViewStateJOGL().getName());
+				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + intFrame.getModelName());
 			//	((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 				
 				String message = "A model with same name was found and overrided!";
@@ -139,7 +139,7 @@ public class OpenCommand implements Command {
 				intFrame.setCombinable(((CrossSectionFile) objAux).getCombinable());
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
-				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getViewStateJOGL().getName());
+				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + intFrame.getModelName());
 				// ((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 			}
 
@@ -160,7 +160,7 @@ public class OpenCommand implements Command {
 				intFrame.setCombinable(((DiscreteCrossSectionFile) objAux).getCombinable());
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
-				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getViewStateJOGL().getName());
+				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + intFrame.getModelName());
 						
 				String message = "A model with same name was found and overrided!";
 				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
@@ -178,7 +178,7 @@ public class OpenCommand implements Command {
 				
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
-				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getViewStateJOGL().getName());
+				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + intFrame.getModelName());
 			 
 			}
 

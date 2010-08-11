@@ -90,7 +90,7 @@ public class GenerateReportCommand implements Command {
 						}
 						// Checks if the file exists
 						if (fileChooser.getSelectedFile().exists()) {
-							if (((IViewJOGL) ((InternalInterfacePostpJOGL) intFrame).getView()).getViewStateJOGL().getPath().equals(fileChooser.getSelectedFile().getPath())) {
+							if (((InternalInterfacePostpJOGL) intFrame).getPath().equals(fileChooser.getSelectedFile().getPath())) {
 								validFile = true;
 							} else {
 								int value = 10;
@@ -106,9 +106,10 @@ public class GenerateReportCommand implements Command {
 						return;
 					}
 				}
-				if (((IViewJOGL) ((InternalInterfacePostpJOGL) intFrame).getView()).getViewStateJOGL().getName().equals("untitled.igeo")) {
-					((IViewJOGL) ((InternalInterfacePostpJOGL) intFrame).getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
-				}
+				
+//				if (((IViewJOGL) ((InternalInterfacePostpJOGL) intFrame).getView()).getViewStateJOGL().getName().equals("untitled.igeo")) {
+//					((IViewJOGL) ((InternalInterfacePostpJOGL) intFrame).getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
+//				}
 				path = fileChooser.getSelectedFile().getPath();
 			}
 		} 

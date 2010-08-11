@@ -107,6 +107,8 @@ public class OpenCommand implements Command {
 				return;
 			}
 		}
+		String modelName = fileChooser.getSelectedFile().getName();
+		String path = fileChooser.getSelectedFile().getParent();
 		Object objAux = new Object();
 		try {
 			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
@@ -125,6 +127,8 @@ public class OpenCommand implements Command {
 				ModelList.getModelList().remove(model.getLabel());
 				ModelList.getModelList().put(model.getLabel(), model);
 				InternalInterfaceCrossSection intFrame = new InternalInterfaceCrossSection();
+				intFrame.setPath(path);
+				intFrame.setModelName(modelName);
 				intFrame.validate();
 				((CrossSectionView) intFrame.getView()).setViewStateJOGL(((CrossSectionFile) objAux).getViewState());
 				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).setCrossSection(model);
@@ -133,7 +137,7 @@ public class OpenCommand implements Command {
 				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
 				parent.addInternalFrame(intFrame);
 				intFrame.toFront();
-				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getViewStateJOGL().getName());
+				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceCrossSection) intFrame).getModelName());
 			//	((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 				
 				String message = "A model with same name was found and overrided!";
@@ -143,6 +147,8 @@ public class OpenCommand implements Command {
 				model.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".icss", ""));
 				ModelList.getModelList().put(model.getLabel(), model);
 				InternalInterfaceCrossSection intFrame = new InternalInterfaceCrossSection();
+				intFrame.setPath(path);
+				intFrame.setModelName(modelName);
 				intFrame.validate();
 				((CrossSectionView) intFrame.getView()).setViewStateJOGL(((CrossSectionFile) objAux).getViewState());
 				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).setCrossSection(model);
@@ -151,7 +157,7 @@ public class OpenCommand implements Command {
 				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
 				parent.addInternalFrame(intFrame);
 				intFrame.toFront();
-				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getViewStateJOGL().getName());
+				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceCrossSection) intFrame).getModelName());
 				// ((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 			}
 
@@ -164,6 +170,8 @@ public class OpenCommand implements Command {
 				ModelList.getModelList().remove(model.getLabel());
 				ModelList.getModelList().put(model.getLabel(), model);
 				InternalInterfaceDiscreteCrossSection intFrame = new InternalInterfaceDiscreteCrossSection();
+				intFrame.setPath(path);
+				intFrame.setModelName(modelName);
 				intFrame.validate();
 				
 				((DiscreteCrossSectionView) intFrame.getView()).setViewStateJOGL(((DiscreteCrossSectionFile) objAux).getViewState());
@@ -174,7 +182,7 @@ public class OpenCommand implements Command {
 				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
 				parent.addInternalFrame(intFrame);
 				intFrame.toFront();
-				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getViewStateJOGL().getName());
+				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceDiscreteCrossSection) intFrame).getModelName());
 			//	((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 				
 				String message = "A model with same name was found and overrided!";
@@ -184,6 +192,8 @@ public class OpenCommand implements Command {
 				model.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".idcs", ""));
 				ModelList.getModelList().put(model.getLabel(), model);
 				InternalInterfaceDiscreteCrossSection intFrame = new InternalInterfaceDiscreteCrossSection();
+				intFrame.setPath(path);
+				intFrame.setModelName(modelName);
 				intFrame.validate();
 				
 				((DiscreteCrossSectionView) intFrame.getView()).setViewStateJOGL(((DiscreteCrossSectionFile) objAux).getViewState());
@@ -195,7 +205,7 @@ public class OpenCommand implements Command {
 				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
 				parent.addInternalFrame(intFrame);
 				intFrame.toFront();
-				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getViewStateJOGL().getName());
+				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceDiscreteCrossSection) intFrame).getModelName());
 			 //	((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 			}
 
@@ -210,6 +220,8 @@ public class OpenCommand implements Command {
 				ModelList.getModelList().remove(dataStructure.getId());
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
 				InternalInterfaceGeoJOGL intFrame = new InternalInterfaceGeoJOGL();
+				intFrame.setPath(path);
+				intFrame.setModelName(modelName);
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
@@ -225,6 +237,8 @@ public class OpenCommand implements Command {
 				dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".igeo", ""));
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
 				InternalInterfaceGeoJOGL intFrame = new InternalInterfaceGeoJOGL();
+				intFrame.setPath(path);
+				intFrame.setModelName(modelName);
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
@@ -245,6 +259,8 @@ public class OpenCommand implements Command {
 				ModelList.getModelList().remove(dataStructure.getId());
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
 				InternalInterfaceUnidimensionalMesh intFrame = new InternalInterfaceUnidimensionalMesh();
+				intFrame.setPath(path);
+				intFrame.setModelName(modelName);
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
@@ -261,6 +277,8 @@ public class OpenCommand implements Command {
 				dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".imesh", ""));
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
 				InternalInterfaceUnidimensionalMesh intFrame = new InternalInterfaceUnidimensionalMesh();
+				intFrame.setPath(path);
+				intFrame.setModelName(modelName);
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
@@ -282,6 +300,8 @@ public class OpenCommand implements Command {
 				ModelList.getModelList().remove(dataStructure.getId());
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
 				InternalInterfaceAttributes intFrame = new InternalInterfaceAttributes();
+				intFrame.setPath(path);
+				intFrame.setModelName(modelName);
 				intFrame.validate();
 				intFrame.setCombinable(file.getCombinable());
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
@@ -299,6 +319,8 @@ public class OpenCommand implements Command {
 				dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".iatt", ""));
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
 				InternalInterfaceAttributes intFrame = new InternalInterfaceAttributes();
+				intFrame.setPath(path);
+				intFrame.setModelName(modelName);
 				intFrame.validate();
 				intFrame.setCombinable(file.getCombinable());
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());

@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.commons.view;
 
+
 /**
  * A class which defines some common methods to the Insane internal interfaces.
  * @author Flavio Fonseca
@@ -33,7 +34,10 @@ package br.ufmg.dees.insane.commons.view;
 public abstract class InsaneInternalInterface extends InternalInterface {
 
 	private static final long serialVersionUID = 1L;
-		
+
+	private String path = System.getProperty("user.home");
+	private String modelName = "Model";
+	
 	/** {@inheritDoc} */
 	public void updateOwner() {
 		super.updateOwner();
@@ -50,5 +54,33 @@ public abstract class InsaneInternalInterface extends InternalInterface {
 	 * @see br.ufmg.dees.insane.commons.InsaneConstants
 	 */
 	public abstract int getModule();
+
+	/**
+	 * @return the path
+	 */
+	public String getPath() {
+		return path;
+	}
+
+	/**
+	 * @param path the path to set
+	 */
+	public void setPath(String path) {
+		this.path = path;
+	}
+
+	/**
+	 * @return the modelName
+	 */
+	public String getModelName() {
+		return modelName;
+	}
+
+	/**
+	 * @param modelName the modelName to set
+	 */
+	public void setModelName(String modelName) {
+		this.modelName = modelName;
+	}
 		
 }

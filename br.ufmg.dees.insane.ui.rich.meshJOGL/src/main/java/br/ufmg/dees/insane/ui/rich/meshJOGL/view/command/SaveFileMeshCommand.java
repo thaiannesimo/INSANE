@@ -37,6 +37,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -52,7 +53,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLViewState;
  */
 public class SaveFileMeshCommand implements Command {
 
-	private final InternalInterface parent;
+	private final InsaneInternalInterface parent;
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("imesh", "INSANE-MESH Files");
 	private boolean validFile;
@@ -63,7 +64,7 @@ public class SaveFileMeshCommand implements Command {
 	 * @param parent The JFrame parent.
 	 */
 	public SaveFileMeshCommand(InternalInterface parent) {
-		this.parent = parent;
+		this.parent = (InsaneInternalInterface)parent;
 		fileChooser.setFileFilter(filter);
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
 	}
@@ -76,7 +77,7 @@ public class SaveFileMeshCommand implements Command {
 	public void execute() {
 		if (this.parent instanceof InternalInterfaceUnidimensionalMesh) {
 			if (((IViewJOGL) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
-				if (((IViewJOGL) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getViewStateJOGL().getPath().equals("")) {
+				if (((InternalInterfaceUnidimensionalMesh) this.parent).getPath().equals("")) {
 					validFile = false;
 					while (!validFile) {
 						int retVal = fileChooser.showSaveDialog(parent);
@@ -110,11 +111,14 @@ public class SaveFileMeshCommand implements Command {
 							return;
 						}
 					}
-					((IViewJOGL) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
-					((IViewJOGL) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
+					String modelName = fileChooser.getSelectedFile().getName();
+					String path = fileChooser.getSelectedFile().getPath();
+					this.parent.setModelName(modelName);
+					this.parent.setPath(path);	
 					save();
 				} else {
-					fileChooser.setSelectedFile(new File(((IViewJOGL) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getViewStateJOGL().getPath()));
+					String path = this.parent.getPath() + File.separator + this.parent.getModelName()+".imesh";
+					fileChooser.setSelectedFile(new File(path));
 					save();
 				}
 				((IViewJOGL) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getDrawingAreaJOGL().display();
@@ -139,7 +143,7 @@ public class SaveFileMeshCommand implements Command {
 				
 				stream.writeObject(file);
 				serialStream.flush();
-				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getViewStateJOGL().getName());
+				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceUnidimensionalMesh) this.parent).getModelName());
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, bundle.getString("saveError"), bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);

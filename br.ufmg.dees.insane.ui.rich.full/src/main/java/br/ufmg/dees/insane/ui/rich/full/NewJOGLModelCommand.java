@@ -42,7 +42,6 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.DrawingAreaSettingsDialog;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.prep.ModelList;
-import br.ufmg.dees.insane.model.prep.geo.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.GeoModelListDialog;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
@@ -78,34 +77,18 @@ public class NewJOGLModelCommand implements Command {
 
 			if (optionButton == JFileChooser.APPROVE_OPTION) {
 				String modelName = fileChooser.getSelectedFile().getName();
-				String path = fileChooser.getSelectedFile().getParent();
+				String path = fileChooser.getSelectedFile().getPath();
 				frame.setPath(path);	
 				
 				InternalInterfaceGeoJOGL intFrame = new InternalInterfaceGeoJOGL();
-				intFrame.setTitle(bundle.getString("gIntFrameGeo") + modelName + " - v1");
-				intFrame.setName("v1");
+				intFrame.setPath(path);
+				intFrame.setModelName(modelName);
 				
 				frame.addInternalFrame(intFrame);
 				((InternalInterfaceGeoJOGL)intFrame).getModel().setId(modelName);
-				
-				((IViewJOGL) intFrame.getView()).getViewStateJOGL().setName(modelName);
-				((IViewJOGL) intFrame.getView()).getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
-				
-//				// Creating the model
-//				GeoPrepModel geoModel = new GeoPrepModel();
-//				geoModel.setName(modelName);
-//				ModelList.getGeoModelList().add(geoModel);
-
-//				// Making the Internal Frame.
-//				InternalInterfaceGeo newIntFrame = new InternalInterfaceGeo();
-//				newIntFrame.setModel(geoModel);
-//				newIntFrame.setTitle(bundle.getString("gIntFrameGeo") + geoModel.getName() + " - v1");
-//				newIntFrame.setName("v1");
-//				geoModel.addObserver(newIntFrame);
-//				frame.addInternalFrame(newIntFrame);
 
 				// Saving the model.
-				save(intFrame);
+				save(intFrame, path, modelName);
 
 				// Opening a dialog to set the limits.
 				DrawingAreaSettingsDialog  dlg = new DrawingAreaSettingsDialog(intFrame);
@@ -122,16 +105,13 @@ public class NewJOGLModelCommand implements Command {
 	/**
 	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
 	 */
-	private void save(InternalInterfaceGeoJOGL parent) {
+	private void save(InternalInterfaceGeoJOGL parent, String path, String label) {
 		if (parent instanceof InternalInterfaceGeoJOGL) {
 			try {
-				File file = fileChooser.getSelectedFile();
-				file.mkdir();
+				File modelFile = new File(path);
+				modelFile.mkdir();
 				
-				File modelFile = new File(file.getPath() + File.separator + file.getName()+".igeo");
-				fileChooser.setSelectedFile(modelFile);
-				
-				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
+				FileOutputStream serialStream = new FileOutputStream(path + File.separator + label+".igeo");
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 				
 				HalfEdgeDataStructure dataStructure = ((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure();
@@ -140,57 +120,13 @@ public class NewJOGLModelCommand implements Command {
 								
 				stream.writeObject(geofile);
 				serialStream.flush();
-				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) parent.getView()).getViewStateJOGL().getName());
+				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + parent.getModelName());
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 			}
 		}
 	}
-	
-//	/**
-//	 * Saves the model.
-//	 * @param model GeoPrepModel
-//	 */
-//	private void saveNewModel(HalfEdgeDataStructure model) {
-//		File modelFile;
-//		String fileName = model.getName();
-//
-//		// Getting the file extension
-//		String ext = new String();
-//		int i = fileName.lastIndexOf('.');
-//		if (i > 0 && i < fileName.length() - 1) {
-//			ext = fileName.substring(i + 1).toLowerCase();
-//		}
-//
-//		// Comparing the extension
-//		if (!ext.equals("igeo")) {
-//			fileName = fileName + ".igeo";
-//			File file = fileChooser.getSelectedFile();
-//			file.mkdir();
-//
-//			modelFile = new File(file.getPath() + File.separator + fileName);
-//			fileChooser.setSelectedFile(modelFile);
-//		}
-//
-//		model.setHasFile(true);
-//		model.setIsModified(false);
-//		model.setName(fileChooser.getSelectedFile().getName());
-//		model.setPath(fileChooser.getSelectedFile().getPath());
-//		model.setFileParent(fileChooser.getSelectedFile().getParent());
-//
-//		try {
-//			FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
-//			ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-//			stream.writeObject(model);
-//			serialStream.flush();
-//			frame.getStatusBar().addText("The model was saved at:  " + model.getPath());
-//		} catch (Exception exc) {
-//			Toolkit.getDefaultToolkit().beep();
-//			JOptionPane.showMessageDialog(frame, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
-//			frame.getStatusBar().addText("Error: the model wasn't save!");
-//		}
-//	}
 
 	/**
 	 * Impossible to undo - Not implemented.

@@ -36,6 +36,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
@@ -52,7 +53,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewSta
  */
 public class SaveFileDiscreteCommand implements Command {
 
-	private final InternalInterface parent;
+	private final InsaneInternalInterface parent;
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("idcs", "INSANE-DISCRETECROSSECTION Files");
 	private boolean validFile;
@@ -62,7 +63,7 @@ public class SaveFileDiscreteCommand implements Command {
 	 * @param parent The JFrame parent.
 	 */
 	public SaveFileDiscreteCommand(InternalInterface parent) {
-		this.parent = parent;
+		this.parent = (InsaneInternalInterface)parent;
 		fileChooser.setFileFilter(filter);
 	}
 
@@ -74,7 +75,7 @@ public class SaveFileDiscreteCommand implements Command {
 	public void execute() {
 		if (this.parent instanceof InternalInterfaceDiscreteCrossSection) {
 			if (((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) parent).getView()).getControllerJOGL()).getModel() != null) {
-				if (((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) this.parent).getView()).getViewStateJOGL().getPath().equals("")) {
+				if (((InternalInterfaceDiscreteCrossSection) this.parent).getPath().equals("")) {
 					validFile = false;
 					while (!validFile) {
 						int retVal = fileChooser.showSaveDialog(parent);
@@ -111,11 +112,14 @@ public class SaveFileDiscreteCommand implements Command {
 							return;
 						}
 					}
-					((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) this.parent).getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
-					((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) this.parent).getView()).getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
+					String modelName = fileChooser.getSelectedFile().getName();
+					String path = fileChooser.getSelectedFile().getPath();
+					this.parent.setModelName(modelName);
+					this.parent.setPath(path);
 					save();
 				} else {
-				fileChooser.setSelectedFile(new File(((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) this.parent).getView()).getViewStateJOGL().getPath()));
+					String path = this.parent.getPath() + File.separator + this.parent.getModelName()+".idcs";
+					fileChooser.setSelectedFile(new File(path));
 					save();
 			}
 				((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) this.parent).getView()).getDrawingAreaJOGL().display();
@@ -139,7 +143,7 @@ public class SaveFileDiscreteCommand implements Command {
 				
 				stream.writeObject(file);
 				serialStream.flush();
-				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) this.parent).getView()).getViewStateJOGL().getName());
+				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceDiscreteCrossSection) this.parent).getModelName());
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);

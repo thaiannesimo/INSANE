@@ -100,7 +100,7 @@ public class SaveFileAsCommand implements Command {
 						}
 						// Checks if the file exists
 						if (fileChooser.getSelectedFile().exists()) {
-							if (((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().getPath().equals(fileChooser.getSelectedFile().getPath())) {
+							if ( ((InternalInterfaceCrossSection) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
 								validFile = true;
 							} else {
 								int value = 10;
@@ -116,12 +116,11 @@ public class SaveFileAsCommand implements Command {
 						return;
 					}
 				}
-				if (((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().getName().equals("untitled.icss")) {
-					((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
-				}
 				
-				((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
-				((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
+				String modelName = fileChooser.getSelectedFile().getName();
+				String path = fileChooser.getSelectedFile().getPath();
+				((InternalInterfaceCrossSection) this.parent).setModelName(modelName);
+				((InternalInterfaceCrossSection) this.parent).setPath(path);	
 				save();
 			}
 		} 
@@ -142,7 +141,7 @@ public class SaveFileAsCommand implements Command {
 				
 				stream.writeObject(file);
 				serialStream.flush();
-				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getViewStateJOGL().getName());
+				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceCrossSection) this.parent).getModelName());
 			
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();

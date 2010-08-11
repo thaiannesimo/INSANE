@@ -50,9 +50,10 @@ import br.ufmg.dees.insane.solution.SteadyState;
  */
 public class PersistenceAsInsane implements Persistence, Observer {
 
-	private static String path = "";
-	private static String fileName = "model";
-	private static String simpleName = "model";
+	private String path = "";
+	private String subPath = null;
+	private String fileName = "model";
+	private String simpleName = "model";
 	private StepModel stepModel;
 	private int loadCombinationCounter;
     private int cont = 0;
@@ -168,8 +169,11 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			File newdir0 = new File("RESULTS");
 			if (newdir0.mkdir()) {
 			}
-			File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + model.getLabel());
-			if (newdir1.mkdir()) {
+			File newdir1;
+			if (subPath != null) {
+				newdir1 = new File(newdir0.getAbsolutePath() + File.separator + subPath);
+			} else {
+				newdir1 = new File(newdir0.getAbsolutePath() + File.separator);
 			}
 
 			if (solution instanceof StaticEquilibriumPath) {
@@ -205,9 +209,14 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			File newdir0 = new File(newdirPath.getAbsolutePath() + File.separator + "RESULTS");
 			if (newdir0.mkdir()) {
 			}
-			File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + simpleName);
-			if (newdir1.mkdir()) {
+			
+			File newdir1;
+			if (subPath != null) {
+				newdir1 = new File(newdir0.getAbsolutePath() + File.separator + subPath);
+			} else {
+				newdir1 = new File(newdir0.getAbsolutePath() + File.separator);
 			}
+			
 			DecimalFormat fmt = new DecimalFormat();
 			fmt.applyPattern("000");
 			File newdir2;
@@ -277,43 +286,43 @@ public class PersistenceAsInsane implements Persistence, Observer {
 	/**
 	 * @return the path
 	 */
-	public static String getPath() {
+	public String getPath() {
 		return path;
 	}
 
 	/**
 	 * @param path the path to set
 	 */
-	public static void setPath(String path) {
-		PersistenceAsInsane.path = path;
+	public void setPath(String path) {
+		this.path = path;
 	}
 
 	/**
 	 * @return the fileName
 	 */
-	public static String getFileName() {
+	public String getFileName() {
 		return fileName;
 	}
 
 	/**
 	 * @param fileName the fileName to set
 	 */
-	public static void setFileName(String fileName) {
-		PersistenceAsInsane.fileName = fileName;
+	public void setFileName(String fileName) {
+		this.fileName = fileName;
 	}
 
 	/**
 	 * @return the simpleName
 	 */
-	public static String getSimpleName() {
+	public String getSimpleName() {
 		return simpleName;
 	}
 
 	/**
 	 * @param simpleName the simpleName to set
 	 */
-	public static void setSimpleName(String simpleName) {
-		PersistenceAsInsane.simpleName = simpleName;
+	public void setSimpleName(String simpleName) {
+		this.simpleName = simpleName;
 	}
 
 	/**
@@ -343,6 +352,20 @@ public class PersistenceAsInsane implements Persistence, Observer {
 	 */
 	public void setCombinable(Combinable combinable) {
 		this.combinable = combinable;
+	}
+
+	/**
+	 * @return the subPath
+	 */
+	public String getSubPath() {
+		return subPath;
+	}
+
+	/**
+	 * @param subPath the subPath to set
+	 */
+	public void setSubPath(String subPath) {
+		this.subPath = subPath;
 	}
 
 }

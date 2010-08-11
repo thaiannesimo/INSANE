@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.rich.full;
 
-import java.util.Iterator;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -34,7 +33,6 @@ import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
@@ -43,7 +41,6 @@ import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 /**
  * This command calls a dialog to set processor parameters.
@@ -128,8 +125,8 @@ public class ProcessorCommandJOGL implements Command {
 		pXML.setSolution(solution);
 		pXML.init();
 		pXML.getModel().addObserver(pXML);
-		PersistenceAsXML.setPath("Area de Trabalho");
-		PersistenceAsXML.setFileName("model");
+		pXML.setPath("Area de Trabalho");
+		pXML.setFileName("model");
 		//PersistenceAsXML.setPath(frame.getPath());
 		//PersistenceAsXML.setFileName(aux);
 
@@ -140,9 +137,9 @@ public class ProcessorCommandJOGL implements Command {
 		pInsane.setCombinable(intFrame.getCombinable());
 		/***************************************************/
 		pXML.getModel().addObserver(pInsane);
-		PersistenceAsInsane.setPath("Area de Trabalho");
-		PersistenceAsInsane.setFileName("model");
-		PersistenceAsInsane.setSimpleName("model");
+		pInsane.setPath("Area de Trabalho");
+		pInsane.setFileName("model");
+		pInsane.setSimpleName("model");
 		//PersistenceAsInsane.setPath(frame.getPath());
 		//PersistenceAsInsane.setFileName(aux);
 		//PersistenceAsInsane.setSimpleName(aux);
@@ -215,13 +212,3 @@ public class ProcessorCommandJOGL implements Command {
 	}
 	
 }
-
-
-
-	
-	
-	
-	
-	
-
-

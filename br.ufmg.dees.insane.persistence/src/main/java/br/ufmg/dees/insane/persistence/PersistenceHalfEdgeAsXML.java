@@ -150,6 +150,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	private LinkedList<Edge> edges = new LinkedList<Edge>();
 	private LinkedList<Face> faces = new LinkedList<Face>();
 	
+	HashMap<String, HashMap<String, Vertex>> dgGeoMap = new HashMap<String, HashMap<String, Vertex>>();
+	
 	private HalfEdgeDataStructure crossSection; 
 	
 	
@@ -1891,6 +1893,51 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							} // end of Read each "<DegenerationPoint ...>"
 						} // end of while (DegenerationPointListIter.hasNext())
 						
+////*********************************************************************************************************************************************
+////DegenerationGeometry
+//						fillDegenerationGeometryFromFile(fileName, root, ns);
+//						
+//						HashMap<String, Vertex> dgVerticesMap = new HashMap<String, Vertex>();
+//						Vertex vertex;
+//						IPoint3d coord;
+//
+//						try {
+//							OMElement dgGeometryElement = root.getFirstChildWithName(new QName(ns, "DegenerationGeometry"));
+//							String sectionLabel = (dgGeometryElement.getAttributeValue(new QName(null, "label"))).trim();
+//							
+//							// Read "<DGVerticesList ...>"
+//							OMElement dgVerticesListElement = dgGeometryElement.getFirstChildWithName(new QName(ns, "DGVerticesList"));
+//							if (!(dgVerticesListElement == null)) {
+//								Iterator dgvListIter = dgVerticesListElement.getChildElements();
+//								while (dgvListIter.hasNext()) {
+//									OMElement isVertex = (OMElement) dgvListIter.next();
+//									// read each dgv
+//									if (!(isVertex == null) && (isVertex.getLocalName().trim().equals("DGVertex"))) {
+//										vertex = new Vertex();
+//										vertex.setId((isVertex.getAttributeValue(new QName(null, "label"))).trim());
+//										// Read "<Coord ...>"
+//										xmlElement = isVertex.getFirstChildWithName(new QName(ns, "Coord"));
+//										if (!(xmlElement == null)) {
+//											text = xmlElement.getText().trim();
+//											coord = new IPoint3d();
+//											StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+//											coord.setX(Double.parseDouble(stk.nextToken()));
+//											coord.setY(Double.parseDouble(stk.nextToken()));
+//											if (stk.hasMoreTokens()) {
+//												coord.setZ(Double.parseDouble(stk.nextToken()));
+//											}
+//											vertex.setCoords(coord);
+//										} // end of Read "<Coord ...>"
+//										dgVerticesMap.put(vertex.getId(), vertex);
+//									} 
+//								} 
+//							}
+//							dgGeoMap.put(sectionLabel, dgVerticesMap);
+//						} catch (Exception e) {
+//							System.out.println("Error fill node list");
+//						}
+//
+////*********************************************************************************************************************************************
 						
 						// Read "<Area ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Area"));
@@ -2021,6 +2068,77 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 		} catch (Exception e) {
 			System.out.println("Error fill Cross sections");
 		}
+	}
+	
+	/**
+	 * This method fill the cross sections list.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillDegenerationGeometryFromFile(String fileName, OMElement root, String ns) throws Exception {
+		HashMap<String, Vertex> dgVerticesMap = new HashMap<String, Vertex>();
+		Vertex vertex;
+		IPoint3d coord;
+
+		try {
+			String text;
+
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "DegenerationGeometry"));
+			OMElement xmlElement;
+			String sectionLabel = (modelElement.getAttributeValue(new QName(null, "label"))).trim();
+			
+			if(!dgGeoMap.containsKey(sectionLabel)){
+				// Read "<DGVerticesList ...>"
+				OMElement dgVerticesListElement = modelElement.getFirstChildWithName(new QName(ns, "DGVerticesList"));
+				if (!(dgVerticesListElement == null)) {
+					Iterator dgvListIter = dgVerticesListElement.getChildElements();
+					while (dgvListIter.hasNext()) {
+						OMElement isVertex = (OMElement) dgvListIter.next();
+						// read each dgv
+						if (!(isVertex == null) && (isVertex.getLocalName().trim().equals("DGVertex"))) {
+							vertex = new Vertex();
+							vertex.setId((isVertex.getAttributeValue(new QName(null, "label"))).trim());
+							// Each node has "Coord" and "NodeValues" elements
+							// Read "<Coord ...>"
+							xmlElement = isVertex.getFirstChildWithName(new QName(ns, "Coord"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								coord = new IPoint3d();
+								StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+								coord.setX(Double.parseDouble(stk.nextToken()));
+								coord.setY(Double.parseDouble(stk.nextToken()));
+								if (stk.hasMoreTokens()) {
+									coord.setZ(Double.parseDouble(stk.nextToken()));
+								}
+								vertex.setCoords(coord);
+							} // end of Read "<Coord ...>"
+							dgVerticesMap.put(vertex.getId(), vertex);
+						} // end of each node
+					} // end of node list
+				}
+				dgGeoMap.put(sectionLabel, dgVerticesMap);
+			}
+			
+
+		} catch (Exception e) {
+			System.out.println("Error fill node list");
+		}
+	}
+	
+	/**
+	 * This method fill the cross sections list.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillMaterialPointGeometryFromFile(String fileName, OMElement root, String ns) throws Exception {
+		
+		
+		
+		
+		
+		
 	}
 	
 	

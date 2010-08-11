@@ -70,7 +70,7 @@ public class SaveFileCommand implements Command {
 	public void execute() {
 		if (this.parent instanceof InternalInterfacePostpJOGL) {
 			if (((InternalInterfacePostpJOGL) this.parent).getPostpModel() != null) {
-				if (((IViewJOGL) ((InternalInterfacePostpJOGL) this.parent).getView()).getViewStateJOGL().getName() == "untitled.ipp") {
+				if (((InternalInterfacePostpJOGL) this.parent).getModelName() == "untitled.ipp") {
 					validFile = false;
 					while (!validFile) {
 						int retVal = fileChooser.showSaveDialog(parent);
@@ -105,11 +105,11 @@ public class SaveFileCommand implements Command {
 							return;
 						}
 					}
-					((IViewJOGL) ((InternalInterfacePostpJOGL) this.parent).getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
-					((IViewJOGL) ((InternalInterfacePostpJOGL) this.parent).getView()).getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
+					((InternalInterfacePostpJOGL) this.parent).setModelName(fileChooser.getSelectedFile().getName());
+					((InternalInterfacePostpJOGL) this.parent).setPath(fileChooser.getSelectedFile().getPath());
 					save();
 				} else {
-					fileChooser.setSelectedFile(new File(((IViewJOGL) ((InternalInterfacePostpJOGL) this.parent).getView()).getViewStateJOGL().getPath()));
+					fileChooser.setSelectedFile(new File(((InternalInterfacePostpJOGL) this.parent).getPath()));
 					save();
 				}
 				((IViewJOGL) ((InternalInterfacePostpJOGL) this.parent).getView()).getDrawingAreaJOGL().display();
@@ -117,7 +117,7 @@ public class SaveFileCommand implements Command {
 		} 
 		else if (this.parent instanceof InternalInterfaceXYZPlotJOGL) {
 			if (((InternalInterfaceXYZPlotJOGL) this.parent).getModel() != null) {
-				if (((InternalInterfaceXYZPlotJOGL) parent).getView().getViewStateJOGL().getName().equals("untitled.ipp")) {
+				if (((InternalInterfaceXYZPlotJOGL) parent).getModelName().equals("untitled.ipp")) {
 					validFile = false;
 					while (!validFile) {
 						int retVal = fileChooser.showSaveDialog(parent);
@@ -152,12 +152,12 @@ public class SaveFileCommand implements Command {
 							return;
 						}
 					}
-					((InternalInterfaceXYZPlotJOGL) this.parent).getView().getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
-					((InternalInterfaceXYZPlotJOGL) this.parent).getView().getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
+					((InternalInterfaceXYZPlotJOGL) this.parent).setModelName(fileChooser.getSelectedFile().getName());
+					((InternalInterfaceXYZPlotJOGL) this.parent).setPath(fileChooser.getSelectedFile().getPath());
 					save();
 
 				} else {
-					fileChooser.setSelectedFile(new File(((InternalInterfaceXYZPlotJOGL) this.parent).getView().getViewStateJOGL().getPath()));
+					fileChooser.setSelectedFile(new File(((InternalInterfaceXYZPlotJOGL) this.parent).getPath()));
 					save();
 				}
 				((InternalInterfaceXYZPlotJOGL) this.parent).getView().getDrawingAreaJOGL().display();
@@ -177,7 +177,7 @@ public class SaveFileCommand implements Command {
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 				stream.writeObject(((InternalInterfacePostpJOGL) this.parent).getPostpModel());
 				serialStream.flush();
-				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfacePostpJOGL) this.parent).getView()).getViewStateJOGL().getName());
+				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfacePostpJOGL) this.parent).getName());
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);

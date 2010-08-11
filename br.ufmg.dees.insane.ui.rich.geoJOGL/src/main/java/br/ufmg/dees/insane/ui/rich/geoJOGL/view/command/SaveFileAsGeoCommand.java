@@ -99,7 +99,7 @@ public class SaveFileAsGeoCommand implements Command {
 						}
 						// Checks if the file exists
 						if (fileChooser.getSelectedFile().exists()) {
-							if (((IViewJOGL) ((InternalInterfaceGeoJOGL) this.parent).getView()).getViewStateJOGL().getPath().equals(fileChooser.getSelectedFile().getPath())) {
+							if (((InternalInterfaceGeoJOGL) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
 								validFile = true;
 							} else {
 								int value = 10;
@@ -115,9 +115,10 @@ public class SaveFileAsGeoCommand implements Command {
 						return;
 					}
 				}
-				if (((IViewJOGL) ((InternalInterfaceGeoJOGL) this.parent).getView()).getViewStateJOGL().getName().equals("untitled.igeo")) {
-					((IViewJOGL) ((InternalInterfaceGeoJOGL) this.parent).getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
-				}
+				String modelName = fileChooser.getSelectedFile().getName();
+				String path = fileChooser.getSelectedFile().getPath();
+				((InternalInterfaceGeoJOGL) this.parent).setModelName(modelName);
+				((InternalInterfaceGeoJOGL) this.parent).setPath(path);
 				save();
 			}
 		} 

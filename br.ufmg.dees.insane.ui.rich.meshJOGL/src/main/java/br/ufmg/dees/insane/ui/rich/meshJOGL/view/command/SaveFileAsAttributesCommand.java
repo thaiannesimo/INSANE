@@ -103,7 +103,7 @@ public class SaveFileAsAttributesCommand implements Command {
 						}
 						// Checks if the file exists
 						if (fileChooser.getSelectedFile().exists()) {
-							if (((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getViewStateJOGL().getPath().equals(fileChooser.getSelectedFile().getPath())) {
+							if (((InternalInterfaceAttributes) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
 								validFile = true;
 							} else {
 								int value = 10;
@@ -119,9 +119,10 @@ public class SaveFileAsAttributesCommand implements Command {
 						return;
 					}
 				}
-				if (((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getViewStateJOGL().getName().equals("untitled.iatt")) {
-					((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
-				}
+				String modelName = fileChooser.getSelectedFile().getName();
+				String path = fileChooser.getSelectedFile().getPath();
+				((InternalInterfaceAttributes) this.parent).setModelName(modelName);
+				((InternalInterfaceAttributes) this.parent).setPath(path);
 				save();
 			}
 		} 

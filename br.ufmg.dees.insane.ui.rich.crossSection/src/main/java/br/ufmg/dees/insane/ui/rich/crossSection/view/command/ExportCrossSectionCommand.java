@@ -29,7 +29,6 @@ import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
 
 /** 
@@ -55,7 +54,7 @@ public class ExportCrossSectionCommand implements Command {
 	public void execute() {
 		
 		intFrame.getModel().getDiscreteDataStructure();
-		intFrame.getCombinable().addDegeneration(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getName(), "CrossSection", intFrame.getModel().getTranslatedDataStructure());
+		intFrame.getCombinable().addDegeneration(intFrame.getModelName(), "CrossSection", intFrame.getModel().getTranslatedDataStructure());
 		
 		try {
 			JInternalFrame auxFrame = ((InsaneInterface) intFrame.getOwner()).getInternalFrame("InternalInterfaceAttributes");

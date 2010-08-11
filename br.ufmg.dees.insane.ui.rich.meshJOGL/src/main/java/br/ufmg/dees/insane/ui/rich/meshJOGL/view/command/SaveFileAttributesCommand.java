@@ -37,6 +37,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -52,7 +53,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
  */
 public class SaveFileAttributesCommand implements Command {
 
-	private final InternalInterface parent;
+	private final InsaneInternalInterface parent;
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("iatt", "INSANE-ATTRIBUTES Files");
 	private boolean validFile;
@@ -63,7 +64,7 @@ public class SaveFileAttributesCommand implements Command {
 	 * @param parent The JFrame parent.
 	 */
 	public SaveFileAttributesCommand(InternalInterface parent) {
-		this.parent = parent;
+		this.parent = (InsaneInternalInterface)parent;
 		fileChooser.setFileFilter(filter);
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
 	}
@@ -76,7 +77,7 @@ public class SaveFileAttributesCommand implements Command {
 	public void execute() {
 		if (this.parent instanceof InternalInterfaceAttributes) {
 			if (((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
-				if (((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getViewStateJOGL().getPath().equals("")) {
+				if (((InternalInterfaceAttributes) this.parent).getPath().equals("")) {
 					validFile = false;
 					while (!validFile) {
 						int retVal = fileChooser.showSaveDialog(parent);
@@ -110,11 +111,13 @@ public class SaveFileAttributesCommand implements Command {
 							return;
 						}
 					}
-					((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
-					((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
-					save();
+					String modelName = fileChooser.getSelectedFile().getName();
+					String path = fileChooser.getSelectedFile().getPath();
+					this.parent.setModelName(modelName);
+					this.parent.setPath(path);	save();
 				} else {
-					fileChooser.setSelectedFile(new File(((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getViewStateJOGL().getPath()));
+					String path = this.parent.getPath() + File.separator + this.parent.getModelName()+".iatt";
+					fileChooser.setSelectedFile(new File(path));
 					save();
 				}
 				((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getDrawingAreaJOGL().display();
@@ -139,7 +142,7 @@ public class SaveFileAttributesCommand implements Command {
 								
 				stream.writeObject(file);
 				serialStream.flush();
-				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getViewStateJOGL().getName());
+				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceAttributes) this.parent).getModelName());
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, bundle.getString("saveError"), bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);

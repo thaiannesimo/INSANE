@@ -132,8 +132,8 @@ public class ProcessorCommand implements Command {
 		pXML.setSolution(solution);
 		pXML.init();
 		pXML.getModel().addObserver(pXML);
-		PersistenceAsXML.setPath(frame.getPath());
-		PersistenceAsXML.setFileName(aux);
+		pXML.setPath(frame.getPath());
+		pXML.setFileName(aux);
 
 		PersistenceAsInsane pInsane = new PersistenceAsInsane();
 		pInsane.setModel(femModel);
@@ -142,9 +142,9 @@ public class ProcessorCommand implements Command {
 		pInsane.setCombinable(intFrame.getCombinable());
 		/***************************************************/
 		pXML.getModel().addObserver(pInsane);
-		PersistenceAsInsane.setPath(frame.getPath());
-		PersistenceAsInsane.setFileName(aux);
-		PersistenceAsInsane.setSimpleName(aux);
+		pInsane.setPath(frame.getPath());
+		pInsane.setFileName(aux);
+		pInsane.setSimpleName(aux);
 
 		final ShowConsoleWriter console = new ShowConsoleWriter(frame, pXML);
 		final Solver solver = new Solver(pXML);

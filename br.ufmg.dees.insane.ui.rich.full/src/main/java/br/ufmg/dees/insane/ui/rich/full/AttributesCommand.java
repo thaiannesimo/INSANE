@@ -30,6 +30,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
@@ -96,7 +97,8 @@ public class AttributesCommand implements Command {
 		// Makes the Internal Interface Attributes
 		InternalInterfaceAttributes newIntFrame = new InternalInterfaceAttributes();
 		newIntFrame.setCombinable(intFrame.getCombinable());
-				
+		newIntFrame.setPath(((InsaneInternalInterface)intFrame).getPath());
+		newIntFrame.setModelName(((InsaneInternalInterface)intFrame).getModelName());
 		
 		
 		((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
@@ -140,8 +142,8 @@ public class AttributesCommand implements Command {
 				
 		newIntFrame.setModel(attbModel);
 		//newIntFrame.setTitle(bundle2.getString("gIntFrameMesh") + meshModel.getId() + " - v1");
-		newIntFrame.setTitle("" + attbModel.getId() + " - v1");
-		newIntFrame.setName("v1");
+		newIntFrame.setTitle(newIntFrame.getModelName());
+		//newIntFrame.setName("v1");
 		
 		// setting the IViewJOGL and the ViewStateJOGL
 		newIntFrame.setView(attbView);

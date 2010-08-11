@@ -330,11 +330,13 @@ public class SolverInterface extends JFrame {
 			PersistenceAsInsane o = new PersistenceAsInsane();
 			String aux = saveName.replace(".xml", "");
 
-			PersistenceAsXML.setPath(savePath);
-			PersistenceAsXML.setFileName(aux);
-			PersistenceAsInsane.setPath(savePath);
-			PersistenceAsInsane.setFileName(aux);
-			PersistenceAsInsane.setSimpleName(aux);
+			persistence.setPath(savePath);
+			persistence.setSubPath(aux);
+			persistence.setFileName(aux);
+			o.setPath(savePath);
+			o.setSubPath(aux);
+			o.setFileName(aux);
+			o.setSimpleName(aux);
 			if (binCheckBox.isSelected() && xmlCheckBox.isSelected()) {
 				final ShowConsoleWriter console = new ShowConsoleWriter(parent, persistence);
 				SolverClass solver = new SolverClass(this.parent, persistence, o);

@@ -375,7 +375,8 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 							
 				InternalInterfaceDiscreteCrossSection discreteIntFrame = new InternalInterfaceDiscreteCrossSection();
 				discreteIntFrame.setCombinable(intFrame.getCombinable());	
-				((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL().setName(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getName());
+				discreteIntFrame.setPath(intFrame.getPath());
+				discreteIntFrame.setModelName(intFrame.getModelName());
 				((IViewJOGL) discreteIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
 						
 				discreteIntFrame.setModel(dCS);

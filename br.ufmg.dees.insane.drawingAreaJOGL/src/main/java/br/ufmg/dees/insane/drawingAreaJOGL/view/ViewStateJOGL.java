@@ -91,9 +91,9 @@ public class ViewStateJOGL implements Serializable {
 	
 	private Vertex basePoint;
 	
-	// the model file path
-	private String path = new String("");
-	private String name = new String("untitled.isn");
+//	// the model file path
+//	private String path = new String("");
+//	private String name = new String("untitled.isn");
 
 	// The number view precision
 	private int precision = 4;
@@ -171,21 +171,21 @@ public class ViewStateJOGL implements Serializable {
 		geoTransform.addTransformation(projection);
 	}
 
-	/**
-	 * The file path.
-	 * @param s path
-	 * @uml.property name="path"
-	 */
-	public void setPath(String s) {
-		path = s;
-	}
-
-	/**
-	 * @return the path.
-	 */
-	public String getPath() {
-		return path;
-	}
+//	/**
+//	 * The file path.
+//	 * @param s path
+//	 * @uml.property name="path"
+//	 */
+//	public void setPath(String s) {
+//		path = s;
+//	}
+//
+//	/**
+//	 * @return the path.
+//	 */
+//	public String getPath() {
+//		return path;
+//	}
 
 	/**
 	 * @param i the of decimal fields.
@@ -443,21 +443,21 @@ public class ViewStateJOGL implements Serializable {
 		return snap;
 	}
 
-	/**
-	 * The method return the name.
-	 * @return Returns The name.
-	 */
-	public String getName() {
-		return name;
-	}
-
-	/**
-	 * The method set the field name from the parameter name.
-	 * @param name The name to set.
-	 */
-	public void setName(String name) {
-		this.name = name;
-	}
+//	/**
+//	 * The method return the name.
+//	 * @return Returns The name.
+//	 */
+//	public String getName() {
+//		return name;
+//	}
+//
+//	/**
+//	 * The method set the field name from the parameter name.
+//	 * @param name The name to set.
+//	 */
+//	public void setName(String name) {
+//		this.name = name;
+//	}
 
 	/**
 	 * @return true or false.

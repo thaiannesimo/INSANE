@@ -360,9 +360,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 	/** The Solution of this persistence. */
 	private static Solution solution;
 
-	private static String path = "";
+	private String path = "";
 
-	private static String fileName = "model";
+	private String fileName = "model";
+	
+	private String subPath = null;
 
 	// creating the axiom factory
 	private static OMFactory fac;
@@ -485,7 +487,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -857,7 +859,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -943,7 +945,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -1025,7 +1027,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -1282,7 +1284,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -1473,7 +1475,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -1540,7 +1542,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -1635,7 +1637,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -2378,7 +2380,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -3042,7 +3044,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -4009,7 +4011,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -4358,7 +4360,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -4411,7 +4413,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -4506,7 +4508,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -4573,7 +4575,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -4681,7 +4683,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -4740,7 +4742,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -4799,7 +4801,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -4854,7 +4856,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName = fileName;
+			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -7437,7 +7439,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 			File newdir0 = new File(newdirPath.getAbsolutePath() + File.separator + "RESULTS");
 			if (newdir0.mkdir()) {
 			}
-			File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + fileName);
+			File newdir1;
+			if (subPath != null) {
+				newdir1 = new File(newdir0.getAbsolutePath() + File.separator + subPath);
+			} else {
+				newdir1 = new File(newdir0.getAbsolutePath() + File.separator);
+			}
 			if (newdir1.mkdir()) {
 			}
 			DecimalFormat fmt = new DecimalFormat();
@@ -7516,29 +7523,29 @@ public class PersistenceAsXML implements Persistence, Observer {
 	/**
 	 * @return the path
 	 */
-	public static String getPath() {
+	public String getPath() {
 		return path;
 	}
 
 	/**
 	 * @param path the path to set
 	 */
-	public static void setPath(String path) {
-		PersistenceAsXML.path = path;
+	public  void setPath(String path) {
+		this.path = path;
 	}
 
 	/**
 	 * @return the fileName
 	 */
-	public static String getFileName() {
+	public  String getFileName() {
 		return fileName;
 	}
 
 	/**
 	 * @param fileName the fileName to set
 	 */
-	public static void setFileName(String fileName) {
-		PersistenceAsXML.fileName = fileName;
+	public void setFileName(String fileName) {
+		this.fileName = fileName;
 	}
 
 	/**
@@ -7569,5 +7576,19 @@ public class PersistenceAsXML implements Persistence, Observer {
 	 */
 	public static void setData(HashMap<String, HalfEdgeDataStructure> data) {
 		PersistenceAsXML.data = data;
+	}
+
+	/**
+	 * @return the subPath
+	 */
+	public String getSubPath() {
+		return subPath;
+	}
+
+	/**
+	 * @param subPath the subPath to set
+	 */
+	public void setSubPath(String subPath) {
+		this.subPath = subPath;
 	}
 }

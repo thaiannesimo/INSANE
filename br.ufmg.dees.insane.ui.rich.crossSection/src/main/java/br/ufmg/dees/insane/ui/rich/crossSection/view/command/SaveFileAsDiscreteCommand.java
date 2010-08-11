@@ -101,7 +101,7 @@ public class SaveFileAsDiscreteCommand implements Command {
 						}
 						// Checks if the file exists
 						if (fileChooser.getSelectedFile().exists()) {
-							if (((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) this.parent).getView()).getViewStateJOGL().getPath().equals(fileChooser.getSelectedFile().getPath())) {
+							if ( ((InternalInterfaceDiscreteCrossSection) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
 								validFile = true;
 							} else {
 								int value = 10;
@@ -117,12 +117,10 @@ public class SaveFileAsDiscreteCommand implements Command {
 						return;
 					}
 				}
-				if (((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) this.parent).getView()).getViewStateJOGL().getName().equals("untitled.idcs")) {
-					((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) this.parent).getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
-				}
-				
-				((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) this.parent).getView()).getViewStateJOGL().setPath(fileChooser.getSelectedFile().getPath());
-				((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) this.parent).getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
+				String modelName = fileChooser.getSelectedFile().getName();
+				String path = fileChooser.getSelectedFile().getPath();
+				((InternalInterfaceDiscreteCrossSection) this.parent).setModelName(modelName);
+				((InternalInterfaceDiscreteCrossSection) this.parent).setPath(path);
 				save();
 			}
 		} 
@@ -143,7 +141,7 @@ public class SaveFileAsDiscreteCommand implements Command {
 				
 				stream.writeObject(file);
 				serialStream.flush();
-				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) this.parent).getView()).getViewStateJOGL().getName());
+				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " +  ((InternalInterfaceDiscreteCrossSection) this.parent).getModelName());
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
