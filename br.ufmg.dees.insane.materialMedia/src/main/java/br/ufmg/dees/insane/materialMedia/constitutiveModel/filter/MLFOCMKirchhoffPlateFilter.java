@@ -208,14 +208,14 @@ public class MLFOCMKirchhoffPlateFilter extends OrthotropicConstitutiveModelFilt
 			Tensor strainEigenvalues = new Tensor(2);
 			strainEigenvalues.setTensor(values);
 			cv.put(MLFOCMFixedSCPlaneStressFilter.STRAIN_EIGENVALUES, strainEigenvalues);
-			
-			 IMatrix eigenvectors = new IMatrix(ievd.getV());
-			 eigenvectors.transpose();
-			 IMatrix transMatrix = cpm.getStrainTransformationMatrix(eigenvectors);
-			 cv.put(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
-			 
+
+			IMatrix eigenvectors = new IMatrix(ievd.getV());
+			eigenvectors.transpose();
+			IMatrix transMatrix = cpm.getStrainTransformationMatrix(eigenvectors);
+			cv.put(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
+
 			// Computing the crack limit
-			double et = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
+			double et = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.F_T) / ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E0);
 			double ec = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C);
 
 			double e1 = strainEigenvalues.getElement(0, 0);
@@ -577,7 +577,7 @@ public class MLFOCMKirchhoffPlateFilter extends OrthotropicConstitutiveModelFilt
 		Tensor currentStrainEigenvalues = (Tensor) cv.get(MLFOCMFixedSCPlaneStressFilter.STRAIN_EIGENVALUES);
 		
 		// Getting the KAPPA values;
-		double et = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
+		double et = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.F_T)/((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E0);
 		double ec = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C);
 		
 		if (isFirst1) {

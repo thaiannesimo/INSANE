@@ -54,23 +54,28 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-			Tensor tangentOperator;
-			Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv));
-			Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
-			Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
-			double hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv).getElement(0, 0);
-			Tensor delta = new Tensor(damageGrad.ijVECkl(loadingGrad));
-			tangentOperator = new Tensor(secantOperator.add2(delta.scale(hardSoft)));
-			IMatrix r = am.reduceToMatrix(tangentOperator);
-			if (cv.containsKey(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX)) {
-				IMatrix t = new IMatrix((IMatrix) cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
-				IMatrix tt = new IMatrix(t);
-				tt.transpose();
-				tt.mul(r);
-				tt.mul(t);
-				r = tt;
-			}
-			return r;
+		Tensor tangentOperator;
+		Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv));
+		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
+		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
+		double hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv).getElement(0, 0);
+		Tensor delta = new Tensor(damageGrad.ijVECkl(loadingGrad));
+		tangentOperator = new Tensor(secantOperator.add2(delta.scale(hardSoft)));
+		IMatrix r = am.reduceToMatrix(tangentOperator);
+		if (cv.containsKey(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX)) {
+			IMatrix t = new IMatrix((IMatrix) cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
+			IMatrix tt = new IMatrix(t);
+			tt.transpose();
+			tt.mul(r);
+			tt.mul(t);
+			r = tt;
+		}
+//		IMatrix rt = new IMatrix(r);
+//		rt.transpose();
+//		r.add(rt);
+//		r.scale(0.5);
+//		return am.reduceToMatrix(secantOperator);
+		return r;
 	}
 	
 	/** {@inheritDoc} */

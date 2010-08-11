@@ -93,7 +93,7 @@ public class SLFICMReissnerMindlinPlate extends IsotropicConstitutiveModelFilter
 	}
 	
 	/** {@inheritDoc} */
-	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+	public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = new Tensor(this.getElasticTensor(new KirchhoffPlatePoint(), mat, cv));
 		Tensor strainTensor = new Tensor(((Tensor) cv.get(SLFICMReissnerMindlinPlate.STRAIN_EIGENVALUES)));
 		Tensor m = new Tensor(elasticTensor.ijklDOTkl(strainTensor));

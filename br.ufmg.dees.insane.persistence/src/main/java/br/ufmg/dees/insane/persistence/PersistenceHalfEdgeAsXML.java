@@ -108,6 +108,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialMedia.material.PolarMicroplaneDamage;
+import br.ufmg.dees.insane.materialMedia.material.PseudoRankineDamage;
 import br.ufmg.dees.insane.materialMedia.material.Steel;
 import br.ufmg.dees.insane.materialMedia.material.StretchPolarMicroplaneDamage;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -148,6 +149,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	private LinkedList<Vertex> vertices = new LinkedList<Vertex>();
 	private LinkedList<Edge> edges = new LinkedList<Edge>();
 	private LinkedList<Face> faces = new LinkedList<Face>();
+	
+	private HalfEdgeDataStructure crossSection; 
 	
 	
 	private StringPointValues dofLabels;
@@ -1112,6 +1115,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							heModel.setValue("Material"+"-"+label, "FMBMStandardTrilinear");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamage")) {
 							heModel.setValue("Material"+"-"+label, "ExponentialDamage");
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PseudoRankineDamage")) {
+							heModel.setValue("Material"+"-"+label, "PseudoRankineDamage");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("MazarsDamage")) {
 							heModel.setValue("Material"+"-"+label, "MazarsDamage");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteCohesiveCrack")) {
@@ -1357,6 +1362,12 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							heModel.setValue(label+"-"+Concrete.E_S, Double.parseDouble(text));
+						}
+						// Read "<SurfaceShape ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "SurfaceShape"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							heModel.setValue(label+"-"+PseudoRankineDamage.SURFACE_SHAPE, Double.parseDouble(text));
 						}
 						// Read "<gf ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "gf"));
@@ -2697,7 +2708,10 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								solid.setValue("ConstitutiveModel"+"-"+label, "SLFICM_SIDamage_DeBorst");
 							} else if (text.equals("SLFOCM_SODamage_DeBorst")) {
 								solid.setValue("ConstitutiveModel"+"-"+label, "SLFOCM_SODamage_DeBorst");
-							} 
+							}
+							else if (text.equals("SLFOCM_PseudoRankine")) {
+								solid.setValue("ConstitutiveModel"+"-"+label, "SLFOCM_PseudoRankine");
+							}
 							else if (text.equals("MLFOCM_SCM_FD")) {
 								solid.setValue("ConstitutiveModel"+"-"+label, "MLFOCM_SCM_FD");
 							} else {

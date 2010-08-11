@@ -178,6 +178,7 @@ import br.ufmg.dees.insane.materialMedia.material.Ozbolt;
 import br.ufmg.dees.insane.materialMedia.material.PolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.PolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
+import br.ufmg.dees.insane.materialMedia.material.PseudoRankineDamage;
 import br.ufmg.dees.insane.materialMedia.material.Steel;
 import br.ufmg.dees.insane.materialMedia.material.StretchPolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.StretchPolarMicroplaneDamage;
@@ -1706,6 +1707,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat = new FMBMStandardTrilinear();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamage")) {
 							mat = new ExponentialDamage();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PseudoRankineDamage")) {
+							mat = new PseudoRankineDamage();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("MazarsDamage")) {
 							mat = new MazarsDamage();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteCohesiveCrack")) {
@@ -1959,6 +1962,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Concrete.E_S, Double.parseDouble(text));
+						}
+						// Read "<SurfaceShape ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "SurfaceShape"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(PseudoRankineDamage.SURFACE_SHAPE, Double.parseDouble(text));
 						}
 						// Read "<gf ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "gf"));
@@ -2630,6 +2639,16 @@ public class PersistenceAsXML implements Persistence, Observer {
 											cm = new UCMSingleLoadingFunction();
 											((UnifiedConstitutiveModel)cm).setLabel("SLFOCM_Plasticity_VonMises");
 											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFOCM_Plasticity_VonMises");
+											((UnifiedConstitutiveModel)cm).setFilter(filter);
+											model.add(cm);
+										}
+									}
+									else if (text.equals("SLFOCM_PseudoRankine")) {
+										if (model.getConstitutiveModel(text) == null) {
+											String cmLabel = "SLFOCM_PseudoRankine"+"_"+model.getGlobalAnalysisModel().getLabel();
+											cm = new UCMSingleLoadingFunction();
+											((UnifiedConstitutiveModel)cm).setLabel("SLFOCM_PseudoRankine");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter(cmLabel);
 											((UnifiedConstitutiveModel)cm).setFilter(filter);
 											model.add(cm);
 										}
@@ -3657,6 +3676,16 @@ public class PersistenceAsXML implements Persistence, Observer {
 									cm = new UCMSingleLoadingFunction();
 									((UnifiedConstitutiveModel)cm).setLabel("SLFOCM_Plasticity_VonMises");
 									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter("SLFOCM_Plasticity_VonMises");
+									((UnifiedConstitutiveModel)cm).setFilter(filter);
+									model.add(cm);
+								}
+							}
+							else if (text.equals("SLFOCM_PseudoRankine")) {
+								if (model.getConstitutiveModel(text) == null) {
+									String cmLabel = "SLFOCM_PseudoRankine"+"_"+model.getGlobalAnalysisModel().getLabel();
+									cm = new UCMSingleLoadingFunction();
+									((UnifiedConstitutiveModel)cm).setLabel("SLFOCM_PseudoRankine");
+									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel)cm).createFilter(cmLabel);
 									((UnifiedConstitutiveModel)cm).setFilter(filter);
 									model.add(cm);
 								}
@@ -5420,7 +5449,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmEs.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.E_S))));
 					elmMaterial.addChild(elmEs);
 				}
-
+				
+				if (material.getMaterialValues().containsKey(PseudoRankineDamage.SURFACE_SHAPE)) {
+					// Creating element "SurfaceShape"
+					OMElement elmgf = fac.createOMElement("SurfaceShape", "http://www.dees.ufmg.br",null);
+					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PseudoRankineDamage.SURFACE_SHAPE))));
+					elmMaterial.addChild(elmgf);
+				}
+				
 				if (material.getMaterialValues().containsKey(Concrete.GF)) {
 					// Creating element "gf"
 					OMElement elmgf = fac.createOMElement("gf", "http://www.dees.ufmg.br",null);
@@ -5832,99 +5868,90 @@ public class PersistenceAsXML implements Persistence, Observer {
 					
 				}
 				
-				HalfEdgeDataStructure dataStructure = data.get(dg.getLabel());
-				
-				//checks if the crosssection was created with the editor
-				if (!dataStructure.equals(null)) {
-					OMElement elmDegenerationGeometry = fac.createOMElement("DegenerationGeometry","http://www.dees.ufmg.br",null);
-					elmDegeneration.addChild(elmDegenerationGeometry);
-					elmDegenerationGeometry.addAttribute("label", "" + dg.getLabel(), null);
-					//elmdegenerationsGeometryList.addChild(elmDegenerationGeometry);
+				if(dg instanceof CrossSection){
+					HalfEdgeDataStructure dataStructure = data.get(dg.getLabel());
+					
+					//checks if the crosssection was created with the editor
+					if (!dataStructure.equals(null)) {
+						OMElement elmDegenerationGeometry = fac.createOMElement("DegenerationGeometry","http://www.dees.ufmg.br",null);
+						elmDegeneration.addChild(elmDegenerationGeometry);
+						elmDegenerationGeometry.addAttribute("label", "" + dg.getLabel(), null);
+						//elmdegenerationsGeometryList.addChild(elmDegenerationGeometry);
+											
+						// The point and its label
+						IPoint3d p;
+						String l; 
+						
+						OMElement elmVerticesList = fac.createOMElement("DGVerticesList","http://www.dees.ufmg.br",null);;
+						elmDegenerationGeometry.addChild(elmVerticesList);
+
+						// Creating DOM elements "IPoint3d"
+						ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
+						ArrayList<String> labelList = new ArrayList<String>();
 										
-					// The point and its label
-					IPoint3d p;
-					String l; 
-					
-					OMElement elmVerticesList = fac.createOMElement("DGVerticesList","http://www.dees.ufmg.br",null);;
-					elmDegenerationGeometry.addChild(elmVerticesList);
-
-					// Creating DOM elements "IPoint3d"
-					ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
-					ArrayList<String> labelList = new ArrayList<String>();
-									
-					for (int j = 0; j < dataStructure.getVerticesList().size(); j++) {
+						for (int j = 0; j < dataStructure.getVerticesList().size(); j++) {
+							pointList.add(dataStructure.getVerticesList().get(j).getCoords());
+							labelList.add(dataStructure.getVerticesList().get(j).getId());
+						}	
 						
-						pointList.add(dataStructure.getVerticesList().get(j).getCoords());
-						labelList.add(dataStructure.getVerticesList().get(j).getId());
-					}	
-					
-					// The vertices list
-					ListIterator<IPoint3d> points = pointList.listIterator();
-					ListIterator<String> labels = labelList.listIterator();
-					
-					while (points.hasNext()) {
-
-						p = points.next();
-						l = labels.next();
+						// The vertices list
+						ListIterator<IPoint3d> points = pointList.listIterator();
+						ListIterator<String> labels = labelList.listIterator();
 						
-						// Creating element "Degeneration"
-						OMElement elmVertex = fac.createOMElement("DGVertex", "http://www.dees.ufmg.br",null);
-						elmVertex.addAttribute("label", "" + l, null);
-										
-						OMElement elmCoord = fac.createOMElement("Coord","http://www.dees.ufmg.br",null);
-						fmt.applyPattern("###0.000");
-						elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getX()))));
-						elmCoord.addChild(fac.createOMText(" "));
-						elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getY()))));
-						elmCoord.addChild(fac.createOMText(" "));
-						elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getZ()))));
-						elmVertex.addChild(elmCoord);
-						
-						elmVerticesList.addChild(elmVertex);
-						
-					}
-					
-					//the face
-					Face f;
-					
-					// The material points list
-					ListIterator<Face> faces = dataStructure.getFacesList().listIterator();
-									
-					while (faces.hasNext()) {
-
-						f = faces.next();
-						IPoint3d mp = (IPoint3d)f.getValue("point");				
-						OMElement elmMaterialPointGeometry = fac.createOMElement("MaterialPointGeometry", "http://www.dees.ufmg.br",null);
-						elmMaterialPointGeometry.addAttribute("label", "" + f.getId(), null);
-												
-						ArrayList<String> vLabel = new ArrayList<String>();
-						// Composing the incidence list 
-						for (int j = 0; j < f.getLoopList().get(0).getHalfEdgeList().size(); j++) {
-							String idS = f.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getVStart().getId();
-							String idE = f.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getVEnd().getId();
+						while (points.hasNext()) {
+							p = points.next();
+							l = labels.next();
+							// Creating element "Degeneration"
+							OMElement elmVertex = fac.createOMElement("DGVertex", "http://www.dees.ufmg.br",null);
+							elmVertex.addAttribute("label", "" + l, null);
+											
+							OMElement elmCoord = fac.createOMElement("Coord","http://www.dees.ufmg.br",null);
+							fmt.applyPattern("###0.000");
+							elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getX()))));
+							elmCoord.addChild(fac.createOMText(" "));
+							elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getY()))));
+							elmCoord.addChild(fac.createOMText(" "));
+							elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getZ()))));
+							elmVertex.addChild(elmCoord);
 							
-							if (!vLabel.contains(idS)) {
-								vLabel.add(idS);
-							}
-							
-							if (!vLabel.contains(idE)) {
-								vLabel.add(idE);
-							}
+							elmVerticesList.addChild(elmVertex);
 						}
-											
-						OMElement elmIncidence = fac.createOMElement("Incidence","http://www.dees.ufmg.br",null);
-						elmIncidence.addChild(fac.createOMText(vLabel.get(0)));
-						elmIncidence.addChild(fac.createOMText(" "));
-						elmIncidence.addChild(fac.createOMText(vLabel.get(1)));
-						elmIncidence.addChild(fac.createOMText(" "));
-						elmIncidence.addChild(fac.createOMText(vLabel.get(2)));
-						elmIncidence.addChild(fac.createOMText(" "));
-						elmIncidence.addChild(fac.createOMText(vLabel.get(3)));
 						
-						elmMaterialPointGeometry.addChild(elmIncidence);
-										
-						elmDegenerationGeometry.addChild(elmMaterialPointGeometry);
-											
+						//the face
+						Face f;
+						// The material points list
+						ListIterator<Face> faces = dataStructure.getFacesList().listIterator();
+						while (faces.hasNext()) {
+							f = faces.next();
+							//IPoint3d mp = (IPoint3d)f.getValue("point");				
+							OMElement elmMaterialPointGeometry = fac.createOMElement("MaterialPointGeometry", "http://www.dees.ufmg.br",null);
+							elmMaterialPointGeometry.addAttribute("label", "" + f.getId(), null);
+													
+							ArrayList<String> vLabel = new ArrayList<String>();
+							// Composing the incidence list 
+							for (int j = 0; j < f.getLoopList().get(0).getHalfEdgeList().size(); j++) {
+								String idS = f.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getVStart().getId();
+								String idE = f.getLoopList().get(0).getHalfEdgeList().get(j).getEdge().getVEnd().getId();
+								if (!vLabel.contains(idS)) {
+									vLabel.add(idS);
+								}
+								if (!vLabel.contains(idE)) {
+									vLabel.add(idE);
+								}
+							}
+												
+							OMElement elmIncidence = fac.createOMElement("Incidence","http://www.dees.ufmg.br",null);
+							elmIncidence.addChild(fac.createOMText(vLabel.get(0)));
+							elmIncidence.addChild(fac.createOMText(" "));
+							elmIncidence.addChild(fac.createOMText(vLabel.get(1)));
+							elmIncidence.addChild(fac.createOMText(" "));
+							elmIncidence.addChild(fac.createOMText(vLabel.get(2)));
+							elmIncidence.addChild(fac.createOMText(" "));
+							elmIncidence.addChild(fac.createOMText(vLabel.get(3)));
+							
+							elmMaterialPointGeometry.addChild(elmIncidence);
+							elmDegenerationGeometry.addChild(elmMaterialPointGeometry);
+						}
 					}
 				}
 				

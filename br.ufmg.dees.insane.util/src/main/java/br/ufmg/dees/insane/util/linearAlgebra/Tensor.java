@@ -811,6 +811,25 @@ public class Tensor implements Serializable {
 	}
 	
 	/**
+	 * This method return the result of a product between two second order tensor resulting in a fourth order tensor: Rijkl = Pij x Qkl.
+	 * @param m2 a second order tensor.
+	 * @return a fourth order tensor.
+	 */
+	public Tensor ikDOTkj(Tensor m2){
+		Tensor r = new Tensor(2);
+		
+		for(int i=0;i<this.getNumRow();i++){
+			for(int j=0;j<this.getNumCol();j++){
+				for(int k=0;k<this.getNumRow();k++){
+					r.setElement(i, j, r.getElement(i, j)+this.getElement(i, k)*m2.getElement(k, j));
+				}
+			}
+		}
+		
+		return r;
+	}
+	
+	/**
 	 * This method return the result of a dot product between a fifth order tensor and a second
 	 * order tensor resulting in a third order tensor: Rmij = Pmijkl x Qkl.
 	 * @param m2 a third order tensor.
@@ -937,6 +956,58 @@ public class Tensor implements Serializable {
 				p=n;
 			}
 			p=0;
+		}
+		return r;
+	}
+	
+	/**
+	 * This method return the result of a kronecker product between a fourth order tensor and a second order tensor resulting in a sixth order tensor: Rnmijkl = Qijkl x Pnm.
+	 * @param p a second order tensor.
+	 * @return r sixth order tensor.
+	 */
+	public Tensor ijklVECnm(Tensor p){
+		Tensor r = new Tensor(6);
+		int row = 0;
+		int col = 0;
+		for (int n = 0; n < 3; n++) {
+			for (int m = 0; m < 3; m++) {
+				for (int i = 0; i < this.getNumRow(); i++) {
+					for (int j = 0; j < this.getNumCol(); j++) {
+						r.setElement(i+row,j+col, this.getElement(i,j)*p.getElement(n, m));
+					}
+				}
+				col+=9;
+				if(col==r.getNumCol()){
+					col=0;
+				}
+			}
+			row+=9;
+		}
+		return r;
+	}
+	
+	/**
+	 * This method return the result of a kronecker product between two tensors.
+	 * @param p a second order tensor.
+	 * @return r the result tensor.
+	 */
+	public Tensor kronecker(Tensor p){
+		Tensor r = new Tensor(this.getOrder()*p.getOrder());
+		int row = 0;
+		int col = 0;
+		for (int n = 0; n < p.getNumRow(); n++) {
+			for (int m = 0; m < p.getNumCol(); m++) {
+				for (int i = 0; i < this.getNumRow(); i++) {
+					for (int j = 0; j < this.getNumCol(); j++) {
+						r.setElement(i+row,j+col, this.getElement(i,j)*p.getElement(n, m));
+					}
+				}
+				col+=this.getNumCol();
+				if(col==r.getNumCol()){
+					col=0;
+				}
+			}
+			row+=9;
 		}
 		return r;
 	}

@@ -30,6 +30,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SmearedCrackingConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -195,6 +196,17 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor n = new Tensor(3);
+//		IVector strains = (IVector)cv.get(OnePointConstModel.STRAINS);
+//		if(strains.getElement(0)<0){
+//			n.setElement(0, 0, -1.0);
+//		} else{
+//			n.setElement(0, 0, 1.0);
+//		}
+//		if(strains.getElement(1)<0){
+//			n.setElement(1, 4, -1.0);
+//		} else{
+//			n.setElement(1, 4, 1.0);
+//		}
 		n.setElement(0, 0, 1.0);
 		n.setElement(1, 4, 1.0);
 		return n;
@@ -213,10 +225,10 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 		
 	/** {@inheritDoc} 
 	 * @throws Exception */
-	public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		
+	public void updateConstitutivesVariables(IVector ge, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+		IVector strains = (IVector)cv.get(OnePointConstModel.STRAINS);
 		if(!((Boolean)cv.get(MLFOCMFixedSCPlaneStressFilter.IS_DAMAGE))){
-			IMatrix aux = cpm.getActiveInternalVariablesTensor(e);
+			IMatrix aux = cpm.getActiveInternalVariablesTensor(strains);
 			aux.trim(2, 2);
 			IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
 			IMatrix values = ievd.getD();
@@ -231,7 +243,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 			 cv.put(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
 			 
 			// Computing the crack limit
-			double et = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
+			double et = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.F_T)/((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E0);
 			double ec = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C);
 
 			double e1 = strainEigenvalues.getElement(0, 0);
@@ -263,7 +275,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 			
 		} else{
 			cv.put(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX, previous.get(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX));
-			IVector localStrain = ((IMatrix) cv.get(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX)).mul(e);
+			IVector localStrain = ((IMatrix) cv.get(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX)).mul(strains);
 			
 			IMatrix values = cpm.getActiveInternalVariablesTensor(localStrain);
 			values.trim(2, 2);
@@ -274,7 +286,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 		}
 		
 		//this.unLoadLaw(e, null, mat, cv, previous);  //não funciona ainda
-		this.unLoadLaw1(e, null, mat, cv, previous);   // funciona
+		this.unLoadLaw1(strains, null, mat, cv, previous);   // funciona
 		//this.unLoadLaw2(e, null, mat, cv, previous); // funciona
 	}
 
@@ -589,7 +601,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 		Tensor currentStrainEigenvalues = (Tensor) cv.get(MLFOCMFixedSCPlaneStressFilter.STRAIN_EIGENVALUES);
 		
 		// Getting the KAPPA values;
-		double et = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
+		double et = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.F_T)/((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E0);
 		double ec = ((FractureMechanicsBasedMaterials) mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C);
 		
 		if (isFirst1) {
@@ -871,6 +883,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 
 		cv.put(MLFOCMFixedSCPlaneStressFilter.STRAIN_EIGENVALUES, new Tensor(2));
 		cv.put(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX, new IMatrix(5, 5));
+		cv.put(OnePointConstModel.STRAINS, new IVector(cpm.getNumberOfInternalVariables()));
 		
 		cv.put(MLFOCMFixedSCPlaneStressFilter.IS_DAMAGE, false);
 		
@@ -886,6 +899,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 
 		previous.put(MLFOCMFixedSCPlaneStressFilter.STRAIN_EIGENVALUES, new Tensor(2));
 		previous.put(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX, new IMatrix(5, 5));
+		previous.put(OnePointConstModel.STRAINS, new IVector(cpm.getNumberOfInternalVariables()));
 		
 		previous.put(MLFOCMFixedSCPlaneStressFilter.IS_DAMAGE, false);
 		

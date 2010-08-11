@@ -203,6 +203,7 @@
 				<xs:element minOccurs="0" ref="sp1"/>
 				<xs:element minOccurs="0" ref="sp2"/>
 				<xs:element minOccurs="0" ref="Es"/>
+				<xs:element minOccurs="0" ref="SurfaceShape"/>
 				<xs:element minOccurs="0" ref="gf"/>
 				<xs:element minOccurs="0" ref="BETA"/>
 				<xs:element minOccurs="0" ref="ec"/>
@@ -297,6 +298,7 @@
 	<xs:element name="sp1" type="xs:double"/>
 	<xs:element name="sp2" type="xs:double"/>
 	<xs:element name="Es" type="xs:double"/>
+	<xs:element name="SurfaceShape" type="xs:double"/>
 	<xs:element name="gf" type="xs:double"/>
 	<xs:element name="BETA" type="xs:double"/>
 	<xs:element name="ec" type="xs:double"/>

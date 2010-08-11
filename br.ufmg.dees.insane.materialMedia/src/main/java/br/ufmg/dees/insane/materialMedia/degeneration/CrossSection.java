@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -106,6 +107,10 @@ public class CrossSection extends Degeneration implements Serializable {
 			mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
 			IVector strains  = this.getMPInternalVariables(mpt.getLabel(), v);
 			mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, strains);
+			if(mpt.getCm() instanceof UnifiedConstitutiveModel){
+				((UnifiedConstitutiveModel)mpt.getCm()).getFilter().updateConstitutivesVariables(v, 
+						mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
+			}
 		}
 		IMatrix aux = this.mountCs();
 		return aux.mul(v);

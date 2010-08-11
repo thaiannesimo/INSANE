@@ -91,7 +91,7 @@ public class MazarsDamage extends Material implements Damagable, Serializable {
 	 * Constructs a Concrete bilinear Material.
 	 */
 	public MazarsDamage() {
-		this.setLabel("ExponentialDamage");
+		this.setLabel("MazarsDamage");
 		this.setMaterialValues(new HashMap<String, Double>(6, 1));
 		variables = new HashMap<String, Object>();
 	}
@@ -105,7 +105,7 @@ public class MazarsDamage extends Material implements Damagable, Serializable {
 	 * @param ni ni
 	 */
 	public MazarsDamage(double e0, double ni, double ko) {
-		this.setLabel("ExponentialDamage");
+		this.setLabel("MazarsDamage");
 		this.setMaterialValues(new HashMap<String, Double>(8, 1));
 		this.setMaterialValues(MazarsDamage.E0, e0);
 		this.setMaterialValues(MazarsDamage.KAPPA_0, ko);
@@ -251,24 +251,6 @@ public class MazarsDamage extends Material implements Damagable, Serializable {
 	 */
 	public double getDamageS(double eps, double alpha, double betha, double ko) {
 		double w = 0.0;
-
-		if (eps > 0.0) {
-			if (eps <= ko) {
-				w = 0.0;
-			}
-			if (eps > ko) {
-				w = 1.0 - (((1.0-alpha)*ko) / eps) - (alpha / (Math.exp(betha * (eps - ko))));
-			}
-		}
-
-		if (eps < 0.0) {
-			w = 0.0;
-		}
-
-		if (eps == 0.0) {
-			w = 0.0;
-		}
-
 		return w;
 	}
 
@@ -279,24 +261,6 @@ public class MazarsDamage extends Material implements Damagable, Serializable {
 	 */
 	public double getDamageT(double eps, double alpha, double betha, double ko) {
 		double w = 0;
-
-		if (eps > 0.0) {
-			if (eps <= ko) {
-				w = 0.0;
-			}
-			if (eps > ko) {
-				w = alpha*betha*Math.exp(betha*(ko-eps)) - (ko*(alpha-1.0))/(eps*eps);
-			}
-		}
-
-		if (eps < 0.0) {
-			w = 0.0;
-		}
-
-		if (eps == 0.0) {
-			w = 0.0;
-		}
-
 		return w;
 	}
 
