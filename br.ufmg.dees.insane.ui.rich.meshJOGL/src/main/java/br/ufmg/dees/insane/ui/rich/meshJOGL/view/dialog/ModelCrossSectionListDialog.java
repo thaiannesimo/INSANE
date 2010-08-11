@@ -502,6 +502,8 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 						frame.getStatusBar().addText(msg);
 						JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 					} else {
+						
+						intFrame.getCombinable().getDegenerationsMap().remove(listPanel.getSelectedValue());
 						degenerationsList.remove(matIndex);
 						listPanel.setListData(this.updatesDegenerationNames());
 						listPanel.repaint();
@@ -509,6 +511,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 					}
 				} else {
 					degenerationsList.remove(matIndex);
+					intFrame.getCombinable().getDegenerationsMap().remove(listPanel.getSelectedValue());
 					listPanel.setListData(this.updatesDegenerationNames());
 					listPanel.repaint();
 					listPanel.setSelectedIndex(0);
