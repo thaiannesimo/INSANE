@@ -48,6 +48,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
+import com.ctc.wstx.dtd.ModelNode;
+
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -89,8 +91,8 @@ public final class LoadXMLFileDialog extends JDialog {
 	private JButton okButton;
 	private JButton cancelButton;
 	private JTextField pathFileField = new JTextField();
-	private String path;
-	private String name;
+	private String path = null;
+	private String name = null;
 	private NumberFormat numberFormat;
 	private PostpViewStateJOGL viewState;
 	private int step = 1;
@@ -106,6 +108,19 @@ public final class LoadXMLFileDialog extends JDialog {
 		this.owner = parent;
 		viewState = new PostpViewStateJOGL();
 		this.thisDialog = this;
+		this.init();
+	}
+	
+	/**
+	 * The constructor of this class.
+	 * @param parent The parent interface.
+	 */
+	public LoadXMLFileDialog(InsaneInterface parent, String path, String modelName) {
+		this.owner = parent;
+		viewState = new PostpViewStateJOGL();
+		this.thisDialog = this;
+		this.path = path;
+		this.name = modelName;
 		this.init();
 	}
 
@@ -231,11 +246,17 @@ public final class LoadXMLFileDialog extends JDialog {
 						fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
 					}
 				}
-				if (fileChooser.getSelectedFile() != null) {
-					path = fileChooser.getSelectedFile().getParent();
-					name = fileChooser.getSelectedFile().getName();
-					pathFileField.setText(fileChooser.getSelectedFile().getParent());
+				
+				if(path == null && name == null){
+					if (fileChooser.getSelectedFile() != null) {
+						path = fileChooser.getSelectedFile().getParent();
+						name = fileChooser.getSelectedFile().getName();
+						pathFileField.setText(fileChooser.getSelectedFile().getParent());
+					}
 				}
+				
+				
+				
 			}
 		});
 		
@@ -244,7 +265,11 @@ public final class LoadXMLFileDialog extends JDialog {
 		pathFileField.setEditable(true);
 		mainPanel.add(pathFileField);
 		pathFileField.setBounds(115, 100, 240, 25);
-
+		if(path!=null&&name!=null){
+			pathFileField.setText(path+File.separator+name+".xml");
+		}
+		fileChooser.setSelectedFile(new File(pathFileField.getText()));
+		
 		okButton = new JButton("OK");
 		mainPanel.add(okButton);
 		okButton.setBounds(85, 140, 95, 25);
@@ -467,6 +492,10 @@ public final class LoadXMLFileDialog extends JDialog {
 
 			File file = new File("");
 			InternalInterfacePostpJOGL intFrame;
+			
+			if(!name.contains(".xml")){
+				name+=".xml";
+			}
 			String aux = name;
 			file = fileChooser.getSelectedFile();
 			// compute the number of files to load

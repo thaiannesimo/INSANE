@@ -47,9 +47,11 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
  * @author Samuel Penna, Roque Pitangueira
  * @since 19/10/2008
  */
-public class ImportFemBinCommandJOGL implements Command {
+public class ImportPostpXMLCommandJOGL implements Command {
 
 	private InsaneInterface owner;
+	private String path = null;
+	private String modelName = null;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "INSANE Files");
 	//private PostpModel postpModelMesh;
@@ -60,11 +62,23 @@ public class ImportFemBinCommandJOGL implements Command {
 	 * 
 	 * @param parent The JFrame parent.
 	 */
-	public ImportFemBinCommandJOGL(InsaneInterface parent) {
+	public ImportPostpXMLCommandJOGL(InsaneInterface parent) {
 		this.owner = parent;
 		fileChooser.setFileFilter(filter);
 	}
 
+	/**
+	 * Creates new ImportXMLCommand and sets the FileFilter of FileChooser.
+	 * 
+	 * @param parent The JFrame parent.
+	 */
+	public ImportPostpXMLCommandJOGL(InsaneInterface parent, String path, String modelName) {
+		this.owner = parent;
+		this.fileChooser.setFileFilter(filter);
+		this.path = path;
+		this.modelName = modelName;
+	}
+	
 	/**
 	 * Calls the file chooser an encode the fem model as a XML file.
 	 * 
@@ -106,7 +120,17 @@ public class ImportFemBinCommandJOGL implements Command {
 		PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
 		HalfEdgeDataStructure hemodel = new HalfEdgeDataStructure();
 		try {
-			p.fillInsaneFromFile(fileChooser.getSelectedFile().getAbsolutePath());
+			String pathFile = "";
+			//if(path==null &&modelName==null){
+				pathFile = fileChooser.getSelectedFile().getAbsolutePath();
+			//} else{
+			//	pathFile = path+File.separator+modelName;
+			//}
+			
+			
+			String e = path+File.separator+modelName;
+			
+			p.fillInsaneFromFile(pathFile);
 			hemodel = p.getHeModel();
 		} catch (Exception e) {
 			// TODO Auto-generated catch block

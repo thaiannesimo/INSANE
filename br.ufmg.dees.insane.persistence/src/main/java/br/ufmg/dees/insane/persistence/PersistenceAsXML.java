@@ -7424,7 +7424,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
 			} else if (solution instanceof SteadyState) {
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
+				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-LOAD_COMBINATION-" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
 				q++;
 			} else if (solution instanceof ModalVibration) {
 				DecimalFormat fmt = new DecimalFormat();
@@ -7470,13 +7470,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 					this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
 					cont += printSteps;
 				}
-
 			} else if (solution instanceof DynamicEquilibriumPath) {
 				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
 			} else if (solution instanceof SteadyState) {
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
+				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
 				q++;
 			} else if (solution instanceof ModalVibration) {
 				fmt = new DecimalFormat();

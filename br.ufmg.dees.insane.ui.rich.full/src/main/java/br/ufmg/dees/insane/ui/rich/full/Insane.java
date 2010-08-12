@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadFemModelBinCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ModelSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.OpenResultsCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportFemBinCommandJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportPostpXMLCommandJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.LoadPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.OpenSolutionCommand;
 
@@ -102,11 +102,11 @@ public class Insane {
 		frame.getItemOpenResults().setCommand(new OpenResultsCommand(frame));
 		frame.getItemOpenMesh().setCommand(new OpenMeshModuleCommand(frame));
 		frame.getItemOpenCrossSection().setCommand(new OpenCrossSectionCommand(frame));
-		frame.getItemOpenJOGLResults().setCommand(new ImportFemBinCommandJOGL(frame));
+		frame.getItemOpenJOGLResults().setCommand(new ImportPostpXMLCommandJOGL(frame));
 
 		frame.getitemLearnSolutionXMLFiles().setCommand(new ImportLearnCommand(frame));
 		frame.getItemFemBinaryFiles().setCommand(new ImportFemBinCommand(frame));
-		frame.getItemPostpXMLFiles().setCommand(new ImportFemBinCommandJOGL(frame));
+		frame.getItemPostpXMLFiles().setCommand(new ImportPostpXMLCommandJOGL(frame));
 		frame.getItemImportSettings().setCommand(new ImportSettingsCommand(frame));
 
 		frame.getItemLoadFemBinFiles().setCommand(new LoadFemModelBinCommand(frame));
@@ -119,7 +119,7 @@ public class Insane {
 		frame.getStatusBar().getAttributesBtn().setCommand(new AttributesCommand(frame));
 		frame.getStatusBar().getProcessorBtn().setCommand(new NewProcessorCommandJOGL(frame));
 		// frame.getStatusBar().getProcessorBtn().setCommand(new ProcessorCommand(frame));
-		frame.getStatusBar().getPostBtn().setCommand(new PostProcessorCommand(frame));
+		frame.getStatusBar().getPostBtn().setCommand(new PostProcessorCommandJOGL(frame));
 	}
 
 	/**
