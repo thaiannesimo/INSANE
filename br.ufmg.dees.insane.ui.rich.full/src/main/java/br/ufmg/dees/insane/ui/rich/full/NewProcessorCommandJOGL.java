@@ -113,7 +113,14 @@ public class NewProcessorCommandJOGL implements Command {
 		String path = this.intFrame.getPath();
 		String modelName = this.intFrame.getModelName();
 		pXML.setPath(path);
-		pXML.setFileName(modelName);
+		String m = "";
+		if(modelName.contains(".")){
+			m = modelName.substring(0, modelName.indexOf("."));
+		}else{
+			m = modelName;
+		}
+		
+		pXML.setFileName(m);
 		//PersistenceAsXML.setPath(frame.getPath());
 		//PersistenceAsXML.setFileName(aux);
 
@@ -125,8 +132,8 @@ public class NewProcessorCommandJOGL implements Command {
 		/***************************************************/
 		pXML.getModel().addObserver(pInsane);
 		pInsane.setPath(path);
-		pInsane.setFileName(modelName);
-		pInsane.setSimpleName(modelName);
+		pInsane.setFileName(m);
+		pInsane.setSimpleName(m);
 		//PersistenceAsInsane.setPath(frame.getPath());
 		//PersistenceAsInsane.setFileName(aux);
 		//PersistenceAsInsane.setSimpleName(aux);
@@ -188,7 +195,11 @@ public class NewProcessorCommandJOGL implements Command {
 		}
 	}
 
-
+	private String getModelName(String s){
+		String m = s.substring(0, s.indexOf("."));
+		return "";
+	}
+	
 	/** {@inheritDoc} */
 	public void undo() {
 	}

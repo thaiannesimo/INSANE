@@ -50,6 +50,7 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
@@ -171,6 +172,11 @@ public class ChooseCombinableDialog extends JDialog {
 							
 							((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());
 							((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
+							
+							String path = ((InsaneInternalInterface)intFrame).getPath();
+							String modelName = ((InsaneInternalInterface)intFrame).getModelName();
+							newIntFrame.setPath(path);
+							newIntFrame.setModelName(modelName);
 							
 							// Getting the geoViewState and setting the mesh visualizables
 							IViewJOGL geoView = ((IViewJOGL) intFrame.getView());

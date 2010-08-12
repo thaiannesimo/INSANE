@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -153,6 +154,11 @@ public class NewMeshModelCommand implements Command {
 
 				// Makes the Internal Interface Mesh
 				InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
+				String path = ((InsaneInternalInterface)intFrame).getPath();
+				String modelName = ((InsaneInternalInterface)intFrame).getModelName();
+				newIntFrame.setPath(path);
+				newIntFrame.setModelName(modelName);
+				
 				newIntFrame.setMeshModel(meshModel);
 				newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + meshModel.getName() + " - v1");
 				newIntFrame.setName("v1");
