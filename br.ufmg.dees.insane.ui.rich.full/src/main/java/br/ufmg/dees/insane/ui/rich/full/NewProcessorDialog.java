@@ -110,7 +110,12 @@ private static final long		serialVersionUID	= 1L;
 		this.combinable = intFrame.getCombinable();
 		this.propertiesID = new ArrayList<String>();
 		this.sol = combinable.getSolutionName();
-		this.iterativeStrategiesID = combinable.getValidIterativeStrategyTypes();
+		if(combinable.getValidIterativeStrategyTypes() != null){
+			this.iterativeStrategiesID = combinable.getValidIterativeStrategyTypes();
+		}else{
+			iterativeStrategiesID.add("Not Supported");
+		}
+		
 		this.stepsID = combinable.getValidStepsFromINSANE();
 		
 		this.leftList = new ArrayList<String>(10);

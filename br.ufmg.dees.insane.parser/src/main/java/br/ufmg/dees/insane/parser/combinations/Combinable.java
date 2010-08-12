@@ -732,10 +732,10 @@ public abstract class Combinable implements Serializable {
 	 * @return m the string array list
 	 */
 	public ArrayList<String> getValidIterativeStrategyTypes() {
-		ArrayList<IterativeStrategy> materialList = this.getValidIterativeStrategyFromINSANE();
+		ArrayList<IterativeStrategy> isList = this.getValidIterativeStrategyFromINSANE();
 		ArrayList<String> m = new ArrayList<String>();
-		for (int i = 0; i < materialList.size(); i++) {
-			String name = materialList.get(i).getClass().getName();
+		for (int i = 0; i < isList.size(); i++) {
+			String name = isList.get(i).getClass().getName();
 			m.add(name.substring(47));
 		}
 		return m;

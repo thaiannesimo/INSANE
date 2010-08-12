@@ -91,6 +91,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
 		asb.init();
 	}
 
+	public String[] getKeys(){
+		String[] keys = new String[1];
+		keys[0] = "Not Supported";
+		return keys;
+	}
+	
 	/** {@inheritDoc} */
 
 	public void update(Observable o, Object arg) {

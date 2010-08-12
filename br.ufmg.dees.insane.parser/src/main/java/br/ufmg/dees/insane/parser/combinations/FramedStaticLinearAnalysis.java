@@ -59,6 +59,9 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.model.femModel.shape.LinearCubic1DCart;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.util.geometricProperties.DomainDiscretizedGeometricProperties;
 import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -919,4 +922,65 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		return null;
 	}
 
+	/**
+	 * This method returns a String array list with the instanciable material
+	 * classes.
+	 * 
+	 * @return m the string array list
+	 */
+	public ArrayList<String> getValidIterativeStrategyTypes() {
+		ArrayList<String> m = new ArrayList<String>();
+		m.add("Not Supported");
+		return m;
+	}
+	
+	/**
+	 * @return the analysis type list.
+	 */
+	protected ArrayList<IterativeStrategy> getValidIterativeStrategyFromINSANE() {
+		return null;
+	}
+	
+	/**
+	 * This method returns a Hash Map with the existing materials values.
+	 * @param key the material's name  
+	 * @return the map with the materials values
+	 */
+	public String[] getIterativeStrategyKeys(String key) {
+		String[] isKeys = new String[1];
+		isKeys[0] = "Not Supported";
+		return isKeys;
+	}
+	
+	/**
+	 * @return the analysis type list.
+	 */
+	public String getSolutionName() {
+		return "SteadyState";
+	}
+	/**
+	 * @return the analysis type list.
+	 */
+	public String[] getValidStepsFromINSANE() {
+		String[] keys = new String[1];
+		keys[0] = "Not Supported";
+		return keys;
+	}  
+	
+	/**
+	 * @return the analysis type list.
+	 */
+	public String[] getSolutionValues() {
+		SteadyState sol = new SteadyState();
+		return sol.getKeys();
+	}
+	
+	/**
+	 * @return the analysis type list.
+	 */
+	public Solution getSolution() {
+		SteadyState sep = new SteadyState();
+		return sep;
+	}
+	
 }
