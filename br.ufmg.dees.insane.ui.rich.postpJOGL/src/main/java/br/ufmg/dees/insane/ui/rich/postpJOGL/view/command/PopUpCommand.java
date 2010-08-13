@@ -35,10 +35,10 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.RedrawCommand;
-import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
-import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetSpinMouseCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetMoveMouseCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 
@@ -102,7 +102,7 @@ public class PopUpCommand implements Command {
 			menuItem1.addActionListener(new ActionListener() {
 
 				public void actionPerformed(ActionEvent event) {
-					RedrawCommand cmd = new RedrawCommand((parent));
+					RedrawCommandJOGL cmd = new RedrawCommandJOGL((parent));
 					cmd.execute();
 				}
 			});
@@ -126,7 +126,7 @@ public class PopUpCommand implements Command {
 			menuItem3.addActionListener(new ActionListener() {
 
 				public void actionPerformed(ActionEvent event) {
-					SetMoveMouseCommand cmd = new SetMoveMouseCommand((parent));
+					SetMoveMouseCommandJOGL cmd = new SetMoveMouseCommandJOGL((parent));
 					cmd.execute();
 				}
 			});
@@ -148,7 +148,7 @@ public class PopUpCommand implements Command {
 			menuItem5.addActionListener(new ActionListener() {
 
 				public void actionPerformed(ActionEvent event) {
-					SetRotationMouseCommand cmd = new SetRotationMouseCommand((parent));
+					SetRotationMouseCommandJOGL cmd = new SetRotationMouseCommandJOGL((parent));
 					cmd.execute();
 				}
 			});

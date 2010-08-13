@@ -59,11 +59,6 @@ public class SetZoomCommand implements Command {
 	 * 
 	 */
 	public void execute() {
-		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslationX(0.0);
-		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslationY(0.0);
-		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslationZ(0.0);
-		
-		
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", intFrame.getOwner().getLocale());
 		IPoint3d point = new IPoint3d(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getZoomCoord());
 		click++;
@@ -119,6 +114,7 @@ public class SetZoomCommand implements Command {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(null);
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
 		}
+
 	}
 
 	/**

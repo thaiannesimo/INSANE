@@ -61,6 +61,7 @@ public class ZoomCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
+		(new RedrawCommandJOGL(this.intFrame)).execute();
 		click++;
 		
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", intFrame.getOwner().getLocale());

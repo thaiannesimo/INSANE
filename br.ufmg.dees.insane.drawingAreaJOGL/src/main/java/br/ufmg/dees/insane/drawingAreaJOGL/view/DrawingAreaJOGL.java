@@ -903,8 +903,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 		gl.glPushMatrix();
 		gl.glTranslated(this.view.getViewStateJOGL().getTranslationX(), this.view.getViewStateJOGL().getTranslationY(), 0.0);
-		
-		gl.glPushMatrix();
 
 		double translationX = -auxBary.getCoords().getX();
 		double translationY = -auxBary.getCoords().getY();

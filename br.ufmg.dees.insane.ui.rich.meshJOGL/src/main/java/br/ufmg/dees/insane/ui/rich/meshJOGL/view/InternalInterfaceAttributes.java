@@ -30,6 +30,7 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import java.awt.geom.Rectangle2D;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -524,6 +525,8 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setView((IViewJOGL) view);
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(((IViewJOGL) this.view).getViewStateJOGL().getWidth(), ((IViewJOGL) this.view).getViewStateJOGL().getHeight(), ((IViewJOGL) this.view).getViewStateJOGL().getWidth() * 2);
 		
+
+		
 		double w = ((IViewJOGL) this.view).getViewStateJOGL().getWidth();
 		double h = ((IViewJOGL) this.view).getViewStateJOGL().getHeight();
 		double d;
@@ -569,6 +572,20 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	 */
 	public void setModel(HalfEdgeDataStructure dataStructure) {
 		((AttributesView) this.view).getControllerJOGL().setDataStructure(dataStructure);
+		
+//		((IViewJOGL) this.view).getControllerJOGL().init();
+//		Rectangle2D.Double limits = ((IViewJOGL) this.view).getControllerJOGL().findMinMax();
+//		double w = Math.abs(limits.width - limits.x);
+//		double h = Math.abs(limits.height - limits.y);
+//		double d = 0.0;
+//		if (w >= h) {
+//			d = w;
+//		} else {
+//			d = h;
+//		}
+//
+//		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 40.0);
+		
 		((AttributesView) this.view).getControllerJOGL().init();
 		((AttributesView) this.view).getControllerJOGL().compose();
 	}

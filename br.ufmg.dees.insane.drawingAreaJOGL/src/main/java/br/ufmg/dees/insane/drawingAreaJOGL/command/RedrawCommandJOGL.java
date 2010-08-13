@@ -55,11 +55,10 @@ public class RedrawCommandJOGL implements Command {
 	
 	/** The execute method. */
     public void execute() {
-    	
     	((IViewJOGL) parent.getView()).getControllerJOGL().compose();
         ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().removeAllCommands();
         ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor();
-        ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().reset();
+//        ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().reset();
         ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
 		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdRedraw"));
