@@ -34,10 +34,6 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.TranslationDialog;
  * Its unabled to undo or redo. 
  * Its "execute" method simple closes the current model and exits the system by calling
  * 
- * <pre>
- * System.exit(0);
- * </pre>
- * 
  * @author Samuel Penna, Roque Pitangueira
  */
 public class MoveCommand implements Command {

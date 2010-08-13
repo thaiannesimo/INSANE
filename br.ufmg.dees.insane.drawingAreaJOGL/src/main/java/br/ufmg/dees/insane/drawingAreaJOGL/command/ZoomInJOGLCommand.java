@@ -35,19 +35,19 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
  */
 public class ZoomInJOGLCommand implements Command {
 
-	private InternalInterface parent;
+	private InternalInterface intFrame;
 
 	/**
 	 * The constructor.
 	 * @param parent the InternalInterfaceCrossSection
 	 */
 	public ZoomInJOGLCommand(InternalInterface parent) {
-		this.parent = parent;
+		this.intFrame = parent;
 	}
 
 	/** {@inheritDoc} */
 	public void execute() {
-		double[] limits = ((IViewJOGL) parent.getView()).getViewStateJOGL().getLimits();
+		double[] limits = ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits();
 		double w = limits[3];
 		double h = limits[4];
 		//double d = limits[5];
@@ -57,11 +57,11 @@ public class ZoomInJOGLCommand implements Command {
 		newLimits[4] = h - (h * 0.5);
 		//newLimits[5] = d - (d * 0.5);
 
-		((IViewJOGL) parent.getView()).getViewStateJOGL().setLimits(newLimits);
-		((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setLimits(newLimits[0],newLimits[1],newLimits[2],newLimits[3],newLimits[4],newLimits[5]);
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
+		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimits(newLimits);
+		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setLimits(newLimits[0],newLimits[1],newLimits[2],newLimits[3],newLimits[4],newLimits[5]);
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 
 	}
 

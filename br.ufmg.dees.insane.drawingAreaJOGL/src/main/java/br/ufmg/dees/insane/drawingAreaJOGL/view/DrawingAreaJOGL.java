@@ -132,6 +132,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private Matrix4f lastRot = new Matrix4f();
 	private Matrix4f thisRot = new Matrix4f();
 	private float[] matrix = new float[16];
+	private float[] translationMatrix = new float[16];
+	
 
 	/**
 	 * The constructor method.
@@ -900,6 +902,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		}
 
 		gl.glPushMatrix();
+		gl.glTranslated(this.view.getViewStateJOGL().getTranslationX(), this.view.getViewStateJOGL().getTranslationY(), 0.0);
+		
+		gl.glPushMatrix();
 
 		double translationX = -auxBary.getCoords().getX();
 		double translationY = -auxBary.getCoords().getY();
@@ -909,7 +914,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glTranslated(barycenter.getCoords().getX(), barycenter.getCoords().getY(), barycenter.getCoords().getZ());
 		gl.glMultMatrixf(matrix, 0);
 		gl.glTranslated(-barycenter.getCoords().getX(), -barycenter.getCoords().getY(), -barycenter.getCoords().getZ());
-
+		
 		this.view.getControllerJOGL().display(dr);
 
 		if (this.getBox() != null) {
@@ -1465,6 +1470,20 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public void setEventMouseReleased(MouseEvent eventMouseReleased) {
 		this.eventMouseReleased = eventMouseReleased;
+	}
+
+	/**
+	 * @return the translationMatrix
+	 */
+	public float[] getTranslationMatrix() {
+		return translationMatrix;
+	}
+
+	/**
+	 * @param translationMatrix the translationMatrix to set
+	 */
+	public void setTranslationMatrix(float[] translationMatrix) {
+		this.translationMatrix = translationMatrix;
 	}
 
 } // End of the Class

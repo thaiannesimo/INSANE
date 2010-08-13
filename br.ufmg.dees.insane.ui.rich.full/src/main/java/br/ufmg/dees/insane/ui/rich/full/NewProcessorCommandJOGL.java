@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
 /**
  * This command calls a dialog to set processor parameters.
  * 
- * @author Samuel Penna, Pitangueira, Roque & Cordeiro, Debora 
+ * @author Samuel Penna, Pitangueira, Roque & Cordeiro, Debora
  * @since 29/07/2010
  */
 public class NewProcessorCommandJOGL implements Command {
@@ -59,14 +59,13 @@ public class NewProcessorCommandJOGL implements Command {
 	/**
 	 * This constructor receives frame.
 	 * 
-	 * @param owner
-	 *            The owner InsaneInterface
+	 * @param owner The owner InsaneInterface
 	 */
 	public NewProcessorCommandJOGL(InsaneInterface owner) {
 		this.frame = owner;
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public void execute() {
@@ -76,14 +75,14 @@ public class NewProcessorCommandJOGL implements Command {
 		FemModel femModel = intFrame.getFemModel();
 
 		if (femModel != null) {
-				
+
 			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_PROCESSOR);
 			NewProcessorDialog dlg = new NewProcessorDialog(intFrame);
-			   
+
 			if (dlg.isOk()) {
-				this.solver(femModel, dlg.getSolution(),dlg.getFemAssembler());
+				this.solver(femModel, dlg.getSolution(), dlg.getFemAssembler());
 			}
-							
+
 		} else {
 			// {"dlgProcessor_msg6", "The Finite Elements Model wasn't generated yet."},
 			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
@@ -93,17 +92,17 @@ public class NewProcessorCommandJOGL implements Command {
 		}
 	}
 
-//  ****************************************************************************
+	// ****************************************************************************
 
 	/**
 	 * Solve the model.
 	 * @param femModel The FemModel
 	 * @param solution The Solution
 	 */
-	private void solver(FemModel femModel, Solution solution, FemAssembler femAssembler ) {
+	private void solver(FemModel femModel, Solution solution, FemAssembler femAssembler) {
 		int nError = 0;
-		
-		//String aux = frame.getMeshName();
+
+		// String aux = frame.getMeshName();
 
 		PersistenceAsXML pXML = new PersistenceAsXML();
 		pXML.setModel(femModel);
@@ -114,15 +113,15 @@ public class NewProcessorCommandJOGL implements Command {
 		String modelName = this.intFrame.getModelName();
 		pXML.setPath(path);
 		String m = "";
-		if(modelName.contains(".")){
+		if (modelName.contains(".")) {
 			m = modelName.substring(0, modelName.indexOf("."));
-		}else{
+		} else {
 			m = modelName;
 		}
-		
+
 		pXML.setFileName(m);
-		//PersistenceAsXML.setPath(frame.getPath());
-		//PersistenceAsXML.setFileName(aux);
+		// PersistenceAsXML.setPath(frame.getPath());
+		// PersistenceAsXML.setFileName(aux);
 
 		PersistenceAsInsane pInsane = new PersistenceAsInsane();
 		pInsane.setModel(femModel);
@@ -134,16 +133,16 @@ public class NewProcessorCommandJOGL implements Command {
 		pInsane.setPath(path);
 		pInsane.setFileName(m);
 		pInsane.setSimpleName(m);
-		//PersistenceAsInsane.setPath(frame.getPath());
-		//PersistenceAsInsane.setFileName(aux);
-		//PersistenceAsInsane.setSimpleName(aux);
-		
+		// PersistenceAsInsane.setPath(frame.getPath());
+		// PersistenceAsInsane.setFileName(aux);
+		// PersistenceAsInsane.setSimpleName(aux);
+
 		final ShowConsoleWriter console = new ShowConsoleWriter(frame, pXML);
-		//final SolverClassJOGL solver = new SolverClassJOGL(intFrame.getOwner(), pXML, pInsane, femModel);
-		//final SolverClass solver = new SolverClass(intFrame.getOwner(), pXML, pInsane);
-		//final Solver solver = new Solver(pXML);
+		// final SolverClassJOGL solver = new SolverClassJOGL(intFrame.getOwner(), pXML, pInsane, femModel);
+		// final SolverClass solver = new SolverClass(intFrame.getOwner(), pXML, pInsane);
+		// final Solver solver = new Solver(pXML);
 		final Thread t1 = new Thread(console);
-		final InnerSolver s = new InnerSolver(pXML,femAssembler, intFrame);
+		final InnerSolver s = new InnerSolver(pXML, femAssembler, intFrame);
 		console.setCurrentThread(s);
 		t1.start();
 		s.start();
@@ -191,32 +190,16 @@ public class NewProcessorCommandJOGL implements Command {
 			frame.getStatusBar().addText(msg);
 			frame.setSolved(true);
 			intFrame.setFemModel(null);
-			//intFrame.updateMenuAndToolBarModel();
+			// intFrame.updateMenuAndToolBarModel();
 		}
 	}
 
-	private String getModelName(String s){
-		String m = s.substring(0, s.indexOf("."));
-		return "";
-	}
-	
 	/** {@inheritDoc} */
 	public void undo() {
 	}
 
-
 	/** {@inheritDoc} */
 	public void redo() {
 	}
-	
+
 }
-
-
-	
-	
-	
-	
-	
-	
-
-

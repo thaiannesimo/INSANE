@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
- * @author Débora Cordeiro
+ * @author Samuel Silva Penna, Débora Cordeiro
  *
  */
 public class ZoomExtentsCommandJOGL implements Command {
@@ -49,9 +49,14 @@ public class ZoomExtentsCommandJOGL implements Command {
 	 * Calls the constroler's fit method.
 	 */
 	public void execute() {
+		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslationX(0.0);
+		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslationY(0.0);
+		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslationZ(0.0);
+		
 		((IViewJOGL) intFrame.getView()).getControllerJOGL().computeBarycenter();
 		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setBasePoint(((IViewJOGL) intFrame.getView()).getControllerJOGL().getBarycenter());
 		((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+		
 		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();

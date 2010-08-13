@@ -30,7 +30,6 @@ import java.awt.Point;
 import java.awt.Toolkit;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.PanCursorCommand;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -66,6 +65,7 @@ public class SetMoveMouseCommandJOGL implements Command {
 		} catch (IndexOutOfBoundsException obe) {
 			System.out.println(obe.toString());
 		}
+		da.removeAllCommands();
 		da.setPressedCommand(new PanCursorCommand(intFrame));
 		da.setDraggedCommand(new MoveMouseCommand(intFrame));
 		da.setMouseReleasedCmd(new SetMoveMouseCommandJOGL(intFrame));

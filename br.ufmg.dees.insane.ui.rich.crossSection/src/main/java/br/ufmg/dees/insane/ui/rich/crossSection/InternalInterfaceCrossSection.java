@@ -108,7 +108,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowVerticesCoordsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowVerticesLabelCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomAllCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtentsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -403,7 +403,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command addCmdZI = new ZoomInJOGLCommand(this);
 	private Command addCmdZO = new ZoomOutJOGLCommand(this);
 	private Command zoomAllCdm = new ZoomAllCommand(this); 
-	private Command addCmdZE = new ZoomExtendsCommandJOGL(this);
+	private Command addCmdZE = new ZoomExtentsCommandJOGL(this);
 	private Command zoonPreviousCmd = new LastZoomCommand(this);
 	
 	private final Command setRotationMouseCmd = new SetRotationMouseCommandJOGL(this);

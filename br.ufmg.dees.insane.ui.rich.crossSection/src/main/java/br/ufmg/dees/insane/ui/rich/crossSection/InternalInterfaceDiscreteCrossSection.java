@@ -56,7 +56,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomAllCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtendsCommandJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtentsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -184,7 +184,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private Command addCmdZI = new ZoomInJOGLCommand(this);
 	private Command addCmdZO = new ZoomOutJOGLCommand(this);
 	private Command zoomAllCmd = new ZoomAllCommand(this); 
-	private Command addCmdZE = new ZoomExtendsCommandJOGL(this);
+	private Command addCmdZE = new ZoomExtentsCommandJOGL(this);
 	private Command zoonPreviousCmd = new LastZoomCommand(this);
 	private Command createMaterialCmd = new CreateMaterialCommand(this); 
 	private Command exportModelCmd = new ExportCrossSectionCommand(this);

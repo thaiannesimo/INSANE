@@ -31,30 +31,28 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportPostpXMLCommandJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.LoadXMLFileDialog;
 
 /**
- * This command load the post-processor module.  
+ * This command load the post-processor module.
  * @author Samuel Penna & Pitangueira, Roque
  * @since 08/02/2008
  */
 
 public class PostProcessorCommandJOGL implements Command {
 
-	//private InternalInterfacePostp intFrame;
+	// private InternalInterfacePostp intFrame;
 	private InsaneInterface frame;
-	private PostpModel postpModelMesh;
 
-	//private ResourceBundle bundle;
+	// private PostpModel postpModelMesh;
+
+	// private ResourceBundle bundle;
 
 	/**
 	 * This constructor receives frame.
@@ -70,88 +68,97 @@ public class PostProcessorCommandJOGL implements Command {
 	public void execute() {
 		frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_POSTPROCESSOR);
 		// Creating the parser to set the model
-		FemModel femModel = (FemModel) ((StepModel) frame.getStepModel()).getModel();
+		// FemModel femModel = (FemModel) ((StepModel)
+		// frame.getStepModel()).getModel();
 		Solution solution = ((StepModel) frame.getStepModel()).getSolution();
 
 		if (solution instanceof SteadyState) {
-			String path = ((InsaneInternalInterface)frame.getActiveInternalFrame()).getPath();
-			String modelName = ((InsaneInternalInterface)frame.getActiveInternalFrame()).getModelName();
-			
+			String path = ((InsaneInternalInterface) frame.getActiveInternalFrame()).getPath();
+			String modelName = ((InsaneInternalInterface) frame.getActiveInternalFrame()).getModelName();
+
 			String m = "";
-			if(modelName.contains(".")){
-				m = modelName.substring(0, modelName.indexOf("."))+"-LoadComb1.xml";
-			}else{
-				m = modelName+"-LoadComb1.xml";
-			}
-			
-			path += File.separator+"RESULTS"+File.separator+"XMLs";
-			
-			ImportPostpXMLCommandJOGL cmd = new ImportPostpXMLCommandJOGL(frame, path,m);
-			cmd.execute();
-			
-			
-//			ParserState parserState = new ParserState();
-//			parserState.setInternalVariableOn(frame.getImportSettings().isInternalVariableOn());
-//			parserState.setInternalDualVariableOn(frame.getImportSettings().isInternalDualVariableOn());
-//			parserState.setExtrapolatedInternalVariableOn(frame.getImportSettings().isExtrapolatedInternalVariableOn());
-//			parserState.setExtrapolatedInternalDualVariableOn(frame.getImportSettings().isExtrapolatedInternalDualVariableOn());
-//
-//			FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
-//			parserPostpModel.setCombinable(frame.getActiveFrame().getCombinable());
-//			parserPostpModel.setParserState(parserState);
-//
-//			postpModelMesh = new PostpModel();
-//			try {
-//				postpModelMesh.addStep(parserPostpModel.getStepPostp());
-//			} catch (Exception e) {
-//				e.printStackTrace();
-//			}
-//			postpModelMesh.setLabel(frame.getMeshName());
-//
-//			// Creating the internal frame
-//			InternalInterfacePostp intFrame = new InternalInterfacePostp();
-//			intFrame.getView().getViewState().setInitialLimits(null);
-//			intFrame.validate();
-//			intFrame.setPostpModel(postpModelMesh);
-//			intFrame.setModel(postpModelMesh.getStepList().get(0));
-//			intFrame.setTitle(postpModelMesh.getLabel());
-//			intFrame.setCombinable(this.frame.getActiveInternalFrame().getCombinable());
-//			this.frame.addInternalFrame(intFrame);
-//			intFrame.toFront();
-//			((PostpController) intFrame.getView().getController()).fit();
-//
-//			if (ModelList.getModelList().containsKey(postpModelMesh.getLabel())) {
-//				ModelList.getModelList().remove(postpModelMesh.getLabel());
-//				ModelList.getModelList().put(postpModelMesh.getLabel(), postpModelMesh);
-//				String message = "A model with same name was found and overrided!";
-//				JOptionPane.showMessageDialog(frame, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-//
-//			} else {
-//				ModelList.getModelList().put(postpModelMesh.getLabel(), postpModelMesh);
-//			}
-		} else {
-			String path = ((InsaneInternalInterface)frame.getActiveInternalFrame()).getPath();
-			String modelName = ((InsaneInternalInterface)frame.getActiveInternalFrame()).getModelName();
-			
-			String m = "";
-			if(modelName.contains(".")){
+			if (modelName.contains(".")) {
 				m = modelName.substring(0, modelName.indexOf("."));
-			}else{
+			} else {
 				m = modelName;
 			}
-			
-			path += File.separator+"RESULTS"+File.separator+"XMLs";
-			
-			if(solution instanceof StaticEquilibriumPath){
-				m = m+"-STEP-000";
+			m = m + "-LOAD_COMBINATION-001";
+
+			path += File.separator + "RESULTS" + File.separator + "XMLs";
+
+			LoadXMLFileDialog dlg = new LoadXMLFileDialog(this.frame, path, m);
+			dlg.setVisible(true);
+			dlg.loadCombinationApprovedPerform();
+
+			// ParserState parserState = new ParserState();
+			// parserState.setInternalVariableOn(frame.getImportSettings().isInternalVariableOn());
+			// parserState.setInternalDualVariableOn(frame.getImportSettings().isInternalDualVariableOn());
+			// parserState.setExtrapolatedInternalVariableOn(frame.getImportSettings().isExtrapolatedInternalVariableOn());
+			// parserState.setExtrapolatedInternalDualVariableOn(frame.getImportSettings().isExtrapolatedInternalDualVariableOn());
+			//
+			// FemModelToPostpModel parserPostpModel = new
+			// FemModelToPostpModel(femModel, solution);
+			// parserPostpModel.setCombinable(frame.getActiveFrame().getCombinable());
+			// parserPostpModel.setParserState(parserState);
+			//
+			// postpModelMesh = new PostpModel();
+			// try {
+			// postpModelMesh.addStep(parserPostpModel.getStepPostp());
+			// } catch (Exception e) {
+			// e.printStackTrace();
+			// }
+			// postpModelMesh.setLabel(frame.getMeshName());
+			//
+			// // Creating the internal frame
+			// InternalInterfacePostp intFrame = new InternalInterfacePostp();
+			// intFrame.getView().getViewState().setInitialLimits(null);
+			// intFrame.validate();
+			// intFrame.setPostpModel(postpModelMesh);
+			// intFrame.setModel(postpModelMesh.getStepList().get(0));
+			// intFrame.setTitle(postpModelMesh.getLabel());
+			// intFrame.setCombinable(this.frame.getActiveInternalFrame().getCombinable());
+			// this.frame.addInternalFrame(intFrame);
+			// intFrame.toFront();
+			// ((PostpController) intFrame.getView().getController()).fit();
+			//
+			// if
+			// (ModelList.getModelList().containsKey(postpModelMesh.getLabel()))
+			// {
+			// ModelList.getModelList().remove(postpModelMesh.getLabel());
+			// ModelList.getModelList().put(postpModelMesh.getLabel(),
+			// postpModelMesh);
+			// String message =
+			// "A model with same name was found and overrided!";
+			// JOptionPane.showMessageDialog(frame, message, "Warning",
+			// JOptionPane.INFORMATION_MESSAGE);
+			//
+			// } else {
+			// ModelList.getModelList().put(postpModelMesh.getLabel(),
+			// postpModelMesh);
+			// }
+		} else {
+			String path = ((InsaneInternalInterface) frame.getActiveInternalFrame()).getPath();
+			String modelName = ((InsaneInternalInterface) frame.getActiveInternalFrame()).getModelName();
+
+			String m = "";
+			if (modelName.contains(".")) {
+				m = modelName.substring(0, modelName.indexOf("."));
+			} else {
+				m = modelName;
 			}
-			if(solution instanceof DynamicEquilibriumPath){
-				m = m+"-STEP-000";
+
+			path += File.separator + "RESULTS" + File.separator + "XMLs";
+
+			if (solution instanceof StaticEquilibriumPath) {
+				m = m + "-STEP-000";
 			}
-			if(solution instanceof ModalVibration){
-				m = m+"-MODE-000";
+			if (solution instanceof DynamicEquilibriumPath) {
+				m = m + "-STEP-000";
 			}
-			
+			if (solution instanceof ModalVibration) {
+				m = m + "-MODE-000";
+			}
+
 			LoadXMLFileDialog dlg = new LoadXMLFileDialog(this.frame, path, m);
 			dlg.setVisible(true);
 			dlg.stepsApprovedPerform();

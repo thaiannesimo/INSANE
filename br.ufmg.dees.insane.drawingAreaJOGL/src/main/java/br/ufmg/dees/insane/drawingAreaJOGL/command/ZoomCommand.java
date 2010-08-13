@@ -44,14 +44,14 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
  */
 public class ZoomCommand implements Command {
 
-	private InternalInterface parent;
+	private InternalInterface intFrame;
 	private int click = 0;
 	/**
 	 * Creates new ZoomCommand.
 	 * @param parent The parent JInternalFrame
 	 */
 	public ZoomCommand(JInternalFrame parent) {
-		this.parent = (InternalInterface) parent;
+		this.intFrame = (InternalInterface) parent;
 	}
 
 	/** Constructor method. */
@@ -63,15 +63,15 @@ public class ZoomCommand implements Command {
 	public void execute() {
 		click++;
 		
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
-		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", intFrame.getOwner().getLocale());
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
 		
 	
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SetZoomCommand(parent));
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new LastZoomCommand(parent));
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new SetZoomCommand(intFrame));
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new LastZoomCommand(intFrame));
 		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
 		try {
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 		} catch (IndexOutOfBoundsException obe) {
 			System.out.println(obe.toString());
 		}
@@ -95,7 +95,7 @@ public class ZoomCommand implements Command {
 	 * @return return the parent InternalInterface of the command
 	 */
 	public InternalInterface getParent() {
-		return parent;
+		return intFrame;
 	}
 
 	/**
@@ -103,7 +103,7 @@ public class ZoomCommand implements Command {
 	 * @param parent The parent InternalInterface to be set
 	 */
 	public void setParent(InternalInterface parent) {
-		this.parent = parent;
+		this.intFrame = parent;
 	}
 
 }

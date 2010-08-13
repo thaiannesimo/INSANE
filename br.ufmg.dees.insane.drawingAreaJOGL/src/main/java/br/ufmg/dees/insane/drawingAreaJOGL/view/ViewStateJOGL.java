@@ -88,6 +88,9 @@ public class ViewStateJOGL implements Serializable {
 	private double movX = 0.0;
 	private double movY = 0.0;
 	private double movZ = 0.0;
+	private double translationX = 0.0;
+	private double translationY = 0.0;
+	private double translationZ = 0.0;
 	
 	private Vertex basePoint;
 	
@@ -1294,6 +1297,48 @@ public class ViewStateJOGL implements Serializable {
 	public void setRestraintsStateVisualizable(
 			RestraintsStateVisualizable restraintsStateVisualizable) {
 		this.restraintsStateVisualizable = restraintsStateVisualizable;
+	}
+
+	/**
+	 * @return the translationX
+	 */
+	public double getTranslationX() {
+		return translationX;
+	}
+
+	/**
+	 * @param translationX the translationX to set
+	 */
+	public void setTranslationX(double translationX) {
+		this.translationX = translationX;
+	}
+
+	/**
+	 * @return the translationY
+	 */
+	public double getTranslationY() {
+		return translationY;
+	}
+
+	/**
+	 * @param translationY the translationY to set
+	 */
+	public void setTranslationY(double translationY) {
+		this.translationY = translationY;
+	}
+
+	/**
+	 * @return the translationZ
+	 */
+	public double getTranslationZ() {
+		return translationZ;
+	}
+
+	/**
+	 * @param translationZ the translationZ to set
+	 */
+	public void setTranslationZ(double translationZ) {
+		this.translationZ = translationZ;
 	}
 	
 }

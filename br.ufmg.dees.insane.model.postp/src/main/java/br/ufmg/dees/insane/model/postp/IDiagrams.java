@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.model.postp;
 
-import java.awt.Frame;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -49,17 +48,19 @@ import br.ufmg.dees.insane.util.scalarFunction.Increment;
 public class IDiagrams implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	private String[] forceLabels;
 	private StringPointValues displacementLabels;
 	private IVector globalDisp;
 	private IMatrix t;
 
-	/** 
-	 * The default constructor. 
+	private String analysisModel = "";
+
+	/**
+	 * The default constructor.
 	 */
 	public IDiagrams() {
-		
+
 	}
 
 //	/**
@@ -68,34 +69,34 @@ public class IDiagrams implements Serializable {
 //	 * @return This FrameElement's displacement Diagrams.
 //	 */
 //	public HashMap<String, ArrayList<IPoint3d>> getDisplacementDiagrams(HashMap<String, ArrayList<IPoint3d>> forceDiagrams) {
-////		String[] forceLabels = this.getAnalysisModel().getDualInternalVariablesLabels();
+//		// String[] forceLabels = this.getAnalysisModel().getDualInternalVariablesLabels();
 //		int numberOfForces = forceLabels.length;
-//		//StringPointValues displacementLabels = this.getAnalysisModel().getDOFLabels();
+//		// StringPointValues displacementLabels = this.getAnalysisModel().getDOFLabels();
 //		int numberOfDisplacements = displacementLabels.getSize();
 //
 //		// calculates the local displacements
-//		//IVector globalDisp = this.getCartesianNodalDisplacementsVector();
-//		//IMatrix t = this.getAnalysisModel().getTransformationMatrix(null, this.getCartesianNodalCoordsMatrix());
+//		// IVector globalDisp = this.getCartesianNodalDisplacementsVector();
+//		// IMatrix t = this.getAnalysisModel().getTransformationMatrix(null, this.getCartesianNodalCoordsMatrix());
 //		IVector localDisp = new IVector(t.getNumRow());
 //		localDisp.mul(t, globalDisp);
 //
 //		HashMap<String, ArrayList<IPoint3d>> dispDiagrams = new HashMap<String, ArrayList<IPoint3d>>();
-//		if (this.getAnalysisModel() instanceof PlaneTruss) {
+//		if (this.getAnalysisModel().equals("PlaneTruss")) {
 //			double l = this.getPropertiesArray()[0];
 //			dispDiagrams.put(displacementLabels.getStringPointValue(0), new ArrayList<IPoint3d>());
 //			dispDiagrams.get(displacementLabels.getStringPointValue(0)).add(new IPoint3d(0.0, localDisp.getElement(0), 0.0));
 //			dispDiagrams.get(displacementLabels.getStringPointValue(0)).add(new IPoint3d(l, localDisp.getElement(2), 0.0));
-// 		
+//
 //			dispDiagrams.put(displacementLabels.getStringPointValue(1), new ArrayList<IPoint3d>());
 //			dispDiagrams.get(displacementLabels.getStringPointValue(1)).add(new IPoint3d(0.0, localDisp.getElement(1), 0.0));
 //			dispDiagrams.get(displacementLabels.getStringPointValue(1)).add(new IPoint3d(l, localDisp.getElement(3), 0.0));
-// 		
-//		} else if (this.getAnalysisModel() instanceof SpaceTruss) {
+//
+//		} else if (this.getAnalysisModel().equals("SpaceTruss")) {
 //			double l = this.getPropertiesArray()[0];
 //			dispDiagrams.put(displacementLabels.getStringPointValue(0), new ArrayList<IPoint3d>());
 //			dispDiagrams.get(displacementLabels.getStringPointValue(0)).add(new IPoint3d(0.0, localDisp.getElement(0), 0.0));
 //			dispDiagrams.get(displacementLabels.getStringPointValue(0)).add(new IPoint3d(l, localDisp.getElement(3), 0.0));
-// 		
+//
 //			dispDiagrams.put(displacementLabels.getStringPointValue(1), new ArrayList<IPoint3d>());
 //			dispDiagrams.get(displacementLabels.getStringPointValue(1)).add(new IPoint3d(0.0, localDisp.getElement(1), 0.0));
 //			dispDiagrams.get(displacementLabels.getStringPointValue(1)).add(new IPoint3d(l, localDisp.getElement(4), 0.0));
@@ -228,7 +229,7 @@ public class IDiagrams implements Serializable {
 //
 //		return diagrams;
 //	}
-//	
+//
 //	/**
 //	 * Returns an array with this FrameElement's properties.
 //	 * @return An array with this FrameElement's properties
@@ -251,7 +252,7 @@ public class IDiagrams implements Serializable {
 //		return prop;
 //	}
 
-	/** 
+	/**
 	 * Returns the forces in a cross section of a bar, accordingly to this AnalysisModel type.
 	 * @param x The position of the section, in local coordinate system.
 	 * @param ifs The forces at the ends of the bar.
@@ -259,11 +260,11 @@ public class IDiagrams implements Serializable {
 	 * @param lfs The line (only linear) forces in the bar.
 	 * @return The forces in a cross section of a bar, accordingly to this AnalysisModel type.
 	 */
-	public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs, ArrayList<PointValueArray> lfs){
+	public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs, ArrayList<PointValueArray> lfs) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
-	/** 
+
+	/**
 	 * Returns the displacements at a section B of a bar, given the data at section A.
 	 * @param dX The distance between the two sections.
 	 * @param fA The forces at section A.
@@ -276,15 +277,28 @@ public class IDiagrams implements Serializable {
 	public PointValues getLocalSectionDisplacements(double dX, PointValues fA, PointValues fB, IVector dN, PointValues dA, double[] ps) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
-	
-	/** 
+
+	/**
 	 * Returns a list of points in it's final position.
 	 * @param displacementDiagrams The displacements of a set of points.
 	 * @return A list of points in it's final position.
 	 */
-	public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams){
+	public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
-} //end of this class
+
+	/**
+	 * @return the analysisModel
+	 */
+	public String getAnalysisModel() {
+		return analysisModel;
+	}
+
+	/**
+	 * @param analysisModel the analysisModel to set
+	 */
+	public void setAnalysisModel(String analysisModel) {
+		this.analysisModel = analysisModel;
+	}
+
+} // end of this class

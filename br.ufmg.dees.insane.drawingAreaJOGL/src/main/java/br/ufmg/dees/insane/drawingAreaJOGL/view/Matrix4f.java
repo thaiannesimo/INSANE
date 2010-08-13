@@ -106,6 +106,30 @@ public class Matrix4f {
 		dest[14] = m23;
 		dest[15] = m33;
 	}
+	
+	/**
+	 * @param dest get the matrix elements
+	 */
+	public float[] get() {
+		float[] dest = new float[16];
+		dest[0] = m00;
+		dest[1] = m10;
+		dest[2] = m20;
+		dest[3] = m30;
+		dest[4] = m01;
+		dest[5] = m11;
+		dest[6] = m21;
+		dest[7] = m31;
+		dest[8] = m02;
+		dest[9] = m12;
+		dest[10] = m22;
+		dest[11] = m32;
+		dest[12] = m03;
+		dest[13] = m13;
+		dest[14] = m23;
+		dest[15] = m33;
+		return dest;
+	}
 
 	/**
 	 * Set the matrix elements to zero.
