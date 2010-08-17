@@ -105,8 +105,11 @@ public class PseudoRankineDamage extends Material implements Damagable, Serializ
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPs() {
-		IMatrix ps = new IMatrix(6, 6);
+		double st = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
 		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+		double r0 = (st*st)/(2.0*e0);
+		this.setMaterialValues(PseudoRankineDamage.R_0,r0);
+		IMatrix ps = new IMatrix(6, 6);
 		double e1 = e0;
 		double e2 = e0;
 		double e3 = e0;
@@ -168,8 +171,7 @@ public class PseudoRankineDamage extends Material implements Damagable, Serializ
 	public double getDamageS(double eps) {
 		double st = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
 		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-		double r0 = (st*st)/(2.0*e0);
-		this.setMaterialValues(PseudoRankineDamage.R_0,r0);
+		double r0 = this.getMaterialValues(PseudoRankineDamage.R_0);
 		double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
 		double gft = r0+gf;
 		double et = st/e0;
@@ -203,8 +205,7 @@ public class PseudoRankineDamage extends Material implements Damagable, Serializ
 	public double getDamageT(double eps) {
 		double st = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
 		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-		double r0 = (st*st)/(2.0*e0);
-		this.setMaterialValues(PseudoRankineDamage.R_0,r0);
+		double r0 = this.getMaterialValues(PseudoRankineDamage.R_0);
 		double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
 		double gft = r0+gf;
 		double et = st/e0;

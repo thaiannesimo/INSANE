@@ -74,7 +74,6 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 //		rt.transpose();
 //		r.add(rt);
 //		r.scale(0.5);
-//		return am.reduceToMatrix(secantOperator);
 		return r;
 	}
 	
