@@ -52,6 +52,10 @@ public class SLFOCMPseudoRankinePlaneStress extends OrthotropicConstitutiveModel
 	public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
 
 	public static final String STRESS_EIGENVALUES = "STRESS_EIGENVALUES";
+	
+	public static final String EFF_STRAIN_EIGENVALUES = "EFF_STRAIN_EIGENVALUES";
+
+	public static final String EFF_STRESS_EIGENVALUES = "EFF_STRESS_EIGENVALUES";
 
 	public static final String TRANSFORMATION_MATRIX = "TRANSFORMATION_MATRIX";
 
@@ -69,22 +73,64 @@ public class SLFOCMPseudoRankinePlaneStress extends OrthotropicConstitutiveModel
 	}
 
 	/** {@inheritDoc} */
+	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		double e0 = mat.getMaterialValues(PseudoRankineDamage.ELASTICITY);
+		double v = mat.getMaterialValues(PseudoRankineDamage.POISSON);
+		double coef = e0 / (1.0 - (v * v));
+		Tensor elasticTensor = new Tensor(4);
+		elasticTensor.setElement(0, 0, coef);
+		elasticTensor.setElement(1, 1, v*coef);
+		elasticTensor.setElement(3, 3, v*coef);
+		elasticTensor.setElement(4, 4,coef);
+		elasticTensor.setElement(0, 4, e0 / (2.0 * (1.0 + v)));
+		return elasticTensor;
+	}
+	
+//	/** {@inheritDoc} */
+//	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+//		Tensor i = (Tensor) cv.get(SLFOCMPseudoRankinePlaneStress.INTEGRITY_TENSOR);
+//		double fi1 = i.getElement(0, 0);
+//		double fi2 = i.getElement(1, 1);
+//		double w1 = fi1*fi1;
+//		double w2 = fi2*fi2;
+//
+//		double e0 = mat.getMaterialValues(PseudoRankineDamage.ELASTICITY);
+//		double e1 = ( w1) * e0;
+//		double e2 = ( w2) * e0;
+//		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
+//		double bth = mat.getMaterialValues(FractureMechanicsBasedMaterials.BTH).doubleValue();
+//		double g0 = e0 / (2.0 * (1.0 + v));
+//		double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
+//		if (g12 < bth * g0) {
+//			g12 = bth * g0;
+//		}
+//		double coef = 1.0 / (1.0 - ((e1 * e2 * v * v) / (e0 * e0)));
+//
+//		Tensor secantTensor = new Tensor(4);
+//		secantTensor.setElement(0, 0, e1);
+//		secantTensor.setElement(1, 1, (v * e1 * e2) / e0);
+//		secantTensor.setElement(3, 3, (v * e1 * e2) / e0);
+//		secantTensor.setElement(4, 4, e2);
+//		secantTensor.setElement(0, 4, (1 - ((e1 * e2 * v * v) / (e0 * e0))) * g12);
+//		secantTensor.scale(coef);
+//
+//		return secantTensor;
+//	}
+	
+	/** {@inheritDoc} */
 	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor i = (Tensor) cv.get(SLFOCMPseudoRankinePlaneStress.INTEGRITY_TENSOR);
 		double fi1 = i.getElement(0, 0);
 		double fi2 = i.getElement(1, 1);
-
 		double e0 = mat.getMaterialValues(PseudoRankineDamage.ELASTICITY);
 		double v = mat.getMaterialValues(PseudoRankineDamage.POISSON);
 		double coef = e0 / (1.0 - (v * v));
-
 		Tensor secantTensor = new Tensor(4);
 		secantTensor.setElement(0, 0, fi1 * fi1*coef);
 		secantTensor.setElement(1, 1, fi1 * fi2 * v*coef);
 		secantTensor.setElement(3, 3, fi2 * fi1 * v*coef);
 		secantTensor.setElement(4, 4, fi2 * fi2*coef);
-		secantTensor.setElement(0, 4, (fi1 * fi2 * (e0)) / (2.0 * (1.0 + v)));
-
+		secantTensor.setElement(0, 4, (fi1 * fi2 * e0) / (2.0 * (1.0 + v)));
 		return secantTensor;
 	}
 
@@ -102,7 +148,7 @@ public class SLFOCMPseudoRankinePlaneStress extends OrthotropicConstitutiveModel
 
 	/** {@inheritDoc} */
 	public Tensor getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		//gradiente inelastico n, m em tensão.
+		//gradiente inelastico n, m em tensao.
 		Tensor i = (Tensor) cv.get(SLFOCMPseudoRankinePlaneStress.INTEGRITY_TENSOR);
 		double fi1 = 1.0/i.getElement(0, 0);
 		double fi2 = 1.0/i.getElement(1, 1);
@@ -210,7 +256,7 @@ public class SLFOCMPseudoRankinePlaneStress extends OrthotropicConstitutiveModel
 	}
 
 	private Tensor getDYDW(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor stress = (Tensor) cv.get(SLFOCMPseudoRankinePlaneStress.STRAIN_EIGENVALUES);
+		Tensor stress = (Tensor) cv.get(SLFOCMPseudoRankinePlaneStress.EFF_STRESS_EIGENVALUES);
 		double s11 = stress.getElement(0, 0);
 		double s22 = stress.getElement(1, 1);
 
@@ -277,6 +323,23 @@ public class SLFOCMPseudoRankinePlaneStress extends OrthotropicConstitutiveModel
 		return i;
 	}
 
+	private Tensor getEffectiveStrains(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
+		Tensor integrity = (Tensor) cv.get(SLFOCMPseudoRankinePlaneStress.INTEGRITY_TENSOR);
+		double fi1 = integrity.getElement(0, 0);
+		double fi2 = integrity.getElement(1, 1);
+		double fi3 = integrity.getElement(2, 2);
+		
+		Tensor alpha = new Tensor(4);
+		alpha.setElement(0, 0, fi1);
+		alpha.setElement(4, 4, fi2);
+		alpha.setElement(0, 4, Math.sqrt(fi1*fi2));
+		
+		Tensor strain = (Tensor) cv.get(SLFOCMPseudoRankinePlaneStress.STRAIN_EIGENVALUES);
+		Tensor effStrain = alpha.ijklDOTkl(strain);
+		
+		return effStrain;
+	}
+	
 	/** {@inheritDoc} */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		Tensor strainTensor = new Tensor(2);
@@ -294,6 +357,11 @@ public class SLFOCMPseudoRankinePlaneStress extends OrthotropicConstitutiveModel
 		}
 		cv.put(SLFOCMPseudoRankinePlaneStress.STRAIN_EIGENVALUES, strainEigenvalues);
 
+		Tensor integrity = this.getIntegrityTensor(am, mat, cv);
+		
+		Tensor effStrain = this.getEffectiveStrains(am,mat,cv);
+		cv.put(SLFOCMPseudoRankinePlaneStress.EFF_STRAIN_EIGENVALUES, effStrain);
+		
 		IMatrix eigenvectors = new IMatrix(ev.getV());
 		eigenvectors.transpose();
 		IMatrix transMatrix = am.getStrainTransformationMatrix(eigenvectors);
@@ -301,6 +369,9 @@ public class SLFOCMPseudoRankinePlaneStress extends OrthotropicConstitutiveModel
 
 		Tensor stress = this.getSecantTensor(am, mat, cv).ijklDOTkl(strainEigenvalues);
 		cv.put(SLFOCMPseudoRankinePlaneStress.STRESS_EIGENVALUES, stress);
+		
+		Tensor effStress = this.getElasticTensor(am, mat, cv).ijklDOTkl(effStrain);
+		cv.put(SLFOCMPseudoRankinePlaneStress.EFF_STRESS_EIGENVALUES, effStress);
 
 		Tensor ymod = this.getYMod(am, mat, cv);
 		cv.put(SLFOCMPseudoRankinePlaneStress.THERMODYNAMIC_FORCES, ymod);
@@ -308,7 +379,7 @@ public class SLFOCMPseudoRankinePlaneStress extends OrthotropicConstitutiveModel
 		double sf = this.getSurfaceFunction(am, mat, cv);
 		cv.put(SLFOCMPseudoRankinePlaneStress.SURFACE_FUNCTION, sf);
 
-		Tensor integrity = (Tensor) cv.get(SLFOCMPseudoRankinePlaneStress.INTEGRITY_TENSOR);
+		
 		double fi1 = integrity.getElement(0, 0);
 		double fi2 = integrity.getElement(1, 1);
 		double fi3 = integrity.getElement(2, 2);
@@ -341,8 +412,8 @@ public class SLFOCMPseudoRankinePlaneStress extends OrthotropicConstitutiveModel
 
 	private Tensor getYMod(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor r = new Tensor(2);
-		Tensor stress = this.getPositiveTensor((Tensor) cv.get(SLFOCMPseudoRankinePlaneStress.STRESS_EIGENVALUES));
-		Tensor strains = this.getPositiveTensor((Tensor) cv.get(SLFOCMPseudoRankinePlaneStress.STRAIN_EIGENVALUES));
+		Tensor stress = this.getPositiveTensor((Tensor) cv.get(SLFOCMPseudoRankinePlaneStress.EFF_STRESS_EIGENVALUES));
+		Tensor strains = this.getPositiveTensor((Tensor) cv.get(SLFOCMPseudoRankinePlaneStress.EFF_STRAIN_EIGENVALUES));
 		r.setElement(0, 0, 0.5 * stress.getElement(0, 0) * strains.getElement(0, 0));
 		r.setElement(1, 1, 0.5 * stress.getElement(1, 1) * strains.getElement(1, 1));
 		r.setElement(2, 2, 0.5 * stress.getElement(2, 2) * strains.getElement(2, 2));
@@ -398,20 +469,20 @@ public class SLFOCMPseudoRankinePlaneStress extends OrthotropicConstitutiveModel
 	 * @param previous constitutive variables.
 	 */
 	protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		double curSF = (Double) cv.get(SLFOCMPseudoRankinePlaneStress.SURFACE_FUNCTION);
-
-		double k0 = mat.getMaterialValues(PseudoRankineDamage.R_0).doubleValue();
-		double kcur = (Double) cv.get(SLFOCMPseudoRankinePlaneStress.HISTORICAL_VAR);
-		double kprev = (Double) previous.get(SLFOCMPseudoRankinePlaneStress.KAPPA);
-
-		if (kcur < k0) {
-			kcur = k0;
-		}
-		cv.put(SLFOCMPseudoRankinePlaneStress.KAPPA, kcur);
-
-		double f = curSF - kcur;
-		double kp = kcur - kprev;
-		double fp = f - ((Double) previous.get(SLFOCMPseudoRankinePlaneStress.LOADING_FUNCTION));
+//		double curSF = (Double) cv.get(SLFOCMPseudoRankinePlaneStress.SURFACE_FUNCTION);
+//
+//		double k0 = mat.getMaterialValues(PseudoRankineDamage.R_0).doubleValue();
+//		double kcur = (Double) cv.get(SLFOCMPseudoRankinePlaneStress.HISTORICAL_VAR);
+//		double kprev = (Double) previous.get(SLFOCMPseudoRankinePlaneStress.KAPPA);
+//
+//		if (kcur < k0) {
+//			kcur = k0;
+//		}
+//		cv.put(SLFOCMPseudoRankinePlaneStress.KAPPA, kcur);
+//
+//		double f = curSF - kcur;
+//		double kp = kcur - kprev;
+//		double fp = f - ((Double) previous.get(SLFOCMPseudoRankinePlaneStress.LOADING_FUNCTION));
 		Tensor i = new Tensor(2);
 		i.setElement(0, 0, 1.0);
 		i.setElement(1, 1, 1.0);
@@ -432,7 +503,7 @@ public class SLFOCMPseudoRankinePlaneStress extends OrthotropicConstitutiveModel
 		// // System.out.println("Tilt");
 		i = this.getIntegrityTensor(am, mat, cv);
 		// }
-		cv.put(SLFOCMPseudoRankinePlaneStress.LOADING_FUNCTION, f);
+//		cv.put(SLFOCMPseudoRankinePlaneStress.LOADING_FUNCTION, f);
 		cv.put(SLFOCMPseudoRankinePlaneStress.INTEGRITY_TENSOR, i);
 	}
 
@@ -458,6 +529,8 @@ public class SLFOCMPseudoRankinePlaneStress extends OrthotropicConstitutiveModel
 		integrity.setElement(1, 1, 1.0);
 		integrity.setElement(2, 2, 1.0);
 		previous.put(SLFOCMPseudoRankinePlaneStress.STRAIN_EIGENVALUES, strp);
+		previous.put(SLFOCMPseudoRankinePlaneStress.EFF_STRAIN_EIGENVALUES, strp);
+		previous.put(SLFOCMPseudoRankinePlaneStress.EFF_STRESS_EIGENVALUES, strp);
 		previous.put(SLFOCMPseudoRankinePlaneStress.STRESS_EIGENVALUES, strp);
 		previous.put(SLFOCMPseudoRankinePlaneStress.INTEGRITY_TENSOR, integrity);
 		previous.put(SLFOCMPseudoRankinePlaneStress.THERMODYNAMIC_FORCES, strp);
@@ -470,6 +543,8 @@ public class SLFOCMPseudoRankinePlaneStress extends OrthotropicConstitutiveModel
 		previous.put(SLFOCMPseudoRankinePlaneStress.KAPPA, k0);
 
 		cv.put(SLFOCMPseudoRankinePlaneStress.STRAIN_EIGENVALUES, strp);
+		cv.put(SLFOCMPseudoRankinePlaneStress.EFF_STRAIN_EIGENVALUES, strp);
+		cv.put(SLFOCMPseudoRankinePlaneStress.EFF_STRESS_EIGENVALUES, strp);
 		cv.put(SLFOCMPseudoRankinePlaneStress.STRESS_EIGENVALUES, strp);
 		cv.put(SLFOCMPseudoRankinePlaneStress.INTEGRITY_TENSOR, integrity);
 		cv.put(SLFOCMPseudoRankinePlaneStress.THERMODYNAMIC_FORCES, strp);

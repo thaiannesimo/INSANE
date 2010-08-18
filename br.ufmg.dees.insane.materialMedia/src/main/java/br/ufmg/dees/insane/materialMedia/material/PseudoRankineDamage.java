@@ -175,7 +175,7 @@ public class PseudoRankineDamage extends Material implements Damagable, Serializ
 		double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
 		double gft = r0+gf;
 		double et = st/e0;
-		double w = 0;
+		double w = 0.0;
 
 		if (eps > 0.0) {
 			if (eps <= et) {
