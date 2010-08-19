@@ -583,9 +583,10 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 //		}
 		this.model = model;
 		((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setModel(model);
-		// ((PostpController) this.view.getController()).setIntFrame(this);
-		// ((PostpController) this.view.getController()).setView(this.view);
-		// ((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).init();
+				
+//		 ((PostpController) this.view.getController()).setIntFrame(this);
+//		 ((PostpController) this.view.getController()).setView(this.view);
+//		 ((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).init();
 		// (this.view).getDrawingArea().setClickedCommand(new
 		// SelectCommand(this));
 		// (this.view).getDrawingArea().setRightClickedCommand(new
