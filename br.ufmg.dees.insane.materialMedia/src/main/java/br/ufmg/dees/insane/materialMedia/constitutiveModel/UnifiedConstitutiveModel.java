@@ -162,19 +162,6 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		return stress;
 	}
 	
-//	/** {@inheritDoc} */
-//	@Override
-//	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-//		this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
-//		IMatrix secantTensor = this.mountCs(am, mat, cv);
-//		Tensor str = (Tensor)cv.get(SLFOCMPseudoRankinePlaneStress.EFF_STRESS_EIGENVALUES);
-//		IVector stress = new IVector(3);
-//		stress.setElement(0, str.getElement(0, 0));
-//		stress.setElement(1, str.getElement(1, 1));
-//		stress.setElement(2, 2.0*str.getElement(1, 0));
-//		return stress;
-//	}
-	
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {

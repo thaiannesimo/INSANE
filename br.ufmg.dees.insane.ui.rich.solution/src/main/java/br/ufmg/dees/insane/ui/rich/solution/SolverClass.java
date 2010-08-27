@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
  */
 public class SolverClass implements Runnable {
 	private final PersistenceAsXML p;
-	private final PersistenceAsInsane o;
+//	private final PersistenceAsInsane o;
 	private boolean isXML = true;
 	private boolean isBinObj = true;
 	private final Interface parent;
@@ -61,7 +61,7 @@ public class SolverClass implements Runnable {
 	public SolverClass(Interface parent, PersistenceAsXML p, PersistenceAsInsane o) {
 		this.parent = parent;
 		this.p = p;
-		this.o = o;
+		//this.o = o;
 	}
 
 	/**
@@ -84,10 +84,10 @@ public class SolverClass implements Runnable {
 			p.init();
 			a.setModel(p.getModel());
 			p.getModel().addObserver(p);
-			p.getModel().addObserver(o);
+			//p.getModel().addObserver(o);
 			p.getSolution().setAssembler(a);
-			o.setModel(p.getModel());
-			o.setSolution(p.getSolution());
+			//o.setModel(p.getModel());
+		//	o.setSolution(p.getSolution());
 
 			Iterator<LoadCombination> it = p.getModel().getLoadCombinationsList().iterator();
 			while (it.hasNext()) {

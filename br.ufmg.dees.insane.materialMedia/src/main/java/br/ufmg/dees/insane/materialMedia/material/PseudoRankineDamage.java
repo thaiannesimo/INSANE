@@ -216,11 +216,7 @@ public class PseudoRankineDamage extends Material implements Damagable, Serializ
 				dw = 0.0;
 			}
 			if (eps > et) {
-				//dw = gft*(1.0/(et*(gft-r0)))*Math.pow((eps/et),((-gft)/(gft-r0))-1.0);
-				
 				dw = gft/((et*(gft-r0))*Math.pow((eps/et),((gft)/(gft-r0))+1.0));
-				
-				
 			}
 		}
 

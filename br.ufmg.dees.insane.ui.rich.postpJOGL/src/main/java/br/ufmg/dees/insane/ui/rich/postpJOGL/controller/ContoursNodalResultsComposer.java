@@ -430,29 +430,29 @@ public class ContoursNodalResultsComposer implements Composable {
 					inc -= 0.01;
 				}
 				
-				// This "for" is in regressive way
-				for (int j = (contoursList.size() - 2); j > 0; j--) {
-					Contour contour = contoursList.get(j - 1);
-					Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
-
-					gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
-					gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-					gl.glPolygonOffset(inc, inc);
-					gl.glLineWidth(10.0f);
-					gl.glBegin(GL.GL_LINES);
-					float[] colorsB = new float[3];
-					color.getRGBColorComponents(colorsB);
-					gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-					
-					for (int i = 0; i < contour.getContoursVertices().size(); i++) {
-						IPoint3d p = contour.getContoursVertices().get(i);
-						gl.glVertex3d(p.getX(), p.getY(), p.getZ());
-					}
-					gl.glEnd();
-					gl.glFlush();
-					gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-					inc -= 0.01;
-				}
+//				// This "for" is in regressive way
+//				for (int j = (contoursList.size() - 2); j > 0; j--) {
+//					Contour contour = contoursList.get(j - 1);
+//					Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
+//
+//					gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+//					gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+//					gl.glPolygonOffset(inc, inc);
+//					gl.glLineWidth(10.0f);
+//					gl.glBegin(GL.GL_LINES);
+//					float[] colorsB = new float[3];
+//					color.getRGBColorComponents(colorsB);
+//					gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+//					
+//					for (int i = 0; i < contour.getContoursVertices().size(); i++) {
+//						IPoint3d p = contour.getContoursVertices().get(i);
+//						gl.glVertex3d(p.getX(), p.getY(), p.getZ());
+//					}
+//					gl.glEnd();
+//					gl.glFlush();
+//					gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+//					inc -= 0.01;
+//				}
 			}
 		}
 
