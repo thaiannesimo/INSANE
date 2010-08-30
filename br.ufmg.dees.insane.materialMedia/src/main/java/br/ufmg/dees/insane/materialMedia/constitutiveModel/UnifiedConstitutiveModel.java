@@ -43,8 +43,8 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLe
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMReissnerMindlinPlate;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankine;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankinePlaneStress;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankineSolid;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSpaceFrameFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
@@ -273,8 +273,14 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if(constModel.equals("SLFOCM_PseudoRankine_PlaneStress")){
 			filter = new SLFOCMPseudoRankinePlaneStress();
 			return filter;
+		} else if(constModel.equals("SLFOCM_PseudoRankine_PlaneStrainSmearedCracking")){
+			filter = new SLFOCMPseudoRankine();
+			return filter;
+		} else if(constModel.equals("SLFOCM_PseudoRankine_Axisymmetric")){
+			filter = new SLFOCMPseudoRankine();
+			return filter;
 		} else if(constModel.equals("SLFOCM_PseudoRankine_Solid")){
-			filter = new SLFOCMPseudoRankineSolid();
+			filter = new SLFOCMPseudoRankine();
 			return filter;
 		} else if(constModel.equals("SLFOCM_SpaceFrame")){
 			filter = new SLFOCMSpaceFrameFilter();
@@ -283,7 +289,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			// MLFOCM_SCM_FD_PlaneStress = Multiple Loading Function Orthotropic Constitutive Model Fixed Direction PlaneStress
 			filter = new MLFOCMFixedSCPlaneStressFilter();
 			return filter;
-		} else if(constModel.equals("MLFOCM_SCM_FD_PlaneStrain")){ 
+		} else if(constModel.equals("MLFOCM_SCM_FD_PlaneStrainSmearedCracking")){ 
 			// MLFOCM_SCM_FD_PlaneStrain = Multiple Loading Function Orthotropic Constitutive Model Fixed Direction Plane Strain
 			filter = new MLFOCMFixedSCPlaneStrainFilter();
 			return filter;
