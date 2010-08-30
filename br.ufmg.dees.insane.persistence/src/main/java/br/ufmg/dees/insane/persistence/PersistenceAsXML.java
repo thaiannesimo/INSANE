@@ -6745,6 +6745,28 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 				}
 				elmInternalValues.addChild(dualIntVarLabels);
+				
+//				// Creating elements "EffectiveIntVarLabels"
+//				OMElement elmEffIntVarLabels = fac.createOMElement("EffectiveIntVarLabels", "http://www.dees.ufmg.br", null);
+//				String[] efflabels = elm.getAnalysisModel().getInternalVariablesLabels();
+//				for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
+//					elmEffIntVarLabels.addChild(fac.createOMText("Eff-"+efflabels[i]));
+//					if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
+//						elmEffIntVarLabels.addChild(fac.createOMText(" "));
+//					}
+//				}
+//				elmInternalValues.addChild(elmEffIntVarLabels);
+//
+//				// Creating elements "EffectiveDualIntVarLabels"
+//				OMElement effDualIntVarLabels = fac.createOMElement("EffectiveDualIntVarLabels", "http://www.dees.ufmg.br", null);
+//				String[] efflabels2 = elm.getAnalysisModel().getDualInternalVariablesLabels();
+//				for (int i = 0; i < elm.getAnalysisModel().getNumberOfDualInternalVariables(); i++) {
+//					effDualIntVarLabels.addChild(fac.createOMText("Eff-"+efflabels2[i]));
+//					if (i != elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1) {
+//						effDualIntVarLabels.addChild(fac.createOMText(" "));
+//					}
+//				}
+//				elmInternalValues.addChild(effDualIntVarLabels);
 
 				elmElement.addChild(elmInternalValues);
 
@@ -6779,7 +6801,19 @@ public class PersistenceAsXML implements Persistence, Observer {
 							}
 						}
 						elmNode.addChild(elmNodalStrain);
-
+					
+//						// Creating elements "EffectiveNodalGeneralizedStrains"
+//						OMElement elmNodalEffStrain = fac.createOMElement("EffectiveNodalGeneralizedStrains", "http://www.dees.ufmg.br", null);
+//						fmt.applyPattern("0.000000E00");
+//						IVector effvar = this.getEffectiveStrains(var);
+//						for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
+//							elmNodalEffStrain.addChild(fac.createOMText(String.valueOf(fmt.format(effvar.getElement(i)))));
+//							if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
+//								elmNodalEffStrain.addChild(fac.createOMText(" "));
+//							}
+//						}
+//						elmNode.addChild(elmNodalEffStrain);
+						
 						// Creating elements "NodalGeneralizedStress"
 						OMElement elmNodalStress = fac.createOMElement("NodalGeneralizedStresses", "http://www.dees.ufmg.br", null);
 						fmt.applyPattern("0.000000E00");
@@ -6792,6 +6826,18 @@ public class PersistenceAsXML implements Persistence, Observer {
 						}
 						elmNode.addChild(elmNodalStress);
 
+//						// Creating elements "EffectiveNodalGeneralizedStress"
+//						OMElement elmNodalEffStress = fac.createOMElement("EffectiveNodalGeneralizedStresses", "http://www.dees.ufmg.br", null);
+//						fmt.applyPattern("0.000000E00");
+//						IVector effdvar = this.getEffectiveStress(dvar);
+//						for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
+//							elmNodalEffStress.addChild(fac.createOMText(String.valueOf(fmt.format(effdvar.getElement(i)))));
+//							if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
+//								elmNodalEffStress.addChild(fac.createOMText(" "));
+//							}
+//						}
+//						elmNode.addChild(elmNodalEffStress);
+						
 						elmNodeValues.addChild(elmNode);
 						cont++;
 					}
@@ -7015,6 +7061,60 @@ public class PersistenceAsXML implements Persistence, Observer {
 			System.out.println("Error fill file from elements output data!");
 		}
 	}
+	
+//	private IVector getEffectiveStrains(IVector var){
+//		Tensor strainTensor = new Tensor(2);
+//		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+//
+//		Tensor strainEigenvalues = new Tensor(2);
+//		IMatrix aux = strainTensor.getTensor();
+//		aux.trim(2, 2);
+//		IEigenvalueDecomposition ev = new IEigenvalueDecomposition(aux);
+//		IMatrix values = ev.getD();
+//		for (int i = 0; i < values.getNumRow(); i++) {
+//			for (int j = 0; j < values.getNumCol(); j++) {
+//				strainEigenvalues.setElement(i, j, values.getElement(i, j));
+//			}
+//		}
+//		cv.put(SLFOCMPseudoRankinePlaneStress.STRAIN_EIGENVALUES, strainEigenvalues);
+//
+//		Tensor integrity = this.getIntegrityTensor(am, mat, cv);
+//		return null;
+//	}
+//	
+//	private IVector getEffectiveStress(IVector dvar){
+//		Tensor strainTensor = new Tensor(2);
+//		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+//
+//		Tensor strainEigenvalues = new Tensor(2);
+//		IMatrix aux = strainTensor.getTensor();
+//		aux.trim(2, 2);
+//		IEigenvalueDecomposition ev = new IEigenvalueDecomposition(aux);
+//		IMatrix values = ev.getD();
+//		for (int i = 0; i < values.getNumRow(); i++) {
+//			for (int j = 0; j < values.getNumCol(); j++) {
+//				strainEigenvalues.setElement(i, j, values.getElement(i, j));
+//			}
+//		}
+//		cv.put(SLFOCMPseudoRankinePlaneStress.STRAIN_EIGENVALUES, strainEigenvalues);
+//
+//		Tensor integrity = this.getIntegrityTensor(am, mat, cv);
+//		
+//		return null;
+//	}
+//	
+//	private Tensor getIntegrityTensor(IVector var, AnalysisModel am, Material mat) {
+//		Tensor i = new Tensor(2);
+//		Tensor strains = new Tensor(2);
+//		strains.setTensor(am.getActiveInternalVariablesTensor(var));
+//		double fi1 = 1.0 - ((Damagable) mat).getDamageS(strains.getElement(0, 0));
+//		double fi2 = 1.0 - ((Damagable) mat).getDamageS(strains.getElement(1, 1));
+//		double fi3 = 1.0 - ((Damagable) mat).getDamageS(strains.getElement(2, 2));
+//		i.setElement(0, 0, fi1);
+//		i.setElement(1, 1, fi2);
+//		i.setElement(2, 2, fi3);
+//		return i;
+//	}
 
 	/**
 	 * This Method fill a xml file with loadings data.

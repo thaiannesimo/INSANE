@@ -135,7 +135,6 @@ public class Tensor implements Serializable {
 		default:
 			break;
 		}
-		 
 	}
 	
 	/**
@@ -187,7 +186,6 @@ public class Tensor implements Serializable {
 	 */
 	public Tensor ijklDOTkl(Tensor m2) {
 		Tensor m = new Tensor(2);
-		//m.setZero();
 		for (int a = 0; a < 3; a++) {
 			for (int b = 0; b < 3; b++) {
 				double aux = 0.0;
@@ -333,7 +331,6 @@ public class Tensor implements Serializable {
 	 * @return the zero order tensor.
 	 */
 	public Tensor ijDOTij(Tensor m2) {
-		//IMatrix s = new IMatrix(3, 3);
 		double sum = 0.0;
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 3; j++) {
@@ -343,7 +340,6 @@ public class Tensor implements Serializable {
 		Tensor result = new Tensor(0);
 		result.setElement(0, 0, sum);
 		return result;
-		
 	}
 	
 	/**
@@ -761,20 +757,19 @@ public class Tensor implements Serializable {
 		return result;
 	}
 	
-	//*************************************************
+//********************************************************************************************************************************************
 	
 	/**
 	 * This method return the result of a product between two second order tensor resulting in a fourth order tensor: Rijkl = Pij x Qkl.
 	 * @param m2 a second order tensor.
 	 * @return a fourth order tensor.
 	 */
-	public Tensor ijVECkl(Tensor m2){
+	public Tensor ijVECkl(Tensor m2) {
 		Tensor r = new Tensor(4);
-		
 		IMatrix p = this.secondOrderToVector();
 		IMatrix q = m2.secondOrderToVector();
 		q.transpose();
-		
+
 		IMatrix aux = new IMatrix(p.getNumRow(), q.getNumCol());
 		aux.setZero();
 		int l = 0;
@@ -783,26 +778,26 @@ public class Tensor implements Serializable {
 		int contL = 0;
 		for (int i = 0; i < p.getNumRow(); i++) {
 			for (int j = 0; j < q.getNumCol(); j++) {
-					aux.setElement(l+3*contL, c+3*contC,  p.getElement(i, 0) * q.getElement(0, j));
-					if(c==2){
-						c = 0;
-						if(l==2){
-							l=0;
-						}else{
-							l += 1;	
-						}
-					}else{
-						c += 1;
+				aux.setElement(l + 3 * contL, c + 3 * contC, p.getElement(i, 0) * q.getElement(0, j));
+				if (c == 2) {
+					c = 0;
+					if (l == 2) {
+						l = 0;
+					} else {
+						l += 1;
 					}
+				} else {
+					c += 1;
+				}
 			}
-			if(contC==2){
-				contC=0;
-				if(contL==2){
-					contL=0;
-				}else{
+			if (contC == 2) {
+				contC = 0;
+				if (contL == 2) {
+					contL = 0;
+				} else {
 					contL++;
 				}
-			}else{
+			} else {
 				contC++;
 			}
 		}
@@ -817,7 +812,6 @@ public class Tensor implements Serializable {
 	 */
 	public Tensor ikDOTkj(Tensor m2){
 		Tensor r = new Tensor(2);
-		
 		for(int i=0;i<this.getNumRow();i++){
 			for(int j=0;j<this.getNumCol();j++){
 				for(int k=0;k<this.getNumRow();k++){
@@ -825,9 +819,34 @@ public class Tensor implements Serializable {
 				}
 			}
 		}
-		
 		return r;
 	}
+	
+	/**
+	 * This method return the result of a product between two second order tensor resulting in a fourth order tensor: Rijkl = Pij x Qkl.
+	 * @param m2 a second order tensor.
+	 * @return a fourth order tensor.
+	 */
+	public Tensor ijnmDOTnmkl(Tensor t){
+		Tensor r = new Tensor(4);
+		for(int i=1;i<=3;i++){
+			for(int j=1;j<=3;j++){
+				for(int k=1;k<=3;k++){
+					for(int l=1;l<=3;l++){
+						double value = 0.0;
+						for(int n=1;n<=3;n++){
+							for(int m=1;m<=3;m++){
+								value+= this.getValue(i,j,n,m)*t.getValue(n,m,k,l);
+							}
+						}
+						r.setValue(i,j,k,l);
+					}
+				}
+			}
+		}
+		return r;
+	}
+	
 	
 	/**
 	 * This method return the result of a dot product between a fifth order tensor and a second
@@ -847,9 +866,7 @@ public class Tensor implements Serializable {
 				for (int c = 0; c < 3; c++) {
 					for (int d = 0; d < 3; d++) {
 						v1 = v1 + this.getElement(3 * a + c, 3 * b + d) * m2.getElement(c, d);
-
 						v2 = v2 + this.getElement(3 * a + c, 3 * b + d + 9) * m2.getElement(c, d);
-
 						v3 = v3 + this.getElement(3 * a + c, 3 * b + d + 18) * m2.getElement(c, d);
 					}
 				}
@@ -863,69 +880,68 @@ public class Tensor implements Serializable {
 	}
 	
 	/**
-	 * This method return the result of a product between two third order tensors resulting in a sixth order tensor: Rnmijkl = Pmij x Qnkl.
+	 * This method return the result of a product between two third order tensors resulting in a
+	 * sixth order tensor: Rnmijkl = Pmij x Qnkl.
 	 * @param m2 a third order tensor.
 	 * @return a sixth order tensor.
 	 */
-	public Tensor mijVECnkl(Tensor m2){
+	public Tensor mijVECnkl(Tensor m2) {
 		Tensor r = new Tensor(6);
-
 		IMatrix p1 = this.thirdOrderToVector(1);
 		IMatrix p2 = this.thirdOrderToVector(2);
 		IMatrix p3 = this.thirdOrderToVector(3);
-		
+
 		IMatrix q1 = m2.thirdOrderToVector(1);
 		IMatrix q2 = m2.thirdOrderToVector(2);
 		IMatrix q3 = m2.thirdOrderToVector(3);
 		q1.transpose();
 		q2.transpose();
 		q3.transpose();
-		
+
 		IMatrix aux = new IMatrix(27, 27);
 		aux.setZero();
 		int l = 0;
 		int c = 0;
 		int contC = 0;
 		int contL = 0;
-		for (int i = 0; i <9; i++) {
+		for (int i = 0; i < 9; i++) {
 			for (int j = 0; j < 9; j++) {
-					aux.setElement(l+3*contL, c+3*contC,  p1.getElement(i, 0) * q1.getElement(0, j));
-					aux.setElement(l+3*contL, c+3*contC+9,  p1.getElement(i, 0) * q2.getElement(0, j));
-					aux.setElement(l+3*contL, c+3*contC+18,  p1.getElement(i, 0) * q3.getElement(0, j));
-					
-					aux.setElement(l+3*contL+9, c+3*contC,  p2.getElement(i, 0) * q1.getElement(0, j));
-					aux.setElement(l+3*contL+9, c+3*contC+9,  p2.getElement(i, 0) * q2.getElement(0, j));
-					aux.setElement(l+3*contL+9, c+3*contC+18,  p2.getElement(i, 0) * q3.getElement(0, j));
-					
-					
-					aux.setElement(l+3*contL+18, c+3*contC,  p3.getElement(i, 0) * q1.getElement(0, j));
-					aux.setElement(l+3*contL+18, c+3*contC+9,  p3.getElement(i, 0) * q2.getElement(0, j));
-					aux.setElement(l+3*contL+18, c+3*contC+18,  p3.getElement(i, 0) * q3.getElement(0, j));
-					
-					if(c==2){
-						c = 0;
-						if(l==2){
-							l=0;
-						}else{
-							l += 1;	
-						}
-					}else{
-						c += 1;
+				aux.setElement(l + 3 * contL, c + 3 * contC, p1.getElement(i, 0) * q1.getElement(0, j));
+				aux.setElement(l + 3 * contL, c + 3 * contC + 9, p1.getElement(i, 0) * q2.getElement(0, j));
+				aux.setElement(l + 3 * contL, c + 3 * contC + 18, p1.getElement(i, 0) * q3.getElement(0, j));
+
+				aux.setElement(l + 3 * contL + 9, c + 3 * contC, p2.getElement(i, 0) * q1.getElement(0, j));
+				aux.setElement(l + 3 * contL + 9, c + 3 * contC + 9, p2.getElement(i, 0) * q2.getElement(0, j));
+				aux.setElement(l + 3 * contL + 9, c + 3 * contC + 18, p2.getElement(i, 0) * q3.getElement(0, j));
+
+				aux.setElement(l + 3 * contL + 18, c + 3 * contC, p3.getElement(i, 0) * q1.getElement(0, j));
+				aux.setElement(l + 3 * contL + 18, c + 3 * contC + 9, p3.getElement(i, 0) * q2.getElement(0, j));
+				aux.setElement(l + 3 * contL + 18, c + 3 * contC + 18, p3.getElement(i, 0) * q3.getElement(0, j));
+
+				if (c == 2) {
+					c = 0;
+					if (l == 2) {
+						l = 0;
+					} else {
+						l += 1;
 					}
+				} else {
+					c += 1;
+				}
 			}
-			if(contC==2){
-				contC=0;
-				if(contL==2){
-					contL=0;
-				}else{
+			if (contC == 2) {
+				contC = 0;
+				if (contL == 2) {
+					contL = 0;
+				} else {
 					contL++;
 				}
-			}else{
+			} else {
 				contC++;
 			}
 		}
 		r.setTensor(aux);
-		
+
 		return r;
 	}
 	
@@ -934,28 +950,28 @@ public class Tensor implements Serializable {
 	 * @param m2 a sixth order tensor.
 	 * @return a sixth order tensor.
 	 */
-	public Tensor nmDOTnmijkl(Tensor m2){
+	public Tensor nmDOTnmijkl(Tensor m2) {
 		Tensor r = new Tensor(4);
-		int p= 0;
-		int q=0;
+		int p = 0;
+		int q = 0;
 		for (int n = 0; n < 9; n++) {
-			p=n;
+			p = n;
 			for (int m = 0; m < 9; m++) {
-				q=m;
+				q = m;
 				for (int i = 0; i < 3; i++) {
 					for (int j = 0; j < 3; j++) {
-						double aux1 =  r.getElement(n, m);
+						double aux1 = r.getElement(n, m);
 						double aux2 = this.getElement(i, j);
-						double aux3 =  m2.getElement(p,q);
-						r.setElement(n, m, aux1+aux2*aux3);
-						q+=9;
+						double aux3 = m2.getElement(p, q);
+						r.setElement(n, m, aux1 + aux2 * aux3);
+						q += 9;
 					}
-					p+=9;
-					q=m;
+					p += 9;
+					q = m;
 				}
-				p=n;
+				p = n;
 			}
-			p=0;
+			p = 0;
 		}
 		return r;
 	}
@@ -965,7 +981,7 @@ public class Tensor implements Serializable {
 	 * @param p a second order tensor.
 	 * @return r sixth order tensor.
 	 */
-	public Tensor ijklVECnm(Tensor p){
+	public Tensor ijklVECnm(Tensor p) {
 		Tensor r = new Tensor(6);
 		int row = 0;
 		int col = 0;
@@ -973,15 +989,15 @@ public class Tensor implements Serializable {
 			for (int m = 0; m < 3; m++) {
 				for (int i = 0; i < this.getNumRow(); i++) {
 					for (int j = 0; j < this.getNumCol(); j++) {
-						r.setElement(i+row,j+col, this.getElement(i,j)*p.getElement(n, m));
+						r.setElement(i + row, j + col, this.getElement(i, j) * p.getElement(n, m));
 					}
 				}
-				col+=9;
-				if(col==r.getNumCol()){
-					col=0;
+				col += 9;
+				if (col == r.getNumCol()) {
+					col = 0;
 				}
 			}
-			row+=9;
+			row += 9;
 		}
 		return r;
 	}
@@ -991,23 +1007,23 @@ public class Tensor implements Serializable {
 	 * @param p a second order tensor.
 	 * @return r the result tensor.
 	 */
-	public Tensor kronecker(Tensor p){
-		Tensor r = new Tensor(this.getOrder()*p.getOrder());
+	public Tensor kronecker(Tensor p) {
+		Tensor r = new Tensor(this.getOrder() * p.getOrder());
 		int row = 0;
 		int col = 0;
 		for (int n = 0; n < p.getNumRow(); n++) {
 			for (int m = 0; m < p.getNumCol(); m++) {
 				for (int i = 0; i < this.getNumRow(); i++) {
 					for (int j = 0; j < this.getNumCol(); j++) {
-						r.setElement(i+row,j+col, this.getElement(i,j)*p.getElement(n, m));
+						r.setElement(i + row, j + col, this.getElement(i, j) * p.getElement(n, m));
 					}
 				}
-				col+=this.getNumCol();
-				if(col==r.getNumCol()){
-					col=0;
+				col += this.getNumCol();
+				if (col == r.getNumCol()) {
+					col = 0;
 				}
 			}
-			row+=9;
+			row += 9;
 		}
 		return r;
 	}
@@ -1118,15 +1134,315 @@ public class Tensor implements Serializable {
 		}
 	}
 	
-	public void print(){
-		
+	/** Set a value in a zero order tensor: T = [...].
+	 * @param value the value to be set
+	 */
+	public void setValue(double value) {
+		this.tensor.setElement(0, 0, value);
+	}
+
+	
+	/** Set a value in a specified position in a first order tensor: Ti = [...|...|...].
+	 * @param i position i=1,2,3;
+	 * @param value value
+	 */
+	public void setValue(int i, double value) {
+		this.tensor.setElement(i-1, 0, value);
+	}
+
+	/** Set a value in a specified position in a second order tensor (Tij).
+	 * @param i position i = 1,2,3;
+	 * @param j position j = 1,2,3;
+	 * @param value
+	 */
+	public void setValue(int i, int j, double value) {
+		this.tensor.setElement(i-1, j-1, value);
+	}
+
+	/** Set a value in a specified position in a third order tensor (Tnij).
+	 * @param n position n = 1,2,3;
+	 * @param i position i = 1,2,3;
+	 * @param j position j = 1,2,3;
+	 * @param value
+	 */
+	public void setValue(int n, int i, int j, double value) {
+		int contN = 0;
+		if(n==1){
+			contN = 0;
+		}else if(n==2){
+			contN = 3;
+		} else if(n==3){
+			contN = 6;
+		}
+		this.tensor.setElement(i-1, (j-1) + contN, value);
+	}
+
+	/** Set a value in a specified position in a fourth order tensor (Tijkl).
+	 * @param i position i = 1,2,3;
+	 * @param j position j = 1,2,3;
+	 * @param k position k = 1,2,3;
+	 * @param l position l = 1,2,3;
+	 * @param value
+	 */
+	public void setValue(int i, int j, int k, int l, double value) {
+		int contI = 0;
+		if(i==1){
+			contI = 0;
+		}else if(i==2){
+			contI = 3;
+		} else if(i==3){
+			contI = 6;
+		}
+		int contJ = 0;
+		if(j==1){
+			contJ = 0;
+		}else if(j==2){
+			contJ = 3;
+		} else if(j==3){
+			contJ = 6;
+		}
+		this.tensor.setElement((k-1)+contI, (l-1)+contJ, value);
+	}
+
+	/** Set a value in a specified position in a fifth order tensor (Tnijkl).
+	 * @param i position n = 1,2,3;
+	 * @param i position i = 1,2,3;
+	 * @param j position j = 1,2,3;
+	 * @param k position k = 1,2,3;
+	 * @param l position l = 1,2,3;
+	 * @param value
+	 */
+	public void setValue(int n, int i, int j, int k, int l, double value) {
+		int contN = 0;
+		if(n==1){
+			contN = 0;
+		}else if(n==2){
+			contN = 9;
+		} else if(n==3){
+			contN = 18;
+		}
+		int contI = 0;
+		if(i==1){
+			contI = 0;
+		}else if(i==2){
+			contI = 3;
+		} else if(i==3){
+			contI = 6;
+		}
+		int contJ = 0;
+		if(j==1){
+			contJ = 0;
+		}else if(j==2){
+			contJ = 3;
+		} else if(j==3){
+			contJ = 6;
+		}
+		this.tensor.setElement((k-1)+contI, (l-1)+contJ+contN, value);
+	}
+
+	/** Set a value in a specified position in a sixth order tensor (Tnmijkl).
+	 * @param i position n = 1,2,3;
+	 * @param i position m = 1,2,3;
+	 * @param i position i = 1,2,3;
+	 * @param j position j = 1,2,3;
+	 * @param k position k = 1,2,3;
+	 * @param l position l = 1,2,3;
+	 * @param value
+	 */
+	public void setValue(int n, int m, int i, int j, int k, int l, double value) {
+		int contN = 0;
+		if (n == 1) {
+			contN = 0;
+		} else if (n == 2) {
+			contN = 9;
+		} else if (n == 3) {
+			contN = 18;
+		}
+		int contM = 0;
+		if (m == 1) {
+			contM = 0;
+		} else if (m == 2) {
+			contM = 9;
+		} else if (m == 3) {
+			contM = 18;
+		}
+		int contI = 0;
+		if (i == 1) {
+			contI = 0;
+		} else if (i == 2) {
+			contI = 3;
+		} else if (i == 3) {
+			contI = 6;
+		}
+		int contJ = 0;
+		if (j == 1) {
+			contJ = 0;
+		} else if (j == 2) {
+			contJ = 3;
+		} else if (j == 3) {
+			contJ = 6;
+		}
+		this.tensor.setElement((k - 1) + contI + contM, (l - 1) + contJ + contN, value);
+	}
+
+	/** Return a value of an order zero tensor.
+	 * @return
+	 */
+	public double getValue() {
+		return this.tensor.getElement(0, 0);
+	}
+
+	/** Return a value in a specified position.
+	 * @param i
+	 * @return
+	 */
+	public double getValue(int i) {
+		return this.tensor.getElement(i-1, 0);
+	}
+
+	/**Return a value in a specified position.
+	 * @param i
+	 * @param j
+	 * @return
+	 */
+	public double getValue(int i, int j) {
+		return this.tensor.getElement(i-1, j-1);
+	}
+
+	/**Return a value in a specified position.
+	 * @param n
+	 * @param i
+	 * @param j
+	 * @return
+	 */
+	public double getValue(int n, int i, int j) {
+		int contN = 0;
+		if(n==1){
+			contN = 0;
+		}else if(n==2){
+			contN = 3;
+		} else if(n==3){
+			contN = 6;
+		}
+		return this.tensor.getElement(i-1, (j-1) + contN);
+	}
+
+	/**Return a value in a specified position.
+	 * @param i
+	 * @param j
+	 * @param k
+	 * @param l
+	 * @return
+	 */
+	public double getValue(int i, int j, int k, int l) {
+		int contI = 0;
+		if(i==1){
+			contI = 0;
+		}else if(i==2){
+			contI = 3;
+		} else if(i==3){
+			contI = 6;
+		}
+		int contJ = 0;
+		if(j==1){
+			contJ = 0;
+		}else if(j==2){
+			contJ = 3;
+		} else if(j==3){
+			contJ = 6;
+		}
+		return this.tensor.getElement((k-1)+contI, (l-1)+contJ);
+	}
+
+	/**Return a value in a specified position.
+	 * @param n
+	 * @param i
+	 * @param j
+	 * @param k
+	 * @param l
+	 * @return
+	 */
+	public double getValue(int n, int i, int j, int k, int l) {
+		int contN = 0;
+		if(n==1){
+			contN = 0;
+		}else if(n==2){
+			contN = 9;
+		} else if(n==3){
+			contN = 18;
+		}
+		int contI = 0;
+		if(i==1){
+			contI = 0;
+		}else if(i==2){
+			contI = 3;
+		} else if(i==3){
+			contI = 6;
+		}
+		int contJ = 0;
+		if(j==1){
+			contJ = 0;
+		}else if(j==2){
+			contJ = 3;
+		} else if(j==3){
+			contJ = 6;
+		}
+		return this.tensor.getElement((k-1)+contI, (l-1)+contJ+contN);
+	}
+
+	/**Return a value in a specified position.
+	 * @param n
+	 * @param m
+	 * @param i
+	 * @param j
+	 * @param k
+	 * @param l
+	 * @return
+	 */
+	public double getValue(int n, int m, int i, int j, int k, int l) {
+		int contN = 0;
+		if (n == 1) {
+			contN = 0;
+		} else if (n == 2) {
+			contN = 9;
+		} else if (n == 3) {
+			contN = 18;
+		}
+		int contM = 0;
+		if (m == 1) {
+			contM = 0;
+		} else if (m == 2) {
+			contM = 9;
+		} else if (m == 3) {
+			contM = 18;
+		}
+		int contI = 0;
+		if (i == 1) {
+			contI = 0;
+		} else if (i == 2) {
+			contI = 3;
+		} else if (i == 3) {
+			contI = 6;
+		}
+		int contJ = 0;
+		if (j == 1) {
+			contJ = 0;
+		} else if (j == 2) {
+			contJ = 3;
+		} else if (j == 3) {
+			contJ = 6;
+		}
+		return this.tensor.getElement((k - 1) + contI + contM, (l - 1) + contJ + contN);
+	}
+	
+	public String toString(){
 		for(int i=0;i<tensor.getNumRow();i++){
 			for(int j=0;j<tensor.getNumRow();j++){
 				System.out.print(tensor.getElement(i, j)+"    ");
 			}
 			System.out.println();
 		}
-		
+		return null;
 	}
 	
 }

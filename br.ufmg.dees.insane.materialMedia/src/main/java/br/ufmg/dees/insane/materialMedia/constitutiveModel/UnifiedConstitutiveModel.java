@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMReissner
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankinePlaneStress;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankineSolid;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSpaceFrameFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
@@ -271,6 +272,9 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			return filter;
 		} else if(constModel.equals("SLFOCM_PseudoRankine_PlaneStress")){
 			filter = new SLFOCMPseudoRankinePlaneStress();
+			return filter;
+		} else if(constModel.equals("SLFOCM_PseudoRankine_Solid")){
+			filter = new SLFOCMPseudoRankineSolid();
 			return filter;
 		} else if(constModel.equals("SLFOCM_SpaceFrame")){
 			filter = new SLFOCMSpaceFrameFilter();
