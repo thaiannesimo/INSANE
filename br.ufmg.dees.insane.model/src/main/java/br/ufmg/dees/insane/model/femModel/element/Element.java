@@ -982,8 +982,7 @@ public abstract class Element implements java.io.Serializable {
 	 * @throws Exception An Exception can be thrown
 	 */
 	public IVector getPointDualInternalVariables(double[] a) throws Exception {
-		return degenerations.get(0).getDualInternalVariableVector(this.getPointInternalVariables(a));
-//		return degenerations.get(0).mountDualInternalVariableVector(this.getPointInternalVariables(a));
+		return degenerations.get(0).mountDualInternalVariableVector(this.getPointInternalVariables(a));
 	}
 
 	/**

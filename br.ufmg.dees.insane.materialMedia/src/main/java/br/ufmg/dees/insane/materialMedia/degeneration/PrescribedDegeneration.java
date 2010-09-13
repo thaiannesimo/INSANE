@@ -265,20 +265,6 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
 		return stress;
 	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector getDualInternalVariableVector(IVector v) throws Exception {
-		Representation repr = this.getRepresentation();
-		AnalysisModel am = repr.getAnalysisModel();
-		
-		HashMap<Object, Object> cv = ((SLFEPCMVonMises)((UnifiedConstitutiveModel)repr.getCm()).getFilter()).getCVClone(repr.getConstitutiveVariables());
-		HashMap<Object, Object> pr = ((SLFEPCMVonMises)((UnifiedConstitutiveModel)repr.getCm()).getFilter()).getPRClone(repr.getPreviousVariables());
-		IVector aux = repr.getCm().mountDualInternalVariableVector(v, am, this.getMaterial(), cv, pr);
-//		IVector aux = repr.getCm().mountDualInternalVariableVector(v, am, this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
-		aux = am.modifyDualInternalVariablesVector(aux, this.getGeometricProperties());
-		return aux;
-	}
 
 	/** {@inheritDoc} */
 	@Override

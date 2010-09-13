@@ -249,16 +249,6 @@ public abstract class Degeneration implements Serializable {
 	public abstract IVector mountDualInternalVariableVector(IVector v) throws Exception;
 	
 	/** 
-	 * Return the DualInternalVariable Vector.
-	 * @param v the InternalVariable of this Degeneration.
-	 * @return The DualInternalVariable Vector of this point.
-	 * @throws Exception An Exception can be thrown
-	 */
-	public IVector getDualInternalVariableVector(IVector v) throws Exception{
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-
-	/** 
 	 * Modifies matrix of the Internal Variable Operator according to the material properties.
 	 * @param b The matrix representing the transformation between internal variable and state variable (B).
 	 * @return The matrix B modified.
