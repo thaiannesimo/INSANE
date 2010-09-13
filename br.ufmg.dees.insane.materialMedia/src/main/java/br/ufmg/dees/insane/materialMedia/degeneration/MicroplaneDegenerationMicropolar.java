@@ -99,6 +99,8 @@ public abstract class MicroplaneDegenerationMicropolar extends MicroplaneDegener
 		}
 		stress = temp;
 		
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
 		return stress;	
 		}
 

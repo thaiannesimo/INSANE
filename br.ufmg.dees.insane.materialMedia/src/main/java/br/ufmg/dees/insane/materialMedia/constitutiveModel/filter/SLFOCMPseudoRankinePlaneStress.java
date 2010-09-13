@@ -96,6 +96,9 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 		}
 		
 		secantTensor.setElement(0, 4, g12);
+		secantTensor.setElement(1, 3, g12);
+		secantTensor.setElement(3, 1, g12);
+		secantTensor.setElement(4, 0, g12);
 		return secantTensor;
 	}
 

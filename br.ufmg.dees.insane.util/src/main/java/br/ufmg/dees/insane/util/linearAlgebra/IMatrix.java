@@ -330,6 +330,7 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @param vector the vector into which the column values will be placed
 	 */
 	public final void getColumn(int col, IVector vector) {
+		vector = new IVector(this.getNumCol());
 		for (int i = 0; i < numRow; i++) {
 			vector.setElement(i, this.matrix[i][col]);
 		}
@@ -365,6 +366,7 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @param vector the vector into which the row values will be placed
 	 */
 	public final void getRow(int row, IVector vector) {
+		vector = new IVector(this.getNumRow());
 		for (int j = 0; j < numCol; j++) {
 			vector.setElement(j, this.matrix[row][j]);
 		}

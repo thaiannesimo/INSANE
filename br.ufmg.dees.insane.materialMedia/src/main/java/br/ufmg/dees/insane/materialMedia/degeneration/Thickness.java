@@ -118,7 +118,10 @@ public class Thickness extends Degeneration {
 			}
 		}
 		IMatrix aux = this.mountCs();
-		return aux.mul(v);
+		IVector stress = aux.mul(v);
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
+		return stress;
 	}
 
 	/** {@inheritDoc} */

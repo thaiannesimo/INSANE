@@ -30,12 +30,14 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCAxisymmetricFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStrainFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStressFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCSolidFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMKirchhoffPlateFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMReissnerMindlinPlateFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMKirchhoffPlate;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazars;
@@ -158,9 +160,17 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
-		IMatrix secantTensor = this.mountCs(am, mat, cv);
-		IVector stress = secantTensor.mul(e);
-		return stress;
+		if(this.getFilter() instanceof ElastoPlasticConstitutiveModelFilter){
+			((ElastoPlasticConstitutiveModelFilter) this.getFilter()).closestPointProjection(e, am, mat, cv, previous);
+			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
+			IVector stress = am.getActiveDualInternalVariablesVector(s.getTensor());
+			return stress;
+		} else {
+			IMatrix secantTensor = this.mountCs(am, mat, cv);
+			IVector stress = secantTensor.mul(e);
+			return stress;
+		}
+		
 	}
 	
 	/** {@inheritDoc} */
@@ -312,7 +322,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if(constModel.equals("MLFOCM_PrattBazantMicroplane")){
 			
 		} else if(constModel.equals("SLFOCM_Plasticity_VonMises")){
-			//filter = new SLFOCMPlasticityVonMises();
+			filter = new SLFEPCMVonMises();
 			return filter;
 		} else{
 			filter = null;

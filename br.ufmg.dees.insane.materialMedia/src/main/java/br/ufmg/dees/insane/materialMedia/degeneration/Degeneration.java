@@ -50,6 +50,10 @@ public abstract class Degeneration implements Serializable {
 	
 	/* The keys for the map */
 	
+	public static final String IVAR = "IVAR";
+	
+	public static final String DIVAR = "DIVAR";
+	
 	/** The area.*/
 	public static final String AREA = "AREA";
 
@@ -235,7 +239,7 @@ public abstract class Degeneration implements Serializable {
 	public IMatrix mountCs() throws Exception {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-
+	
 	/** 
 	 * Mounts the DualInternalVariable Vector.
 	 * @param v the InternalVariable of this Degeneration.
@@ -243,6 +247,16 @@ public abstract class Degeneration implements Serializable {
 	 * @throws Exception An Exception can be thrown
 	 */
 	public abstract IVector mountDualInternalVariableVector(IVector v) throws Exception;
+	
+	/** 
+	 * Return the DualInternalVariable Vector.
+	 * @param v the InternalVariable of this Degeneration.
+	 * @return The DualInternalVariable Vector of this point.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getDualInternalVariableVector(IVector v) throws Exception{
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/** 
 	 * Modifies matrix of the Internal Variable Operator according to the material properties.

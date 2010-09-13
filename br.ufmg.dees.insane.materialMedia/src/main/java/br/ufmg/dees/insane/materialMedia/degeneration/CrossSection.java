@@ -113,7 +113,10 @@ public class CrossSection extends Degeneration implements Serializable {
 			}
 		}
 		IMatrix aux = this.mountCs();
-		return aux.mul(v);
+		IVector vec = aux.mul(v);
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, vec);
+		return vec;
 	}
 
 	/** {@inheritDoc} */

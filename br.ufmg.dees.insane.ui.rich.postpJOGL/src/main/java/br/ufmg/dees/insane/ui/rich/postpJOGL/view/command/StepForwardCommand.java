@@ -78,7 +78,7 @@ public class StepForwardCommand implements Command {
 			this.parent.setStep((this.parent.getPostpModel().getModelList().get(cont)).getModel());
 		}
 		InternalInterfacePostpJOGL.getCurrentStepField().setValue(cont);
-		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
+//		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
 	}
 
 	/** {@inheritDoc} */

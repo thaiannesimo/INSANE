@@ -4894,7 +4894,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 		fillFileFromNodesOutputData();
 		fillFileFromElementsOutputData();
 		fillFileFromLoadings();
-
 	}
 
 	/**
@@ -6774,15 +6773,25 @@ public class PersistenceAsXML implements Persistence, Observer {
 				OMElement elmNodeValues = fac.createOMElement("ElementNodeValues", "http://www.dees.ufmg.br", null);
 
 				// computing elements internal variables, dual internal variables and the nodes naturals coords.
-				IMatrix intVar = elm.getNodalPointInternalVariables();
-				IMatrix intDualVar = elm.getNodalPointDualInternalVariables();
+				IMatrix intVar;
+				IMatrix intDualVar;
+				if(this.getSolution() instanceof EquilibriumPath){
+					intVar = elm.getExtrapolatedNodalPointInternalVariables();
+					intDualVar = elm.getExtrapolatedNodalPointDualInternalVariables();
+				} else{
+					intVar = elm.getNodalPointInternalVariables();
+					intDualVar = elm.getNodalPointDualInternalVariables();
+				}
+				
 				Shape shape = elm.getShape();
 				// IMatrix natCoords = shape.getNaturalNodalCoords();
-
+				
 				boolean existsElementNodeValues = false;
 				int cont = 0;
 				Iterator<ElementNode> enIter = elm.getIncidence().iterator();
+				int j = 0;
 				while (enIter.hasNext()) {
+					
 					ElementNode en = enIter.next();
 
 					if (!(elm instanceof FrameElement) || !(shape instanceof Q8QP1) || !(shape instanceof Q8QP2) || !(shape instanceof T6QP)) {
@@ -6793,6 +6802,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 						// Creating elements "NodalGeneralizedStrains"
 						OMElement elmNodalStrain = fac.createOMElement("NodalGeneralizedStrains", "http://www.dees.ufmg.br", null);
 						fmt.applyPattern("0.000000E00");
+						
 						IVector var = intVar.getColumn(cont);
 						for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
 							elmNodalStrain.addChild(fac.createOMText(String.valueOf(fmt.format(var.getElement(i)))));
@@ -6871,7 +6881,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 						}
 						elmNodeValues.addChild(elmElmPreDispl);
 					}
-
+					j++;
 				}
 				if (existsElementNodeValues) {
 					elmElement.addChild(elmNodeValues);

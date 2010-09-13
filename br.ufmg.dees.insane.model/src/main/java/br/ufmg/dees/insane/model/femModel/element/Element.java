@@ -982,7 +982,8 @@ public abstract class Element implements java.io.Serializable {
 	 * @throws Exception An Exception can be thrown
 	 */
 	public IVector getPointDualInternalVariables(double[] a) throws Exception {
-		return degenerations.get(0).mountDualInternalVariableVector(this.getPointInternalVariables(a));
+		return degenerations.get(0).getDualInternalVariableVector(this.getPointInternalVariables(a));
+//		return degenerations.get(0).mountDualInternalVariableVector(this.getPointInternalVariables(a));
 	}
 
 	/**
@@ -1044,7 +1045,8 @@ public abstract class Element implements java.io.Serializable {
 		for (int i = 0; i < this.degenerations.size(); i++) {
 			Degeneration dg = (this.degenerations.get(i));
 			coords.add(dg.getRepresentation().getNaturalcoords());
-			IVector iv = this.getPointInternalVariables(dg);
+//			IVector iv = this.getPointInternalVariables(dg);
+			IVector iv = (IVector)dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
 			for (int j = 0; j < iv.getSize(); j++) {
 				allValues.setElement(j, i, iv.getElement(j));
 			}
@@ -1073,7 +1075,8 @@ public abstract class Element implements java.io.Serializable {
 		for (int i = 0; i < this.degenerations.size(); i++) {
 			Degeneration dg = (this.degenerations.get(i));
 			coords.add(dg.getRepresentation().getNaturalcoords());
-			IVector iv = this.getPointDualInternalVariables(dg.getRepresentation().getNaturalcoords().toDouble());
+//			IVector iv = this.getPointDualInternalVariables(dg.getRepresentation().getNaturalcoords().toDouble());
+			IVector iv = (IVector)dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
 			for (int j = 0; j < iv.getSize(); j++) {
 				allValues.setElement(j, i, iv.getElement(j));
 			}

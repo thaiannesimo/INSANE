@@ -130,6 +130,8 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
 		}
 		stress.scale(factor);
 		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationOzbolt.GENERALIZED_STRESS, stress);
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
 		return stress;
 	}
 

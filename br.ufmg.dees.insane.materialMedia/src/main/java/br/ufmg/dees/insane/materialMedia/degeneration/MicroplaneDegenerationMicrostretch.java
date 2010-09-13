@@ -102,6 +102,8 @@ public abstract class MicroplaneDegenerationMicrostretch extends MicroplaneDegen
 		IMatrix csGradMicroexp2 = ((Micromorphic) this.getRepresentation().getAnalysisModel()).reducedMicroStressXGradMicroexpansionOperator(csGradMicroexp);
 		IVector microforce = csGradMicroexp2.mul(gradMicroexpansion);		
 		stress = ((Micromorphic) this.getRepresentation().getAnalysisModel()).groupVectorMicrostretch(sigma, coupleStress, microstress, microforce);
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
 		return stress;	
 		}
 

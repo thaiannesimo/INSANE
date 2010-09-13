@@ -146,8 +146,9 @@ public class PlaneStress extends Plane implements Serializable {
 		s.setElement(3, 3, k * vyx * ey);
 		s.setElement(4, 4, k * ey);
 		s.setElement(0, 4, gxy);
+		s.setElement(1, 3, gxy);
 		s.setElement(4, 0, gxy);
-
+		s.setElement(3, 1, gxy);
 		return s;
 	}
 	

@@ -30,6 +30,8 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -60,8 +62,33 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
 		double hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv).getElement(0, 0);
 		Tensor delta = new Tensor(damageGrad.ijVECkl(loadingGrad));
-		tangentOperator = new Tensor(secantOperator.add2(delta.scale(hardSoft)));
-		IMatrix r = am.reduceToMatrix(tangentOperator);
+		IMatrix r ;
+		if(this.getFilter() instanceof ElastoPlasticConstitutiveModelFilter){
+			if(((Double)cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) == 0.0){
+				tangentOperator = new Tensor(secantOperator);
+				r = am.reduceToMatrix(tangentOperator);
+//				r = (am.getDualInternalVariablesOperator(mat.getPt()));
+			}else{
+//				IMatrix algorMod = (IMatrix) cv.get(ElastoPlasticConstitutiveModelFilter.ALGOR_MOD);
+//				IVector v1 = ((SLFEPCMVonMises)this.getFilter()).getYieldGradStress(am, mat, cv, null);
+//				IVector aux = algorMod.mul(v1);
+//				r = new IMatrix(algorMod.getNumRow(),algorMod.getNumCol());
+//				for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
+//					for (int j = 0; j < am.getNumberOfDualInternalVariables(); j++) {
+//						r.setElement(i, j, algorMod.getElement(i, j) - ((aux.getElement(i) * aux.getElement(j))*hardSoft) );
+//					}
+//				}
+//				System.out.println("ln");
+				Tensor aux = delta.scale2(hardSoft);
+				Tensor aux1 = secantOperator.add2(aux);
+				tangentOperator = new Tensor(aux1);
+				r = am.reduceToMatrix(tangentOperator);
+			}
+		} else{
+			tangentOperator = new Tensor(secantOperator.add2(delta.scale2(hardSoft)));
+			r = am.reduceToMatrix(tangentOperator);
+		}
+		
 		if (cv.containsKey(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX)) {
 			IMatrix t = new IMatrix((IMatrix) cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
 			IMatrix tt = new IMatrix(t);

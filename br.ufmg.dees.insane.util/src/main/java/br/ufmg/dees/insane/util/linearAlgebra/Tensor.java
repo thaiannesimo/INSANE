@@ -179,6 +179,27 @@ public class Tensor implements Serializable {
 		return m;
 	}
 	
+//	/**
+//	 * Returns the scalar product of a fourth order tensor with another one of second order, resulting in a second order tensor.
+//	 * @param m2 The second third order tensor.
+//	 * @return the second order tensor.
+//	 */
+//	public Tensor ijklDOTkl(Tensor m2) {
+//		Tensor m = new Tensor(2);
+//		for (int a = 0; a < 3; a++) {
+//			for (int b = 0; b < 3; b++) {
+//				double aux = 0.0;
+//				for (int c = 0; c < 3; c++) {
+//					for (int d = 0; d < 3; d++) {
+//						aux = aux + this.getElement(3 * a + c, 3 * b + d) * m2.getElement(c, d);
+//					}
+//				}
+//				m.setElement(a, b, aux);
+//			}
+//		}
+//		return m;
+//	}
+	
 	/**
 	 * Returns the scalar product of a fourth order tensor with another one of second order, resulting in a second order tensor.
 	 * @param m2 The second third order tensor.
@@ -186,15 +207,15 @@ public class Tensor implements Serializable {
 	 */
 	public Tensor ijklDOTkl(Tensor m2) {
 		Tensor m = new Tensor(2);
-		for (int a = 0; a < 3; a++) {
-			for (int b = 0; b < 3; b++) {
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
 				double aux = 0.0;
-				for (int c = 0; c < 3; c++) {
-					for (int d = 0; d < 3; d++) {
-						aux = aux + this.getElement(3 * a + c, 3 * b + d) * m2.getElement(c, d);
+				for (int k = 1; k <= 3; k++) {
+					for (int l = 1; l <= 3; l++) {
+						aux = aux + this.getValue(i, j, k, l) * m2.getValue(k, l);
 					}
 				}
-				m.setElement(a, b, aux);
+				m.setValue(i, j, aux);
 			}
 		}
 		return m;
@@ -599,17 +620,33 @@ public class Tensor implements Serializable {
 		return this.toTensor(aux3);
 	}
 	
+//	/**
+//	 * Returns the difference of this tensor and t2.
+//	 * @param t2 the second tensor
+//	 * @return the difference of this tensor and t2.
+//	 */
+//	public final Tensor sub3(Tensor t2) {
+//		IMatrix aux1 = this.toMatrix(this);
+//		IMatrix aux2 = this.toMatrix(t2);
+//		IMatrix aux3 = new IMatrix(aux1.getNumRow(), aux1.getNumCol());
+//		aux3.sub(aux1, aux2);
+//		return this.toTensor(aux3);
+//	}
+	
 	/**
 	 * Returns the difference of this tensor and t2.
 	 * @param t2 the second tensor
 	 * @return the difference of this tensor and t2.
 	 */
 	public final Tensor sub3(Tensor t2) {
-		IMatrix aux1 = this.toMatrix(this);
-		IMatrix aux2 = this.toMatrix(t2);
-		IMatrix aux3 = new IMatrix(aux1.getNumRow(), aux1.getNumCol());
-		aux3.sub(aux1, aux2);
-		return this.toTensor(aux3);
+		Tensor r = new Tensor(t2.getOrder());
+		for(int i=0;i<r.getNumRow();i++){
+			for(int j=0;j<r.getNumCol();j++){
+				double value = this.getElement(i, j)-t2.getElement(i, j);
+				r.setElement(i, j, value);
+			}
+		}
+		return r;
 	}
 	
 	/**
@@ -719,6 +756,18 @@ public class Tensor implements Serializable {
 	public final Tensor scale(double s) {
 		this.tensor.scale(s);
 		return this;
+	}
+	
+	/**
+	 * Returns the value of the scalar multiplication of the scale factor with the this tensor.
+	 * @param s the scalar value
+	 * @return the value of the scalar multiplication of the scale factor with the this tensor.
+	 */
+	public final Tensor scale2(double s) {
+		Tensor r = new Tensor(this.getOrder());
+		r.setTensor(this.getTensor());
+		r.scale(s);
+		return r;
 	}
 	
 	/**
