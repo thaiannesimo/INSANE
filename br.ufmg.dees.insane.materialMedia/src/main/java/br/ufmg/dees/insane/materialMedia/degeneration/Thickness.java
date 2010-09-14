@@ -119,8 +119,8 @@ public class Thickness extends Degeneration {
 		}
 		IMatrix aux = this.mountCs();
 		IVector stress = aux.mul(v);
-//		this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
-//		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
 		return stress;
 	}
 
@@ -147,8 +147,8 @@ public class Thickness extends Degeneration {
 			MaterialPoint mp = mps.next();
 			mp.init();
 		}
-//		this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
-//		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables()));
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables()));
 	}
 
 	/** {@inheritDoc} */

@@ -6783,7 +6783,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 				IMatrix intVar;
 				IMatrix intDualVar;
 				if(this.getSolution() instanceof EquilibriumPath && !(elm.getAnalysisModel() instanceof EulerSpaceFrame) && !(elm.getAnalysisModel() instanceof TimoSpaceFrame)
-						&& !(elm.getAnalysisModel() instanceof MZCKirchhoffPlate) && !(elm.getAnalysisModel() instanceof ReissnerMindlinPlate)){
+//						//&& !(elm.getAnalysisModel() instanceof MZCKirchhoffPlate) && !(elm.getAnalysisModel() instanceof ReissnerMindlinPlate)
+						){
 					intVar = elm.getExtrapolatedNodalPointInternalVariables();
 					intDualVar = elm.getExtrapolatedNodalPointDualInternalVariables();
 				} else{

@@ -147,10 +147,10 @@ public class LineEquivalentNodalValueTest extends TestCase {
 		feq.setElement(6, 0.0);
 		feq.setElement(7, 0.0);
 
-//		IVector feqcalc = eqNodalvalue.getEquivalentNodalValues();
-//		for (int i = 0; i < 8; i++) {
-//			assertEquals("error", feq.getElement(i), feqcalc.getElement(i), 0.00000001);
-//		}
+		IVector feqcalc = eqNodalvalue.getEquivalentNodalValues();
+		for (int i = 0; i < 8; i++) {
+			assertEquals("error", feq.getElement(i), feqcalc.getElement(i), 0.00000001);
+		}
 		
 	}
 }
