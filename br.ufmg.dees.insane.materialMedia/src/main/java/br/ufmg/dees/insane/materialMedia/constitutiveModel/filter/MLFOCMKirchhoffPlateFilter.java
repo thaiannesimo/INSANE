@@ -881,6 +881,7 @@ public class MLFOCMKirchhoffPlateFilter extends OrthotropicConstitutiveModelFilt
 		previous.put(MLFOCMFixedSCPlaneStressFilter.KAPPA_2, 0.0);
 		previous.put(MLFOCMFixedSCPlaneStressFilter.LOADING_FUNCTION_1, 0.0);
 		previous.put(MLFOCMFixedSCPlaneStressFilter.LOADING_FUNCTION_2, 0.0);
+		//ReissnerMindlinPlate
 	}
 
 	/** {@inheritDoc} */

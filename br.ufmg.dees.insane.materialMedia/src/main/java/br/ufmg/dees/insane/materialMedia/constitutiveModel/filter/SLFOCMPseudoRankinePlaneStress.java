@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Damagable;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -574,6 +575,9 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 
 		cv.put(SLFOCMPseudoRankinePlaneStress.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFOCMPseudoRankinePlaneStress.KAPPA, k0);
+		
+		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
+		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
 	}
 
 	/** {@inheritDoc} */

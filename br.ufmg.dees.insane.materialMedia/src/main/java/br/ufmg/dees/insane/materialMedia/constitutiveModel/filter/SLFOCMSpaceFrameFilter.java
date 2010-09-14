@@ -333,6 +333,7 @@ public class SLFOCMSpaceFrameFilter extends OrthotropicConstitutiveModelFilter i
 
 		cv.put(SLFOCMSpaceFrameFilter.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFOCMSpaceFrameFilter.KAPPA, 0.0);
+		
 	}
 
 	/** {@inheritDoc} */

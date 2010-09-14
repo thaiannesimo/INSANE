@@ -143,8 +143,8 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 			// 3. Computing the elastic moduli and the tangent consistent moduli and the inverse of [A] matrix
 			// Tensor compliance = this.getComplianceTensor(am, mat, cv);
 			IMatrix d = this.getModuliTangentConsistent(am, mat, cv, previous);
-//			IMatrix invA =  this.getHeissianMatrix2(d, am, mat, cv, previous);
-			IMatrix invA =  this.getHeissianMatrix(am.getActiveDualInternalVariablesVector(sigma.getTensor()), q, am, cv, mat);
+			IMatrix invA =  this.getHeissianMatrix2(d, am, mat, cv, previous);
+//			IMatrix invA =  this.getHeissianMatrix(am.getActiveDualInternalVariablesVector(sigma.getTensor()), q, am, cv, mat);
 			IMatrix a = invA.inverse();
 
 			// 4. Computing the increment of consistency parameter
@@ -160,7 +160,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 			IVector aux5 = a.mul(aux4);
 			IMatrix operator = this.getOperator(d, am, mat, cv, previous);
 			IVector aux6 = operator.mul(aux5);
-
+			
 			Tensor plasticStrainsINC = this.getPlasticStrainsIncrements(aux6, am);
 			IVector internalVariablesINC = this.getInternalVariblesIncrements(aux6, am);
 

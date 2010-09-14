@@ -142,6 +142,10 @@ public class CrossSection extends Degeneration implements Serializable {
 			MaterialPoint mp = mps.next();
 			mp.init();
 		}
+		
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables()));
+
 	}
 
 	/** {@inheritDoc} */

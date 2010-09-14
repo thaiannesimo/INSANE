@@ -77,36 +77,48 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 	 * @param cv
 	 * @return
 	 */
-	private Tensor getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		IVector dfds; 
-		Tensor sig = new Tensor((Tensor)cv.get(SLFEPCMVonMises.STRESS_TENSOR));
-		IVector s = am.getActiveDualInternalVariablesVector(sig.getTensor());
-		IVector dJ2dSIG = am.getdJ2dSIG(s);
-		double j2 = am.getJ2(s);
-		double dFdJ2 = 0.5 * Math.sqrt(3.0 / j2);
-		dJ2dSIG.scale(dFdJ2);
-		dfds = dJ2dSIG;
-		Tensor ss = new Tensor(2);
-		ss.setTensor(am.getActiveInternalVariablesTensor(dfds));
-		return ss;
-	}
 //	private Tensor getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+//		IVector dfds; 
 //		Tensor sig = new Tensor((Tensor)cv.get(SLFEPCMVonMises.STRESS_TENSOR));
-//		double tr = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
-//		Tensor vol = new Tensor(2);
-//		vol.setElement(0, 0, (1.0/3.0)*tr);
-//		vol.setElement(1, 1, (1.0/3.0)*tr);
-//		vol.setElement(2, 2, (1.0/3.0)*tr);
-//		Tensor s = sig.sub3(vol);
-//		double norm = Math.sqrt((s.ijDOTij(s)).getElement(0, 0));
-//		if(norm!=0){
-//			s.scale(Math.sqrt(3.0/2.0)*1.0/norm);
-//		} else{
-//			s.scale(0.0);
-//		}
+//		IVector s = am.getActiveDualInternalVariablesVector(sig.getTensor());
+//		IVector dJ2dSIG = am.getdJ2dSIG(s);
+//		double j2 = this.getJ2(cv);
+//		double dFdJ2 = 0.5 * Math.sqrt(3.0 / j2);
+//		dJ2dSIG.scale(dFdJ2);
+//		dfds = dJ2dSIG;
+//		Tensor ss = new Tensor(2);
+//		ss.setTensor(am.getActiveDualInternalVariablesTensor(dfds));
+//		
+//		Tensor t = this.getInelasticGrad2(am, mat, cv); 
+//		
+//		return ss;
+//	}
+//	
+//	private Tensor getInelasticGrad2(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+//		Tensor sig = new Tensor((Tensor)cv.get(SLFEPCMVonMises.STRESS_TENSOR));
+//		double trSig = sig.getElement(0, 0)+sig.getElement(1, 1)+sig.getElement(2, 2);
+//		Tensor d = new Tensor(2);
+//		d.getTensor().setIdentity();
+//		d.scale(-(1.0/3.0)*trSig);
+//		Tensor s = sig.add2(d);
+//		double j2 = this.getJ2(cv);
+//		double aux = (0.5*1.0/(Math.sqrt(3.0*j2)));
+//		s.scale(3.0*aux);
 //		return s;
 //	}
-	
+	private Tensor getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		//df/ds  -> see page 191 book: "Computational Methods for Plasticity: Theory and Applications" - 
+		// 					            authors: Souza Neto; Peric; Owen 
+		Tensor sig = new Tensor((Tensor)cv.get(SLFEPCMVonMises.STRESS_TENSOR));
+		double trSig = sig.getElement(0, 0)+sig.getElement(1, 1)+sig.getElement(2, 2);
+		Tensor d = new Tensor(2);
+		d.getTensor().setIdentity();
+		d.scale(-(1.0/3.0)*trSig);
+		Tensor s = sig.add2(d);
+		double norm = Math.sqrt(s.ijDOTij(s).getElement(0, 0));
+		s.scale(Math.sqrt(3.0/2.0)*(1.0/norm));
+		return s;
+	}
 	/** {@inheritDoc} */
 	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		//strain based
@@ -245,42 +257,52 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		return r;
 	}
 	
+//	protected IVector getYieldGrad2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+//		Tensor sig = new Tensor((Tensor)cv.get(SLFEPCMVonMises.STRESS_TENSOR));
+//		IVector s = am.getActiveDualInternalVariablesVector(sig.getTensor());
+//		IVector dJ2dSIG = am.getdJ2dSIG(s);
+//		double j2 = this.getJ2(cv);
+//		double dFdJ2 = 0.5 * Math.sqrt(3.0 / j2);
+//		dJ2dSIG.scale(dFdJ2);
+//		
+//		IVector dfdq = this.getYieldGradInternalVar(am, mat, cv, previous);
+//		int size = dJ2dSIG.getSize() + dfdq.getSize();
+//		IVector fYG = new IVector(size);
+//		for (int i = 0; i < dJ2dSIG.getSize(); i++) {
+//			fYG.setElement(i, dJ2dSIG.getElement(i));
+//		}
+//		for (int i = dJ2dSIG.getSize(); i < fYG.getSize(); i++) {
+//			fYG.setElement(i, dfdq.getElement(i-dJ2dSIG.getSize()));
+//		}
+//		
+//		//IVector v = this.getYieldGrad2(am, mat, cv, previous);
+//		
+//		return fYG;
+//	}
+	
 	protected IVector getYieldGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		Tensor sig = new Tensor((Tensor)cv.get(SLFEPCMVonMises.STRESS_TENSOR));
-		IVector s = am.getActiveDualInternalVariablesVector(sig.getTensor());
-		IVector dJ2dSIG = am.getdJ2dSIG(s);
-		double j2 = am.getJ2(s);
-		double dFdJ2 = 0.5 * Math.sqrt(3.0 / j2);
-		dJ2dSIG.scale(dFdJ2);
-		
+		IVector dfds = this.getYieldGradStress(am, mat, cv, previous);
 		IVector dfdq = this.getYieldGradInternalVar(am, mat, cv, previous);
-		int size = dJ2dSIG.getSize() + dfdq.getSize();
+		int size = dfds.getSize() + dfdq.getSize();
 		IVector fYG = new IVector(size);
-		for (int i = 0; i < dJ2dSIG.getSize(); i++) {
-			fYG.setElement(i, dJ2dSIG.getElement(i));
+		for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
+			fYG.setElement(i, dfds.getElement(i));
 		}
-		for (int i = dJ2dSIG.getSize(); i < fYG.getSize(); i++) {
-			fYG.setElement(i, dfdq.getElement(i-dJ2dSIG.getSize()));
+		for (int i = dfds.getSize(); i < fYG.getSize(); i++) {
+			fYG.setElement(i, dfdq.getElement(i - dfds.getSize()));
 		}
 		return fYG;
-	}
-//	protected IVector getYieldGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-//	IVector dfds = this.getYieldGradStress(am, mat, cv, previous);
-//	IVector dfdq = this.getYieldGradInternalVar(am, mat, cv, previous);
-//	int size = dfds.getSize() + dfdq.getSize();
-//	IVector fYG = new IVector(size);
-//	for (int i = 0; i < dfds.getSize(); i++) {
-//		fYG.setElement(i, dfds.getElement(i));
-//	}
-//	for (int i = dfds.getSize(); i < fYG.getSize(); i++) {
-//		fYG.setElement(i, dfdq.getElement(i-dfds.getSize()));
-//	}
-//	return fYG;
-//}
+}
 	
 	public IVector getYieldGradStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
 		Tensor t = this.getInelasticGrad(am, mat, cv);
-		IVector r = am.getActiveDualInternalVariablesVector(t.getTensor());
+		IVector r = am.getActiveInternalVariablesVector(t.getTensor());
+		// o metodo getYieldGradStress(...) tem que ser reduzido pelo getActiveInternalVariablesVector(...)
+		// para se coerente com o algoritmo de retorno em relação às componentes de deformação. 
+		// Sigma12 = G*Epsilon12
+		// Tau12 = G*Gamma12
+		// onde: Gamma12 = 2*Epsilon12
+		//   ou: Gamma12/25 = Epsilon12
 		return r;
 	}
 	
@@ -292,36 +314,59 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		return fYGIV;
 	}
 	
-	private IMatrix getD2FDS2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
+//	private IMatrix getD2FDS2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
+//		double qvm = Math.sqrt(3.0 *  this.getJ2(cv));
+//		IVector m = this.getYieldGradStress(am, mat, cv, previous);
+//		double normM = Math.sqrt(m.norm());
+//		IVector mUnit = new IVector(m.scale2(1.0/normM));
+//		Tensor a = new Tensor(2);
+//		a.setTensor(am.getActiveInternalVariablesTensor(mUnit));
+//		
+//		Tensor d = new Tensor(2);
+//		d.getTensor().setIdentity();
+//		Tensor i = new Tensor(4);
+//		i.setTensor((d.ikVECjl(d)).getTensor());
+//		
+//		Tensor aux = d.ijVECkl(d);
+//		Tensor aux1 = i.sub3(aux.scale2(1.0/3.0));
+//		Tensor aux2 = aux1.sub3(a.ijVECkl(a));
+//		Tensor d2fds2 = new Tensor(4);
+//		d2fds2 = aux2.scale2(3.0/(qvm*2.0));
+//		
+//		return am.reduceToMatrix(d2fds2);
+//	}
+	
+	protected IMatrix getD2FDS2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
 		double qvm = Math.sqrt(3.0 *  this.getJ2(cv));
-		Tensor m = this.getInelasticPotential(am, mat, cv);
+		Tensor m = this.getInelasticGrad(am, mat, cv);
 		double normM = Math.sqrt(m.ijDOTij(m).getElement(0, 0));
-		m.scale(1.0/normM);
-		Tensor i = new Tensor(4);
-		i.getTensor().setIdentity();
+		Tensor a = m.scale2(1.0/normM);
+		
 		Tensor d = new Tensor(2);
 		d.getTensor().setIdentity();
+		Tensor i = new Tensor(4);
+		i.setTensor((d.ikVECjl(d)).getTensor());
 		
 		Tensor aux = d.ijVECkl(d);
 		Tensor aux1 = i.sub3(aux.scale2(1.0/3.0));
-		Tensor aux2 = aux1.sub3(m.ijVECkl(m));
+		Tensor aux2 = aux1.sub3(a.ijVECkl(a));
 		Tensor d2fds2 = new Tensor(4);
 		d2fds2 = aux2.scale2(3.0/(qvm*2.0));
 		
 		return am.reduceToMatrix(d2fds2);
 	}
 	
-	private IMatrix getD2FDQ2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
+	protected IMatrix getD2FDQ2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
 		Tensor d2fdq2 = new Tensor(4);
 		return am.reduceToMatrix(d2fdq2);
 	}
 	
-	private IMatrix getD2FDSDQ(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
+	protected IMatrix getD2FDSDQ(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
 		Tensor d2fdsdq = new Tensor(4);
 		return am.reduceToMatrix(d2fdsdq);
 	}
 	
-	private IMatrix getD2FDQDS(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
+	protected IMatrix getD2FDQDS(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
 		Tensor d2fdqds = new Tensor(4);
 		return am.reduceToMatrix(d2fdqds);
 	}
@@ -367,7 +412,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		return heissian;
 	}
 	
-	public IMatrix getHeissianMatrix(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> cv, Material mat) {
+	protected IMatrix getHeissianMatrix(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> cv, Material mat) {
 		IMatrix d1 = this.getModuliTangentConsistent(am, mat, cv, null);
 		IMatrix c1 = am.getCompliance(mat.getPs());
 		int size = c1.getNumCol() + d1.getNumCol();
@@ -463,13 +508,8 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 	
 	@Override
 	protected Tensor getPlasticStrainsIncrements(IVector vector, AnalysisModel am) {
-		int size = am.getNumberOfInternalVariables();
-		IVector aux = new IVector(size);
-		for(int i=0;i<size;i++){
-			aux.setElement(i, vector.getElement(i));
-		}
 		Tensor dep = new Tensor(2);
-		dep.setTensor(am.getActiveInternalVariablesTensor(aux));
+		dep.setTensor(am.getActiveInternalVariablesTensor(vector));
 		return dep;
 	}
 
@@ -572,8 +612,8 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		Tensor denon = new Tensor(0);
 		denon.setElement(0, 0, 1.0);
 //		cv.put(SLFEPCMVonMises.DENON,1.0 );
-		cv.put(Degeneration.IVAR, new IVector(am.getInternalVariablesLabels().length));
-		cv.put(Degeneration.DIVAR, new IVector(am.getDualInternalVariablesLabels().length));
+		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
+		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
 	}
 
 	/** {@inheritDoc} */
@@ -586,43 +626,6 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		previous.put(SLFEPCMVonMises.PLASTIC_STRAIN, cv.get(SLFEPCMVonMises.PLASTIC_STRAIN));
 		previous.put(SLFEPCMVonMises.STRESS_TENSOR, cv.get(SLFEPCMVonMises.STRESS_TENSOR));
 		previous.put(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR, cv.get(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR));
-	}
-	
-	public HashMap<Object, Object> getCVClone(HashMap<Object, Object> cv1){
-		HashMap<Object, Object> cv = new HashMap<Object, Object>();
-		double f = (Double)cv1.get(SLFEPCMVonMises.LOADING_FUNCTION);
-		double pm = (Double)cv1.get(SLFEPCMVonMises.PLASTIC_MULTIPLIER);
-		double kappa = (Double)cv1.get(SLFEPCMVonMises.KAPPA);
-		Tensor ep = new Tensor((Tensor)(cv1.get(SLFEPCMVonMises.PLASTIC_STRAIN)));
-		Tensor sigma = new Tensor((Tensor)(cv1.get(SLFEPCMVonMises.STRESS_TENSOR)));
-		IVector alpha = new IVector((IVector)cv1.get(SLFEPCMVonMises.ALPHA));
-		IVector intVar = new IVector((IVector)cv1.get(SLFEPCMVonMises.INTERNAL_VARIABLES));
-		cv.put(SLFEPCMVonMises.LOADING_FUNCTION, f);
-		cv.put(SLFEPCMVonMises.PLASTIC_MULTIPLIER, pm);
-		cv.put(SLFEPCMVonMises.KAPPA, kappa);
-		cv.put(SLFEPCMVonMises.PLASTIC_STRAIN, ep);
-		cv.put(SLFEPCMVonMises.STRESS_TENSOR, sigma);
-		cv.put(SLFEPCMVonMises.ALPHA, alpha);
-		cv.put(SLFEPCMVonMises.INTERNAL_VARIABLES, intVar);
-		return cv;
-	}
-	public HashMap<Object, Object> getPRClone(HashMap<Object, Object> pr1){
-		HashMap<Object, Object> pr = new HashMap<Object, Object>();
-		double f = (Double)pr1.get(SLFEPCMVonMises.LOADING_FUNCTION);
-		double pm = (Double)pr1.get(SLFEPCMVonMises.PLASTIC_MULTIPLIER);
-		double kappa = (Double)pr1.get(SLFEPCMVonMises.KAPPA);
-		Tensor ep = new Tensor((Tensor)(pr1.get(SLFEPCMVonMises.PLASTIC_STRAIN)));
-		Tensor sigma = new Tensor((Tensor)(pr1.get(SLFEPCMVonMises.STRESS_TENSOR)));
-		IVector alpha = new IVector((IVector)pr1.get(SLFEPCMVonMises.ALPHA));
-		IVector intVar = new IVector((IVector)pr1.get(SLFEPCMVonMises.INTERNAL_VARIABLES));
-		pr.put(SLFEPCMVonMises.LOADING_FUNCTION, f);
-		pr.put(SLFEPCMVonMises.PLASTIC_MULTIPLIER, pm);
-		pr.put(SLFEPCMVonMises.KAPPA, kappa);
-		pr.put(SLFEPCMVonMises.PLASTIC_STRAIN, ep);
-		pr.put(SLFEPCMVonMises.STRESS_TENSOR, sigma);
-		pr.put(SLFEPCMVonMises.ALPHA, alpha);
-		pr.put(SLFEPCMVonMises.INTERNAL_VARIABLES, intVar);
-		return pr;
 	}
 	
 }

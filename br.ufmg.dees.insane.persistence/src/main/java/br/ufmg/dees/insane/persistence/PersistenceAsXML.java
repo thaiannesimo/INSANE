@@ -378,7 +378,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 	/** The OMElement (root xml element=insane) which will be serialized. */
 	private static OMElement docOutput;
 
-	private static HashMap<String, HalfEdgeDataStructure> data;
+	private static HashMap<String, HalfEdgeDataStructure> crossSectionData;
 
 	/**
 	 * Initialize this persistence.
@@ -5840,10 +5840,17 @@ public class PersistenceAsXML implements Persistence, Observer {
 				}
 
 				if (dg instanceof CrossSection) {
-					HalfEdgeDataStructure dataStructure = data.get(dg.getLabel());
-
+					
+					HalfEdgeDataStructure dataStructure; 
+					if(crossSectionData!=null){
+						dataStructure = crossSectionData.get(dg.getLabel());
+					} else{
+						dataStructure = null;
+					}
+					
 					// checks if the crosssection was created with the editor
-					if (!dataStructure.equals(null)) {
+					if (dataStructure!=null) {
+						
 						OMElement elmDegenerationGeometry = fac.createOMElement("DegenerationGeometry", "http://www.dees.ufmg.br", null);
 						elmDegeneration.addChild(elmDegenerationGeometry);
 						elmDegenerationGeometry.addAttribute("label", "" + dg.getLabel(), null);
@@ -6775,7 +6782,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 				// computing elements internal variables, dual internal variables and the nodes naturals coords.
 				IMatrix intVar;
 				IMatrix intDualVar;
-				if(this.getSolution() instanceof EquilibriumPath){
+				if(this.getSolution() instanceof EquilibriumPath && !(elm.getAnalysisModel() instanceof EulerSpaceFrame) && !(elm.getAnalysisModel() instanceof TimoSpaceFrame)
+						&& !(elm.getAnalysisModel() instanceof MZCKirchhoffPlate) && !(elm.getAnalysisModel() instanceof ReissnerMindlinPlate)){
 					intVar = elm.getExtrapolatedNodalPointInternalVariables();
 					intDualVar = elm.getExtrapolatedNodalPointDualInternalVariables();
 				} else{
@@ -7638,14 +7646,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 	 * @return the data
 	 */
 	public static HashMap<String, HalfEdgeDataStructure> getData() {
-		return data;
+		return crossSectionData;
 	}
 
 	/**
 	 * @param data the data to set
 	 */
 	public static void setData(HashMap<String, HalfEdgeDataStructure> data) {
-		PersistenceAsXML.data = data;
+		PersistenceAsXML.crossSectionData = data;
 	}
 
 	/**

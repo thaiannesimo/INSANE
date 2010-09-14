@@ -1070,7 +1070,7 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public IMatrix getExtrapolatedNodalPointDualInternalVariables() throws Exception {
 		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
-		IMatrix allValues = new IMatrix(this.analysisModel.getNumberOfInternalVariables(), this.degenerations.size());
+		IMatrix allValues = new IMatrix(this.analysisModel.getNumberOfDualInternalVariables(), this.degenerations.size());
 		for (int i = 0; i < this.degenerations.size(); i++) {
 			Degeneration dg = (this.degenerations.get(i));
 			coords.add(dg.getRepresentation().getNaturalcoords());
@@ -1080,7 +1080,7 @@ public abstract class Element implements java.io.Serializable {
 				allValues.setElement(j, i, iv.getElement(j));
 			}
 		}
-		IMatrix values = new IMatrix(this.analysisModel.getNumberOfInternalVariables(), this.incidence.size());
+		IMatrix values = new IMatrix(this.analysisModel.getNumberOfDualInternalVariables(), this.incidence.size());
 		for (int i = 0; i < allValues.getNumRow(); i++) {
 			ArrayList<Double> a = allValues.getRow(i);
 			IVector extrapolated = extrapolatesToNodes(coords, a);

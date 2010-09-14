@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MazarsDamage;
 import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
@@ -433,6 +434,9 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 
 		cv.put(SLFICMMazars.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFICMMazars.KAPPA, k0);
+		
+		cv.put(Degeneration.IVAR, new IVector(am.getInternalVariablesLabels().length));
+		cv.put(Degeneration.DIVAR, new IVector(am.getDualInternalVariablesLabels().length));
 	}
 
 	/** {@inheritDoc} */

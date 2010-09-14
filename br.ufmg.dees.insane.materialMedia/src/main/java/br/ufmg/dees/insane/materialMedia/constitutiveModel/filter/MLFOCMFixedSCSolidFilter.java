@@ -30,6 +30,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SmearedCrackingConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
@@ -1274,6 +1275,8 @@ public class MLFOCMFixedSCSolidFilter extends OrthotropicConstitutiveModelFilter
 		previous.put(MLFOCMFixedSCSolidFilter.LOADING_FUNCTION_2, 0.0);
 		previous.put(MLFOCMFixedSCSolidFilter.LOADING_FUNCTION_3, 0.0);
 		
+		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
+		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
 	}
 
 	/** {@inheritDoc} */

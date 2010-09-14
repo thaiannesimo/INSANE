@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
@@ -342,6 +343,9 @@ public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFil
 
 		cv.put(SLFOCMSODamageDeBorstFilter.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFOCMSODamageDeBorstFilter.KAPPA, k0);
+		
+		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
+		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
 	}
 
 	/** {@inheritDoc} */
