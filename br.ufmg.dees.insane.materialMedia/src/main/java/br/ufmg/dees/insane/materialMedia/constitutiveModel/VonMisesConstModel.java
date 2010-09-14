@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MicromorphicMaterial;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -163,6 +164,9 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
 		cv.put(ElastoPlasticConstModel.DFDSIG, new IVector(am.getNumberOfDualInternalVariables()));
 		cv.put(ElastoPlasticConstModel.DFDQ, new IVector(((Integer) cv.get(ElastoPlasticConstModel.DIMA))));
 		cv.put(ElastoPlasticConstModel.DENOM, new Double(0.0));
+		
+		cv.put(Degeneration.IVAR, new IVector(am.getInternalVariablesLabels().length));
+		cv.put(Degeneration.DIVAR, new IVector(am.getDualInternalVariablesLabels().length));
 	}
 
 	/** {@inheritDoc} */
