@@ -591,13 +591,13 @@ public class InternalInterfacePostpJOGL extends InsaneInternalInterface implemen
 		// SelectCommand(this));
 		// (this.view).getDrawingArea().setRightClickedCommand(new
 		// PopUpCommand(this));
-		((PostpJOGLView) this.view).getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
+//		((PostpJOGLView) this.view).getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
 		// (this.view).getDrawingArea().setMouseWheelDraggedCmd(new
 		// SetWheelMoveMouseCommand(this));
 		// this.getView().getViewState().setDistort(false);
 		// this.getView().getDrawingArea().setDistort(false);
 		// ((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).compose();
-		((DrawingAreaJOGL) ((PostpJOGLView) this.view).getDrawingAreaJOGL()).recompose();
+//		((DrawingAreaJOGL) ((PostpJOGLView) this.view).getDrawingAreaJOGL()).recompose();
 	}
 
 	/** {@inheritDoc} */

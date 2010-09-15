@@ -77,7 +77,8 @@ public class StepBackwardCommand implements Command {
 			this.parent.setStep((this.parent.getPostpModel().getModelList().get(cont)).getModel());
 		}
 		InternalInterfacePostpJOGL.getCurrentStepField().setValue(cont);
-		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
+		((IViewJOGL) this.parent.getView()).getControllerJOGL().compose();
+		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
 	}
 
 	/** {@inheritDoc} */

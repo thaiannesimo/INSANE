@@ -46,7 +46,9 @@ public class AnimationStartStepCommand implements Command {
 
 	private InternalInterfacePostpJOGL parent;
 	private Thread thread;
-
+	StepForwardCommand sf = new StepForwardCommand();
+	StepBackwardCommand sb = new StepBackwardCommand();
+	
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
@@ -94,6 +96,12 @@ public class AnimationStartStepCommand implements Command {
 //			String message = "You must set Deformed shape!";
 //			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
 //		}
+		
+		StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(parent);
+		start.setSF(sf);
+		thread = new Thread(start);
+thread.start();
+		
 	}
 
 	/** {@inheritDoc} */
@@ -143,7 +151,7 @@ public class AnimationStartStepCommand implements Command {
  * @author Samuel Silva Penna, Roque Pitangueira
  * @since December 2006
  */
-class StartStaticEquilibriumPath implements Runnable {
+class StartStaticEquilibriumPath extends Thread{
 
 	private InternalInterfacePostpJOGL parent;
 	private PostpModel postpModel = new PostpModel();
@@ -151,6 +159,7 @@ class StartStaticEquilibriumPath implements Runnable {
 	private DecimalFormat fmt = new DecimalFormat();
 	private ArrayList<String> steps;
 	private StepPostp current;
+	private StepForwardCommand sf;
 
 	/**
 	 * The Constructor method for this class.
@@ -162,6 +171,29 @@ class StartStaticEquilibriumPath implements Runnable {
 
 	/** {@inheritDoc} */
 	public synchronized void run() {
+		while (true) {
+			int index = (int)InternalInterfacePostpJOGL.getCurrentStepField().getValue();
+			int cont = (int) InternalInterfacePostpJOGL.getCurrentStepField().getValue();
+			if (index == this.parent.getPostpModel().getModelList().size() - 1) {
+				cont = 0;
+				InternalInterfacePostpJOGL.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
+				this.parent.setStep((this.parent.getPostpModel().getModelList().get(index)).getModel());
+			} else {
+				cont += 1;
+				InternalInterfacePostpJOGL.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
+				this.parent.setStep((this.parent.getPostpModel().getModelList().get(cont)).getModel());
+			}
+			InternalInterfacePostpJOGL.getCurrentStepField().setValue(cont);
+			((IViewJOGL) this.parent.getView()).getControllerJOGL().compose();
+			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
+
+			try {
+				Thread.sleep(100);
+			} catch (Exception e) {
+
+			}
+		}
+		
 //		int index = 0;
 //		int cont = 0;
 //		String stepLabel;
@@ -314,6 +346,22 @@ class StartStaticEquilibriumPath implements Runnable {
 	 */
 	public void setCurrent(StepPostp current) {
 		this.current = current;
+	}
+
+	/**
+	 * Return the Command.
+	 * @return the cmd the Command.
+	 */
+	public StepForwardCommand getSF() {
+		return sf;
+	}
+
+	/**
+	 * Set the Command to cmd.
+	 * @param cmd the cmd to set
+	 */
+	public void setSF(StepForwardCommand sf) {
+		this.sf = sf;
 	}
 
 } // End of this thread

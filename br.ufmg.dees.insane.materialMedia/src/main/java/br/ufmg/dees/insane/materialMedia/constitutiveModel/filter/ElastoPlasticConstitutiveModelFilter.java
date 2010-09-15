@@ -46,7 +46,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 	/** The tolerance used to verify plastification.*/ 
 	private final double tol = 0.00000001; 
 	/** The number maximum of iteractions.*/ 
-	private final int maxIte = 30;
+	private final int maxIte = 100;
 	private boolean conv = false;
 
 	public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
@@ -111,7 +111,6 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 			Tensor elasticTensor = this.getElasticTensor(am, mat, cv);
 			Tensor sigma = elasticTensor.ijklDOTkl(elasticStrain);
 			cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, sigma);
-//			IVector s = am.getActiveDualInternalVariablesVector(sigma.getTensor());
 			// computing hardening law
 			IVector q = this.getInternalVariables(am, mat, cv, previous);
 			cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
@@ -143,15 +142,13 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 			// 3. Computing the elastic moduli and the tangent consistent moduli and the inverse of [A] matrix
 			// Tensor compliance = this.getComplianceTensor(am, mat, cv);
 			IMatrix d = this.getModuliTangentConsistent(am, mat, cv, previous);
-			IMatrix invA =  this.getHeissianMatrix2(d, am, mat, cv, previous);
-//			IMatrix invA =  this.getHeissianMatrix(am.getActiveDualInternalVariablesVector(sigma.getTensor()), q, am, cv, mat);
+			IMatrix invA =  this.getHeissianMatrix(d, am, mat, cv, previous);
 			IMatrix a = invA.inverse();
 
 			// 4. Computing the increment of consistency parameter
 			IVector yieldGrad = this.getYieldGrad(am, mat, cv, previous);
 			double aux1 = f - yieldGrad.dot(a.mul(r));
 			double aux2 = yieldGrad.dot(a.mul(yieldGrad));
-//			cv.put(SLFEPCMVonMises.DENON, aux2);
 			double d2Gamma = aux1 / aux2;
 
 			// 5. Obtain incremental plastic strains and internal variables
@@ -176,18 +173,8 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 			k++;
 		}while(!conv);
 		
-//		if(conv&&k!=0&&((Double)cv.get(SLFEPCMVonMises.PLASTIC_MULTIPLIER))>0){
-//			IMatrix algor = (IMatrix)cv.get(SLFEPCMVonMises.ALGOR_MOD);
-//			IMatrix inv = algor.inverse();
-//			cv.put(SLFEPCMVonMises.ALGOR_MOD, inv);
-////			cv.put(SLFEPCMVonMises.ALPHA, alpha);
-////			cv.put(SLFEPCMVonMises.PLASTIC_STRAIN, plasticStrain);
-//		} 
-//			else if(conv){
-			cv.put(SLFEPCMVonMises.ALPHA, alpha);
-			cv.put(SLFEPCMVonMises.PLASTIC_STRAIN, plasticStrain);
-//		}
-		
+		cv.put(SLFEPCMVonMises.ALPHA, alpha);
+		cv.put(SLFEPCMVonMises.PLASTIC_STRAIN, plasticStrain);
 		
 	}//end of "closest point" method
 	
@@ -196,8 +183,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 	protected abstract IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 	protected abstract IVector getYieldGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 	protected abstract IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
-	protected abstract IMatrix getHeissianMatrix2(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
-	protected abstract IMatrix  getHeissianMatrix(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> cv, Material mat);
+	protected abstract IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 	protected abstract IMatrix getOperator(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 	protected abstract Tensor getPlasticStrainsIncrements(IVector vector, AnalysisModel am);
 	protected abstract IVector getInternalVariblesIncrements(IVector vector, AnalysisModel am);

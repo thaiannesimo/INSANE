@@ -230,7 +230,7 @@ public class PostpJOGLController extends ControllerJOGL {
 
 	/** {@inheritDoc} */
 	@Override
-	public void display(GLAutoDrawable drawable) {
+	public synchronized void display(GLAutoDrawable drawable) {
 		boolean temp = true; 
 		boolean reset = false;
 		if(this.view.getViewStateJOGL().isInAction()){
