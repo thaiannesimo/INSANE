@@ -146,7 +146,7 @@ public class Hexahedral extends ParametricElement {
 		IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
 		IVector values = new IVector(nodeNatCoords.getNumCol());
 		for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
-			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i));
+			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i), nodeNatCoords.getElement(2, i));
 			values.setElement(i, extra.extrapolateTo(p));
 		}
 		return values;

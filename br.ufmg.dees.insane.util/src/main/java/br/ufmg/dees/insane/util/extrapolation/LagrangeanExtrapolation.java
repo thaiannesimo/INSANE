@@ -126,7 +126,8 @@ public abstract class LagrangeanExtrapolation {
 		int cont = 0;
 		for (int i = 0; i < num; i++) {
 			for (int j = 0; j < num; j++) {
-				g.setElement(i, j, fi(this.naturalCoords.get(cont)).getElement(0, j));
+				IMatrix fi = fi(this.naturalCoords.get(cont));
+				g.setElement(i, j, fi.getElement(0, j));
 			}
 			cont++;
 		}
