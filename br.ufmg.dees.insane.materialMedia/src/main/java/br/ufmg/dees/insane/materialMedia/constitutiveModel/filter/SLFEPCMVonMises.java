@@ -81,13 +81,16 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		// 					            authors: Souza Neto; Peric; Owen 
 		Tensor sig = new Tensor((Tensor)cv.get(SLFEPCMVonMises.STRESS_TENSOR));
 		double trSig = sig.getElement(0, 0)+sig.getElement(1, 1)+sig.getElement(2, 2);
-		Tensor d = new Tensor(2);
-		d.getTensor().setIdentity();
-		d.scale(-(1.0/3.0)*trSig);
-		Tensor s = sig.add2(d);
-		double norm = Math.sqrt(s.ijDOTij(s).getElement(0, 0));
-		s.scale(Math.sqrt(3.0/2.0)*(1.0/norm));
-		return s;
+		if(trSig!=0){
+			Tensor d = new Tensor(2);
+			d.getTensor().setIdentity();
+			d.scale(-(1.0/3.0)*trSig);
+			Tensor s = sig.add2(d);
+			double norm = Math.sqrt(s.ijDOTij(s).getElement(0, 0));
+			s.scale(Math.sqrt(3.0/2.0)*(1.0/norm));
+			return s;
+		}
+		return sig;
 	}
 	/** {@inheritDoc} */
 	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
@@ -156,27 +159,76 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		return q;
 	}
 	
+//	protected IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
+//		double dGamma = (Double)cv.get(SLFEPCMVonMises.PLASTIC_MULTIPLIER);
+//		IVector fYG = this.getYieldGrad(am, mat, cv, previous);
+//		fYG.scale(dGamma);
+//
+//		Tensor pPS = (Tensor)previous.get(SLFEPCMVonMises.PLASTIC_STRAIN);
+//		Tensor cPS = (Tensor)cv.get(SLFEPCMVonMises.PLASTIC_STRAIN);
+//		cPS = cPS.scale2(-1.0);
+//		IVector pAlpha = (IVector)previous.get(SLFEPCMVonMises.ALPHA);
+//		IVector cAlpha = (IVector)cv.get(SLFEPCMVonMises.ALPHA);
+//		cAlpha = cAlpha.scale2(-1.0);
+//		
+//		int size = am.getNumberOfInternalVariables()+this.getNumHardeningInternalVariables();
+//		
+//		IVector vPPS = new IVector(4);
+////		for(int i=0;i<size;i++){
+////			vPPS.setElement(0, pPS.getElement(0, 0));
+////		}
+//		
+//		
+//		vPPS.setElement(0, pPS.getElement(0, 0));
+//		vPPS.setElement(1, pPS.getElement(1, 1));
+//		vPPS.setElement(2, 2.0*pPS.getElement(0, 1));
+//		vPPS.setElement(3, pAlpha.getElement(0));
+//		IVector vCPS = new IVector(4);
+//		vCPS.setElement(0, cPS.getElement(0, 0));
+//		vCPS.setElement(1, cPS.getElement(1, 1));
+//		vCPS.setElement(2, 2.0*cPS.getElement(0, 1));
+//		vCPS.setElement(3, cAlpha.getElement(0));
+//		
+//		IVector r = new IVector(fYG.getSize());
+//		IVector aux1 = vCPS.add2(vPPS);
+//		r = aux1.add2(fYG);
+//		
+//		IVector aaa = this.getResidualPlasticFlow2(am, mat, cv, previous);
+//		
+//		return r;
+//	}
+	
 	protected IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
 		double dGamma = (Double)cv.get(SLFEPCMVonMises.PLASTIC_MULTIPLIER);
 		IVector fYG = this.getYieldGrad(am, mat, cv, previous);
 		fYG.scale(dGamma);
 
-		Tensor pPS = (Tensor)previous.get(SLFEPCMVonMises.PLASTIC_STRAIN);
-		Tensor cPS = (Tensor)cv.get(SLFEPCMVonMises.PLASTIC_STRAIN);
+		IVector pPS = am.getActiveInternalVariablesVector(((Tensor)previous.get(SLFEPCMVonMises.PLASTIC_STRAIN)).getTensor());
+		IVector cPS = am.getActiveInternalVariablesVector(((Tensor)cv.get(SLFEPCMVonMises.PLASTIC_STRAIN)).getTensor());
 		cPS = cPS.scale2(-1.0);
+		
 		IVector pAlpha = (IVector)previous.get(SLFEPCMVonMises.ALPHA);
 		IVector cAlpha = (IVector)cv.get(SLFEPCMVonMises.ALPHA);
 		cAlpha = cAlpha.scale2(-1.0);
-		IVector vPPS = new IVector(4);
-		vPPS.setElement(0, pPS.getElement(0, 0));
-		vPPS.setElement(1, pPS.getElement(1, 1));
-		vPPS.setElement(2, 2.0*pPS.getElement(0, 1));
-		vPPS.setElement(3, pAlpha.getElement(0));
-		IVector vCPS = new IVector(4);
-		vCPS.setElement(0, cPS.getElement(0, 0));
-		vCPS.setElement(1, cPS.getElement(1, 1));
-		vCPS.setElement(2, 2.0*cPS.getElement(0, 1));
-		vCPS.setElement(3, cAlpha.getElement(0));
+		
+		int size = am.getNumberOfInternalVariables()+this.getNumHardeningInternalVariables();
+		
+		IVector vPPS = new IVector(size);
+		for(int i=0;i<am.getNumberOfInternalVariables();i++){
+			vPPS.setElement(i, pPS.getElement(i));
+		}
+		for(int i = am.getNumberOfInternalVariables();i<size;i++){
+			vPPS.setElement(i, pAlpha.getElement(i-am.getNumberOfInternalVariables()));
+		}
+	
+		IVector vCPS = new IVector(size);
+		for(int i=0;i<am.getNumberOfInternalVariables();i++){
+			vCPS.setElement(i, cPS.getElement(i));
+		}
+		for(int i = am.getNumberOfInternalVariables();i<size;i++){
+			vCPS.setElement(i, cAlpha.getElement(i-am.getNumberOfInternalVariables()));
+		}
+	
 		
 		IVector r = new IVector(fYG.getSize());
 		IVector aux1 = vCPS.add2(vPPS);

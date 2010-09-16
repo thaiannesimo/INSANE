@@ -162,6 +162,35 @@ public class PlaneStrainSmearedCracking extends Plane implements Serializable {
 	
 	/** {@inheritDoc} */
 	@Override
+	public Tensor getComplianceTensor(IMatrix e) {
+		Tensor c = new Tensor(4);
+		c.setZero();
+
+		double ex  = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+
+		double vyx = e.getElement(1, 0);
+		double ey  = e.getElement(1, 1);
+
+		double gxy = e.getElement(3, 3);
+
+		// all non-zero elastic constants are set
+		c.setElement(0, 0, 1.0/ex);
+		c.setElement(1, 1, -vyx/ey);
+
+		c.setElement(3, 3, -vxy/ex);
+		c.setElement(4, 4, 1.0/ ey);
+
+		c.setElement(0, 4, 1.0/gxy);
+		c.setElement(1, 3, 1.0/gxy);
+		c.setElement(4, 0, 1.0/gxy);
+		c.setElement(3, 1, 1.0/gxy);
+	
+		return c;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix s = new IMatrix(3,3);
 		s.setZero();

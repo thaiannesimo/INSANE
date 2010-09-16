@@ -724,7 +724,7 @@ public class MLFOCMFixedSCAxisymmetricFilter extends OrthotropicConstitutiveMode
 		cv.put(MLFOCMFixedSCAxisymmetricFilter.DW_3, 0.0);
 
 		cv.put(MLFOCMFixedSCAxisymmetricFilter.STRAIN_EIGENVALUES, new Tensor(2));
-		cv.put(MLFOCMFixedSCAxisymmetricFilter.TRANSFORMATION_MATRIX, new IMatrix(3, 3));
+		cv.put(MLFOCMFixedSCAxisymmetricFilter.TRANSFORMATION_MATRIX, new IMatrix(4, 4));
 		
 		cv.put(MLFOCMFixedSCAxisymmetricFilter.IS_DAMAGE, false);
 		
@@ -743,7 +743,7 @@ public class MLFOCMFixedSCAxisymmetricFilter extends OrthotropicConstitutiveMode
 		previous.put(MLFOCMFixedSCAxisymmetricFilter.DW_3, 0.0);
 
 		previous.put(MLFOCMFixedSCAxisymmetricFilter.STRAIN_EIGENVALUES, new Tensor(2));
-		previous.put(MLFOCMFixedSCAxisymmetricFilter.TRANSFORMATION_MATRIX, new IMatrix(3, 3));
+		previous.put(MLFOCMFixedSCAxisymmetricFilter.TRANSFORMATION_MATRIX, new IMatrix(4, 44));
 		
 		previous.put(MLFOCMFixedSCAxisymmetricFilter.IS_DAMAGE, false);
 		

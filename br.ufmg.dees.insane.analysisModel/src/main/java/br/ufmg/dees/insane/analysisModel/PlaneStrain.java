@@ -74,21 +74,23 @@ public class PlaneStrain extends Plane implements Serializable {
 
 		double gxy = e.getElement(3, 3);
 
-		// all non-zero elastic constants are set
 		c.setElement(0, 0, 1.0/ex);
 		c.setElement(0, 1, -vyx/ey);
-		c.setElement(0, 2, -vzx/ez);
+		c.setElement(0, 2, 0.0);
+		c.setElement(0, 3, -vzx/ez);
 
 		c.setElement(1, 0, -vxy/ex);
 		c.setElement(1, 1, 1.0/ ey);
-		c.setElement(1, 2, -vzy/ez);
+		c.setElement(1, 2, 0.0);
+		c.setElement(1, 3, -vzy/ez);
 
-		c.setElement(2, 0, -vxz/ex);
-		c.setElement(2, 1, -vyz/ey);
-		c.setElement(2, 2,  1.0/ ey);
+		c.setElement(3, 0, -vxz/ex);
+		c.setElement(3, 1, -vyz/ey);
+		c.setElement(3, 2,  0.0);
+		c.setElement(3, 3,  1.0/ ez);
 
-		c.setElement(3, 3, 1.0/gxy);
-
+		c.setElement(2, 2, 1.0/gxy);
+		
 		return c;
 	}
 	
@@ -123,9 +125,12 @@ public class PlaneStrain extends Plane implements Serializable {
 
 		c.setElement(6, 6, -vxz/ex);
 		c.setElement(7, 7, -vyz/ey);
-		c.setElement(8, 8,  1.0/ ey);
+		c.setElement(8, 8,  1.0/ ez);
 
 		c.setElement(0, 4, 1.0/gxy);
+		c.setElement(1, 3, 1.0/gxy);
+		c.setElement(4, 0, 1.0/gxy);
+		c.setElement(3, 1, 1.0/gxy);
 	
 		return c;
 	}
@@ -234,6 +239,9 @@ public class PlaneStrain extends Plane implements Serializable {
 		s.setElement(8, 8, k * cz * ez);
 
 		s.setElement(0, 4, gxy);
+		s.setElement(1, 3, gxy);
+		s.setElement(4, 0, gxy);
+		s.setElement(3, 1, gxy);
 
 		return s;
 	}
@@ -380,16 +388,18 @@ public class PlaneStrain extends Plane implements Serializable {
 		tensor.setElement(0, 1, a.getElement(2) / 2.0);
 		tensor.setElement(1, 1, a.getElement(1));
 		tensor.setElement(1, 0, a.getElement(2) / 2.0);
+		tensor.setElement(2, 2, a.getElement(3));
 		return tensor;
 	}
 	
 	/** {@inheritDoc} */
 	@Override
 	public IVector getActiveInternalVariablesVector(IMatrix a) {
-		IVector vec = new IVector(3);
+		IVector vec = new IVector(4);
 		vec.setElement(0, a.getElement(0, 0));
 		vec.setElement(1, a.getElement(1, 1));
 		vec.setElement(2, a.getElement(0, 1) * 2.0);
+		vec.setElement(3, a.getElement(2, 2));
 		return vec;
 	}
 	
@@ -402,16 +412,18 @@ public class PlaneStrain extends Plane implements Serializable {
 		tensor.setElement(0, 1, a.getElement(2));
 		tensor.setElement(1, 1, a.getElement(1));
 		tensor.setElement(1, 0, a.getElement(2));
+		tensor.setElement(2, 2, a.getElement(3));
 		return tensor;
 	}
 	
 	/** {@inheritDoc} */
 	@Override
 	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
-		IVector vec = new IVector(3);
+		IVector vec = new IVector(4);
 		vec.setElement(0, a.getElement(0, 0));
 		vec.setElement(1, a.getElement(1, 1));
 		vec.setElement(2, a.getElement(0, 1));
+		vec.setElement(3, a.getElement(2, 2));
 		return vec;
 	}
 

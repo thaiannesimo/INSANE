@@ -203,8 +203,19 @@ public class Solid extends AnalysisModel implements Serializable {
 		c.setElement(8, 8,  1.0/ ey);
 
 		c.setElement(0, 4, 1.0/gxy);
+		c.setElement(1, 3, 1.0/gxy);
+		c.setElement(4, 0, 1.0/gxy);
+		c.setElement(3, 1, 1.0/gxy);
+		
 		c.setElement(0, 8, 1.0/gxz);
+		c.setElement(2, 6, 1.0/gxz);
+		c.setElement(8, 0, 1.0/gxz);
+		c.setElement(6, 2, 1.0/gxz);
+		
 		c.setElement(4, 8, 1.0/gyz);
+		c.setElement(5, 7, 1.0/gyz);
+		c.setElement(8, 4, 1.0/gyz);
+		c.setElement(7, 5, 1.0/gyz);
 		
 		return c;
 	}
@@ -301,10 +312,21 @@ public class Solid extends AnalysisModel implements Serializable {
 		s.setElement(6, 6, (vxz + vxy * vyz) / (ex * ey * delta));
 		s.setElement(7, 7, (vyz + vxz * vyx) / (ex * ey * delta));
 		s.setElement(8, 8, (1 - vxy * vyx) / (ex * ey * delta));
-
+		
 		s.setElement(0, 4, gxy);
+		s.setElement(1, 3, gxy);
+		s.setElement(4, 0, gxy);
+		s.setElement(3, 1, gxy);
+		
 		s.setElement(0, 8, gxz);
+		s.setElement(2, 6, gxz);
+		s.setElement(8, 0, gxz);
+		s.setElement(6, 2, gxz);
+		
 		s.setElement(4, 8, gyz);
+		s.setElement(5, 7, gyz);
+		s.setElement(8, 4, gyz);
+		s.setElement(7, 5, gyz);
 
 		return s;
 	}

@@ -66,18 +66,7 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 			if(((Double)cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) == 0.0){
 				tangentOperator = new Tensor(secantOperator);
 				r = am.reduceToMatrix(tangentOperator);
-//				r = (am.getDualInternalVariablesOperator(mat.getPt()));
 			}else{
-//				IMatrix algorMod = (IMatrix) cv.get(ElastoPlasticConstitutiveModelFilter.ALGOR_MOD);
-//				IVector v1 = ((SLFEPCMVonMises)this.getFilter()).getYieldGradStress(am, mat, cv, null);
-//				IVector aux = algorMod.mul(v1);
-//				r = new IMatrix(algorMod.getNumRow(),algorMod.getNumCol());
-//				for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
-//					for (int j = 0; j < am.getNumberOfDualInternalVariables(); j++) {
-//						r.setElement(i, j, algorMod.getElement(i, j) - ((aux.getElement(i) * aux.getElement(j))*hardSoft) );
-//					}
-//				}
-//				System.out.println("ln");
 				Tensor aux = delta.scale2(hardSoft);
 				Tensor aux1 = secantOperator.add2(aux);
 				tangentOperator = new Tensor(aux1);

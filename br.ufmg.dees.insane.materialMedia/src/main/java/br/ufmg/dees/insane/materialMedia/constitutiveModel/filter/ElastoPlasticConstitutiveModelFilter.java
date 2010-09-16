@@ -55,8 +55,6 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 	public static final String STRESS_TENSOR = "STRESS_TENSOR";
 	public static final String INTERNAL_VARIABLES = "INTERNAL_VARIABLES";
 	public static final String KAPPA = "KAPPA";
-//	public static final String ALGOR_MOD = "ALGOR_MOD";
-//	public static final String DENON = "DENON";
 
 	/** Constructs this Constitutive Model. */
 	public ElastoPlasticConstitutiveModelFilter() {
@@ -140,7 +138,6 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 			}
 
 			// 3. Computing the elastic moduli and the tangent consistent moduli and the inverse of [A] matrix
-			// Tensor compliance = this.getComplianceTensor(am, mat, cv);
 			IMatrix d = this.getModuliTangentConsistent(am, mat, cv, previous);
 			IMatrix invA =  this.getHeissianMatrix(d, am, mat, cv, previous);
 			IMatrix a = invA.inverse();

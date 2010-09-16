@@ -1245,7 +1245,7 @@ public class MLFOCMFixedSCSolidFilter extends OrthotropicConstitutiveModelFilter
 		cv.put(MLFOCMFixedSCSolidFilter.DW_3, 0.0);
 
 		cv.put(MLFOCMFixedSCSolidFilter.STRAIN_EIGENVALUES, new Tensor(2));
-		cv.put(MLFOCMFixedSCSolidFilter.TRANSFORMATION_MATRIX, new IMatrix(3, 3));
+		cv.put(MLFOCMFixedSCSolidFilter.TRANSFORMATION_MATRIX, new IMatrix(6, 6));
 		
 		cv.put(MLFOCMFixedSCSolidFilter.IS_DAMAGE, false);
 		
@@ -1264,7 +1264,7 @@ public class MLFOCMFixedSCSolidFilter extends OrthotropicConstitutiveModelFilter
 		previous.put(MLFOCMFixedSCSolidFilter.DW_3, 0.0);
 
 		previous.put(MLFOCMFixedSCSolidFilter.STRAIN_EIGENVALUES, new Tensor(2));
-		previous.put(MLFOCMFixedSCSolidFilter.TRANSFORMATION_MATRIX, new IMatrix(3, 3));
+		previous.put(MLFOCMFixedSCSolidFilter.TRANSFORMATION_MATRIX, new IMatrix(6, 6));
 		
 		previous.put(MLFOCMFixedSCSolidFilter.IS_DAMAGE, false);
 		

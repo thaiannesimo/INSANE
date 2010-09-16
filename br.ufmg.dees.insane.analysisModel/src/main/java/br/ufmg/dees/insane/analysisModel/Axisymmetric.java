@@ -131,7 +131,10 @@ public class Axisymmetric extends Plane implements Serializable {
 		c.setElement(8, 8,  1.0/ ey);
 
 		c.setElement(0, 4, 1.0/gxy);
-	
+		c.setElement(1, 3, 1.0/gxy);
+		c.setElement(4, 0, 1.0/gxy);
+		c.setElement(3, 1, 1.0/gxy);
+		
 		return c;
 	}
 	
@@ -270,7 +273,10 @@ public class Axisymmetric extends Plane implements Serializable {
 		s.setElement(8, 8, k * cz * ez);
 
 		s.setElement(0, 4, gxy);
-
+		s.setElement(1, 3, gxy);
+		s.setElement(0, 4, gxy);
+		s.setElement(3, 1, gxy);
+		
 		return s;
 	}
 	

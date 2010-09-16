@@ -40,7 +40,6 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 
 /**
  * A class representing ElastoPlasticConstModel.
@@ -226,35 +225,25 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 		IMatrix invA = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)), ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
 		ep = ((IVector) ((IVector) previous.get(ElastoPlasticConstModel.PLASTIC_DEFORM)).clone());
 		alpha = ((IVector) this.getInternalVar(mat, previous, hm).clone());
-		LinearEquationSystems sel = new LinearEquationSystems();
+//		LinearEquationSystems sel = new LinearEquationSystems();
 		int k = 0;
 		do {
-//			System.out.println("****************************************************");
-//			System.out.println();
-//			System.out.println("TotalStrains: \n"+et+"\n");
-//			System.out.println("PlasticStrains: \n"+ep+"\n");
 			ee.sub(et, ep);
-//			System.out.println("ElasticStrains: \n"+ee+"\n");
 			stress.mul(c, ee);
-//			System.out.println("Stress: \n"+stress+"\n");
 			q = internalVarStress(alpha, mat, hm);
-//			System.out.println("internalVar: \n"+q+"\n");
 			f = this.yieldFunction(stress, q, am, mat);
-//			System.out.println("LoadingFunction: \n"+f+"\n");
 			if (k == 0 && f <= epTol) {
 				break;
 			}
 			
 			this.yieldGradStress(stress, q, am, hm);
 			this.yieldGradIntVar(stress, q, mat, hm);
-//			System.out.println("YieldGrad: \n"+hm.get(ElastoPlasticConstModel.DFDSIG)+" "+hm.get(ElastoPlasticConstModel.DFDQ)+"\n");
 			for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
 				r.setElement(i, -ep.getElement(i) + ((IVector) previous.get(ElastoPlasticConstModel.PLASTIC_DEFORM)).getElement(i) + ((Double) hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue() * ((IVector) hm.get(ElastoPlasticConstModel.DFDSIG)).getElement(i));
 			}
 			for (int i = 0; i < this.getNumInternalVar(mat); i++) {
 				r.setElement(i + am.getNumberOfDualInternalVariables(), -alpha.getElement(i) + this.getInternalVar(mat, previous, hm).getElement(i) + ((Double) hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue() * ((IVector) hm.get(ElastoPlasticConstModel.DFDQ)).getElement(i));
 			}
-//			System.out.println("r:\n "+r+"\n");
 			err = r.norm();
 			if ((Math.abs(f) <= epTol) && (err <= epTol)) {
 				break;
@@ -265,7 +254,6 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 			}
 			
 			d = plasticModuli(alpha, mat, hm);
-//			System.out.println("d:\n "+d+"\n");
 			d1 = d.inverse();
 			invA.setZero();
 			invA = yieldHessian(stress, q, am, hm, mat);
@@ -281,7 +269,6 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 					invA.setElement(i + am.getNumberOfDualInternalVariables(), j + am.getNumberOfDualInternalVariables(), invA.getElement(i + am.getNumberOfDualInternalVariables(), j + am.getNumberOfDualInternalVariables()) + d1.getElement(i, j));
 				}
 			}
-//			System.out.println("invA:\n "+invA+"\n");
 			for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
 				IVector aux = ((IVector) hm.get(ElastoPlasticConstModel.DFDSIG));
 				v.setElement(i, aux.getElement(i));
@@ -293,8 +280,6 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 			
 			// aux1 = sel.croutSolver(a, v);
 			IMatrix a = invA.inverse();
-//			System.out.println("a:\n "+a+"\n");
-//			System.out.println("yield grad:\n "+v+"\n");
 			aux1 = a.mul(v);
 			double aa = v.dot(aux1);
 			hm.put(ElastoPlasticConstModel.DENOM, aa);
@@ -302,8 +287,6 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 			aux2 = a.mul(r);
 			double aux3 = v.dot(aux2);
 			double aux4 = (f - aux3);
-//			System.out.println("aux1:\n "+aux4+"\n");
-//			System.out.println("aux2:\n "+aa+"\n");
 			ddg = aux4 / ((Double) hm.get(ElastoPlasticConstModel.DENOM)).doubleValue();
 			for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
 				v.setElement(i, r.getElement(i) + ddg * ((IVector) hm.get(ElastoPlasticConstModel.DFDSIG)).getElement(i));
@@ -311,7 +294,6 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 			for (int i = 0; i < this.getNumInternalVar(mat); i++) {
 				v.setElement(i + am.getNumberOfDualInternalVariables(), r.getElement(i + am.getNumberOfDualInternalVariables()) + ddg * ((IVector) hm.get(ElastoPlasticConstModel.DFDQ)).getElement(i));
 			}
-//			System.out.println("");
 			// v = sel.croutSolver(a, v);
 			v = a.mul(v);
 			IVector vdep = new IVector(ep.getSize());
@@ -321,7 +303,6 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 					dep += c1.getElement(i, j) * v.getElement(j);
 				}
 				vdep.setElement(i, dep);
-//				ep.setElement(i, ep.getElement(i) + dep);
 			}
 			ep.add(vdep);
 			IVector valpha = new IVector(alpha.getSize());
