@@ -65,6 +65,10 @@ public class GeometricallyNonLinearFrame extends Frame {
 	}
 	
 	
+	/**Returns the element transformation matrix
+	 * @param e the element
+	 * @return the transformation matrix
+	 */
 	private IMatrix getTransfomationMatrix (Element e){
 		
 		IMatrix updatedCoordGlobal = this.getUpdatedCartesianNodalCoordsMatrix(e);
