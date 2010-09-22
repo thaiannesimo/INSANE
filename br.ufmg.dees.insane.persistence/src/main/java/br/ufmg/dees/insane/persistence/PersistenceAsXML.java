@@ -67,6 +67,7 @@ import br.ufmg.dees.insane.analysisModel.DiscreteKirchhoffQuadrilateralShell;
 import br.ufmg.dees.insane.analysisModel.DiscreteKirchhoffTriangularPlate;
 import br.ufmg.dees.insane.analysisModel.DiscreteKirchhoffTriangularShell;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
+import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysisModel.Grid;
 import br.ufmg.dees.insane.analysisModel.Heterosis;
 import br.ufmg.dees.insane.analysisModel.LineStretch;
@@ -6785,7 +6786,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 				// computing elements internal variables, dual internal variables and the nodes naturals coords.
 				IMatrix intVar;
 				IMatrix intDualVar;
-				if(this.getSolution() instanceof EquilibriumPath && !(elm.getAnalysisModel() instanceof EulerSpaceFrame) && !(elm.getAnalysisModel() instanceof TimoSpaceFrame)
+				if(this.getSolution() instanceof EquilibriumPath && !(elm.getAnalysisModel() instanceof FrameElmAnalysis) &&!(elm.getAnalysisModel() instanceof EulerSpaceFrame) && !(elm.getAnalysisModel() instanceof TimoSpaceFrame)
 //						//&& !(elm.getAnalysisModel() instanceof MZCKirchhoffPlate) && !(elm.getAnalysisModel() instanceof ReissnerMindlinPlate)
 						){
 					intVar = elm.getExtrapolatedNodalPointInternalVariables();

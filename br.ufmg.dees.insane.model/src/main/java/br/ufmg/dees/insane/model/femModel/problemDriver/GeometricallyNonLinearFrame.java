@@ -98,6 +98,10 @@ public class GeometricallyNonLinearFrame extends Frame {
 		return trans;
 	}
 	
+	/**
+	 * @param e
+	 * @return
+	 */
 	private IMatrix getUpdatedCartesianNodalCoordsMatrix(Element e) {
 		
 		IMatrix cN = new IMatrix(e.getIncidence().size(), 3);

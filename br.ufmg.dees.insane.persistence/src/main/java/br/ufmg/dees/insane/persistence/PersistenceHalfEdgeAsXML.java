@@ -614,6 +614,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 					heModel.setValue("ProblemDriver", "Frame");
 				} else if (text.equals("FrameGeometricallyNonLinear")) {
 					heModel.setValue("ProblemDriver", "FrameGeometricallyNonLinear");
+				} else if (text.equals("GeometricallyNonLinearFrame")) {
+					heModel.setValue("ProblemDriver", "GeometricallyNonLinearFrame");
 				} else if (text.equals("GeometricallyNonLinearUL")) {
 					heModel.setValue("ProblemDriver", "GeometricallyNonLinearUL");
 				} else if (text.equals("GeometricallyNonLinearTL")) {
