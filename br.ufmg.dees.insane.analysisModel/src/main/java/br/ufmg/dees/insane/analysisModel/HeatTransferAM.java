@@ -150,11 +150,14 @@ public class HeatTransferAM extends AnalysisModel {
 		
 		return matrixN;
 	}
+	
+	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
+		return e;	
+	}
 
 	@Override
 	public int getNumberOfDualInternalVariables() {
-		// TODO Auto-generated method stub
-		return 0;
+		return 2;
 	}
 
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN)	{

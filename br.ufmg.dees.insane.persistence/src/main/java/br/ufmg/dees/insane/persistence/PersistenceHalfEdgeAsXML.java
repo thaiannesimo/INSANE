@@ -64,6 +64,7 @@ import br.ufmg.dees.insane.analysisModel.DiscreteKirchhoffTriangularPlate;
 import br.ufmg.dees.insane.analysisModel.DiscreteKirchhoffTriangularShell;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.Grid;
+import br.ufmg.dees.insane.analysisModel.HeatTransferAM;
 import br.ufmg.dees.insane.analysisModel.Heterosis;
 import br.ufmg.dees.insane.analysisModel.LineStretch;
 import br.ufmg.dees.insane.analysisModel.Line_1D;
@@ -152,7 +153,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	
 	HashMap<String, HashMap<String, Vertex>> dgGeoMap = new HashMap<String, HashMap<String, Vertex>>();
 	
-	private HalfEdgeDataStructure crossSection; 
+//	private HalfEdgeDataStructure crossSection; 
 	
 	
 	private StringPointValues dofLabels;
@@ -630,6 +631,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 					heModel.setValue("ProblemDriver", "MfreeParametric");
 				} else if (text.equals("CohesiveCrackProblemDriver")) {
 					heModel.setValue("ProblemDriver", "CohesiveCrackProblemDriver");
+				} else if (text.equals("HeatTransferPD")) {
+					heModel.setValue("ProblemDriver", "HeatTransferPD");
 				} else {
 					throw new Exception("Invalid ProblemDriver");
 				}
@@ -827,7 +830,11 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 					heModel.setValue("GlobalAnalysisModel", "DiscreteKirchhoffTriangularPlate");
 					DiscreteKirchhoffTriangularPlate anl = new DiscreteKirchhoffTriangularPlate();
 					this.dofLabels = anl.getDOFLabels();
-				} else {
+				} else if (text.equals("HeatTransferAM")) {
+					heModel.setValue("GlobalAnalysisModel", "HeatTransferAM");
+					HeatTransferAM anl = new HeatTransferAM();
+					this.dofLabels = anl.getDOFLabels();
+				}else {
 					throw new Exception("Invalid GlobalAnalysisModel");
 				}
 			} // end of if (!(xmlElement==null))
@@ -2133,7 +2140,6 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
 	 */
-	@SuppressWarnings("unchecked")
 	public void fillMaterialPointGeometryFromFile(String fileName, OMElement root, String ns) throws Exception {
 		
 		
@@ -2926,6 +2932,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								solid.setValue("AnalysisModel"+"-"+label, "DiscreteKirchhoffQuadrilateralPlate");
 							} else if (text.equals("DiscreteKirchhoffTriangularPlate")) {
 								solid.setValue("AnalysisModel"+"-"+label, "DiscreteKirchhoffTriangularPlate");
+							} else if (text.equals("HeatTransferAM")) {
+								solid.setValue("AnalysisModel"+"-"+label, "HeatTransferAM");
 							} else {
 								throw new Exception("Invalid AnalysisModel Element");
 							}

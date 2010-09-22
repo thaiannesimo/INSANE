@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 
@@ -41,6 +42,12 @@ public class ThermalMaterial extends Material implements Serializable{
 		if (a instanceof LinearElasticConstModel) {
 			return true;
 		}
+		return false;
+	}
+
+	@Override
+	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
+		// TODO Auto-generated method stub
 		return false;
 	}
 	
