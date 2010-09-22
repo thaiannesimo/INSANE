@@ -209,6 +209,7 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.FlatShell;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.model.femModel.problemDriver.FrameGeometricallyNonLinear;
+import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearFrame;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearTL;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearUL;
 import br.ufmg.dees.insane.model.femModel.problemDriver.KirchhoffThinPlate;
@@ -970,6 +971,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 					probDriver = new Frame();
 				} else if (text.equals("FrameGeometricallyNonLinear")) {
 					probDriver = new FrameGeometricallyNonLinear();
+				} else if (text.equals("GeometricallyNonLinearFrame")) {
+					probDriver = new GeometricallyNonLinearFrame();
 				} else if (text.equals("GeometricallyNonLinearUL")) {
 					probDriver = new GeometricallyNonLinearUL();
 				} else if (text.equals("GeometricallyNonLinearTL")) {
@@ -3491,7 +3494,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							}
 							elm = new FrameElement();
 							elm.setShape(model.getShape("LinearCubic1DCart"));
-							elm.setMyProblemDriver(new Frame());
+							elm.setMyProblemDriver(new GeometricallyNonLinearFrame());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.XFEMElement.XFEMTriangular.XFEMElementT6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMElementT6")) {
 							if (model.getShape("T6") == null) {
 								shp = new T6();
