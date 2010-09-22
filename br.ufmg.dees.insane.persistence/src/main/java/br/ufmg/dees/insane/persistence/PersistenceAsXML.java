@@ -69,6 +69,7 @@ import br.ufmg.dees.insane.analysisModel.DiscreteKirchhoffTriangularShell;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysisModel.Grid;
+import br.ufmg.dees.insane.analysisModel.HeatTransferAM;
 import br.ufmg.dees.insane.analysisModel.Heterosis;
 import br.ufmg.dees.insane.analysisModel.LineStretch;
 import br.ufmg.dees.insane.analysisModel.Line_1D;
@@ -183,6 +184,7 @@ import br.ufmg.dees.insane.materialMedia.material.PseudoRankineDamage;
 import br.ufmg.dees.insane.materialMedia.material.Steel;
 import br.ufmg.dees.insane.materialMedia.material.StretchPolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.StretchPolarMicroplaneDamage;
+import br.ufmg.dees.insane.materialMedia.material.ThermalMaterial;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
@@ -213,6 +215,7 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.FrameGeometricallyNonLin
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearFrame;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearTL;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearUL;
+import br.ufmg.dees.insane.model.femModel.problemDriver.HeatTransferPD;
 import br.ufmg.dees.insane.model.femModel.problemDriver.KirchhoffThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.MfreeParametric;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
@@ -994,6 +997,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 					probDriver = new MfreeParametric();
 				} else if (text.equals("CohesiveCrackProblemDriver")) {
 					probDriver = new CohesiveCrackProblemDriver();
+				} else if (text.equals("HeatTransferPD")) {
+					probDriver = new HeatTransferPD();	
 				} else {
 					throw new Exception("Invalid ProblemDriver");
 				}
@@ -1065,6 +1070,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 						globAnl = new Line_3D();
 						model.add(globAnl);
 					}
+				} else if (text.equals("HeatTransferAM")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new HeatTransferAM();
+						model.add(globAnl);
+					}					
 				} else if (text.equals("Heterosis")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new Heterosis();
@@ -1714,6 +1724,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat = new MazarsDamage();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteCohesiveCrack")) {
 							mat = new ConcreteCohesiveCrack();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ThermalMaterial")) {
+							mat = new ThermalMaterial();							
 						} else {
 							throw new Exception("Invalid Material Class");
 						}
@@ -2340,6 +2352,24 @@ public class PersistenceAsXML implements Persistence, Observer {
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, Double.parseDouble(text));
+						}
+
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Conductivity"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ThermalMaterial.CONDUCTIVITY, Double.parseDouble(text));
+						}						
+						
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "SpecificHeat"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ThermalMaterial.SPECIFC_HEAT, Double.parseDouble(text));
+						}
+						
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Emissivity"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ThermalMaterial.EMISSIVITY, Double.parseDouble(text));
 						}
 
 						model.add(mat);
@@ -3910,6 +3940,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 									anl = new DiscreteKirchhoffTriangularPlate();
 									model.add(anl);
 								}
+								
+							} else if (text.equals("HeatTransferAM")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new HeatTransferAM();
+									model.add(anl);
+								}
+								
 							} else {
 								throw new Exception("Invalid AnalysisModel Element");
 							}

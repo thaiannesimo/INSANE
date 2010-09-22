@@ -102,6 +102,17 @@ public abstract class Material implements Serializable {
 	/** The damping factor of this Material.*/
 	public static final String DAMPING_FACTOR = "DAMPING_FACTOR";
 	
+	/** The thermal conductivity of this Material.*/
+	public static final String CONDUCTIVITY = "CONDUCTIVITY";
+	
+	/** The specific heat of this Material.*/
+	public static final String SPECIFC_HEAT = "SPECIFC_HEAT";
+	
+	/** The emissivity of this Material.*/
+	public static final String EMISSIVITY = "EMISSIVITY";
+	
+
+
 	/** 
 	 * Returns a matrix with the tangent material properties at zero internal variable.
 	 * @return a matrix with the tangent material properties at zero internal variable.
