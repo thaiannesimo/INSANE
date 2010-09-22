@@ -74,6 +74,9 @@ public class FrameElement extends Element {
 	/** The key for previous state variable. */
 	public static final String STATE_VARIABLE_PREVIOUS_ITERATION = "STATE_VARIABLE_PREVIOUS_ITERATION";
 
+	/** The key for previous transformation matrix. */
+	public static final String TRANSFORMATION_MATRIX = "TRANSFORMATION_MATRIX";
+	
 	/**
 	 * Constructs a FrameElement.
 	 */
