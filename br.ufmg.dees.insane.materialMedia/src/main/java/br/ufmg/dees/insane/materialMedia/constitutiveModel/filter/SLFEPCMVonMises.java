@@ -159,45 +159,6 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		return q;
 	}
 	
-//	protected IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
-//		double dGamma = (Double)cv.get(SLFEPCMVonMises.PLASTIC_MULTIPLIER);
-//		IVector fYG = this.getYieldGrad(am, mat, cv, previous);
-//		fYG.scale(dGamma);
-//
-//		Tensor pPS = (Tensor)previous.get(SLFEPCMVonMises.PLASTIC_STRAIN);
-//		Tensor cPS = (Tensor)cv.get(SLFEPCMVonMises.PLASTIC_STRAIN);
-//		cPS = cPS.scale2(-1.0);
-//		IVector pAlpha = (IVector)previous.get(SLFEPCMVonMises.ALPHA);
-//		IVector cAlpha = (IVector)cv.get(SLFEPCMVonMises.ALPHA);
-//		cAlpha = cAlpha.scale2(-1.0);
-//		
-//		int size = am.getNumberOfInternalVariables()+this.getNumHardeningInternalVariables();
-//		
-//		IVector vPPS = new IVector(4);
-////		for(int i=0;i<size;i++){
-////			vPPS.setElement(0, pPS.getElement(0, 0));
-////		}
-//		
-//		
-//		vPPS.setElement(0, pPS.getElement(0, 0));
-//		vPPS.setElement(1, pPS.getElement(1, 1));
-//		vPPS.setElement(2, 2.0*pPS.getElement(0, 1));
-//		vPPS.setElement(3, pAlpha.getElement(0));
-//		IVector vCPS = new IVector(4);
-//		vCPS.setElement(0, cPS.getElement(0, 0));
-//		vCPS.setElement(1, cPS.getElement(1, 1));
-//		vCPS.setElement(2, 2.0*cPS.getElement(0, 1));
-//		vCPS.setElement(3, cAlpha.getElement(0));
-//		
-//		IVector r = new IVector(fYG.getSize());
-//		IVector aux1 = vCPS.add2(vPPS);
-//		r = aux1.add2(fYG);
-//		
-//		IVector aaa = this.getResidualPlasticFlow2(am, mat, cv, previous);
-//		
-//		return r;
-//	}
-	
 	protected IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
 		double dGamma = (Double)cv.get(SLFEPCMVonMises.PLASTIC_MULTIPLIER);
 		IVector fYG = this.getYieldGrad(am, mat, cv, previous);
@@ -255,7 +216,7 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		Tensor t = this.getInelasticGrad(am, mat, cv);
 		IVector r = am.getActiveInternalVariablesVector(t.getTensor());
 		// o metodo getYieldGradStress(...) tem que ser reduzido pelo getActiveInternalVariablesVector(...)
-		// para se coerente com o algoritmo de retorno em relação às componentes de deformação. 
+		// para se coerente com o algoritmo de retorno em relaï¿½ï¿½o ï¿½s componentes de deformaï¿½ï¿½o. 
 		// Sigma12 = G*Epsilon12
 		// Tau12 = G*Gamma12
 		// onde: Gamma12 = 2*Epsilon12

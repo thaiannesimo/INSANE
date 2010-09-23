@@ -170,7 +170,6 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			IVector stress = secantTensor.mul(e);
 			return stress;
 		}
-		
 	}
 	
 	/** {@inheritDoc} */
@@ -283,7 +282,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if(constModel.equals("SLFOCM_PseudoRankine_PlaneStress")){
 			filter = new SLFOCMPseudoRankinePlaneStress();
 			return filter;
-		} else if(constModel.equals("SLFOCM_PseudoRankine_PlaneStrainSmearedCracking")){
+		} else if(constModel.equals("SLFOCM_PseudoRankine_PlaneStrain")){
 			filter = new SLFOCMPseudoRankine();
 			return filter;
 		} else if(constModel.equals("SLFOCM_PseudoRankine_Axisymmetric")){
@@ -299,7 +298,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			// MLFOCM_SCM_FD_PlaneStress = Multiple Loading Function Orthotropic Constitutive Model Fixed Direction PlaneStress
 			filter = new MLFOCMFixedSCPlaneStressFilter();
 			return filter;
-		} else if(constModel.equals("MLFOCM_SCM_FD_PlaneStrainSmearedCracking")){ 
+		} else if(constModel.equals("MLFOCM_SCM_FD_PlaneStrain")){ 
 			// MLFOCM_SCM_FD_PlaneStrain = Multiple Loading Function Orthotropic Constitutive Model Fixed Direction Plane Strain
 			filter = new MLFOCMFixedSCPlaneStrainFilter();
 			return filter;
