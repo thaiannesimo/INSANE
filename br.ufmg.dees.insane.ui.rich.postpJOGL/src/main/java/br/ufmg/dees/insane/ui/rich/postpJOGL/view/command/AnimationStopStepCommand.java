@@ -62,7 +62,8 @@ public class AnimationStopStepCommand implements Command {
 		((PostpJOGLController) ((IViewJOGL) this.parent.getView()).getControllerJOGL()).getModalAnalysisComposer().reset();
 		((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(false);
 		((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getMeshVisualizable().setMeshStateOnOff(true);
-		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
+		((IViewJOGL) this.parent.getView()).getControllerJOGL().compose();
+		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
 	}
 
 	/** {@inheritDoc} */

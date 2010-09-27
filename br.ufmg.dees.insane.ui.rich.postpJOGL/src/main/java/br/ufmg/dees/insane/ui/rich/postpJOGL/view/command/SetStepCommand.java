@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
@@ -69,6 +70,8 @@ public class SetStepCommand implements Command {
 		StepPostp current = (this.parent.getPostpModel().getModelList().get(index));
 		this.parent.setStep(current.getModel());
 		InternalInterfacePostpJOGL.getCurrentStepField().setText(current.getLabel());
+		((IViewJOGL) this.parent.getView()).getControllerJOGL().compose();
+		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
 	}
 
 	/** {@inheritDoc} */

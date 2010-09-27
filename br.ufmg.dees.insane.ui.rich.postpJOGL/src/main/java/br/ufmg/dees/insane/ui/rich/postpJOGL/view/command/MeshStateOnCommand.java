@@ -70,12 +70,14 @@ public class MeshStateOnCommand implements Command {
 			state.getEdgeStateVisualizable().setIsOn(false);
 			state.getFaceStateVisualizable().setIsOn(false);
 			state.getRestraintsStateVisualizable().setIsOn(false);
+			((IViewJOGL) this.parent.getView()).getControllerJOGL().compose();
+			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
 		} else {
-			state.getMeshVisualizable().setMeshOnOff(false);
-			state.getVertexVisualizable().setIsOn(false);
-			state.getEdgeVisualizable().setIsOn(false);
-			state.getFaceVisualizable().setIsOn(false);
-			state.getRestraintsVisualizable().setIsOn(false);
+//			state.getMeshVisualizable().setMeshOnOff(false);
+//			state.getVertexVisualizable().setIsOn(false);
+//			state.getEdgeVisualizable().setIsOn(false);
+//			state.getFaceVisualizable().setIsOn(false);
+//			state.getRestraintsVisualizable().setIsOn(false);
 			
 			state.setDeformedOn(true);
 			state.getMeshVisualizable().setMeshStateOnOff(true);
@@ -87,8 +89,9 @@ public class MeshStateOnCommand implements Command {
 			state.getMeshVisualizable().setXKey("Displacement-Dx");
 			state.getMeshVisualizable().setYKey("Displacement-Dy");
 			state.getMeshVisualizable().setZKey("Displacement-Dz");
+			((IViewJOGL) this.parent.getView()).getControllerJOGL().compose();
+			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
 		}
-		((IViewJOGL) ((IViewJOGL) this.parent.getView())).getDrawingAreaJOGL().recompose();
 	}
 
 	/**

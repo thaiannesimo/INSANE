@@ -97,10 +97,11 @@ public class AnimationStartStepCommand implements Command {
 //			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
 //		}
 		
+		((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
 		StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(parent);
 		start.setSF(sf);
 		thread = new Thread(start);
-thread.start();
+		thread.start();
 		
 	}
 
@@ -171,7 +172,7 @@ class StartStaticEquilibriumPath extends Thread{
 
 	/** {@inheritDoc} */
 	public synchronized void run() {
-		while (true) {
+		while (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
 			int index = (int)InternalInterfacePostpJOGL.getCurrentStepField().getValue();
 			int cont = (int) InternalInterfacePostpJOGL.getCurrentStepField().getValue();
 			if (index == this.parent.getPostpModel().getModelList().size() - 1) {
