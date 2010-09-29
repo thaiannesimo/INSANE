@@ -76,7 +76,7 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
 	 * Obtains the solution of this modal problem.
 	 */
 	public abstract void modalSolver();
-
+	
 	/**
 	 * Obtains the number of null eigenvalues for this modal problem.
 	 */

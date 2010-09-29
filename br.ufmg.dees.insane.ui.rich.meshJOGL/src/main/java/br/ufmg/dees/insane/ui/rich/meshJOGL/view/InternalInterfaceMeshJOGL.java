@@ -30,6 +30,7 @@ import javax.swing.event.InternalFrameListener;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.parser.combinations.FramedDynamicLinearModalAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.PlaneStaticLinearAnalysis;
@@ -54,7 +55,11 @@ public abstract class InternalInterfaceMeshJOGL extends InsaneInternalInterface 
 	public static InternalInterfaceMeshJOGL createInstance(Combinable combinable) {
 		InternalInterfaceMeshJOGL in = null;
 		
-		if (combinable instanceof FramedStaticLinearAnalysis || combinable instanceof FramedStaticPhisicallyNonLinearAnalysis) {
+		if (combinable instanceof FramedStaticLinearAnalysis) {
+			in =  new InternalInterfaceUnidimensionalMesh();
+		} else if (combinable instanceof FramedStaticPhisicallyNonLinearAnalysis) {
+			in =  new InternalInterfaceUnidimensionalMesh();
+		} else if (combinable instanceof FramedDynamicLinearModalAnalysis) {
 			in =  new InternalInterfaceUnidimensionalMesh();
 		} else if (combinable instanceof PlaneStaticLinearAnalysis) {
 			//in = new InternalInterfaceBidimensionalMesh();

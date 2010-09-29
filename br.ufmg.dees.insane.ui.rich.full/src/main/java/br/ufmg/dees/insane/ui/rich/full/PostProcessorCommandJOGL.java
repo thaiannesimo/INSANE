@@ -149,6 +149,7 @@ public class PostProcessorCommandJOGL implements Command {
 
 			path += File.separator + "RESULTS" + File.separator + "XMLs";
 
+			
 			if (solution instanceof StaticEquilibriumPath) {
 				m = m + "-STEP-000";
 			}
@@ -156,13 +157,22 @@ public class PostProcessorCommandJOGL implements Command {
 				m = m + "-STEP-000";
 			}
 			if (solution instanceof ModalVibration) {
-				m = m + "-MODE-000";
+				m = m + "-MODE-001";
 			}
-
 			LoadXMLFileDialog dlg = new LoadXMLFileDialog(this.frame, path, m);
+			
+//			if (solution instanceof StaticEquilibriumPath) {
+//				dlg.stepsApprovedPerform();
+//			}
+//			if (solution instanceof DynamicEquilibriumPath) {
+//				dlg.stepsApprovedPerform();
+//			}
+//			if (solution instanceof ModalVibration) {
+				dlg.modesApprovedPerform();
+//			}
 			dlg.setVisible(true);
-			dlg.stepsApprovedPerform();
-		}
+			
+		} 
 
 	}
 

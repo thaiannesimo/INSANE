@@ -54,6 +54,7 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
 		this.setMaterialValues(Material.SHEAR_MODULUS, shearModulus);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 		this.setMaterialValues(Material.THERMAL_COEFF, 0.0);
+		this.setMaterialValues(Material.DENSITY, 0.0001);
 		
 	}
 
@@ -73,6 +74,7 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
 		this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
 		this.setMaterialValues(Material.POISSON, ni);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
+		this.setMaterialValues(Material.DENSITY, 0.0001);
 	}
 
 	/**
@@ -91,6 +93,7 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
 		this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
 		this.setMaterialValues(Material.POISSON, ni);
 		this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
+		this.setMaterialValues(Material.DENSITY, 0.0001);
 	}
 
 	/**
@@ -111,6 +114,7 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
 		this.setMaterialValues(Material.POISSON, ni);
 		this.setMaterialValues(Material.THERMAL_COEFF, thermalcoeff);
 		this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
+		this.setMaterialValues(Material.DENSITY, 0.0001);
 	}
 	
 

@@ -266,6 +266,9 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		this.getSolutionMap().put(StaticEquilibriumPath.NUM_MAX_STEPS, Integer.parseInt((String)(this.getSolutionMap().get(StaticEquilibriumPath.NUM_MAX_STEPS))));
 		this.getSolutionMap().put(StaticEquilibriumPath.CONVERGENCE_TYPE, Byte.parseByte((String)(this.getSolutionMap().get(StaticEquilibriumPath.CONVERGENCE_TYPE))));
 		this.getSolutionMap().put(StaticEquilibriumPath.TOLERANCE, Double.parseDouble((String)(this.getSolutionMap().get(StaticEquilibriumPath.TOLERANCE))));
+		
+		
+		
 		StaticEquilibriumPath sep = new StaticEquilibriumPath();
 		sep.setStaticEquilibriumPath(this.getSolutionMap());
 		return sep;

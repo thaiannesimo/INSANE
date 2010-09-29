@@ -86,7 +86,7 @@ public abstract class Combinable implements Serializable {
 	/**
 	 * @return the analysis type list.
 	 */
-	protected ArrayList<IterativeStrategy> getValidIterativeStrategyFromINSANE() {
+	protected ArrayList getValidIterativeStrategyFromINSANE() {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
@@ -337,7 +337,10 @@ public abstract class Combinable implements Serializable {
 		}
 		else if (s.equals("Framed Static Phisically Non-Linear Analysis")){
 			return new FramedStaticPhisicallyNonLinearAnalysis();
+		} else if (s.equals("Framed Dynamic Linear Modal Analysis")){
+			return new FramedDynamicLinearModalAnalysis();
 		}
+		
 		return null;
 	}
 	
@@ -348,8 +351,8 @@ public abstract class Combinable implements Serializable {
 		ArrayList<String> s = new ArrayList<String>();
 		s.add("Framed Static Linear Analysis");
 		s.add("Framed Static Phisically Non-Linear Analysis");
-		s.add("Framed Dinamic Linear Analysis");
-		s.add("Framed Dinamic Non-Linear Analysis");
+		s.add("Framed Dynamic Linear Modal Analysis");
+		s.add("Framed Dynamic Non-Linear Analysis");
 		s.add("Plane Static Linear Analysis");
 		s.add("Plane Non-Linear Analysis");
 		return s;

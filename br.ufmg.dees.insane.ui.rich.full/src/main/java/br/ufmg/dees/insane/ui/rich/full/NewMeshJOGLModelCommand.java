@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.ChooseCombinableDialog;
 /**
  * This command makes a new MeshModel using a copy of Planar Subdivision 
  * from the Geometric Model (OpenGL).
- * @author Vilela, Carlos & Ferreira, Reginaldo & Pitangueira, Roque & Cordeiro, Debora
+ * @author Vilela, Carlos & Roque & Cordeiro, Debora
  * @since 28 July 2009
  */
 

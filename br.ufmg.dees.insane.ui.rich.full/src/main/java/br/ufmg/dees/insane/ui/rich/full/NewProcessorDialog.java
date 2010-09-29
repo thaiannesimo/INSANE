@@ -78,14 +78,14 @@ private static final long		serialVersionUID	= 1L;
 	private InternalInterfaceAttributes	intFrame;
 	private int						w;
 	private Container				container;
-	private JComboBox               iterativeStrategies; 
+	private JComboBox               solutionStrategies; 
 	private JComboBox               step; 
 	private ResourceBundle			bundle;
 	private ResourceBundle			bundle2;
 	private Combinable				combinable;
 	private ArrayList<String>		leftList;
 	private ArrayList<String>		propertiesID;
-	private ArrayList<String>		iterativeStrategiesID;
+	private ArrayList<String>		solutionStrategiesID;
 	private String[]				stepsID;
 	
 	private Image                   ico;
@@ -111,9 +111,9 @@ private static final long		serialVersionUID	= 1L;
 		this.propertiesID = new ArrayList<String>();
 		this.sol = combinable.getSolutionName();
 		if(combinable.getValidIterativeStrategyTypes() != null){
-			this.iterativeStrategiesID = combinable.getValidIterativeStrategyTypes();
+			this.solutionStrategiesID = combinable.getValidIterativeStrategyTypes();
 		}else{
-			iterativeStrategiesID.add("Not Supported");
+			solutionStrategiesID.add("Not Supported");
 		}
 		
 		this.stepsID = combinable.getValidStepsFromINSANE();
@@ -156,24 +156,24 @@ private static final long		serialVersionUID	= 1L;
     	    	
     	JPanel loadingPanel = new JPanel();
     	loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    	loadingPanel.setBorder(BorderFactory.createTitledBorder("Iterative Strategy"));
+    	loadingPanel.setBorder(BorderFactory.createTitledBorder("Solution Strategy"));
     	this.setDimensionComponent(loadingPanel, dimLoadingPanel);
     	  		
   		Dimension dimComboBox = new Dimension(250, 25);
-  		iterativeStrategies = new JComboBox();
-		this.setDimensionComponent(iterativeStrategies, dimComboBox);
+  		solutionStrategies = new JComboBox();
+		this.setDimensionComponent(solutionStrategies, dimComboBox);
 
-		for (int i = 0; i < iterativeStrategiesID.size(); i++) {
-			iterativeStrategies.addItem(iterativeStrategiesID.get(i));
+		for (int i = 0; i < solutionStrategiesID.size(); i++) {
+			solutionStrategies.addItem(solutionStrategiesID.get(i));
 		}
 		
 
-		if (iterativeStrategiesID.size() != 0) {
-			iterativeStrategies.setSelectedIndex(0);
+		if (solutionStrategiesID.size() != 0) {
+			solutionStrategies.setSelectedIndex(0);
 		}		
-		iterativeStrategies.addActionListener(this);
+		solutionStrategies.addActionListener(this);
 		
-		loadingPanel.add(iterativeStrategies);
+		loadingPanel.add(solutionStrategies);
 				
 	    return loadingPanel;
     } 	
@@ -315,7 +315,7 @@ private static final long		serialVersionUID	= 1L;
 			leftList.add(solutionKeys[i]);
 		}
 		
-		String[] isKeys = combinable.getIterativeStrategyKeys(iterativeStrategies.getSelectedItem().toString().trim());
+		String[] isKeys = combinable.getIterativeStrategyKeys(solutionStrategies.getSelectedItem().toString().trim());
 		for (int i = 0; i < isKeys.length; i++) {
 			leftList.add(isKeys[i]);
 		}
@@ -376,7 +376,7 @@ private static final long		serialVersionUID	= 1L;
 					map.put(leftList.get(i), tableProperties.getComponentValueAsString(i));
 				
 				}
-				map.put("ITERATIVE_STRATEGY", iterativeStrategies.getSelectedItem());
+				map.put("ITERATIVE_STRATEGY", solutionStrategies.getSelectedItem());
 				map.put("STEP", step.getSelectedItem());
 				
 				combinable.setSolutionMap(map);
@@ -399,7 +399,7 @@ private static final long		serialVersionUID	= 1L;
 		} else if (e.getSource() == btnCancel) {
 			this.dispose();
 			
-		} else if (e.getSource() == iterativeStrategies) {
+		} else if (e.getSource() == solutionStrategies) {
 			updateValues();	
 		
 		} else if (e.getSource() == step){
