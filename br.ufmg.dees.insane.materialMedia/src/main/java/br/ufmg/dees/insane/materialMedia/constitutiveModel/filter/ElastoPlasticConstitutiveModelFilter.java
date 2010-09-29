@@ -46,7 +46,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 	/** The tolerance used to verify plastification.*/ 
 	private final double tol = 0.00000001; 
 	/** The number maximum of iteractions.*/ 
-	private final int maxIte = 100;
+	private final int maxIte = 1000;
 	private boolean conv = false;
 
 	public static final String LOADING_FUNCTION = "LOADING_FUNCTION";

@@ -197,15 +197,15 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 		Tensor h = new Tensor(0);
 		double dwdk = dr - f;
 		
-		System.out.print("f1: "+f);
-		System.out.print(" dr: "+dr);
-		System.out.println(" dwdk: "+dwdk);
+//		System.out.print("f1: "+f);
+//		System.out.print(" dr: "+dr);
+//		System.out.println(" dwdk: "+dwdk);
 		
 		if (dwdk == 0.0) {
 			h.setElement(0, 0, 0.0);
 		} else {
 			h.setElement(0, 0, 1.0/dwdk);
-			System.out.println("" + h.getElement(0, 0));
+//			System.out.println("" + h.getElement(0, 0));
 		}
 		
 		return h;

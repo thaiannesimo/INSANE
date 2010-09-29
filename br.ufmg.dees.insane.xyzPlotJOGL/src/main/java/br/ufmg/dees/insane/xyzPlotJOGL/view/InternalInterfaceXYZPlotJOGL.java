@@ -37,6 +37,7 @@ import java.util.Observable;
 import java.util.Observer;
 
 import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JMenu;
 import javax.swing.JPanel;
 import javax.swing.JToolBar;
@@ -57,6 +58,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.PrintableGridCanvasJOGL;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyzPlotJOGL.controller.XYZPlotControllerJOGL;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.command.AddSequencesCommand;
+import br.ufmg.dees.insane.xyzPlotJOGL.view.command.ListDataCommand;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.command.SaveSequencesAsCommand;
 
 
@@ -77,12 +79,14 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	// Commands
 	private final Command saveSequencesAsCommandCmd = new SaveSequencesAsCommand(this);
 	private final Command addSequencesCommandCmd = new AddSequencesCommand(this);
-	
+	private final Command listDataCmd = new ListDataCommand(this);
 	
 	private static JToolBar settingsBar = new JToolBar();
 	//Buttons
 	private static CmdButton saveSeqs = new CmdButton("SaveSeqs");
 	private static CmdButton addSeqs = new CmdButton("LoadSeqs");
+	private static CmdButton listData = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/iNotePadIcon.gif")));
+	
 	
 	/**
 	 * The constructor method. <br>
@@ -327,6 +331,12 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		addSeqs.setCommand(addSequencesCommandCmd);
 		addSeqs.removeListeners();
 		addSeqs.addActionListener(this);
+		
+		settingsBar.add(listData);
+		listData.setToolTipText("List Data");
+		listData.setCommand(listDataCmd);
+		listData.removeListeners();
+		listData.addActionListener(this);
 		
 		tbs.add(settingsBar);
 		

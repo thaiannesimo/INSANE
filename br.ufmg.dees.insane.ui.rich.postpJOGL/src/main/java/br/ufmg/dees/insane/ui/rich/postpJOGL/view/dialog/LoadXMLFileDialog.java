@@ -61,7 +61,6 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.LoadingSplashScreen;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -804,6 +803,20 @@ public final class LoadXMLFileDialog extends JDialog {
 
 		private LoadingDialog loadDialog;
 
+		/**
+		 * @return the loadDialog
+		 */
+		public LoadingDialog getLoadDialog() {
+			return loadDialog;
+		}
+
+		/**
+		 * @param loadDialog the loadDialog to set
+		 */
+		public void setLoadDialog(LoadingDialog loadDialog) {
+			this.loadDialog = loadDialog;
+		}
+
 		/** {@inheritDoc} */
 		public void run() {
 			loadDialog = new LoadingDialog(owner);
@@ -817,56 +830,100 @@ public final class LoadXMLFileDialog extends JDialog {
 			int loadCont = Integer.parseInt(name.substring(name.indexOf("MODE-") + 5, name.indexOf("MODE-") + 8));
 			postpModel = new PostpModel();
 			postpModel.setLabel(name.replaceAll("-MODE-" + fmt.format(indexName), ""));
+			
 			int contFiles = 0;
 
 			File file = new File("");
 			InternalInterfacePostpJOGL intFrame;
+			
+			if(!name.contains(".xml")){
+				name+=".xml";
+			}
 			String aux = name;
 			file = fileChooser.getSelectedFile();
 			// compute the number of files to load
-			while (fileChooser.getSelectedFile().exists()) {
-				file = new File(path + File.separator + aux);
-				fileChooser.setSelectedFile(file);
-				if (allStepsCheckBox.isSelected()) {
-					contFiles++;
-					cont++;
-				} else {
-					contFiles++;
-					cont += (int) stepField.getValue();
+			
+			int indexInitial = Integer.parseInt(fmt.format(((int) initialStepField.getValue())));
+			int indexFinal = Integer.parseInt(fmt.format(((int) finalStepField.getValue())));
+			if (setStepsCheckBox.isSelected()) {
+				contFiles = indexFinal - indexInitial + 1;
+			} else {
+				while (fileChooser.getSelectedFile().exists()) {
+					file = new File(path + File.separator + aux);
+					fileChooser.setSelectedFile(file);
+					if (allStepsCheckBox.isSelected()) {
+						contFiles++;
+						cont++;
+					} else {
+						contFiles++;
+						cont += (int) stepField.getValue();
+					}
+					aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(cont));
 				}
-				aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(cont));
-			}
-			loadDialog.getLoadBar().setProgressCont(contFiles - 1);
-
-			for (int i = 0; i < contFiles - 1; i++) {
-				PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
-				this.advanceSplashProgress();
-				aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(loadCont));
-
-				try {
-					p.fillInsaneFromFile(path + File.separator + aux);
-				} catch (Exception e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
-				
-				HalfEdgeDataStructure model = p.getHeModel(); 
-				stepPostp = new StepPostp();
-				stepPostp.setLabel(""+(Integer)model.getValue("StepNumber"));
-				stepPostp.setModel(model);
-				postpModel.getModelList().add(stepPostp);
-				
-				if (allStepsCheckBox.isSelected()) {
-					loadCont++;
-				} else {
-					loadCont += (int) stepField.getValue();
-				}
-				loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
-				loadDialog.getTextArea().append("  " + aux + "\n");
-				loadDialog.getTextArea().repaint();
 			}
 			
-			postpModel.setLabel(name.replaceAll("-MODE-" + fmt.format(indexName), ""));
+			loadDialog.getLoadBar().setProgressCont(contFiles - 1);
+			
+			if (setStepsCheckBox.isSelected()) {
+				name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(indexInitial));
+				loadCont = indexInitial;
+				for (int i = 0; i < contFiles; i++) {
+					PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
+					this.advanceSplashProgress();
+					aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(loadCont));
+
+					try {
+						p.fillInsaneFromFile(path + File.separator + aux);
+					} catch (Exception e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+
+					HalfEdgeDataStructure model = p.getHeModel(); 
+					stepPostp = new StepPostp();
+					stepPostp.setLabel(""+(Integer)model.getValue("StepNumber"));
+					stepPostp.setModel(model);
+					postpModel.getModelList().add(stepPostp);
+					
+					loadCont = loadCont + PersistenceAsXML.getPrintSteps();
+					
+					loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
+					loadDialog.getTextArea().append("  " + aux + "\n");
+					loadDialog.getTextArea().repaint();
+				}
+				
+			} else {
+				for (int i = 0; i < contFiles-1; i++) {
+					PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
+					this.advanceSplashProgress();
+					aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(loadCont));
+
+					try {
+						p.fillInsaneFromFile(path + File.separator + aux);
+					} catch (Exception e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+
+					HalfEdgeDataStructure model = p.getHeModel(); 
+					stepPostp = new StepPostp();
+					stepPostp.setLabel(""+(Integer)model.getValue("StepNumber"));
+					stepPostp.setModel(model);
+					postpModel.getModelList().add(stepPostp);
+					
+					if (allStepsCheckBox.isSelected()) {
+						loadCont++;
+					} else {
+						loadCont += (int) stepField.getValue();
+					}
+					
+					loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
+					loadDialog.getTextArea().append("  " + aux + "\n");
+					loadDialog.getTextArea().repaint();
+				}
+				
+			}
+			postpModel.setLabel(name.replaceAll("-MODE-" + fmt.format(indexName)+ ".xml", ""));
 
 			LoadingSplashScreen.getInstance().finish();
 
@@ -874,14 +931,15 @@ public final class LoadXMLFileDialog extends JDialog {
 			intFrame.validate();
 			intFrame.setPostpModel(postpModel);
 			intFrame.setModel(((StepPostp)postpModel.getModelList().get(0)).getModel());
+			intFrame.setTitle(postpModel.getLabel());
 			owner.addInternalFrame(intFrame);
 			intFrame.toFront();
-			intFrame.getView().getController().fit();
 
 			loadDialog.dispose();
-			((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
-			((PostpViewState) intFrame.getView().getViewState()).setAllStepsOpt(allStepsCheckBox.isSelected());
-
+			
+			((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setPath(fileChooser.getSelectedFile().getPath());
+			((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setStepGap((int) stepField.getValue());
+			
 			// check if exists a model with the same name
 			if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
 				ModelList.getModelList().remove(postpModel.getLabel());
@@ -902,20 +960,5 @@ public final class LoadXMLFileDialog extends JDialog {
 				loadDialog.getLoadBar().advance();
 			}
 		}
-
-		/**
-		 * @return the loadDialog
-		 */
-		public LoadingDialog getLoadDialog() {
-			return loadDialog;
-		}
-
-		/**
-		 * @param loadDialog the loadDialog to set
-		 */
-		public void setLoadDialog(LoadingDialog loadDialog) {
-			this.loadDialog = loadDialog;
-		}
 	}
-
 }
