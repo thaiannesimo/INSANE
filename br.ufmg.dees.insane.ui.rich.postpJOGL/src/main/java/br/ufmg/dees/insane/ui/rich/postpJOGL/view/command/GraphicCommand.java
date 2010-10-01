@@ -64,6 +64,8 @@ public class GraphicCommand implements Command {
 			ArrayList<String> keys = new ArrayList<String>();
 			this.model = this.intFrame.getModel();
 			
+			
+			
 			for (int i = 0; i < this.model.getVertices().size(); i++) {
 				Vertex v = this.model.getVertices().get(i);
 				for (int j = 0; j < v.getKeys().size(); j++) {
@@ -76,7 +78,20 @@ public class GraphicCommand implements Command {
 					}
 				}
 			}
-			keys.add("FinalLoadFactor");
+			
+			if(model.getValues().containsKey("FinalLoadFactor")){
+				keys.add("FinalLoadFactor");
+			}
+			if(model.getValues().containsKey("StepStartTime")){
+				keys.add("StepStartTime");
+			}
+			if(model.getValues().containsKey("StepEndTime")){
+				keys.add("StepEndTime");
+			}
+			
+			
+			
+			
 			
 			String[] keysString = new String[keys.size()];
 			for (int k = 0; k < keys.size(); k++) {

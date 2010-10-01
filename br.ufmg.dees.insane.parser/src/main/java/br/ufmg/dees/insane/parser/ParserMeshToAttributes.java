@@ -29,7 +29,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 
 /**
  * This class represents a parser between MeshJOGLModel and AttributesModel.
- * @author Vilela, Carlos & Ferreira, Reginaldo & Pitangueira, Roque
+ * @author Vilela, Carlos & Pitangueira, Roque
  * @since 31 July 2009
  */
 public class ParserMeshToAttributes {

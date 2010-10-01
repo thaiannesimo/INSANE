@@ -5027,7 +5027,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 				elmSolution.addChild(elmFinalLoadFactor);
 
 			} else if (solution instanceof DynamicEquilibriumPath) {
-
+			
 				// Creating element "StepStartTime"
 				OMElement elmStepStartTime = fac.createOMElement("StepStartTime", "http://www.dees.ufmg.br", null);
 				fmt.applyPattern("0.0000");
@@ -5128,6 +5128,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmSolution.addChild(elmTolerance);
 
 				}
+				
+				// Creating element "StepNumber"
+				OMElement elmStepNumber = fac.createOMElement("StepNumber", "http://www.dees.ufmg.br", null);
+				elmStepNumber.addChild(fac.createOMText(String.valueOf(((DynamicEquilibriumPath) solution).getCurrentStep())));
+				elmSolution.addChild(elmStepNumber);
 
 			}
 
@@ -6823,7 +6828,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 				// computing elements internal variables, dual internal variables and the nodes naturals coords.
 				IMatrix intVar;
 				IMatrix intDualVar;
-				if(this.getSolution() instanceof EquilibriumPath && !(elm.getAnalysisModel() instanceof FrameElmAnalysis) &&!(elm.getAnalysisModel() instanceof EulerSpaceFrame) && !(elm.getAnalysisModel() instanceof TimoSpaceFrame)
+				if(this.getSolution() instanceof StaticEquilibriumPath && !(elm.getAnalysisModel() instanceof FrameElmAnalysis) &&!(elm.getAnalysisModel() instanceof EulerSpaceFrame) && !(elm.getAnalysisModel() instanceof TimoSpaceFrame)
 //						//&& !(elm.getAnalysisModel() instanceof MZCKirchhoffPlate) && !(elm.getAnalysisModel() instanceof ReissnerMindlinPlate)
 						){
 					intVar = elm.getExtrapolatedNodalPointInternalVariables();

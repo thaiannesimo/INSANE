@@ -469,6 +469,20 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 				}
 			}
 
+			// Read "<StepStartTime ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "StepStartTime"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				heModel.setValue("StepStartTime", Double.parseDouble(text));
+			}
+			
+			// Read "<StepEndTime ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "StepEndTime"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				heModel.setValue("StepEndTime", Double.parseDouble(text));
+			}
+			
 			// Read "<EndTime ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "EndTime"));
 			if (!(xmlElement == null)) {
