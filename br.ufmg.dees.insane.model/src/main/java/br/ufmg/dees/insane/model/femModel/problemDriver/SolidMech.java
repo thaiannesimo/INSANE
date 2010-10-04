@@ -39,19 +39,19 @@ public abstract class SolidMech extends ProblemDriver implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public String getStateVariableLabel() {
-		return "Displacement";
+		return "Displacements";
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String getDerivedStateVariableLabel() {
-		return "Velocity";
+		return "Velocities";
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String getSecondDerivedStateVariableLabel() {
-		return "Acceleration";
+		return "Accelerations";
 	}
 
 	/** {@inheritDoc} */
@@ -63,19 +63,19 @@ public abstract class SolidMech extends ProblemDriver implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public String getUnknownDualVariableLabel() {
-		return "Reaction";
+		return "Reactions";
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String getInternalVariableLabel() {
-		return "Generalized Strain";
+		return "GeneralizedStrains";
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String getInternalDualVariableLabel() {
-		return "Generalized Stress";
+		return "GeneralizedStresses";
 	}
 
 	/** {@inheritDoc} */
@@ -93,19 +93,19 @@ public abstract class SolidMech extends ProblemDriver implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public String getCoefficientALabel() {
-		return "Nodal Mass";
+		return "Mass";
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String getCoefficientBLabel() {
-		return "Nodal Damping";
+		return "Damping";
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String getCoefficientCLabel() {
-		return "Nodal Stiffness";
+		return "Stiffness";
 	}
 
 }
