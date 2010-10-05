@@ -41,6 +41,11 @@ public class FrameGeometricallyNonLinear extends Frame {
 
 	private static final long serialVersionUID = 1L;
 
+	@Override
+	public String getLabel() {
+		return "FrameGeometricallyNonLinear";
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getIncrementalC(Element e) throws Exception {

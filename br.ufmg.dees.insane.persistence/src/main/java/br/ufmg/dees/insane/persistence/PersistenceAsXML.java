@@ -1305,7 +1305,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			// Read "<NodeList ...>"
 			OMElement nodeListElement = modelElement.getFirstChildWithName(new QName(ns, "NodeList"));
 			if (!(nodeListElement == null)) {
-				Iterator nodeListIter = nodeListElement.getChildElements();
+				Iterator<Node> nodeListIter = nodeListElement.getChildElements();
 				while (nodeListIter.hasNext()) {
 					OMElement isNode = (OMElement) nodeListIter.next();
 					// read each node
@@ -1374,7 +1374,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								} // end of Read "<Restraints ...>"
 
 								// Read "<Stiffness ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Stiffness"));
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, this.getModel().getProblemDriver().getCoefficientCLabel()));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									DoublePointValues dpv = new DoublePointValues();
@@ -1387,7 +1387,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								} // end of Read "<Stiffness ...>"
 
 								// Read "<Mass ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Mass"));
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, this.getModel().getProblemDriver().getCoefficientALabel()));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									DoublePointValues dpv = new DoublePointValues();
@@ -1400,7 +1400,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								} // end of Read "<Mass ...>"
 
 								// Read "<Damping ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Damping"));
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, this.getModel().getProblemDriver().getCoefficientBLabel()));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									DoublePointValues dpv = new DoublePointValues();
@@ -1413,7 +1413,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								} // end of Read "<Damping ...>"
 
 								// Read "<PreDisplacements ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "PreDisplacements"));
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre"+this.getModel().getProblemDriver().getStateVariableLabel()));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									DoublePointValues dpv = new DoublePointValues();
@@ -1426,7 +1426,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								} // end of Read "<PreDisplacements ...>"
 
 								// Read "<PreVelocities ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "PreVelocities"));
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre"+this.getModel().getProblemDriver().getDerivedStateVariableLabel()));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									DoublePointValues dpv = new DoublePointValues();

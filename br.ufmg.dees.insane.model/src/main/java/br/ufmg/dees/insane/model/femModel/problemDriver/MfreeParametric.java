@@ -52,6 +52,11 @@ public class MfreeParametric extends SolidMech {
 
 	private static final long serialVersionUID = 1L;
 
+	@Override
+	public String getLabel() {
+		return "MfreeParametric";
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getC(Element e) throws Exception {

@@ -48,6 +48,11 @@ public class GeometricallyNonLinearFrame extends Frame {
 	 */
 	private static final long serialVersionUID = 1L;
 	
+	@Override
+	public String getLabel() {
+		return "GeometricallyNonLinearFrame";
+	}
+	
 	/**
 	 * Updated Length of frame element.
 	 * @param e element 

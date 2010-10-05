@@ -51,6 +51,11 @@ public class Membrane extends Parametric {
 
 	private static final long serialVersionUID = 1L;
 	
+	@Override
+	public String getLabel() {
+		return "Membrane";
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getC(Element e) throws Exception {

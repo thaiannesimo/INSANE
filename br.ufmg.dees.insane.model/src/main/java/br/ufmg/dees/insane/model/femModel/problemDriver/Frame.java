@@ -56,6 +56,11 @@ public class Frame extends SolidMech {
 
 	private static final long serialVersionUID = 1L;
 
+	@Override
+	public String getLabel() {
+		return "Frame";
+	} 
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getC(Element e) throws Exception {
@@ -499,5 +504,6 @@ public class Frame extends SolidMech {
 			return true;
 		}
 		return false;
-	} 
+	}
+	
 }

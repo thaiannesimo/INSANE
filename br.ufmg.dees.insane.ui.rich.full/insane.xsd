@@ -512,6 +512,11 @@
 				<xs:element minOccurs="0" ref="Velocities"/>
 				<xs:element minOccurs="0" ref="Accelerations"/>
                 <xs:element minOccurs="0" ref="Reactions"/>
+                <xs:element minOccurs="0" ref="PreTemperature"/>
+                <xs:element minOccurs="0" ref="Temperature"/>
+                <xs:element minOccurs="0" ref="ThermalGradient"/>
+                <xs:element minOccurs="0" ref="SecondThermalGradient"/>
+                <xs:element minOccurs="0" ref="ThermalFlux"/>
             </xs:all>
         </xs:complexType>
     </xs:element>
@@ -527,6 +532,11 @@
 	<xs:element name="Velocities" type="xs:string"/>
 	<xs:element name="Accelerations" type="xs:string"/>
     <xs:element name="Reactions" type="xs:string"/>
+    <xs:element name="PreTemperature" type="xs:string"/>
+    <xs:element name="Temperature" type="xs:string"/>
+    <xs:element name="ThermalGradient" type="xs:string"/>
+    <xs:element name="SecondThermalGradient" type="xs:string"/>
+    <xs:element name="ThermalFlux" type="xs:string"/>
 	
 <!-- XML Schema for ELEMENT_LIST -->
 	
@@ -584,6 +594,8 @@
                 <xs:element ref="IPCoord"/>
                 <xs:element ref="GeneralizedStrains"/>
                 <xs:element ref="GeneralizedStresses"/>
+                <xs:element ref="TemperatureGradient"/>
+                <xs:element ref="ThermalFlux"/>
                 <xs:element ref="MPIntVarLabels"/>
                 <xs:element ref="MPDualIntVarLabels"/>
                 <xs:element maxOccurs="unbounded" ref="SectionPoint"/>
@@ -594,6 +606,7 @@
     <xs:element name="IPCoord" type="xs:string"/>
     <xs:element name="GeneralizedStrains" type="xs:string"/>
     <xs:element name="GeneralizedStresses" type="xs:string"/>
+    <xs:element name="TemperatureGradient" type="xs:string"/>
     <xs:element name="MPIntVarLabels" type="xs:string"/>
     <xs:element name="MPDualIntVarLabels" type="xs:string"/>
     <xs:element name="SectionPoint">
@@ -614,6 +627,7 @@
 				<xs:element minOccurs="0" maxOccurs="unbounded" ref="ElmNode"/>
                 <xs:element minOccurs="0" maxOccurs="unbounded" ref="Liberations"/>
                 <xs:element minOccurs="0" maxOccurs="unbounded" ref="ElmPreDisplacements"/>
+                <xs:element minOccurs="0" maxOccurs="unbounded" ref="ElmPreTemperature"/>
             </xs:sequence>
         </xs:complexType>
     </xs:element>
@@ -621,8 +635,10 @@
     <xs:element name="ElmNode">
         <xs:complexType>
         	<xs:all>
-           		<xs:element ref="NodalGeneralizedStrains"/>
-                <xs:element ref="NodalGeneralizedStresses"/>
+           		<xs:element minOccurs="0" ref="NodalGeneralizedStrains"/>
+                <xs:element minOccurs="0" ref="NodalGeneralizedStresses"/>
+                <xs:element minOccurs="0" ref="NodalTemperatureGradient"/>
+                <xs:element minOccurs="0" ref="NodalThermalFlux"/>
             </xs:all>
             <xs:attribute name="label" type="xs:string" use="required"/>
         </xs:complexType>
@@ -630,6 +646,8 @@
     
     <xs:element name="NodalGeneralizedStrains" type="xs:string"/>
     <xs:element name="NodalGeneralizedStresses" type="xs:string"/>
+    <xs:element name="NodalTemperatureGradient" type="xs:string"/>
+    <xs:element name="NodalThermalFlux" type="xs:string"/>
     
     <xs:element name="Liberations">
         <xs:complexType mixed="true">
@@ -637,6 +655,11 @@
         </xs:complexType>
     </xs:element>
     <xs:element name="ElmPreDisplacements">
+        <xs:complexType mixed="true">
+            <xs:attribute name="node" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+        <xs:element name="ElmPreTemperature">
         <xs:complexType mixed="true">
             <xs:attribute name="node" type="xs:string" use="required"/>
         </xs:complexType>

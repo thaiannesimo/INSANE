@@ -41,6 +41,11 @@ public class KirchhoffThinPlate extends SolidMech {
 	
 	private static final long serialVersionUID = 1L;
 
+	@Override
+	public String getLabel() {
+		return "KirchhoffThinPlate";
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getA(Element e) {

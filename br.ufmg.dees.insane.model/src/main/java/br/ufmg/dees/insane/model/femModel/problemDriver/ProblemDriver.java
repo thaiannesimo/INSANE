@@ -46,27 +46,13 @@ public abstract class ProblemDriver implements Serializable {
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-	
-	/** The label of this ProblemDriver. */
-	private String label;
-	
+		
 	/**
 	 * Returns the label of this ProblemDriver.
 	 * 
 	 * @return The label of this ProblemDriver.
 	 */
-	public String getLabel() {
-		return (label);
-	}
-
-	/**
-	 * Sets the label of this ProblemDriver.
-	 * 
-	 * @param a The label of this ProblemDriver.
-	 */
-	public void setLabel(String a) {
-		label = a;
-	}
+	public abstract String getLabel(); 
 	
 	/**
 	 * Returns the local stiffness.
@@ -276,7 +262,8 @@ public abstract class ProblemDriver implements Serializable {
 		ipds.add(new NonLinearHeatTransfer());
 		ipds.add(new Parametric());
 		ipds.add(new PhysicallyNonLinear());
-		ipds.add(new ReissnerMindlinThinPlate());	
+		ipds.add(new ReissnerMindlinThinPlate());
+		ipds.add(new HeatTransferPD());
 		return ipds;
 	}
 
@@ -286,12 +273,38 @@ public abstract class ProblemDriver implements Serializable {
 	 * @return A instance of ProblemDriver according with its label
 	 */
 	public static ProblemDriver createInstance(String s) {
-		ArrayList<ProblemDriver> all = ProblemDriver.getInstanciables();
-		for (int i = 0; i < all.size(); i++) {
-			ProblemDriver pd = all.get(i);
-			if (pd.getLabel().equals(s.trim())) {
-				return pd;
-			}
+		if("FluidFlow" == s){
+			return new FluidFlow();
+		}
+		if("Frame" == s){
+			return new Frame();
+		}
+		if("FrameGeometricallyNonLinear" == s){
+			return new FrameGeometricallyNonLinear();
+		}
+		if("GeometricallyNonLinearTL" == s){
+			return new GeometricallyNonLinearTL();
+		}
+		if("GeometricallyNonLinearUL" == s){
+			return new GeometricallyNonLinearUL();
+		}
+		if("KirchhoffThinPlate" == s){
+			return new KirchhoffThinPlate();
+		}
+		if("NonLinearHeatTransfer" == s){
+			return new NonLinearHeatTransfer();
+		}
+		if("Parametric" == s){
+			return new Parametric();
+		}
+		if("PhysicallyNonLinear" == s){
+			return new PhysicallyNonLinear();
+		}
+		if("ReissnerMindlinThinPlate" == s){
+			return new ReissnerMindlinThinPlate();
+		}
+		if("HeatTransferPD" == s){
+			return new HeatTransferPD();
 		}
 		return null;
 	}

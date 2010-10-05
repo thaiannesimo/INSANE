@@ -54,6 +54,11 @@ public class ReissnerMindlinThinPlate extends Parametric {
 
 	private static final long serialVersionUID = 1L;
 
+	@Override
+	public String getLabel() {
+		return "ReissnerMindlinThinPlate";
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getC(Element e) throws Exception {

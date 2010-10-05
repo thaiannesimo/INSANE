@@ -163,6 +163,8 @@ public class ContoursNodalResultsComposer implements Composable {
 					double value = 0.0;
 					if (he.getVertex().getValues().containsKey(key)) {
 						value = ((Double) he.getVertex().getValue(key)).doubleValue();
+					} else {
+						he.getVertex().getValues().put(key, 0.0);
 					}
 					if (this.scaleColorsState.getEspecifiedMax() != null) {
 						if (value > this.scaleColorsState.getEspecifiedMax()) {
@@ -400,13 +402,13 @@ public class ContoursNodalResultsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
-		
+
 		if (this.nodalsPlotContoursState.isContourOnOff() && !this.postpViewState.isInAction()) {
 			for (int k = 0; k < this.contours.size(); k++) {
 				LinkedList<Contour> contoursList = new LinkedList<Contour>();
 				contoursList = this.contours.get(k);
 				float inc = 1.0f;
-				
+
 				// This "for" is in regressive way
 				for (int j = (contoursList.size() - 2); j > 0; j--) {
 					Contour contour = contoursList.get(j - 1);
@@ -429,63 +431,63 @@ public class ContoursNodalResultsComposer implements Composable {
 					gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 					inc -= 0.01;
 				}
-				
-//				// This "for" is in regressive way
-//				for (int j = (contoursList.size() - 2); j > 0; j--) {
-//					Contour contour = contoursList.get(j - 1);
-//					Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
-//
-//					gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
-//					gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-//					gl.glPolygonOffset(inc, inc);
-//					gl.glLineWidth(10.0f);
-//					gl.glBegin(GL.GL_LINES);
-//					float[] colorsB = new float[3];
-//					color.getRGBColorComponents(colorsB);
-//					gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-//					
-//					for (int i = 0; i < contour.getContoursVertices().size(); i++) {
-//						IPoint3d p = contour.getContoursVertices().get(i);
-//						gl.glVertex3d(p.getX(), p.getY(), p.getZ());
-//					}
-//					gl.glEnd();
-//					gl.glFlush();
-//					gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-//					inc -= 0.01;
-//				}
+
+				// // This "for" is in regressive way
+				// for (int j = (contoursList.size() - 2); j > 0; j--) {
+				// Contour contour = contoursList.get(j - 1);
+				// Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
+				//
+				// gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+				// gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+				// gl.glPolygonOffset(inc, inc);
+				// gl.glLineWidth(10.0f);
+				// gl.glBegin(GL.GL_LINES);
+				// float[] colorsB = new float[3];
+				// color.getRGBColorComponents(colorsB);
+				// gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+				//
+				// for (int i = 0; i < contour.getContoursVertices().size(); i++) {
+				// IPoint3d p = contour.getContoursVertices().get(i);
+				// gl.glVertex3d(p.getX(), p.getY(), p.getZ());
+				// }
+				// gl.glEnd();
+				// gl.glFlush();
+				// gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+				// inc -= 0.01;
+				// }
 			}
 		}
 
-		
-//		if (this.nodalsPlotContoursState.isContourMeshStateOnOff() && !this.postpViewState.isInAction()) {
-//			for (int k = 0; k < this.contoursOnMeshState.size(); k++) {
-//				LinkedList<Contour> contoursList = new LinkedList<Contour>();
-//				contoursList = this.contoursOnMeshState.get(k);
-//				float inc = 0.75f;
-//				// This "for" is in regressive way
-//				for (int j = (contoursList.size() - 2); j > 0; j--) {
-//					Contour contour = contoursList.get(j - 1);
-//					Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
-//
-//					gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
-//					gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-//					gl.glPolygonOffset(inc, inc);
-//
-//					gl.glBegin(GL.GL_POLYGON);
-//					float[] colorsB = new float[3];
-//					color.getRGBColorComponents(colorsB);
-//					gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-//					for (int i = 0; i < contour.getContoursVertices().size(); i++) {
-//						IPoint3d p = contour.getContoursVertices().get(i);
-//						gl.glVertex3d(p.getX(), p.getY(), p.getZ());
-//					}
-//					gl.glEnd();
-//					gl.glFlush();
-//					gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-//					inc -= 0.01;
-//				}
-//			}
-//		}
+		// if (this.nodalsPlotContoursState.isContourMeshStateOnOff() &&
+		// !this.postpViewState.isInAction()) {
+		// for (int k = 0; k < this.contoursOnMeshState.size(); k++) {
+		// LinkedList<Contour> contoursList = new LinkedList<Contour>();
+		// contoursList = this.contoursOnMeshState.get(k);
+		// float inc = 0.75f;
+		// // This "for" is in regressive way
+		// for (int j = (contoursList.size() - 2); j > 0; j--) {
+		// Contour contour = contoursList.get(j - 1);
+		// Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
+		//
+		// gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+		// gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+		// gl.glPolygonOffset(inc, inc);
+		//
+		// gl.glBegin(GL.GL_POLYGON);
+		// float[] colorsB = new float[3];
+		// color.getRGBColorComponents(colorsB);
+		// gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+		// for (int i = 0; i < contour.getContoursVertices().size(); i++) {
+		// IPoint3d p = contour.getContoursVertices().get(i);
+		// gl.glVertex3d(p.getX(), p.getY(), p.getZ());
+		// }
+		// gl.glEnd();
+		// gl.glFlush();
+		// gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+		// inc -= 0.01;
+		// }
+		// }
+		// }
 
 	}
 
@@ -498,14 +500,15 @@ public class ContoursNodalResultsComposer implements Composable {
 		if ((this.modelFemMesh.getVertices().get(0)).valuesContainsKey(key)) {
 			vMax = (Double) (this.modelFemMesh.getVertices().get(0)).getValue(key);
 		} else {
-			vMax = (Double) (this.modelFemMesh.getVertices().get(1)).getValue(key);
+			vMax = 0.0;
 		}
 		for (int i = 0; i < this.modelFemMesh.getVertices().size(); i++) {
+			double aux = 0.0;
 			if ((this.modelFemMesh.getVertices().get(i)).valuesContainsKey(key)) {
-				double aux = (Double) (this.modelFemMesh.getVertices().get(i)).getValue(key);
-				if (vMax < aux) {
-					vMax = aux;
-				}
+				aux = (Double) (this.modelFemMesh.getVertices().get(i)).getValue(key);
+			}
+			if (vMax < aux) {
+				vMax = aux;
 			}
 		}
 		return vMax;
@@ -520,14 +523,15 @@ public class ContoursNodalResultsComposer implements Composable {
 		if ((this.modelFemMesh.getVertices().get(0)).valuesContainsKey(key)) {
 			vMin = (Double) (this.modelFemMesh.getVertices().get(0)).getValue(key);
 		} else {
-			vMin = (Double) (this.modelFemMesh.getVertices().get(1)).getValue(key);
+			vMin = 0.0;
 		}
 		for (int i = 0; i < this.modelFemMesh.getVertices().size(); i++) {
+			double aux = 0.0;
 			if ((this.modelFemMesh.getVertices().get(i)).valuesContainsKey(key)) {
-				double aux = (Double) (this.modelFemMesh.getVertices().get(i)).getValue(key);
-				if (vMin > aux) {
-					vMin = aux;
-				}
+				aux = (Double) (this.modelFemMesh.getVertices().get(i)).getValue(key);
+			}
+			if (vMin > aux) {
+				vMin = aux;
 			}
 		}
 		return vMin;
@@ -542,21 +546,22 @@ public class ContoursNodalResultsComposer implements Composable {
 		if ((this.modelFemMesh.getVertices().get(0)).getValues().containsKey(key)) {
 			vMax = (Double) (this.modelFemMesh.getVertices().get(0)).getValue(key);
 		} else {
-			vMax = (Double) (this.modelFemMesh.getVertices().get(1)).getValue(key);
+			vMax = 0.0;
 		}
 
 		PostpModel postp = (((PostpJOGLController) this.view.getControllerJOGL()).getIntFrame()).getPostpModel();
-		for(int j =0; j<postp.getModelList().size();j++){
-			HalfEdgeDataStructure he = ((StepPostp)postp.getModelList().get(j)).getModel();
+		for (int j = 0; j < postp.getModelList().size(); j++) {
+			HalfEdgeDataStructure he = ((StepPostp) postp.getModelList().get(j)).getModel();
 			for (int i = 0; i < he.getVertices().size(); i++) {
+				double aux = 0.0;
 				if ((he.getVertices().get(i)).valuesContainsKey(key)) {
-					double aux = (Double) (he.getVertices().get(i)).getValue(key);
-					if (vMax < aux) {
-						vMax = aux;
-					}
+					aux = (Double) (he.getVertices().get(i)).getValue(key);
+				}
+				if (vMax < aux) {
+					vMax = aux;
 				}
 			}
-			
+
 		}
 		return vMax;
 	}
@@ -570,21 +575,22 @@ public class ContoursNodalResultsComposer implements Composable {
 		if ((this.modelFemMesh.getVertices().get(0)).getValues().containsKey(key)) {
 			vMin = (Double) (this.modelFemMesh.getVertices().get(0)).getValue(key);
 		} else {
-			vMin = (Double) (this.modelFemMesh.getVertices().get(1)).getValue(key);
+			vMin = 0.0;
 		}
 
 		PostpModel postp = (((PostpJOGLController) this.view.getControllerJOGL()).getIntFrame()).getPostpModel();
-		for(int j =0; j<postp.getModelList().size();j++){
-			HalfEdgeDataStructure he = ((StepPostp)postp.getModelList().get(j)).getModel();
+		for (int j = 0; j < postp.getModelList().size(); j++) {
+			HalfEdgeDataStructure he = ((StepPostp) postp.getModelList().get(j)).getModel();
 			for (int i = 0; i < he.getVertices().size(); i++) {
+				double aux = 0.0;
 				if ((he.getVertices().get(i)).valuesContainsKey(key)) {
-					double aux = (Double) (he.getVertices().get(i)).getValue(key);
-					if (vMin > aux) {
-						vMin = aux;
-					}
+					aux = (Double) (he.getVertices().get(i)).getValue(key);
+				}
+				if (vMin > aux) {
+					vMin = aux;
 				}
 			}
-			
+
 		}
 		return vMin;
 	}
@@ -598,14 +604,15 @@ public class ContoursNodalResultsComposer implements Composable {
 		if ((((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().get(0)).getValues().containsKey(key)) {
 			vMax = (Double) modelFemMesh.getVertex((((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().get(0)).getId()).getValue(key);
 		} else {
-			vMax = (Double) modelFemMesh.getVertex((((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().get(1)).getId()).getValue(key);
+			vMax = 0.0;
 		}
 		for (int i = 0; i < ((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().size(); i++) {
+			double aux = 0.0;
 			if ((((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().get(i)).valuesContainsKey(key)) {
-				double aux = (Double) (((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().get(i)).getValue(key);
-				if (vMax < aux) {
-					vMax = aux;
-				}
+				aux = (Double) (((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().get(i)).getValue(key);
+			}
+			if (vMax < aux) {
+				vMax = aux;
 			}
 		}
 		return vMax;
@@ -620,14 +627,15 @@ public class ContoursNodalResultsComposer implements Composable {
 		if ((((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().get(0)).getValues().containsKey(key)) {
 			vMin = (Double) modelFemMesh.getVertex((((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().get(0)).getId()).getValue(key);
 		} else {
-			vMin = (Double) modelFemMesh.getVertex((((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().get(1)).getId()).getValue(key);
+			vMin = 0.0;
 		}
 		for (int i = 0; i < ((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().size(); i++) {
+			double aux = 0.0;
 			if ((((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().get(i)).valuesContainsKey(key)) {
-				double aux = (Double) (((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().get(i)).getValue(key);
-				if (vMin > aux) {
-					vMin = aux;
-				}
+				aux = (Double) (((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().get(i)).getValue(key);
+			}
+			if (vMin > aux) {
+				vMin = aux;
 			}
 		}
 		return vMin;
@@ -642,24 +650,25 @@ public class ContoursNodalResultsComposer implements Composable {
 		if ((this.modelFemMesh.getVertices().get(0)).getValues().containsKey(key)) {
 			vMax = (Double) (this.modelFemMesh.getVertices().get(0)).getValue(key);
 		} else {
-			vMax = (Double) (this.modelFemMesh.getVertices().get(1)).getValue(key);
+			vMax = 0.0;
 		}
 
 		PostpModel postp = (((PostpJOGLController) this.view.getControllerJOGL()).getIntFrame()).getPostpModel();
-		for(int j =0; j<postp.getModelList().size();j++){
-			HalfEdgeDataStructure he = ((StepPostp)postp.getModelList().get(j)).getModel();
+		for (int j = 0; j < postp.getModelList().size(); j++) {
+			HalfEdgeDataStructure he = ((StepPostp) postp.getModelList().get(j)).getModel();
 			for (int i = 0; i < he.getVertices().size(); i++) {
 				Vertex v = (he.getVertices().get(i));
-				if(   ((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().contains(v) ){
+				if (((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().contains(v)) {
+					double aux = 0.0;
 					if (v.valuesContainsKey(key)) {
-						double aux = (Double) v.getValue(key);
-						if (vMax < aux) {
-							vMax = aux;
-						}
+						aux = (Double) v.getValue(key);
+					}
+					if (vMax < aux) {
+						vMax = aux;
 					}
 				}
 			}
-			
+
 		}
 		return vMax;
 	}
@@ -673,24 +682,25 @@ public class ContoursNodalResultsComposer implements Composable {
 		if ((this.modelFemMesh.getVertices().get(0)).getValues().containsKey(key)) {
 			vMin = (Double) (this.modelFemMesh.getVertices().get(0)).getValue(key);
 		} else {
-			vMin = (Double) (this.modelFemMesh.getVertices().get(1)).getValue(key);
+			vMin = 0.0;
 		}
 
 		PostpModel postp = (((PostpJOGLController) this.view.getControllerJOGL()).getIntFrame()).getPostpModel();
-		for(int j =0; j<postp.getModelList().size();j++){
-			HalfEdgeDataStructure he = ((StepPostp)postp.getModelList().get(j)).getModel();
+		for (int j = 0; j < postp.getModelList().size(); j++) {
+			HalfEdgeDataStructure he = ((StepPostp) postp.getModelList().get(j)).getModel();
 			for (int i = 0; i < he.getVertices().size(); i++) {
 				Vertex v = (he.getVertices().get(i));
-				if(   ((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().contains(v) ){
+				if (((PostpJOGLController) this.view.getControllerJOGL()).getVisibleVerticesList().contains(v)) {
+					double aux = 0.0;
 					if (v.valuesContainsKey(key)) {
-						double aux = (Double) v.getValue(key);
-						if (vMin > aux) {
-							vMin = aux;
-						}
+						aux = (Double) v.getValue(key);
+					}
+					if (vMin > aux) {
+						vMin = aux;
 					}
 				}
 			}
-			
+
 		}
 		return vMin;
 	}

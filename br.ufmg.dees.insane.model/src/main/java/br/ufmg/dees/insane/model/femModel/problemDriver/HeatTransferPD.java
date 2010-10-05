@@ -14,6 +14,11 @@ public class HeatTransferPD extends ProblemDriver {
 
 	private static final long serialVersionUID = 1L;
 
+	@Override
+	public String getLabel() {
+		return "HeatTransferPD";
+	}
+	
 	public IMatrix getC(Element e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
@@ -62,7 +67,7 @@ public class HeatTransferPD extends ProblemDriver {
 
 	@Override
 	public String getCoefficientBLabel() {
-		return null;
+		return "Damping";
 	}
 
 	@Override

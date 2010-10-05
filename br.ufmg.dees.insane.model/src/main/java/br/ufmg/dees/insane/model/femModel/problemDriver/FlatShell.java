@@ -45,6 +45,11 @@ public class FlatShell extends SolidMech {
 	private ProblemDriver bendingProblemDriver;
 	private ProblemDriver membraneProblemDriver;
 
+	@Override
+	public String getLabel() {
+		return "FlatShell";
+	}
+	
 	/** {@inheritDoc} */
 	public IMatrix getA(Element e) {
 		// TODO Auto-generated method stub

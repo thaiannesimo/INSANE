@@ -113,6 +113,7 @@ import br.ufmg.dees.insane.materialMedia.material.PseudoRankineDamage;
 import br.ufmg.dees.insane.materialMedia.material.Steel;
 import br.ufmg.dees.insane.materialMedia.material.StretchPolarMicroplaneDamage;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.iterativeStrategy.DisplacementControl;
@@ -870,6 +871,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 		Vertex vertex;
 		IPoint3d coord;
 
+		ProblemDriver prbDriver = ProblemDriver.createInstance((String)this.heModel.getValue("ProblemDriver"));
+		
 		try {
 			String text;
 
@@ -947,102 +950,102 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								} // end of Read "<Restraints ...>"
 
 								// Read "<Stiffness ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Stiffness"));
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getCoefficientCLabel()));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										vertex.setValue("Stiffness"+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+										vertex.setValue(prbDriver.getCoefficientCLabel()+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<Stiffness ...>"
 
 								// Read "<Mass ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Mass"));
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getCoefficientALabel()));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										vertex.setValue("Mass"+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+										vertex.setValue(prbDriver.getCoefficientALabel()+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<Mass ...>"
 
 								// Read "<Damping ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Damping"));
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getCoefficientBLabel()));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										vertex.setValue("Damping"+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+										vertex.setValue(prbDriver.getCoefficientBLabel()+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<Damping ...>"
 
 								// Read "<PreDisplacements ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "PreDisplacements"));
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre"+prbDriver.getStateVariableLabel()));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										vertex.setValue("PreDisplacements"+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+										vertex.setValue("Pre"+prbDriver.getStateVariableLabel()+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<PreDisplacements ...>"
 
 								// Read "<PreVelocities ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "PreVelocities"));
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre"+prbDriver.getDerivedStateVariableLabel()));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										vertex.setValue("PreVelocities"+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+										vertex.setValue("Pre"+prbDriver.getDerivedStateVariableLabel()+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<PreVelocities ...>"
 
 								// Read "<Displacements ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Displacements"));
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getStateVariableLabel()));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										String key = "Displacement"+"-"+this.dofLabels.getStringPointValue(i);
+										String key = prbDriver.getStateVariableLabel()+"-"+this.dofLabels.getStringPointValue(i);
 										vertex.setValue(key, Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<Displacements ...>"
 								
 								// Read "<Velocities ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Velocities"));
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getDerivedStateVariableLabel()));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										vertex.setValue("Velocities"+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+										vertex.setValue(prbDriver.getDerivedStateVariableLabel()+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<Velocities ...>"
 								
 								// Read "<Accelerations ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Accelerations"));
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getSecondDerivedStateVariableLabel()));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										vertex.setValue("Accelerations"+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+										vertex.setValue(prbDriver.getSecondDerivedStateVariableLabel()+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<Accelerations ...>"
 								
 								// Read "<Reactions ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Reactions"));
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getUnknownDualVariableLabel()));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										vertex.setValue("Reactions"+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+										vertex.setValue(prbDriver.getUnknownDualVariableLabel()+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<Reactions ...>"
 								
@@ -2176,7 +2179,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 		ArrayList<String> incidence;
 		StringPointValues intVar = new StringPointValues();
 		StringPointValues intDualVar = new StringPointValues();
-		
+		ProblemDriver prbDriver = ProblemDriver.createInstance((String)this.heModel.getValue("ProblemDriver"));
 		try {
 			String text;
 
@@ -3011,7 +3014,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 									while (elmNodeIter.hasNext()) {
 										OMElement elmNode = (OMElement) elmNodeIter.next();
 										// Read <NodalGeneralizedStrains>
-										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalGeneralizedStrains"))) {
+										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("Nodal"+prbDriver.getInternalVariableLabel()))) {
 											text = elmNode.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											int cont = stk.countTokens();
@@ -3043,7 +3046,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 										} // End of <NodalGeneralizedStrains>
 										
 										// Read <NodalGeneralizedStresses>
-										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalGeneralizedStresses"))) {
+										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("Nodal"+prbDriver.getInternalDualVariableLabel()))) {
 											text = elmNode.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											int cont = stk.countTokens();
@@ -3088,7 +3091,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								} // End of <Liberations>
 
 								// Read <ElmPreDisplacements>
-								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("ElmPreDisplacements"))) {
+								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("ElmPre"+prbDriver.getStateVariableLabel()))) {
 									text = elmNodeVal.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									DoublePointValues dpv = new DoublePointValues();
@@ -3140,7 +3143,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 										} // End of <IPCoord>
 
 										// Read <GeneralizedStrains>
-										if (!(dgValue == null) && (dgValue.getLocalName().trim().equals("GeneralizedStrains"))) {
+										if (!(dgValue == null) && (dgValue.getLocalName().trim().equals(prbDriver.getInternalVariableLabel()))) {
 											text = dgValue.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											int tokens = stk.countTokens();
@@ -3150,7 +3153,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 										} // End of <GeneralizedStrains>
 
 										// Read <GeneralizedStresses>
-										if (!(dgValue == null) && (dgValue.getLocalName().trim().equals("GeneralizedStresses"))) {
+										if (!(dgValue == null) && (dgValue.getLocalName().trim().equals(prbDriver.getInternalDualVariableLabel()))) {
 											text = dgValue.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											int tokens = stk.countTokens();

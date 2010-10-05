@@ -40,6 +40,11 @@ public class NonLinearHeatTransfer extends ProblemDriver {
 
 	private static final long serialVersionUID = 1L;	
 	
+	@Override
+	public String getLabel() {
+		return "NonLinearHeatTransfer";
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getA(Element e) {

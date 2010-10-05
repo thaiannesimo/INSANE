@@ -40,6 +40,11 @@ public class FluidFlow extends ProblemDriver {
 
 	private static final long serialVersionUID = 1L;
 	
+	@Override
+	public String getLabel() {
+		return "FluidFlow";
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getA(Element e) {

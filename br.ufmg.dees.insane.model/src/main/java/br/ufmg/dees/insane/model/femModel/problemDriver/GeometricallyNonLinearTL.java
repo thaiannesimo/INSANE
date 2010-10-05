@@ -47,6 +47,11 @@ public class GeometricallyNonLinearTL extends Parametric {
 
 	private static final long serialVersionUID = 1L;
 
+	@Override
+	public String getLabel() {
+		return "GeometricallyNonLinearTL";
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getIncrementalC(Element e) throws Exception {
