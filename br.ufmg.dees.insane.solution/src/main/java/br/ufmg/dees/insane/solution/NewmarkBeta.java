@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.solution;
 
+import java.util.HashMap;
 import java.util.Iterator;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -58,6 +59,18 @@ public class NewmarkBeta extends DirectIntegration {
 	/**The R vector of the direct integration solution.*/
 	private IVector rVector;
 		
+	/**Initializes the solution from a map.
+	 * @param map
+	 */
+	public void setDynamicEquilibriumPath(HashMap<String, Object> map) {
+	
+	}
+	
+	public String[] getKeys(){
+		
+		return null;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public void execute() throws Exception {

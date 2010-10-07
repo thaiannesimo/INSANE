@@ -58,7 +58,6 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.model.femModel.shape.LinearCubic1DCart;
-import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
@@ -385,8 +384,6 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		
 	}
 	
-	
-	
 	/**
 	 * This method sets a degeneration value by receiving the degeneration's label, the value's key and the value itself.
 	 * @param key the values's name
@@ -394,9 +391,7 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 	 * @param value the value
 	 */
 	public void setDegenerationValues(String label, String key, double value) {
-		
 		((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setDegenerationValues2(key, value);
-		
 	}
 	
 	/**
@@ -912,14 +907,6 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		}
 		
 		return msg;
-	}
-
-
-
-	@Override
-	protected ArrayList<Shape> getValidShapesFromINSANE() {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 	/**

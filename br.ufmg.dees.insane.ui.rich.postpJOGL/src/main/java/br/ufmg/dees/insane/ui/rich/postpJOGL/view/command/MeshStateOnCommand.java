@@ -86,9 +86,9 @@ public class MeshStateOnCommand implements Command {
 			state.getFaceStateVisualizable().setIsOn(true);
 			state.getRestraintsStateVisualizable().setIsOn(true);
 			
-			state.getMeshVisualizable().setXKey("Displacement-Dx");
-			state.getMeshVisualizable().setYKey("Displacement-Dy");
-			state.getMeshVisualizable().setZKey("Displacement-Dz");
+			state.getMeshVisualizable().setXKey("Displacements-Dx");
+			state.getMeshVisualizable().setYKey("Displacements-Dy");
+			state.getMeshVisualizable().setZKey("Displacements-Dz");
 			((IViewJOGL) this.parent.getView()).getControllerJOGL().compose();
 			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
 		}

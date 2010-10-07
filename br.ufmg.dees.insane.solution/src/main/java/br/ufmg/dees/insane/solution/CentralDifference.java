@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.solution;
 
+import java.util.HashMap;
 import java.util.Iterator;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -48,6 +49,18 @@ public class CentralDifference extends DirectIntegration {
 	
 	/** An IVector which stores the state variables of step i+1. */
 	private IVector nextX;
+	
+	/**Initializes the solution from a map.
+	 * @param map
+	 */
+	public void setDynamicEquilibriumPath(HashMap<String, Object> map) {
+		
+	}
+	
+	public String[] getKeys(){
+		
+		return null;
+	}
 	
 	/** {@inheritDoc} */
 	@Override

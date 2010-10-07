@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.solution;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.BFSKirchhoffPlate;
@@ -104,6 +106,10 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	private IVector derivedX;
 	private IVector secondDerivedX;
 	private IMatrix forces;
+	
+	public abstract void setDynamicEquilibriumPath(HashMap<String, Object> map);
+	
+	public abstract String[] getKeys();
 	
 	/**
 	 * @return the actualDeltaTime

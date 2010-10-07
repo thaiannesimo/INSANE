@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.solution;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
@@ -36,6 +38,33 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class DisplacementSuperposition extends ModeSuperposition {
 
 	private static final long serialVersionUID = 1L;
+	
+	public static String END_TIME = "END_TIME";
+	public static String TIME_STEP_LENGTH = "TIME_STEP_LENGTH";
+	public static String DAMPING_TYPE = "DAMPING_TYPE";
+	public static String MODAL_SOLVER = "MODAL_SOLVER";
+	public static String PRECISION = "PRECISION";
+	public static String NUMBER_OF_MODES = "NUMBER_OF_MODES";
+	
+	/**Initializes the solution from a map.
+	 * @param map
+	 */
+	public void setDynamicEquilibriumPath(HashMap<String, Object> map) {
+		this.setEndTime((Double) map.get(DisplacementSuperposition.END_TIME));
+		this.setTimeStepLength((Double) map.get(DisplacementSuperposition.TIME_STEP_LENGTH));
+	}
+	
+	public String[] getKeys(){
+		String[] keys = new String[4];
+		keys[0] = DisplacementSuperposition.END_TIME;
+		keys[1] = DisplacementSuperposition.TIME_STEP_LENGTH;
+		keys[2] = DisplacementSuperposition.DAMPING_TYPE;
+		keys[3] = DisplacementSuperposition.MODAL_SOLVER;
+		keys[4] = DisplacementSuperposition.PRECISION;
+		keys[5] = DisplacementSuperposition.NUMBER_OF_MODES;
+				
+		return keys;
+	}
 	
 	/** {@inheritDoc} */
 	@Override

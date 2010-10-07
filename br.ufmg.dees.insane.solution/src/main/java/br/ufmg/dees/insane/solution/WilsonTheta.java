@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.solution;
 
+import java.util.HashMap;
 import java.util.Iterator;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -46,6 +47,18 @@ public class WilsonTheta extends DirectIntegration {
 	/**The displacement variation of previous integration step of this solution.*/
 	private IVector deltaX;
 
+	/**Initializes the solution from a map.
+	 * @param map
+	 */
+	public void setDynamicEquilibriumPath(HashMap<String, Object> map) {
+	
+	}
+	
+	public String[] getKeys(){
+		
+		return null;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public void execute() throws Exception {

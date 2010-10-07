@@ -605,60 +605,25 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	 * @throws Exception The exception.
 	 */
 	public void fillProblemDriverFromFile(String fileName, OMElement root, String ns) throws Exception {
-		
 		try {
 			String text;
-
 			// Read "<Model ...>"
 			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
-
 			// Read "<ProblemDriver ...>"
 			OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "ProblemDriver"));
 			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
-				if (text.equals("Parametric")) {
-					heModel.setValue("ProblemDriver", "Parametric");
-				} else if (text.equals("PhysicallyNonLinear")) {
-					heModel.setValue("ProblemDriver", "PhysicallyNonLinear");
-				} else if (text.equals("ReissnerMindlinThinPlate")) {
-					heModel.setValue("ProblemDriver", "ReissnerMindlinThinPlate");
-				} else if (text.equals("RMThinPlateSubstituteShearStrain")) {
-					heModel.setValue("ProblemDriver", "RMThinPlateSubstituteShearStrain");
-				} else if (text.equals("KirchhoffThinPlate")) {
-					heModel.setValue("ProblemDriver", "KirchhoffThinPlate");
-				} else if (text.equals("Frame")) {
-					heModel.setValue("ProblemDriver", "Frame");
-				} else if (text.equals("FrameGeometricallyNonLinear")) {
-					heModel.setValue("ProblemDriver", "FrameGeometricallyNonLinear");
-				} else if (text.equals("GeometricallyNonLinearFrame")) {
-					heModel.setValue("ProblemDriver", "GeometricallyNonLinearFrame");
-				} else if (text.equals("GeometricallyNonLinearUL")) {
-					heModel.setValue("ProblemDriver", "GeometricallyNonLinearUL");
-				} else if (text.equals("GeometricallyNonLinearTL")) {
-					heModel.setValue("ProblemDriver", "GeometricallyNonLinearTL");
-				} else if (text.equals("FlatShell")) {
-					heModel.setValue("ProblemDriver", "FlatShell");
-				} else if (text.equals("FlatShellRMCI")) {
-					heModel.setValue("ProblemDriver", "FlatShellRMCI");
-				} else if (text.equals("FlatShellRMSI")) {
-					heModel.setValue("ProblemDriver", "FlatShellRMSI");
-				} else if (text.equals("MfreeParametric")) {
-					heModel.setValue("ProblemDriver", "MfreeParametric");
-				} else if (text.equals("CohesiveCrackProblemDriver")) {
-					heModel.setValue("ProblemDriver", "CohesiveCrackProblemDriver");
-				} else if (text.equals("HeatTransferPD")) {
-					heModel.setValue("ProblemDriver", "HeatTransferPD");
-				} else {
+				ProblemDriver probDriver = ProblemDriver.createInstance(text);
+				heModel.setValue("ProblemDriver", probDriver.getLabel());
+				if (probDriver == null) {
 					throw new Exception("Invalid ProblemDriver");
 				}
 			} // end of if (!(xmlElement==null))
-
 		} catch (Exception e) {
 			System.out.println("Error fill Problem Driver!");
 			System.out.println(e.getLocalizedMessage());
 			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
 		}
-
 	}
 
 	/**

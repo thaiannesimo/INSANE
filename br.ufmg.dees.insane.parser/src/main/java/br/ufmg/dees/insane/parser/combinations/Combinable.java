@@ -40,7 +40,6 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
-import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.LoadCase;
@@ -81,7 +80,9 @@ public abstract class Combinable implements Serializable {
 	/**
 	 * @return the analysis type list.
 	 */
-	protected abstract ArrayList<Shape> getValidShapesFromINSANE();
+	protected ArrayList<Shape> getValidShapesFromINSANE(){
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 	
 	/**
 	 * @return the analysis type list.
@@ -100,7 +101,7 @@ public abstract class Combinable implements Serializable {
 	/**
 	 * @return the analysis type list.
 	 */
-	protected Step getStep(String key) {
+	protected Object getStep(String key) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
@@ -331,16 +332,15 @@ public abstract class Combinable implements Serializable {
 	public static Combinable getInstance(String s) {
 		if (s.equals("Framed Static Linear Analysis")) {
 			return new FramedStaticLinearAnalysis();
-		}
-		else if (s.equals("Plane Static Linear Analysis")) {
+		} else if (s.equals("Plane Static Linear Analysis")) {
 			return new PlaneStaticLinearAnalysis();
-		}
-		else if (s.equals("Framed Static Phisically Non-Linear Analysis")){
+		} else if (s.equals("Framed Static Phisically Non-Linear Analysis")){
 			return new FramedStaticPhisicallyNonLinearAnalysis();
+		} else if (s.equals("Framed Static Geometrically Non-Linear Analysis")){
+			return new FramedStaticGeometricallyNonLinearAnalysis();
 		} else if (s.equals("Framed Dynamic Linear Modal Analysis")){
 			return new FramedDynamicLinearModalAnalysis();
 		}
-		
 		return null;
 	}
 	
@@ -351,10 +351,12 @@ public abstract class Combinable implements Serializable {
 		ArrayList<String> s = new ArrayList<String>();
 		s.add("Framed Static Linear Analysis");
 		s.add("Framed Static Phisically Non-Linear Analysis");
+		s.add("Framed Static Geometrically Non-Linear Analysis");
 		s.add("Framed Dynamic Linear Modal Analysis");
+		s.add("Framed Dynamic Linear Time History Analysis by Modal Superposition");
 		s.add("Framed Dynamic Non-Linear Analysis");
-		s.add("Plane Static Linear Analysis");
-		s.add("Plane Non-Linear Analysis");
+//		s.add("Plane Static Linear Analysis");
+//		s.add("Plane Non-Linear Analysis");
 		return s;
 	}
 	

@@ -209,20 +209,8 @@ import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.femModel.problemDriver.FlatShell;
-import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
-import br.ufmg.dees.insane.model.femModel.problemDriver.FrameGeometricallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearFrame;
-import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearTL;
-import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearUL;
-import br.ufmg.dees.insane.model.femModel.problemDriver.HeatTransferPD;
-import br.ufmg.dees.insane.model.femModel.problemDriver.KirchhoffThinPlate;
-import br.ufmg.dees.insane.model.femModel.problemDriver.MfreeParametric;
-import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
-import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
-import br.ufmg.dees.insane.model.femModel.problemDriver.RMThinPlateSubstituteShearStrain;
-import br.ufmg.dees.insane.model.femModel.problemDriver.ReissnerMindlinThinPlate;
 import br.ufmg.dees.insane.model.femModel.shape.BFS;
 import br.ufmg.dees.insane.model.femModel.shape.CKZ;
 import br.ufmg.dees.insane.model.femModel.shape.Cowper;
@@ -285,7 +273,6 @@ import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.PhenomenaDetector;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElementT6;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
-import br.ufmg.dees.insane.model.xfemModel.xfemProblemDriver.CohesiveCrackProblemDriver;
 import br.ufmg.dees.insane.solution.AccelerationSuperposition;
 import br.ufmg.dees.insane.solution.CentralDifference;
 import br.ufmg.dees.insane.solution.DisplacementSuperposition;
@@ -933,15 +920,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 	 * @throws Exception The exception.
 	 */
 	public void fillProblemDriverFromFile(String fileName) throws Exception {
-		// All the classes which will be instantiated are declared here
 		ProblemDriver probDriver;
-
-		// ***********************************************************************************************************
-		// do a xml schema validation with sax.
-		// see: http://www.herongyang.com/xml/xsd_validation.html
-		// or see:
-		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
-		// ***********************************************************************************************************
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
@@ -951,66 +930,24 @@ public class PersistenceAsXML implements Persistence, Observer {
 			String ns = root.getNamespace().getNamespaceURI();
 			String text;
 
-			// ***TAGS FOR MODEL DATA INPUT***
-
 			// Read "<Model ...>"
 			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 
 			// Read "<ProblemDriver ...>"
 			OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "ProblemDriver"));
 			if (!(xmlElement == null)) {
-				probDriver = null;
 				text = xmlElement.getText().trim();
-				if (text.equals("Parametric")) {
-					probDriver = new Parametric();
-				} else if (text.equals("PhysicallyNonLinear")) {
-					probDriver = new PhysicallyNonLinear();
-				} else if (text.equals("ReissnerMindlinThinPlate")) {
-					probDriver = new ReissnerMindlinThinPlate();
-				} else if (text.equals("RMThinPlateSubstituteShearStrain")) {
-					probDriver = new RMThinPlateSubstituteShearStrain();
-				} else if (text.equals("KirchhoffThinPlate")) {
-					probDriver = new KirchhoffThinPlate();
-				} else if (text.equals("Frame")) {
-					probDriver = new Frame();
-				} else if (text.equals("FrameGeometricallyNonLinear")) {
-					probDriver = new FrameGeometricallyNonLinear();
-				} else if (text.equals("GeometricallyNonLinearFrame")) {
-					probDriver = new GeometricallyNonLinearFrame();
-				} else if (text.equals("GeometricallyNonLinearUL")) {
-					probDriver = new GeometricallyNonLinearUL();
-				} else if (text.equals("GeometricallyNonLinearTL")) {
-					probDriver = new GeometricallyNonLinearTL();
-				} else if (text.equals("FlatShell")) {
-					probDriver = new FlatShell();
-					((FlatShell) probDriver).setBendingProblemDriver(new Parametric());
-					((FlatShell) probDriver).setMembraneProblemDriver(new Parametric());
-				} else if (text.equals("FlatShellRMCI")) {
-					probDriver = new FlatShell();
-					((FlatShell) probDriver).setBendingProblemDriver(new RMThinPlateSubstituteShearStrain());
-					((FlatShell) probDriver).setMembraneProblemDriver(new Parametric());
-				} else if (text.equals("FlatShellRMSI")) {
-					probDriver = new FlatShell();
-					((FlatShell) probDriver).setBendingProblemDriver(new ReissnerMindlinThinPlate());
-					((FlatShell) probDriver).setMembraneProblemDriver(new Parametric());
-				} else if (text.equals("MfreeParametric")) {
-					probDriver = new MfreeParametric();
-				} else if (text.equals("CohesiveCrackProblemDriver")) {
-					probDriver = new CohesiveCrackProblemDriver();
-				} else if (text.equals("HeatTransferPD")) {
-					probDriver = new HeatTransferPD();	
-				} else {
+				probDriver = ProblemDriver.createInstance(text);
+				if (probDriver == null) {
 					throw new Exception("Invalid ProblemDriver");
 				}
 				model.setProblemDriver(probDriver);
 			} // end of if (!(xmlElement==null))
-
 		} catch (Exception e) {
 			System.out.println("Error fill Problem Driver!");
 			System.out.println(e.getLocalizedMessage());
 			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
 		}
-
 	}
 
 	/**
@@ -6538,7 +6475,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 					OMElement elmAccelerations = fac.createOMElement(this.getModel().getProblemDriver().getSecondDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
 					fmt.applyPattern("0.000E00");
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-						elmAccelerations.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).getDoublePointValue(i)))));
+						DoublePointValues dpv = (DoublePointValues)node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE);
+						elmAccelerations.addChild(fac.createOMText(String.valueOf(fmt.format(dpv.getDoublePointValue(i)))));
 						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
 							elmAccelerations.addChild(fac.createOMText(" "));
 						}

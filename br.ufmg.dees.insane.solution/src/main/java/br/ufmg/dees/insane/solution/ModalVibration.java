@@ -55,8 +55,6 @@ import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
-import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.eigenvalueSolver.EigenvalueSolver;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -107,7 +105,6 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
 		String[] keys = new String[4];
 		keys[0] = ModalVibration.NUMBER_OF_MODES;
 		keys[1] = ModalVibration.PRECISION;
-				
 		return keys;
 	}
 

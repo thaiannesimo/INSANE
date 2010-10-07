@@ -30,6 +30,7 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.xfemModel.xfemProblemDriver.CohesiveCrackProblemDriver;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -273,37 +274,61 @@ public abstract class ProblemDriver implements Serializable {
 	 * @return A instance of ProblemDriver according with its label
 	 */
 	public static ProblemDriver createInstance(String s) {
-		if("FluidFlow" == s){
+		if (s.equals("FluidFlow")) {
 			return new FluidFlow();
 		}
-		if("Frame" == s){
+		if (s.equals("Frame")) {
 			return new Frame();
 		}
-		if("FrameGeometricallyNonLinear" == s){
+		if (s.equals("FrameGeometricallyNonLinear")) {
 			return new FrameGeometricallyNonLinear();
 		}
-		if("GeometricallyNonLinearTL" == s){
+		if (s.equals("GeometricallyNonLinearTL")) {
 			return new GeometricallyNonLinearTL();
 		}
-		if("GeometricallyNonLinearUL" == s){
+		if (s.equals("GeometricallyNonLinearUL")) {
 			return new GeometricallyNonLinearUL();
 		}
-		if("KirchhoffThinPlate" == s){
+		if (s.equals("KirchhoffThinPlate")) {
 			return new KirchhoffThinPlate();
 		}
-		if("NonLinearHeatTransfer" == s){
+		if (s.equals("NonLinearHeatTransfer")) {
 			return new NonLinearHeatTransfer();
 		}
-		if("Parametric" == s){
+		if (s.equals("Parametric")) {
 			return new Parametric();
 		}
-		if("PhysicallyNonLinear" == s){
+		if (s.equals("PhysicallyNonLinear")) {
 			return new PhysicallyNonLinear();
 		}
-		if("ReissnerMindlinThinPlate" == s){
+		if (s.equals("ReissnerMindlinThinPlate")) {
 			return new ReissnerMindlinThinPlate();
 		}
-		if("HeatTransferPD" == s){
+		if (s.equals("FlatShell")) {
+			FlatShell probDriver = new FlatShell();
+			((FlatShell) probDriver).setBendingProblemDriver(new Parametric());
+			((FlatShell) probDriver).setMembraneProblemDriver(new Parametric());
+			return probDriver;
+		}
+		if (s.equals("FlatShellRMCI")) {
+			FlatShell probDriver = new FlatShell();
+			((FlatShell) probDriver).setBendingProblemDriver(new RMThinPlateSubstituteShearStrain());
+			((FlatShell) probDriver).setMembraneProblemDriver(new Parametric());
+			return probDriver;
+		}
+		if (s.equals("FlatShellRMSI")) {
+			FlatShell probDriver = new FlatShell();
+			((FlatShell) probDriver).setBendingProblemDriver(new ReissnerMindlinThinPlate());
+			((FlatShell) probDriver).setMembraneProblemDriver(new Parametric());
+			return probDriver;
+		}
+		if (s.equals("MfreeParametric")) {
+			return new MfreeParametric();
+		}
+		if (s.equals("CohesiveCrackProblemDriver")) {
+			return new CohesiveCrackProblemDriver();
+		}
+		if (s.equals("HeatTransferPD")) {
 			return new HeatTransferPD();
 		}
 		return null;

@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.solution;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -36,6 +38,19 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class AccelerationSuperposition extends ModeSuperposition {
 
 	private static final long serialVersionUID = 1L;
+	
+	
+	/**Initializes the solution from a map.
+	 * @param map
+	 */
+	public void setDynamicEquilibriumPath(HashMap<String, Object> map){
+		
+	}
+	
+	public String[] getKeys(){
+		String[] keys = new String[4];
+		return keys;
+	}
 	
 	/** {@inheritDoc} */
 	@Override
