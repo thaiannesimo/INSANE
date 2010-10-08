@@ -145,7 +145,7 @@ public class HeatTransferAM extends AnalysisModel {
 		IMatrix matrixN = new IMatrix(1,(n.getSize()));
 		matrixN.setZero();
 		for (int i = 0; i < (n.getSize()); i++) {
-			matrixN.setElement(1, i, n.getElement(i)) ;
+			matrixN.setElement(0, i, n.getElement(i)) ;
 			}
 		
 		return matrixN;
