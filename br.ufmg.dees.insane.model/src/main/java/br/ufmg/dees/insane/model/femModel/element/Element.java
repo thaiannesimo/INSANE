@@ -522,6 +522,10 @@ public abstract class Element implements java.io.Serializable {
 		while (dgs.hasNext()) {
 			Degeneration dgn = dgs.next();
 			dgn.init();
+			double[] coords = dgn.getRepresentation().getNaturalcoords().toDouble();
+			IVector v =  this.getCartesianPointCoords(coords);
+			IPoint3d cartesianCoords = new IPoint3d(v.toDoubleArray());
+			dgn.getRepresentation().setCartesianCoords(cartesianCoords);
 		}
 		this.setDOFLabels();
 		this.setElementGlobalIndexes();

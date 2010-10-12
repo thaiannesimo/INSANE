@@ -49,7 +49,7 @@ import com.sun.opengl.util.texture.TextureData;
 
 /**
  * The class represents a face draw.
- * @author Samuel Penna, Carlos BelÃ©m.
+ * @author Samuel Penna, Carlos Belem.
  * @since December 2008
  * @version 29/12/2008
  */
@@ -58,6 +58,15 @@ public class FaceDraw extends Draw {
 	private Polygon shape;
 	private LinkedList<Vertex> verticesList;
 	private double[] normal = new double[3];
+	
+	// Atributos
+	private int idTexture[];
+	private int width, height;
+	private BufferedImage image;
+	private TextureData td;
+	private Buffer buffer;
+	boolean pass = true;
+	boolean texture = false;
 	
 	/**
 	 * The constructor of this class.
@@ -70,42 +79,13 @@ public class FaceDraw extends Draw {
 		this.setView(view);
 		this.setRepresents(represents);
 	}
-
-	// Atributos
-	private int idTexture[];
-	private int width, height;
-	private BufferedImage image;
-	private TextureData td;
-	private Buffer buffer;
-
-	public void loadImage(String fileName) {
-		// Tenta carregar o arquivo
-		image = null;
-		try {
-			image = ImageIO.read(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/textures/pedra-2.jpg"));
-		} catch (IOException e) {
-			JOptionPane.showMessageDialog(null, "Erro na leitura do arquivo " + fileName);
-		}
-
-		// Obtém largura e altura
-		width = image.getWidth();
-		height = image.getHeight();
-		// Gera uma nova TextureData...
-		td = new TextureData(0, 0, false, image);
-		// ...e obtém um ByteBuffer a partir dela
-		buffer = (Buffer) td.getBuffer();
-	}
-
-	boolean pass = true;
-	boolean texture = false;
 	
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
-		
-		if(texture){
+		if (texture) {
 			gl.glPixelStorei(GL.GL_UNPACK_ALIGNMENT, 1);
 			// Habilita o modelo de colorização de Gouraud
-			//gl.glShadeModel(GL.GL_SMOOTH);
+			// gl.glShadeModel(GL.GL_SMOOTH);
 			// Comandos de inicialização para textura
 			if (pass) {
 				loadImage("madeira.jpg");
@@ -129,15 +109,14 @@ public class FaceDraw extends Draw {
 			// gl.glTexParameterf(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_WRAP_S, GL.GL_REPEAT);
 			// gl.glTexParameterf(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_WRAP_T, GL.GL_REPEAT);
 
-			 //gl.glEnable(GL.GL_CULL_FACE);
-//		     gl.glEnable(GL.GL_TEXTURE_GEN_S);
-//		     gl.glEnable(GL.GL_TEXTURE_GEN_T);
-			
-		     
-		     gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
-				gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-				gl.glEnable(GL.GL_COLOR_MATERIAL);
-		     
+			// gl.glEnable(GL.GL_CULL_FACE);
+			// gl.glEnable(GL.GL_TEXTURE_GEN_S);
+			// gl.glEnable(GL.GL_TEXTURE_GEN_T);
+
+			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
+			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glEnable(GL.GL_COLOR_MATERIAL);
+
 			// Primeiro habilita uso de textura
 			gl.glEnable(GL.GL_TEXTURE_2D);
 			this.setColor(Color.white);
@@ -177,56 +156,72 @@ public class FaceDraw extends Draw {
 			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glDisable(GL.GL_COLOR_MATERIAL);
-			
-//			 gl.glDisable(GL.GL_TEXTURE_GEN_S);
-//		     gl.glDisable(GL.GL_TEXTURE_GEN_T);
-			
-		}else{
-		gl.glRenderMode(GL.GL_RENDER);
-		 float position[] =
-		    { 0.0f, 3.0f, 3.0f, 0.0f };
-		    float local_view[] =
-		    { 0.0f };
 
-		   // gl.glEnable(GL.GL_DEPTH_TEST);
-		   // gl.glDepthFunc(GL.GL_LESS);
+			// gl.glDisable(GL.GL_TEXTURE_GEN_S);
+			// gl.glDisable(GL.GL_TEXTURE_GEN_T);
 
-		    //gl.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, position, 0);
-		   // gl.glLightModelfv(GL.GL_LIGHT_MODEL_LOCAL_VIEWER, local_view, 0);
+		} else {
+			gl.glRenderMode(GL.GL_RENDER);
+//			float position[] = { 0.0f, 3.0f, 3.0f, 0.0f };
+//			float local_view[] = { 0.0f };
 
-		    gl.glFrontFace(GL.GL_CCW);
-		   
-		    gl.glEnable(GL.GL_LIGHTING);
-		    gl.glEnable(GL.GL_LIGHT0);
-		    gl.glEnable(GL.GL_AUTO_NORMAL);
-		    gl.glEnable(GL.GL_NORMALIZE);
-		    
-//		gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
-//		gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-		gl.glEnable(GL.GL_COLOR_MATERIAL);
-//		//float[] lpos0 = {0.0f,0.0f,-100.0f,0.5f};
-//		//gl.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, lpos0, 0);
-        
-		float[] colors = new float[3];
-		this.getColor().getRGBColorComponents(colors);
-		gl.glBegin(GL.GL_POLYGON);
-		gl.glNormal3d(normal[0], normal[1], normal[2]);
-		gl.glColor3f(colors[0], colors[1], colors[2]);
-		for (int i = 0; i < verticesList.size(); i++) {
-			IPoint3d p = ((Vertex) verticesList.get(i)).getCoords();
-			double x = p.getX();
-			double y = p.getY();
-			double z = p.getZ();
-			gl.glVertex3d(x, y, z);
-		}
-		gl.glEnd();
-		
-		gl.glDisable(GL.GL_LIGHT0);      	// Enable Default Light
-        gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
-        gl.glDisable(GL.GL_COLOR_MATERIAL);  
+			// gl.glEnable(GL.GL_DEPTH_TEST);
+			// gl.glDepthFunc(GL.GL_LESS);
+
+			// gl.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, position, 0);
+			// gl.glLightModelfv(GL.GL_LIGHT_MODEL_LOCAL_VIEWER, local_view, 0);
+
+			gl.glFrontFace(GL.GL_CCW);
+
+			gl.glEnable(GL.GL_LIGHTING);
+			gl.glEnable(GL.GL_LIGHT0);
+			gl.glEnable(GL.GL_AUTO_NORMAL);
+			gl.glEnable(GL.GL_NORMALIZE);
+
+			// gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
+			// gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glEnable(GL.GL_COLOR_MATERIAL);
+			// //float[] lpos0 = {0.0f,0.0f,-100.0f,0.5f};
+			// //gl.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, lpos0, 0);
+
+			float[] colors = new float[3];
+			this.getColor().getRGBColorComponents(colors);
+			gl.glBegin(GL.GL_POLYGON);
+			gl.glNormal3d(normal[0], normal[1], normal[2]);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+			for (int i = 0; i < verticesList.size(); i++) {
+				IPoint3d p = ((Vertex) verticesList.get(i)).getCoords();
+				double x = p.getX();
+				double y = p.getY();
+				double z = p.getZ();
+				gl.glVertex3d(x, y, z);
+			}
+			gl.glEnd();
+
+			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
+			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
+			gl.glDisable(GL.GL_COLOR_MATERIAL);
 		}
 	}
 
+	public void loadImage(String fileName) {
+		// Tenta carregar o arquivo
+		image = null;
+		try {
+			image = ImageIO.read(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/textures/pedra-2.jpg"));
+		} catch (IOException e) {
+			JOptionPane.showMessageDialog(null, "Erro na leitura do arquivo " + fileName);
+		}
+
+		// Obtém largura e altura
+		width = image.getWidth();
+		height = image.getHeight();
+		// Gera uma nova TextureData...
+		td = new TextureData(0, 0, false, image);
+		// ...e obtém um ByteBuffer a partir dela
+		buffer = (Buffer) td.getBuffer();
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public boolean contains(Point p) {

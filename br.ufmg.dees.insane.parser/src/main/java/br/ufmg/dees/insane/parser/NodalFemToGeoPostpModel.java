@@ -129,8 +129,6 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	}
 
 	/** {@inheritDoc} */
-
-	@SuppressWarnings("unchecked")
 	public void fillPostpModel() throws Exception {
 		ArrayList<PointModel> points = fillPointsModel();
 		ArrayList<Patch> patches = new ArrayList<Patch>();
@@ -338,7 +336,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 						ArrayList<IPoint3d> globalForceDiagram = new ArrayList<IPoint3d>();
 						max = (forceDiagrams.get(key).get(0)).getY();
 						min = (forceDiagrams.get(key).get(0)).getY();
-						Iterator it = forceDiagrams.get(key).iterator();
+						Iterator<IPoint3d> it = forceDiagrams.get(key).iterator();
 						while (it.hasNext()) {
 							IPoint3d pt = ((IPoint3d) it.next());
 							if (pt.getY() >= max) {

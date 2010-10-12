@@ -31,6 +31,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A class representing MaterialPoint.
@@ -50,6 +51,9 @@ public class Representation implements Serializable {
 
 	/** The INatural Coords of this Representation (used to numerical integration).*/
 	private INaturalCoords naturalcoords;
+	
+	/** The Cartesian Coords of this Representation.*/
+	private IPoint3d cartesianCoords;
 
 	/** The Weight of this Representation.*/
 	private double weight;
@@ -128,6 +132,22 @@ public class Representation implements Serializable {
 	 */
 	public void setNaturalcoords(INaturalCoords naturalcoords) {
 		this.naturalcoords = naturalcoords;
+	}
+	
+	/** 
+	 * Returns the cartesian coords of this Representation.
+	 * @return Returns the cartesianCoords.
+	 */
+	public IPoint3d getCartesianCoords() {
+		return cartesianCoords;
+	}
+
+	/** 
+	 * Sets the natural coords of this Representation.
+	 * @param naturalcoords The naturalcoords to set.
+	 */
+	public void setCartesianCoords(IPoint3d cartesianCoords) {
+		this.cartesianCoords = cartesianCoords;
 	}
 
 	/** 

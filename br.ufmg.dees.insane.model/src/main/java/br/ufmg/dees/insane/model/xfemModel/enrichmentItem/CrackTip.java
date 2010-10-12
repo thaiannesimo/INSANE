@@ -386,7 +386,7 @@ public class CrackTip extends EnrichmentItem {
 		}			
 	}
 	
-	@SuppressWarnings("unchecked")
+//	@SuppressWarnings("unchecked")
 	public void updateEnrichment(XFemModel model) {
 		// TODO Auto-generated method stub
 		
@@ -419,7 +419,7 @@ public class CrackTip extends EnrichmentItem {
 					double x = this.getTipSegment().getSecondPoint().getX();
 					double y = this.getTipSegment().getSecondPoint().getY();
 					IPoint3d p = new IPoint3d(x, y);
-					ListIterator i = newSplitElems.listIterator();
+					ListIterator<XFEMElement> i = newSplitElems.listIterator();
 					boolean found = false;
 					while((!found) && (i.hasNext())){
 						XFEMElement e = (XFEMElement) i.next();
@@ -564,7 +564,7 @@ public class CrackTip extends EnrichmentItem {
 					normal[0] = cartNormal.getElement(0);
 					normal[1] = cartNormal.getElement(1);
 					normal[2] = 0.0;
-					ListIterator nodes = currentTipElement.getIncidence().listIterator();
+					ListIterator<ElementNode> nodes = currentTipElement.getIncidence().listIterator();
 					while(nodes.hasNext()){
 						XFEMElementNode node = (XFEMElementNode) nodes.next();
 						if(node.isEnrichable() == true){
@@ -575,7 +575,7 @@ public class CrackTip extends EnrichmentItem {
 					}
 				}
 				else if(currentTipElement.isCohesiveCrackOnEdge() && !currentTipElement.isPartitioned()){
-					ListIterator nodes = currentTipElement.getIncidence().listIterator();
+					ListIterator<ElementNode> nodes = currentTipElement.getIncidence().listIterator();
 					while(nodes.hasNext()){
 						XFEMElementNode node = (XFEMElementNode) nodes.next();
 						if(node.isEnrichable() == true)

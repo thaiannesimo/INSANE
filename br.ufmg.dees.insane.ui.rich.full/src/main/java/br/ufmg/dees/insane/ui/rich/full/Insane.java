@@ -128,6 +128,8 @@ public class Insane {
 	 */
 	// public static void exec(Locale currentLocale) {
 	public static void main(String[] args) {
+//		System.setProperty("java.library.path", System.getProperty("java.library.path") + ";" + new File("").getAbsolutePath() + File.separator + "lib");
+//	    System.setProperty("java.class.path", new File("").getAbsolutePath() + File.separator + "jre6" + File.separator + "bin");
 		Locale currentLocale = getLocale();
 		try {
 			splash = SplashScreen.getInstance();
@@ -226,7 +228,6 @@ public class Insane {
 		} catch (Exception e) {
 		}
 
-
 //		System.out.println();
 //		System.out.println("JAVA SYSTEM INFORMATION PROGRAM");
 //		System.out.println();
@@ -255,81 +256,11 @@ public class Insane {
 //			System.out.println("Usable space (Megabytes): " + root.getUsableSpace() / 1048576);
 //			System.out.println();
 //		}
-
-		// String system = System.getProperty("os.name");
-		// String libExtension = ".dll";
-		//
-		// if (system.contains("Windows")) {
-		// libExtension = ".dll";
-		// }
-		// if (system.contains("Unix")) {
-		// libExtension = ".so";
-		// }
-		// String gluegen = "gluegen-rt";
-		// String joglAWT = "jogl_awt";
-		// String joglCG = "jogl_cg";
-		// String jogl = "jogl";
-
-		// System.out.println (System.getProperty ("java.library.path"));
+//
+//		System.out.println(System.getProperty("java.library.path"));
 //		System.out.println(System.getProperty("java.class.path"));
 //		System.out.println(System.getProperty("os.arch"));
-
-		// try {
-		// Class<ClassLoader> clazz = ClassLoader.class;
-		// Field field = clazz.getDeclaredField("sys_paths");
-		//
-		// boolean accessible = field.isAccessible();
-		// if (!accessible)
-		// field.setAccessible(true);
-		// Object original = field.get(clazz);
-		//
-		// field.set(clazz, null);
-		// try {
-		// System.setProperty("java.library.path", System.getProperty("java.library.path") + ";" +
-		// new File("").getAbsolutePath() + File.separator + "lib");
-		//			
-		// System.setProperty("java.class.path", new File("").getAbsolutePath() + File.separator +
-		// "jre6"+ File.separator + "bin");
-		// System.setProperty("java.home", new File("").getAbsolutePath() + File.separator +
-		// "jre6");
-		//			
-		// //System.out.println (System.getProperty ("java.library.path"));
-		// System.out.println (System.getProperty("java.class.path"));
-		// System.out.println(System.getProperty("java.home"));
-		// System.loadLibrary("jogl");
-		// }
-		// finally {
-		// field.set(clazz, original);
-		// field.setAccessible(accessible);
-		// }
-		// } catch (SecurityException e) {
-		// e.printStackTrace();
-		// } catch (NoSuchFieldException e) {
-		// e.printStackTrace();
-		// } catch (IllegalArgumentException e) {
-		// e.printStackTrace();
-		// } catch (IllegalAccessException e) {
-		// e.printStackTrace();
-		// }
-
-
-		
-//		String system = System.getProperty("os.name");
-//		String libExtension = ".dll";
 //
-//		if (system.contains("Windows")) {
-//			libExtension = ".dll";
-//		}
-//		if (system.contains("Unix")) {
-//			libExtension = ".so";
-//		}
-//		String gluegen = "gluegen-rt";
-//		String joglAWT = "jogl_awt";
-//		String joglCG = "jogl_cg";
-//		String jogl = "jogl";
-		
-//		// System.out.println (System.getProperty ("java.library.path"));
-//		System.out.println(System.getProperty("java.library.path"));
 //		try {
 //			Class<ClassLoader> clazz = ClassLoader.class;
 //			Field field = clazz.getDeclaredField("sys_paths");
@@ -343,7 +274,12 @@ public class Insane {
 //			try {
 //				System.setProperty("java.library.path", System.getProperty("java.library.path") + ";" + new File("").getAbsolutePath() + File.separator + "lib");
 //
-//				System.out.println(System.getProperty("java.library.path"));
+//				System.setProperty("java.class.path", new File("").getAbsolutePath() + File.separator + "jre6" + File.separator + "bin");
+//				System.setProperty("java.home", new File("").getAbsolutePath() + File.separator + "jre6");
+//
+//				// System.out.println (System.getProperty ("java.library.path"));
+//				System.out.println(System.getProperty("java.class.path"));
+//				System.out.println(System.getProperty("java.home"));
 //				System.loadLibrary("jogl");
 //			} finally {
 //				field.set(clazz, original);
@@ -358,7 +294,6 @@ public class Insane {
 //		} catch (IllegalAccessException e) {
 //			e.printStackTrace();
 //		}
-	
   
 		new Insane(currentLocale);
 	}

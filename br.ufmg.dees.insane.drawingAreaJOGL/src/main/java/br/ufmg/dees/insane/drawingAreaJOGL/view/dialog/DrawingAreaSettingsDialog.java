@@ -502,5 +502,37 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 		numberFormat.setGroupingUsed(false);
 	}
 
+	/**
+	 * Return the double.
+	 * @return the gridw the double.
+	 */
+	public double getGridw() {
+		return gridw;
+	}
+
+	/**
+	 * Set the double to gridw.
+	 * @param gridw the gridw to set
+	 */
+	public void setGridw(double gridw) {
+		this.gridw = gridw;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the gridh the double.
+	 */
+	public double getGridh() {
+		return gridh;
+	}
+
+	/**
+	 * Set the double to gridh.
+	 * @param gridh the gridh to set
+	 */
+	public void setGridh(double gridh) {
+		this.gridh = gridh;
+	}
+
 } // end
 
