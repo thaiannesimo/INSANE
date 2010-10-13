@@ -752,7 +752,6 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	}
 
 	/** {@inheritDoc} */
-	
 	public void init() {
 		this.initKeys();
 

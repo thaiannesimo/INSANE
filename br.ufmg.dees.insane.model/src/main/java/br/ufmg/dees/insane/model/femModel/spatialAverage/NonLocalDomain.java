@@ -1,0 +1,94 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.model.modelDataMananger;
+
+import java.util.ArrayList;
+import java.util.ListIterator;
+
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+/**
+ * A class representing a spatial average applied to nonLocalModels, mfreeModels, xfemModel, gfemModels etc.
+ * @author Samuel Silva Penna
+ * @since October 2010 (13/10/2010)
+ */
+public class NonLocalDomain extends ModelDataMananger{
+	
+	private double dimL;
+	
+	public NonLocalDomain(){	
+		
+	}
+	
+	public NonLocalDomain(NonLocalFemModel model){	
+		this.setModel(model);
+	}
+	
+	/**
+	 * @return the vector containing the average values. 
+	 */
+	public void init(){
+		//computing the nonlocal domain of each degeneration.
+		ListIterator<Degeneration> dgs = this.getModel().getDegenerationsList().listIterator();
+		while (dgs.hasNext()) {
+			Degeneration current = dgs.next();
+			IPoint3d o = current.getRepresentation().getCartesianCoords();
+			ArrayList<Degeneration> nonLocalDomain = new ArrayList<Degeneration>();
+			
+			ListIterator<Degeneration> it = this.getModel().getDegenerationsList().listIterator();
+			while (it.hasNext()) {
+				Degeneration dgn = dgs.next();
+				if(!current.equals(dgn)){
+					IPoint3d s = dgn.getRepresentation().getCartesianCoords();
+					double dist = o.distance(s);
+					if(dist<dimL){
+						nonLocalDomain.add(dgn);
+					}
+				} else{
+					nonLocalDomain.add(current);
+				}
+			}
+			current.getRepresentation().getConstitutiveVariables().put(Degeneration.DOMAIN, nonLocalDomain);
+		}
+	}
+
+	/**
+	 * @return the dimL
+	 */
+	public double getDimL() {
+		return dimL;
+	}
+
+	/**
+	 * @param dimL the dimL to set
+	 */
+	public void setDimL(double dimL) {
+		this.dimL = dimL;
+	}
+	
+}

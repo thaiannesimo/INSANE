@@ -31,6 +31,7 @@ public class HeatTransferPD extends ProblemDriver {
 		return "HeatTransferPD";
 	}
 	
+	@SuppressWarnings("unchecked")
 	public IMatrix getC(Element e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);

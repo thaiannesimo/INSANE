@@ -54,6 +54,8 @@ public abstract class Degeneration implements Serializable {
 	
 	public static final String DIVAR = "DIVAR";
 	
+	public static final String DOMAIN = "DOMAIN";
+	
 	/** The area.*/
 	public static final String AREA = "AREA";
 
