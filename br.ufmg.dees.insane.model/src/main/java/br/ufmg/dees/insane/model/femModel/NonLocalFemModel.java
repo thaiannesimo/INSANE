@@ -46,7 +46,7 @@ public class NonLocalFemModel extends FemModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
-	private double dimL;
+	private double dimL = 20.0;
 	
 	public void init() {
 		//initializing the model
@@ -55,8 +55,8 @@ public class NonLocalFemModel extends FemModel implements Serializable {
 		ListIterator<Element> j = this.getElementsList().listIterator();
 		while (j.hasNext()) {
 			Element elem = j.next();
-			elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
-			elem.init();
+//			elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
+//			elem.init();
 			ListIterator<Degeneration> dgs = elem.getDegenerations().listIterator();
 			while (dgs.hasNext()) {
 				Degeneration dgn = dgs.next();

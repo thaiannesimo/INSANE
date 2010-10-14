@@ -30,6 +30,7 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -52,28 +53,39 @@ public class NonLocalDomain extends ModelDataMananger{
 	/**
 	 * @return the vector containing the average values. 
 	 */
-	public void init(){
-		//computing the nonlocal domain of each degeneration.
-		ListIterator<Degeneration> dgs = this.getModel().getDegenerationsList().listIterator();
-		while (dgs.hasNext()) {
-			Degeneration current = dgs.next();
-			IPoint3d o = current.getRepresentation().getCartesianCoords();
-			ArrayList<Degeneration> nonLocalDomain = new ArrayList<Degeneration>();
-			
-			ListIterator<Degeneration> it = this.getModel().getDegenerationsList().listIterator();
-			while (it.hasNext()) {
-				Degeneration dgn = dgs.next();
-				if(!current.equals(dgn)){
-					IPoint3d s = dgn.getRepresentation().getCartesianCoords();
-					double dist = o.distance(s);
-					if(dist<dimL){
-						nonLocalDomain.add(dgn);
+	public void init() {
+		// computing the nonlocal domain of each degeneration.
+		ListIterator<Element> elms = this.getModel().getElementsList().listIterator();
+		while (elms.hasNext()) {
+			Element elm = elms.next();
+
+			ListIterator<Degeneration> elmDgs = elm.getDegenerations().listIterator();
+			while (elmDgs.hasNext()) {
+				Degeneration current = elmDgs.next();
+				IPoint3d o = current.getRepresentation().getCartesianCoords();
+				ArrayList<Degeneration> nonLocalDomain = new ArrayList<Degeneration>();
+
+				ListIterator<Element> it = this.getModel().getElementsList().listIterator();
+				while (it.hasNext()) {
+					Element aux = it.next();
+
+					ListIterator<Degeneration> itdg = aux.getDegenerations().listIterator();
+					while (itdg.hasNext()) {
+						Degeneration dgn = itdg.next();
+						if (!current.equals(dgn)) {
+							IPoint3d s = dgn.getRepresentation().getCartesianCoords();
+							double dist = o.distance(s);
+							if (dist < dimL) {
+								nonLocalDomain.add(dgn);
+							}
+						} else {
+							nonLocalDomain.add(current);
+						}
 					}
-				} else{
-					nonLocalDomain.add(current);
+
 				}
+				current.getRepresentation().setConstitutiveVariables(Degeneration.DOMAIN, nonLocalDomain);
 			}
-			current.getRepresentation().getConstitutiveVariables().put(Degeneration.DOMAIN, nonLocalDomain);
 		}
 	}
 

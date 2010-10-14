@@ -836,7 +836,6 @@ public class FemAssembler implements Assembler, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	
 	public void init() {
 		this.femModel.init();
 		this.numberEquations();
@@ -844,7 +843,6 @@ public class FemAssembler implements Assembler, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	
 	public void init(Node node) {
 		this.femModel.init();
 		this.numberEquations(node);
@@ -852,7 +850,6 @@ public class FemAssembler implements Assembler, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	
 	public void init(ArrayList<Node> nodesList) {
 		this.femModel.init();
 		this.numberEquations(nodesList);
@@ -860,7 +857,6 @@ public class FemAssembler implements Assembler, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	
 	public void numberEquations(Node node) {
 		this.setSizeOfXu(0);
 		for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
@@ -875,7 +871,6 @@ public class FemAssembler implements Assembler, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	
 	public void numberEquations(ArrayList<Node> nodesList) {
 		initEquations();
 		Node node;

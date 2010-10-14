@@ -190,6 +190,7 @@ import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femModel.element.Bar;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
@@ -860,6 +861,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 				mfs = null;
 				if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModel")) {
 					model = new FemModel();
+				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModel")) {
+					model = new NonLocalFemModel();
 				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeModel")) {
 					model = new MfreeModel();
 					// Read "<Meshless ...>"

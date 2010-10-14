@@ -50,7 +50,6 @@ import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;

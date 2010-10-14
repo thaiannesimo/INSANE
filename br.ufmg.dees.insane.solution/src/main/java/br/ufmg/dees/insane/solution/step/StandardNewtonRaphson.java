@@ -365,9 +365,9 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	}
 
 	/** {@inheritDoc} */
-	public void setAssembler(Assembler ass) {
-		ass.init();
-		this.assembler = ass;
+	public void setAssembler(Assembler assembler) {
+		assembler.init();
+		this.assembler = assembler;
 	}
 
 	/** {@inheritDoc} */
