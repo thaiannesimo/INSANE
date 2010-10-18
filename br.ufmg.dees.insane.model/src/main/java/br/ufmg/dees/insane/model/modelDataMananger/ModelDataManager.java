@@ -25,24 +25,34 @@
  */
 package br.ufmg.dees.insane.model.modelDataMananger;
 
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.model.Model;
 
 /**
- * A class representing a spatial average applied to nonLocalModels, mfreeModels, xfemModel, gfemModels etc.
+ * A class representing a data manager applied to nonLocalModels, mfreeModels, xfemModel, gfemModels etc.
  * @author Samuel Silva Penna
- * @since October 2010 (12/10/2010)
+ * @since October 2010 (13/10/2010)
  */
-public abstract class SpatialAverage {
+public abstract class ModelDataManager {
+	
+	private Model model;
 	
 	/**
 	 * @return the vector containing the average values. 
 	 */
-	public abstract IVector getSpatialAverage();
-	
-	
+	public abstract void init();
+
 	/**
-	 * @return the volume of the spatial distribution.
+	 * @return the model
 	 */
-	public abstract double getVolume();
+	public Model getModel() {
+		return model;
+	}
+
+	/**
+	 * @param model the model to set
+	 */
+	public void setModel(Model model) {
+		this.model = model;
+	}
 	
 }

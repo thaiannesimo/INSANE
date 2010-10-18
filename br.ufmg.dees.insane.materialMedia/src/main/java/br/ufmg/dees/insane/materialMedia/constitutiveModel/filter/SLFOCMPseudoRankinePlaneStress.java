@@ -335,6 +335,22 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 	
 	/** {@inheritDoc} */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+
+		
+//		PARA MODELO NAO LOCAIS
+//		cv.put(Degeneration.IVAR,el);
+//		NonLocalModelAverage nlocal = new NonLocalModelAverage();
+//		nlocal.setOrigin((IPoint3d)cv.get(Degeneration.ORIGIN));
+//		nlocal.setDegenerations((ArrayList<Degeneration>)cv.get(Degeneration.DOMAIN));
+//		nlocal.setKey(Degeneration.IVAR);
+//		GaussianDistribution alpha = new GaussianDistribution();
+//		alpha.setCstk(2.0);
+//		alpha.setDiml(20.0);
+//		nlocal.setDistributionFunction(alpha);
+//		IVector e = nlocal.getSpatialAverage();
+		
+		
+		
 		Tensor strainTensor = new Tensor(2);
 		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
 

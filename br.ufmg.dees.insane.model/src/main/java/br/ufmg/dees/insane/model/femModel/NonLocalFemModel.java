@@ -30,7 +30,7 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.modelDataMananger.NonLocalDomain;
+import br.ufmg.dees.insane.model.modelDataMananger.NonLocalDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -55,8 +55,6 @@ public class NonLocalFemModel extends FemModel implements Serializable {
 		ListIterator<Element> j = this.getElementsList().listIterator();
 		while (j.hasNext()) {
 			Element elem = j.next();
-//			elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
-//			elem.init();
 			ListIterator<Degeneration> dgs = elem.getDegenerations().listIterator();
 			while (dgs.hasNext()) {
 				Degeneration dgn = dgs.next();
@@ -67,7 +65,7 @@ public class NonLocalFemModel extends FemModel implements Serializable {
 			}
 		}
 		//initializing the nonlocal domain
-		NonLocalDomain domain = new NonLocalDomain(this);
+		NonLocalDataManager domain = new NonLocalDataManager(this);
 		domain.setDimL(dimL);
 		domain.init();
 	}

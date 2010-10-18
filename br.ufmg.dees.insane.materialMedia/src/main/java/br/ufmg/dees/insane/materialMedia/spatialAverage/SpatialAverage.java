@@ -23,36 +23,26 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.model.modelDataMananger;
+package br.ufmg.dees.insane.materialMedia.spatialAverage;
 
-import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class representing a spatial average applied to nonLocalModels, mfreeModels, xfemModel, gfemModels etc.
  * @author Samuel Silva Penna
- * @since October 2010 (13/10/2010)
+ * @since October 2010 (12/10/2010)
  */
-public abstract class ModelDataMananger {
-	
-	private Model model;
+public abstract class SpatialAverage {
 	
 	/**
 	 * @return the vector containing the average values. 
 	 */
-	public abstract void init();
-
+	public abstract IVector getSpatialAverage();
+	
+	
 	/**
-	 * @return the model
+	 * @return the volume of the spatial distribution.
 	 */
-	public Model getModel() {
-		return model;
-	}
-
-	/**
-	 * @param model the model to set
-	 */
-	public void setModel(Model model) {
-		this.model = model;
-	}
+	public abstract double getVolume();
 	
 }

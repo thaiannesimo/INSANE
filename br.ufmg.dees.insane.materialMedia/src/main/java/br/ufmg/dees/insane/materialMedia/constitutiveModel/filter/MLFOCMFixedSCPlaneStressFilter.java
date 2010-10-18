@@ -174,7 +174,6 @@ public class MLFOCMFixedSCPlaneStressFilter extends OrthotropicConstitutiveModel
 
 	/** {@inheritDoc} */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		
 		if(!((Boolean)cv.get(MLFOCMFixedSCPlaneStressFilter.IS_DAMAGE))){
 			IMatrix aux = am.getActiveInternalVariablesTensor(e);
 			aux.trim(2, 2);
@@ -184,6 +183,19 @@ public class MLFOCMFixedSCPlaneStressFilter extends OrthotropicConstitutiveModel
 			Tensor strainEigenvalues = new Tensor(2);
 			strainEigenvalues.setTensor(values);
 			cv.put(MLFOCMFixedSCPlaneStressFilter.STRAIN_EIGENVALUES, strainEigenvalues);
+			
+//			PARA MODELOS NAO LOCAIS
+//			cv.put(Degeneration.IVAR,am.getActiveInternalVariablesVector(strainEigenvalues.getTensor()));
+//			NonLocalModelAverage nlocal = new NonLocalModelAverage();
+//			nlocal.setOrigin((IPoint3d)cv.get(Degeneration.ORIGIN));
+//			nlocal.setDegenerations((ArrayList<Degeneration>)cv.get(Degeneration.DOMAIN));
+//			nlocal.setKey(Degeneration.IVAR);
+//			GaussianDistribution alpha = new GaussianDistribution();
+//			alpha.setCstk(2.0);
+//			alpha.setDiml(20.0);
+//			nlocal.setDistributionFunction(alpha);
+//			IVector enl = nlocal.getSpatialAverage();
+//			strainEigenvalues.setTensor(am.getActiveInternalVariablesTensor(enl));
 			
 			 IMatrix eigenvectors = new IMatrix(ievd.getV());
 			 eigenvectors.transpose();

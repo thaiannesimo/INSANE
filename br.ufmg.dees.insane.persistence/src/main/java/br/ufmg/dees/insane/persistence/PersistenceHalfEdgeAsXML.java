@@ -235,6 +235,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 			if (!(modelElement == null)) {
 				if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModel")) {
 					heModel.setId("FemModel");
+				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModel")) {
+					heModel.setId("NonLocalFemModel");
 				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeModel")) {
 					heModel.setId("MfreeModel");
 				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("XFemModel")) {

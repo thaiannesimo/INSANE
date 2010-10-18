@@ -38,15 +38,15 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Samuel Silva Penna
  * @since October 2010 (13/10/2010)
  */
-public class NonLocalDomain extends ModelDataMananger{
+public class NonLocalDataManager extends ModelDataManager{
 	
 	private double dimL;
 	
-	public NonLocalDomain(){	
+	public NonLocalDataManager(){	
 		
 	}
 	
-	public NonLocalDomain(NonLocalFemModel model){	
+	public NonLocalDataManager(NonLocalFemModel model){	
 		this.setModel(model);
 	}
 	
@@ -85,6 +85,7 @@ public class NonLocalDomain extends ModelDataMananger{
 
 				}
 				current.getRepresentation().setConstitutiveVariables(Degeneration.DOMAIN, nonLocalDomain);
+				current.getRepresentation().setConstitutiveVariables(Degeneration.ORIGIN, current.getRepresentation().getCartesianCoords());
 			}
 		}
 	}
