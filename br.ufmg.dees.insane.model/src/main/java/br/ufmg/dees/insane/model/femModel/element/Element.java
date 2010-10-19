@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.model.femModel.element;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.TreeSet;
 
@@ -35,6 +36,7 @@ import br.ufmg.dees.insane.analysisModel.PlaneShell;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.model.femModel.NonLocalApproachable;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
@@ -51,10 +53,10 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 /**
  * A class representing an element.
  * 
- * @author Flavio Fonseca, Roque Pitangueira
- * @since September 2003, last modified November 2007
+ * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
+ * @since September 2003, last modified October 2010 (19/10/2010)
  */
-public abstract class Element implements java.io.Serializable {
+public abstract class Element implements java.io.Serializable, NonLocalApproachable {
 
 	private static final long serialVersionUID = 1L;
 	
@@ -856,6 +858,18 @@ public abstract class Element implements java.io.Serializable {
 		return null;
 	}
 
+	/**
+	 * Update the non local variable.
+	 */
+	public void updateNonLocalVariables(){
+		Iterator<Degeneration> it = this.getDegenerations().iterator();
+		while(it.hasNext()){
+			Degeneration dgn = it.next();
+			IVector intVar = this.getPointInternalVariables(dgn);
+			dgn.getRepresentation().setConstitutiveVariables(Degeneration.NON_LOCAL_VARIABLE, intVar);
+		}
+	}
+	
 	/**
 	 * Return the Internal Variables in a provided point.
 	 * 

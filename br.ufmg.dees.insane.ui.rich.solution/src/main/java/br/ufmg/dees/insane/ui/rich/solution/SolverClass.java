@@ -33,8 +33,10 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
+import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
@@ -70,28 +72,27 @@ public class SolverClass implements Runnable {
 	public void run() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", parent.getCurrentLocale());
 		try {
-			//Thread.sleep(500);
+			// Thread.sleep(500);
 			Assembler a;
-			if(p.getModel() instanceof XFemModel){
+			if (p.getModel() instanceof XFemModel) {
 				a = new XFemAssembler();
-			}
-			/*else if (p.getModel() instanceof MfreeModel) {
-				a = new MfreeAssembler();
-			}*/ else {
+			} if (p.getModel() instanceof NonLocalFemModel) {
+				a = new NonLocalFemAssembler();
+			} else {
 				a = new FemAssembler();
 			}
-				
+
 			p.init();
 			a.setModel(p.getModel());
 			p.getModel().addObserver(p);
-			//p.getModel().addObserver(o);
+			// p.getModel().addObserver(o);
 			p.getSolution().setAssembler(a);
-			//o.setModel(p.getModel());
-		//	o.setSolution(p.getSolution());
+			// o.setModel(p.getModel());
+			// o.setSolution(p.getSolution());
 
 			Iterator<LoadCombination> it = p.getModel().getLoadCombinationsList().iterator();
 			while (it.hasNext()) {
-				a.assignInitialState();
+//				a.assignInitialState();
 				LoadCombination loadCombination = it.next();
 				p.getSolution().setLoadCombination(loadCombination);
 				try {

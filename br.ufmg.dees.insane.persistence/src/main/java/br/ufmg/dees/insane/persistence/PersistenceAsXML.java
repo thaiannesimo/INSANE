@@ -332,7 +332,7 @@ import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
  * The Class ValidateSAXStream, validates the xml file against the Insane XML Schema
  * 
  * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara
- * @since September 2003, last modified February 2008
+ * @since September 2003.
  */
 public class PersistenceAsXML implements Persistence, Observer {
 

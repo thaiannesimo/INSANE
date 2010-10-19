@@ -23,15 +23,15 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.util.weightFunction;
+package br.ufmg.dees.insane.util.statistics;
 
 
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.weightFunction.alpha.BellDistribution;
-import br.ufmg.dees.insane.util.weightFunction.alpha.GaussianDistribution;
-import br.ufmg.dees.insane.util.weightFunction.alpha.LinearDistribution;
-import br.ufmg.dees.insane.util.weightFunction.alpha.StepDistribution;
+import br.ufmg.dees.insane.util.statistics.distributionFunction.BellDistribution;
+import br.ufmg.dees.insane.util.statistics.distributionFunction.GaussianDistribution;
+import br.ufmg.dees.insane.util.statistics.distributionFunction.LinearDistribution;
+import br.ufmg.dees.insane.util.statistics.distributionFunction.StepDistribution;
 
 /**
  * A class to test the alpha distribution function.

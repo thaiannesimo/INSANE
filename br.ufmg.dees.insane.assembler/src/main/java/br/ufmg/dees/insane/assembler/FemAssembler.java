@@ -552,7 +552,6 @@ public class FemAssembler implements Assembler, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	
 	public IVector getFp() throws Exception {
 		IVector efv = new IVector(this.getSizeOfXu());
 		efv.zero();
@@ -906,13 +905,11 @@ public class FemAssembler implements Assembler, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	
 	public void update() throws Exception {
 		this.femModel.update();
 	}
 
 	/** {@inheritDoc} */
-	
 	public void clean() {
 		this.femModel.clean();
 	}
@@ -949,13 +946,11 @@ public class FemAssembler implements Assembler, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	
 	public void addLoading(LoadCombination lc) {
 		this.addLoading(lc, 0.0);
 	}
 
 	/** {@inheritDoc} */
-	
 	public void addLoading(LoadCombination lc, double time) {
 		this.initLoading();
 
@@ -1067,13 +1062,11 @@ public class FemAssembler implements Assembler, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	
 	public void setLoading(LoadCase lcase) {
 		this.setLoading(lcase, 0.0);
 	}
 
 	/** {@inheritDoc} */
-	
 	public void setLoading(LoadCase lcase, double time) {
 
 		this.initLoading();

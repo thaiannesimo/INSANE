@@ -29,7 +29,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
+import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -46,7 +46,7 @@ public class NonLocalDataManager extends ModelDataManager{
 		
 	}
 	
-	public NonLocalDataManager(NonLocalFemModel model){	
+	public NonLocalDataManager(FemModel model){	
 		this.setModel(model);
 	}
 	
