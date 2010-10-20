@@ -172,7 +172,8 @@ public class GeometricallyNonLinearFrame extends Frame {
 		double vb 	= deltaUConfigurationC1.getElement(4);
 		double fi_b = deltaUConfigurationC1.getElement(5);
 		
-		double l    	= e1.getPropertiesArray()[0];
+		//double l    	= e1.getPropertiesArray()[0];
+		double l    	= this.getUpdatedLength(e1);
 		double xBarra 	= l + ub - ua;
 		double yBarra 	= vb - va;
 		double tetaR 	= 0.0;
@@ -313,7 +314,8 @@ public class GeometricallyNonLinearFrame extends Frame {
 		IVector aux2 = new IVector(6);
 		aux2.mul(t, aux1); //resultado em coord locais
 		
-		double l 	= e1.getPropertiesArray()[0];
+		//double l 	= e1.getPropertiesArray()[0];
+		double l   = this.getUpdatedLength(e);
 		double iz 	= e1.getPropertiesArray()[6];
 		double a 	= e1.getPropertiesArray()[7];
 		double fxb 	= aux2.getElement(3);
