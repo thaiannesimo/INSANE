@@ -50,7 +50,7 @@ public class NonLocalFemAssembler extends FemAssembler implements NonLocalApproa
 	public IVector getFp() throws Exception {
 		this.updateNonLocalVariables();
 		IVector efv = super.getFp();
-		return (efv);
+		return efv;
 	}
 	
 	
@@ -60,7 +60,6 @@ public class NonLocalFemAssembler extends FemAssembler implements NonLocalApproa
 			Element element = elements.next();
 			element.updateNonLocalVariables();
 		}
-		
 	}
 
 

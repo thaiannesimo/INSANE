@@ -55,7 +55,7 @@ public class SpatialAverage {
 		double volume = 0.0;
 		for (int i = 0; i < this.points.size(); i++) {
 			IPoint3d s = points.get(i);
-			IVector v = values.get(i);
+			IVector v = new IVector(values.get(i));
 			distributionFunction.setOrigin(this.getOrigin());
 			double alpha = distributionFunction.getValue(s);
 			v.scale(alpha);
@@ -110,6 +110,34 @@ public class SpatialAverage {
 	 */
 	public void setDistributionFunction(Alpha distributionFunction) {
 		this.distributionFunction = distributionFunction;
+	}
+
+	/**
+	 * @return the points
+	 */
+	public ArrayList<IPoint3d> getPoints() {
+		return points;
+	}
+
+	/**
+	 * @param points the points to set
+	 */
+	public void setPoints(ArrayList<IPoint3d> points) {
+		this.points = points;
+	}
+
+	/**
+	 * @return the values
+	 */
+	public ArrayList<IVector> getValues() {
+		return values;
+	}
+
+	/**
+	 * @param values the values to set
+	 */
+	public void setValues(ArrayList<IVector> values) {
+		this.values = values;
 	}
 	
 }

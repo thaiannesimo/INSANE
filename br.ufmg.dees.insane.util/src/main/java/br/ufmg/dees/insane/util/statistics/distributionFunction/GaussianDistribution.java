@@ -50,7 +50,7 @@ public class GaussianDistribution extends Alpha{
 	public double getValue(IPoint3d point){
 		double diml = this.getDiml();
 		double dist = point.distance(this.getOrigin());
-		double alpha = Math.exp(-(Math.pow(cstk*dist/diml, 2)));
+		double alpha = Math.exp(-(Math.pow((cstk*dist)/diml, 2)));
 		if(dist>diml){
 			alpha = 0.0;
 		}

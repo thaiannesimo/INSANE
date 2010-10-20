@@ -488,7 +488,6 @@ public class FemAssembler implements Assembler, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	
 	public IVector getE() {
 		IVector e = new IVector(this.getSizeOfX());
 		e.zero();
@@ -510,7 +509,6 @@ public class FemAssembler implements Assembler, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	
 	public IVector getEp() {
 		IVector efv = new IVector(this.getSizeOfXu());
 		efv.zero();
@@ -531,7 +529,6 @@ public class FemAssembler implements Assembler, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	
 	public IVector getEu() {
 		IVector refv = new IVector(this.getSizeOfXp());
 		refv.zero();

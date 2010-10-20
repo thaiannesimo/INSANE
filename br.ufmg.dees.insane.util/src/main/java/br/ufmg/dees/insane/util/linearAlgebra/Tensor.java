@@ -1499,14 +1499,14 @@ public class Tensor implements Serializable {
 		return this.tensor.getElement((k - 1) + contI + contM, (l - 1) + contJ + contN);
 	}
 	
-	public String toString(){
-		for(int i=0;i<tensor.getNumRow();i++){
-			for(int j=0;j<tensor.getNumRow();j++){
-				System.out.print(tensor.getElement(i, j)+"    ");
-			}
-			System.out.println();
-		}
-		return null;
-	}
+//	public String toString(){
+//		for(int i=0;i<tensor.getNumRow();i++){
+//			for(int j=0;j<tensor.getNumRow();j++){
+//				System.out.print(tensor.getElement(i, j)+"    ");
+//			}
+//			System.out.println();
+//		}
+//		return null;
+//	}
 	
 }

@@ -46,7 +46,7 @@ public class NonLocalFemModel extends FemModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
-	private double dimL = 20.0;
+	private double dimL = 12.0;
 	
 	public void init() {
 		//initializing the model
