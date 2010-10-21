@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.statistics.distributionFunction.StepDistribution
  * @author Samuel Silva Penna
  * @since October 2010 (11/10/2010)
  */
-public class AlphaTest extends TestCase { 
+public class DistributionFunctionTest extends TestCase { 
 
 	protected void setUp() throws Exception {
 		super.setUp();
@@ -48,7 +48,7 @@ public class AlphaTest extends TestCase {
 		GaussianDistribution gd = new GaussianDistribution();
 		
 		//Unidimensional case
-		gd.setCstk(Math.sqrt(Math.PI));
+		gd.setConstant(Math.sqrt(Math.PI));
 		gd.setDiml(10.0);
 		gd.setOrigin(new IPoint3d(3.2,0.0,0.0));
 		
@@ -63,7 +63,7 @@ public class AlphaTest extends TestCase {
 		assertEquals("error", 0.04321392, gd4, 0.00000001);
 		
 		//Bidimensional case
-		gd.setCstk(2.0);
+		gd.setConstant(2.0);
 		gd.setDiml(9.0);
 		gd.setOrigin(new IPoint3d(0.54,2.1,0.0));
 		
@@ -78,7 +78,7 @@ public class AlphaTest extends TestCase {
 		assertEquals("error", 0.59966288, gd4, 0.00000001);
 		
 		//Tridimensional case
-		gd.setCstk(Math.cbrt(6.0*Math.sqrt(Math.PI)));
+		gd.setConstant(Math.cbrt(6.0*Math.sqrt(Math.PI)));
 		gd.setDiml(100.0);
 		gd.setOrigin(new IPoint3d(0.0,0.0,0.0));
 		
@@ -143,7 +143,7 @@ public class AlphaTest extends TestCase {
 		StepDistribution sd = new StepDistribution();
 		
 		//First case
-		sd.setDivision(10);
+		sd.setConstant(10);
 		sd.setDiml(10.0);
 		sd.setOrigin(new IPoint3d(3.2,0.0,0.0));
 		
@@ -158,7 +158,7 @@ public class AlphaTest extends TestCase {
 		assertEquals("error", 0.00000000, sd4, 0.00000001);
 		
 		//Second case
-		sd.setDivision(4);
+		sd.setConstant(4);
 		sd.setDiml(9.0);
 		sd.setOrigin(new IPoint3d(0.54,2.1,0.0));
 		
@@ -173,7 +173,7 @@ public class AlphaTest extends TestCase {
 		assertEquals("error", 0.75000000, sd4, 0.00000001);
 		
 		//Third case
-		sd.setDivision(30);
+		sd.setConstant(30);
 		sd.setDiml(100.0);
 		sd.setOrigin(new IPoint3d(0.0,0.0,0.0));
 		
@@ -192,7 +192,7 @@ public class AlphaTest extends TestCase {
 		BellDistribution bd = new BellDistribution();
 		
 		//Unidimensional case
-		bd.setCstk(15.0/16.0);
+		bd.setConstant(15.0/16.0);
 		bd.setDiml(10.0);
 		bd.setOrigin(new IPoint3d(3.2,0.0,0.0));
 		
@@ -207,7 +207,7 @@ public class AlphaTest extends TestCase {
 		assertEquals("error", 0.01898272, bd4, 0.00000001);
 		
 		//Bidimensional case
-		bd.setCstk(Math.cbrt(3.0/4.0));
+		bd.setConstant(Math.cbrt(3.0/4.0));
 		bd.setDiml(9.0);
 		bd.setOrigin(new IPoint3d(0.54,2.1,0.0));
 		
@@ -222,7 +222,7 @@ public class AlphaTest extends TestCase {
 		assertEquals("error", 0.71423541, bd4, 0.00000001);
 		
 		//Tridimensional case
-		bd.setCstk(Math.cbrt(105.0/192.0));
+		bd.setConstant(Math.cbrt(105.0/192.0));
 		bd.setDiml(100.0);
 		bd.setOrigin(new IPoint3d(0.0,0.0,0.0));
 		

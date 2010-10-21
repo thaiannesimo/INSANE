@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Samuel Silva Penna
  * @since October 2010 (11/10/2010)
  */
-public class LinearDistribution extends Alpha{
+public class LinearDistribution extends DistributionFunction{
 	
 	public LinearDistribution(){
 		
@@ -43,7 +43,7 @@ public class LinearDistribution extends Alpha{
 	 * @return the alhpa value.
 	 */
 	public double getValue(IPoint3d point){
-		double diml = this.getDiml();
+		double diml = this.getDimL();
 		double dist = point.distance(this.getOrigin());
 		double alpha = -(1.0/diml)*dist+1.0;
 		if(dist>diml){

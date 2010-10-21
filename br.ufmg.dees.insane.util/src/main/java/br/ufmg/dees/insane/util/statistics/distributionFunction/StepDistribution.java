@@ -32,9 +32,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Samuel Silva Penna
  * @since October 2010 (11/10/2010)
  */
-public class StepDistribution extends Alpha{
-	
-	private int division;
+public class StepDistribution extends DistributionFunction{
 	
 	public StepDistribution(){
 		
@@ -45,7 +43,8 @@ public class StepDistribution extends Alpha{
 	 * @return the alhpa value.
 	 */
 	public double getValue(IPoint3d point) {
-		double diml = this.getDiml();
+		int division = (int)this.getConstant();
+		double diml = this.getDimL();
 		double dist = point.distance(this.getOrigin());
 		double inc = diml / division;
 		double unit = 1.0 / division;
@@ -66,21 +65,4 @@ public class StepDistribution extends Alpha{
 		}
 		return alpha;
 	}
-	
-	/**
-	 * Return the int.
-	 * @return the division the int.
-	 */
-	public int getDivision() {
-		return division;
-	}
-
-	/**
-	 * Set the int to division.
-	 * @param division the division to set
-	 */
-	public void setDivision(int division) {
-		this.division = division;
-	}
-
 }

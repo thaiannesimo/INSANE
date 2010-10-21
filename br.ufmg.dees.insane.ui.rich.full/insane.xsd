@@ -138,6 +138,7 @@
     <xs:element name="Model">
         <xs:complexType>
             <xs:all>
+                <xs:element minOccurs="0" ref="NonLocalParameters"/>
                 <xs:element ref="ProblemDriver"/>
                 <xs:element ref="GlobalAnalysisModel"/>
                 <xs:element ref="MaterialList"/>
@@ -156,6 +157,29 @@
             <xs:attribute name="class" type="xs:NCName" use="required"/>
         </xs:complexType>
     </xs:element>
+
+<!-- XML Schema for NONLOCAL_PARAMETERS -->
+
+    <xs:element name="NonLocalParameters">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" ref="DistributionFunction"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    
+    <xs:element name="DistributionFunction">
+    	<xs:complexType>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+            	<xs:element minOccurs="1" ref="DimL"/>
+                <xs:element minOccurs="0" ref="Constant"/>
+     		</xs:choice>
+            <xs:attribute name="class" type="xs:NCName" use="required"/>
+            <xs:attribute name="label" type="xs:NCName" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="DimL" type="xs:double"/>
+    <xs:element name="Constant" type="xs:double"/>
 
 <!-- XML Schema for PROBLEM_DRIVER -->
 

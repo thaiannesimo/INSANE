@@ -836,7 +836,7 @@ public class MLFOCMFixedSCPlaneStressFilter extends OrthotropicConstitutiveModel
 	
 	public IVector getNonLocalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-		ArrayList<IVector> values = new ArrayList<IVector>();
+		ArrayList<Object> values = new ArrayList<Object>();
 		ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>)cv.get(Degeneration.DOMAIN);
 		for(int i=0;i<degenerations.size();i++){
 			Degeneration dg = degenerations.get(i);
@@ -849,10 +849,10 @@ public class MLFOCMFixedSCPlaneStressFilter extends OrthotropicConstitutiveModel
 		nlocal.setValues(values);
 		nlocal.setOrigin((IPoint3d)cv.get(Degeneration.ORIGIN));
 		GaussianDistribution alpha = new GaussianDistribution();
-		alpha.setCstk(2.0);
-		alpha.setDiml(12.0);
+		//alpha.setCstk(2.0);
+		//alpha.setDiml(12.0);
 		nlocal.setDistributionFunction(alpha);
-		IVector enl = nlocal.getSpatialAverage();
+		IVector enl = nlocal.getSpatialAverageVector();
 		return enl;
 	}
 	

@@ -32,12 +32,11 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Samuel Silva Penna
  * @since October 2010 (11/10/2010)
  */
-public class GaussianDistribution extends Alpha{
+public class GaussianDistribution extends DistributionFunction{
 
 	//cstk = Math.sqrt(Math.PI);                in unidimensional case
 	//cstk = 2.0;                               in bidimensional case
 	//cstk = Math.cbrt(6.0*Math.sqrt(Math.PI)); in tridimensional case
-	private double cstk;
 	
 	public GaussianDistribution(){
 		
@@ -48,29 +47,13 @@ public class GaussianDistribution extends Alpha{
 	 * @return the alhpa value.
 	 */
 	public double getValue(IPoint3d point){
-		double diml = this.getDiml();
+		double diml = this.getDimL();
 		double dist = point.distance(this.getOrigin());
-		double alpha = Math.exp(-(Math.pow((cstk*dist)/diml, 2)));
+		double alpha = Math.exp(-(Math.pow((this.getConstant()*dist)/diml, 2)));
 		if(dist>diml){
 			alpha = 0.0;
 		}
 		return alpha;
-	}
-
-	/**
-	 * Return the double.
-	 * @return the cstk the double.
-	 */
-	public double getCstk() {
-		return cstk;
-	}
-
-	/**
-	 * Set the double to cstk.
-	 * @param cstk the cstk to set
-	 */
-	public void setCstk(double cstk) {
-		this.cstk = cstk;
 	}
 	
 }

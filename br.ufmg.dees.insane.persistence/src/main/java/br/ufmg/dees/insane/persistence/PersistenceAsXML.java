@@ -322,6 +322,12 @@ import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.HarmonicFunction;
 import br.ufmg.dees.insane.util.scalarFunction.RampFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
+import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunction;
+import br.ufmg.dees.insane.util.statistics.distributionFunction.BellDistribution;
+import br.ufmg.dees.insane.util.statistics.distributionFunction.ConstantDistribution;
+import br.ufmg.dees.insane.util.statistics.distributionFunction.GaussianDistribution;
+import br.ufmg.dees.insane.util.statistics.distributionFunction.LinearDistribution;
+import br.ufmg.dees.insane.util.statistics.distributionFunction.StepDistribution;
 import br.ufmg.dees.insane.util.weightFunction.CubicSpline;
 import br.ufmg.dees.insane.util.weightFunction.QuarticSpline;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
@@ -430,6 +436,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 	public void fillInsaneFromFile(String fileName) throws Exception {
 		fillModelFromFile(fileName);
 		fillSolutionFromFile(fileName);
+		if(model instanceof NonLocalFemModel){
+			fillNonLocalParametersFromFile(fileName);
+		}
 		fillProblemDriverFromFile(fileName);
 		fillGlobalAnalysisModelFromFile(fileName);
 		fillNodesListFromFile(fileName);
@@ -914,6 +923,104 @@ public class PersistenceAsXML implements Persistence, Observer {
 			}
 		} catch (Exception e) {
 			System.out.println("Error fill model");
+		}
+	}
+	
+	/**
+	 * This method fill the nonlocal model parameters.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillNonLocalParametersFromFile(String fileName) throws Exception {
+		DistributionFunction alpha;
+		NonLocalFemModel nonlocalModel = (NonLocalFemModel)this.getModel();
+		
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			this.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			OMElement xmlElement;
+			String text;
+			
+			// Read "<Model ...>"
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+
+			// Read "<NonLocalParameters ...>"
+			OMElement nlpElement = modelElement.getFirstChildWithName(new QName(ns, "NonLocalParameters"));
+			if (!(nlpElement == null)) {
+				// Read "<DistributionFunction ...>"
+				OMElement dfElement = nlpElement.getFirstChildWithName(new QName(ns, "DistributionFunction"));
+
+				if (!(dfElement == null)) {
+					if ((dfElement.getAttributeValue(new QName(null, "class"))).trim().equals("GaussianDistribution")) {
+						alpha = new GaussianDistribution();
+						xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							alpha.setDiml(Double.parseDouble(text));
+						}
+						xmlElement = dfElement.getFirstChildWithName(new QName(ns, "Constant"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							alpha.setConstant(Double.parseDouble(text));
+						}
+						nonlocalModel.setDistributionFunction(alpha);
+					} else if ((dfElement.getAttributeValue(new QName(null, "class"))).trim().equals("BellDistribution")) {
+						alpha = new BellDistribution();
+						xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							alpha.setDiml(Double.parseDouble(text));
+						}
+						xmlElement = dfElement.getFirstChildWithName(new QName(ns, "Constant"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							alpha.setConstant(Double.parseDouble(text));
+						}
+						nonlocalModel.setDistributionFunction(alpha);
+					} else if ((dfElement.getAttributeValue(new QName(null, "class"))).trim().equals("StepDistribution")) {
+						alpha = new StepDistribution();
+						xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							alpha.setDiml(Double.parseDouble(text));
+						}
+						xmlElement = dfElement.getFirstChildWithName(new QName(ns, "Constant"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							alpha.setConstant(Integer.parseInt(text));
+						}
+						nonlocalModel.setDistributionFunction(alpha);
+					} else if ((dfElement.getAttributeValue(new QName(null, "class"))).trim().equals("LinearDistribution")) {
+						alpha = new LinearDistribution();
+						xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							alpha.setDiml(Double.parseDouble(text));
+						}
+						nonlocalModel.setDistributionFunction(alpha);
+					} else if ((dfElement.getAttributeValue(new QName(null, "class"))).trim().equals("ConstantDistribution")) {
+						alpha = new ConstantDistribution();
+						xmlElement = dfElement.getFirstChildWithName(new QName(ns, "DimL"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							alpha.setDiml(Double.parseDouble(text));
+						}
+						nonlocalModel.setDistributionFunction(alpha);
+					} 
+				} else {
+					throw new Exception("Invalid Nonlocal Parameters Class");
+				}
+			} else {
+				throw new Exception("Invalid Model Class");
+			}
+
+		} catch (Exception e) {
+			System.out.println("Error fill nonlocal Parameters");
 		}
 	}
 
@@ -4853,6 +4960,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 	public void fillFileFromModelInputData() {
 		fillFileFromSolution();
 		fillFileFromModelTree();
+		if (model instanceof NonLocalFemModel) {
+			fillFileFromNonLocalParameters();
+		}
 		fillFileFromProblemDriver();
 		fillFileFromGlobalAnalysisModel();
 		fillFileFromMaterial();
@@ -4868,6 +4978,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 	public void fillFileFromModelOutputData() {
 		fillFileFromSolution();
 		fillFileFromModelTree();
+		if (model instanceof NonLocalFemModel) {
+			fillFileFromNonLocalParameters();
+		}
 		fillFileFromProblemDriver();
 		fillFileFromGlobalAnalysisModel();
 		fillFileFromMaterial();
@@ -5134,6 +5247,55 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 	}
 
+	/**
+	 * This Method fill a xml file with model atributes data.
+	 */
+	public void fillFileFromNonLocalParameters() {
+		try {
+
+			// Creating element "NonLocalParameters"
+			OMElement elmNonLocalParameters = fac.createOMElement("NonLocalParameters", "http://www.dees.ufmg.br", null);
+
+			OMElement elmDistFunc = fac.createOMElement("DistributionFunction", "http://www.dees.ufmg.br", null);
+			elmDistFunc.addAttribute("class", "" + ((NonLocalFemModel) model).getDistributionFunction().getClass().getSimpleName(), null);
+			elmDistFunc.addAttribute("label", "" + "alpha", null);
+
+			DistributionFunction distFunc = ((NonLocalFemModel) model).getDistributionFunction();
+
+			// Creating element "DimL"
+			OMElement elmDimL = fac.createOMElement("DimL", "http://www.dees.ufmg.br", null);
+			elmDimL.addChild(fac.createOMText(String.valueOf(distFunc.getDimL())));
+			elmDistFunc.addChild(elmDimL);
+
+			// Creating element "Constant"
+			OMElement elmCons = fac.createOMElement("DimL", "http://www.dees.ufmg.br", null);
+
+			if (distFunc instanceof GaussianDistribution) {
+				elmCons.addChild(fac.createOMText(String.valueOf(distFunc.getConstant())));
+				elmDistFunc.addChild(elmCons);
+			} else if (distFunc instanceof BellDistribution) {
+				elmCons.addChild(fac.createOMText(String.valueOf(distFunc.getConstant())));
+				elmDistFunc.addChild(elmCons);
+			} else if (distFunc instanceof StepDistribution) {
+				elmCons.addChild(fac.createOMText(String.valueOf(distFunc.getConstant())));
+				elmDistFunc.addChild(elmCons);
+			} else if (distFunc instanceof LinearDistribution) {
+
+			} else if (distFunc instanceof ConstantDistribution) {
+
+			}
+
+			elmNonLocalParameters.addChild(elmDistFunc);
+
+			elmModel.addChild(elmNonLocalParameters);
+
+			docOutput = root;
+
+		} catch (Exception e) {
+			System.out.println("Error fill file from model atributes");
+		}
+	}
+	
 	/**
 	 * This Method fill a xml file with model atributes data.
 	 */

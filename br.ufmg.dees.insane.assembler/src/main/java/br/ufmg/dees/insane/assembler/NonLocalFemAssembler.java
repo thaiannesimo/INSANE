@@ -25,9 +25,12 @@
  */
 package br.ufmg.dees.insane.assembler;
 
+import java.util.HashMap;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.model.femModel.NonLocalApproachable;
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -42,7 +45,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Roque Pitangueira, Marcos Fonseca, Samir Silva, Flavio Fonseca, Jamile Fuina
  * @since July 2005, last modified September 2007
  */
-public class NonLocalFemAssembler extends FemAssembler implements NonLocalApproachable {
+public class NonLocalFemAssembler extends FemAssembler implements NonLocalApproach {
 
 	private static final long serialVersionUID = 1L;
 
@@ -62,6 +65,8 @@ public class NonLocalFemAssembler extends FemAssembler implements NonLocalApproa
 		}
 	}
 
-
+	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 }

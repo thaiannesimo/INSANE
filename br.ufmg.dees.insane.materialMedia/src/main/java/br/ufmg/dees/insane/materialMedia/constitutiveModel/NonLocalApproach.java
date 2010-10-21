@@ -23,7 +23,13 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.model.femModel;
+package br.ufmg.dees.insane.materialMedia.constitutiveModel;
+
+import java.util.HashMap;
+
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 
 /**
@@ -33,8 +39,10 @@ package br.ufmg.dees.insane.model.femModel;
  * @since October 2010, (19/10/2010)
  **/
 
-public interface NonLocalApproachable {
+public interface NonLocalApproach {
 
 	public void updateNonLocalVariables();
+	
+	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
 }

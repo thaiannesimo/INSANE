@@ -28,8 +28,9 @@ package br.ufmg.dees.insane.util.statistics;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.statistics.distributionFunction.Alpha;
+import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunction;
 
 /**
  * A class representing a spatial average.
@@ -40,8 +41,8 @@ public class SpatialAverage {
 	
 	private IPoint3d origin;
 	private ArrayList<IPoint3d> points;
-	private ArrayList<IVector> values;
-	private Alpha distributionFunction;
+	private ArrayList<Object> values;
+	private DistributionFunction distributionFunction;
 	
 	public SpatialAverage(){
 		
@@ -50,12 +51,33 @@ public class SpatialAverage {
 	/**
 	 * @return the vector containing the average values.
 	 */
-	public IVector getSpatialAverage() {
-		IVector average = new IVector(values.get(0).getSize());
+	public IVector getSpatialAverageVector() {
+		IVector average = new IVector(((IVector)values.get(0)).getSize());
 		double volume = 0.0;
 		for (int i = 0; i < this.points.size(); i++) {
 			IPoint3d s = points.get(i);
-			IVector v = new IVector(values.get(i));
+			IVector v = new IVector((IVector)values.get(i));
+			distributionFunction.setOrigin(this.getOrigin());
+			double alpha = distributionFunction.getValue(s);
+			v.scale(alpha);
+			average.add(v);
+			volume+=alpha;
+		}
+		average.scale(1.0/volume);
+		return average;
+	}
+	
+	/**
+	 * @return the vector containing the average values.
+	 */
+	public IMatrix getSpatialAverageMatrix() {
+		IMatrix aux = ((IMatrix)values.get(0));
+		IMatrix average = new IMatrix(aux.getNumRow(),aux.getNumCol());
+		average.setZero();
+		double volume = 0.0;
+		for (int i = 0; i < this.points.size(); i++) {
+			IPoint3d s = points.get(i);
+			IMatrix v = new IMatrix((IMatrix)values.get(i));
 			distributionFunction.setOrigin(this.getOrigin());
 			double alpha = distributionFunction.getValue(s);
 			v.scale(alpha);
@@ -100,7 +122,7 @@ public class SpatialAverage {
 	 * Return the Alpha.
 	 * @return the distributionFunction the Alpha.
 	 */
-	public Alpha getDistributionFunction() {
+	public DistributionFunction getDistributionFunction() {
 		return distributionFunction;
 	}
 
@@ -108,7 +130,7 @@ public class SpatialAverage {
 	 * Set the Alpha to distributionFunction.
 	 * @param distributionFunction the distributionFunction to set
 	 */
-	public void setDistributionFunction(Alpha distributionFunction) {
+	public void setDistributionFunction(DistributionFunction distributionFunction) {
 		this.distributionFunction = distributionFunction;
 	}
 
@@ -129,14 +151,14 @@ public class SpatialAverage {
 	/**
 	 * @return the values
 	 */
-	public ArrayList<IVector> getValues() {
+	public ArrayList<Object> getValues() {
 		return values;
 	}
 
 	/**
 	 * @param values the values to set
 	 */
-	public void setValues(ArrayList<IVector> values) {
+	public void setValues(ArrayList<Object> values) {
 		this.values = values;
 	}
 	

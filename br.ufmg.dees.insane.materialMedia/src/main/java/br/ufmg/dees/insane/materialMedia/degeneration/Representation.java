@@ -48,7 +48,7 @@ public class Representation implements Serializable {
 
 	/** The AnalysisModel of this Representation.*/
 	private AnalysisModel am;
-
+	
 	/** The INatural Coords of this Representation (used to numerical integration).*/
 	private INaturalCoords naturalcoords;
 	

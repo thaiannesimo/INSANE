@@ -32,10 +32,11 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Samuel Silva Penna
  * @since October 2010 (11/10/2010)
  */
-public abstract class Alpha {
+public abstract class DistributionFunction {
 
 	private IPoint3d origin;
 	private double diml;
+	private double constant;
 	
 	/** The method returns the alpha value.
 	 * @param dist the parameter distance from the "origin" point.
@@ -63,7 +64,7 @@ public abstract class Alpha {
 	 * Return the double.
 	 * @return the diml the double.
 	 */
-	public double getDiml() {
+	public double getDimL() {
 		return diml;
 	}
 
@@ -73,6 +74,22 @@ public abstract class Alpha {
 	 */
 	public void setDiml(double diml) {
 		this.diml = diml;
+	}
+	
+	/**
+	 * Return the double.
+	 * @return the cstk the double.
+	 */
+	public double getConstant() {
+		return constant;
+	}
+
+	/**
+	 * Set the double to cstk.
+	 * @param cstk the cstk to set
+	 */
+	public void setConstant(double cstk) {
+		this.constant = cstk;
 	}
 	
 }

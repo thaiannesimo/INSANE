@@ -58,6 +58,8 @@ public abstract class Degeneration implements Serializable {
 	
 	public static final String ORIGIN = "ORIGIN";
 	
+	public static final String ALPHA = "ALPHA";
+	
 	public static final String NON_LOCAL_VARIABLE = "NON_LOCAL_VARIABLE";
 	
 	/** The area.*/

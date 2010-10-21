@@ -34,9 +34,10 @@ import java.util.TreeSet;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PlaneShell;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
-import br.ufmg.dees.insane.model.femModel.NonLocalApproachable;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
@@ -56,7 +57,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
  * @since September 2003, last modified October 2010 (19/10/2010)
  */
-public abstract class Element implements java.io.Serializable, NonLocalApproachable {
+public abstract class Element implements java.io.Serializable, NonLocalApproach {
 
 	private static final long serialVersionUID = 1L;
 	
@@ -858,6 +859,10 @@ public abstract class Element implements java.io.Serializable, NonLocalApproacha
 		return null;
 	}
 
+	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
 	/**
 	 * Update the non local variable.
 	 */

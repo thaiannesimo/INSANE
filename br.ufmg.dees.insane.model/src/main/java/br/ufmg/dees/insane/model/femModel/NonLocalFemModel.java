@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.modelDataManager.NonLocalDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunction;
 
 /**
  * A class representing a NonLocal FEM model.
@@ -46,8 +47,8 @@ public class NonLocalFemModel extends FemModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
-	private double dimL = 12.0;
-	
+	private DistributionFunction distributionFunction;
+
 	public void init() {
 		//initializing the model
 		super.init();
@@ -62,26 +63,29 @@ public class NonLocalFemModel extends FemModel implements Serializable {
 				IVector v =  elem.getCartesianPointCoords(coords);
 				IPoint3d cartesianCoords = new IPoint3d(v.toDoubleArray());
 				dgn.getRepresentation().setCartesianCoords(cartesianCoords);
+				dgn.getRepresentation().setConstitutiveVariables(Degeneration.ALPHA, this.getDistributionFunction());
 			}
 		}
 		//initializing the nonlocal domain
 		NonLocalDataManager domain = new NonLocalDataManager(this);
-		domain.setDimL(dimL);
+		domain.setDimL(distributionFunction.getDimL());
 		domain.init();
 	}
 
 	/**
-	 * @return the dimL
+	 * Return the Alpha.
+	 * @return the distributionFunction the Alpha.
 	 */
-	public double getDimL() {
-		return dimL;
+	public DistributionFunction getDistributionFunction() {
+		return distributionFunction;
 	}
 
 	/**
-	 * @param dimL the dimL to set
+	 * Set the Alpha to distributionFunction.
+	 * @param distributionFunction the distributionFunction to set
 	 */
-	public void setDimL(double dimL) {
-		this.dimL = dimL;
+	public void setDistributionFunction(DistributionFunction distributionFunction) {
+		this.distributionFunction = distributionFunction;
 	}
 
 }
