@@ -80,13 +80,13 @@ public abstract class EquivalentNodalValue {
 			IVector load = this.getLoadVector(naturalCoords); //Load vector as an interpolation of the load function 
 
 			double j = this.getTransformationFactor(naturalCoords); //The transformation factor between global and load natural system
+
 			if (element.getAnalysisModel() instanceof Axisymmetric) {
 				j *= this.getAxisymmetricFactor(naturalCoords);
 			}
 			n.transpose();
 			IVector feqi =  n.mul(load);
 			feqi.scale(integrationPointsWeights.getElement(i) * (j));
-
 			feq.add(feqi); //adds the contribution of each Gauss point
 		}
 		return feq;
@@ -97,7 +97,7 @@ public abstract class EquivalentNodalValue {
 	 * @param naturalCoords The natural coordinates of the a point
 	 * @return the transformation factor to the natural system and cartesian system.
 	 */
-	protected  double getTransformationFactor(double[] naturalCoords) {
+	public  double getTransformationFactor(double[] naturalCoords) {
 		return 1.0;
 	}
 	
@@ -106,7 +106,7 @@ public abstract class EquivalentNodalValue {
 	 * @param naturalCoords The natural coordinates of the a point
 	 * @return the state variable function matrix
 	 */
-	protected IMatrix getStateVariableFunctionMatrix(double[] naturalCoords) {
+	public IMatrix getStateVariableFunctionMatrix(double[] naturalCoords) {
 		IMatrix cN = null;
 		IMatrix localDerivates = this.element.getShape().getDerivedShapeFunction(naturalCoords, cN);
 		IVector shape = this.element.getShape().getShapeFunction(naturalCoords, cN);
@@ -167,7 +167,7 @@ public abstract class EquivalentNodalValue {
 	 * @param naturalCoords The natural coordinates of the a point
 	 * @return the natural coordinates of a point in the parent element system
 	 */
-	private double[] getParentElementNaturalCoords(double[] naturalCoords) {
+	public double[] getParentElementNaturalCoords(double[] naturalCoords) {
 		double x, y, z;
 		PointLoad pf;
 		IVector n = new IVector(this.elmLoad.getPointLoadsList().size());
