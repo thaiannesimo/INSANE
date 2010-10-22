@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.femModel.load;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.Triangular;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -52,7 +53,7 @@ public class AreaEquivalentNodalValue extends EquivalentNodalValue {
 
 	/** {@inheritDoc} */
 	@Override
-	protected double getTransformationFactor(double[] naturalCoords) {
+	public double getTransformationFactor(double[] naturalCoords) {
 
 		PointLoad pf;
 		IMatrix n;
@@ -88,7 +89,15 @@ public class AreaEquivalentNodalValue extends EquivalentNodalValue {
 		aVecB.setY((a.getZ() * b.getX()) - (a.getX() * b.getZ()));
 		aVecB.setZ((a.getX() * b.getY()) - (a.getY() * b.getX()));
 
-		return (Math.sqrt((aVecB.getX() * aVecB.getX()) + (aVecB.getY() * aVecB.getY()) + (aVecB.getZ() * aVecB.getZ())));
+		double j;
+		j = (Math.sqrt((aVecB.getX() * aVecB.getX()) + (aVecB.getY() * aVecB.getY()) + (aVecB.getZ() * aVecB.getZ())));
+		
+		if(this.getElement() instanceof Triangular){
+			j *= 0.5;
+		}
+				
+		return j;
+		
 	}
 
 }
