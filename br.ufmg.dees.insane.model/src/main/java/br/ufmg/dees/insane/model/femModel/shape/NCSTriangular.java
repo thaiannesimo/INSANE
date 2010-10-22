@@ -71,7 +71,7 @@ public abstract class NCSTriangular extends NaturalCoordsShape implements Serial
 	/** {@inheritDoc} */
 	@Override
 	public IVector getIntegrationPointsWeights() {
-		IntegrationPoint ip = new GaussPoint();
+		IntegrationPoint ip = new AreaGaussPoint();
 		IVector weight = new IVector(this.getIntegrationOrder());
 		for (int m = 0; m < (this.getIntegrationOrder()); m++) {
 			weight.setElement(m, ip.getWeight(this.getIntegrationOrder() - 1, m));
