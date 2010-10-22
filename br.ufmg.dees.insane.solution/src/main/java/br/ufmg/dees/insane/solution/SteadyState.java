@@ -109,17 +109,17 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	@Override
 	public void execute() throws Exception {
 		if (assembler.getSizeOfXu() != 0) {
-			IMatrix cuu = assembler.getCuu();
 			// System.out.println("Solving for Load Combination " +
 			// loadCombination.getLabel());
-			sel.setAMatrix(cuu);
+
 			sel.setBVector(new IVector(assembler.getSizeOfXu()));
 			assembler.addLoading(loadCombination);
 			IVector v = assembler.getNp();
 			sel.addToBVector(v);
 			sel.addToBVector(assembler.getEp());
 			sel.addToBVector(this.getCupXp());
-
+			IMatrix cuu = assembler.getCuu();
+			sel.setAMatrix(cuu);
 			//Choice of the solver:
 			if (solverType == 1) { //Cholesky method
 				sel.choleskySolver(cuu, sel.getBVector());
