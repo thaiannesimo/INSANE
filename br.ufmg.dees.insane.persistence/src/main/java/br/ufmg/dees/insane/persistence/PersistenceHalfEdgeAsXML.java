@@ -64,7 +64,9 @@ import br.ufmg.dees.insane.analysisModel.DiscreteKirchhoffTriangularPlate;
 import br.ufmg.dees.insane.analysisModel.DiscreteKirchhoffTriangularShell;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.Grid;
-import br.ufmg.dees.insane.analysisModel.HeatTransferAM;
+import br.ufmg.dees.insane.analysisModel.HeatTransfer_1D;
+import br.ufmg.dees.insane.analysisModel.HeatTransfer_2D;
+import br.ufmg.dees.insane.analysisModel.HeatTransfer_3D;
 import br.ufmg.dees.insane.analysisModel.Heterosis;
 import br.ufmg.dees.insane.analysisModel.LineStretch;
 import br.ufmg.dees.insane.analysisModel.Line_1D;
@@ -812,10 +814,18 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 					heModel.setValue("GlobalAnalysisModel", "DiscreteKirchhoffTriangularPlate");
 					DiscreteKirchhoffTriangularPlate anl = new DiscreteKirchhoffTriangularPlate();
 					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("HeatTransferAM")) {
-					heModel.setValue("GlobalAnalysisModel", "HeatTransferAM");
-					HeatTransferAM anl = new HeatTransferAM();
+				} else if (text.equals("HeatTransfer_1D")) {
+					heModel.setValue("GlobalAnalysisModel", "HeatTransfer_1D");
+					HeatTransfer_1D anl = new HeatTransfer_1D();
 					this.dofLabels = anl.getDOFLabels();
+				} else if (text.equals("HeatTransfer_2D")) {
+					heModel.setValue("GlobalAnalysisModel", "HeatTransfer_2D");
+					HeatTransfer_2D anl = new HeatTransfer_2D();
+					this.dofLabels = anl.getDOFLabels();					
+				} else if (text.equals("HeatTransfer_3D")) {
+					heModel.setValue("GlobalAnalysisModel", "HeatTransfer3D");
+					HeatTransfer_3D anl = new HeatTransfer_3D();
+					this.dofLabels = anl.getDOFLabels();					
 				}else {
 					throw new Exception("Invalid GlobalAnalysisModel");
 				}
@@ -2916,9 +2926,13 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								solid.setValue("AnalysisModel"+"-"+label, "DiscreteKirchhoffQuadrilateralPlate");
 							} else if (text.equals("DiscreteKirchhoffTriangularPlate")) {
 								solid.setValue("AnalysisModel"+"-"+label, "DiscreteKirchhoffTriangularPlate");
-							} else if (text.equals("HeatTransferAM")) {
-								solid.setValue("AnalysisModel"+"-"+label, "HeatTransferAM");
-							} else {
+							} else if (text.equals("HeatTransfer_1D")) {
+								solid.setValue("AnalysisModel"+"-"+label, "HeatTransfer_1D");
+							} else if (text.equals("HeatTransfer_2D")) {
+								solid.setValue("AnalysisModel"+"-"+label, "HeatTransfer_2D");																					
+							} else if (text.equals("HeatTransfer_3D")) {
+								solid.setValue("AnalysisModel"+"-"+label, "HeatTransfer_3D");
+							}else {
 								throw new Exception("Invalid AnalysisModel Element");
 							}
 						} // end of Read "<AnalysisModel>"

@@ -70,6 +70,9 @@ import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysisModel.Grid;
 import br.ufmg.dees.insane.analysisModel.HeatTransferAM;
+import br.ufmg.dees.insane.analysisModel.HeatTransfer_1D;
+import br.ufmg.dees.insane.analysisModel.HeatTransfer_2D;
+import br.ufmg.dees.insane.analysisModel.HeatTransfer_3D;
 import br.ufmg.dees.insane.analysisModel.Heterosis;
 import br.ufmg.dees.insane.analysisModel.LineStretch;
 import br.ufmg.dees.insane.analysisModel.Line_1D;
@@ -1117,11 +1120,25 @@ public class PersistenceAsXML implements Persistence, Observer {
 						globAnl = new Line_3D();
 						model.add(globAnl);
 					}
-				} else if (text.equals("HeatTransferAM")) {
+					
+				} else if (text.equals("HeatTransfer_1D")) {
 					if (model.getAnalysisModel(text) == null) {
-						globAnl = new HeatTransferAM();
+						globAnl = new HeatTransfer_1D();
 						model.add(globAnl);
 					}					
+
+				} else if (text.equals("HeatTransfer_2D")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new HeatTransfer_2D();
+						model.add(globAnl);
+					}						
+					
+				} else if (text.equals("HeatTransfer_3D")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new HeatTransfer_3D();
+						model.add(globAnl);
+					}						
+	
 				} else if (text.equals("Heterosis")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new Heterosis();
@@ -3987,13 +4004,22 @@ public class PersistenceAsXML implements Persistence, Observer {
 									anl = new DiscreteKirchhoffTriangularPlate();
 									model.add(anl);
 								}
-								
-							} else if (text.equals("HeatTransferAM")) {
+							} else if (text.equals("HeatTransfer_1D")) {
 								if (model.getAnalysisModel(text) == null) {
-									anl = new HeatTransferAM();
+									anl = new HeatTransfer_1D();
 									model.add(anl);
-								}
-								
+								}								
+							} else if (text.equals("HeatTransfer_2D")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new HeatTransfer_2D();
+									model.add(anl);
+								}								
+							} else if (text.equals("HeatTransfer_3D")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new HeatTransfer_3D();
+									model.add(anl);
+								}								
+									
 							} else {
 								throw new Exception("Invalid AnalysisModel Element");
 							}
