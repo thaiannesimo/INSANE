@@ -341,7 +341,8 @@ public class H8 extends NCSHexahedral implements Serializable  {
 	@Override
 	protected ArrayList<ElementNode> getNodesOfA3(ArrayList<ElementNode> incidence) {
 		ArrayList<ElementNode> nodes = new ArrayList<ElementNode>(4);
-		nodes.add(incidence.get(5)); nodes.add(incidence.get(6)); nodes.add(incidence.get(2)); nodes.add(incidence.get(1));
+		//nodes.add(incidence.get(5)); nodes.add(incidence.get(6)); nodes.add(incidence.get(2)); nodes.add(incidence.get(1));
+		nodes.add(incidence.get(1)); nodes.add(incidence.get(2)); nodes.add(incidence.get(6)); nodes.add(incidence.get(5));
 		return nodes;
 	}
 
