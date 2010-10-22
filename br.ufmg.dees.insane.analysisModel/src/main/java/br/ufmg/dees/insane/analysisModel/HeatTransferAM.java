@@ -8,15 +8,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 
-public class HeatTransferAM extends AnalysisModel {
+public abstract class HeatTransferAM extends AnalysisModel {
 	
 	private static final long serialVersionUID = 1L;
-	
-	
-	
-	public String getLabel() {
-		return "HeatTransferAM";
-	}
 	
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		int nNos = d.getNumCol();
@@ -47,11 +41,6 @@ public class HeatTransferAM extends AnalysisModel {
 		return b;
 	}
 
-	
-	public int getNumberOfInternalVariables() {
-		return 1;
-	}
-	
 	public int getNumberOfDOF(int n) {
 		return n;
 	}
@@ -62,8 +51,7 @@ public class HeatTransferAM extends AnalysisModel {
 
 		} else {
 			return -1;
-		}
-			
+		}			
 	}
 
 	public StringPointValues getDOFLabels() {
@@ -96,24 +84,18 @@ public class HeatTransferAM extends AnalysisModel {
 		return transf;
 	}
 	
-	public int getDominion() {
-		//TO DO
-		return 2;
-	}
-	
 	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		return e;
 	}
 
 	public String[] getInternalVariablesLabels() {
 
-		String[] dLabels = {"dT/dx", "dT/dy", "dT/dz"};
+		String[] dLabels = {"dT/dx", "dT/dy"};
 		return dLabels;
 	}
 	
 	public String[] getDualInternalVariablesLabels() {
-		//SIGMAxx, SIGMAyy, TAUxy
-		String[] dLabels = {"qx", "qy", "qy"};
+		String[] dLabels = {"qx", "qy"};
 		return dLabels;
 	}
 	
@@ -126,19 +108,13 @@ public class HeatTransferAM extends AnalysisModel {
 		IMatrix d = new IMatrix(n, n);
 		d.setZero();
 
-		double ex  = e.getElement(0, 0);
-		
-		double ey  = e.getElement(1, 1);
+		double ex  = e.getElement(0, 0);		
+		double ey  = e.getElement(1, 1);	
 
-	
-
-		d.setElement(0, 0, ex);
-		
-		
+		d.setElement(0, 0, ex);				
 		d.setElement(1, 1, ey);
 		
-		return d;
-		
+		return d;		
 	}
 	
 	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
@@ -161,7 +137,7 @@ public class HeatTransferAM extends AnalysisModel {
 	}
 
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN)	{
-		IMatrix jacobian = new IMatrix(2, 2);
+		IMatrix jacobian = new IMatrix(dl.getNumRow(), dl.getNumRow());
 		jacobian.setZero();
 		jacobian.mul(dl, cN);
 		double detJ = jacobian.determinantLU();
@@ -169,7 +145,7 @@ public class HeatTransferAM extends AnalysisModel {
 	}
 	
 	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
-		return (gps.getThickness());
+		return 1.0;
 	}
 	
 	
