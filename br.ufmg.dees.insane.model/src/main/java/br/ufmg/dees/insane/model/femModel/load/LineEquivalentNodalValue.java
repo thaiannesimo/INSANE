@@ -51,7 +51,7 @@ public class LineEquivalentNodalValue extends EquivalentNodalValue {
 
 	/** {@inheritDoc} */
 	@Override
-	protected double getTransformationFactor(double[] naturalCoords) {
+	public double getTransformationFactor(double[] naturalCoords) {
 
 		PointLoad pf;
 		double delX, delY, delZ;

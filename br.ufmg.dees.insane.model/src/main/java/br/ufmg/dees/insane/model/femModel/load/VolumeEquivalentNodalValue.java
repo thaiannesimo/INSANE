@@ -50,7 +50,7 @@ public class VolumeEquivalentNodalValue extends EquivalentNodalValue {
 
 	/** {@inheritDoc} */
 	@Override
-	protected double getTransformationFactor(double[] naturalCoords) {
+	public double getTransformationFactor(double[] naturalCoords) {
 
 		PointLoad pf;
 		IMatrix dL;
