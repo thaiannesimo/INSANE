@@ -475,6 +475,7 @@ public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFil
 //	}
 	
 	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+//		System.gc();
 		Tensor strainEigenvalues = new Tensor(2);
 
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
@@ -493,7 +494,7 @@ public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFil
 		DistributionFunction alpha = (DistributionFunction) cv.get(Degeneration.ALPHA);
 		nlocal.setDistributionFunction(alpha);
 		IVector enl = nlocal.getSpatialAverageVector();
-
+		
 		IMatrix aux = am.getActiveInternalVariablesTensor(enl);
 		aux.trim(2, 2);
 		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
