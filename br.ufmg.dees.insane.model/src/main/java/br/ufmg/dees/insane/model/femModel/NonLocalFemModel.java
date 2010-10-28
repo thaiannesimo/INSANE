@@ -30,8 +30,10 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.modelDataManager.NonLocalDataManager;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunction;
 
@@ -56,6 +58,8 @@ public class NonLocalFemModel extends FemModel implements Serializable {
 		ListIterator<Element> j = this.getElementsList().listIterator();
 		while (j.hasNext()) {
 			Element elem = j.next();
+			IMatrix cartesianNodalCoordsMatrix = elem.getLocalCartesianNodalCoordsMatrix();
+			Shape shape = elem.getShape();
 			ListIterator<Degeneration> dgs = elem.getDegenerations().listIterator();
 			while (dgs.hasNext()) {
 				Degeneration dgn = dgs.next();
@@ -64,6 +68,11 @@ public class NonLocalFemModel extends FemModel implements Serializable {
 				IPoint3d cartesianCoords = new IPoint3d(v.toDoubleArray());
 				dgn.getRepresentation().setCartesianCoords(cartesianCoords);
 				dgn.getRepresentation().setConstitutiveVariables(Degeneration.ALPHA, this.getDistributionFunction());
+				double[] naturalCoords = dgn.getRepresentation().getNaturalcoords().toDouble();
+				double weight = dgn.getRepresentation().getWeight();
+				double jac = elem.getAnalysisModel().getJacobianTransformation(shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix), cartesianNodalCoordsMatrix);
+				dgn.getRepresentation().setConstitutiveVariables(Degeneration.W, weight);
+				dgn.getRepresentation().setConstitutiveVariables(Degeneration.J, jac);
 			}
 		}
 		//initializing the nonlocal domain

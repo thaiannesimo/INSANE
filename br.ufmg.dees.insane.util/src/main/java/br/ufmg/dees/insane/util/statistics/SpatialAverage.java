@@ -42,6 +42,7 @@ public class SpatialAverage {
 	private IPoint3d origin;
 	private ArrayList<IPoint3d> points;
 	private ArrayList<Object> values;
+	private ArrayList<Object> weight;
 	private DistributionFunction distributionFunction;
 	
 	public SpatialAverage(){
@@ -53,17 +54,20 @@ public class SpatialAverage {
 	 */
 	public IVector getSpatialAverageVector() {
 		IVector average = new IVector(((IVector)values.get(0)).getSize());
-		double volume = 0.0;
+//		double volume = 0.0;
+		double volume = this.getVolume();
 		for (int i = 0; i < this.points.size(); i++) {
 			IPoint3d s = points.get(i);
 			IVector v = new IVector((IVector)values.get(i));
 			distributionFunction.setOrigin(this.getOrigin());
 			double alpha = distributionFunction.getValue(s);
-			v.scale(alpha);
+			double w = (Double)this.getWeight().get(i);
+			v.scale(alpha*w/volume);
 			average.add(v);
-			volume+=alpha;
+			//volume+=alpha*w;
 		}
-		average.scale(1.0/volume);
+		//average.scale(1.0/volume);
+		
 		return average;
 	}
 	
@@ -80,9 +84,10 @@ public class SpatialAverage {
 			IMatrix v = new IMatrix((IMatrix)values.get(i));
 			distributionFunction.setOrigin(this.getOrigin());
 			double alpha = distributionFunction.getValue(s);
-			v.scale(alpha);
+			double w = (Double)this.getWeight().get(i);
+			v.scale(alpha*w);
 			average.add(v);
-			volume+=alpha;
+			volume+=alpha*w;
 		}
 		average.scale(1.0/volume);
 		return average;
@@ -97,7 +102,8 @@ public class SpatialAverage {
 			IPoint3d s = points.get(i);
 			distributionFunction.setOrigin(this.getOrigin());
 			double alpha = distributionFunction.getValue(s);
-			volume+=alpha;
+			double w = (Double)this.getWeight().get(i);
+			volume+=alpha*w;
 		}
 		return volume;
 	}
@@ -160,6 +166,20 @@ public class SpatialAverage {
 	 */
 	public void setValues(ArrayList<Object> values) {
 		this.values = values;
+	}
+
+	/**
+	 * @return the weight
+	 */
+	public ArrayList<Object> getWeight() {
+		return weight;
+	}
+
+	/**
+	 * @param weight the weight to set
+	 */
+	public void setWeight(ArrayList<Object> weight) {
+		this.weight = weight;
 	}
 	
 }
