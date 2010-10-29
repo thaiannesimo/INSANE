@@ -69,7 +69,6 @@ import br.ufmg.dees.insane.analysisModel.DiscreteKirchhoffTriangularShell;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysisModel.Grid;
-import br.ufmg.dees.insane.analysisModel.HeatTransferAM;
 import br.ufmg.dees.insane.analysisModel.HeatTransfer_1D;
 import br.ufmg.dees.insane.analysisModel.HeatTransfer_2D;
 import br.ufmg.dees.insane.analysisModel.HeatTransfer_3D;
@@ -162,6 +161,7 @@ import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteSun1993;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
+import br.ufmg.dees.insane.materialMedia.material.ExponentialSoftening;
 import br.ufmg.dees.insane.materialMedia.material.FMBMBilinear;
 import br.ufmg.dees.insane.materialMedia.material.FMBMBilinearCarreira;
 import br.ufmg.dees.insane.materialMedia.material.FMBMBilinearIngraffea;
@@ -325,9 +325,9 @@ import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.HarmonicFunction;
 import br.ufmg.dees.insane.util.scalarFunction.RampFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
-import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunction;
 import br.ufmg.dees.insane.util.statistics.distributionFunction.BellDistribution;
 import br.ufmg.dees.insane.util.statistics.distributionFunction.ConstantDistribution;
+import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunction;
 import br.ufmg.dees.insane.util.statistics.distributionFunction.GaussianDistribution;
 import br.ufmg.dees.insane.util.statistics.distributionFunction.LinearDistribution;
 import br.ufmg.dees.insane.util.statistics.distributionFunction.StepDistribution;
@@ -1782,6 +1782,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat = new FMBMStandardTrilinear();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamage")) {
 							mat = new ExponentialDamage();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialSoftening")) {
+							mat = new ExponentialSoftening();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PseudoRankineDamage")) {
 							mat = new PseudoRankineDamage();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("MazarsDamage")) {
@@ -2312,6 +2314,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.KAPPA_0, Double.parseDouble(text));
 						}
+						
+						// Read "<KAPPA_F ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_F"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ExponentialSoftening.KAPPA_F, Double.parseDouble(text));
+						}
 
 						// Read "<KAPPA_0_T ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0_T"));
@@ -2395,6 +2404,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.KAPPA_0, Double.parseDouble(text));
+						}
+						
+						// Read "<KAPPA_F ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_F"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ExponentialSoftening.KAPPA_F, Double.parseDouble(text));
 						}
 
 						// Read "<FractureEnergy ...>" used in materials ConcreteCohesiveCrack
@@ -5611,23 +5627,28 @@ public class PersistenceAsXML implements Persistence, Observer {
 				}
 
 				if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.H)) {
-					// Creating element "LC" comprimento caracter�stico
+					// Creating element "LC" comprimento caracteristico
 					OMElement elmgf = fac.createOMElement("LC", "http://www.dees.ufmg.br", null);
 					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.H))));
 					elmMaterial.addChild(elmgf);
 				}
 
 				if (material.getMaterialValues().containsKey(FractureMechanicsBasedMaterials.BTH)) {
-					// Creating element "Bth" fator de reten��o ao cisalhamento
+					// Creating element "Bth" fator de retencao ao cisalhamento
 					OMElement elmgf = fac.createOMElement("Bth", "http://www.dees.ufmg.br", null);
 					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.BTH))));
 					elmMaterial.addChild(elmgf);
 				}
 
 				if (material.getMaterialValues().containsKey(ExponentialDamage.KAPPA_0)) {
-					// Creating element "LC" comprimento caracter�stico
 					OMElement elmgf = fac.createOMElement("KAPPA_0", "http://www.dees.ufmg.br", null);
 					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ExponentialDamage.KAPPA_0))));
+					elmMaterial.addChild(elmgf);
+				}
+				
+				if (material.getMaterialValues().containsKey(ExponentialSoftening.KAPPA_F)) {
+					OMElement elmgf = fac.createOMElement("KAPPA_F", "http://www.dees.ufmg.br", null);
+					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ExponentialSoftening.KAPPA_F))));
 					elmMaterial.addChild(elmgf);
 				}
 

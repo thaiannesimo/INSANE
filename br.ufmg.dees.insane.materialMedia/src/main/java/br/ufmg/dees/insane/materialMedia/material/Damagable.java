@@ -34,6 +34,12 @@ package br.ufmg.dees.insane.materialMedia.material;
  */
 public interface Damagable {
 
+	/** The tension resistance limit of this Material . */
+	public static final String KAPPA_0 = "KAPPA_0";
+	
+	/** The tension resistance limit of this Material . */
+	public static final String KAPPA_0_T = "KAPPA_0_T";
+	
 	/**
 	 * Return an specified secant material properties.
 	 * @param eps equivalente strain.

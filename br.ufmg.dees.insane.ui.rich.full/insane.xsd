@@ -286,6 +286,7 @@
 				<xs:element minOccurs="0" ref="Aph_T"/>
 				<xs:element minOccurs="0" ref="Aph_C"/>
 				<xs:element minOccurs="0" ref="KAPPA_0"/>
+				<xs:element minOccurs="0" ref="KAPPA_F"/>
 				<xs:element minOccurs="0" ref="KAPPA_0_T"/>
 				<xs:element minOccurs="0" ref="KAPPA_0_C"/>
 				<xs:element minOccurs="0" ref="FractureEnergy"/>
@@ -381,6 +382,7 @@
 	<xs:element name="Aph_T" type="xs:double"/>
 	<xs:element name="Aph_C" type="xs:double"/>
 	<xs:element name="KAPPA_0" type="xs:double"/>
+	<xs:element name="KAPPA_F" type="xs:double"/>
 	<xs:element name="KAPPA_0_T" type="xs:double"/>
 	<xs:element name="KAPPA_0_C" type="xs:double"/>
 	<xs:element name="FractureEnergy" type="xs:double"/>
