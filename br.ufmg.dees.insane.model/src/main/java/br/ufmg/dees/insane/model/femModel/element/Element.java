@@ -883,19 +883,20 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach 
 	 */
 	public IVector getPointInternalVariables(Degeneration dg) {
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
+		IMatrix b = this.getCartesianNodalCoordsMatrix();
 		IVector displ = new IVector(this.getStateVariables());
-		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, b), b);
 		IMatrix matrixB;
 		if (analysisModel instanceof PlaneShell) {
 			Shape ms = this.getMembraneShapeFunction();
 			Shape bs = this.getBendingShapeFunction();
-			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getSecondDerivedShapeFunction(a, this
-					.getCartesianNodalCoordsMatrix()), bs.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, b), ms.getSecondDerivedShapeFunction(a, b), ms.getShapeFunction(a, b), bs.getDerivedShapeFunction(a, b), bs.getSecondDerivedShapeFunction(a, b), bs.getShapeFunction(a, b), b);
 		} else {
-			matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+			matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
 		}
 		matrixB = dg.internalVariableOperatorModifier(matrixB);
-		return (matrixB.mul(t.mul(displ)));
+		IVector res = (matrixB.mul(t.mul(displ)));
+		return res;
 	}
 
 	/**
@@ -906,14 +907,12 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach 
 	 *         provided point
 	 */
 	public IVector getPointAlmansiInternalVariables(Degeneration dg) {
-
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
 		IMatrix u = this.getCartesianNodalDisplacementsMatrix();
 		IMatrix d = shape.getDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix());
 		IMatrix d2 = shape.getSecondDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix());
 		IVector n = shape.getShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix());
 		IMatrix c = this.getCartesianNodalCoordsMatrix();
-
 		return analysisModel.getAlmansiInternalVariables(d, d2, n, c, u);
 
 	}
@@ -926,7 +925,6 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach 
 	 *         point
 	 */
 	public IVector getPointGreenInternalVariables(Degeneration dg) {
-
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
 		IMatrix u = this.getCartesianNodalDisplacementsMatrix();
 		IMatrix d = shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix());

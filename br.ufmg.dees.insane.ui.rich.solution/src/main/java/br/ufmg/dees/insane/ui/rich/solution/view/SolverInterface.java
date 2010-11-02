@@ -149,7 +149,12 @@ public class SolverInterface extends JFrame {
 				fileChooser = new JFileChooser();
 				fileChooser.setFileFilter(filter);
 				fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
-				int retVal = fileChooser.showDialog(solverInterface, bundle.getString("siLoadFile"));
+				
+				if(path!=null){
+					fileChooser.setSelectedFile(new File(path));
+				}
+				int	retVal = fileChooser.showDialog(solverInterface, bundle.getString("siLoadFile"));
+				
 				if (retVal == JFileChooser.APPROVE_OPTION) {
 					// Getting the file name
 					String s = fileChooser.getSelectedFile().getName();

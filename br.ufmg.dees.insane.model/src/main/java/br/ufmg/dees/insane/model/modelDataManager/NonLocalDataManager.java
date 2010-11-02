@@ -31,7 +31,6 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -50,9 +49,9 @@ public class NonLocalDataManager extends ModelDataManager{
 	public NonLocalDataManager(FemModel model){	
 		this.setModel(model);
 	}
-	
+
 	/**
-	 * @return the vector containing the average values. 
+	 * @return the vector containing the average values.
 	 */
 	public void init() {
 		// computing the nonlocal domain of each degeneration.
@@ -69,21 +68,15 @@ public class NonLocalDataManager extends ModelDataManager{
 				ListIterator<Element> it = this.getModel().getElementsList().listIterator();
 				while (it.hasNext()) {
 					Element aux = it.next();
-
 					ListIterator<Degeneration> itdg = aux.getDegenerations().listIterator();
 					while (itdg.hasNext()) {
 						Degeneration dgn = itdg.next();
-						if (!current.equals(dgn)) {
-							IPoint3d s = dgn.getRepresentation().getCartesianCoords();
-							double dist = o.distance(s);
-							if (dist < dimL) {
-								nonLocalDomain.add(dgn);
-							}
-						} else {
-							nonLocalDomain.add(current);
+						IPoint3d s = dgn.getRepresentation().getCartesianCoords();
+						double dist = o.distance(s);
+						if (dist < dimL) {
+							nonLocalDomain.add(dgn);
 						}
 					}
-
 				}
 				current.getRepresentation().setConstitutiveVariables(Degeneration.DOMAIN, nonLocalDomain);
 				current.getRepresentation().setConstitutiveVariables(Degeneration.ORIGIN, current.getRepresentation().getCartesianCoords());
