@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.analysisModel;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * A class representing a line analysis model.
@@ -56,6 +57,24 @@ public abstract class Line extends AnalysisModel {
 		IMatrix d = new IMatrix(1, 1);
 		d.setZero();
 		d.setElement(0, 0, e.getElement(0, 0));
+		return d;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getCompliance(IMatrix e) {
+		IMatrix c = new IMatrix(1, 1);
+		c.setZero();
+		double ex  = e.getElement(0, 0);
+		c.setElement(0, 0, 1.0/ex);
+		return c;
+	}
+	
+	/** {@inheritDoc}*/
+	@Override
+	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
+		Tensor d = new Tensor(4);
+		d.setValue(1, 1, 1, 1, e.getElement(0, 0));
 		return d;
 	}
 
@@ -255,5 +274,42 @@ public abstract class Line extends AnalysisModel {
 		tensor.setElement(0, 0, a.getElement(0, 0));
 		return tensor;
 	}
-			
+	
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getActiveInternalVariablesTensor(IVector a) {
+		IMatrix tensor = new IMatrix(3, 3);
+		tensor.setZero();
+		tensor.setElement(0, 0, a.getElement(0));
+		return tensor;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getActiveInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(1);
+		vec.setElement(0, a.getElement(0, 0));
+		return vec;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(1);
+		vec.setElement(0, a.getElement(0, 0));
+		return vec;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix reduceToMatrix(Tensor tensor) {
+		IMatrix s = new IMatrix(1,1);
+		s.setZero();
+		s.setElement(0, 0, tensor.getElement(0, 0));
+		return s;
+	}
+	
+
+	
 }
