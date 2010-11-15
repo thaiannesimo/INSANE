@@ -831,6 +831,7 @@ public class MLFOCMFixedSCPlaneStressFilter extends OrthotropicConstitutiveModel
 		return 11;
 	}
 
+	@SuppressWarnings("unchecked")
 	public IVector getNonLocalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		ArrayList<Object> values = new ArrayList<Object>();

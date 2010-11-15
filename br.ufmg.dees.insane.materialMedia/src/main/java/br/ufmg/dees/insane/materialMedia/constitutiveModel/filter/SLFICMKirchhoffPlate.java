@@ -76,6 +76,9 @@ public class SLFICMKirchhoffPlate extends IsotropicConstitutiveModelFilter imple
 		secantTensor.setElement(3, 3, v * e0);
 		secantTensor.setElement(4, 4, e0);
 		secantTensor.setElement(0, 4, (1 - ((e0 * e0 * v * v) / (e0 * e0))) * g0);
+		secantTensor.setElement(1, 3, (1 - ((e0 * e0 * v * v) / (e0 * e0))) * g0);
+		secantTensor.setElement(4, 0, (1 - ((e0 * e0 * v * v) / (e0 * e0))) * g0);
+		secantTensor.setElement(3, 1, (1 - ((e0 * e0 * v * v) / (e0 * e0))) * g0);
 		secantTensor.scale(coef);
 
 		return secantTensor;

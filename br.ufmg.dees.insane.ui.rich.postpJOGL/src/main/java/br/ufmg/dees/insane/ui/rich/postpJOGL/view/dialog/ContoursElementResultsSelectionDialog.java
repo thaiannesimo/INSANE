@@ -306,6 +306,7 @@ public class ContoursElementResultsSelectionDialog extends JDialog {
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
 			this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
 
+			this.state.getGeneralVisualizable().setKeyValue(this.textField1.getText());
 			this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
 			((PostpJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setKey(this.textField1.getText());
 
@@ -341,6 +342,7 @@ public class ContoursElementResultsSelectionDialog extends JDialog {
 			this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
 
 			this.state = (PostpViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+			this.state.getGeneralVisualizable().setKeyValue(this.textField1.getText());
 			this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
 			((PostpJOGLController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).setKey(this.textField1.getText());
 

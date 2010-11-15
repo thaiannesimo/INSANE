@@ -57,6 +57,7 @@ public class MoveMouseCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
+		((IViewJOGL)this.intFrame.getView()).getViewStateJOGL().setInAction(true);
 		IPoint3d p = new IPoint3d();
 		double th = p.getX();
 		double tv = p.getY();

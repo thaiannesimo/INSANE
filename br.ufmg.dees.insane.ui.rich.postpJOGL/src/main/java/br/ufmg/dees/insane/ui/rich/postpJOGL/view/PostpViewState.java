@@ -64,7 +64,7 @@ public class PostpViewState extends ViewState implements Serializable {
 	private boolean isDeformedOn = false;
 	private boolean isGlobalAxisOn = true;
 	private boolean isLocalAxisOn = false;
-	private double rangeWidth = 2.0;
+	private float rangeWidth = 10.0f;
 	private int fracDigits = 6;
 	
 
@@ -378,7 +378,7 @@ public class PostpViewState extends ViewState implements Serializable {
 	 * The method returns the rangeWidth.
 	 * @return the rangeWidth
 	 */
-	public double getRangeWidth() {
+	public float getRangeWidth() {
 		return rangeWidth;
 	}
 
@@ -386,7 +386,7 @@ public class PostpViewState extends ViewState implements Serializable {
 	 * Set double to rangeWidth. 
 	 * @param rangeWidth the rangeWidth to set
 	 */
-	public void setRangeWidth(double rangeWidth) {
+	public void setRangeWidth(float rangeWidth) {
 		this.rangeWidth = rangeWidth;
 	}
 

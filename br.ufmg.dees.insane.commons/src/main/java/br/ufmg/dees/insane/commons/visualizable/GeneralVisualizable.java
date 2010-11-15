@@ -52,7 +52,24 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 	private boolean isSelectable;
 	private ArrayList<Object> invisibleList;
 	private double drawUnit;
+	private String keyValue;
 	
+	/**
+	 * Return the String.
+	 * @return the keyValue the String.
+	 */
+	public String getKeyValue() {
+		return keyValue;
+	}
+
+	/**
+	 * Set the String to keyValue.
+	 * @param keyValue the keyValue to set
+	 */
+	public void setKeyValue(String keyValue) {
+		this.keyValue = keyValue;
+	}
+
 	/**
 	 * The Constructor method for this class.
 	 */

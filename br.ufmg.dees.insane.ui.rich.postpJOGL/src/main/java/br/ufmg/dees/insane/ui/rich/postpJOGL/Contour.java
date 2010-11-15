@@ -40,6 +40,24 @@ public class Contour {
 	private LinkedList<IPoint3d> contoursVertices;
 	/** Level of this contours. */
 	private int level;
+	
+	private boolean isLine;
+
+	/**
+	 * Return the boolean.
+	 * @return the isLine the boolean.
+	 */
+	public boolean isLine() {
+		return isLine;
+	}
+
+	/**
+	 * Set the boolean to isLine.
+	 * @param isLine the isLine to set
+	 */
+	public void setLine(boolean isLine) {
+		this.isLine = isLine;
+	}
 
 	/**
 	 * The constructor of this class.

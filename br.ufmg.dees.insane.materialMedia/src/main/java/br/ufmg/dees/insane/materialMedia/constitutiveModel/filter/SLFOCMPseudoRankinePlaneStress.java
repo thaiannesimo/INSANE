@@ -48,28 +48,6 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 
 	private static final long serialVersionUID = 1L;
 
-	public static final String INTEGRITY_TENSOR = "INTEGRITY_TENSOR";
-
-	public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
-
-	public static final String STRESS_EIGENVALUES = "STRESS_EIGENVALUES";
-	
-	public static final String EFF_STRAIN_EIGENVALUES = "EFF_STRAIN_EIGENVALUES";
-
-	public static final String EFF_STRESS_EIGENVALUES = "EFF_STRESS_EIGENVALUES";
-
-	public static final String TRANSFORMATION_MATRIX = "TRANSFORMATION_MATRIX";
-
-	public static final String THERMODYNAMIC_FORCES = "THERMODYNAMIC_FORCES";
-
-	public static final String HARDENING_SOFTENING_VAR = "HARDENING_SOFTENING_VAR";
-	
-	public static final String HARDENING_SOFTENING_MOD = "HARDENING_SOFTENING_MOD";
-
-	public static final String HISTORICAL_VAR = "HISTORICAL_VAR";
-
-	public static final String SURFACE_FUNCTION = "SURFACE_FUNCTION";
-	
 	/** Constructs this Constitutive Model. */
 	public SLFOCMPseudoRankinePlaneStress() {
 
@@ -90,7 +68,7 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 		secantTensor.setElement(4, 4,  fi2 * fi2 * coef);
 		
 		double g0 = (e0) / (2.0 * (1.0 + v));
-		double g12 = 2.0*fi1*fi2*g0;
+		double g12 = fi1*fi2*g0;
 		double betha = mat.getMaterialValues(FractureMechanicsBasedMaterials.BTH);
 		if(g12<g0*betha){
 			g12 = g0*betha;
@@ -106,22 +84,22 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor m = this.getStiffnessInelasticGrad(am, mat, cv);
-		return m;
+		m.scale(-1.0);
+		return this.getSecantTensor(am, mat, cv).ijklDOTkl(m);
 	}
 
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor n = this.getStiffnessInelasticGrad(am, mat, cv);
-		return n;
+		return this.getSecantTensor(am, mat, cv).ijklDOTkl(n);
 	}
 	
 	/** {@inheritDoc} */
 	public Tensor getStiffnessInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		//gradiente inelastico n, m em tensao.
 		double e0 = mat.getMaterialValues(PseudoRankineDamage.ELASTICITY);
 		double v = mat.getMaterialValues(PseudoRankineDamage.POISSON);
-		double coef = (v*e0)/(1.0-(v*v));
-		double g0 = (e0) / (2.0 * (1.0 + v));
+		double coef = -v/e0;
+		double g0 = (1.0+v)/4.0;
 		
 		Tensor fi = (Tensor) cv.get(SLFOCMPseudoRankine.INTEGRITY_TENSOR);
 		
@@ -130,7 +108,7 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 		w.setValue(2, 2, Math.sqrt(fi.getValue(2, 2)));
 		w.setValue(3, 3, Math.sqrt(fi.getValue(3, 3)));
 		
-		Tensor dEdL = new Tensor(6);
+		Tensor dCdL = new Tensor(6);
 		
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
@@ -144,7 +122,7 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 													 			+ fi.getValue(i, k) * (w.getValue(j, r) * w.getValue(l, s) + w.getValue(j, s) * w.getValue(l, r)) 
 													 			+ (w.getValue(i, r) * w.getValue(l, s) + w.getValue(i, s) * w.getValue(l, r)) * fi.getValue(j, r) 
 													 			+ fi.getValue(i, l) * (w.getValue(j, r) * w.getValue(k, s) + w.getValue(j, s) * w.getValue(k, r)));
-								dEdL.setValue(r, s, i, j, k, l, value);
+								dCdL.setValue(r, s, i, j, k, l, value);
 							}
 						}
 					}
@@ -153,9 +131,9 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 		}
 		
 		Tensor fGrad = this.getFGrad(am, mat, cv);
-		Tensor aux = fGrad.nmDOTnmijkl(dEdL);
+		Tensor aux = fGrad.nmDOTnmijkl(dCdL);
 
-		Tensor str = (Tensor) cv.get(SLFOCMPseudoRankine.EFF_STRAIN_EIGENVALUES);
+		Tensor str = (Tensor) cv.get(SLFOCMPseudoRankine.EFF_STRESS_EIGENVALUES);
 		Tensor m = aux.ijklDOTkl(str);
 
 		return m;
@@ -197,6 +175,12 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 		Tensor h = new Tensor(0);
 		double dwdk = dr - f;
 		
+		
+		dwdk = dwdk + this.getLoadingFunctionPotential(am, mat, cv).ijDOTij(
+				this.getSecantTensor(am, mat, cv).ijklDOTkl(
+						this.getInelasticPotential(am, mat, cv))).getElement(0, 0);
+		
+		
 //		System.out.print("f1: "+f);
 //		System.out.print(" dr: "+dr);
 //		System.out.println(" dwdk: "+dwdk);
@@ -224,11 +208,11 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 		
 		Tensor fi = (Tensor) cv.get(SLFOCMPseudoRankine.INTEGRITY_TENSOR);
 		Tensor w = new Tensor(2);
-		w.setValue(1, 1, Math.sqrt(fi.getValue(1, 1)));
-		w.setValue(2, 2, Math.sqrt(fi.getValue(2, 2)));
-		w.setValue(3, 3, Math.sqrt(fi.getValue(3, 3)));
+		w.setValue(1, 1, 1.0 / Math.sqrt(fi.getValue(1, 1)));
+		w.setValue(2, 2, 1.0 / Math.sqrt(fi.getValue(2, 2)));
+		w.setValue(3, 3, 1.0 / Math.sqrt(fi.getValue(3, 3)));
 		
-		Tensor e = (Tensor)cv.get(SLFOCMPseudoRankine.EFF_STRAIN_EIGENVALUES);
+		Tensor e = (Tensor)cv.get(SLFOCMPseudoRankine.EFF_STRESS_EIGENVALUES);
 		double ekk = e.getValue(1, 1)+e.getValue(2, 2)+e.getValue(3, 3);
 		
 		Tensor delta = new Tensor(2);
@@ -238,8 +222,8 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 		
 		double e0 = mat.getMaterialValues(PseudoRankineDamage.ELASTICITY);
 		double v = mat.getMaterialValues(PseudoRankineDamage.POISSON);
-		double coef = (v*e0)/((1.0-(v*v)));
-		double g0 = (e0) / (2.0 * (1.0 + v));
+		double coef = -v/e0;
+		double g0 = (1.0 + v)/e0;
 		
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
@@ -251,7 +235,7 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 									2.0*(e.getValue(a, k)* w.getValue(k, b) + w.getValue(a, k)* e.getValue(k, b))*e.getValue(i,j)+
 									ekk*((delta.getValue(a,i)*w.getValue(b,k) + delta.getValue(b,i)*w.getValue(a,k))*e.getValue(k,j) 
 									+ (delta.getValue(a,j)*w.getValue(b,k) + delta.getValue(b,j)*w.getValue(a,k))*e.getValue(k,i)))
-									+ (0.5*g0)* (
+									+ (0.25*g0)* (
 											(delta.getValue(a,i)*w.getValue(b,k) + delta.getValue(b,i)*w.getValue(a,k))*(e.getValue(k,j)*e.getValue(k,j))
 											+ e.getValue(i,k)*(w.getValue(k,a)*e.getValue(b,j)  +w.getValue(k,b)*e.getValue(a,j))		
 											+ (delta.getValue(a,j)*w.getValue(b,k) + delta.getValue(b,j)*w.getValue(a,k))*(e.getValue(k,i)*e.getValue(k,i))
@@ -271,9 +255,9 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 
 		Tensor fi = (Tensor) cv.get(SLFOCMPseudoRankine.INTEGRITY_TENSOR);
 		Tensor w = new Tensor(2);
-		w.setValue(1, 1, Math.sqrt(fi.getValue(1, 1)));
-		w.setValue(2, 2, Math.sqrt(fi.getValue(2, 2)));
-		w.setValue(3, 3, Math.sqrt(fi.getValue(3, 3)));
+		w.setValue(1, 1, 1.0 / Math.sqrt(fi.getValue(1, 1)));
+		w.setValue(2, 2, 1.0 / Math.sqrt(fi.getValue(2, 2)));
+		w.setValue(3, 3, 1.0 / Math.sqrt(fi.getValue(3, 3)));
 		
 		Tensor ev = new Tensor(2);
 		ev.setValue(1, 1, 1.0);
@@ -287,7 +271,10 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 						double value = 0.0;
 						for (int i = 1; i <= 3; i++) {
 							for (int j = 1; j <= 3; j++) {
-								value+=(-1.0/8.0)*( (1.0/(w.getValue(i,i)+w.getValue(j,j)))
+//								value+=(1.0/8.0)*( (1.0/(w.getValue(i,i)+w.getValue(j,j)))
+//										*(ev.getValue(i,a)*ev.getValue(j,b) + ev.getValue(j,a)*ev.getValue(i,b))
+//										*(ev.getValue(i,r)*ev.getValue(j,s) + ev.getValue(j,r)*ev.getValue(i,s)));
+								value+=(1.0/8.0)*( ((w.getValue(i,i)*w.getValue(j,j))/(w.getValue(i,i)+w.getValue(j,j)))
 										*(ev.getValue(i,a)*ev.getValue(j,b) + ev.getValue(j,a)*ev.getValue(i,b))
 										*(ev.getValue(i,r)*ev.getValue(j,s) + ev.getValue(j,r)*ev.getValue(i,s)));
 							}
@@ -335,22 +322,6 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 	
 	/** {@inheritDoc} */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-
-		
-//		PARA MODELO NAO LOCAIS
-//		cv.put(Degeneration.IVAR,el);
-//		NonLocalModelAverage nlocal = new NonLocalModelAverage();
-//		nlocal.setOrigin((IPoint3d)cv.get(Degeneration.ORIGIN));
-//		nlocal.setDegenerations((ArrayList<Degeneration>)cv.get(Degeneration.DOMAIN));
-//		nlocal.setKey(Degeneration.IVAR);
-//		GaussianDistribution alpha = new GaussianDistribution();
-//		alpha.setCstk(2.0);
-//		alpha.setDiml(20.0);
-//		nlocal.setDistributionFunction(alpha);
-//		IVector e = nlocal.getSpatialAverage();
-		
-		
-		
 		Tensor strainTensor = new Tensor(2);
 		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
 
@@ -359,11 +330,7 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 		aux.trim(2, 2);
 		IEigenvalueDecomposition ev = new IEigenvalueDecomposition(aux);
 		IMatrix values = ev.getD();
-		for (int i = 0; i < values.getNumRow(); i++) {
-			for (int j = 0; j < values.getNumCol(); j++) {
-				strainEigenvalues.setElement(i, j, values.getElement(i, j));
-			}
-		}
+		strainEigenvalues.setTensor(values);
 		cv.put(SLFOCMPseudoRankinePlaneStress.STRAIN_EIGENVALUES, strainEigenvalues);
 
 		Tensor integrity = this.getIntegrityTensor(am, mat, cv);

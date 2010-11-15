@@ -152,10 +152,42 @@ public class ContoursNodalResultsComposer implements Composable {
 
 		for (int k = 0; k < faces.size(); k++) {
 			Face t = faces.get(k);
+			
+			boolean isLine = false;
+			String aux = (String)t.getPlanarSubdivision().getValue("AnalysisModel"+"-"+t.getId());
+			if(aux.trim().equals("TimoshenkoSpaceFrame")){
+				isLine = true;
+			} else if(aux.trim().equals("TimoshenkoSpaceFrame")){
+				isLine = true;
+			} else if(aux.trim().equals("EulerSpaceFrame")){
+				isLine = true;
+			} else if(aux.trim().equals("LineStretch")){
+				isLine = true;
+			} else if(aux.trim().equals("PlaneTruss")){
+				isLine = true;
+			} else if(aux.trim().equals("Beam")){
+				isLine = true;
+			} else if(aux.trim().equals("Grid")){
+				isLine = true;
+			} else if(aux.trim().equals("PlaneFrame")){
+				isLine = true;
+			} else if(aux.trim().equals("SpaceTruss")){
+				isLine = true;
+			} else if(aux.trim().equals("SpaceFrame")){
+				isLine = true;
+			} else if(aux.trim().equals("Line_1D")){
+				isLine = true;
+			} else if(aux.trim().equals("Line_2D")){
+				isLine = true;
+			} else if(aux.trim().equals("Line_3D")){
+				isLine = true;
+			} 
+			
+			
 			if (!postpViewState.getFaceVisualizable().getInvisibleList().contains(t)) {
 				Loop loop = t.getLoopList().get(0);
 				ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
-				ContourCalculator calc = new ContourCalculator(this.scaleColorsState.getColorsPalette(), max, min);
+				ContourCalculator calc = new ContourCalculator(this.scaleColorsState.getColorsPalette(), max, min,isLine);
 				this.resLimits = calc.getRespLimits();
 				for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
 					HalfEdge he = loop.getHalfEdgeList().get(j);
@@ -181,7 +213,11 @@ public class ContoursNodalResultsComposer implements Composable {
 				calc.end();
 				LinkedList<Contour> contoursList = new LinkedList<Contour>();
 				contoursList = calc.getContoursMap();
+//				for(int i=0;i<contoursList.size();i++){
+//					contoursList.get(i).setLine(isLine);
+//				}
 				contours.add(contoursList);
+				
 			}
 		}
 		((PostpJOGLController) this.view.getControllerJOGL()).setResLimits(resLimits);
@@ -410,6 +446,7 @@ public class ContoursNodalResultsComposer implements Composable {
 				float inc = 1.0f;
 
 				// This "for" is in regressive way
+				// Bidimensional faces
 				for (int j = (contoursList.size() - 2); j > 0; j--) {
 					Contour contour = contoursList.get(j - 1);
 					Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
@@ -431,30 +468,34 @@ public class ContoursNodalResultsComposer implements Composable {
 					gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 					inc -= 0.01;
 				}
+				
+				// This "for" is in regressive way
+				//Unidimensional Faces
+				for (int j = (contoursList.size() - 2); j > 0; j--) {
+					Contour contour = contoursList.get(j - 1);
+					if(contour.isLine()){
+					Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
 
-				// // This "for" is in regressive way
-				// for (int j = (contoursList.size() - 2); j > 0; j--) {
-				// Contour contour = contoursList.get(j - 1);
-				// Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
-				//
-				// gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
-				// gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-				// gl.glPolygonOffset(inc, inc);
-				// gl.glLineWidth(10.0f);
-				// gl.glBegin(GL.GL_LINES);
-				// float[] colorsB = new float[3];
-				// color.getRGBColorComponents(colorsB);
-				// gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-				//
-				// for (int i = 0; i < contour.getContoursVertices().size(); i++) {
-				// IPoint3d p = contour.getContoursVertices().get(i);
-				// gl.glVertex3d(p.getX(), p.getY(), p.getZ());
-				// }
-				// gl.glEnd();
-				// gl.glFlush();
-				// gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-				// inc -= 0.01;
-				// }
+					gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+					gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+					gl.glPolygonOffset(inc, inc);
+					gl.glLineWidth(((PostpViewStateJOGL)this.view.getViewStateJOGL()).getRangeWidth());
+					gl.glBegin(GL.GL_LINES);
+					float[] colorsB = new float[3];
+					color.getRGBColorComponents(colorsB);
+					gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+
+					for (int i = 0; i < contour.getContoursVertices().size(); i++) {
+						IPoint3d p = contour.getContoursVertices().get(i);
+						gl.glVertex3d(p.getX(), p.getY(), p.getZ());
+					}
+					gl.glEnd();
+					gl.glFlush();
+					gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+					inc -= 0.01;
+					}
+				}
+				
 			}
 		}
 

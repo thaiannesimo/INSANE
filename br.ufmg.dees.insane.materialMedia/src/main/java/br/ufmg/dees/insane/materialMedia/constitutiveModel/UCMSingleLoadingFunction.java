@@ -85,6 +85,7 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 			tt.mul(t);
 			r = tt;
 		}
+		
 		return r;
 	}
 	

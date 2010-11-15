@@ -3800,8 +3800,10 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 
 		}
 		Face face = new Face(faceId, loop); 
+		face.setPlanarSubdivision(planarSubdivision);
 		loop.setFace(face);
-		planarSubdivision.getFaceList().add(new Face(faceId, loop));
+//		planarSubdivision.getFaceList().add(new Face(faceId, loop));
+		planarSubdivision.getFaceList().add(face);		
 		this.faces.add(face);
 	}
 	

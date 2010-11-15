@@ -60,7 +60,7 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
 	private boolean allSteps = false;
 	private String palette = "BWR32Colors";
 	private String scalePosition = "Bottom";
-	private String infoPosition = "BR4";
+	private String infoPosition = "BL2";
 	private int scaleLocationX = 1;
 	private int scaleLocationY = 1;
 	private int infoLocationX = 1;

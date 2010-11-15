@@ -322,7 +322,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * crack displacement.
 	 * @param cv The provided constitutive variables Map.
 	 */
-	@SuppressWarnings("unchecked")
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public void setKapa(double kapa, HashMap cv){
 		cv.put(this.KAPA, kapa);
 	}
@@ -345,7 +345,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * crack displacement.
 	 * @param cv The provided constitutive variables Map.
 	 */
-	@SuppressWarnings("unchecked")
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public void setProvidedKapa(double providedKapa, HashMap cv){
 		cv.put(this.PROVIDED_KAPA, providedKapa);
 	}
@@ -388,7 +388,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * @param d_init The provided initial crack shear stiffness.
 	 * @param cv The provided constitutive variables Map.
 	 */
-	@SuppressWarnings("unchecked")
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public void setInitialCrackShearStiffness(double d_init, HashMap cv){
 		cv.put(this.INITIAL_CRACK_SHEAR_STIFFNESS, d_init);
 	}
@@ -416,7 +416,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * @param index
 	 * @param cv
 	 */
-	@SuppressWarnings("unchecked")
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public void setIndexKapa(int index, HashMap cv){
 		cv.put(this.INDEX_KAPA, index);
 	}
@@ -428,8 +428,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#update(java.util.HashMap, java.util.HashMap)
 	 */
-	@SuppressWarnings("unchecked")
-	@Override
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public void update(HashMap previous, HashMap vm) { 
 		double currentKapa = this.getKapa(vm);
 		this.setPreviousKapa(currentKapa, vm);
@@ -479,8 +478,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.CrackingConstModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
 	 */
-	@SuppressWarnings("unchecked")
-	@Override
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public void init(HashMap previous, HashMap cv, AnalysisModel am, Material mat) {
 		// TODO Auto-generated method stub
 		try {

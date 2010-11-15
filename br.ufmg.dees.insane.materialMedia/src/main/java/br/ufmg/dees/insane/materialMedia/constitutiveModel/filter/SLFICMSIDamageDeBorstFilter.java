@@ -143,8 +143,7 @@ public class SLFICMSIDamageDeBorstFilter extends IsotropicConstitutiveModelFilte
 	
 	/** {@inheritDoc} */
 	public void nonLocalModel(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		IVector aux =  computeNonLocalVariables(e, am, mat, cv, previous);
-//		double eqvs = aux.getElement(0);
+		computeNonLocalVariables(e, am, mat, cv, previous);
 		double eqvs = (Double)cv.get(SLFICMSIDamageDeBorstFilter.EQUIVALENT_STRAIN);
 		
 		Tensor strainTensor = new Tensor(2);
@@ -293,6 +292,7 @@ public class SLFICMSIDamageDeBorstFilter extends IsotropicConstitutiveModelFilte
 		
 	}
 	
+	@SuppressWarnings("unchecked")
 	public IVector computeNonLocalVariables2(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		ArrayList<Object> values = new ArrayList<Object>();
@@ -347,6 +347,7 @@ public class SLFICMSIDamageDeBorstFilter extends IsotropicConstitutiveModelFilte
 		return enl;
 	}
 	
+	@SuppressWarnings("unchecked")
 	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		ArrayList<Object> values = new ArrayList<Object>();

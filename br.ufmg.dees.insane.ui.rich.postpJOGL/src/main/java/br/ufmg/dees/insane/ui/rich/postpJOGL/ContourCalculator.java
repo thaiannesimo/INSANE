@@ -53,6 +53,7 @@ public class ContourCalculator {
 	private boolean first = true;
 	private String keyValue = "Mxx";
 	private static int digits = 6;
+	private boolean isLine = false;
 
 	/**
 	 * The constructor of this class.
@@ -69,6 +70,22 @@ public class ContourCalculator {
 		this.initContourMap();
 	}
 
+	/**
+	 * The constructor of this class.
+	 * @param colors The colors of the contour
+	 * @param vMax The max value
+	 * @param vMin The min value
+	 */
+	public ContourCalculator(LinkedList<Color> colors, double vMax, double vMin,boolean isline) {
+		this.contoursColors = colors;
+		this.numContoursColors = this.contoursColors.size();
+		this.respLimits = new LinkedList<Double>();
+		this.respLimits = this.initLimits(vMax, vMin);
+		this.contoursMap = new LinkedList<Contour>();
+		this.isLine = isline;
+		this.initContourMap();
+	}
+	
 	/**
 	 * The method initialize the limits.
 	 * @param vMax The max value
@@ -101,7 +118,9 @@ public class ContourCalculator {
 	 */
 	private void initContourMap() {
 		for (int i = 0; i < this.numContoursColors + 2; i++) {
-			this.contoursMap.add(new Contour(i));
+			Contour c = new Contour(i);
+			c.setLine(isLine);
+			this.contoursMap.add(c);
 		}
 	}
 
@@ -451,6 +470,23 @@ public class ContourCalculator {
 		this.first = first;
 	}
 
+	/**
+	 * Return the boolean.
+	 * @return the isLine the boolean.
+	 */
+	public boolean isLine() {
+		return isLine;
+	}
+
+	/**
+	 * Set the boolean to isLine.
+	 * @param isLine the isLine to set
+	 */
+	public void setLine(boolean isLine) {
+		this.isLine = isLine;
+	}
+
+	
 	/**
 	 * The method return the keyValue.
 	 * @return the keyValue

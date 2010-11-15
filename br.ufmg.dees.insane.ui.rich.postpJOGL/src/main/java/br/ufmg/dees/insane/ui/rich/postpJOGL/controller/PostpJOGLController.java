@@ -166,8 +166,8 @@ public class PostpJOGLController extends ControllerJOGL {
 		 verticesStateComposer = new VerticesStateComposer(this.view, this.model);
 		 this.addComposer(verticesStateComposer);
 
-//		scaleColorsComposer = new ScaleColorsComposer(this.view, this.model);
-//		this.addComposer(scaleColorsComposer);
+		scaleColorsComposer = new ScaleColorsComposer(this.view, this.model);
+		this.addComposer(scaleColorsComposer);
 	}
 
 	/** {@inheritDoc} */
