@@ -119,7 +119,6 @@ public class ContoursElementResultsComposer implements Composable {
 	private void contourElementsDiscontinuousCompose() {
 		contours = new ArrayList<LinkedList<Contour>>();
 		LinkedList<Face> polygons = new LinkedList<Face>();
-		
 
 		double min;
 		double max;
@@ -135,9 +134,6 @@ public class ContoursElementResultsComposer implements Composable {
 			max = this.findMaxDiscontinuosValue();
 		}
 
-		
-		
-		
 		for(int i = 0; i < modelFemMesh.getSolidList().size(); i++){
 			PlanarSubdivision solid = modelFemMesh.getSolidList().get(i);
 			polygons = solid.getFaceList();
@@ -175,7 +171,6 @@ public class ContoursElementResultsComposer implements Composable {
 					isLine = true;
 				} 
 				
-				
 				Loop loop = t.getLoopList().get(0);
 				ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
 				ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min,isLine);
@@ -189,14 +184,7 @@ public class ContoursElementResultsComposer implements Composable {
 				contoursList = calc.getContoursMap();
 				contours.add(contoursList);
 			}
-			
-			
 		}
-		
-		
-		
-		
-		
 		((PostpJOGLController) ((IViewJOGL) this.view).getControllerJOGL()).setResLimits(resLimits);
 	}
 

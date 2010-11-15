@@ -38,6 +38,7 @@ import java.awt.geom.Rectangle2D;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -58,6 +59,7 @@ import javax.swing.ListSelectionModel;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
@@ -184,11 +186,15 @@ public class AddGraphicDialog extends JDialog {
 		onNodes.setSelected(true);
 		onNodes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				xAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValues));
-				yAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValues));
 				if (onNodes.isSelected()) {
+					xAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValues));
+					yAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValues));
+					onNodes.setSelected(true);
 					onDegeneration.setSelected(false);
 				} else {
+					xAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValuesDG));
+					yAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValuesDG));
+					onNodes.setSelected(false);
 					onDegeneration.setSelected(true);
 				}
 			}
@@ -199,12 +205,16 @@ public class AddGraphicDialog extends JDialog {
 		onDegeneration.setSelected(false);
 		onDegeneration.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				xAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValuesDG));
-				yAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValuesDG));
 				if (onDegeneration.isSelected()) {
+					xAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValuesDG));
+					yAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValuesDG));
 					onNodes.setSelected(false);
+					onDegeneration.setSelected(true);
 				} else {
+					xAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValues));
+					yAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValues));
 					onNodes.setSelected(true);
+					onDegeneration.setSelected(false);
 				}
 
 			}
@@ -249,9 +259,9 @@ public class AddGraphicDialog extends JDialog {
 			sequenceTitleField.setEnabled(true);
 			createPane.setEnabled(true);
 			String text = "";
-			for(int i=0;i<this.selection.size();i++){
-				text +=this.selection.get(i).getId(); 
-			}
+//			for(int i=0;i<this.selection.size();i++){
+				text +=this.selection.get(0).getId(); 
+//			}
 			nodeLabelField.setText(text);
 		}
 
@@ -387,10 +397,10 @@ public class AddGraphicDialog extends JDialog {
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		this.setResizable(false);
 		this.setAlwaysOnTop(true);
-		this.setVisible(true);
+//		this.setVisible(true);
 
 	}
-
+	
 	/**
 	 * Err message.
 	 */
@@ -411,14 +421,12 @@ public class AddGraphicDialog extends JDialog {
 		c.setBounds(x, y, width, height);
 		container.add(c);
 	}
-
-	
-	
 	
 	/**
 	 * The method creates a new sequence.
 	 * @return true or false.
 	 */
+	@SuppressWarnings("unchecked")
 	public boolean createSequence() {
 
 		ini = this.intFrame.getPostpModel().getModelList().indexOf(this.intFrame.getPostpModel().getModelList().get(initialStepField.getSelectedIndex()));
@@ -486,45 +494,101 @@ public class AddGraphicDialog extends JDialog {
 					pointList.add(seqPoint);
 				}
 			} else {
-				Vertex v = step.getVertex(nodeLabelField.getText(), step.getVertices());
-				if (v != null) {
-					pointModel = v;
-					IPoint3d seqPoint = new IPoint3d();
+				String nid = nodeLabelField.getText();
+				LinkedList<PlanarSubdivision> fList = step.getSolidList();
+				for (int k = 0; k < fList.size(); k++) {
+					PlanarSubdivision solid = fList.get(k);
+					LinkedList<Vertex> gaussPoints = (LinkedList<Vertex>)solid.getValue("DegenerationsPoints");
+					for (int m = 0; m < gaussPoints.size(); m++) {
+						Vertex v = gaussPoints.get(m);
+						if(v.getId().equals(nid)){
+							pointModel = v;
+							IPoint3d seqPoint = new IPoint3d();
+							
+							// Check if pointModel contains the respective value
+							if (pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
+								if ((pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
+									seqPoint.setX((Double) pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
+								} else {
+									seqPoint.setX(0.0);
+								}
+							}
+							if (pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
+								if ((pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
+									seqPoint.setY((Double) pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
+								} else {
+									seqPoint.setY(0.0);
+								}
+							}
 
-					// Check if pointModel contains the respective value
-					if (pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
-						if ((pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-							seqPoint.setX((Double) pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
-						} else {
-							seqPoint.setX(0.0);
+							if (step.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
+
+								if ((step.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
+									seqPoint.setX((Double) step.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
+								} else {
+									seqPoint.setX(0.0);
+								}
+							}
+							if (step.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
+
+								if ((step.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
+									seqPoint.setY((Double) step.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
+								} else {
+									seqPoint.setY(0.0);
+								}
+							}
+							pointList.add(seqPoint);
+							
+							
+							
+							
 						}
 					}
-					if (pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
-						if ((pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-							seqPoint.setY((Double) pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
-						} else {
-							seqPoint.setY(0.0);
-						}
-					}
-
-					if (step.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
-
-						if ((step.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-							seqPoint.setX((Double) step.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
-						} else {
-							seqPoint.setX(0.0);
-						}
-					}
-					if (step.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
-
-						if ((step.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-							seqPoint.setY((Double) step.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
-						} else {
-							seqPoint.setY(0.0);
-						}
-					}
-					pointList.add(seqPoint);
+					
 				}
+				
+//				
+//				Vertex v = step.getVertex(nodeLabelField.getText(), step.getVertices());
+//				if (v != null) {
+//					pointModel = v;
+//					IPoint3d seqPoint = new IPoint3d();
+//
+//					// Check if pointModel contains the respective value
+//					if (pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
+//						if ((pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
+//							seqPoint.setX((Double) pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
+//						} else {
+//							seqPoint.setX(0.0);
+//						}
+//					}
+//					if (pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
+//						if ((pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
+//							seqPoint.setY((Double) pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
+//						} else {
+//							seqPoint.setY(0.0);
+//						}
+//					}
+//
+//					if (step.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
+//
+//						if ((step.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
+//							seqPoint.setX((Double) step.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
+//						} else {
+//							seqPoint.setX(0.0);
+//						}
+//					}
+//					if (step.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
+//
+//						if ((step.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
+//							seqPoint.setY((Double) step.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
+//						} else {
+//							seqPoint.setY(0.0);
+//						}
+//					}
+//					pointList.add(seqPoint);
+//				}
+				
+				
 			}
 
 		}
@@ -912,6 +976,70 @@ public class AddGraphicDialog extends JDialog {
 	 */
 	public ArrayList<ISequence> getSequences() {
 		return sequences;
+	}
+
+	/**
+	 * Return the JCheckBox.
+	 * @return the onNodes the JCheckBox.
+	 */
+	public JCheckBox getOnNodes() {
+		return onNodes;
+	}
+
+	/**
+	 * Set the JCheckBox to onNodes.
+	 * @param onNodes the onNodes to set
+	 */
+	public void setOnNodes(JCheckBox onNodes) {
+		this.onNodes = onNodes;
+	}
+
+	/**
+	 * Return the JCheckBox.
+	 * @return the onDegeneration the JCheckBox.
+	 */
+	public JCheckBox getOnDegeneration() {
+		return onDegeneration;
+	}
+
+	/**
+	 * Set the JCheckBox to onDegeneration.
+	 * @param onDegeneration the onDegeneration to set
+	 */
+	public void setOnDegeneration(JCheckBox onDegeneration) {
+		this.onDegeneration = onDegeneration;
+	}
+
+	/**
+	 * Return the JComboBox.
+	 * @return the xAxisValuesCombo the JComboBox.
+	 */
+	public JComboBox getxAxisValuesCombo() {
+		return xAxisValuesCombo;
+	}
+
+	/**
+	 * Set the JComboBox to xAxisValuesCombo.
+	 * @param xAxisValuesCombo the xAxisValuesCombo to set
+	 */
+	public void setxAxisValuesCombo(JComboBox xAxisValuesCombo) {
+		this.xAxisValuesCombo = xAxisValuesCombo;
+	}
+
+	/**
+	 * Return the JComboBox.
+	 * @return the yAxisValuesCombo the JComboBox.
+	 */
+	public JComboBox getyAxisValuesCombo() {
+		return yAxisValuesCombo;
+	}
+
+	/**
+	 * Set the JComboBox to yAxisValuesCombo.
+	 * @param yAxisValuesCombo the yAxisValuesCombo to set
+	 */
+	public void setyAxisValuesCombo(JComboBox yAxisValuesCombo) {
+		this.yAxisValuesCombo = yAxisValuesCombo;
 	}
 
 }

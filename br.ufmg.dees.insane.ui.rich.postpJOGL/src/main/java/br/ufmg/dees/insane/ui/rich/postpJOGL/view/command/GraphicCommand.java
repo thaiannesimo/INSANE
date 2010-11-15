@@ -26,13 +26,16 @@
 package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
@@ -59,12 +62,12 @@ public class GraphicCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
+	@SuppressWarnings("unchecked")
 	public void execute() {
 		if (this.intFrame != null) {
 			ArrayList<String> keys = new ArrayList<String>();
+			ArrayList<String> keysDG = new ArrayList<String>();
 			this.model = this.intFrame.getModel();
-			
-			
 			
 			for (int i = 0; i < this.model.getVertices().size(); i++) {
 				Vertex v = this.model.getVertices().get(i);
@@ -89,57 +92,40 @@ public class GraphicCommand implements Command {
 				keys.add("StepEndTime");
 			}
 			
-			
-			
-			
-			
 			String[] keysString = new String[keys.size()];
 			for (int k = 0; k < keys.size(); k++) {
 				keysString[k] = keys.get(k);
 			}
-//
-//			// degenerations list
-//			for (int i = 0; i < (this.model.getGeoPostpModelList().get(1)).getPoints().size(); i++) {
-//				PointModel p = (this.model.getGeoPostpModelList().get(1)).getPoints().get(i);
-//				for (int j = 0; j < p.getKeys().size(); j++) {
-//					String key = (p).getKeys().get(j);
-//					if (p.getValue(key) instanceof Double) {
-//						// add the keys if only the keys wasn't add yet.
-//						if (!this.checkKey(keysDG, key)) {
-//							keysDG.add(key);
-//						}
-//					}
-//				}
-//			}
-//
-//			for (int i = 0; i < postpModel.getStepList().size(); i++) {
-//				StepPostp step = postpModel.getStepList().get(i);
-//				for (int j = 0; j < step.getKeys().size(); j++) {
-//					String key = step.getKeys().get(j);
-//					if (step.getStepValue(key) instanceof Double) {
-//						// add the keys if only the keys wasn't add yet.
-//						if (!this.checkKey(keys, key)) {
-//							keys.add(key);
-//							keysDG.add(key);
-//						}
-//					}
-//				}
-//			}
-//
-//			// nodes list
-//			String[] keysString = new String[keys.size() + 1];
-//			for (int k = 0; k < keys.size(); k++) {
-//				keysString[k] = keys.get(k);
-//			}
-//
-//			// degenerations list
-//			String[] keysStringDG = new String[keysDG.size() + 1];
-//			for (int k = 0; k < keysDG.size(); k++) {
-//				keysStringDG[k] = keysDG.get(k);
-//			}
-//
-//			this.vs = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-//
+
+			// degenerations list
+			LinkedList<PlanarSubdivision> fList = this.model.getSolidList();
+			for (int k = 0; k < fList.size(); k++) {
+				PlanarSubdivision solid = fList.get(k);
+				LinkedList<Vertex> gaussPoints = (LinkedList<Vertex>)solid.getValue("DegenerationsPoints");
+				for (int m = 0; m < gaussPoints.size(); m++) {
+					Vertex v = gaussPoints.get(m);
+					for (int j = 0; j < v.getKeys().size(); j++) {
+						String key = v.getKeys().get(j);
+						if (v.getValue(key) instanceof Double) {
+							// add the keys if only the keys wasn't add yet.
+							if (!this.checkKey(keysDG, key)) {
+								keysDG.add(key);
+							}
+						}
+					}
+					
+					
+				}
+			}
+			
+			// degenerations list
+			String[] keysStringDG = new String[keysDG.size() + 1];
+			for (int k = 0; k < keysDG.size(); k++) {
+				keysStringDG[k] = keysDG.get(k);
+			}
+
+			this.vs = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+
 			ArrayList<Object> aux = ((IViewJOGL)((InternalInterfacePostpJOGL)this.intFrame).getView()).getControllerJOGL().getSelection();
 			ArrayList<Vertex> selection = new ArrayList<Vertex>();
 			for (int i = 0; i < aux.size(); i++) {
@@ -150,10 +136,21 @@ public class GraphicCommand implements Command {
 			AddGraphicDialog dlg = new AddGraphicDialog(this.intFrame, this.vs);
 			dlg.setPostpModel(this.postpModel);
 			dlg.setKeysValues(keysString);
-			//dlg.setKeysValuesDG(keysStringDG);
+			dlg.setKeysValuesDG(keysStringDG);
 			dlg.setSelection(selection);
 			dlg.init();
-
+			if(selection.get(0).getId().contains("IP")){
+				dlg.getOnDegeneration().setSelected(true);
+				dlg.getOnNodes().setSelected(false);
+				dlg.getxAxisValuesCombo().setModel(new DefaultComboBoxModel(keysStringDG));
+				dlg.getyAxisValuesCombo().setModel(new DefaultComboBoxModel(keysStringDG));
+			} else {
+				dlg.getOnDegeneration().setSelected(false);
+				dlg.getOnNodes().setSelected(true);
+				dlg.getxAxisValuesCombo().setModel(new DefaultComboBoxModel(keysString));
+				dlg.getyAxisValuesCombo().setModel(new DefaultComboBoxModel(keysString));
+			}
+			dlg.setVisible(true);
 		} else {
 			String message = "Select a Frame!";
 			JOptionPane.showMessageDialog(this.intFrame.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);

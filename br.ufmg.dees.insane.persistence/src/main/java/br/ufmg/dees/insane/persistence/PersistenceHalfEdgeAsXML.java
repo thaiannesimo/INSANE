@@ -3107,7 +3107,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								if (!(elmDGVal == null) && (elmDGVal.getLocalName().trim().equals("ElmDegeneration"))) {
 									Iterator dgIter = elmDGVal.getChildElements();
 
-									String gpID = label+(elmDGVal.getAttributeValue(new QName(null, "label"))).trim();
+									String gpID = label+"-"+(elmDGVal.getAttributeValue(new QName(null, "label"))).trim();
 									gaussPoint.setId(gpID);
 									while (dgIter.hasNext()) {
 										OMElement dgValue = (OMElement) dgIter.next();
