@@ -237,6 +237,17 @@ public class IPoint3d implements Serializable, Cloneable {
 	}
 
 	/**
+	 * Returns the distance between this point and point p1.
+	 * @param p1 the other point
+	 * @return the distance
+	 */
+	public void scale(double s) {
+		this.x =this.x*s;
+		this.y =this.y*s;
+		this.z =this.z*s;
+	}
+	
+	/**
 	 * @param x the x to set
 	 */
 	public void setX(double x) {

@@ -182,7 +182,6 @@ public class MLFOCMFixedSCPlaneStressFilter extends OrthotropicConstitutiveModel
 		if (cv.containsKey(Degeneration.NON_LOCAL_VARIABLE)) {
 			e = this.getNonLocalVariable(el,am,mat,cv,previous);
 		} 
-		el.set(e.getVector());
 		if(!((Boolean)cv.get(MLFOCMFixedSCPlaneStressFilter.IS_DAMAGE))){
 			IMatrix aux = am.getActiveInternalVariablesTensor(e);
 			aux.trim(2, 2);
