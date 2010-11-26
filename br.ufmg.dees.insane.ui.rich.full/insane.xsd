@@ -540,6 +540,7 @@
                 <xs:element minOccurs="0" ref="Reactions"/>
                 <xs:element minOccurs="0" ref="PreTemperature"/>
                 <xs:element minOccurs="0" ref="Temperature"/>
+                <xs:element minOccurs="0" ref="ThermalStiffness"/>
                 <xs:element minOccurs="0" ref="ThermalGradient"/>
                 <xs:element minOccurs="0" ref="TemperatureFirstTimeDerivate"/>
                 <xs:element minOccurs="0" ref="TemperatureSecondTimeDerivate"/>
@@ -561,6 +562,7 @@
     <xs:element name="Reactions" type="xs:string"/>
     <xs:element name="PreTemperature" type="xs:string"/>
     <xs:element name="Temperature" type="xs:string"/>
+    <xs:element name="ThermalStiffness" type="xs:string"/>
     <xs:element name="ThermalGradient" type="xs:string"/>
     <xs:element name="TemperatureFirstTimeDerivate" type="xs:string"/>
     <xs:element name="TemperatureSecondTimeDerivate" type="xs:string"/>

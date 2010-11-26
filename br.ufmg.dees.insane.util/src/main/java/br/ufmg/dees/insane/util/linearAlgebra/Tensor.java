@@ -1026,6 +1026,31 @@ public class Tensor implements Serializable {
 	}
 	
 	/**
+	 * This method return the result of a dot product between a second order tensor and a sixth order tensor resulting in a fourth order tensor: Rijkl = Pnm x Qnmijkl.
+	 * @param m2 a sixth order tensor.
+	 * @return a sixth order tensor.
+	 */
+	public Tensor pqijklDOTpq(Tensor m2) {
+		Tensor r = new Tensor(4);
+		for(int i=1;i<=3;i++){
+			for(int j=1;j<=3;j++){
+				for(int k=1;k<=3;k++){
+					for(int l=1;l<=3;l++){
+						double value = 0.0;
+						for(int p=1;p<=3;p++){
+							for(int q=1;q<=3;q++){
+								value += this.getValue(p, q, i, j, k, l)*m2.getValue(p, q);
+								r.setValue(i, j, k, l, value);
+							}	
+						}
+					}	
+				}	
+			}
+		}
+		return r;
+	}
+	
+	/**
 	 * This method return the result of a kronecker product between a fourth order tensor and a second order tensor resulting in a sixth order tensor: Rnmijkl = Qijkl x Pnm.
 	 * @param p a second order tensor.
 	 * @return r sixth order tensor.

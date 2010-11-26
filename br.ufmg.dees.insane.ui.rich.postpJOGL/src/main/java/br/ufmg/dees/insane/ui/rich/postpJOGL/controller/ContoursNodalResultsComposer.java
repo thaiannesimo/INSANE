@@ -157,8 +157,6 @@ public class ContoursNodalResultsComposer implements Composable {
 			String aux = (String)t.getPlanarSubdivision().getValue("AnalysisModel"+"-"+t.getId());
 			if(aux.trim().equals("TimoshenkoSpaceFrame")){
 				isLine = true;
-			} else if(aux.trim().equals("TimoshenkoSpaceFrame")){
-				isLine = true;
 			} else if(aux.trim().equals("EulerSpaceFrame")){
 				isLine = true;
 			} else if(aux.trim().equals("LineStretch")){
@@ -180,6 +178,8 @@ public class ContoursNodalResultsComposer implements Composable {
 			} else if(aux.trim().equals("Line_2D")){
 				isLine = true;
 			} else if(aux.trim().equals("Line_3D")){
+				isLine = true;
+			} else if(aux.trim().equals("HeatTransfer_1D")){
 				isLine = true;
 			} 
 			
@@ -248,8 +248,6 @@ public class ContoursNodalResultsComposer implements Composable {
 			String aux = (String)t.getPlanarSubdivision().getValue("AnalysisModel"+"-"+t.getId());
 			if(aux.trim().equals("TimoshenkoSpaceFrame")){
 				isLine = true;
-			} else if(aux.trim().equals("TimoshenkoSpaceFrame")){
-				isLine = true;
 			} else if(aux.trim().equals("EulerSpaceFrame")){
 				isLine = true;
 			} else if(aux.trim().equals("LineStretch")){
@@ -272,7 +270,9 @@ public class ContoursNodalResultsComposer implements Composable {
 				isLine = true;
 			} else if(aux.trim().equals("Line_3D")){
 				isLine = true;
-			} 
+			} else if(aux.trim().equals("HeatTransfer_1D")){
+				isLine = true;
+			}
 			
 			Loop loop = t.getLoopList().get(0);
 			ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
@@ -323,8 +323,6 @@ public class ContoursNodalResultsComposer implements Composable {
 			String aux = (String)t.getPlanarSubdivision().getValue("AnalysisModel"+"-"+t.getId());
 			if(aux.trim().equals("TimoshenkoSpaceFrame")){
 				isLine = true;
-			} else if(aux.trim().equals("TimoshenkoSpaceFrame")){
-				isLine = true;
 			} else if(aux.trim().equals("EulerSpaceFrame")){
 				isLine = true;
 			} else if(aux.trim().equals("LineStretch")){
@@ -346,6 +344,8 @@ public class ContoursNodalResultsComposer implements Composable {
 			} else if(aux.trim().equals("Line_2D")){
 				isLine = true;
 			} else if(aux.trim().equals("Line_3D")){
+				isLine = true;
+			} else if(aux.trim().equals("HeatTransfer_1D")){
 				isLine = true;
 			}
 			
@@ -439,8 +439,6 @@ public class ContoursNodalResultsComposer implements Composable {
 			String aux = (String)t.getPlanarSubdivision().getValue("AnalysisModel"+"-"+t.getId());
 			if(aux.trim().equals("TimoshenkoSpaceFrame")){
 				isLine = true;
-			} else if(aux.trim().equals("TimoshenkoSpaceFrame")){
-				isLine = true;
 			} else if(aux.trim().equals("EulerSpaceFrame")){
 				isLine = true;
 			} else if(aux.trim().equals("LineStretch")){
@@ -462,6 +460,8 @@ public class ContoursNodalResultsComposer implements Composable {
 			} else if(aux.trim().equals("Line_2D")){
 				isLine = true;
 			} else if(aux.trim().equals("Line_3D")){
+				isLine = true;
+			} else if(aux.trim().equals("HeatTransfer_1D")){
 				isLine = true;
 			}
 			

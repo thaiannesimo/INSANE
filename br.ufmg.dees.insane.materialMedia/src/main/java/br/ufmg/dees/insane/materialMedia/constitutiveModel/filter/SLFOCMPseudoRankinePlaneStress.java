@@ -86,12 +86,14 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 		Tensor m = this.getStiffnessInelasticGrad(am, mat, cv);
 		m.scale(-1.0);
 		return this.getSecantTensor(am, mat, cv).ijklDOTkl(m);
+//		return m;
 	}
 
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor n = this.getStiffnessInelasticGrad(am, mat, cv);
 		return this.getSecantTensor(am, mat, cv).ijklDOTkl(n);
+//		return n;
 	}
 	
 	/** {@inheritDoc} */
@@ -99,7 +101,7 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 		double e0 = mat.getMaterialValues(PseudoRankineDamage.ELASTICITY);
 		double v = mat.getMaterialValues(PseudoRankineDamage.POISSON);
 		double coef = -v/e0;
-		double g0 = (1.0+v)/4.0;
+		double g0 = (1.0+v)/(2.0*e0);
 		
 		Tensor fi = (Tensor) cv.get(SLFOCMPseudoRankine.INTEGRITY_TENSOR);
 		

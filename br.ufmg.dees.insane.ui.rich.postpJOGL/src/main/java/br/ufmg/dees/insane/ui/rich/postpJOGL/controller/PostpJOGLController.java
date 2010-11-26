@@ -62,8 +62,6 @@ public class PostpJOGLController extends ControllerJOGL {
 
 	private HalfEdgeDataStructure model;
 
-	private LinkedList<Face> faces;
-	private LinkedList<Edge> edges;
 	private LinkedList<Vertex> vertices;
 	// private LinkedList<Vertex> gaussVertex;
 
@@ -73,7 +71,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	private FacesStateComposer facesStateComposer;
 	private ContoursNodalResultsComposer contoursNodalResultsComposer;
 	private ContoursElementResultsComposer contoursElementsResultsComposer;
-	private DiagramsComposer diagramsComposer;
+//	private DiagramsComposer diagramsComposer;
 	private NodalLoadsComposer nodalLoadsComposer;
 	private EdgesComposer edgesComposer;
 	private EdgesStateComposer edgesStateComposer;
@@ -401,9 +399,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	public synchronized void setModel(HalfEdgeDataStructure model) {
 		this.model = model;
 		// this.gaussVertex = modelDegenerationMesh.getVerticesList();
-		this.edges = model.getEdges();
 		this.vertices = model.getVertices();
-		this.faces = model.getFaces();
 		this.setBarycenter(ComputationalGeometry.barycentre(this.vertices));
 		this.init();
 	}

@@ -145,8 +145,6 @@ public class ContoursElementResultsComposer implements Composable {
 				String aux = (String)solid.getValue("AnalysisModel"+"-"+t.getId());
 				if(aux.trim().equals("TimoshenkoSpaceFrame")){
 					isLine = true;
-				} else if(aux.trim().equals("TimoshenkoSpaceFrame")){
-					isLine = true;
 				} else if(aux.trim().equals("EulerSpaceFrame")){
 					isLine = true;
 				} else if(aux.trim().equals("LineStretch")){
@@ -169,7 +167,9 @@ public class ContoursElementResultsComposer implements Composable {
 					isLine = true;
 				} else if(aux.trim().equals("Line_3D")){
 					isLine = true;
-				} 
+				} else if(aux.trim().equals("HeatTransfer_1D")){
+					isLine = true;
+				}
 				
 				Loop loop = t.getLoopList().get(0);
 				ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
