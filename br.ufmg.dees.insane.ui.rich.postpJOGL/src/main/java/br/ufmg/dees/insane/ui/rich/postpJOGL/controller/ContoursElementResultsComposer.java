@@ -142,7 +142,7 @@ public class ContoursElementResultsComposer implements Composable {
 				Face t = polygons.get(k);
 				
 				boolean isLine = false;
-				String aux = (String)solid.getValue("AnalysisModel"+"-"+t.getId());
+				String aux = (String)solid.getValue("AnalysisModel");
 				if(aux.trim().equals("TimoshenkoSpaceFrame")){
 					isLine = true;
 				} else if(aux.trim().equals("EulerSpaceFrame")){
@@ -908,19 +908,23 @@ public class ContoursElementResultsComposer implements Composable {
 	@SuppressWarnings("unchecked")
 	private double findMaxDiscontinuosGlobalValue() {
 		double vMax = 0;
-		
-		for(int k =0;k<this.modelFemMesh.getSolidList().size();k++){
+
+		for (int k = 0; k < this.modelFemMesh.getSolidList().size(); k++) {
 			PlanarSubdivision solid = this.modelFemMesh.getSolidList().get(k);
 			for (int i = 0; i < solid.getFaceList().size(); i++) {
 				Face face = solid.getFaceList().get(i);
-				for (int j = 0; j < ((ArrayList<Double>) face.getValue(key)).size(); j++) {
-					double value = ((ArrayList<Double>) face.getValue(key)).get(j);
-					if (vMax < value) {
-						vMax = value;
+				if (face.getValues().containsKey(key)) {
+					for (int j = 0; j < ((ArrayList<Double>) face.getValue(key)).size(); j++) {
+						double value = ((ArrayList<Double>) face.getValue(key)).get(j);
+						if (vMax < value) {
+							vMax = value;
+						}
 					}
+				} else {
+//					face.getValues().put(key,new Double(0.0));
 				}
 			}
-			
+
 		}
 		return vMax;
 	}
@@ -934,16 +938,20 @@ public class ContoursElementResultsComposer implements Composable {
 		double vMin = 0;
 		for(int k =0;k<this.modelFemMesh.getSolidList().size();k++){
 			PlanarSubdivision solid = this.modelFemMesh.getSolidList().get(k);
-			for (int i = 0; i < solid.getFaceList().size(); i++) {
-				Face face = solid.getFaceList().get(i);
-				for (int j = 0; j < ((ArrayList<Double>) face.getValue(key)).size(); j++) {
-					double value = ((ArrayList<Double>) face.getValue(key)).get(j);
-					if (vMin > value) {
-						vMin = value;
-					}
-				}
-			}
 			
+				for (int i = 0; i < solid.getFaceList().size(); i++) {
+					Face face = solid.getFaceList().get(i);
+					if(face.getValues().containsKey(key)){
+						for (int j = 0; j < ((ArrayList<Double>) face.getValue(key)).size(); j++) {
+							double value = ((ArrayList<Double>) face.getValue(key)).get(j);
+							if (vMin > value) {
+								vMin = value;
+							}
+						} 
+					} else {
+//						face.getValues().put(key,new Double(0.0));
+					}
+				}				
 		}
 		return vMin;
 	}
@@ -957,12 +965,17 @@ public class ContoursElementResultsComposer implements Composable {
 		double vMax = 0;
 		for (int i = 0; i < this.modelFemMesh.getSolidList().size(); i++) {
 			PlanarSubdivision solid = this.modelFemMesh.getSolidList().get(i);
-			for (int j = 0; j < ((ArrayList<Double>) solid.getValue(key)).size(); j++) {
-				double value = ((ArrayList<Double>) solid.getValue(key)).get(j);
-				if (vMax < value) {
-					vMax = value;
+			if(solid.getValues().containsKey(key)){
+				for (int j = 0; j < ((ArrayList<Double>) solid.getValue(key)).size(); j++) {
+					double value = ((ArrayList<Double>) solid.getValue(key)).get(j);
+					if (vMax < value) {
+						vMax = value;
+					}
 				}
+			}else{
+//				solid.getValues().put(key,new Double(0.0));
 			}
+			
 		}
 		return vMax;
 	}
@@ -976,12 +989,19 @@ public class ContoursElementResultsComposer implements Composable {
 		double vMin = 0;
 		for (int i = 0; i < this.modelFemMesh.getSolidList().size(); i++) {
 			PlanarSubdivision solid = this.modelFemMesh.getSolidList().get(i);
-			for (int j = 0; j < ((ArrayList<Double>) solid.getValue(key)).size(); j++) {
-				double value = ((ArrayList<Double>) solid.getValue(key)).get(j);
-				if (vMin > value) {
-					vMin = value;
+			if(solid.getValues().containsKey(key)){
+				for (int j = 0; j < ((ArrayList<Double>) solid.getValue(key)).size(); j++) {
+					double value = ((ArrayList<Double>) solid.getValue(key)).get(j);
+					if (vMin > value) {
+						vMin = value;
+					}
 				}
+			}else{
+//				solid.getValues().put(key,new Double(0.0));
 			}
+			
+			
+			
 		}
 		return vMin;
 	}

@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.postpJOGL.controller;
 
+import java.awt.Color;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -40,6 +41,7 @@ import br.ufmg.dees.insane.commons.visualizable.SelectionVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
+import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawJOGL.TessellatorCallBackFunction;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
@@ -73,6 +75,7 @@ public class FacesComposer implements Composable {
 	/*Internal variables*/
 	private LinkedList<Face> selectedFaces = new LinkedList<Face>();
 	private ArrayList<Draw> facesDraw = new ArrayList<Draw>();
+	private ArrayList<Draw> facesDraw2 = new ArrayList<Draw>();
 	
 	/*Jogl Variables*/
 	private int startList;
@@ -103,7 +106,6 @@ public class FacesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public synchronized void compose() {
-//		if (meshVisualizable.isMeshOnOff() && !(this.view.getViewStateJOGL().isInAction())) {
 		if (meshVisualizable.isMeshOnOff()&& !(this.view.getViewStateJOGL().isInAction()) ) {
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
 				facesCompose();
@@ -118,21 +120,60 @@ public class FacesComposer implements Composable {
 	 */
 	private synchronized void facesCompose() {
 		facesDraw = new ArrayList<Draw>();
+		facesDraw2 = new ArrayList<Draw>();
 		//LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
+			
+			boolean isLine = false;
+			String aux = (String)face.getPlanarSubdivision().getValue("AnalysisModel");
+			if(aux.trim().equals("TimoshenkoSpaceFrame")){
+				isLine = true;
+			} else if(aux.trim().equals("EulerSpaceFrame")){
+				isLine = true;
+			} else if(aux.trim().equals("LineStretch")){
+				isLine = true;
+			} else if(aux.trim().equals("PlaneTruss")){
+				isLine = true;
+			} else if(aux.trim().equals("Beam")){
+				isLine = true;
+			} else if(aux.trim().equals("Grid")){
+				isLine = true;
+			} else if(aux.trim().equals("PlaneFrame")){
+				isLine = true;
+			} else if(aux.trim().equals("SpaceTruss")){
+				isLine = true;
+			} else if(aux.trim().equals("SpaceFrame")){
+				isLine = true;
+			} else if(aux.trim().equals("Line_1D")){
+				isLine = true;
+			} else if(aux.trim().equals("Line_2D")){
+				isLine = true;
+			} else if(aux.trim().equals("Line_3D")){
+				isLine = true;
+			} else if(aux.trim().equals("HeatTransfer_1D")){
+				isLine = true;
+			}
+			
 			LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
 			if (!faceVisualizable.getInvisibleList().contains(face)) {
-				Vertex v1 = verticesList.get(0);
-				Vertex v2 = verticesList.get(1);
-				Vertex v3 = verticesList.get(verticesList.size() - 1);
-				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
-				FaceDraw draw = new FaceDraw(verticesList, this.view, face);
-				draw.setNormal(normal);
-				this.facesDraw.add(draw);
+				if(!isLine){
+					Vertex v1 = verticesList.get(0);
+					Vertex v2 = verticesList.get(1);
+					Vertex v3 = verticesList.get(verticesList.size() - 1);
+					double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
+					FaceDraw draw = new FaceDraw(verticesList, this.view, face);
+					draw.setNormal(normal);
+					this.facesDraw.add(draw);
+				} 
+				else{
+					LineDraw line = new LineDraw(verticesList.get(0).getCoords(), verticesList.get(1).getCoords());
+					line.setColor(new Color(0,0,255));
+					this.facesDraw2.add(line);
+				}
 				
 //				ExtrudedFaceDraw draw = new ExtrudedFaceDraw(verticesList, this.view, face);
-//				this.facesDraw.add(draw);
+//				this.facesDraw.add(daraw);
 				
 			}
 			
@@ -298,6 +339,25 @@ public class FacesComposer implements Composable {
 			face.draw(gl);
 			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 //			this.view.getViewStateJOGL().getEdgeVisualizable().setOffSetFactor(factor[0]);
+
+		}
+		
+		for (int k = 0; k < this.facesDraw.size(); k++) {
+						
+//			if (selectedFaces.contains(face.getRepresents())) {
+//				face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
+//			} else {
+//				face.setColor(faceVisualizable.getColor());
+//			}
+
+			Draw draw;
+			ListIterator<Draw> sts = facesDraw2.listIterator();
+			while (sts.hasNext()) {
+				draw = sts.next();
+				draw.setColor(new Color(0,0,255));
+				((LineDraw) draw).setWidth(1);
+				draw.draw(gl);
+			}
 
 		}
 

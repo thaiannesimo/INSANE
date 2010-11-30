@@ -76,7 +76,7 @@ public class SolverClass implements Runnable {
 			Assembler a;
 			if (p.getModel() instanceof XFemModel) {
 				a = new XFemAssembler();
-			} if (p.getModel() instanceof NonLocalFemModel) {
+			} else if (p.getModel() instanceof NonLocalFemModel) {
 				a = new NonLocalFemAssembler();
 			} else {
 				a = new FemAssembler();

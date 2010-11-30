@@ -2187,7 +2187,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 					solid = new PlanarSubdivision(label);
 					if (!(elementNode == null) && (elementNode.getLocalName().trim().equals("Element"))) {
 						if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
-							solid.setValue(label+"-"+"Shape", "Q4");
+							solid.setValue("Shape", "Q4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2196,7 +2196,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ4")) {
-							solid.setValue(label+"-"+"Shape", "RMCIQ4");
+							solid.setValue("Shape", "RMCIQ4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2205,7 +2205,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CELLQ4")) {
-							solid.setValue(label+"-"+"Shape", "Q4");
+							solid.setValue("Shape", "Q4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2214,7 +2214,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8")) {
-							solid.setValue(label+"-"+"Shape", "Q8");
+							solid.setValue("Shape", "Q8");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2223,7 +2223,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8QP1") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8QP1") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8QP1")) {
-							solid.setValue(label+"-"+"Shape", "Q8QP1");
+							solid.setValue("Shape", "Q8QP1");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2232,7 +2232,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8QPC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8QPC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8QPC")) {
-							solid.setValue(label+"-"+"Shape", "Q8QPC");
+							solid.setValue("Shape", "Q8QPC");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2241,7 +2241,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8QP2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8QP2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8QP2")) {
-							solid.setValue(label+"-"+"Shape", "Q8QP2");
+							solid.setValue("Shape", "Q8QP2");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2250,7 +2250,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ8")) {
-							solid.setValue(label+"-"+"Shape", "RMCIQ8");
+							solid.setValue("Shape", "RMCIQ8");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2259,7 +2259,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9")) {
-							solid.setValue(label+"-"+"Shape", "Q9");
+							solid.setValue("Shape", "Q9");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size()-1; i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2268,7 +2268,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ9")) {
-							solid.setValue(label+"-"+"Shape", "RMCIQ9");
+							solid.setValue("Shape", "RMCIQ9");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size()-1; i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2277,7 +2277,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q9H") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9H")) {
-							solid.setValue(label+"-"+"Shape", "Q9H");
+							solid.setValue("Shape", "Q9H");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size()-1; i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2286,7 +2286,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.MZC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("MZC")) {
-							solid.setValue(label+"-"+"Shape", "MZC");
+							solid.setValue("Shape", "MZC");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2295,7 +2295,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.BFS") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BFS")) {
-							solid.setValue(label+"-"+"Shape", "BFS");
+							solid.setValue("Shape", "BFS");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2304,7 +2304,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.DKQ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("DKQ")) {
-							solid.setValue(label+"-"+"Shape", "Q8");
+							solid.setValue("Shape", "Q8");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2313,7 +2313,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.DKT") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("DKT")) {
-							solid.setValue(label+"-"+"Shape", "T6");
+							solid.setValue("Shape", "T6");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2322,7 +2322,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
-							solid.setValue(label+"-"+"Shape", "Q4");
+							solid.setValue("Shape", "Q4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2331,7 +2331,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMCIQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ4")) {
-							solid.setValue(label+"-"+"Shape", "Q4");
+							solid.setValue("Shape", "Q4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2340,7 +2340,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMCIQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ8")) {
-							solid.setValue(label+"-"+"Shape", "Q8");
+							solid.setValue("Shape", "Q8");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2349,7 +2349,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMCIQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ9")) {
-							solid.setValue(label+"-"+"Shape", "Q9");
+							solid.setValue("Shape", "Q9");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size()-1; i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2358,7 +2358,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.RMCIT6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
-							solid.setValue(label+"-"+"Shape", "T6");
+							solid.setValue("Shape", "T6");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2367,7 +2367,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMSIQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMSIQ4")) {
-							solid.setValue(label+"-"+"Shape", "Q4");
+							solid.setValue("Shape", "Q4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2376,7 +2376,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMSIQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMSIQ8")) {
-							solid.setValue(label+"-"+"Shape", "Q8");
+							solid.setValue("Shape", "Q8");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2385,7 +2385,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMSIQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMSIQ9")) {
-							solid.setValue(label+"-"+"Shape", "Q9");
+							solid.setValue("Shape", "Q9");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size()-1; i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2394,7 +2394,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8")) {
-							solid.setValue(label+"-"+"Shape", "Q8");
+							solid.setValue("Shape", "Q8");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2403,7 +2403,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9")) {
-							solid.setValue(label+"-"+"Shape", "Q9");
+							solid.setValue("Shape", "Q9");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size()-1; i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2412,7 +2412,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.T3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T3")) {
-							solid.setValue(label+"-"+"Shape", "T3");
+							solid.setValue("Shape", "T3");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2421,7 +2421,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.T6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T6")) {
-							solid.setValue(label+"-"+"Shape", "T6");
+							solid.setValue("Shape", "T6");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2430,7 +2430,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.T10") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T10")) {
-							solid.setValue(label+"-"+"Shape", "T10");
+							solid.setValue("Shape", "T10");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size()-1; i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2439,7 +2439,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.DKQ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("DKQ")) {
-							solid.setValue(label+"-"+"Shape", "Q4");
+							solid.setValue("Shape", "Q4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2448,7 +2448,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.MZC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("MZC")) {
-							solid.setValue(label+"-"+"Shape", "Q4");
+							solid.setValue("Shape", "Q4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2457,7 +2457,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.DKT") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("DKT")) {
-							solid.setValue(label+"-"+"Shape", "T3");
+							solid.setValue("Shape", "T3");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2466,7 +2466,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.CKZ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CKZ")) {
-							solid.setValue(label+"-"+"Shape", "T3");
+							solid.setValue("Shape", "T3");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2475,7 +2475,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T3")) {
-							solid.setValue(label+"-"+"Shape", "T3");
+							solid.setValue("Shape", "T3");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2484,7 +2484,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T6")) {
-							solid.setValue(label+"-"+"Shape", "T6");
+							solid.setValue("Shape", "T6");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2493,7 +2493,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T6QP") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T6QP")) {
-							solid.setValue(label+"-"+"Shape", "T6QP");
+							solid.setValue("Shape", "T6QP");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2502,7 +2502,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.RMCIT6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIT6")) {
-							solid.setValue(label+"-"+"Shape", "RMCIT6");
+							solid.setValue("Shape", "RMCIT6");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2511,7 +2511,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T10") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T10")) {
-							solid.setValue(label+"-"+"Shape", "T10");
+							solid.setValue("Shape", "T10");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size()-1; i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2520,7 +2520,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.CKZ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CKZ")) {
-							solid.setValue(label+"-"+"Shape", "CKZ");
+							solid.setValue("Shape", "CKZ");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2529,7 +2529,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H8")) {
-							solid.setValue(label+"-"+"Shape", "H8");
+							solid.setValue("Shape", "H8");
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
 								v.getFacesID().add(label);
@@ -2578,7 +2578,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							createFace(vList, label, solid);
 							
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H20") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H20")) {
-							solid.setValue(label+"-"+"Shape", "H20");
+							solid.setValue("Shape", "H20");
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
 								v.getFacesID().add(label);
@@ -2651,7 +2651,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							createFace(vList, label, solid);
 							
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Tetrahedral.Tetra4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Tetra4")) {
-							solid.setValue(label+"-"+"Shape", "Tetra4");
+							solid.setValue("Shape", "Tetra4");
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
 								v.getFacesID().add(label);
@@ -2682,7 +2682,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							createFace(vList, label, solid);
 							
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L2")) {
-							solid.setValue(label+"-"+"Shape", "L2");
+							solid.setValue("Shape", "L2");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2691,7 +2691,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L3")) {
-							solid.setValue(label+"-"+"Shape", "L3");
+							solid.setValue("Shape", "L3");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2700,7 +2700,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L4")) {
-							solid.setValue(label+"-"+"Shape", "L4");
+							solid.setValue("Shape", "L4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2709,7 +2709,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.HermiteL2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("HermiteL2")) {
-							solid.setValue(label+"-"+"Shape", "HermiteL2");
+							solid.setValue("Shape", "HermiteL2");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2718,7 +2718,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.MZC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("MZC")) {
-							solid.setValue(label+"-"+"Shape", "MZC");
+							solid.setValue("Shape", "MZC");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2727,7 +2727,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.BFS") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BFS")) {
-							solid.setValue(label+"-"+"Shape", "BFS");
+							solid.setValue("Shape", "BFS");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2736,7 +2736,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.CKZ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CKZ")) {
-							solid.setValue(label+"-"+"Shape", "CKZ");
+							solid.setValue("Shape", "CKZ");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2745,7 +2745,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.Cowper") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Cowper")) {
-							solid.setValue(label+"-"+"Shape", "Cowper");
+							solid.setValue("Shape", "Cowper");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2754,7 +2754,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("FrameElement")) {
-							solid.setValue(label+"-"+"Shape", "LinearCubic1DCart");
+							solid.setValue("Shape", "LinearCubic1DCart");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2763,7 +2763,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.XFEMElement.XFEMTriangular.XFEMElementT6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMElementT6")) {
-							solid.setValue(label+"-"+"Shape", "T6");
+							solid.setValue("Shape", "T6");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2794,48 +2794,48 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							if (text.equals("LinearElasticConstModel")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "LinearElasticConstModel");
+								solid.setValue("ConstitutiveModel", "LinearElasticConstModel");
 							} else if (text.equals("VonMisesConstModel")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "VonMisesConstModel");
+								solid.setValue("ConstitutiveModel", "VonMisesConstModel");
 							} else if (text.equals("PolarVonMisesConstModel")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "PolarVonMisesConstModel");
+								solid.setValue("ConstitutiveModel", "PolarVonMisesConstModel");
 							} else if (text.equals("SCFDTangentEquilibrium")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "SCFDTangentEquilibrium");
+								solid.setValue("ConstitutiveModel", "SCFDTangentEquilibrium");
 							} else if (text.equals("SCFDSecantEquilibrium")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "SCFDSecantEquilibrium");
+								solid.setValue("ConstitutiveModel", "SCFDSecantEquilibrium");
 							} else if (text.equals("SCRDTangentEquilibrium")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "SCRDTangentEquilibrium");
+								solid.setValue("ConstitutiveModel", "SCRDTangentEquilibrium");
 							} else if (text.equals("SCRDSecantEquilibrium")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "SCRDSecantEquilibrium");
+								solid.setValue("ConstitutiveModel", "SCRDSecantEquilibrium");
 							} else if (text.equals("SORotationalDamage")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "SORotationalDamage");
+								solid.setValue("ConstitutiveModel", "SORotationalDamage");
 								solid.setValue("EquivalenteStrain"+"-"+label, "MazarsEquivalenteStrain");
 							} else if (text.equals("SOFixedDamage")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "SOFixedDamage");
+								solid.setValue("ConstitutiveModel", "SOFixedDamage");
 								solid.setValue("EquivalenteStrain"+"-"+label, "MazarsEquivalenteStrain");
 							} else if (text.equals("SIDamage")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "SIDamage");
+								solid.setValue("ConstitutiveModel", "SIDamage");
 								solid.setValue("EquivalenteStrain"+"-"+label, "MazarsEquivalenteStrain");
 							} else if (text.equals("SLFICM_Mazars")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "SLFICM_Mazars");
+								solid.setValue("ConstitutiveModel", "SLFICM_Mazars");
 							} else if (text.equals("SLFICM_MazarsLemaitre")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "SLFICM_MazarsLemaitre");
+								solid.setValue("ConstitutiveModel", "SLFICM_MazarsLemaitre");
 							} else if (text.equals("SLFICM_SimoJu")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "SLFICM_SimoJu");
+								solid.setValue("ConstitutiveModel", "SLFICM_SimoJu");
 							} else if (text.equals("SLFICM_Ju")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "SLFICM_Ju");
+								solid.setValue("ConstitutiveModel", "SLFICM_Ju");
 							} else if (text.equals("SLFICM_SIDamage_DeBorst")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "SLFICM_SIDamage_DeBorst");
+								solid.setValue("ConstitutiveModel", "SLFICM_SIDamage_DeBorst");
 							} else if (text.equals("SLFOCM_SODamage_DeBorst")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "SLFOCM_SODamage_DeBorst");
+								solid.setValue("ConstitutiveModel", "SLFOCM_SODamage_DeBorst");
 							}
 							else if (text.equals("SLFOCM_PseudoRankine")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "SLFOCM_PseudoRankine");
+								solid.setValue("ConstitutiveModel", "SLFOCM_PseudoRankine");
 							}
 							else if (text.equals("MLFOCM_SCM_FD")) {
-								solid.setValue("ConstitutiveModel"+"-"+label, "MLFOCM_SCM_FD");
+								solid.setValue("ConstitutiveModel", "MLFOCM_SCM_FD");
 							} else {
-								solid.setValue("ConstitutiveModel"+"-"+label, text);
+								solid.setValue("ConstitutiveModel", text);
 								//throw new Exception("Invalid ConstitutiveModel");
 							}
 						} // end of Read "<ConstitutiveModel>"
@@ -2847,91 +2847,91 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							solid.setValue("AnalysisModel"+"-"+label, text);
 							
 							if (text.equals("TimoshenkoSpaceFrame")) {
-								solid.setValue("AnalysisModel"+"-"+label, "TimoshenkoSpaceFrame");
+								solid.setValue("AnalysisModel", "TimoshenkoSpaceFrame");
 							} else if (text.equals("EulerSpaceFrame")) {
-								solid.setValue("AnalysisModel"+"-"+label, "EulerSpaceFrame");
+								solid.setValue("AnalysisModel", "EulerSpaceFrame");
 							} else if (text.equals("Axisymmetric")) {
-								solid.setValue("AnalysisModel"+"-"+label, "Axisymmetric");
+								solid.setValue("AnalysisModel", "Axisymmetric");
 							} else if (text.equals("PlaneStress")) {
-								solid.setValue("AnalysisModel"+"-"+label, "PlaneStress");
+								solid.setValue("AnalysisModel", "PlaneStress");
 							} else if (text.equals("PlaneStressMicroplane")) {
-								solid.setValue("AnalysisModel"+"-"+label, "PlaneStressMicroplane");
+								solid.setValue("AnalysisModel", "PlaneStressMicroplane");
 							} else if (text.equals("PlaneStressMfree")) {
-								solid.setValue("AnalysisModel"+"-"+label, "PlaneStressMfree");
+								solid.setValue("AnalysisModel", "PlaneStressMfree");
 							} else if (text.equals("PlaneStrain")) {
-								solid.setValue("AnalysisModel"+"-"+label, "PlaneStrain");
+								solid.setValue("AnalysisModel", "PlaneStrain");
 							} else if (text.equals("PlaneStrainSmearedCracking")) {
-								solid.setValue("AnalysisModel"+"-"+label, "PlaneStrainSmearedCracking");
+								solid.setValue("AnalysisModel", "PlaneStrainSmearedCracking");
 							}else if (text.equals("ReissnerMindlinPlate")) {
-								solid.setValue("AnalysisModel"+"-"+label, "ReissnerMindlinPlate");
+								solid.setValue("AnalysisModel", "ReissnerMindlinPlate");
 							} else if (text.equals("Heterosis")) {
-								solid.setValue("AnalysisModel"+"-"+label, "Heterosis");
+								solid.setValue("AnalysisModel", "Heterosis");
 							} else if (text.equals("MZCKirchhoffPlate")) {
-								solid.setValue("AnalysisModel"+"-"+label, "MZCKirchhoffPlate");
+								solid.setValue("AnalysisModel", "MZCKirchhoffPlate");
 							} else if (text.equals("BFSKirchhoffPlate")) {
-								solid.setValue("AnalysisModel"+"-"+label, "BFSKirchhoffPlate");
+								solid.setValue("AnalysisModel", "BFSKirchhoffPlate");
 							} else if (text.equals("CKZKirchhoffPlate")) {
-								solid.setValue("AnalysisModel"+"-"+label, "CKZKirchhoffPlate");
+								solid.setValue("AnalysisModel", "CKZKirchhoffPlate");
 							} else if (text.equals("CowperKirchhoffPlate")) {
-								solid.setValue("AnalysisModel"+"-"+label, "CowperKirchhoffPlate");
+								solid.setValue("AnalysisModel", "CowperKirchhoffPlate");
 							} else if (text.equals("PolarPlaneStrain")) {
-								solid.setValue("AnalysisModel"+"-"+label, "PolarPlaneStrain");
+								solid.setValue("AnalysisModel", "PolarPlaneStrain");
 							} else if (text.equals("PolarPlaneStress")) {
-								solid.setValue("AnalysisModel"+"-"+label, "PolarPlaneStress");
+								solid.setValue("AnalysisModel", "PolarPlaneStress");
 							} else if (text.equals("PolarPlaneStressMicroplane")) {
-								solid.setValue("AnalysisModel"+"-"+label, "PolarPlaneStressMicroplane");
+								solid.setValue("AnalysisModel", "PolarPlaneStressMicroplane");
 							} else if (text.equals("PolarPlaneStrainMicroplane")) {
-								solid.setValue("AnalysisModel"+"-"+label, "PolarPlaneStrainMicroplane");
+								solid.setValue("AnalysisModel", "PolarPlaneStrainMicroplane");
 							} else if (text.equals("StretchPolarPlaneStressMicroplane")) {
-								solid.setValue("AnalysisModel"+"-"+label, "StretchPolarPlaneStressMicroplane");
+								solid.setValue("AnalysisModel", "StretchPolarPlaneStressMicroplane");
 							} else if (text.equals("StretchPolarPlaneStrainMicroplane")) {
-								solid.setValue("AnalysisModel"+"-"+label, "StretchPolarPlaneStrainMicroplane");
+								solid.setValue("AnalysisModel", "StretchPolarPlaneStrainMicroplane");
 							} else if (text.equals("StretchPolarPlaneStress")) {
-								solid.setValue("AnalysisModel"+"-"+label, "StretchPolarPlaneStress");
+								solid.setValue("AnalysisModel", "StretchPolarPlaneStress");
 							} else if (text.equals("StretchPolarPlaneStrain")) {
-								solid.setValue("AnalysisModel"+"-"+label, "StretchPolarPlaneStrain");
+								solid.setValue("AnalysisModel", "StretchPolarPlaneStrain");
 							} else if (text.equals("LineStretch")) {
-								solid.setValue("AnalysisModel"+"-"+label, "LineStretch");
+								solid.setValue("AnalysisModel", "LineStretch");
 							} else if (text.equals("PlaneTruss")) {
-								solid.setValue("AnalysisModel"+"-"+label, "PlaneTruss");
+								solid.setValue("AnalysisModel", "PlaneTruss");
 							} else if (text.equals("Beam")) {
-								solid.setValue("AnalysisModel"+"-"+label, "Beam");
+								solid.setValue("AnalysisModel", "Beam");
 							} else if (text.equals("Grid")) {
-								solid.setValue("AnalysisModel"+"-"+label, "Grid");
+								solid.setValue("AnalysisModel", "Grid");
 							} else if (text.equals("PlaneFrame")) {
-								solid.setValue("AnalysisModel"+"-"+label, "PlaneFrame");
+								solid.setValue("AnalysisModel", "PlaneFrame");
 							} else if (text.equals("SpaceTruss")) {
-								solid.setValue("AnalysisModel"+"-"+label, "SpaceTruss");
+								solid.setValue("AnalysisModel", "SpaceTruss");
 							} else if (text.equals("SpaceFrame")) {
-								solid.setValue("AnalysisModel"+"-"+label, "SpaceFrame");
+								solid.setValue("AnalysisModel", "SpaceFrame");
 							} else if (text.equals("Solid")) {
-								solid.setValue("AnalysisModel"+"-"+label, "Solid");
+								solid.setValue("AnalysisModel", "Solid");
 							} else if (text.equals("Line_1D")) {
-								solid.setValue("AnalysisModel"+"-"+label, "Line_1D");
+								solid.setValue("AnalysisModel", "Line_1D");
 							} else if (text.equals("Line_2D")) {
-								solid.setValue("AnalysisModel"+"-"+label, "Line_2D");
+								solid.setValue("AnalysisModel", "Line_2D");
 							} else if (text.equals("Line_3D")) {
-								solid.setValue("AnalysisModel"+"-"+label, "Line_3D");
+								solid.setValue("AnalysisModel", "Line_3D");
 							} else if (text.equals("ReissnerMindlinPlaneShell")) {
-								solid.setValue("AnalysisModel"+"-"+label, "ReissnerMindlinPlaneShell");
+								solid.setValue("AnalysisModel", "ReissnerMindlinPlaneShell");
 							} else if (text.equals("DiscreteKirchhoffQuadrilateralShell")) {
-								solid.setValue("AnalysisModel"+"-"+label, "DiscreteKirchhoffQuadrilateralShell");
+								solid.setValue("AnalysisModel", "DiscreteKirchhoffQuadrilateralShell");
 							} else if (text.equals("DiscreteKirchhoffTriangularShell")) {
-								solid.setValue("AnalysisModel"+"-"+label, "DiscreteKirchhoffTriangularShell");
+								solid.setValue("AnalysisModel", "DiscreteKirchhoffTriangularShell");
 							} else if (text.equals("MZCPlaneShell")) {
-								solid.setValue("AnalysisModel"+"-"+label, "MZCPlaneShell");
+								solid.setValue("AnalysisModel", "MZCPlaneShell");
 							} else if (text.equals("CKZPlaneShell")) {
-								solid.setValue("AnalysisModel"+"-"+label, "CKZPlaneShell");
+								solid.setValue("AnalysisModel", "CKZPlaneShell");
 							} else if (text.equals("DiscreteKirchhoffQuadrilateralPlate")) {
-								solid.setValue("AnalysisModel"+"-"+label, "DiscreteKirchhoffQuadrilateralPlate");
+								solid.setValue("AnalysisModel", "DiscreteKirchhoffQuadrilateralPlate");
 							} else if (text.equals("DiscreteKirchhoffTriangularPlate")) {
-								solid.setValue("AnalysisModel"+"-"+label, "DiscreteKirchhoffTriangularPlate");
+								solid.setValue("AnalysisModel", "DiscreteKirchhoffTriangularPlate");
 							} else if (text.equals("HeatTransfer_1D")) {
-								solid.setValue("AnalysisModel"+"-"+label, "HeatTransfer_1D");
+								solid.setValue("AnalysisModel", "HeatTransfer_1D");
 							} else if (text.equals("HeatTransfer_2D")) {
-								solid.setValue("AnalysisModel"+"-"+label, "HeatTransfer_2D");																					
+								solid.setValue("AnalysisModel", "HeatTransfer_2D");																					
 							} else if (text.equals("HeatTransfer_3D")) {
-								solid.setValue("AnalysisModel"+"-"+label, "HeatTransfer_3D");
+								solid.setValue("AnalysisModel", "HeatTransfer_3D");
 							}else {
 								throw new Exception("Invalid AnalysisModel Element");
 							}
@@ -3764,7 +3764,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 			} else {
 				planarSubdivision.getVertexList().add(vertices.get(i));
 			}
-			// Starts creeating the data structure
+			// Starts creating the data structure
 			if ((i + 1) == vertices.size()) {
 				// A edge is create.
 				edge = new Edge(vertices.get(i), vertices.getFirst());

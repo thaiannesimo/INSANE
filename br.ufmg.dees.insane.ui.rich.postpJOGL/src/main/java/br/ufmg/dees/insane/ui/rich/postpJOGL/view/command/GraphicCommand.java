@@ -139,16 +139,18 @@ public class GraphicCommand implements Command {
 			dlg.setKeysValuesDG(keysStringDG);
 			dlg.setSelection(selection);
 			dlg.init();
-			if(selection.get(0).getId().contains("IP")){
-				dlg.getOnDegeneration().setSelected(true);
-				dlg.getOnNodes().setSelected(false);
-				dlg.getxAxisValuesCombo().setModel(new DefaultComboBoxModel(keysStringDG));
-				dlg.getyAxisValuesCombo().setModel(new DefaultComboBoxModel(keysStringDG));
-			} else {
-				dlg.getOnDegeneration().setSelected(false);
-				dlg.getOnNodes().setSelected(true);
-				dlg.getxAxisValuesCombo().setModel(new DefaultComboBoxModel(keysString));
-				dlg.getyAxisValuesCombo().setModel(new DefaultComboBoxModel(keysString));
+			if (selection.size() > 0) {
+				if (selection.get(0).getId().contains("IP")) {
+					dlg.getOnDegeneration().setSelected(true);
+					dlg.getOnNodes().setSelected(false);
+					dlg.getxAxisValuesCombo().setModel(new DefaultComboBoxModel(keysStringDG));
+					dlg.getyAxisValuesCombo().setModel(new DefaultComboBoxModel(keysStringDG));
+				} else {
+					dlg.getOnDegeneration().setSelected(false);
+					dlg.getOnNodes().setSelected(true);
+					dlg.getxAxisValuesCombo().setModel(new DefaultComboBoxModel(keysString));
+					dlg.getyAxisValuesCombo().setModel(new DefaultComboBoxModel(keysString));
+				}
 			}
 			dlg.setVisible(true);
 		} else {

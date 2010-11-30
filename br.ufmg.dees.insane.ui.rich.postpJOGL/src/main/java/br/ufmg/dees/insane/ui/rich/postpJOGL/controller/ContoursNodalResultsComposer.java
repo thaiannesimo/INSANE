@@ -154,7 +154,7 @@ public class ContoursNodalResultsComposer implements Composable {
 			Face t = faces.get(k);
 			
 			boolean isLine = false;
-			String aux = (String)t.getPlanarSubdivision().getValue("AnalysisModel"+"-"+t.getId());
+			String aux = (String)t.getPlanarSubdivision().getValue("AnalysisModel");
 			if(aux.trim().equals("TimoshenkoSpaceFrame")){
 				isLine = true;
 			} else if(aux.trim().equals("EulerSpaceFrame")){
@@ -245,7 +245,7 @@ public class ContoursNodalResultsComposer implements Composable {
 			Face t = modelFemMesh.getFace(faces.get(k).getId());
 			
 			boolean isLine = false;
-			String aux = (String)t.getPlanarSubdivision().getValue("AnalysisModel"+"-"+t.getId());
+			String aux = (String)t.getPlanarSubdivision().getValue("AnalysisModel");
 			if(aux.trim().equals("TimoshenkoSpaceFrame")){
 				isLine = true;
 			} else if(aux.trim().equals("EulerSpaceFrame")){
@@ -320,7 +320,7 @@ public class ContoursNodalResultsComposer implements Composable {
 			Face t = faces.get(k);
 			
 			boolean isLine = false;
-			String aux = (String)t.getPlanarSubdivision().getValue("AnalysisModel"+"-"+t.getId());
+			String aux = (String)t.getPlanarSubdivision().getValue("AnalysisModel");
 			if(aux.trim().equals("TimoshenkoSpaceFrame")){
 				isLine = true;
 			} else if(aux.trim().equals("EulerSpaceFrame")){
@@ -436,7 +436,7 @@ public class ContoursNodalResultsComposer implements Composable {
 			Face t = modelFemMesh.getFace(faces.get(k).getId());
 			
 			boolean isLine = false;
-			String aux = (String)t.getPlanarSubdivision().getValue("AnalysisModel"+"-"+t.getId());
+			String aux = (String)t.getPlanarSubdivision().getValue("AnalysisModel");
 			if(aux.trim().equals("TimoshenkoSpaceFrame")){
 				isLine = true;
 			} else if(aux.trim().equals("EulerSpaceFrame")){
