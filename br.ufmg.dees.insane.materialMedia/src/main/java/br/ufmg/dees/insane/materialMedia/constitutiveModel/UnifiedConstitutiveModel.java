@@ -31,6 +31,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMBiDissipativeDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCAxisymmetricFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStrainFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStressFilter;
@@ -165,6 +166,10 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
 			IVector stress = am.getActiveDualInternalVariablesVector(s.getTensor());
 			return stress;
+		} else if (this.getFilter() instanceof MLFICMBiDissipativeDamageModelFilter){
+			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
+			IVector stress = am.getActiveDualInternalVariablesVector(s.getTensor());
+			return stress;
 		} else {
 			IMatrix secantTensor = this.mountCs(am, mat, cv);
 			IVector stress = secantTensor.mul(e);
@@ -292,6 +297,10 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			return filter;
 		} else if(constModel.equals("SLFOCM_SpaceFrame")){
 			filter = new SLFOCMSpaceFrameFilter();
+			return filter;
+		} else if(constModel.equals("MLFICM_BD_DamageModel")){ 
+			// MLFICMBiDissipativeDamageModel = Multiple Loading Function Isotropic Constitutive Model 
+			filter = new MLFICMBiDissipativeDamageModelFilter();
 			return filter;
 		} else if(constModel.equals("MLFOCM_SCM_FD_PlaneStress")){ 
 			// MLFOCM_SCM_FD_PlaneStress = Multiple Loading Function Orthotropic Constitutive Model Fixed Direction PlaneStress

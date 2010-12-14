@@ -292,6 +292,24 @@
 				<xs:element minOccurs="0" ref="FractureEnergy"/>
 				<xs:element minOccurs="0" ref="TensileStrength"/>
 				<xs:element minOccurs="0" ref="InitialCrackShearStiffness"/>
+				
+				<xs:element minOccurs="0" ref="at"/>
+				<xs:element minOccurs="0" ref="bt"/>
+				<xs:element minOccurs="0" ref="kat"/>
+				<xs:element minOccurs="0" ref="ac"/>
+				<xs:element minOccurs="0" ref="bc"/>
+				<xs:element minOccurs="0" ref="kac"/>
+				<xs:element minOccurs="0" ref="ft0"/>
+				<xs:element minOccurs="0" ref="fc0"/>
+				<xs:element minOccurs="0" ref="fte"/>
+				<xs:element minOccurs="0" ref="fce"/>
+				<xs:element minOccurs="0" ref="Dt0"/>
+				<xs:element minOccurs="0" ref="Dc0"/>
+				<xs:element minOccurs="0" ref="ct"/>
+				<xs:element minOccurs="0" ref="cc"/>
+				<xs:element minOccurs="0" ref="btht"/>
+				<xs:element minOccurs="0" ref="bthc"/>
+				
             </xs:choice>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:NCName" use="required"/>
@@ -388,6 +406,24 @@
 	<xs:element name="FractureEnergy" type="xs:double"/>
 	<xs:element name="TensileStrength" type="xs:double"/>
 	<xs:element name="InitialCrackShearStiffness" type="xs:double"/>
+
+	<xs:element name="at" type="xs:double"/>
+	<xs:element name="bt" type="xs:double"/>
+	<xs:element name="kat" type="xs:double"/>
+	<xs:element name="ac" type="xs:double"/>
+	<xs:element name="bc" type="xs:double"/>
+	<xs:element name="kac" type="xs:double"/>		
+	<xs:element name="ft0" type="xs:double"/>
+	<xs:element name="fc0" type="xs:double"/>
+	<xs:element name="fte" type="xs:double"/>
+	<xs:element name="fce" type="xs:double"/>
+	<xs:element name="Dt0" type="xs:double"/>
+	<xs:element name="Dc0" type="xs:double"/>	
+	<xs:element name="ct" type="xs:double"/>
+	<xs:element name="cc" type="xs:double"/>
+	<xs:element name="btht" type="xs:double"/>
+	<xs:element name="bthc" type="xs:double"/>
+	
 <!-- XML Schema for DEGENERATION_LIST -->
 	
 	<xs:element name="DegenerationList">

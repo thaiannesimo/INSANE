@@ -131,6 +131,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDTangentEquilibriu
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SIDamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SOFixedDamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SORotationalDamage;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMLFBidissipativeModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMultipleLoadingFunction;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
@@ -151,6 +152,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbo
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialMedia.degeneration.XFEMPrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.material.BidissipativeMaterial;
 import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Concrete;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
@@ -1788,6 +1790,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat = new PseudoRankineDamage();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("MazarsDamage")) {
 							mat = new MazarsDamage();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("BidissipativeMaterial")) {
+							mat = new BidissipativeMaterial();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteCohesiveCrack")) {
 							mat = new ConcreteCohesiveCrack();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ThermalMaterial")) {
@@ -2412,7 +2416,105 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialSoftening.KAPPA_F, Double.parseDouble(text));
 						}
-
+						
+						// Read "<at ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "at"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(BidissipativeMaterial.at, Double.parseDouble(text));
+						}
+						// Read "<bt ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "bt"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(BidissipativeMaterial.bt, Double.parseDouble(text));
+						}
+						// Read "<kat ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "kat"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(BidissipativeMaterial.kat, Double.parseDouble(text));
+						}
+						
+						// Read "<ac ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ac"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(BidissipativeMaterial.ac, Double.parseDouble(text));
+						}
+						// Read "<bc ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "bc"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(BidissipativeMaterial.bc, Double.parseDouble(text));
+						}
+						// Read "<kac ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "kac"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(BidissipativeMaterial.kac, Double.parseDouble(text));
+						}
+						// Read "<ft0 ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ft0"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(BidissipativeMaterial.ft0, Double.parseDouble(text));
+						}
+						// Read "<fc0 ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "fc0"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(BidissipativeMaterial.fc0, Double.parseDouble(text));
+						}
+						// Read "<fte ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "fte"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(BidissipativeMaterial.fte, Double.parseDouble(text));
+						}
+						// Read "<fce ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "fce"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(BidissipativeMaterial.fce, Double.parseDouble(text));
+						}
+						// Read "<Dt0 ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Dt0"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(BidissipativeMaterial.Dt0, Double.parseDouble(text));
+						}
+						// Read "<Dc0 ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Dc0"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(BidissipativeMaterial.Dc0, Double.parseDouble(text));
+						}
+						// Read "<ct ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ct"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(BidissipativeMaterial.ct, Double.parseDouble(text));
+						}
+						// Read "<cc ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "cc"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(BidissipativeMaterial.cc, Double.parseDouble(text));
+						}
+						// Read "<btht ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "btht"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(BidissipativeMaterial.btht, Double.parseDouble(text));
+						}
+						// Read "<bthc ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "bthc"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(BidissipativeMaterial.bthc, Double.parseDouble(text));
+						}
+						
 						// Read "<FractureEnergy ...>" used in materials ConcreteCohesiveCrack
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureEnergy"));
 						if (!(xmlElement == null)) {
@@ -2758,6 +2860,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 											cm = new UCMSingleLoadingFunction();
 											((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_PseudoRankine");
 											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter(cmLabel);
+											((UnifiedConstitutiveModel) cm).setFilter(filter);
+											model.add(cm);
+										}
+									} else if (text.equals("MLFICM_BD_DamageModel")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new UCMMLFBidissipativeModel();
+											((UnifiedConstitutiveModel) cm).setLabel("MLFICM_BD_DamageModel");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("MLFICM_BD_DamageModel");
 											((UnifiedConstitutiveModel) cm).setFilter(filter);
 											model.add(cm);
 										}
@@ -3783,6 +3893,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 									cm = new UCMSingleLoadingFunction();
 									((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_PseudoRankine");
 									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter(cmLabel);
+									((UnifiedConstitutiveModel) cm).setFilter(filter);
+									model.add(cm);
+								}
+							} else if (text.equals("MLFICM_BD_DamageModel")) {
+								if (model.getConstitutiveModel(text) == null) {
+									cm = new UCMMLFBidissipativeModel();
+									((UnifiedConstitutiveModel) cm).setLabel("MLFICM_BD_DamageModel");
+									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("MLFICM_BD_DamageModel");
 									((UnifiedConstitutiveModel) cm).setFilter(filter);
 									model.add(cm);
 								}
@@ -5950,6 +6068,88 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmk0Curvature.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE))));
 					elmMaterial.addChild(elmk0Curvature);
 				}
+				
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.at)) {
+					OMElement elmMatPar = fac.createOMElement("at", "http://www.dees.ufmg.br", null);
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.at))));
+					elmMaterial.addChild(elmMatPar);
+				}
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.bt)) {
+					OMElement elmMatPar = fac.createOMElement("bt", "http://www.dees.ufmg.br", null);
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.bt))));
+					elmMaterial.addChild(elmMatPar);
+				}
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.kat)) {
+					OMElement elmMatPar = fac.createOMElement("kat", "http://www.dees.ufmg.br", null);
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.kat))));
+					elmMaterial.addChild(elmMatPar);
+				}
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.ac)) {
+					OMElement elmMatPar = fac.createOMElement("ac", "http://www.dees.ufmg.br", null);
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.at))));
+					elmMaterial.addChild(elmMatPar);
+				}
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.bc)) {
+					OMElement elmMatPar = fac.createOMElement("bc", "http://www.dees.ufmg.br", null);
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.bt))));
+					elmMaterial.addChild(elmMatPar);
+				}
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.kac)) {
+					OMElement elmMatPar = fac.createOMElement("kac", "http://www.dees.ufmg.br", null);
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.kat))));
+					elmMaterial.addChild(elmMatPar);
+				}
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.ft0)) {
+					OMElement elmMatPar = fac.createOMElement("ft0", "http://www.dees.ufmg.br", null);
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.bt))));
+					elmMaterial.addChild(elmMatPar);
+				}
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.fc0)) {
+					OMElement elmMatPar = fac.createOMElement("fc0", "http://www.dees.ufmg.br", null);
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.kat))));
+					elmMaterial.addChild(elmMatPar);
+				}
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.fte)) {
+					OMElement elmMatPar = fac.createOMElement("fte", "http://www.dees.ufmg.br", null);
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.bt))));
+					elmMaterial.addChild(elmMatPar);
+				}
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.fce)) {
+					OMElement elmMatPar = fac.createOMElement("fce", "http://www.dees.ufmg.br", null);
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.kat))));
+					elmMaterial.addChild(elmMatPar);
+				}
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.Dt0)) {
+					OMElement elmMatPar = fac.createOMElement("Dt0", "http://www.dees.ufmg.br", null);
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.bt))));
+					elmMaterial.addChild(elmMatPar);
+				}
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.Dc0)) {
+					OMElement elmMatPar = fac.createOMElement("Dc0", "http://www.dees.ufmg.br", null);
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.kat))));
+					elmMaterial.addChild(elmMatPar);
+				}
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.ct)) {
+					OMElement elmMatPar = fac.createOMElement("ct", "http://www.dees.ufmg.br", null);
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.bt))));
+					elmMaterial.addChild(elmMatPar);
+				}
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.cc)) {
+					OMElement elmMatPar = fac.createOMElement("cc", "http://www.dees.ufmg.br", null);
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.kat))));
+					elmMaterial.addChild(elmMatPar);
+				}
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.btht)) {
+					OMElement elmMatPar = fac.createOMElement("btht", "http://www.dees.ufmg.br", null);
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.bt))));
+					elmMaterial.addChild(elmMatPar);
+				}
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.bthc)) {
+					OMElement elmMatPar = fac.createOMElement("bthc", "http://www.dees.ufmg.br", null);
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.kat))));
+					elmMaterial.addChild(elmMatPar);
+				}
+				
 			}
 
 			docOutput = root;

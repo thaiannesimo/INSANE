@@ -1,0 +1,339 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.materialMedia.material;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+
+/**
+ * A class representing Damage Material.
+ * 
+ * @author Samuel Silva Penna
+ * @since May 2009
+ */
+public class BidissipativeMaterial extends Material implements Damagable, Serializable {
+
+	private static final long serialVersionUID = 1L;
+
+	/* The keys for the Map. */
+
+	/** The initial modulus of elasticity of this Material. */
+	public static final String at = "A_T";
+	public static final String bt = "B_T";
+	public static final String kat = "Ka_T";
+	
+	public static final String ac = "A_C";
+	public static final String bc = "B_C";
+	public static final String kac = "Ka_C";
+
+	public static final String alpha = "alpha";
+	
+	public static final String ft0 = "Ft_0";
+	public static final String fc0 = "Fc_0";
+	public static final String fte = "Ft_E";
+	public static final String fce = "Fc_E";
+	
+	public static final String Dt0 = "Dt_0";
+	public static final String Dc0 = "Dc_0";
+	
+	public static final String ct = "C_T";
+	public static final String cc = "C_C";
+	
+	public static final String btht = "Bth_T";
+	public static final String bthc = "Bth_C";
+	
+	/** The zero value of this Material. */
+	private static final double ZERO = 0.000000001;
+
+
+	/**
+	 * Constructs a Concrete bilinear Material.
+	 */
+	public BidissipativeMaterial() {
+		this.setLabel("BidissipativeMaterial");
+		this.setMaterialValues(new HashMap<String, Double>(18, 1));
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getPt() {
+		return getPs();
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getPt(IMatrix mat) {
+		return getPs();
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getPs() {
+		IMatrix ps = new IMatrix(6, 6);
+		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+		double e1 = e0;
+		double e2 = e0;
+		double e3 = e0;
+		double v = this.getMaterialValues(Material.POISSON).doubleValue();
+		double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
+		double g13 = (e0 * e1 * e3) / (e0 * e1 + e0 * e3 + 2.0 * v * e1 * e3);
+		double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
+
+		ps.setElement(0, 0, e1);
+		ps.setElement(0, 1, v);
+		ps.setElement(0, 2, v);
+		ps.setElement(1, 0, v);
+		ps.setElement(1, 1, e2);
+		ps.setElement(1, 2, v);
+		ps.setElement(2, 0, v);
+		ps.setElement(2, 1, v);
+		ps.setElement(2, 2, e3);
+		ps.setElement(3, 3, g12);
+		ps.setElement(4, 4, g13);
+		ps.setElement(5, 5, g23);
+
+		return ps;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getPs(IMatrix mat) {
+		IMatrix ps = new IMatrix(6, 6);
+		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+		double e1 = e0;
+		double e2 = e0;
+		double e3 = e0;
+		double v = this.getMaterialValues(Material.POISSON).doubleValue();
+		double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
+		double g13 = (e0 * e1 * e3) / (e0 * e1 + e0 * e3 + 2.0 * v * e1 * e3);
+		double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
+
+		ps.setElement(0, 0, e1);
+		ps.setElement(0, 1, v);
+		ps.setElement(0, 2, v);
+		ps.setElement(1, 0, v);
+		ps.setElement(1, 1, e2);
+		ps.setElement(1, 2, v);
+		ps.setElement(2, 0, v);
+		ps.setElement(2, 1, v);
+		ps.setElement(2, 2, e3);
+		ps.setElement(3, 3, g12);
+		ps.setElement(4, 4, g13);
+		ps.setElement(5, 5, g23);
+
+		return ps;
+	}
+
+	/**
+	 * Return the hardening/softening parameter.
+	 * @param dt damage in tension.
+	 * @return the hardening/softening parameter
+	 */
+	public double getRt(double dt) {
+		double ft0 = this.getMaterialValues(BidissipativeMaterial.ft0);
+		double fte = this.getMaterialValues(BidissipativeMaterial.fte);
+		double dt0 = this.getMaterialValues(BidissipativeMaterial.Dt0);
+		double ct = this.getMaterialValues(BidissipativeMaterial.ct);
+		double btht = this.getMaterialValues(BidissipativeMaterial.btht);
+		
+		double rt = 0.0;
+		if(dt<dt0){
+			rt = 1.0-((1.0-(fte/ft0))/(dt0*dt0))*(dt0-dt)*(dt0-dt);
+		} else{
+			rt = Math.pow(1.0-Math.pow(((dt-dt0)/(1.0-dt0)),ct),btht);
+		}
+		return rt;
+	}
+	
+	/**
+	 * Return the tangent hardening/softening parameter.
+	 * @param dt damage in tension.
+	 * @return the tangent hardening/softening parameter
+	 */
+	public double getTensionFisrtDerived(double dt) {
+		double ft0 = this.getMaterialValues(BidissipativeMaterial.ft0);
+		double fte = this.getMaterialValues(BidissipativeMaterial.fte);
+		double dt0 = this.getMaterialValues(BidissipativeMaterial.Dt0);
+		double ct = this.getMaterialValues(BidissipativeMaterial.ct);
+		double btht = this.getMaterialValues(BidissipativeMaterial.btht);
+		
+		double rt = 0.0;
+		if(dt<dt0){
+			rt = 2.0*(dt0-dt)*((1.0-(fte/ft0))/(dt0*dt0));
+		} else{
+			rt = btht*Math.pow(1.0- Math.pow((dt-dt0)/(1.0-dt0),ct),btht-1.0)*(ct* Math.pow( (dt-dt0)/(1.0-dt0), ct-1.0))*(1.0/(1-dt0));
+		}
+		return rt;
+	}
+	
+	/**
+	 * Return the tangent hardening/softening parameter.
+	 * @param dt damage in tension.
+	 * @return the tangent hardening/softening parameter
+	 */
+	public double getTensionSecondDerived(double dt) {
+		double ft0 = this.getMaterialValues(BidissipativeMaterial.ft0);
+		double fte = this.getMaterialValues(BidissipativeMaterial.fte);
+		double dt0 = this.getMaterialValues(BidissipativeMaterial.Dt0);
+		double ct = this.getMaterialValues(BidissipativeMaterial.ct);
+		double btht = this.getMaterialValues(BidissipativeMaterial.btht);
+		
+		double rt = 0.0;
+		if(dt<dt0){
+			rt = -2.0*((1.0-(fte/ft0))/(dt0*dt0));
+		} else{
+			rt = btht*(btht-1.0)*Math.pow(1.0- Math.pow((dt-dt0)/(1.0-dt0),ct),btht-2.0)*Math.pow(ct* Math.pow( (dt-dt0)/(1.0-dt0), ct-1.0),2.0)*Math.pow(1.0/(1-dt0),2.0)
+			+btht*Math.pow(1.0-(dt-dt0)/(1.0-dt0), btht-1.0)*(ct*(ct-1.0)*Math.pow((dt-dt0)/(1.0-dt0),ct-2.0))*Math.pow(1.0/(1.0-dt0),2.0);
+		}
+		return rt;
+	}
+	
+	/**
+	 * Return the hardening/softening parameter.
+	 * @param dt damage in compression.
+	 * @return the hardening/softening parameter
+	 */
+	public double getRc(double dc) {
+		double fc0 = this.getMaterialValues(BidissipativeMaterial.fc0);
+		double fce = this.getMaterialValues(BidissipativeMaterial.fce);
+		double dc0 = this.getMaterialValues(BidissipativeMaterial.Dc0);
+		double cc = this.getMaterialValues(BidissipativeMaterial.cc);
+		double bthc = this.getMaterialValues(BidissipativeMaterial.bthc);
+		
+		double rc = 0.0;
+		if(dc<dc0){
+			rc = 1.0-((1.0-(fce/fc0))/(dc0*dc0))*(dc0-dc)*(dc0-dc);
+		} else{
+			rc = Math.pow(1.0-Math.pow(((dc-dc0)/(1.0-dc0)),cc),bthc);
+			
+		}
+		return rc;
+	}
+	
+	/**
+	 * Return the tangent hardening/softening parameter.
+	 * @param dt damage in compression.
+	 * @return the tangent hardening/softening parameter
+	 */
+	public double getCompressionFisrtDerived(double dc) {
+		double fc0 = this.getMaterialValues(BidissipativeMaterial.fc0);
+		double fce = this.getMaterialValues(BidissipativeMaterial.fce);
+		double dc0 = this.getMaterialValues(BidissipativeMaterial.Dc0);
+		double cc = this.getMaterialValues(BidissipativeMaterial.cc);
+		double bthc = this.getMaterialValues(BidissipativeMaterial.bthc);
+		
+		double rc = 0.0;
+		if(dc<dc0){
+			rc = 2.0*(dc0-dc)*((1.0-(fce/fc0))/(dc0*dc0));
+		} else{
+			rc = bthc*Math.pow(1.0- Math.pow((dc-dc0)/(1.0-dc0),cc),bthc-1.0)*(cc* Math.pow( (dc-dc0)/(1.0-dc0), cc-1.0))*(1.0/(1-dc0));
+		}
+		return rc;
+	}
+	
+	/**
+	 * Return the tangent hardening/softening parameter.
+	 * @param dt damage in tension.
+	 * @return the tangent hardening/softening parameter
+	 */
+	public double getCompressionSecondDerived(double dc) {
+		double fc0 = this.getMaterialValues(BidissipativeMaterial.fc0);
+		double fce = this.getMaterialValues(BidissipativeMaterial.fce);
+		double dc0 = this.getMaterialValues(BidissipativeMaterial.Dc0);
+		double cc = this.getMaterialValues(BidissipativeMaterial.cc);
+		double bthc = this.getMaterialValues(BidissipativeMaterial.bthc);
+		
+		double rc = 0.0;
+		if(dc<dc0){
+			rc = -2.0*((1.0-(fce/fc0))/(dc0*dc0));
+		} else{
+			rc = bthc*(bthc-1.0)*Math.pow(1.0- Math.pow((dc-dc0)/(1.0-dc0),cc),bthc-2.0)*Math.pow(cc* Math.pow( (dc-dc0)/(1.0-dc0), cc-1.0),2.0)*Math.pow(1.0/(1-dc0),2.0)
+			+bthc*Math.pow(1.0-(dc-dc0)/(1.0-dc0), bthc-1.0)*(cc*(cc-1.0)*Math.pow((dc-dc0)/(1.0-dc0),cc-2.0))*Math.pow(1.0/(1.0-dc0),2.0);
+		}
+		return rc;
+	}
+	
+	/**
+	 * Return an specified secant material properties.
+	 * @param eps equivalente strain.
+	 * @return an secant material properties
+	 */
+	public double getDamageS(double eps) {
+		return 0.0;
+	}
+
+	/**
+	 * Return an specified tangent material properties.
+	 * @param eps equivalente strain.
+	 * @return an tangent material properties
+	 */
+	public double getDamageT(double eps) {
+		return 0.0;
+	}
+	
+	/**
+	 * Return an specified secant material properties.
+	 * @param eps equivalente strain.
+	 * @return an secant material properties
+	 */
+	public double getDamageS(double eps, double alpha, double betha, double ko) {
+		return 0.0;
+	}
+
+	/**
+	 * Return an specified tangent material properties.
+	 * @param eps equivalente strain.
+	 * @return an tangent material properties
+	 */
+	public double getDamageT(double eps, double alpha, double betha, double ko) {
+		return 0.0;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+		return null;
+	}
+
+	/**
+	 * The method return the getZERO.
+	 * @return the zERO
+	 */
+	public static double getZERO() {
+		return ZERO;
+	}
+
+	@Override
+	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
+		return false;
+	}
+
+}

@@ -78,7 +78,6 @@ public class UCMMultipleLoadingFunction extends UnifiedConstitutiveModel impleme
 		r.scale(0.5);
 		
 		return r;
-//		return this.mountCs(am, mat, cv);
 	}
 
 	/** {@inheritDoc} */
