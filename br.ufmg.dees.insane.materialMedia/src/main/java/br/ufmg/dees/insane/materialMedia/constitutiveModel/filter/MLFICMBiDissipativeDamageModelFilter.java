@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  */
 public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiveModelFilter implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+	protected static final long serialVersionUID = 1L;
 
 	public static final String W_T = "WT";
 
@@ -184,20 +184,13 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 				e.setValue(i, j, value);
 			}
 		}
-
-		double je = 0.0;
-		for (int i = 1; i <= 3; i++) {
-			for (int j = 1; j <= 3; j++) {
-				je = 0.5 * e.getValue(i, j) * e.getValue(i, j);
-			}
-		}
 		
 		Tensor lfp = new Tensor(3);
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
-				double dftde = 4.0 * (m * m) * je + 3.0 * (-6.0 * at * (kp * trp + kn * trn) + bt * rt) * (kp * hp + kn * hn) * delta.getValue(i, j);
+				double dftde = 4.0 * (m * m) * e.getValue(i, j) + 3.0 * (-6.0 * at * (kp * trp + kn * trn) + bt * rt) * (kp * hp + kn * hn) * delta.getValue(i, j);
 				lfp.setValue(1, i, j, dftde);
-				double dfcdeb = 4.0 * (m * m) * je + 3.0 * (6.0 * ac * (kp * trp + kn * trn) + bc * rc) * (kp * hp + kn * hn) * delta.getValue(i, j);
+				double dfcdeb = 4.0 * (m * m) * e.getValue(i, j) + 3.0 * (6.0 * ac * (kp * trp + kn * trn) + bc * rc) * (kp * hp + kn * hn) * delta.getValue(i, j);
 				lfp.setValue(2, i, j, dfcdeb);
 			}
 		}
@@ -205,6 +198,231 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		return lfp;
 	}
 
+	protected Tensor getD2ftDeDt(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
+		double wt = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_T);
+		double wc = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_C);
+
+		double e0 = mat.getMaterialValues(Material.ELASTICITY);
+		double v = mat.getMaterialValues(Material.POISSON);
+
+		double m0 = e0 / (2.0 * (1.0 + v));
+		double k0 = e0 / (3.0 * (1 - 2.0 * v));
+
+		double at = mat.getMaterialValues(BidissipativeMaterial.at);
+		double bt = mat.getMaterialValues(BidissipativeMaterial.bt);
+		double rt = ((BidissipativeMaterial)mat).getRt(wt);
+		double drtdDt = ((BidissipativeMaterial)mat).getTensionFisrtDerived(wt);
+
+		double ac = mat.getMaterialValues(BidissipativeMaterial.ac);
+		double bc = mat.getMaterialValues(BidissipativeMaterial.bc);
+		double rc = ((BidissipativeMaterial)mat).getRc(wc);
+
+		double m = (1.0 - wt) * (1.0 - wc) * m0;
+		double kp = (1.0 - wt) * k0;
+		double kn = (1.0 - wc) * k0;
+
+		Tensor strain = (Tensor) cv.get(MLFICMBiDissipativeDamageModelFilter.STRAIN_TENSOR);
+		double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
+		double trp = this.getPositiveTrace(strain);
+		double trn = this.getNegativeTrace(strain);
+		double hp = this.getHeavyside(tre);
+		double hn = this.getHeavyside(-tre);
+
+		Tensor delta = new Tensor(2);
+		delta.setElement(0, 0, 1.0);
+		delta.setElement(1, 1, 1.0);
+		delta.setElement(2, 2, 1.0);
+
+		Tensor e = new Tensor(2);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double value = strain.getValue(i, j) - delta.getValue(i, j) * (tre / 3.0);
+				e.setValue(i, j, value);
+			}
+		}
+		
+		Tensor dftdedDt = new Tensor(2);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double value = -8.0 * m0 * m0*(1.0-wt)*(1.0-wc)*(1.0-wc) * e.getValue(i, j) 
+				+ 3.0 * (-6.0 * at * (-k0 * trp) + bt * drtdDt) * (kp * hp + kn * hn) * delta.getValue(i, j)
+				+3.0*(-6.0*at*(kp*trp+kn*trn)+bt*rt)*(-k0*hp)*delta.getValue(i, j);
+				dftdedDt.setValue(i, j, value);
+			}
+		}
+
+		return dftdedDt;
+	}
+	
+	protected Tensor getD2ftDeDc(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
+		double wt = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_T);
+		double wc = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_C);
+
+		double e0 = mat.getMaterialValues(Material.ELASTICITY);
+		double v = mat.getMaterialValues(Material.POISSON);
+
+		double m0 = e0 / (2.0 * (1.0 + v));
+		double k0 = e0 / (3.0 * (1 - 2.0 * v));
+
+		double at = mat.getMaterialValues(BidissipativeMaterial.at);
+		double bt = mat.getMaterialValues(BidissipativeMaterial.bt);
+		double rt = ((BidissipativeMaterial)mat).getRt(wt);
+		double drtdDt = ((BidissipativeMaterial)mat).getTensionFisrtDerived(wt);
+
+		double ac = mat.getMaterialValues(BidissipativeMaterial.ac);
+		double bc = mat.getMaterialValues(BidissipativeMaterial.bc);
+		double rc = ((BidissipativeMaterial)mat).getRc(wc);
+
+		double m = (1.0 - wt) * (1.0 - wc) * m0;
+		double kp = (1.0 - wt) * k0;
+		double kn = (1.0 - wc) * k0;
+
+		Tensor strain = (Tensor) cv.get(MLFICMBiDissipativeDamageModelFilter.STRAIN_TENSOR);
+		double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
+		double trp = this.getPositiveTrace(strain);
+		double trn = this.getNegativeTrace(strain);
+		double hp = this.getHeavyside(tre);
+		double hn = this.getHeavyside(-tre);
+
+		Tensor delta = new Tensor(2);
+		delta.setElement(0, 0, 1.0);
+		delta.setElement(1, 1, 1.0);
+		delta.setElement(2, 2, 1.0);
+
+		Tensor e = new Tensor(2);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double value = strain.getValue(i, j) - delta.getValue(i, j) * (tre / 3.0);
+				e.setValue(i, j, value);
+			}
+		}
+		
+		Tensor dftdedDc = new Tensor(2);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double value = -8.0 * m0 * m0*(1.0-wt)*(1.0-wt)*(1.0-wc) * e.getValue(i, j) 
+				+ 3.0 * (-6.0 * at * (-k0 * trn)) * (kp * hp + kn * hn) * delta.getValue(i, j)
+				+3.0*(-6.0*at*(kp*trp+kn*trn)+bt*rt)*(-k0*hn)*delta.getValue(i, j);
+				dftdedDc.setValue(i, j, value);
+			}
+		}
+
+		return dftdedDc;
+	}
+	
+	protected Tensor getD2ctDeDt(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
+		double wt = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_T);
+		double wc = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_C);
+
+		double e0 = mat.getMaterialValues(Material.ELASTICITY);
+		double v = mat.getMaterialValues(Material.POISSON);
+
+		double m0 = e0 / (2.0 * (1.0 + v));
+		double k0 = e0 / (3.0 * (1 - 2.0 * v));
+
+		double at = mat.getMaterialValues(BidissipativeMaterial.at);
+		double bt = mat.getMaterialValues(BidissipativeMaterial.bt);
+		double rt = ((BidissipativeMaterial)mat).getRt(wt);
+		double drtdDt = ((BidissipativeMaterial)mat).getTensionFisrtDerived(wt);
+
+		double ac = mat.getMaterialValues(BidissipativeMaterial.ac);
+		double bc = mat.getMaterialValues(BidissipativeMaterial.bc);
+		double rc = ((BidissipativeMaterial)mat).getRc(wc);
+
+		double m = (1.0 - wt) * (1.0 - wc) * m0;
+		double kp = (1.0 - wt) * k0;
+		double kn = (1.0 - wc) * k0;
+
+		Tensor strain = (Tensor) cv.get(MLFICMBiDissipativeDamageModelFilter.STRAIN_TENSOR);
+		double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
+		double trp = this.getPositiveTrace(strain);
+		double trn = this.getNegativeTrace(strain);
+		double hp = this.getHeavyside(tre);
+		double hn = this.getHeavyside(-tre);
+
+		Tensor delta = new Tensor(2);
+		delta.setElement(0, 0, 1.0);
+		delta.setElement(1, 1, 1.0);
+		delta.setElement(2, 2, 1.0);
+
+		Tensor e = new Tensor(2);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double value = strain.getValue(i, j) - delta.getValue(i, j) * (tre / 3.0);
+				e.setValue(i, j, value);
+			}
+		}
+		
+		Tensor dfcdedDt = new Tensor(2);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double value = -8.0 * m0 * m0*(1.0-wt)*(1.0-wc)*(1.0-wc) * e.getValue(i, j) 
+				+ 3.0 * (6.0 * ac * (-k0 * trp)) * (kp * hp + kn * hn) * delta.getValue(i, j)
+				+3.0*(6.0*ac*(kp*trp+kn*trn)+bc*rc)*(-k0*hp)*delta.getValue(i, j);
+				dfcdedDt.setValue(i, j, value);
+			}
+		}
+
+		return dfcdedDt;
+	}
+	
+	protected Tensor getD2fcDeDc(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
+		double wt = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_T);
+		double wc = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_C);
+
+		double e0 = mat.getMaterialValues(Material.ELASTICITY);
+		double v = mat.getMaterialValues(Material.POISSON);
+
+		double m0 = e0 / (2.0 * (1.0 + v));
+		double k0 = e0 / (3.0 * (1 - 2.0 * v));
+
+		double at = mat.getMaterialValues(BidissipativeMaterial.at);
+		double bt = mat.getMaterialValues(BidissipativeMaterial.bt);
+		double rt = ((BidissipativeMaterial)mat).getRt(wt);
+		double drtdDt = ((BidissipativeMaterial)mat).getTensionFisrtDerived(wt);
+
+		double ac = mat.getMaterialValues(BidissipativeMaterial.ac);
+		double bc = mat.getMaterialValues(BidissipativeMaterial.bc);
+		double rc = ((BidissipativeMaterial)mat).getRc(wc);
+		double drcdDc = ((BidissipativeMaterial)mat).getCompressionFisrtDerived(wc);
+
+		double m = (1.0 - wt) * (1.0 - wc) * m0;
+		double kp = (1.0 - wt) * k0;
+		double kn = (1.0 - wc) * k0;
+
+		Tensor strain = (Tensor) cv.get(MLFICMBiDissipativeDamageModelFilter.STRAIN_TENSOR);
+		double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
+		double trp = this.getPositiveTrace(strain);
+		double trn = this.getNegativeTrace(strain);
+		double hp = this.getHeavyside(tre);
+		double hn = this.getHeavyside(-tre);
+
+		Tensor delta = new Tensor(2);
+		delta.setElement(0, 0, 1.0);
+		delta.setElement(1, 1, 1.0);
+		delta.setElement(2, 2, 1.0);
+
+		Tensor e = new Tensor(2);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double value = strain.getValue(i, j) - delta.getValue(i, j) * (tre / 3.0);
+				e.setValue(i, j, value);
+			}
+		}
+		
+		Tensor dfcdedDc = new Tensor(2);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double value = -8.0 * m0 * m0*(1.0-wt)*(1.0-wt)*(1.0-wc) * e.getValue(i, j) 
+				+ 3.0 * (6.0 * ac * (-k0 * trn)+bc*drcdDc) * (kp * hp + kn * hn) * delta.getValue(i, j)
+				+3.0*(6.0*ac*(kp*trp+kn*trn)+bc*rc)*(-k0*hn)*delta.getValue(i, j);
+				dfcdedDc.setValue(i, j, value);
+			}
+		}
+
+		return dfcdedDc;
+	}
+	
 	/** {@inheritDoc} */
 	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		double wt = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_T);
@@ -279,7 +497,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		return h;
 	}
 
-	private double getTensionLoadingFunction(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
+	protected double getTensionLoadingFunction(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
 		double wt = dt;
 		double wc = dc;
 
@@ -330,7 +548,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		return ft;
 	}
 
-	private double getDftDt(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
+	protected double getDftDt(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
 		double wt = dt;
 		double wc = dc;
 
@@ -383,7 +601,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		return dftdDt;
 	}
 	
-	private double getDftDc(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
+	protected double getDftDc(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
 		double wt = dt;
 		double wc = dc;
 
@@ -435,7 +653,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		return dftdDc;
 	}
 	
-	private double getD2ftDt2(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
+	protected double getD2ftDt2(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
 		double wt = dt;
 		double wc = dc;
 
@@ -490,7 +708,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		return d2ftdDt2;
 	}
 	
-	private double getD2ftDc2(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
+	protected double getD2ftDc2(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
 		double wt = dt;
 		double wc = dc;
 
@@ -543,7 +761,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		return d2ftdDc2;
 	}
 	
-	private double getD2ftDtDc(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
+	protected double getD2ftDtDc(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
 		double wt = dt;
 		double wc = dc;
 
@@ -597,7 +815,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		return d2ftdDtDc;
 	}
 	
-	private double getCompressionLoadingFunction(Material mat, double dt, double dc,HashMap<Object, Object> cv) {
+	protected double getCompressionLoadingFunction(Material mat, double dt, double dc,HashMap<Object, Object> cv) {
 		double wt = dt;
 		double wc = dc;
 
@@ -646,7 +864,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		return fc;
 	}
 
-	private double getDfcDt(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
+	protected double getDfcDt(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
 		double wt = dt;
 		double wc = dc;
 
@@ -694,7 +912,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		return dfcdDt;
 	}
 	
-	private double getDfcDc(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
+	protected double getDfcDc(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
 		double wt = dt;
 		double wc = dc;
 
@@ -745,7 +963,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		return dfcdDc;
 	}
 	
-	private double getD2fcDc2(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
+	protected double getD2fcDc2(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
 		double wt = dt;
 		double wc = dc;
 
@@ -800,7 +1018,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		return d2fcdDc2;
 	}
 	
-	private double getD2fcDt2(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
+	protected double getD2fcDt2(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
 		double wt = dt;
 		double wc = dc;
 
@@ -853,7 +1071,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		return d2fcdDt2;
 	}
 	
-	private double getD2fcDtDc(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
+	protected double getD2fcDtDc(Material mat, double dt, double dc, HashMap<Object, Object> cv) {
 		double wt = dt;
 		double wc = dc;
 
@@ -918,7 +1136,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		cv.put(MLFICMBiDissipativeDamageModelFilter.STRESS_TENSOR, stress);
 	}
 
-	private Tensor computeStressTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	protected Tensor computeStressTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double wt = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_T);
 		double wc = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_C);
 
@@ -1109,7 +1327,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 //	return stress;
 //}
 //
-//private double getDt(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+//protected double getDt(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 //	int numMaxIte = 1000;
 //	double tol = 0.000000001;
 //
@@ -1146,7 +1364,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 //	return dt;
 //}
 //
-//private double getDc(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+//protected double getDc(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 //	int numMaxIte = 1000;
 //	double tol = 0.000000001;
 //
@@ -1178,7 +1396,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 //	return dc;
 //}
 //
-//private double[] getVertexDamage(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+//protected double[] getVertexDamage(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 //	
 //	return null;
 //}
