@@ -717,6 +717,28 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 	}
 
+	
+	/**
+	 * Sets the value of this matrix to the result of multiplying itself with
+	 * matrix m1 (this = this * m1).
+	 * @param m1 the other matrix
+	 */
+	public final IMatrix mul2(IMatrix m1) {
+		if (this.numCol != m1.getNumRow()) {
+			throw (new MismatchedSizeException());
+		}
+		IMatrix aux = new IMatrix(this.numRow, m1.getNumCol());
+		aux.setZero();
+		for (int i = 0; i < this.numRow; i++) {
+			for (int j = 0; j < m1.getNumCol(); j++) {
+				for (int k = 0; k < this.numCol; k++) {
+					aux.setElement(i, j, aux.getElement(i, j) + this.matrix[i][k] * m1.getElement(k, j));
+				}
+			}
+		}
+		return aux;
+	}
+	
 	/**
 	 * Sets the value of this matrix to the result of multiplying the two
 	 * argument matrices together (this = m1 * m2).
@@ -1152,6 +1174,7 @@ public class IMatrix implements Serializable, Cloneable {
 		this.transpose(aux);
 	}
 	
+	
 	/**
 	 * Transposes this matrix in place without the creation of an auxiliary matrix.
 	 */
@@ -1170,6 +1193,19 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 	}
 
+	/**
+	 * Return the Transpose matrix.
+	 */
+	public final IMatrix transpose3() {
+		IMatrix aux = new IMatrix(this.numCol, this.numRow);
+		for (int i = 0; i < this.numRow; i++) {
+			for (int j = 0; j < this.numCol; j++) {
+				aux.setElement(j, i, this.getElement(i, j));
+			}
+		}
+		return aux;
+	}
+	
 	/**
 	 * Places the matrix values of the transpose of matrix m1 into this matrix.
 	 * @param m1 the matrix to be transposed (but not modified)

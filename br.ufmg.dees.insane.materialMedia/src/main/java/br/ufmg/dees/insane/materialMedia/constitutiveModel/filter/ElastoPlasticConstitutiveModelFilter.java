@@ -196,7 +196,7 @@ final class ReturnNotAchieved extends Exception {
 	 * @param message message
 	 */
 	ReturnNotAchieved(String message) {
-		super("Return not achieved with the" + message + "algorithm");
+		super("Return not achieved with the " + message + " algorithm");
 	}
 
 }
