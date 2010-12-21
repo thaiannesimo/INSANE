@@ -127,7 +127,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 			}
 			if (k > maxIte) {
 				conv = false;
-				throw new ReturnNotAchieved("Closest Point");
+				throw new ReturnNotAchieved(" Closest Point ");
 			} 
 			if (Math.abs(f) <= tol && r.norm() <= tol) {
 				conv = true;

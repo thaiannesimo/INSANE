@@ -535,6 +535,130 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		return dfcdedDc;
 	}
 
+	protected Tensor getD2ftDe2(Material mat, HashMap<Object, Object> cv) {
+		double wt = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_T);
+		double wc = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_C);
+
+		double e0 = mat.getMaterialValues(Material.ELASTICITY);
+		double v = mat.getMaterialValues(Material.POISSON);
+
+		double m0 = e0 / (2.0 * (1.0 + v));
+		double k0 = e0 / (3.0 * (1 - 2.0 * v));
+
+		double at = mat.getMaterialValues(BidissipativeMaterial.at);
+		double bt = mat.getMaterialValues(BidissipativeMaterial.bt);
+		double rt = ((BidissipativeMaterial) mat).getRt(wt);
+		double drtdDt = ((BidissipativeMaterial) mat).getTensionFisrtDerived(wt);
+
+		double ac = mat.getMaterialValues(BidissipativeMaterial.ac);
+		double bc = mat.getMaterialValues(BidissipativeMaterial.bc);
+		double rc = ((BidissipativeMaterial) mat).getRc(wc);
+		double drcdDc = ((BidissipativeMaterial) mat).getCompressionFisrtDerived(wc);
+
+		double m = (1.0 - wt) * (1.0 - wc) * m0;
+		double kp = (1.0 - wt) * k0;
+		double kn = (1.0 - wc) * k0;
+
+		Tensor strain = (Tensor) cv.get(MLFICMBiDissipativeDamageModelFilter.STRAIN_TENSOR);
+		double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
+		double trp = this.getPositiveTrace(strain);
+		double trn = this.getNegativeTrace(strain);
+		double hp = this.getHeavyside(tre);
+		double hn = this.getHeavyside(-tre);
+
+		Tensor delta = new Tensor(2);
+		delta.setElement(0, 0, 1.0);
+		delta.setElement(1, 1, 1.0);
+		delta.setElement(2, 2, 1.0);
+
+		Tensor e = new Tensor(2);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double value = strain.getValue(i, j) - delta.getValue(i, j) * (tre / 3.0);
+				e.setValue(i, j, value);
+			}
+		}
+
+		Tensor d2ftde2 = new Tensor(2);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				for (int k = 1; k <= 3; k++) {
+					for (int l = 1; l <= 3; l++) {
+						double value = 4.0 * m0 * m0 * (1.0 - wt) * (1.0 - wt) * (1.0 - wc) * (1.0 - wc)
+						* (0.5 * (delta.getValue(i, k) * delta.getValue(j, l) + delta.getValue(i, l) * delta.getValue(j, k)) 
+						- (1.0 / 3.0) * delta.getValue(i, j) * delta.getValue(k, l))
+						+ 3.0 * (-6.0 * at * (kp * hp+kn*hn)*delta.getValue(i, j))*delta.getValue(k,l);
+						d2ftde2.setValue(i, j,k,l, value);
+					}
+				}
+			}
+		}
+
+		return d2ftde2;
+	}
+	
+	protected Tensor getD2fcDe2(Material mat, HashMap<Object, Object> cv) {
+		double wt = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_T);
+		double wc = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_C);
+
+		double e0 = mat.getMaterialValues(Material.ELASTICITY);
+		double v = mat.getMaterialValues(Material.POISSON);
+
+		double m0 = e0 / (2.0 * (1.0 + v));
+		double k0 = e0 / (3.0 * (1 - 2.0 * v));
+
+		double at = mat.getMaterialValues(BidissipativeMaterial.at);
+		double bt = mat.getMaterialValues(BidissipativeMaterial.bt);
+		double rt = ((BidissipativeMaterial) mat).getRt(wt);
+		double drtdDt = ((BidissipativeMaterial) mat).getTensionFisrtDerived(wt);
+
+		double ac = mat.getMaterialValues(BidissipativeMaterial.ac);
+		double bc = mat.getMaterialValues(BidissipativeMaterial.bc);
+		double rc = ((BidissipativeMaterial) mat).getRc(wc);
+		double drcdDc = ((BidissipativeMaterial) mat).getCompressionFisrtDerived(wc);
+
+		double m = (1.0 - wt) * (1.0 - wc) * m0;
+		double kp = (1.0 - wt) * k0;
+		double kn = (1.0 - wc) * k0;
+
+		Tensor strain = (Tensor) cv.get(MLFICMBiDissipativeDamageModelFilter.STRAIN_TENSOR);
+		double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
+		double trp = this.getPositiveTrace(strain);
+		double trn = this.getNegativeTrace(strain);
+		double hp = this.getHeavyside(tre);
+		double hn = this.getHeavyside(-tre);
+
+		Tensor delta = new Tensor(2);
+		delta.setElement(0, 0, 1.0);
+		delta.setElement(1, 1, 1.0);
+		delta.setElement(2, 2, 1.0);
+
+		Tensor e = new Tensor(2);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double value = strain.getValue(i, j) - delta.getValue(i, j) * (tre / 3.0);
+				e.setValue(i, j, value);
+			}
+		}
+
+		Tensor d2fcde2 = new Tensor(2);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				for (int k = 1; k <= 3; k++) {
+					for (int l = 1; l <= 3; l++) {
+						double value = 4.0 * m0 * m0 * (1.0 - wt) * (1.0 - wt) * (1.0 - wc) * (1.0 - wc)
+						* (0.5 * (delta.getValue(i, k) * delta.getValue(j, l) + delta.getValue(i, l) * delta.getValue(j, k)) 
+						- (1.0 / 3.0) * delta.getValue(i, j) * delta.getValue(k, l))
+						+ 3.0 * (6.0 * ac * (kp * hp+kn*hn)*delta.getValue(i, j))*delta.getValue(k,l);
+						d2fcde2.setValue(i, j,k,l, value);
+					}
+				}
+			}
+		}
+
+		return d2fcde2;
+	}
+	
 	/** {@inheritDoc} */
 	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		double wt = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_T);
@@ -764,6 +888,60 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		+ 3.0 * k0 * trn * (6.0 * at * (kp * trp + kn * trn) - bt * rt) + alpha * kt * (rt * rt);
 
 		return dftdDc;
+	}
+	
+	protected Tensor getDftDe(Material mat, HashMap<Object, Object> cv) {
+		double wt = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_T);
+		double wc = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_C);
+
+		double e0 = mat.getMaterialValues(Material.ELASTICITY);
+		double v = mat.getMaterialValues(Material.POISSON);
+
+		double m0 = e0 / (2.0 * (1.0 + v));
+		double k0 = e0 / (3.0 * (1 - 2.0 * v));
+
+		double at = mat.getMaterialValues(BidissipativeMaterial.at);
+		double bt = mat.getMaterialValues(BidissipativeMaterial.bt);
+		double kt = mat.getMaterialValues(BidissipativeMaterial.kat);
+		double rt = ((BidissipativeMaterial) mat).getRt(wt);
+		double drtdDt = ((BidissipativeMaterial) mat).getTensionFisrtDerived(wt);
+
+		double alpha = mat.getMaterialValues(BidissipativeMaterial.alpha);
+
+		double m = (1.0 - wt) * (1.0 - wc) * m0;
+		double kp = (1.0 - wt) * k0;
+		double kn = (1.0 - wc) * k0;
+
+		Tensor strain = (Tensor) cv.get(MLFICMBiDissipativeDamageModelFilter.STRAIN_TENSOR);
+		double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
+		double trp = this.getPositiveTrace(strain);
+		double trn = this.getNegativeTrace(strain);
+		double hp = this.getHeavyside(tre);
+		double hn = this.getHeavyside(-tre);
+
+		Tensor delta = new Tensor(2);
+		delta.setElement(0, 0, 1.0);
+		delta.setElement(1, 1, 1.0);
+		delta.setElement(2, 2, 1.0);
+
+		Tensor e = new Tensor(2);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double value = strain.getValue(i, j) - delta.getValue(i, j) * (tre / 3.0);
+				e.setValue(i, j, value);
+			}
+		}
+
+		Tensor dftdDe = new Tensor(2);
+		for (int i = 1; i < 3; i++) {
+			for (int j = 1; j < 3; j++) {
+				double value = 4.0 * m0 * m0 * (1.0 - wt) * (1.0 - wt) * (1.0 - wc) * (1.0 - wc) * e.getValue(i, j) 
+				+ 3.0 * (-6.0 * at * (kp * trp + kn * trn) + bt * rt) * (kp * hp + kn * hn) * delta.getValue(i, j);
+				dftdDe.setValue(i, j, value);
+			}
+		}
+
+		return dftdDe;
 	}
 
 	protected double getD2ftDt2(Material mat, HashMap<Object, Object> cv) {
@@ -1076,6 +1254,60 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 
 		return dfcdDc;
 	}
+	
+	protected Tensor getDfcDe(Material mat, HashMap<Object, Object> cv) {
+		double wt = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_T);
+		double wc = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_C);
+
+		double e0 = mat.getMaterialValues(Material.ELASTICITY);
+		double v = mat.getMaterialValues(Material.POISSON);
+
+		double m0 = e0 / (2.0 * (1.0 + v));
+		double k0 = e0 / (3.0 * (1 - 2.0 * v));
+
+		double ac = mat.getMaterialValues(BidissipativeMaterial.ac);
+		double bc = mat.getMaterialValues(BidissipativeMaterial.bc);
+		double kc = mat.getMaterialValues(BidissipativeMaterial.kac);
+		double rc = ((BidissipativeMaterial) mat).getRc(wc);
+		double drcdDt = ((BidissipativeMaterial) mat).getTensionFisrtDerived(wc);
+
+		double alpha = mat.getMaterialValues(BidissipativeMaterial.alpha);
+
+		double m = (1.0 - wt) * (1.0 - wc) * m0;
+		double kp = (1.0 - wt) * k0;
+		double kn = (1.0 - wc) * k0;
+
+		Tensor strain = (Tensor) cv.get(MLFICMBiDissipativeDamageModelFilter.STRAIN_TENSOR);
+		double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
+		double trp = this.getPositiveTrace(strain);
+		double trn = this.getNegativeTrace(strain);
+		double hp = this.getHeavyside(tre);
+		double hn = this.getHeavyside(-tre);
+
+		Tensor delta = new Tensor(2);
+		delta.setElement(0, 0, 1.0);
+		delta.setElement(1, 1, 1.0);
+		delta.setElement(2, 2, 1.0);
+
+		Tensor e = new Tensor(2);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double value = strain.getValue(i, j) - delta.getValue(i, j) * (tre / 3.0);
+				e.setValue(i, j, value);
+			}
+		}
+
+		Tensor dfcdDe = new Tensor(2);
+		for (int i = 1; i < 3; i++) {
+			for (int j = 1; j < 3; j++) {
+				double value = 4.0 * m0 * m0 * (1.0 - wt) * (1.0 - wt) * (1.0 - wc) * (1.0 - wc) * e.getValue(i, j) 
+				+ 3.0 * (6.0 * ac * (kp * trp + kn * trn) + bc * rc) * (kp * hp + kn * hn) * delta.getValue(i, j);
+				dfcdDe.setValue(i, j, value);
+			}
+		}
+
+		return dfcdDe;
+	}
 
 	protected double getD2fcDc2(Material mat, HashMap<Object, Object> cv) {
 		double wt = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_T);
@@ -1281,7 +1513,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		// summation over the first derivatives of loading function
 		//Tension
 		IVector deltaT = new IVector(size);
-		IVector dFtde = new IVector(size);
+		IVector dFtde = am.getActiveDualInternalVariablesVector(this.getDftDe(mat, cv).getTensor());
 		double dFtdDt = this.getDftDt(mat, cv);
 		double dFtdDc = this.getDftDc(mat, cv);
 		double lT = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.INELASTIC_MULTIPLIER_T);
@@ -1295,7 +1527,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 
 		//Compression
 		IVector deltaC = new IVector(size);
-		IVector dFcde = new IVector(size);
+		IVector dFcde = am.getActiveDualInternalVariablesVector(this.getDfcDe(mat, cv).getTensor());
 		double dFcdDt = this.getDfcDt(mat, cv);
 		double dFcdDc = this.getDfcDc(mat, cv);
 		double lC = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.INELASTIC_MULTIPLIER_C);
@@ -1342,7 +1574,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		//summation over the second derivatives of loading function
 		//Tension
 		IMatrix deltaT = new IMatrix(size,size);
-		IMatrix d2ftde = new IMatrix(compliance.getNumCol(),compliance.getNumCol());
+		IMatrix d2ftde = am.reduceToMatrix(this.getD2ftDe2(mat, cv));
 		
 		IVector d2ftdedDt = am.getActiveDualInternalVariablesVector(this.getD2fcDeDt(mat, cv).getTensor());
 		IVector d2ftdedDc = am.getActiveDualInternalVariablesVector(this.getD2fcDeDt(mat, cv).getTensor());
@@ -1396,7 +1628,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		
 		//Compression
 		IMatrix deltaC = new IMatrix(size,size);
-		IMatrix d2fcde = new IMatrix(compliance.getNumCol(),compliance.getNumCol());
+		IMatrix d2fcde = am.reduceToMatrix(this.getD2fcDe2(mat, cv));
 		
 		IVector d2fcdedDt = am.getActiveDualInternalVariablesVector(this.getD2fcDeDt(mat, cv).getTensor());
 		IVector d2fcdedDc = am.getActiveDualInternalVariablesVector(this.getD2fcDeDt(mat, cv).getTensor());
@@ -1454,22 +1686,22 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 	protected IMatrix getConsistencyParameterOperator(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
 		IMatrix invA = this.getConsistentTangetModulus(am, mat, cv, previous);
 		IMatrix a  = invA.inverse();
-		IMatrix der = this.getDerivatives(am, mat, cv, previous);
+		IMatrix der = this.getFirstDerivatives(am, mat, cv, previous);
 		IMatrix derT = der.transpose3();
 		IMatrix aux = a.mul2(derT);
 		IMatrix g = der.mul2(aux);
 		return g;
 	}
 	
-	protected IMatrix getDerivatives(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
+	protected IMatrix getFirstDerivatives(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
 		IMatrix derivatives = new IMatrix(this.getNumberOfInternalVariables(),am.getNumberOfInternalVariables());
 		//Tension
-		IVector dFtde = new IVector(am.getNumberOfInternalVariables());
+		IVector dFtde = am.getActiveDualInternalVariablesVector(this.getDftDe(mat, cv).getTensor());
 		double dFtdDt = this.getDftDt(mat, cv);
 		double dFtdDc = this.getDftDc(mat, cv);
 		
 		//Compression
-		IVector dFcde = new IVector(am.getNumberOfInternalVariables());
+		IVector dFcde = am.getActiveDualInternalVariablesVector(this.getDfcDe(mat, cv).getTensor());
 		double dFcdDt = this.getDfcDt(mat, cv);
 		double dFcdDc = this.getDfcDc(mat, cv);
 	
