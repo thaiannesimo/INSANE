@@ -131,7 +131,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDTangentEquilibriu
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SIDamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SOFixedDamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SORotationalDamage;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMLFBidissipativeModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMLFBiDissipativeModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMultipleLoadingFunction;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
@@ -2865,7 +2865,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 										}
 									} else if (text.equals("MLFICM_BD_DamageModel")) {
 										if (model.getConstitutiveModel(text) == null) {
-											cm = new UCMMLFBidissipativeModel();
+											cm = new UCMMLFBiDissipativeModel();
 											((UnifiedConstitutiveModel) cm).setLabel("MLFICM_BD_DamageModel");
 											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("MLFICM_BD_DamageModel");
 											((UnifiedConstitutiveModel) cm).setFilter(filter);
@@ -3898,7 +3898,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								}
 							} else if (text.equals("MLFICM_BD_DamageModel")) {
 								if (model.getConstitutiveModel(text) == null) {
-									cm = new UCMMLFBidissipativeModel();
+									cm = new UCMMLFBiDissipativeModel();
 									((UnifiedConstitutiveModel) cm).setLabel("MLFICM_BD_DamageModel");
 									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("MLFICM_BD_DamageModel");
 									((UnifiedConstitutiveModel) cm).setFilter(filter);

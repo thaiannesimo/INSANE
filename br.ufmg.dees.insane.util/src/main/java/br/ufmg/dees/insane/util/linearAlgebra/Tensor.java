@@ -859,6 +859,26 @@ public class Tensor implements Serializable {
 	 * @param m2 a second order tensor.
 	 * @return a fourth order tensor.
 	 */
+	public Tensor ijVEC2kl(Tensor m2) {
+		Tensor r = new Tensor(4);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				for (int k = 1; k <= 3; k++) {
+					for (int l = 1; l <= 3; l++) {
+						double value = 0.5*(this.getValue(i, k) * m2.getValue(j, l)+this.getValue(i, l) * m2.getValue(j, k));
+						r.setValue(i, j, k, l, value);
+					}
+				}
+			}
+		}
+		return r;
+	}
+	
+	/**
+	 * This method return the result of a product between two second order tensor resulting in a fourth order tensor: Rijkl = Pij x Qkl.
+	 * @param m2 a second order tensor.
+	 * @return a fourth order tensor.
+	 */
 	public Tensor ikDOTkj(Tensor m2){
 		Tensor r = new Tensor(2);
 		for(int i=0;i<this.getNumRow();i++){

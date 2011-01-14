@@ -29,10 +29,11 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMLFBidissipativeModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMLFBiDissipativeModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.BidissipativeMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.util.IVectorTest;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
@@ -43,118 +44,96 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * @author Samuel Silva Penna
  * @since 24/11/2010
  */
-public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiveModelFilter implements Serializable {
+public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConstitutiveModelFilter implements Serializable {
 
 	protected static final long serialVersionUID = 1L;
-
-	public static final String W_T = "WT";
-	public static final String W_C = "WC";
-	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
-	public static final String STRESS_TENSOR = "STRESS_TENSOR";
-	public static final String INELASTIC_STRAINS = "INELASTIC_STRAINS";
-	public static final String INTERNAL_VARIABLES = "INTERNAL_VARIABLES";
-	public static final String INELASTIC_MULTIPLIER_T = "INELASTIC_MULTIPLIER_T";
-	public static final String INELASTIC_MULTIPLIER_C = "INELASTIC_MULTIPLIER_C";
-	public static final String J_ACT = "J_ACT";
 	
-	/** The tolerance used to verify plastification.*/ 
-	private final double tol = 0.00000001; 
-	/** The number maximum of iteractions.*/ 
-	private final int maxIte = 1000;
-	private boolean conv = false;
-
 	/** Constructs this Constitutive Model. */
 	public MLFICMBiDissipativeDamageModelFilter() {
 
 	}
 	
-	public void multisurfaceClosestPointProjection(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws NoReturnException {
-		// Simo and Hughes "Multisurface Closest Point" Algorithm (pags: 213,214 and 215)
-		
-		//Elastic Predictor
-		//1. Compute the elastic preditor:
-		Tensor totalStrain = new Tensor(2);
-		totalStrain.setTensor(am.getActiveInternalVariablesTensor(e));
-		Tensor inelasticStrain = new Tensor((Tensor) previous.get(MLFICMBiDissipativeDamageModelFilter.INELASTIC_STRAINS));
-		Tensor trialStrain = totalStrain.sub3(inelasticStrain);
-		cv.put(MLFICMBiDissipativeDamageModelFilter.STRAIN_TENSOR, trialStrain);
-		int jact = this.inelasticProcess(am, mat, cv, previous);
-		IVector alpha;
-		double[] dGamma;
-		int k = 0;
-		
-		//2. Check for inelastic process
-		if(jact==0){
-			//setting variables
-			cv.put(MLFICMBiDissipativeDamageModelFilter.INTERNAL_VARIABLES, INTERNAL_VARIABLES);
-			cv.put(MLFICMBiDissipativeDamageModelFilter.INELASTIC_STRAINS, inelasticStrain);
-			cv.put(MLFICMBiDissipativeDamageModelFilter.INELASTIC_MULTIPLIER_T, 0.0);
-			cv.put(MLFICMBiDissipativeDamageModelFilter.INELASTIC_MULTIPLIER_C, 0.0);
-			return;
-		} else{
-			//initializing variables
-			cv.put(MLFICMBiDissipativeDamageModelFilter.J_ACT, jact);
-			inelasticStrain = new Tensor((Tensor) previous.get(MLFICMBiDissipativeDamageModelFilter.INELASTIC_STRAINS));
-			alpha = new IVector((IVector) previous.get(SLFEPCMVonMises.ALPHA));
-			dGamma = new double[this.getNumberOfInternalVariables()];
+	
+	protected Tensor getInelasticStrainsIncrements(IVector vector, AnalysisModel am) {
+		IVector incISV = new IVector(am.getNumberOfInternalVariables());
+		for(int i=0;i<incISV.getSize();i++){
+			incISV.setElement(i, vector.getElement(i));
 		}
-		
-		
-		//General Multisurface Closest Point Projection Iteration
-		do {
-			//3.Evaluate flow rule/hardening law residuals
-			trialStrain = totalStrain.sub3(inelasticStrain);
-			
-			IMatrix d = getGeneralizedInelasticModulus(am, mat, cv, previous);
-			IVector q = d.mul(alpha.scale2(-1.0));
-			
-			IVector r = this.getResidualFlow(am, mat, cv, previous);
-			
-			//4. Check convergence
-			// checking the convergence of the process
-			jact = this.inelasticProcess(am, mat, cv, previous);
-			if (k == 0 && jact <= tol) {
-				conv = true;
-				break;
-			} 
-			else{
-				conv = false;
-			}
-			if (k > maxIte) {
-				conv = false;
-				throw new NoReturnException(" Multiplesurface Closest Point ");
-			} 
-			if (Math.abs(jact) <= tol && r.norm() <= tol) {
-				conv = true;
-				break;
-			}
-			else{
-				conv = false;
-			}
-			
-			//5. Compute elastic moduli and consistent tangent moduli
+		Tensor dep = new Tensor(2);
+		dep.setTensor(am.getActiveInternalVariablesTensor(vector));
+		return dep;
+	}
+
+	protected IVector getInternalVariblesIncrements(IVector vector, AnalysisModel am) {
+		int size = am.getNumberOfInternalVariables();
+		IVector dalpha = new IVector(getNumberOfInternalVariables());
+		for(int i = size;i<vector.getSize();i++){
+			dalpha.setElement(i-size, vector.getElement(i));
+		}
+		return dalpha;
+	}
+	
+	protected IVector getDeltaOperator(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		IVector delta = new IVector(2);
+		double[] v = new double[2];
+		int jact = (Integer) cv.get(MLFICMBiDissipativeDamageModelFilter.J_ACT);
+
+		if (jact == 0) {
+			delta.set(v);
+		} else if (jact == 1) {
+			IMatrix derivatives = this.getFirstDerivatives(am, mat, cv, previous);
+			IVector der = new IVector(derivatives.getNumCol());
+			derivatives.getRow(0, der);
 			IMatrix invA = this.getConsistentTangetModulus(am, mat, cv, previous);
 			IMatrix a = invA.inverse();
-			IMatrix g = this.getConsistencyParameterOperator(am, mat, cv, previous);
-			IMatrix invG = g.inverse();
-			
-			//6. Obtain increment to consistency parameter
-			
-			
-		
-		}while(!conv);
-		
-		Tensor stress = computeStressTensor(am, mat, cv, previous);
-		
-		
-		
-		
+			IVector r = this.getResidualFlow(am, mat, cv, previous);
+			IVector aux = a.mul(r);
+			double aux1 = der.dot(aux);
+			double ft = this.getTensionLoadingFunction(am, mat, cv, previous);
+			v[0] = ft - aux1;
+			delta.set(v);
+		} else if (jact == 2) {
+			IMatrix derivatives = this.getFirstDerivatives(am, mat, cv, previous);
+			IVector der = new IVector(derivatives.getNumCol());
+			derivatives.getRow(1, der);
+			IMatrix invA = this.getConsistentTangetModulus(am, mat, cv, previous);
+			IMatrix a = invA.inverse();
+			IVector r = this.getResidualFlow(am, mat, cv, previous);
+			IVector aux = a.mul(r);
+			double aux1 = der.dot(aux);
+			double fc = this.getCompressionLoadingFunction(am, mat, cv, previous);
+			v[1] = fc - aux1;
+			delta.set(v);
+		} else if (jact == 3) {
+			IMatrix derivatives = this.getFirstDerivatives(am, mat, cv, previous);
+			IMatrix invA = this.getConsistentTangetModulus(am, mat, cv, previous);
+			IMatrix a = invA.inverse();
+			IVector r = this.getResidualFlow(am, mat, cv, previous);
+
+			IVector derT = new IVector(derivatives.getNumCol());
+			derivatives.getRow(0, derT);
+			// Tension
+			IVector auxT = a.mul(r);
+			double aux1T = derT.dot(auxT);
+			double ft = this.getTensionLoadingFunction(am, mat, cv, previous);
+			v[0] = ft - aux1T;
+			// Compression
+			IVector derC = new IVector(derivatives.getNumCol());
+			derivatives.getRow(1, derC);
+			IVector auxC = a.mul(r);
+			double aux1C = derC.dot(auxC);
+			double fc = this.getCompressionLoadingFunction(am, mat, cv, previous);
+			v[1] = fc - aux1C;
+
+			delta.set(v);
+		}
+		return delta;
 	}
 	
 	protected int inelasticProcess(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
 		int jact=0;
-		double ft = this.getTensionLoadingFunction(mat, cv);
-		double fc = this.getCompressionLoadingFunction(mat, cv);
+		double ft = this.getTensionLoadingFunction(am, mat, cv, previous);
+		double fc = this.getCompressionLoadingFunction(am, mat, cv, previous);
 		if(ft<=0.0 && fc<=0.0){
 			jact=0;
 		}
@@ -212,6 +191,51 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		return secantTensor;
 	}
 
+	public Tensor getTangentOperator(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		Tensor tangent = this.getSecantTensor(am, mat, cv);
+		
+		IMatrix	tsa = am.reduceToMatrix(tangent); 
+		
+		IMatrix aux = this.getInelasticPotential(am, mat, cv).getTensor();
+		Tensor a = new Tensor(2);
+		IMatrix aux1 = new IMatrix(3,3);
+		aux.copySubMatrix(0, 0, 3, 3, 0, 0, aux1);
+		a.setTensor(aux1);
+		
+		Tensor b = new Tensor(2);
+		IMatrix aux2 = new IMatrix(3,3);
+		aux.copySubMatrix(0, 3, 3, 3, 0, 0, aux2);
+		b.setTensor(aux2);
+		
+		double dfcDc = this.getDfcDc(mat, cv);
+		double dfcDt = this.getDfcDt(mat, cv);
+		double dftDc = this.getDftDc(mat, cv);
+		double dftDt = this.getDftDt(mat, cv);
+		double h = dftDt*dfcDc-dftDc*dfcDt;
+		
+		Tensor dftDe = this.getDftDe(mat, cv);
+		Tensor dfcDe = this.getDftDe(mat, cv);
+		
+		Tensor aux3 = dfcDe.scale(dftDc);
+		Tensor aux4 = dftDe.scale(dfcDc);
+		aux3.sub2(aux4);
+		Tensor auxA = a.ijVEC2kl(aux3);
+		auxA.scale(1.0/h);
+		IMatrix	sa = am.reduceToMatrix(auxA); 
+		
+		Tensor aux5 = dftDe.scale(dfcDt);
+		Tensor aux6 = dfcDe.scale(dftDt);
+		aux5.sub2(aux6);
+		Tensor auxB = b.ijVEC2kl(aux5);
+		auxB.scale(1.0/h);
+		IMatrix	sb = am.reduceToMatrix(auxB); 
+		
+		tangent.sub2(auxA);
+		tangent.sub2(auxB);
+		
+		return tangent;
+	}
+	
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		double wt = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_T);
@@ -579,7 +603,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 			}
 		}
 
-		Tensor d2ftde2 = new Tensor(2);
+		Tensor d2ftde2 = new Tensor(4);
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
 				for (int k = 1; k <= 3; k++) {
@@ -641,7 +665,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 			}
 		}
 
-		Tensor d2fcde2 = new Tensor(2);
+		Tensor d2fcde2 = new Tensor(4);
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
 				for (int k = 1; k <= 3; k++) {
@@ -733,7 +757,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		return h;
 	}
 
-	protected double getTensionLoadingFunction(Material mat, HashMap<Object, Object> cv) {
+	protected double getTensionLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double wt = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_T);
 		double wc = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_C);
 
@@ -1106,7 +1130,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		return d2ftdDtDc;
 	}
 
-	protected double getCompressionLoadingFunction(Material mat, HashMap<Object, Object> cv) {
+	protected double getCompressionLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double wt = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_T);
 		double wc = (Double) cv.get(MLFICMBiDissipativeDamageModelFilter.W_C);
 
@@ -1502,7 +1526,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 			curState.setElement(i, cIneStrains.getElement(i));
 			prevState.setElement(i, pIneStrains.getElement(i));
 		}
-		i++;
+		//i++;
 		for (int j = 0; j < cIntVar.getSize(); j++) {
 			curState.setElement(i, cIntVar.getElement(j));
 			prevState.setElement(i, pIntVar.getElement(j));
@@ -1521,11 +1545,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		for (i = 0; i < dFtde.getSize(); i++) {
 			deltaT.setElement(i, dFtde.getElement(i));
 		}
-		deltaT.setElement(i + 1, dFtdDt);
-		deltaT.setElement(i + 2, dFtdDc);
+		deltaT.setElement(i, dFtdDt);
+		deltaT.setElement(i + 1, dFtdDc);
 		deltaT.scale(lT);
 
-		//Compression
+		//Compressogethion
 		IVector deltaC = new IVector(size);
 		IVector dFcde = am.getActiveDualInternalVariablesVector(this.getDfcDe(mat, cv).getTensor());
 		double dFcdDt = this.getDfcDt(mat, cv);
@@ -1534,8 +1558,8 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		for (i = 0; i < dFtde.getSize(); i++) {
 			deltaC.setElement(i, dFcde.getElement(i));
 		}
-		deltaC.setElement(i + 1, dFcdDt);
-		deltaC.setElement(i + 2, dFcdDc);
+		deltaC.setElement(i, dFcdDt);
+		deltaC.setElement(i + 1, dFcdDc);
 		deltaC.scale(lC);
 
 		IVector residualFlow = curState.add2(prevState);
@@ -1545,6 +1569,33 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		return residualFlow;
 	}
 
+	protected IMatrix getConsistentModulus(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
+		IMatrix compliance = am.reduceToMatrix(am.getComplianceTensor(mat.getPs()));
+		IMatrix generalizedInelasticModulus = this.getGeneralizedInelasticModulus(am, mat, cv, previous).inverse();
+		
+		int size = compliance.getNumCol()+generalizedInelasticModulus.getNumCol();
+		IMatrix consMod = new IMatrix(size,size);
+		consMod.setZero();
+		
+		int i = 0;
+		int j = 0;
+		for(i=0;i<compliance.getNumCol();i++){
+			for(j=0;j<compliance.getNumCol();j++){
+				consMod.setElement(i, j, compliance.getElement(i, j));
+			}
+			
+		}
+		
+		for(int n=0;n<generalizedInelasticModulus.getNumCol();n++){
+			for(int m=0;m<generalizedInelasticModulus.getNumCol();m++){
+				consMod.setElement(compliance.getNumRow()+n, compliance.getNumCol()+m, generalizedInelasticModulus.getElement(n, m));
+			}
+		}
+		
+		return consMod;
+	}
+	
+	
 	protected IMatrix getConsistentTangetModulus(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
 		IMatrix compliance = am.reduceToMatrix(am.getComplianceTensor(mat.getPs()));
 		IMatrix generalizedInelasticModulus = this.getGeneralizedInelasticModulus(am, mat, cv, previous).inverse();
@@ -1559,16 +1610,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 			for(j=0;j<compliance.getNumCol();j++){
 				heissian.setElement(i, j, compliance.getElement(i, j));
 			}
-			
 		}
-		i++;
-		j++;
-		for(int l=0;l<generalizedInelasticModulus.getNumCol();l++){
+		for(int n=0;n<generalizedInelasticModulus.getNumCol();n++){
 			for(int m=0;m<generalizedInelasticModulus.getNumCol();m++){
-				heissian.setElement(i, j, generalizedInelasticModulus.getElement(l, m));
-				j++;
+				heissian.setElement(compliance.getNumRow()+n, compliance.getNumCol()+m, generalizedInelasticModulus.getElement(n, m));
 			}
-			i++;
 		}
 		
 		//summation over the second derivatives of loading function
@@ -1578,14 +1624,14 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		
 		IVector d2ftdedDt = am.getActiveDualInternalVariablesVector(this.getD2fcDeDt(mat, cv).getTensor());
 		IVector d2ftdedDc = am.getActiveDualInternalVariablesVector(this.getD2fcDeDt(mat, cv).getTensor());
-		IMatrix d2ftdedq = new IMatrix(compliance.getNumRow(),heissian.getNumCol());
+		IMatrix d2ftdedq = new IMatrix(compliance.getNumRow(),generalizedInelasticModulus.getNumCol());
 		for (int r = 0; r < d2ftdedq.getNumRow(); r++) {
 			d2ftdedq.setElement(r, 0, d2ftdedDt.getElement(r));
 			d2ftdedq.setElement(r, 1, d2ftdedDc.getElement(r));
 		}
 		IMatrix d2ftdqde = d2ftdedq.transpose3();
 		
-		IMatrix d2ftdq2 = new IMatrix(heissian.getNumRow(),heissian.getNumCol());
+		IMatrix d2ftdq2 = new IMatrix(generalizedInelasticModulus.getNumRow(),generalizedInelasticModulus.getNumCol());
 		double d2ftdDt = this.getD2ftDt2(mat, cv);
 		double d2ftdDc = this.getD2ftDc2(mat, cv);
 		double d2ftdDtdDc = this.getD2ftDtDc(mat, cv);
@@ -1604,24 +1650,22 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 			}
 			
 		}
-		i++;
-		j++;
+//		i++;
+//		j++;
 		
-		int cont = i;
-		for (int l = 0; l < d2ftdedq.getNumRow(); l++) {
-			deltaT.setElement(cont, 0, d2ftdedq.getElement(l, 0));
-			deltaT.setElement(cont, 1, d2ftdedq.getElement(l, 1));
-			deltaT.setElement(0,cont, d2ftdqde.getElement(0,l));
-			deltaT.setElement(0,cont, d2ftdqde.getElement(1,l));
+		int cont = compliance.getNumCol();
+		for (int p = 0; p < d2ftdedq.getNumCol(); p++) {
+			deltaT.setElement(0,cont, d2ftdedq.getElement(p, 0));
+			deltaT.setElement(1,cont, d2ftdedq.getElement(p, 1));
+			deltaT.setElement(cont,0, d2ftdqde.getElement(0,p));
+			deltaT.setElement(cont,1, d2ftdqde.getElement(1,p));
 			cont++;
 		}
 		
-		for(int l=0;l<d2ftdq2.getNumRow();l++){
+		for(int n=0;n<d2ftdq2.getNumRow();n++){
 			for(int m=0;m<d2ftdq2.getNumCol();m++){
-				deltaT.setElement(i, j, d2ftdq2.getElement(l, m));
-				j++;
+				deltaT.setElement(compliance.getNumRow()+n, compliance.getNumCol()+m, d2ftdq2.getElement(n, m));
 			}
-			i++;
 		}
 		
 		deltaT.scale(lT);
@@ -1632,14 +1676,14 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		
 		IVector d2fcdedDt = am.getActiveDualInternalVariablesVector(this.getD2fcDeDt(mat, cv).getTensor());
 		IVector d2fcdedDc = am.getActiveDualInternalVariablesVector(this.getD2fcDeDt(mat, cv).getTensor());
-		IMatrix d2fcdedq = new IMatrix(compliance.getNumRow(),heissian.getNumCol());
+		IMatrix d2fcdedq = new IMatrix(compliance.getNumRow(),generalizedInelasticModulus.getNumCol());
 		for (int r = 0; r < d2fcdedq.getNumRow(); r++) {
 			d2fcdedq.setElement(r, 0, d2fcdedDt.getElement(r));
 			d2fcdedq.setElement(r, 1, d2fcdedDc.getElement(r));
 		}
 		IMatrix d2fcdqde = d2fcdedq.transpose3();
 		
-		IMatrix d2fcdq2 = new IMatrix(heissian.getNumRow(),heissian.getNumCol());
+		IMatrix d2fcdq2 = new IMatrix(generalizedInelasticModulus.getNumRow(),generalizedInelasticModulus.getNumCol());
 		double d2fcdDt = this.getD2fcDt2(mat, cv);
 		double d2fcdDc = this.getD2fcDc2(mat, cv);
 		double d2fcdDtdDc = this.getD2fcDtDc(mat, cv);
@@ -1658,24 +1702,22 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 			}
 			
 		}
-		i++;
-		j++;
+//		i++;
+//		j++;
 		
-		cont = i;
-		for (int l = 0; l < d2fcdedq.getNumRow(); l++) {
-			deltaC.setElement(cont, 0, d2fcdedq.getElement(l, 0));
-			deltaC.setElement(cont, 1, d2fcdedq.getElement(l, 1));
-			deltaC.setElement(0,cont, d2fcdqde.getElement(0,l));
-			deltaC.setElement(0,cont, d2fcdqde.getElement(1,l));
+		cont = compliance.getNumCol();
+		for (int p = 0; p < d2fcdedq.getNumCol(); p++) {
+			deltaC.setElement(0,cont, d2fcdedq.getElement(p, 0));
+			deltaC.setElement(1,cont, d2fcdedq.getElement(p, 1));
+			deltaC.setElement(cont,0, d2fcdqde.getElement(0,p));
+			deltaC.setElement(cont,1, d2fcdqde.getElement(1,p));
 			cont++;
 		}
 		
-		for(int l=0;l<d2fcdq2.getNumRow();l++){
+		for(int n=0;n<d2fcdq2.getNumRow();n++){
 			for(int m=0;m<d2fcdq2.getNumCol();m++){
-				deltaC.setElement(i, j, d2fcdq2.getElement(l, m));
-				j++;
+				deltaC.setElement(compliance.getNumRow()+n, compliance.getNumCol()+m, d2fcdq2.getElement(n, m));
 			}
-			i++;
 		}
 		
 		deltaC.scale(lC);
@@ -1694,7 +1736,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 	}
 	
 	protected IMatrix getFirstDerivatives(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
-		IMatrix derivatives = new IMatrix(this.getNumberOfInternalVariables(),am.getNumberOfInternalVariables());
+		IMatrix derivatives = new IMatrix(this.getNumberOfInternalVariables(),am.getNumberOfInternalVariables()+this.getNumberOfInternalVariables());
 		//Tension
 		IVector dFtde = am.getActiveDualInternalVariablesVector(this.getDftDe(mat, cv).getTensor());
 		double dFtdDt = this.getDftDt(mat, cv);
@@ -1706,26 +1748,29 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 		double dFcdDc = this.getDfcDc(mat, cv);
 	
 		int i = 0;
-		for (i = 0; i < derivatives.getNumCol(); i++) {
+		for (i = 0; i < dFcde.getSize(); i++) {
 			derivatives.setElement(0,i, dFtde.getElement(i));
 			derivatives.setElement(1,i, dFcde.getElement(i));
 		}
 		
-		derivatives.setElement(0, i+1, dFtdDt);
-		derivatives.setElement(0, i+2, dFtdDc);
-		derivatives.setElement(1, i+1, dFcdDt);
-		derivatives.setElement(1, i+2, dFcdDc);
+		derivatives.setElement(0, i, dFtdDt);
+		derivatives.setElement(0, i+1, dFtdDc);
+		derivatives.setElement(1, i, dFcdDt);
+		derivatives.setElement(1, i+1, dFcdDc);
 		
 		return derivatives;
 	}
-
+	
 	/** {@inheritDoc} */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor strain = new Tensor(2);
 		strain.setTensor(am.getActiveInternalVariablesTensor(e));
 		cv.put(MLFICMBiDissipativeDamageModelFilter.STRAIN_TENSOR, strain);
 
+		this.multisurfaceClosestPointProjection(e, am, mat, cv, previous);
+		
 		Tensor stress = this.computeStressTensor(am, mat, cv, previous);
+//		Tensor stress = this.getSecantTensor(am, mat, cv).ijklDOTkl((Tensor)cv.get(MLFICMBiDissipativeDamageModelFilter.STRAIN_TENSOR));
 		cv.put(MLFICMBiDissipativeDamageModelFilter.STRESS_TENSOR, stress);
 	}
 	
@@ -1850,12 +1895,18 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 	/** {@inheritDoc} */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+		Tensor t = new Tensor(2);
+		IVector v = new IVector(this.getNumberOfInternalVariables());
 		previous.put(MLFICMBiDissipativeDamageModelFilter.W_T, new Double(0.0));
 		previous.put(MLFICMBiDissipativeDamageModelFilter.W_C, new Double(0.0));
+		
+		previous.put(MLFICMBiDissipativeDamageModelFilter.INELASTIC_STRAINS, t);
+		previous.put(MLFICMBiDissipativeDamageModelFilter.INTERNAL_VARIABLES, v);
 
 		cv.put(MLFICMBiDissipativeDamageModelFilter.W_T, new Double(0.0));
 		cv.put(MLFICMBiDissipativeDamageModelFilter.W_C, new Double(0.0));
-		Tensor t = new Tensor(2);
+		cv.put(MLFICMBiDissipativeDamageModelFilter.INELASTIC_STRAINS, t);
+		cv.put(MLFICMBiDissipativeDamageModelFilter.INTERNAL_VARIABLES, v);
 		cv.put(MLFICMBiDissipativeDamageModelFilter.STRAIN_TENSOR, t);
 		cv.put(MLFICMBiDissipativeDamageModelFilter.STRESS_TENSOR, t);
 
@@ -1868,149 +1919,43 @@ public class MLFICMBiDissipativeDamageModelFilter extends OrthotropicConstitutiv
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 		previous.put(MLFICMBiDissipativeDamageModelFilter.W_T, cv.get(MLFICMBiDissipativeDamageModelFilter.W_T));
 		previous.put(MLFICMBiDissipativeDamageModelFilter.W_C, cv.get(MLFICMBiDissipativeDamageModelFilter.W_C));
+		previous.put(MLFICMBiDissipativeDamageModelFilter.INELASTIC_STRAINS, cv.get(MLFICMBiDissipativeDamageModelFilter.INELASTIC_STRAINS));
+		previous.put(MLFICMBiDissipativeDamageModelFilter.INTERNAL_VARIABLES, cv.get(MLFICMBiDissipativeDamageModelFilter.INTERNAL_VARIABLES));
+	}
+
+
+	@Override
+	protected int getInelasticProcess(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+
+	@Override
+	protected IVector getDualInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
+	@Override
+	protected IMatrix getConsistentTangentModulus(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
+	@Override
+	protected IMatrix getInelasticGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
+	@Override
+	protected IVector getConsistencyParameterIncrement(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }
-
-
-final class NoReturnException extends Exception {
-
-	private static final long serialVersionUID = 1L;
-
-	/**
-	 * Constructor.
-	 * @param message message
-	 */
-	NoReturnException(String message) {
-		super("Return not achieved with the " + message + " algorithm");
-	}
-
-}
-
-// public Tensor returnMapping(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
-//	
-// // double pDt = (Double)previous.get(MLFICMBiDissipativeDamageModelFilter.W_T);
-// // double pDc = (Double)previous.get(MLFICMBiDissipativeDamageModelFilter.W_C);
-// double pDt = 0.0;
-// double pDc = 0.0;
-// double dt = pDt;
-// double dc = pDc;
-//	
-// double lft = this.getTensionLoadingFunction(mat, pDt, pDc, cv);
-// double lfc = this.getCompressionLoadingFunction(mat, pDt, pDc, cv);
-//	
-// // //test elastic behavior
-// // if(lft<=0.0 && lfc<=0.0){
-// // dt = 0.0;
-// // dc = 0.0;
-// // cv.put(MLFICMBiDissipativeDamageModelFilter.W_T, dt);
-// // cv.put(MLFICMBiDissipativeDamageModelFilter.W_C, dc);
-// // }
-// //
-// // //test damage in tension
-// // if (lft > 0.0 && lfc <= 0.0) {
-// // dt = this.getDt(mat, cv, previous);
-// // lfc = this.getCompressionLoadingFunction(mat, dt, dc, cv);
-// // if (lfc <= 0.0) {
-// // cv.put(MLFICMBiDissipativeDamageModelFilter.W_T, dt);
-// // cv.put(MLFICMBiDissipativeDamageModelFilter.W_C, dc);
-// // }
-// // }
-// //
-// // //test damage in compression
-// // if (lft <= 0.0 && lfc > 0.0) {
-// // dc = this.getDc(mat, cv, previous);
-// // lft = this.getTensionLoadingFunction(mat, dt, dc, cv);
-// // if (lft <= 0.0) {
-// // cv.put(MLFICMBiDissipativeDamageModelFilter.W_T, dt);
-// // cv.put(MLFICMBiDissipativeDamageModelFilter.W_C, dc);
-// // }
-// // }
-//	
-// // //test damage in tension and compression
-// // if (lft > 0.0 && lfc > 0.0) {
-// // dt = this.getDc(mat, cv, previous);
-// // double auxLFT = this.getTensionLoadingFunction(mat, dt, dc, cv);
-// // if (auxLFT <= 0.0) {
-// // cv.put(MLFICMBiDissipativeDamageModelFilter.W_T, dt);
-// // cv.put(MLFICMBiDissipativeDamageModelFilter.W_C, dc);
-// // }
-// // }
-//	
-// Tensor stress = this.computeStressTensor(am, mat, cv, previous);
-// return stress;
-// }
-//
-// protected double getDt(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-// int numMaxIte = 1000;
-// double tol = 0.000000001;
-//
-// // double pDt = (Double) previous.get(MLFICMBiDissipativeDamageModelFilter.W_T);
-// // double pDc = (Double) previous.get(MLFICMBiDissipativeDamageModelFilter.W_C);
-// double pDt = 0.0;
-// double pDc = 0.0;
-// double dt = pDt;
-// double dc = pDc;
-//	
-// boolean conv = true;
-// int cont = 0;
-//
-// double f = this.getTensionLoadingFunction(mat, dt, dc, cv);
-// double fl = this.getDftDt(mat, dt, dc, cv);
-// do {
-// double delta = (f / fl);
-// dt = pDt - delta;
-// pDt = dt;
-// f = this.getTensionLoadingFunction(mat, pDt, dc, cv);
-// fl = this.getDftDt(mat, pDt, dc, cv);
-//		
-// if (Math.abs(delta) < tol && Math.abs(f) < tol) {
-// break;
-// }
-//
-// if (cont > numMaxIte) {
-// break;
-// } else {
-// cont++;
-// }
-// } while (conv);
-//
-// return dt;
-// }
-//
-// protected double getDc(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-// int numMaxIte = 1000;
-// double tol = 0.000000001;
-//
-// double pDt = (Double) previous.get(MLFICMBiDissipativeDamageModelFilter.W_T);
-// double pDc = (Double) previous.get(MLFICMBiDissipativeDamageModelFilter.W_C);
-// double dt = pDt;
-// double dc = pDc;
-//
-// boolean conv = false;
-// int cont = 0;
-//
-// do {
-// double f = this.getCompressionLoadingFunction(mat, dt, dc, cv);
-// double fl = this.getDfcDc(mat, dt, dc, cv);
-// double delta = (f / fl);
-// dc += dc - delta;
-//
-// if (Math.abs(delta) < tol && Math.abs(f) < tol) {
-// break;
-// }
-//
-// if (cont > numMaxIte) {
-// break;
-// } else {
-// cont++;
-// }
-// } while (conv);
-//
-// return dc;
-// }
-//
-// protected double[] getVertexDamage(Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-//	
-// return null;
-// }
