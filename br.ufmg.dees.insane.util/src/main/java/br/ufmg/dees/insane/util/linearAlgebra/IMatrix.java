@@ -369,6 +369,19 @@ public class IMatrix implements Serializable, Cloneable {
 			vector.setElement(j, this.matrix[row][j]);
 		}
 	}
+	
+	/**
+	 * Places the values of the specified row into the vector parameter.
+	 * @param row the target column number
+	 * @param vector the vector into which the row values will be placed
+	 */
+	public final IMatrix getRow2(int row) {
+		IMatrix m = new IMatrix(1,this.getNumCol());
+		for (int j = 0; j < numCol; j++) {
+			m.setElement(0,j, this.matrix[row][j]);
+		}
+		return m;
+	}
 
 	/**
 	 * Places the values of the specified row into the vector parameter.
@@ -1253,7 +1266,7 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 		return v;
 	}
-
+	
 	/**
 	 * Places the matrix values into a vector row by row.
 	 * @return The vector containing the matrix values row by row (but not modified)
