@@ -2871,6 +2871,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 											((UnifiedConstitutiveModel) cm).setFilter(filter);
 											model.add(cm);
 										}
+									} else if (text.equals("MLFICM_Vol_DamageModel")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new UCMMultipleLoadingFunction();
+											((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Vol_DamageModel");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("MLFICM_Vol_DamageModel");
+											((UnifiedConstitutiveModel) cm).setFilter(filter);
+											model.add(cm);
+										}
 									} else if (text.equals("MLFOCM_SCM_FD")) {
 										if (model.getConstitutiveModel(text) == null) {
 											String cmLabel = "MLFOCM_SCM_FD" + "_" + model.getGlobalAnalysisModel().getLabel();
@@ -3901,6 +3909,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 									cm = new UCMMLFBiDissipativeModel();
 									((UnifiedConstitutiveModel) cm).setLabel("MLFICM_BD_DamageModel");
 									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("MLFICM_BD_DamageModel");
+									((UnifiedConstitutiveModel) cm).setFilter(filter);
+									model.add(cm);
+								}
+							} else if (text.equals("MLFICM_Vol_DamageModel")) {
+								if (model.getConstitutiveModel(text) == null) {
+									cm = new UCMMultipleLoadingFunction();
+									((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Vol_DamageModel");
+									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("MLFICM_Vol_DamageModel");
 									((UnifiedConstitutiveModel) cm).setFilter(filter);
 									model.add(cm);
 								}

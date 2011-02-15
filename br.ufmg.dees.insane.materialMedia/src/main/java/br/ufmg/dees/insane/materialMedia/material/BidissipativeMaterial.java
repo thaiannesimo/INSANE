@@ -281,22 +281,99 @@ public class BidissipativeMaterial extends Material implements Damagable, Serial
 		return rc;
 	}
 	
+	/** 
+	 * Returns the volumetric damage.
+	 * @param ev The volumtric strain.
+	 * @return The law volumetric damage.
+	 */
+	public double volDamage(double ev) {
+		double law = 0.0;
+		double tol = 700;
+		// tension
+		if (ev > 0.0) {
+			double a = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
+			if (a > tol) {
+				a = tol;
+			}
+			law = Math.exp(-a);
+		}
+		// compression
+		if (ev <= 0.0) {
+			double a1 = Math.pow(1.0 + Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A), -this.getMaterialValues(MicroplaneMaterial.P));
+			double b1 = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.B), this.getMaterialValues(MicroplaneMaterial.Q));
+			law = (a1 + b1);
+		}
+		return law;
+	}
+	
+	/** 
+	 * Returns the deviatoric damage.
+	 * @param ed The deviatoric strain.
+	 * @return The law deviatoric damage.
+	 */
+	public double devDamage(double ed) {
+		double law = 0.0;
+		double tol = 700;
+		// tension
+		if (ed >= 0.0) {
+			double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
+			if (a > tol) {
+				a = tol;
+			}
+			law = Math.exp(-a);
+		}
+		// compression
+		if (ed < 0.0) {
+			double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A2), this.getMaterialValues(MicroplaneMaterial.P2));
+			if (a > tol) {
+				a = tol;
+			}
+			law = Math.exp(-a);
+		}
+		return law;
+	}
+	
 	/**
 	 * Return an specified secant material properties.
 	 * @param eps equivalente strain.
 	 * @return an secant material properties
 	 */
 	public double getDamageS(double eps) {
-		return 0.0;
+		return volDamage(eps);
 	}
 
+	/** 
+	 * Returns the partial derivative of the volumetric damage loading function w.r.t. their history parameters.
+	 * @param ev The volumtric strain.  
+	 * @return The partial derivative of the volumetric damage loading function w.r.t. their history parameters.
+	 */
+	public double volDamageGrad(double ev) { 
+		double volGrad = 0.0;
+		double tol = 700;
+		// tension
+		if (ev > 0.0) {
+			double a = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
+			if (a > tol) {
+				a = tol;
+			}
+			volGrad = Math.exp(-a) - Math.exp(-a) * this.getMaterialValues(MicroplaneMaterial.P1) * a;
+		}
+		// compression
+		if (ev <= 0.0) {
+			double a2 = 1.0 + Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A);
+			double b2 = Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.B);
+			volGrad = Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P)) + Math.pow(b2, this.getMaterialValues(MicroplaneMaterial.Q)) + ev * (this.getMaterialValues(MicroplaneMaterial.P) / this.getMaterialValues(MicroplaneMaterial.A)) * Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P) - 1.0) + this.getMaterialValues(MicroplaneMaterial.Q) * Math.pow(b2, this.getMaterialValues(MicroplaneMaterial.Q));
+		}
+		return volGrad;
+	}
+	
 	/**
 	 * Return an specified tangent material properties.
 	 * @param eps equivalente strain.
 	 * @return an tangent material properties
 	 */
 	public double getDamageT(double eps) {
-		return 0.0;
+		return volDamageGrad(eps) ;
 	}
 	
 	/**

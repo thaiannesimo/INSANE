@@ -170,6 +170,23 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 	}
+	
+	/**
+	 * Sets the value of this matrix to sum of itself and matrix m1.
+	 * @param m1 the other matrix
+	 */
+	public final IMatrix add2(IMatrix m1) {
+		IMatrix res = new IMatrix(this.getNumRow(),this.getNumCol());
+		if (m1.getNumRow() != this.numRow || m1.getNumCol() != this.numCol) {
+			throw (new MismatchedSizeException());
+		}
+		for (int i = 0; i < this.numRow; i++) {
+			for (int j = 0; j < this.numCol; j++) {
+				res.getMatrix()[i][j] += m1.getElement(i, j);
+			}
+		}
+		return res;
+	}
 
 	/**
 	 * Sets the value of this matrix to the matrix sum of matrices m1 and m2.

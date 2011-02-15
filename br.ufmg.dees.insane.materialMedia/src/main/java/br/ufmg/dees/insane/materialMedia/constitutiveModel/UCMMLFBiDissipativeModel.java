@@ -52,9 +52,9 @@ public class UCMMLFBiDissipativeModel extends UnifiedConstitutiveModel implement
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		int jact = (Integer)cv.get(MLFICMBiDissipativeDamageModelFilter.J_ACT);
+//		int jact = (Integer)cv.get(MLFICMBiDissipativeDamageModelFilter.J_ACT);
 		IMatrix r;
-		if(jact!=0){
+//		if(jact!=0){
 			Tensor tangentOperator; 
 			Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv)); 
 			Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
@@ -64,29 +64,23 @@ public class UCMMLFBiDissipativeModel extends UnifiedConstitutiveModel implement
 			Tensor deltaL = new Tensor(hardSoft.nmDOTnmijkl(delta));
 			tangentOperator =  new Tensor(secantOperator.add2(deltaL)); 
 			r = am.reduceToMatrix(tangentOperator); 
-			if(cv.containsKey(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX)){
-				IMatrix t = new IMatrix((IMatrix)cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
-				IMatrix tt = new IMatrix(t);
-				tt.transpose();
-				tt.mul(r);
-				tt.mul(t);
-				r = tt;
-			}
+//			IMatrix rt = new IMatrix(r);
+//			rt.transpose();
+//			r.add(rt);
+//			r.scale(0.5);
+			
 //			IMatrix	aux = am.reduceToMatrix(((MLFICMBiDissipativeDamageModelFilter)this.getFilter()).getTangentOperator(am, mat, cv)); 
 //			IMatrix rt1 = new IMatrix(aux);
 //			rt1.transpose();
 //			aux.add(rt1);
 //			aux.scale(0.5);
-			
-			IMatrix rt = new IMatrix(r);
-			rt.transpose();
-			r.add(rt);
-			r.scale(0.5);
-		}else{
-			Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv)); 
-			r = am.reduceToMatrix(secantOperator); 
-		}
-			
+//			r = aux;
+
+//		}else{
+//			Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv)); 
+//			r = am.reduceToMatrix(secantOperator); 
+//		}
+		
 		return r;
 	}
 	

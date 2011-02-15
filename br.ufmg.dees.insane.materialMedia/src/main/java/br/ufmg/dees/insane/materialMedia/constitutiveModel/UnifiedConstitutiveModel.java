@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMBiDissipativeDamageModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCAxisymmetricFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStrainFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStressFilter;
@@ -170,7 +171,11 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
 			IVector stress = am.getActiveDualInternalVariablesVector(s.getTensor());
 			return stress;
-		} else {
+		} else if (this.getFilter() instanceof MLFICMVolumetricDamageModelFilter){
+			Tensor s = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRESS_TENSOR);
+			IVector stress = am.getActiveDualInternalVariablesVector(s.getTensor());
+			return stress;
+		}else {
 			IMatrix secantTensor = this.mountCs(am, mat, cv);
 			IVector stress = secantTensor.mul(e);
 			return stress;
@@ -302,7 +307,11 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			// MLFICMBiDissipativeDamageModel = Multiple Loading Function Isotropic Constitutive Model 
 			filter = new MLFICMBiDissipativeDamageModelFilter();
 			return filter;
-		} else if(constModel.equals("MLFOCM_SCM_FD_PlaneStress")){ 
+		} else if(constModel.equals("MLFICM_Vol_DamageModel")){ 
+			// MLFICMBiDissipativeDamageModel = Multiple Loading Function Isotropic Constitutive Model 
+			filter = new MLFICMVolumetricDamageModelFilter();
+			return filter;
+		}else if(constModel.equals("MLFOCM_SCM_FD_PlaneStress")){ 
 			// MLFOCM_SCM_FD_PlaneStress = Multiple Loading Function Orthotropic Constitutive Model Fixed Direction PlaneStress
 			filter = new MLFOCMFixedSCPlaneStressFilter();
 			return filter;

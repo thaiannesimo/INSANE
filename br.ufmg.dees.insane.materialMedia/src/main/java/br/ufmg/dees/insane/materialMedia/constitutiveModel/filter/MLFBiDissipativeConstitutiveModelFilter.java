@@ -47,6 +47,7 @@ public abstract class MLFBiDissipativeConstitutiveModelFilter extends Orthotropi
 //	public static final String W_T = "WT";
 //	public static final String W_C = "WC";
 	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+	public static final String LOADING_FUNCTION_T = "LOADING_FUNCTION_T";
 	public static final String TOTAL_STRAIN_TENSOR = "TOTAL_STRAIN_TENSOR";
 	public static final String STRESS_TENSOR = "STRESS_TENSOR";
 	//public static final String ALPHA = "ALPHA";
@@ -108,16 +109,17 @@ public abstract class MLFBiDissipativeConstitutiveModelFilter extends Orthotropi
 			elasticStrain = totalStrain.sub3(inelasticStrain);
 			cv.put(MLFBiDissipativeConstitutiveModelFilter.STRAIN_TENSOR, elasticStrain);
 			
-//			Tensor stress = this.getSecantTensor(am, mat, cv).ijklDOTkl(elasticStrain);
-			Tensor stress = computeStressTensor(am, mat, cv, previous);
+			Tensor stress = this.getSecantTensor(am, mat, cv).ijklDOTkl(elasticStrain);
+//			Tensor stress = computeStressTensor(am, mat, cv, previous);
 			cv.put(MLFICMBiDissipativeDamageModelFilter.STRESS_TENSOR, stress);
 			
 			q = this.getDualInternalVariables(am, mat, cv, previous);
-			cv.put(MLFBiDissipativeConstitutiveModelFilter.DUAL_INTERNAL_VARIABLES, q);
+			IVector aux = q.add2((IVector)previous.get(MLFBiDissipativeConstitutiveModelFilter.DUAL_INTERNAL_VARIABLES));
+			cv.put(MLFBiDissipativeConstitutiveModelFilter.DUAL_INTERNAL_VARIABLES, aux);
 			
 			IVector r = this.getResidualFlow(am, mat, cv, previous);
 			
-			double fts = this.getTensionLoadingFunctionStress(am, mat, cv, previous);
+//			double fts = this.getTensionLoadingFunctionStress(am, mat, cv, previous);
 			double ft = this.getTensionLoadingFunction(am, mat, cv, previous);
 			double fc = this.getCompressionLoadingFunction(am, mat, cv, previous);
 						

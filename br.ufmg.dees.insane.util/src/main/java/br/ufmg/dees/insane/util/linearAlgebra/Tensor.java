@@ -222,6 +222,28 @@ public class Tensor implements Serializable {
 	}
 	
 	/**
+	 * Returns the scalar product of a fourth order tensor with another one of second order, resulting in a second order tensor.
+	 * @param m2 The second third order tensor.
+	 * @return the second order tensor.
+	 */
+	public Tensor klDOTklij(Tensor m2) {
+		Tensor m = new Tensor(2);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double aux = 0.0;
+				for (int k = 1; k <= 3; k++) {
+					for (int l = 1; l <= 3; l++) {
+						aux = aux + this.getValue(i, j, k, l) * m2.getValue(i, j);
+					}
+				}
+				m.setValue(i, j, aux);
+			}
+		}
+		return m;
+	}
+	
+	
+	/**
 	 * Returns the scalar product of a first order tensor with another one of fourth order, resulting in a third order tensor.
 	 * @param m1 The first order tensor.
 	 * @param m2 The fourth order tensor.
@@ -879,6 +901,27 @@ public class Tensor implements Serializable {
 	 * @param m2 a second order tensor.
 	 * @return a fourth order tensor.
 	 */
+	public Tensor ijVEC3kl(Tensor m2) {
+		Tensor r = new Tensor(4);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				for (int k = 1; k <= 3; k++) {
+					for (int l = 1; l <= 3; l++) {
+						double value = this.getValue(i, j) * m2.getValue(k, l);
+						r.setValue(i, j, k, l, value);
+					}
+				}
+			}
+		}
+		return r;
+	}
+	
+	
+	/**
+	 * This method return the result of a product between two second order tensor resulting in a fourth order tensor: Rijkl = Pij x Qkl.
+	 * @param m2 a second order tensor.
+	 * @return a fourth order tensor.
+	 */
 	public Tensor ikDOTkj(Tensor m2){
 		Tensor r = new Tensor(2);
 		for(int i=0;i<this.getNumRow();i++){
@@ -908,7 +951,7 @@ public class Tensor implements Serializable {
 								value+= this.getValue(i,j,n,m)*t.getValue(n,m,k,l);
 							}
 						}
-						r.setValue(i,j,k,l);
+						r.setValue(i,j,k,l,value);
 					}
 				}
 			}
@@ -1011,6 +1054,34 @@ public class Tensor implements Serializable {
 		}
 		r.setTensor(aux);
 
+		return r;
+	}
+	
+	/**
+	 * This method return the result of a dot product between a second order tensor and a sixth order tensor resulting in a fourth order tensor: Rijkl = Pnm x Qnmijkl.
+	 * @param m2 a sixth order tensor.
+	 * @return a sixth order tensor.
+	 */
+	public Tensor ijklpqDOTmpq(Tensor m2) {
+		Tensor r = new Tensor(5);
+
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				for (int k = 1; k <= 3; k++) {
+					for (int l = 1; l <= 3; l++) {
+						for (int n = 1; n <= 3; n++) {
+							double value = 0.0;
+							for (int p = 1; p <= 3; p++) {
+								for (int q = 1; q <= 3; q++) {
+									value += this.getValue(i, j, k, l) * m2.getValue(n, p, q);
+								}
+							}
+							r.setValue(n, i, j, k, l, value);
+						}
+					}
+				}
+			}
+		}
 		return r;
 	}
 	
