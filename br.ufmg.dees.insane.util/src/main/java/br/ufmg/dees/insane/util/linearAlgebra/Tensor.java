@@ -881,7 +881,7 @@ public class Tensor implements Serializable {
 	 * @param m2 a second order tensor.
 	 * @return a fourth order tensor.
 	 */
-	public Tensor ijVEC2kl(Tensor m2) {
+	public Tensor ijVECklSYM(Tensor m2) {
 		Tensor r = new Tensor(4);
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
@@ -901,7 +901,7 @@ public class Tensor implements Serializable {
 	 * @param m2 a second order tensor.
 	 * @return a fourth order tensor.
 	 */
-	public Tensor ijVEC3kl(Tensor m2) {
+	public Tensor ijVECkl2(Tensor m2) {
 		Tensor r = new Tensor(4);
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {

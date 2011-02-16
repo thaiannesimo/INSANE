@@ -103,14 +103,17 @@ public abstract class MLFBiDissipativeConstitutiveModelFilter extends Orthotropi
 			cv.put(MLFBiDissipativeConstitutiveModelFilter.INELASTIC_MULTIPLIER, dGamma);
 		}
 		
+		Tensor stress = computeStressTensor(am, mat, cv, previous);
+		cv.put(MLFICMBiDissipativeDamageModelFilter.STRESS_TENSOR, stress);
+		
 		//General Multisurface Closest Point Projection Iteration
 		do {
 			//3.Evaluate flow rule/hardening law residuals
 			elasticStrain = totalStrain.sub3(inelasticStrain);
 			cv.put(MLFBiDissipativeConstitutiveModelFilter.STRAIN_TENSOR, elasticStrain);
 			
-			Tensor stress = this.getSecantTensor(am, mat, cv).ijklDOTkl(elasticStrain);
-//			Tensor stress = computeStressTensor(am, mat, cv, previous);
+//			Tensor stress = this.getSecantTensor(am, mat, cv).ijklDOTkl(elasticStrain);
+			stress = computeStressTensor(am, mat, cv, previous);
 			cv.put(MLFICMBiDissipativeDamageModelFilter.STRESS_TENSOR, stress);
 			
 			q = this.getDualInternalVariables(am, mat, cv, previous);

@@ -757,9 +757,9 @@ public class MLFICMVolumetricDamageModelFilter extends OrthotropicConstitutiveMo
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
 				double a = 2.0 * m0 * (1.0 - wc) * e.getValue(i, j) + k0 * trp * delta.getValue(i, j);
-				m.setValue(1, i, j, a);
+				m.setValue(1, i, j, -a);
 				double b = 2.0 * m0 * (1.0 - wt) * e.getValue(i, j) + k0 * trn * delta.getValue(i, j);
-				m.setValue(2, i, j, b);
+				m.setValue(2, i, j, -b);
 			}
 		}
 		
@@ -774,12 +774,12 @@ public class MLFICMVolumetricDamageModelFilter extends OrthotropicConstitutiveMo
 		double hn = this.getHeavyside(-tre);
 		
 		Tensor n = new Tensor(3);
-		n.setElement(0, 0, -1.0);
-		n.setElement(1, 1, 0.0);
-		n.setElement(2, 2, 0.0);
-		n.setElement(0, 3, 0.0);
-		n.setElement(1, 4, -1.0);
-		n.setElement(2, 5, 0.0);
+		n.setElement(0, 0, hp);
+		n.setElement(1, 1, hp);
+		n.setElement(2, 2, hp);
+		n.setElement(0, 3, hn);
+		n.setElement(1, 4, hn);
+		n.setElement(2, 5, hn);
 		n.setElement(0, 6, 0.0);
 		n.setElement(1, 7, 0.0);
 		n.setElement(2, 8, 0.0);
@@ -848,8 +848,8 @@ public class MLFICMVolumetricDamageModelFilter extends OrthotropicConstitutiveMo
 		cv.put(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR, strain);
 		
 		this.unLoadLaw(e, am, mat, cv, previous);  
-		double wt = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_P);
-		double wc = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_N);
+//		double wt = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_P);
+//		double wc = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_N);
 //		if(wt>0){
 //			System.out.println("wt: "+wt+" wc: "+wc);
 //		}

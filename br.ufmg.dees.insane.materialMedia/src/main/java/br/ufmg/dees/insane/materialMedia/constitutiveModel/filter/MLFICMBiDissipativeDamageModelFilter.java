@@ -174,13 +174,13 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		Tensor aux3 = dfcDe.scale(dftDc);
 		Tensor aux4 = dftDe.scale(dfcDc);
 		aux3.sub2(aux4);
-		Tensor auxA = a.ijVEC3kl(aux3);
+		Tensor auxA = a.ijVECkl2(aux3);
 		auxA.scale(1.0/h);
 		
 		Tensor aux5 = dftDe.scale(dfcDt);
 		Tensor aux6 = dfcDe.scale(dftDt);
 		aux5.sub2(aux6);
-		Tensor auxB = b.ijVEC3kl(aux5);
+		Tensor auxB = b.ijVECkl2(aux5);
 		auxB.scale(1.0/h);
 		
 		tangent.sub2(auxA);
@@ -431,15 +431,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		strain.setTensor(am.getActiveInternalVariablesTensor(e));
 		cv.put(MLFICMBiDissipativeDamageModelFilter.STRAIN_TENSOR, strain);
 		
-//		this.closestPointProjection(e, am, mat, cv, previous);
-//		this.multisurfaceClosestPointProjection(e, am, mat, cv, previous);
+		this.multisurfaceClosestPointProjection(e, am, mat, cv, previous);
 		
-
-		this.unLoadLaw(e, am, mat, cv, previous);
-		
-		Tensor stress = this.getSecantTensor(am, mat, cv).ijklDOTkl(strain);
-		Tensor stress2 = this.computeStressTensor(am, mat, cv, previous);
-		cv.put(MLFICMBiDissipativeDamageModelFilter.STRESS_TENSOR, stress2);
+//		this.unLoadLaw(e, am, mat, cv, previous);
+//		Tensor stress2 = this.computeStressTensor(am, mat, cv, previous);
+//		cv.put(MLFICMBiDissipativeDamageModelFilter.STRESS_TENSOR, stress2);
 	}
 	
 	/**
