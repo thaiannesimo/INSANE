@@ -57,9 +57,12 @@ public class OnePointConstModelTest extends TestCase {
 		am = new TimoPoint();
 //		mat = new LinearElasticIsotropic(100, 10, .2);
 		mat = new LinearElasticIsotropic();
-        mat.setMaterialValues(Material.ELASTICITY, 100);
-        mat.setMaterialValues(Material.SHEAR_MODULUS, 10);
+        mat.setMaterialValues(Material.ELASTICITY, 100.0);
+        mat.setMaterialValues(Material.SHEAR_MODULUS, 10.0);
         mat.setMaterialValues(Material.POISSON, 0.2);
+		mat.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
+		mat.setMaterialValues(Material.DENSITY, 0.0001);
+        
 		p = new IPoint3d(0, 10, 20);
 		cm = new OnePointConstModel();
 		ep = new HashMap<Object, Object>(2);
@@ -113,7 +116,9 @@ public class OnePointConstModelTest extends TestCase {
 		resp.setElement(5, 5, 10000.0);
 		for (int i = 0; i < 6; i++) {
 			for (int j = 0; j < 6; j++) {
-				assertEquals("error", resp.getElement(i, j), cm.mountCt(am, mat, ep, pr).getElement(i, j), 0.0001);
+				double r = resp.getElement(i, j);
+				double c =  cm.mountCt(am, mat, ep, pr).getElement(i, j);
+				assertEquals("error", r,c, 0.0001);
 			}
 		}
 	}

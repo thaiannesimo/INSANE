@@ -46,7 +46,7 @@ public class LinearElasticIsotropicTest extends TestCase {
         mat.setMaterialValues(Material.ELASTICITY, 100.0);
         mat.setMaterialValues(Material.SHEAR_MODULUS, 5.0);
         mat.setMaterialValues(Material.POISSON, 0.2);
-        mat.setMaterialValues(Material.SHEAR_FACTOR, 0.2);
+        mat.setMaterialValues(Material.SHEAR_FACTOR, 6.0);
 		ep = new IMatrix(3, 3);
 		ep.setElement(0, 0, 0.1);
 		ep.setElement(0, 1, 0.1);
