@@ -41,7 +41,12 @@ public class LinearElasticIsotropicTest extends TestCase {
 	/** {@inheritDoc} */
 	@Override
 	public void setUp() {
-		mat = new LinearElasticIsotropic(100.0, 5.0, .2, 6.0);
+//		mat = new LinearElasticIsotropic(100.0, 5.0, .2, 6.0);
+		mat = new LinearElasticIsotropic();
+        mat.setMaterialValues(Material.ELASTICITY, 100.0);
+        mat.setMaterialValues(Material.SHEAR_MODULUS, 5.0);
+        mat.setMaterialValues(Material.POISSON, 0.2);
+        mat.setMaterialValues(Material.SHEAR_FACTOR, 0.2);
 		ep = new IMatrix(3, 3);
 		ep.setElement(0, 0, 0.1);
 		ep.setElement(0, 1, 0.1);

@@ -45,55 +45,7 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
 	 */
 	public LinearElasticIsotropic() {
 		this.setLabel("LinearElasticIsotropic");
-		this.setMaterialValues(new HashMap<String, Double>(4));
-		double elasticity = 1.0;
-		double poisson = 0.2;
-		double shearModulus = elasticity / (2.0 * (1.0 + poisson));
-		this.setMaterialValues(Material.ELASTICITY, elasticity);
-		this.setMaterialValues(Material.POISSON, poisson);
-		this.setMaterialValues(Material.SHEAR_MODULUS, shearModulus);
-		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
-		this.setMaterialValues(Material.THERMAL_COEFF, 0.0);
-		this.setMaterialValues(Material.DENSITY, 0.0001);
-		
-	}
-
-
-	/**
-	 * Constructs a Linear Elastic Isotropic Material and sets its label to 
-	 * "LinearElasticIsotropic", its elasticity modulus to elast, its poisson 
-	 * ratio to ni, its shear modulus to shearmod and its shear factor to 1.
-	 * @param elast elast
-	 * @param shearmod shearmod
-	 * @param ni ni
-	 */
-	public LinearElasticIsotropic(double elast, double shearmod, double ni) {
-		this.setLabel("LinearElasticIsotropic");
-		this.setMaterialValues(new HashMap<String, Double>(4));
-		this.setMaterialValues(Material.ELASTICITY, elast);
-		this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
-		this.setMaterialValues(Material.POISSON, ni);
-		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
-		this.setMaterialValues(Material.DENSITY, 0.0001);
-	}
-
-	/**
-	 * Constructs a Linear Elastic Isotropic Material and sets its label to 
-	 * "LinearElasticIsotropic", its elasticity modulus to elast, its poisson 
-	 * ratio to ni, its shear modulus to shearmod and its SHEAR_FACTOR.
-	 * @param elast elast
-	 * @param shearmod shearmod
-	 * @param ni ni
-	 * @param shearfactor shearfactor
-	 */
-	public LinearElasticIsotropic(double elast, double shearmod, double ni, double shearfactor) {
-		this.setLabel("LinearElasticIsotropic");
-		this.setMaterialValues(new HashMap<String, Double>(8));
-		this.setMaterialValues(Material.ELASTICITY, elast);
-		this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
-		this.setMaterialValues(Material.POISSON, ni);
-		this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
-		this.setMaterialValues(Material.DENSITY, 0.0001);
+		this.setMaterialValues(new HashMap<String, Double>(6));		
 	}
 
 	/**
@@ -106,15 +58,15 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
 	 * @param shearfactor shearfactor
 	 * @param thermalcoeff thermalcoeff
 	 */
-	public LinearElasticIsotropic(double elast, double shearmod, double ni, double shearfactor, double thermalcoeff) {
+	public LinearElasticIsotropic(double elast, double shearmod, double ni, double shearfactor, double thermalcoeff, double density) {
 		this.setLabel("LinearElasticIsotropic");
-		this.setMaterialValues(new HashMap<String, Double>(8));
+		this.setMaterialValues(new HashMap<String, Double>(6));
 		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
 		this.setMaterialValues(Material.POISSON, ni);
 		this.setMaterialValues(Material.THERMAL_COEFF, thermalcoeff);
 		this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
-		this.setMaterialValues(Material.DENSITY, 0.0001);
+		this.setMaterialValues(Material.DENSITY, density);
 	}
 	
 

@@ -36,7 +36,9 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -83,7 +85,11 @@ public class MfreeParametricTest extends TestCase {
 	@Override
 	protected void setUp() throws Exception {
 		pd = new MfreeParametric();
-        mat = new LinearElasticIsotropic(3.0e7, 11538462.0, 0.3);
+//        mat = new LinearElasticIsotropic(3.0e7, 11538462.0, 0.3);
+		mat = new LinearElasticIsotropic();
+        mat.setMaterialValues(Material.ELASTICITY, 3.0e7);
+        mat.setMaterialValues(Material.SHEAR_MODULUS, 11538462.0);
+        mat.setMaterialValues(Material.POISSON, 0.3);
         mat.setLabel("mat1");        
         am = new PlaneStressMfree();
 

@@ -55,7 +55,11 @@ public class OnePointConstModelTest extends TestCase {
 	@Override
 	protected void setUp() throws Exception {
 		am = new TimoPoint();
-		mat = new LinearElasticIsotropic(100, 10, .2);
+//		mat = new LinearElasticIsotropic(100, 10, .2);
+		mat = new LinearElasticIsotropic();
+        mat.setMaterialValues(Material.ELASTICITY, 100);
+        mat.setMaterialValues(Material.SHEAR_MODULUS, 10);
+        mat.setMaterialValues(Material.POISSON, 0.2);
 		p = new IPoint3d(0, 10, 20);
 		cm = new OnePointConstModel();
 		ep = new HashMap<Object, Object>(2);

@@ -386,7 +386,13 @@ public class ParserMeshToFem {
 				double ni = meshMat.getMaterialValues(MeshMaterial.POISSON);
 				double shearfactor = meshMat.getMaterialValues(MeshMaterial.THERMAL_COEFF);
 				double thermalcoeff = meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
-				mat = new LinearElasticIsotropic(elast, shearmod, ni, shearfactor, thermalcoeff);
+//				mat = new LinearElasticIsotropic(elast, shearmod, ni, shearfactor, thermalcoeff);
+				mat = new LinearElasticIsotropic();
+		        mat.setMaterialValues(Material.ELASTICITY, elast);
+		        mat.setMaterialValues(Material.SHEAR_MODULUS, shearmod);
+		        mat.setMaterialValues(Material.POISSON, ni);
+		        mat.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
+		        mat.setMaterialValues(Material.THERMAL_COEFF, thermalcoeff);
 				mat.setLabel(meshMat.getLabel());
 
 			} else if (meshMatMedia.equals("PolarLinearElasticIsotropic")) {

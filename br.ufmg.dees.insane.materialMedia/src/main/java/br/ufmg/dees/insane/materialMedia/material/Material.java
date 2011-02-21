@@ -243,7 +243,6 @@ public abstract class Material implements Serializable {
 	 */
 	public static ArrayList<Material> getInstanciables() {
 		ArrayList<Material> imats = new ArrayList<Material>();
-		imats.add(new Anisotropic());
 		imats.add(new BilinearPlasticIsotropic());
 		imats.add(new ConcreteCarreira());
 		imats.add(new ConcreteEC2());
@@ -251,7 +250,7 @@ public abstract class Material implements Serializable {
 		imats.add(new ConcreteNB1());
 		imats.add(new ConcreteSun1993());
 		imats.add(new Leukart());
-		imats.add(new LinearElasticIsotropic());
+		imats.add(new LinearElasticIsotropic(0.0,0.0,0.0,0.0,0.0,0.0));
 		imats.add(new LinearElasticOrthotropic());
 		imats.add(new LinearPlasticIsotropic());
 		imats.add(new Ozbolt());

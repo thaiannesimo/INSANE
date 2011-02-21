@@ -57,8 +57,10 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
 	 * @param f_t
 	 */
 	public ConcreteCohesiveCrack(double elast, double shearmod, double ni, double G_f, double f_t) {
-		super(elast, shearmod, ni);
-		// TODO Auto-generated constructor stub
+//		super(elast, shearmod, ni);
+		this.setMaterialValues(ConcreteCohesiveCrack.ELASTICITY, elast);
+		this.setMaterialValues(ConcreteCohesiveCrack.SHEAR_MODULUS, shearmod);
+		this.setMaterialValues(ConcreteCohesiveCrack.POISSON, ni);
 		this.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, G_f);
 		this.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, f_t);
 		this.setLabel("ConcreteCohesiveCrack");
@@ -74,8 +76,11 @@ public class ConcreteCohesiveCrack extends LinearElasticIsotropic {
 	 */
 	public ConcreteCohesiveCrack(double elast, double shearmod, double ni,
 			double thermalcoeff, double G_f, double f_t) {
-		super(elast, shearmod, ni, thermalcoeff);
-		// TODO Auto-generated constructor stub
+//		super(elast, shearmod, ni, thermalcoeff);
+		this.setMaterialValues(ConcreteCohesiveCrack.ELASTICITY, elast);
+		this.setMaterialValues(ConcreteCohesiveCrack.SHEAR_MODULUS, shearmod);
+		this.setMaterialValues(ConcreteCohesiveCrack.POISSON, ni);
+		this.setMaterialValues(ConcreteCohesiveCrack.THERMAL_COEFF, thermalcoeff);
 		this.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, G_f);
 		this.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, f_t);
 		this.setLabel("ConcreteCohesiveCrack");

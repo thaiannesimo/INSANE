@@ -109,6 +109,10 @@ public class FramedStaticLinearAnalysis extends Combinable implements Serializab
 		//setting the defaut Material
 		this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
 		this.setMaterialValues("Material", Material.ELASTICITY , 2.0e8);
+		this.setMaterialValues("Material", Material.POISSON , 0.2);
+		this.setMaterialValues("Material", Material.SHEAR_MODULUS , 8.3333333e7);
+		this.setMaterialValues("Material", Material.SHEAR_FACTOR , 1.0);
+		this.setMaterialValues("Material", Material.THERMAL_COEFF , 0.0);
 		
 		super.setProblemDriver(new Frame());
 		super.setLoadings(new ArrayList<Loading>());
