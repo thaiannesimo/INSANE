@@ -156,7 +156,6 @@ public class Parametric extends SolidMech {
 			}
 		}
 		return e1;
-
 	}
 
 	/** {@inheritDoc} */

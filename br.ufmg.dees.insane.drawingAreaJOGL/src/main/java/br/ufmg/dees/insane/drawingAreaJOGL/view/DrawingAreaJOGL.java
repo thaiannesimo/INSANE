@@ -1103,7 +1103,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		int winY = realY;
 
 		gl.glReadBuffer(GL.GL_FRONT);
-		FloatBuffer buffer = FloatBuffer.allocate(3);
+		FloatBuffer buffer = FloatBuffer.allocate(1);
 		gl.glReadPixels(winX, winY, 1, 1, GL.GL_DEPTH_COMPONENT, GL.GL_FLOAT, buffer);
 		float[] pixels = new float[3];
 		pixels = buffer.array();

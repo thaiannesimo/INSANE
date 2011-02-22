@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMBiDissipativeDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDamageModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDeviatoricDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCAxisymmetricFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStrainFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStressFilter;
@@ -307,11 +308,13 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			// MLFICMBiDissipativeDamageModel = Multiple Loading Function Isotropic Constitutive Model 
 			filter = new MLFICMBiDissipativeDamageModelFilter();
 			return filter;
-		} else if(constModel.equals("MLFICM_Vol_DamageModel")){ 
-			// MLFICMBiDissipativeDamageModel = Multiple Loading Function Isotropic Constitutive Model 
+		} else if(constModel.equals("MLFICM_Volumetric_DamageModel")){ 
 			filter = new MLFICMVolumetricDamageModelFilter();
 			return filter;
-		}else if(constModel.equals("MLFOCM_SCM_FD_PlaneStress")){ 
+		} else if(constModel.equals("MLFICM_Volumetric_Deviatoric_DamageModel")){ 
+			filter = new MLFICMVolumetricDeviatoricDamageModelFilter();
+			return filter;
+		} else if(constModel.equals("MLFOCM_SCM_FD_PlaneStress")){ 
 			// MLFOCM_SCM_FD_PlaneStress = Multiple Loading Function Orthotropic Constitutive Model Fixed Direction PlaneStress
 			filter = new MLFOCMFixedSCPlaneStressFilter();
 			return filter;

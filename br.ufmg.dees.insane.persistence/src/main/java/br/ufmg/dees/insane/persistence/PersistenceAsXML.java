@@ -2339,6 +2339,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.KAPPA_0_C, Double.parseDouble(text));
 						}
+						
+						// Read "<KAPPA_0_D ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0_D"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ExponentialDamage.KAPPA_0_D, Double.parseDouble(text));
+						}
 
 						// Read "<E2 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E2"));
@@ -2381,6 +2388,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.BETHA_C, Double.parseDouble(text));
 						}
+						
+						// Read "<Betha_D ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha_D"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ExponentialDamage.BETHA_D, Double.parseDouble(text));
+						}
 
 						// Read "<Aph ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph"));
@@ -2401,6 +2415,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.ALPHA_C, Double.parseDouble(text));
+						}
+						
+						// Read "<Aph_D ...>" used in materials DamageMaterial
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph_D"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(ExponentialDamage.ALPHA_D, Double.parseDouble(text));
 						}
 
 						// Read "<KAPPA_0 ...>" used in materials DamageMaterial
@@ -2871,11 +2892,19 @@ public class PersistenceAsXML implements Persistence, Observer {
 											((UnifiedConstitutiveModel) cm).setFilter(filter);
 											model.add(cm);
 										}
-									} else if (text.equals("MLFICM_Vol_DamageModel")) {
+									} else if (text.equals("MLFICM_Volumetric_DamageModel")) {
 										if (model.getConstitutiveModel(text) == null) {
 											cm = new UCMMultipleLoadingFunction();
-											((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Vol_DamageModel");
-											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("MLFICM_Vol_DamageModel");
+											((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Volumetric_DamageModel");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("MLFICM_Volumetric_DamageModel");
+											((UnifiedConstitutiveModel) cm).setFilter(filter);
+											model.add(cm);
+										}
+									} else if (text.equals("MLFICM_Volumetric_Deviatoric_DamageModel")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new UCMMultipleLoadingFunction();
+											((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Volumetric_Deviatoric_DamageModel");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("MLFICM_Volumetric_Deviatoric_DamageModel");
 											((UnifiedConstitutiveModel) cm).setFilter(filter);
 											model.add(cm);
 										}
@@ -3912,11 +3941,19 @@ public class PersistenceAsXML implements Persistence, Observer {
 									((UnifiedConstitutiveModel) cm).setFilter(filter);
 									model.add(cm);
 								}
-							} else if (text.equals("MLFICM_Vol_DamageModel")) {
+							} else if (text.equals("MLFICM_Volumetric_DamageModel")) {
 								if (model.getConstitutiveModel(text) == null) {
 									cm = new UCMMultipleLoadingFunction();
-									((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Vol_DamageModel");
-									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("MLFICM_Vol_DamageModel");
+									((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Volumetric_DamageModel");
+									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("MLFICM_Volumetric_DamageModel");
+									((UnifiedConstitutiveModel) cm).setFilter(filter);
+									model.add(cm);
+								}
+							} else if (text.equals("MLFICM_Volumetric_Deviatoric_DamageModel")) {
+								if (model.getConstitutiveModel(text) == null) {
+									cm = new UCMMultipleLoadingFunction();
+									((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Volumetric_Deviatoric_DamageModel");
+									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("MLFICM_Volumetric_Deviatoric_DamageModel");
 									((UnifiedConstitutiveModel) cm).setFilter(filter);
 									model.add(cm);
 								}

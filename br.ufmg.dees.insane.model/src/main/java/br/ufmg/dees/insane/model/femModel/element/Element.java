@@ -685,7 +685,6 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach 
 	 * @return The cartesian nodal coordinates matrix.
 	 */
 	public IMatrix getLocalCartesianNodalCoordsMatrix() {
-
 		return this.getAnalysisModel().getLocalCartesianNodalCoordsMatrix(this.getGlobalCartesianNodalCoordsMatrix());
 	}
 
@@ -914,7 +913,6 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach 
 		IVector n = shape.getShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix());
 		IMatrix c = this.getCartesianNodalCoordsMatrix();
 		return analysisModel.getAlmansiInternalVariables(d, d2, n, c, u);
-
 	}
 
 	/**
