@@ -141,6 +141,7 @@ public class MfreeParametricTest extends TestCase {
         shp = new Q4();
         mfmodel.add(shp);
         id = new Rectangle(3,3);
+        id.setWeightFunction(wf);
         
         // the field nodes
 //    	mfnodes = new TreeSet<MfreeNode>();
@@ -216,6 +217,10 @@ public class MfreeParametricTest extends TestCase {
 				}
 				System.out.println();
 			}
+			
+			// Checking random values
+			assertEquals("*** Error: getC at ke(1,1) ***", 545661., ke.getElement(1, 1), 0.001);
+			
 //			MfreeNode n1 = mfnodes.get(3);
 //			System.out.println("mfnode # " + n1.getLabel() + " equation[0] = " + n1.getNodeValues(MfreeNode.EQUATIONS).getIntPointValue(0));
 //			System.out.println("mfnode # " + n1.getLabel() + " equation[1] = " + n1.getNodeValues(MfreeNode.EQUATIONS).getIntPointValue(1));
@@ -223,7 +228,7 @@ public class MfreeParametricTest extends TestCase {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		
+				
 /*
     	c.setElement(0,0,42.24);  c.setElement(0,1,48.8);   c.setElement(0,2,48.8);   c.setElement(0,3,-18.24);
     	c.setElement(0,4,42.8);   c.setElement(0,5,11.2);   c.setElement(0,6,-5.76);  c.setElement(0,7,17.2);

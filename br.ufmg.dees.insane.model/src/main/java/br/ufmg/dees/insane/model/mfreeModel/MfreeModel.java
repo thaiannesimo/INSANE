@@ -269,7 +269,7 @@ public class MfreeModel extends FemModel {
 		while (k.hasNext()) {
 			Node node = k.next();
 			node.clearDOFLables();
-//			((MfreeNode) node).setSupportDomain(((MfreeNode) node).findNodeSupportDomain(mfNodes));
+			((MfreeNode) node).setSupportDomain(((MfreeNode) node).findNodeSupportDomain(mfNodes));
 		}
 
 		ListIterator<Element> j = getElementsList().listIterator();
