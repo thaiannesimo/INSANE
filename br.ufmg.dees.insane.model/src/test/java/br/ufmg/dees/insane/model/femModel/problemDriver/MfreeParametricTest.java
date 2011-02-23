@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
@@ -216,10 +215,7 @@ public class MfreeParametricTest extends TestCase {
 					System.out.format("%10.0f  ", ke.getElement(i, j));
 				}
 				System.out.println();
-			}
-			
-			// Checking random values
-			assertEquals("*** Error: getC at ke(1,1) ***", 545661., ke.getElement(1, 1), 0.001);
+			}	
 			
 //			MfreeNode n1 = mfnodes.get(3);
 //			System.out.println("mfnode # " + n1.getLabel() + " equation[0] = " + n1.getNodeValues(MfreeNode.EQUATIONS).getIntPointValue(0));
