@@ -115,7 +115,7 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends OrthotropicCons
 				for (int k = 1; k <= 3; k++) {
 					for (int l = 1; l <= 3; l++) {
 						double value = 2.0 * m * (0.5 * (delta.getValue(i, k) * delta.getValue(j, l) + delta.getValue(i, l) * delta.getValue(j, k))) 
-						+ (kp * hp + kn * hn - (2.0 / 3.0) * m0*(1.0 - wvp)*(1.0 - wvn)) * delta.getValue(i, j) * delta.getValue(k, l);
+						+ (kp * hp + kn * hn - (2.0 / 3.0) * m) * delta.getValue(i, j) * delta.getValue(k, l);
 						secantTensor.setValue(i, j, k, l, value);
 					}
 				}
@@ -177,6 +177,15 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends OrthotropicCons
 		double hp = this.getHeavyside(tre);
 		double hn = this.getHeavyside(-tre);
 		
+		Tensor n = new Tensor(3);
+		n.setValue(1, 1, 1, hp);
+		n.setValue(1, 2, 2, hp);
+		n.setValue(1, 3, 3, hp);
+		n.setValue(2, 1, 1, hn);
+		n.setValue(2, 2, 2, hn);
+		n.setValue(2, 3, 3, hn);
+
+		
 		Tensor delta = new Tensor(2);
 		delta.setElement(0, 0, 1.0);
 		delta.setElement(1, 1, 1.0);
@@ -190,23 +199,23 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends OrthotropicCons
 			}
 		}
 		
-		Tensor n = new Tensor(3);
-		n.setValue(1, 1, 1, hp);
-		n.setValue(1, 2, 2, hp);
-		n.setValue(1, 3, 3, hp);
-		n.setValue(2, 1, 1, hn);
-		n.setValue(2, 2, 2, hn);
-		n.setValue(2, 3, 3, hn);
-
-		n.setValue(3, 1, 1, e.getValue(1, 1));
-		n.setValue(3, 1, 2, e.getValue(1, 2));
-		n.setValue(3, 1, 3, e.getValue(1, 3));
-		n.setValue(3, 2, 1, e.getValue(2, 1));
-		n.setValue(3, 2, 2, e.getValue(2, 2));
-		n.setValue(3, 2, 3, e.getValue(2, 3));
-		n.setValue(3, 3, 1, e.getValue(3, 1));
-		n.setValue(3, 3, 2, e.getValue(3, 2));
-		n.setValue(3, 3, 3, e.getValue(3, 3));
+		double ee = e.ijDOTij(e).getElement(0, 0);
+		double jt;
+		if(ee>0.0){
+			jt = 0.5*1.0/(Math.sqrt(ee));
+		}else{
+			jt = 0.0;
+		}
+		
+		n.setValue(3, 1, 1, jt * e.getValue(1, 1));
+		n.setValue(3, 1, 2, jt * e.getValue(1, 2));
+		n.setValue(3, 1, 3, jt * e.getValue(1, 3));
+		n.setValue(3, 2, 1, jt * e.getValue(2, 1));
+		n.setValue(3, 2, 2, jt * e.getValue(2, 2));
+		n.setValue(3, 2, 3, jt * e.getValue(2, 3));
+		n.setValue(3, 3, 1, jt * e.getValue(3, 1));
+		n.setValue(3, 3, 2, jt * e.getValue(3, 2));
+		n.setValue(3, 3, 3, jt * e.getValue(3, 3));
 		
 		return n;
 	}
@@ -467,7 +476,7 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends OrthotropicCons
 			}
 		}
 		
-		r = Math.sqrt(0.5*e.ijDOTij(e).getElement(0, 0));
+		r = Math.sqrt(e.ijDOTij(e).getElement(0, 0));
 		
 		return r;
 	}
