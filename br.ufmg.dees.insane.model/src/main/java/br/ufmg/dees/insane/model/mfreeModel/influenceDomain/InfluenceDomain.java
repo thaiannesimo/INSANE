@@ -107,12 +107,13 @@ public interface InfluenceDomain {
 	public abstract void setLabel(String label);
 
 	/** Gets The influence domain's label.
+	 * @return Returns the label of this influence domain.
 	 */
 	public abstract String getLabel();
 
 	/**
 	 * Sets the weight function.
-	 * @param weightFunction the weight function to set.
+	 * @param wf The weight function to set.
 	 */
 	public abstract void setWeightFunction(WeightFunction wf);
 

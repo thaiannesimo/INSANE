@@ -74,6 +74,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
 	/**
 	 * Constructs a free node given a Node.
+	 * @param n Node used to construct a mesh free node.
 	 */
 	public MfreeNode(Node n) {
 		super(n);
@@ -255,12 +256,13 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 	}
 	
 	/** {@inheritDoc} */
-	public int compareTo(MfreeNode x) throws ClassCastException {
+	public int compareTo(MfreeNode x) { //throws ClassCastException {
 		//		public int compareTo(Object x) throws ClassCastException {
 		//		return this.getLabel().compareTo(((MfreeNode) x).getLabel());
 		// TODO Should explore better ways to compare two nodes
-		if (!(x instanceof MfreeNode))
+		if (!(x instanceof MfreeNode)) {
 			throw new ClassCastException("A Mesh Free Node object expected.");
+		}
 		return this.getLabel().compareToIgnoreCase(x.getLabel());
 //		return this.hashCode() - x.hashCode();
 	}

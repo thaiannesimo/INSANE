@@ -90,15 +90,12 @@ public interface Cell {
 	
 	/**
 	 * Finds this cell's local number of equations.
-	 * @param sd The ArrayList containing the mesh free nodes comprising this cell support domain.
 	 * @return This cell's local number of equations.
 	 */
 	public abstract int[] getCellLocalEquationsNumber();
 	
 	/**
 	 * Finds this cell's local number of equations.
-	 * @param sd The ArrayList containing the mesh free nodes comprising this cell support domain.
-	 * @return This cell's local number of equations.
 	 */
 	public abstract void setCellLocalEquations();
 	

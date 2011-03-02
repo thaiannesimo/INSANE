@@ -113,7 +113,7 @@ public class MfreeModel extends FemModel {
 	
 	/**
 	 * Sets the MfreeModel's Influence Domains list.
-	 * @param c The cells list.
+	 * @param id The cells list.
 	 */
 //	public void setInfluenceDomainList(TreeSet<InfluenceDomain> id) {
 //		this.influenceDomains = id;
@@ -124,6 +124,7 @@ public class MfreeModel extends FemModel {
 	
 	/**
 	 * Returns an Influence Domain by its label on the list of Influence Domains.
+	 * @param label The label of this influence domain.
 	 * @return The Influence Domain.
 	 */
 	// TODO Try to implement a binary search algorithm
@@ -149,6 +150,7 @@ public class MfreeModel extends FemModel {
 
 	/**
 	 * Removes an Influence Domain by its label from the list of Influence Domains.
+	 * @param a The influence domain to be removed.
 	 */
 	public void remove(InfluenceDomain a) {
 //		Iterator<InfluenceDomain> idIterator = influenceDomains.iterator();
@@ -182,7 +184,7 @@ public class MfreeModel extends FemModel {
 
 	/**
 	 * Adds a Mesh Free Node to its corresponding list.
-	 * @param id The mesh free node to add.
+	 * @param node The mesh free node to add.
 	 */
 	public void add(MfreeNode node) {
 		this.mfNodes.add(node);
@@ -190,6 +192,7 @@ public class MfreeModel extends FemModel {
 
 	/**
 	 * Removes a Mesh Free node by its label from its list.
+	 * @param a The node to be removed.
 	 */
 	public void remove(MfreeNode a) {
 //		Iterator<MfreeNode> nodeIterator = mfNodes.iterator();
