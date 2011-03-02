@@ -341,6 +341,8 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 		Representation repr = this.getRepresentation();
 		repr.init();
 		repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(), this.getMaterial());
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables()));
 	}
 
 	/** {@inheritDoc} */
@@ -372,6 +374,9 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 		degenerationValues = map;
 	}
 	
+	/**
+	 * @param map map
+	 */
 	public void setDegenerationValues2(HashMap<String, Double> map) {
 		this.area = map.get(Degeneration.AREA);
 		this.height = map.get(Degeneration.HEIGHT);
@@ -384,6 +389,10 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 		this.degenerationValues = map;
 	}
 	
+	/**
+	 * @param s label
+	 * @param value value
+	 */
 	public void setDegenerationValues2(String s, Double value) {
 		if (s.equals(Degeneration.AREA)) {
 			this.area = value;

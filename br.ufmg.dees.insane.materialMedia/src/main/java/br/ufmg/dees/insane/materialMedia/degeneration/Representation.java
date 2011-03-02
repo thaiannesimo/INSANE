@@ -142,9 +142,9 @@ public class Representation implements Serializable {
 		return cartesianCoords;
 	}
 
-	/** 
+	/**
 	 * Sets the natural coords of this Representation.
-	 * @param naturalcoords The naturalcoords to set.
+	 * @param cartesianCoords coords.
 	 */
 	public void setCartesianCoords(IPoint3d cartesianCoords) {
 		this.cartesianCoords = cartesianCoords;

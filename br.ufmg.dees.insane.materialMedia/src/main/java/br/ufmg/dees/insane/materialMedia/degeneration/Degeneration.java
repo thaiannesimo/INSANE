@@ -298,7 +298,8 @@ public abstract class Degeneration implements Serializable {
 	 * Returns the Internal Variables in a provided material point.
 	 * @param mplabel The material point.
 	 * @param dgintvar The degeneration internal variables vector.
-	 * @return sigma The IVector containing the InternalVariables in a provided material point.
+	 * @param mp material point.
+	 * @return vector.
 	 */
 	public IVector getMPInternalVariables(String mplabel, IVector dgintvar, MaterialPoint mp) {
 		IMatrix pointCoords = new IMatrix(3, 1);

@@ -46,33 +46,32 @@ public class BidissipativeMaterial extends Material implements Damagable, Serial
 	/* The keys for the Map. */
 
 	/** The initial modulus of elasticity of this Material. */
-	public static final String at = "A_T";
-	public static final String bt = "B_T";
-	public static final String kat = "Ka_T";
+	public static final String A_T = "A_T";
+	public static final String B_T = "B_T";
+	public static final String KA_T = "Ka_T";
 
-	public static final String ac = "A_C";
-	public static final String bc = "B_C";
-	public static final String kac = "Ka_C";
+	public static final String A_C = "A_C";
+	public static final String B_C = "B_C";
+	public static final String KA_C = "Ka_C";
 
-	public static final String alpha = "alpha";
+	public static final String ALPHA = "alpha";
 
-	public static final String ft0 = "Ft_0";
-	public static final String fc0 = "Fc_0";
-	public static final String fte = "Ft_E";
-	public static final String fce = "Fc_E";
+	public static final String F_T_0 = "F0t";
+	public static final String F_C_0 = "F0c";
+	public static final String F_T_E = "Ft_E";
+	public static final String F_C_E = "Fc_E";
 
-	public static final String Dt0 = "Dt_0";
-	public static final String Dc0 = "Dc_0";
+	public static final String D_T_0 = "Dt_0";
+	public static final String D_C_0 = "Dc_0";
 
-	public static final String ct = "C_T";
-	public static final String cc = "C_C";
+	public static final String C_T = "C_T";
+	public static final String C_C = "C_C";
 
-	public static final String btht = "Bth_T";
-	public static final String bthc = "Bth_C";
-	
+	public static final String BTH_T = "Bth_T";
+	public static final String BTH_C = "Bth_C";
+
 	/** The zero value of this Material. */
 	private static final double ZERO = 0.000000001;
-
 
 	/**
 	 * Constructs a Concrete bilinear Material.
@@ -87,7 +86,7 @@ public class BidissipativeMaterial extends Material implements Damagable, Serial
 	public IMatrix getPt() {
 		return getPs();
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt(IMatrix mat) {
@@ -122,7 +121,7 @@ public class BidissipativeMaterial extends Material implements Damagable, Serial
 
 		return ps;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPs(IMatrix mat) {
@@ -158,130 +157,128 @@ public class BidissipativeMaterial extends Material implements Damagable, Serial
 	 * @return the hardening/softening parameter
 	 */
 	public double getRt(double dt) {
-		double ft0 = this.getMaterialValues(BidissipativeMaterial.ft0);
-		double fte = this.getMaterialValues(BidissipativeMaterial.fte);
-		double dt0 = this.getMaterialValues(BidissipativeMaterial.Dt0);
-		double ct = this.getMaterialValues(BidissipativeMaterial.ct);
-		double btht = this.getMaterialValues(BidissipativeMaterial.btht);
-		
+		double ft0 = this.getMaterialValues(BidissipativeMaterial.F_T_0);
+		double fte = this.getMaterialValues(BidissipativeMaterial.F_T_E);
+		double dt0 = this.getMaterialValues(BidissipativeMaterial.D_T_0);
+		double ct = this.getMaterialValues(BidissipativeMaterial.C_T);
+		double btht = this.getMaterialValues(BidissipativeMaterial.BTH_T);
+
 		double rt = 0.0;
-		if(dt<dt0){
-			rt = 1.0-((1.0-(fte/ft0))/(dt0*dt0))*(dt0-dt)*(dt0-dt);
-		} else{
-			rt = Math.pow(1.0-Math.pow(((dt-dt0)/(1.0-dt0)),ct),btht);
+		if (dt < dt0) {
+			rt = 1.0 - ((1.0 - (fte / ft0)) / (dt0 * dt0)) * (dt0 - dt) * (dt0 - dt);
+		} else {
+			rt = Math.pow(1.0 - Math.pow(((dt - dt0) / (1.0 - dt0)), ct), btht);
 		}
 		return rt;
 	}
-	
+
 	/**
 	 * Return the tangent hardening/softening parameter.
 	 * @param dt damage in tension.
 	 * @return the tangent hardening/softening parameter
 	 */
 	public double getTensionFisrtDerived(double dt) {
-		double ft0 = this.getMaterialValues(BidissipativeMaterial.ft0);
-		double fte = this.getMaterialValues(BidissipativeMaterial.fte);
-		double dt0 = this.getMaterialValues(BidissipativeMaterial.Dt0);
-		double ct = this.getMaterialValues(BidissipativeMaterial.ct);
-		double btht = this.getMaterialValues(BidissipativeMaterial.btht);
-		
+		double ft0 = this.getMaterialValues(BidissipativeMaterial.F_T_0);
+		double fte = this.getMaterialValues(BidissipativeMaterial.F_T_E);
+		double dt0 = this.getMaterialValues(BidissipativeMaterial.D_T_0);
+		double ct = this.getMaterialValues(BidissipativeMaterial.C_T);
+		double btht = this.getMaterialValues(BidissipativeMaterial.BTH_T);
+
 		double rt = 0.0;
-		if(dt<dt0){
-			rt = 2.0*(dt0-dt)*((1.0-(fte/ft0))/(dt0*dt0));
-		} else{
-			rt = btht*Math.pow(1.0- Math.pow((dt-dt0)/(1.0-dt0),ct),btht-1.0)*(ct* Math.pow( (dt-dt0)/(1.0-dt0), ct-1.0))*(1.0/(1-dt0));
+		if (dt < dt0) {
+			rt = 2.0 * (dt0 - dt) * ((1.0 - (fte / ft0)) / (dt0 * dt0));
+		} else {
+			rt = btht * Math.pow(1.0 - Math.pow((dt - dt0) / (1.0 - dt0), ct), btht - 1.0) * (ct * Math.pow((dt - dt0) / (1.0 - dt0), ct - 1.0)) * (1.0 / (1 - dt0));
 		}
 		return rt;
 	}
-	
+
 	/**
 	 * Return the tangent hardening/softening parameter.
 	 * @param dt damage in tension.
 	 * @return the tangent hardening/softening parameter
 	 */
 	public double getTensionSecondDerived(double dt) {
-		double ft0 = this.getMaterialValues(BidissipativeMaterial.ft0);
-		double fte = this.getMaterialValues(BidissipativeMaterial.fte);
-		double dt0 = this.getMaterialValues(BidissipativeMaterial.Dt0);
-		double ct = this.getMaterialValues(BidissipativeMaterial.ct);
-		double btht = this.getMaterialValues(BidissipativeMaterial.btht);
-		
+		double ft0 = this.getMaterialValues(BidissipativeMaterial.F_T_0);
+		double fte = this.getMaterialValues(BidissipativeMaterial.F_T_E);
+		double dt0 = this.getMaterialValues(BidissipativeMaterial.D_T_0);
+		double ct = this.getMaterialValues(BidissipativeMaterial.C_T);
+		double btht = this.getMaterialValues(BidissipativeMaterial.BTH_T);
+
 		double rt = 0.0;
-		if(dt<dt0){
-			rt = -2.0*((1.0-(fte/ft0))/(dt0*dt0));
-		} else{
-			rt = btht*(btht-1.0)*Math.pow(1.0- Math.pow((dt-dt0)/(1.0-dt0),ct),btht-2.0)*Math.pow(ct* Math.pow( (dt-dt0)/(1.0-dt0), ct-1.0),2.0)*Math.pow(1.0/(1-dt0),2.0)
-			+btht*Math.pow(1.0-(dt-dt0)/(1.0-dt0), btht-1.0)*(ct*(ct-1.0)*Math.pow((dt-dt0)/(1.0-dt0),ct-2.0))*Math.pow(1.0/(1.0-dt0),2.0);
+		if (dt < dt0) {
+			rt = -2.0 * ((1.0 - (fte / ft0)) / (dt0 * dt0));
+		} else {
+			rt = btht * (btht - 1.0) * Math.pow(1.0 - Math.pow((dt - dt0) / (1.0 - dt0), ct), btht - 2.0) * Math.pow(ct * Math.pow((dt - dt0) / (1.0 - dt0), ct - 1.0), 2.0) * Math.pow(1.0 / (1 - dt0), 2.0) + btht * Math.pow(1.0 - (dt - dt0) / (1.0 - dt0), btht - 1.0) * (ct * (ct - 1.0) * Math.pow((dt - dt0) / (1.0 - dt0), ct - 2.0)) * Math.pow(1.0 / (1.0 - dt0), 2.0);
 		}
 		return rt;
 	}
-	
+
 	/**
 	 * Return the hardening/softening parameter.
-	 * @param dt damage in compression.
+	 * @param dc damage in compression.
 	 * @return the hardening/softening parameter
 	 */
 	public double getRc(double dc) {
-		double fc0 = this.getMaterialValues(BidissipativeMaterial.fc0);
-		double fce = this.getMaterialValues(BidissipativeMaterial.fce);
-		double dc0 = this.getMaterialValues(BidissipativeMaterial.Dc0);
-		double cc = this.getMaterialValues(BidissipativeMaterial.cc);
-		double bthc = this.getMaterialValues(BidissipativeMaterial.bthc);
-		
+		double fc0 = this.getMaterialValues(BidissipativeMaterial.F_C_0);
+		double fce = this.getMaterialValues(BidissipativeMaterial.F_C_E);
+		double dc0 = this.getMaterialValues(BidissipativeMaterial.D_C_0);
+		double cc = this.getMaterialValues(BidissipativeMaterial.C_C);
+		double bthc = this.getMaterialValues(BidissipativeMaterial.BTH_C);
+
 		double rc = 0.0;
-		if(dc<dc0){
-			rc = 1.0-((1.0-(fce/fc0))/(dc0*dc0))*(dc0-dc)*(dc0-dc);
-		} else{
-			rc = Math.pow(1.0-Math.pow(((dc-dc0)/(1.0-dc0)),cc),bthc);
-			
+		if (dc < dc0) {
+			rc = 1.0 - ((1.0 - (fce / fc0)) / (dc0 * dc0)) * (dc0 - dc) * (dc0 - dc);
+		} else {
+			rc = Math.pow(1.0 - Math.pow(((dc - dc0) / (1.0 - dc0)), cc), bthc);
+
 		}
 		return rc;
 	}
-	
+
 	/**
 	 * Return the tangent hardening/softening parameter.
-	 * @param dt damage in compression.
+	 * @param dc damage in compression.
 	 * @return the tangent hardening/softening parameter
 	 */
 	public double getCompressionFisrtDerived(double dc) {
-		double fc0 = this.getMaterialValues(BidissipativeMaterial.fc0);
-		double fce = this.getMaterialValues(BidissipativeMaterial.fce);
-		double dc0 = this.getMaterialValues(BidissipativeMaterial.Dc0);
-		double cc = this.getMaterialValues(BidissipativeMaterial.cc);
-		double bthc = this.getMaterialValues(BidissipativeMaterial.bthc);
-		
+		double fc0 = this.getMaterialValues(BidissipativeMaterial.F_C_0);
+		double fce = this.getMaterialValues(BidissipativeMaterial.F_C_E);
+		double dc0 = this.getMaterialValues(BidissipativeMaterial.D_C_0);
+		double cc = this.getMaterialValues(BidissipativeMaterial.C_C);
+		double bthc = this.getMaterialValues(BidissipativeMaterial.BTH_C);
+
 		double rc = 0.0;
-		if(dc<dc0){
-			rc = 2.0*(dc0-dc)*((1.0-(fce/fc0))/(dc0*dc0));
-		} else{
-			rc = bthc*Math.pow(1.0- Math.pow((dc-dc0)/(1.0-dc0),cc),bthc-1.0)*(cc* Math.pow( (dc-dc0)/(1.0-dc0), cc-1.0))*(1.0/(1-dc0));
+		if (dc < dc0) {
+			rc = 2.0 * (dc0 - dc) * ((1.0 - (fce / fc0)) / (dc0 * dc0));
+		} else {
+			rc = bthc * Math.pow(1.0 - Math.pow((dc - dc0) / (1.0 - dc0), cc), bthc - 1.0) * (cc * Math.pow((dc - dc0) / (1.0 - dc0), cc - 1.0)) * (1.0 / (1 - dc0));
 		}
 		return rc;
 	}
-	
+
 	/**
 	 * Return the tangent hardening/softening parameter.
-	 * @param dt damage in tension.
+	 * @param dc damage in tension.
 	 * @return the tangent hardening/softening parameter
 	 */
 	public double getCompressionSecondDerived(double dc) {
-		double fc0 = this.getMaterialValues(BidissipativeMaterial.fc0);
-		double fce = this.getMaterialValues(BidissipativeMaterial.fce);
-		double dc0 = this.getMaterialValues(BidissipativeMaterial.Dc0);
-		double cc = this.getMaterialValues(BidissipativeMaterial.cc);
-		double bthc = this.getMaterialValues(BidissipativeMaterial.bthc);
-		
+		double fc0 = this.getMaterialValues(BidissipativeMaterial.F_C_0);
+		double fce = this.getMaterialValues(BidissipativeMaterial.F_C_E);
+		double dc0 = this.getMaterialValues(BidissipativeMaterial.D_C_0);
+		double cc = this.getMaterialValues(BidissipativeMaterial.C_C);
+		double bthc = this.getMaterialValues(BidissipativeMaterial.BTH_C);
+
 		double rc = 0.0;
-		if(dc<dc0){
-			rc = -2.0*((1.0-(fce/fc0))/(dc0*dc0));
-		} else{
-			rc = bthc*(bthc-1.0)*Math.pow(1.0- Math.pow((dc-dc0)/(1.0-dc0),cc),bthc-2.0)*Math.pow(cc* Math.pow( (dc-dc0)/(1.0-dc0), cc-1.0),2.0)*Math.pow(1.0/(1-dc0),2.0)
-			+bthc*Math.pow(1.0-(dc-dc0)/(1.0-dc0), bthc-1.0)*(cc*(cc-1.0)*Math.pow((dc-dc0)/(1.0-dc0),cc-2.0))*Math.pow(1.0/(1.0-dc0),2.0);
+		if (dc < dc0) {
+			rc = -2.0 * ((1.0 - (fce / fc0)) / (dc0 * dc0));
+		} else {
+			rc = bthc * (bthc - 1.0) * Math.pow(1.0 - Math.pow((dc - dc0) / (1.0 - dc0), cc), bthc - 2.0) * Math.pow(cc * Math.pow((dc - dc0) / (1.0 - dc0), cc - 1.0), 2.0) * Math.pow(1.0 / (1 - dc0), 2.0) + bthc * Math.pow(1.0 - (dc - dc0) / (1.0 - dc0), bthc - 1.0) * (cc * (cc - 1.0) * Math.pow((dc - dc0) / (1.0 - dc0), cc - 2.0)) * Math.pow(1.0 / (1.0 - dc0), 2.0);
 		}
 		return rc;
 	}
-	
-	/** 
+
+	/**
 	 * Returns the volumetric damage.
 	 * @param ev The volumtric strain.
 	 * @return The law volumetric damage.
@@ -305,8 +302,8 @@ public class BidissipativeMaterial extends Material implements Damagable, Serial
 		}
 		return law;
 	}
-	
-	/** 
+
+	/**
 	 * Returns the deviatoric damage.
 	 * @param ed The deviatoric strain.
 	 * @return The law deviatoric damage.
@@ -332,7 +329,7 @@ public class BidissipativeMaterial extends Material implements Damagable, Serial
 		}
 		return law;
 	}
-	
+
 	/**
 	 * Return an specified secant material properties.
 	 * @param eps equivalente strain.
@@ -342,12 +339,14 @@ public class BidissipativeMaterial extends Material implements Damagable, Serial
 		return volDamage(eps);
 	}
 
-	/** 
-	 * Returns the partial derivative of the volumetric damage loading function w.r.t. their history parameters.
-	 * @param ev The volumtric strain.  
-	 * @return The partial derivative of the volumetric damage loading function w.r.t. their history parameters.
+	/**
+	 * Returns the partial derivative of the volumetric damage loading function w.r.t. their history
+	 * parameters.
+	 * @param ev The volumtric strain.
+	 * @return The partial derivative of the volumetric damage loading function w.r.t. their history
+	 *         parameters.
 	 */
-	public double volDamageGrad(double ev) { 
+	public double volDamageGrad(double ev) {
 		double volGrad = 0.0;
 		double tol = 700;
 		// tension
@@ -366,29 +365,36 @@ public class BidissipativeMaterial extends Material implements Damagable, Serial
 		}
 		return volGrad;
 	}
-	
+
 	/**
 	 * Return an specified tangent material properties.
 	 * @param eps equivalente strain.
 	 * @return an tangent material properties
 	 */
 	public double getDamageT(double eps) {
-		return volDamageGrad(eps) ;
+		return volDamageGrad(eps);
 	}
+
 	
-	/**
-	 * Return an specified secant material properties.
-	 * @param eps equivalente strain.
-	 * @return an secant material properties
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.material.Damagable#getDamageS(double, double, double, double)
+	 * @param eps eqv strain
+	 * @param alpha alpha
+	 * @param betha betha
+	 * @param ko strain limit
+	 * @return value.
 	 */
 	public double getDamageS(double eps, double alpha, double betha, double ko) {
 		return 0.0;
 	}
 
-	/**
-	 * Return an specified tangent material properties.
-	 * @param eps equivalente strain.
-	 * @return an tangent material properties
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.material.Damagable#getDamageT(double, double, double, double)
+	 * @param eps eqv strain
+	 * @param alpha alpha
+	 * @param betha betha
+	 * @param ko strain limit
+	 * @return value.
 	 */
 	public double getDamageT(double eps, double alpha, double betha, double ko) {
 		return 0.0;

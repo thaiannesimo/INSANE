@@ -107,9 +107,8 @@ public class CrossSection extends Degeneration implements Serializable {
 			mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
 			IVector strains  = this.getMPInternalVariables(mpt.getLabel(), v);
 			mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, strains);
-			if(mpt.getCm() instanceof UnifiedConstitutiveModel){
-				((UnifiedConstitutiveModel)mpt.getCm()).getFilter().updateConstitutivesVariables(v, 
-						mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
+			if (mpt.getCm() instanceof UnifiedConstitutiveModel) {
+				((UnifiedConstitutiveModel) mpt.getCm()).getFilter().updateConstitutivesVariables(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
 			}
 		}
 		IMatrix aux = this.mountCs();

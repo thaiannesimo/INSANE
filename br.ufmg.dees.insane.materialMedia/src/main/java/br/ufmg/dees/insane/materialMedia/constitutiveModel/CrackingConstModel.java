@@ -40,133 +40,124 @@ public abstract class CrackingConstModel extends ConstitutiveModel implements ja
 
 	private static final long serialVersionUID = 1L;
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see
-	 * br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees
-	 * .insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material,
-	 * java.util.HashMap)
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @return matrix.
 	 */
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see
-	 * br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees
-	 * .insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material,
-	 * java.util.HashMap)
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @return matrix.
 	 */
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see
-	 * br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees
-	 * .insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material,
-	 * java.util.HashMap)
+	
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @return matrix.
 	 */
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#
-	 * mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector,
-	 * br.ufmg.dees.insane.analysisModel.AnalysisModel,
-	 * br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.linearAlgebra.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	 * @param e vector
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param pr pr
+	 * @return vector.
 	 */
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see
-	 * br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.
-	 * insane.analysisModel.AnalysisModel)
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.analysisModel.AnalysisModel)
+	 * @param am am.
+	 * @throws AnalysisModelNotValid exception.
 	 */
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {
 		// TODO Auto-generated method stub
-
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see
-	 * br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.
-	 * insane.materialMedia.material.Material)
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.materialMedia.material.Material)
+	 * @param mat mat.
+	 * @throws MaterialNotValid exception.
 	 */
 	public void check(Material mat) throws MaterialNotValid {
 		// TODO Auto-generated method stub
-
 	}
-
-	/*
-	 * (non-Javadoc)
-	 * 
+	
+	/**(non-Javadoc).
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getLabel()
+	 * @return label.
 	 */
 	public String getLabel() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see
-	 * br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#update(java.util.HashMap
-	 * , java.util.HashMap)
+	
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#update(java.util.HashMap, java.util.HashMap)
+	 * @param previous pr
+	 * @param vm cv
 	 */
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> vm) {
 		// TODO Auto-generated method stub
-
 	}
+	
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see
-	 * br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap,
-	 * java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel,
-	 * br.ufmg.dees.insane.materialMedia.material.Material)
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
+	 * @param previous pr
+	 * @param cv cv
+	 * @param am am
+	 * @param mat mat.
 	 */
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		// TODO Auto-generated method stub
-
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see
-	 * br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfVariables()
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfVariables()
+	 * @return nbv.
 	 */
 	public int getNumberOfVariables() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#
-	 * getNumberOfPreviousVariables()
+	
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfPreviousVariables()
+	 * @return niv
 	 */
 	public int getNumberOfPreviousVariables() {
 		// TODO Auto-generated method stub

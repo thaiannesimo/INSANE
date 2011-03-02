@@ -2442,98 +2442,98 @@ public class PersistenceAsXML implements Persistence, Observer {
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "at"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(BidissipativeMaterial.at, Double.parseDouble(text));
+							mat.setMaterialValues(BidissipativeMaterial.A_T, Double.parseDouble(text));
 						}
 						// Read "<bt ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "bt"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(BidissipativeMaterial.bt, Double.parseDouble(text));
+							mat.setMaterialValues(BidissipativeMaterial.B_T, Double.parseDouble(text));
 						}
 						// Read "<kat ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "kat"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(BidissipativeMaterial.kat, Double.parseDouble(text));
+							mat.setMaterialValues(BidissipativeMaterial.KA_T, Double.parseDouble(text));
 						}
 						
 						// Read "<ac ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ac"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(BidissipativeMaterial.ac, Double.parseDouble(text));
+							mat.setMaterialValues(BidissipativeMaterial.A_C, Double.parseDouble(text));
 						}
 						// Read "<bc ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "bc"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(BidissipativeMaterial.bc, Double.parseDouble(text));
+							mat.setMaterialValues(BidissipativeMaterial.B_C, Double.parseDouble(text));
 						}
 						// Read "<kac ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "kac"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(BidissipativeMaterial.kac, Double.parseDouble(text));
+							mat.setMaterialValues(BidissipativeMaterial.KA_C, Double.parseDouble(text));
 						}
 						// Read "<ft0 ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ft0"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(BidissipativeMaterial.ft0, Double.parseDouble(text));
+							mat.setMaterialValues(BidissipativeMaterial.F_T_0, Double.parseDouble(text));
 						}
 						// Read "<fc0 ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "fc0"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(BidissipativeMaterial.fc0, Double.parseDouble(text));
+							mat.setMaterialValues(BidissipativeMaterial.F_C_0, Double.parseDouble(text));
 						}
 						// Read "<fte ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "fte"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(BidissipativeMaterial.fte, Double.parseDouble(text));
+							mat.setMaterialValues(BidissipativeMaterial.F_T_E, Double.parseDouble(text));
 						}
 						// Read "<fce ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "fce"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(BidissipativeMaterial.fce, Double.parseDouble(text));
+							mat.setMaterialValues(BidissipativeMaterial.F_C_E, Double.parseDouble(text));
 						}
 						// Read "<Dt0 ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Dt0"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(BidissipativeMaterial.Dt0, Double.parseDouble(text));
+							mat.setMaterialValues(BidissipativeMaterial.D_T_0, Double.parseDouble(text));
 						}
 						// Read "<Dc0 ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Dc0"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(BidissipativeMaterial.Dc0, Double.parseDouble(text));
+							mat.setMaterialValues(BidissipativeMaterial.D_C_0, Double.parseDouble(text));
 						}
 						// Read "<ct ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ct"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(BidissipativeMaterial.ct, Double.parseDouble(text));
+							mat.setMaterialValues(BidissipativeMaterial.C_T, Double.parseDouble(text));
 						}
 						// Read "<cc ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "cc"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(BidissipativeMaterial.cc, Double.parseDouble(text));
+							mat.setMaterialValues(BidissipativeMaterial.C_C, Double.parseDouble(text));
 						}
 						// Read "<btht ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "btht"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(BidissipativeMaterial.btht, Double.parseDouble(text));
+							mat.setMaterialValues(BidissipativeMaterial.BTH_T, Double.parseDouble(text));
 						}
 						// Read "<bthc ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "bthc"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(BidissipativeMaterial.bthc, Double.parseDouble(text));
+							mat.setMaterialValues(BidissipativeMaterial.BTH_C, Double.parseDouble(text));
 						}
 						
 						// Read "<FractureEnergy ...>" used in materials ConcreteCohesiveCrack
@@ -6122,84 +6122,84 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmMaterial.addChild(elmk0Curvature);
 				}
 				
-				if (material.getMaterialValues().containsKey(BidissipativeMaterial.at)) {
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.A_T)) {
 					OMElement elmMatPar = fac.createOMElement("at", "http://www.dees.ufmg.br", null);
-					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.at))));
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.A_T))));
 					elmMaterial.addChild(elmMatPar);
 				}
-				if (material.getMaterialValues().containsKey(BidissipativeMaterial.bt)) {
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.B_T)) {
 					OMElement elmMatPar = fac.createOMElement("bt", "http://www.dees.ufmg.br", null);
-					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.bt))));
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.B_T))));
 					elmMaterial.addChild(elmMatPar);
 				}
-				if (material.getMaterialValues().containsKey(BidissipativeMaterial.kat)) {
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.KA_T)) {
 					OMElement elmMatPar = fac.createOMElement("kat", "http://www.dees.ufmg.br", null);
-					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.kat))));
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.KA_T))));
 					elmMaterial.addChild(elmMatPar);
 				}
-				if (material.getMaterialValues().containsKey(BidissipativeMaterial.ac)) {
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.A_C)) {
 					OMElement elmMatPar = fac.createOMElement("ac", "http://www.dees.ufmg.br", null);
-					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.at))));
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.A_C))));
 					elmMaterial.addChild(elmMatPar);
 				}
-				if (material.getMaterialValues().containsKey(BidissipativeMaterial.bc)) {
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.B_C)) {
 					OMElement elmMatPar = fac.createOMElement("bc", "http://www.dees.ufmg.br", null);
-					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.bt))));
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.B_C))));
 					elmMaterial.addChild(elmMatPar);
 				}
-				if (material.getMaterialValues().containsKey(BidissipativeMaterial.kac)) {
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.KA_C)) {
 					OMElement elmMatPar = fac.createOMElement("kac", "http://www.dees.ufmg.br", null);
-					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.kat))));
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.KA_C))));
 					elmMaterial.addChild(elmMatPar);
 				}
-				if (material.getMaterialValues().containsKey(BidissipativeMaterial.ft0)) {
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.F_T_0)) {
 					OMElement elmMatPar = fac.createOMElement("ft0", "http://www.dees.ufmg.br", null);
-					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.bt))));
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.F_T_0))));
 					elmMaterial.addChild(elmMatPar);
 				}
-				if (material.getMaterialValues().containsKey(BidissipativeMaterial.fc0)) {
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.F_C_0)) {
 					OMElement elmMatPar = fac.createOMElement("fc0", "http://www.dees.ufmg.br", null);
-					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.kat))));
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.F_C_0))));
 					elmMaterial.addChild(elmMatPar);
 				}
-				if (material.getMaterialValues().containsKey(BidissipativeMaterial.fte)) {
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.F_T_E)) {
 					OMElement elmMatPar = fac.createOMElement("fte", "http://www.dees.ufmg.br", null);
-					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.bt))));
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.F_T_E))));
 					elmMaterial.addChild(elmMatPar);
 				}
-				if (material.getMaterialValues().containsKey(BidissipativeMaterial.fce)) {
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.F_C_E)) {
 					OMElement elmMatPar = fac.createOMElement("fce", "http://www.dees.ufmg.br", null);
-					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.kat))));
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.F_C_E))));
 					elmMaterial.addChild(elmMatPar);
 				}
-				if (material.getMaterialValues().containsKey(BidissipativeMaterial.Dt0)) {
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.D_T_0)) {
 					OMElement elmMatPar = fac.createOMElement("Dt0", "http://www.dees.ufmg.br", null);
-					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.bt))));
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.D_T_0))));
 					elmMaterial.addChild(elmMatPar);
 				}
-				if (material.getMaterialValues().containsKey(BidissipativeMaterial.Dc0)) {
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.D_C_0)) {
 					OMElement elmMatPar = fac.createOMElement("Dc0", "http://www.dees.ufmg.br", null);
-					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.kat))));
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.D_C_0))));
 					elmMaterial.addChild(elmMatPar);
 				}
-				if (material.getMaterialValues().containsKey(BidissipativeMaterial.ct)) {
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.C_T)) {
 					OMElement elmMatPar = fac.createOMElement("ct", "http://www.dees.ufmg.br", null);
-					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.bt))));
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.C_T))));
 					elmMaterial.addChild(elmMatPar);
 				}
-				if (material.getMaterialValues().containsKey(BidissipativeMaterial.cc)) {
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.C_C)) {
 					OMElement elmMatPar = fac.createOMElement("cc", "http://www.dees.ufmg.br", null);
-					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.kat))));
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.C_C))));
 					elmMaterial.addChild(elmMatPar);
 				}
-				if (material.getMaterialValues().containsKey(BidissipativeMaterial.btht)) {
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.BTH_T)) {
 					OMElement elmMatPar = fac.createOMElement("btht", "http://www.dees.ufmg.br", null);
-					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.bt))));
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.BTH_T))));
 					elmMaterial.addChild(elmMatPar);
 				}
-				if (material.getMaterialValues().containsKey(BidissipativeMaterial.bthc)) {
+				if (material.getMaterialValues().containsKey(BidissipativeMaterial.BTH_C)) {
 					OMElement elmMatPar = fac.createOMElement("bthc", "http://www.dees.ufmg.br", null);
-					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.kat))));
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.BTH_C))));
 					elmMaterial.addChild(elmMatPar);
 				}
 				

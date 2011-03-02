@@ -54,33 +54,33 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 * The local displacements associated with cohesive crack surfaces separation and used in
 	 * physically nonlinear analysis.
 	 */
-	public final String COHESIVE_CRACK_DISPLACEMENTS = "COHESIVE_CRACK_DISPLACEMENTS";
+	public static final String COHESIVE_CRACK_DISPLACEMENTS = "COHESIVE_CRACK_DISPLACEMENTS";
 
 	/**
 	 * The maximum normal displacement associated with cohesive crack surfaces separation attained.
 	 */
-	public final String KAPA = "KAPA";
+	public static final String KAPA = "KAPA";
 
-	public final String PROVIDED_KAPA = "PROVIDED_KAPA";
+	public static final String PROVIDED_KAPA = "PROVIDED_KAPA";
 
-	public final String PREVIOUS_KAPA = "PREVIOUS_KAPA";
+	public static final String PREVIOUS_KAPA = "PREVIOUS_KAPA";
 
-	public final String ISLOADING = "ISLOADING";
+	public static final String ISLOADING = "ISLOADING";
 
-	public final String ISUNLOADING = "ISUNLOADING";
+	public static final String ISUNLOADING = "ISUNLOADING";
 
-	public final String ISCLOSED = "ISCLOSED";
+	public static final String ISCLOSED = "ISCLOSED";
 
-	public final String HAVECHANGED = "HAVECHANGED";
+	public static final String HAVECHANGED = "HAVECHANGED";
 
-	public final String INDEX_KAPA = "INDEX_KAPA";
+	public static final String INDEX_KAPA = "INDEX_KAPA";
 
-	public final String MATERIAL = "MATERIAL";
+	public static final String MATERIAL = "MATERIAL";
 
 	/**
 	 * The initial crack shear stifness used in this constitutive model.
 	 */
-	public final String INITIAL_CRACK_SHEAR_STIFFNESS = "INITIAL_CRACK_SHEAR_STIFFNESS";
+	public static final String INITIAL_CRACK_SHEAR_STIFFNESS = "INITIAL_CRACK_SHEAR_STIFFNESS";
 
 	/*
 	 * (non-Javadoc)
@@ -111,14 +111,15 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	 */
 	public IMatrix mountC(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
-		if ((Boolean) cv.get(this.ISLOADING))
+		if ((Boolean) cv.get(this.ISLOADING)) {
 			return this.mountCt(e, am, mat, cv);
-		else if ((Boolean) cv.get(this.ISUNLOADING))
+		} else if ((Boolean) cv.get(this.ISUNLOADING)) {
 			return this.mountCs(am, mat, cv);
-		else if ((Boolean) cv.get(this.ISCLOSED))
+		} else if ((Boolean) cv.get(this.ISCLOSED)) {
 			return this.mountCelastic(am, mat, cv);
-		else
+		} else {
 			return null;
+		}
 	}
 
 	/*
