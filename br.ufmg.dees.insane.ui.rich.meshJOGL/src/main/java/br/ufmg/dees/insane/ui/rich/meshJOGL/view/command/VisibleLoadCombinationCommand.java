@@ -26,18 +26,18 @@
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.VisibleLoadCombinationDialog;
 
 
 public class VisibleLoadCombinationCommand implements Command {
 	
-	private InternalInterfaceAttributes	intFrame;
+	private GeneralInternalInterfaceAttributes	intFrame;
 	    
     /**
      *  @param parent The parent InternalInterface
      */
-    public VisibleLoadCombinationCommand(InternalInterfaceAttributes parent) {
+    public VisibleLoadCombinationCommand(GeneralInternalInterfaceAttributes parent) {
     	this.intFrame = parent;
 	
     }

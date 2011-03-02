@@ -63,7 +63,7 @@ import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.LoadingSplashScreen;
@@ -472,7 +472,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 
 			File file = new File("");
 			Object objAux = new Object();
-			InternalInterfacePostpJOGL intFrame;
+			GeneralInternalInterfacePostpJOGL intFrame;
 			String aux = name;
 			file = fileChooser.getSelectedFile();
 			// compute the number of files to load
@@ -596,7 +596,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 
 			LoadingSplashScreen.getInstance().finish();
 
-			intFrame = new InternalInterfacePostpJOGL();
+			intFrame = new GeneralInternalInterfacePostpJOGL();
 			intFrame.validate();
 			intFrame.setPostpModel(postpModel);
 			//intFrame.setModel(postpModel.getStepList().get(0));
@@ -654,7 +654,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 
 			File file = new File("");
 			Object objAux = new Object();
-			InternalInterfacePostpJOGL intFrame;
+			GeneralInternalInterfacePostpJOGL intFrame;
 			String aux = name;
 			file = fileChooser.getSelectedFile();
 			// compute the number of files to load
@@ -714,7 +714,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 
 			LoadingSplashScreen.getInstance().finish();
 
-			intFrame = new InternalInterfacePostpJOGL();
+			intFrame = new GeneralInternalInterfacePostpJOGL();
 			intFrame.validate();
 			intFrame.setPostpModel(postpModel);
 			//intFrame.setModel(postpModel.getStepList().get(0));

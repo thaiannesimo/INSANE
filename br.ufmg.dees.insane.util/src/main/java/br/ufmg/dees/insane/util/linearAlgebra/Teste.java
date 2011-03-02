@@ -41,73 +41,71 @@ import javax.swing.JFileChooser;
 public class Teste {
 
 	private String nomearq;
-	
+
 	/**
-	 * @param args
-	 *            arguments.
+	 * @param args arguments.
 	 */
 	public static void main(String[] args) {
-//		IMatrix mat = new IMatrix(3, 3);
-//		mat.setElement(0, 0, 1.0);
-//		mat.setElement(0, 1, 2.0);
-//		mat.setElement(0, 2, 3.0);
-//		mat.setElement(1, 0, 2.0);
-//		mat.setElement(1, 1, 5.0);
-//		mat.setElement(1, 2, 8.0);
-//		mat.setElement(2, 0, 3.0);
-//		mat.setElement(2, 1, 8.0);
-//		mat.setElement(2, 2, 9.0);
-//		
-//			
-//		IVector vec = new IVector(3);
-//		vec.setElement(0, 1);
-//		vec.setElement(1, 2);
-//		vec.setElement(2, 3);
-//		
-//		IVector ui = new IVector(3);
-//		vec.setElement(0, 1);
-//		vec.setElement(1, 2);
-//		vec.setElement(2, 3);		
-//		
-//		LinearEquationSystems les = new LinearEquationSystems();
-//		//System.out.println(les.solverX(mat,vec));
-//		les.setAMatrix(mat);
-//		les.setBVector(vec);
-//		les.croutSolver();
-//		System.out.println(les.getXVector());
-		
-//		System.out.println("Mat" + mat);
-//	}//
-		
-		//IVector res = les.getXVector();
-				
-		//System.out.println(res);
-		double t1 = 0;//------------------------------------
+		// IMatrix mat = new IMatrix(3, 3);
+		// mat.setElement(0, 0, 1.0);
+		// mat.setElement(0, 1, 2.0);
+		// mat.setElement(0, 2, 3.0);
+		// mat.setElement(1, 0, 2.0);
+		// mat.setElement(1, 1, 5.0);
+		// mat.setElement(1, 2, 8.0);
+		// mat.setElement(2, 0, 3.0);
+		// mat.setElement(2, 1, 8.0);
+		// mat.setElement(2, 2, 9.0);
+		//
+		//
+		// IVector vec = new IVector(3);
+		// vec.setElement(0, 1);
+		// vec.setElement(1, 2);
+		// vec.setElement(2, 3);
+		//
+		// IVector ui = new IVector(3);
+		// vec.setElement(0, 1);
+		// vec.setElement(1, 2);
+		// vec.setElement(2, 3);
+		//
+		// LinearEquationSystems les = new LinearEquationSystems();
+		// //System.out.println(les.solverX(mat,vec));
+		// les.setAMatrix(mat);
+		// les.setBVector(vec);
+		// les.croutSolver();
+		// System.out.println(les.getXVector());
+
+		// System.out.println("Mat" + mat);
+		// }//
+
+		// IVector res = les.getXVector();
+
+		// System.out.println(res);
+		double t1 = 0; // ------------------------------------
 		double start = 0;
-		double end = 0;//------------------------------------
+		double end = 0; // ------------------------------------
 
 		IMatrix mK = readMatrix();
-//		IVector vF = readVector();
-		IVector vF = readVector("/home/users/insane/alexandre/√Årea de Trabalho/sistemas/P5 final.dat");
-		//System.out.println(mK);
-		//System.out.println(vF);
+		// IVector vF = readVector();
+		IVector vF = readVector("/home/users/insane/alexandre/¡rea de Trabalho/sistemas/P5 final.dat");
+		// System.out.println(mK);
+		// System.out.println(vF);
 		LinearEquationSystems ls2 = new LinearEquationSystems();
 		ls2.setAMatrix(mK);
 		ls2.setBVector(vF);
 
-		
-		start = System.currentTimeMillis();//-----------------------
+		start = System.currentTimeMillis(); // -----------------------
 		ls2.babuskaSolverWithCholesky(mK, vF);
-		end = System.currentTimeMillis();//-----------------------
-		t1 = end - start;//-----------------------
-		System.out.println("Tempo do PROCESSO = " + (t1)+" ms.");//-----------------------
+		end = System.currentTimeMillis(); // -----------------------
+		t1 = end - start; // -----------------------
+		System.out.println("Tempo do PROCESSO = " + (t1) + " ms."); // -----------------------
 		// ls2.solveLinearSystemCGPC(mK,vF);
 		System.out.println("U = " + ls2.getXVector());
 
 	}
 
 	/**
-	 * This method reads a matrix from a *.dat file
+	 * This method reads a matrix from a *.dat file.
 	 * 
 	 * @return the matrix read
 	 */
@@ -125,7 +123,6 @@ public class Teste {
 		} catch (FileNotFoundException e1) {
 			e1.printStackTrace();
 		}
-		;
 
 		ArrayList<Double> doubleList = new ArrayList<Double>();
 
@@ -156,13 +153,12 @@ public class Teste {
 	}
 
 	/**
-	 * This method reads a matrix from a *.dat file
+	 * This method reads a matrix from a *.dat file.
 	 * 
 	 * @return the matrix read
 	 */
 	public static IVector readVector(String nomearq) {
 
-		
 		FileReader fi = null;
 		try {
 			fi = new FileReader(nomearq);
@@ -199,7 +195,6 @@ public class Teste {
 		return vector;
 	}
 
-	
 	/**
 	 * This method reads a matrix from a *.dat file
 	 * 
@@ -289,8 +284,7 @@ public class Teste {
 	 * This method finds the line starting with the done parameter
 	 * 
 	 * @param fi
-	 * @param s
-	 *            parameter to be found
+	 * @param s parameter to be found
 	 * @return the line
 	 */
 	public static String findLineStartingWithString(FileReader fi, String s) {
@@ -327,14 +321,13 @@ public class Teste {
 				s = s + ".dat";
 				File file = fileChooser.getSelectedFile();
 				// Changing the file in case of no good extensions
-				fileChooser.setSelectedFile(new File(file.getParent()
-						+ File.separator + s));
+				fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
 			}
 		}
 		if (fileChooser.getSelectedFile() != null) {
 			path = fileChooser.getSelectedFile().getAbsolutePath();
 		}
-		fileChooser.disable();
+//		fileChooser.disable();
 		fileChooser.setVisible(false);
 		return path;
 	}

@@ -57,7 +57,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.ParserGeoJOGLToMeshJOGL;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceMeshJOGL;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceMeshJOGL;
 
 /**
  * This dialog allows the user to choose different materials for each face by giving it's label.

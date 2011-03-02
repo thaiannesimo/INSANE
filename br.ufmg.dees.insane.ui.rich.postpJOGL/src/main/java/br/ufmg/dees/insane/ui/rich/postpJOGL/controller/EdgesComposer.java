@@ -69,7 +69,7 @@ public class EdgesComposer implements Composable {
 	/**
 	 * The Constructor method for this class.
 	 * @param view The view of this controller.
-	 * @param edges The The vertices list that is associated with the degeneration.
+	 * @param model model.
 	 */
 	public EdgesComposer(PostpJOGLView view, HalfEdgeDataStructure model) {
 		this.view = view;
@@ -180,18 +180,18 @@ public class EdgesComposer implements Composable {
 
 	}
 
-	/**{@inheritDoc}*/
+	/** {@inheritDoc} */
 	public boolean isOn() {
 		return false;
 	}
 
-	/**{@inheritDoc}*/
+	/** {@inheritDoc} */
 	public void setIsOn(boolean arg0) {
 		// TODO Auto-generated method stub
 
 	}
 
-	/**{@inheritDoc}*/
+	/** {@inheritDoc} */
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
 	}
@@ -200,7 +200,7 @@ public class EdgesComposer implements Composable {
 	public void removeAll() {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public HalfEdgeDataStructure getDataStructure() {
 		// TODO Auto-generated method stub
@@ -211,7 +211,7 @@ public class EdgesComposer implements Composable {
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public void select(IPoint3d p) {
 		// TODO Auto-generated method stub

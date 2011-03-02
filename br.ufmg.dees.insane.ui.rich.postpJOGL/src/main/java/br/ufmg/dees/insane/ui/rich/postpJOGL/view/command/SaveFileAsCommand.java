@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpFile;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.xyplot.view.FileSave;
@@ -75,8 +75,8 @@ public class SaveFileAsCommand implements Command {
 	 */
 	public void execute() {
 		this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
-		if (this.parent instanceof InternalInterfacePostpJOGL) {
-			if (((InternalInterfacePostpJOGL) this.parent).getPostpModel() != null) {
+		if (this.parent instanceof GeneralInternalInterfacePostpJOGL) {
+			if (((GeneralInternalInterfacePostpJOGL) this.parent).getPostpModel() != null) {
 				validFile = false;
 				while (!validFile) {
 					// fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
@@ -101,7 +101,7 @@ public class SaveFileAsCommand implements Command {
 						}
 						// Checks if the file exists
 						if (fileChooser.getSelectedFile().exists()) {
-							if (((InternalInterfacePostpJOGL) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
+							if (((GeneralInternalInterfacePostpJOGL) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
 								validFile = true;
 							} else {
 								int value = 10;
@@ -119,12 +119,11 @@ public class SaveFileAsCommand implements Command {
 				}
 				String modelName = fileChooser.getSelectedFile().getName();
 				String path = fileChooser.getSelectedFile().getPath();
-				((InternalInterfacePostpJOGL) this.parent).setModelName(modelName);
-				((InternalInterfacePostpJOGL) this.parent).setPath(path);
+				((GeneralInternalInterfacePostpJOGL) this.parent).setModelName(modelName);
+				((GeneralInternalInterfacePostpJOGL) this.parent).setPath(path);
 				save();
 			}
-		} 
-		else if (this.parent instanceof InternalInterfaceXYZPlotJOGL) {
+		} else if (this.parent instanceof InternalInterfaceXYZPlotJOGL) {
 			if (((InternalInterfaceXYZPlotJOGL) this.parent).getModel() != null) {
 				validFile = false;
 				while (!validFile) {
@@ -178,14 +177,14 @@ public class SaveFileAsCommand implements Command {
 	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
 	 */
 	private void save() {
-		if (this.parent instanceof InternalInterfacePostpJOGL) {
+		if (this.parent instanceof GeneralInternalInterfacePostpJOGL) {
 			try {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
 				PostpFile file = new PostpFile();
-				file.setModel(((InternalInterfacePostpJOGL) this.parent).getPostpModel());
-				file.setViewState((PostpViewStateJOGL) ((IViewJOGL) ((InternalInterfacePostpJOGL) this.parent).getView()).getViewStateJOGL());
+				file.setModel(((GeneralInternalInterfacePostpJOGL) this.parent).getPostpModel());
+				file.setViewState((PostpViewStateJOGL) ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.parent).getView()).getViewStateJOGL());
 
 				stream.writeObject(file);
 				serialStream.flush();
@@ -193,15 +192,15 @@ public class SaveFileAsCommand implements Command {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
 			}
-		} 
-		else if (this.parent instanceof InternalInterfaceXYZPlotJOGL) {
+		} else if (this.parent instanceof InternalInterfaceXYZPlotJOGL) {
 			try {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
 				FileSave file = new FileSave();
 				file.setModel(((InternalInterfaceXYZPlotJOGL) this.parent).getModel());
-				//file.setState(state)(((XYZPlotViewStateJOGL) ((InternalInterfaceXYZPlotJOGL) this.parent).getView().getViewStateJOGL()));
+				// file.setState(state)(((XYZPlotViewStateJOGL) ((InternalInterfaceXYZPlotJOGL)
+				// this.parent).getView().getViewStateJOGL()));
 
 				stream.writeObject(file);
 				serialStream.flush();

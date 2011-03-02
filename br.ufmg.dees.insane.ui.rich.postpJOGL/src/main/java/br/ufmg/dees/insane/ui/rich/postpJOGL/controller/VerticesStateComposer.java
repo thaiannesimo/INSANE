@@ -76,7 +76,7 @@ public class VerticesStateComposer implements Composable {
 	/**
 	 * The Constructor method for this class.
 	 * @param view the view
-	 * @param vertices the vertices
+	 * @param model model
 	 */
 	public VerticesStateComposer(IViewJOGL view, HalfEdgeDataStructure model) {
 		this.view = view;
@@ -105,17 +105,17 @@ public class VerticesStateComposer implements Composable {
 		String keyX = meshVisualizable.getXKey();
 		String keyY = meshVisualizable.getYKey();
 		String keyZ = meshVisualizable.getZKey();
-		
+
 		verticesStateDraw = new ArrayList<Draw>();
 		for (int i = 0; i < vertices.size(); i++) {
 			Vertex vertex = this.vertices.get(i);
 			if (!vertexVisualizable.getInvisibleList().contains(vertex)) {
 				IPoint3d coords = vertex.getCoords();
-				
+
 				double valueX = 0.0;
 				double valueY = 0.0;
 				double valueZ = 0.0;
-				
+
 				if (vertex.getValues().containsKey(keyX)) {
 					valueX = (Double) vertex.getValue(keyX);
 				}
@@ -129,9 +129,9 @@ public class VerticesStateComposer implements Composable {
 				double x = coords.getX() + valueX * meshVisualizable.getXScale();
 				double y = coords.getY() + valueY * meshVisualizable.getYScale();
 				double z = coords.getZ() + valueZ * meshVisualizable.getZScale();
-				
-				IPoint3d p = new IPoint3d(x,y,z);
-				PointDraw pD = new PointDraw(p, (IViewJOGL) this.view, new Vertex(vertex.getId(),p));
+
+				IPoint3d p = new IPoint3d(x, y, z);
+				PointDraw pD = new PointDraw(p, (IViewJOGL) this.view, new Vertex(vertex.getId(), p));
 				pD.setSize(1);
 				verticesStateDraw.add(pD);
 			}
@@ -145,7 +145,7 @@ public class VerticesStateComposer implements Composable {
 		String keyX = meshVisualizable.getXKey();
 		String keyY = meshVisualizable.getYKey();
 		String keyZ = meshVisualizable.getZKey();
-		
+
 		verticesStateDraw = new ArrayList<Draw>();
 		for (int i = 0; i < vertices.size(); i++) {
 			Vertex vertex = this.vertices.get(i);
@@ -164,10 +164,9 @@ public class VerticesStateComposer implements Composable {
 				double x = vertex.getCoords().getX() + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
 				double y = vertex.getCoords().getY() + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
 				double z = vertex.getCoords().getZ() + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
-				
-				
-				IPoint3d p = new IPoint3d(x,y,z);
-				PointDraw pD = new PointDraw(coords, (IViewJOGL) this.view, new Vertex(vertex.getId(),p));
+
+				IPoint3d p = new IPoint3d(x, y, z);
+				PointDraw pD = new PointDraw(coords, (IViewJOGL) this.view, new Vertex(vertex.getId(), p));
 				pD.setSize(1);
 				verticesStateDraw.add(pD);
 			}
@@ -182,15 +181,14 @@ public class VerticesStateComposer implements Composable {
 			}
 		}
 	}
-	
 
 	/**
 	 * The method draws the vertices state.
-	 * @param g the java graphics 2D
+	 * @param drawable drawable gl
 	 */
 	private synchronized void verticesStateDraw(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
-		double delta = ((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()/2.0;
+		double delta = ((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit() / 2.0;
 		for (int i = 0; i < verticesStateDraw.size(); i++) {
 			PointDraw pD = (PointDraw) verticesStateDraw.get(i);
 			Vertex v = (Vertex) pD.getRepresents();
@@ -199,12 +197,12 @@ public class VerticesStateComposer implements Composable {
 				pD.setSize(5);
 				pD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getVertexSelectedColor());
 				pD.draw(gl);
-			}else{
+			} else {
 				pD.setColor(vertexVisualizable.getColor());
 				pD.setSize(1);
 				pD.draw(gl);
 			}
-		
+
 			if (this.getVisualizable().isLabelOn()) {
 				gl.glRasterPos3f((float) (v.getCoords().getX() - delta), (float) (v.getCoords().getY() - delta), (float) (v.getCoords().getZ()));
 				glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), ((Vertex) pD.getRepresents()).getId());
@@ -287,39 +285,60 @@ public class VerticesStateComposer implements Composable {
 
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#getDataStructure()
+	 * @return heds
+	 */
 	public HalfEdgeDataStructure getDataStructure() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#isOn()
+	 * @return true or false
+	 */
 	public boolean isOn() {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#removeAll()
+	 */
 	public void removeAll() {
 		// TODO Auto-generated method stub
-		
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#select(br.ufmg.dees.insane.util.geometry.IPoint3d)
+	 * @param p ip3d
+	 */
 	public void select(IPoint3d p) {
 		// TODO Auto-generated method stub
-		
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#setDataStructure(br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure)
+	 * @param dataStructure heds
+	 */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
 		// TODO Auto-generated method stub
-		
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#setIsOn(boolean)
+	 * @param isOn true or false
+	 */
 	public void setIsOn(boolean isOn) {
 		// TODO Auto-generated method stub
-		
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#unSelectAll()
+	 */
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
-		
 	}
 
 }

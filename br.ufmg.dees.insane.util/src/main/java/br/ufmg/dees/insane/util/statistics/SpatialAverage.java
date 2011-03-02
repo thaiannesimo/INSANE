@@ -38,58 +38,61 @@ import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunc
  * @since October 2010 (12/10/2010)
  */
 public class SpatialAverage {
-	
+
 	private IPoint3d origin;
 	private ArrayList<IPoint3d> points;
 	private ArrayList<Object> values;
 	private ArrayList<Object> weight;
 	private DistributionFunction distributionFunction;
-	
-	public SpatialAverage(){
-		
+
+	/**
+	 * The constructor of this class..
+	 */
+	public SpatialAverage() {
+
 	}
-	
+
 	/**
 	 * @return the vector containing the average values.
 	 */
 	public IVector getSpatialAverageVector() {
-		IVector average = new IVector(((IVector)values.get(0)).getSize());
-//		double volume = 0.0;
+		IVector average = new IVector(((IVector) values.get(0)).getSize());
+		// double volume = 0.0;
 		double volume = this.getVolume();
 		for (int i = 0; i < this.points.size(); i++) {
 			IPoint3d s = points.get(i);
-			IVector v = new IVector((IVector)values.get(i));
+			IVector v = new IVector((IVector) values.get(i));
 			distributionFunction.setOrigin(this.getOrigin());
 			double alpha = distributionFunction.getValue(s);
-			double w = (Double)this.getWeight().get(i);
-			v.scale(alpha*w/volume);
+			double w = (Double) this.getWeight().get(i);
+			v.scale(alpha * w / volume);
 			average.add(v);
-			//volume+=alpha*w;
+			// volume+=alpha*w;
 		}
-		//average.scale(1.0/volume);
-		
+		// average.scale(1.0/volume);
+
 		return average;
 	}
-	
+
 	/**
 	 * @return the vector containing the average values.
 	 */
 	public IMatrix getSpatialAverageMatrix() {
-		IMatrix aux = ((IMatrix)values.get(0));
-		IMatrix average = new IMatrix(aux.getNumRow(),aux.getNumCol());
+		IMatrix aux = ((IMatrix) values.get(0));
+		IMatrix average = new IMatrix(aux.getNumRow(), aux.getNumCol());
 		average.setZero();
 		double volume = 0.0;
 		for (int i = 0; i < this.points.size(); i++) {
 			IPoint3d s = points.get(i);
-			IMatrix v = new IMatrix((IMatrix)values.get(i));
+			IMatrix v = new IMatrix((IMatrix) values.get(i));
 			distributionFunction.setOrigin(this.getOrigin());
 			double alpha = distributionFunction.getValue(s);
-			double w = (Double)this.getWeight().get(i);
-			v.scale(alpha*w);
+			double w = (Double) this.getWeight().get(i);
+			v.scale(alpha * w);
 			average.add(v);
-			volume+=alpha*w;
+			volume += alpha * w;
 		}
-		average.scale(1.0/volume);
+		average.scale(1.0 / volume);
 		return average;
 	}
 
@@ -102,8 +105,8 @@ public class SpatialAverage {
 			IPoint3d s = points.get(i);
 			distributionFunction.setOrigin(this.getOrigin());
 			double alpha = distributionFunction.getValue(s);
-			double w = (Double)this.getWeight().get(i);
-			volume+=alpha*w;
+			double w = (Double) this.getWeight().get(i);
+			volume += alpha * w;
 		}
 		return volume;
 	}
@@ -181,5 +184,5 @@ public class SpatialAverage {
 	public void setWeight(ArrayList<Object> weight) {
 		this.weight = weight;
 	}
-	
+
 }

@@ -23,14 +23,13 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.meshJOGL.view;
+package br.ufmg.dees.insane.ui.rich.meshJOGL;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
-import java.awt.geom.Rectangle2D;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -54,7 +53,6 @@ import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ColorSettingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawingAreaSetttingsCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
@@ -100,6 +98,8 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesView;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateMaterialCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.ElementAttributesCommand;
@@ -124,7 +124,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.VisibleLoadCombinationC
  * @author Pitangueira, Roque & Vilela, Carlos & Cordeiro, Debora 
  * @since 31 July 2009
  */
-public class InternalInterfaceAttributes extends InsaneInternalInterface implements InternalFrameListener {
+public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttributes implements InternalFrameListener {
 
 	private static final long	serialVersionUID		= 1L;
 	private Locale				currentLocale;
@@ -452,7 +452,7 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 	 * The constructor method. <br>
 	 * Calls the setInitialInterface() method throwing an exception.
 	 */
-	public InternalInterfaceAttributes() {
+	public GeneralInternalInterfaceAttributes() {
 		try {
 			init();
 		} catch (Exception e) {
@@ -539,9 +539,9 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 60.0);
 		
 		//Setting visible the defaut load combination
-		if (!((AttributesViewState)((IViewJOGL) this.view).getViewStateJOGL()).getVisibleLoads().containsKey("LoadCombination1")) {
-			((AttributesViewState)((IViewJOGL) this.view).getViewStateJOGL()).getVisibleLoads().put("LoadCombination1", new ArrayList<String>());
-			((AttributesViewState)((IViewJOGL) this.view).getViewStateJOGL()).setVisibleLoadCombination("LoadCombination1");
+		if (!((AttributesViewState) ((IViewJOGL) this.view).getViewStateJOGL()).getVisibleLoads().containsKey("LoadCombination1")) {
+			((AttributesViewState) ((IViewJOGL) this.view).getViewStateJOGL()).getVisibleLoads().put("LoadCombination1", new ArrayList<String>());
+			((AttributesViewState) ((IViewJOGL) this.view).getViewStateJOGL()).setVisibleLoadCombination("LoadCombination1");
 		}
 		
 	}
@@ -2213,39 +2213,39 @@ public class InternalInterfaceAttributes extends InsaneInternalInterface impleme
 		
 		Color c = new Color(238, 238, 238);
 		if (this.getView().getViewState().getNodalLoadVisualizable().isOn()) {
-			InternalInterfaceAttributes.getShowNodalLoadsButton().setBackground(Color.cyan);
+			GeneralInternalInterfaceAttributes.getShowNodalLoadsButton().setBackground(Color.cyan);
 		} else {
-			InternalInterfaceAttributes.getShowNodalLoadsButton().setBackground(c);
+			GeneralInternalInterfaceAttributes.getShowNodalLoadsButton().setBackground(c);
 		}
 		
 		if (this.getView().getViewState().getElementLoadVisualizable().isOn()) {
-			InternalInterfaceAttributes.getShowElementLoadsButton().setBackground(Color.cyan);
+			GeneralInternalInterfaceAttributes.getShowElementLoadsButton().setBackground(Color.cyan);
 		} else {
-			InternalInterfaceAttributes.getShowElementLoadsButton().setBackground(c);
+			GeneralInternalInterfaceAttributes.getShowElementLoadsButton().setBackground(c);
 		}
 		
 		if (this.getView().getViewState().getVertexVisualizable().isLabelOn()) {
-			InternalInterfaceAttributes.getShowNodesLabelButton().setBackground(Color.cyan);
+			GeneralInternalInterfaceAttributes.getShowNodesLabelButton().setBackground(Color.cyan);
 		} else {
-			InternalInterfaceAttributes.getShowNodesLabelButton().setBackground(c);
+			GeneralInternalInterfaceAttributes.getShowNodesLabelButton().setBackground(c);
 		}
 		
 		if (this.getView().getViewState().getVertexVisualizable().isCoordsOn()) {
-			InternalInterfaceAttributes.getShowNodesCoordsButton().setBackground(Color.cyan);
+			GeneralInternalInterfaceAttributes.getShowNodesCoordsButton().setBackground(Color.cyan);
 		} else {
-			InternalInterfaceAttributes.getShowNodesCoordsButton().setBackground(c);
+			GeneralInternalInterfaceAttributes.getShowNodesCoordsButton().setBackground(c);
 		}
 		
 		if (this.getView().getViewState().getFaceVisualizable().isLabelOn()) {
-			InternalInterfaceAttributes.getShowElementsLabelsButton().setBackground(Color.cyan);
+			GeneralInternalInterfaceAttributes.getShowElementsLabelsButton().setBackground(Color.cyan);
 		} else {
-			InternalInterfaceAttributes.getShowElementsLabelsButton().setBackground(c);
+			GeneralInternalInterfaceAttributes.getShowElementsLabelsButton().setBackground(c);
 		}
 		
 		if (this.getView().getViewState().getFaceVisualizable().isSectionIdOn()) {
-			InternalInterfaceAttributes.getShowElementsSectionButton().setBackground(Color.cyan);
+			GeneralInternalInterfaceAttributes.getShowElementsSectionButton().setBackground(Color.cyan);
 		} else {
-			InternalInterfaceAttributes.getShowElementsSectionButton().setBackground(c);
+			GeneralInternalInterfaceAttributes.getShowElementsSectionButton().setBackground(c);
 		}
 	}
 

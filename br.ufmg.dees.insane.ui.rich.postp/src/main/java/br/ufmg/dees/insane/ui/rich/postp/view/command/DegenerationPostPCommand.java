@@ -51,6 +51,7 @@ public class DegenerationPostPCommand implements Command {
 
 	private InternalInterfacePostp intFrame;
 	private Double distanceX = null;
+
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
@@ -70,19 +71,17 @@ public class DegenerationPostPCommand implements Command {
 				} else {
 					selection = null;
 				}
-			}		
-			
-			HalfEdgeDataStructure model  = ((PostpController) this.intFrame.getView().getController()).getModelFemMesh();
-			Face temp = model.getFace(selection.getId());
-			
-			CrossSectionPostPDialog dlg = new CrossSectionPostPDialog(temp, this.intFrame, false);
-			dlg.setVisible(true);	
-		} else if (intFrame.getCombinable() instanceof FramedStaticPhisicallyNonLinearAnalysis){
-			
+			}
 
-			
+			HalfEdgeDataStructure model = ((PostpController) this.intFrame.getView().getController()).getModelFemMesh();
+			Face temp = model.getFace(selection.getId());
+
+			CrossSectionPostPDialog dlg = new CrossSectionPostPDialog(temp, this.intFrame, false);
+			dlg.setVisible(true);
+		} else if (intFrame.getCombinable() instanceof FramedStaticPhisicallyNonLinearAnalysis) {
+
 			ArrayList<Object> aux = this.intFrame.getView().getController().getSelection();
-            Vertex selection = new Vertex();
+			Vertex selection = new Vertex();
 			for (int i = 0; i < aux.size(); i++) {
 				if (aux.get(i) instanceof Vertex) {
 					selection = ((Vertex) aux.get(i));
@@ -90,17 +89,17 @@ public class DegenerationPostPCommand implements Command {
 					selection = null;
 				}
 			}
-			
+
 			PointModel temp = intFrame.getModel().getGeoPostpModel("IPGeoPostp").getPointModel(selection.getId());
-			
-			HalfEdgeToGeoPostModel parser = new HalfEdgeToGeoPostModel((HalfEdgeDataStructure)temp.getValue("CrossSection"));
+
+			HalfEdgeToGeoPostModel parser = new HalfEdgeToGeoPostModel((HalfEdgeDataStructure) temp.getValue("CrossSection"));
 			StepPostp step = new StepPostp();
 			step.addGeoPostpModel(parser.getGeoPostpModel());
 
 			PostpModel postpModel = new PostpModel();
 			postpModel.addStep(step);
 			postpModel.setLabel("CrossSection");
-			
+
 			InternalInterfacePostp newintFrame = new InternalInterfacePostp();
 			newintFrame.validate();
 			newintFrame.setPostpModel(postpModel);
@@ -108,37 +107,36 @@ public class DegenerationPostPCommand implements Command {
 			newintFrame.setTitle(postpModel.getLabel());
 			intFrame.getOwner().addInternalFrame(newintFrame);
 			newintFrame.toFront();
-			
+
 			((PostpController) (newintFrame).getView().getController()).compose();
 			(newintFrame).getView().getDrawingArea().repaint();
-			
+
 		}
-		
-		
+
 	}
-	
-	
 
 	/** {@inheritDoc} */
-	
+
 	public void undo() {
-	
+
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void redo() {
-	
+
 	}
 
-	/**The method return the getParent.
+	/**
+	 * The method return the getParent.
 	 * @return the parent
 	 */
 	public InternalInterfacePostp getParent() {
 		return intFrame;
 	}
 
-	/**The method sets the InternalInterfacePostp.
+	/**
+	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
 	public void setParent(InternalInterfacePostp parent) {
@@ -158,6 +156,5 @@ public class DegenerationPostPCommand implements Command {
 	public void setDistanceX(double distanceX) {
 		this.distanceX = distanceX;
 	}
-	
 
 }

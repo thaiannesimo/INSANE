@@ -38,28 +38,29 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  * @since 19/10/2009
  */
 public class Loading implements Serializable {
-		
+
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
 
 	private String id;
-	
+
 	private HashMap<String, DoublePointValues> nodalLoads;
 	private HashMap<String, ArrayList<DomainLoad>> elementLoads;
 	private HashMap<String, DoublePointValues> preStrains;
 	private HashMap<String, DoublePointValues> initialEquivalentNodalLoads;
 	private HashMap<String, DoublePointValues> temperature;
-	
-	/** The constructor.
-	 * @param id the loading name
+
+	/**
+	 * The constructor.
 	 */
 	public Loading() {
 
-	}	
-	
-	/** The constructor.
+	}
+
+	/**
+	 * The constructor.
 	 * @param id the loading name
 	 */
 	public Loading(String id) {
@@ -68,9 +69,9 @@ public class Loading implements Serializable {
 		this.elementLoads = new HashMap<String, ArrayList<DomainLoad>>();
 		this.preStrains = new HashMap<String, DoublePointValues>();
 		this.initialEquivalentNodalLoads = new HashMap<String, DoublePointValues>();
-		this.temperature = new HashMap<String, DoublePointValues>(); 
+		this.temperature = new HashMap<String, DoublePointValues>();
 	}
-	
+
 	/**
 	 * @return the temperature
 	 */
@@ -85,7 +86,8 @@ public class Loading implements Serializable {
 		this.temperature = temperature;
 	}
 
-	/** The constructor.
+	/**
+	 * The constructor.
 	 * @param id the loading name
 	 * @param nodalLoads the nodal loads
 	 * @param elementLoads the elements loads
@@ -95,30 +97,31 @@ public class Loading implements Serializable {
 		this.nodalLoads = nodalLoads;
 		this.elementLoads = elementLoads;
 	}
-	
 
+	/**
+	 * @param edgeLabel label
+	 * @param loadLabel label.
+	 * @return domain load.
+	 */
 	public DomainLoad getDomainLoad(String edgeLabel, String loadLabel) {
-				
 		ArrayList<DomainLoad> loads = this.getElementLoads().get(edgeLabel);
 		DomainLoad domainLoad = null;
-		
+
 		for (int i = 0; i < loads.size(); i++) {
 			if (loads.get(i).getId().equals(loadLabel)) {
 				domainLoad = loads.get(i);
 			}
 		}
-		
+
 		return domainLoad;
 	}
-	
-	
+
 	/**
 	 * @return the nodalLoads
 	 */
 	public HashMap<String, DoublePointValues> getNodalLoads() {
 		return nodalLoads;
 	}
-
 
 	/**
 	 * @param nodalLoads the nodalLoads to set
@@ -127,7 +130,6 @@ public class Loading implements Serializable {
 		this.nodalLoads = nodalLoads;
 	}
 
-
 	/**
 	 * @return the elementLoads
 	 */
@@ -135,21 +137,19 @@ public class Loading implements Serializable {
 		return elementLoads;
 	}
 
-
 	/**
 	 * @param elementLoads the elementLoads to set
 	 */
 	public void setElementLoads(HashMap<String, ArrayList<DomainLoad>> elementLoads) {
 		this.elementLoads = elementLoads;
 	}
-	
+
 	/**
 	 * @return the id
 	 */
 	public String getId() {
 		return id;
 	}
-
 
 	/**
 	 * @param id the id to set
@@ -171,7 +171,7 @@ public class Loading implements Serializable {
 	public void setInitialEquivalentNodalLoads(HashMap<String, DoublePointValues> initialEquivalentNodalLoads) {
 		this.initialEquivalentNodalLoads = initialEquivalentNodalLoads;
 	}
-	
+
 	/**
 	 * @return the preStrains
 	 */

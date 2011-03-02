@@ -42,14 +42,22 @@ public class LoadCase implements Serializable {
 	private Loading loadings;
 	private boolean isIncremental;
 	private ScalarFunction function;
-	
-	public LoadCase (String label){
-		this.label = label;		
+
+	/**
+	 * The constructor of this class.
+	 * @param label label.
+	 */
+	public LoadCase(String label) {
+		this.label = label;
 	}
-	
-	public LoadCase (){
-			 
+
+	/**
+	 * The constructor of this class..
+	 */
+	public LoadCase() {
+
 	}
+
 	/**
 	 * @return Returns the factor.
 	 */
@@ -94,25 +102,25 @@ public class LoadCase implements Serializable {
 
 	/**
 	 * Returns the value of the scalar function in the time given.
-	 * @param time The time in which the function will be evaluated. 
+	 * @param time The time in which the function will be evaluated.
 	 * @return The value of the scalar function in the time given.
 	 */
 	public double getValue(double time) {
 		return function.getValue(time);
 	}
+
 	/**
 	 * @return the loadings
 	 */
 	public Loading getLoading() {
 		return loadings;
 	}
+
 	/**
 	 * @param loadings the loadings to set
 	 */
 	public void setLoading(Loading loadings) {
 		this.loadings = loadings;
 	}
-	
-	
-	
+
 }

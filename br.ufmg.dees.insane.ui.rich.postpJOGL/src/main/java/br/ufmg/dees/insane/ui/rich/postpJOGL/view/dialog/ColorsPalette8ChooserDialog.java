@@ -45,7 +45,7 @@ import javax.swing.JPanel;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.ColorsPalette;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -58,7 +58,7 @@ public class ColorsPalette8ChooserDialog extends JDialog {
 	private static final long serialVersionUID = 1L;
 
 	private final ResourceBundle bundle;
-	private final InternalInterfacePostpJOGL parent;
+	private final GeneralInternalInterfacePostpJOGL parent;
 	private final JPanel contentPane;
 	private final JButton okButton;
 	private final JButton cancelButton;
@@ -72,7 +72,7 @@ public class ColorsPalette8ChooserDialog extends JDialog {
 	 * @param parent The parent interface.
 	 * @param vs The view state.
 	 */
-	public ColorsPalette8ChooserDialog(InternalInterfacePostpJOGL parent, ViewStateJOGL vs) {
+	public ColorsPalette8ChooserDialog(GeneralInternalInterfacePostpJOGL parent, ViewStateJOGL vs) {
 		this.parent = parent;
 		this.state = vs;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getOwner().getLocale());

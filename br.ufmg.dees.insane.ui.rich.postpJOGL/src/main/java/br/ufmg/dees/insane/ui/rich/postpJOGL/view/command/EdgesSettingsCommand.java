@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.EdgesSettingsDialog;
@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.EdgesSettingsDialog;
  */
 public class EdgesSettingsCommand implements Command {
 
-	private InternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostpJOGL intFrame;
 	private StepPostp model;
 	private PostpModel postpModel;
 
@@ -46,7 +46,7 @@ public class EdgesSettingsCommand implements Command {
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public EdgesSettingsCommand(InternalInterfacePostpJOGL parent) {
+	public EdgesSettingsCommand(GeneralInternalInterfacePostpJOGL parent) {
 		this.intFrame = parent;
 	}
 

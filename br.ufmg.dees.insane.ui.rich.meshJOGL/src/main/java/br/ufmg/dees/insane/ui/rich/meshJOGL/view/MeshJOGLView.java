@@ -29,6 +29,7 @@ import javax.media.opengl.GLCapabilities;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceUnidimensionalMesh;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 
 /**

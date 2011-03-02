@@ -51,7 +51,6 @@ import no.uib.cipr.matrix.sparse.IterativeSolverNotConvergedException;
 import no.uib.cipr.matrix.sparse.Preconditioner;
 import no.uib.cipr.matrix.sparse.SparseVector;
 
-
 /**
  * A class to test the solver methods used to solve linear equation systems.
  * @author Alexandre Lopes dos Santos
@@ -70,10 +69,9 @@ public class TestedeDesempenho {
 	private int cont;
 	private int nTests;
 
-
 	/**
-	 * Constructs an object Teste de Desempenho and initializes it with the given 
-	 * Linear Equation System. The solver will be tested on this system.
+	 * Constructs an object Teste de Desempenho and initializes it with the given Linear Equation
+	 * System. The solver will be tested on this system.
 	 * @param system Linear Equation System to be tested
 	 * @throws FileNotFoundException .
 	 */
@@ -118,7 +116,6 @@ public class TestedeDesempenho {
 		}
 	}
 
-
 	/**
 	 * This method compares the Cholesky method with the preconditioned Conjugate Gradients method.
 	 */
@@ -150,12 +147,12 @@ public class TestedeDesempenho {
 	}
 
 	/**
-	 * This method compares the preconditioned Conjugate gradients method with the Conjugate 
+	 * This method compares the preconditioned Conjugate gradients method with the Conjugate
 	 * Gradients method (non conjugate) of the MTJ pakage.
-	 * @throws IterativeSolverNotConvergedException . 
+	 * @throws IterativeSolverNotConvergedException .
 	 */
 	public void testeGradientesPCXGradientesMTJ() throws IterativeSolverNotConvergedException {
-		
+
 		Matrix k = new CompDiagMatrix(linearEquationSystem.getAMatrix().getNumCol(), linearEquationSystem.getAMatrix().getNumCol());
 		SparseVector b = new SparseVector(linearEquationSystem.getBVector().getSize());
 		iMatrixToMatrix(linearEquationSystem.getAMatrix(), k);
@@ -163,7 +160,7 @@ public class TestedeDesempenho {
 
 		DenseVector x = new DenseVector(linearEquationSystem.getBVector().getSize());
 		CG sist = new CG(x);
-		//---------------------
+		// ---------------------
 
 		for (int i = 0; i < nTests; i++) {
 			start();
@@ -192,11 +189,11 @@ public class TestedeDesempenho {
 	}
 
 	/**
-	 * This method compares the preconditioned Conjugate Gradients method 
-	 * with the same one used in the MTJ package.
-	 * @throws IterativeSolverNotConvergedException . 
+	 * This method compares the preconditioned Conjugate Gradients method with the same one used in
+	 * the MTJ package.
+	 * @throws IterativeSolverNotConvergedException exception..
 	 */
-	public void testeGradientesPCXGradientesMTJ_PC_Jacobi() throws IterativeSolverNotConvergedException {
+	public void testeGradientesPCXGradientesMTJPCJacobi() throws IterativeSolverNotConvergedException {
 
 		Matrix k = new CompDiagMatrix(linearEquationSystem.getAMatrix().getNumCol(), linearEquationSystem.getAMatrix().getNumCol());
 		SparseVector b = new SparseVector(linearEquationSystem.getBVector().getSize());
@@ -205,11 +202,11 @@ public class TestedeDesempenho {
 
 		DenseVector x = new DenseVector(linearEquationSystem.getBVector().getSize());
 		CG sist = new CG(x);
-		//Matrix precondition:
+		// Matrix precondition:
 		DiagonalPreconditioner m = new DiagonalPreconditioner(linearEquationSystem.getAMatrix().getNumCol());
 		m.setMatrix(k);
 		sist.setPreconditioner(m);
-		//---------------------
+		// ---------------------
 
 		for (int i = 0; i < nTests; i++) {
 			start();
@@ -226,7 +223,6 @@ public class TestedeDesempenho {
 
 		}
 
-
 		try {
 			writeData(tSol1, tSol2, "Gradientes ISN", "CG, MTJ - Jacobi");
 			writeMeanTime(tSol1, tSol2);
@@ -240,32 +236,32 @@ public class TestedeDesempenho {
 	}
 
 	/**
-	 * This method compares the preconditioned Conjugate Gradients method 
-	 * with the same one used in the MTJ package.
-	 * @throws IterativeSolverNotConvergedException . 
+	 * This method compares the preconditioned Conjugate Gradients method with the same one used in
+	 * the MTJ package.
+	 * @throws IterativeSolverNotConvergedException .
 	 */
-	public void testeGradientesMTJ_PC_JacobiXGradientesMTJ_PC_ICP() throws IterativeSolverNotConvergedException {
+	public void testeGradientesMTJPCJacobiXGradientesMTJPCICP() throws IterativeSolverNotConvergedException {
 
 		Matrix k = new CompDiagMatrix(linearEquationSystem.getAMatrix().getNumCol(), linearEquationSystem.getAMatrix().getNumCol());
 		SparseVector b = new SparseVector(linearEquationSystem.getBVector().getSize());
 		iMatrixToMatrix(linearEquationSystem.getAMatrix(), k);
 		iVectorToVector(linearEquationSystem.getBVector(), b);
-		
+
 		DenseVector x = new DenseVector(linearEquationSystem.getBVector().getSize());
 		CG sist = new CG(x);
-		//Matrix precondition: Jacobi (diagonal) method
+		// Matrix precondition: Jacobi (diagonal) method
 		DiagonalPreconditioner m = new DiagonalPreconditioner(linearEquationSystem.getAMatrix().getNumCol());
 		m.setMatrix(k);
 		sist.setPreconditioner(m);
-		//---------------------
+		// ---------------------
 
-		//Matrix precondition: Incomplete Cholesky preconditioner
+		// Matrix precondition: Incomplete Cholesky preconditioner
 		CG sist2 = new CG(x);
 		CompRowMatrix k2 = new CompRowMatrix(k.copy(), true);
-		Preconditioner mc = new  ICC(k2);
+		Preconditioner mc = new ICC(k2);
 		mc.setMatrix(k2);
 		sist2.setPreconditioner(mc);
-		//---------------------
+		// ---------------------
 
 		for (int i = 0; i < nTests; i++) {
 			start();
@@ -281,14 +277,13 @@ public class TestedeDesempenho {
 			tSol2[i] = tempo;
 		}
 
-
 		try {
 			writeData(tSol1, tSol2, "CG, MTJ - Jacobi", "CG, MTJ - ICP");
 			writeMeanTime(tSol1, tSol2);
 			writeIterations(sist, sist2);
-			writeEnergy(solMTJ1, solMTJ2);//Escrever método writeEnergy() para os demais testes.
+			writeEnergy(solMTJ1, solMTJ2); // Escrever método writeEnergy() para os demais testes.
 			writeComparation(solMTJ1, solMTJ2);
-			
+
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -298,23 +293,23 @@ public class TestedeDesempenho {
 	 * Starts the time measurement.
 	 */
 	public void start() {
-		this.ti =  System.currentTimeMillis();
+		this.ti = System.currentTimeMillis();
 	}
 
 	/**
-	 * Ends the time measurement and sets the class field 'tempo' as the diference
-	 * between the start and the end time.
-	 * @return	The time elapsed since the start() method was called
+	 * Ends the time measurement and sets the class field 'tempo' as the diference between the start
+	 * and the end time.
+	 * @return The time elapsed since the start() method was called
 	 */
 	public long end() {
-		this.tf =  System.currentTimeMillis();
+		this.tf = System.currentTimeMillis();
 		this.tempo = tf - ti;
 		return tempo;
 	}
 
 	/**
 	 * Initializes the text file.
-	 * @throws FileNotFoundException . 
+	 * @throws FileNotFoundException .
 	 */
 	public void initText() throws FileNotFoundException {
 		File arquivodesaida = readFile();
@@ -322,8 +317,8 @@ public class TestedeDesempenho {
 		text = new PrintStream(fo);
 
 		Date data = new Date();
-		SimpleDateFormat formatarDate = new SimpleDateFormat("dd-MM-yyyy");   
-		//	text.println("Data do processamento: " + formatarDate.format(data));  
+		SimpleDateFormat formatarDate = new SimpleDateFormat("dd-MM-yyyy");
+		// text.println("Data do processamento: " + formatarDate.format(data));
 		text.println("************ Data do processamento: " + formatarDate.format(data) + " *************");
 		text.println("************************************************************");
 	}
@@ -334,10 +329,10 @@ public class TestedeDesempenho {
 	 * @param t2 Time of the second method execution
 	 * @param metodo1 Name of the first method
 	 * @param metodo2 Name of the second method
-	 * @throws IOException . 
+	 * @throws IOException .
 	 */
 	public void writeData(long t1, long t2, String metodo1, String metodo2) throws IOException {
-		DecimalFormat format = new DecimalFormat("0000.#E00");  
+		DecimalFormat format = new DecimalFormat("0000.#E00");
 
 		text.println("|" + cont + "| \t Comparação do método " + metodo1 + " com " + metodo2 + " :");
 		text.println("----------------Ordem da matriz de rigidez: " + this.linearEquationSystem.getAMatrix().getNumCol() + ".");
@@ -345,7 +340,7 @@ public class TestedeDesempenho {
 		text.println("\t\t" + metodo1 + "\t" + metodo2);
 		text.println();
 		text.println("\t\t" + format.format(t1) + "\t\t" + format.format(t2));
-		//	text.println("____________________________________________________________");
+		// text.println("____________________________________________________________");
 
 		cont++;
 	}
@@ -356,10 +351,10 @@ public class TestedeDesempenho {
 	 * @param tSol2 TArray containing the times of solution for method 2
 	 * @param metodo1 Name of the first method
 	 * @param metodo2 Name of the second method
-	 * @throws IOException . 
+	 * @throws IOException .
 	 */
 	public void writeData(double[] tSol1, double[] tSol2, String metodo1, String metodo2) throws IOException {
-		DecimalFormat format = new DecimalFormat("0000.#E00");  
+//		DecimalFormat format = new DecimalFormat("0000.#E00");
 
 		text.println("|" + cont + "| \t Comparação do método " + metodo1 + " com " + metodo2 + " :");
 		text.println("----------------Ordem da matriz de rigidez: " + this.linearEquationSystem.getAMatrix().getNumCol() + ".");
@@ -370,15 +365,14 @@ public class TestedeDesempenho {
 		cont++;
 	}
 
-
 	/**
 	 * Writes the time of each precessment.
 	 * @param tSol1 Array containing the times of solution for method 1
 	 * @param tSol2 Array containing the times of solution for method 2
-	 * @throws IOException . 
+	 * @throws IOException .
 	 */
 	public void writeTimes(double[] tSol1, double[] tSol2) throws IOException {
-		DecimalFormat format = new DecimalFormat("0000.#E00");  
+		DecimalFormat format = new DecimalFormat("0000.#E00");
 
 		for (int i = 0; i < nTests; i++) {
 			text.println("\t\t" + format.format(tSol1[i]) + "\t\t" + format.format(tSol2[i]));
@@ -389,10 +383,10 @@ public class TestedeDesempenho {
 	 * Writes the time of each precessment.
 	 * @param tSol1 Array containing the times of solution for method 1
 	 * @param tSol2 Array containing the times of solution for method 2
-	 * @throws IOException . 
+	 * @throws IOException .
 	 */
 	public void writeMeanTime(double[] tSol1, double[] tSol2) throws IOException {
-		DecimalFormat format = new DecimalFormat("0000.#E00");  
+		DecimalFormat format = new DecimalFormat("0000.#E00");
 		double m1 = 0, m2 = 0;
 
 		for (int i = 0; i < nTests; i++) {
@@ -407,39 +401,34 @@ public class TestedeDesempenho {
 	}
 
 	/**
-	 * Writes the number of iterations on the solution. 
+	 * Writes the number of iterations on the solution.
 	 * @param system1 Solver1
 	 * @param system2 Solver2
-	 * @throws IOException . 
+	 * @throws IOException .
 	 */
 	public void writeIterations(Object system1, Object system2) throws IOException {
 		int it1 = 0;
 		int it2 = 0;
 
-		if	(system1 instanceof CG) {
+		if (system1 instanceof CG) {
 			it1 = ((CG) system1).getIterationMonitor().iterations();
-		} else
-			if (system1 instanceof LinearEquationSystems) {
-				it1 = ((LinearEquationSystems) system1).getIterations();
-			}		
-		if	(system2 instanceof CG) {
+		} else if (system1 instanceof LinearEquationSystems) {
+			it1 = ((LinearEquationSystems) system1).getIterations();
+		}
+		if (system2 instanceof CG) {
 			it2 = ((CG) system2).getIterationMonitor().iterations();
-		} else
-			if (system2 instanceof LinearEquationSystems) {
-				it2 = ((LinearEquationSystems) system2).getIterations();
-			}
-		
+		} else if (system2 instanceof LinearEquationSystems) {
+			it2 = ((LinearEquationSystems) system2).getIterations();
+		}
+
 		text.println("Iterações:\t-------\t\t-------");
 		text.println("\t\t" + it1 + "\t\t" + it2);
 
-		
-
 	}
 
-
 	/**
-	 * Compares the given vectors. The result is the medium percentual difference between 
-	 * each value of those vectors.
+	 * Compares the given vectors. The result is the medium percentual difference between each value
+	 * of those vectors.
 	 * @param v1 Vector 1
 	 * @param v2 Vector 2
 	 * @return the difference
@@ -454,8 +443,8 @@ public class TestedeDesempenho {
 	}
 
 	/**
-	 * Compares the given vectors. The result is the medium percentual difference between 
-	 * each value of those vectors.
+	 * Compares the given vectors. The result is the medium percentual difference between each value
+	 * of those vectors.
 	 * @param v1 Vector 1
 	 * @param v2 Vector 2
 	 * @return the difference
@@ -481,16 +470,15 @@ public class TestedeDesempenho {
 	}
 
 	/**
-	 * Writes a sentence comparing the two vectors
-	 * Compares the given vectors. The result is the medium percentual difference between 
-	 * each value of those vectors.
+	 * Writes a sentence comparing the two vectors Compares the given vectors. The result is the
+	 * medium percentual difference between each value of those vectors.
 	 * @param v1 Vector 1
 	 * @param v2 Vector 2
 	 */
 	public void writeComparation(Object v1, Object v2) {
 		double dif = 100 * comparar(v1, v2);
 
-		DecimalFormat format = new DecimalFormat("0.###E00");  
+		DecimalFormat format = new DecimalFormat("0.###E00");
 
 		text.println("A diferença média entre os vetores é de : " + format.format(dif) + " %.");
 		text.println("____________________________________________________________");
@@ -504,9 +492,8 @@ public class TestedeDesempenho {
 	public void writeEnergy(Object vSol1, Object vSol2) {
 		Vector sol1;
 		Vector sol2;
-		DecimalFormat format = new DecimalFormat("0.###E00");  
+		DecimalFormat format = new DecimalFormat("0.###E00");
 		format.setMinimumFractionDigits(3);
-
 
 		if (vSol1 instanceof IVector) {
 			sol1 = new DenseVector(((IVector) vSol1).getSize());
@@ -521,34 +508,34 @@ public class TestedeDesempenho {
 		} else {
 			sol2 = new DenseVector((Vector) vSol2);
 		}
-		
+
 		double energy1 = energy(sol1, linearEquationSystem.getBVector());
 		double energy2 = energy(sol2, linearEquationSystem.getBVector());
-		
+
 		text.println("Energia:\t-------\t\t-------");
 		text.println("\t\t" + format.format(energy1) + "\t" + format.format(energy2));
 		text.println("Diferença percentual entre energias: " + format.format(100 * (energy1 - energy2) / energy1) + " %.");
 	}
-	
+
 	/**
 	 * Calculates the energy. E = FU/2.
-	 * @param sol	Vector solution (U). 
-	 * @param b	Vector of forces (F).
+	 * @param sol Vector solution (U).
+	 * @param b Vector of forces (F).
 	 * @return The energy
 	 */
 	public double energy(Vector sol, IVector b) {
 		double energy = 0;
 		Vector f = new DenseVector(sol.size());
 		iVectorToVector(b, f);
-		
+
 		energy = f.dot(sol) / 2;
-		
+
 		return energy;
 	}
 
 	/**
 	 * Reads the file where the text file will be saved.
-	 * @return	The file
+	 * @return The file
 	 */
 	public static File readFile() {
 		JFileChooser fileChooser = new JFileChooser();
@@ -559,12 +546,10 @@ public class TestedeDesempenho {
 
 		if (fileChooser.getSelectedFile() != null) {
 		}
-		fileChooser.disable();
+//		fileChooser.disable();
 		fileChooser.setVisible(false);
 		return file;
 	}
-
-
 
 	/**
 	 * Converts an iMatrix (INSANE) to a Matrix (MTJ package).
@@ -578,10 +563,8 @@ public class TestedeDesempenho {
 					m.set(i, j, iM.getElement(i, j));
 				}
 			}
-		}		
+		}
 	}
-
-
 
 	/**
 	 * Converts an iVector (INSANE) to a Vector (MTJ package).
@@ -590,18 +573,16 @@ public class TestedeDesempenho {
 	 */
 	public void iVectorToVector(IVector iV, Vector v) {
 		for (int i = 0; i < v.size(); i++) {
-				v.set(i, iV.getElement(i));
-		}		
+			v.set(i, iV.getElement(i));
+		}
 	}
-	
+
 	/**
 	 * @return the linearEquationSystem
 	 */
 	public LinearEquationSystems getLinearEquationSystem() {
 		return linearEquationSystem;
 	}
-
-
 
 	/**
 	 * @param linearEquationSystem the linearEquationSystem to set

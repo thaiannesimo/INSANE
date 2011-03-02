@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 
@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
  */
 public class EigenvaluesNodalsCommand implements Command {
 
-	private InternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostpJOGL parent;
 	private StepPostp model;
 	private PostpModel postpModel;
 
@@ -47,7 +47,7 @@ public class EigenvaluesNodalsCommand implements Command {
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public EigenvaluesNodalsCommand(InternalInterfacePostpJOGL parent) {
+	public EigenvaluesNodalsCommand(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 
@@ -142,14 +142,14 @@ public class EigenvaluesNodalsCommand implements Command {
 	/**The method return the getParent.
 	 * @return the parent
 	 */
-	public InternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostpJOGL getParent() {
 		return parent;
 	}
 
 	/**The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(InternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 

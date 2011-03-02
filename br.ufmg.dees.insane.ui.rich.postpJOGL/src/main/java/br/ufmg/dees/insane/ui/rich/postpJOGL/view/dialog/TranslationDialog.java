@@ -48,7 +48,7 @@ import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -73,14 +73,14 @@ public class TranslationDialog extends JDialog {
 	private JSeparator jSeparator1;
 	private JSeparator jSeparator2;
 	// End of variables declaration
-	private InternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostpJOGL intFrame;
 	private NumberFormat numberFormat;
 
 	/**
 	 * The constructor of this class.
 	 * @param parent The parent interface.
 	 */
-	public TranslationDialog(InternalInterfacePostpJOGL parent) {
+	public TranslationDialog(GeneralInternalInterfacePostpJOGL parent) {
 		this.intFrame = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
 		initComponents();
@@ -267,7 +267,7 @@ public class TranslationDialog extends JDialog {
 	 * Up action.
 	 */
 	public void up() {
-		if (this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof InternalInterfacePostpJOGL) {
+		if (this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof GeneralInternalInterfacePostpJOGL) {
 //			InternalInterfacePostpJOGL currentIntFrame = (InternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getSelectedFrame();
 //			double tv = stepTextField.getValue();
 //			Rectangle2D.Double ret = ((IViewJOGL)currentIntFrame.getView()).getViewStateJOGL().getLimits();
@@ -281,7 +281,7 @@ public class TranslationDialog extends JDialog {
 	 * Down action.
 	 */
 	public void down() {
-		if (this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof InternalInterfacePostpJOGL) {
+		if (this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof GeneralInternalInterfacePostpJOGL) {
 //			InternalInterfacePostpJOGL currentIntFrame = (InternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getSelectedFrame();
 //			double tv = -stepTextField.getValue();
 //			Rectangle2D.Double ret = ((IViewJOGL)currentIntFrame.getView()).getViewStateJOGL().getLimits();
@@ -295,7 +295,7 @@ public class TranslationDialog extends JDialog {
 	 * Left action.
 	 */
 	public void left() {
-		if (this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof InternalInterfacePostpJOGL) {
+		if (this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof GeneralInternalInterfacePostpJOGL) {
 //			InternalInterfacePostpJOGL currentIntFrame = (InternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getSelectedFrame();
 //			double th = stepTextField.getValue();
 //			Rectangle2D.Double ret = currentIntFrame.getView().getViewStateJOGL().getLimits();
@@ -309,7 +309,7 @@ public class TranslationDialog extends JDialog {
 	 * Right action.
 	 */
 	public void right() {
-		if (this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof InternalInterfacePostpJOGL) {
+		if (this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof GeneralInternalInterfacePostpJOGL) {
 //			InternalInterfacePostpJOGL currentIntFrame = (InternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getSelectedFrame();
 //			double th = -stepTextField.getValue();
 //			Rectangle2D.Double ret = currentIntFrame.getView().getViewStateJOGL().getLimits();
@@ -323,8 +323,8 @@ public class TranslationDialog extends JDialog {
 	 * Restore the original position.
 	 */
 	public void restore() {
-		if (this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof InternalInterfacePostpJOGL) {
-			InternalInterfacePostpJOGL currentIntFrame = (InternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getSelectedFrame();
+		if (this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof GeneralInternalInterfacePostpJOGL) {
+			GeneralInternalInterfacePostpJOGL currentIntFrame = (GeneralInternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getSelectedFrame();
 			((IViewJOGL) currentIntFrame.getView()).getControllerJOGL().compose();
 			currentIntFrame.getView().getDrawingArea().setZoom(((PostpViewStateJOGL) ((IViewJOGL) currentIntFrame.getView()).getViewStateJOGL()).getLimits());
 			((IViewJOGL) currentIntFrame.getView()).getControllerJOGL();
@@ -335,8 +335,8 @@ public class TranslationDialog extends JDialog {
 	 * Set a new scale to draw.
 	 */
 	public void scale() {
-		if (this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof InternalInterfacePostpJOGL) {
-			InternalInterfacePostpJOGL currentIntFrame = (InternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getSelectedFrame();
+		if (this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof GeneralInternalInterfacePostpJOGL) {
+			GeneralInternalInterfacePostpJOGL currentIntFrame = (GeneralInternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getSelectedFrame();
 //			double scl = this.scaleTextField.getValue();
 
 //			PostpJOGLController controller = ((PostpJOGLController) ((IViewJOGL) currentIntFrame.getView()).getControllerJOGL());

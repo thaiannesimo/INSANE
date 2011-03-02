@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectClearCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -42,14 +42,14 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
  */
 public class GaussSelectionCommand implements Command {
 
-	private InternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostpJOGL parent;
 	private PostpViewStateJOGL state;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public GaussSelectionCommand(InternalInterfacePostpJOGL parent) {
+	public GaussSelectionCommand(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 
@@ -66,9 +66,9 @@ public class GaussSelectionCommand implements Command {
 		this.state.getVertexVisualizable().setSelectable(false);
 		this.state.getDegenerationVisualizable().setSelectable(true);
 
-		InternalInterfacePostpJOGL.getNodeSelectButton().setBackground(Color.LIGHT_GRAY);
-		InternalInterfacePostpJOGL.getDegenerationSelectButton().setBackground(Color.CYAN);
-		InternalInterfacePostpJOGL.getElementSelectButton().setBackground(Color.LIGHT_GRAY);
+		GeneralInternalInterfacePostpJOGL.getNodeSelectButton().setBackground(Color.LIGHT_GRAY);
+		GeneralInternalInterfacePostpJOGL.getDegenerationSelectButton().setBackground(Color.CYAN);
+		GeneralInternalInterfacePostpJOGL.getElementSelectButton().setBackground(Color.LIGHT_GRAY);
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SelectCommandJOGL(parent));
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new SelectClearCommand(parent));
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
@@ -89,7 +89,7 @@ public class GaussSelectionCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public InternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostpJOGL getParent() {
 		return parent;
 	}
 
@@ -97,7 +97,7 @@ public class GaussSelectionCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(InternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 

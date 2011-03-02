@@ -32,24 +32,25 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Samuel Silva Penna
  * @since October 2010 (11/10/2010)
  */
-public class BellDistribution extends DistributionFunction{
-	
-	//cstk = 15.0/16.0;              in unidimensional case
-	//cstk = Math.cbrt(3.0/4.0)      in bidimensional case
-	//cstk = Math.cbrt(105.0/192.0); in tridimensional case
-	
-	/** The method returns the alpha value.
-	 * @param dist the parameter distance from the "origin" point.
+public class BellDistribution extends DistributionFunction {
+
+	// cstk = 15.0/16.0; in unidimensional case
+	// cstk = Math.cbrt(3.0/4.0) in bidimensional case
+	// cstk = Math.cbrt(105.0/192.0); in tridimensional case
+
+	/**
+	 * The method returns the alpha value.
+	 * @param point point.
 	 * @return the alhpa value.
 	 */
-	public double getValue(IPoint3d point){
+	public double getValue(IPoint3d point) {
 		double diml = this.getDimL();
 		double dist = point.distance(this.getOrigin());
-		double alpha = Math.pow(1.0-(Math.pow(dist/(this.getConstant()*diml), 2)), 2);
-		if(dist>diml){
+		double alpha = Math.pow(1.0 - (Math.pow(dist / (this.getConstant() * diml), 2)), 2);
+		if (dist > diml) {
 			alpha = 0.0;
 		}
 		return alpha;
 	}
-	
+
 }

@@ -49,7 +49,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -80,13 +80,13 @@ public class ScaleColorsSettingsDialog extends JDialog {
 	private JPanel jPanel1;
 	private JPanel jPanel2;
 	private NumberFormat numberFormat;
-	private InternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostpJOGL intFrame;
 
 	/**
 	 * The constructor of this class.
 	 * @param parent The parent dialog.
 	 */
-	public ScaleColorsSettingsDialog(InternalInterfacePostpJOGL parent) {
+	public ScaleColorsSettingsDialog(GeneralInternalInterfacePostpJOGL parent) {
 		this.intFrame = parent;
 		initComponents();
 	}
@@ -210,11 +210,10 @@ public class ScaleColorsSettingsDialog extends JDialog {
 		pnl.add(new JLabel("R.Width"));
 		rangeWidthJSlider.setValue(0);
 		rangeWidthJSlider.addChangeListener(new ChangeListener() {
-
 			public void stateChanged(ChangeEvent e) {
-				float v = (float)((rangeWidthJSlider.getValue())*10.0/100.0);
+				float v = (float) ((rangeWidthJSlider.getValue()) * 10.0 / 100.0);
 				((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setRangeWidth(v);
-				((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().display();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 			}
 		});
 		pnl.add(rangeWidthJSlider);

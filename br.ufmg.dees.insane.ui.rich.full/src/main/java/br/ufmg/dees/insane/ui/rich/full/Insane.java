@@ -93,7 +93,7 @@ public class Insane {
 	 * @param frame the containing frame
 	 */
 	private void initMenuFileCommands(InsaneInterface frame) {
-		//frame.getItemNew().setCommand(new NewGeoModelCommand(frame));
+//		frame.getItemNew().setCommand(new NewGeoModelCommand(frame));
 		frame.getItemNew().setCommand(new NewJOGLModelCommand(frame));
 		frame.getItemOpen().setCommand(new OpenCommand(frame));
 		frame.getItemOpenGeometry().setCommand(new OpenGeometryCommand(frame));
@@ -115,7 +115,7 @@ public class Insane {
 		frame.getItemPostpModelList().setCommand(new ModelSelectionCommand(frame));
 
 		frame.getStatusBar().getMeshBtn().setCommand(new NewMeshJOGLModelCommand(frame));
-		// frame.getStatusBar().getMeshBtn().setCommand(new NewMeshModelCommand(frame));
+//		 frame.getStatusBar().getMeshBtn().setCommand(new NewMeshModelCommand(frame));
 		frame.getStatusBar().getAttributesBtn().setCommand(new AttributesCommand(frame));
 		frame.getStatusBar().getProcessorBtn().setCommand(new NewProcessorCommandJOGL(frame));
 		// frame.getStatusBar().getProcessorBtn().setCommand(new ProcessorCommand(frame));

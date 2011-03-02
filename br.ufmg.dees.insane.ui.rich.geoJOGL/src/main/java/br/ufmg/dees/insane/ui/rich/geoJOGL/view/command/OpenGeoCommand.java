@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.GeneralInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
 
 /**
@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
  */
 public class OpenGeoCommand implements Command {
 
-	private InternalInterfaceGeoJOGL parent;
+	private GeneralInternalInterfaceGeoJOGL parent;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter("igeo", "INSANE-GEOMETRY Files");
 	private boolean validFile;
@@ -59,7 +59,7 @@ public class OpenGeoCommand implements Command {
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
 	 * @param parent The JFrame parent.
 	 */
-	public OpenGeoCommand(InternalInterfaceGeoJOGL parent) {
+	public OpenGeoCommand(GeneralInternalInterfaceGeoJOGL parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
 	}
@@ -103,7 +103,7 @@ public class OpenGeoCommand implements Command {
 			if (ModelList.getModelList().containsKey(dataStructure.getId())) {
 				ModelList.getModelList().remove(dataStructure.getId());
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				InternalInterfaceGeoJOGL intFrame = new InternalInterfaceGeoJOGL();
+				GeneralInternalInterfaceGeoJOGL intFrame = new GeneralInternalInterfaceGeoJOGL();
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
@@ -117,7 +117,7 @@ public class OpenGeoCommand implements Command {
 			} else {
 				dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".igeo", ""));
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				InternalInterfaceGeoJOGL intFrame = new InternalInterfaceGeoJOGL();
+				GeneralInternalInterfaceGeoJOGL intFrame = new GeneralInternalInterfaceGeoJOGL();
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());

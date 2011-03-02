@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.DiagramVisualizable;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
@@ -205,7 +205,7 @@ public final class DeformedShapeScalesDialog extends JDialog {
 		deformedScale[1] = this.yScaleField.getValue();
 		deformedScale[2] = this.zScaleField.getValue();
 		diagramVisualizable.setDeformedScale(deformedScale);
-		((IViewJOGL) ((InternalInterfacePostpJOGL) this.parent.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().recompose();
+		((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.parent.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().recompose();
 	}
 
 	/**
@@ -220,7 +220,7 @@ public final class DeformedShapeScalesDialog extends JDialog {
 		deformedScale[1] = 1.0;
 		deformedScale[2] = 1.0;
 		diagramVisualizable.setDeformedScale(deformedScale);
-		((IViewJOGL) ((InternalInterfacePostpJOGL) this.parent.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().recompose();
+		((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.parent.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().recompose();
 	}
 
 	// /**

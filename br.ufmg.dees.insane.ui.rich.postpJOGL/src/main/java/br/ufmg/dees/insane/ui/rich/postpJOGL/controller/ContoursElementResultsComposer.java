@@ -78,7 +78,6 @@ public class ContoursElementResultsComposer implements Composable {
 	 * The Constructor method for this class.
 	 * @param view The view.
 	 * @param modelFemMesh The model mesh.
-	 * @param modelDegenerationMesh the degeneration mesh.
 	 */
 	public ContoursElementResultsComposer(IViewJOGL view, HalfEdgeDataStructure modelFemMesh) {
 		this.view = view;
@@ -134,7 +133,7 @@ public class ContoursElementResultsComposer implements Composable {
 			max = this.findMaxDiscontinuosValue();
 		}
 
-		for(int i = 0; i < modelFemMesh.getSolidList().size(); i++){
+		for (int i = 0; i < modelFemMesh.getSolidList().size(); i++) {
 			PlanarSubdivision solid = modelFemMesh.getSolidList().get(i);
 			polygons = solid.getFaceList();
 			
@@ -142,38 +141,38 @@ public class ContoursElementResultsComposer implements Composable {
 				Face t = polygons.get(k);
 				
 				boolean isLine = false;
-				String aux = (String)solid.getValue("AnalysisModel");
-				if(aux.trim().equals("TimoshenkoSpaceFrame")){
+				String aux = (String) solid.getValue("AnalysisModel");
+				if (aux.trim().equals("TimoshenkoSpaceFrame")) {
 					isLine = true;
-				} else if(aux.trim().equals("EulerSpaceFrame")){
+				} else if (aux.trim().equals("EulerSpaceFrame")) {
 					isLine = true;
-				} else if(aux.trim().equals("LineStretch")){
+				} else if (aux.trim().equals("LineStretch")) {
 					isLine = true;
-				} else if(aux.trim().equals("PlaneTruss")){
+				} else if (aux.trim().equals("PlaneTruss")) {
 					isLine = true;
-				} else if(aux.trim().equals("Beam")){
+				} else if (aux.trim().equals("Beam")) {
 					isLine = true;
-				} else if(aux.trim().equals("Grid")){
+				} else if (aux.trim().equals("Grid")) {
 					isLine = true;
-				} else if(aux.trim().equals("PlaneFrame")){
+				} else if (aux.trim().equals("PlaneFrame")) {
 					isLine = true;
-				} else if(aux.trim().equals("SpaceTruss")){
+				} else if (aux.trim().equals("SpaceTruss")) {
 					isLine = true;
-				} else if(aux.trim().equals("SpaceFrame")){
+				} else if (aux.trim().equals("SpaceFrame")) {
 					isLine = true;
-				} else if(aux.trim().equals("Line_1D")){
+				} else if (aux.trim().equals("Line_1D")) {
 					isLine = true;
-				} else if(aux.trim().equals("Line_2D")){
+				} else if (aux.trim().equals("Line_2D")) {
 					isLine = true;
-				} else if(aux.trim().equals("Line_3D")){
+				} else if (aux.trim().equals("Line_3D")) {
 					isLine = true;
-				} else if(aux.trim().equals("HeatTransfer_1D")){
+				} else if (aux.trim().equals("HeatTransfer_1D")) {
 					isLine = true;
 				}
 				
 				Loop loop = t.getLoopList().get(0);
 				ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
-				ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min,isLine);
+				ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min, isLine);
 				resLimits = calc.getRespLimits();
 				for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
 					HalfEdge he = loop.getHalfEdgeList().get(j);
@@ -497,29 +496,29 @@ public class ContoursElementResultsComposer implements Composable {
 			}
 			
 			// This "for" is in regressive way
-			//Unidimensional Faces
+			// Unidimensional Faces
 			for (int j = (contoursList.size() - 2); j > 0; j--) {
 				Contour contour = contoursList.get(j - 1);
-				if(contour.isLine()){
-				Color color = (this.scaleColorsVisualizable.getColorsPalette().get(j - 1));
+				if (contour.isLine()) {
+					Color color = (this.scaleColorsVisualizable.getColorsPalette().get(j - 1));
 
-				gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
-				gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-				gl.glPolygonOffset(inc, inc);
-				gl.glLineWidth(((PostpViewStateJOGL)this.view.getViewStateJOGL()).getRangeWidth());
-				gl.glBegin(GL.GL_LINES);
-				float[] colorsB = new float[3];
-				color.getRGBColorComponents(colorsB);
-				gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+					gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+					gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+					gl.glPolygonOffset(inc, inc);
+					gl.glLineWidth(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getRangeWidth());
+					gl.glBegin(GL.GL_LINES);
+					float[] colorsB = new float[3];
+					color.getRGBColorComponents(colorsB);
+					gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 
-				for (int i = 0; i < contour.getContoursVertices().size(); i++) {
-					IPoint3d p = contour.getContoursVertices().get(i);
-					gl.glVertex3d(p.getX(), p.getY(), p.getZ());
-				}
-				gl.glEnd();
-				gl.glFlush();
-				gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-				inc -= 0.01;
+					for (int i = 0; i < contour.getContoursVertices().size(); i++) {
+						IPoint3d p = contour.getContoursVertices().get(i);
+						gl.glVertex3d(p.getX(), p.getY(), p.getZ());
+					}
+					gl.glEnd();
+					gl.glFlush();
+					gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+					inc -= 0.01;
 				}
 			}
 		}
@@ -936,22 +935,22 @@ public class ContoursElementResultsComposer implements Composable {
 	@SuppressWarnings("unchecked")
 	private double findMinDiscontinuosGlobalValue() {
 		double vMin = 0;
-		for(int k =0;k<this.modelFemMesh.getSolidList().size();k++){
+		for (int k = 0; k < this.modelFemMesh.getSolidList().size(); k++) {
 			PlanarSubdivision solid = this.modelFemMesh.getSolidList().get(k);
-			
-				for (int i = 0; i < solid.getFaceList().size(); i++) {
-					Face face = solid.getFaceList().get(i);
-					if(face.getValues().containsKey(key)){
-						for (int j = 0; j < ((ArrayList<Double>) face.getValue(key)).size(); j++) {
-							double value = ((ArrayList<Double>) face.getValue(key)).get(j);
-							if (vMin > value) {
-								vMin = value;
-							}
-						} 
-					} else {
-//						face.getValues().put(key,new Double(0.0));
+
+			for (int i = 0; i < solid.getFaceList().size(); i++) {
+				Face face = solid.getFaceList().get(i);
+				if (face.getValues().containsKey(key)) {
+					for (int j = 0; j < ((ArrayList<Double>) face.getValue(key)).size(); j++) {
+						double value = ((ArrayList<Double>) face.getValue(key)).get(j);
+						if (vMin > value) {
+							vMin = value;
+						}
 					}
-				}				
+				} else {
+					// face.getValues().put(key,new Double(0.0));
+				}
+			}
 		}
 		return vMin;
 	}
@@ -965,15 +964,15 @@ public class ContoursElementResultsComposer implements Composable {
 		double vMax = 0;
 		for (int i = 0; i < this.modelFemMesh.getSolidList().size(); i++) {
 			PlanarSubdivision solid = this.modelFemMesh.getSolidList().get(i);
-			if(solid.getValues().containsKey(key)){
+			if (solid.getValues().containsKey(key)) {
 				for (int j = 0; j < ((ArrayList<Double>) solid.getValue(key)).size(); j++) {
 					double value = ((ArrayList<Double>) solid.getValue(key)).get(j);
 					if (vMax < value) {
 						vMax = value;
 					}
 				}
-			}else{
-//				solid.getValues().put(key,new Double(0.0));
+			} else {
+				// solid.getValues().put(key,new Double(0.0));
 			}
 			
 		}
@@ -989,19 +988,16 @@ public class ContoursElementResultsComposer implements Composable {
 		double vMin = 0;
 		for (int i = 0; i < this.modelFemMesh.getSolidList().size(); i++) {
 			PlanarSubdivision solid = this.modelFemMesh.getSolidList().get(i);
-			if(solid.getValues().containsKey(key)){
+			if (solid.getValues().containsKey(key)) {
 				for (int j = 0; j < ((ArrayList<Double>) solid.getValue(key)).size(); j++) {
 					double value = ((ArrayList<Double>) solid.getValue(key)).get(j);
 					if (vMin > value) {
 						vMin = value;
 					}
 				}
-			}else{
-//				solid.getValues().put(key,new Double(0.0));
+			} else {
+				// solid.getValues().put(key,new Double(0.0));
 			}
-			
-			
-			
 		}
 		return vMin;
 	}

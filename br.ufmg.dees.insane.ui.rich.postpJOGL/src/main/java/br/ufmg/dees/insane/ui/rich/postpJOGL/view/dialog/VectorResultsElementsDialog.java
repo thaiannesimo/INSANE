@@ -53,7 +53,7 @@ import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
@@ -64,7 +64,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 public class VectorResultsElementsDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
-	private InternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostpJOGL intFrame;
 	private PostpModel postpModel;
 	private PostpViewStateJOGL state;
 	// Variables declaration - do not modify
@@ -108,7 +108,7 @@ public class VectorResultsElementsDialog extends JDialog {
 	 * @param parent The parent interface.
 	 * @param keys The keys of the elements values.
 	 */
-	public VectorResultsElementsDialog(InternalInterfacePostpJOGL parent, String[] keys) {
+	public VectorResultsElementsDialog(GeneralInternalInterfacePostpJOGL parent, String[] keys) {
 		this.intFrame = parent;
 		this.state = (PostpViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.keysValues = new String[keys.length + 1];
@@ -409,7 +409,7 @@ public class VectorResultsElementsDialog extends JDialog {
 		this.vectorValuesList.setListData(vectorDataValues);
 		this.postpModel = postp;
 		this.intFrame.setPostpModel(postp);
-		this.intFrame.setStep(((StepPostp)postp.getModelList().get(0)).getModel());
+		this.intFrame.setStep(((StepPostp) postp.getModelList().get(0)).getModel());
 	}
 
 	/**
@@ -418,10 +418,10 @@ public class VectorResultsElementsDialog extends JDialog {
 	public void view() {
 		this.state.setDeformedOn(true);
 		if (this.openInANewWindowCheckBox.isSelected()) {
-			InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
+			GeneralInternalInterfacePostpJOGL intFrame = new GeneralInternalInterfacePostpJOGL();
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
-			intFrame.setModel(((StepPostp)this.postpModel.getModelList().get(0)).getModel());
+			intFrame.setModel(((StepPostp) this.postpModel.getModelList().get(0)).getModel());
 			intFrame.setTitle(this.postpModel.getLabel());
 			this.intFrame.getOwner().addInternalFrame(intFrame);
 			intFrame.toFront();

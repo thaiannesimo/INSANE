@@ -138,8 +138,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				teste.testeCholeskyXCrout();
 				teste.testeCholeskyXGradientesPC();
 				teste.testeGradientesPCXGradientesMTJ();
-				teste.testeGradientesPCXGradientesMTJ_PC_Jacobi();
-				teste.testeGradientesMTJ_PC_JacobiXGradientesMTJ_PC_ICP();
+				teste.testeGradientesPCXGradientesMTJPCJacobi();
+				teste.testeGradientesMTJPCJacobiXGradientesMTJPCICP();
 				
 				sel.choleskySolver(cuu, sel.getBVector());
 				

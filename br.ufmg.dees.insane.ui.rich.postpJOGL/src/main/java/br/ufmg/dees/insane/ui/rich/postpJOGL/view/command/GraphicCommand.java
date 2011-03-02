@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.AddGraphicDialog;
 
@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.AddGraphicDialog;
  */
 public class GraphicCommand implements Command {
 
-	private InternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostpJOGL intFrame;
 	private HalfEdgeDataStructure model;
 	private PostpModel postpModel;
 	private ViewStateJOGL vs;
@@ -57,7 +57,7 @@ public class GraphicCommand implements Command {
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public GraphicCommand(InternalInterfacePostpJOGL parent) {
+	public GraphicCommand(GeneralInternalInterfacePostpJOGL parent) {
 		this.intFrame = parent;
 	}
 
@@ -68,7 +68,7 @@ public class GraphicCommand implements Command {
 			ArrayList<String> keys = new ArrayList<String>();
 			ArrayList<String> keysDG = new ArrayList<String>();
 			this.model = this.intFrame.getModel();
-			
+
 			for (int i = 0; i < this.model.getVertices().size(); i++) {
 				Vertex v = this.model.getVertices().get(i);
 				for (int j = 0; j < v.getKeys().size(); j++) {
@@ -81,17 +81,17 @@ public class GraphicCommand implements Command {
 					}
 				}
 			}
-			
-			if(model.getValues().containsKey("FinalLoadFactor")){
+
+			if (model.getValues().containsKey("FinalLoadFactor")) {
 				keys.add("FinalLoadFactor");
 			}
-			if(model.getValues().containsKey("StepStartTime")){
+			if (model.getValues().containsKey("StepStartTime")) {
 				keys.add("StepStartTime");
 			}
-			if(model.getValues().containsKey("StepEndTime")){
+			if (model.getValues().containsKey("StepEndTime")) {
 				keys.add("StepEndTime");
 			}
-			
+
 			String[] keysString = new String[keys.size()];
 			for (int k = 0; k < keys.size(); k++) {
 				keysString[k] = keys.get(k);
@@ -101,7 +101,7 @@ public class GraphicCommand implements Command {
 			LinkedList<PlanarSubdivision> fList = this.model.getSolidList();
 			for (int k = 0; k < fList.size(); k++) {
 				PlanarSubdivision solid = fList.get(k);
-				LinkedList<Vertex> gaussPoints = (LinkedList<Vertex>)solid.getValue("DegenerationsPoints");
+				LinkedList<Vertex> gaussPoints = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");
 				for (int m = 0; m < gaussPoints.size(); m++) {
 					Vertex v = gaussPoints.get(m);
 					for (int j = 0; j < v.getKeys().size(); j++) {
@@ -113,11 +113,10 @@ public class GraphicCommand implements Command {
 							}
 						}
 					}
-					
-					
+
 				}
 			}
-			
+
 			// degenerations list
 			String[] keysStringDG = new String[keysDG.size() + 1];
 			for (int k = 0; k < keysDG.size(); k++) {
@@ -126,7 +125,7 @@ public class GraphicCommand implements Command {
 
 			this.vs = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 
-			ArrayList<Object> aux = ((IViewJOGL)((InternalInterfacePostpJOGL)this.intFrame).getView()).getControllerJOGL().getSelection();
+			ArrayList<Object> aux = ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.intFrame).getView()).getControllerJOGL().getSelection();
 			ArrayList<Vertex> selection = new ArrayList<Vertex>();
 			for (int i = 0; i < aux.size(); i++) {
 				if (aux.get(i) instanceof Vertex) {
@@ -205,7 +204,7 @@ public class GraphicCommand implements Command {
 	 * The method return the getIntFrame.
 	 * @return the intFrame
 	 */
-	public InternalInterfacePostpJOGL getIntFrame() {
+	public GeneralInternalInterfacePostpJOGL getIntFrame() {
 		return intFrame;
 	}
 
@@ -213,7 +212,7 @@ public class GraphicCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param intFrame the intFrame to set
 	 */
-	public void setIntFrame(InternalInterfacePostpJOGL intFrame) {
+	public void setIntFrame(GeneralInternalInterfacePostpJOGL intFrame) {
 		this.intFrame = intFrame;
 	}
 

@@ -41,9 +41,9 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesJOGLFile;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 
 /**
  * This class is a implementation of the interface Command. Its unabled to undo or redo. Its
@@ -77,8 +77,8 @@ public class SaveFileAsAttributesCommand implements Command {
 	 */
 	public void execute() {
 		this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
-		if (this.parent instanceof InternalInterfaceAttributes) {
-			if (((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
+		if (this.parent instanceof GeneralInternalInterfaceAttributes) {
+			if (((IViewJOGL) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
 				validFile = false;
 				while (!validFile) {
 					// fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
@@ -103,7 +103,7 @@ public class SaveFileAsAttributesCommand implements Command {
 						}
 						// Checks if the file exists
 						if (fileChooser.getSelectedFile().exists()) {
-							if (((InternalInterfaceAttributes) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
+							if (((GeneralInternalInterfaceAttributes) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
 								validFile = true;
 							} else {
 								int value = 10;
@@ -121,8 +121,8 @@ public class SaveFileAsAttributesCommand implements Command {
 				}
 				String modelName = fileChooser.getSelectedFile().getName();
 				String path = fileChooser.getSelectedFile().getPath();
-				((InternalInterfaceAttributes) this.parent).setModelName(modelName);
-				((InternalInterfaceAttributes) this.parent).setPath(path);
+				((GeneralInternalInterfaceAttributes) this.parent).setModelName(modelName);
+				((GeneralInternalInterfaceAttributes) this.parent).setPath(path);
 				save();
 			}
 		} 
@@ -132,14 +132,14 @@ public class SaveFileAsAttributesCommand implements Command {
 	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
 	 */
 	private void save() {
-		if (this.parent instanceof InternalInterfaceAttributes) {
+		if (this.parent instanceof GeneralInternalInterfaceAttributes) {
 			try {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getControllerJOGL().getDataStructure();
-				AttributesViewState viewState = (AttributesViewState) ((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getViewStateJOGL();
-				Combinable combinable = ((InternalInterfaceAttributes) this.parent).getCombinable();
+				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getControllerJOGL().getDataStructure();
+				AttributesViewState viewState = (AttributesViewState) ((IViewJOGL) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getViewStateJOGL();
+				Combinable combinable = ((GeneralInternalInterfaceAttributes) this.parent).getCombinable();
 				
 				AttributesJOGLFile file = new AttributesJOGLFile(dataStructure, viewState, combinable);
 				

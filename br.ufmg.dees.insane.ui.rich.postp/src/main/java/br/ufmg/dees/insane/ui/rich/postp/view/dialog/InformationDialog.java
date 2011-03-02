@@ -229,32 +229,28 @@ public class InformationDialog extends JDialog {
 						text += "  " + v.getKeys().get(k) + ": " + v.getValue(v.getKeys().get(k)) + "\n";
 					}
 				}
-				
+
 				text += "\n\n";
 				text += "Grandezas Internas\n\n";
 				HashMap<String, Object> map = face.getValues();
 				for (int j = 0; j < map.keySet().size(); j++) {
-					String key = (String)map.keySet().toArray()[j];
-					if(map.get(key)instanceof Double){
-						Double value = (Double)map.get(key);
-						text += key+": "+value+"\n";
-						
+					String key = (String) map.keySet().toArray()[j];
+					if (map.get(key) instanceof Double) {
+						Double value = (Double) map.get(key);
+						text += key + ": " + value + "\n";
+
 					}
-					
+
 				}
-				
-				
-				
+
 				/*
-				 * for(int j=0;j<face.getInternalVertex().size();j++){ Vertex
-				 * iV = (Vertex)face.getInternalVertex().get(j); text+="
+				 * for(int j=0;j<face.getInternalVertex().size();j++){ Vertex iV =
+				 * (Vertex)face.getInternalVertex().get(j); text+="
 				 * "+"************************************\n"; text+=" "+"Node
-				 * "+iV.getId()+"\n"; text+=" "+"Coords: "; text+="X:
-				 * "+iV.getCoords().x+" "; text+="Y: "+iV.getCoords().y+" ";
-				 * text+="Z: "+iV.getCoords().z+" "; text+=" "+"\n"; for(int
-				 * k=0;k<iV.getKeys().size()-1;k++){ text+="
-				 * "+iV.getKeys().get(k)+":
-				 * "+iV.getValue((String)iV.getKeys().get(k))+"\n"; } }
+				 * "+iV.getId()+"\n"; text+=" "+"Coords: "; text+="X: "+iV.getCoords().x+"
+				 * "; text+="Y: "+iV.getCoords().y+" "; text+="Z: "+iV.getCoords().z+" ";
+				 * text+=" "+"\n"; for(int k=0;k<iV.getKeys().size()-1;k++){ text+="
+				 * "+iV.getKeys().get(k)+": "+iV.getValue((String)iV.getKeys().get(k))+"\n"; } }
 				 */
 			}
 

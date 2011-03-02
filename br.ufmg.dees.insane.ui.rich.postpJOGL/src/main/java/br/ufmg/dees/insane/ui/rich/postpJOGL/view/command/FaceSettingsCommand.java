@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.FaceSettingsDialog;
@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.FaceSettingsDialog;
  */
 public class FaceSettingsCommand implements Command {
 
-	private InternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostpJOGL intFrame;
 	private StepPostp model;
 	private PostpModel postpModel;
 
@@ -46,7 +46,7 @@ public class FaceSettingsCommand implements Command {
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public FaceSettingsCommand(InternalInterfacePostpJOGL parent) {
+	public FaceSettingsCommand(GeneralInternalInterfacePostpJOGL parent) {
 		this.intFrame = parent;
 	}
 	/** {@inheritDoc} */
@@ -97,13 +97,13 @@ public class FaceSettingsCommand implements Command {
 	/**The method return the getIntFrame.
 	 * @return the intFrame
 	 */
-	public InternalInterfacePostpJOGL getIntFrame() {
+	public GeneralInternalInterfacePostpJOGL getIntFrame() {
 		return intFrame;
 	}
 	/**The method sets the InternalInterfacePostp.
 	 * @param intFrame the intFrame to set
 	 */
-	public void setIntFrame(InternalInterfacePostpJOGL intFrame) {
+	public void setIntFrame(GeneralInternalInterfacePostpJOGL intFrame) {
 		this.intFrame = intFrame;
 	}
 

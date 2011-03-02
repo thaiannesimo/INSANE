@@ -32,20 +32,21 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Samuel Silva Penna
  * @since October 2010 (11/10/2010)
  */
-public class ConstantDistribution extends DistributionFunction{
-	
-	/** The method returns the alpha value.
-	 * @param dist the parameter distance from the "origin" point.
+public class ConstantDistribution extends DistributionFunction {
+
+	/**
+	 * The method returns the alpha value.
+	 * @param point the parameter distance from the "origin" point.
 	 * @return the alhpa value.
 	 */
-	public double getValue(IPoint3d point){
+	public double getValue(IPoint3d point) {
 		double diml = this.getDimL();
 		double dist = point.distance(this.getOrigin());
 		double alpha = 1.0;
-		if(dist>diml){
+		if (dist > diml) {
 			alpha = 0.0;
 		}
 		return alpha;
 	}
-	
+
 }

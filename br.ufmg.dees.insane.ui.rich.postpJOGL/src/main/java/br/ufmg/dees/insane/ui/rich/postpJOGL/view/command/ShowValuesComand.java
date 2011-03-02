@@ -31,7 +31,7 @@ import java.awt.Toolkit;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 
 /**
  * This class is a implementation of the interface Command.
@@ -41,13 +41,13 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
  */
 public class ShowValuesComand implements Command {
 
-	private InternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostpJOGL parent;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public ShowValuesComand(InternalInterfacePostpJOGL parent) {
+	public ShowValuesComand(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 
@@ -80,14 +80,14 @@ public class ShowValuesComand implements Command {
 	/**The method return the getParent.
 	 * @return the parent
 	 */
-	public InternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostpJOGL getParent() {
 		return parent;
 	}
 
 	/**The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(InternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 

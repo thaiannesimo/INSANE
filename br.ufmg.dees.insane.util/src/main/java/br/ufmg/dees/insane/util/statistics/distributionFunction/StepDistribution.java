@@ -32,18 +32,22 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Samuel Silva Penna
  * @since October 2010 (11/10/2010)
  */
-public class StepDistribution extends DistributionFunction{
-	
-	public StepDistribution(){
-		
+public class StepDistribution extends DistributionFunction {
+
+	/**
+	 * The constructor of this class..
+	 */
+	public StepDistribution() {
+
 	}
-	
-	/** The method returns the alpha value.
-	 * @param dist the parameter distance from the "origin" point.
+
+	/**
+	 * The method returns the alpha value.
+	 * @param point the parameter distance from the "origin" point.
 	 * @return the alhpa value.
 	 */
 	public double getValue(IPoint3d point) {
-		int division = (int)this.getConstant();
+		int division = (int) this.getConstant();
 		double diml = this.getDimL();
 		double dist = point.distance(this.getOrigin());
 		double inc = diml / division;
@@ -60,7 +64,7 @@ public class StepDistribution extends DistributionFunction{
 				break;
 			}
 		}
-		if(dist>diml){
+		if (dist > diml) {
 			alpha = 0.0;
 		}
 		return alpha;

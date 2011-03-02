@@ -32,7 +32,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.ContoursNodalResultsSelectionDialog;
 
@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.ContoursNodalResultsSel
  */
 public class NodalContourSelectionCommand implements Command {
 
-	private InternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostpJOGL parent;
 	private HalfEdgeDataStructure model;
 	private PostpModel postpModel;
 
@@ -51,7 +51,7 @@ public class NodalContourSelectionCommand implements Command {
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public NodalContourSelectionCommand(InternalInterfacePostpJOGL parent) {
+	public NodalContourSelectionCommand(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 

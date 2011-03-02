@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.controller.PostpJOGLController;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  */
 public class TriangulateCommand implements Command {
 
-	private InternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostpJOGL intFrame;
 	private LinkedList<HalfEdgeDataStructure> hedts = new LinkedList<HalfEdgeDataStructure>();;
 	private HalfEdgeDataStructure heModel;
 	private LinkedList<Face> faces;
@@ -65,7 +65,7 @@ public class TriangulateCommand implements Command {
 	 * Creates new ExitCommand.
 	 * @param parent The JFrame parent.
 	 */
-	public TriangulateCommand(InternalInterfacePostpJOGL parent) {
+	public TriangulateCommand(GeneralInternalInterfacePostpJOGL parent) {
 		this.intFrame = parent;
 	}
 

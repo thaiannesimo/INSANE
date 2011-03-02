@@ -25,17 +25,14 @@
  */
 package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
-import java.awt.Toolkit;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.ObjectInputStream;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
@@ -46,7 +43,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
  */
 public class OpenCommand implements Command {
 
-	private InternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostpJOGL parent;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter("ipp", "INSANE-POSTP Files");
 	private boolean validFile;
@@ -55,7 +52,7 @@ public class OpenCommand implements Command {
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
 	 * @param parent The JFrame parent.
 	 */
-	public OpenCommand(InternalInterfacePostpJOGL parent) {
+	public OpenCommand(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
 	}
@@ -80,62 +77,63 @@ public class OpenCommand implements Command {
 				return;
 			}
 		}
-		Object objAux = new Object();
-		try {
-			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
-			objAux = stream.readObject();
-		} catch (Exception exc) {
-			Toolkit.getDefaultToolkit().beep();
-			JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
-		}
-
-//		if (objAux instanceof PostpFile) {
-//			PostpFile file = (PostpFile) objAux;
-//
-//			PostpModel postpModel = file.getModel();
-//
-//			postpModel.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".ipp", ""));
-//
-//			if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
-//				ModelList.getModelList().remove(postpModel.getLabel());
-//				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
-//				InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
-//				intFrame.validate();
-//				intFrame.setPostpModel(postpModel);
-//				intFrame.setModel(postpModel.getStepList().get(0));
-//				intFrame.setTitle(postpModel.getLabel());
-//				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
-//				parent.getOwner().addInternalFrame(intFrame);
-//				intFrame.toFront();
-//				intFrame.getView().getController().fit();
-//
-//				String message = "A model with same name was found and overrided!";
-//				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-//
-//			} else {
-//				postpModel.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".ipp", ""));
-//				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
-//				InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
-//				intFrame.validate();
-//				intFrame.setPostpModel(postpModel);
-//				intFrame.setModel(postpModel.getStepList().get(0));
-//				intFrame.setTitle(postpModel.getLabel());
-//				parent.getOwner().addInternalFrame(intFrame);
-//				intFrame.toFront();
-//				intFrame.getView().getController().fit();
-//			}
-//
-//		} else if (objAux instanceof FileSave) {
-//			PlotModel xyPlot = ((FileSave) objAux).getModel();
-//			XYZPlotViewStateJOGL state = ((FileSave) objAux).getState();
-//			InternalInterfaceXYZPlotJOGL intFrame = new InternalInterfaceXYZPlotJOGL();
-//			intFrame.validate();
-//			intFrame.setModel(xyPlot);
-//			intFrame.getView().setViewStateJOGL(state);
-//			parent.getOwner().addInternalFrame(intFrame);
-//			intFrame.toFront();
-//			intFrame.getView().getController().fit();
+//		Object objAux = new Object();
+//		try {
+//			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
+//			objAux = stream.readObject();
+//		} catch (Exception exc) {
+//			Toolkit.getDefaultToolkit().beep();
+//			JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 //		}
+
+		// if (objAux instanceof PostpFile) {
+		// PostpFile file = (PostpFile) objAux;
+		//
+		// PostpModel postpModel = file.getModel();
+		//
+		// postpModel.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".ipp", ""));
+		//
+		// if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
+		// ModelList.getModelList().remove(postpModel.getLabel());
+		// ModelList.getModelList().put(postpModel.getLabel(), postpModel);
+		// InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
+		// intFrame.validate();
+		// intFrame.setPostpModel(postpModel);
+		// intFrame.setModel(postpModel.getStepList().get(0));
+		// intFrame.setTitle(postpModel.getLabel());
+		// ((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
+		// parent.getOwner().addInternalFrame(intFrame);
+		// intFrame.toFront();
+		// intFrame.getView().getController().fit();
+		//
+		// String message = "A model with same name was found and overrided!";
+		// JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning",
+		// JOptionPane.INFORMATION_MESSAGE);
+		//
+		// } else {
+		// postpModel.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".ipp", ""));
+		// ModelList.getModelList().put(postpModel.getLabel(), postpModel);
+		// InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
+		// intFrame.validate();
+		// intFrame.setPostpModel(postpModel);
+		// intFrame.setModel(postpModel.getStepList().get(0));
+		// intFrame.setTitle(postpModel.getLabel());
+		// parent.getOwner().addInternalFrame(intFrame);
+		// intFrame.toFront();
+		// intFrame.getView().getController().fit();
+		// }
+		//
+		// } else if (objAux instanceof FileSave) {
+		// PlotModel xyPlot = ((FileSave) objAux).getModel();
+		// XYZPlotViewStateJOGL state = ((FileSave) objAux).getState();
+		// InternalInterfaceXYZPlotJOGL intFrame = new InternalInterfaceXYZPlotJOGL();
+		// intFrame.validate();
+		// intFrame.setModel(xyPlot);
+		// intFrame.getView().setViewStateJOGL(state);
+		// parent.getOwner().addInternalFrame(intFrame);
+		// intFrame.toFront();
+		// intFrame.getView().getController().fit();
+		// }
 
 	}
 

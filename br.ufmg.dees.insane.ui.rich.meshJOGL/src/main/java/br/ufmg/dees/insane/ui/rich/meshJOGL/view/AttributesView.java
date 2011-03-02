@@ -29,6 +29,7 @@ import javax.media.opengl.GLCapabilities;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 
 /**
@@ -38,13 +39,13 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
  */
 public class AttributesView extends IViewJOGL {
 	
-	private InternalInterfaceAttributes parent;
+	private GeneralInternalInterfaceAttributes parent;
 	
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceAttributes
 	 */
-	public AttributesView(InternalInterfaceAttributes parent) {
+	public AttributesView(GeneralInternalInterfaceAttributes parent) {
 		this.parent = parent;
 		super.setViewStateJOGL(new AttributesViewState());
 
@@ -74,7 +75,7 @@ public class AttributesView extends IViewJOGL {
 	 * Return the parent.
 	 * @return the parent
 	 */
-	public InternalInterfaceAttributes getParent() {
+	public GeneralInternalInterfaceAttributes getParent() {
 		return parent;
 	}
 

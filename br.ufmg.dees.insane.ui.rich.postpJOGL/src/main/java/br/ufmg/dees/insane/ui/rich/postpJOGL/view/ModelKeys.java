@@ -32,7 +32,7 @@ import java.util.ArrayList;
  */
 public class ModelKeys {
 
-	private final Object isnFile;
+//	private final Object isnFile;
 	private final ArrayList<String> keys;
 
 	/**
@@ -41,7 +41,7 @@ public class ModelKeys {
 	 * @param isnFile The object file.
 	 */
 	public ModelKeys(Object isnFile) {
-		this.isnFile = isnFile;
+//		this.isnFile = isnFile;
 		keys = new ArrayList<String>();
 	}
 

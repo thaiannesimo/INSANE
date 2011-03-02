@@ -29,7 +29,7 @@ import java.awt.Color;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -39,14 +39,14 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
  */
 public class ShowElementsCommand implements Command {
 
-	private InternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostpJOGL parent;
 	private PostpViewStateJOGL state;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public ShowElementsCommand(InternalInterfacePostpJOGL parent) {
+	public ShowElementsCommand(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 
@@ -71,10 +71,10 @@ public class ShowElementsCommand implements Command {
 		boolean tf = this.state.getFaceVisualizable().isOn();
 		if (tf) {
 			this.state.getFaceVisualizable().setIsOn(false);
-			InternalInterfacePostpJOGL.getShowElementsButton().setBackground(c);
+			GeneralInternalInterfacePostpJOGL.getShowElementsButton().setBackground(c);
 		} else {
 			this.state.getFaceVisualizable().setIsOn(true);
-			InternalInterfacePostpJOGL.getShowElementsButton().setBackground(Color.cyan);
+			GeneralInternalInterfacePostpJOGL.getShowElementsButton().setBackground(Color.cyan);
 		}
 		
 		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
@@ -94,7 +94,7 @@ public class ShowElementsCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public InternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostpJOGL getParent() {
 		return parent;
 	}
 
@@ -102,7 +102,7 @@ public class ShowElementsCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(InternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 

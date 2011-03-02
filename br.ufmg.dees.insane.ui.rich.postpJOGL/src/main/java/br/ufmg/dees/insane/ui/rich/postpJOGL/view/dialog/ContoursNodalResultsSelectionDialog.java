@@ -54,7 +54,7 @@ import javax.swing.WindowConstants;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.controller.PostpJOGLController;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
@@ -69,7 +69,7 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 	private static final long serialVersionUID = 1L;
 
 	private final ResourceBundle bundle;
-	private InternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostpJOGL intFrame;
 	private PostpViewStateJOGL state;
 	private PostpModel postpModel;
 	private HalfEdgeDataStructure model;
@@ -93,10 +93,10 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 	 * @param parent The parent interface.
 	 * @param keys The keys.
 	 */
-	public ContoursNodalResultsSelectionDialog(InternalInterfacePostpJOGL parent, String[] keys) {
+	public ContoursNodalResultsSelectionDialog(GeneralInternalInterfacePostpJOGL parent, String[] keys) {
 		this.intFrame = parent;
 		this.postpModel = this.intFrame.getPostpModel();
-		this.model = ((InternalInterfacePostpJOGL)this.intFrame).getModel();
+		this.model = ((GeneralInternalInterfacePostpJOGL) this.intFrame).getModel();
 		this.keysList = new String[keys.length + 1];
 		for (int i = 0; i < this.keysList.length - 1; i++) {
 			this.keysList[i] = keys[i];
@@ -268,7 +268,7 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 	public void view() {
 		this.state.setDeformedOn(true);
 		if (this.openNewWindowCheckBox.isSelected()) {
-			InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
+			GeneralInternalInterfacePostpJOGL intFrame = new GeneralInternalInterfacePostpJOGL();
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
 			intFrame.setModel(this.model);
@@ -352,7 +352,7 @@ public class ContoursNodalResultsSelectionDialog extends JDialog {
 	 * 
 	 * @param intFrame The intFrame to set.
 	 */
-	public void setIntFrame(InternalInterfacePostpJOGL intFrame) {
+	public void setIntFrame(GeneralInternalInterfacePostpJOGL intFrame) {
 		this.intFrame = intFrame;
 	}
 

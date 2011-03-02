@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.DisplayDialog;
 
 /**
@@ -38,13 +38,13 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.DisplayDialog;
  */
 public class DisplayCommand implements Command {
 
-	private final InternalInterfacePostpJOGL intFrame;
+	private final GeneralInternalInterfacePostpJOGL intFrame;
 
 	/**
 	 * Creates new ExitCommand.
 	 * @param parent The JFrame parent.
 	 */
-	public DisplayCommand(InternalInterfacePostpJOGL parent) {
+	public DisplayCommand(GeneralInternalInterfacePostpJOGL parent) {
 		this.intFrame = parent;
 	}
 

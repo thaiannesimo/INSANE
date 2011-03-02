@@ -40,23 +40,22 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetMoveMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 
 /**
- * Command to initialialize
- * This class is a implementation of the interface Command.
+ * Command to initialialize This class is a implementation of the interface Command.
  * @author Samuel Penna, Roque Pitangueira
  * @see br.ufmg.dees.insane.commons.command.Command
  */
 public class PopUpCommand implements Command {
 
-	private InternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostpJOGL parent;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public PopUpCommand(InternalInterfacePostpJOGL parent) {
+	public PopUpCommand(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 		PopupMenu demo = new PopupMenu();
 		demo.createPopupMenu();
@@ -70,17 +69,17 @@ public class PopUpCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void undo() {
-	
+
 	}
 
 	/** {@inheritDoc} */
 	public void redo() {
-	
+
 	}
 
 	/**
-	 * This inner class creates the PopUpMenu.
-	 * This class is a implementation of the interface Command.
+	 * This inner class creates the PopUpMenu. This class is a implementation of the interface
+	 * Command.
 	 * @author Samuel Penna, Roque Pitangueira
 	 * @see br.ufmg.dees.insane.commons.command.Command
 	 */
@@ -164,12 +163,12 @@ public class PopUpCommand implements Command {
 			// popup.add(menuItem2);
 
 			MouseListener popupListener = new PopupListener(popup);
-			((IViewJOGL)parent.getView()).getDrawingAreaJOGL().addMouseListener(popupListener);
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().addMouseListener(popupListener);
 		}
 
 		/**
-		 * Listener the mouse event to call the pop up menu.
-		 * This class is a implementation of the interface Command.
+		 * Listener the mouse event to call the pop up menu. This class is a implementation of the
+		 * interface Command.
 		 * @author Samuel Penna, Roque Pitangueira
 		 * @see br.ufmg.dees.insane.commons.command.Command
 		 */
@@ -205,6 +204,7 @@ public class PopUpCommand implements Command {
 					popup.show(e.getComponent(), e.getX() + 5, e.getY() - 15);
 				}
 			}
+
 			/**
 			 * @return the popup
 			 */
@@ -222,17 +222,19 @@ public class PopUpCommand implements Command {
 
 	}
 
-	/**The method return the getParent.
+	/**
+	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public InternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostpJOGL getParent() {
 		return parent;
 	}
 
-	/**The method sets the InternalInterfacePostp.
+	/**
+	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(InternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 

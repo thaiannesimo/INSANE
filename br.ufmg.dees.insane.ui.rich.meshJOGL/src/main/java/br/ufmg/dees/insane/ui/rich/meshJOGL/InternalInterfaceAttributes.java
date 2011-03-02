@@ -23,12 +23,11 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.meshJOGL.view;
+package br.ufmg.dees.insane.ui.rich.meshJOGL;
 
 import javax.swing.event.InternalFrameListener;
 
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.combinations.FramedDynamicLinearModalAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticGeometricallyNonLinearAnalysis;
@@ -36,11 +35,10 @@ import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAnalysis;
 
 /**
- * This class makes an Intenalframe for a Desktop, adapted for OpenGL.
- * @author Pitangueira, Roque & Vilela, Carlos
- * @since 21/05/2010
+ * @author Samuel Silva Penna
+ * @since march 2011 (02/03/2011)
  */
-public abstract class InternalInterfaceMeshJOGL extends InsaneInternalInterface implements InternalFrameListener {
+public abstract class InternalInterfaceAttributes extends InsaneInternalInterface implements InternalFrameListener {
 
 	/**
 	 * The default serial version ID.
@@ -52,26 +50,22 @@ public abstract class InternalInterfaceMeshJOGL extends InsaneInternalInterface 
 	 * @param combinable The Combinable instance
 	 * @return the InternalInterfaceMeshJOGL instance
 	 */
-	public static InternalInterfaceMeshJOGL createInstance(Combinable combinable) {
-		InternalInterfaceMeshJOGL in = null;
+	public static InternalInterfaceAttributes createInstance(Combinable combinable) {
+		InternalInterfaceAttributes in = new GeneralInternalInterfaceAttributes();
 		
 		if (combinable instanceof FramedStaticLinearAnalysis) {
-			in =  new InternalInterfaceUnidimensionalMesh();
+
 		} else if (combinable instanceof FramedStaticPhisicallyNonLinearAnalysis) {
-			in =  new InternalInterfaceUnidimensionalMesh();
+		
 		} else if (combinable instanceof FramedDynamicLinearModalAnalysis) {
-			in =  new InternalInterfaceUnidimensionalMesh();
+
 		} else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
-			in =  new InternalInterfaceUnidimensionalMesh();
+
+		} else {
+			in = new GeneralInternalInterfaceAttributes();
 		}
 		
 		return in;
 	}
 
-	/**
-	 * Sets the Mesh Model to this Internal Interface.
-	 * @param dataStructure the half-edge data structure
-	 */
-	public abstract void setMeshModel(HalfEdgeDataStructure dataStructure);
-	
-}
+} // end of this class

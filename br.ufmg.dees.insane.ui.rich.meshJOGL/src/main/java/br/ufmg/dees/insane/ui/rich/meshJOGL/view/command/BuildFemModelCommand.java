@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 
 /**
  * A command to call the combinable's method that generates the FemModel. 
@@ -36,12 +36,12 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
  */
 public class BuildFemModelCommand implements Command {
 	  
-	private InternalInterfaceAttributes	intFrame;
+	private GeneralInternalInterfaceAttributes	intFrame;
     
     /**
      *  @param parent The parent InternalInterface
      */
-    public BuildFemModelCommand(InternalInterfaceAttributes parent) {
+    public BuildFemModelCommand(GeneralInternalInterfaceAttributes parent) {
     	this.intFrame = parent;
 	
     }

@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
 
 /**
@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
  */
 public class ProcessorCommandJOGL implements Command {
 
-	private InternalInterfaceAttributes intFrame;
+	private GeneralInternalInterfaceAttributes intFrame;
 	private final InsaneInterface frame;
 	private ResourceBundle bundle;
 
@@ -70,7 +70,7 @@ public class ProcessorCommandJOGL implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		this.intFrame = (InternalInterfaceAttributes) this.frame.getActiveInternalFrame();
+		this.intFrame = (GeneralInternalInterfaceAttributes) this.frame.getActiveInternalFrame();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 
 		FemModel femModel = intFrame.getFemModel();

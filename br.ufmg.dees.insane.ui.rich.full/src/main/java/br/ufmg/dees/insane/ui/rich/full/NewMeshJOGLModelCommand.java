@@ -29,8 +29,8 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceMeshJOGL;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.GeneralInternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceMeshJOGL;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.ChooseCombinableDialog;
 
 /**
@@ -62,7 +62,7 @@ public class NewMeshJOGLModelCommand implements Command {
 	public void execute() {		
 		this.intFrame = this.frame.getActiveInternalFrame();
 		
-		if (intFrame instanceof InternalInterfaceGeoJOGL) {
+		if (intFrame instanceof GeneralInternalInterfaceGeoJOGL) {
 			this.makeMeshModel();
 		} else if (intFrame instanceof InternalInterfaceMeshJOGL) {
 			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);

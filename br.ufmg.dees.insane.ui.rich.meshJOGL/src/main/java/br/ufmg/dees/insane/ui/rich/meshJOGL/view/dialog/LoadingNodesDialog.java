@@ -56,8 +56,8 @@ import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingCommand;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
@@ -77,7 +77,7 @@ private static final long		serialVersionUID	= 1L;
 
 	private TwoPanelsTable			tableLoads;
 	
-	private InternalInterfaceAttributes	intFrame;
+	private GeneralInternalInterfaceAttributes	intFrame;
 	private int						w;
 	private Container				container;
 	private JComboBox               loadings; 
@@ -99,7 +99,7 @@ private static final long		serialVersionUID	= 1L;
 	 * @param parent The InternalInterfaceAttributes
 	 * @param vertexList ArrayList of Vertex
 	 */
-	public LoadingNodesDialog(InternalInterfaceAttributes parent, ArrayList<Vertex> vertexList) {
+	public LoadingNodesDialog(GeneralInternalInterfaceAttributes parent, ArrayList<Vertex> vertexList) {
 		this.intFrame = parent;
 		this.vertexList = vertexList;
 		this.combinable = intFrame.getCombinable();

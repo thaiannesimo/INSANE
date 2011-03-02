@@ -62,7 +62,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingCommand;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
@@ -102,7 +102,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	private JComboBox               loadingsEN;
 	private JComboBox[]             loadingsArray;
 	
-	private InternalInterfaceAttributes	intFrame;
+	private GeneralInternalInterfaceAttributes	intFrame;
 	private int						w;
 	private Container				container;
 	private JTabbedPane				tabbedPane;
@@ -127,7 +127,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener, 
 	 * @param parent The InternalInterfaceAttributes
 	 * @param edgeList ArrayList of Edges
 	 */
-	public ElementAttributesDialog(InternalInterfaceAttributes parent, LinkedList<Edge> edgeList) {
+	public ElementAttributesDialog(GeneralInternalInterfaceAttributes parent, LinkedList<Edge> edgeList) {
 		this.intFrame = parent;
 		this.edgeList = edgeList;
 		this.combinable = intFrame.getCombinable();

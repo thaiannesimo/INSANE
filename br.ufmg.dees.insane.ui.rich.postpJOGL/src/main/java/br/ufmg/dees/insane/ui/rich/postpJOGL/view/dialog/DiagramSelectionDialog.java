@@ -52,7 +52,7 @@ import javax.swing.event.ChangeListener;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.DiagramVisualizable;
@@ -92,7 +92,7 @@ public class DiagramSelectionDialog extends JDialog {
 	private PostpViewStateJOGL state;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
-	private InternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostpJOGL intFrame;
 	private String[] keysList;
 	private int pixelSize;
 	private InnerListModel listModel = new InnerListModel();
@@ -102,7 +102,7 @@ public class DiagramSelectionDialog extends JDialog {
 	 * @param parent The parent interface.
 	 * @param keys The keys.
 	 */
-	public DiagramSelectionDialog(InternalInterfacePostpJOGL parent, String[] keys) {
+	public DiagramSelectionDialog(GeneralInternalInterfacePostpJOGL parent, String[] keys) {
 		this.setTitle("Contours Range");
 		this.keysList = new String[keys.length + 1];
 		for (int i = 0; i < this.keysList.length - 1; i++) {
@@ -385,10 +385,10 @@ public class DiagramSelectionDialog extends JDialog {
 	 */
 	public void view() {
 		if (this.openNewWindowJCheckBox.isSelected()) {
-			InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
+			GeneralInternalInterfacePostpJOGL intFrame = new GeneralInternalInterfacePostpJOGL();
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
-			intFrame.setModel(((StepPostp)this.postpModel.getModelList().get(0)).getModel());
+			intFrame.setModel(((StepPostp) this.postpModel.getModelList().get(0)).getModel());
 			intFrame.setTitle(postpModel.getLabel());
 			((InsaneInterface) this.intFrame.getOwner()).addInternalFrame(intFrame);
 			intFrame.toFront();

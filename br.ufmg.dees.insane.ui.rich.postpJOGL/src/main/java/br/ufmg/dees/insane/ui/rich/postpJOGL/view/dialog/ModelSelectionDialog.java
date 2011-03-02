@@ -49,7 +49,7 @@ import javax.swing.ListSelectionModel;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 
@@ -154,10 +154,10 @@ public class ModelSelectionDialog extends JDialog {
 			public void actionPerformed(ActionEvent event) {
 				if (panelList.getSelectedValues().length != 0) {
 					postpModel = (PostpModel) (ModelList.getModelList().get(panelList.getSelectedValues()[0]));
-					InternalInterfacePostpJOGL newIntFrame = new InternalInterfacePostpJOGL();
+					GeneralInternalInterfacePostpJOGL newIntFrame = new GeneralInternalInterfacePostpJOGL();
 					newIntFrame.validate();
 					newIntFrame.setPostpModel(postpModel);
-					newIntFrame.setModel(((StepPostp)postpModel.getModelList().get(0)).getModel());
+					newIntFrame.setModel(((StepPostp) postpModel.getModelList().get(0)).getModel());
 					newIntFrame.setTitle(postpModel.getLabel());
 					owner.addInternalFrame(newIntFrame);
 					newIntFrame.toFront();
@@ -175,7 +175,7 @@ public class ModelSelectionDialog extends JDialog {
 				if (panelList.getSelectedValues().length != 0) {
 					ArrayList<JInternalFrame> intFramesTemp = new ArrayList<JInternalFrame>();
 					for (int i = 0; i < owner.getDesktop().getAllFrames().length; i++) {
-						if (!((InternalInterfacePostpJOGL) owner.getDesktop().getAllFrames()[i]).getPostpModel().getLabel().equals(panelList.getSelectedValues()[0])) {
+						if (!((GeneralInternalInterfacePostpJOGL) owner.getDesktop().getAllFrames()[i]).getPostpModel().getLabel().equals(panelList.getSelectedValues()[0])) {
 							intFramesTemp.add(owner.getDesktop().getAllFrames()[i]);
 						}
 					}
@@ -197,9 +197,9 @@ public class ModelSelectionDialog extends JDialog {
 				if (panelList.getSelectedValues().length != 0) {
 					ArrayList<JInternalFrame> intFramesTemp = new ArrayList<JInternalFrame>();
 					for (int i = 0; i < owner.getDesktop().getAllFrames().length; i++) {
-						System.out.println(((InternalInterfacePostpJOGL) owner.getDesktop().getAllFrames()[0]).getPostpModel().getLabel());
+						System.out.println(((GeneralInternalInterfacePostpJOGL) owner.getDesktop().getAllFrames()[0]).getPostpModel().getLabel());
 						System.out.println(((String) panelList.getSelectedValues()[0]));
-						if (!((InternalInterfacePostpJOGL) owner.getDesktop().getAllFrames()[i]).getPostpModel().getLabel().equals(panelList.getSelectedValues()[0])) {
+						if (!((GeneralInternalInterfacePostpJOGL) owner.getDesktop().getAllFrames()[i]).getPostpModel().getLabel().equals(panelList.getSelectedValues()[0])) {
 							intFramesTemp.add(owner.getDesktop().getAllFrames()[i]);
 						}
 					}

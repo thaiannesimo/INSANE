@@ -33,8 +33,8 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.NodeAttributesDialog;
 
 /**
@@ -45,14 +45,14 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.NodeAttributesDialog;
  */
 public class NodeAttributesCommand implements Command, Cloneable {
 
-	private InternalInterfaceAttributes	intFrame;
+	private GeneralInternalInterfaceAttributes	intFrame;
 	private ResourceBundle				bundle;
 
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceAttributes
 	 */
-	public NodeAttributesCommand(InternalInterfaceAttributes parent) {
+	public NodeAttributesCommand(GeneralInternalInterfaceAttributes parent) {
 		this.intFrame = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getLocale());
 	}

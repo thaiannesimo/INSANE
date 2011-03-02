@@ -60,13 +60,14 @@ public class DegenerationComposer implements Composable {
 
 	private IViewJOGL view;
 	private DrawingAreaJOGL da;
-	private PostpJOGLController	controller;
+	private PostpJOGLController controller;
 	private ArrayList<Draw> degenerationDraw = new ArrayList<Draw>();
 	public static final String DEGENERATION_COMPOSER = "DEGENERATION_COMPOSER";
 	private LinkedList<PlanarSubdivision> solidsList;
 	private DegenerationVisualizable degenerationVisualizable;
 	private GLUT glut = new GLUT();
-	//private NumberFormat nf;
+
+	// private NumberFormat nf;
 
 	/**
 	 * The Default constructor.
@@ -78,12 +79,12 @@ public class DegenerationComposer implements Composable {
 	/**
 	 * The constructor method for the degeneration view.
 	 * @param view The view of this controller
-	 * @param vertices The vertices list that is associated with the degeneration.
+	 * @param model model..
 	 */
 	public DegenerationComposer(IViewJOGL view, HalfEdgeDataStructure model) {
 		this.view = view;
 		da = this.view.getDrawingAreaJOGL();
-		controller = (PostpJOGLController)this.view.getControllerJOGL();
+		controller = (PostpJOGLController) this.view.getControllerJOGL();
 		this.solidsList = model.getSolidList();
 		this.degenerationVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getDegenerationVisualizable();
 	}
@@ -106,10 +107,10 @@ public class DegenerationComposer implements Composable {
 	@SuppressWarnings("unchecked")
 	private void composeDegenenrationDraw() {
 		degenerationDraw = new ArrayList<Draw>();
-		for(int i = 0;i<solidsList.size();i++){
+		for (int i = 0; i < solidsList.size(); i++) {
 			PlanarSubdivision solid = solidsList.get(i);
-			LinkedList<Vertex> vList = (LinkedList<Vertex>)solid.getValue("DegenerationsPoints"); 
-			for(int j=0;j<vList.size();j++){
+			LinkedList<Vertex> vList = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");
+			for (int j = 0; j < vList.size(); j++) {
 				Vertex v = vList.get(j);
 				VertexDraw point = new VertexDraw(v.getCoords(), this.view, v);
 				degenerationDraw.add(point);
@@ -148,7 +149,7 @@ public class DegenerationComposer implements Composable {
 	 * @param drawable drawable.
 	 */
 	private void degenerationsDraw(GLAutoDrawable drawable) {
-		double delta = ((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()/2.0;
+		double delta = ((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit() / 2.0;
 		GL gl = drawable.getGL();
 		for (int i = 0; i < degenerationDraw.size(); i++) {
 			VertexDraw pD = (VertexDraw) degenerationDraw.get(i);
@@ -158,12 +159,12 @@ public class DegenerationComposer implements Composable {
 				pD.setSize(5);
 				pD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getVertexSelectedColor());
 				pD.draw(gl);
-			}else{
+			} else {
 				pD.setColor(degenerationVisualizable.getColor());
 				pD.setSize(5);
 				pD.draw(gl);
 			}
-		
+
 			if (this.getVisualizable().isLabelOn()) {
 				gl.glRasterPos3f((float) (v.getCoords().getX() - delta), (float) (v.getCoords().getY() - delta), (float) (v.getCoords().getZ()));
 				glut.glutBitmapString(degenerationVisualizable.getFontOpenGL(), ((Vertex) degenerationDraw.get(i).getRepresents()).getId());
@@ -182,62 +183,67 @@ public class DegenerationComposer implements Composable {
 			}
 		}
 	}
-	
-//	/**
-//	 * The method draws the degeneration.
-//	 * @param dr The jogl graphics.
-//	 */
-//	private void degenerationsDraw(GLAutoDrawable dr) {
-//		GL gl = dr.getGL();
-//		
-//		nf = NumberFormat.getNumberInstance();
-//		// Drawing the gaussMarks
-//		for (int i = 0; i < this.degenerationDraw.size(); i++) {
-//			VertexDraw gaussMark = ((VertexDraw) degenerationDraw.get(i));
-//			Vertex dg = (Vertex)gaussMark.getRepresents();
-//			gaussMark.setColor(degenerationVisualizable.getColor());
-//
-//			if (degenerationVisualizable.isLabelOn() & !degenerationVisualizable.isCoordsOn()) {
-//				gaussMark.setLabelColor(degenerationVisualizable.getLabelColor());
-//				String lb = dg.getId();
-////				gaussMark.setLabelOn(true);
-////				gaussMark.setLabel(lb);
-////				gaussMark.setLabelFont(degenerationVisualizable.getLabelFontType());
-////				gaussMark.setLabelSize(degenerationVisualizable.getLabelSize());
-////				gaussMark.setLabelStyle(degenerationVisualizable.getLabelStyle());
-//				
-//				gl.glRasterPos3f((float) dg.getCoords().getX(), (float) dg.getCoords().getY(), (float) dg.getCoords().getZ());
-//				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, lb);
-//				
-//			}
-//			if (!degenerationVisualizable.isLabelOn() & degenerationVisualizable.isCoordsOn()) {
-//				gaussMark.setLabelColor(degenerationVisualizable.getLabelColor());
-//				String lb = ("(" + nf.format((dg.getCoords()).getX()) + ";" + nf.format((dg.getCoords()).getY()) + ")");
-////				gaussMark.setLabelOn(true);
-////				gaussMark.setLabel(lb);
-////				gaussMark.setLabelFont(degenerationVisualizable.getLabelFontType());
-////				gaussMark.setLabelSize(degenerationVisualizable.getLabelSize());
-////				gaussMark.setLabelStyle(degenerationVisualizable.getLabelStyle());
-//				
-//				gl.glRasterPos3f((float) dg.getCoords().getX(), (float) dg.getCoords().getY(), (float) dg.getCoords().getZ());
-//				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, lb);
-//			}
-//			if (degenerationVisualizable.isLabelOn() & degenerationVisualizable.isCoordsOn()) {
-//				gaussMark.setLabelColor(degenerationVisualizable.getLabelColor());
-//				String lb = dg.getId() + " - " + "(" + nf.format((dg.getCoords()).getX()) + ";" + nf.format((dg.getCoords()).getY()) + ")";
-////				gaussMark.setLabelOn(true);
-////				gaussMark.setLabel(lb);
-////				gaussMark.setLabelFont(degenerationVisualizable.getLabelFontType());
-////				gaussMark.setLabelSize(degenerationVisualizable.getLabelSize());
-////				gaussMark.setLabelStyle(degenerationVisualizable.getLabelStyle());
-//				
-//				gl.glRasterPos3f((float) dg.getCoords().getX(), (float) dg.getCoords().getY(), (float) dg.getCoords().getZ());
-//				glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, lb);
-//			}
-//			gaussMark.draw(gl);
-//		}
-//
-//	}
+
+	// /**
+	// * The method draws the degeneration.
+	// * @param dr The jogl graphics.
+	// */
+	// private void degenerationsDraw(GLAutoDrawable dr) {
+	// GL gl = dr.getGL();
+	//
+	// nf = NumberFormat.getNumberInstance();
+	// // Drawing the gaussMarks
+	// for (int i = 0; i < this.degenerationDraw.size(); i++) {
+	// VertexDraw gaussMark = ((VertexDraw) degenerationDraw.get(i));
+	// Vertex dg = (Vertex)gaussMark.getRepresents();
+	// gaussMark.setColor(degenerationVisualizable.getColor());
+	//
+	// if (degenerationVisualizable.isLabelOn() & !degenerationVisualizable.isCoordsOn()) {
+	// gaussMark.setLabelColor(degenerationVisualizable.getLabelColor());
+	// String lb = dg.getId();
+	// // gaussMark.setLabelOn(true);
+	// // gaussMark.setLabel(lb);
+	// // gaussMark.setLabelFont(degenerationVisualizable.getLabelFontType());
+	// // gaussMark.setLabelSize(degenerationVisualizable.getLabelSize());
+	// // gaussMark.setLabelStyle(degenerationVisualizable.getLabelStyle());
+	//
+	// gl.glRasterPos3f((float) dg.getCoords().getX(), (float) dg.getCoords().getY(), (float)
+	// dg.getCoords().getZ());
+	// glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, lb);
+	//
+	// }
+	// if (!degenerationVisualizable.isLabelOn() & degenerationVisualizable.isCoordsOn()) {
+	// gaussMark.setLabelColor(degenerationVisualizable.getLabelColor());
+	// String lb = ("(" + nf.format((dg.getCoords()).getX()) + ";" +
+	// nf.format((dg.getCoords()).getY()) + ")");
+	// // gaussMark.setLabelOn(true);
+	// // gaussMark.setLabel(lb);
+	// // gaussMark.setLabelFont(degenerationVisualizable.getLabelFontType());
+	// // gaussMark.setLabelSize(degenerationVisualizable.getLabelSize());
+	// // gaussMark.setLabelStyle(degenerationVisualizable.getLabelStyle());
+	//
+	// gl.glRasterPos3f((float) dg.getCoords().getX(), (float) dg.getCoords().getY(), (float)
+	// dg.getCoords().getZ());
+	// glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, lb);
+	// }
+	// if (degenerationVisualizable.isLabelOn() & degenerationVisualizable.isCoordsOn()) {
+	// gaussMark.setLabelColor(degenerationVisualizable.getLabelColor());
+	// String lb = dg.getId() + " - " + "(" + nf.format((dg.getCoords()).getX()) + ";" +
+	// nf.format((dg.getCoords()).getY()) + ")";
+	// // gaussMark.setLabelOn(true);
+	// // gaussMark.setLabel(lb);
+	// // gaussMark.setLabelFont(degenerationVisualizable.getLabelFontType());
+	// // gaussMark.setLabelSize(degenerationVisualizable.getLabelSize());
+	// // gaussMark.setLabelStyle(degenerationVisualizable.getLabelStyle());
+	//
+	// gl.glRasterPos3f((float) dg.getCoords().getX(), (float) dg.getCoords().getY(), (float)
+	// dg.getCoords().getZ());
+	// glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, lb);
+	// }
+	// gaussMark.draw(gl);
+	// }
+	//
+	// }
 
 	/** {@inheritDoc} */
 	public void select(IPoint3d p) {
@@ -255,18 +261,18 @@ public class DegenerationComposer implements Composable {
 			da.recompose();
 		} // end of "if"
 	}
-	
+
 	/** {@inheritDoc} */
 	public void select(Point p) {
 		if (degenerationVisualizable.isSelectable()) {
 			for (int i = 0; i < degenerationDraw.size(); i++) {
-				VertexDraw draw = (VertexDraw)degenerationDraw.get(i);
+				VertexDraw draw = (VertexDraw) degenerationDraw.get(i);
 				if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
 					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
 				} // end of "if"
 			} // end of "for"
-		da.recompose();
-		} //end of "if"
+			da.recompose();
+		} // end of "if"
 	}
 
 	/** {@inheritDoc} */
@@ -333,7 +339,7 @@ public class DegenerationComposer implements Composable {
 	public void removeAll() {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public HalfEdgeDataStructure getDataStructure() {
 		// TODO Auto-generated method stub

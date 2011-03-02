@@ -50,7 +50,7 @@ import javax.swing.ListSelectionModel;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadCombinationCommand;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -68,7 +68,7 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
     private JButton 					btnOk, btnCancel;
     private JButton 					buttonToRight, buttonToLeft, buttonSelect;
     private Container 					container;
-	private InternalInterfaceAttributes	intFrame;
+	private GeneralInternalInterfaceAttributes	intFrame;
 	private InsaneInterface				frame;
 	private String						gAnModelChoosed;
 	private ResourceBundle				bundle;
@@ -85,7 +85,7 @@ public class LoadCombinationsDialog extends JDialog implements ActionListener {
 	 * Default constructor.
 	 * @param parent The InternalInterfaceMesh
 	 */
-	public LoadCombinationsDialog(InternalInterfaceAttributes parent) {
+	public LoadCombinationsDialog(GeneralInternalInterfaceAttributes parent) {
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.combinable = intFrame.getCombinable();

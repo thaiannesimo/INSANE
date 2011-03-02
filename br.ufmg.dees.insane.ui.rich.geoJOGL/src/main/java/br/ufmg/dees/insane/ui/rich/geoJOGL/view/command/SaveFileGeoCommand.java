@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.GeneralInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 
@@ -61,7 +61,7 @@ public class SaveFileGeoCommand implements Command {
 	 * @param parent The JFrame parent.
 	 */
 	public SaveFileGeoCommand(JInternalFrame parent) {
-		this.parent = (InsaneInternalInterface)parent;
+		this.parent = (InsaneInternalInterface) parent;
 		fileChooser.setFileFilter(filter);
 	}
 
@@ -71,9 +71,9 @@ public class SaveFileGeoCommand implements Command {
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
-		if (this.parent instanceof InternalInterfaceGeoJOGL) {
-			if (((IViewJOGL) ((InternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
-				if (((InternalInterfaceGeoJOGL) this.parent).getPath().equals("") ) {
+		if (this.parent instanceof GeneralInternalInterfaceGeoJOGL) {
+			if (((IViewJOGL) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
+				if (((GeneralInternalInterfaceGeoJOGL) this.parent).getPath().equals("")) {
 					validFile = false;
 					while (!validFile) {
 						int retVal = fileChooser.showSaveDialog(parent);
@@ -113,11 +113,11 @@ public class SaveFileGeoCommand implements Command {
 					this.parent.setPath(path);
 					save();
 				} else {
-					String path = this.parent.getPath() + File.separator + this.parent.getModelName()+".igeo";
+					String path = this.parent.getPath() + File.separator + this.parent.getModelName() + ".igeo";
 					fileChooser.setSelectedFile(new File(path));
 					save();
 				}
-				((IViewJOGL) ((InternalInterfaceGeoJOGL) this.parent).getView()).getDrawingAreaJOGL().display();
+				((IViewJOGL) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getDrawingAreaJOGL().display();
 			}
 		}
 	}
@@ -126,18 +126,18 @@ public class SaveFileGeoCommand implements Command {
 	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
 	 */
 	private void save() {
-		if (parent instanceof InternalInterfaceGeoJOGL) {
+		if (parent instanceof GeneralInternalInterfaceGeoJOGL) {
 			try {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-				
-				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((InternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure();
-				GeoJOGLViewState viewState = (GeoJOGLViewState) ((IViewJOGL) ((InternalInterfaceGeoJOGL) this.parent).getView()).getViewStateJOGL();
+
+				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure();
+				GeoJOGLViewState viewState = (GeoJOGLViewState) ((IViewJOGL) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getViewStateJOGL();
 				GeoJOGLFile file = new GeoJOGLFile(dataStructure, viewState);
-				
+
 				stream.writeObject(file);
 				serialStream.flush();
-				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceGeoJOGL) this.parent).getModelName());
+				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((GeneralInternalInterfaceGeoJOGL) this.parent).getModelName());
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);

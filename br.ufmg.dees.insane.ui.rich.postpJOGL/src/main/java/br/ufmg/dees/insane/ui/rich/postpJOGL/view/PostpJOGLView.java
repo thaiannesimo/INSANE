@@ -29,7 +29,7 @@ import javax.media.opengl.GLCapabilities;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.controller.PostpJOGLController;
 
 /**
@@ -37,13 +37,13 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.controller.PostpJOGLController;
  */
 public class PostpJOGLView extends IViewJOGL {
 
-	private InternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostpJOGL parent;
 
 	/**
 	 * The constructor of this class.
 	 * @param parent the interface that contain this view.
 	 */
-	public PostpJOGLView(InternalInterfacePostpJOGL parent) {
+	public PostpJOGLView(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 		super.setViewStateJOGL(new PostpViewStateJOGL());
 
@@ -72,7 +72,7 @@ public class PostpJOGLView extends IViewJOGL {
 	 * Return the parent interface.
 	 * @return the parent interface.
 	 */
-	public InternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostpJOGL getParent() {
 		return parent;
 	}
 

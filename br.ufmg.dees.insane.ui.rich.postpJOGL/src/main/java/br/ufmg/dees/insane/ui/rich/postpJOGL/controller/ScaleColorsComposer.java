@@ -118,18 +118,18 @@ public class ScaleColorsComposer implements Composable {
 			aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
 			heigth = aux2.getY();
 			
-			if(this.scaleColorsVisualizable.getScalePosition().equals("Bottom")){
+			if (this.scaleColorsVisualizable.getScalePosition().equals("Bottom")) {
 				drawScaleBotton(dr);
-			} else if(this.scaleColorsVisualizable.getScalePosition().equals("Top")){
+			} else if (this.scaleColorsVisualizable.getScalePosition().equals("Top")) {
 				drawScaleTop(dr);
-			} else if(this.scaleColorsVisualizable.getScalePosition().equals("Left")){
+			} else if (this.scaleColorsVisualizable.getScalePosition().equals("Left")) {
 				drawScaleLeft(dr);
-			} else if(this.scaleColorsVisualizable.getScalePosition().equals("Right")){
+			} else if (this.scaleColorsVisualizable.getScalePosition().equals("Right")) {
 				drawScaleLeft(dr);
 			} else {
 				drawScaleLeft(dr);
 			}
-			
+
 			drawDescription(dr);
 
 			dr.getGL().glPopMatrix();

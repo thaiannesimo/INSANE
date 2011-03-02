@@ -49,11 +49,11 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionFile;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.GeneralInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceUnidimensionalMesh;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesJOGLFile;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceUnidimensionalMesh;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLFile;
 
 /**
@@ -219,7 +219,7 @@ public class OpenCommand implements Command {
 			if (ModelList.getModelList().containsKey(dataStructure.getId())) {
 				ModelList.getModelList().remove(dataStructure.getId());
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				InternalInterfaceGeoJOGL intFrame = new InternalInterfaceGeoJOGL();
+				GeneralInternalInterfaceGeoJOGL intFrame = new GeneralInternalInterfaceGeoJOGL();
 				intFrame.setPath(path);
 				intFrame.setModelName(modelName);
 				intFrame.validate();
@@ -236,7 +236,7 @@ public class OpenCommand implements Command {
 			} else {
 				dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".igeo", ""));
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				InternalInterfaceGeoJOGL intFrame = new InternalInterfaceGeoJOGL();
+				GeneralInternalInterfaceGeoJOGL intFrame = new GeneralInternalInterfaceGeoJOGL();
 				intFrame.setPath(path);
 				intFrame.setModelName(modelName);
 				intFrame.validate();
@@ -299,14 +299,14 @@ public class OpenCommand implements Command {
 			if (ModelList.getModelList().containsKey(dataStructure.getId())) {
 				ModelList.getModelList().remove(dataStructure.getId());
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				InternalInterfaceAttributes intFrame = new InternalInterfaceAttributes();
+				GeneralInternalInterfaceAttributes intFrame = new GeneralInternalInterfaceAttributes();
 				intFrame.setPath(path);
 				intFrame.setModelName(modelName);
 				intFrame.validate();
 				intFrame.setCombinable(file.getCombinable());
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
-				(((IViewJOGL) ((InternalInterfaceAttributes) intFrame).getView()).getControllerJOGL()).init();
+				(((IViewJOGL) ((GeneralInternalInterfaceAttributes) intFrame).getView()).getControllerJOGL()).init();
 				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
 				parent.addInternalFrame(intFrame);
 				intFrame.toFront();
@@ -318,14 +318,14 @@ public class OpenCommand implements Command {
 			} else {
 				dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".iatt", ""));
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				InternalInterfaceAttributes intFrame = new InternalInterfaceAttributes();
+				GeneralInternalInterfaceAttributes intFrame = new GeneralInternalInterfaceAttributes();
 				intFrame.setPath(path);
 				intFrame.setModelName(modelName);
 				intFrame.validate();
 				intFrame.setCombinable(file.getCombinable());
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
-				(((IViewJOGL) ((InternalInterfaceAttributes) intFrame).getView()).getControllerJOGL()).init();
+				(((IViewJOGL) ((GeneralInternalInterfaceAttributes) intFrame).getView()).getControllerJOGL()).init();
 				
 				intFrame.setTitle(dataStructure.getId());
 				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);

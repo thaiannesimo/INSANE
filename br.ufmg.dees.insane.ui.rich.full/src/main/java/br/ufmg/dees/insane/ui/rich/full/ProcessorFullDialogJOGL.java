@@ -83,7 +83,7 @@ import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.Step;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.util.eigenvalueSolver.EigenvalueSolver;
 import br.ufmg.dees.insane.util.eigenvalueSolver.InverseIteration;
 import br.ufmg.dees.insane.util.eigenvalueSolver.SubspaceIteration;
@@ -102,7 +102,7 @@ public class ProcessorFullDialogJOGL extends JDialog implements ActionListener {
     public static final int CANCEL_OPTION = 1;
     private int optionButton = CANCEL_OPTION;
     private JButton btnCancel, btnOk, btnCheck;
-    private final InternalInterfaceAttributes intFrame;
+    private final GeneralInternalInterfaceAttributes intFrame;
 	private JComboBox cmbSolutionAnalysis, cmbSolutionType, cmbConvType;
 	private JComboBox cmbStep, cmbDampingType, cmbModalProblem, cmbDirectionControl;
 	private JCheckBox chkBin, chkXml;
@@ -162,7 +162,7 @@ public class ProcessorFullDialogJOGL extends JDialog implements ActionListener {
 	 * The default constructor.
 	 * @param parent the active InternalInterfaceMesh.
 	 */
-	public ProcessorFullDialogJOGL(InternalInterfaceAttributes parent) {
+	public ProcessorFullDialogJOGL(GeneralInternalInterfaceAttributes parent) {
 		this.intFrame = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.w = 700;

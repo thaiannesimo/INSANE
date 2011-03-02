@@ -87,7 +87,7 @@ public class FacesStateComposer implements Composable {
 	 */
 	public FacesStateComposer(PostpJOGLView view, HalfEdgeDataStructure model) {
 		this.view = (PostpJOGLView) view;
-		this.modelFemMesh = model; 
+		this.modelFemMesh = model;
 		this.faceStateVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getFaceStateVisualizable();
 		this.faceVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getFaceVisualizable();
 		this.meshVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
@@ -113,7 +113,7 @@ public class FacesStateComposer implements Composable {
 		String keyY = meshVisualizable.getYKey();
 		String keyZ = meshVisualizable.getZKey();
 		this.faceOnMeshStateDraw = new ArrayList<Draw>();
-		
+
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
 			if (!faceVisualizable.getInvisibleList().contains(face)) {
@@ -121,28 +121,28 @@ public class FacesStateComposer implements Composable {
 				LinkedList<Vertex> deformedFacePoints = new LinkedList<Vertex>();
 				for (int j = 0; j < verticesList.size(); j++) {
 					Vertex v = verticesList.get(j);
-					
+
 					double valueX = 0.0;
 					double valueY = 0.0;
 					double valueZ = 0.0;
-					
+
 					if (v.getValues().containsKey(keyX)) {
-						valueX = (Double)v.getValue(keyX);
+						valueX = (Double) v.getValue(keyX);
 					}
 					if (v.getValues().containsKey(keyY)) {
-						valueY = (Double)v.getValue(keyY);
+						valueY = (Double) v.getValue(keyY);
 					}
 					if (v.getValues().containsKey(keyZ)) {
-						valueZ = (Double)v.getValue(keyZ);
+						valueZ = (Double) v.getValue(keyZ);
 					}
 
 					double x = v.getCoords().getX() + valueX * meshVisualizable.getXScale();
 					double y = v.getCoords().getY() + valueY * meshVisualizable.getYScale();
 					double z = v.getCoords().getZ() + valueZ * meshVisualizable.getZScale();
-					
+
 					deformedFacePoints.add(new Vertex(v.getId(), new IPoint3d(x, y, z)));
 				}
-				
+
 				Vertex v1 = deformedFacePoints.get(0);
 				Vertex v2 = deformedFacePoints.get(1);
 				Vertex v3 = deformedFacePoints.get(verticesList.size() - 1);
@@ -170,28 +170,28 @@ public class FacesStateComposer implements Composable {
 				LinkedList<Vertex> deformedFacePoints = new LinkedList<Vertex>();
 				for (int j = 0; j < verticesList.size(); j++) {
 					Vertex v = verticesList.get(j);
-					
+
 					double valueX = 0.0;
 					double valueY = 0.0;
 					double valueZ = 0.0;
-					
+
 					if (v.getValues().containsKey(keyX)) {
-						valueX = (Double)v.getValue(keyX);
+						valueX = (Double) v.getValue(keyX);
 					}
 					if (v.getValues().containsKey(keyY)) {
-						valueY = (Double)v.getValue(keyY);
+						valueY = (Double) v.getValue(keyY);
 					}
 					if (v.getValues().containsKey(keyZ)) {
-						valueZ = (Double)v.getValue(keyZ);
+						valueZ = (Double) v.getValue(keyZ);
 					}
 
 					double x = v.getCoords().getX() + valueX * meshVisualizable.getXScale();
 					double y = v.getCoords().getY() + valueY * meshVisualizable.getYScale();
 					double z = v.getCoords().getZ() + valueZ * meshVisualizable.getZScale();
-					
+
 					deformedFacePoints.add(new Vertex(v.getId(), new IPoint3d(x, y, z)));
 				}
-				
+
 				Vertex v1 = deformedFacePoints.get(0);
 				Vertex v2 = deformedFacePoints.get(1);
 				Vertex v3 = deformedFacePoints.get(verticesList.size() - 1);
@@ -220,12 +220,12 @@ public class FacesStateComposer implements Composable {
 		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < this.faceOnMeshStateDraw.size(); k++) {
 			FaceDraw face = ((FaceDraw) this.faceOnMeshStateDraw.get(k));
-			
-//			if (selectedFaces.contains(face.getRepresents())) {
-//				face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
-//			} else {
-				face.setColor(faceStateVisualizable.getColor());
-//			}
+
+			// if (selectedFaces.contains(face.getRepresents())) {
+			// face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
+			// } else {
+			face.setColor(faceStateVisualizable.getColor());
+			// }
 
 			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
@@ -248,7 +248,6 @@ public class FacesStateComposer implements Composable {
 		}
 	}
 
-	
 	/** {@inheritDoc} */
 	public void facesDrawT(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
@@ -263,7 +262,7 @@ public class FacesStateComposer implements Composable {
 		for (int i = 0; i < faceOnMeshStateDraw.size(); i++) {
 			tobj = glu.gluNewTess();
 			FaceDraw fD = (FaceDraw) faceOnMeshStateDraw.get(i);
-			//Face f = (Face) fD.getRepresents();
+			// Face f = (Face) fD.getRepresents();
 			fD.setColor(faceStateVisualizable.getColor());
 
 			LinkedList<Vertex> faceVList = fD.getVerticesList();
@@ -588,5 +587,5 @@ public class FacesStateComposer implements Composable {
 		public void errorData(int errnum, Object polygonData) {
 		}
 	} // tessellCallBack
-	
+
 }

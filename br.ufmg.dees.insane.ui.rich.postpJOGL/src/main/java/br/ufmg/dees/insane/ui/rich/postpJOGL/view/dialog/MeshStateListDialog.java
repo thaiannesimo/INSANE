@@ -51,7 +51,7 @@ import javax.swing.ListSelectionModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
@@ -66,7 +66,7 @@ public class MeshStateListDialog extends JDialog {
 	private static final long serialVersionUID = 1L;
 
 	private final ResourceBundle bundle;
-	private InternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostpJOGL intFrame;
 	private PostpViewStateJOGL state;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
@@ -104,7 +104,7 @@ public class MeshStateListDialog extends JDialog {
 	 * @param parent the parent
 	 * @param keys the keys
 	 */
-	public MeshStateListDialog(InternalInterfacePostpJOGL parent, String[] keys) {
+	public MeshStateListDialog(GeneralInternalInterfacePostpJOGL parent, String[] keys) {
 		this.intFrame = parent;
 		this.keysList = new String[keys.length + 1];
 		this.keysList = keys;
@@ -384,10 +384,10 @@ public class MeshStateListDialog extends JDialog {
 	public void approvedPerform() {
 		this.state.setDeformedOn(true);
 		if (this.openNewWindowCheckBox.isSelected()) {
-			InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
+			GeneralInternalInterfacePostpJOGL intFrame = new GeneralInternalInterfacePostpJOGL();
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
-			intFrame.setModel(((StepPostp)this.postpModel.getModelList().get(0)).getModel());
+			intFrame.setModel(((StepPostp) this.postpModel.getModelList().get(0)).getModel());
 			intFrame.setTitle(postpModel.getLabel());
 			this.intFrame.getOwner().addInternalFrame(intFrame);
 			intFrame.toFront();

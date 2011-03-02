@@ -31,26 +31,32 @@ import br.ufmg.dees.insane.util.plotModel.ISequence;
 /**
  * 
  * 
- * @author Debora Coelho Cordeiro &  Samuel Silva Penna
+ * @author Debora Coelho Cordeiro & Samuel Silva Penna
  * @since march 2010
  */
 public final class CrossSectionEfforts {
-	
+
 	private Face face;
 	private double localPosition;
-	
-	
+
+	/**
+	 * The constructor of this class.
+	 * @param face face.
+	 * @param lP lp.
+	 */
 	public CrossSectionEfforts(Face face, double lP) {
 		this.face = face;
 		this.localPosition = lP;
 	}
-	
-	@SuppressWarnings("unchecked")
+
+	/**
+	 * @return efforts.
+	 */
 	public double[] getEfforts() {
 		double length = face.getLoopList().get(0).getHalfEdgeList().get(0).getEdge().getLength();
 		double dx = (Double) face.getValue("LOCAL_INC") * length;
 		int index = (int) Math.rint(localPosition / dx);
-		
+
 		double[] efforts = new double[6];
 
 		if (face.getValues().containsKey("DIAGRAM_Nx")) {

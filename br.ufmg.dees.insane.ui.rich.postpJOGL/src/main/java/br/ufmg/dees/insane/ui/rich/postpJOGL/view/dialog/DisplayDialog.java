@@ -42,7 +42,7 @@ import javax.swing.WindowConstants;
 import javax.swing.border.LineBorder;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -53,7 +53,7 @@ public class DisplayDialog extends JDialog {
 	private static final long serialVersionUID = 1L;
 
 	private ResourceBundle bundle;
-	private InternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostpJOGL intFrame;
 	private PostpViewStateJOGL state;
 	private JButton viewButton;
 	private JButton okButton;
@@ -87,7 +87,7 @@ public class DisplayDialog extends JDialog {
 	 * The Constructor method for this class.
 	 * @param parent the parent.
 	 */
-	public DisplayDialog(InternalInterfacePostpJOGL parent) {
+	public DisplayDialog(GeneralInternalInterfacePostpJOGL parent) {
 		this.intFrame = parent;
 		this.state = (PostpViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());

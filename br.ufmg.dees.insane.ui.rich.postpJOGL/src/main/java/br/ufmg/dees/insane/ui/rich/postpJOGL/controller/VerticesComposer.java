@@ -59,7 +59,7 @@ public class VerticesComposer implements Composable {
 
 	private IViewJOGL view;
 	private DrawingAreaJOGL da;
-	private PostpJOGLController	controller;
+	private PostpJOGLController controller;
 	private ArrayList<Draw> verticesDraw = new ArrayList<Draw>();
 	private ArrayList<Draw> selectedVerticesDraw = new ArrayList<Draw>();
 	private LinkedList<Vertex> selectedVertex = new LinkedList<Vertex>();
@@ -78,12 +78,12 @@ public class VerticesComposer implements Composable {
 	/**
 	 * The Constructor method for this class.
 	 * @param view the view.
-	 * @param vertices the vertices list.
+	 * @param model model
 	 */
 	public VerticesComposer(IView view, HalfEdgeDataStructure model) {
 		this.view = (IViewJOGL) view;
 		da = this.view.getDrawingAreaJOGL();
-		controller = (PostpJOGLController)this.view.getControllerJOGL();
+		controller = (PostpJOGLController) this.view.getControllerJOGL();
 		this.vertices = model.getVertices();
 		this.vertexVisualizable = ((PostpViewStateJOGL) this.view.getViewStateJOGL()).getVertexVisualizable();
 	}
@@ -135,16 +135,16 @@ public class VerticesComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
 		if (vertexVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
-				drawVertices(drawable);
+			drawVertices(drawable);
 		}
 	}
-	
+
 	/**
 	 * Auxiliar method.
 	 * @param drawable drawable.
 	 */
 	private void drawVertices(GLAutoDrawable drawable) {
-		double delta = ((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit()/2.0;
+		double delta = ((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit() / 2.0;
 		GL gl = drawable.getGL();
 		for (int i = 0; i < verticesDraw.size(); i++) {
 			PointDraw pD = (PointDraw) verticesDraw.get(i);
@@ -154,12 +154,12 @@ public class VerticesComposer implements Composable {
 				pD.setSize(5);
 				pD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getVertexSelectedColor());
 				pD.draw(gl);
-			}else{
+			} else {
 				pD.setColor(vertexVisualizable.getColor());
 				pD.setSize(1);
 				pD.draw(gl);
 			}
-		
+
 			if (this.getVisualizable().isLabelOn()) {
 				gl.glRasterPos3f((float) (v.getCoords().getX() - delta), (float) (v.getCoords().getY() - delta), (float) (v.getCoords().getZ()));
 				glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), ((Vertex) verticesDraw.get(i).getRepresents()).getId());
@@ -183,13 +183,13 @@ public class VerticesComposer implements Composable {
 	public void select(Point p) {
 		if (vertexVisualizable.isSelectable()) {
 			for (int i = 0; i < verticesDraw.size(); i++) {
-			PointDraw draw = (PointDraw)verticesDraw.get(i);
+				PointDraw draw = (PointDraw) verticesDraw.get(i);
 				if (draw.contains(p) & !controller.getSelectedVerticesList().contains((Vertex) draw.getRepresents())) {
 					controller.getSelectedVerticesList().add((Vertex) draw.getRepresents());
 				} // end of "if"
 			} // end of "for"
-		da.recompose();
-		} //end of "if"
+			da.recompose();
+		} // end of "if"
 	}
 
 	/** {@inheritDoc} */

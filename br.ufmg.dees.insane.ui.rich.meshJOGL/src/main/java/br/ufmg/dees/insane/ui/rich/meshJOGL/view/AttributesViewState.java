@@ -225,23 +225,23 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 	public void setVisibleLoadCombination(String visibleLoadCombination) {
 		this.visibleLoadCombination = visibleLoadCombination;
 	}
-	
+
 	/**
-	 *
+	 * @param loadValue load.
 	 */
 	public void setLoadValue(double loadValue) {
 		if (loadValue > this.maxLoadValue) {
 			this.maxLoadValue = loadValue;
-		} else if (	loadValue < minLoadValue){
+		} else if (loadValue < minLoadValue) {
 			this.minLoadValue = loadValue;
 		}
-	}	
-	
+	}
+
 	/**
-	 * 
+	 * @return max.
 	 */
 	public double getAbsMaxLoadValue() {
-		if (Math.abs(maxLoadValue) > Math.abs(minLoadValue) ) {
+		if (Math.abs(maxLoadValue) > Math.abs(minLoadValue)) {
 			return Math.abs(maxLoadValue);
 		} else {
 			return Math.abs(minLoadValue);

@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 
 /**
  * Command to set on/off the element labels.
@@ -35,14 +35,14 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
  */
 public class ElementLabelCommand implements Command {
 
-	private InternalInterfacePostpJOGL parent;
+//	private GeneralInternalInterfacePostpJOGL parent;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface
 	 */
-	public ElementLabelCommand(InternalInterfacePostpJOGL parent) {
-		this.parent = parent;
+	public ElementLabelCommand(GeneralInternalInterfacePostpJOGL parent) {
+//		this.parent = parent;
 	}
 
 	/** {@inheritDoc} */

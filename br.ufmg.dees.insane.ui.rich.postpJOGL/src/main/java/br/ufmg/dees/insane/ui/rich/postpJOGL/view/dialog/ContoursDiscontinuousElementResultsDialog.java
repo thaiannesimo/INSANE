@@ -52,7 +52,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.controller.PostpJOGLController;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
@@ -68,7 +68,7 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 	private static final long serialVersionUID = 1L;
 
 	private final ResourceBundle bundle;
-	private InternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostpJOGL intFrame;
 	private PostpViewStateJOGL state;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
@@ -92,7 +92,7 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 	 * @param parent The parent interface.
 	 * @param keys The keys.
 	 */
-	public ContoursDiscontinuousElementResultsDialog(InternalInterfacePostpJOGL parent, String[] keys) {
+	public ContoursDiscontinuousElementResultsDialog(GeneralInternalInterfacePostpJOGL parent, String[] keys) {
 		this.keysList = new String[keys.length + 1];
 		for (int i = 0; i < this.keysList.length - 1; i++) {
 			this.keysList[i] = keys[i];
@@ -268,10 +268,10 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 	public void view() {
 		this.state.setDeformedOn(true);
 		if (this.openNewWindowCheckBox.isSelected()) {
-			InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
+			GeneralInternalInterfacePostpJOGL intFrame = new GeneralInternalInterfacePostpJOGL();
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
-			intFrame.setModel(((StepPostp)this.postpModel.getModelList().get(0)).getModel());
+			intFrame.setModel(((StepPostp) this.postpModel.getModelList().get(0)).getModel());
 			intFrame.setTitle(postpModel.getLabel());
 			this.intFrame.getOwner().addInternalFrame(intFrame);
 			intFrame.toFront();
@@ -328,7 +328,7 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 	 * The method set the field intFrame from the parameter intFrame.
 	 * @param intFrame The intFrame to set.
 	 */
-	public void setIntFrame(InternalInterfacePostpJOGL intFrame) {
+	public void setIntFrame(GeneralInternalInterfacePostpJOGL intFrame) {
 		this.intFrame = intFrame;
 	}
 

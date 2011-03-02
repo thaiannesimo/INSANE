@@ -71,7 +71,7 @@ public class EdgesStateComposer implements Composable {
 	/**
 	 * The Constructor method for this class.
 	 * @param view The view of this controller.
-	 * @param edges The The vertices list that is associated with the degeneration.
+	 * @param model model.
 	 */
 	public EdgesStateComposer(IViewJOGL view, HalfEdgeDataStructure model) {
 		this.view = view;

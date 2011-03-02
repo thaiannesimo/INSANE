@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -91,7 +91,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	private String keyDiagram = "";
 	private LinkedList<Double> resLimits = new LinkedList<Double>();
 
-	private InternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostpJOGL intFrame;
 
 	private NumberFormat numberFormat;
 
@@ -195,12 +195,12 @@ public class PostpJOGLController extends ControllerJOGL {
 		
 		boolean temp = true; 
 		boolean reset = false;
-		if(this.view.getViewStateJOGL().isInAction()){
+		if (this.view.getViewStateJOGL().isInAction()) {
 			temp = this.view.getViewStateJOGL().getEdgeVisualizable().isOn();
 			this.view.getViewStateJOGL().getEdgeVisualizable().setIsOn(true);
 			reset = true;
 		}
-		
+
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
 			Composable composable = it.next();
@@ -208,15 +208,12 @@ public class PostpJOGLController extends ControllerJOGL {
 				composable.compose();
 			}
 		}
-		
-		if(reset){
+
+		if (reset) {
 			this.view.getViewStateJOGL().getEdgeVisualizable().setIsOn(temp);
-			 reset = false;
+			reset = false;
 		}
-		
-		
-		
-		
+
 	}
 
 	/** {@inheritDoc} */
@@ -231,7 +228,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	public synchronized void display(GLAutoDrawable drawable) {
 		boolean temp = true; 
 		boolean reset = false;
-		if(this.view.getViewStateJOGL().isInAction()){
+		if (this.view.getViewStateJOGL().isInAction()) {
 			temp = this.view.getViewStateJOGL().getEdgeVisualizable().isOn();
 			this.view.getViewStateJOGL().getEdgeVisualizable().setIsOn(true);
 			reset = true;
@@ -245,10 +242,10 @@ public class PostpJOGLController extends ControllerJOGL {
 				composable.display(drawable);
 			}
 		}
-		
-		if(reset){
+
+		if (reset) {
 			this.view.getViewStateJOGL().getEdgeVisualizable().setIsOn(temp);
-			 reset = false;
+			reset = false;
 		}
 		
 	}
@@ -394,7 +391,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	
 	/**
 	 * The method set the half-edge models of this controller.
-	 * @param heModelList The list of the models.
+	 * @param model model.
 	 */
 	public synchronized void setModel(HalfEdgeDataStructure model) {
 		this.model = model;
@@ -407,14 +404,14 @@ public class PostpJOGLController extends ControllerJOGL {
 	/**
 	 * @return the intFrame
 	 */
-	public InternalInterfacePostpJOGL getIntFrame() {
+	public GeneralInternalInterfacePostpJOGL getIntFrame() {
 		return intFrame;
 	}
 
 	/**
 	 * @param intFrame the intFrame to set
 	 */
-	public void setIntFrame(InternalInterfacePostpJOGL intFrame) {
+	public void setIntFrame(GeneralInternalInterfacePostpJOGL intFrame) {
 		this.intFrame = intFrame;
 	}
 	

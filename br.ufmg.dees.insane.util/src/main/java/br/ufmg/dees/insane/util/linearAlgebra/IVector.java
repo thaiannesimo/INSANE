@@ -128,6 +128,10 @@ public class IVector implements Serializable, Cloneable {
 		}
 	}
 	
+	/**
+	 * @param vector vector.
+	 * @return result vector.
+	 */
 	public final IVector add2(IVector vector) {
 		IVector v = new IVector(this.getSize());
 		if (this.size != vector.getSize()) {
@@ -479,6 +483,7 @@ public class IVector implements Serializable, Cloneable {
 	/**
 	 * Scales this vector by the scale factor s.
 	 * @param s the scalar value
+	 * @return scaled vector.
 	 */
 	public final IVector scale2(double s) {
 		IVector v = new IVector(this.getSize());
@@ -800,8 +805,8 @@ public class IVector implements Serializable, Cloneable {
 	}
 	
 	/**
-	 * This method verifies if the terms of the vector are smaller than the given precision
-	 * in relation with the given vector.
+	 * This method verifies if the terms of the vector are smaller than the given precision in
+	 * relation with the given vector.
 	 * @param precision The precision needed
 	 * @param relative vector to compare
 	 * @return Boolean
@@ -810,22 +815,22 @@ public class IVector implements Serializable, Cloneable {
 		IVector values = new IVector(this.getSize());
 		double x = 0;
 		double x1 = 0;
-		
-		for(int i=0;i<this.getSize();i++){
+
+		for (int i = 0; i < this.getSize(); i++) {
 			x = this.getElement(i);
 			x1 = relative.getElement(i);
-			values.setElement(i, Math.abs((x - x1)/x));
+			values.setElement(i, Math.abs((x - x1) / x));
 		}
-		
-			double value = values.getMax();
-			
-			if (value <= precision) {
-				return true;
-			} else {
-				return false;
-		}
-	}
 
+		double value = values.getMax();
+		boolean res = false;
+		if (value <= precision) {
+			res = true;
+		} else {
+			res = false;
+		}
+		return res;
+	}
 
 	/**
 	 * Returns the polynomial which adjusts to the data.<br>

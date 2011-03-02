@@ -46,7 +46,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
@@ -79,7 +79,7 @@ public class CreateNewLoadCombinationDialog extends JDialog implements ActionLis
 	 * @param usedLoadCasesList The list of used LoadCases of the "Set Combinations" dialog
 	 * @param notUsedLoadCasesList The list of not used LoadCases of the "Set Combinations" dialog
 	 */
-	public CreateNewLoadCombinationDialog(InternalInterfaceAttributes intFrame, JList combinationsList,
+	public CreateNewLoadCombinationDialog(GeneralInternalInterfaceAttributes intFrame, JList combinationsList,
 			JList usedLoadCasesList, JList notUsedLoadCasesList) {
 		this.combinable = intFrame.getCombinable();
 		this.combinationsList = combinationsList;

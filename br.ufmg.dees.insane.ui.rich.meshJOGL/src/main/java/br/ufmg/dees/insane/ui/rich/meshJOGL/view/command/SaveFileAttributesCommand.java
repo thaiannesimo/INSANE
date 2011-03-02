@@ -42,9 +42,9 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesJOGLFile;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 
 /**
  * This class is a implementation of the interface Command.
@@ -75,9 +75,9 @@ public class SaveFileAttributesCommand implements Command {
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
-		if (this.parent instanceof InternalInterfaceAttributes) {
-			if (((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
-				if (((InternalInterfaceAttributes) this.parent).getPath().equals("")) {
+		if (this.parent instanceof GeneralInternalInterfaceAttributes) {
+			if (((IViewJOGL) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
+				if (((GeneralInternalInterfaceAttributes) this.parent).getPath().equals("")) {
 					validFile = false;
 					while (!validFile) {
 						int retVal = fileChooser.showSaveDialog(parent);
@@ -120,7 +120,7 @@ public class SaveFileAttributesCommand implements Command {
 					fileChooser.setSelectedFile(new File(path));
 					save();
 				}
-				((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getDrawingAreaJOGL().display();
+				((IViewJOGL) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getDrawingAreaJOGL().display();
 			}
 		}
 	}
@@ -129,20 +129,20 @@ public class SaveFileAttributesCommand implements Command {
 	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
 	 */
 	private void save() {
-		if (parent instanceof InternalInterfaceAttributes) {
+		if (parent instanceof GeneralInternalInterfaceAttributes) {
 			try {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 				
-				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getControllerJOGL().getDataStructure();
-				AttributesViewState viewState = (AttributesViewState) ((IViewJOGL) ((InternalInterfaceAttributes) this.parent).getView()).getViewStateJOGL();
-				Combinable combinable = ((InternalInterfaceAttributes) this.parent).getCombinable();
+				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getControllerJOGL().getDataStructure();
+				AttributesViewState viewState = (AttributesViewState) ((IViewJOGL) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getViewStateJOGL();
+				Combinable combinable = ((GeneralInternalInterfaceAttributes) this.parent).getCombinable();
 				
 				AttributesJOGLFile file = new AttributesJOGLFile(dataStructure, viewState, combinable);
 								
 				stream.writeObject(file);
 				serialStream.flush();
-				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceAttributes) this.parent).getModelName());
+				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((GeneralInternalInterfaceAttributes) this.parent).getModelName());
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, bundle.getString("saveError"), bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);

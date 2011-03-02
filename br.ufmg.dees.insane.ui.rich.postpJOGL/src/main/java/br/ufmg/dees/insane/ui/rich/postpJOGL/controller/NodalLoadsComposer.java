@@ -69,7 +69,7 @@ public class NodalLoadsComposer implements Composable {
 	/**
 	 * The Constructor method for this class.
 	 * @param view The view
-	 * @param vertices the vertices
+	 * @param model model
 	 */
 	public NodalLoadsComposer(IViewJOGL view, HalfEdgeDataStructure model) {
 		this.view = view;

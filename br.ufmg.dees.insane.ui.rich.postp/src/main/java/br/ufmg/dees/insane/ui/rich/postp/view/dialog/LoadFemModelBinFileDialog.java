@@ -571,9 +571,9 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 					parserState.setExtrapolatedInternalDualVariableOn(owner.getImportSettings().isExtrapolatedInternalDualVariableOn());
 
 					FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
-					if(owner.getActiveFrame()!= null){
-						if(owner.getActiveFrame().getCombinable()!= null){
-						parserPostpModel.setCombinable(owner.getActiveFrame().getCombinable());
+					if (owner.getActiveFrame() != null) {
+						if (owner.getActiveFrame().getCombinable() != null) {
+							parserPostpModel.setCombinable(owner.getActiveFrame().getCombinable());
 						}
 					}
 					parserPostpModel.setParserState(parserState);
@@ -601,20 +601,19 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 			LoadingSplashScreen.getInstance().finish();
 
 			intFrame = new InternalInterfacePostp();
-			//sets the combinable
-			if(owner.getActiveFrame()!= null){
-				if(owner.getActiveFrame().getCombinable()!= null){
+			// sets the combinable
+			if (owner.getActiveFrame() != null) {
+				if (owner.getActiveFrame().getCombinable() != null) {
 					intFrame.setCombinable(owner.getActiveInternalFrame().getCombinable());
 				}
 			}
-			
+
 			intFrame.validate();
 			intFrame.setPostpModel(postpModel);
 			intFrame.setModel(postpModel.getStepList().get(0));
 			owner.addInternalFrame(intFrame);
 			intFrame.toFront();
 			intFrame.getView().getController().fit();
-		
 			
 			loadDialog.dispose();
 			((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());

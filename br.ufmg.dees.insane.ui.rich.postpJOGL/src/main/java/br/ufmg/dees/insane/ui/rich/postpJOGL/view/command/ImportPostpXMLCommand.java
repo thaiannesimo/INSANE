@@ -33,12 +33,10 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.persistence.postpPersistence.PostpPersistenceAsXML;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to
- * undo or redo. Its "execute" method fills the current fem model with the data
- * from a XML file in a given file.
+ * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
+ * "execute" method fills the current fem model with the data from a XML file in a given file.
  * @author Samuel Penna, Roque Pitangueira
  * @since march 2006
  */
@@ -47,7 +45,7 @@ public class ImportPostpXMLCommand implements Command {
 	private final InsaneInterface owner;
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "XML Files");
-	private PostpModel postpModel;
+//	private PostpModel postpModel;
 
 	/**
 	 * Creates new ImportXMLCommand and sets the FileFilter of FileChooser.
@@ -85,37 +83,38 @@ public class ImportPostpXMLCommand implements Command {
 			PostpPersistenceAsXML p = new PostpPersistenceAsXML();
 			p.fillInsaneFromFile(fileChooser.getSelectedFile() + "");
 
-//			StepPostp step = new StepPostp();
-//			step = p.getStep();
-//
-//			postpModel = new PostpModel();
-//			postpModel.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".xml", ""));
-//			postpModel.addStep(step);
-//
-//			if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
-//				ModelList.getModelList().remove(postpModel.getLabel());
-//				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
-//				InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
-//				intFrame.validate();
-//				intFrame.setPostpModel(postpModel);
-//				intFrame.setModel(postpModel.getStepList().get(0));
-//				intFrame.setTitle(postpModel.getLabel());
-//				this.owner.addInternalFrame(intFrame);
-//				intFrame.toFront();
-//
-//				String message = "A model with same name was found and overrided!";
-//				JOptionPane.showMessageDialog(owner, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-//
-//			} else {
-//				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
-//				InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
-//				intFrame.validate();
-//				intFrame.setPostpModel(postpModel);
-//				intFrame.setModel(postpModel.getStepList().get(0));
-//				intFrame.setTitle(postpModel.getLabel());
-//				this.owner.addInternalFrame(intFrame);
-//				intFrame.toFront();
-//			}
+			// StepPostp step = new StepPostp();
+			// step = p.getStep();
+			//
+			// postpModel = new PostpModel();
+			// postpModel.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".xml", ""));
+			// postpModel.addStep(step);
+			//
+			// if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
+			// ModelList.getModelList().remove(postpModel.getLabel());
+			// ModelList.getModelList().put(postpModel.getLabel(), postpModel);
+			// InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
+			// intFrame.validate();
+			// intFrame.setPostpModel(postpModel);
+			// intFrame.setModel(postpModel.getStepList().get(0));
+			// intFrame.setTitle(postpModel.getLabel());
+			// this.owner.addInternalFrame(intFrame);
+			// intFrame.toFront();
+			//
+			// String message = "A model with same name was found and overrided!";
+			// JOptionPane.showMessageDialog(owner, message, "Warning",
+			// JOptionPane.INFORMATION_MESSAGE);
+			//
+			// } else {
+			// ModelList.getModelList().put(postpModel.getLabel(), postpModel);
+			// InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
+			// intFrame.validate();
+			// intFrame.setPostpModel(postpModel);
+			// intFrame.setModel(postpModel.getStepList().get(0));
+			// intFrame.setTitle(postpModel.getLabel());
+			// this.owner.addInternalFrame(intFrame);
+			// intFrame.toFront();
+			// }
 		}
 	}
 

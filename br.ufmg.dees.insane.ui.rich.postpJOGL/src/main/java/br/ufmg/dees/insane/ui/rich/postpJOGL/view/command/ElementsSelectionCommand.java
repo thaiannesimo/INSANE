@@ -31,7 +31,7 @@ import java.awt.Cursor;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.SelectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -41,14 +41,14 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
  */
 public class ElementsSelectionCommand implements Command {
 
-	private InternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostpJOGL parent;
 	private PostpViewStateJOGL state;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public ElementsSelectionCommand(InternalInterfacePostpJOGL parent) {
+	public ElementsSelectionCommand(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 
@@ -67,9 +67,9 @@ public class ElementsSelectionCommand implements Command {
 		this.state.getVertexVisualizable().setSelectable(false);
 		this.state.getDegenerationVisualizable().setSelectable(false);
 
-		InternalInterfacePostpJOGL.getNodeSelectButton().setBackground(Color.LIGHT_GRAY);
-		InternalInterfacePostpJOGL.getDegenerationSelectButton().setBackground(Color.LIGHT_GRAY);
-		InternalInterfacePostpJOGL.getElementSelectButton().setBackground(Color.CYAN);
+		GeneralInternalInterfacePostpJOGL.getNodeSelectButton().setBackground(Color.LIGHT_GRAY);
+		GeneralInternalInterfacePostpJOGL.getDegenerationSelectButton().setBackground(Color.LIGHT_GRAY);
+		GeneralInternalInterfacePostpJOGL.getElementSelectButton().setBackground(Color.CYAN);
 		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SelectCommand(parent));
 		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 
@@ -89,7 +89,7 @@ public class ElementsSelectionCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public InternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostpJOGL getParent() {
 		return parent;
 	}
 
@@ -97,7 +97,7 @@ public class ElementsSelectionCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(InternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 

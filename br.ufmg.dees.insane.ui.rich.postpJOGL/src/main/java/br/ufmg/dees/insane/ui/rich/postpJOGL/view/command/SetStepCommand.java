@@ -31,7 +31,7 @@ import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 
@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
  */
 public class SetStepCommand implements Command {
 
-	private InternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostpJOGL parent;
 	private PostpModel postpModel = new PostpModel();
 	private StepPostp stepPostp = new StepPostp();
 	private ArrayList<String> steps;
@@ -54,7 +54,7 @@ public class SetStepCommand implements Command {
 	 * @param parent The parent interface.
 	 */
 	public SetStepCommand(JInternalFrame parent) {
-		this.parent = (InternalInterfacePostpJOGL) parent;
+		this.parent = (GeneralInternalInterfacePostpJOGL) parent;
 	}
 
 	/**
@@ -66,10 +66,10 @@ public class SetStepCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		int index = InternalInterfacePostpJOGL.getSetStepField().getSelectedIndex();
+		int index = GeneralInternalInterfacePostpJOGL.getSetStepField().getSelectedIndex();
 		StepPostp current = (this.parent.getPostpModel().getModelList().get(index));
 		this.parent.setStep(current.getModel());
-		InternalInterfacePostpJOGL.getCurrentStepField().setText(current.getLabel());
+		GeneralInternalInterfacePostpJOGL.getCurrentStepField().setText(current.getLabel());
 		((IViewJOGL) this.parent.getView()).getControllerJOGL().compose();
 		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
 	}
@@ -87,14 +87,14 @@ public class SetStepCommand implements Command {
 	/**The method return the getParent.
 	 * @return the parent
 	 */
-	public InternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostpJOGL getParent() {
 		return parent;
 	}
 
 	/**The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(InternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 

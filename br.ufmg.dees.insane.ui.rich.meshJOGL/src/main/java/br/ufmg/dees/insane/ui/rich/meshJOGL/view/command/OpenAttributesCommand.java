@@ -39,8 +39,8 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesJOGLFile;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
  */
 public class OpenAttributesCommand implements Command {
 
-	private InternalInterfaceAttributes parent;
+	private GeneralInternalInterfaceAttributes parent;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter("iatt", "INSANE-ATTRIBUTES Files");
 	private boolean validFile;
@@ -60,7 +60,7 @@ public class OpenAttributesCommand implements Command {
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
 	 * @param parent The JFrame parent.
 	 */
-	public OpenAttributesCommand(InternalInterfaceAttributes parent) {
+	public OpenAttributesCommand(GeneralInternalInterfaceAttributes parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
@@ -105,7 +105,7 @@ public class OpenAttributesCommand implements Command {
 			if (ModelList.getModelList().containsKey(dataStructure.getId())) {
 				ModelList.getModelList().remove(dataStructure.getId());
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				InternalInterfaceAttributes intFrame = new InternalInterfaceAttributes();
+				GeneralInternalInterfaceAttributes intFrame = new GeneralInternalInterfaceAttributes();
 				intFrame.validate();
 				intFrame.setCombinable(file.getCombinable());
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
@@ -122,7 +122,7 @@ public class OpenAttributesCommand implements Command {
 				
 				
 				
-				(((IViewJOGL) ((InternalInterfaceAttributes) intFrame).getView()).getControllerJOGL()).init();
+				(((IViewJOGL) ((GeneralInternalInterfaceAttributes) intFrame).getView()).getControllerJOGL()).init();
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
 				//((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
@@ -133,13 +133,13 @@ public class OpenAttributesCommand implements Command {
 			} else {
 				dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".iatt", ""));
 				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				InternalInterfaceAttributes intFrame = new InternalInterfaceAttributes();
+				GeneralInternalInterfaceAttributes intFrame = new GeneralInternalInterfaceAttributes();
 				intFrame.validate();
 				intFrame.setCombinable(file.getCombinable());
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 								
-				(((IViewJOGL) ((InternalInterfaceAttributes) intFrame).getView()).getControllerJOGL()).init();
+				(((IViewJOGL) ((GeneralInternalInterfaceAttributes) intFrame).getView()).getControllerJOGL()).init();
 				intFrame.setTitle(dataStructure.getId());
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();

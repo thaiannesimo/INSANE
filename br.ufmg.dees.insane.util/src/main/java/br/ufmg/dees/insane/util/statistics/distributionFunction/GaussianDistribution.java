@@ -32,28 +32,32 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @author Samuel Silva Penna
  * @since October 2010 (11/10/2010)
  */
-public class GaussianDistribution extends DistributionFunction{
+public class GaussianDistribution extends DistributionFunction {
 
-	//cstk = Math.sqrt(Math.PI);                in unidimensional case
-	//cstk = 2.0;                               in bidimensional case
-	//cstk = Math.cbrt(6.0*Math.sqrt(Math.PI)); in tridimensional case
-	
-	public GaussianDistribution(){
-		
+	// cstk = Math.sqrt(Math.PI); in unidimensional case
+	// cstk = 2.0; in bidimensional case
+	// cstk = Math.cbrt(6.0*Math.sqrt(Math.PI)); in tridimensional case
+
+	/**
+	 * The constructor of this class..
+	 */
+	public GaussianDistribution() {
+
 	}
-	
-	/** The method returns the alpha value.
-	 * @param dist the parameter distance from the "origin" point.
+
+	/**
+	 * The method returns the alpha value.
+	 * @param point the parameter distance from the "origin" point.
 	 * @return the alhpa value.
 	 */
-	public double getValue(IPoint3d point){
+	public double getValue(IPoint3d point) {
 		double diml = this.getDimL();
 		double dist = point.distance(this.getOrigin());
-		double alpha = Math.exp(-(Math.pow((this.getConstant()*dist)/diml, 2)));
-		if(dist>diml){
+		double alpha = Math.exp(-(Math.pow((this.getConstant() * dist) / diml, 2)));
+		if (dist > diml) {
 			alpha = 0.0;
 		}
 		return alpha;
 	}
-	
+
 }

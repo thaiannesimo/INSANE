@@ -437,10 +437,16 @@ public class PostpViewState extends ViewState implements Serializable {
 		this.diagramViewState = diagramViewState;
 	}
 
+	/**
+	 * @return v.
+	 */
 	public CrackPathVisualizable getCrackPathVisualizable() {
 		return crackPathVisualizable;
 	}
 
+	/**
+	 * @param crackPathVisualizable v
+	 */
 	public void setCrackPathVisualizable(CrackPathVisualizable crackPathVisualizable) {
 		this.crackPathVisualizable = crackPathVisualizable;
 	}

@@ -40,24 +40,24 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 public class XYZPlotViewStateJOGL extends ViewStateJOGL implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	private AxisVisualizable xAxisViewState = new AxisVisualizable();
 	private AxisVisualizable yAxisViewState = new AxisVisualizable();
 	private AxisVisualizable zAxisViewState = new AxisVisualizable();
-	
+
 	private ArrayList<SequenceVisualizable> sequencesView = new ArrayList<SequenceVisualizable>();
-	
+
 	private GridVisualizable gridVisualizable = new GridVisualizable();
 	private TitleVisualizable titleViewState = new TitleVisualizable();
 	private CaptionVisualizable captionState = new CaptionVisualizable();
 
 	private char decimalSeparator = ',';
-	
+
 	/**
 	 * The class constructor.
 	 */
 	public XYZPlotViewStateJOGL() {
-	
+
 	}
 
 	/**
@@ -187,16 +187,17 @@ public class XYZPlotViewStateJOGL extends ViewStateJOGL implements Serializable 
 	public void setSequencesView(ArrayList<SequenceVisualizable> sequencesView) {
 		this.sequencesView = sequencesView;
 	}
-	
+
 	/**
 	 * Return the ArrayList<SequenceViewState>.
+	 * @param i int
 	 * @return the sequencesView the ArrayList<SequenceViewState>.
 	 */
 	public SequenceVisualizable getSequencesVisualizable(int i) {
 		SequenceVisualizable visualizable;
-		if(this.sequencesView.size()>0){
+		if (this.sequencesView.size() > 0) {
 			visualizable = this.sequencesView.get(i);
-		} else{
+		} else {
 			visualizable = new SequenceVisualizable();
 			this.sequencesView.add(i, visualizable);
 		}
@@ -205,36 +206,40 @@ public class XYZPlotViewStateJOGL extends ViewStateJOGL implements Serializable 
 
 	/**
 	 * Set the ArrayList<SequenceViewState> to sequencesView.
-	 * @param sequencesView the sequencesView to set
+	 * @param i int
+	 * @param visualizable the sequencesView to set.
 	 */
 	public void setSequenceVisualizable(int i, SequenceVisualizable visualizable) {
 		this.sequencesView.add(i, visualizable);
 	}
-	
+
 	/**
 	 * Set the ArrayList<SequenceViewState> to sequencesView.
-	 * @param sequencesView the sequencesView to set
+	 * @param visualizable the sequencesView to set
 	 */
 	public void addSequenceVisualizable(SequenceVisualizable visualizable) {
 		this.sequencesView.add(visualizable);
 	}
 
-	public void setDefaultView(){
+	/**
+	 * Default.
+	 */
+	public void setDefaultView() {
 		this.xAxisViewState.setIsOn(true);
 		this.xAxisViewState.setColor(Color.GRAY);
 		this.xAxisViewState.setMainMarksOn(true);
 		this.xAxisViewState.setSecondaryMarksOn(true);
-		
+
 		this.yAxisViewState.setIsOn(true);
 		this.yAxisViewState.setColor(Color.GRAY);
 		this.yAxisViewState.setMainMarksOn(true);
 		this.yAxisViewState.setSecondaryMarksOn(true);
-		
+
 		this.zAxisViewState.setIsOn(true);
 		this.zAxisViewState.setColor(Color.GRAY);
 		this.zAxisViewState.setMainMarksOn(true);
 		this.zAxisViewState.setSecondaryMarksOn(true);
-		
+
 		this.gridVisualizable.setIsOn(true);
 		this.gridVisualizable.setColor(Color.GRAY);
 		this.gridVisualizable.setXMainLinesOn(true);
@@ -245,17 +250,15 @@ public class XYZPlotViewStateJOGL extends ViewStateJOGL implements Serializable 
 		this.gridVisualizable.setYSecondaryLinesOn(true);
 		this.gridVisualizable.setBoundaryLineColor(Color.GRAY);
 		this.gridVisualizable.setBoundaryOn(true);
-		
+
 		for (int i = 0; i < 20; i++) {
 			SequenceVisualizable visualizable = new SequenceVisualizable();
 			visualizable.setLineOn(true);
 			visualizable.setLineColor(ColorSelection.colorList()[i]);
-			
+
 			visualizable.setMarksOn(true);
 			visualizable.setMarkColor(ColorSelection.colorList()[i]);
 		}
 	}
 
-	
-	
 }

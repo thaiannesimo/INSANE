@@ -109,12 +109,10 @@ public class AddSequencesCommand implements Command {
 		for (int i = 0; i < seqList.size(); i++) {
 			((XYZPlotViewStateJOGL) (parent).getView().getViewStateJOGL()).addSequenceVisualizable(file.getState().getSequencesVisualizable(i));
 		}
-		
-		
-		
-		((IViewJOGL)parent.getView()).getDrawingAreaJOGL().display();
-		((IViewJOGL)parent.getView()).getDrawingAreaJOGL().recompose();
-		//((IViewJOGL)parent.getView()).getControllerJOGL().fit();
+
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+		// ((IViewJOGL)parent.getView()).getControllerJOGL().fit();
 
 	}
 

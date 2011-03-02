@@ -29,7 +29,7 @@ import java.awt.Color;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -39,14 +39,14 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
  */
 public class ShowDefaultCommand implements Command {
 
-	private InternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostpJOGL parent;
 	private PostpViewStateJOGL state;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public ShowDefaultCommand(InternalInterfacePostpJOGL parent) {
+	public ShowDefaultCommand(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 
@@ -63,34 +63,34 @@ public class ShowDefaultCommand implements Command {
 		this.state = (PostpViewStateJOGL) (((IViewJOGL) this.parent.getView()).getViewStateJOGL());
 
 		this.state.getVertexVisualizable().setIsOn(false);
-		InternalInterfacePostpJOGL.getShowNodesButton().setBackground(c);
+		GeneralInternalInterfacePostpJOGL.getShowNodesButton().setBackground(c);
 
 		this.state.getFaceVisualizable().setFillType("NONE");
-		InternalInterfacePostpJOGL.getShowElementsButton().setBackground(c);
+		GeneralInternalInterfacePostpJOGL.getShowElementsButton().setBackground(c);
 
 		this.state.getDegenerationVisualizable().setIsOn(false);
-		InternalInterfacePostpJOGL.getShowDegenerationsButton().setBackground(c);
+		GeneralInternalInterfacePostpJOGL.getShowDegenerationsButton().setBackground(c);
 
 		this.state.getMeshVisualizable().setMeshOnOff(true);
-		InternalInterfacePostpJOGL.getShowMeshButton().setBackground(Color.CYAN);
+		GeneralInternalInterfacePostpJOGL.getShowMeshButton().setBackground(Color.CYAN);
 
 		this.state.getRestraintsVisualizable().setIsOn(true);
-		InternalInterfacePostpJOGL.getShowRestraintsButton().setBackground(Color.CYAN);
+		GeneralInternalInterfacePostpJOGL.getShowRestraintsButton().setBackground(Color.CYAN);
 
 		this.state.getNodalLoadVisualizable().setIsOn(false);
-		InternalInterfacePostpJOGL.getShowNodalLoadsButton().setBackground(c);
+		GeneralInternalInterfacePostpJOGL.getShowNodalLoadsButton().setBackground(c);
 
 		this.state.getElementLoadVisualizable().setIsOn(false);
-		InternalInterfacePostpJOGL.getShowElementLoadsButton().setBackground(c);
+		GeneralInternalInterfacePostpJOGL.getShowElementLoadsButton().setBackground(c);
 
 		this.state.getVertexVisualizable().setLabelOn(false);
-		InternalInterfacePostpJOGL.getShowNodesLabelButton().setBackground(c);
+		GeneralInternalInterfacePostpJOGL.getShowNodesLabelButton().setBackground(c);
 
 		this.state.getVertexVisualizable().setCoordsOn(false);
-		InternalInterfacePostpJOGL.getShowNodesCoordsButton().setBackground(c);
+		GeneralInternalInterfacePostpJOGL.getShowNodesCoordsButton().setBackground(c);
 
 		this.state.getFaceVisualizable().setLabelOn(false);
-		InternalInterfacePostpJOGL.getShowElementsLabelsButton().setBackground(c);
+		GeneralInternalInterfacePostpJOGL.getShowElementsLabelsButton().setBackground(c);
 
 		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
 	}
@@ -109,7 +109,7 @@ public class ShowDefaultCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public InternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostpJOGL getParent() {
 		return parent;
 	}
 
@@ -117,7 +117,7 @@ public class ShowDefaultCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(InternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 

@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 import javax.swing.JList;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.CreateNewLoadCombinationDialog;
 
 /**
@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.CreateNewLoadCombination
  */
 public class CreateNewLoadCombinationCommand implements Command {
 	
-	private InternalInterfaceAttributes	intFrame;
+	private GeneralInternalInterfaceAttributes	intFrame;
 	private JList						combinationsList;
 	private JList						usedLoadCasesList;
 	private JList						notUsedLoadCasesList;
@@ -49,7 +49,7 @@ public class CreateNewLoadCombinationCommand implements Command {
 	 * @param usedLoadCasesList The list of used LoadCases of the "Set Combinations" dialog
 	 * @param notUsedLoadCasesList The list of not used LoadCases of the "Set Combinations" dialog
 	 */
-	public CreateNewLoadCombinationCommand(InternalInterfaceAttributes parent, JList combinationsList, JList usedLoadCasesList, JList notUsedLoadCasesList) {
+	public CreateNewLoadCombinationCommand(GeneralInternalInterfaceAttributes parent, JList combinationsList, JList usedLoadCasesList, JList notUsedLoadCasesList) {
 		this.intFrame = parent;
 		this.combinationsList = combinationsList;
 		this.usedLoadCasesList = usedLoadCasesList;

@@ -29,7 +29,7 @@ import javax.media.opengl.GLCapabilities;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.GeneralInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
 
 /**
@@ -38,12 +38,12 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
  */
 public class GeoJOGLView extends IViewJOGL {
 
-	private InternalInterfaceGeoJOGL parent; 
+	private GeneralInternalInterfaceGeoJOGL parent; 
 
 	/**
 	 * @param parent the parent
 	 */
-	public GeoJOGLView(InternalInterfaceGeoJOGL parent) {
+	public GeoJOGLView(GeneralInternalInterfaceGeoJOGL parent) {
 		this.parent = parent;
 		super.setViewStateJOGL(new GeoJOGLViewState());
 
@@ -69,14 +69,14 @@ public class GeoJOGLView extends IViewJOGL {
 	/**
 	 * @return parent
 	 */
-	public InternalInterfaceGeoJOGL getParent() {
+	public GeneralInternalInterfaceGeoJOGL getParent() {
 		return parent;
 	}
 
 	/**
 	 * @param parent the parent
 	 */
-	public void internalInterfaceSolution(InternalInterfaceGeoJOGL parent) {
+	public void internalInterfaceSolution(GeneralInternalInterfaceGeoJOGL parent) {
 		this.parent = parent;
 	}
 

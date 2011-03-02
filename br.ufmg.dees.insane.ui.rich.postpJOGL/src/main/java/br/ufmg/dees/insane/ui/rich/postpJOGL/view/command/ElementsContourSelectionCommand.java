@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 
@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
  */
 public class ElementsContourSelectionCommand implements Command {
 
-	private InternalInterfacePostpJOGL parent;
+//	private GeneralInternalInterfacePostpJOGL parent;
 	private StepPostp model;
 	private PostpModel postpModel;
 
@@ -47,8 +47,8 @@ public class ElementsContourSelectionCommand implements Command {
 	 * The Constructor method for this class.
 	 * @param parent The parent interface
 	 */
-	public ElementsContourSelectionCommand(InternalInterfacePostpJOGL parent) {
-		this.parent = parent;
+	public ElementsContourSelectionCommand(GeneralInternalInterfacePostpJOGL parent) {
+//		this.parent = parent;
 	}
 
 	/** {@inheritDoc} */

@@ -29,7 +29,7 @@ import java.awt.Color;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -39,14 +39,14 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
  */
 public class ShowNodesCoordsCommand implements Command {
 
-	private InternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostpJOGL parent;
 	private PostpViewStateJOGL state;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public ShowNodesCoordsCommand(InternalInterfacePostpJOGL parent) {
+	public ShowNodesCoordsCommand(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 
@@ -63,10 +63,10 @@ public class ShowNodesCoordsCommand implements Command {
 		this.state = (PostpViewStateJOGL) (((IViewJOGL) this.parent.getView()).getViewStateJOGL());
 		if (this.state.getVertexVisualizable().isCoordsOn()) {
 			this.state.getVertexVisualizable().setCoordsOn(false);
-			InternalInterfacePostpJOGL.getShowNodesCoordsButton().setBackground(c);
+			GeneralInternalInterfacePostpJOGL.getShowNodesCoordsButton().setBackground(c);
 		} else {
 			this.state.getVertexVisualizable().setCoordsOn(true);
-			InternalInterfacePostpJOGL.getShowNodesCoordsButton().setBackground(Color.cyan);
+			GeneralInternalInterfacePostpJOGL.getShowNodesCoordsButton().setBackground(Color.cyan);
 		}
 		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().recompose();
 	}
@@ -85,7 +85,7 @@ public class ShowNodesCoordsCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public InternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostpJOGL getParent() {
 		return parent;
 	}
 
@@ -93,7 +93,7 @@ public class ShowNodesCoordsCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(InternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 

@@ -25,10 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
-import java.awt.Toolkit;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.ObjectInputStream;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
@@ -80,14 +77,14 @@ public class OpenResultsCommand implements Command {
 				return;
 			}
 		}
-		Object objAux = new Object();
-		try {
-			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
-			objAux = stream.readObject();
-		} catch (Exception exc) {
-			Toolkit.getDefaultToolkit().beep();
-			JOptionPane.showMessageDialog(owner, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
-		}
+//		Object objAux = new Object();
+//		try {
+//			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
+//			objAux = stream.readObject();
+//		} catch (Exception exc) {
+//			Toolkit.getDefaultToolkit().beep();
+//			JOptionPane.showMessageDialog(owner, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+//		}
 
 //		if (objAux instanceof PostpFile) {
 //			PostpFile file = (PostpFile) objAux;

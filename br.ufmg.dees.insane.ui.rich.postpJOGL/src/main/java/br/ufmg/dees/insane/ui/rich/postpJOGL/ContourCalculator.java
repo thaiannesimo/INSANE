@@ -75,8 +75,9 @@ public class ContourCalculator {
 	 * @param colors The colors of the contour
 	 * @param vMax The max value
 	 * @param vMin The min value
+	 * @param isline line.
 	 */
-	public ContourCalculator(LinkedList<Color> colors, double vMax, double vMin,boolean isline) {
+	public ContourCalculator(LinkedList<Color> colors, double vMax, double vMin, boolean isline) {
 		this.contoursColors = colors;
 		this.numContoursColors = this.contoursColors.size();
 		this.respLimits = new LinkedList<Double>();

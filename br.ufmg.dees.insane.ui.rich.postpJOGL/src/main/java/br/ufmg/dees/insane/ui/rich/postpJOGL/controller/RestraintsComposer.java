@@ -69,7 +69,7 @@ public class RestraintsComposer implements Composable {
 	/**
 	 * The Constructor method for this class.
 	 * @param view The view
-	 * @param vertices the vertices
+	 * @param model model
 	 */
 	public RestraintsComposer(IViewJOGL view, HalfEdgeDataStructure model) {
 		this.view = view;

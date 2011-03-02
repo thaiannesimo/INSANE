@@ -63,25 +63,25 @@ import com.sun.opengl.util.GLUT;
  */
 public class FacesComposer implements Composable {
 
-	/*The view*/
+	/* The view */
 	private PostpJOGLView view;
-	
-	/*Halfedge model data*/
+
+	/* Halfedge model data */
 	private HalfEdgeDataStructure modelFemMesh;
 	private LinkedList<Face> faces;
 	private FaceVisualizable faceVisualizable;
 	private MeshVisualizable meshVisualizable;
-	
-	/*Internal variables*/
+
+	/* Internal variables */
 	private LinkedList<Face> selectedFaces = new LinkedList<Face>();
 	private ArrayList<Draw> facesDraw = new ArrayList<Draw>();
 	private ArrayList<Draw> facesDraw2 = new ArrayList<Draw>();
-	
-	/*Jogl Variables*/
+
+	/* Jogl Variables */
 	private int startList;
 	private GLUT glut = new GLUT();
 	private GLU glu;
-	
+
 	public static final String FACES_COMPOSER = "FACES_COMPOSER";
 
 	/**
@@ -97,7 +97,7 @@ public class FacesComposer implements Composable {
 	 * @param model The model
 	 */
 	public FacesComposer(PostpJOGLView view, HalfEdgeDataStructure model) {
-		this.view = view; 
+		this.view = view;
 		this.modelFemMesh = model;
 		this.faces = model.getFaces();
 		this.faceVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getFaceVisualizable();
@@ -106,7 +106,7 @@ public class FacesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public synchronized void compose() {
-		if (meshVisualizable.isMeshOnOff()&& !(this.view.getViewStateJOGL().isInAction()) ) {
+		if (meshVisualizable.isMeshOnOff() && !(this.view.getViewStateJOGL().isInAction())) {
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
 				facesCompose();
 			} else {
@@ -121,43 +121,43 @@ public class FacesComposer implements Composable {
 	private synchronized void facesCompose() {
 		facesDraw = new ArrayList<Draw>();
 		facesDraw2 = new ArrayList<Draw>();
-		//LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+		// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
-			
+
 			boolean isLine = false;
-			String aux = (String)face.getPlanarSubdivision().getValue("AnalysisModel");
-			if(aux.trim().equals("TimoshenkoSpaceFrame")){
+			String aux = (String) face.getPlanarSubdivision().getValue("AnalysisModel");
+			if (aux.trim().equals("TimoshenkoSpaceFrame")) {
 				isLine = true;
-			} else if(aux.trim().equals("EulerSpaceFrame")){
+			} else if (aux.trim().equals("EulerSpaceFrame")) {
 				isLine = true;
-			} else if(aux.trim().equals("LineStretch")){
+			} else if (aux.trim().equals("LineStretch")) {
 				isLine = true;
-			} else if(aux.trim().equals("PlaneTruss")){
+			} else if (aux.trim().equals("PlaneTruss")) {
 				isLine = true;
-			} else if(aux.trim().equals("Beam")){
+			} else if (aux.trim().equals("Beam")) {
 				isLine = true;
-			} else if(aux.trim().equals("Grid")){
+			} else if (aux.trim().equals("Grid")) {
 				isLine = true;
-			} else if(aux.trim().equals("PlaneFrame")){
+			} else if (aux.trim().equals("PlaneFrame")) {
 				isLine = true;
-			} else if(aux.trim().equals("SpaceTruss")){
+			} else if (aux.trim().equals("SpaceTruss")) {
 				isLine = true;
-			} else if(aux.trim().equals("SpaceFrame")){
+			} else if (aux.trim().equals("SpaceFrame")) {
 				isLine = true;
-			} else if(aux.trim().equals("Line_1D")){
+			} else if (aux.trim().equals("Line_1D")) {
 				isLine = true;
-			} else if(aux.trim().equals("Line_2D")){
+			} else if (aux.trim().equals("Line_2D")) {
 				isLine = true;
-			} else if(aux.trim().equals("Line_3D")){
+			} else if (aux.trim().equals("Line_3D")) {
 				isLine = true;
-			} else if(aux.trim().equals("HeatTransfer_1D")){
+			} else if (aux.trim().equals("HeatTransfer_1D")) {
 				isLine = true;
 			}
-			
+
 			LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
 			if (!faceVisualizable.getInvisibleList().contains(face)) {
-				if(!isLine){
+				if (!isLine) {
 					Vertex v1 = verticesList.get(0);
 					Vertex v2 = verticesList.get(1);
 					Vertex v3 = verticesList.get(verticesList.size() - 1);
@@ -165,18 +165,17 @@ public class FacesComposer implements Composable {
 					FaceDraw draw = new FaceDraw(verticesList, this.view, face);
 					draw.setNormal(normal);
 					this.facesDraw.add(draw);
-				} 
-				else{
+				} else {
 					LineDraw line = new LineDraw(verticesList.get(0).getCoords(), verticesList.get(1).getCoords());
-					line.setColor(new Color(0,0,255));
+					line.setColor(new Color(0, 0, 255));
 					this.facesDraw2.add(line);
 				}
-				
-//				ExtrudedFaceDraw draw = new ExtrudedFaceDraw(verticesList, this.view, face);
-//				this.facesDraw.add(daraw);
-				
+
+				// ExtrudedFaceDraw draw = new ExtrudedFaceDraw(verticesList, this.view, face);
+				// this.facesDraw.add(daraw);
+
 			}
-			
+
 		}
 	}
 
@@ -185,7 +184,7 @@ public class FacesComposer implements Composable {
 	 */
 	private synchronized void facesComposeSelection() {
 		facesDraw = new ArrayList<Draw>();
-		//LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+		// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().contains(face)) {
@@ -209,7 +208,7 @@ public class FacesComposer implements Composable {
 	 */
 	public void facesDrawT(GLAutoDrawable dr) {
 		SelectionVisualizable selectionVisualizable = view.getViewStateJOGL().getSelectionVisualizable();
-		
+
 		GL gl = dr.getGL();
 		float[] colorsB = new float[3];
 
@@ -269,51 +268,51 @@ public class FacesComposer implements Composable {
 			gl.glEndList();
 			glu.gluDeleteTess(tobj);
 
-//			fD.getColor().getRGBColorComponents(colorsB);
-//
-//			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-//			gl.glCallList(startList + i);
-			
+			// fD.getColor().getRGBColorComponents(colorsB);
+			//
+			// gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+			// gl.glCallList(startList + i);
+
 			gl.glRenderMode(GL.GL_RENDER);
-			
+
 			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			
+
 			if (!faceVisualizable.isOpaqueColors()) {
-				
+
 				gl.glEnable(GL.GL_BLEND);
 				gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
-				
+
 				gl.glNormal3d(0, 0, 1);
 				fD.getColor().getRGBColorComponents(colorsB);
-				
+
 				gl.glColor4f(colorsB[0], colorsB[1], colorsB[2], faceVisualizable.getIntensity());
 				gl.glCallList(startList + i);
-				
+
 				gl.glDisable(GL.GL_BLEND);
-				
+
 			} else {
-				
+
 				gl.glNormal3d(0, 0, 1);
 				fD.getColor().getRGBColorComponents(colorsB);
-				
+
 				gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 				gl.glCallList(startList + i);
-				
+
 			}
-			
-			gl.glDisable(GL.GL_LIGHT0);      	// Disable Default Light
-	        gl.glDisable(GL.GL_LIGHTING);		// Disable Lighting
-	        gl.glDisable(GL.GL_COLOR_MATERIAL);
-			
-	        gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-			
+
+			gl.glDisable(GL.GL_LIGHT0); // Disable Default Light
+			gl.glDisable(GL.GL_LIGHTING); // Disable Lighting
+			gl.glDisable(GL.GL_COLOR_MATERIAL);
+
+			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+
 			gl.glFlush();
 
 		}
 	}
-	
+
 	/**
 	 * The method draws the faces.
 	 * @param dr the jogl drawable.
@@ -321,10 +320,10 @@ public class FacesComposer implements Composable {
 	private synchronized void facesDraw(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
 
-		//LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+		// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < this.facesDraw.size(); k++) {
 			FaceDraw face = ((FaceDraw) this.facesDraw.get(k));
-			
+
 			if (selectedFaces.contains(face.getRepresents())) {
 				face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
 			} else {
@@ -334,68 +333,68 @@ public class FacesComposer implements Composable {
 			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 			gl.glPolygonOffset(1f, 1f);
-//			double[] factor = new double[10];
-//			gl.glGetDoublev(GL.GL_POLYGON_OFFSET_FACTOR,factor,0);
+			// double[] factor = new double[10];
+			// gl.glGetDoublev(GL.GL_POLYGON_OFFSET_FACTOR,factor,0);
 			face.draw(gl);
 			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-//			this.view.getViewStateJOGL().getEdgeVisualizable().setOffSetFactor(factor[0]);
+			// this.view.getViewStateJOGL().getEdgeVisualizable().setOffSetFactor(factor[0]);
 
 		}
-		
+
 		for (int k = 0; k < this.facesDraw.size(); k++) {
-						
-//			if (selectedFaces.contains(face.getRepresents())) {
-//				face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
-//			} else {
-//				face.setColor(faceVisualizable.getColor());
-//			}
+
+			// if (selectedFaces.contains(face.getRepresents())) {
+			// face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
+			// } else {
+			// face.setColor(faceVisualizable.getColor());
+			// }
 
 			Draw draw;
 			ListIterator<Draw> sts = facesDraw2.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
-				draw.setColor(new Color(0,0,255));
+				draw.setColor(new Color(0, 0, 255));
 				((LineDraw) draw).setWidth(1);
 				draw.draw(gl);
 			}
 
 		}
 
-//		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
-//		for (int k = 0; k < this.facesDraw.size(); k++) {
-//			ExtrudedFaceDraw face = ((ExtrudedFaceDraw) this.facesDraw.get(k));
-//			
-//			if (selectedFaces.contains(face.getRepresents())) {
-//				face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
-//			} else {
-//				face.setColor(faceVisualizable.getColor());
-//			}
-//
-//			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
-//			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-//			gl.glPolygonOffset(1f, 1f);
-//			face.draw(gl);
-//			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-//
-//		}
-		
-		//getting delta value
+		// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+		// for (int k = 0; k < this.facesDraw.size(); k++) {
+		// ExtrudedFaceDraw face = ((ExtrudedFaceDraw) this.facesDraw.get(k));
+		//
+		// if (selectedFaces.contains(face.getRepresents())) {
+		// face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
+		// } else {
+		// face.setColor(faceVisualizable.getColor());
+		// }
+		//
+		// gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+		// gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+		// gl.glPolygonOffset(1f, 1f);
+		// face.draw(gl);
+		// gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+		//
+		// }
+
+		// getting delta value
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
 		Point auxView = ((PostpJOGLView) this.view).getDrawingAreaJOGL().getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
 		IPoint3d aux2 = new IPoint3d(((PostpJOGLView) this.view).getDrawingAreaJOGL().getWorldUnity(auxView2));
 		double delta = aux2.distance(aux);
-		((PostpViewStateJOGL)((PostpJOGLView) this.view).getViewStateJOGL()).setDelta(delta);
-		
-		
+		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).setDelta(delta);
+
 		// drawing the faces labels
 		if (this.faceVisualizable.isLabelOn()) {
 			for (int k = 0; k < faces.size(); k++) {
 				if (faceVisualizable.isLabelOn()) {
 					Face face = faces.get(k);
 					double[] center = center(face);
-					//center[2]+=(float)((PostpViewStateJOGL)((PostpJOGLView) this.view).getViewStateJOGL()).getDelta();
-					
+					// center[2]+=(float)((PostpViewStateJOGL)((PostpJOGLView)
+					// this.view).getViewStateJOGL()).getDelta();
+
 					gl.glColor3i(255, 255, 255);
 					gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
 					gl.glEnable(GL.GL_DEPTH_TEST);
@@ -404,7 +403,7 @@ public class FacesComposer implements Composable {
 				}
 			}
 		}
-		
+
 	}
 
 	/**
@@ -459,7 +458,7 @@ public class FacesComposer implements Composable {
 			this.view.getDrawingAreaJOGL().recompose();
 		}
 	}
-	
+
 	/** {@inheritDoc} */
 	public void selectAll() {
 		ListIterator<Face> fcs = modelFemMesh.getFacesList().listIterator();
@@ -485,7 +484,7 @@ public class FacesComposer implements Composable {
 	public void removeAll() {
 		this.facesDraw = new ArrayList<Draw>();
 	}
-	
+
 	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {
 		return faceVisualizable;
@@ -495,7 +494,7 @@ public class FacesComposer implements Composable {
 	public String getLabel() {
 		return FacesComposer.FACES_COMPOSER;
 	}
-	
+
 	/** {@inheritDoc} */
 	public void setVisualizable(Visualizable visualizable) {
 		this.faceVisualizable = (FaceVisualizable) visualizable;

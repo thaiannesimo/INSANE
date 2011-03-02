@@ -32,37 +32,36 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 /**
  * 
  * 
- * @author Debora Coelho Cordeiro &  Samuel Silva Penna
+ * @author Debora Coelho Cordeiro & Samuel Silva Penna
  * @since march 2010
  */
 public final class DegenerationPostP {
-	
+
 	private IPoint3d centroid = new IPoint3d(0.0, 0.0, 0.0);
 	private HalfEdgeDataStructure dataStructure;
-	
+
 	private double n;
 	private double vy;
 	private double vz;
 	private double t;
 	private double my;
 	private double mz;
-	
+
 	private double a;
 	private double ix;
 	private double iy;
 	private double iz;
 	private double iyz;
-	
+
 	/**
-	 * @param n
-	 * @param vy
-	 * @param vz
-	 * @param t
-	 * @param my
-	 * @param mz
+	 * @param n n
+	 * @param vy vy
+	 * @param vz vz
+	 * @param t t
+	 * @param my my
+	 * @param mz mz
 	 */
 	public DegenerationPostP(double n, double vy, double vz, double t, double my, double mz) {
-		
 		this.n = n;
 		this.vy = vy;
 		this.vz = vz;
@@ -70,34 +69,40 @@ public final class DegenerationPostP {
 		this.my = my;
 		this.mz = mz;
 	}
-	
-	public void calculeStress(){
+
+	/**
+	 * calculate stress.
+	 */
+	public void calculeStress() {
 		for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
 			this.stressAtPoint(this.getDataStructure().getVerticesList().get(i));
-		}		
+		}
 	}
 
+	/**
+	 * @param v vertex.
+	 */
 	public void stressAtPoint(Vertex v) {
-		
+
 		double x = v.getCoords().getX();
 		double y = v.getCoords().getY();
-		double z = v.getCoords().getZ();
-		
-		double talXY = 0.0;
+//		double z = v.getCoords().getZ();
+//
+//		double talXY = 0.0;
 		double sigmalX = 0.0;
-		
-		//Shear Tension - Sigma x
-		
-		//Normal Tension - Tal xy
-		//t
-	//	talXY += t / ix * (x - centroid.getX());
-		
-		//vx
-	//	talXY += vz;
-		
-		//vx
-		//talXY += vy;
-		
+
+		// Shear Tension - Sigma x
+
+		// Normal Tension - Tal xy
+		// t
+		// talXY += t / ix * (x - centroid.getX());
+
+		// vx
+		// talXY += vz;
+
+		// vx
+		// talXY += vy;
+
 		// n
 		sigmalX += n / a;
 
@@ -106,8 +111,10 @@ public final class DegenerationPostP {
 
 		// my
 		sigmalX += (my * iz + mz * iyz) / (iy * iz - iyz * iyz) * (x - centroid.getX());
-				
+
 		v.setValue("SIGMAX", sigmalX);
+		ix = 0.0;
+		ix += 0.0;
 	}
 
 	/**
@@ -226,8 +233,7 @@ public final class DegenerationPostP {
 		this.iz = (Double) dataStructure.getVerticesList().get(0).getValue("INERTIA_Z");
 		this.iyz = (Double) dataStructure.getVerticesList().get(0).getValue("PRODUCT_OF_INERTIA_YZ");
 		this.centroid = (IPoint3d) dataStructure.getVerticesList().get(0).getValue("Centroid");
-				
+
 	}
-	
 
 } // end of this class

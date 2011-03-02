@@ -37,8 +37,8 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.parser.ParserMeshToAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceUnidimensionalMesh;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceUnidimensionalMesh;
 
 /**
  * This command makes a new AttributesModel using a copy of Planar Subdivision 
@@ -76,7 +76,7 @@ public class AttributesCommand implements Command {
 				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
 				JOptionPane.showMessageDialog(intFrame, "You have to select the analysis model first.", "Missing Analysis Model", JOptionPane.WARNING_MESSAGE);
 			}
-		} else if (intFrame instanceof InternalInterfaceAttributes) {
+		} else if (intFrame instanceof GeneralInternalInterfaceAttributes) {
 			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_ATTRIBUTES);
 		}
 	}
@@ -95,10 +95,10 @@ public class AttributesCommand implements Command {
 		HalfEdgeDataStructure meshModel = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
 						
 		// Makes the Internal Interface Attributes
-		InternalInterfaceAttributes newIntFrame = new InternalInterfaceAttributes();
+		GeneralInternalInterfaceAttributes newIntFrame = new GeneralInternalInterfaceAttributes();
 		newIntFrame.setCombinable(intFrame.getCombinable());
-		newIntFrame.setPath(((InsaneInternalInterface)intFrame).getPath());
-		newIntFrame.setModelName(((InsaneInternalInterface)intFrame).getModelName());
+		newIntFrame.setPath(((InsaneInternalInterface) intFrame).getPath());
+		newIntFrame.setModelName(((InsaneInternalInterface) intFrame).getModelName());
 		
 		
 		((IViewJOGL) newIntFrame.getView()).getViewStateJOGL().setLimits(((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits());

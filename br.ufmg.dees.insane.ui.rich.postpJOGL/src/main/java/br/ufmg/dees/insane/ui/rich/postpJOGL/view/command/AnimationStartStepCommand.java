@@ -32,7 +32,7 @@ import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
@@ -44,17 +44,16 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
  */
 public class AnimationStartStepCommand implements Command {
 
-	private InternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostpJOGL parent;
 	private Thread thread;
-	StepForwardCommand sf = new StepForwardCommand();
-	StepBackwardCommand sb = new StepBackwardCommand();
-	
+	private StepForwardCommand sf = new StepForwardCommand();
+
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
 	public AnimationStartStepCommand(JInternalFrame parent) {
-		this.parent = (InternalInterfacePostpJOGL) parent;
+		this.parent = (GeneralInternalInterfacePostpJOGL) parent;
 	}
 
 	/**
@@ -66,43 +65,54 @@ public class AnimationStartStepCommand implements Command {
 
 	/** {@inheritDoc} */
 	public synchronized void execute() {
-//		if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isDeformedOn()) {
-//			if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()) == "StaticEquilibriumPath") {
-//				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
-//				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
-//				thread = new Thread(start);
-//				thread.start();
-//			} else if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()) == "NewmarkBeta") {
-//				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
-//				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
-//				thread = new Thread(start);
-//				thread.start();
-//			} else if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()).equals("ModalVibration")) {
-//				// ((PostpJOGLController)
-//				// ((IViewJOGL)this.parent.getView()).getControllerJOGL())).getModalAnalysisComposer
-//				// ().getVisualizable().setIsOn(true);
-//				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getMeshVisualizable().setMeshStateOnOff(false);
-//				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
-//				StartModalVibration start = new StartModalVibration(this.parent);
-//				thread = new Thread(start);
-//				thread.start();
-//			} else {
-//				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
-//				((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
-//				thread = new Thread(start);
-//				thread.start();
-//			}
-//		} else {
-//			String message = "You must set Deformed shape!";
-//			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
-//		}
-		
+		// if (((PostpViewStateJOGL) ((IViewJOGL)
+		// this.parent.getView()).getViewStateJOGL()).isDeformedOn()) {
+		// if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()) ==
+		// "StaticEquilibriumPath") {
+		// StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
+		// ((PostpViewStateJOGL) ((IViewJOGL)
+		// this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
+		// thread = new Thread(start);
+		// thread.start();
+		// } else if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()) ==
+		// "NewmarkBeta") {
+		// StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
+		// ((PostpViewStateJOGL) ((IViewJOGL)
+		// this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
+		// thread = new Thread(start);
+		// thread.start();
+		// } else if
+		// (this.parent.getModel().getStepValue(StepPostp.getSolutionType()).equals("ModalVibration"))
+		// {
+		// // ((PostpJOGLController)
+		// // ((IViewJOGL)this.parent.getView()).getControllerJOGL())).getModalAnalysisComposer
+		// // ().getVisualizable().setIsOn(true);
+		// ((PostpViewStateJOGL) ((IViewJOGL)
+		// this.parent.getView()).getViewStateJOGL()).getMeshVisualizable().setMeshStateOnOff(false);
+		// ((PostpViewStateJOGL) ((IViewJOGL)
+		// this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
+		// StartModalVibration start = new StartModalVibration(this.parent);
+		// thread = new Thread(start);
+		// thread.start();
+		// } else {
+		// StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
+		// ((PostpViewStateJOGL) ((IViewJOGL)
+		// this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
+		// thread = new Thread(start);
+		// thread.start();
+		// }
+		// } else {
+		// String message = "You must set Deformed shape!";
+		// JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message",
+		// JOptionPane.ERROR_MESSAGE);
+		// }
+
 		((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).setAnimationActiveted(true);
 		StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(parent);
 		start.setSF(sf);
 		thread = new Thread(start);
 		thread.start();
-		
+
 	}
 
 	/** {@inheritDoc} */
@@ -117,7 +127,7 @@ public class AnimationStartStepCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public InternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostpJOGL getParent() {
 		return parent;
 	}
 
@@ -125,7 +135,7 @@ public class AnimationStartStepCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(InternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 
@@ -152,9 +162,9 @@ public class AnimationStartStepCommand implements Command {
  * @author Samuel Silva Penna, Roque Pitangueira
  * @since December 2006
  */
-class StartStaticEquilibriumPath extends Thread{
+class StartStaticEquilibriumPath extends Thread {
 
-	private InternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostpJOGL parent;
 	private PostpModel postpModel = new PostpModel();
 	private StepPostp stepPostp = new StepPostp();
 	private DecimalFormat fmt = new DecimalFormat();
@@ -166,25 +176,25 @@ class StartStaticEquilibriumPath extends Thread{
 	 * The Constructor method for this class.
 	 * @param parent The parent interface
 	 */
-	public StartStaticEquilibriumPath(InternalInterfacePostpJOGL parent) {
+	public StartStaticEquilibriumPath(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 
 	/** {@inheritDoc} */
 	public synchronized void run() {
 		while (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
-			int index = (int)InternalInterfacePostpJOGL.getCurrentStepField().getValue();
-			int cont = (int) InternalInterfacePostpJOGL.getCurrentStepField().getValue();
+			int index = (int) GeneralInternalInterfacePostpJOGL.getCurrentStepField().getValue();
+			int cont = (int) GeneralInternalInterfacePostpJOGL.getCurrentStepField().getValue();
 			if (index == this.parent.getPostpModel().getModelList().size() - 1) {
 				cont = 0;
-				InternalInterfacePostpJOGL.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
+				GeneralInternalInterfacePostpJOGL.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
 				this.parent.setStep((this.parent.getPostpModel().getModelList().get(index)).getModel());
 			} else {
 				cont += 1;
-				InternalInterfacePostpJOGL.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
+				GeneralInternalInterfacePostpJOGL.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
 				this.parent.setStep((this.parent.getPostpModel().getModelList().get(cont)).getModel());
 			}
-			InternalInterfacePostpJOGL.getCurrentStepField().setValue(cont);
+			GeneralInternalInterfacePostpJOGL.getCurrentStepField().setValue(cont);
 			((IViewJOGL) this.parent.getView()).getControllerJOGL().compose();
 			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
 
@@ -194,62 +204,66 @@ class StartStaticEquilibriumPath extends Thread{
 
 			}
 		}
-		
-//		int index = 0;
-//		int cont = 0;
-//		String stepLabel;
-//
-//		while (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
-//			current = (this.parent.getModel());
-//			index = this.parent.getPostpModel().getStepList().indexOf(current);
-//			cont = (int) InternalInterfacePostpJOGL.getCurrentStepField().getValue();
-//			while (index < this.parent.getPostpModel().getStepList().size() - 1) {
-//				if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
-//					stepLabel = (this.parent.getPostpModel().getStepList().get(index)).getLabel();
-//					InternalInterfacePostpJOGL.getCurrentStepField().setText(stepLabel);
-//					this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
-//					try {
-//						Thread.sleep(100);
-//					} catch (Exception e) {
-//
-//					}
-//					index++;
-//					cont++;
-//				} else {
-//					InternalInterfacePostpJOGL.getCurrentStepField().setValue(1);
-//					this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
-//					break;
-//				}
-//
-//			}
-//
-//			InternalInterfacePostpJOGL.getCurrentStepField().setValue(this.parent.getPostpModel().getStepList().size());
-//			this.parent.setStep((this.parent.getPostpModel().getStepList().get(this.parent.getPostpModel().getStepList().size() - 1)));
-//			current = (this.parent.getModel());
-//			index = this.parent.getPostpModel().getStepList().indexOf(current);
-//			cont = (int) InternalInterfacePostpJOGL.getCurrentStepField().getValue();
-//
-//			while (index != 0) {
-//				if (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
-//					stepLabel = (this.parent.getPostpModel().getStepList().get(index)).getLabel();
-//					InternalInterfacePostpJOGL.getCurrentStepField().setText(stepLabel);
-//					this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
-//					try {
-//						Thread.sleep(100);
-//					} catch (Exception e) {
-//
-//					}
-//					index--;
-//					cont--;
-//				} else {
-//					InternalInterfacePostpJOGL.getCurrentStepField().setValue(1);
-//					this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
-//					break;
-//				}
-//			}
-//			InternalInterfacePostpJOGL.getCurrentStepField().setValue(1);
-//			this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
-//		}
+
+		// int index = 0;
+		// int cont = 0;
+		// String stepLabel;
+		//
+		// while (((PostpViewStateJOGL) ((IViewJOGL)
+		// this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
+		// current = (this.parent.getModel());
+		// index = this.parent.getPostpModel().getStepList().indexOf(current);
+		// cont = (int) InternalInterfacePostpJOGL.getCurrentStepField().getValue();
+		// while (index < this.parent.getPostpModel().getStepList().size() - 1) {
+		// if (((PostpViewStateJOGL) ((IViewJOGL)
+		// this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
+		// stepLabel = (this.parent.getPostpModel().getStepList().get(index)).getLabel();
+		// InternalInterfacePostpJOGL.getCurrentStepField().setText(stepLabel);
+		// this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
+		// try {
+		// Thread.sleep(100);
+		// } catch (Exception e) {
+		//
+		// }
+		// index++;
+		// cont++;
+		// } else {
+		// InternalInterfacePostpJOGL.getCurrentStepField().setValue(1);
+		// this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
+		// break;
+		// }
+		//
+		// }
+		//
+		// InternalInterfacePostpJOGL.getCurrentStepField().setValue(this.parent.getPostpModel().getStepList().size());
+		// this.parent.setStep((this.parent.getPostpModel().getStepList().get(this.parent.getPostpModel().getStepList().size()
+		// - 1)));
+		// current = (this.parent.getModel());
+		// index = this.parent.getPostpModel().getStepList().indexOf(current);
+		// cont = (int) InternalInterfacePostpJOGL.getCurrentStepField().getValue();
+		//
+		// while (index != 0) {
+		// if (((PostpViewStateJOGL) ((IViewJOGL)
+		// this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
+		// stepLabel = (this.parent.getPostpModel().getStepList().get(index)).getLabel();
+		// InternalInterfacePostpJOGL.getCurrentStepField().setText(stepLabel);
+		// this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
+		// try {
+		// Thread.sleep(100);
+		// } catch (Exception e) {
+		//
+		// }
+		// index--;
+		// cont--;
+		// } else {
+		// InternalInterfacePostpJOGL.getCurrentStepField().setValue(1);
+		// this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
+		// break;
+		// }
+		// }
+		// InternalInterfacePostpJOGL.getCurrentStepField().setValue(1);
+		// this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
+		// }
 
 	}
 
@@ -257,7 +271,7 @@ class StartStaticEquilibriumPath extends Thread{
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public InternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostpJOGL getParent() {
 		return parent;
 	}
 
@@ -265,7 +279,7 @@ class StartStaticEquilibriumPath extends Thread{
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(InternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 
@@ -359,7 +373,7 @@ class StartStaticEquilibriumPath extends Thread{
 
 	/**
 	 * Set the Command to cmd.
-	 * @param cmd the cmd to set
+	 * @param sf the cmd to set
 	 */
 	public void setSF(StepForwardCommand sf) {
 		this.sf = sf;
@@ -374,14 +388,14 @@ class StartStaticEquilibriumPath extends Thread{
  */
 class StartModalVibration extends Thread {
 
-	private InternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostpJOGL parent;
 	private boolean isRunning = false;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface
 	 */
-	public StartModalVibration(InternalInterfacePostpJOGL parent) {
+	public StartModalVibration(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 
@@ -413,7 +427,7 @@ class StartModalVibration extends Thread {
 	 * The method returns the parent.
 	 * @return the parent
 	 */
-	public InternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostpJOGL getParent() {
 		return parent;
 	}
 
@@ -421,7 +435,7 @@ class StartModalVibration extends Thread {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(InternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 
@@ -448,14 +462,14 @@ class StartModalVibration extends Thread {
  */
 class StartNonLinearAnalysis extends Thread {
 
-	private InternalInterfacePostpJOGL parent;
+	private GeneralInternalInterfacePostpJOGL parent;
 	private boolean isRunning = false;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface
 	 */
-	public StartNonLinearAnalysis(InternalInterfacePostpJOGL parent) {
+	public StartNonLinearAnalysis(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 
@@ -487,7 +501,7 @@ class StartNonLinearAnalysis extends Thread {
 	 * The method returns the parent.
 	 * @return the parent
 	 */
-	public InternalInterfacePostpJOGL getParent() {
+	public GeneralInternalInterfacePostpJOGL getParent() {
 		return parent;
 	}
 
@@ -495,7 +509,7 @@ class StartNonLinearAnalysis extends Thread {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(InternalInterfacePostpJOGL parent) {
+	public void setParent(GeneralInternalInterfacePostpJOGL parent) {
 		this.parent = parent;
 	}
 

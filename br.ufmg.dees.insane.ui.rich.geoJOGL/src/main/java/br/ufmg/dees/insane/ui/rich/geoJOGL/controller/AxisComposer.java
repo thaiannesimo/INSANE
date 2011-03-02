@@ -29,14 +29,11 @@ package br.ufmg.dees.insane.ui.rich.geoJOGL.controller;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
-import java.util.ArrayList;
 
 import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.visualizable.AxisVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.draw.AxisDrawLocal;
-import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -51,7 +48,7 @@ public class AxisComposer implements Composable {
 
 	private IViewJOGL view;
 	private AxisVisualizable axisVisualizable;
-	private ArrayList<Draw> axis  = new ArrayList<Draw>();
+//	private ArrayList<Draw> axis  = new ArrayList<Draw>();
 	public static final String AXIS_COMPOSER = "AXIS_COMPOSER";
 
 	/**
@@ -65,22 +62,22 @@ public class AxisComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void compose() {
-		axis = new ArrayList<Draw>();
-		double x, y, z;
-
-		if (view.getViewStateJOGL().getAxisAtBaricenter()) {
-			x = view.getControllerJOGL().getBarycenter().getCoords().getX();
-			y = view.getControllerJOGL().getBarycenter().getCoords().getY();
-			z = view.getControllerJOGL().getBarycenter().getCoords().getZ();
-		} else {
-			x = view.getViewStateJOGL().getAxisXPosition();
-			y = view.getViewStateJOGL().getAxisYPosition();
-			z = view.getViewStateJOGL().getAxisZPosition();
-		}
-
-		IPoint3d pt = new IPoint3d(x, y, z);
-
-		AxisDrawLocal axisDraw = new AxisDrawLocal(pt, this.view, pt);
+//		axis = new ArrayList<Draw>();
+//		double x, y, z;
+//
+//		if (view.getViewStateJOGL().getAxisAtBaricenter()) {
+//			x = view.getControllerJOGL().getBarycenter().getCoords().getX();
+//			y = view.getControllerJOGL().getBarycenter().getCoords().getY();
+//			z = view.getControllerJOGL().getBarycenter().getCoords().getZ();
+//		} else {
+//			x = view.getViewStateJOGL().getAxisXPosition();
+//			y = view.getViewStateJOGL().getAxisYPosition();
+//			z = view.getViewStateJOGL().getAxisZPosition();
+//		}
+//
+//		IPoint3d pt = new IPoint3d(x, y, z);
+//
+//		AxisDrawLocal axisDraw = new AxisDrawLocal(pt, this.view, pt);
 //		axis.add(axisDraw);
 	}
 
@@ -136,43 +133,58 @@ public class AxisComposer implements Composable {
 		this.axisVisualizable = (AxisVisualizable) visualizable;		
 	}
 
+	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
-		// TODO Auto-generated method stub
-		
-	}
 
+	}
+	
+	/** {@inheritDoc} */
 	public HalfEdgeDataStructure getDataStructure() {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	public boolean isOn() {
-		// TODO Auto-generated method stub
 		return false;
 	}
 
+	/** {@inheritDoc} */
 	public void removeAll() {
-		// TODO Auto-generated method stub
-		
 	}
 
+	/** {@inheritDoc} */
 	public void select(IPoint3d p) {
-		// TODO Auto-generated method stub
 		
 	}
-
+	
+	/** {@inheritDoc} */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
-		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc} */
 	public void setIsOn(boolean isOn) {
-		// TODO Auto-generated method stub
 		
 	}
 
+	/** {@inheritDoc} */
 	public void unSelectAll() {
-		// TODO Auto-generated method stub
 		
+	}
+
+	/**
+	 * Return the IViewJOGL.
+	 * @return the view the IViewJOGL.
+	 */
+	public IViewJOGL getView() {
+		return view;
+	}
+
+	/**
+	 * Set the IViewJOGL to view.
+	 * @param view the view to set
+	 */
+	public void setView(IViewJOGL view) {
+		this.view = view;
 	}
 }

@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.DrawingAreaSettingsDialog
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.GeoModelListDialog;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.GeneralInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 
@@ -80,12 +80,12 @@ public class NewJOGLModelCommand implements Command {
 				String path = fileChooser.getSelectedFile().getPath();
 				frame.setPath(path);	
 				
-				InternalInterfaceGeoJOGL intFrame = new InternalInterfaceGeoJOGL();
+				GeneralInternalInterfaceGeoJOGL intFrame = new GeneralInternalInterfaceGeoJOGL();
 				intFrame.setPath(path);
 				intFrame.setModelName(modelName);
 				
 				frame.addInternalFrame(intFrame);
-				((InternalInterfaceGeoJOGL)intFrame).getModel().setId(modelName);
+				((GeneralInternalInterfaceGeoJOGL)intFrame).getModel().setId(modelName);
 
 				// Saving the model.
 				save(intFrame, path, modelName);
@@ -105,8 +105,8 @@ public class NewJOGLModelCommand implements Command {
 	/**
 	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
 	 */
-	private void save(InternalInterfaceGeoJOGL parent, String path, String label) {
-		if (parent instanceof InternalInterfaceGeoJOGL) {
+	private void save(GeneralInternalInterfaceGeoJOGL parent, String path, String label) {
+		if (parent instanceof GeneralInternalInterfaceGeoJOGL) {
 			try {
 				File modelFile = new File(path);
 				modelFile.mkdir();

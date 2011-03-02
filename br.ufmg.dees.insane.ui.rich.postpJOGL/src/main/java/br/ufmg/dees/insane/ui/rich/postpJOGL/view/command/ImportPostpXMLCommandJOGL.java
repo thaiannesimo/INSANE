@@ -35,14 +35,13 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to
- * undo or redo. Its "execute" method fills the current fem model with the data
- * from a XML file in a given file.
+ * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
+ * "execute" method fills the current fem model with the data from a XML file in a given file.
  * 
  * @author Samuel Penna, Roque Pitangueira
  * @since 19/10/2008
@@ -66,9 +65,10 @@ public class ImportPostpXMLCommandJOGL implements Command {
 	}
 
 	/**
-	 * Creates new ImportXMLCommand and sets the FileFilter of FileChooser.
-	 * 
-	 * @param parent The JFrame parent.
+	 * The constructor of this class.
+	 * @param parent prent
+	 * @param path path
+	 * @param modelName model label.
 	 */
 	public ImportPostpXMLCommandJOGL(InsaneInterface parent, String path, String modelName) {
 		this.owner = parent;
@@ -110,7 +110,7 @@ public class ImportPostpXMLCommandJOGL implements Command {
 			e.printStackTrace();
 		}
 
-		InternalInterfacePostpJOGL intFrame = new InternalInterfacePostpJOGL();
+		GeneralInternalInterfacePostpJOGL intFrame = new GeneralInternalInterfacePostpJOGL();
 		intFrame.setPath(fileChooser.getSelectedFile().getPath());
 		intFrame.setModelName(fileChooser.getSelectedFile().getName());
 		intFrame.validate();

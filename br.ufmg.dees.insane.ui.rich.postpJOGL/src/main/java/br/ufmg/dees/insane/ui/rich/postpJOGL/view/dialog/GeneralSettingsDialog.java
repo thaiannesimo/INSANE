@@ -57,7 +57,7 @@ import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
@@ -71,7 +71,7 @@ public final class GeneralSettingsDialog extends JDialog {
 	private static final long serialVersionUID = 1L;
 
 	private InsaneInterface desktop;
-	private InternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostpJOGL intFrame;
 	private PostpViewStateJOGL state;
 	private Container container;
 	private GridBagLayout layout;
@@ -135,7 +135,7 @@ public final class GeneralSettingsDialog extends JDialog {
 	 * @param vs The view State.
 	 * @param parent The internal frame.
 	 */
-	public GeneralSettingsDialog(ViewStateJOGL vs, InternalInterfacePostpJOGL parent) {
+	public GeneralSettingsDialog(ViewStateJOGL vs, GeneralInternalInterfacePostpJOGL parent) {
 		this.setTitle("General Settings");
 		this.intFrame = parent;
 		this.desktop = (InsaneInterface) intFrame.getOwner();
@@ -624,8 +624,8 @@ public final class GeneralSettingsDialog extends JDialog {
 	public void approvedPerform() {
 		if (allFrames.isSelected()) {
 			for (int i = 0; i < this.desktop.getDesktop().getAllFrames().length; i++) {
-				if (this.desktop.getDesktop().getAllFrames()[i] instanceof InternalInterfacePostpJOGL) {
-					EdgeVisualizable edgeState = ((PostpViewStateJOGL) ((IViewJOGL) ((InternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView()).getViewStateJOGL()).getEdgeVisualizable();
+				if (this.desktop.getDesktop().getAllFrames()[i] instanceof GeneralInternalInterfacePostpJOGL) {
+					EdgeVisualizable edgeState = ((PostpViewStateJOGL) ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView()).getViewStateJOGL()).getEdgeVisualizable();
 					edgeState.setLabelFontType((String) this.edgesLabelsFontCombo.getSelectedItem());
 					edgeState.setLabelSize((int) this.edgesLabelsFontSizeDecimalField.getValue());
 					edgeState.setLabelStyle((byte) this.edgesLabelsFontStyleCombo.getSelectedIndex());
@@ -635,7 +635,7 @@ public final class GeneralSettingsDialog extends JDialog {
 					edgeState.setColor(this.edgesLinesColorField.getBackground());
 					edgeState.setWidth((float) this.edgesLinesWidthDecimalField.getValue());
 
-					VertexVisualizable vertexState = ((PostpViewStateJOGL) ((IViewJOGL) ((InternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView()).getViewStateJOGL()).getVertexVisualizable();
+					VertexVisualizable vertexState = ((PostpViewStateJOGL) ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView()).getViewStateJOGL()).getVertexVisualizable();
 					vertexState.setLabelFontType((String) this.verticesLabelsFontCombo.getSelectedItem());
 					vertexState.setLabelSize((int) this.verticesLabelsFontSizeDecimalField.getValue());
 					vertexState.setLabelStyle((byte) this.verticesLabelsFontStyleCombo.getSelectedIndex());
@@ -647,7 +647,7 @@ public final class GeneralSettingsDialog extends JDialog {
 					vertexState.setColor(this.verticesMarksColorField.getBackground());
 					vertexState.setMarkSize((int) this.verticesMarksSizeDecimalField.getValue());
 
-					FaceVisualizable faceState = ((PostpViewStateJOGL) ((IViewJOGL) ((InternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView()).getViewStateJOGL()).getFaceVisualizable();
+					FaceVisualizable faceState = ((PostpViewStateJOGL) ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView()).getViewStateJOGL()).getFaceVisualizable();
 					faceState.setLabelFontType((String) this.facesLabelsFontCombo.getSelectedItem());
 					faceState.setLabelSize((int) this.facesLabelsFontSizeDecimalField.getValue());
 					faceState.setLabelStyle((byte) this.facesLabelsFontStyleCombo.getSelectedIndex());
@@ -657,17 +657,17 @@ public final class GeneralSettingsDialog extends JDialog {
 					faceState.setFillType((String) this.facesFillTypeCombo.getSelectedItem());
 					faceState.setColor(this.facesColorField.getBackground());
 
-					PostpViewStateJOGL vs = ((PostpViewStateJOGL) ((IViewJOGL) ((InternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView()).getViewStateJOGL());
+					PostpViewStateJOGL vs = ((PostpViewStateJOGL) ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView()).getViewStateJOGL());
 					vs.setGridIncrements(this.gridwidthField.getValue(), this.gridheightField.getValue(), this.gridheightField.getValue());
 					vs.setGridColor(this.gridColorField.getBackground());
 					vs.setBgcolor(this.backgroundColorField.getBackground());
-					((InternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingArea().setGridColor(this.gridColorField.getBackground());
-					((InternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingArea().setGridIncs(this.gridwidthField.getValue(), this.gridheightField.getValue());
+					((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingArea().setGridColor(this.gridColorField.getBackground());
+					((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingArea().setGridIncs(this.gridwidthField.getValue(), this.gridheightField.getValue());
 
 					// ((InterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).
 					// interfaceSettingsUpdate();
 
-					((PostpJOGLView) ((InternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView()).getDrawingAreaJOGL().display();
+					((PostpJOGLView) ((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView()).getDrawingAreaJOGL().display();
 				}
 			}
 
@@ -706,12 +706,12 @@ public final class GeneralSettingsDialog extends JDialog {
 
 			this.desktop.repaint();
 			for (int i = 0; i < this.desktop.getDesktop().getAllFrames().length; i++) {
-				if (this.desktop.getDesktop().getAllFrames()[i] instanceof InternalInterfacePostpJOGL) {
-					((PostpJOGLView) ((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().display();
+				if (this.desktop.getDesktop().getAllFrames()[i] instanceof GeneralInternalInterfacePostpJOGL) {
+					((PostpJOGLView) ((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().display();
 				}
 			}
 		} else if (selectedFrame.isSelected()) {
-			EdgeVisualizable edgeState = ((PostpViewStateJOGL) ((IViewJOGL) ((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getViewStateJOGL()).getEdgeVisualizable();
+			EdgeVisualizable edgeState = ((PostpViewStateJOGL) ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getViewStateJOGL()).getEdgeVisualizable();
 			edgeState.setLabelFontType((String) this.edgesLabelsFontCombo.getSelectedItem());
 			edgeState.setLabelSize((int) this.edgesLabelsFontSizeDecimalField.getValue());
 			edgeState.setLabelStyle((byte) this.edgesLabelsFontStyleCombo.getSelectedIndex());
@@ -721,7 +721,7 @@ public final class GeneralSettingsDialog extends JDialog {
 			edgeState.setColor(this.edgesLinesColorField.getBackground());
 			edgeState.setWidth((float) this.edgesLinesWidthDecimalField.getValue());
 
-			VertexVisualizable vertexState = ((PostpViewStateJOGL) ((IViewJOGL) ((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getViewStateJOGL()).getVertexVisualizable();
+			VertexVisualizable vertexState = ((PostpViewStateJOGL) ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getViewStateJOGL()).getVertexVisualizable();
 			vertexState.setLabelFontType((String) this.verticesLabelsFontCombo.getSelectedItem());
 			vertexState.setLabelSize((int) this.verticesLabelsFontSizeDecimalField.getValue());
 			vertexState.setLabelStyle((byte) this.verticesLabelsFontStyleCombo.getSelectedIndex());
@@ -733,7 +733,7 @@ public final class GeneralSettingsDialog extends JDialog {
 			vertexState.setColor(this.verticesMarksColorField.getBackground());
 			vertexState.setMarkSize((int) this.verticesMarksSizeDecimalField.getValue());
 
-			FaceVisualizable faceState = ((PostpViewStateJOGL) ((IViewJOGL) ((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getViewStateJOGL()).getFaceVisualizable();
+			FaceVisualizable faceState = ((PostpViewStateJOGL) ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getViewStateJOGL()).getFaceVisualizable();
 			faceState.setLabelFontType((String) this.facesLabelsFontCombo.getSelectedItem());
 			faceState.setLabelSize((int) this.facesLabelsFontSizeDecimalField.getValue());
 			faceState.setLabelStyle((byte) this.facesLabelsFontStyleCombo.getSelectedIndex());
@@ -743,17 +743,17 @@ public final class GeneralSettingsDialog extends JDialog {
 			faceState.setFillType((String) this.facesFillTypeCombo.getSelectedItem());
 			faceState.setColor(this.facesColorField.getBackground());
 
-			PostpViewStateJOGL vs = ((PostpViewStateJOGL) ((IViewJOGL) ((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getViewStateJOGL());
+			PostpViewStateJOGL vs = ((PostpViewStateJOGL) ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getViewStateJOGL());
 			vs.setGridIncrements(this.gridwidthField.getValue(), this.gridheightField.getValue(), this.gridheightField.getValue());
 			vs.setGridColor(this.gridColorField.getBackground());
 			vs.setBgcolor(this.backgroundColorField.getBackground());
 			// ((InterfacePostp)this.desktop.getDesktop().getSelectedFrame()).interfaceSettingsUpdate
 			// ();
-			((PostpJOGLView) ((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().setGridColor(this.gridColorField.getBackground());
+			((PostpJOGLView) ((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().setGridColor(this.gridColorField.getBackground());
 			// ((PostpJOGLView)((InternalInterfacePostpJOGL)
 			// this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().setGridIncs(this.gridwidthField.getValue(),
 			// this.gridheightField.getValue());
-			((PostpJOGLView) ((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().repaint();
+			((PostpJOGLView) ((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().repaint();
 
 			this.state.getEdgeVisualizable().setLabelFontType((String) this.edgesLabelsFontCombo.getSelectedItem());
 			this.state.getEdgeVisualizable().setLabelSize((int) this.edgesLabelsFontSizeDecimalField.getValue());
@@ -789,7 +789,7 @@ public final class GeneralSettingsDialog extends JDialog {
 			this.state.setBgcolor(this.backgroundColorField.getBackground());
 
 			this.desktop.repaint();
-			((PostpJOGLView) ((InternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().display();
+			((PostpJOGLView) ((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getSelectedFrame()).getView()).getDrawingAreaJOGL().display();
 		}
 
 	}

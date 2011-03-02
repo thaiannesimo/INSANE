@@ -52,7 +52,7 @@ public class CrackPathComposer implements Composable {
 
 	private IView view;
 	private HalfEdgeDataStructure modelFemMesh;
-	
+
 	private ArrayList<LineDraw> crackDraw;
 	private CrackPathVisualizable crackPathVisualizable;
 
@@ -79,7 +79,7 @@ public class CrackPathComposer implements Composable {
 	/** {@inheritDoc} */
 	public synchronized void compose() {
 		if (this.crackPathVisualizable.isCrackOn()) {
-				crackCompose();
+			crackCompose();
 		}
 	}
 
@@ -91,13 +91,13 @@ public class CrackPathComposer implements Composable {
 		for (int i = 0; i < this.modelFemMesh.getFacesList().size(); i++) {
 			Face face = this.modelFemMesh.getFacesList().get(i);
 			if (face.getValues().containsKey("GlobalCrackPoints")) {
-				IPoint3d[] aux = (IPoint3d[])face.getValue("GlobalCrackPoints");
+				IPoint3d[] aux = (IPoint3d[]) face.getValue("GlobalCrackPoints");
 				LineDraw line = new LineDraw(aux[0], aux[1], this.view, null);
 				crackDraw.add(line);
 			}
 		}
 	}
-	
+
 	/** {@inheritDoc} */
 	public synchronized void draw(Graphics2D g) {
 		if (crackPathVisualizable.isCrackOn()) {
@@ -141,18 +141,32 @@ public class CrackPathComposer implements Composable {
 		// TODO Auto-generated method stub
 	}
 
-	/* (non-Javadoc)
+	/*
+	 * (non-Javadoc)
+	 * 
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#getVisualizable()
+	 */
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#getVisualizable()
+	 * @return v.
 	 */
 	public Visualizable getVisualizable() {
 		return this.crackPathVisualizable;
 	}
 
-	/* (non-Javadoc)
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see
+	 * br.ufmg.dees.insane.commons.controller.Composable#setVisualizable(br.ufmg.dees.insane.commons
+	 * .visualizable.Visualizable)
+	 */
+	/**(non-Javadoc).
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#setVisualizable(br.ufmg.dees.insane.commons.visualizable.Visualizable)
+	 * @param visualizable v.
 	 */
 	public void setVisualizable(Visualizable visualizable) {
-		this.crackPathVisualizable = (CrackPathVisualizable)visualizable;
+		this.crackPathVisualizable = (CrackPathVisualizable) visualizable;
 	}
 
 }

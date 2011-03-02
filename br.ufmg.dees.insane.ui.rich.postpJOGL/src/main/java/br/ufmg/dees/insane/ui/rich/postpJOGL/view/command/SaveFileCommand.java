@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.InternalInterfaceXYZPlotJOGL;
 
 /**
@@ -68,9 +68,9 @@ public class SaveFileCommand implements Command {
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
-		if (this.parent instanceof InternalInterfacePostpJOGL) {
-			if (((InternalInterfacePostpJOGL) this.parent).getPostpModel() != null) {
-				if (((InternalInterfacePostpJOGL) this.parent).getModelName() == "untitled.ipp") {
+		if (this.parent instanceof GeneralInternalInterfacePostpJOGL) {
+			if (((GeneralInternalInterfacePostpJOGL) this.parent).getPostpModel() != null) {
+				if (((GeneralInternalInterfacePostpJOGL) this.parent).getModelName() == "untitled.ipp") {
 					validFile = false;
 					while (!validFile) {
 						int retVal = fileChooser.showSaveDialog(parent);
@@ -105,17 +105,16 @@ public class SaveFileCommand implements Command {
 							return;
 						}
 					}
-					((InternalInterfacePostpJOGL) this.parent).setModelName(fileChooser.getSelectedFile().getName());
-					((InternalInterfacePostpJOGL) this.parent).setPath(fileChooser.getSelectedFile().getPath());
+					((GeneralInternalInterfacePostpJOGL) this.parent).setModelName(fileChooser.getSelectedFile().getName());
+					((GeneralInternalInterfacePostpJOGL) this.parent).setPath(fileChooser.getSelectedFile().getPath());
 					save();
 				} else {
-					fileChooser.setSelectedFile(new File(((InternalInterfacePostpJOGL) this.parent).getPath()));
+					fileChooser.setSelectedFile(new File(((GeneralInternalInterfacePostpJOGL) this.parent).getPath()));
 					save();
 				}
-				((IViewJOGL) ((InternalInterfacePostpJOGL) this.parent).getView()).getDrawingAreaJOGL().display();
+				((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.parent).getView()).getDrawingAreaJOGL().display();
 			}
-		} 
-		else if (this.parent instanceof InternalInterfaceXYZPlotJOGL) {
+		} else if (this.parent instanceof InternalInterfaceXYZPlotJOGL) {
 			if (((InternalInterfaceXYZPlotJOGL) this.parent).getModel() != null) {
 				if (((InternalInterfaceXYZPlotJOGL) parent).getModelName().equals("untitled.ipp")) {
 					validFile = false;
@@ -170,20 +169,22 @@ public class SaveFileCommand implements Command {
 	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
 	 */
 	private void save() {
-		if (parent instanceof InternalInterfacePostpJOGL) {
+		if (parent instanceof GeneralInternalInterfacePostpJOGL) {
 			try {
-				//((IViewJOGL) ((InternalInterfacePostpJOGL) this.parent).getView()).getViewStateJOGL().setCurrentZoom(((IViewJOGL) ((InternalInterfacePostpJOGL) this.parent).getView()).getDrawingAreaJOGL().getCurrentZoom());
+				// ((IViewJOGL) ((InternalInterfacePostpJOGL)
+				// this.parent).getView()).getViewStateJOGL().setCurrentZoom(((IViewJOGL)
+				// ((InternalInterfacePostpJOGL)
+				// this.parent).getView()).getDrawingAreaJOGL().getCurrentZoom());
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-				stream.writeObject(((InternalInterfacePostpJOGL) this.parent).getPostpModel());
+				stream.writeObject(((GeneralInternalInterfacePostpJOGL) this.parent).getPostpModel());
 				serialStream.flush();
-				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfacePostpJOGL) this.parent).getName());
+				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((GeneralInternalInterfacePostpJOGL) this.parent).getName());
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 			}
-		} 
-		else if (parent instanceof InternalInterfaceXYZPlotJOGL) {
+		} else if (parent instanceof InternalInterfaceXYZPlotJOGL) {
 			try {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);

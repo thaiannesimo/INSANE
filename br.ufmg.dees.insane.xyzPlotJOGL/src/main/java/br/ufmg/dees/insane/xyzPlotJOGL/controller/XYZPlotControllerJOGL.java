@@ -48,7 +48,6 @@ import br.ufmg.dees.insane.xyzPlotJOGL.view.ColorSelection;
 
 import com.sun.opengl.util.GLUT;
 
-
 /**
  * The geometric controller for this application.
  * @author Samuel Penna, Roque Pitangueira, Flavio Fonseca
@@ -58,9 +57,9 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 
 	private PlotModel xyzPlotModel;
 	private IViewJOGL view;
-	
+
 	private GLUT glut = new GLUT();
-	
+
 	// World max and min coords ;
 	private double xMin = -100.0;
 	private double xMax = 100.0;
@@ -75,19 +74,23 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 	private double yLimMax = 100.0;
 	private double zLimMin = -100.0;
 	private double zLimMax = 100.0;
-	
-	private double scaleX = 1.0; 
-	private double scaleY = 1.0;  
-	
-	public XYZPlotControllerJOGL(IViewJOGL view){
+
+	private double scaleX = 1.0;
+	private double scaleY = 1.0;
+
+	/**
+	 * The constructor of this class.
+	 * @param view view.
+	 */
+	public XYZPlotControllerJOGL(IViewJOGL view) {
 		this.view = view;
 	}
-	
+
 	/**
 	 * Creates all drawings necessary to display the model.
 	 */
 	public synchronized void compose() {
-		
+
 	}
 
 	/**
@@ -104,7 +107,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		drawSeondaryMarks(dr);
 		drawData(dr);
 	}
-	
+
 	@Override
 	public Rectangle2D.Double findMinMax() {
 		PlotModel model = xyzPlotModel;
@@ -153,26 +156,26 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		double dy = Math.abs(ymx - ymn) / 8.0;
 		double dz = Math.abs(zmx - zmn) / 8.0;
 
-		if(dx==0){
-			dx=0.0001;
+		if (dx == 0) {
+			dx = 0.0001;
 		}
-		if(dy==0){
-			dy=0.0001;
+		if (dy == 0) {
+			dy = 0.0001;
 		}
-		if(dz==0){
-			dz=0.0001;
+		if (dz == 0) {
+			dz = 0.0001;
 		}
-		
+
 		this.xLimMin = xmn - dx;
 		this.xLimMax = xmx + dx;
 		this.yLimMin = ymn - dy;
 		this.yLimMax = ymx + dy;
 		this.zLimMin = zmn - dz;
 		this.zLimMax = zmx + dz;
-		
-		IPoint3d pMin = toView(new IPoint3d(this.xLimMin,this.yLimMin,this.zLimMin));
-		IPoint3d pMax = toView(new IPoint3d(this.xLimMax,this.yLimMax,this.zLimMax));
-		
+
+		IPoint3d pMin = toView(new IPoint3d(this.xLimMin, this.yLimMin, this.zLimMin));
+		IPoint3d pMax = toView(new IPoint3d(this.xLimMax, this.yLimMax, this.zLimMax));
+
 		double[] limits = new double[6];
 		limits[0] = pMin.getX();
 		limits[1] = pMax.getX();
@@ -180,55 +183,64 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		limits[3] = pMax.getY();
 		limits[4] = -1.0;
 		limits[5] = 1.0;
-		
+
 		this.getView().getDrawingAreaJOGL().setLimits(limits);
-		
-		return new Rectangle2D.Double(limits[0],limits[2],limits[1],limits[3]);
+
+		return new Rectangle2D.Double(limits[0], limits[2], limits[1], limits[3]);
 	}
-	
-	public IPoint3d toView(IPoint3d wp){
-		double w = (double)this.getView().getDrawingAreaJOGL().getWidth();
-		double h = (double)this.getView().getDrawingAreaJOGL().getHeight();
-		if(w>h){
-			scaleX = h/w;
+
+	/** to view.
+	 * @param wp wp
+	 * @return vp
+	 */
+	public IPoint3d toView(IPoint3d wp) {
+		double w = (double) this.getView().getDrawingAreaJOGL().getWidth();
+		double h = (double) this.getView().getDrawingAreaJOGL().getHeight();
+		if (w > h) {
+			scaleX = h / w;
 			scaleY = 1.0;
-		}else{
+		} else {
 			scaleX = 1.0;
-			scaleY = w/h;
+			scaleY = w / h;
 		}
-		double x = (wp.getX()-this.xLimMin)*( (1.0-(-1.0))/(this.xLimMax-this.xLimMin))+this.xLimMin;
-		double y = (wp.getY()-this.yLimMin)*( (1.0-(-1.0))/(this.yLimMax-this.yLimMin))+this.yLimMin;
-		double z = (wp.getZ()-this.zLimMin)*( (1.0-(-1.0))/(this.zLimMax-this.zLimMin))+this.zLimMin;
-		return new IPoint3d(x,y,z);
+		double x = (wp.getX() - this.xLimMin) * ((1.0 - (-1.0)) / (this.xLimMax - this.xLimMin)) + this.xLimMin;
+		double y = (wp.getY() - this.yLimMin) * ((1.0 - (-1.0)) / (this.yLimMax - this.yLimMin)) + this.yLimMin;
+		double z = (wp.getZ() - this.zLimMin) * ((1.0 - (-1.0)) / (this.zLimMax - this.zLimMin)) + this.zLimMin;
+		return new IPoint3d(x, y, z);
 	}
-	
+
+	/**
+	 * @param dr dr gl
+	 */
 	public void drawBackground(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-		
+
 		gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 		gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 		gl.glPolygonOffset(1f, 1f);
-		
-		
-		IPoint3d pMin = toView(new IPoint3d(xMin,yMin,zMin));
-		IPoint3d pMax = toView(new IPoint3d(xMax,yMax,zMax));
-		
+
+		IPoint3d pMin = toView(new IPoint3d(xMin, yMin, zMin));
+		IPoint3d pMax = toView(new IPoint3d(xMax, yMax, zMax));
+
 		float[] colors = new float[3];
 		(new Color(31, 31, 31)).getRGBColorComponents(colors);
 		gl.glBegin(GL.GL_POLYGON);
-		
+
 		gl.glColor4f(colors[0], colors[1], colors[2], 0.25f);
-		
+
 		gl.glVertex3d(pMin.getX(), pMin.getY(), pMin.getZ());
 		gl.glVertex3d(pMax.getX(), pMin.getY(), pMin.getZ());
 		gl.glVertex3d(pMax.getX(), pMax.getY(), pMin.getZ());
 		gl.glVertex3d(pMin.getX(), pMax.getY(), pMin.getZ());
 		gl.glEnd();
-		
+
 		gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-		
+
 	}
-	
+
+	/**
+	 * @param dr gl.
+	 */
 	public void drawPrimaryGrid(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
 
@@ -238,10 +250,10 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		gl.glLineWidth(0.1f);
 
 		Color color = new Color(200, 200, 200);
-		
+
 		double xGridInc = Math.abs(xMax - xMin) / 20;
 		double yGridInc = Math.abs(yMax - yMin) / 20;
-		//double zGridInc = Math.abs(zMax - zMin) / 20;
+		// double zGridInc = Math.abs(zMax - zMin) / 20;
 
 		// Desenhando o grid X
 		gl.glBegin(GL.GL_LINES);
@@ -249,24 +261,24 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		color.getRGBColorComponents(colors);
 		gl.glColor4f(colors[0], colors[1], colors[2], 0.25f);
 		int cont = 0;
-		for (double xmn = this.xMin; (xmn+ xGridInc*cont) < this.xMax; xmn = xmn + xGridInc) {
+		for (double xmn = this.xMin; (xmn + xGridInc * cont) < this.xMax; xmn = xmn + xGridInc) {
 			double xi = xmn + xGridInc * cont;
 			double yi = this.yMin;
 			double zi = 0.0;
-			IPoint3d pi = toView(new IPoint3d(xi,yi,zi));
+			IPoint3d pi = toView(new IPoint3d(xi, yi, zi));
 			gl.glVertex3d(pi.getX(), pi.getY(), pi.getZ());
 
 			double xf = xmn + xGridInc * cont;
 			double yf = this.yMax;
 			double zf = 0;
-			IPoint3d pf = toView(new IPoint3d(xf,yf,zf));
+			IPoint3d pf = toView(new IPoint3d(xf, yf, zf));
 			gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
-			
+
 			cont++;
 		}
-		//fechando gridX
-		IPoint3d p1 = toView(new IPoint3d(this.xMax, this.yMin,0.0));
-		IPoint3d p2 = toView(new IPoint3d(this.xMax, this.yMax,0.0));
+		// fechando gridX
+		IPoint3d p1 = toView(new IPoint3d(this.xMax, this.yMin, 0.0));
+		IPoint3d p2 = toView(new IPoint3d(this.xMax, this.yMax, 0.0));
 		gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 		gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
 		gl.glEnd();
@@ -277,31 +289,34 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		color.getRGBColorComponents(colors);
 		gl.glColor4f(colors[0], colors[1], colors[2], 0.25f);
 		cont = 0;
-		for (double ymn = this.yMin; (ymn + yGridInc*cont) < this.yMax; ymn = ymn + yGridInc) {
+		for (double ymn = this.yMin; (ymn + yGridInc * cont) < this.yMax; ymn = ymn + yGridInc) {
 			double xi = this.xMin;
 			double yi = ymn + yGridInc * cont;
 			double zi = 0.0;
-			IPoint3d pi = toView(new IPoint3d(xi,yi,zi));
+			IPoint3d pi = toView(new IPoint3d(xi, yi, zi));
 			gl.glVertex3d(pi.getX(), pi.getY(), pi.getZ());
 
 			double xf = this.xMax;
 			double yf = ymn + yGridInc * cont;
 			double zf = 0;
-			IPoint3d pf = toView(new IPoint3d(xf,yf,zf));
+			IPoint3d pf = toView(new IPoint3d(xf, yf, zf));
 			gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
-			
+
 			cont++;
 		}
-		//fechando gridY
-		p1 = toView(new IPoint3d(this.xMin, this.yMax,0.0));
-		p2 = toView(new IPoint3d(this.xMax, this.yMax,0.0));
+		// fechando gridY
+		p1 = toView(new IPoint3d(this.xMin, this.yMax, 0.0));
+		p2 = toView(new IPoint3d(this.xMax, this.yMax, 0.0));
 		gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 		gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
 		gl.glEnd();
 		gl.glDisable(GL.GL_BLEND);
 
 	}
-	
+
+	/**
+	 * @param dr gl.
+	 */
 	public void drawSecondaryGrid(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
 
@@ -311,38 +326,37 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		gl.glLineWidth(0.1f);
 
 		Color color = new Color(175, 00, 00);
-		
+
 		double xGridInc = Math.abs(xMax - xMin) / 20;
 		double yGridInc = Math.abs(yMax - yMin) / 20;
-		//double zGridInc = Math.abs(zMax - zMin) / 20;
-		
-		
+		// double zGridInc = Math.abs(zMax - zMin) / 20;
+
 		// Desenhando o grid X
 		gl.glBegin(GL.GL_LINES);
 		float[] colors = new float[3];
 		color.getRGBColorComponents(colors);
 		gl.glColor4f(colors[0], colors[1], colors[2], 0.25f);
 		int cont = 0;
-		for (double xmn = this.xMin+ xGridInc; (xmn+ xGridInc*cont) < this.xMax; xmn = xmn + xGridInc) {
+		for (double xmn = this.xMin + xGridInc; (xmn + xGridInc * cont) < this.xMax; xmn = xmn + xGridInc) {
 			double xi = xmn + xGridInc * cont;
 			double yi = this.yMin;
 			double zi = 0.0;
-			IPoint3d pi = toView(new IPoint3d(xi,yi,zi));
+			IPoint3d pi = toView(new IPoint3d(xi, yi, zi));
 			gl.glVertex3d(pi.getX(), pi.getY(), pi.getZ());
 
 			double xf = xmn + xGridInc * cont;
 			double yf = this.yMax;
 			double zf = 0;
-			IPoint3d pf = toView(new IPoint3d(xf,yf,zf));
+			IPoint3d pf = toView(new IPoint3d(xf, yf, zf));
 			gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
-			
+
 			cont++;
 		}
-//		//fechando gridX
-//		IPoint3d p1 = toView(new IPoint3d(this.xMax, this.yMin,0.0));
-//		IPoint3d p2 = toView(new IPoint3d(this.xMax, this.yMax,0.0));
-//		gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
-//		gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+		// //fechando gridX
+		// IPoint3d p1 = toView(new IPoint3d(this.xMax, this.yMin,0.0));
+		// IPoint3d p2 = toView(new IPoint3d(this.xMax, this.yMax,0.0));
+		// gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+		// gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
 		gl.glEnd();
 
 		// Desenhando o grid Y
@@ -351,31 +365,34 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		color.getRGBColorComponents(colors);
 		gl.glColor4f(colors[0], colors[1], colors[2], 0.25f);
 		cont = 0;
-		for (double ymn = this.yMin + yGridInc; (ymn + yGridInc*cont) < this.yMax; ymn = ymn + yGridInc) {
+		for (double ymn = this.yMin + yGridInc; (ymn + yGridInc * cont) < this.yMax; ymn = ymn + yGridInc) {
 			double xi = this.xMin;
 			double yi = ymn + yGridInc * cont;
 			double zi = 0.0;
-			IPoint3d pi = toView(new IPoint3d(xi,yi,zi));
+			IPoint3d pi = toView(new IPoint3d(xi, yi, zi));
 			gl.glVertex3d(pi.getX(), pi.getY(), pi.getZ());
 
 			double xf = this.xMax;
 			double yf = ymn + yGridInc * cont;
 			double zf = 0;
-			IPoint3d pf = toView(new IPoint3d(xf,yf,zf));
+			IPoint3d pf = toView(new IPoint3d(xf, yf, zf));
 			gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
-			
+
 			cont++;
 		}
-//		//fechando gridY
-//		p1 = toView(new IPoint3d(this.xMin, this.yMax,0.0));
-//		p2 = toView(new IPoint3d(this.xMax, this.yMax,0.0));
-//		gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
-//		gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
+		// //fechando gridY
+		// p1 = toView(new IPoint3d(this.xMin, this.yMax,0.0));
+		// p2 = toView(new IPoint3d(this.xMax, this.yMax,0.0));
+		// gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
+		// gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
 		gl.glEnd();
 		gl.glDisable(GL.GL_BLEND);
 
 	}
-	
+
+	/**
+	 * @param dr gl.
+	 */
 	public void drawMainMarks(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
 
@@ -386,11 +403,11 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 
 		double xGridInc = Math.abs(xMax - xMin) / 20;
 		double yGridInc = Math.abs(yMax - yMin) / 20;
-		//double zGridInc = Math.abs(zMax - zMin) / 20;
-		
+		// double zGridInc = Math.abs(zMax - zMin) / 20;
+
 		double dx = Math.abs(xMax - xMin) / 200;
 		double dy = Math.abs(yMax - yMin) / 200;
-		//double dz = Math.abs(zMax - zMin) / 200;
+		// double dz = Math.abs(zMax - zMin) / 200;
 
 		// Desenhando o grid X
 		gl.glBegin(GL.GL_LINES);
@@ -398,23 +415,23 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		(Color.lightGray).getRGBColorComponents(colors);
 		gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
 		int cont = 1;
-		for (double xmn = this.xMin + xGridInc; (xmn+ xGridInc*cont) < this.xMax; xmn = xmn + xGridInc) {
+		for (double xmn = this.xMin + xGridInc; (xmn + xGridInc * cont) < this.xMax; xmn = xmn + xGridInc) {
 			double xi = xmn + xGridInc * cont;
-			double yi = this.yMin-dy;
+			double yi = this.yMin - dy;
 			double zi = 0.0;
-			IPoint3d pi = toView(new IPoint3d(xi,yi,zi));
+			IPoint3d pi = toView(new IPoint3d(xi, yi, zi));
 			gl.glVertex3d(pi.getX(), pi.getY(), pi.getZ());
 
 			double xf = xmn + xGridInc * cont;
-			double yf = this.yMin+dy;
+			double yf = this.yMin + dy;
 			double zf = 0;
-			IPoint3d pf = toView(new IPoint3d(xf,yf,zf));
+			IPoint3d pf = toView(new IPoint3d(xf, yf, zf));
 			gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
 			cont++;
 		}
-		//fechando gridX
-		IPoint3d p1 = toView(new IPoint3d(this.xMax, this.yMin-dy,0.0));
-		IPoint3d p2 = toView(new IPoint3d(this.xMax, this.yMin+dy,0.0));
+		// fechando gridX
+		IPoint3d p1 = toView(new IPoint3d(this.xMax, this.yMin - dy, 0.0));
+		IPoint3d p2 = toView(new IPoint3d(this.xMax, this.yMin + dy, 0.0));
 		gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 		gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
 		gl.glEnd();
@@ -425,30 +442,33 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		(Color.lightGray).getRGBColorComponents(colors);
 		gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
 		cont = 1;
-		for (double ymn = this.yMin + yGridInc; (ymn + yGridInc*cont) < this.yMax; ymn = ymn + yGridInc) {
-			double xi = this.xMin-dx;
+		for (double ymn = this.yMin + yGridInc; (ymn + yGridInc * cont) < this.yMax; ymn = ymn + yGridInc) {
+			double xi = this.xMin - dx;
 			double yi = ymn + yGridInc * cont;
 			double zi = 0.0;
-			IPoint3d pi = toView(new IPoint3d(xi,yi,zi));
+			IPoint3d pi = toView(new IPoint3d(xi, yi, zi));
 			gl.glVertex3d(pi.getX(), pi.getY(), pi.getZ());
 
-			double xf = this.xMin+dx;
+			double xf = this.xMin + dx;
 			double yf = ymn + yGridInc * cont;
 			double zf = 0;
-			IPoint3d pf = toView(new IPoint3d(xf,yf,zf));
+			IPoint3d pf = toView(new IPoint3d(xf, yf, zf));
 			gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
 			cont++;
 		}
-		//fechando gridY
-		p1 = toView(new IPoint3d(this.xMin-dx, this.yMax,0.0));
-		p2 = toView(new IPoint3d(this.xMin+dx, this.yMax,0.0));
+		// fechando gridY
+		p1 = toView(new IPoint3d(this.xMin - dx, this.yMax, 0.0));
+		p2 = toView(new IPoint3d(this.xMin + dx, this.yMax, 0.0));
 		gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 		gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
 		gl.glEnd();
 		gl.glDisable(GL.GL_BLEND);
 
 	}
-	
+
+	/**
+	 * @param dr gl.
+	 */
 	public void drawSeondaryMarks(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
 
@@ -459,11 +479,11 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 
 		double xGridInc = Math.abs(xMax - xMin) / 20;
 		double yGridInc = Math.abs(yMax - yMin) / 20;
-		//double zGridInc = Math.abs(zMax - zMin) / 20;
-		
+		// double zGridInc = Math.abs(zMax - zMin) / 20;
+
 		double dx = Math.abs(xMax - xMin) / 150;
 		double dy = Math.abs(yMax - yMin) / 150;
-		//double dz = Math.abs(zMax - zMin) / 150;
+		// double dz = Math.abs(zMax - zMin) / 150;
 
 		// Desenhando o grid X
 		gl.glBegin(GL.GL_LINES);
@@ -471,19 +491,19 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		(Color.lightGray).getRGBColorComponents(colors);
 		gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
 		int cont = 0;
-		for (double xmn = this.xMin + xGridInc; (xmn+ xGridInc*cont) < this.xMax; xmn = xmn + xGridInc) {
+		for (double xmn = this.xMin + xGridInc; (xmn + xGridInc * cont) < this.xMax; xmn = xmn + xGridInc) {
 			double xi = xmn + xGridInc * cont;
 			double yi = this.yMin;
 			double zi = 0.0;
-			IPoint3d pi = toView(new IPoint3d(xi,yi,zi));
+			IPoint3d pi = toView(new IPoint3d(xi, yi, zi));
 			gl.glVertex3d(pi.getX(), pi.getY(), pi.getZ());
 
 			double xf = xmn + xGridInc * cont;
-			double yf = this.yMin+dy;
+			double yf = this.yMin + dy;
 			double zf = 0;
-			IPoint3d pf = toView(new IPoint3d(xf,yf,zf));
+			IPoint3d pf = toView(new IPoint3d(xf, yf, zf));
 			gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
-			
+
 			cont++;
 		}
 		gl.glEnd();
@@ -494,26 +514,29 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		(Color.lightGray).getRGBColorComponents(colors);
 		gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
 		cont = 0;
-		for (double ymn = this.yMin + yGridInc; (ymn + yGridInc*cont) < this.yMax; ymn = ymn + yGridInc) {
+		for (double ymn = this.yMin + yGridInc; (ymn + yGridInc * cont) < this.yMax; ymn = ymn + yGridInc) {
 			double xi = this.xMin;
 			double yi = ymn + yGridInc * cont;
 			double zi = 0.0;
-			IPoint3d pi = toView(new IPoint3d(xi,yi,zi));
+			IPoint3d pi = toView(new IPoint3d(xi, yi, zi));
 			gl.glVertex3d(pi.getX(), pi.getY(), pi.getZ());
 
-			double xf = this.xMin+dx;
+			double xf = this.xMin + dx;
 			double yf = ymn + yGridInc * cont;
 			double zf = 0;
-			IPoint3d pf = toView(new IPoint3d(xf,yf,zf));
+			IPoint3d pf = toView(new IPoint3d(xf, yf, zf));
 			gl.glVertex3d(pf.getX(), pf.getY(), pf.getZ());
-			
+
 			cont++;
 		}
 		gl.glEnd();
 		gl.glDisable(GL.GL_BLEND);
 
 	}
-	
+
+	/**
+	 * @param dr gl.
+	 */
 	public void drawSequences(GLAutoDrawable dr) {
 		PlotModel model = xyzPlotModel;
 		GL gl = dr.getGL();
@@ -549,7 +572,10 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 			cont++;
 		}
 	}
-	
+
+	/**
+	 * @param dr gl.
+	 */
 	public void drawPoints(GLAutoDrawable dr) {
 		PlotModel model = xyzPlotModel;
 		GL gl = dr.getGL();
@@ -557,8 +583,8 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		gl.glLineWidth(1.5f);
 		for (int i = 0; i < model.getSequencesList().size(); i++) {
 			ISequence seq = model.getSequencesList().get(i);
-//			gl.glPointSize(5);
-//			gl.glBegin(GL.GL_POINTS);
+			// gl.glPointSize(5);
+			// gl.glBegin(GL.GL_POINTS);
 			float[] colors = new float[3];
 
 			if (cont > ColorSelection.colorList().length) {
@@ -569,101 +595,104 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 			List<IPoint3d> points = seq.getPointsList();
 			for (int j = 0; j < points.size(); j++) {
 				IPoint3d pi = toView(points.get(j));
-								
-				MarkDraw draw = new MarkDraw(pi, scaleX, scaleY, (byte)2, view, pi);
+
+				MarkDraw draw = new MarkDraw(pi, scaleX, scaleY, (byte) 2, view, pi);
 				draw.setSize(5.0);
 				draw.setColor(ColorSelection.colorList()[cont]);
 				draw.draw(gl);
-				
-				//gl.glVertex3d(xi, yi, zi);
+
+				// gl.glVertex3d(xi, yi, zi);
 			}
-			//gl.glEnd();
+			// gl.glEnd();
 			cont++;
 		}
 	}
-	
+
+	/**
+	 * @param dr gl.
+	 */
 	public void drawData(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-		
+
 		NumberFormat f = NumberFormat.getInstance(Locale.UK);
 		f.setMaximumFractionDigits(4);
 		f.setMinimumFractionDigits(4);
-		
+
 		double xGridInc = Math.abs(xMax - xMin) / 20;
 		double yGridInc = Math.abs(yMax - yMin) / 20;
-		//double zGridInc = Math.abs(zMax - zMin) / 20;
-		
+		// double zGridInc = Math.abs(zMax - zMin) / 20;
+
 		double dx = Math.abs(xMax - xMin) / 200;
 		double dy = Math.abs(yMax - yMin) / 200;
-	
+
 		int cont = 0;
-		for (double xmn = this.xMin; (xmn+ xGridInc*cont) < (this.xMax+dx/2.0); xmn = xmn + xGridInc) {
+		for (double xmn = this.xMin; (xmn + xGridInc * cont) < (this.xMax + dx / 2.0); xmn = xmn + xGridInc) {
 			double xi = xmn + xGridInc * cont;
-			double yi = this.yMin-4*dy;
-			IPoint3d position = toView(new IPoint3d(xi-3*dx, yi, 0.0));
-			
+			double yi = this.yMin - 4 * dy;
+			IPoint3d position = toView(new IPoint3d(xi - 3 * dx, yi, 0.0));
+
 			gl.glLoadIdentity();
-			gl.glRasterPos3d(position.getX(),position.getY(), position.getZ());
+			gl.glRasterPos3d(position.getX(), position.getY(), position.getZ());
 			String o = f.format((xmn + xGridInc * cont));
-			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10,o);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, o);
 			cont++;
 		}
-		
+
 		cont = 0;
-		for (double ymn = this.yMin; (ymn+ yGridInc*cont) < (this.yMax+dy/2.0); ymn = ymn + yGridInc) {
-			double xi = this.xMin-4.5*dx;
+		for (double ymn = this.yMin; (ymn + yGridInc * cont) < (this.yMax + dy / 2.0); ymn = ymn + yGridInc) {
+			double xi = this.xMin - 4.5 * dx;
 			double yi = ymn + yGridInc * cont;
-			IPoint3d position = toView(new IPoint3d(xi-2*dx, yi-dy/1.5, 0.0));
-			
-			gl.glRasterPos3d(position.getX(),position.getY(), position.getZ());
+			IPoint3d position = toView(new IPoint3d(xi - 2 * dx, yi - dy / 1.5, 0.0));
+
+			gl.glRasterPos3d(position.getX(), position.getY(), position.getZ());
 			String o = f.format((ymn + yGridInc * cont));
-			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10,o);
+			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, o);
 			cont++;
 		}
-		
+
 	}
-	
-	
+
 	@Override
 	public void add(Object obj) {
 		// TODO Auto-generated method stub
 	}
-	
-	
+
 	@Override
 	public Object get(Point2D po) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	@Override
 	public void init() {
 		// TODO Auto-generated method stub
-		
+
 	}
-	
+
 	@Override
 	public boolean isSelected() {
 		// TODO Auto-generated method stub
 		return false;
 	}
+
 	@Override
 	public Point pick(Point p) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	@Override
 	public void remove(Object obj) {
 		// TODO Auto-generated method stub
-		
+
 	}
-	
+
 	@Override
 	public void removeAll() {
 		// TODO Auto-generated method stub
-		
+
 	}
+
 	@Override
 	public List<ArrayList<Object>> removeSelection() {
 		// TODO Auto-generated method stub
@@ -684,7 +713,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 	}
 
 	/**
-	 * @param xyPlotModel the xyPlotModel to set
+	 * @param xyzPlotModel the xyPlotModel to set.
 	 */
 	public void setPlotModel(PlotModel xyzPlotModel) {
 		this.xyzPlotModel = xyzPlotModel;
@@ -703,7 +732,5 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 	public void setView(IViewJOGL view) {
 		this.view = view;
 	}
-	
-
 
 }

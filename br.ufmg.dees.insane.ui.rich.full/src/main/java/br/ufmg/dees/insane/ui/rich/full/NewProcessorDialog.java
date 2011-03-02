@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 
 /**
  * This class represents a dialog to set nodal load.
@@ -75,7 +75,7 @@ private static final long		serialVersionUID	= 1L;
     
 	private TwoPanelsTable			tableProperties;
 	
-	private InternalInterfaceAttributes	intFrame;
+	private GeneralInternalInterfaceAttributes	intFrame;
 	private int						w;
 	private Container				container;
 	private JComboBox               solutionStrategies; 
@@ -104,7 +104,7 @@ private static final long		serialVersionUID	= 1L;
 	 * @param parent The InternalInterfaceAttributes
 	 * @param vertexList ArrayList of Vertex
 	 */
-	public NewProcessorDialog(InternalInterfaceAttributes parent) {
+	public NewProcessorDialog(GeneralInternalInterfaceAttributes parent) {
 		this.intFrame = parent;
 		
 		this.combinable = intFrame.getCombinable();

@@ -61,7 +61,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.plotModel.Axis;
@@ -79,7 +79,7 @@ public class AddGraphicDialog extends JDialog {
 	private static final long serialVersionUID = 1L;
 
 	private ResourceBundle bundle;
-	private InternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostpJOGL intFrame;
 	private XYZPlotViewStateJOGL xyPlotViewState;
 	private PostpModel postpModel;
 	private JList createdSequencesList;
@@ -118,7 +118,7 @@ public class AddGraphicDialog extends JDialog {
 	 * @param parent The parent interface.
 	 * @param vs The view state.
 	 */
-	public AddGraphicDialog(InternalInterfacePostpJOGL parent, ViewStateJOGL vs) {
+	public AddGraphicDialog(GeneralInternalInterfacePostpJOGL parent, ViewStateJOGL vs) {
 		this.intFrame = parent;
 		this.postpModel = this.intFrame.getPostpModel();
 		this.xyPlotViewState = new XYZPlotViewStateJOGL();
@@ -942,7 +942,7 @@ public class AddGraphicDialog extends JDialog {
 	 * The method returns the intFrame.
 	 * @return the intFrame
 	 */
-	public InternalInterfacePostpJOGL getIntFrame() {
+	public GeneralInternalInterfacePostpJOGL getIntFrame() {
 		return intFrame;
 	}
 

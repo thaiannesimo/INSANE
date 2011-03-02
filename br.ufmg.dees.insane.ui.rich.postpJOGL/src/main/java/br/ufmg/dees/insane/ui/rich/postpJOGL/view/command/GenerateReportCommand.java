@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.report.Report;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 
 /**
  * A command to break edges into smaller edges.
@@ -66,8 +66,8 @@ public class GenerateReportCommand implements Command {
 	public void execute() {
 		String path = "";
 		
-		if (intFrame instanceof InternalInterfacePostpJOGL) {
-			if (((IViewJOGL) ((InternalInterfacePostpJOGL) intFrame).getView()).getControllerJOGL().getDataStructure() != null) {
+		if (intFrame instanceof GeneralInternalInterfacePostpJOGL) {
+			if (((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) intFrame).getView()).getControllerJOGL().getDataStructure() != null) {
 				validFile = false;
 				while (!validFile) {
 					fileChooser.setDialogTitle("Save Report");
@@ -90,7 +90,7 @@ public class GenerateReportCommand implements Command {
 						}
 						// Checks if the file exists
 						if (fileChooser.getSelectedFile().exists()) {
-							if (((InternalInterfacePostpJOGL) intFrame).getPath().equals(fileChooser.getSelectedFile().getPath())) {
+							if (((GeneralInternalInterfacePostpJOGL) intFrame).getPath().equals(fileChooser.getSelectedFile().getPath())) {
 								validFile = true;
 							} else {
 								int value = 10;
@@ -117,12 +117,12 @@ public class GenerateReportCommand implements Command {
 		/*******************************************************************************/
 
 		Combinable combinable = intFrame.getCombinable();
-		HalfEdgeDataStructure dataStructure = ((InternalInterfacePostpJOGL) intFrame).getDataStructures().get(0);
+		HalfEdgeDataStructure dataStructure = ((GeneralInternalInterfacePostpJOGL) intFrame).getDataStructures().get(0);
 		String activeLoadCombination = "";
 		try {
-			activeLoadCombination = ((InternalInterfacePostpJOGL) intFrame).getTitle().split("Post-Processor: model-LoadComb")[1];
+			activeLoadCombination = ((GeneralInternalInterfacePostpJOGL) intFrame).getTitle().split("Post-Processor: model-LoadComb")[1];
 		} catch (Exception e) {
-			activeLoadCombination = ((InternalInterfacePostpJOGL) intFrame).getTitle().split("Pós-Processador: model-LoadComb")[1];
+			activeLoadCombination = ((GeneralInternalInterfacePostpJOGL) intFrame).getTitle().split("Pós-Processador: model-LoadComb")[1];
 		}
 		File file = fileChooser.getSelectedFile();
 		boolean generated = Report.getReport(file, path, combinable, dataStructure, activeLoadCombination);

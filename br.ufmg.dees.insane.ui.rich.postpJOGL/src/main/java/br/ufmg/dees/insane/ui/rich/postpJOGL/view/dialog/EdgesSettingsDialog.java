@@ -51,7 +51,7 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.commons.visualizable.EdgeStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -94,7 +94,7 @@ public class EdgesSettingsDialog extends JDialog {
 	private JTextField labelSettingsColorField;
 	// End of variables declaration
 
-	private InternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostpJOGL intFrame;
 	private PostpViewStateJOGL state;
 
 	/**
@@ -118,7 +118,7 @@ public class EdgesSettingsDialog extends JDialog {
 	 * @param parent The parent Frame
 	 * @param modal modal
 	 */
-	public EdgesSettingsDialog(InternalInterfacePostpJOGL parent, boolean modal) {
+	public EdgesSettingsDialog(GeneralInternalInterfacePostpJOGL parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.state = (PostpViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
@@ -475,9 +475,9 @@ public class EdgesSettingsDialog extends JDialog {
 	private void approvedPerform() {
 		if (allWindowsCheckBox.isSelected()) {
 			for (int i = 0; i < this.intFrame.getOwner().getDesktop().getAllFrames().length; i++) {
-				if (this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof InternalInterfacePostpJOGL) {
-					EdgeVisualizable edgeVisualizable = ((PostpViewStateJOGL) ((IViewJOGL) ((InternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewStateJOGL()).getEdgeVisualizable();
-					EdgeStateVisualizable edgeStateVisualizable = ((PostpViewStateJOGL) ((IViewJOGL) ((InternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewStateJOGL()).getEdgeStateVisualizable();
+				if (this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof GeneralInternalInterfacePostpJOGL) {
+					EdgeVisualizable edgeVisualizable = ((PostpViewStateJOGL) ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewStateJOGL()).getEdgeVisualizable();
+					EdgeStateVisualizable edgeStateVisualizable = ((PostpViewStateJOGL) ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getViewStateJOGL()).getEdgeStateVisualizable();
 
 					edgeVisualizable.setLabelFontType((String) this.fontComboBox.getSelectedItem());
 					edgeVisualizable.setLabelSize(Integer.parseInt((String) this.fontSizeComboBox.getSelectedItem()));
@@ -505,7 +505,7 @@ public class EdgesSettingsDialog extends JDialog {
 					edgeVisualizable.setColor(this.edgeColorField.getBackground());
 					edgeStateVisualizable.setColor(this.stateEdgeColorField.getBackground());
 
-					((IViewJOGL) ((InternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingAreaJOGL().recompose();
+					((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingAreaJOGL().recompose();
 				}
 			}
 		} else if (selectedWindowsCheckBox.isSelected()) {

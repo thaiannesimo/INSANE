@@ -29,7 +29,7 @@ import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalNotepad;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 
 /**
  * Command to write the data of the current model in a txt document.
@@ -38,14 +38,14 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.InternalInterfacePostpJOGL;
  */
 public class ListDataCommand implements Command {
 
-	private InternalInterfacePostpJOGL intFrame;
+	private GeneralInternalInterfacePostpJOGL intFrame;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
 	public ListDataCommand(JInternalFrame parent) {
-		this.intFrame = (InternalInterfacePostpJOGL) parent;
+		this.intFrame = (GeneralInternalInterfacePostpJOGL) parent;
 	}
 
 	/** {@inheritDoc} */
@@ -53,7 +53,7 @@ public class ListDataCommand implements Command {
 		Thread r = new Thread() {
 			@Override
 			public void run() {
-				intFrame = ((InternalInterfacePostpJOGL) (intFrame.getOwner()).getDesktop().getSelectedFrame());
+				intFrame = ((GeneralInternalInterfacePostpJOGL) (intFrame.getOwner()).getDesktop().getSelectedFrame());
 				InternalNotepad window = new InternalNotepad();
 				window.setParentModelTitle(intFrame.getPostpModel().getLabel());
 				window.setCurrentThread(this);
@@ -140,14 +140,14 @@ public class ListDataCommand implements Command {
 	/**The method return the getIntFrame.
 	 * @return the intFrame
 	 */
-	public InternalInterfacePostpJOGL getIntFrame() {
+	public GeneralInternalInterfacePostpJOGL getIntFrame() {
 		return intFrame;
 	}
 
 	/**The method sets the InternalInterfacePostp.
 	 * @param intFrame the intFrame to set
 	 */
-	public void setIntFrame(InternalInterfacePostpJOGL intFrame) {
+	public void setIntFrame(GeneralInternalInterfacePostpJOGL intFrame) {
 		this.intFrame = intFrame;
 	}
 
