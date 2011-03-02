@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**

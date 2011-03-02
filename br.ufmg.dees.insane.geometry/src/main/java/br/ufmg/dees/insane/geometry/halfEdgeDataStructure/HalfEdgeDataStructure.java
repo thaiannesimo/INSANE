@@ -59,10 +59,10 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	private LinkedList<Vertex> vertices;
 	private LinkedList<Edge> edges;
 	private LinkedList<Face> faces;
-	
-//	private HashMap<String, Vertex> verticesMap = new HashMap<String, Vertex>();
-//	private HashMap<String, Edge> edgesMap = new HashMap<String, Edge>();
-//	private HashMap<String, Face> facesMap = new HashMap<String, Face>();
+
+	// private HashMap<String, Vertex> verticesMap = new HashMap<String, Vertex>();
+	// private HashMap<String, Edge> edgesMap = new HashMap<String, Edge>();
+	// private HashMap<String, Face> facesMap = new HashMap<String, Face>();
 	private HashMap<String, Object> values;
 	private ArrayList<String> keys;
 
@@ -86,9 +86,10 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		this.values = new HashMap<String, Object>();
 		this.keys = new ArrayList<String>();
 	}
-	
+
 	/**
 	 * The constructor of this class.
+	 * @param id id
 	 */
 	public HalfEdgeDataStructure(String id) {
 		this.id = id;
@@ -165,7 +166,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 			}
 
 		}
-		Face face = new Face(faceId, loop); 
+		Face face = new Face(faceId, loop);
 		loop.setFace(face);
 		this.planarSubdivision.getFaceList().add(new Face(faceId, loop));
 		this.faces.add(face);
@@ -175,9 +176,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	 * The method fill a face through their vertices and the face id and put it in the planar
 	 * subdivision. Edges list of the face are filled, as well as the half-Edges list and Loops
 	 * list. At last the face is added in the model.
-	 * 
-	 * @param vertices The List of vertices of this face.
-	 * @param faceId The identification of this face.
+	 * @param vertices list
+	 * @param faceId face
+	 * @param planarSubdivision ps
 	 */
 	public void fillModelFromAFace(LinkedList<Vertex> vertices, String faceId, PlanarSubdivision planarSubdivision) {
 		int i;
@@ -234,12 +235,12 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 			}
 
 		}
-		Face face = new Face(faceId, loop); 
+		Face face = new Face(faceId, loop);
 		loop.setFace(face);
 		planarSubdivision.getFaceList().add(new Face(faceId, loop));
 		this.faces.add(face);
 	}
-	
+
 	/*
 	 * Caso duas edges possuam os mesmos vertices porque elas sao iguais: Isto : edge1.vStart ==
 	 * edge2.vEnd e edge1.vEnd == edge2.vStart
@@ -729,9 +730,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	}
 	
 	/**
-	 * Returns the vertex.
-	 * @param id The vertex identification.
-	 * @return the specified vertex
+	 * @param id id
+	 * @param solid ps
+	 * @return vertex
 	 */
 	public Vertex getVertex(String id, PlanarSubdivision solid) {
 		Vertex v = new Vertex();
@@ -742,11 +743,12 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		}
 		return v;
 	}
-	
+
 	/**
 	 * Returns the vertex.
-	 * @param id The vertex identification.
-	 * @return the specified vertex
+	 * @param id id
+	 * @param vertices list.
+	 * @return vertex
 	 */
 	public Vertex getVertex(String id, LinkedList<Vertex> vertices) {
 		Vertex v = null;
@@ -1776,8 +1778,8 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	public void setSolidList(LinkedList<PlanarSubdivision> solidList) {
 		this.solidList = solidList;
 	}
-	
-	/** 
+
+	/**
 	 * Returns a value of this face.
 	 * @param key The key of the value.
 	 * @return The face value.
@@ -1832,7 +1834,8 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		this.keys = keys;
 	}
 
-	/**The method sets the HashMap.
+	/**
+	 * The method sets the HashMap.
 	 * @param values the values to set
 	 */
 	public void setValues(HashMap<String, Object> values) {
@@ -1886,5 +1889,5 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	public void setFaces(LinkedList<Face> faces) {
 		this.faces = faces;
 	}
-	
+
 }

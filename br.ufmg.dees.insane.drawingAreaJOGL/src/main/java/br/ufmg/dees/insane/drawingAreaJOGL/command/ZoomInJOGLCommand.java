@@ -50,16 +50,16 @@ public class ZoomInJOGLCommand implements Command {
 		double[] limits = ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits();
 		double w = limits[3];
 		double h = limits[4];
-		//double d = limits[5];
+		// double d = limits[5];
 
 		double[] newLimits = limits;
 		newLimits[3] = w - (w * 0.5);
 		newLimits[4] = h - (h * 0.5);
-		//newLimits[5] = d - (d * 0.5);
+		// newLimits[5] = d - (d * 0.5);
 
 		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimits(newLimits);
 		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setLimits(newLimits[0],newLimits[1],newLimits[2],newLimits[3],newLimits[4],newLimits[5]);
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setLimits(newLimits[0], newLimits[1], newLimits[2], newLimits[3], newLimits[4], newLimits[5]);
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 

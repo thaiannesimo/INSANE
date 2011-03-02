@@ -57,6 +57,7 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
 	 * @param ni ni
 	 * @param shearfactor shearfactor
 	 * @param thermalcoeff thermalcoeff
+	 * @param density density
 	 */
 	public LinearElasticIsotropic(double elast, double shearmod, double ni, double shearfactor, double thermalcoeff, double density) {
 		this.setLabel("LinearElasticIsotropic");

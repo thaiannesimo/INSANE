@@ -66,7 +66,7 @@ public abstract class Line extends AnalysisModel {
 		IMatrix c = new IMatrix(1, 1);
 		c.setZero();
 		double ex  = e.getElement(0, 0);
-		c.setElement(0, 0, 1.0/ex);
+		c.setElement(0, 0, 1.0 / ex);
 		return c;
 	}
 	
@@ -304,7 +304,7 @@ public abstract class Line extends AnalysisModel {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
-		IMatrix s = new IMatrix(1,1);
+		IMatrix s = new IMatrix(1, 1);
 		s.setZero();
 		s.setElement(0, 0, tensor.getElement(0, 0));
 		return s;

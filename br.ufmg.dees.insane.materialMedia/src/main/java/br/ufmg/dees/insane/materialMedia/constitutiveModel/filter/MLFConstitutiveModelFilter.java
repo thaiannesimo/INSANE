@@ -53,7 +53,7 @@ public abstract class MLFConstitutiveModelFilter extends UnifiedConstitutiveMode
 	 * @param cv The constitutives variables.
 	 * @return the secant tensor.
 	 */
-	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
+	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		return new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 	}
 	
@@ -63,7 +63,7 @@ public abstract class MLFConstitutiveModelFilter extends UnifiedConstitutiveMode
 	 * @param cv The constitutives variables.
 	 * @return the secant tensor.
 	 */
-	public Tensor getComplianceTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
+	public Tensor getComplianceTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		return new Tensor(am.getComplianceTensor(mat.getPs()));
 	}
 	
@@ -73,15 +73,20 @@ public abstract class MLFConstitutiveModelFilter extends UnifiedConstitutiveMode
 	 * @param cv The constitutives variables.
 	 * @return the secant tensor.
 	 */
-	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
+	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		return this.getElasticTensor(am, mat, cv);
 	}
 	
+	/** Multiple loading function algorithm.
+	 * @param e strain
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
+	 * @throws NoReturnException exception.
+	 */
 	public void multisurfaceClosestPointProjection(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws NoReturnException {
 		
-		
-	}//end of "closest point" method
-	
-
+	} //end of "closest point" method
 	
 }

@@ -215,6 +215,7 @@ public abstract class Material implements Serializable {
 	/** 
 	 * Checks if an given analysisModel is combinable with this material.
 	 * @param constModel The Constitutive model to be checked.
+	 * @param am am.
 	 * @return Returns true if the analysis model is combinable with this material.
 	 */
 	public abstract boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am); 
@@ -223,6 +224,7 @@ public abstract class Material implements Serializable {
 	/**
 	 * Generates a list of the materials that combine with a given analysis model.
 	 * @param constModel The given Constitutive model
+	 * @param am am.
 	 * @return An array with the materials that combine with the given analysis model
 	 */
 	public static ArrayList<Material> getCombinables(ConstitutiveModel constModel,  AnalysisModel am) {
@@ -250,7 +252,7 @@ public abstract class Material implements Serializable {
 		imats.add(new ConcreteNB1());
 		imats.add(new ConcreteSun1993());
 		imats.add(new Leukart());
-		imats.add(new LinearElasticIsotropic(0.0,0.0,0.0,0.0,0.0,0.0));
+		imats.add(new LinearElasticIsotropic(0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
 		imats.add(new LinearElasticOrthotropic());
 		imats.add(new LinearPlasticIsotropic());
 		imats.add(new Ozbolt());

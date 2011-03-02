@@ -43,32 +43,37 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since 2010
  */
 public class CylinderDraw extends Draw {
-	
+
 	private double ray;
 	private double height;
 	private int precision;
 	private IPoint3d vo;
 	private IMatrix m;
-	
+
 	/**
 	 * The constructor of this class.
-	 * @param rep the object represented.
+	 * The constructor of this class.
+	 * @param ray r
+	 * @param height h
+	 * @param precision p
+	 * @param vo v
+	 * @param rep r
 	 */
-	public CylinderDraw(double ray,  double height, int precision, IPoint3d vo, Object rep) {
+	public CylinderDraw(double ray, double height, int precision, IPoint3d vo, Object rep) {
 		this.setRepresents(rep);
 		this.ray = ray;
 		this.height = height;
 		this.precision = precision;
 		this.vo = vo;
 	}
-	
+
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
 		ArrayList<IPoint3d> list1 = new ArrayList<IPoint3d>();
 		ArrayList<IPoint3d> list2 = new ArrayList<IPoint3d>();
-		
+
 		for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
-			
+
 			IPoint3d p1 = new IPoint3d(vo.getX() + Math.cos(i) * ray, vo.getY() + height / 2.0, vo.getZ() + Math.sin(i) * ray);
 			p1 = this.translate(p1);
 			p1 = this.rotate(p1);
@@ -81,15 +86,15 @@ public class CylinderDraw extends Draw {
 
 			list1.add(p1);
 			list2.add(p2);
-			
+
 		}
-		
+
 		gl.glRenderMode(GL.GL_RENDER);
-		
+
 		gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 		gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 		gl.glEnable(GL.GL_COLOR_MATERIAL);
-		
+
 		gl.glPushMatrix();
 		gl.glPointSize(5);
 		float[] colorsB = new float[3];
@@ -98,7 +103,7 @@ public class CylinderDraw extends Draw {
 
 		for (int i = 0; i < (list1.size() - 1); i++) {
 			gl.glBegin(GL.GL_POLYGON);
-			
+
 			Vertex v1 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
 			Vertex v2 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
 			Vertex v3 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
@@ -108,9 +113,9 @@ public class CylinderDraw extends Draw {
 			gl.glVertex3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ());
 			gl.glVertex3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ());
 			gl.glVertex3d(list2.get(i).getX(), list2.get(i).getY(), list2.get(i).getZ());
-						
+
 			gl.glEnd();
-					
+
 			gl.glFlush();
 		}
 
@@ -122,30 +127,32 @@ public class CylinderDraw extends Draw {
 		gl.glEnd();
 
 		gl.glPopMatrix();
-		
-		gl.glDisable(GL.GL_LIGHT0);      	// Enable Default Light
-        gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
-        gl.glDisable(GL.GL_COLOR_MATERIAL); 
+
+		gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
+		gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
+		gl.glDisable(GL.GL_COLOR_MATERIAL);
 	}
-	
-	/** Transforms a point from global to local coordinate system.
+
+	/**
+	 * Transforms a point from global to local coordinate system.
 	 * @param point A point in global coordinate system
 	 * @return The point in global coordinate system.
 	 */
 	public IPoint3d rotate(IPoint3d point) {
-		
-		//System.out.println("p:" + " x: " + point.getX() + " y : " + point.getY() + " z : " + point.getZ());
-		
-		IPoint3d p = new IPoint3d(point.getX(), point.getY() , point.getZ());
+
+		// System.out.println("p:" + " x: " + point.getX() + " y : " + point.getY() + " z : " +
+		// point.getZ());
+
+		IPoint3d p = new IPoint3d(point.getX(), point.getY(), point.getZ());
 		IVector pVector = p.toVector();
-				
+
 		IMatrix rot = new IMatrix(this.getM());
-		
+
 		IVector temp = rot.mul(pVector);
-				
+
 		return (new IPoint3d(temp.getElement(0), temp.getElement(1), temp.getElement(2)));
 	}
-	
+
 	/**
 	 * Translates.
 	 * 
@@ -167,7 +174,7 @@ public class CylinderDraw extends Draw {
 		IPoint3d pt = new IPoint3d(p.getX() + this.vo.getX(), p.getY() + this.vo.getY(), p.getZ() + this.vo.getZ());
 		return pt;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Rectangle getBounds() {
 		// TODO Auto-generated method stub
@@ -190,8 +197,6 @@ public class CylinderDraw extends Draw {
 	public void setLocation(Point loc) {
 		// TODO Auto-generated method stub
 	}
-
-
 
 	/**
 	 * @return the ray
@@ -262,5 +267,5 @@ public class CylinderDraw extends Draw {
 	public void setM(IMatrix m) {
 		this.m = m;
 	}
-	
+
 }

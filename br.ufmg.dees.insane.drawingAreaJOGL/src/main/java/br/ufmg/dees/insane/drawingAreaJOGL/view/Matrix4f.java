@@ -108,7 +108,8 @@ public class Matrix4f {
 	}
 	
 	/**
-	 * @param dest get the matrix elements
+	 * dest get the matrix elements.
+	 * @return matrix.
 	 */
 	public float[] get() {
 		float[] dest = new float[16];

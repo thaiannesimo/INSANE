@@ -151,11 +151,11 @@ public class PlaneStrainSmearedCracking extends Plane implements Serializable {
 
 		double gxy = e.getElement(3, 3);
 
-		c.setElement(0, 0, 1.0/ex);
-		c.setElement(0, 1, -vyx/ey);
-		c.setElement(1, 0, -vxy/ex);
-		c.setElement(1, 1, 1.0/ ey);
-		c.setElement(2, 2, 1.0/gxy);
+		c.setElement(0, 0, 1.0 / ex);
+		c.setElement(0, 1, -vyx / ey);
+		c.setElement(1, 0, -vxy / ex);
+		c.setElement(1, 1, 1.0 / ey);
+		c.setElement(2, 2, 1.0 / gxy);
 
 		return c;
 	}
@@ -175,24 +175,24 @@ public class PlaneStrainSmearedCracking extends Plane implements Serializable {
 		double gxy = e.getElement(3, 3);
 
 		// all non-zero elastic constants are set
-		c.setElement(0, 0, 1.0/ex);
-		c.setElement(1, 1, -vyx/ey);
+		c.setElement(0, 0, 1.0 / ex);
+		c.setElement(1, 1, -vyx / ey);
 
-		c.setElement(3, 3, -vxy/ex);
-		c.setElement(4, 4, 1.0/ ey);
+		c.setElement(3, 3, -vxy / ex);
+		c.setElement(4, 4, 1.0 / ey);
 
-		c.setElement(0, 4, 1.0/gxy);
-		c.setElement(1, 3, 1.0/gxy);
-		c.setElement(4, 0, 1.0/gxy);
-		c.setElement(3, 1, 1.0/gxy);
-	
+		c.setElement(0, 4, 1.0 / gxy);
+		c.setElement(1, 3, 1.0 / gxy);
+		c.setElement(4, 0, 1.0 / gxy);
+		c.setElement(3, 1, 1.0 / gxy);
+
 		return c;
 	}
 	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
-		IMatrix s = new IMatrix(3,3);
+		IMatrix s = new IMatrix(3, 3);
 		s.setZero();
 		
 		s.setElement(0, 0, tensor.getElement(0, 0));

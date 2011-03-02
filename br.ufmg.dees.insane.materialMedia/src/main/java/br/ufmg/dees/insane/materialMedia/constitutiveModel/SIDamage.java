@@ -71,37 +71,37 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		IMatrix dS = mountCs(am, mat, cv);
 		IMatrix eigenvalues = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES));
-		for(int i = 0;i<eigenvalues.getNumCol();i++){
-			if(eigenvalues.getElement(i,i)<0){
-				eigenvalues.setElement(i, i,0);
+		for (int i = 0; i < eigenvalues.getNumCol(); i++) {
+			if (eigenvalues.getElement(i, i) < 0) {
+				eigenvalues.setElement(i, i, 0);
 			}
 		}
-		
+
 		IVector strains = am.getActiveInternalVariablesVector(eigenvalues);
 		IVector stress = am.getDualInternalVariablesOperator(mat.getPs()).mul(((IVector) cv.get(ScalarDamageConstitutiveModel.STRAINS)));
-		
+
 		double dwde = (Double) cv.get(ScalarDamageConstitutiveModel.TDAMAGE);
 		double eqvStrain = (Double) cv.get(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN);
-		
+
 		IMatrix aux1 = stress.toMatrix();
 		IMatrix aux2 = strains.toMatrix();
 		aux2.transpose();
-		
+
 		aux1.mul(aux2);
 		if (dwde > 0.0) {
 			aux1.scale(dwde);
 			if (eqvStrain > 0.0) {
 				aux1.scale(1.0 / eqvStrain);
-			}else{
+			} else {
 				aux1.scale(0.0);
 			}
-		}else{
+		} else {
 			aux1.scale(0.0);
 		}
-		
+
 		aux1.scale(-1.0);
 		dS.add(aux1);
-		
+
 		return dS;
 	}
 
@@ -120,8 +120,8 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 		IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(am.getActiveInternalVariablesTensor(e));
 		IMatrix vectors = r3.getV();
 		IMatrix values = r3.getD();
-		
-		//IVector eigenvalues = am.getPrincipalValues(e);
+
+		// IVector eigenvalues = am.getPrincipalValues(e);
 		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, values);
 		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVECTORS, vectors);
 		cv.put(ScalarDamageConstitutiveModel.STRAINS, e);
@@ -138,7 +138,7 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 		} else {
 			cv.put(ScalarDamageConstitutiveModel.KAPPA, preMaxStrain);
 		}
-		
+
 		this.unLoadLaw((IMatrix) cv.get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES), am, mat, cv, previous);
 
 		IMatrix dCS = mountCs(am, mat, cv);
@@ -159,28 +159,28 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 		double curSDAMAGE = 0.0;
 		double curTDamage = 0.0;
 		double prevSDAMAGE = (Double) previous.get(ScalarDamageConstitutiveModel.SDAMAGE);
-		
+
 		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
 		double kcur = (Double) cv.get(ScalarDamageConstitutiveModel.KAPPA);
 		double kprev = (Double) previous.get(ScalarDamageConstitutiveModel.KAPPA);
-		
+
 		double f = curEQVStrain - kcur;
 		double kp = kcur - kprev;
 		double fp = f - ((Double) previous.get(ScalarDamageConstitutiveModel.LOADING_FUNCTION));
-		
+
 		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
 			// Elastic behavior
 			curSDAMAGE = 0.0;
 			curTDamage = 0.0;
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
-			// Loading with damage	
+			// Loading with damage
 			curSDAMAGE = ((ExponentialDamage) mat).getDamageS(curEQVStrain);
 			curTDamage = ((ExponentialDamage) mat).getDamageT(curEQVStrain);
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
 			curSDAMAGE = prevSDAMAGE;
 			curTDamage = 0.0;
-		} else if (f <= 0.0 && kp == 0.0 && fp > 0.0 &&  kcur != k0) {
+		} else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
 			// Reloading
 			curSDAMAGE = prevSDAMAGE;
 			curTDamage = 0.0;
@@ -192,7 +192,7 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, curSDAMAGE);
 		cv.put(ScalarDamageConstitutiveModel.TDAMAGE, curTDamage);
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfPreviousVariables() {
@@ -210,27 +210,27 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		int nIV = am.getNumberOfInternalVariables();
 
-		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIV,nIV));
-		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVECTORS, new IMatrix(nIV,nIV));
+		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIV, nIV));
+		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVECTORS, new IMatrix(nIV, nIV));
 		previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
 
 		IMatrix e1 = new IMatrix(3, 3);
 		e1.setZero();
 		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((ExponentialDamage) mat).getDamageS(0.0));
 		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((ExponentialDamage) mat).getDamageT(0.0));
-		
+
 		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
-		
+
 		previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
 		previous.put(ScalarDamageConstitutiveModel.KAPPA, k0);
 
-		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIV,nIV));
-		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVECTORS, new IMatrix(nIV,nIV));
+		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIV, nIV));
+		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVECTORS, new IMatrix(nIV, nIV));
 		cv.put(ScalarDamageConstitutiveModel.STRAINS, new IVector(nIV));
 		cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
 		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, new Double(0.0));
 		cv.put(ScalarDamageConstitutiveModel.TDAMAGE, new Double(0.0));
-		
+
 		cv.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
 		cv.put(ScalarDamageConstitutiveModel.KAPPA, k0);
 	}
@@ -248,8 +248,8 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 	}
 
 	/**
-	 * Checks the AnalysisModel and Material of the constitutiveModel owner, and
-	 * throws the exception, if necessary.
+	 * Checks the AnalysisModel and Material of the constitutiveModel owner, and throws the
+	 * exception, if necessary.
 	 * @param am The AnalysisModel to check.
 	 * @param mat The Material to check.
 	 * @throws Exception An Exception can be thrown

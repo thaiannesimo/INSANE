@@ -62,13 +62,13 @@ public class ExponentialSoftening extends Material implements Damagable, Seriali
 
 	/** The tension resistance limit of this Material . */
 	public static final String KAPPA_0 = "KAPPA_0";
-	
+
 	/** The tension resistance limit of this Material . */
 	public static final String KAPPA_F = "KAPPA_F";
-	
+
 	/** The tension resistance limit of this Material . */
 	public static final String KAPPA_0_T = "KAPPA_0_T";
-	
+
 	/** The tension resistance limit of this Material . */
 	public static final String KAPPA_0_C = "KAPPA_0_C";
 
@@ -76,13 +76,13 @@ public class ExponentialSoftening extends Material implements Damagable, Seriali
 	public static final String ALPHA = "Aph";
 	public static final String ALPHA_T = "Aph_T";
 	public static final String ALPHA_C = "Aph_C";
-	
+
 	/** The tension stretch limit of this Material. */
 	public static final String BETHA = "BETHA";
-	
+
 	/** The tension stretch limit of this Material. */
 	public static final String BETHA_T = "BETHA_T";
-	
+
 	public static final String BETHA_C = "BETHA_C";
 
 	/** The zero value of this Material. */
@@ -102,10 +102,8 @@ public class ExponentialSoftening extends Material implements Damagable, Seriali
 	/**
 	 * Constructs a Concrete bilinear Material and sets its keys.
 	 * @param e0 e0
-	 * @param e2 e2
-	 * @param fc fc
-	 * @param ft ft
 	 * @param ni ni
+	 * @param ko ko
 	 */
 	public ExponentialSoftening(double e0, double ni, double ko) {
 		this.setLabel("ExponentialSoftening");
@@ -120,7 +118,7 @@ public class ExponentialSoftening extends Material implements Damagable, Seriali
 	public IMatrix getPt() {
 		return getPs();
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt(IMatrix mat) {
@@ -155,7 +153,7 @@ public class ExponentialSoftening extends Material implements Damagable, Seriali
 
 		return ps;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPs(IMatrix mat) {
@@ -200,7 +198,7 @@ public class ExponentialSoftening extends Material implements Damagable, Seriali
 				w = 0.0;
 			}
 			if (eps > ko) {
-				w = 1 - (ko / eps) * (Math.exp(-((eps-ko)/(kf-ko))));
+				w = 1 - (ko / eps) * (Math.exp(-((eps - ko) / (kf - ko))));
 			}
 		}
 
@@ -230,7 +228,8 @@ public class ExponentialSoftening extends Material implements Damagable, Seriali
 				w = 0.0;
 			}
 			if (eps > ko) {
-				w = (ko / Math.pow(eps, 2.0)) * (Math.exp(-((eps-ko)/(kf-ko))))+ko*(1.0/(kf-ko))*(Math.exp(-((eps-ko)/(kf-ko))));
+				w = (ko / Math.pow(eps, 2.0)) * (Math.exp(-((eps - ko) / (kf - ko)))) 
+				+ ko * (1.0 / (kf - ko)) * (Math.exp(-((eps - ko) / (kf - ko))));
 			}
 		}
 
@@ -244,12 +243,8 @@ public class ExponentialSoftening extends Material implements Damagable, Seriali
 
 		return w;
 	}
-	
-	/**
-	 * Return an specified secant material properties.
-	 * @param eps equivalente strain.
-	 * @return an secant material properties
-	 */
+
+	/** {@inheritDoc} */
 	public double getDamageS(double eps, double aux, double kf, double ko) {
 		double w = 0;
 
@@ -258,7 +253,7 @@ public class ExponentialSoftening extends Material implements Damagable, Seriali
 				w = 0.0;
 			}
 			if (eps > ko) {
-				w = 1 - (ko / eps) * (Math.exp(-((eps-ko)/(kf-ko))));
+				w = 1 - (ko / eps) * (Math.exp(-((eps - ko) / (kf - ko))));
 			}
 		}
 
@@ -273,11 +268,7 @@ public class ExponentialSoftening extends Material implements Damagable, Seriali
 		return w;
 	}
 
-	/**
-	 * Return an specified tangent material properties.
-	 * @param eps equivalente strain.
-	 * @return an tangent material properties
-	 */
+	/** {@inheritDoc} */
 	public double getDamageT(double eps, double aux, double kf, double ko) {
 		double w = 0;
 
@@ -286,7 +277,7 @@ public class ExponentialSoftening extends Material implements Damagable, Seriali
 				w = 0.0;
 			}
 			if (eps > ko) {
-				w = (ko / Math.pow(eps, 2.0)) * (Math.exp(-((eps-ko)/(kf-ko))))+ko*(1.0/(kf-ko))*(Math.exp(-((eps-ko)/(kf-ko))));
+				w = (ko / Math.pow(eps, 2.0)) * (Math.exp(-((eps - ko) / (kf - ko)))) + ko * (1.0 / (kf - ko)) * (Math.exp(-((eps - ko) / (kf - ko))));
 			}
 		}
 
@@ -304,8 +295,6 @@ public class ExponentialSoftening extends Material implements Damagable, Seriali
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
-//		ArrayList<ConstitutiveModel> constModels = new ArrayList<ConstitutiveModel>();
-//		constModels.add(new SODamage());
 		return null;
 	}
 

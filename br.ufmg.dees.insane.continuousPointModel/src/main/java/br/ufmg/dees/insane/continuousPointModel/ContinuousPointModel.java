@@ -144,7 +144,7 @@ public abstract class ContinuousPointModel {
 	}
 	
 	/**
-	 * @param eigenVectors
+	 * @param eigenVectors vectors
 	 * @return The strain transformation matrix. 
 	 */
 	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {

@@ -77,10 +77,8 @@ public class PseudoRankineDamage extends Material implements Damagable, Serializ
 	/**
 	 * Constructs a Concrete bilinear Material and sets its keys.
 	 * @param e0 e0
-	 * @param e2 e2
-	 * @param fc fc
-	 * @param ft ft
 	 * @param ni ni
+	 * @param r0 r0
 	 */
 	public PseudoRankineDamage(double e0, double ni, double r0) {
 		this.setLabel("PseudoRankineDamage");
@@ -107,8 +105,8 @@ public class PseudoRankineDamage extends Material implements Damagable, Serializ
 	public IMatrix getPs() {
 		double st = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
 		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-		double r0 = (st*st)/(2.0*e0);
-		this.setMaterialValues(PseudoRankineDamage.R_0,r0);
+		double r0 = (st * st) / (2.0 * e0);
+		this.setMaterialValues(PseudoRankineDamage.R_0, r0);
 		IMatrix ps = new IMatrix(6, 6);
 		double e1 = e0;
 		double e2 = e0;
@@ -173,8 +171,8 @@ public class PseudoRankineDamage extends Material implements Damagable, Serializ
 		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
 		double r0 = this.getMaterialValues(PseudoRankineDamage.R_0);
 		double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-		double gft = r0+gf;
-		double et = st/e0;
+		double gft = r0 + gf;
+		double et = st / e0;
 		double w = 0.0;
 
 		if (eps > 0.0) {
@@ -182,7 +180,7 @@ public class PseudoRankineDamage extends Material implements Damagable, Serializ
 				w = 0.0;
 			}
 			if (eps > et) {
-				w = 1.0 - Math.pow((eps/et),-(gft)/(gft-r0));
+				w = 1.0 - Math.pow((eps / et), -(gft) / (gft - r0));
 			}
 		}
 
@@ -207,8 +205,8 @@ public class PseudoRankineDamage extends Material implements Damagable, Serializ
 		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
 		double r0 = this.getMaterialValues(PseudoRankineDamage.R_0);
 		double gf = this.getMaterialValues(FractureMechanicsBasedMaterials.GF).doubleValue();
-		double gft = r0+gf;
-		double et = st/e0;
+		double gft = r0 + gf;
+		double et = st / e0;
 		double dw = 0;
 
 		if (eps > 0.0) {
@@ -216,7 +214,7 @@ public class PseudoRankineDamage extends Material implements Damagable, Serializ
 				dw = 0.0;
 			}
 			if (eps > et) {
-				dw = gft/((et*(gft-r0))*Math.pow((eps/et),((gft)/(gft-r0))+1.0));
+				dw = gft / ((et * (gft - r0)) * Math.pow((eps / et), ((gft) / (gft - r0)) + 1.0));
 			}
 		}
 
@@ -231,21 +229,19 @@ public class PseudoRankineDamage extends Material implements Damagable, Serializ
 		return dw;
 	}
 
+	/** {@inheritDoc} */
 	public double getDamageS(double eps, double alpha, double betha, double ko) {
-		// TODO Auto-generated method stub
 		return 0;
 	}
 
+	/** {@inheritDoc} */
 	public double getDamageT(double eps, double alpha, double betha, double ko) {
-		// TODO Auto-generated method stub
 		return 0;
 	}
 	
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
-//		ArrayList<ConstitutiveModel> constModels = new ArrayList<ConstitutiveModel>();
-//		constModels.add(new SODamage());
 		return null;
 	}
 

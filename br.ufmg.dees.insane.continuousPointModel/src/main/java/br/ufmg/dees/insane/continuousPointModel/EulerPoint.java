@@ -171,8 +171,8 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix reduceToMatrix(Tensor tensor){
-		IMatrix r = new IMatrix(3,3);
+	public IMatrix reduceToMatrix(Tensor tensor) {
+		IMatrix r = new IMatrix(3, 3);
 		r.setElement(0, 0, tensor.getElement(0, 0));
 		r.setElement(1, 1, tensor.getElement(0, 4));
 		r.setElement(2, 2, tensor.getElement(0, 8));

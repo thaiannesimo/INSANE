@@ -23,7 +23,6 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
 import java.io.Serializable;
@@ -55,9 +54,9 @@ public class MazarsEquivalenteStrain extends EquivalenteStrain implements Serial
 		double es = 0.0;
 		eigenvalues = (IMatrix) this.getVariables().get(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES);
 		for (int i = 0; i < eigenvalues.getNumCol(); i++) {
-			double aux = eigenvalues.getElement(i,i);
+			double aux = eigenvalues.getElement(i, i);
 			if (aux > 0) {
-				aux = Math.pow(eigenvalues.getElement(i,i), 2);
+				aux = Math.pow(eigenvalues.getElement(i, i), 2);
 			} else {
 				aux = 0.0;
 			}
@@ -67,7 +66,7 @@ public class MazarsEquivalenteStrain extends EquivalenteStrain implements Serial
 
 		return es;
 	}
-	
+
 	/**
 	 * @return the eigenvalues.
 	 */
@@ -81,5 +80,5 @@ public class MazarsEquivalenteStrain extends EquivalenteStrain implements Serial
 	public void setEigenvalues(IMatrix eigenvalues) {
 		this.eigenvalues = eigenvalues;
 	}
-	
+
 }

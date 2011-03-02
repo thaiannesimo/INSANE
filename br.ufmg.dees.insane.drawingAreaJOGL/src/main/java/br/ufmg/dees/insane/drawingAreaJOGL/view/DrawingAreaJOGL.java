@@ -133,7 +133,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	private Matrix4f thisRot = new Matrix4f();
 	private float[] matrix = new float[16];
 	private float[] translationMatrix = new float[16];
-	
 
 	/**
 	 * The constructor method.
@@ -341,8 +340,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * Gets the mouse coords, transform and sets the message field on Interface
-	 * (The parent) status bar according to that.
+	 * Gets the mouse coords, transform and sets the message field on Interface (The parent) status
+	 * bar according to that.
 	 * @param e The mouse event.
 	 */
 	public void mouseMoved(MouseEvent e) {
@@ -350,35 +349,29 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		if (mouseMovedCmd != null) {
 			mouseMovedCmd.execute();
 		}
-		
-		
-		
-		
+
 		NumberFormat nf = NumberFormat.getNumberInstance();
 		nf.setMinimumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
 		nf.setMaximumFractionDigits((this.view.getViewStateJOGL()).getPrecision());
-		
-		
-//		IPoint3d p = new IPoint3d(wcoord[0], wcoord[1], wcoord[2]);
-//		IPoint3d inc = new IPoint3d(gridIncX, gridIncY,gridIncZ);
-//		double x = p.getX() / inc.getX();
-//		double y = p.getY() / inc.getY();
-//
-//		x = Math.round(x);
-//		y = Math.round(y);
-//
-//		p.setX(x * inc.getX());
-//		p.setY(y * inc.getY());
 
-		//return p
-		
-		
+		// IPoint3d p = new IPoint3d(wcoord[0], wcoord[1], wcoord[2]);
+		// IPoint3d inc = new IPoint3d(gridIncX, gridIncY,gridIncZ);
+		// double x = p.getX() / inc.getX();
+		// double y = p.getY() / inc.getY();
+		//
+		// x = Math.round(x);
+		// y = Math.round(y);
+		//
+		// p.setX(x * inc.getX());
+		// p.setY(y * inc.getY());
+
+		// return p
+
 		this.display();
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by
-	 * subclasses.
+	 * A method necessary from implementation. It must be overwrited by subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseDragged(MouseEvent e) {
@@ -407,11 +400,11 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public IPoint3d getWorldPoint() {
 		IPoint3d p = new IPoint3d(wcoord[0], wcoord[1], wcoord[2]);
-		
-		if(this.isSnapOn()){
+
+		if (this.isSnapOn()) {
 			p = snap(p);
 		}
-		
+
 		return p;
 	}
 
@@ -432,7 +425,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * @param p the view point.
+	 * @param pv the view point.
 	 * @return the world point.
 	 */
 	public IPoint3d getWorldPoint(Point pv) {
@@ -452,8 +445,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by
-	 * subclasses.
+	 * A method necessary from implementation. It must be overwrited by subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseClicked(MouseEvent e) {
@@ -476,8 +468,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by
-	 * subclasses.
+	 * A method necessary from implementation. It must be overwrited by subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseEntered(MouseEvent e) {
@@ -488,8 +479,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by
-	 * subclasses.
+	 * A method necessary from implementation. It must be overwrited by subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseExited(MouseEvent e) {
@@ -500,8 +490,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by
-	 * subclasses.
+	 * A method necessary from implementation. It must be overwrited by subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mousePressed(MouseEvent e) {
@@ -526,8 +515,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by
-	 * subclasses.
+	 * A method necessary from implementation. It must be overwrited by subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseReleased(MouseEvent e) {
@@ -552,8 +540,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by
-	 * subclasses.
+	 * A method necessary from implementation. It must be overwrited by subclasses.
 	 * @param e The mouse event.
 	 */
 	public void mouseWheelMoved(MouseWheelEvent e) {
@@ -865,7 +852,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
-		//init(dr);
+		// init(dr);
 		synchronized (matrixLock) {
 			thisRot.get(matrix);
 		}
@@ -908,11 +895,11 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		double translationY = -auxBary.getCoords().getY();
 		double translationZ = -auxBary.getCoords().getZ();
 		gl.glTranslated(translationX, translationY, translationZ);
-		
+
 		gl.glTranslated(barycenter.getCoords().getX(), barycenter.getCoords().getY(), barycenter.getCoords().getZ());
 		gl.glMultMatrixf(matrix, 0);
 		gl.glTranslated(-barycenter.getCoords().getX(), -barycenter.getCoords().getY(), -barycenter.getCoords().getZ());
-		
+
 		this.view.getControllerJOGL().display(dr);
 
 		if (this.getBox() != null) {
@@ -980,15 +967,15 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		// initializing the shade aspect, shade style, and zbuffer (depth test).
 		gl.glEnable(GL.GL_DEPTH_TEST);
 		gl.glDepthFunc(GL.GL_LEQUAL);
-		
-//		gl.glDepthFunc(GL.GL_NEVER);
-//		gl.glDepthFunc(GL.GL_LESS);
-//		gl.glDepthFunc(GL.GL_EQUAL);
-//		gl.glDepthFunc(GL.GL_LEQUAL);
-//		gl.glDepthFunc(GL.GL_GREATER);
-//		gl.glDepthFunc(GL.GL_NOTEQUAL);
-//		gl.glDepthFunc(GL.GL_GEQUAL);
-//		gl.glDepthFunc(GL.GL_ALWAYS);
+
+		// gl.glDepthFunc(GL.GL_NEVER);
+		// gl.glDepthFunc(GL.GL_LESS);
+		// gl.glDepthFunc(GL.GL_EQUAL);
+		// gl.glDepthFunc(GL.GL_LEQUAL);
+		// gl.glDepthFunc(GL.GL_GREATER);
+		// gl.glDepthFunc(GL.GL_NOTEQUAL);
+		// gl.glDepthFunc(GL.GL_GEQUAL);
+		// gl.glDepthFunc(GL.GL_ALWAYS);
 
 		// gl.glShadeModel(GL.GL_SMOOTH);
 		gl.glShadeModel(GL.GL_FLAT);
@@ -1079,7 +1066,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		} else {
 			e = eventMouseClicked;
 		}
-		
+
 		int[] viewport = new int[4];
 		double[] mvmatrix = new double[16];
 		double[] projmatrix = new double[16];
@@ -1113,13 +1100,13 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 		double[] auxWc = new double[4];
 		glu.gluUnProject((double) inputVPoint.x, (double) viewport[3] - (int) inputVPoint.y, 0.0, mvmatrix, 0, projmatrix, 0, viewport, 0, auxWc, 0);
-		
+
 		this.pW = new IPoint3d(auxWc[0], auxWc[1], auxWc[2]);
 
 		double[] auxVc = new double[4];
 		glu.gluProject(inputWPoint.getX(), inputWPoint.getY(), inputWPoint.getZ(), mvmatrix, 0, projmatrix, 0, viewport, 0, auxVc, 0);
 		this.pV = new Point((int) auxVc[0], (int) auxVc[1]);
-		
+
 	}
 
 	/**
@@ -1223,17 +1210,17 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @param gl graphic library.
 	 */
 	private void drawGrid(GL gl) {
-//		
-//		FloatBuffer lineRange = FloatBuffer.allocate(2);
-//		float actualLineWidth;
-//		 
-//		gl.glGetFloatv(GL.GL_LINE_WIDTH_RANGE, lineRange);
-//		
-//		float minLineWidth = lineRange.get(0);
-//		float maxLineWidth = lineRange.get(1);
-//		
-//		System.out.println(minLineWidth);
-		
+		//
+		// FloatBuffer lineRange = FloatBuffer.allocate(2);
+		// float actualLineWidth;
+		//
+		// gl.glGetFloatv(GL.GL_LINE_WIDTH_RANGE, lineRange);
+		//
+		// float minLineWidth = lineRange.get(0);
+		// float maxLineWidth = lineRange.get(1);
+		//
+		// System.out.println(minLineWidth);
+
 		if (isGridOn()) {
 			gl.glColor4d(0.5, 0.5, 0.5, 1.0);
 			gl.glLineWidth(0.1f);
@@ -1280,7 +1267,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			}
 			gl.glDisable(GL.GL_BLEND);
 		}
-			
+
 	}
 
 	// start of rotation methods

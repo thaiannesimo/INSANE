@@ -48,16 +48,16 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
-	private SOFixedDamageFilter filter; 
+
+	private SOFixedDamageFilter filter;
 
 	/**
-	 * The default constructor. 
+	 * The default constructor.
 	 */
 	public SOFixedDamage() {
-		filter = new SOFixedDamageFilter(); 
+		filter = new SOFixedDamageFilter();
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
@@ -119,39 +119,41 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 		aux.trim(2, 2);
 		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
 		IMatrix eigenvalues = ievd.getD();
-		
+
 		// Getting the maximum positive eigenvalue
-		double evCur = eigenvalues.getElement(0,0);
+		double evCur = eigenvalues.getElement(0, 0);
 		for (int i = 0; i < eigenvalues.getNumCol(); i++) {
-			double v = eigenvalues.getElement(i,i);
+			double v = eigenvalues.getElement(i, i);
 			if (evCur <= v && v > 0.0) {
 				evCur = v;
 			}
 		}
-		
+
 		if (!((Boolean) previous.get(ScalarDamageConstitutiveModel.IS_DAMAGE)).booleanValue()) {
-			
+
 			cv.put(SLFOCMSODamageDeBorstFilter.STRAIN_EIGENVALUES, eigenvalues);
 			cv.put(SLFOCMSODamageDeBorstFilter.LOCAL_STRAINS, eigenvalues);
-			
+
 			IMatrix ev = ievd.getV();
 			ev.transpose();
 			IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
 			cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
-			
-//			cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, am.getActiveInternalVariablesTensor(eigenvalues));
-//			cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, am.getActiveInternalVariablesTensor(eigenvalues));
-//
-//			IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
-//			cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
+
+			// cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES,
+			// am.getActiveInternalVariablesTensor(eigenvalues));
+			// cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS,
+			// am.getActiveInternalVariablesTensor(eigenvalues));
+			//
+			// IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
+			// cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
 
 			this.getEquivalentStrain().setVariables(cv);
 			double eqvStrain = this.getEquivalentStrain().getEquivalentStrain();
 			cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
-			
+
 			// Computing the crack limit
 			double et = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
-			
+
 			// Checking if starts cracking
 			if (Math.abs(et) - Math.abs(evCur) < ScalarDamageConstitutiveModel.ZERO && evCur > 0.0) {
 				cv.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(true));
@@ -164,18 +166,18 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 
 			IMatrix localStrain;
 			if (Math.abs(am.getPrincipalDirection(e)) < SmearedCrackingConstitutiveModel.ZERO) {
-				localStrain =  eigenvalues;
+				localStrain = eigenvalues;
 			} else {
 				localStrain = am.getActiveInternalVariablesTensor(((IMatrix) cv.get(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX)).mul(e));
 			}
 			cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, localStrain);
-			
+
 			this.getEquivalentStrain().setVariables(cv);
 			double eqvStrain = this.getEquivalentStrain().getEquivalentStrain();
 			cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
 		}
 
-		//Computing the history variable.
+		// Computing the history variable.
 		double preMaxStrain = (Double) previous.get(ScalarDamageConstitutiveModel.KAPPA);
 		double curEQVS = evCur;
 		if (preMaxStrain <= curEQVS) {
@@ -211,28 +213,28 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 
 		cv.put("IS_LOADING", new Boolean(true));
 
-		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES,  new IMatrix(nIV,nIV));
-		previous.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IMatrix(nIV,nIV));
+		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIV, nIV));
+		previous.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IMatrix(nIV, nIV));
 		previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
 		IMatrix itmp = new IMatrix(nIV, nIV);
 		itmp.setIdentity();
 		previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, itmp);
 		previous.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(false));
 
-		//IMatrix e1 = new IMatrix(3, 3);
-		//e1.setZero();
+		// IMatrix e1 = new IMatrix(3, 3);
+		// e1.setZero();
 		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((ExponentialDamage) mat).getDamageS(0.0));
 		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((ExponentialDamage) mat).getDamageT(0.0));
 
 		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
-		
+
 		previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
 		previous.put(ScalarDamageConstitutiveModel.KAPPA, k0);
 		IMatrix itmc = new IMatrix(nIV, nIV);
 		itmc.setIdentity();
 		cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, itmc);
-		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES,  new IMatrix(nIV,nIV));
-		cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IMatrix(nIV,nIV));
+		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIV, nIV));
+		cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IMatrix(nIV, nIV));
 		cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
 		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, new Double(0.0));
 		cv.put(ScalarDamageConstitutiveModel.TDAMAGE, new Double(0.0));
@@ -257,8 +259,8 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 	}
 
 	/**
-	 * Checks the AnalysisModel and Material of the constitutiveModel owner, and
-	 * throws the exception, if necessary.
+	 * Checks the AnalysisModel and Material of the constitutiveModel owner, and throws the
+	 * exception, if necessary.
 	 * @param am The AnalysisModel to check.
 	 * @param mat The Material to check.
 	 * @throws Exception An Exception can be thrown

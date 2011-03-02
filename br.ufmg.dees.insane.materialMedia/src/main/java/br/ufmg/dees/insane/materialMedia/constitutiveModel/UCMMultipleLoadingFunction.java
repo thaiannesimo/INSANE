@@ -59,12 +59,12 @@ public class UCMMultipleLoadingFunction extends UnifiedConstitutiveModel impleme
 		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
 		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
 		Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv);
-		Tensor delta= new Tensor(damageGrad.mijVECnkl(loadingGrad));
+		Tensor delta = new Tensor(damageGrad.mijVECnkl(loadingGrad));
 		Tensor deltaL = new Tensor(hardSoft.nmDOTnmijkl(delta));
-		tangentOperator =  new Tensor(secantOperator.add2(deltaL)); 
-		IMatrix r = am.reduceToMatrix(tangentOperator); 
-		if(cv.containsKey(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX)){
-			IMatrix t = new IMatrix((IMatrix)cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
+		tangentOperator = new Tensor(secantOperator.add2(deltaL));
+		IMatrix r = am.reduceToMatrix(tangentOperator);
+		if (cv.containsKey(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX)) {
+			IMatrix t = new IMatrix((IMatrix) cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
 			IMatrix tt = new IMatrix(t);
 			tt.transpose();
 			tt.mul(r);
@@ -88,12 +88,12 @@ public class UCMMultipleLoadingFunction extends UnifiedConstitutiveModel impleme
 		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(null, mat, cv));
 		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
 		Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(null, mat, cv);
-		Tensor delta= new Tensor(damageGrad.mijVECnkl(loadingGrad));
+		Tensor delta = new Tensor(damageGrad.mijVECnkl(loadingGrad));
 		Tensor deltaL = new Tensor(hardSoft.nmDOTnmijkl(delta));
-		tangentOperator =  new Tensor(secantOperator.add2(deltaL)); 
-		IMatrix r = cpm.reduceToMatrix(tangentOperator); 
-		if(cv.containsKey(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX)){
-			IMatrix t = new IMatrix((IMatrix)cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
+		tangentOperator = new Tensor(secantOperator.add2(deltaL));
+		IMatrix r = cpm.reduceToMatrix(tangentOperator);
+		if (cv.containsKey(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX)) {
+			IMatrix t = new IMatrix((IMatrix) cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
 			IMatrix tt = new IMatrix(t);
 			tt.transpose();
 			tt.mul(r);

@@ -50,7 +50,9 @@ public class NonLocalFemAssembler extends FemAssembler implements NonLocalApproa
 		return efv;
 	}
 	
-	
+	/** 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach#updateNonLocalVariables()
+	 */
 	public void updateNonLocalVariables() {
 		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
 		while (elements.hasNext()) {
@@ -59,7 +61,16 @@ public class NonLocalFemAssembler extends FemAssembler implements NonLocalApproa
 		}
 	}
 
-	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
+	
+	/**Compute the non local variables.
+	 * @param e IVector.
+	 * @param am AnalysisModel
+	 * @param mat Material
+	 * @param cv Constitutive variables.
+	 * @param previous Constitutive variables.
+	 * @return return a vector.
+	 */
+	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 

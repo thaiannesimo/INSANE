@@ -108,7 +108,7 @@ public class MicroplanePointOzbolt extends MicroplanePoint {
 	
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix reduceToMatrix(Tensor tensor){
+	public IMatrix reduceToMatrix(Tensor tensor) {
 		return null;
 	}
 

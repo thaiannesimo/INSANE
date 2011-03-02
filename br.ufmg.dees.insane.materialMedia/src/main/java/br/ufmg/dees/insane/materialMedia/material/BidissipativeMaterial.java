@@ -49,24 +49,24 @@ public class BidissipativeMaterial extends Material implements Damagable, Serial
 	public static final String at = "A_T";
 	public static final String bt = "B_T";
 	public static final String kat = "Ka_T";
-	
+
 	public static final String ac = "A_C";
 	public static final String bc = "B_C";
 	public static final String kac = "Ka_C";
 
 	public static final String alpha = "alpha";
-	
+
 	public static final String ft0 = "Ft_0";
 	public static final String fc0 = "Fc_0";
 	public static final String fte = "Ft_E";
 	public static final String fce = "Fc_E";
-	
+
 	public static final String Dt0 = "Dt_0";
 	public static final String Dc0 = "Dc_0";
-	
+
 	public static final String ct = "C_T";
 	public static final String cc = "C_C";
-	
+
 	public static final String btht = "Bth_T";
 	public static final String bthc = "Bth_C";
 	

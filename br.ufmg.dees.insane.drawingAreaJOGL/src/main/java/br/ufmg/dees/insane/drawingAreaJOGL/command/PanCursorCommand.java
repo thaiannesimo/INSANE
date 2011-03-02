@@ -40,32 +40,31 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
  */
 public class PanCursorCommand implements Command {
 
-    private InternalInterface intFrame;
+	private InternalInterface intFrame;
 
-    /** 
-     * This constructor receives a desktop.
-     * @param parent The parent InternalInterface
+	/**
+	 * This constructor receives a desktop.
+	 * @param parent The parent InternalInterface
 	 */
-    public PanCursorCommand(InternalInterface parent) {
-	this.intFrame = parent;
-    }
+	public PanCursorCommand(InternalInterface parent) {
+		this.intFrame = parent;
+	}
 
-    /**
-     * The execute method.<br>
-     * Prepares the Interface to receive data to add lines.
-     */
-    public void execute() {
-	Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanCloseCursor.gif"));
-	((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, 
-			((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().getLocation(), new String()));
-    }
+	/**
+	 * The execute method.<br>
+	 * Prepares the Interface to receive data to add lines.
+	 */
+	public void execute() {
+		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanCloseCursor.gif"));
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getLocation(), new String()));
+	}
 
-    /** Impossible to undo - not implemented. */
-    public void undo() {
-    }
+	/** Impossible to undo - not implemented. */
+	public void undo() {
+	}
 
-    /** Impossible to redo - not implemented. */
-    public void redo() {
-    }
+	/** Impossible to redo - not implemented. */
+	public void redo() {
+	}
 
 }

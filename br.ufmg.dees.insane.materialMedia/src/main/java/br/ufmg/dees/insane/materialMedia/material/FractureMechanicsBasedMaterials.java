@@ -286,18 +286,22 @@ public abstract class FractureMechanicsBasedMaterials extends Material {
 	 */
 	protected abstract double getPt(double e);
 	
+	/** {@inheritDoc} */
 	public double getDamageS(double eps) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
 
+	/** {@inheritDoc} */
 	public double getDamageT(double eps) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
 
+	/** {@inheritDoc} */
 	public double getDamageS(double eps, double alpha, double betha, double ko) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
 
+	/** {@inheritDoc} */
 	public double getDamageT(double eps, double alpha, double betha, double ko) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}

@@ -768,6 +768,7 @@ public class FrameElement extends Element {
 		// get all line forces in this element
 		ArrayList<PointValueArray> lineForces = new ArrayList<PointValueArray>();
 		if (this.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
+			@SuppressWarnings("rawtypes")
 			ListIterator<ElementLoad> bfs = ((ArrayList) this.getElementValues().get(Element.LINE_DUAL_VARIABLE)).listIterator();
 			while (bfs.hasNext()) {
 				ElementLoad bf = bfs.next();

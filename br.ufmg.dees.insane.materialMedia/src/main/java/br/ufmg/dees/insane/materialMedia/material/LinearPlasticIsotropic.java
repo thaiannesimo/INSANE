@@ -232,36 +232,38 @@ public class LinearPlasticIsotropic extends Steel implements Serializable {
 		return x;
 	}	
 
+	/** {@inheritDoc} */
 	public double getDamageS(double eps) {
 		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
 		double fy = this.getMaterialValues(Steel.YIELDING).doubleValue();
-		double ey = fy/e0;
+		double ey = fy / e0;
 		double x = 0;
-		if (eps >  ey) {
-			x = 1.0 - fy /(e0* eps);
+		if (eps > ey) {
+			x = 1.0 - fy / (e0 * eps);
 		}
 		if (eps >= -ey & eps <= ey) {
 			x = 0.0;
 		}
 		if (eps < -ey) {
-			x = 1.0- fy / (e0*(-eps));
+			x = 1.0 - fy / (e0 * (-eps));
 		}
 		return x;
 	}
 
+	/** {@inheritDoc} */
 	public double getDamageT(double eps) {
 		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
 		double fy = this.getMaterialValues(Steel.YIELDING).doubleValue();
-		double ey = fy/e0;
+		double ey = fy / e0;
 		double x = 0;
 		if (eps > ey) {
-			x = fy /(e0* eps*eps);
+			x = fy / (e0 * eps * eps);
 		}
 		if (eps >= -ey & eps <= ey) {
 			x = 0.0;
 		}
 		if (eps < -ey) {
-			x = fy /(e0* eps*eps);
+			x = fy / (e0 * eps * eps);
 		}
 		return x;
 	}

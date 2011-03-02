@@ -150,7 +150,7 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
 				x = 0.0;
 			}
 			if (e11 >= ft / e0) {
-				x = (ft * Math.exp(-k * (e11 - et)))/(e0*(e11*e11))+( (k * ft * Math.exp(-k * (e11 - et)))/(e0*e11));
+				x = (ft * Math.exp(-k * (e11 - et))) / (e0 * (e11 * e11)) + ((k * ft * Math.exp(-k * (e11 - et))) / (e0 * e11));
 			}
 		}
 
@@ -242,7 +242,7 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
 				x = 0.0;
 			}
 			if (e11 >= ft / e0) {
-				x = 1.0- ( (1.0/(e0*e11))* (ft * Math.exp(-k * (e11 - et)))) ;
+				x = 1.0 - ((1.0 / (e0 * e11)) * (ft * Math.exp(-k * (e11 - et))));
 			}
 		}
 

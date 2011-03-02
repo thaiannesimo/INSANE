@@ -27,61 +27,55 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
  * Command that makes every thing visible.
  * @author Debora Cordeiro
- *
+ * 
  */
 public class ShowAllCommand implements Command {
-	
+
 	private InternalInterface parent;
-	
+
 	/**
 	 * The constructor.
 	 * @param parent1 the InternalInterfaceCrossSection
 	 */
 	public ShowAllCommand(InternalInterface parent1) {
 		this.parent = parent1;
-		
+
 	}
-
-
 
 	/**
 	 * Sets the {@link EdgeVisualizable} true, and the other ones false.
 	 */
 	public void execute() {
-			
-			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
-			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setLabelOn(true);
-						
-			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
-			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setLabelOn(true);
-					
-			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
-			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setLabelOn(true);
-			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setCoordsOn(true);
-							
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
-			
+
+		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
+		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setLabelOn(true);
+
+		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
+		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setLabelOn(true);
+
+		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
+		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setLabelOn(true);
+		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setCoordsOn(true);
+
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+
 	}
 
-	
 	/** {@inheritDoc} */
 	public void redo() {
 		// TODO Auto-generated method stub
-		
-	}
 
+	}
 
 	/** {@inheritDoc} */
 	public void undo() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 }
-

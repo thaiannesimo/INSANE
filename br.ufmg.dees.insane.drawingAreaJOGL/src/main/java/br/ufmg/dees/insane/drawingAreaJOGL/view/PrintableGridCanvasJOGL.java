@@ -124,15 +124,15 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 
 		double x = p.getX() / inc.getX();
 		double y = p.getY() / inc.getY();
-		//double z = p.getZ() / inc.getZ();
+		// double z = p.getZ() / inc.getZ();
 
 		x = Math.round(x);
 		y = Math.round(y);
-		//z = Math.round(z);
+		// z = Math.round(z);
 
 		p.setX(x * inc.getX());
 		p.setY(y * inc.getY());
-	    //p.setZ(z * inc.getZ());
+		// p.setZ(z * inc.getZ());
 
 		return p;
 	}
@@ -193,7 +193,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 	 * @param glu glu.
 	 */
 	public void setUpLimits(GL gl, GLU glu) {
-		//gl.glScaled(100000, 100000,100000);
+		// gl.glScaled(100000, 100000,100000);
 		int width = this.getBounds().width;
 		int height = this.getBounds().height;
 		if (this.view.getViewStateJOGL().isPerspectiveOn()) {
@@ -201,7 +201,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 			height = this.getBounds().height;
 			glu.gluPerspective(60.0f, (float) (width) / (float) (height), 1, 100);
 			glu.gluLookAt(0, 0, this.getZDim() / 2.0, 0, 0, 0, 0, 1, 0);
-		} else if(!distort){
+		} else if (!distort) {
 			// computing delta value;
 			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
 			Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
@@ -247,7 +247,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 				gl.glOrtho(xmn, xmx, ymn, ymx, zmn, zmx);
 			}
 		} else {
-			
+
 			gl.glOrtho(xLimMin, xLimMax, yLimMin, yLimMax, zLimMin, zLimMax);
 		}
 	}
@@ -265,7 +265,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 		limits[5] = zDim;
 		return limits;
 	}
-	
+
 	/**
 	 * @return the limits.
 	 */
@@ -304,24 +304,24 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 		zMax = oZ + zDim / 2.0;
 	}
 
-//	/**
-//	 * @param limits the limits origin and dimensions.
-//	 */
-//	public void setLimits(double[] limits) {
-//		this.oX = limits[0];
-//		this.oY = limits[1];
-//		this.oZ = limits[2];
-//		this.xDim = limits[3];
-//		this.yDim = limits[4];
-//		this.zDim = limits[5];
-//
-//		xMin = oX - xDim / 2.0;
-//		xMax = oX + xDim / 2.0;
-//		yMin = oY - yDim / 2.0;
-//		yMax = oY + yDim / 2.0;
-//		zMin = oZ - zDim / 2.0;
-//		zMax = oZ + zDim / 2.0;
-//	}
+	// /**
+	// * @param limits the limits origin and dimensions.
+	// */
+	// public void setLimits(double[] limits) {
+	// this.oX = limits[0];
+	// this.oY = limits[1];
+	// this.oZ = limits[2];
+	// this.xDim = limits[3];
+	// this.yDim = limits[4];
+	// this.zDim = limits[5];
+	//
+	// xMin = oX - xDim / 2.0;
+	// xMax = oX + xDim / 2.0;
+	// yMin = oY - yDim / 2.0;
+	// yMax = oY + yDim / 2.0;
+	// zMin = oZ - zDim / 2.0;
+	// zMax = oZ + zDim / 2.0;
+	// }
 
 	/**
 	 * @param limits the limits origin and dimensions.
@@ -334,8 +334,7 @@ public abstract class PrintableGridCanvasJOGL extends GLCanvas implements MouseL
 		this.zLimMin = limits[4];
 		this.zLimMax = limits[5];
 	}
-	
-	
+
 	/**
 	 * @param xDim x limits.
 	 * @param yDim y limits

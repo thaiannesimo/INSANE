@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Damagable;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.PolinomialDamage;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
@@ -40,7 +41,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This class represents a smeared cracking fixed direction constitutive model with multiples
  * loading functions.
  * @author Samuel Silva Penna
- * @since 23/06/2010
+ * @since 23/01/2011
  */
 public class MLFICMVolumetricDamageModelFilter extends OrthotropicConstitutiveModelFilter implements Serializable {
 
@@ -188,6 +189,13 @@ public class MLFICMVolumetricDamageModelFilter extends OrthotropicConstitutiveMo
 		return h;
 	}
 
+	/**Computing the stress tensor.
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous prev.
+	 * @return stress tensor.
+	 */
 	protected Tensor computeStressTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double wt = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_P);
 		double wc = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_N);
@@ -245,34 +253,35 @@ public class MLFICMVolumetricDamageModelFilter extends OrthotropicConstitutiveMo
 
 	/**
 	 * The method computes the unload law.
-	 * @param eigenvalues strain eigenvalues.
+	 * @param ev strain eigenvalues.
 	 * @param am analysis model.
 	 * @param mat material.
 	 * @param cv constitutive variables.
-	 * @param previous constitutive variables. 
+	 * @param previous constitutive variables.
+	 * @throws Exception exc.
 	 */
-	protected void unLoadLaw(IVector ev, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous)  throws Exception{
+	protected void unLoadLaw(IVector ev, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor strain = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR);
 		double trp = this.getPositiveTrace(strain);
 		double trn = this.getNegativeTrace(strain);
 
-		double alphaP = ((ExponentialDamage)mat).getMaterialValues(ExponentialDamage.ALPHA_T);
-		double alphaN = ((ExponentialDamage)mat).getMaterialValues(ExponentialDamage.ALPHA_C);
-		double bethaP = ((ExponentialDamage)mat).getMaterialValues(ExponentialDamage.BETHA_T);
-		double bethaN = ((ExponentialDamage)mat).getMaterialValues(ExponentialDamage.BETHA_C);
-		double k0P = ((ExponentialDamage)mat).getMaterialValues(ExponentialDamage.KAPPA_0_T);
-		double k0N = ((ExponentialDamage)mat).getMaterialValues(ExponentialDamage.KAPPA_0_C);
-		
-		double wp = ((Damagable)mat).getDamageS(trp, alphaP, bethaP, k0P);
-		double wn = ((Damagable)mat).getDamageS(-trn, alphaN, bethaN, k0N);
-		double dwpdkp = ((Damagable)mat).getDamageT(trp, alphaP, bethaP, k0P);
-		double dwndkn = ((Damagable)mat).getDamageT(-trn, alphaN, bethaN, k0N);
-		
-		double kpCur = (Double)cv.get(MLFICMVolumetricDamageModelFilter.KAPPA_P);
-		double knCur = (Double)cv.get(MLFICMVolumetricDamageModelFilter.KAPPA_N);
-		double kpPrev = (Double)previous.get(MLFICMVolumetricDamageModelFilter.KAPPA_P);
-		double knPrev = (Double)previous.get(MLFICMVolumetricDamageModelFilter.KAPPA_N);
-		
+		double alphaP = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.ALPHA_T);
+		double alphaN = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.ALPHA_C);
+		double bethaP = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.BETHA_T);
+		double bethaN = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.BETHA_C);
+		double k0P = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0_T);
+		double k0N = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0_C);
+
+		double wp = ((Damagable) mat).getDamageS(trp, alphaP, bethaP, k0P);
+		double wn = ((Damagable) mat).getDamageS(-trn, alphaN, bethaN, k0N);
+		double dwpdkp = ((Damagable) mat).getDamageT(trp, alphaP, bethaP, k0P);
+		double dwndkn = ((Damagable) mat).getDamageT(-trn, alphaN, bethaN, k0N);
+
+		double kpCur = (Double) cv.get(MLFICMVolumetricDamageModelFilter.KAPPA_P);
+		double knCur = (Double) cv.get(MLFICMVolumetricDamageModelFilter.KAPPA_N);
+		double kpPrev = (Double) previous.get(MLFICMVolumetricDamageModelFilter.KAPPA_P);
+		double knPrev = (Double) previous.get(MLFICMVolumetricDamageModelFilter.KAPPA_N);
+
 		if (Math.abs(trp - kpCur) > 0.00000001) {
 			kpCur = trp;
 		}
@@ -285,77 +294,82 @@ public class MLFICMVolumetricDamageModelFilter extends OrthotropicConstitutiveMo
 		if (Math.abs(knCur) < k0N) {
 			knCur = -k0N;
 		}
-		
-		cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_P,kpCur);
-		cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_N,knCur);
-		
-		double ft = trp-kpCur;
-		if(Math.abs(ft)<0.00000001){
-			ft =0.0;
+
+		cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_P, kpCur);
+		cv.put(MLFICMVolumetricDamageModelFilter.KAPPA_N, knCur);
+
+		double ft = trp - kpCur;
+		if (Math.abs(ft) < 0.00000001) {
+			ft = 0.0;
 		}
-		double ftp = ft-(Double)previous.get(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_P);
-		double ktp = kpCur-kpPrev;
+		double ftp = ft - (Double) previous.get(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_P);
+		double ktp = kpCur - kpPrev;
 		if (ft <= 0.000000001 && ktp == 0.0 && ftp >= 0.0 && kpCur == k0P) {
 			// Elastic behavior
-//			System.out.println("Elastic");
+			// System.out.println("Elastic");
 			wp = 0.0;
 			dwpdkp = 0.0;
 		} else if (ft == 0.0 && ktp >= 0.0 && ftp == 0.0 || ft == 0.0 && ktp >= 0.0 && ftp > 0.0) {
 			// Loading with damage
-//			System.out.println("Loading");
-			wp = ((Damagable)mat).getDamageS(trp, alphaP, bethaP, k0P);
-			dwpdkp = ((Damagable)mat).getDamageT(trp, alphaP, bethaP, k0P);
+			// System.out.println("Loading");
+			wp = ((Damagable) mat).getDamageS(trp, alphaP, bethaP, k0P);
+			dwpdkp = ((Damagable) mat).getDamageT(trp, alphaP, bethaP, k0P);
 		} else if (ft <= 0.0 && ktp == 0.0 && ftp < 0.0) {
 			// Unloading
-//			System.out.println("UnLoading");
-			wp = (Double)previous.get(MLFICMVolumetricDamageModelFilter.W_P);
-			dwpdkp = (Double)previous.get(MLFICMVolumetricDamageModelFilter.DW_P);
+			// System.out.println("UnLoading");
+			wp = (Double) previous.get(MLFICMVolumetricDamageModelFilter.W_P);
+			dwpdkp = (Double) previous.get(MLFICMVolumetricDamageModelFilter.DW_P);
 		} else if (ft <= 0.000000001 && ktp == 0.0 && ftp > 0.0 && kpCur != k0P) {
 			// Reloading
-//			System.out.println("ReLoading");
-			wp = (Double)previous.get(MLFICMVolumetricDamageModelFilter.W_P);
-			dwpdkp = (Double)previous.get(MLFICMVolumetricDamageModelFilter.DW_P);
+			// System.out.println("ReLoading");
+			wp = (Double) previous.get(MLFICMVolumetricDamageModelFilter.W_P);
+			dwpdkp = (Double) previous.get(MLFICMVolumetricDamageModelFilter.DW_P);
 		} else {
 			System.out.println("Tilt");
-			wp = ((Damagable)mat).getDamageS(trp, alphaP, bethaP, k0P);
-			dwpdkp = ((Damagable)mat).getDamageT(trp, alphaP, bethaP, k0P);
+			wp = ((Damagable) mat).getDamageS(trp, alphaP, bethaP, k0P);
+			dwpdkp = ((Damagable) mat).getDamageT(trp, alphaP, bethaP, k0P);
 		}
-		
-		double fc = Math.abs(trn)-Math.abs(knCur);
-		double fcp = fc-(Double)previous.get(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_N);
-		double kcp =  Math.abs(knCur)- Math.abs(knPrev);
+
+		double fc = Math.abs(trn) - Math.abs(knCur);
+		double fcp = fc - (Double) previous.get(MLFICMVolumetricDamageModelFilter.LOADING_FUNCTION_N);
+		double kcp = Math.abs(knCur) - Math.abs(knPrev);
 		if (fc <= 0.0 && kcp == 0.0 && fcp >= 0.0 && Math.abs(knCur) == k0N) {
 			// Elastic behavior
-//			System.out.println("Elastic");
+			// System.out.println("Elastic");
 			wn = 0.0;
 			dwndkn = 0.0;
 		} else if (fc == 0.0 && kcp >= 0.0 && fcp == 0.0 || fc == 0.0 && kcp >= 0.0 && fcp > 0.0) {
 			// Loading with damage
-//			System.out.println("Loading");
-			wn = ((Damagable)mat).getDamageS(-trn, alphaN, bethaN, k0N);
-			dwndkn = ((Damagable)mat).getDamageT(-trn, alphaN, bethaN, k0N);
+			// System.out.println("Loading");
+			wn = ((Damagable) mat).getDamageS(-trn, alphaN, bethaN, k0N);
+			dwndkn = ((Damagable) mat).getDamageT(-trn, alphaN, bethaN, k0N);
 		} else if (fc <= 0.0 && kcp == 0.0 && fcp < 0.0) {
 			// Unloading
-//			System.out.println("UnLoading");
-			wn = (Double)previous.get(MLFICMVolumetricDamageModelFilter.W_N);
-			dwndkn = (Double)previous.get(MLFICMVolumetricDamageModelFilter.DW_N);
+			// System.out.println("UnLoading");
+			wn = (Double) previous.get(MLFICMVolumetricDamageModelFilter.W_N);
+			dwndkn = (Double) previous.get(MLFICMVolumetricDamageModelFilter.DW_N);
 		} else if (fc <= 0.0 && kcp == 0.0 && fcp > 0.0 && Math.abs(knCur) != k0N) {
 			// Reloading
-//			System.out.println("ReLoading");
-			wn = (Double)previous.get(MLFICMVolumetricDamageModelFilter.W_N);
-			dwndkn = (Double)previous.get(MLFICMVolumetricDamageModelFilter.DW_N);
+			// System.out.println("ReLoading");
+			wn = (Double) previous.get(MLFICMVolumetricDamageModelFilter.W_N);
+			dwndkn = (Double) previous.get(MLFICMVolumetricDamageModelFilter.DW_N);
 		} else {
 			System.out.println("Tilt");
-			wn = ((Damagable)mat).getDamageS(-trn, alphaN, bethaN, k0N);
-			dwndkn = ((Damagable)mat).getDamageT(-trn, alphaN, bethaN, k0N);
+			wn = ((Damagable) mat).getDamageS(-trn, alphaN, bethaN, k0N);
+			dwndkn = ((Damagable) mat).getDamageT(-trn, alphaN, bethaN, k0N);
 		}
-			
+
 		cv.put(MLFICMVolumetricDamageModelFilter.W_P, wp);
 		cv.put(MLFICMVolumetricDamageModelFilter.W_N, wn);
 		cv.put(MLFICMVolumetricDamageModelFilter.DW_P, dwpdkp);
 		cv.put(MLFICMVolumetricDamageModelFilter.DW_N, dwndkn);
 	}
 	
+	/**
+	 * Heavyside function.
+	 * @param x 
+	 * @return 0 or 1.
+	 */
 	protected double getHeavyside(double x) {
 		double r = 0;
 		if (x >= 0.0) {
@@ -366,6 +380,10 @@ public class MLFICMVolumetricDamageModelFilter extends OrthotropicConstitutiveMo
 		return r;
 	}
 	
+	/**Positive trace.
+	 * @param x tensor.
+	 * @return trace.
+	 */
 	protected double getPositiveTrace(Tensor x) {
 		double r = 0.0;
 		double tr = x.getElement(0, 0) + x.getElement(1, 1) + x.getElement(2, 2);
@@ -373,6 +391,11 @@ public class MLFICMVolumetricDamageModelFilter extends OrthotropicConstitutiveMo
 		return r;
 	}
 
+	/**
+	 * Negative trace.
+	 * @param x tensor.
+	 * @return negative trace.
+	 */
 	protected double getNegativeTrace(Tensor x) {
 		double r = 0.0;
 		double tr = x.getElement(0, 0) + x.getElement(1, 1) + x.getElement(2, 2);
@@ -394,8 +417,20 @@ public class MLFICMVolumetricDamageModelFilter extends OrthotropicConstitutiveMo
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		Tensor t = new Tensor(2);
-		double k0P = ((ExponentialDamage)mat).getMaterialValues(ExponentialDamage.KAPPA_0_T);
-		double k0N = ((ExponentialDamage)mat).getMaterialValues(ExponentialDamage.KAPPA_0_C);
+		
+		double k0P = 0.0;
+		double k0N = 0.0;
+		if (mat instanceof ExponentialDamage) {
+			k0P = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0_T);
+			k0N = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0_C);
+		} else if (mat instanceof PolinomialDamage) {
+			k0P = ((ExponentialDamage) mat).getMaterialValues(PolinomialDamage.KAPPA_0_P);
+			k0N = ((ExponentialDamage) mat).getMaterialValues(PolinomialDamage.KAPPA_0_N);
+		} 
+//		else if (mat instanceof VolumetricDamage) {
+//			k0P = ((ExponentialDamage) mat).getMaterialValues(VolumetricDamage.KAPPA_0_P);
+//			k0N = ((ExponentialDamage) mat).getMaterialValues(VolumetricDamage.KAPPA_0_N);
+//		}
 
 		cv.put(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR, t);
 		cv.put(MLFICMVolumetricDamageModelFilter.W_P, 0.0);

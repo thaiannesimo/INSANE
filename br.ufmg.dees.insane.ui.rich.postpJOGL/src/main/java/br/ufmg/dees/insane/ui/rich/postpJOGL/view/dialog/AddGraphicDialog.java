@@ -111,8 +111,8 @@ public class AddGraphicDialog extends JDialog {
 	private int ini;
 	private int fin;
 	private final String[] stepLabels;
-	DecimalFormat fmt = new DecimalFormat();
-	DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+	private DecimalFormat fmt = new DecimalFormat();
+	private DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 	/**
 	 * The constructor of this class.
 	 * @param parent The parent interface.
@@ -260,7 +260,7 @@ public class AddGraphicDialog extends JDialog {
 			createPane.setEnabled(true);
 			String text = "";
 //			for(int i=0;i<this.selection.size();i++){
-				text +=this.selection.get(0).getId(); 
+			text += this.selection.get(0).getId();
 //			}
 			nodeLabelField.setText(text);
 		}
@@ -498,10 +498,10 @@ public class AddGraphicDialog extends JDialog {
 				LinkedList<PlanarSubdivision> fList = step.getSolidList();
 				for (int k = 0; k < fList.size(); k++) {
 					PlanarSubdivision solid = fList.get(k);
-					LinkedList<Vertex> gaussPoints = (LinkedList<Vertex>)solid.getValue("DegenerationsPoints");
+					LinkedList<Vertex> gaussPoints = (LinkedList<Vertex>) solid.getValue("DegenerationsPoints");
 					for (int m = 0; m < gaussPoints.size(); m++) {
 						Vertex v = gaussPoints.get(m);
-						if(v.getId().equals(nid)){
+						if (v.getId().equals(nid)) {
 							pointModel = v;
 							IPoint3d seqPoint = new IPoint3d();
 							

@@ -61,22 +61,22 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
 		double hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv).getElement(0, 0);
 		Tensor delta = new Tensor(damageGrad.ijVECkl(loadingGrad));
-		IMatrix r ;
-		if(this.getFilter() instanceof ElastoPlasticConstitutiveModelFilter){
-			if(((Double)cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) == 0.0){
+		IMatrix r;
+		if (this.getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
+			if (((Double) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER)) == 0.0) {
 				tangentOperator = new Tensor(secantOperator);
 				r = am.reduceToMatrix(tangentOperator);
-			}else{
+			} else {
 				Tensor aux = delta.scale2(hardSoft);
 				Tensor aux1 = secantOperator.add2(aux);
 				tangentOperator = new Tensor(aux1);
 				r = am.reduceToMatrix(tangentOperator);
 			}
-		} else{
+		} else {
 			tangentOperator = new Tensor(secantOperator.add2(delta.scale2(hardSoft)));
 			r = am.reduceToMatrix(tangentOperator);
 		}
-		
+
 		if (cv.containsKey(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX)) {
 			IMatrix t = new IMatrix((IMatrix) cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
 			IMatrix tt = new IMatrix(t);

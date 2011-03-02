@@ -60,6 +60,15 @@ public class ExtrudedFaceDraw extends Draw {
 	private LinkedList<Vertex> verticesList;
 	private Face face;
 	private double[] normal = new double[3];
+	
+	// Atributos
+	private int[] idTexture;
+	private int width, height;
+	private BufferedImage image;
+	private TextureData td;
+	private Buffer buffer;
+	private boolean pass = true;
+	private boolean texture = true;
 
 	/**
 	 * The constructor of this class.
@@ -68,19 +77,15 @@ public class ExtrudedFaceDraw extends Draw {
 	 * @param represents the represents.
 	 */
 	public ExtrudedFaceDraw(LinkedList<Vertex> verticesList, IViewJOGL view, Object represents) {
-		this.face = (Face)represents;
+		this.face = (Face) represents;
 		this.verticesList = verticesList;
 		this.setView(view);
 		this.setRepresents(represents);
 	}
 
-	// Atributos
-	private int idTexture[];
-	private int width, height;
-	private BufferedImage image;
-	private TextureData td;
-	private Buffer buffer;
-
+	/**
+	 * @param fileName image.
+	 */
 	public void loadImage(String fileName) {
 		// Tenta carregar o arquivo
 		image = null;
@@ -99,32 +104,29 @@ public class ExtrudedFaceDraw extends Draw {
 		buffer = (Buffer) td.getBuffer();
 	}
 
-	boolean pass = true;
-	boolean texture = true;
-
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
 
-		double t = (Double)face.getValue("Thickness")*20;
-		
-		IPoint3d aux = verticesList.get(0).getCoords(); 
-		IPoint3d p1 = new IPoint3d(aux.getX(),aux.getY(),aux.getZ()+t/2.0);
-		aux = verticesList.get(1).getCoords(); 
-		IPoint3d p2 = new IPoint3d(aux.getX(),aux.getY(),aux.getZ()+t/2.0);
-		aux = verticesList.get(2).getCoords(); 
-		IPoint3d p3 = new IPoint3d(aux.getX(),aux.getY(),aux.getZ()+t/2.0);
-		aux = verticesList.get(3).getCoords(); 
-		IPoint3d p4 = new IPoint3d(aux.getX(),aux.getY(),aux.getZ()+t/2.0);
-		
-		aux = verticesList.get(0).getCoords(); 
-		IPoint3d p11 = new IPoint3d(aux.getX(),aux.getY(),aux.getZ()-t/2.0);
-		aux = verticesList.get(1).getCoords(); 
-		IPoint3d p12 = new IPoint3d(aux.getX(),aux.getY(),aux.getZ()-t/2.0);
-		aux = verticesList.get(2).getCoords(); 
-		IPoint3d p13 = new IPoint3d(aux.getX(),aux.getY(),aux.getZ()-t/2.0);
-		aux = verticesList.get(3).getCoords(); 
-		IPoint3d p14 = new IPoint3d(aux.getX(),aux.getY(),aux.getZ()-t/2.0);
-		
+		double t = (Double) face.getValue("Thickness") * 20;
+
+		IPoint3d aux = verticesList.get(0).getCoords();
+		IPoint3d p1 = new IPoint3d(aux.getX(), aux.getY(), aux.getZ() + t / 2.0);
+		aux = verticesList.get(1).getCoords();
+		IPoint3d p2 = new IPoint3d(aux.getX(), aux.getY(), aux.getZ() + t / 2.0);
+		aux = verticesList.get(2).getCoords();
+		IPoint3d p3 = new IPoint3d(aux.getX(), aux.getY(), aux.getZ() + t / 2.0);
+		aux = verticesList.get(3).getCoords();
+		IPoint3d p4 = new IPoint3d(aux.getX(), aux.getY(), aux.getZ() + t / 2.0);
+
+		aux = verticesList.get(0).getCoords();
+		IPoint3d p11 = new IPoint3d(aux.getX(), aux.getY(), aux.getZ() - t / 2.0);
+		aux = verticesList.get(1).getCoords();
+		IPoint3d p12 = new IPoint3d(aux.getX(), aux.getY(), aux.getZ() - t / 2.0);
+		aux = verticesList.get(2).getCoords();
+		IPoint3d p13 = new IPoint3d(aux.getX(), aux.getY(), aux.getZ() - t / 2.0);
+		aux = verticesList.get(3).getCoords();
+		IPoint3d p14 = new IPoint3d(aux.getX(), aux.getY(), aux.getZ() - t / 2.0);
+
 		if (texture) {
 			gl.glPixelStorei(GL.GL_UNPACK_ALIGNMENT, 1);
 			// Habilita o modelo de colorização de Gouraud
@@ -156,9 +158,9 @@ public class ExtrudedFaceDraw extends Draw {
 			// gl.glEnable(GL.GL_TEXTURE_GEN_S);
 			// gl.glEnable(GL.GL_TEXTURE_GEN_T);
 
-			//gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
-		//	gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-		//	gl.glEnable(GL.GL_COLOR_MATERIAL);
+			// gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
+			// gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+			// gl.glEnable(GL.GL_COLOR_MATERIAL);
 
 			// Primeiro habilita uso de textura
 			gl.glEnable(GL.GL_TEXTURE_2D);
@@ -166,11 +168,11 @@ public class ExtrudedFaceDraw extends Draw {
 			float[] colors = new float[3];
 			this.getColor().getRGBColorComponents(colors);
 			gl.glBegin(GL.GL_QUADS);
-			
+
 			gl.glColor3f(colors[0], colors[1], colors[2]);
-			
+
 			double[] normal = new double[3];
-			//Frente
+			// Frente
 			normal = ComputationalGeometry.crossProductSpaceNormalized(p4, p1, p2);
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glTexCoord2f(0.0f, 0.0f);
@@ -181,8 +183,8 @@ public class ExtrudedFaceDraw extends Draw {
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
 			gl.glTexCoord2f(0.0f, 1.0f);
 			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
-			
-			//Costas
+
+			// Costas
 			normal = ComputationalGeometry.crossProductSpaceNormalized(p14, p11, p12);
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glTexCoord2f(0.0f, 0.0f);
@@ -193,8 +195,8 @@ public class ExtrudedFaceDraw extends Draw {
 			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
 			gl.glTexCoord2f(0.0f, 1.0f);
 			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
-			
-			//Fundo
+
+			// Fundo
 			normal = ComputationalGeometry.crossProductSpaceNormalized(p11, p1, p2);
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glTexCoord2f(0.0f, 0.0f);
@@ -205,8 +207,8 @@ public class ExtrudedFaceDraw extends Draw {
 			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
 			gl.glTexCoord2f(0.0f, 1.0f);
 			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
-			
-			//Topo
+
+			// Topo
 			normal = ComputationalGeometry.crossProductSpaceNormalized(p14, p4, p3);
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glTexCoord2f(0.0f, 0.0f);
@@ -217,8 +219,8 @@ public class ExtrudedFaceDraw extends Draw {
 			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
 			gl.glTexCoord2f(0.0f, 1.0f);
 			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
-			
-			//L+
+
+			// L+
 			normal = ComputationalGeometry.crossProductSpaceNormalized(p3, p2, p12);
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glTexCoord2f(0.0f, 0.0f);
@@ -229,8 +231,8 @@ public class ExtrudedFaceDraw extends Draw {
 			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
 			gl.glTexCoord2f(0.0f, 1.0f);
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-			
-			//L-
+
+			// L-
 			normal = ComputationalGeometry.crossProductSpaceNormalized(p4, p1, p11);
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glTexCoord2f(0.0f, 0.0f);
@@ -245,56 +247,54 @@ public class ExtrudedFaceDraw extends Draw {
 			gl.glEnd();
 
 			gl.glDisable(GL.GL_TEXTURE_2D); // Desabilita uso de textura
-			
-			//gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
-			//gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
-			//gl.glDisable(GL.GL_COLOR_MATERIAL);
+
+			// gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
+			// gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
+			// gl.glDisable(GL.GL_COLOR_MATERIAL);
 
 			colors = new float[3];
 			Color.white.getRGBColorComponents(colors);
 			gl.glColor3f(colors[0], colors[1], colors[2]);
 			gl.glBegin(GL.GL_LINES);
-			
+
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
-		
+
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-			
+
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
 			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
-			
+
 			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
-			
+
 			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
 			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
-		
+
 			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
 			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
-			
+
 			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
 			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
-			
+
 			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
 			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
-			
+
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
-			
+
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
 			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
-			
+
 			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
 			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
-			
+
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
 			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
-			
-			
+
 			gl.glEnd();
-			
-			
+
 			// gl.glDisable(GL.GL_TEXTURE_GEN_S);
 			// gl.glDisable(GL.GL_TEXTURE_GEN_T);
 
@@ -313,7 +313,7 @@ public class ExtrudedFaceDraw extends Draw {
 			gl.glColor3f(colors[0], colors[1], colors[2]);
 
 			double[] normal = new double[3];
-			//Frente
+			// Frente
 			normal = ComputationalGeometry.crossProductSpaceNormalized(p4, p1, p2);
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glTexCoord2f(0.0f, 0.0f);
@@ -324,8 +324,8 @@ public class ExtrudedFaceDraw extends Draw {
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
 			gl.glTexCoord2f(0.0f, 1.0f);
 			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
-			
-			//Costas
+
+			// Costas
 			normal = ComputationalGeometry.crossProductSpaceNormalized(p14, p11, p12);
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glTexCoord2f(0.0f, 0.0f);
@@ -336,8 +336,8 @@ public class ExtrudedFaceDraw extends Draw {
 			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
 			gl.glTexCoord2f(0.0f, 1.0f);
 			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
-			
-			//Fundo
+
+			// Fundo
 			normal = ComputationalGeometry.crossProductSpaceNormalized(p11, p1, p2);
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glTexCoord2f(0.0f, 0.0f);
@@ -348,8 +348,8 @@ public class ExtrudedFaceDraw extends Draw {
 			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
 			gl.glTexCoord2f(0.0f, 1.0f);
 			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
-			
-			//Topo
+
+			// Topo
 			normal = ComputationalGeometry.crossProductSpaceNormalized(p14, p4, p3);
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glTexCoord2f(0.0f, 0.0f);
@@ -360,8 +360,8 @@ public class ExtrudedFaceDraw extends Draw {
 			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
 			gl.glTexCoord2f(0.0f, 1.0f);
 			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
-			
-			//L+
+
+			// L+
 			normal = ComputationalGeometry.crossProductSpaceNormalized(p3, p2, p12);
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glTexCoord2f(0.0f, 0.0f);
@@ -372,8 +372,8 @@ public class ExtrudedFaceDraw extends Draw {
 			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
 			gl.glTexCoord2f(0.0f, 1.0f);
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-			
-			//L-
+
+			// L-
 			normal = ComputationalGeometry.crossProductSpaceNormalized(p4, p1, p11);
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
 			gl.glTexCoord2f(0.0f, 0.0f);
@@ -384,56 +384,54 @@ public class ExtrudedFaceDraw extends Draw {
 			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
 			gl.glTexCoord2f(0.0f, 1.0f);
 			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
-			
+
 			gl.glEnd();
-			
+
 			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glDisable(GL.GL_COLOR_MATERIAL);
-			
-			
+
 			colors = new float[3];
 			Color.white.getRGBColorComponents(colors);
 			gl.glColor3f(colors[0], colors[1], colors[2]);
 			gl.glBegin(GL.GL_LINES);
-			
+
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
-		
+
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
-			
+
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
 			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
-			
+
 			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
-			
+
 			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
 			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
-		
+
 			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
 			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
-			
+
 			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
 			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
-			
+
 			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
 			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
-			
+
 			gl.glVertex3d(p1.getX(), p1.getY(), p1.getZ());
 			gl.glVertex3d(p11.getX(), p11.getY(), p11.getZ());
-			
+
 			gl.glVertex3d(p2.getX(), p2.getY(), p2.getZ());
 			gl.glVertex3d(p12.getX(), p12.getY(), p12.getZ());
-			
+
 			gl.glVertex3d(p4.getX(), p4.getY(), p4.getZ());
 			gl.glVertex3d(p14.getX(), p14.getY(), p14.getZ());
-			
+
 			gl.glVertex3d(p3.getX(), p3.getY(), p3.getZ());
 			gl.glVertex3d(p13.getX(), p13.getY(), p13.getZ());
-			
-			
+
 			gl.glEnd();
 		}
 	}

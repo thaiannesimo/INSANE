@@ -142,10 +142,11 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 		}
 	}
 
-	/* Rotates.
-	 * 
+	/**
+	 * Rotates.
+	 * @param angles angles
 	 * @param p3d p3d
-	 * @return rotated point
+	 * @return ipoint3d.
 	 */
 	protected IPoint3d rotate(double[] angles, IPoint3d p3d) {
 		GeometricTransformation trans = new GeometricTransformation();
@@ -167,7 +168,7 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 
 		return p;
 	}
-	
+
 	/**
 	 * Return the IView.
 	 * @return the view the IView.
@@ -364,10 +365,10 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	public int getOrientation() {
 		return orientation;
 	}
-	
+
 	/** {@inheritDoc} */
 	public void setOrientation(int orient) {
 		this.orientation = orient;
 	}
-	
+
 }

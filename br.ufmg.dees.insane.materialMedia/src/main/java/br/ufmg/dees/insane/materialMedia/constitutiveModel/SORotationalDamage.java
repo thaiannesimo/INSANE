@@ -48,16 +48,16 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class SORotationalDamage extends ScalarDamageConstitutiveModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
-	private SORotationalDamageFilter filter; 
+
+	private SORotationalDamageFilter filter;
 
 	/**
-	 * The default constructor. 
+	 * The default constructor.
 	 */
 	public SORotationalDamage() {
-		filter = new SORotationalDamageFilter(); 
+		filter = new SORotationalDamageFilter();
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
@@ -125,35 +125,37 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 		IMatrix strainEigenvalues = new IMatrix(values);
 		cv.put(SLFOCMSODamageDeBorstFilter.STRAIN_EIGENVALUES, strainEigenvalues);
 		cv.put(SLFOCMSODamageDeBorstFilter.LOCAL_STRAINS, strainEigenvalues);
-		
+
 		IMatrix ev = new IMatrix(ievd.getV());
 		ev.transpose();
 		IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
 		cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
-		
-//		IVector eigenvalues = am.getPrincipalValues(e);
-//		// Getting the maximum positive eigenvalue
-//		double evCur = eigenvalues.getElement(0);
-//		for (int i = 0; i < eigenvalues.getSize(); i++) {
-//			double v = eigenvalues.getElement(i);
-//			if (evCur <= v && v > 0.0) {
-//				evCur = v;
-//			}
-//		}
-//		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, am.getActiveInternalVariablesTensor(eigenvalues));
-//		cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, am.getActiveInternalVariablesTensor(eigenvalues));
-//
-//		IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
-//		cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
-		
+
+		// IVector eigenvalues = am.getPrincipalValues(e);
+		// // Getting the maximum positive eigenvalue
+		// double evCur = eigenvalues.getElement(0);
+		// for (int i = 0; i < eigenvalues.getSize(); i++) {
+		// double v = eigenvalues.getElement(i);
+		// if (evCur <= v && v > 0.0) {
+		// evCur = v;
+		// }
+		// }
+		// cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES,
+		// am.getActiveInternalVariablesTensor(eigenvalues));
+		// cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS,
+		// am.getActiveInternalVariablesTensor(eigenvalues));
+		//
+		// IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
+		// cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
+
 		this.getEquivalentStrain().setVariables(cv);
 		double eqvStrain = this.getEquivalentStrain().getEquivalentStrain();
 		cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
 
 		// Getting the maximum positive eigenvalue
-		double evCur = strainEigenvalues.getElement(0,0);
+		double evCur = strainEigenvalues.getElement(0, 0);
 		for (int i = 0; i < strainEigenvalues.getNumCol(); i++) {
-			double v = strainEigenvalues.getElement(i,i);
+			double v = strainEigenvalues.getElement(i, i);
 			if (evCur <= v && v > 0.0) {
 				evCur = v;
 			}
@@ -195,9 +197,9 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 
 		cv.put("IS_LOADING", new Boolean(true));
 
-		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIV,nIV));
-		previous.put(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES, new IMatrix(nIV,nIV));
-		previous.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IMatrix(nIV,nIV));
+		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIV, nIV));
+		previous.put(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES, new IMatrix(nIV, nIV));
+		previous.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IMatrix(nIV, nIV));
 		previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
 		previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
 		previous.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(false));
@@ -208,14 +210,14 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((ExponentialDamage) mat).getDamageT(0.0));
 
 		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
-		
+
 		previous.put(ScalarDamageConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
 		previous.put(ScalarDamageConstitutiveModel.KAPPA, k0);
 
 		cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
-		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIV,nIV));
-		cv.put(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES, new IMatrix(nIV,nIV));
-		cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IMatrix(nIV,nIV));
+		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES, new IMatrix(nIV, nIV));
+		cv.put(ScalarDamageConstitutiveModel.STRESS_EIGENVALUES, new IMatrix(nIV, nIV));
+		cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, new IMatrix(nIV, nIV));
 		cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
 		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, new Double(0.0));
 		cv.put(ScalarDamageConstitutiveModel.TDAMAGE, new Double(0.0));
@@ -241,8 +243,8 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 	}
 
 	/**
-	 * Checks the AnalysisModel and Material of the constitutiveModel owner, and
-	 * throws the exception, if necessary.
+	 * Checks the AnalysisModel and Material of the constitutiveModel owner, and throws the
+	 * exception, if necessary.
 	 * @param am The AnalysisModel to check.
 	 * @param mat The Material to check.
 	 * @throws Exception An Exception can be thrown

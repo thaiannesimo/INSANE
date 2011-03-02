@@ -51,6 +51,9 @@ public class NonLocalFemModel extends FemModel implements Serializable {
 	
 	private DistributionFunction distributionFunction;
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.model.femModel.FemModel#init()
+	 */
 	public void init() {
 		//initializing the model
 		super.init();

@@ -47,18 +47,22 @@ public class Steel extends Material implements Damagable {
 	/** The yielding stress of this Material.*/
 	public static final String YIELDING = "YIELDING";
 	
+	/** {@inheritDoc} */
 	public double getDamageS(double eps) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
 
+	/** {@inheritDoc} */
 	public double getDamageT(double eps) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
 
+	/** {@inheritDoc} */
 	public double getDamageS(double eps, double alpha, double betha, double ko) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
 
+	/** {@inheritDoc} */
 	public double getDamageT(double eps, double alpha, double betha, double ko) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
@@ -76,7 +80,8 @@ public class Steel extends Material implements Damagable {
 	public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
 		if (a instanceof OnePointConstModel) {
 			return true;
-		}if (a instanceof UCMSingleLoadingFunction) {
+		}
+		if (a instanceof UCMSingleLoadingFunction) {
 			return true;
 		}
 		return false;

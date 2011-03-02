@@ -60,18 +60,18 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * This class represents a unified constitutive model. 
- * @author Samuel Silva Penna  
+ * This class represents a unified constitutive model.
+ * @author Samuel Silva Penna
  * @since 12/05/2010
  */
 public class UnifiedConstitutiveModel extends ConstitutiveModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	public static final double ZERO = 0.000000001;
-	private UnifiedConstitutiveModelFilter filter; 
+	private UnifiedConstitutiveModelFilter filter;
 	private String label;
 
-	/**Constructs this Constitutive Model.*/
+	/** Constructs this Constitutive Model. */
 	public UnifiedConstitutiveModel() {
 
 	}
@@ -81,15 +81,18 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	public String getLabel() {
 		return label;
 	}
-	
-	public void setLabel(String label){
+
+	/**
+	 * @param label label.
+	 */
+	public void setLabel(String label) {
 		this.label = label;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs())); 
+		Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		return am.reduceToMatrix(secantOperator);
 	}
 
@@ -102,26 +105,26 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		pointCoords.setElement(1, 0, mpCoords.getY());
 		pointCoords.setElement(2, 0, mpCoords.getZ());
 		IMatrix l = cpm.getInternalVariableOperator(null, null, null, pointCoords);
-		
+
 		Tensor elasticTensor = this.filter.getElasticTensor(cpm, mat, cv);
-		
+
 		IMatrix c = new IMatrix(l.getNumCol(), l.getNumCol());
 		IMatrix aux = new IMatrix(l.getNumCol(), l.getNumRow());
-		
+
 		IMatrix matProps = mat.getPs(cpm.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
 		aux.mulTransposeLeft(l, cpm.reduceToMatrix(elasticTensor));
 		c.mul(aux, l);
 		cpm.modifyInternalVariableOperator(c, matProps);
 		return c;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		Tensor secantOperator = this.getFilter().getSecantTensor(am, mat, cv); 
+		Tensor secantOperator = this.getFilter().getSecantTensor(am, mat, cv);
 		IMatrix c = am.reduceToMatrix(secantOperator);
-		if(cv.containsKey(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX)){
-			IMatrix t = new IMatrix((IMatrix)cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
+		if (cv.containsKey(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX)) {
+			IMatrix t = new IMatrix((IMatrix) cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
 			IMatrix tt = new IMatrix(t);
 			tt.transpose();
 			tt.mul(c);
@@ -130,29 +133,29 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		}
 		return c;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCs(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
 		Tensor secantTensor = this.filter.getSecantTensor(cpm, mat, cv);
-		
+
 		IMatrix pointCoords = new IMatrix(3, 1);
 		IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
 		pointCoords.setElement(0, 0, mpCoords.getX());
 		pointCoords.setElement(1, 0, mpCoords.getY());
 		pointCoords.setElement(2, 0, mpCoords.getZ());
 		IMatrix l = cpm.getInternalVariableOperator(null, null, null, pointCoords);
-		
+
 		IMatrix cs = new IMatrix(l.getNumCol(), l.getNumCol());
 		IMatrix aux = new IMatrix(l.getNumCol(), l.getNumRow());
 		IMatrix matProps = mat.getPs(cpm.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
-		
+
 		aux.mulTransposeLeft(l, cpm.reduceToMatrix(secantTensor));
 		cs.mul(aux, l);
 		cpm.modifyInternalVariableOperator(cs, matProps);
 		return cs;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
@@ -163,26 +166,26 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
-		if(this.getFilter() instanceof ElastoPlasticConstitutiveModelFilter){
+		if (this.getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
 			((ElastoPlasticConstitutiveModelFilter) this.getFilter()).closestPointProjection(e, am, mat, cv, previous);
 			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
 			IVector stress = am.getActiveDualInternalVariablesVector(s.getTensor());
 			return stress;
-		} else if (this.getFilter() instanceof MLFICMBiDissipativeDamageModelFilter){
+		} else if (this.getFilter() instanceof MLFICMBiDissipativeDamageModelFilter) {
 			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
 			IVector stress = am.getActiveDualInternalVariablesVector(s.getTensor());
 			return stress;
-		} else if (this.getFilter() instanceof MLFICMVolumetricDamageModelFilter){
+		} else if (this.getFilter() instanceof MLFICMVolumetricDamageModelFilter) {
 			Tensor s = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRESS_TENSOR);
 			IVector stress = am.getActiveDualInternalVariablesVector(s.getTensor());
 			return stress;
-		}else {
+		} else {
 			IMatrix secantTensor = this.mountCs(am, mat, cv);
 			IVector stress = secantTensor.mul(e);
 			return stress;
 		}
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
@@ -191,25 +194,24 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		IVector stress = secantTensor.mul(e);
 		return stress;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 		this.getFilter().update(previous, cv);
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		this.getFilter().init(previous, cv, am, mat);
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {
 		this.getFilter().init(previous, cv, cpm, mat);
 	}
-
 
 	/** {@inheritDoc} */
 	@Override
@@ -222,7 +224,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	public int getNumberOfVariables() {
 		return this.getFilter().getNumberOfVariables();
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {
@@ -254,99 +256,110 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	public void setFilter(UnifiedConstitutiveModelFilter filter) {
 		this.filter = filter;
 	}
-	
-	public UnifiedConstitutiveModelFilter createFilter(String constModel){
-		//SLFICM: Single Loading Function Isotropic Constitutive Model
-		//MLFOCM: Multiple Loading Function Orthotropic Constitutive Model
+
+	/**
+	 * @param constModel the label of the constitutive model.
+	 * @return the filter.
+	 */
+	public UnifiedConstitutiveModelFilter createFilter(String constModel) {
+		// SLFICM: Single Loading Function Isotropic Constitutive Model
+		// MLFOCM: Multiple Loading Function Orthotropic Constitutive Model
 		UnifiedConstitutiveModelFilter filter = null;
-		if(constModel.equals("SLFICM_MazarsLemaitre")){
+		if (constModel.equals("SLFICM_MazarsLemaitre")) {
 			filter = new SLFICMMazarsLemaitre();
 			return filter;
-		} else if(constModel.equals("SLFICM_SimoJu")){
+		} else if (constModel.equals("SLFICM_SimoJu")) {
 			filter = new SLFICMSimoJu();
 			return filter;
-		} else if(constModel.equals("SLFICM_Ju")){
+		} else if (constModel.equals("SLFICM_Ju")) {
 			filter = new SLFICMJu();
 			return filter;
-		} else if(constModel.equals("SLFICM_NeilsenSchreyer")){
-			
-		} else if(constModel.equals("SLFICM_Lemaitre")){
-			
-		} else if(constModel.equals("SLFICM_Mazars")){
+		} else if (constModel.equals("SLFICM_NeilsenSchreyer")) {
+
+		} else if (constModel.equals("SLFICM_Lemaitre")) {
+
+		} else if (constModel.equals("SLFICM_Mazars")) {
 			filter = new SLFICMMazars();
 			return filter;
-		} else if(constModel.equals("SLFICM_DeVree")){
-			
-		} else if(constModel.equals("SLFICM_SIDamage_DeBorst")){
+		} else if (constModel.equals("SLFICM_DeVree")) {
+
+		} else if (constModel.equals("SLFICM_SIDamage_DeBorst")) {
 			filter = new SLFICMSIDamageDeBorstFilter();
 			return filter;
-		} else if(constModel.equals("SLFOCM_SODamage_DeBorst_PlaneStress")){
+		} else if (constModel.equals("SLFOCM_SODamage_DeBorst_PlaneStress")) {
 			filter = new SLFOCMSODamageDeBorstFilter();
 			return filter;
-		} else if(constModel.equals("SLFOCM_Kirchhoff_Plate")){
+		} else if (constModel.equals("SLFOCM_Kirchhoff_Plate")) {
 			filter = new SLFICMKirchhoffPlate();
 			return filter;
-		} else if(constModel.equals("SLFICM_ReissnerMindlin_Plate")){
+		} else if (constModel.equals("SLFICM_ReissnerMindlin_Plate")) {
 			filter = new SLFICMReissnerMindlinPlate();
 			return filter;
-		} else if(constModel.equals("SLFOCM_PseudoRankine_PlaneStress")){
+		} else if (constModel.equals("SLFOCM_PseudoRankine_PlaneStress")) {
 			filter = new SLFOCMPseudoRankinePlaneStress();
 			return filter;
-		} else if(constModel.equals("SLFOCM_PseudoRankine_PlaneStrain")){
+		} else if (constModel.equals("SLFOCM_PseudoRankine_PlaneStrain")) {
 			filter = new SLFOCMPseudoRankine();
 			return filter;
-		} else if(constModel.equals("SLFOCM_PseudoRankine_Axisymmetric")){
+		} else if (constModel.equals("SLFOCM_PseudoRankine_Axisymmetric")) {
 			filter = new SLFOCMPseudoRankine();
 			return filter;
-		} else if(constModel.equals("SLFOCM_PseudoRankine_Solid")){
+		} else if (constModel.equals("SLFOCM_PseudoRankine_Solid")) {
 			filter = new SLFOCMPseudoRankine();
 			return filter;
-		} else if(constModel.equals("SLFOCM_SpaceFrame")){
+		} else if (constModel.equals("SLFOCM_SpaceFrame")) {
 			filter = new SLFOCMSpaceFrameFilter();
 			return filter;
-		} else if(constModel.equals("MLFICM_BD_DamageModel")){ 
-			// MLFICMBiDissipativeDamageModel = Multiple Loading Function Isotropic Constitutive Model 
+		} else if (constModel.equals("MLFICM_BD_DamageModel")) {
+			// MLFICMBiDissipativeDamageModel = Multiple Loading Function Isotropic Constitutive
+			// Model
 			filter = new MLFICMBiDissipativeDamageModelFilter();
 			return filter;
-		} else if(constModel.equals("MLFICM_Volumetric_DamageModel")){ 
+		} else if (constModel.equals("MLFICM_Volumetric_DamageModel")) {
 			filter = new MLFICMVolumetricDamageModelFilter();
 			return filter;
-		} else if(constModel.equals("MLFICM_Volumetric_Deviatoric_DamageModel")){ 
+		} else if (constModel.equals("MLFICM_Volumetric_Deviatoric_DamageModel")) {
 			filter = new MLFICMVolumetricDeviatoricDamageModelFilter();
 			return filter;
-		} else if(constModel.equals("MLFOCM_SCM_FD_PlaneStress")){ 
-			// MLFOCM_SCM_FD_PlaneStress = Multiple Loading Function Orthotropic Constitutive Model Fixed Direction PlaneStress
+		} else if (constModel.equals("MLFOCM_SCM_FD_PlaneStress")) {
+			// MLFOCM_SCM_FD_PlaneStress = Multiple Loading Function Orthotropic Constitutive Model
+			// Fixed Direction PlaneStress
 			filter = new MLFOCMFixedSCPlaneStressFilter();
 			return filter;
-		} else if(constModel.equals("MLFOCM_SCM_FD_PlaneStrain")){ 
-			// MLFOCM_SCM_FD_PlaneStrain = Multiple Loading Function Orthotropic Constitutive Model Fixed Direction Plane Strain
+		} else if (constModel.equals("MLFOCM_SCM_FD_PlaneStrain")) {
+			// MLFOCM_SCM_FD_PlaneStrain = Multiple Loading Function Orthotropic Constitutive Model
+			// Fixed Direction Plane Strain
 			filter = new MLFOCMFixedSCPlaneStrainFilter();
 			return filter;
-		} else if(constModel.equals("MLFOCM_SCM_FD_Axisymmetric")){ 
-			// MLFOCM_SCM_FD_Axisymmetric = Multiple Loading Function Orthotropic Constitutive Model Fixed Direction Axisymmetric
+		} else if (constModel.equals("MLFOCM_SCM_FD_Axisymmetric")) {
+			// MLFOCM_SCM_FD_Axisymmetric = Multiple Loading Function Orthotropic Constitutive Model
+			// Fixed Direction Axisymmetric
 			filter = new MLFOCMFixedSCAxisymmetricFilter();
 			return filter;
-		} else if(constModel.equals("MLFOCM_SCM_FD_Solid")){ 
-			// MLFOCM_SCM_FD_Solid = Multiple Loading Function Orthotropic Constitutive Model Fixed Direction Solid
+		} else if (constModel.equals("MLFOCM_SCM_FD_Solid")) {
+			// MLFOCM_SCM_FD_Solid = Multiple Loading Function Orthotropic Constitutive Model Fixed
+			// Direction Solid
 			filter = new MLFOCMFixedSCSolidFilter();
 			return filter;
-		} else if(constModel.equals("MLFOCM_SCM_FD_KirchhoffPlate")){ 
-			// MLFOCM_SCM_FD_Plate = Multiple Loading Function Orthotropic Constitutive Model Fixed Direction Plate
+		} else if (constModel.equals("MLFOCM_SCM_FD_KirchhoffPlate")) {
+			// MLFOCM_SCM_FD_Plate = Multiple Loading Function Orthotropic Constitutive Model Fixed
+			// Direction Plate
 			filter = new MLFOCMKirchhoffPlateFilter();
 			return filter;
-		} else if(constModel.equals("MLFOCM_SCM_FD_ReissnerMindlinPlate")){ 
-			// MLFOCM_SCM_FD_Plate = Multiple Loading Function Orthotropic Constitutive Model Fixed Direction Plate
+		} else if (constModel.equals("MLFOCM_SCM_FD_ReissnerMindlinPlate")) {
+			// MLFOCM_SCM_FD_Plate = Multiple Loading Function Orthotropic Constitutive Model Fixed
+			// Direction Plate
 			filter = new MLFOCMReissnerMindlinPlateFilter();
 			return filter;
-		} else if(constModel.equals("MLFOCM_PrattBazantMicroplane")){
-			
-		} else if(constModel.equals("SLFOCM_Plasticity_VonMises")){
+		} else if (constModel.equals("MLFOCM_PrattBazantMicroplane")) {
+
+		} else if (constModel.equals("SLFOCM_Plasticity_VonMises")) {
 			filter = new SLFEPCMVonMises();
 			return filter;
-		} else{
+		} else {
 			filter = null;
 		}
-		
+
 		return null;
 	}
 

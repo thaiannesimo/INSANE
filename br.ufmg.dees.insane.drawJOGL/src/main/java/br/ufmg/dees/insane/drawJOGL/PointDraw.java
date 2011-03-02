@@ -50,8 +50,7 @@ public class PointDraw extends Draw {
 	private int tol = 20;
 	private int label;
 	private boolean isSelected = false;
-	
-	
+
 	/**
 	 * The constructor of this class.
 	 * @param point the point.
@@ -77,7 +76,7 @@ public class PointDraw extends Draw {
 
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
-		if(!isSelected){
+		if (!isSelected) {
 			gl.glLoadName(label);
 			gl.glPointSize(size);
 			gl.glBegin(GL.GL_POINTS);
@@ -90,41 +89,40 @@ public class PointDraw extends Draw {
 			gl.glVertex3d(x, y, z);
 			gl.glEnd();
 			gl.glFlush();
-		} else{
-			
+		} else {
+
 		}
-		
-		
+
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public boolean contains(Point p) {
 		shape = new Polygon();
-		
+
 		Point pv = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(point);
-	
+
 		shape.addPoint(pv.x + tol, pv.y + tol);
 		shape.addPoint(pv.x + tol, pv.y - tol);
 		shape.addPoint(pv.x - tol, pv.y - tol);
 		shape.addPoint(pv.x - tol, pv.y + tol);
-				
+
 		return shape.contains(p);
 	}
-	
+
 	/** {@inheritDoc} */
-	
+
 	public boolean contains(IPoint3d p) {
 		boolean control = false;
-		
+
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
 		Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 1, auxView.y + tol);
 		IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
 		double delta = aux.distance(aux2) / 2.0;
-		
+
 		GeneralPath gp = new GeneralPath();
-			
+
 		gp.moveTo(point.getX() + delta, point.getY() + delta);
 		gp.lineTo(point.getX() + delta, point.getY() - delta);
 		gp.lineTo(point.getX() - delta, point.getY() - delta);
@@ -133,14 +131,12 @@ public class PointDraw extends Draw {
 		if (gp.contains(p.getX(), p.getY())) {
 			if ((point.getZ() - delta <= p.getZ()) && (point.getZ() + delta >= p.getZ())) {
 				control = true;
-			}		
+			}
 		}
-		
-		
-		
+
 		return control;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Rectangle getBounds() {
 		// TODO Auto-generated method stub
@@ -190,7 +186,7 @@ public class PointDraw extends Draw {
 	public void setSize(int size) {
 		this.size = size;
 	}
-	
+
 	/**
 	 * Return the IPoint3d.
 	 * @return the point the IPoint3d.

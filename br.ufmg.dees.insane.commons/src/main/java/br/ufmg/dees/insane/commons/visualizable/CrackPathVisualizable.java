@@ -45,13 +45,16 @@ public class CrackPathVisualizable implements Visualizable, Serializable {
 	private Color labelColor;
 	private boolean isOn;
 	private boolean isCrackOn;
-	
-	public CrackPathVisualizable(){
+
+	/**
+	 * The constructor of this class..
+	 */
+	public CrackPathVisualizable() {
 		setDefault();
 	}
-	
-/** {@inheritDoc} */
-	
+
+	/** {@inheritDoc} */
+
 	public void setDefault() {
 		color = Color.WHITE;
 		label = "";
@@ -59,70 +62,152 @@ public class CrackPathVisualizable implements Visualizable, Serializable {
 		isOn = true;
 		isCrackOn = true;
 	}
-	
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#getColor()
+	 * @return color.
+	 */
 	public Color getColor() {
 		return color;
 	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#getLabel()
+	 * @return label.
+	 */
 	public String getLabel() {
 		return label;
 	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#getLabelColor()
+	 * @return color.
+	 */
 	public Color getLabelColor() {
 		// TODO Auto-generated method stub
 		return labelColor;
 	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#getLabelFontType()
+	 * @return font
+	 */
 	public String getLabelFontType() {
 		// TODO Auto-generated method stub
 		return null;
 	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#getLabelSize()
+	 * @return int.
+	 */
 	public int getLabelSize() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#getLabelStyle()
+	 * @return byte.
+	 */
 	public byte getLabelStyle() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#isLabelOn()
+	 * @return true or false
+	 */
 	public boolean isLabelOn() {
 		// TODO Auto-generated method stub
 		return false;
 	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#isOn()
+	 * @return true or false
+	 */
 	public boolean isOn() {
 		return isOn;
 	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#setColor(java.awt.Color)
+	 * @param color color.
+	 */
 	public void setColor(Color color) {
 		this.color = color;
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#setIsOn(boolean)
+	 * @param isOn true or false.
+	 */
 	public void setIsOn(boolean isOn) {
-		
-	}
-	public void setLabel(String label) {
-		
-	}
-	public void setLabelColor(Color color) {
-		
-	}
-	public void setLabelFontType(String font) {
-		
-	}
-	public void setLabelOn(boolean isOn) {
-		
-	}
-	public void setLabelSize(int size) {
-		
-	}
-	public void setLabelStyle(byte style) {
-		
+
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#setLabel(java.lang.String)
+	 * @param label label.
+	 */
+	public void setLabel(String label) {
+
+	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#setLabelColor(java.awt.Color)
+	 * @param color color
+	 */
+	public void setLabelColor(Color color) {
+
+	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#setLabelFontType(java.lang.String)
+	 * @param font font.
+	 */
+	public void setLabelFontType(String font) {
+
+	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#setLabelOn(boolean)
+	 * @param isOn true or false.
+	 */
+	public void setLabelOn(boolean isOn) {
+
+	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#setLabelSize(int)
+	 * @param size int
+	 */
+	public void setLabelSize(int size) {
+
+	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.visualizable.Visualizable#setLabelStyle(byte)
+	 * @param style byte.
+	 */
+	public void setLabelStyle(byte style) {
+
+	}
+
+	/**
+	 * @return true or false.
+	 */
 	public boolean isCrackOn() {
 		return isCrackOn;
 	}
 
+	/**
+	 * @param isCrackOn true or false.
+	 */
 	public void setCrackOn(boolean isCrackOn) {
 		this.isCrackOn = isCrackOn;
 	}
-
-	
 
 } // End Of This Class

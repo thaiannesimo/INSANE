@@ -29,22 +29,20 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMBiDissipativeDamageModelFilter;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * This class represents a unified constitutive model with multiples loading function. 
- * @author Samuel Silva Penna  
+ * This class represents a unified constitutive model with multiples loading function.
+ * @author Samuel Silva Penna
  * @since 12/05/2010
  */
 public class UCMMLFBiDissipativeModel extends UnifiedConstitutiveModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/**Constructs this Constitutive Model.*/
+	/** Constructs this Constitutive Model. */
 	public UCMMLFBiDissipativeModel() {
 
 	}
@@ -52,40 +50,40 @@ public class UCMMLFBiDissipativeModel extends UnifiedConstitutiveModel implement
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-//		int jact = (Integer)cv.get(MLFICMBiDissipativeDamageModelFilter.J_ACT);
+		// int jact = (Integer)cv.get(MLFICMBiDissipativeDamageModelFilter.J_ACT);
 		IMatrix r;
-//		if(jact!=0){
-			Tensor tangentOperator; 
-			Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv)); 
-			Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
-			Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
-			Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv);
-			Tensor delta= new Tensor(damageGrad.mijVECnkl(loadingGrad));
-			Tensor deltaL = new Tensor(hardSoft.nmDOTnmijkl(delta));
-			tangentOperator =  new Tensor(secantOperator.add2(deltaL)); 
-			r = am.reduceToMatrix(tangentOperator); 
-//			IMatrix rt = new IMatrix(r);
-//			rt.transpose();
-//			r.add(rt);
-//			r.scale(0.5);
-			
-//			IMatrix	aux = am.reduceToMatrix(((MLFICMBiDissipativeDamageModelFilter)this.getFilter()).getTangentOperator(am, mat, cv)); 
-//			IMatrix rt1 = new IMatrix(aux);
-//			rt1.transpose();
-//			aux.add(rt1);
-//			aux.scale(0.5);
-//			r = aux;
+		// if(jact!=0){
+		Tensor tangentOperator;
+		Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv));
+		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(am, mat, cv));
+		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(am, mat, cv));
+		Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(am, mat, cv);
+		Tensor delta = new Tensor(damageGrad.mijVECnkl(loadingGrad));
+		Tensor deltaL = new Tensor(hardSoft.nmDOTnmijkl(delta));
+		tangentOperator = new Tensor(secantOperator.add2(deltaL));
+		r = am.reduceToMatrix(tangentOperator);
+		// IMatrix rt = new IMatrix(r);
+		// rt.transpose();
+		// r.add(rt);
+		// r.scale(0.5);
 
-//		}else{
-//			Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv)); 
-//			r = am.reduceToMatrix(secantOperator); 
-//		}
-		
+		// IMatrix aux =
+		// am.reduceToMatrix(((MLFICMBiDissipativeDamageModelFilter)this.getFilter()).getTangentOperator(am,
+		// mat, cv));
+		// IMatrix rt1 = new IMatrix(aux);
+		// rt1.transpose();
+		// aux.add(rt1);
+		// aux.scale(0.5);
+		// r = aux;
+
+		// }else{
+		// Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(am, mat, cv));
+		// r = am.reduceToMatrix(secantOperator);
+		// }
+
 		return r;
 	}
-	
-	
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {

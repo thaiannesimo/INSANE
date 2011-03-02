@@ -105,10 +105,8 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 	/**
 	 * Constructs a Concrete bilinear Material and sets its keys.
 	 * @param e0 e0
-	 * @param e2 e2
-	 * @param fc fc
-	 * @param ft ft
 	 * @param ni ni
+	 * @param ko ko
 	 */
 	public ExponentialDamage(double e0, double ni, double ko) {
 		this.setLabel("ExponentialDamage");
@@ -250,11 +248,7 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 		return w;
 	}
 	
-	/**
-	 * Return an specified secant material properties.
-	 * @param eps equivalente strain.
-	 * @return an secant material properties
-	 */
+	/** {@inheritDoc} */
 	public double getDamageS(double eps, double alpha, double betha, double ko) {
 		double w = 0;
 
@@ -278,11 +272,7 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 		return w;
 	}
 
-	/**
-	 * Return an specified tangent material properties.
-	 * @param eps equivalente strain.
-	 * @return an tangent material properties
-	 */
+	/** {@inheritDoc} */
 	public double getDamageT(double eps, double alpha, double betha, double ko) {
 		double w = 0;
 
@@ -309,8 +299,6 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
-//		ArrayList<ConstitutiveModel> constModels = new ArrayList<ConstitutiveModel>();
-//		constModels.add(new SODamage());
 		return null;
 	}
 

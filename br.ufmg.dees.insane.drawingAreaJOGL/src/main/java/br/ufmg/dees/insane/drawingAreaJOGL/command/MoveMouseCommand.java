@@ -57,7 +57,7 @@ public class MoveMouseCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-		((IViewJOGL)this.intFrame.getView()).getViewStateJOGL().setInAction(true);
+		((IViewJOGL) this.intFrame.getView()).getViewStateJOGL().setInAction(true);
 		IPoint3d p = new IPoint3d();
 		double th = p.getX();
 		double tv = p.getY();
@@ -87,8 +87,8 @@ public class MoveMouseCommand implements Command {
 			th = p.getX();
 			tv = p.getY();
 
-			double movX = -iniX + th+((IViewJOGL) intFrame.getView()).getViewStateJOGL().getTranslationX();
-			double movY = -iniY + tv+((IViewJOGL) intFrame.getView()).getViewStateJOGL().getTranslationY();
+			double movX = -iniX + th + ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getTranslationX();
+			double movY = -iniY + tv + ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getTranslationY();
 			// Using limits and reseting zoom
 			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslationX(movX);
 			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslationY(movY);

@@ -149,21 +149,21 @@ public class Solid extends AnalysisModel implements Serializable {
 		double gyz = e.getElement(5, 5);
 
 		// all non-zero elastic constants are set
-		c.setElement(0, 0, 1.0/ex);
-		c.setElement(0, 1, -vyx/ey);
-		c.setElement(0, 2, -vzx/ez);
+		c.setElement(0, 0, 1.0 / ex);
+		c.setElement(0, 1, -vyx / ey);
+		c.setElement(0, 2, -vzx / ez);
 
-		c.setElement(1, 0, -vxy/ex);
-		c.setElement(1, 1, 1.0/ ey);
-		c.setElement(1, 2, -vzy/ez);
+		c.setElement(1, 0, -vxy / ex);
+		c.setElement(1, 1, 1.0 / ey);
+		c.setElement(1, 2, -vzy / ez);
 
-		c.setElement(2, 0, -vxz/ex);
-		c.setElement(2, 1, -vyz/ey);
-		c.setElement(2, 2,  1.0/ ey);
+		c.setElement(2, 0, -vxz / ex);
+		c.setElement(2, 1, -vyz / ey);
+		c.setElement(2, 2, 1.0 / ey);
 
-		c.setElement(3, 3, 1.0/gxy);
-		c.setElement(4, 4, 1.0/gxz);
-		c.setElement(5, 5, 1.0/gyz);
+		c.setElement(3, 3, 1.0 / gxy);
+		c.setElement(4, 4, 1.0 / gxz);
+		c.setElement(5, 5, 1.0 / gyz);
 
 		return c;
 	}
@@ -190,33 +190,33 @@ public class Solid extends AnalysisModel implements Serializable {
 		double gyz = e.getElement(5, 5);
 
 		// all non-zero elastic constants are set
-		c.setElement(0, 0, 1.0/ex);
-		c.setElement(1, 1, -vyx/ey);
-		c.setElement(2, 2, -vzx/ez);
+		c.setElement(0, 0, 1.0 / ex);
+		c.setElement(1, 1, -vyx / ey);
+		c.setElement(2, 2, -vzx / ez);
 
-		c.setElement(3, 3, -vxy/ex);
-		c.setElement(4, 4, 1.0/ ey);
-		c.setElement(5, 5, -vzy/ez);
+		c.setElement(3, 3, -vxy / ex);
+		c.setElement(4, 4, 1.0 / ey);
+		c.setElement(5, 5, -vzy / ez);
 
-		c.setElement(6, 6, -vxz/ex);
-		c.setElement(7, 7, -vyz/ey);
-		c.setElement(8, 8,  1.0/ ey);
+		c.setElement(6, 6, -vxz / ex);
+		c.setElement(7, 7, -vyz / ey);
+		c.setElement(8, 8, 1.0 / ey);
 
-		c.setElement(0, 4, 1.0/gxy);
-		c.setElement(1, 3, 1.0/gxy);
-		c.setElement(4, 0, 1.0/gxy);
-		c.setElement(3, 1, 1.0/gxy);
-		
-		c.setElement(0, 8, 1.0/gxz);
-		c.setElement(2, 6, 1.0/gxz);
-		c.setElement(8, 0, 1.0/gxz);
-		c.setElement(6, 2, 1.0/gxz);
-		
-		c.setElement(4, 8, 1.0/gyz);
-		c.setElement(5, 7, 1.0/gyz);
-		c.setElement(8, 4, 1.0/gyz);
-		c.setElement(7, 5, 1.0/gyz);
-		
+		c.setElement(0, 4, 1.0 / gxy);
+		c.setElement(1, 3, 1.0 / gxy);
+		c.setElement(4, 0, 1.0 / gxy);
+		c.setElement(3, 1, 1.0 / gxy);
+
+		c.setElement(0, 8, 1.0 / gxz);
+		c.setElement(2, 6, 1.0 / gxz);
+		c.setElement(8, 0, 1.0 / gxz);
+		c.setElement(6, 2, 1.0 / gxz);
+
+		c.setElement(4, 8, 1.0 / gyz);
+		c.setElement(5, 7, 1.0 / gyz);
+		c.setElement(8, 4, 1.0 / gyz);
+		c.setElement(7, 5, 1.0 / gyz);
+
 		return c;
 	}
 	
@@ -334,7 +334,7 @@ public class Solid extends AnalysisModel implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
-		IMatrix s = new IMatrix(6,6);
+		IMatrix s = new IMatrix(6, 6);
 		s.setZero();
 		
 		s.setElement(0, 0, tensor.getElement(0, 0));

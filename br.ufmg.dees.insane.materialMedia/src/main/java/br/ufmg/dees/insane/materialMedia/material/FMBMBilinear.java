@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
-/** 
+/**
  * A class representing Fracture Mechanics Based Material Bilinear.
- * @author Samuel Silva Penna  
+ * @author Samuel Silva Penna
  * @since 12/06/2008
  */
 public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Damagable, Serializable {
@@ -63,7 +63,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Dam
 		this.setMaterialValues(Material.POISSON, ni);
 	}
 
-	/**{@inheritDoc} */
+	/** {@inheritDoc} */
 	@Override
 	protected double getPt(double e11) {
 		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
@@ -118,8 +118,8 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Dam
 
 		return x;
 	}
-	
-	/**{@inheritDoc} */
+
+	/** {@inheritDoc} */
 	public double getDamageT(double e11) {
 		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
@@ -143,7 +143,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Dam
 				x = 0.0;
 			}
 			if (e11 > et) {
-				x = (ft*(e11-eut))/(e0*(e11*e11)*(et-eut))  - ((ft)/(e0*e11*(et-eut)));
+				x = (ft * (e11 - eut)) / (e0 * (e11 * e11) * (et - eut)) - ((ft) / (e0 * e11 * (et - eut)));
 			}
 
 			if (Math.abs(e11) > eut) {
@@ -159,7 +159,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Dam
 				x = 0.0;
 			}
 			if (Math.abs(e11) > ec) {
-				x = (e2/(e0*(-e11))) - (e2*((-e11)+ec*((e0/e2)+1.0)))/(e0*((-e11)*(-e11)));
+				x = (e2 / (e0 * (-e11))) - (e2 * ((-e11) + ec * ((e0 / e2) + 1.0))) / (e0 * ((-e11) * (-e11)));
 			}
 			if (Math.abs(e11) > euc) {
 				x = 0.0;
@@ -169,11 +169,11 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Dam
 		if (e11 == 0.0) {
 			x = 0.0;
 		}
-		
+
 		return x;
 	}
-	
-	/**{@inheritDoc} */
+
+	/** {@inheritDoc} */
 	@Override
 	protected double getPs(double e11) {
 		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
@@ -230,8 +230,8 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Dam
 
 		return x;
 	}
-	
-	/**{@inheritDoc} */
+
+	/** {@inheritDoc} */
 	public double getDamageS(double e11) {
 		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();

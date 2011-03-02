@@ -58,16 +58,16 @@ public class FaceDraw extends Draw {
 	private Polygon shape;
 	private LinkedList<Vertex> verticesList;
 	private double[] normal = new double[3];
-	
+
 	// Atributos
-	private int idTexture[];
+	private int[] idTexture;
 	private int width, height;
 	private BufferedImage image;
 	private TextureData td;
 	private Buffer buffer;
-	boolean pass = true;
-	boolean texture = false;
-	
+	private boolean pass = true;
+	private boolean texture = false;
+
 	/**
 	 * The constructor of this class.
 	 * @param verticesList the face vertices.
@@ -79,7 +79,7 @@ public class FaceDraw extends Draw {
 		this.setView(view);
 		this.setRepresents(represents);
 	}
-	
+
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
 		if (texture) {
@@ -162,8 +162,8 @@ public class FaceDraw extends Draw {
 
 		} else {
 			gl.glRenderMode(GL.GL_RENDER);
-//			float position[] = { 0.0f, 3.0f, 3.0f, 0.0f };
-//			float local_view[] = { 0.0f };
+			// float position[] = { 0.0f, 3.0f, 3.0f, 0.0f };
+			// float local_view[] = { 0.0f };
 
 			// gl.glEnable(GL.GL_DEPTH_TEST);
 			// gl.glDepthFunc(GL.GL_LESS);
@@ -204,6 +204,9 @@ public class FaceDraw extends Draw {
 		}
 	}
 
+	/**
+	 * @param fileName image
+	 */
 	public void loadImage(String fileName) {
 		// Tenta carregar o arquivo
 		image = null;
@@ -221,36 +224,36 @@ public class FaceDraw extends Draw {
 		// ...e obtém um ByteBuffer a partir dela
 		buffer = (Buffer) td.getBuffer();
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public boolean contains(Point p) {
 		shape = new Polygon();
 		double[] xcoords = new double[verticesList.size()];
 		double[] ycoords = new double[verticesList.size()];
-		
+
 		for (int i = 0; i < verticesList.size(); i++) {
 			IPoint3d p3d = verticesList.get(i).getCoords();
 			xcoords[i] = p3d.getX();
 			ycoords[i] = p3d.getY();
 		}
-		
+
 		return ComputationalGeometry.pointInPolygon(p, shape);
 	}
-	
+
 	/** {@inheritDoc} */
 	public boolean contains(IPoint3d p) {
 		GeneralPath gp = new GeneralPath();
 		gp.moveTo(verticesList.get(0).getCoords().getX(), verticesList.get(0).getCoords().getY());
 		for (int i = 1; i < verticesList.size(); i++) {
 			IPoint3d pp = verticesList.get(i).getCoords();
-			gp.lineTo(pp.getX(), pp.getY());			
+			gp.lineTo(pp.getX(), pp.getY());
 		}
 		gp.closePath();
-			
-		return gp.contains(p.getX(), p.getY());			
+
+		return gp.contains(p.getX(), p.getY());
 	}
-	
+
 	/**
 	 * Returns the draw bounds in device units.
 	 * @return the draw bounds
@@ -270,7 +273,7 @@ public class FaceDraw extends Draw {
 		// TODO Auto-generated method stub
 		return 0;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Shape getRotatedBounds() {
 		// TODO Auto-generated method stub
@@ -281,7 +284,7 @@ public class FaceDraw extends Draw {
 	public void setLocation(Point loc) {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public void setOrientation(int orient) {
 		// TODO Auto-generated method stub
@@ -302,7 +305,7 @@ public class FaceDraw extends Draw {
 	public void setVerticesList(LinkedList<Vertex> verticesList) {
 		this.verticesList = verticesList;
 	}
-	
+
 	/**
 	 * Return the double[].
 	 * @return the normal the double[].

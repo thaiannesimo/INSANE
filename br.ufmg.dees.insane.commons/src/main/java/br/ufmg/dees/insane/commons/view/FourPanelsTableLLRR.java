@@ -88,7 +88,8 @@ public class FourPanelsTableLLRR extends Container {
      * @param parent the table container of the dialog
      * @param leftList1 the list of labels of the left panel 1
      * @param leftList2 the list of labels of the left panel 2
-     * @param compType the type of component to the right panel
+     * @param compType1 the type of component to the right panel
+     * @param compType2 the type of component to the right panel
      */
     public FourPanelsTableLLRR(JComponent parent, ArrayList<String> leftList1, ArrayList<String> leftList2, int compType1, int compType2) {
     	this.parent = parent;
@@ -156,9 +157,10 @@ public class FourPanelsTableLLRR extends Container {
      * A method to set the table's header.
      * @param leftHeader1 the left table 1 header
      * @param leftHeader2 the left table 2 header
-     * @param rightHeader the right table header
+     * @param rightHeader1 the right table header
+     * @param rightHeader2 the right table header
      */
-    public void setHeader(String leftHeader1, String leftHeader2, String rightHeader1, String rightHeader2 ) {
+	public void setHeader(String leftHeader1, String leftHeader2, String rightHeader1, String rightHeader2) {
     	this.leftHeader1 = leftHeader1;
     	this.leftHeader2 = leftHeader2;
     	this.rightHeader1 = rightHeader1;

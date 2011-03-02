@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 public class IsotropicConstitutiveModelFilter extends UnifiedConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	public static final String SDAMAGE = "SDAMAGE";
 
 	public static final String TDAMAGE = "TDAMAGE";
@@ -60,17 +60,17 @@ public class IsotropicConstitutiveModelFilter extends UnifiedConstitutiveModelFi
 	 * @param cv The constitutives variables.
 	 * @return the secant tensor.
 	 */
-	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
-		Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs())); 
+	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		return secantOperator;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-		double damage = (Double)cv.get(IsotropicConstitutiveModelFilter.SDAMAGE);
-		Tensor secantTensor = new Tensor(elasticTensor.scale(1.0-damage));
+		double damage = (Double) cv.get(IsotropicConstitutiveModelFilter.SDAMAGE);
+		Tensor secantTensor = new Tensor(elasticTensor.scale(1.0 - damage));
 		return secantTensor;
 	}
-	
+
 }

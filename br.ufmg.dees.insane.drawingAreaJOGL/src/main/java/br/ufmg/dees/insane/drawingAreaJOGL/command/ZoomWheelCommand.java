@@ -36,20 +36,21 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 public class ZoomWheelCommand implements Command {
 
 	private final InternalInterface parent;
-	
-	/** Creates new GridCommand.
+
+	/**
+	 * Creates new GridCommand.
 	 * @param parent The parent InternalInterface
 	 */
-   public ZoomWheelCommand(InternalInterface parent) {
-        this.parent = parent;
-    }
-    
-   /** {@inheritDoc} */
+	public ZoomWheelCommand(InternalInterface parent) {
+		this.parent = parent;
+	}
+
+	/** {@inheritDoc} */
 	public void execute() {
-//		((IViewJOGL)this.parent.getView()).getViewStateJOGL().setInAction(true);
-		if(((IViewJOGL) parent.getView()).getDrawingAreaJOGL().isDistort()){
+		// ((IViewJOGL)this.parent.getView()).getViewStateJOGL().setInAction(true);
+		if (((IViewJOGL) parent.getView()).getDrawingAreaJOGL().isDistort()) {
 			double[] limits = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getLimitsDistort();
-			double w = Math.abs(limits[1]-limits[0]);
+			double w = Math.abs(limits[1] - limits[0]);
 			double[] newLimits = limits;
 
 			int wheelRotantion = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWheelRotation();
@@ -85,12 +86,12 @@ public class ZoomWheelCommand implements Command {
 			}
 			((IViewJOGL) parent.getView()).getViewStateJOGL().setLimits(newLimits);
 			((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setLimits(newLimits[0],newLimits[1],newLimits[2],newLimits[3],newLimits[4],newLimits[5]);
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setLimits(newLimits[0], newLimits[1], newLimits[2], newLimits[3], newLimits[4], newLimits[5]);
 		}
-//		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+		// ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
-//		((IViewJOGL)this.parent.getView()).getViewStateJOGL().setInAction(false);
-		
+		// ((IViewJOGL)this.parent.getView()).getViewStateJOGL().setInAction(false);
+
 	}
 
 	/** {@inheritDoc} */

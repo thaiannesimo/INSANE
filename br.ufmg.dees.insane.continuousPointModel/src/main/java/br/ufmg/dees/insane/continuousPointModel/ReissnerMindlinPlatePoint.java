@@ -278,7 +278,7 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
-		IMatrix s = new IMatrix(5,5);
+		IMatrix s = new IMatrix(5, 5);
 		s.setZero();
 		
 		s.setElement(0, 0, tensor.getElement(0, 0));

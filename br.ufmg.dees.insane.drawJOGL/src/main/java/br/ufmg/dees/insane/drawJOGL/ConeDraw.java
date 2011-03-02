@@ -43,50 +43,56 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since 2010
  */
 public class ConeDraw extends Draw {
-	
+
 	private double ray;
 	private double height;
 	private int precision;
 	private IPoint3d vo;
 	private IMatrix m;
-	
+
 	/**
 	 * The constructor of this class.
-	 * @param rep the object represented.
+	 * The constructor of this class.
+	 * @param ray r
+	 * @param height h
+	 * @param precision p
+	 * @param vo v
+	 * @param rep r
 	 */
-	public ConeDraw(double ray,  double height, int precision, IPoint3d vo, Object rep) {
+	public ConeDraw(double ray, double height, int precision, IPoint3d vo, Object rep) {
 		this.setRepresents(rep);
 		this.ray = ray;
 		this.height = height;
 		this.precision = precision;
 		this.vo = vo;
 	}
-	
+
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
 		ArrayList<IPoint3d> list = new ArrayList<IPoint3d>();
-	
+
 		if (this.getOrientation() > 0.0) {
-			this.height = -height;					
-		} 
+			this.height = -height;
+		}
 
 		for (double i = 0; i < 2 * Math.PI; i += (double) 2 * Math.PI / precision) {
 			IPoint3d p = new IPoint3d(vo.getX() + Math.cos(i) * ray, vo.getY() + height, vo.getZ() + Math.sin(i) * ray);
 			p = this.translate(p);
 			p = this.rotate(p);
 			p = this.translateBack(p);
-			
+
 			list.add(p);
 
-		//	System.out.println("p:" + " x: " + list.get(list.size() - 1).getX() + " y : " + list.get(list.size() - 1).getY() + " z : " + list.get(list.size() - 1).getZ());
+			// System.out.println("p:" + " x: " + list.get(list.size() - 1).getX() + " y : " +
+			// list.get(list.size() - 1).getY() + " z : " + list.get(list.size() - 1).getZ());
 		}
 
 		gl.glRenderMode(GL.GL_RENDER);
-		
+
 		gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 		gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 		gl.glEnable(GL.GL_COLOR_MATERIAL);
-		
+
 		gl.glPushMatrix();
 		gl.glPointSize(5);
 		float[] colorsB = new float[3];
@@ -95,14 +101,14 @@ public class ConeDraw extends Draw {
 
 		for (int i = 0; i < (list.size() - 1); i++) {
 			gl.glBegin(GL.GL_POLYGON);
-			
+
 			Vertex v3 = new Vertex("", vo);
 			Vertex v2 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
 			Vertex v1 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
-			
+
 			double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
-			
+
 			gl.glVertex3d(vo.getX(), vo.getY(), vo.getZ());
 			gl.glVertex3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ());
 			gl.glVertex3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ());
@@ -118,10 +124,10 @@ public class ConeDraw extends Draw {
 		gl.glEnd();
 
 		gl.glPopMatrix();
-		
-		gl.glDisable(GL.GL_LIGHT0);      	// Enable Default Light
-        gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
-        gl.glDisable(GL.GL_COLOR_MATERIAL); 
+
+		gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
+		gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
+		gl.glDisable(GL.GL_COLOR_MATERIAL);
 
 	}
 
@@ -137,8 +143,6 @@ public class ConeDraw extends Draw {
 		return null;
 	}
 
-
-
 	/** {@inheritDoc} */
 	public Shape getRotatedBounds() {
 		// TODO Auto-generated method stub
@@ -150,7 +154,6 @@ public class ConeDraw extends Draw {
 		// TODO Auto-generated method stub
 	}
 
-	
 	/**
 	 * @return the ray
 	 */
@@ -206,25 +209,27 @@ public class ConeDraw extends Draw {
 	public void setVo(IPoint3d vo) {
 		this.vo = vo;
 	}
-	
-	/** Transforms a point from global to local coordinate system.
+
+	/**
+	 * Transforms a point from global to local coordinate system.
 	 * @param point A point in global coordinate system
 	 * @return The point in global coordinate system.
 	 */
 	public IPoint3d rotate(IPoint3d point) {
-		
-		//System.out.println("p:" + " x: " + point.getX() + " y : " + point.getY() + " z : " + point.getZ());
-		
-		IPoint3d p = new IPoint3d(point.getX(), point.getY() , point.getZ());
+
+		// System.out.println("p:" + " x: " + point.getX() + " y : " + point.getY() + " z : " +
+		// point.getZ());
+
+		IPoint3d p = new IPoint3d(point.getX(), point.getY(), point.getZ());
 		IVector pVector = p.toVector();
-				
+
 		IMatrix rot = new IMatrix(this.getM());
-		
+
 		IVector temp = rot.mul(pVector);
-				
+
 		return (new IPoint3d(temp.getElement(0), temp.getElement(1), temp.getElement(2)));
 	}
-	
+
 	/**
 	 * Translates.
 	 * 
@@ -246,6 +251,7 @@ public class ConeDraw extends Draw {
 		IPoint3d pt = new IPoint3d(p.getX() + this.vo.getX(), p.getY() + this.vo.getY(), p.getZ() + this.vo.getZ());
 		return pt;
 	}
+
 	/**
 	 * @return the m
 	 */
