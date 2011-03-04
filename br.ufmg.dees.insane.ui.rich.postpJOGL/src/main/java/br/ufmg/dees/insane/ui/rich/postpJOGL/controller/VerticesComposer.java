@@ -272,8 +272,7 @@ public class VerticesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public boolean isOn() {
-		// TODO Auto-generated method stub
-		return false;
+		return this.vertexVisualizable.isOn();
 	}
 
 	/** {@inheritDoc} */

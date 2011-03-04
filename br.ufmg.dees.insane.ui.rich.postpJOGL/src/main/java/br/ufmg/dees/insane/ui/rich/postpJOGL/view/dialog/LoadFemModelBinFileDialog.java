@@ -54,6 +54,7 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
@@ -67,7 +68,6 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.LoadingSplashScreen;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -602,11 +602,11 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 			//intFrame.setModel(postpModel.getStepList().get(0));
 			owner.addInternalFrame(intFrame);
 			intFrame.toFront();
-			intFrame.getView().getController().fit();
+			((IViewJOGL)intFrame.getView()).getControllerJOGL().fit();
 
 			loadDialog.dispose();
-			((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
-			((PostpViewState) intFrame.getView().getViewState()).setAllStepsOpt(allStepsCheckBox.isSelected());
+			((PostpViewStateJOGL) ((IViewJOGL)intFrame.getView()).getViewStateJOGL()).setPath(fileChooser.getSelectedFile().getPath());
+			((PostpViewStateJOGL) ((IViewJOGL)intFrame.getView()).getViewStateJOGL()).setAllStepsOpt(allStepsCheckBox.isSelected());
 
 			// check if exists a model with the same name
 			if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
@@ -723,8 +723,8 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 			intFrame.getView().getController().fit();
 
 			loadDialog.dispose();
-			((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
-			((PostpViewState) intFrame.getView().getViewState()).setAllStepsOpt(allStepsCheckBox.isSelected());
+			((PostpViewStateJOGL) ((IViewJOGL)intFrame.getView()).getViewStateJOGL()).setPath(fileChooser.getSelectedFile().getPath());
+			((PostpViewStateJOGL) ((IViewJOGL)intFrame.getView()).getViewStateJOGL()).setAllStepsOpt(allStepsCheckBox.isSelected());
 
 			// check if exists a model with the same name
 			if (ModelList.getModelList().containsKey(postpModel.getLabel())) {

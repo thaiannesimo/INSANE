@@ -41,7 +41,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.MeshVisualizable;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -191,7 +190,7 @@ public class ModalAnalysisComposer implements Composable {
 	/** {@inheritDoc} */
 
 	public void display(GLAutoDrawable drawable) {
-		if (((PostpViewState) this.view.getViewState()).isAnimationActiveted()) {
+		if (((PostpViewStateJOGL) this.view.getViewStateJOGL()).isAnimationActiveted()) {
 			composeVertices(param);
 			composeEdges(param);
 			drawEdges(drawable);
