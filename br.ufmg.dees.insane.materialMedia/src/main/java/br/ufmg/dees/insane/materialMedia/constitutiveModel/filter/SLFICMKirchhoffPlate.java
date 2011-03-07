@@ -51,7 +51,6 @@ public class SLFICMKirchhoffPlate extends IsotropicConstitutiveModelFilter imple
 	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 	public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
 
-
 	/** Constructs this Constitutive Model. */
 	public SLFICMKirchhoffPlate() {
 
@@ -63,16 +62,16 @@ public class SLFICMKirchhoffPlate extends IsotropicConstitutiveModelFilter imple
 	 * @param cv The constitutives variables.
 	 * @return the secant tensor.
 	 */
-	public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv){
+	public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		double e0 = mat.getMaterialValues(ExponentialDamage.E0);
 		double v = mat.getMaterialValues(ExponentialDamage.POISSON);
 		double g0 = e0 / (2.0 * (1.0 + v));
-		
+
 		double coef = 1.0 / (1.0 - ((e0 * e0 * v * v) / (e0 * e0)));
 
 		Tensor secantTensor = new Tensor(4);
 		secantTensor.setElement(0, 0, e0);
-		secantTensor.setElement(1, 1, v * e0 );
+		secantTensor.setElement(1, 1, v * e0);
 		secantTensor.setElement(3, 3, v * e0);
 		secantTensor.setElement(4, 4, e0);
 		secantTensor.setElement(0, 4, (1 - ((e0 * e0 * v * v) / (e0 * e0))) * g0);
@@ -83,15 +82,15 @@ public class SLFICMKirchhoffPlate extends IsotropicConstitutiveModelFilter imple
 
 		return secantTensor;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = this.getElasticTensor(cpm, mat, cv);
-		double damage = (Double)cv.get(SLFICMKirchhoffPlate.SDAMAGE);
-		Tensor secantTensor = new Tensor(elasticTensor.scale(1.0-damage));
+		double damage = (Double) cv.get(SLFICMKirchhoffPlate.SDAMAGE);
+		Tensor secantTensor = new Tensor(elasticTensor.scale(1.0 - damage));
 		return secantTensor;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = new Tensor(this.getElasticTensor(new KirchhoffPlatePoint(), mat, cv));
@@ -104,18 +103,18 @@ public class SLFICMKirchhoffPlate extends IsotropicConstitutiveModelFilter imple
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor strainEigenvalues = new Tensor((Tensor) cv.get(SLFICMKirchhoffPlate.STRAIN_EIGENVALUES));
-		for(int i = 0;i<strainEigenvalues.getTensor().getNumCol();i++){
-			if(strainEigenvalues.getTensor().getElement(i,i)<0){
-				strainEigenvalues.getTensor().setElement(i, i,0);
+		for (int i = 0; i < strainEigenvalues.getTensor().getNumCol(); i++) {
+			if (strainEigenvalues.getTensor().getElement(i, i) < 0) {
+				strainEigenvalues.getTensor().setElement(i, i, 0);
 			}
 		}
-		
+
 		double eqvs = (Double) cv.get(SLFICMSIDamageDeBorstFilter.EQUIVALENT_STRAIN);
 		Tensor n;
 		if (eqvs > 0) {
 			n = new Tensor(strainEigenvalues.scale(1.0 / eqvs));
-		}else{
-			 n = new Tensor(2);
+		} else {
+			n = new Tensor(2);
 		}
 		return n;
 	}
@@ -127,17 +126,17 @@ public class SLFICMKirchhoffPlate extends IsotropicConstitutiveModelFilter imple
 		h.setElement(0, 0, dwdk);
 		return h;
 	}
-	
+
 	/**
-	 * @param strainTensor
-	 * @return
+	 * @param strainTensor strain.
+	 * @return eqv strain.
 	 */
 	private double getEquivalentStrain(Tensor strainTensor) {
 		double es = 0.0;
 		for (int i = 0; i < strainTensor.getTensor().getNumCol(); i++) {
-			double aux = strainTensor.getTensor().getElement(i,i);
+			double aux = strainTensor.getTensor().getElement(i, i);
 			if (aux > 0) {
-				aux = Math.pow(strainTensor.getTensor().getElement(i,i), 2);
+				aux = Math.pow(strainTensor.getTensor().getElement(i, i), 2);
 			} else {
 				aux = 0.0;
 			}
@@ -152,13 +151,13 @@ public class SLFICMKirchhoffPlate extends IsotropicConstitutiveModelFilter imple
 		Tensor strainTensor = new Tensor(2);
 		strainTensor.setTensor(cpm.getActiveInternalVariablesTensor(e));
 		cv.put(SLFICMKirchhoffPlate.STRAIN_TENSOR, strainTensor);
-		
+
 		Tensor strainEigenvalues = new Tensor(2);
 		IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(strainTensor.getTensor());
 		IMatrix values = r3.getD();
 		strainEigenvalues.setTensor(values);
 		cv.put(SLFICMKirchhoffPlate.STRAIN_EIGENVALUES, strainEigenvalues);
-		
+
 		double eqvs = this.getEquivalentStrain(strainEigenvalues);
 		cv.put(SLFICMKirchhoffPlate.EQUIVALENT_STRAIN, eqvs);
 
@@ -174,7 +173,7 @@ public class SLFICMKirchhoffPlate extends IsotropicConstitutiveModelFilter imple
 
 	/**
 	 * The method computes the unload law.
-	 * @param eigenvalues strain eigenvalues.
+	 * @param e strain eigenvalues.
 	 * @param am analysis model.
 	 * @param mat material.
 	 * @param cv constitutive variables.
@@ -182,8 +181,8 @@ public class SLFICMKirchhoffPlate extends IsotropicConstitutiveModelFilter imple
 	 */
 	protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double curEQVStrain = (Double) cv.get(SLFICMKirchhoffPlate.EQUIVALENT_STRAIN);
-		double curSDAMAGE = (Double)cv.get(SLFICMKirchhoffPlate.SDAMAGE);
-		double curTDAMAGE = (Double)cv.get(SLFICMKirchhoffPlate.TDAMAGE);
+		double curSDAMAGE = (Double) cv.get(SLFICMKirchhoffPlate.SDAMAGE);
+		double curTDAMAGE = (Double) cv.get(SLFICMKirchhoffPlate.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFICMKirchhoffPlate.SDAMAGE);
 
 		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
@@ -211,7 +210,7 @@ public class SLFICMKirchhoffPlate extends IsotropicConstitutiveModelFilter imple
 			curSDAMAGE = prevSDAMAGE;
 			curTDAMAGE = prevSDAMAGE;
 		} else {
-			//System.out.println("Tilt");
+			// System.out.println("Tilt");
 		}
 
 		cv.put(SLFICMKirchhoffPlate.LOADING_FUNCTION, f);

@@ -141,9 +141,9 @@ public class SOFixedDamageFilter extends ConstitutiveModelFilter implements Seri
 	 */
 	public IMatrix getEPTTangetOperator(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		IMatrix material = ((ExponentialDamage) mat).getPs();
-		double enn = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(0,0);
-		double ess = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(1,1);
-		double ens = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(0,1)*2.0;
+		double enn = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(0, 0);
+		double ess = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(1, 1);
+		double ens = ((IMatrix) cv.get(ScalarDamageConstitutiveModel.LOCAL_STRAINS)).getElement(0, 1) * 2.0;
 		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
 		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
 		double dwdk = (Double) cv.get(ScalarDamageConstitutiveModel.TDAMAGE);

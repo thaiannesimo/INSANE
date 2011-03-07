@@ -35,15 +35,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * This class represents a unified constitutive model filter.
- *'
+ * This class represents a unified constitutive model filter. '
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
 public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	public static final double ZERO = 0.000000001;
 
 	/** Constructs this Constitutive Model. */
@@ -57,40 +56,40 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	 * @param cv The constitutives variables.
 	 * @return the secant tensor.
 	 */
-	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
+	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
-	
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return the secant tensor.
-	 */
-	public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv){
-		throw new UnsupportedOperationException("This is not a valid operation!");
-	}
-	
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return the secant tensor.
-	 */
-	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
-		throw new UnsupportedOperationException("This is not a valid operation!");
-	}
-	
+
 	/**
 	 * @param cpm The analysis model.
 	 * @param mat The material model.
 	 * @param cv The constitutives variables.
 	 * @return the secant tensor.
 	 */
-	public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv){
+	public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
-	
+
+	/**
+	 * @param am The analysis model.
+	 * @param mat The material model.
+	 * @param cv The constitutives variables.
+	 * @return the secant tensor.
+	 */
+	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		throw new UnsupportedOperationException("This is not a valid operation!");
+	}
+
+	/**
+	 * @param cpm The analysis model.
+	 * @param mat The material model.
+	 * @param cv The constitutives variables.
+	 * @return the secant tensor.
+	 */
+	public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+		throw new UnsupportedOperationException("This is not a valid operation!");
+	}
+
 	/**
 	 * @param am The analysis model.
 	 * @param mat The material model.
@@ -100,7 +99,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
-	
+
 	/**
 	 * @param cpm The analysis model.
 	 * @param mat The material model.
@@ -110,7 +109,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
-	
+
 	/**
 	 * @param am The analysis model.
 	 * @param mat The material model.
@@ -120,47 +119,45 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
-	
+
 	/**
 	 * @param am The analysis model.
 	 * @param mat The material model.
 	 * @param cv The constitutives variables.
 	 * @return the Hardening/Softening Potential tensor.
 	 */
-	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
+	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
-	
-	/** 
+
+	/**
 	 * Update the constituives variables.
 	 * @param e A vector representing the material point internal variable.
 	 * @param am The analysis model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner. 
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
 	 * @param previous A HashMap with constitutive variables that must be stored.
-	 * @return The matrix of the dual internal variable for the informed internal variable.
-	 * @throws Exception 
+	 * @throws Exception
 	 * @throws Exception unsupported operation exception.
 	 */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
-	
-	/** 
+
+	/**
 	 * Update the constituives variables.
 	 * @param e A vector representing the material point internal variable.
 	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner. 
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
 	 * @param previous A HashMap with constitutive variables that must be stored.
-	 * @return The matrix of the dual internal variable for the informed internal variable.
-	 * @throws Exception 
+	 * @throws Exception
 	 * @throws Exception unsupported operation exception.
 	 */
 	public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
-	
+
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
@@ -170,36 +167,33 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	public int getNumberOfVariables() {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
-	
-	
+
 	/**
 	 * @param previous The previous constitutives variables.
 	 * @param cv The constitutives variables.
 	 * @param am The analysis model.
 	 * @param mat The material model.
-	 * @return the Hardening/Softening Potential tensor.
 	 */
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat){
+	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
-	
+
 	/**
 	 * @param previous The previous constitutives variables.
 	 * @param cv The constitutives variables.
-	 * @param am The analysis model.
+	 * @param cpm the continuous point model.
 	 * @param mat The material model.
-	 * @return the Hardening/Softening Potential tensor.
 	 */
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat){
+	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
-	
+
 	/**
 	 * @param previous The previous constitutives variables.
 	 * @param cv The constitutives variables.
 	 */
-	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv){
+	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
 	}
-	
+
 }

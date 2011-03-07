@@ -51,20 +51,19 @@ public class SLFICMReissnerMindlinPlate extends IsotropicConstitutiveModelFilter
 	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 	public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
 
-
 	/** Constructs this Constitutive Model. */
 	public SLFICMReissnerMindlinPlate() {
 
 	}
 
 	/**
-	 * @param am The analysis model.
+	 * @param cpm The analysis model.
 	 * @param mat The material model.
 	 * @param cv The constitutives variables.
 	 * @return the secant tensor.
 	 */
-	public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv){
-        IMatrix e = mat.getPs();
+	public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+		IMatrix e = mat.getPs();
 		double e1 = e.getElement(0, 0);
 		double e2 = e.getElement(1, 1);
 		double v = e.getElement(0, 1);
@@ -83,15 +82,15 @@ public class SLFICMReissnerMindlinPlate extends IsotropicConstitutiveModelFilter
 		secantTensor.setElement(4, 8, (5 * g23 / 6));
 		return secantTensor;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = this.getElasticTensor(cpm, mat, cv);
-		double damage = (Double)cv.get(SLFICMReissnerMindlinPlate.SDAMAGE);
-		Tensor secantTensor = new Tensor(elasticTensor.scale(1.0-damage));
+		double damage = (Double) cv.get(SLFICMReissnerMindlinPlate.SDAMAGE);
+		Tensor secantTensor = new Tensor(elasticTensor.scale(1.0 - damage));
 		return secantTensor;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = new Tensor(this.getElasticTensor(new KirchhoffPlatePoint(), mat, cv));
@@ -104,18 +103,18 @@ public class SLFICMReissnerMindlinPlate extends IsotropicConstitutiveModelFilter
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor strainEigenvalues = new Tensor((Tensor) cv.get(SLFICMReissnerMindlinPlate.STRAIN_EIGENVALUES));
-		for(int i = 0;i<strainEigenvalues.getTensor().getNumCol();i++){
-			if(strainEigenvalues.getTensor().getElement(i,i)<0){
-				strainEigenvalues.getTensor().setElement(i, i,0);
+		for (int i = 0; i < strainEigenvalues.getTensor().getNumCol(); i++) {
+			if (strainEigenvalues.getTensor().getElement(i, i) < 0) {
+				strainEigenvalues.getTensor().setElement(i, i, 0);
 			}
 		}
-		
+
 		double eqvs = (Double) cv.get(SLFICMSIDamageDeBorstFilter.EQUIVALENT_STRAIN);
 		Tensor n;
 		if (eqvs > 0) {
 			n = new Tensor(strainEigenvalues.scale(1.0 / eqvs));
-		}else{
-			 n = new Tensor(2);
+		} else {
+			n = new Tensor(2);
 		}
 		return n;
 	}
@@ -127,17 +126,17 @@ public class SLFICMReissnerMindlinPlate extends IsotropicConstitutiveModelFilter
 		h.setElement(0, 0, dwdk);
 		return h;
 	}
-	
+
 	/**
-	 * @param strainTensor
-	 * @return
+	 * @param strainTensor strain
+	 * @return eqv strain.
 	 */
 	private double getEquivalentStrain(Tensor strainTensor) {
 		double es = 0.0;
 		for (int i = 0; i < strainTensor.getTensor().getNumCol(); i++) {
-			double aux = strainTensor.getTensor().getElement(i,i);
+			double aux = strainTensor.getTensor().getElement(i, i);
 			if (aux > 0) {
-				aux = Math.pow(strainTensor.getTensor().getElement(i,i), 2);
+				aux = Math.pow(strainTensor.getTensor().getElement(i, i), 2);
 			} else {
 				aux = 0.0;
 			}
@@ -152,13 +151,13 @@ public class SLFICMReissnerMindlinPlate extends IsotropicConstitutiveModelFilter
 		Tensor strainTensor = new Tensor(2);
 		strainTensor.setTensor(cpm.getActiveInternalVariablesTensor(e));
 		cv.put(SLFICMReissnerMindlinPlate.STRAIN_TENSOR, strainTensor);
-		
+
 		Tensor strainEigenvalues = new Tensor(2);
 		IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(strainTensor.getTensor());
 		IMatrix values = r3.getD();
 		strainEigenvalues.setTensor(values);
 		cv.put(SLFICMReissnerMindlinPlate.STRAIN_EIGENVALUES, strainEigenvalues);
-		
+
 		double eqvs = this.getEquivalentStrain(strainEigenvalues);
 		cv.put(SLFICMReissnerMindlinPlate.EQUIVALENT_STRAIN, eqvs);
 
@@ -174,7 +173,7 @@ public class SLFICMReissnerMindlinPlate extends IsotropicConstitutiveModelFilter
 
 	/**
 	 * The method computes the unload law.
-	 * @param eigenvalues strain eigenvalues.
+	 * @param e strain eigenvalues.
 	 * @param am analysis model.
 	 * @param mat material.
 	 * @param cv constitutive variables.
@@ -182,8 +181,8 @@ public class SLFICMReissnerMindlinPlate extends IsotropicConstitutiveModelFilter
 	 */
 	protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double curEQVStrain = (Double) cv.get(SLFICMReissnerMindlinPlate.EQUIVALENT_STRAIN);
-		double curSDAMAGE = (Double)cv.get(SLFICMReissnerMindlinPlate.SDAMAGE);
-		double curTDAMAGE = (Double)cv.get(SLFICMReissnerMindlinPlate.TDAMAGE);
+		double curSDAMAGE = (Double) cv.get(SLFICMReissnerMindlinPlate.SDAMAGE);
+		double curTDAMAGE = (Double) cv.get(SLFICMReissnerMindlinPlate.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFICMReissnerMindlinPlate.SDAMAGE);
 
 		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
@@ -211,7 +210,7 @@ public class SLFICMReissnerMindlinPlate extends IsotropicConstitutiveModelFilter
 			curSDAMAGE = prevSDAMAGE;
 			curTDAMAGE = 0.0;
 		} else {
-			//System.out.println("Tilt");
+			// System.out.println("Tilt");
 		}
 
 		cv.put(SLFICMReissnerMindlinPlate.LOADING_FUNCTION, f);

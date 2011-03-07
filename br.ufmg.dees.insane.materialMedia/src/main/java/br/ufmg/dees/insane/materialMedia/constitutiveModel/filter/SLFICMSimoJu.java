@@ -48,12 +48,11 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 
 	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 
-
 	/** Constructs this Constitutive Model. */
 	public SLFICMSimoJu() {
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
@@ -73,8 +72,8 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 		if (eqvs > 0) {
 			n = new Tensor(stressTensor);
 			n.scale(1.0 / eqvs);
-		}else{
-			 n = new Tensor(2);
+		} else {
+			n = new Tensor(2);
 		}
 		return n;
 	}
@@ -88,10 +87,12 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 	}
 
 	/**
-	 * @param strainTensor
-	 * @return
+	 * @param strainTensor strain
+	 * @param am am
+	 * @param mat mat
+	 * @return eqv strain
 	 */
-	private double getEquivalentStrain(Tensor strainTensor,AnalysisModel am, Material mat) {
+	private double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		Tensor strainTensor1 = new Tensor(strainTensor);
 		Tensor strainTensor2 = new Tensor(strainTensor);
@@ -124,7 +125,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 
 	/**
 	 * The method computes the unload law.
-	 * @param eigenvalues strain eigenvalues.
+	 * @param e strain eigenvalues.
 	 * @param am analysis model.
 	 * @param mat material.
 	 * @param cv constitutive variables.
@@ -132,8 +133,8 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 	 */
 	protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double curEQVStrain = (Double) cv.get(SLFICMSimoJu.SCALAR_VALUE);
-		double curSDAMAGE = (Double)cv.get(SLFICMMazarsLemaitre.SDAMAGE);
-		double curTDAMAGE = (Double)cv.get(SLFICMMazarsLemaitre.TDAMAGE);
+		double curSDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.SDAMAGE);
+		double curTDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFICMSimoJu.SDAMAGE);
 
 		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
@@ -143,7 +144,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 		double f = curEQVStrain - kcur;
 		double kp = kcur - kprev;
 		double fp = f - ((Double) previous.get(SLFICMSimoJu.LOADING_FUNCTION));
- 
+
 		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
 			// Elastic behavior
 			curSDAMAGE = 0.0;
@@ -161,7 +162,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 			curSDAMAGE = prevSDAMAGE;
 			curTDAMAGE = 0.0;
 		} else {
-			//System.out.println("Tilt");
+			// System.out.println("Tilt");
 		}
 
 		cv.put(SLFICMSimoJu.LOADING_FUNCTION, f);
@@ -199,7 +200,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 
 		cv.put(SLFICMSimoJu.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFICMSimoJu.KAPPA, k0);
-		
+
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
 	}

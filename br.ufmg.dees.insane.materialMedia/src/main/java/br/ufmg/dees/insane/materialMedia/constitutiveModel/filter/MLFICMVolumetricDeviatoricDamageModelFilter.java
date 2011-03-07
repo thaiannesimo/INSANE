@@ -30,9 +30,9 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.material.Damagable;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.VolumetricDeviatoricMaterial;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
@@ -89,7 +89,7 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends OrthotropicCons
 		double wvn = (Double) cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_VN);
 		double wd = (Double) cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_D);
 
-		double e0 = mat.getMaterialValues(ExponentialDamage.E0);
+		double e0 = mat.getMaterialValues(Material.ELASTICITY);
 		double v = mat.getMaterialValues(ExponentialDamage.POISSON);
 
 		double m0 = e0 / (2.0 * (1.0 + v));
@@ -131,7 +131,7 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends OrthotropicCons
 //		double wc = (Double) cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_VN);
 //		double wd = (Double) cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_D);
 
-		double e0 = mat.getMaterialValues(ExponentialDamage.E0);
+		double e0 = mat.getMaterialValues(Material.ELASTICITY);
 		double v = mat.getMaterialValues(ExponentialDamage.POISSON);
 
 		double m0 = e0 / (2.0 * (1.0 + v));
@@ -244,7 +244,7 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends OrthotropicCons
 		double wvn = (Double) cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_VN);
 		double wd = (Double) cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_VN);
 
-		double e0 = mat.getMaterialValues(ExponentialDamage.E0);
+		double e0 = mat.getMaterialValues(Material.ELASTICITY);
 		double v = mat.getMaterialValues(ExponentialDamage.POISSON);
 
 		double m0 = e0 / (2.0 * (1.0 + v));
@@ -309,23 +309,17 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends OrthotropicCons
 		double trp = this.getPositiveTrace(strain);
 		double trn = this.getNegativeTrace(strain);
 		double je = this.getJE(strain);
-
-		double alphaP = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.ALPHA_T);
-		double alphaN = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.ALPHA_C);
-		double alphaD = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.ALPHA_D);
-		double bethaP = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.BETHA_T);
-		double bethaN = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.BETHA_C);
-		double bethaD = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.BETHA_D);
-		double k0P = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0_T);
-		double k0N = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0_C);
-		double k0D = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0_D);
-
-		double wvp = ((Damagable) mat).getDamageS(trp, alphaP, bethaP, k0P);
-		double wvn = ((Damagable) mat).getDamageS(-trn, alphaN, bethaN, k0N);
-		double wd = ((Damagable) mat).getDamageS(je, alphaN, bethaN, k0N);
-		double dwpdkp = ((Damagable) mat).getDamageT(trp, alphaP, bethaP, k0P);
-		double dwndkn = ((Damagable) mat).getDamageT(-trn, alphaN, bethaN, k0N);
-		double dwdkd = ((Damagable) mat).getDamageT(je, alphaP, bethaP, k0P);
+		
+		double wvp = ((VolumetricDeviatoricMaterial) mat).getSecantVolumetricTensionDamage(trp);
+		double wvn = ((VolumetricDeviatoricMaterial) mat).getSecantVolumetricCompressionDamage(-trn);
+		double wd = ((VolumetricDeviatoricMaterial) mat).getSecantDeviatoricDamage(je);
+		double dwvpdkp = ((VolumetricDeviatoricMaterial) mat).getTangentVolumetricTensionDamage(trp);
+		double dwvndkn = ((VolumetricDeviatoricMaterial) mat).getTangentVolumetricCompressionDamage(-trn);
+		double dwdkd = ((VolumetricDeviatoricMaterial) mat).getTangentDeviatoricDamage(je);
+		
+		double k0P = ((VolumetricDeviatoricMaterial) mat).getVolumetricTensionLaw().getKappa0();
+		double k0N = ((VolumetricDeviatoricMaterial) mat).getVolumetricCompressionLaw().getKappa0();
+		double k0D = ((VolumetricDeviatoricMaterial) mat).getDeviatoricLaw().getKappa0();
 
 		double kpCur = (Double) cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.KAPPA_VP);
 		double knCur = (Double) cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.KAPPA_VN);
@@ -365,23 +359,23 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends OrthotropicCons
 		double ktp = kpCur - kpPrev;
 		if (ft <= 0.000000001 && ktp == 0.0 && ftp >= 0.0 && kpCur == k0P) {
 			// Elastic behavior
-			wvp = 0.0;
-			dwpdkp = 0.0;
+			wvp = ((VolumetricDeviatoricMaterial) mat).getSecantVolumetricTensionDamage(trp);
+			dwvpdkp = ((VolumetricDeviatoricMaterial) mat).getTangentVolumetricTensionDamage(trp);
 		} else if (ft == 0.0 && ktp >= 0.0 && ftp == 0.0 || ft == 0.0 && ktp >= 0.0 && ftp > 0.0) {
 			// Loading with damage
-			wvp = ((Damagable) mat).getDamageS(trp, alphaP, bethaP, k0P);
-			dwpdkp = ((Damagable) mat).getDamageT(trp, alphaP, bethaP, k0P);
+			wvp = ((VolumetricDeviatoricMaterial) mat).getSecantVolumetricTensionDamage(trp);
+			dwvpdkp = ((VolumetricDeviatoricMaterial) mat).getTangentVolumetricTensionDamage(trp);
 		} else if (ft <= 0.0 && ktp == 0.0 && ftp < 0.0) {
 			// Unloading
 			wvp = (Double) previous.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_VP);
-			dwpdkp = (Double) previous.get(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VP);
+			dwvpdkp = (Double) previous.get(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VP);
 		} else if (ft <= 0.000000001 && ktp == 0.0 && ftp > 0.0 && kpCur != k0P) {
 			// Reloading
 			wvp = (Double) previous.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_VP);
-			dwpdkp = (Double) previous.get(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VP);
+			dwvpdkp = (Double) previous.get(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VP);
 		} else {
-			wvp = ((Damagable) mat).getDamageS(trp, alphaP, bethaP, k0P);
-			dwpdkp = ((Damagable) mat).getDamageT(trp, alphaP, bethaP, k0P);
+			wvp = ((VolumetricDeviatoricMaterial) mat).getSecantVolumetricTensionDamage(trp);
+			dwvpdkp = ((VolumetricDeviatoricMaterial) mat).getTangentVolumetricTensionDamage(trp);
 		}
 
 		double fc = Math.abs(trn) - Math.abs(knCur);
@@ -389,23 +383,23 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends OrthotropicCons
 		double kcp = Math.abs(knCur) - Math.abs(knPrev);
 		if (fc <= 0.0 && kcp == 0.0 && fcp >= 0.0 && Math.abs(knCur) == k0N) {
 			// Elastic behavior
-			wvn = 0.0;
-			dwndkn = 0.0;
+			wvn = ((VolumetricDeviatoricMaterial) mat).getSecantVolumetricCompressionDamage(-trn);
+			dwvndkn = ((VolumetricDeviatoricMaterial) mat).getTangentVolumetricCompressionDamage(-trn);
 		} else if (fc == 0.0 && kcp >= 0.0 && fcp == 0.0 || fc == 0.0 && kcp >= 0.0 && fcp > 0.0) {
 			// Loading with damage
-			wvn = ((Damagable) mat).getDamageS(-trn, alphaN, bethaN, k0N);
-			dwndkn = ((Damagable) mat).getDamageT(-trn, alphaN, bethaN, k0N);
+			wvn = ((VolumetricDeviatoricMaterial) mat).getSecantVolumetricCompressionDamage(-trn);
+			dwvndkn = ((VolumetricDeviatoricMaterial) mat).getTangentVolumetricCompressionDamage(-trn);
 		} else if (fc <= 0.0 && kcp == 0.0 && fcp < 0.0) {
 			// Unloading
 			wvn = (Double) previous.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_VN);
-			dwndkn = (Double) previous.get(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VN);
+			dwvndkn = (Double) previous.get(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VN);
 		} else if (fc <= 0.0 && kcp == 0.0 && fcp > 0.0 && Math.abs(knCur) != k0N) {
 			// Reloading
 			wvn = (Double) previous.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_VN);
-			dwndkn = (Double) previous.get(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VN);
+			dwvndkn = (Double) previous.get(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VN);
 		} else {
-			wvn = ((Damagable) mat).getDamageS(-trn, alphaN, bethaN, k0N);
-			dwndkn = ((Damagable) mat).getDamageT(-trn, alphaN, bethaN, k0N);
+			wvn = ((VolumetricDeviatoricMaterial) mat).getSecantVolumetricCompressionDamage(-trn);
+			dwvndkn = ((VolumetricDeviatoricMaterial) mat).getTangentVolumetricCompressionDamage(-trn);
 		}
 
 		double fd = je - kdCur;
@@ -416,12 +410,12 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends OrthotropicCons
 		double kdp = kdCur - kdPrev;
 		if (fd <= 0.000000001 && kdp == 0.0 && fdp >= 0.0 && kdCur == k0D) {
 			// Elastic behavior
-			wd = 0.0;
-			dwdkd = 0.0;
+			wd = ((VolumetricDeviatoricMaterial) mat).getSecantDeviatoricDamage(je);
+			dwdkd = ((VolumetricDeviatoricMaterial) mat).getTangentDeviatoricDamage(je);
 		} else if (fd == 0.0 && kdp >= 0.0 && fdp == 0.0 || fd == 0.0 && kdp >= 0.0 && fdp > 0.0) {
 			// Loading with damage
-			wd = ((Damagable) mat).getDamageS(je, alphaD, bethaD, k0D);
-			dwpdkp = ((Damagable) mat).getDamageT(je, alphaD, bethaD, k0D);
+			wd = ((VolumetricDeviatoricMaterial) mat).getSecantDeviatoricDamage(je);
+			dwvpdkp = ((VolumetricDeviatoricMaterial) mat).getTangentDeviatoricDamage(je);
 		} else if (fd <= 0.0 && kdp == 0.0 && fdp < 0.0) {
 			// Unloading
 			wd = (Double) previous.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_D);
@@ -431,15 +425,15 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends OrthotropicCons
 			wd = (Double) previous.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_D);
 			dwdkd = (Double) previous.get(MLFICMVolumetricDeviatoricDamageModelFilter.DW_D);
 		} else {
-			wd = ((Damagable) mat).getDamageS(je, alphaD, bethaD, k0D);
-			dwdkd = ((Damagable) mat).getDamageT(je, alphaD, bethaD, k0D);
+			wd = ((VolumetricDeviatoricMaterial) mat).getSecantDeviatoricDamage(je);
+			dwdkd = ((VolumetricDeviatoricMaterial) mat).getTangentDeviatoricDamage(je);
 		}
 
 		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.W_VP, wvp);
 		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.W_VN, wvn);
 		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.W_D, wd);
-		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VP, dwpdkp);
-		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VN, dwndkn);
+		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VP, dwvpdkp);
+		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VN, dwvndkn);
 		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.DW_D, dwdkd);
 	}
 	
@@ -520,9 +514,10 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends OrthotropicCons
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		Tensor t = new Tensor(2);
-		double k0P = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0_T);
-		double k0N = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0_C);
-		double k0D = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0_D);
+		
+		double k0P = ((VolumetricDeviatoricMaterial) mat).getVolumetricTensionLaw().getKappa0();
+		double k0N = ((VolumetricDeviatoricMaterial) mat).getVolumetricCompressionLaw().getKappa0();
+		double k0D = ((VolumetricDeviatoricMaterial) mat).getDeviatoricLaw().getKappa0();
 
 		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.STRAIN_TENSOR, t);
 		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.W_VP, 0.0);

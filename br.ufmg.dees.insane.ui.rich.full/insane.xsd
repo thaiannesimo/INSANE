@@ -313,11 +313,16 @@
 				<xs:element minOccurs="0" ref="btht"/>
 				<xs:element minOccurs="0" ref="bthc"/>
 				
+				<xs:element minOccurs="0" ref="VolumetricTensionEvolution"/>
+				<xs:element minOccurs="0" ref="VolumetricCompressionEvolution"/>
+				<xs:element minOccurs="0" ref="DeviatoricEvolution"/>
+
             </xs:choice>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:NCName" use="required"/>
         </xs:complexType>
     </xs:element>
+	
     <xs:element name="Elasticity" type="xs:double"/>
     <xs:element name="Elasticity2" type="xs:double"/>
     <xs:element name="Elasticity11" type="xs:double"/>
@@ -429,6 +434,53 @@
 	<xs:element name="cc" type="xs:double"/>
 	<xs:element name="btht" type="xs:double"/>
 	<xs:element name="bthc" type="xs:double"/>
+	
+	<xs:element name="VolumetricTensionEvolution">
+	    <xs:complexType>
+			    <xs:all>
+	                <xs:element minOccurs="0" ref="ALPHA"/>
+	                <xs:element minOccurs="0" ref="BETHA"/>
+	                <xs:element minOccurs="0" ref="KAPPA"/>
+					<xs:element minOccurs="0" ref="TLim"/>
+	                <xs:element minOccurs="0" ref="DLim"/>
+	                <xs:element minOccurs="0" ref="Eeq"/>
+	            </xs:all>
+	        <xs:attribute name="class" type="xs:NCName" use="required"/>
+	    </xs:complexType>
+	</xs:element>
+	<xs:element name="VolumetricCompressionEvolution">
+	    <xs:complexType>
+			    <xs:all>
+	                <xs:element minOccurs="0" ref="ALPHA"/>
+	                <xs:element minOccurs="0" ref="BETHA"/>
+	                <xs:element minOccurs="0" ref="KAPPA"/>
+					<xs:element minOccurs="0" ref="TLim"/>
+	                <xs:element minOccurs="0" ref="DLim"/>
+	                <xs:element minOccurs="0" ref="Eeq"/>
+	            </xs:all>
+	        <xs:attribute name="class" type="xs:NCName" use="required"/>
+	    </xs:complexType>
+	</xs:element>
+	<xs:element name="DeviatoricEvolution">
+	    <xs:complexType>
+			    <xs:all>
+	                <xs:element minOccurs="0" ref="ALPHA"/>
+	                <xs:element minOccurs="0" ref="BETHA"/>
+	                <xs:element minOccurs="0" ref="KAPPA"/>
+					<xs:element minOccurs="0" ref="TLim"/>
+	                <xs:element minOccurs="0" ref="DLim"/>
+	                <xs:element minOccurs="0" ref="Eeq"/>
+	            </xs:all>
+	        <xs:attribute name="class" type="xs:NCName" use="required"/>
+	    </xs:complexType>
+	</xs:element>
+	
+	<xs:element name="ALPHA" type="xs:double"/>
+	<xs:element name="BETHA" type="xs:double"/>
+	<xs:element name="KAPPA" type="xs:double"/>
+	<xs:element name="TLim" type="xs:double"/>
+	<xs:element name="DLim" type="xs:double"/>
+	<xs:element name="Eeq" type="xs:double"/>
 	
 <!-- XML Schema for DEGENERATION_LIST -->
 	

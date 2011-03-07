@@ -153,12 +153,11 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	private LinkedList<Vertex> vertices = new LinkedList<Vertex>();
 	private LinkedList<Edge> edges = new LinkedList<Edge>();
 	private LinkedList<Face> faces = new LinkedList<Face>();
-	
+
 	HashMap<String, HashMap<String, Vertex>> dgGeoMap = new HashMap<String, HashMap<String, Vertex>>();
-	
-//	private HalfEdgeDataStructure crossSection; 
-	
-	
+
+	// private HalfEdgeDataStructure crossSection;
+
 	private StringPointValues dofLabels;
 
 	private static int printSteps = 1;
@@ -175,7 +174,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	private static OMElement root;
 
 	// Creating root element "Model"
-//	private static OMElement elmModel;
+	// private static OMElement elmModel;
 
 	/** The OMElement (root xml element=insane) which will be serialized. */
 	private static OMElement docOutput;
@@ -187,18 +186,18 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 		// creating the axiom factory
 		fac = OMAbstractFactory.getOMFactory();
 		// creating a namespace
-		omNs = fac.createOMNamespace("http://www.dees.ufmg.br","");
-		//omNs.
+		omNs = fac.createOMNamespace("http://www.dees.ufmg.br", "");
+		// omNs.
 		// Creating root element "Insane"
-		root = fac.createOMElement("Insane", "http://www.dees.ufmg.br",null);
+		root = fac.createOMElement("Insane", "http://www.dees.ufmg.br", null);
 		root.declareNamespace(omNs);
 		root.declareNamespace("http://www.w3.org/2001/XMLSchema-instance", "xsi");
 		root.addAttribute("xsi:schemaLocation", "http://www.dees.ufmg.br insane.xsd", null);
 	}
 
 	/**
-	 * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api)
-	 * is used to handle the reading of the xml
+	 * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api) is used to handle the
+	 * reading of the xml
 	 * @param fileName The output file name
 	 * @throws Exception An Exception can be thrown
 	 */
@@ -207,10 +206,10 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 		// getting the root element: "Insane"
 		OMElement root = readXmlFile(fileName);
 		PersistenceHalfEdgeAsXML.fileName = fileName;
-		
+
 		// ns= main namespace: needed when finding getFirstChildWithName;
 		String ns = root.getNamespace().getNamespaceURI();
-		
+
 		fillModelFromFile(fileName, root, ns);
 		fillSolutionFromFile(fileName, root, ns);
 		fillProblemDriverFromFile(fileName, root, ns);
@@ -229,8 +228,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	 */
 	public void fillModelFromFile(String fileName, OMElement root, String ns) throws Exception {
 		// All the classes which will be instantiated are declared here
-		 heModel = new HalfEdgeDataStructure();
-		
+		heModel = new HalfEdgeDataStructure();
+
 		try {
 			// Read "<Model ...>"
 			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
@@ -246,13 +245,13 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 				} else {
 					throw new Exception("Invalid Model Class");
 				}
-			} 
-			
+			}
+
 			heModel.setSolidList(solidsList);
 			heModel.setVertices(vertices);
 			heModel.setEdges(edges);
 			heModel.setFaces(faces);
-			
+
 		} catch (Exception e) {
 			System.out.println("Error fill model");
 		}
@@ -265,7 +264,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	 */
 	@SuppressWarnings("unchecked")
 	public void fillSolutionFromFile(String fileName, OMElement root, String ns) throws Exception {
-		
+
 		try {
 			// Read "<Solution ...>"
 			OMElement solElement = root.getFirstChildWithName(new QName(ns, "Solution"));
@@ -307,14 +306,14 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 				text = xmlElement.getText().trim();
 				heModel.setValue("PrintSteps", Integer.parseInt(text));
 			}
-			
+
 			// Read "<StepNumber ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "StepNumber"));
 			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
 				heModel.setValue("StepNumber", Integer.parseInt(text));
 			}
-			
+
 			// Read "<FinalLoadFactor ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "FinalLoadFactor"));
 			if (!(xmlElement == null)) {
@@ -359,7 +358,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 					text = xmlElement.getText().trim();
 					heModel.setValue("DisplacementMax", Double.parseDouble(text));
 				}
-			} 
+			}
 
 			// Read "<ToleranceControl ...>"
 			OMElement toleranceControlElement = solElement.getFirstChildWithName(new QName(ns, "ToleranceControl"));
@@ -370,7 +369,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 				xmlElement = toleranceControlElement.getFirstChildWithName(new QName(ns, "IncrementalFactor"));
 				if (!(xmlElement == null)) {
 					text = xmlElement.getText().trim();
-					heModel.setValue("IncrementalFactor",Double.parseDouble(text));
+					heModel.setValue("IncrementalFactor", Double.parseDouble(text));
 				}
 
 				// Read "<IterationControl ...>"
@@ -386,7 +385,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 					text = xmlElement.getText().trim();
 					heModel.setValue("IterationControl", Double.parseDouble(text));
 				}
-			} 
+			}
 
 			// Read "<IterativeStrategyList ...>"
 			OMElement iterStragListElement = solElement.getFirstChildWithName(new QName(ns, "IterativeStrategyList"));
@@ -418,7 +417,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						} else {
 							throw new Exception("Invalid IterativeStrategy Class");
 						}
-						
+
 						// Read "<NodeControl ...>"
 						xmlElement = isNode.getFirstChildWithName(new QName(ns, "NodeControl"));
 						if (!(xmlElement == null)) {
@@ -445,7 +444,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								}
 							}
 						}
-						
+
 					} // end of if
 				} // enf of while (iterStragListIter.hasNext())
 			} // end of if (!(iterStragListElement==null)){
@@ -480,14 +479,14 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 				text = xmlElement.getText().trim();
 				heModel.setValue("StepStartTime", Double.parseDouble(text));
 			}
-			
+
 			// Read "<StepEndTime ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "StepEndTime"));
 			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
 				heModel.setValue("StepEndTime", Double.parseDouble(text));
 			}
-			
+
 			// Read "<EndTime ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "EndTime"));
 			if (!(xmlElement == null)) {
@@ -580,12 +579,12 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						for (int i = 0; i < cont; i++) {
 							modalDamping.setElement(i, Double.parseDouble(stk.nextToken()));
 						}
-						heModel.setValue("DampingType","ModalDampingVector");
+						heModel.setValue("DampingType", "ModalDampingVector");
 						heModel.setValue("ModalDampingVector", modalDamping);
 					}
 				} else if (text.equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
-					heModel.setValue("DampingType",DynamicEquilibriumPath.RAYLEIGH_DAMPING);
-					
+					heModel.setValue("DampingType", DynamicEquilibriumPath.RAYLEIGH_DAMPING);
+
 					// Read "<RayleighCoefficients ...>"
 					OMElement xmlRayleighCoeff = xmlElement.getFirstChildWithName(new QName(ns, "RayleighCoefficients"));
 					if (!(xmlRayleighCoeff == null)) {
@@ -602,7 +601,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 			System.out.println("Error loading Solution from file!");
 		}
 	}
-	
+
 	/**
 	 * This method fill the problem driver.
 	 * @param fileName the with data.
@@ -735,17 +734,16 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 					heModel.setValue("GlobalAnalysisModel", "PlaneStrain");
 					PlaneStrain anl = new PlaneStrain();
 					this.dofLabels = anl.getDOFLabels();
-				} 
-				else if (text.equals("PlaneStrainSmearedCracking")) {
+				} else if (text.equals("PlaneStrainSmearedCracking")) {
 					heModel.setValue("GlobalAnalysisModel", "PlaneStrainSmearedCracking");
 					PlaneStrainSmearedCracking anl = new PlaneStrainSmearedCracking();
 					this.dofLabels = anl.getDOFLabels();
 				}
-//				else if (text.equals("PlaneStrainCosserat")) {
-//					heModel.setValue("GlobalAnalysisModel", "PlaneStrainCosserat");
-//					PlaneStrainCosserat anl = new PlaneStrainCosserat();
-//					this.dofLabels = anl.getDOFLabels();
-//				} 
+				// else if (text.equals("PlaneStrainCosserat")) {
+				// heModel.setValue("GlobalAnalysisModel", "PlaneStrainCosserat");
+				// PlaneStrainCosserat anl = new PlaneStrainCosserat();
+				// this.dofLabels = anl.getDOFLabels();
+				// }
 				else if (text.equals("PlaneStress")) {
 					heModel.setValue("GlobalAnalysisModel", "PlaneStress");
 					PlaneStress anl = new PlaneStress();
@@ -821,12 +819,12 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 				} else if (text.equals("HeatTransfer_2D")) {
 					heModel.setValue("GlobalAnalysisModel", "HeatTransfer_2D");
 					HeatTransfer_2D anl = new HeatTransfer_2D();
-					this.dofLabels = anl.getDOFLabels();					
+					this.dofLabels = anl.getDOFLabels();
 				} else if (text.equals("HeatTransfer_3D")) {
 					heModel.setValue("GlobalAnalysisModel", "HeatTransfer3D");
 					HeatTransfer_3D anl = new HeatTransfer_3D();
-					this.dofLabels = anl.getDOFLabels();					
-				}else {
+					this.dofLabels = anl.getDOFLabels();
+				} else {
 					throw new Exception("Invalid GlobalAnalysisModel");
 				}
 			} // end of if (!(xmlElement==null))
@@ -848,8 +846,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 		Vertex vertex;
 		IPoint3d coord;
 
-		ProblemDriver prbDriver = ProblemDriver.createInstance((String)this.heModel.getValue("ProblemDriver"));
-		
+		ProblemDriver prbDriver = ProblemDriver.createInstance((String) this.heModel.getValue("ProblemDriver"));
+
 		try {
 			String text;
 
@@ -880,7 +878,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							}
 							vertex.setCoords(coord);
 						} // end of Read "<Coord ...>"
-						
+
 						// Read all the Node children
 						Iterator nodeValuesIter = isNode.getChildElements();
 						while (nodeValuesIter.hasNext()) {
@@ -919,9 +917,9 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
 										if (stk.nextToken().toLowerCase().equals("true")) {
-											vertex.setValue(Node.RESTRAINTS+"-"+this.dofLabels.getStringPointValue(i), true);
+											vertex.setValue(Node.RESTRAINTS + "-" + this.dofLabels.getStringPointValue(i), true);
 										} else {
-											vertex.setValue(Node.RESTRAINTS+"-"+this.dofLabels.getStringPointValue(i), false);
+											vertex.setValue(Node.RESTRAINTS + "-" + this.dofLabels.getStringPointValue(i), false);
 										}
 									}
 								} // end of Read "<Restraints ...>"
@@ -933,7 +931,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										vertex.setValue(prbDriver.getCoefficientCLabel()+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+										vertex.setValue(prbDriver.getCoefficientCLabel() + "-" + this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<Stiffness ...>"
 
@@ -944,7 +942,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										vertex.setValue(prbDriver.getCoefficientALabel()+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+										vertex.setValue(prbDriver.getCoefficientALabel() + "-" + this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<Mass ...>"
 
@@ -955,29 +953,29 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										vertex.setValue(prbDriver.getCoefficientBLabel()+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+										vertex.setValue(prbDriver.getCoefficientBLabel() + "-" + this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<Damping ...>"
 
 								// Read "<PreDisplacements ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre"+prbDriver.getStateVariableLabel()));
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre" + prbDriver.getStateVariableLabel()));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										vertex.setValue("Pre"+prbDriver.getStateVariableLabel()+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+										vertex.setValue("Pre" + prbDriver.getStateVariableLabel() + "-" + this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<PreDisplacements ...>"
 
 								// Read "<PreVelocities ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre"+prbDriver.getDerivedStateVariableLabel()));
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre" + prbDriver.getDerivedStateVariableLabel()));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										vertex.setValue("Pre"+prbDriver.getDerivedStateVariableLabel()+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+										vertex.setValue("Pre" + prbDriver.getDerivedStateVariableLabel() + "-" + this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<PreVelocities ...>"
 
@@ -988,11 +986,11 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										String key = prbDriver.getStateVariableLabel()+"-"+this.dofLabels.getStringPointValue(i);
+										String key = prbDriver.getStateVariableLabel() + "-" + this.dofLabels.getStringPointValue(i);
 										vertex.setValue(key, Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<Displacements ...>"
-								
+
 								// Read "<Velocities ...>"
 								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getDerivedStateVariableLabel()));
 								if (!(xmlElement == null)) {
@@ -1000,10 +998,10 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										vertex.setValue(prbDriver.getDerivedStateVariableLabel()+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+										vertex.setValue(prbDriver.getDerivedStateVariableLabel() + "-" + this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<Velocities ...>"
-								
+
 								// Read "<Accelerations ...>"
 								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getSecondDerivedStateVariableLabel()));
 								if (!(xmlElement == null)) {
@@ -1011,10 +1009,10 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										vertex.setValue(prbDriver.getSecondDerivedStateVariableLabel()+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+										vertex.setValue(prbDriver.getSecondDerivedStateVariableLabel() + "-" + this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<Accelerations ...>"
-								
+
 								// Read "<Reactions ...>"
 								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getUnknownDualVariableLabel()));
 								if (!(xmlElement == null)) {
@@ -1022,13 +1020,13 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									int cont = stk.countTokens();
 									for (int i = 0; i < cont; i++) {
-										vertex.setValue(prbDriver.getUnknownDualVariableLabel()+"-"+this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+										vertex.setValue(prbDriver.getUnknownDualVariableLabel() + "-" + this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
 									}
 								} // end of Read "<Reactions ...>"
-								
+
 							} // end of Read "<NodeValues ...>
 						} // end of while (nodeValuesIter.hasNext())
-						
+
 						verticesMap.put(vertex.getId(), vertex);
 						this.vertices.add(vertex);
 					} // end of each node
@@ -1047,7 +1045,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	 */
 	@SuppressWarnings("unchecked")
 	public void fillMaterialsListFromFile(String fileName, OMElement root, String ns) throws Exception {
-		//todos os labels dos materiais existentes no modelo.
+		// todos os labels dos materiais existentes no modelo.
 		ArrayList<String> materialsList = new ArrayList<String>();
 		String label = "";
 
@@ -1063,674 +1061,677 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 				Iterator materialListIter = materialListElement.getChildElements();
 				while (materialListIter.hasNext()) {
 					OMElement materialNode = (OMElement) materialListIter.next();
-					
+
 					// read each Material
 					if (!(materialNode == null) && (materialNode.getLocalName().trim().equals("Material"))) {
 						label = materialNode.getAttributeValue(new QName(null, "label")).trim();
 						materialsList.add(label);
 						if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearElasticIsotropic")) {
-							heModel.setValue("Material"+"-"+label, "LinearElasticIsotropic");
+							heModel.setValue("Material" + "-" + label, "LinearElasticIsotropic");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PolarLinearElasticIsotropic")) {
-							heModel.setValue("Material"+"-"+label, "PolarLinearElasticIsotropic");
+							heModel.setValue("Material" + "-" + label, "PolarLinearElasticIsotropic");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("StretchPolarLinearElasticIsotropic")) {
-							heModel.setValue("Material"+"-"+label, "StretchPolarLinearElasticIsotropic");
+							heModel.setValue("Material" + "-" + label, "StretchPolarLinearElasticIsotropic");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearElasticOrthotropic")) {
-							heModel.setValue("Material"+"-"+label, "LinearElasticOrthotropic");
+							heModel.setValue("Material" + "-" + label, "LinearElasticOrthotropic");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearPlasticIsotropic")) {
-							heModel.setValue("Material"+"-"+label, "LinearPlasticIsotropic");
+							heModel.setValue("Material" + "-" + label, "LinearPlasticIsotropic");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("BilinearPlasticIsotropic")) {
-							heModel.setValue("Material"+"-"+label, "BilinearPlasticIsotropic");
+							heModel.setValue("Material" + "-" + label, "BilinearPlasticIsotropic");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteNB1")) {
-							heModel.setValue("Material"+"-"+label, "ConcreteNB1");
+							heModel.setValue("Material" + "-" + label, "ConcreteNB1");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteEC2")) {
-							heModel.setValue("Material"+"-"+label, "ConcreteEC2");
+							heModel.setValue("Material" + "-" + label, "ConcreteEC2");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteCarreira")) {
-							heModel.setValue("Material"+"-"+label, "ConcreteCarreira");
+							heModel.setValue("Material" + "-" + label, "ConcreteCarreira");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteIzzudin2002")) {
-							heModel.setValue("Material"+"-"+label, "ConcreteIzzudin2002");
+							heModel.setValue("Material" + "-" + label, "ConcreteIzzudin2002");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteSun1993")) {
-							heModel.setValue("Material"+"-"+label, "ConcreteSun1993");
+							heModel.setValue("Material" + "-" + label, "ConcreteSun1993");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("VonMises")) {
-							heModel.setValue("Material"+"-"+label, "VonMises");
+							heModel.setValue("Material" + "-" + label, "VonMises");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PolarVonMises")) {
-							heModel.setValue("Material"+"-"+label, "PolarVonMises");
+							heModel.setValue("Material" + "-" + label, "PolarVonMises");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("Ozbolt")) {
-							heModel.setValue("Material"+"-"+label, "Ozbolt");
+							heModel.setValue("Material" + "-" + label, "Ozbolt");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("Leukart")) {
-							heModel.setValue("Material"+"-"+label, "Leukart");
+							heModel.setValue("Material" + "-" + label, "Leukart");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("StretchPolarMicroplaneDamage")) {
-							heModel.setValue("Material"+"-"+label, "StretchPolarMicroplaneDamage");
+							heModel.setValue("Material" + "-" + label, "StretchPolarMicroplaneDamage");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PolarMicroplaneDamage")) {
-							heModel.setValue("Material"+"-"+label, "PolarMicroplaneDamage");
+							heModel.setValue("Material" + "-" + label, "PolarMicroplaneDamage");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMBilinear")) {
-							heModel.setValue("Material"+"-"+label, "FMBMBilinear");
+							heModel.setValue("Material" + "-" + label, "FMBMBilinear");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMCarreiraIngraffea")) {
-							heModel.setValue("Material"+"-"+label, "FMBMCarreiraIngraffea");
+							heModel.setValue("Material" + "-" + label, "FMBMCarreiraIngraffea");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMCarreira")) {
-							heModel.setValue("Material"+"-"+label, "FMBMCarreira");
+							heModel.setValue("Material" + "-" + label, "FMBMCarreira");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMCarreiraBilinear")) {
-							heModel.setValue("Material"+"-"+label, "FMBMCarreiraBilinear");
+							heModel.setValue("Material" + "-" + label, "FMBMCarreiraBilinear");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMBilinearIngraffea")) {
-							heModel.setValue("Material"+"-"+label, "FMBMBilinearIngraffea");
+							heModel.setValue("Material" + "-" + label, "FMBMBilinearIngraffea");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMBilinearCarreira")) {
-							heModel.setValue("Material"+"-"+label, "FMBMBilinearCarreira");
+							heModel.setValue("Material" + "-" + label, "FMBMBilinearCarreira");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMTrilinear")) {
-							heModel.setValue("Material"+"-"+label, "FMBMTrilinear");
+							heModel.setValue("Material" + "-" + label, "FMBMTrilinear");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMStandardTrilinear")) {
-							heModel.setValue("Material"+"-"+label, "FMBMStandardTrilinear");
+							heModel.setValue("Material" + "-" + label, "FMBMStandardTrilinear");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamage")) {
-							heModel.setValue("Material"+"-"+label, "ExponentialDamage");
+							heModel.setValue("Material" + "-" + label, "ExponentialDamage");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PseudoRankineDamage")) {
-							heModel.setValue("Material"+"-"+label, "PseudoRankineDamage");
+							heModel.setValue("Material" + "-" + label, "PseudoRankineDamage");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("MazarsDamage")) {
-							heModel.setValue("Material"+"-"+label, "MazarsDamage");
+							heModel.setValue("Material" + "-" + label, "MazarsDamage");
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("VolumetricMaterial")) {
+							heModel.setValue("Material" + "-" + label, "VolumetricMaterial");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteCohesiveCrack")) {
-							heModel.setValue("Material"+"-"+label, "ConcreteCohesiveCrack");
+							heModel.setValue("Material" + "-" + label, "ConcreteCohesiveCrack");
 						} else {
 							throw new Exception("Invalid Material Class");
 						}
-					
+
 						// read Material elements
 						// Read "<Elasticity ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Elasticity"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Material.ELASTICITY, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Material.ELASTICITY, Double.parseDouble(text));
 						}
 						// Read "<Elasticity22 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Elasticity22"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Material.ELASTICITY22, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Material.ELASTICITY22, Double.parseDouble(text));
 						}
 						// Read "<Elasticity33 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Elasticity33"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Material.ELASTICITY33, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Material.ELASTICITY33, Double.parseDouble(text));
 						}
 						// Read "<Poisson ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Material.POISSON, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Material.POISSON, Double.parseDouble(text));
 						}
 						// Read "<Poisson12 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson12"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Material.POISSON12, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Material.POISSON12, Double.parseDouble(text));
 						}
 						// Read "<Poisson13 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson13"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Material.POISSON13, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Material.POISSON13, Double.parseDouble(text));
 						}
 						// Read "<Poisson21 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson21"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Material.POISSON21, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Material.POISSON21, Double.parseDouble(text));
 						}
 						// Read "<Poisson23 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson23"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Material.POISSON23, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Material.POISSON23, Double.parseDouble(text));
 						}
 						// Read "<Poisson31 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson31"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Material.POISSON31, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Material.POISSON31, Double.parseDouble(text));
 						}
 						// Read "<Poisson32 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson32"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Material.POISSON32, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Material.POISSON32, Double.parseDouble(text));
 						}
 						// Read "<ThermalCoeff ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ThermalCoeff"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Material.THERMAL_COEFF, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Material.THERMAL_COEFF, Double.parseDouble(text));
 						}
 						// Read "<Density ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Density"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Material.DENSITY, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Material.DENSITY, Double.parseDouble(text));
 						}
 						// Read "<DampingFactor ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DampingFactor"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Material.DAMPING_FACTOR, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Material.DAMPING_FACTOR, Double.parseDouble(text));
 						}
 						// Read "<Ec0 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ec0"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Concrete.E_C0, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Concrete.E_C0, Double.parseDouble(text));
 						}
 						// Read "<Ecm ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ecm"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Concrete.E_CM, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Concrete.E_CM, Double.parseDouble(text));
 						}
 						// Read "<Fcm ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Fcm"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Concrete.F_CM, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Concrete.F_CM, Double.parseDouble(text));
 						}
 						// Read "<Dc1 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Dc1"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Concrete.D_C1, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Concrete.D_C1, Double.parseDouble(text));
 						}
 						// Read "<Dcu ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Dcu"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Concrete.D_CU, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Concrete.D_CU, Double.parseDouble(text));
 						}
 						// Read "<ShearModulus ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ShearModulus"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Material.SHEAR_MODULUS, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Material.SHEAR_MODULUS, Double.parseDouble(text));
 						}
 						// Read "<ShearModulus ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ShearModulus13"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Material.SHEAR_MODULUS13, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Material.SHEAR_MODULUS13, Double.parseDouble(text));
 						}
 						// Read "<ShearModulus ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ShearModulus23"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Material.SHEAR_MODULUS23, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Material.SHEAR_MODULUS23, Double.parseDouble(text));
 						}
 						// Read "<ShearFactor ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ShearFactor"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Material.SHEAR_FACTOR, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Material.SHEAR_FACTOR, Double.parseDouble(text));
 						}
 						// Read "<Yielding ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Yielding"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Steel.YIELDING, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Steel.YIELDING, Double.parseDouble(text));
 						}
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Yielding"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+ElastoPlasticMaterial.YIELDING, Double.parseDouble(text));
+							heModel.setValue(label + "-" + ElastoPlasticMaterial.YIELDING, Double.parseDouble(text));
 						}
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Yielding"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicromorphicMaterial.YIELDING, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicromorphicMaterial.YIELDING, Double.parseDouble(text));
 						}
 						// Read "<HardeningModulus ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningModulus"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+ElastoPlasticMaterial.HARDENING_MODULUS, Double.parseDouble(text));
+							heModel.setValue(label + "-" + ElastoPlasticMaterial.HARDENING_MODULUS, Double.parseDouble(text));
 						}
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningModulus"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicromorphicMaterial.HARDENING_MODULUS, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicromorphicMaterial.HARDENING_MODULUS, Double.parseDouble(text));
 						}
 						// Read "<Fck ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Fck"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Concrete.F_CK, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Concrete.F_CK, Double.parseDouble(text));
 						}
 						// Read "<Fc ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Fc"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Concrete.F_C, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Concrete.F_C, Double.parseDouble(text));
 						}
 						// Read "<Ft ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ft"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Concrete.F_T, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Concrete.F_T, Double.parseDouble(text));
 						}
 						// Read "<Ftr1 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ftr1"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Concrete.F_T_R1, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Concrete.F_T_R1, Double.parseDouble(text));
 						}
 						// Read "<Ftr3 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ftr3"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Concrete.F_T_R3, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Concrete.F_T_R3, Double.parseDouble(text));
 						}
 						// Read "<lcs ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "lcs"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Concrete.L_C_S, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Concrete.L_C_S, Double.parseDouble(text));
 						}
 						// Read "<alpha ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "alpha"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+FractureMechanicsBasedMaterials.ALPHA, Double.parseDouble(text));
+							heModel.setValue(label + "-" + FractureMechanicsBasedMaterials.ALPHA, Double.parseDouble(text));
 						}
 						// Read "<sp1 ...>" "TrilinearMaterial"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "sp1"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+FractureMechanicsBasedMaterials.SP1, Double.parseDouble(text));
+							heModel.setValue(label + "-" + FractureMechanicsBasedMaterials.SP1, Double.parseDouble(text));
 						}
 						// Read "<sp2 ...>" "TrilinearMaterial"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "sp2"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+FractureMechanicsBasedMaterials.SP2, Double.parseDouble(text));
+							heModel.setValue(label + "-" + FractureMechanicsBasedMaterials.SP2, Double.parseDouble(text));
 						}
 						// Read "<ec ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ec"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Concrete.E_C, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Concrete.E_C, Double.parseDouble(text));
 						}
 						// Read "<et ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "et"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Concrete.E_T, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Concrete.E_T, Double.parseDouble(text));
 						}
 						// Read "<E0 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E0"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Concrete.E0, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Concrete.E0, Double.parseDouble(text));
 						}
 						// Read "<Es ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Es"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Concrete.E_S, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Concrete.E_S, Double.parseDouble(text));
 						}
 						// Read "<SurfaceShape ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "SurfaceShape"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+PseudoRankineDamage.SURFACE_SHAPE, Double.parseDouble(text));
+							heModel.setValue(label + "-" + PseudoRankineDamage.SURFACE_SHAPE, Double.parseDouble(text));
 						}
 						// Read "<gf ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "gf"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Concrete.GF, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Concrete.GF, Double.parseDouble(text));
 						}
 						// Read "<beta ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETA"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+Concrete.BETA, Double.parseDouble(text));
+							heModel.setValue(label + "-" + Concrete.BETA, Double.parseDouble(text));
 						}
 						// Read "<Alpha ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Alpha"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicromorphicMaterial.ALPHA, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicromorphicMaterial.ALPHA, Double.parseDouble(text));
 						}
 						// Read "<Eta ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Eta"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicromorphicMaterial.ETA, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicromorphicMaterial.ETA, Double.parseDouble(text));
 						}
 						// Read "<LengthBending ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LengthBending"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicromorphicMaterial.LENGTH_BENDING, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicromorphicMaterial.LENGTH_BENDING, Double.parseDouble(text));
 						}
 						// Read "<LengthTorsion ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LengthTorsion"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicromorphicMaterial.LENGTH_TORSION, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicromorphicMaterial.LENGTH_TORSION, Double.parseDouble(text));
 						}
 						// Read "<a1 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a1"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicroplaneMaterial.A1, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicroplaneMaterial.A1, Double.parseDouble(text));
 						}
 						// Read "<p1 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "p1"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicroplaneMaterial.P1, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicroplaneMaterial.P1, Double.parseDouble(text));
 						}
 						// Read "<a ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicroplaneMaterial.A, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicroplaneMaterial.A, Double.parseDouble(text));
 						}
 						// Read "<b ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "b"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicroplaneMaterial.B, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicroplaneMaterial.B, Double.parseDouble(text));
 						}
 						// Read "<p ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "p"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicroplaneMaterial.P, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicroplaneMaterial.P, Double.parseDouble(text));
 						}
 						// Read "<q ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "q"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicroplaneMaterial.Q, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicroplaneMaterial.Q, Double.parseDouble(text));
 						}
 						// Read "<a2 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a2"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicroplaneMaterial.A2, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicroplaneMaterial.A2, Double.parseDouble(text));
 						}
 						// Read "<p2 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "p2"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicroplaneMaterial.P2, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicroplaneMaterial.P2, Double.parseDouble(text));
 						}
 						// Read "<a3 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a3"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicroplaneMaterial.A3, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicroplaneMaterial.A3, Double.parseDouble(text));
 						}
 						// Read "<p3 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "p3"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicroplaneMaterial.P3, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicroplaneMaterial.P3, Double.parseDouble(text));
 						}
 						// Read "<etaO ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "etaO"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicroplaneMaterial.ETAO, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicroplaneMaterial.ETAO, Double.parseDouble(text));
 						}
 						// Read "<ka ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ka"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicroplaneMaterial.KA, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicroplaneMaterial.KA, Double.parseDouble(text));
 						}
 						// Read "<a3O ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a30"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicroplaneMaterial.A30, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicroplaneMaterial.A30, Double.parseDouble(text));
 						}
 						// Read "<alfa ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Alfa"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicroplaneMaterial.ALFA, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicroplaneMaterial.ALFA, Double.parseDouble(text));
 						}
 						// Read "<beta ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Beta"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicroplaneMaterial.BETA, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicroplaneMaterial.BETA, Double.parseDouble(text));
 						}
 						// Read "<k0 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "K0"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicroplaneMaterial.KO, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicroplaneMaterial.KO, Double.parseDouble(text));
 						}
 						// Read "<ratio ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ratio"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicroplaneMaterial.RATIO, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicroplaneMaterial.RATIO, Double.parseDouble(text));
 						}
 						// Read "<C ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "C"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicromorphicMaterial.C, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicromorphicMaterial.C, Double.parseDouble(text));
 						}
 						// Read "<H ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "H"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicromorphicMaterial.H, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicromorphicMaterial.H, Double.parseDouble(text));
 						}
 						// Read "<LengthTension ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LengthTension"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+MicromorphicMaterial.LENGTH_TENSION, Double.parseDouble(text));
+							heModel.setValue(label + "-" + MicromorphicMaterial.LENGTH_TENSION, Double.parseDouble(text));
 						}
 						// Read "<AlfaStrainMic ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaStrainMic"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+StretchPolarMicroplaneDamage.ALFA_STRAIN, Double.parseDouble(text));
+							heModel.setValue(label + "-" + StretchPolarMicroplaneDamage.ALFA_STRAIN, Double.parseDouble(text));
 						}
 						// Read "<AlfaCurvature ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaCurvature"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+StretchPolarMicroplaneDamage.ALFA_CURVATURE, Double.parseDouble(text));
+							heModel.setValue(label + "-" + StretchPolarMicroplaneDamage.ALFA_CURVATURE, Double.parseDouble(text));
 						}
 						// Read "<AlfaMicroexpansionGrad ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaMicroexpansionGrad"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_GRAD, Double.parseDouble(text));
+							heModel.setValue(label + "-" + StretchPolarMicroplaneDamage.ALFA_MICROEXPANSION_GRAD, Double.parseDouble(text));
 						}
 						// Read "<BetaStrainMic ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaStrainMic"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+StretchPolarMicroplaneDamage.BETA_STRAIN, Double.parseDouble(text));
+							heModel.setValue(label + "-" + StretchPolarMicroplaneDamage.BETA_STRAIN, Double.parseDouble(text));
 						}
 						// Read "<BetaCurvature ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaCurvature"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+StretchPolarMicroplaneDamage.BETA_CURVATURE, Double.parseDouble(text));
+							heModel.setValue(label + "-" + StretchPolarMicroplaneDamage.BETA_CURVATURE, Double.parseDouble(text));
 						}
 						// Read "<BetaMicroexpansionGrad ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaMicroexpansionGrad"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_GRAD, Double.parseDouble(text));
+							heModel.setValue(label + "-" + StretchPolarMicroplaneDamage.BETA_MICROEXPANSION_GRAD, Double.parseDouble(text));
 						}
 						// Read "<k0StrainMic ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0StrainMic"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+StretchPolarMicroplaneDamage.KO_STRAIN, Double.parseDouble(text));
+							heModel.setValue(label + "-" + StretchPolarMicroplaneDamage.KO_STRAIN, Double.parseDouble(text));
 						}
 						// Read "<k0Curvature ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0Curvature"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+StretchPolarMicroplaneDamage.KO_CURVATURE, Double.parseDouble(text));
+							heModel.setValue(label + "-" + StretchPolarMicroplaneDamage.KO_CURVATURE, Double.parseDouble(text));
 						}
 						// Read "<k0MicroexpansionGrad ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0MicroexpansionGrad"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD, Double.parseDouble(text));
+							heModel.setValue(label + "-" + StretchPolarMicroplaneDamage.KO_MICROEXPANSION_GRAD, Double.parseDouble(text));
 						}
 						// Read "<AlfaStrain ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaStrain"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+PolarMicroplaneDamage.ALFA_STRAIN, Double.parseDouble(text));
+							heModel.setValue(label + "-" + PolarMicroplaneDamage.ALFA_STRAIN, Double.parseDouble(text));
 						}
 						// Read "<AlfaCurvature ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "AlfaCurvature"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+PolarMicroplaneDamage.ALFA_CURVATURE, Double.parseDouble(text));
+							heModel.setValue(label + "-" + PolarMicroplaneDamage.ALFA_CURVATURE, Double.parseDouble(text));
 						}
 						// Read "<BetaStrain ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaStrain"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+PolarMicroplaneDamage.BETA_STRAIN, Double.parseDouble(text));
+							heModel.setValue(label + "-" + PolarMicroplaneDamage.BETA_STRAIN, Double.parseDouble(text));
 						}
 						// Read "<BetaCurvature ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BetaCurvature"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+PolarMicroplaneDamage.BETA_CURVATURE, Double.parseDouble(text));
+							heModel.setValue(label + "-" + PolarMicroplaneDamage.BETA_CURVATURE, Double.parseDouble(text));
 						}
 						// Read "<k0Strain ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0Strain"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+PolarMicroplaneDamage.KO_STRAIN, Double.parseDouble(text));
+							heModel.setValue(label + "-" + PolarMicroplaneDamage.KO_STRAIN, Double.parseDouble(text));
 						}
 						// Read "<k0Curvature ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "k0Curvature"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+PolarMicroplaneDamage.KO_CURVATURE, Double.parseDouble(text));
+							heModel.setValue(label + "-" + PolarMicroplaneDamage.KO_CURVATURE, Double.parseDouble(text));
 						}
 						// Read "<LC ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LC"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+FractureMechanicsBasedMaterials.H, Double.parseDouble(text));
+							heModel.setValue(label + "-" + FractureMechanicsBasedMaterials.H, Double.parseDouble(text));
 						}
 						// Read "<Bth ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Bth"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+FractureMechanicsBasedMaterials.BTH, Double.parseDouble(text));
+							heModel.setValue(label + "-" + FractureMechanicsBasedMaterials.BTH, Double.parseDouble(text));
 						}
 						// Read "<KAPPA_0 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+ExponentialDamage.KAPPA_0, Double.parseDouble(text));
+							heModel.setValue(label + "-" + ExponentialDamage.KAPPA_0, Double.parseDouble(text));
 						}
 						// Read "<KAPPA_0_T ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0_T"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+ExponentialDamage.KAPPA_0_T, Double.parseDouble(text));
+							heModel.setValue(label + "-" + ExponentialDamage.KAPPA_0_T, Double.parseDouble(text));
 						}
 						// Read "<KAPPA_0_C ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0_C"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+ExponentialDamage.KAPPA_0_C, Double.parseDouble(text));
+							heModel.setValue(label + "-" + ExponentialDamage.KAPPA_0_C, Double.parseDouble(text));
 						}
-						
+
 						// Read "<E2 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E2"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+FractureMechanicsBasedMaterials.E2, Double.parseDouble(text));
+							heModel.setValue(label + "-" + FractureMechanicsBasedMaterials.E2, Double.parseDouble(text));
 						}
 						// Read "<Kc ...>" used in materials FMBMCarreira
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KC"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+FractureMechanicsBasedMaterials.KC, Double.parseDouble(text));
+							heModel.setValue(label + "-" + FractureMechanicsBasedMaterials.KC, Double.parseDouble(text));
 						}
 						// Read "<Kt ...>" used in materials FMBMCarreira
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KT"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+FractureMechanicsBasedMaterials.KT, Double.parseDouble(text));
+							heModel.setValue(label + "-" + FractureMechanicsBasedMaterials.KT, Double.parseDouble(text));
 						}
 						// Read "<Betha ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+ExponentialDamage.BETHA, Double.parseDouble(text));
+							heModel.setValue(label + "-" + ExponentialDamage.BETHA, Double.parseDouble(text));
 						}
-						
+
 						// Read "<Betha_T ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha_T"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+ExponentialDamage.BETHA_T, Double.parseDouble(text));
+							heModel.setValue(label + "-" + ExponentialDamage.BETHA_T, Double.parseDouble(text));
 						}
-						
+
 						// Read "<Betha_C ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha_C"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+ExponentialDamage.BETHA_C, Double.parseDouble(text));
+							heModel.setValue(label + "-" + ExponentialDamage.BETHA_C, Double.parseDouble(text));
 						}
-						
+
 						// Read "<Aph ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+ExponentialDamage.ALPHA, Double.parseDouble(text));
+							heModel.setValue(label + "-" + ExponentialDamage.ALPHA, Double.parseDouble(text));
 						}
 						// Read "<Aph_T ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph_T"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+ExponentialDamage.ALPHA_T, Double.parseDouble(text));
+							heModel.setValue(label + "-" + ExponentialDamage.ALPHA_T, Double.parseDouble(text));
 						}
 						// Read "<Aph_C ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph_C"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+ExponentialDamage.ALPHA_C, Double.parseDouble(text));
+							heModel.setValue(label + "-" + ExponentialDamage.ALPHA_C, Double.parseDouble(text));
 						}
 						// Read "<KAPPA_0 ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+ExponentialDamage.KAPPA_0, Double.parseDouble(text));
+							heModel.setValue(label + "-" + ExponentialDamage.KAPPA_0, Double.parseDouble(text));
 						}
 						// Read "<FractureEnergy ...>" used in materials ConcreteCohesiveCrack
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureEnergy"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+ConcreteCohesiveCrack.FRACTURE_ENERGY, Double.parseDouble(text));
+							heModel.setValue(label + "-" + ConcreteCohesiveCrack.FRACTURE_ENERGY, Double.parseDouble(text));
 						}
 						// Read "<TensileStrength ...>" used in materials ConcreteCohesiveCrack
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "TensileStrength"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+ConcreteCohesiveCrack.TENSILE_STRENGTH, Double.parseDouble(text));
+							heModel.setValue(label + "-" + ConcreteCohesiveCrack.TENSILE_STRENGTH, Double.parseDouble(text));
 						}
-						// Read "<InitialCrackShearStiffness ...>" used in materials ConcreteCohesiveCrack
+						// Read "<InitialCrackShearStiffness ...>" used in materials
+						// ConcreteCohesiveCrack
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "InitialCrackShearStiffness"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, Double.parseDouble(text));
+							heModel.setValue(label + "-" + ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, Double.parseDouble(text));
 						}
 					} // end of read each Material
 				} // end of while (materialListIter.hasNext())
@@ -1748,7 +1749,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	 */
 	@SuppressWarnings("unchecked")
 	public void fillCrossSetionsListFromFile(String fileName, OMElement root, String ns) throws Exception {
-		//todos os labels das degeneracoes existentes no modelo.
+		// todos os labels das degeneracoes existentes no modelo.
 		ArrayList<String> degenerationsList = new ArrayList<String>();
 		String label = "";
 
@@ -1769,27 +1770,27 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						label = degenerationNode.getAttributeValue(new QName(null, "label")).trim();
 						degenerationsList.add(label);
 						if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PrescribedDegeneration")) {
-							heModel.setValue("Degeneration"+"-"+label, "PrescribedDegeneration");
+							heModel.setValue("Degeneration" + "-" + label, "PrescribedDegeneration");
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationOzbolt")) {
-							heModel.setValue("Degeneration"+"-"+label, "MicroplaneDegenerationOzbolt");
+							heModel.setValue("Degeneration" + "-" + label, "MicroplaneDegenerationOzbolt");
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationLeukartVree")) {
-							heModel.setValue("Degeneration"+"-"+label, "MicroplaneDegenerationLeukartVree");
+							heModel.setValue("Degeneration" + "-" + label, "MicroplaneDegenerationLeukartVree");
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationLeukartSimo")) {
-							heModel.setValue("Degeneration"+"-"+label, "MicroplaneDegenerationLeukartSimo");
+							heModel.setValue("Degeneration" + "-" + label, "MicroplaneDegenerationLeukartSimo");
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicrostretchVree")) {
-							heModel.setValue("Degeneration"+"-"+label, "MicroplaneDegenerationMicrostretchVree");
+							heModel.setValue("Degeneration" + "-" + label, "MicroplaneDegenerationMicrostretchVree");
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicrostretchSimo")) {
-							heModel.setValue("Degeneration"+"-"+label, "MicroplaneDegenerationMicrostretchSimo");
+							heModel.setValue("Degeneration" + "-" + label, "MicroplaneDegenerationMicrostretchSimo");
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicropolarVree")) {
-							heModel.setValue("Degeneration"+"-"+label, "MicroplaneDegenerationMicropolarVree");
+							heModel.setValue("Degeneration" + "-" + label, "MicroplaneDegenerationMicropolarVree");
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationMicropolarSimo")) {
-							heModel.setValue("Degeneration"+"-"+label, "MicroplaneDegenerationMicropolarSimo");
+							heModel.setValue("Degeneration" + "-" + label, "MicroplaneDegenerationMicropolarSimo");
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("CrossSection")) {
-							heModel.setValue("Degeneration"+"-"+label, "CrossSection");
+							heModel.setValue("Degeneration" + "-" + label, "CrossSection");
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("Thickness")) {
-							heModel.setValue("Degeneration"+"-"+label, "Thickness");
+							heModel.setValue("Degeneration" + "-" + label, "Thickness");
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMPrescribedDegeneration")) {
-							heModel.setValue("Degeneration"+"-"+label, "XFEMPrescribedDegeneration");
+							heModel.setValue("Degeneration" + "-" + label, "XFEMPrescribedDegeneration");
 						} else {
 							throw new Exception("Invalid Degeneration Class");
 						}
@@ -1798,59 +1799,59 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						Iterator degenerationPointListIter = degenerationNode.getChildElements();
 						while (degenerationPointListIter.hasNext()) {
 							OMElement dpElement = (OMElement) degenerationPointListIter.next();
-							
+
 							// read each Degeneration Point
 							if (!(dpElement == null) && (dpElement.getLocalName().trim().equals("DegenerationPoint"))) {
 								text = dpElement.getText().trim();
 								StringTokenizer stk = new StringTokenizer(dpElement.getAttributeValue(new QName(null, "SectionCoord")).trim(), " ");
-								
+
 								String mpLabel = dpElement.getAttributeValue(new QName(null, "label")).trim();
 								double x = Double.parseDouble(stk.nextToken());
 								double y = Double.parseDouble(stk.nextToken());
-								heModel.setValue("Degeneration"+"-"+label+"-"+"MP-"+mpLabel, new IPoint3d(x, y));
-								
+								heModel.setValue("Degeneration" + "-" + label + "-" + "MP-" + mpLabel, new IPoint3d(x, y));
+
 								// Read "<PointConstitutiveModel ...>"
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "PointConstitutiveModel"));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
-									
-									heModel.setValue("PointConstitutiveModel"+"-"+label+"-"+"MP-"+mpLabel, text);
-									
+
+									heModel.setValue("PointConstitutiveModel" + "-" + label + "-" + "MP-" + mpLabel, text);
+
 									if (text.equals("LinearElasticConstModel")) {
-										
+
 									} else if (text.equals("OnePointConstModel")) {
-										
+
 									} else if (text.equals("SLFOCM_SpaceFrame")) {
-										
+
 									} else if (text.equals("SLFOCM_Kirchhoff_Plate")) {
-										
+
 									} else if (text.equals("SLFICM_ReissnerMindlin_Plate")) {
-										
+
 									} else if (text.equals("MLFOCM_SCM_FD_KirchhoffPlate")) {
-										
+
 									} else if (text.equals("MLFOCM_SCM_FD_ReissnerMindlinPlate")) {
-										
+
 									} else if (text.equals("VonMisesConstModel")) {
-										
+
 									} else if (text.equals("MicroplaneConstModelOzbolt")) {
-										
+
 									} else if (text.equals("MicroplaneConstModelLeukartVree")) {
-										
+
 									} else if (text.equals("MicroplaneConstModelLeukartSimo")) {
-										
+
 									} else if (text.equals("MicroplaneConstModelMicrostretchVree")) {
-										
+
 									} else if (text.equals("MicroplaneConstModelMicrostretchSimo")) {
-										
+
 									} else if (text.equals("MicroplaneConstModelMicropolarVree")) {
-										
+
 									} else if (text.equals("MicroplaneConstModelMicropolarSimo")) {
-										
+
 									} else {
 										throw new Exception("Invalid PointConstitutiveModel");
 									}
 								} // end of Read "<PointConstitutiveModel...>"
-								
+
 								// Read "<PointAnalysisModel ...>"
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "PointAnalysisModel"));
 								if (!(xmlElement == null)) {
@@ -1876,151 +1877,156 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 										throw new Exception("Invalid PointAnalysisModel");
 									}
 								} // end of Read "<PointAnalysisModel ...>"
-							
+
 								// Read "<PointMaterial ...>"
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "PointMaterial"));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
-									
+
 								} // end of Read "<PointMaterial ...>"
-								
+
 								// Read "<Area ...>"
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "Area"));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
-//									StringTokenizer stk1 = new StringTokenizer(text, " ");
-//									double dy = Double.parseDouble(stk1.nextToken());
-//									double dz = Double.parseDouble(stk1.nextToken());
-								
+									// StringTokenizer stk1 = new StringTokenizer(text, " ");
+									// double dy = Double.parseDouble(stk1.nextToken());
+									// double dz = Double.parseDouble(stk1.nextToken());
+
 								} // end of Read "<Area ...>"
 							} // end of Read each "<DegenerationPoint ...>"
 						} // end of while (DegenerationPointListIter.hasNext())
-						
-////*********************************************************************************************************************************************
-////DegenerationGeometry
-//						fillDegenerationGeometryFromFile(fileName, root, ns);
-//						
-//						HashMap<String, Vertex> dgVerticesMap = new HashMap<String, Vertex>();
-//						Vertex vertex;
-//						IPoint3d coord;
-//
-//						try {
-//							OMElement dgGeometryElement = root.getFirstChildWithName(new QName(ns, "DegenerationGeometry"));
-//							String sectionLabel = (dgGeometryElement.getAttributeValue(new QName(null, "label"))).trim();
-//							
-//							// Read "<DGVerticesList ...>"
-//							OMElement dgVerticesListElement = dgGeometryElement.getFirstChildWithName(new QName(ns, "DGVerticesList"));
-//							if (!(dgVerticesListElement == null)) {
-//								Iterator dgvListIter = dgVerticesListElement.getChildElements();
-//								while (dgvListIter.hasNext()) {
-//									OMElement isVertex = (OMElement) dgvListIter.next();
-//									// read each dgv
-//									if (!(isVertex == null) && (isVertex.getLocalName().trim().equals("DGVertex"))) {
-//										vertex = new Vertex();
-//										vertex.setId((isVertex.getAttributeValue(new QName(null, "label"))).trim());
-//										// Read "<Coord ...>"
-//										xmlElement = isVertex.getFirstChildWithName(new QName(ns, "Coord"));
-//										if (!(xmlElement == null)) {
-//											text = xmlElement.getText().trim();
-//											coord = new IPoint3d();
-//											StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-//											coord.setX(Double.parseDouble(stk.nextToken()));
-//											coord.setY(Double.parseDouble(stk.nextToken()));
-//											if (stk.hasMoreTokens()) {
-//												coord.setZ(Double.parseDouble(stk.nextToken()));
-//											}
-//											vertex.setCoords(coord);
-//										} // end of Read "<Coord ...>"
-//										dgVerticesMap.put(vertex.getId(), vertex);
-//									} 
-//								} 
-//							}
-//							dgGeoMap.put(sectionLabel, dgVerticesMap);
-//						} catch (Exception e) {
-//							System.out.println("Error fill node list");
-//						}
-//
-////*********************************************************************************************************************************************
-						
+
+						// //*********************************************************************************************************************************************
+						// //DegenerationGeometry
+						// fillDegenerationGeometryFromFile(fileName, root, ns);
+						//
+						// HashMap<String, Vertex> dgVerticesMap = new HashMap<String, Vertex>();
+						// Vertex vertex;
+						// IPoint3d coord;
+						//
+						// try {
+						// OMElement dgGeometryElement = root.getFirstChildWithName(new QName(ns,
+						// "DegenerationGeometry"));
+						// String sectionLabel = (dgGeometryElement.getAttributeValue(new
+						// QName(null, "label"))).trim();
+						//
+						// // Read "<DGVerticesList ...>"
+						// OMElement dgVerticesListElement =
+						// dgGeometryElement.getFirstChildWithName(new QName(ns, "DGVerticesList"));
+						// if (!(dgVerticesListElement == null)) {
+						// Iterator dgvListIter = dgVerticesListElement.getChildElements();
+						// while (dgvListIter.hasNext()) {
+						// OMElement isVertex = (OMElement) dgvListIter.next();
+						// // read each dgv
+						// if (!(isVertex == null) &&
+						// (isVertex.getLocalName().trim().equals("DGVertex"))) {
+						// vertex = new Vertex();
+						// vertex.setId((isVertex.getAttributeValue(new QName(null,
+						// "label"))).trim());
+						// // Read "<Coord ...>"
+						// xmlElement = isVertex.getFirstChildWithName(new QName(ns, "Coord"));
+						// if (!(xmlElement == null)) {
+						// text = xmlElement.getText().trim();
+						// coord = new IPoint3d();
+						// StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+						// coord.setX(Double.parseDouble(stk.nextToken()));
+						// coord.setY(Double.parseDouble(stk.nextToken()));
+						// if (stk.hasMoreTokens()) {
+						// coord.setZ(Double.parseDouble(stk.nextToken()));
+						// }
+						// vertex.setCoords(coord);
+						// } // end of Read "<Coord ...>"
+						// dgVerticesMap.put(vertex.getId(), vertex);
+						// }
+						// }
+						// }
+						// dgGeoMap.put(sectionLabel, dgVerticesMap);
+						// } catch (Exception e) {
+						// System.out.println("Error fill node list");
+						// }
+						//
+						// //*********************************************************************************************************************************************
+
 						// Read "<Area ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Area"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+"Area", Double.parseDouble(text));
+							heModel.setValue(label + "-" + "Area", Double.parseDouble(text));
 						} // end of Read "<Area ...>"
-						
+
 						// Read "<Ix ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Ix"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+"Ix", Double.parseDouble(text));
+							heModel.setValue(label + "-" + "Ix", Double.parseDouble(text));
 						} // end of Read "<Ix ...>"
 
 						// Read "<Iy ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Iy"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+"Iy", Double.parseDouble(text));
+							heModel.setValue(label + "-" + "Iy", Double.parseDouble(text));
 						} // end of Read "<Iy ...>"
 
 						// Read "<Iz ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Iz"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+"Iz", Double.parseDouble(text));
+							heModel.setValue(label + "-" + "Iz", Double.parseDouble(text));
 						} // end of Read "<Iz ...>"
 
 						// Read "<Height ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Height"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+"Height", Double.parseDouble(text));
+							heModel.setValue(label + "-" + "Height", Double.parseDouble(text));
 						} // end of Read "<Height ...>"
 
 						// Read "<Thickness ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Thickness"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+"Thickness", Double.parseDouble(text));
+							heModel.setValue(label + "-" + "Thickness", Double.parseDouble(text));
 						} // end of Read "<Thickness ...>"
 
 						// Read "<CSMaterial ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "CSMaterial"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+"CSMaterial", text);
+							heModel.setValue(label + "-" + "CSMaterial", text);
 						} // end of Read "<CSMaterial ...>"
 
 						// Read "<FormFactorY ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "FormFactorY"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+"FormFactorY", Double.parseDouble(text));
+							heModel.setValue(label + "-" + "FormFactorY", Double.parseDouble(text));
 						} // end of Read "<FormFactorY ...>"
 
 						// Read "<FormFactorZ ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "FormFactorZ"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+"FormFactorZ", Double.parseDouble(text));
+							heModel.setValue(label + "-" + "FormFactorZ", Double.parseDouble(text));
 						} // end of Read "<FormFactorZ ...>"
-						
+
 						// Read "<Position ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Position"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue(label+"-"+"Position", Integer.parseInt(text));
+							heModel.setValue(label + "-" + "Position", Integer.parseInt(text));
 						} // end of Read "<Position ...>"
 
 						// Read "<numMaxMicroplanes ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "numMaxMicroplanes"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							//***************************************************
-							//	
-							//	Decidir como fazer a persistencia de microplanos
-							//	
-							//***************************************************
+							// ***************************************************
+							//
+							// Decidir como fazer a persistencia de microplanos
+							//
+							// ***************************************************
 						} // end of Read "<numMaxMicroplanes ...>"
 
 						// Read "<symmetric ...>"
@@ -2028,11 +2034,11 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							if (Boolean.parseBoolean(text)) {
-								//***************************************************
-								//	
-								//	Decidir como fazer a persistencia de microplanos
-								//	
-								//***************************************************
+								// ***************************************************
+								//
+								// Decidir como fazer a persistencia de microplanos
+								//
+								// ***************************************************
 							}
 						} // end of Read "<symmetric ...>"
 
@@ -2040,39 +2046,39 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "radius"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							//***************************************************
-							//	
-							//	Decidir como fazer a persistencia de microplanos
-							//	
-							//***************************************************
+							// ***************************************************
+							//
+							// Decidir como fazer a persistencia de microplanos
+							//
+							// ***************************************************
 						} // end of Read "<radius ...>"
 
 						// Read "<thickness ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Thickness"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							heModel.setValue("Thickness",Double.parseDouble(text));
+							heModel.setValue("Thickness", Double.parseDouble(text));
 						} // end of Read "<thickness ...>"
 
 						// Read "<pmaterial ...>" MicrpPlaneMaterial
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "MPmaterial"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							//***************************************************
-							//	
-							//	Decidir como fazer a persistencia de microplanos
-							//	
-							//***************************************************	
+							// ***************************************************
+							//
+							// Decidir como fazer a persistencia de microplanos
+							//
+							// ***************************************************
 						} // end of Read "<pmaterial ...>"
 					} // end of each Degeneration
-					heModel.setValue("DegenerationList",degenerationsList);
+					heModel.setValue("DegenerationList", degenerationsList);
 				} // end of while (DegenerationListIter.hasNext())
 			}
 		} catch (Exception e) {
 			System.out.println("Error fill Cross sections");
 		}
 	}
-	
+
 	/**
 	 * This method fill the cross sections list.
 	 * @param fileName the with data.
@@ -2090,8 +2096,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "DegenerationGeometry"));
 			OMElement xmlElement;
 			String sectionLabel = (modelElement.getAttributeValue(new QName(null, "label"))).trim();
-			
-			if(!dgGeoMap.containsKey(sectionLabel)){
+
+			if (!dgGeoMap.containsKey(sectionLabel)) {
 				// Read "<DGVerticesList ...>"
 				OMElement dgVerticesListElement = modelElement.getFirstChildWithName(new QName(ns, "DGVerticesList"));
 				if (!(dgVerticesListElement == null)) {
@@ -2122,28 +2128,21 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 				}
 				dgGeoMap.put(sectionLabel, dgVerticesMap);
 			}
-			
 
 		} catch (Exception e) {
 			System.out.println("Error fill node list");
 		}
 	}
-	
+
 	/**
 	 * This method fill the cross sections list.
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
 	 */
 	public void fillMaterialPointGeometryFromFile(String fileName, OMElement root, String ns) throws Exception {
-		
-		
-		
-		
-		
-		
+
 	}
-	
-	
+
 	/**
 	 * This method fill the elements list.
 	 * @param fileName the with data.
@@ -2156,7 +2155,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 		ArrayList<String> incidence;
 		StringPointValues intVar = new StringPointValues();
 		StringPointValues intDualVar = new StringPointValues();
-		ProblemDriver prbDriver = ProblemDriver.createInstance((String)this.heModel.getValue("ProblemDriver"));
+		ProblemDriver prbDriver = ProblemDriver.createInstance((String) this.heModel.getValue("ProblemDriver"));
 		try {
 			String text;
 
@@ -2166,12 +2165,12 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 			// Read "<ElementList ...>"
 			OMElement elementListElement = modelElement.getFirstChildWithName(new QName(ns, "ElementList"));
 			if (!(elementListElement == null)) {
-				
+
 				Iterator elementListIter = elementListElement.getChildElements();
 				while (elementListIter.hasNext()) {
 					OMElement elementNode = (OMElement) elementListIter.next();
 					label = elementNode.getAttributeValue(new QName(null, "label")).trim();
-					
+
 					// Read "<Incidence ...>"
 					incidence = new ArrayList<String>();
 					xmlElement = elementNode.getFirstChildWithName(new QName(ns, "Incidence"));
@@ -2182,7 +2181,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							incidence.add(stk.nextToken().trim());
 						}
 					} // end of Read "<Incidence ...>"
-					
+
 					// read each Element
 					solid = new PlanarSubdivision(label);
 					if (!(elementNode == null) && (elementNode.getLocalName().trim().equals("Element"))) {
@@ -2261,7 +2260,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9")) {
 							solid.setValue("Shape", "Q9");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size()-1; i++) {
+							for (int i = 0; i < incidence.size() - 1; i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
 								v.getFacesID().add(label);
 								vList.add(v);
@@ -2270,7 +2269,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ9")) {
 							solid.setValue("Shape", "RMCIQ9");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size()-1; i++) {
+							for (int i = 0; i < incidence.size() - 1; i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
 								v.getFacesID().add(label);
 								vList.add(v);
@@ -2279,7 +2278,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q9H") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9H")) {
 							solid.setValue("Shape", "Q9H");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size()-1; i++) {
+							for (int i = 0; i < incidence.size() - 1; i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
 								v.getFacesID().add(label);
 								vList.add(v);
@@ -2351,7 +2350,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMCIQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ9")) {
 							solid.setValue("Shape", "Q9");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size()-1; i++) {
+							for (int i = 0; i < incidence.size() - 1; i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
 								v.getFacesID().add(label);
 								vList.add(v);
@@ -2387,7 +2386,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMSIQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMSIQ9")) {
 							solid.setValue("Shape", "Q9");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size()-1; i++) {
+							for (int i = 0; i < incidence.size() - 1; i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
 								v.getFacesID().add(label);
 								vList.add(v);
@@ -2405,7 +2404,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9")) {
 							solid.setValue("Shape", "Q9");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size()-1; i++) {
+							for (int i = 0; i < incidence.size() - 1; i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
 								v.getFacesID().add(label);
 								vList.add(v);
@@ -2432,7 +2431,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.T10") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T10")) {
 							solid.setValue("Shape", "T10");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size()-1; i++) {
+							for (int i = 0; i < incidence.size() - 1; i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
 								v.getFacesID().add(label);
 								vList.add(v);
@@ -2513,7 +2512,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T10") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T10")) {
 							solid.setValue("Shape", "T10");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size()-1; i++) {
+							for (int i = 0; i < incidence.size() - 1; i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
 								v.getFacesID().add(label);
 								vList.add(v);
@@ -2534,56 +2533,56 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								Vertex v = verticesMap.get(incidence.get(i));
 								v.getFacesID().add(label);
 							}
-							
+
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(4)));
 							vList.add(verticesMap.get(incidence.get(5)));
 							vList.add(verticesMap.get(incidence.get(6)));
 							vList.add(verticesMap.get(incidence.get(7)));
 							createFace(vList, label, solid);
-							
+
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(0)));
 							vList.add(verticesMap.get(incidence.get(3)));
 							vList.add(verticesMap.get(incidence.get(2)));
 							vList.add(verticesMap.get(incidence.get(1)));
 							createFace(vList, label, solid);
-							
+
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(5)));
 							vList.add(verticesMap.get(incidence.get(6)));
 							vList.add(verticesMap.get(incidence.get(2)));
 							vList.add(verticesMap.get(incidence.get(1)));
 							createFace(vList, label, solid);
-							
+
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(0)));
 							vList.add(verticesMap.get(incidence.get(4)));
 							vList.add(verticesMap.get(incidence.get(7)));
 							vList.add(verticesMap.get(incidence.get(3)));
 							createFace(vList, label, solid);
-							
+
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(2)));
 							vList.add(verticesMap.get(incidence.get(3)));
 							vList.add(verticesMap.get(incidence.get(7)));
 							vList.add(verticesMap.get(incidence.get(6)));
 							createFace(vList, label, solid);
-							
+
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(0)));
 							vList.add(verticesMap.get(incidence.get(1)));
 							vList.add(verticesMap.get(incidence.get(5)));
 							vList.add(verticesMap.get(incidence.get(4)));
 							createFace(vList, label, solid);
-							
+
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H20") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H20")) {
 							solid.setValue("Shape", "H20");
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
 								v.getFacesID().add(label);
 							}
-							
+
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(12)));
 							vList.add(verticesMap.get(incidence.get(13)));
@@ -2594,7 +2593,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							vList.add(verticesMap.get(incidence.get(18)));
 							vList.add(verticesMap.get(incidence.get(19)));
 							createFace(vList, label, solid);
-							
+
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(0)));
 							vList.add(verticesMap.get(incidence.get(7)));
@@ -2605,7 +2604,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							vList.add(verticesMap.get(incidence.get(2)));
 							vList.add(verticesMap.get(incidence.get(1)));
 							createFace(vList, label, solid);
-							
+
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(2)));
 							vList.add(verticesMap.get(incidence.get(3)));
@@ -2616,7 +2615,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							vList.add(verticesMap.get(incidence.get(14)));
 							vList.add(verticesMap.get(incidence.get(9)));
 							createFace(vList, label, solid);
-							
+
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(0)));
 							vList.add(verticesMap.get(incidence.get(8)));
@@ -2627,7 +2626,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							vList.add(verticesMap.get(incidence.get(6)));
 							vList.add(verticesMap.get(incidence.get(7)));
 							createFace(vList, label, solid);
-							
+
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(4)));
 							vList.add(verticesMap.get(incidence.get(5)));
@@ -2638,7 +2637,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							vList.add(verticesMap.get(incidence.get(16)));
 							vList.add(verticesMap.get(incidence.get(10)));
 							createFace(vList, label, solid);
-							
+
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(0)));
 							vList.add(verticesMap.get(incidence.get(1)));
@@ -2649,38 +2648,38 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							vList.add(verticesMap.get(incidence.get(12)));
 							vList.add(verticesMap.get(incidence.get(8)));
 							createFace(vList, label, solid);
-							
+
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Tetrahedral.Tetra4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Tetra4")) {
 							solid.setValue("Shape", "Tetra4");
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
 								v.getFacesID().add(label);
 							}
-							
+
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(0)));
 							vList.add(verticesMap.get(incidence.get(1)));
 							vList.add(verticesMap.get(incidence.get(3)));
 							createFace(vList, label, solid);
-							
+
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(1)));
 							vList.add(verticesMap.get(incidence.get(2)));
 							vList.add(verticesMap.get(incidence.get(3)));
 							createFace(vList, label, solid);
-							
+
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(0)));
 							vList.add(verticesMap.get(incidence.get(3)));
 							vList.add(verticesMap.get(incidence.get(2)));
 							createFace(vList, label, solid);
-							
+
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(0)));
 							vList.add(verticesMap.get(incidence.get(2)));
 							vList.add(verticesMap.get(incidence.get(1)));
 							createFace(vList, label, solid);
-							
+
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L2")) {
 							solid.setValue("Shape", "L2");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
@@ -2774,7 +2773,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						} else {
 							throw new Exception("Invalid Element Class");
 						}
-						
+
 						// Read "<IntegrationOrder>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "IntegrationOrder"));
 						if (!(xmlElement == null)) {
@@ -2786,9 +2785,9 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								io[i] = Integer.parseInt(stk.nextToken());
 								i++;
 							}
-							solid.setValue("IntegrationOrder"+"-"+label, io);
+							solid.setValue("IntegrationOrder" + "-" + label, io);
 						} // end of Read "<IntegrationOrder>"
-					
+
 						// Read "<ConstitutiveModel>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
 						if (!(xmlElement == null)) {
@@ -2809,13 +2808,13 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								solid.setValue("ConstitutiveModel", "SCRDSecantEquilibrium");
 							} else if (text.equals("SORotationalDamage")) {
 								solid.setValue("ConstitutiveModel", "SORotationalDamage");
-								solid.setValue("EquivalenteStrain"+"-"+label, "MazarsEquivalenteStrain");
+								solid.setValue("EquivalenteStrain" + "-" + label, "MazarsEquivalenteStrain");
 							} else if (text.equals("SOFixedDamage")) {
 								solid.setValue("ConstitutiveModel", "SOFixedDamage");
-								solid.setValue("EquivalenteStrain"+"-"+label, "MazarsEquivalenteStrain");
+								solid.setValue("EquivalenteStrain" + "-" + label, "MazarsEquivalenteStrain");
 							} else if (text.equals("SIDamage")) {
 								solid.setValue("ConstitutiveModel", "SIDamage");
-								solid.setValue("EquivalenteStrain"+"-"+label, "MazarsEquivalenteStrain");
+								solid.setValue("EquivalenteStrain" + "-" + label, "MazarsEquivalenteStrain");
 							} else if (text.equals("SLFICM_Mazars")) {
 								solid.setValue("ConstitutiveModel", "SLFICM_Mazars");
 							} else if (text.equals("SLFICM_MazarsLemaitre")) {
@@ -2828,15 +2827,13 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								solid.setValue("ConstitutiveModel", "SLFICM_SIDamage_DeBorst");
 							} else if (text.equals("SLFOCM_SODamage_DeBorst")) {
 								solid.setValue("ConstitutiveModel", "SLFOCM_SODamage_DeBorst");
-							}
-							else if (text.equals("SLFOCM_PseudoRankine")) {
+							} else if (text.equals("SLFOCM_PseudoRankine")) {
 								solid.setValue("ConstitutiveModel", "SLFOCM_PseudoRankine");
-							}
-							else if (text.equals("MLFOCM_SCM_FD")) {
+							} else if (text.equals("MLFOCM_SCM_FD")) {
 								solid.setValue("ConstitutiveModel", "MLFOCM_SCM_FD");
 							} else {
 								solid.setValue("ConstitutiveModel", text);
-								//throw new Exception("Invalid ConstitutiveModel");
+								// throw new Exception("Invalid ConstitutiveModel");
 							}
 						} // end of Read "<ConstitutiveModel>"
 
@@ -2844,8 +2841,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "AnalysisModel"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							solid.setValue("AnalysisModel"+"-"+label, text);
-							
+							solid.setValue("AnalysisModel" + "-" + label, text);
+
 							if (text.equals("TimoshenkoSpaceFrame")) {
 								solid.setValue("AnalysisModel", "TimoshenkoSpaceFrame");
 							} else if (text.equals("EulerSpaceFrame")) {
@@ -2862,7 +2859,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								solid.setValue("AnalysisModel", "PlaneStrain");
 							} else if (text.equals("PlaneStrainSmearedCracking")) {
 								solid.setValue("AnalysisModel", "PlaneStrainSmearedCracking");
-							}else if (text.equals("ReissnerMindlinPlate")) {
+							} else if (text.equals("ReissnerMindlinPlate")) {
 								solid.setValue("AnalysisModel", "ReissnerMindlinPlate");
 							} else if (text.equals("Heterosis")) {
 								solid.setValue("AnalysisModel", "Heterosis");
@@ -2929,23 +2926,23 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							} else if (text.equals("HeatTransfer_1D")) {
 								solid.setValue("AnalysisModel", "HeatTransfer_1D");
 							} else if (text.equals("HeatTransfer_2D")) {
-								solid.setValue("AnalysisModel", "HeatTransfer_2D");																					
+								solid.setValue("AnalysisModel", "HeatTransfer_2D");
 							} else if (text.equals("HeatTransfer_3D")) {
 								solid.setValue("AnalysisModel", "HeatTransfer_3D");
-							}else {
+							} else {
 								throw new Exception("Invalid AnalysisModel Element");
 							}
 						} // end of Read "<AnalysisModel>"
 
 						intVar = new StringPointValues();
 						intDualVar = new StringPointValues();
-					// Read <ElementInternalValues>
+						// Read <ElementInternalValues>
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElementInternalValues"));
 						if (!(xmlElement == null)) {
 							Iterator elmIntValIter = xmlElement.getChildElements();
 							while (elmIntValIter.hasNext()) {
 								OMElement elmIntVal = (OMElement) elmIntValIter.next();
-								
+
 								// Read <IntVarLabels>
 								if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("IntVarLabels"))) {
 									text = elmIntVal.getText().trim();
@@ -2955,7 +2952,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 										intVar.addPointValue(stk.nextToken());
 									}
 								} // End of <IntVarLabels>
-								
+
 								// Read <IntVarLabels>
 								if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("DualIntVarLabels"))) {
 									text = elmIntVal.getText().trim();
@@ -2965,10 +2962,10 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 										intDualVar.addPointValue(stk.nextToken());
 									}
 								} // End of <IntVarLabels>
-								
+
 							}
 						}
-						
+
 						// Read <ElementNodeValues>
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElementNodeValues"));
 						if (!(xmlElement == null)) {
@@ -2980,85 +2977,84 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("ElmNode"))) {
 									Iterator elmNodeIter = elmNodeVal.getChildElements();
 									String nodeID = (elmNodeVal.getAttributeValue(new QName(null, "label"))).trim();
-									
+
 									Vertex v = this.verticesMap.get(nodeID);
-									
-								//	v = getVertex(nodeID, solid);
-									
-									if(v.getValues().containsKey("cont")){
-										int value = (Integer)v.getValue("cont")+1; 
+
+									// v = getVertex(nodeID, solid);
+
+									if (v.getValues().containsKey("cont")) {
+										int value = (Integer) v.getValue("cont") + 1;
 										v.getValues().put("cont", value);
 									} else {
 										v.getValues().put("cont", 1);
 									}
-									
+
 									while (elmNodeIter.hasNext()) {
 										OMElement elmNode = (OMElement) elmNodeIter.next();
 										// Read <NodalGeneralizedStrains>
-										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("Nodal"+prbDriver.getInternalVariableLabel()))) {
+										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("Nodal" + prbDriver.getInternalVariableLabel()))) {
 											text = elmNode.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											int cont = stk.countTokens();
 											for (int i = 0; i < cont; i++) {
 												String key = intVar.getPointValue(i);
 												double token = Double.parseDouble(stk.nextToken());
-												if(v.getValues().containsKey(key)){
-													double value = (Double)v.getValue(key)+ token;
+												if (v.getValues().containsKey(key)) {
+													double value = (Double) v.getValue(key) + token;
 													v.setValue(key, value);
-												} else{
+												} else {
 													double value = token;
 													v.setValue(key, value);
 												}
-												
-												if(solid.getValues().containsKey(key)){
+
+												if (solid.getValues().containsKey(key)) {
 													double value = token;
-													ArrayList<Double> elmIntVar = (ArrayList<Double>)solid.getValue(key);
+													ArrayList<Double> elmIntVar = (ArrayList<Double>) solid.getValue(key);
 													elmIntVar.add(value);
 													solid.setValue(key, elmIntVar);
-												} else{
+												} else {
 													double value = token;
 													ArrayList<Double> elmIntVar = new ArrayList<Double>();
 													elmIntVar.add(value);
 													solid.setValue(key, elmIntVar);
 												}
-												
-												
+
 											}
 										} // End of <NodalGeneralizedStrains>
-										
+
 										// Read <NodalGeneralizedStresses>
-										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("Nodal"+prbDriver.getInternalDualVariableLabel()))) {
+										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("Nodal" + prbDriver.getInternalDualVariableLabel()))) {
 											text = elmNode.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											int cont = stk.countTokens();
 											for (int i = 0; i < cont; i++) {
 												String key = intDualVar.getPointValue(i);
 												double token = Double.parseDouble(stk.nextToken());
-												if(v.getValues().containsKey(key)){
-													double value = (Double)v.getValue(key)+token;
+												if (v.getValues().containsKey(key)) {
+													double value = (Double) v.getValue(key) + token;
 													v.setValue(key, value);
-												} else{
+												} else {
 													double value = token;
 													v.setValue(key, value);
 												}
-												
-												if(solid.getValues().containsKey(key)){
+
+												if (solid.getValues().containsKey(key)) {
 													double value = token;
-													ArrayList<Double> elmDualIntVar = (ArrayList<Double>)solid.getValue(key);
+													ArrayList<Double> elmDualIntVar = (ArrayList<Double>) solid.getValue(key);
 													elmDualIntVar.add(value);
 													solid.setValue(key, elmDualIntVar);
-												} else{
+												} else {
 													double value = token;
 													ArrayList<Double> elmDualIntVar = new ArrayList<Double>();
 													elmDualIntVar.add(value);
 													solid.setValue(key, elmDualIntVar);
 												}
-												
+
 											}
 										} // End of <NodalGeneralizedStresses>
 									}
-								} // End of <ElmNode>	
-								
+								} // End of <ElmNode>
+
 								// Read <Liberations>
 								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("Liberations"))) {
 									text = elmNodeVal.getText().trim();
@@ -3068,11 +3064,11 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 									for (int i = 0; i < cont; i++) {
 										bpv.addPointValue(Boolean.parseBoolean(stk.nextToken()));
 									}
-									solid.setValue("Liberations"+"-"+label, bpv);
+									solid.setValue("Liberations" + "-" + label, bpv);
 								} // End of <Liberations>
 
 								// Read <ElmPreDisplacements>
-								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("ElmPre"+prbDriver.getStateVariableLabel()))) {
+								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("ElmPre" + prbDriver.getStateVariableLabel()))) {
 									text = elmNodeVal.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									DoublePointValues dpv = new DoublePointValues();
@@ -3080,19 +3076,19 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 									for (int i = 0; i < cont; i++) {
 										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
 									}
-									solid.setValue("ElmPreDisplacements"+"-"+label, dpv);
+									solid.setValue("ElmPreDisplacements" + "-" + label, dpv);
 								} // End of <ElmPreDisplacements>
 
 							}
 						} // end of Read "<ElementNodeValues>"
-						
+
 						// Read "<ElmDegenerations>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElmDegenerations"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							solid.setValue("ElmDegenerations", text);
 						} // end of Read "<ElmDegenerations>"
-						
+
 						// Read <ElmDegenerationList>
 						LinkedList<Vertex> gaussPoints = new LinkedList<Vertex>();
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElmDegenerationList"));
@@ -3107,11 +3103,11 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								if (!(elmDGVal == null) && (elmDGVal.getLocalName().trim().equals("ElmDegeneration"))) {
 									Iterator dgIter = elmDGVal.getChildElements();
 
-									String gpID = label+"-"+(elmDGVal.getAttributeValue(new QName(null, "label"))).trim();
+									String gpID = label + "-" + (elmDGVal.getAttributeValue(new QName(null, "label"))).trim();
 									gaussPoint.setId(gpID);
 									while (dgIter.hasNext()) {
 										OMElement dgValue = (OMElement) dgIter.next();
-										
+
 										// Read <IPCoord>
 										if (!(dgValue == null) && (dgValue.getLocalName().trim().equals("IPCoord"))) {
 											text = dgValue.getText().trim();
@@ -3119,7 +3115,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 											double x = Double.parseDouble(stk.nextToken());
 											double y = Double.parseDouble(stk.nextToken());
 											double z = Double.parseDouble(stk.nextToken());
-											IPoint3d ipCoord = new IPoint3d(x,y,z);
+											IPoint3d ipCoord = new IPoint3d(x, y, z);
 											gaussPoint.setCoords(ipCoord);
 										} // End of <IPCoord>
 
@@ -3150,26 +3146,26 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						solid.getValues().put("DegenerationsPoints", gaussPoints);
 					} // end of each Element
 					solidsList.add(solid);
-					
+
 				} // end of while (ElementListIter.hasNext())
 				this.heModel.setSolidList(solidsList);
-				
-				//Smoothing node internal variables and dual variables by node average.
+
+				// Smoothing node internal variables and dual variables by node average.
 				for (int i = 0; i < vertices.size(); i++) {
 					Vertex v = vertices.get(i);
 					double cont = v.getFacesID().size();
-					for(int j=0;j<intVar.getSize();j++){
+					for (int j = 0; j < intVar.getSize(); j++) {
 						String key = intVar.getPointValue(j);
-						if(v.getValues().containsKey(key)){
-							double value = ((Double)v.getValue(key))/cont;
-							v.getValues().put(new String(key),new Double(value));
+						if (v.getValues().containsKey(key)) {
+							double value = ((Double) v.getValue(key)) / cont;
+							v.getValues().put(new String(key), new Double(value));
 							key = intDualVar.getPointValue(j);
-							value = ((Double)v.getValue(key))/cont;
-							v.getValues().put(new String(key),new Double(value));
-						}else{
-							v.getValues().put(new String(key),0.0);
+							value = ((Double) v.getValue(key)) / cont;
+							v.getValues().put(new String(key), new Double(value));
+						} else {
+							v.getValues().put(new String(key), 0.0);
 						}
-						
+
 					}
 				}
 
@@ -3179,7 +3175,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 		}
 
 	}
-	
+
 	/**
 	 * This method fill the loadings.
 	 * @param fileName the with data.
@@ -3189,17 +3185,17 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	public void fillLoadingsFromFile(String fileName, OMElement root, String ns) throws Exception {
 		// All the classes which will be instantiated are declared here
 		ArrayList<Loading> loadingList = new ArrayList<Loading>();
-		
+
 		ArrayList<DomainLoad> domainLoads = new ArrayList<DomainLoad>();
-		
+
 		Loading loading;
-		
+
 		ArrayList<LoadCombination> loadCombs = new ArrayList<LoadCombination>();
-		
+
 		LoadCombination loadComb;
 
 		ArrayList<ScalarFunction> scalarFunctions = new ArrayList<ScalarFunction>();
-		
+
 		ScalarFunction scalarFunction;
 
 		LoadCase loadCas;
@@ -3207,7 +3203,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 		PointLoad ptLoad;
 
 		try {
-			
+
 			String text;
 
 			OMElement xmlElement;
@@ -3245,9 +3241,10 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							// Read <InitialEquivalentNodalLoad>
 							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("InitialEquivalentNodalLoad"))) {
 								text = xmlElement.getText().trim();
-								//String elmLabel = xmlElement.getAttributeValue(new QName(null, "elm")).trim();
+								// String elmLabel = xmlElement.getAttributeValue(new QName(null,
+								// "elm")).trim();
 								String nodeLabel = xmlElement.getAttributeValue(new QName(null, "node")).trim();
-								
+
 								StringTokenizer stk = new StringTokenizer(text, " ");
 								DoublePointValues dpv = new DoublePointValues();
 								int cont = stk.countTokens();
@@ -3257,7 +3254,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								HashMap<String, DoublePointValues> initialEquivalentNodalLoads = new HashMap<String, DoublePointValues>();
 								initialEquivalentNodalLoads.put(nodeLabel, dpv);
 								loading.setNodalLoads(initialEquivalentNodalLoads);
-								
+
 							} // End of <InitialEquivalentNodalLoad>
 
 							// Read each "<PointLoad ...>"
@@ -3421,7 +3418,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								for (int i = 0; i < cont; i++) {
 									dpv.addPointValue(Double.parseDouble(stk.nextToken()));
 								}
-								
+
 								HashMap<String, DoublePointValues> thermalLoads = new HashMap<String, DoublePointValues>();
 								thermalLoads.put(elmLabel, dpv);
 								loading.setTemperature(thermalLoads);
@@ -3448,11 +3445,11 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						String label = scalarFunctionNode.getAttributeValue(new QName(null, "label")).trim();
 						scalarFunction = null;
 						if (text.equals("ConstantFunction")) {
-								scalarFunction = new ConstantFunction();
+							scalarFunction = new ConstantFunction();
 						} else if (text.equals("RampFunction")) {
-								scalarFunction = new RampFunction();
+							scalarFunction = new RampFunction();
 						} else if (text.equals("HarmonicFunction")) {
-								scalarFunction = new HarmonicFunction();
+							scalarFunction = new HarmonicFunction();
 						} else {
 							throw new Exception("Invalid ScalarFunction Element");
 						}
@@ -3510,7 +3507,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 					} // end of read each ScalarFunction
 				} // end of while (scalarFunctionsIter.hasNext())
 			} // end of scalarFunctionsElement
-			
+
 			// Read "<LoadCombinations ...>"
 			OMElement loadCombinationsElement = root.getFirstChildWithName(new QName(ns, "LoadCombinations"));
 			if (!(loadCombinationsElement == null)) {
@@ -3532,7 +3529,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								loadCas = new LoadCase();
 								loadCas.setLabel(xmlElement.getAttributeValue(new QName(null, "loading")).trim());
 								loadCas.setIsIncremental(Boolean.parseBoolean(xmlElement.getAttributeValue(new QName(null, "inc")).trim()));
-								loadCas.setScalarFunction(getScalarFunction(scalarFunctions,xmlElement.getAttributeValue(new QName(null, "scalarFunction")).trim()));
+								loadCas.setScalarFunction(getScalarFunction(scalarFunctions, xmlElement.getAttributeValue(new QName(null, "scalarFunction")).trim()));
 								loadComb.add(loadCas);
 							} // end of Read each "<LoadCase ...>"
 						} // end of while (LoadCaseIter.hasNext()) {
@@ -3540,31 +3537,32 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 					} // end of each LoadCombination
 				} // end of while (LoadCombinationIter.hasNext()) {
 			} // end of LoadCombinationsElement
-			
-			heModel.getValues().put("LoadingList",loadingList);
-			heModel.getValues().put("LoadCombinations",loadCombs);
-			heModel.getValues().put("ScalarFunctions",scalarFunctions);
-	
+
+			heModel.getValues().put("LoadingList", loadingList);
+			heModel.getValues().put("LoadCombinations", loadCombs);
+			heModel.getValues().put("ScalarFunctions", scalarFunctions);
+
 		} catch (Exception e) {
 			System.out.println("Error fill loadings.");
 		}
 	}
-	
-	/**Return the specified ScalarFunction;
+
+	/**
+	 * Return the specified ScalarFunction;
 	 * @param scalarFunctions the of scalar functions
 	 * @param label the label of the specific scalar function.
 	 * @return
 	 */
-	private ScalarFunction getScalarFunction(ArrayList<ScalarFunction> scalarFunctions, String label){
-		for(int i= 0; i< scalarFunctions.size();i++){
+	private ScalarFunction getScalarFunction(ArrayList<ScalarFunction> scalarFunctions, String label) {
+		for (int i = 0; i < scalarFunctions.size(); i++) {
 			ScalarFunction sf = scalarFunctions.get(i);
-			if(sf.getLabel().equals(label)){
+			if (sf.getLabel().equals(label)) {
 				return sf;
 			}
 		}
 		return null;
 	}
-	
+
 	// ***********************************************************************************************************
 
 	// END OF
@@ -3573,13 +3571,13 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	// ***********************************************************************************************************
 
 	/**
-	 * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api)
-	 * is used to handle the creation of the xml.
+	 * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is used to handle
+	 * the creation of the xml.
 	 */
 	public void fillFileFromModelOutputData() {
 
 	}
-	
+
 	/**
 	 * Serializes the root OMElement into a XML file.
 	 * @param resultFile The name of the output file.
@@ -3594,7 +3592,6 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 			factory.setProperty(StaxUtilsXMLOutputFactory.INDENTING, Boolean.TRUE);
 			XMLStreamWriter writer = factory.createXMLStreamWriter(os);
 
-			
 			// creating a factory
 			OMFactory fac = OMAbstractFactory.getOMFactory();
 
@@ -3623,13 +3620,13 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	} // end of serializeTreeIntoXMLDocument
 
 	/**
-	 * This method is actioned by Observable class when any insane parameters
-	 * changes. The "newdir" indicates the full path to the result file.
+	 * This method is actioned by Observable class when any insane parameters changes. The "newdir"
+	 * indicates the full path to the result file.
 	 * @param o observable
 	 * @param arg object
 	 */
 	public void update(Observable o, Object arg) {
-		
+
 	} // end of update
 
 	/**
@@ -3665,75 +3662,75 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 		}
 	} // end of readXmlFile
 
-	
-//	/**
-//	 * The method fill a face through their vertices and the face id and put it in the planar
-//	 * subdivision. Edges list of the face are filled, as well as the half-Edges list and Loops
-//	 * list. At last the face is added in the model.
-//	 * 
-//	 * @param vertices The List of vertices of this face.
-//	 * @param faceId The identification of this face.
-//	 */
-//	public void createFace(LinkedList<Vertex> vertices, String faceId, PlanarSubdivision planarSubdivision) {
-//		int i;
-//		Edge edge = new Edge();
-//		HalfEdge he;
-//		// a loop is created
-//		Loop loop = new Loop(faceId);
-//		// this for creates the edges and halfeEdges and add them to the model.
-//		for (i = 0; i < vertices.size(); i++) {
-//			// Check if the vertice was added. If it does, search the respective
-//			// vertex and put it
-//			// on the list.
-//			// If it doesn't just put it on the list.
-//			if (planarSubdivision.getVertexList().contains(vertices.get(i))) {
-//				Vertex v = verticesMap.get(vertices.get(i).getId());
-//				int cont = vertices.indexOf(vertices.get(i));
-//				vertices.remove(vertices.get(i));
-//				vertices.add(cont, v);
-//			} else {
-//				planarSubdivision.getVertexList().add(verticesMap.get(vertices.get(i).getId()));
-//			}
-//			// Starts creeating the data structure
-//			if ((i + 1) == vertices.size()) {
-//				// A edge is create.
-//				edge = new Edge(vertices.get(i), vertices.getFirst());
-//				// Check if the edge exist. If it does, search the respective
-//				// edge and put it on the
-//				// list.
-//				// If it doesn't create the edge and put it on the list.
-//				if (checkEdge(edge, planarSubdivision.getEdgeList())) {
-//					edge = searchEdge(edge, planarSubdivision.getEdgeList());
-//					he = new HalfEdge(vertices.get(i), loop, edge);
-//					// The halfEdegs are created and add in the loop list of
-//					// this face.
-//					loop.getHalfEdgeList().add(he);
-//				} else {
-//					he = new HalfEdge(vertices.get(i), loop, edge);
-//					loop.getHalfEdgeList().add(he);
-//					planarSubdivision.getEdgeList().add(edge);
-//				}
-//			} else {
-//				edge = new Edge(vertices.get(i), vertices.get(i + 1));
-//				if (checkEdge(edge, planarSubdivision.getEdgeList())) {
-//					edge = searchEdge(edge, planarSubdivision.getEdgeList());;
-//					he = new HalfEdge(vertices.get(i), loop, edge);
-//					loop.getHalfEdgeList().add(he);
-//				} else {
-//					he = new HalfEdge(vertices.get(i), loop, edge);
-//					loop.getHalfEdgeList().add(he);
-//					planarSubdivision.getEdgeList().add(edge);
-//				}
-//			}
-//
-//		}
-//		Face face = new Face(faceId, loop);
-//		planarSubdivision.getFaceList().add(face);
-//		loop.setFace(face);
-//		this.heModel.getFaces().add(face);
-//		this.heModel.getEdges().add(edge);
-//	}
-	
+	// /**
+	// * The method fill a face through their vertices and the face id and put it in the planar
+	// * subdivision. Edges list of the face are filled, as well as the half-Edges list and Loops
+	// * list. At last the face is added in the model.
+	// *
+	// * @param vertices The List of vertices of this face.
+	// * @param faceId The identification of this face.
+	// */
+	// public void createFace(LinkedList<Vertex> vertices, String faceId, PlanarSubdivision
+	// planarSubdivision) {
+	// int i;
+	// Edge edge = new Edge();
+	// HalfEdge he;
+	// // a loop is created
+	// Loop loop = new Loop(faceId);
+	// // this for creates the edges and halfeEdges and add them to the model.
+	// for (i = 0; i < vertices.size(); i++) {
+	// // Check if the vertice was added. If it does, search the respective
+	// // vertex and put it
+	// // on the list.
+	// // If it doesn't just put it on the list.
+	// if (planarSubdivision.getVertexList().contains(vertices.get(i))) {
+	// Vertex v = verticesMap.get(vertices.get(i).getId());
+	// int cont = vertices.indexOf(vertices.get(i));
+	// vertices.remove(vertices.get(i));
+	// vertices.add(cont, v);
+	// } else {
+	// planarSubdivision.getVertexList().add(verticesMap.get(vertices.get(i).getId()));
+	// }
+	// // Starts creeating the data structure
+	// if ((i + 1) == vertices.size()) {
+	// // A edge is create.
+	// edge = new Edge(vertices.get(i), vertices.getFirst());
+	// // Check if the edge exist. If it does, search the respective
+	// // edge and put it on the
+	// // list.
+	// // If it doesn't create the edge and put it on the list.
+	// if (checkEdge(edge, planarSubdivision.getEdgeList())) {
+	// edge = searchEdge(edge, planarSubdivision.getEdgeList());
+	// he = new HalfEdge(vertices.get(i), loop, edge);
+	// // The halfEdegs are created and add in the loop list of
+	// // this face.
+	// loop.getHalfEdgeList().add(he);
+	// } else {
+	// he = new HalfEdge(vertices.get(i), loop, edge);
+	// loop.getHalfEdgeList().add(he);
+	// planarSubdivision.getEdgeList().add(edge);
+	// }
+	// } else {
+	// edge = new Edge(vertices.get(i), vertices.get(i + 1));
+	// if (checkEdge(edge, planarSubdivision.getEdgeList())) {
+	// edge = searchEdge(edge, planarSubdivision.getEdgeList());;
+	// he = new HalfEdge(vertices.get(i), loop, edge);
+	// loop.getHalfEdgeList().add(he);
+	// } else {
+	// he = new HalfEdge(vertices.get(i), loop, edge);
+	// loop.getHalfEdgeList().add(he);
+	// planarSubdivision.getEdgeList().add(edge);
+	// }
+	// }
+	//
+	// }
+	// Face face = new Face(faceId, loop);
+	// planarSubdivision.getFaceList().add(face);
+	// loop.setFace(face);
+	// this.heModel.getFaces().add(face);
+	// this.heModel.getEdges().add(edge);
+	// }
+
 	/**
 	 * The method fill a face through their vertices and the face id and put it in the planar
 	 * subdivision. Edges list of the face are filled, as well as the half-Edges list and Loops
@@ -3756,8 +3753,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 			// If it doesn't just put it on the list.
 			if (this.checkVertex(vertices.get(i), planarSubdivision.getVertexList())) {
 				Vertex v = (this.searchVertex(vertices.get(i), planarSubdivision.getVertexList()));
-				//this.addVertex(v);
-//				Vertex v = this.verticesMap.get(vertices.get(i).getId());
+				// this.addVertex(v);
+				// Vertex v = this.verticesMap.get(vertices.get(i).getId());
 				int cont = vertices.indexOf(vertices.get(i));
 				vertices.remove(vertices.get(i));
 				vertices.add(cont, v);
@@ -3799,22 +3796,22 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 			}
 
 		}
-		Face face = new Face(faceId, loop); 
+		Face face = new Face(faceId, loop);
 		face.setPlanarSubdivision(planarSubdivision);
 		loop.setFace(face);
-		planarSubdivision.getFaceList().add(face);		
+		planarSubdivision.getFaceList().add(face);
 		this.faces.add(face);
 	}
-	
-//	/**
-//	 * @param v vertex added in list.
-//	 */
-//	private void addVertex(Vertex v){
-//		if(!this.vertices.contains(v)){
-//			this.vertices.add(v);
-//		}
-//	}
-	
+
+	// /**
+	// * @param v vertex added in list.
+	// */
+	// private void addVertex(Vertex v){
+	// if(!this.vertices.contains(v)){
+	// this.vertices.add(v);
+	// }
+	// }
+
 	/**
 	 * Returns the vertex.
 	 * @param id The vertex identification.
@@ -3829,7 +3826,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 		}
 		return v;
 	}
-	
+
 	/**
 	 * Returns the vertex.
 	 * @param id The vertex identification.
@@ -3844,7 +3841,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 		}
 		return v;
 	}
-	
+
 	/**
 	 * The method check if a vertex exist in a linkedList. If they are equals return true if are not
 	 * return false.
@@ -3885,7 +3882,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 		}
 		return null;
 	}
-	
+
 	/**
 	 * The method check if an edges exist in a linkedlist. If they are equals return true if are not
 	 * return false.
@@ -3908,7 +3905,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 		}
 		return compare;
 	}
-	
+
 	/**
 	 * The method search in a linkedList an edge equals to the edge passed as parameter.
 	 * @param edge The edge.
@@ -3928,8 +3925,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 		}
 		return edgeReturn;
 	}
-	
-	
+
 	/**
 	 * @return the path
 	 */

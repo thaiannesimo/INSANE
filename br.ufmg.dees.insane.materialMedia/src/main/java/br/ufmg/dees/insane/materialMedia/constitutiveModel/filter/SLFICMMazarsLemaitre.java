@@ -48,7 +48,6 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 
 	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 
-
 	/** Constructs this Constitutive Model. */
 	public SLFICMMazarsLemaitre() {
 
@@ -70,8 +69,8 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		Tensor n;
 		if (eqvs > 0) {
 			n = new Tensor(strainTensor.scale(1.0 / eqvs));
-		}else{
-			 n = new Tensor(2);
+		} else {
+			n = new Tensor(2);
 		}
 		return n;
 	}
@@ -83,10 +82,10 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		h.setElement(0, 0, dwdk);
 		return h;
 	}
-	
+
 	/**
-	 * @param strainTensor
-	 * @return
+	 * @param strainTensor strain
+	 * @return eqv strain
 	 */
 	private double getEquivalentStrain(Tensor strainTensor) {
 		Tensor eqvs = new Tensor(strainTensor.ijDOTij(strainTensor));
@@ -115,7 +114,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 
 	/**
 	 * The method computes the unload law.
-	 * @param eigenvalues strain eigenvalues.
+	 * @param e strain eigenvalues.
 	 * @param am analysis model.
 	 * @param mat material.
 	 * @param cv constitutive variables.
@@ -123,8 +122,8 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 	 */
 	protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double curEQVStrain = (Double) cv.get(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN);
-		double curSDAMAGE = (Double)cv.get(SLFICMMazarsLemaitre.SDAMAGE);
-		double curTDAMAGE = (Double)cv.get(SLFICMMazarsLemaitre.TDAMAGE);
+		double curSDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.SDAMAGE);
+		double curTDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFICMMazarsLemaitre.SDAMAGE);
 
 		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
@@ -152,7 +151,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 			curSDAMAGE = prevSDAMAGE;
 			curTDAMAGE = 0.0;
 		} else {
-			//System.out.println("Tilt");
+			// System.out.println("Tilt");
 		}
 
 		cv.put(SLFICMMazarsLemaitre.LOADING_FUNCTION, f);
@@ -190,7 +189,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 
 		cv.put(SLFICMMazarsLemaitre.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFICMMazarsLemaitre.KAPPA, k0);
-		
+
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
 	}

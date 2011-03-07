@@ -60,7 +60,7 @@ public class OrthotropicConstitutiveModelFilter extends UnifiedConstitutiveModel
 	 * @param cv The constitutives variables.
 	 * @return the secant tensor.
 	 */
-	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv){
+	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		return new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 	}
 	

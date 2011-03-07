@@ -161,8 +161,10 @@ import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteSun1993;
+import br.ufmg.dees.insane.materialMedia.material.DamageLaw;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
+import br.ufmg.dees.insane.materialMedia.material.ExponentialDamageLaw;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialSoftening;
 import br.ufmg.dees.insane.materialMedia.material.FMBMBilinear;
 import br.ufmg.dees.insane.materialMedia.material.FMBMBilinearCarreira;
@@ -185,11 +187,14 @@ import br.ufmg.dees.insane.materialMedia.material.Ozbolt;
 import br.ufmg.dees.insane.materialMedia.material.PolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.PolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
+import br.ufmg.dees.insane.materialMedia.material.PolynomialDamageLaw;
 import br.ufmg.dees.insane.materialMedia.material.PseudoRankineDamage;
 import br.ufmg.dees.insane.materialMedia.material.Steel;
 import br.ufmg.dees.insane.materialMedia.material.StretchPolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.StretchPolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialMedia.material.ThermalMaterial;
+import br.ufmg.dees.insane.materialMedia.material.VolumetricDeviatoricMaterial;
+import br.ufmg.dees.insane.materialMedia.material.VolumetricMaterial;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
@@ -338,11 +343,13 @@ import br.ufmg.dees.insane.util.weightFunction.QuarticSpline;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 
 /**
- * A class representing PersistenceAsXML using XML Schema for validation and Axiom (Axis2) to handle xml files.
+ * A class representing PersistenceAsXML using XML Schema for validation and Axiom (Axis2) to handle
+ * xml files.
  * 
  * The Class ValidateSAXStream, validates the xml file against the Insane XML Schema
  * 
- * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara
+ * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel
+ *         Penna, Luciana Camara
  * @since September 2003.
  */
 public class PersistenceAsXML implements Persistence, Observer {
@@ -433,7 +440,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 	}
 
 	/**
-	 * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api) is used to handle the reading of the xml
+	 * Generates an Insane Model Object from a XML file. The AXIOM (Axis2 api) is used to handle the
+	 * reading of the xml
 	 * @param fileName The output file name
 	 * @throws Exception An Exception can be thrown
 	 */
@@ -441,7 +449,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 	public void fillInsaneFromFile(String fileName) throws Exception {
 		fillModelFromFile(fileName);
 		fillSolutionFromFile(fileName);
-		if(model instanceof NonLocalFemModel){
+		if (model instanceof NonLocalFemModel) {
 			fillNonLocalParametersFromFile(fileName);
 		}
 		fillProblemDriverFromFile(fileName);
@@ -907,7 +915,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 									degree = Integer.parseInt(text);
 								}
 								// Read Alpha_S
-								// xmlElement = meshFreeElement.getFirstChildWithName(new QName(ns, "AlphaS"));
+								// xmlElement = meshFreeElement.getFirstChildWithName(new QName(ns,
+								// "AlphaS"));
 								// if (!(xmlElement == null)) {
 								// text = xmlElement.getText().trim();
 								// alphaS = Double.parseDouble(text);
@@ -930,7 +939,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			System.out.println("Error fill model");
 		}
 	}
-	
+
 	/**
 	 * This method fill the nonlocal model parameters.
 	 * @param fileName the with data.
@@ -939,8 +948,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 	@SuppressWarnings("unchecked")
 	public void fillNonLocalParametersFromFile(String fileName) throws Exception {
 		DistributionFunction alpha;
-		NonLocalFemModel nonlocalModel = (NonLocalFemModel)this.getModel();
-		
+		NonLocalFemModel nonlocalModel = (NonLocalFemModel) this.getModel();
+
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
@@ -950,7 +959,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			String ns = root.getNamespace().getNamespaceURI();
 			OMElement xmlElement;
 			String text;
-			
+
 			// Read "<Model ...>"
 			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 
@@ -1016,7 +1025,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							alpha.setDiml(Double.parseDouble(text));
 						}
 						nonlocalModel.setDistributionFunction(alpha);
-					} 
+					}
 				} else {
 					throw new Exception("Invalid Nonlocal Parameters Class");
 				}
@@ -1122,25 +1131,25 @@ public class PersistenceAsXML implements Persistence, Observer {
 						globAnl = new Line_3D();
 						model.add(globAnl);
 					}
-					
+
 				} else if (text.equals("HeatTransfer_1D")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new HeatTransfer_1D();
 						model.add(globAnl);
-					}					
+					}
 
 				} else if (text.equals("HeatTransfer_2D")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new HeatTransfer_2D();
 						model.add(globAnl);
-					}						
-					
+					}
+
 				} else if (text.equals("HeatTransfer_3D")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new HeatTransfer_3D();
 						model.add(globAnl);
-					}						
-	
+					}
+
 				} else if (text.equals("Heterosis")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new Heterosis();
@@ -1392,7 +1401,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							}
 							node.setPoint(coord);
 						} // end of Read "<Coord ...>"
-						// Read all the Node children
+							// Read all the Node children
 						Iterator nodeValuesIter = isNode.getChildElements();
 						while (nodeValuesIter.hasNext()) {
 							OMElement nodeValuesElement = (OMElement) nodeValuesIter.next();
@@ -1479,7 +1488,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								} // end of Read "<Damping ...>"
 
 								// Read "<PreDisplacements ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre"+this.getModel().getProblemDriver().getStateVariableLabel()));
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre" + this.getModel().getProblemDriver().getStateVariableLabel()));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									DoublePointValues dpv = new DoublePointValues();
@@ -1492,7 +1501,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								} // end of Read "<PreDisplacements ...>"
 
 								// Read "<PreVelocities ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre"+this.getModel().getProblemDriver().getDerivedStateVariableLabel()));
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre" + this.getModel().getProblemDriver().getDerivedStateVariableLabel()));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									DoublePointValues dpv = new DoublePointValues();
@@ -1670,7 +1679,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 							((Radial) id).setRadius(Double.parseDouble(stk.nextToken()));
 						}
 						// Read "<Weight Function ...>"
-						// if (!(influenceDomainNode == null) && (influenceDomainNode.getLocalName().trim().equals("WeightFunction"))) {
+						// if (!(influenceDomainNode == null) &&
+						// (influenceDomainNode.getLocalName().trim().equals("WeightFunction"))) {
 						xmlElement = influenceDomainNode.getFirstChildWithName(new QName(ns, "WeightFunction"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
@@ -1792,10 +1802,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat = new MazarsDamage();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("BidissipativeMaterial")) {
 							mat = new BidissipativeMaterial();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("VolumetricMaterial")) {
+							mat = new VolumetricMaterial();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("VolumetricDeviatoricMaterial")) {
+							mat = new VolumetricDeviatoricMaterial();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteCohesiveCrack")) {
 							mat = new ConcreteCohesiveCrack();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ThermalMaterial")) {
-							mat = new ThermalMaterial();							
+							mat = new ThermalMaterial();
 						} else {
 							throw new Exception("Invalid Material Class");
 						}
@@ -2318,7 +2332,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.KAPPA_0, Double.parseDouble(text));
 						}
-						
+
 						// Read "<KAPPA_F ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_F"));
 						if (!(xmlElement == null)) {
@@ -2339,7 +2353,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.KAPPA_0_C, Double.parseDouble(text));
 						}
-						
+
 						// Read "<KAPPA_0_D ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0_D"));
 						if (!(xmlElement == null)) {
@@ -2388,7 +2402,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.BETHA_C, Double.parseDouble(text));
 						}
-						
+
 						// Read "<Betha_D ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha_D"));
 						if (!(xmlElement == null)) {
@@ -2416,7 +2430,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.ALPHA_C, Double.parseDouble(text));
 						}
-						
+
 						// Read "<Aph_D ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph_D"));
 						if (!(xmlElement == null)) {
@@ -2430,14 +2444,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.KAPPA_0, Double.parseDouble(text));
 						}
-						
+
 						// Read "<KAPPA_F ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_F"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialSoftening.KAPPA_F, Double.parseDouble(text));
 						}
-						
+
 						// Read "<at ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "at"));
 						if (!(xmlElement == null)) {
@@ -2456,7 +2470,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(BidissipativeMaterial.KA_T, Double.parseDouble(text));
 						}
-						
+
 						// Read "<ac ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ac"));
 						if (!(xmlElement == null)) {
@@ -2535,7 +2549,54 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(BidissipativeMaterial.BTH_C, Double.parseDouble(text));
 						}
-						
+
+						// Read "<VolumetricTensionEvolution ...>" used in materials DamageLaw
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "VolumetricTensionEvolution"));
+						if (!(xmlElement == null)) {
+							DamageLaw dl;
+							if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamageLaw")) {
+								dl = new ExponentialDamageLaw();
+							} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialDamageLaw")) {
+								dl = new PolynomialDamageLaw();
+							} else {
+								dl = new ExponentialDamageLaw();
+							}
+							fillDamageLaw(ns, xmlElement, mat, dl);
+							((VolumetricMaterial) mat).setVolumetricTensionLaw(dl);
+						}
+
+						// Read "<VolumetricCompressionEvolution ...>" used in materials DamageLaw
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "VolumetricCompressionEvolution"));
+						if (!(xmlElement == null)) {
+							DamageLaw dl;
+							if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamageLaw")) {
+								dl = new ExponentialDamageLaw();
+							} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialDamageLaw")) {
+								dl = new PolynomialDamageLaw();
+
+							} else {
+								dl = new ExponentialDamageLaw();
+							}
+							fillDamageLaw(ns, xmlElement, mat, dl);
+							((VolumetricMaterial) mat).setVolumetricCompressionLaw(dl);
+						}
+
+						// Read "<DeviatoricEvolution ...>" used in materials DamageLaw
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DeviatoricEvolution"));
+						if (!(xmlElement == null)) {
+							DamageLaw dl;
+							if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamageLaw")) {
+								dl = new ExponentialDamageLaw();
+							} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialDamageLaw")) {
+								dl = new PolynomialDamageLaw();
+
+							} else {
+								dl = new ExponentialDamageLaw();
+							}
+							fillDamageLaw(ns, xmlElement, mat, dl);
+							((VolumetricDeviatoricMaterial) mat).setDeviatoricLaw(dl);
+						}
+
 						// Read "<FractureEnergy ...>" used in materials ConcreteCohesiveCrack
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureEnergy"));
 						if (!(xmlElement == null)) {
@@ -2550,7 +2611,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, Double.parseDouble(text));
 						}
 
-						// Read "<InitialCrackShearStiffness ...>" used in materials ConcreteCohesiveCrack
+						// Read "<InitialCrackShearStiffness ...>" used in materials
+						// ConcreteCohesiveCrack
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "InitialCrackShearStiffness"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
@@ -2561,14 +2623,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ThermalMaterial.CONDUCTIVITY, Double.parseDouble(text));
-						}						
-						
+						}
+
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "SpecificHeat"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ThermalMaterial.SPECIFC_HEAT, Double.parseDouble(text));
 						}
-						
+
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Emissivity"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
@@ -2583,6 +2645,52 @@ public class PersistenceAsXML implements Persistence, Observer {
 			System.out.println("Erro fill material");
 		}
 
+	}
+
+	/**
+	 * @param ns nama space.
+	 * @param xmlElement oemelemet
+	 * @param mat material.
+	 * @param dl damage law.
+	 */
+	private void fillDamageLaw(String ns, OMElement xmlElement, Material mat, DamageLaw dl) {
+		// Exponential variables to fill
+		OMElement internalXMLElement;
+		String text;
+		internalXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "ALPHA"));
+		if (!(internalXMLElement == null)) {
+			text = internalXMLElement.getText().trim();
+			((ExponentialDamageLaw) dl).setAlpha(Double.parseDouble(text));
+		}
+		internalXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "BETHA"));
+		if (!(internalXMLElement == null)) {
+			text = internalXMLElement.getText().trim();
+			((ExponentialDamageLaw) dl).setBetha(Double.parseDouble(text));
+		}
+		internalXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "KAPPA"));
+		if (!(internalXMLElement == null)) {
+			text = internalXMLElement.getText().trim();
+			double kappa0 = Double.parseDouble(text);
+			((ExponentialDamageLaw) dl).setKappa(kappa0);
+			dl.setKappa0(kappa0);
+		}
+
+		// Polynomial variables to fill
+		internalXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "TLim"));
+		if (!(internalXMLElement == null)) {
+			text = internalXMLElement.getText().trim();
+			((PolynomialDamageLaw) dl).setTLim(Double.parseDouble(text));
+		}
+		internalXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "DLim"));
+		if (!(internalXMLElement == null)) {
+			text = internalXMLElement.getText().trim();
+			((PolynomialDamageLaw) dl).setDLim(Double.parseDouble(text));
+		}
+		internalXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "Eeq"));
+		if (!(internalXMLElement == null)) {
+			text = internalXMLElement.getText().trim();
+			((PolynomialDamageLaw) dl).setEeq(Double.parseDouble(text));
+		}
 	}
 
 	/**
@@ -2922,7 +3030,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 									}
 									degenerationPoint.setCm(model.getConstitutiveModel(text));
 								} // end of Read "<PointConstitutiveModel...>"
-								// Read "<PointAnalysisModel ...>"
+									// Read "<PointAnalysisModel ...>"
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "PointAnalysisModel"));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
@@ -2971,20 +3079,20 @@ public class PersistenceAsXML implements Persistence, Observer {
 									}
 									degenerationPoint.setContinuousPointModel(model.getContinuousPointModel(text));
 								} // end of Read "<PointAnalysisModel ...>"
-								// Read "<PointMaterial ...>"
+									// Read "<PointMaterial ...>"
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "PointMaterial"));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									degenerationPoint.setMaterial(model.getMaterial(text));
 								} // end of Read "<PointMaterial ...>"
-								// Read "<Area ...>"
-								// ================================ doubt note:
-								// ====================================
-								// doubt: its referenced at degenerationPoint
-								// but has no definition after that.
-								// confirm the attributions at degeneration
-								// Point ADN degeneration!!! Both have Area
-								// element!
+									// Read "<Area ...>"
+									// ================================ doubt note:
+									// ====================================
+									// doubt: its referenced at degenerationPoint
+									// but has no definition after that.
+									// confirm the attributions at degeneration
+									// Point ADN degeneration!!! Both have Area
+									// element!
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "Area"));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
@@ -2997,13 +3105,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 								dg.add(degenerationPoint);
 							} // end of Read each "<DegenerationPoint ...>"
 						} // end of while (DegenerationPointListIter.hasNext())
-						// Read "<Area ...>"
-						// ================================ doubt note:
-						// ====================================
-						// doubt: its referenced at degenerationPoint but has no
-						// definition after that.
-						// confirm the attributions at degeneration Point ADN
-						// degeneration!!! Both have Area element!
+							// Read "<Area ...>"
+							// ================================ doubt note:
+							// ====================================
+							// doubt: its referenced at degenerationPoint but has no
+							// definition after that.
+							// confirm the attributions at degeneration Point ADN
+							// degeneration!!! Both have Area element!
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Area"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
@@ -3013,7 +3121,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								((XFEMPrescribedDegeneration) dg).setArea(Double.parseDouble(text));
 							}
 						} // end of Read "<Area ...>"
-						// Read "<Ix ...>"
+							// Read "<Ix ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Ix"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
@@ -3770,7 +3878,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
-							if (shiftStdIncidElement == true) {
+							if (shiftStdIncidElement) {
 								List<String> tempIncidenceList = new ArrayList<String>();
 								tempIncidenceList.clear();
 								while (stk.hasMoreTokens()) {
@@ -3794,7 +3902,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								}
 							}
 						} // end of Read "<Incidence ...>"
-						// Read "<IntegrationOrder>"
+							// Read "<IntegrationOrder>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "IntegrationOrder"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
@@ -3807,7 +3915,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							}
 							((ParametricElement) elm).setIntegrationOrder(io);
 						} // end of Read "<IntegrationOrder>"
-						// Read "<ConstitutiveModel>"
+							// Read "<ConstitutiveModel>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
@@ -4195,18 +4303,18 @@ public class PersistenceAsXML implements Persistence, Observer {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new HeatTransfer_1D();
 									model.add(anl);
-								}								
+								}
 							} else if (text.equals("HeatTransfer_2D")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new HeatTransfer_2D();
 									model.add(anl);
-								}								
+								}
 							} else if (text.equals("HeatTransfer_3D")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new HeatTransfer_3D();
 									model.add(anl);
-								}								
-									
+								}
+
 							} else {
 								throw new Exception("Invalid AnalysisModel Element");
 							}
@@ -4658,7 +4766,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 				text = xmlElement.getText().trim();
 				if (text.equals("StandardDescription")) {
 					geoDescription = new StandardDescription();
-					;
 				} else if (text.equals("LevelSetDescription")) {
 					geoDescription = new LevelSetDescription();
 				} else {
@@ -5168,7 +5275,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 	// ***********************************************************************************************************
 
 	/**
-	 * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is used to handle the creation of the xml.
+	 * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is used to handle
+	 * the creation of the xml.
 	 */
 	public void fillFileFromModelInputData() {
 		fillFileFromSolution();
@@ -5186,7 +5294,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 	}
 
 	/**
-	 * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is used to handle the creation of the xml.
+	 * Generates a XML file from the Insane Model Object. The AXIOM (Axis2 api) is used to handle
+	 * the creation of the xml.
 	 */
 	public void fillFileFromModelOutputData() {
 		fillFileFromSolution();
@@ -5293,7 +5402,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 				elmSolution.addChild(elmFinalLoadFactor);
 
 			} else if (solution instanceof DynamicEquilibriumPath) {
-			
+
 				// Creating element "StepStartTime"
 				OMElement elmStepStartTime = fac.createOMElement("StepStartTime", "http://www.dees.ufmg.br", null);
 				fmt.applyPattern("0.0000");
@@ -5394,7 +5503,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmSolution.addChild(elmTolerance);
 
 				}
-				
+
 				// Creating element "StepNumber"
 				OMElement elmStepNumber = fac.createOMElement("StepNumber", "http://www.dees.ufmg.br", null);
 				elmStepNumber.addChild(fac.createOMText(String.valueOf(((DynamicEquilibriumPath) solution).getCurrentStep())));
@@ -5508,7 +5617,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			System.out.println("Error fill file from model atributes");
 		}
 	}
-	
+
 	/**
 	 * This Method fill a xml file with model atributes data.
 	 */
@@ -5816,7 +5925,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ExponentialDamage.KAPPA_0))));
 					elmMaterial.addChild(elmgf);
 				}
-				
+
 				if (material.getMaterialValues().containsKey(ExponentialSoftening.KAPPA_F)) {
 					OMElement elmgf = fac.createOMElement("KAPPA_F", "http://www.dees.ufmg.br", null);
 					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ExponentialSoftening.KAPPA_F))));
@@ -6121,7 +6230,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmk0Curvature.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(PolarMicroplaneDamage.KO_CURVATURE))));
 					elmMaterial.addChild(elmk0Curvature);
 				}
-				
+
 				if (material.getMaterialValues().containsKey(BidissipativeMaterial.A_T)) {
 					OMElement elmMatPar = fac.createOMElement("at", "http://www.dees.ufmg.br", null);
 					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.A_T))));
@@ -6202,7 +6311,111 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.BTH_C))));
 					elmMaterial.addChild(elmMatPar);
 				}
-				
+
+				if (material instanceof VolumetricMaterial || material instanceof VolumetricDeviatoricMaterial) {
+
+					// Tension
+					OMElement elmTensionDamLaw = fac.createOMElement("VolumetricTensionEvolution", "http://www.dees.ufmg.br", null);
+					elmTensionDamLaw.addAttribute("class", "" + ((VolumetricMaterial) material).getVolumetricTensionLaw().getClass().getSimpleName(), null);
+					elmMaterial.addChild(elmTensionDamLaw);
+
+					DamageLaw tensionDamLaw = ((VolumetricMaterial) material).getVolumetricTensionLaw();
+					if (tensionDamLaw instanceof ExponentialDamageLaw) {
+						OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) tensionDamLaw).getAlpha())));
+						elmTensionDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) tensionDamLaw).getBetha())));
+						elmTensionDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) tensionDamLaw).getKappa())));
+						elmTensionDamLaw.addChild(elmMatPar);
+					}
+					if (tensionDamLaw instanceof PolynomialDamageLaw) {
+						OMElement elmMatPar = fac.createOMElement("TLim", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) tensionDamLaw).getTLim())));
+						elmTensionDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("DLim", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) tensionDamLaw).getDLim())));
+						elmTensionDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("Eeq", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) tensionDamLaw).getEeq())));
+						elmTensionDamLaw.addChild(elmMatPar);
+					}
+
+					// Compression
+					OMElement elmCompressionDamLaw = fac.createOMElement("VolumetricCompressionEvolution", "http://www.dees.ufmg.br", null);
+					elmCompressionDamLaw.addAttribute("class", "" + ((VolumetricMaterial) material).getVolumetricCompressionLaw().getClass().getSimpleName(), null);
+					elmMaterial.addChild(elmCompressionDamLaw);
+
+					DamageLaw compressionDamLaw = ((VolumetricMaterial) material).getVolumetricCompressionLaw();
+					if (compressionDamLaw instanceof ExponentialDamageLaw) {
+						OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) compressionDamLaw).getAlpha())));
+						elmCompressionDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) compressionDamLaw).getBetha())));
+						elmCompressionDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) compressionDamLaw).getKappa())));
+						elmCompressionDamLaw.addChild(elmMatPar);
+					}
+					if (compressionDamLaw instanceof PolynomialDamageLaw) {
+						OMElement elmMatPar = fac.createOMElement("TLim", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) compressionDamLaw).getTLim())));
+						elmCompressionDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("DLim", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) compressionDamLaw).getDLim())));
+						elmCompressionDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("Eeq", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) compressionDamLaw).getEeq())));
+						elmCompressionDamLaw.addChild(elmMatPar);
+					}
+
+					// Deviatoric
+					if (material instanceof VolumetricDeviatoricMaterial) {
+						OMElement elmDeviatoricDamLaw = fac.createOMElement("DeviatoricEvolution", "http://www.dees.ufmg.br", null);
+						elmDeviatoricDamLaw.addAttribute("class", "" + ((VolumetricDeviatoricMaterial) material).getDeviatoricLaw().getClass().getSimpleName(), null);
+						elmMaterial.addChild(elmDeviatoricDamLaw);
+
+						DamageLaw deviatoricDamLaw = ((VolumetricMaterial) material).getVolumetricTensionLaw();
+						if (deviatoricDamLaw instanceof ExponentialDamageLaw) {
+							OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
+							elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) deviatoricDamLaw).getAlpha())));
+							elmDeviatoricDamLaw.addChild(elmMatPar);
+
+							elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
+							elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) deviatoricDamLaw).getBetha())));
+							elmDeviatoricDamLaw.addChild(elmMatPar);
+
+							elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
+							elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) deviatoricDamLaw).getKappa())));
+							elmDeviatoricDamLaw.addChild(elmMatPar);
+						}
+						if (deviatoricDamLaw instanceof PolynomialDamageLaw) {
+							OMElement elmMatPar = fac.createOMElement("TLim", "http://www.dees.ufmg.br", null);
+							elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) deviatoricDamLaw).getTLim())));
+							elmDeviatoricDamLaw.addChild(elmMatPar);
+
+							elmMatPar = fac.createOMElement("DLim", "http://www.dees.ufmg.br", null);
+							elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) deviatoricDamLaw).getDLim())));
+							elmDeviatoricDamLaw.addChild(elmMatPar);
+
+							elmMatPar = fac.createOMElement("Eeq", "http://www.dees.ufmg.br", null);
+							elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) deviatoricDamLaw).getEeq())));
+							elmDeviatoricDamLaw.addChild(elmMatPar);
+						}
+					}
+				}
+
 			}
 
 			docOutput = root;
@@ -6288,17 +6501,17 @@ public class PersistenceAsXML implements Persistence, Observer {
 				}
 
 				if (dg instanceof CrossSection) {
-					
-					HalfEdgeDataStructure dataStructure; 
-					if(crossSectionData!=null){
+
+					HalfEdgeDataStructure dataStructure;
+					if (crossSectionData != null) {
 						dataStructure = crossSectionData.get(dg.getLabel());
-					} else{
+					} else {
 						dataStructure = null;
 					}
-					
+
 					// checks if the crosssection was created with the editor
-					if (dataStructure!=null) {
-						
+					if (dataStructure != null) {
+
 						OMElement elmDegenerationGeometry = fac.createOMElement("DegenerationGeometry", "http://www.dees.ufmg.br", null);
 						elmDegeneration.addChild(elmDegenerationGeometry);
 						elmDegenerationGeometry.addAttribute("label", "" + dg.getLabel(), null);
@@ -6309,7 +6522,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 						String l;
 
 						OMElement elmVerticesList = fac.createOMElement("DGVerticesList", "http://www.dees.ufmg.br", null);
-						;
+						
 						elmDegenerationGeometry.addChild(elmVerticesList);
 
 						// Creating DOM elements "IPoint3d"
@@ -6737,7 +6950,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 				// Creating elements "PreDisplacement"
 				if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
-					OMElement elmPreDisplacements = fac.createOMElement("Pre"+this.getModel().getProblemDriver().getStateVariableLabel(), "http://www.dees.ufmg.br", null);
+					OMElement elmPreDisplacements = fac.createOMElement("Pre" + this.getModel().getProblemDriver().getStateVariableLabel(), "http://www.dees.ufmg.br", null);
 					fmt.applyPattern("0.000E00");
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 						elmPreDisplacements.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i)))));
@@ -6750,7 +6963,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 				// Creating elements "PreVelocities"
 				if (node.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
-					OMElement elmPreVelocities = fac.createOMElement("Pre"+this.getModel().getProblemDriver().getDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
+					OMElement elmPreVelocities = fac.createOMElement("Pre" + this.getModel().getProblemDriver().getDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
 					fmt.applyPattern("0.000E00");
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 						elmPreVelocities.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.PRE_DERIVED_STATE_VARIABLE).getDoublePointValue(i)))));
@@ -6885,7 +7098,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 				// Creating elements "PreDisplacement"
 				if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
-					OMElement elmPreDisplacements = fac.createOMElement("Pre"+this.getModel().getProblemDriver().getStateVariableLabel(), "http://www.dees.ufmg.br", null);
+					OMElement elmPreDisplacements = fac.createOMElement("Pre" + this.getModel().getProblemDriver().getStateVariableLabel(), "http://www.dees.ufmg.br", null);
 					fmt.applyPattern("0.000E00");
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 						elmPreDisplacements.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i)))));
@@ -6898,7 +7111,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 				// Creating elements "PreVelocities"
 				if (node.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
-					OMElement elmPreVelocities = fac.createOMElement("Pre"+this.getModel().getProblemDriver().getDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
+					OMElement elmPreVelocities = fac.createOMElement("Pre" + this.getModel().getProblemDriver().getDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
 					fmt.applyPattern("0.000E00");
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 						elmPreVelocities.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.PRE_DERIVED_STATE_VARIABLE).getDoublePointValue(i)))));
@@ -6940,7 +7153,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					OMElement elmAccelerations = fac.createOMElement(this.getModel().getProblemDriver().getSecondDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
 					fmt.applyPattern("0.000E00");
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-						DoublePointValues dpv = (DoublePointValues)node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE);
+						DoublePointValues dpv = (DoublePointValues) node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE);
 						elmAccelerations.addChild(fac.createOMText(String.valueOf(fmt.format(dpv.getDoublePointValue(i)))));
 						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
 							elmAccelerations.addChild(fac.createOMText(" "));
@@ -7200,56 +7413,61 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 				}
 				elmInternalValues.addChild(dualIntVarLabels);
-				
-//				// Creating elements "EffectiveIntVarLabels"
-//				OMElement elmEffIntVarLabels = fac.createOMElement("EffectiveIntVarLabels", "http://www.dees.ufmg.br", null);
-//				String[] efflabels = elm.getAnalysisModel().getInternalVariablesLabels();
-//				for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
-//					elmEffIntVarLabels.addChild(fac.createOMText("Eff-"+efflabels[i]));
-//					if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
-//						elmEffIntVarLabels.addChild(fac.createOMText(" "));
-//					}
-//				}
-//				elmInternalValues.addChild(elmEffIntVarLabels);
-//
-//				// Creating elements "EffectiveDualIntVarLabels"
-//				OMElement effDualIntVarLabels = fac.createOMElement("EffectiveDualIntVarLabels", "http://www.dees.ufmg.br", null);
-//				String[] efflabels2 = elm.getAnalysisModel().getDualInternalVariablesLabels();
-//				for (int i = 0; i < elm.getAnalysisModel().getNumberOfDualInternalVariables(); i++) {
-//					effDualIntVarLabels.addChild(fac.createOMText("Eff-"+efflabels2[i]));
-//					if (i != elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1) {
-//						effDualIntVarLabels.addChild(fac.createOMText(" "));
-//					}
-//				}
-//				elmInternalValues.addChild(effDualIntVarLabels);
+
+				// // Creating elements "EffectiveIntVarLabels"
+				// OMElement elmEffIntVarLabels = fac.createOMElement("EffectiveIntVarLabels",
+				// "http://www.dees.ufmg.br", null);
+				// String[] efflabels = elm.getAnalysisModel().getInternalVariablesLabels();
+				// for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
+				// elmEffIntVarLabels.addChild(fac.createOMText("Eff-"+efflabels[i]));
+				// if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
+				// elmEffIntVarLabels.addChild(fac.createOMText(" "));
+				// }
+				// }
+				// elmInternalValues.addChild(elmEffIntVarLabels);
+				//
+				// // Creating elements "EffectiveDualIntVarLabels"
+				// OMElement effDualIntVarLabels = fac.createOMElement("EffectiveDualIntVarLabels",
+				// "http://www.dees.ufmg.br", null);
+				// String[] efflabels2 = elm.getAnalysisModel().getDualInternalVariablesLabels();
+				// for (int i = 0; i < elm.getAnalysisModel().getNumberOfDualInternalVariables();
+				// i++) {
+				// effDualIntVarLabels.addChild(fac.createOMText("Eff-"+efflabels2[i]));
+				// if (i != elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1) {
+				// effDualIntVarLabels.addChild(fac.createOMText(" "));
+				// }
+				// }
+				// elmInternalValues.addChild(effDualIntVarLabels);
 
 				elmElement.addChild(elmInternalValues);
 
 				// Creating element "ElementNodeValues"
 				OMElement elmNodeValues = fac.createOMElement("ElementNodeValues", "http://www.dees.ufmg.br", null);
 
-				// computing elements internal variables, dual internal variables and the nodes naturals coords.
+				// computing elements internal variables, dual internal variables and the nodes
+				// naturals coords.
 				IMatrix intVar;
 				IMatrix intDualVar;
-				if(this.getSolution() instanceof StaticEquilibriumPath && !(elm.getAnalysisModel() instanceof FrameElmAnalysis) &&!(elm.getAnalysisModel() instanceof EulerSpaceFrame) && !(elm.getAnalysisModel() instanceof TimoSpaceFrame)
-//						//&& !(elm.getAnalysisModel() instanceof MZCKirchhoffPlate) && !(elm.getAnalysisModel() instanceof ReissnerMindlinPlate)
-						){
+				if (this.getSolution() instanceof StaticEquilibriumPath && !(elm.getAnalysisModel() instanceof FrameElmAnalysis) && !(elm.getAnalysisModel() instanceof EulerSpaceFrame) && !(elm.getAnalysisModel() instanceof TimoSpaceFrame)
+				// //&& !(elm.getAnalysisModel() instanceof MZCKirchhoffPlate) &&
+				// !(elm.getAnalysisModel() instanceof ReissnerMindlinPlate)
+				) {
 					intVar = elm.getExtrapolatedNodalPointInternalVariables();
 					intDualVar = elm.getExtrapolatedNodalPointDualInternalVariables();
-				} else{
+				} else {
 					intVar = elm.getNodalPointInternalVariables();
 					intDualVar = elm.getNodalPointDualInternalVariables();
 				}
-				
+
 				Shape shape = elm.getShape();
 				// IMatrix natCoords = shape.getNaturalNodalCoords();
-				
+
 				boolean existsElementNodeValues = false;
 				int cont = 0;
 				Iterator<ElementNode> enIter = elm.getIncidence().iterator();
 				int j = 0;
 				while (enIter.hasNext()) {
-					
+
 					ElementNode en = enIter.next();
 
 					if (!(elm instanceof FrameElement) || !(shape instanceof Q8QP1) || !(shape instanceof Q8QP2) || !(shape instanceof T6QP)) {
@@ -7258,9 +7476,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 						elmNode.addAttribute("label", "" + en.getLabel(), null);
 
 						// Creating elements "NodalGeneralizedStrains"
-						OMElement elmNodalStrain = fac.createOMElement("Nodal"+this.getModel().getProblemDriver().getInternalVariableLabel(), "http://www.dees.ufmg.br", null);
+						OMElement elmNodalStrain = fac.createOMElement("Nodal" + this.getModel().getProblemDriver().getInternalVariableLabel(), "http://www.dees.ufmg.br", null);
 						fmt.applyPattern("0.000000E00");
-						
+
 						IVector var = intVar.getColumn(cont);
 						for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
 							elmNodalStrain.addChild(fac.createOMText(String.valueOf(fmt.format(var.getElement(i)))));
@@ -7269,21 +7487,24 @@ public class PersistenceAsXML implements Persistence, Observer {
 							}
 						}
 						elmNode.addChild(elmNodalStrain);
-					
-//						// Creating elements "EffectiveNodalGeneralizedStrains"
-//						OMElement elmNodalEffStrain = fac.createOMElement("EffectiveNodalGeneralizedStrains", "http://www.dees.ufmg.br", null);
-//						fmt.applyPattern("0.000000E00");
-//						IVector effvar = this.getEffectiveStrains(var);
-//						for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
-//							elmNodalEffStrain.addChild(fac.createOMText(String.valueOf(fmt.format(effvar.getElement(i)))));
-//							if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
-//								elmNodalEffStrain.addChild(fac.createOMText(" "));
-//							}
-//						}
-//						elmNode.addChild(elmNodalEffStrain);
-						
+
+						// // Creating elements "EffectiveNodalGeneralizedStrains"
+						// OMElement elmNodalEffStrain =
+						// fac.createOMElement("EffectiveNodalGeneralizedStrains",
+						// "http://www.dees.ufmg.br", null);
+						// fmt.applyPattern("0.000000E00");
+						// IVector effvar = this.getEffectiveStrains(var);
+						// for (int i = 0; i <
+						// elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
+						// elmNodalEffStrain.addChild(fac.createOMText(String.valueOf(fmt.format(effvar.getElement(i)))));
+						// if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
+						// elmNodalEffStrain.addChild(fac.createOMText(" "));
+						// }
+						// }
+						// elmNode.addChild(elmNodalEffStrain);
+
 						// Creating elements "NodalGeneralizedStress"
-						OMElement elmNodalStress = fac.createOMElement("Nodal"+this.getModel().getProblemDriver().getInternalDualVariableLabel(), "http://www.dees.ufmg.br", null);
+						OMElement elmNodalStress = fac.createOMElement("Nodal" + this.getModel().getProblemDriver().getInternalDualVariableLabel(), "http://www.dees.ufmg.br", null);
 						fmt.applyPattern("0.000000E00");
 						IVector dvar = intDualVar.getColumn(cont);
 						for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
@@ -7294,18 +7515,21 @@ public class PersistenceAsXML implements Persistence, Observer {
 						}
 						elmNode.addChild(elmNodalStress);
 
-//						// Creating elements "EffectiveNodalGeneralizedStress"
-//						OMElement elmNodalEffStress = fac.createOMElement("EffectiveNodalGeneralizedStresses", "http://www.dees.ufmg.br", null);
-//						fmt.applyPattern("0.000000E00");
-//						IVector effdvar = this.getEffectiveStress(dvar);
-//						for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
-//							elmNodalEffStress.addChild(fac.createOMText(String.valueOf(fmt.format(effdvar.getElement(i)))));
-//							if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
-//								elmNodalEffStress.addChild(fac.createOMText(" "));
-//							}
-//						}
-//						elmNode.addChild(elmNodalEffStress);
-						
+						// // Creating elements "EffectiveNodalGeneralizedStress"
+						// OMElement elmNodalEffStress =
+						// fac.createOMElement("EffectiveNodalGeneralizedStresses",
+						// "http://www.dees.ufmg.br", null);
+						// fmt.applyPattern("0.000000E00");
+						// IVector effdvar = this.getEffectiveStress(dvar);
+						// for (int i = 0; i <
+						// elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
+						// elmNodalEffStress.addChild(fac.createOMText(String.valueOf(fmt.format(effdvar.getElement(i)))));
+						// if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
+						// elmNodalEffStress.addChild(fac.createOMText(" "));
+						// }
+						// }
+						// elmNode.addChild(elmNodalEffStress);
+
 						elmNodeValues.addChild(elmNode);
 						cont++;
 					}
@@ -7367,10 +7591,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 								dgns2D = new ArrayList<Degeneration>();
 								List<Degeneration> dgs = ((XFEMElement) elm).getDegenerations();
 								int lastPosition = ((XFEMElement) elm).getDegenerations().size() - 1;
-								for (int i = 0; i < lastPosition - 1; i++)
+								for (int i = 0; i < lastPosition - 1; i++) {
 									dgns2D.add(dgs.get(i));
-							} else
+								}
+							} else {
 								dgns2D = ((XFEMElement) elm).getDegenerations();
+							}
 							elemDgns2 = dgns2D.listIterator();
 						} else {
 							elemDgns2 = elm.getDegenerations().listIterator();
@@ -7529,60 +7755,60 @@ public class PersistenceAsXML implements Persistence, Observer {
 			System.out.println("Error fill file from elements output data!");
 		}
 	}
-	
-//	private IVector getEffectiveStrains(IVector var){
-//		Tensor strainTensor = new Tensor(2);
-//		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
-//
-//		Tensor strainEigenvalues = new Tensor(2);
-//		IMatrix aux = strainTensor.getTensor();
-//		aux.trim(2, 2);
-//		IEigenvalueDecomposition ev = new IEigenvalueDecomposition(aux);
-//		IMatrix values = ev.getD();
-//		for (int i = 0; i < values.getNumRow(); i++) {
-//			for (int j = 0; j < values.getNumCol(); j++) {
-//				strainEigenvalues.setElement(i, j, values.getElement(i, j));
-//			}
-//		}
-//		cv.put(SLFOCMPseudoRankinePlaneStress.STRAIN_EIGENVALUES, strainEigenvalues);
-//
-//		Tensor integrity = this.getIntegrityTensor(am, mat, cv);
-//		return null;
-//	}
-//	
-//	private IVector getEffectiveStress(IVector dvar){
-//		Tensor strainTensor = new Tensor(2);
-//		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
-//
-//		Tensor strainEigenvalues = new Tensor(2);
-//		IMatrix aux = strainTensor.getTensor();
-//		aux.trim(2, 2);
-//		IEigenvalueDecomposition ev = new IEigenvalueDecomposition(aux);
-//		IMatrix values = ev.getD();
-//		for (int i = 0; i < values.getNumRow(); i++) {
-//			for (int j = 0; j < values.getNumCol(); j++) {
-//				strainEigenvalues.setElement(i, j, values.getElement(i, j));
-//			}
-//		}
-//		cv.put(SLFOCMPseudoRankinePlaneStress.STRAIN_EIGENVALUES, strainEigenvalues);
-//
-//		Tensor integrity = this.getIntegrityTensor(am, mat, cv);
-//		
-//		return null;
-//	}
-//	
-//	private Tensor getIntegrityTensor(IVector var, AnalysisModel am, Material mat) {
-//		Tensor i = new Tensor(2);
-//		Tensor strains = new Tensor(2);
-//		strains.setTensor(am.getActiveInternalVariablesTensor(var));
-//		double fi1 = 1.0 - ((Damagable) mat).getDamageS(strains.getElement(0, 0));
-//		double fi2 = 1.0 - ((Damagable) mat).getDamageS(strains.getElement(1, 1));
-//		double fi3 = 1.0 - ((Damagable) mat).getDamageS(strains.getElement(2, 2));
-//		i.setElement(0, 0, fi1);
-//		i.setElement(1, 1, fi2);
-//		i.setElement(2, 2, fi3);
-//		return i;
-//	}
+
+	// private IVector getEffectiveStrains(IVector var){
+	// Tensor strainTensor = new Tensor(2);
+	// strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+	//
+	// Tensor strainEigenvalues = new Tensor(2);
+	// IMatrix aux = strainTensor.getTensor();
+	// aux.trim(2, 2);
+	// IEigenvalueDecomposition ev = new IEigenvalueDecomposition(aux);
+	// IMatrix values = ev.getD();
+	// for (int i = 0; i < values.getNumRow(); i++) {
+	// for (int j = 0; j < values.getNumCol(); j++) {
+	// strainEigenvalues.setElement(i, j, values.getElement(i, j));
+	// }
+	// }
+	// cv.put(SLFOCMPseudoRankinePlaneStress.STRAIN_EIGENVALUES, strainEigenvalues);
+	//
+	// Tensor integrity = this.getIntegrityTensor(am, mat, cv);
+	// return null;
+	// }
+	//
+	// private IVector getEffectiveStress(IVector dvar){
+	// Tensor strainTensor = new Tensor(2);
+	// strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
+	//
+	// Tensor strainEigenvalues = new Tensor(2);
+	// IMatrix aux = strainTensor.getTensor();
+	// aux.trim(2, 2);
+	// IEigenvalueDecomposition ev = new IEigenvalueDecomposition(aux);
+	// IMatrix values = ev.getD();
+	// for (int i = 0; i < values.getNumRow(); i++) {
+	// for (int j = 0; j < values.getNumCol(); j++) {
+	// strainEigenvalues.setElement(i, j, values.getElement(i, j));
+	// }
+	// }
+	// cv.put(SLFOCMPseudoRankinePlaneStress.STRAIN_EIGENVALUES, strainEigenvalues);
+	//
+	// Tensor integrity = this.getIntegrityTensor(am, mat, cv);
+	//
+	// return null;
+	// }
+	//
+	// private Tensor getIntegrityTensor(IVector var, AnalysisModel am, Material mat) {
+	// Tensor i = new Tensor(2);
+	// Tensor strains = new Tensor(2);
+	// strains.setTensor(am.getActiveInternalVariablesTensor(var));
+	// double fi1 = 1.0 - ((Damagable) mat).getDamageS(strains.getElement(0, 0));
+	// double fi2 = 1.0 - ((Damagable) mat).getDamageS(strains.getElement(1, 1));
+	// double fi3 = 1.0 - ((Damagable) mat).getDamageS(strains.getElement(2, 2));
+	// i.setElement(0, 0, fi1);
+	// i.setElement(1, 1, fi2);
+	// i.setElement(2, 2, fi3);
+	// return i;
+	// }
 
 	/**
 	 * This Method fill a xml file with loadings data.
@@ -7926,7 +8152,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 	} // end of serializeTreeIntoXMLDocument
 
 	/**
-	 * This method is actioned by Observable class when any insane parameters changes. The "newdir" indicates the full path to the result file.
+	 * This method is actioned by Observable class when any insane parameters changes. The "newdir"
+	 * indicates the full path to the result file.
 	 * @param o observable
 	 * @param arg object
 	 */
@@ -8002,7 +8229,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
 			} else if (solution instanceof SteadyState) {
-				// this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" +
+				// this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator +
+				// fileName + "-LOAD_COMBINATION-" +
 				// (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
 				q++;

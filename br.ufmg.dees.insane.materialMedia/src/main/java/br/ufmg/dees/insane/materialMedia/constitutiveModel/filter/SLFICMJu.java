@@ -48,12 +48,11 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 
 	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 
-
 	/** Constructs this Constitutive Model. */
 	public SLFICMJu() {
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
@@ -81,16 +80,18 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 	}
 
 	/**
-	 * @param strainTensor
-	 * @return
+	 * @param strainTensor strain
+	 * @param am am
+	 * @param mat mat
+	 * @return eqv strain
 	 */
-	private double getEquivalentStrain(Tensor strainTensor,AnalysisModel am, Material mat) {
+	private double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		Tensor strainTensor1 = new Tensor(strainTensor);
 		Tensor strainTensor2 = new Tensor(strainTensor);
 		Tensor delta = new Tensor(elasticTensor.ijklDOTkl(strainTensor1));
 		Tensor deltaL = new Tensor(delta.ijDOTij(strainTensor2));
-		double value = 0.5*(deltaL.getTensor().getElement(0, 0));
+		double value = 0.5 * (deltaL.getTensor().getElement(0, 0));
 		return value;
 	}
 
@@ -117,7 +118,7 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 
 	/**
 	 * The method computes the unload law.
-	 * @param eigenvalues strain eigenvalues.
+	 * @param e strain eigenvalues.
 	 * @param am analysis model.
 	 * @param mat material.
 	 * @param cv constitutive variables.
@@ -125,8 +126,8 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 	 */
 	protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double curEQVStrain = (Double) cv.get(SLFICMJu.SCALAR_VALUE);
-		double curSDAMAGE = (Double)cv.get(SLFICMMazarsLemaitre.SDAMAGE);
-		double curTDAMAGE = (Double)cv.get(SLFICMMazarsLemaitre.TDAMAGE);
+		double curSDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.SDAMAGE);
+		double curTDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFICMJu.SDAMAGE);
 
 		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
@@ -154,7 +155,7 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 			curSDAMAGE = prevSDAMAGE;
 			curTDAMAGE = 0.0;
 		} else {
-			//System.out.println("Tilt");
+			// System.out.println("Tilt");
 		}
 
 		cv.put(SLFICMJu.LOADING_FUNCTION, f);
@@ -192,7 +193,7 @@ public class SLFICMJu extends IsotropicConstitutiveModelFilter implements Serial
 
 		cv.put(SLFICMJu.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFICMJu.KAPPA, k0);
-		
+
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
 	}
