@@ -358,9 +358,9 @@ private static final long		serialVersionUID	= 1L;
 				DoublePointValues values = new DoublePointValues();
 				for (int k = 0; k < leftList.size(); k++) {
 					values.addPointValue((Double) tableLoads.getComponentValue(k));
-					((AttributesViewState)((IViewJOGL)this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k));
+					((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k));
 				}
-			
+
 				this.combinable.getLoading((String) loadings.getSelectedItem()).getNodalLoads().put(vertexList.get(i).getId(), values);
 			}
 			

@@ -49,8 +49,9 @@ public class SolverClassJOGL implements Runnable {
 	private final Interface parent;
 
 	/**
-	 * Constructor method.
-	 * @param parent The parent interface
+	 * The constructor of this class.
+	 * @param parent interface.
+	 * @param model femmodel.
 	 */
 	public SolverClassJOGL(Interface parent, FemModel model) {
 		this.parent = parent;

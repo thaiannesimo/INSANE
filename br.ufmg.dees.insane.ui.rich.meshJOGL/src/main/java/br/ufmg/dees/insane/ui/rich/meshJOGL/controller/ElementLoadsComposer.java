@@ -504,6 +504,8 @@ public class ElementLoadsComposer implements Composable {
 	/**
 	 * Transforms a point from local to global coordinate system.
 	 * @param p A point in local coordinate system
+	 * @param rot local rotation matrix
+	 * @param edge edge
 	 * @return The point in global coordinate system.
 	 */
 	public IPoint3d toGlobal(IPoint3d p, IMatrix rot, Edge edge) {
@@ -565,26 +567,46 @@ public class ElementLoadsComposer implements Composable {
 		// TODO Auto-generated method stub
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#getLabel()
+	 * @return label
+	 */
 	public String getLabel() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#getVisualizable()
+	 * @return visualizable
+	 */
 	public Visualizable getVisualizable() {
 
 		return this.elementLoadVisualizable;
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#isOn()
+	 * @return true or false
+	 */
 	public boolean isOn() {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#setIsOn(boolean)
+	 * @param isOn true or false
+	 */ 
 	public void setIsOn(boolean isOn) {
 		// TODO Auto-generated method stub
 
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#setVisualizable(br.ufmg.dees.insane.commons.visualizable.Visualizable)
+	 * @param visualizable visualizable
+	 */
 	public void setVisualizable(Visualizable visualizable) {
 		// TODO Auto-generated method stub
 

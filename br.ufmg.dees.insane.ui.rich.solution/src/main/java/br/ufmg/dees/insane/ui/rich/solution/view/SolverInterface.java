@@ -150,7 +150,7 @@ public class SolverInterface extends JFrame {
 				fileChooser.setFileFilter(filter);
 				fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
 				
-				if(path!=null){
+				if (path != null) {
 					fileChooser.setSelectedFile(new File(path));
 				}
 				int	retVal = fileChooser.showDialog(solverInterface, bundle.getString("siLoadFile"));

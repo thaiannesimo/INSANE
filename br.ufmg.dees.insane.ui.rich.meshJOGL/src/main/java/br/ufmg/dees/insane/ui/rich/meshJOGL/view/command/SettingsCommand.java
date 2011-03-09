@@ -30,8 +30,8 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.SettingsDialog;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- *  
+ * This class is an implementation of the interface Command. It's unabled to undo or redo.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 14 January 2010
  */
@@ -41,14 +41,13 @@ public class SettingsCommand implements Command {
 
 	/**
 	 * @param parent the parent internal interface
-	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
 	public SettingsCommand(InternalInterface parent) {
 		this.parent = parent;
 	}
 
 	/**
-	 * 	The execute method.
+	 * The execute method.
 	 */
 	public void execute() {
 		SettingsDialog dlg = new SettingsDialog(parent, false);
@@ -59,7 +58,7 @@ public class SettingsCommand implements Command {
 	 * Impossible to undo - not implemented.
 	 */
 	public void undo() {
-		
+
 	}
 
 	/**

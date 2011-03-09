@@ -30,34 +30,34 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 
 /**
- * A command to call the combinable's method that generates the FemModel. 
+ * A command to call the combinable's method that generates the FemModel.
  * @author Carlos Henrique Belem Vilela & Debora Coelho Cordeiro
  * @since 8 January 2009
  */
 public class BuildFemModelCommand implements Command {
-	  
-	private GeneralInternalInterfaceAttributes	intFrame;
-    
-    /**
-     *  @param parent The parent InternalInterface
-     */
-    public BuildFemModelCommand(GeneralInternalInterfaceAttributes parent) {
-    	this.intFrame = parent;
-	
-    }
-    
-    /** {@inheritDoc} */
-    public void execute() {
-    	intFrame.getBtnExportXMLFem().setEnabled(true);
-    	intFrame.getItemExportFEM().setEnabled(true);
-    	intFrame.setFemModel(intFrame.getCombinable().buildFemModel(((IViewJOGL)intFrame.getView()).getControllerJOGL().getDataStructure()));
+
+	private GeneralInternalInterfaceAttributes intFrame;
+
+	/**
+	 * @param parent The parent InternalInterface
+	 */
+	public BuildFemModelCommand(GeneralInternalInterfaceAttributes parent) {
+		this.intFrame = parent;
+
 	}
-	
+
+	/** {@inheritDoc} */
+	public void execute() {
+		intFrame.getBtnExportXMLFem().setEnabled(true);
+		intFrame.getItemExportFEM().setEnabled(true);
+		intFrame.setFemModel(intFrame.getCombinable().buildFemModel(((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure()));
+	}
+
 	/** Impossible to redo - Not implemented. */
-    public void redo() {
-    }
-    
+	public void redo() {
+	}
+
 	/** Impossible to undo - Not implemented. */
-    public void undo() {
-    }
+	public void undo() {
+	}
 }

@@ -163,8 +163,8 @@ public class LoadCaseIncDialog extends JDialog implements ActionListener {
 			} catch (NullPointerException e) {
 				loadings.add("No loadings to show!");
 			}
-			
-			tableLoadCases = new FourPanelsTableLLRR(panelLoadCases, loadings, loadCases, FourPanelsTableLLRR.COMPONENT_JTEXTFIELD, FourPanelsTableLLRR.COMPONENT_JCHECKBOX );
+
+			tableLoadCases = new FourPanelsTableLLRR(panelLoadCases, loadings, loadCases, FourPanelsTableLLRR.COMPONENT_JTEXTFIELD, FourPanelsTableLLRR.COMPONENT_JCHECKBOX);
 			tableLoadCases.setHeader(bundle2.getString("loading"), bundle2.getString("loadCase"), bundle2.getString("dlgLCScaleFactor"), "Incremental");
 			tableLoadCases.setColors(Color.BLACK, Color.GREEN);
 			tableLoadCases.enable();

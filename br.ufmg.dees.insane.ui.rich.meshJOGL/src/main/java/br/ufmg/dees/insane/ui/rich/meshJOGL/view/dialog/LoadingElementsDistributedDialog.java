@@ -586,36 +586,36 @@ private static final long		serialVersionUID	= 1L;
 								ArrayList<PointLoad> pl = new ArrayList<PointLoad>();
 								
 								DoublePointValues valuesA = new DoublePointValues();
-								DoublePointValues valuesB = new DoublePointValues();
-								for (int k = 0; k < leftList.size(); k++) {
-									valuesA.addPointValue((Double) tableLoads.getComponentValue(k, 1));
-									valuesB.addPointValue((Double) tableLoads.getComponentValue(k, 2));
-									((AttributesViewState)((IViewJOGL)this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k,1));
-									((AttributesViewState)((IViewJOGL)this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k,2));
-								}
-								
-								//Point Load A
-								PointLoad plA = new PointLoad();
-								plA.setLoad(valuesA);
-								plA.setCoord(Double.parseDouble(fieldDistA.getText()), 0.0, 0.0);
-								pl.add(plA);
-								
-								//Point Load B
-								PointLoad plB = new PointLoad();
-								plB.setLoad(valuesB);
-								plB.setCoord(Double.parseDouble(fieldDistB.getText()), 0.0, 0.0);
-								pl.add(plB);
-								
-								//Creating the line load
-								DomainLineLoad load = new DomainLineLoad((String) lineLoads.getSelectedItem());
-								load.setList(pl); 
-								load.setId((String) lineLoads.getSelectedItem());
-								
-								try {						
-									this.combinable.getLoading((String) loadings.getSelectedItem()).getDomainLoad(edgeList.get(i).getId(), (String) lineLoads.getSelectedItem()).setList(pl);
-								} catch (NullPointerException n) {
-									try{
-										this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(load);
+						DoublePointValues valuesB = new DoublePointValues();
+						for (int k = 0; k < leftList.size(); k++) {
+							valuesA.addPointValue((Double) tableLoads.getComponentValue(k, 1));
+							valuesB.addPointValue((Double) tableLoads.getComponentValue(k, 2));
+							((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k, 1));
+							((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k, 2));
+						}
+
+						// Point Load A
+						PointLoad plA = new PointLoad();
+						plA.setLoad(valuesA);
+						plA.setCoord(Double.parseDouble(fieldDistA.getText()), 0.0, 0.0);
+						pl.add(plA);
+
+						// Point Load B
+						PointLoad plB = new PointLoad();
+						plB.setLoad(valuesB);
+						plB.setCoord(Double.parseDouble(fieldDistB.getText()), 0.0, 0.0);
+						pl.add(plB);
+
+						// Creating the line load
+						DomainLineLoad load = new DomainLineLoad((String) lineLoads.getSelectedItem());
+						load.setList(pl);
+						load.setId((String) lineLoads.getSelectedItem());
+
+						try {
+							this.combinable.getLoading((String) loadings.getSelectedItem()).getDomainLoad(edgeList.get(i).getId(), (String) lineLoads.getSelectedItem()).setList(pl);
+						} catch (NullPointerException n) {
+							try {
+								this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(load);
 									} catch (Exception f) {
 										ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();
 										loads.add(load);

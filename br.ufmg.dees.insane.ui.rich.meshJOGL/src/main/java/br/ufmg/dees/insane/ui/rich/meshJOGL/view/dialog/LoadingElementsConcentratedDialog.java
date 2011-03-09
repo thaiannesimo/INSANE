@@ -460,9 +460,9 @@ private static final long		serialVersionUID	= 1L;
 				
 					for (int j = 0; j < leftList.size(); j++) {
 						values.addPointValue((Double) tableLoads.getComponentValue(j));
-						((AttributesViewState)((IViewJOGL)this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(j));
+						((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(j));
 					}
-					
+
 					pointLoad.setLoad(values);
 					list.add(pointLoad);
 					pl.setList(list);			
@@ -470,7 +470,7 @@ private static final long		serialVersionUID	= 1L;
 					try {						
 						this.combinable.getLoading((String) loadings.getSelectedItem()).getDomainLoad(edgeList.get(i).getId(), (String) concLoads.getSelectedItem()).setList(list);
 					} catch (NullPointerException n) {
-						try{
+						try {
 							this.combinable.getLoading((String) loadings.getSelectedItem()).getElementLoads().get(edgeList.get(i).getId()).add(pl);
 						} catch (Exception f) {
 							ArrayList<DomainLoad> loads = new ArrayList<DomainLoad>();

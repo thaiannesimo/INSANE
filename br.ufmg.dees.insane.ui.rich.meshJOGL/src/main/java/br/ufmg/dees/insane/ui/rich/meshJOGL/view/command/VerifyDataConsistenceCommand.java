@@ -34,41 +34,41 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 
 /**
- * A command to call the combinable's method that verifies the DataStructure's consistency. 
+ * A command to call the combinable's method that verifies the DataStructure's consistency.
  * @author Carlos Henrique Belem Vilela & Debora Coelho Cordeiro
  * @since 8 January 2009
  */
 public class VerifyDataConsistenceCommand implements Command {
-	  
-	private GeneralInternalInterfaceAttributes	intFrame;
+
+	private GeneralInternalInterfaceAttributes intFrame;
 	private ResourceBundle bundle;
-    
-    /**
-     *  @param parent The parent InternalInterface
-     */
-    public VerifyDataConsistenceCommand(GeneralInternalInterfaceAttributes parent) {
-    	this.intFrame = parent;
-    	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getLocale());
-    }
-    
-    /** {@inheritDoc} */
-    public void execute() {
-    	String msg = intFrame.getCombinable().verifyDataConsistency(((IViewJOGL)intFrame.getView()).getControllerJOGL().getDataStructure()); 
-    	
-    	if (msg.equals("")) {
-    		BuildFemModelCommand cmd = new BuildFemModelCommand(intFrame);
-    		cmd.execute();
-    		JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdVerifyDataOk"), "Ok!", JOptionPane.INFORMATION_MESSAGE);
-    	} else {
-    		JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdVerifyDataProblem") + "\n\n" + msg, bundle.getString("warning"), JOptionPane.ERROR_MESSAGE);
-    	}
+
+	/**
+	 * @param parent The parent InternalInterface
+	 */
+	public VerifyDataConsistenceCommand(GeneralInternalInterfaceAttributes parent) {
+		this.intFrame = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getLocale());
 	}
-	
+
+	/** {@inheritDoc} */
+	public void execute() {
+		String msg = intFrame.getCombinable().verifyDataConsistency(((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure());
+
+		if (msg.equals("")) {
+			BuildFemModelCommand cmd = new BuildFemModelCommand(intFrame);
+			cmd.execute();
+			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdVerifyDataOk"), "Ok!", JOptionPane.INFORMATION_MESSAGE);
+		} else {
+			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdVerifyDataProblem") + "\n\n" + msg, bundle.getString("warning"), JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
 	/** Impossible to redo - Not implemented. */
-    public void redo() {
-    }
-    
+	public void redo() {
+	}
+
 	/** Impossible to undo - Not implemented. */
-    public void undo() {
-    }
+	public void undo() {
+	}
 }

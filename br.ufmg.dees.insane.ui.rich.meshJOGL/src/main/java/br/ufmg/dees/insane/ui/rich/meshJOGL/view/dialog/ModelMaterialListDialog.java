@@ -389,6 +389,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		}
 	}
 	
+	/**
+	 * Clear tables.
+	 */
 	private void clearTableValues() {
 		ArrayList<String> list = new ArrayList<String>();
 		for (int i = 0; i < 8; i++) {

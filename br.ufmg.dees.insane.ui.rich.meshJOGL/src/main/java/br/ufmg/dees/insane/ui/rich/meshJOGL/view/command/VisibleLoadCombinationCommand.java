@@ -30,6 +30,10 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.VisibleLoadCombinationDialog;
 
 
+/**
+ * Class to command the load visibility.
+ *
+ */
 public class VisibleLoadCombinationCommand implements Command {
 	
 	private GeneralInternalInterfaceAttributes	intFrame;

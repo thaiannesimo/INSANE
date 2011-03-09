@@ -64,7 +64,7 @@ public class SaveFileMeshCommand implements Command {
 	 * @param parent The JFrame parent.
 	 */
 	public SaveFileMeshCommand(InternalInterface parent) {
-		this.parent = (InsaneInternalInterface)parent;
+		this.parent = (InsaneInternalInterface) parent;
 		fileChooser.setFileFilter(filter);
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
 	}
@@ -114,10 +114,10 @@ public class SaveFileMeshCommand implements Command {
 					String modelName = fileChooser.getSelectedFile().getName();
 					String path = fileChooser.getSelectedFile().getPath();
 					this.parent.setModelName(modelName);
-					this.parent.setPath(path);	
+					this.parent.setPath(path);
 					save();
 				} else {
-					String path = this.parent.getPath() + File.separator + this.parent.getModelName()+".imesh";
+					String path = this.parent.getPath() + File.separator + this.parent.getModelName() + ".imesh";
 					fileChooser.setSelectedFile(new File(path));
 					save();
 				}
@@ -134,13 +134,13 @@ public class SaveFileMeshCommand implements Command {
 			try {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-				
+
 				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getControllerJOGL().getDataStructure();
 				MeshJOGLViewState viewState = (MeshJOGLViewState) ((IViewJOGL) ((InternalInterfaceUnidimensionalMesh) this.parent).getView()).getViewStateJOGL();
 				Combinable combinable = ((InternalInterfaceUnidimensionalMesh) this.parent).getCombinable();
-				
+
 				MeshJOGLFile file = new MeshJOGLFile(dataStructure, viewState, combinable);
-				
+
 				stream.writeObject(file);
 				serialStream.flush();
 				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceUnidimensionalMesh) this.parent).getModelName());

@@ -120,8 +120,8 @@ public class ImportDegenerationFromFileCommand implements Command {
 				ArrayList<String> keys = ((CrossSectionFile) objAux).getCombinable().getMaterialsKeys();
 								
 				for (int i = 0; i < keys.size(); i++) {
-					intFrame.getCombinable().getMaterialsMap().put(keys.get(i),((CrossSectionFile) objAux).getCombinable().getMaterialsMap().get(keys.get(i)) );
-				}
+				intFrame.getCombinable().getMaterialsMap().put(keys.get(i), ((CrossSectionFile) objAux).getCombinable().getMaterialsMap().get(keys.get(i)));
+			}
 							
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
@@ -145,11 +145,11 @@ public class ImportDegenerationFromFileCommand implements Command {
 				intFrame.setTitle(model.getLabel());
 				intFrame.setCombinable(((DiscreteCrossSectionFile) objAux).getCombinable());
 				ArrayList<String> keys = ((DiscreteCrossSectionFile) objAux).getCombinable().getMaterialsKeys();
-				
-				for (int i = 0; i < keys.size(); i++) {
-					intFrame.getCombinable().getMaterialsMap().put(keys.get(i),((DiscreteCrossSectionFile) objAux).getCombinable().getMaterialsMap().get(keys.get(i)) );
-				}
-				
+
+			for (int i = 0; i < keys.size(); i++) {
+				intFrame.getCombinable().getMaterialsMap().put(keys.get(i), ((DiscreteCrossSectionFile) objAux).getCombinable().getMaterialsMap().get(keys.get(i)));
+			}
+
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
 				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceDiscreteCrossSection) intFrame).getModelName());

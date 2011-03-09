@@ -64,7 +64,7 @@ public class SaveFileAttributesCommand implements Command {
 	 * @param parent The JFrame parent.
 	 */
 	public SaveFileAttributesCommand(InternalInterface parent) {
-		this.parent = (InsaneInternalInterface)parent;
+		this.parent = (InsaneInternalInterface) parent;
 		fileChooser.setFileFilter(filter);
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
 	}
@@ -114,9 +114,10 @@ public class SaveFileAttributesCommand implements Command {
 					String modelName = fileChooser.getSelectedFile().getName();
 					String path = fileChooser.getSelectedFile().getPath();
 					this.parent.setModelName(modelName);
-					this.parent.setPath(path);	save();
+					this.parent.setPath(path);
+					save();
 				} else {
-					String path = this.parent.getPath() + File.separator + this.parent.getModelName()+".iatt";
+					String path = this.parent.getPath() + File.separator + this.parent.getModelName() + ".iatt";
 					fileChooser.setSelectedFile(new File(path));
 					save();
 				}
@@ -133,13 +134,13 @@ public class SaveFileAttributesCommand implements Command {
 			try {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-				
+
 				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getControllerJOGL().getDataStructure();
 				AttributesViewState viewState = (AttributesViewState) ((IViewJOGL) ((GeneralInternalInterfaceAttributes) this.parent).getView()).getViewStateJOGL();
 				Combinable combinable = ((GeneralInternalInterfaceAttributes) this.parent).getCombinable();
-				
+
 				AttributesJOGLFile file = new AttributesJOGLFile(dataStructure, viewState, combinable);
-								
+
 				stream.writeObject(file);
 				serialStream.flush();
 				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((GeneralInternalInterfaceAttributes) this.parent).getModelName());

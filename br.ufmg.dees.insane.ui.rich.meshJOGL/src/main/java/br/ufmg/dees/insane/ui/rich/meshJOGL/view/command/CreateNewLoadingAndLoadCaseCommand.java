@@ -39,13 +39,13 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadCaseIncDialog;
  * @since 16 November 2009
  */
 public class CreateNewLoadingAndLoadCaseCommand implements Command {
-	
+
 	private InternalInterface intFrame;
 	private LoadCaseDialog loadCaseDialog;
 	private LoadCaseIncDialog loadCaseIncDialog;
-	
-	private CreateNewLoadingAndLoadCaseDialog dlg; 
-	private CreateNewLoadingAndLoadCaseIncDialog dlgInc; 
+
+	private CreateNewLoadingAndLoadCaseDialog dlg;
+	private CreateNewLoadingAndLoadCaseIncDialog dlgInc;
 
 	/**
 	 * @param parent The parent InternalInterface
@@ -55,10 +55,10 @@ public class CreateNewLoadingAndLoadCaseCommand implements Command {
 		this.intFrame = parent;
 		this.loadCaseDialog = loadCaseDialog;
 	}
-	
+
 	/**
 	 * @param parent The parent InternalInterface
-	 * @param loadCaseDialog The LoadCaseDialog that invokes this command
+	 * @param loadCaseIncDialog The LoadCaseDialog that invokes this command
 	 */
 	public CreateNewLoadingAndLoadCaseCommand(InternalInterface parent, LoadCaseIncDialog loadCaseIncDialog) {
 		this.intFrame = parent;
@@ -75,22 +75,21 @@ public class CreateNewLoadingAndLoadCaseCommand implements Command {
 			dlgInc = new CreateNewLoadingAndLoadCaseIncDialog(intFrame, loadCaseIncDialog);
 			dlgInc.setVisible(true);
 		}
-		
-		
+
 	}
 
 	/** Impossible to redo - Not implemented. */
-    public void redo() {
-    }
-    
+	public void redo() {
+	}
+
 	/** Impossible to undo - Not implemented. */
-    public void undo() {
-    }
-    
-    /**
-     * @return the ThreePanelsTableLLR
-     */
-    public ThreePanelsTableLLR getTable() {
-    	return dlg.getTable();
-    }
+	public void undo() {
+	}
+
+	/**
+	 * @return the ThreePanelsTableLLR
+	 */
+	public ThreePanelsTableLLR getTable() {
+		return dlg.getTable();
+	}
 }

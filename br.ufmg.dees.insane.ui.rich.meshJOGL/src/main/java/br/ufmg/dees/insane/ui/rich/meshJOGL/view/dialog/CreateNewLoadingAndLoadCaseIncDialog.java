@@ -185,10 +185,10 @@ public class CreateNewLoadingAndLoadCaseIncDialog extends JDialog implements Act
 					}
 					
 					combinable.getLoadCombination("LoadCombination1").add(loadCase);
-					((AttributesViewState)((IViewJOGL)intFrame.getView()).getViewStateJOGL()).getVisibleLoads().get("LoadCombination1").add(loadCase.getLabel());
-					((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().recompose();
+					((AttributesViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getVisibleLoads().get("LoadCombination1").add(loadCase.getLabel());
+					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 					ArrayList<String> loadCases = new ArrayList<String>();
-					
+
 					try {
 						loadCases = combinable.getLoadCasesLabels();
 					} catch (NullPointerException e) {

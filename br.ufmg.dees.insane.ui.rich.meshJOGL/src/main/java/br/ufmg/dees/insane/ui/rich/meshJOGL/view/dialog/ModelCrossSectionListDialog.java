@@ -412,9 +412,10 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 			cmbMatMedia.setSelectedItem(combinable.getMaterialOfDegeneration((String) listPanel.getSelectedValue()));
 	}
 	
+	/**
+	 * Clear table.
+	 */
 	private void clearTableValues() {
-		
-		
 		ArrayList<String> list = new ArrayList<String>();
 		for (int i = 0; i < 8; i++) {
 			list.add(" ");
@@ -447,7 +448,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 				newIntFrame.setCombinable(combinable);
 				intFrame.getOwner().addInternalFrame(newIntFrame);
 				newIntFrame.setModelName(newName);
-				newIntFrame.setPath(((InsaneInternalInterface)intFrame).getPath());
+				newIntFrame.setPath(((InsaneInternalInterface) intFrame).getPath());
 				dispose();
 							
 			} else {

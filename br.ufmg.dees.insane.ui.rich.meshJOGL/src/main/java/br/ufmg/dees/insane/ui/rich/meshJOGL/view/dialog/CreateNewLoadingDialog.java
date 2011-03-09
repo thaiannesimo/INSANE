@@ -137,8 +137,8 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 					combinable.getLoadCases().add(loadCase);
 					
 					combinable.getLoadCombination("LoadCombination1").add(loadCase);
-					((AttributesViewState)((IViewJOGL)intFrame.getView()).getViewStateJOGL()).getVisibleLoads().get("LoadCombination1").add(loadCase.getLabel());
-					((IViewJOGL)intFrame.getView()).getDrawingAreaJOGL().recompose();
+					((AttributesViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getVisibleLoads().get("LoadCombination1").add(loadCase.getLabel());
+					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 					for (int i = 0; i < loadings.length; i++) {
 					
 						loadings[i].removeAllItems();

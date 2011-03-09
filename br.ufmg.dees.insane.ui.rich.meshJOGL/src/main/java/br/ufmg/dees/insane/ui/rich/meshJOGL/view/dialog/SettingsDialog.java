@@ -119,7 +119,6 @@ public class SettingsDialog extends JDialog implements ActionListener {
 	 * The Constructor method for this class.
 	 * @param parent the parent
 	 * @param modal the modal
-	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
 	public SettingsDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
