@@ -65,8 +65,7 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 
 /**
  * A class representing a Linear Solver.
- * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca, Felipe Felix,
- *         Alexandre Lopes
+ * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca, Felipe Felix, Alexandre Lopes
  * @since July 2005, last modified August 2010
  */
 public class SteadyState extends Solution implements Observer, Serializable {
@@ -91,12 +90,15 @@ public class SteadyState extends Solution implements Observer, Serializable {
 		asb.init();
 	}
 
-	public String[] getKeys(){
+	/**
+	 * @return keys
+	 */
+	public String[] getKeys() {
 		String[] keys = new String[1];
 		keys[0] = "Not Supported";
 		return keys;
 	}
-	
+
 	/** {@inheritDoc} */
 
 	public void update(Observable o, Object arg) {
@@ -120,33 +122,32 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			sel.addToBVector(this.getCupXp());
 			IMatrix cuu = assembler.getCuu();
 			sel.setAMatrix(cuu);
-			//Choice of the solver:
-			if (solverType == 1) { //Cholesky method
+			// Choice of the solver:
+			if (solverType == 1) { // Cholesky method
 				sel.choleskySolver(cuu, sel.getBVector());
-				
-			} else if (solverType == 2) {//Crout method
+
+			} else if (solverType == 2) { // Crout method
 				sel.croutSolver(cuu, sel.getBVector());
-				
-			} else if (solverType == 3) { //Pre-Conditioned Conjugate Gradients method
+
+			} else if (solverType == 3) { // Pre-Conditioned Conjugate Gradients method
 				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
-			} else if (solverType == 4) { //Babuska Method
-				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector() ); 
-				
-			} else if (solverType == 5) { //Teste de Desemepenho
-				TestedeDesempenho teste =  new TestedeDesempenho(sel);
+			} else if (solverType == 4) { // Babuska Method
+				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
+
+			} else if (solverType == 5) { // Teste de Desemepenho
+				TestedeDesempenho teste = new TestedeDesempenho(sel);
 				teste.testeCholeskyXCrout();
 				teste.testeCholeskyXGradientesPC();
 				teste.testeGradientesPCXGradientesMTJ();
 				teste.testeGradientesPCXGradientesMTJPCJacobi();
 				teste.testeGradientesMTJPCJacobiXGradientesMTJPCICP();
-				
+
 				sel.choleskySolver(cuu, sel.getBVector());
-				
+
 			} else {
 				sel.croutSolver();
 			}
-
 
 			assembler.setXu(sel.getXVector());
 
@@ -189,9 +190,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	 * The data is stored in the same order of equations.<br>
 	 * Ex.: CupXp[0] is related to equation -1.
 	 * @return The Cup*Xp of this Assembler FemModel.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-	 *         execution when runned by web Service - substitution of
-	 *         system.exit)
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when
+	 *         runned by web Service - substitution of system.exit)
 	 */
 	private IVector getCupXp() throws Exception {
 		IMatrix cup = assembler.getCup();
@@ -207,9 +207,8 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	 * The data is stored in the same order of equations.<br>
 	 * Ex.: CppXp[0] is related to equation -1.
 	 * @return The Cpp*Xp of this Assembler FemModel.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-	 *         execution when runned by web Service - substitution of
-	 *         system.exit)
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when
+	 *         runned by web Service - substitution of system.exit)
 	 */
 	private IVector getCppXp() throws Exception {
 		IMatrix cpp = assembler.getCpp();
@@ -239,17 +238,23 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BFSKirchhoffPlate || am instanceof CKZKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame || am instanceof Grid || am instanceof Heterosis || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D || am instanceof MZCKirchhoffPlate || am instanceof PlaneFrame
-				|| am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss || am instanceof TimoSpaceFrame) {
+		if (am instanceof Axisymmetric || am instanceof Beam || am instanceof BFSKirchhoffPlate || am instanceof CKZKirchhoffPlate || am instanceof CowperKirchhoffPlate || am instanceof EulerSpaceFrame || am instanceof Grid || am instanceof Heterosis || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D || am instanceof MZCKirchhoffPlate || am instanceof PlaneFrame || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss
+				|| am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof ReissnerMindlinPlate || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss || am instanceof TimoSpaceFrame) {
 			return true;
 		}
 		return false;
 	}
 
+	/**
+	 * @return int.
+	 */
 	public int getSolverType() {
 		return solverType;
 	}
 
+	/**
+	 * @param solverType int
+	 */
 	public void setSolverType(int solverType) {
 		this.solverType = solverType;
 	}
@@ -261,25 +266,30 @@ public class SteadyState extends Solution implements Observer, Serializable {
 		return sel;
 	}
 
-
-
-	public void iMatrixToMatrix(IMatrix iM, Matrix m){
-		for(int i = 0; i < m.numRows(); i++){
-			for(int j = 0; j < m.numColumns(); j++){
+	/**
+	 * @param iM IMatrix
+	 * @param m Matrix
+	 */
+	public void iMatrixToMatrix(IMatrix iM, Matrix m) {
+		for (int i = 0; i < m.numRows(); i++) {
+			for (int j = 0; j < m.numColumns(); j++) {
 				if (iM.getElement(i, j) != 0) {
-					m.set(i,j,iM.getElement(i, j));
+					m.set(i, j, iM.getElement(i, j));
 				}
 			}
-		}		
+		}
 	}
 
-	public void iVectorToVector(IVector iV, Vector v){
-		for(int i = 0; i < v.size(); i++){
-			if(iV.getElement(i)!=0)
-				v.set(i,iV.getElement(i));
-		}		
+	/**
+	 * @param iV IVector
+	 * @param v vector
+	 */
+	public void iVectorToVector(IVector iV, Vector v) {
+		for (int i = 0; i < v.size(); i++) {
+			if (iV.getElement(i) != 0) {
+				v.set(i, iV.getElement(i));
+			}
+		}
 	}
-
-
 
 }

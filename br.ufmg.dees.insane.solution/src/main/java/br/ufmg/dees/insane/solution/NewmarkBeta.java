@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
-/** 
+/**
  * A class defining a Newmark-Beta Dynamic Solution.
  * @author Flavio Fonseca, Leibnitz Germanio, Roque Pitangueira
  * @since January 2005, last modified February 2008
@@ -41,36 +41,42 @@ public class NewmarkBeta extends DirectIntegration {
 
 	private static final long serialVersionUID = 1L;
 
-	/**The Newmark integration order of this solution.*/
+	/** The Newmark integration order of this solution. */
 	private double newmarkFactor;
 
-	/**The Numerical damping of this solution.*/
+	/** The Numerical damping of this solution. */
 	private double numericalDampingFactor;
 
-	/**The Hilber correction factor of this solution.*/
+	/** The Hilber correction factor of this solution. */
 	private double hilberFactor;
 
-	/**The displacement variation of previous integration step of this solution.*/
+	/** The displacement variation of previous integration step of this solution. */
 	private IVector deltaX;
 
-	/**The Q vector of the direct integration solution.*/
+	/** The Q vector of the direct integration solution. */
 	private IVector qVector;
 
-	/**The R vector of the direct integration solution.*/
+	/** The R vector of the direct integration solution. */
 	private IVector rVector;
-		
-	/**Initializes the solution from a map.
-	 * @param map
+
+	/**
+	 * Initializes the solution from a map.
+	 * @param map map
 	 */
 	public void setDynamicEquilibriumPath(HashMap<String, Object> map) {
-	
+
 	}
-	
-	public String[] getKeys(){
-		
+
+	/**
+	 * (non-Javadoc).
+	 * @see br.ufmg.dees.insane.solution.DynamicEquilibriumPath#getKeys()
+	 * @return keys
+	 */
+	public String[] getKeys() {
+
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void execute() throws Exception {
@@ -80,7 +86,7 @@ public class NewmarkBeta extends DirectIntegration {
 			this.setAuu(this.getAssembler().getAuu());
 			this.setCpu(this.getAssembler().getCpu());
 
-			//Creating damping matrix accordingly to damping type 
+			// Creating damping matrix accordingly to damping type
 			if (this.getDampingType().equals(DynamicEquilibriumPath.MATERIAL_DAMPING)) {
 				this.setBuu(this.getAssembler().getBuu());
 			} else if (this.getDampingType().equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
@@ -92,7 +98,7 @@ public class NewmarkBeta extends DirectIntegration {
 
 			System.out.println("Solving for Load Combination " + this.getLoadCombination().getLabel());
 
-			//Persisting initial conditions
+			// Persisting initial conditions
 			this.getAssembler().setXp();
 			this.getAssembler().setDerivedXp();
 			this.setCurrentStep(0);
@@ -109,8 +115,9 @@ public class NewmarkBeta extends DirectIntegration {
 			this.setForces(new IMatrix(this.getAssembler().getSizeOfXu(), 2));
 			this.deltaX = new IVector(this.getAssembler().getSizeOfXu());
 			this.setNumMaxSteps((int) (this.getEndTime() / this.getTimeStepLength()));
-			
-			//The first step is performed out of the "for" loop in order to initialize the acceleration
+
+			// The first step is performed out of the "for" loop in order to initialize the
+			// acceleration
 			this.getTimeVector()[0] = 0.0;
 			this.getTimeVector()[1] = this.getTimeStepLength();
 			this.setCurrentStep(1);
@@ -127,27 +134,27 @@ public class NewmarkBeta extends DirectIntegration {
 			aux.add(this.getAssembler().getEp());
 			aux.add(this.getPrescribedStateVarEqForces());
 			this.getForces().setColumn(1, aux);
-			
+
 			this.setX(this.getAssembler().getXu());
 			this.setDerivedX(this.getAssembler().getDerivedXu());
-			//initializes the acceleration in the first step only
+			// initializes the acceleration in the first step only
 			this.initialAcceleration();
-			
+
 			this.kinematicSolver();
 
 			this.getAssembler().setXu(this.getX());
 			this.getAssembler().setDerivedXu(this.getDerivedX());
 			this.getAssembler().setSecondDerivedXu(this.getSecondDerivedX());
-			
+
 			this.staticSolver();
 
 			this.getAssembler().update();
 			this.hasChanged();
 			this.setChanged();
 			this.notifyObservers(this);
-			//End of the first integration step
+			// End of the first integration step
 
-			for (this.setCurrentStep(2); this.getCurrentStep() <= this.getNumMaxSteps(); this.setCurrentStep(this.getCurrentStep() + 1))	{
+			for (this.setCurrentStep(2); this.getCurrentStep() <= this.getNumMaxSteps(); this.setCurrentStep(this.getCurrentStep() + 1)) {
 				this.getTimeVector()[0] = this.getTimeVector()[1];
 				this.getTimeVector()[1] = this.getCurrentStep() * this.getTimeStepLength();
 
@@ -180,12 +187,12 @@ public class NewmarkBeta extends DirectIntegration {
 		} else {
 			Iterator<LoadCombination> it = this.getAssembler().getModel().getLoadCombinationsList().iterator();
 			while (it.hasNext()) {
-				//TODO
+				// TODO
 			}
 		}
 	}
 
-	/** 
+	/**
 	 * Solves the kinematic problems of the driver.
 	 * @throws Exception An Exception can be thrown.
 	 */
@@ -193,8 +200,8 @@ public class NewmarkBeta extends DirectIntegration {
 		IVector deltaF = new IVector(getForces().getColumn(1));
 		deltaF.sub(getForces().getColumn(0));
 		double deltaT = this.getTimeVector()[1] - this.getTimeVector()[0];
-		this.qVector(deltaT);		//initializes the Q vector
-		this.rVector(deltaT);		//initializes the R vector
+		this.qVector(deltaT); // initializes the Q vector
+		this.rVector(deltaT); // initializes the R vector
 
 		IMatrix kTilde = new IMatrix(this.kTilde(deltaT));
 		IVector deltaFTilde = this.deltaFTilde(deltaF, deltaT);
@@ -225,7 +232,7 @@ public class NewmarkBeta extends DirectIntegration {
 		qVector.scale(1 / newmarkFactor / deltaT);
 		IVector aux = new IVector(this.getSecondDerivedX());
 		aux.scale(0.5 / newmarkFactor);
-		qVector.add(aux);		
+		qVector.add(aux);
 	}
 
 	/**
@@ -237,7 +244,7 @@ public class NewmarkBeta extends DirectIntegration {
 		rVector.scale(numericalDampingFactor / newmarkFactor);
 		IVector aux = new IVector(this.getSecondDerivedX());
 		aux.scale((0.5 * numericalDampingFactor / newmarkFactor - 1) * deltaT);
-		rVector.add(aux);		
+		rVector.add(aux);
 	}
 
 	/**
@@ -247,7 +254,7 @@ public class NewmarkBeta extends DirectIntegration {
 	 * @return The deltaFTilde vector
 	 */
 	protected IVector deltaFTilde(IVector deltaF, double deltaT) {
-		IVector aux = new IVector(deltaF.getSize()); 
+		IVector aux = new IVector(deltaF.getSize());
 		IVector deltaFTilde = new IVector(deltaF);
 		aux.mul(this.getAuu(), qVector);
 		deltaFTilde.add(aux);
@@ -294,7 +301,7 @@ public class NewmarkBeta extends DirectIntegration {
 		aux.ludBackSolve(lu, f, p);
 		this.setSecondDerivedX(new IVector(aux));
 	}
-		
+
 	/**
 	 * @return the newmarkFactor
 	 */
@@ -336,7 +343,7 @@ public class NewmarkBeta extends DirectIntegration {
 	public void setHilberFactor(double hilberFactor) {
 		this.hilberFactor = hilberFactor;
 	}
-	
+
 	/**
 	 * @return the deltaX
 	 */
@@ -357,7 +364,7 @@ public class NewmarkBeta extends DirectIntegration {
 	public void addToDeltaX(IVector dx) {
 		this.deltaX.add(dx);
 	}
-	
+
 	/**
 	 * @return the qVector
 	 */
@@ -385,5 +392,5 @@ public class NewmarkBeta extends DirectIntegration {
 	public void setRVector(IVector vector) {
 		rVector = vector;
 	}
-	
+
 }

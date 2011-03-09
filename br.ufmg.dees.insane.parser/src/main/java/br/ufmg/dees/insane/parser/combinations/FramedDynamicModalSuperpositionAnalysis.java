@@ -64,10 +64,6 @@ import br.ufmg.dees.insane.solution.DisplacementSuperposition;
 import br.ufmg.dees.insane.solution.ModeSuperposition;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
-import br.ufmg.dees.insane.solution.iterativeStrategy.DisplacementControl;
-import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
-import br.ufmg.dees.insane.solution.iterativeStrategy.LoadControl;
-import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.eigenvalueSolver.EigenvalueSolver;
 import br.ufmg.dees.insane.util.eigenvalueSolver.InverseIteration;
 import br.ufmg.dees.insane.util.eigenvalueSolver.SubspaceIteration;
@@ -87,8 +83,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /**
- * A class to combine the numerical core classes resulting in a framed static
- * non linear analysis.
+ * A class to combine the numerical core classes resulting in a framed static non linear analysis.
  * @author Samuel Penna & Roque Pitangueira & Carlos Belem & Debora Cordeiro.
  * @since 18/05/2010
  */
@@ -98,8 +93,9 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-//	private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;
-	
+
+	// private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;
+
 	/**
 	 * Constructor default.
 	 */
@@ -108,18 +104,18 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 		super.setDegenerationsDataStructureMap(new HashMap<String, HalfEdgeDataStructure>());
 		super.setMaterialsMap(new HashMap<String, Material>());
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
-		
-		//Setting the defaut Degeneration
+
+		// Setting the defaut Degeneration
 		this.addDegeneration("PrescribedDegeneration", "PrescribedDegeneration", this.getValidDegenerationMap("PrescribedDegeneration"));
 		this.setMaterialAtDegeneration("PrescribedDegeneration", "PrescribedDegeneration", "Material");
 		this.setDegenerationValues("PrescribedDegeneration", "AREA", 8e-2);
 		this.setDegenerationValues("PrescribedDegeneration", "INERTIA_X", 15e-5);
 		this.setDegenerationValues("PrescribedDegeneration", "INERTIA_y", 15e-5);
 		this.setDegenerationValues("PrescribedDegeneration", "INERTIA_Z", 1.067e-3);
-		//setting the defaut Material
+		// setting the defaut Material
 		this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
-		this.setMaterialValues("Material", Material.ELASTICITY , 2.0e8);
-		
+		this.setMaterialValues("Material", Material.ELASTICITY, 2.0e8);
+
 		super.setProblemDriver(new Frame());
 		super.setLoadings(new ArrayList<Loading>());
 		ArrayList<LoadCombination> combinationList = new ArrayList<LoadCombination>();
@@ -128,14 +124,14 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 		super.setLoadCombinations(combinationList);
 		super.setLoadCases(new ArrayList<LoadCase>());
 	}
-			
+
 	/**
 	 * @return the label of this class.
 	 */
 	public String getLabel() {
 		return "Framed Dynamic Time History Analysis \n by Modal Superposition";
 	}
-	
+
 	/** {@inheritDoc} */
 	protected ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE() {
 		ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
@@ -147,17 +143,17 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 		anlModelList.add(new SpaceTruss());
 		return anlModelList;
 	}
-	
+
 	/**
 	 * @return the analysis type list.
 	 */
-	protected ArrayList getValidIterativeStrategyFromINSANE() {
+	protected ArrayList<EigenvalueSolver> getValidIterativeStrategyFromINSANE() {
 		ArrayList<EigenvalueSolver> solStratList = new ArrayList<EigenvalueSolver>();
 		solStratList.add(new InverseIteration());
 		solStratList.add(new SubspaceIteration());
 		return solStratList;
 	}
-	
+
 	/**
 	 * @return the analysis type list.
 	 */
@@ -166,62 +162,69 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 		keys[0] = "DisplacementSuperposition";
 		keys[1] = "AccelerationSuperposition";
 		return keys;
-	}   
-	
-	/**
-	 * @return the analysis type list.
+	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.parser.combinations.Combinable#getStep(java.lang.String)
+	 * @param key string
+	 * @return step
 	 */
 	protected Object getStep(String key) {
-		if(key.equals("DisplacementSuperposition")){
+		if (key.equals("DisplacementSuperposition")) {
 			return new DisplacementSuperposition();
 		}
-		if(key.equals("AccelerationSuperposition")){
+		if (key.equals("AccelerationSuperposition")) {
 			return new AccelerationSuperposition();
 		}
 		return null;
 	}
-	
+
 	/**
 	 * @return the analysis type list.
 	 */
 	public String[] getSolutionValues() {
-		ModeSuperposition sol = (ModeSuperposition)this.getStep((String)this.getSolutionMap().get("STEP"));
+		ModeSuperposition sol = (ModeSuperposition) this.getStep((String) this.getSolutionMap().get("STEP"));
 		return sol.getKeys();
 	}
-	
+
 	/**
 	 * @return the analysis type list.
 	 */
 	public Solution getSolution() {
-//		IterativeStrategy[] is = new IterativeStrategy[1];
-//		is[0] = this.getIterativeStrategy((String)this.getSolutionMap().get(StaticEquilibriumPath.ITERATIVE_STRATEGY));
-//		
-//		this.getSolutionMap().put(LoadControl.LOAD_FACTOR, Double.parseDouble((String)(this.getSolutionMap().get(LoadControl.LOAD_FACTOR))));
-//		
-//		if (is[0] instanceof DisplacementControl) {
-//				this.getSolutionMap().put(DisplacementControl.DIRECTION_CONTROL, Integer.parseInt((String)(this.getSolutionMap().get(DisplacementControl.DIRECTION_CONTROL))));
-//		}
-//	
-//		
-//		is[0].setIterativeStrategy(this.getSolutionMap());
-//		
-//		this.getSolutionMap().put(StaticEquilibriumPath.ITERATIVE_STRATEGY, is);
-//		
-//		Step step = this.getStep((String)this.getSolutionMap().get("STEP"));
-//		this.getSolutionMap().put(StaticEquilibriumPath.STEP, step);
-//		
-//		this.getSolutionMap().put(StaticEquilibriumPath.NUM_MAX_ITERATIONS, Integer.parseInt((String)(this.getSolutionMap().get(StaticEquilibriumPath.NUM_MAX_ITERATIONS))));
-//		this.getSolutionMap().put(StaticEquilibriumPath.NUM_MAX_STEPS, Integer.parseInt((String)(this.getSolutionMap().get(StaticEquilibriumPath.NUM_MAX_STEPS))));
-//		this.getSolutionMap().put(StaticEquilibriumPath.CONVERGENCE_TYPE, Byte.parseByte((String)(this.getSolutionMap().get(StaticEquilibriumPath.CONVERGENCE_TYPE))));
-//		this.getSolutionMap().put(StaticEquilibriumPath.TOLERANCE, Double.parseDouble((String)(this.getSolutionMap().get(StaticEquilibriumPath.TOLERANCE))));
-//		
-		
-		
+		// IterativeStrategy[] is = new IterativeStrategy[1];
+		// is[0] =
+		// this.getIterativeStrategy((String)this.getSolutionMap().get(StaticEquilibriumPath.ITERATIVE_STRATEGY));
+		//
+		// this.getSolutionMap().put(LoadControl.LOAD_FACTOR,
+		// Double.parseDouble((String)(this.getSolutionMap().get(LoadControl.LOAD_FACTOR))));
+		//
+		// if (is[0] instanceof DisplacementControl) {
+		// this.getSolutionMap().put(DisplacementControl.DIRECTION_CONTROL,
+		// Integer.parseInt((String)(this.getSolutionMap().get(DisplacementControl.DIRECTION_CONTROL))));
+		// }
+		//
+		//
+		// is[0].setIterativeStrategy(this.getSolutionMap());
+		//
+		// this.getSolutionMap().put(StaticEquilibriumPath.ITERATIVE_STRATEGY, is);
+		//
+		// Step step = this.getStep((String)this.getSolutionMap().get("STEP"));
+		// this.getSolutionMap().put(StaticEquilibriumPath.STEP, step);
+		//
+		// this.getSolutionMap().put(StaticEquilibriumPath.NUM_MAX_ITERATIONS,
+		// Integer.parseInt((String)(this.getSolutionMap().get(StaticEquilibriumPath.NUM_MAX_ITERATIONS))));
+		// this.getSolutionMap().put(StaticEquilibriumPath.NUM_MAX_STEPS,
+		// Integer.parseInt((String)(this.getSolutionMap().get(StaticEquilibriumPath.NUM_MAX_STEPS))));
+		// this.getSolutionMap().put(StaticEquilibriumPath.CONVERGENCE_TYPE,
+		// Byte.parseByte((String)(this.getSolutionMap().get(StaticEquilibriumPath.CONVERGENCE_TYPE))));
+		// this.getSolutionMap().put(StaticEquilibriumPath.TOLERANCE,
+		// Double.parseDouble((String)(this.getSolutionMap().get(StaticEquilibriumPath.TOLERANCE))));
+		//
+
 		StaticEquilibriumPath sep = new StaticEquilibriumPath();
 		sep.setStaticEquilibriumPath(this.getSolutionMap());
 		return sep;
 	}
-	
 
 	/**
 	 * @return the analysis type list.
@@ -229,23 +232,23 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 	public String getSolutionName() {
 		return "Modal Superposition";
 	}
-	
+
 	/** {@inheritDoc} */
 	public void addMaterial(String label, String instance, HashMap<String, Double> map) {
 		Material mat = Material.createInstance(instance);
 		mat.setMaterialValues(map);
 		super.getMaterialsMap().put(label, mat);
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	protected ArrayList<Degeneration> getValidDegenerationsFromINSANE() {
 		ArrayList<Degeneration> degenerationsList = new ArrayList<Degeneration>();
 		degenerationsList.add(new CrossSection());
-		
+
 		return degenerationsList;
 	}
-	
+
 	/**
 	 * @return the arraylist of degenerations.
 	 */
@@ -253,16 +256,15 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 		ArrayList<Degeneration> degenerationList = this.getValidDegenerationsFromINSANE();
 		ArrayList<String> m = new ArrayList<String>();
 		for (int i = 0; i < degenerationList.size(); i++) {
-			if (degenerationList.get(i) instanceof PrescribedDegeneration)  {
+			if (degenerationList.get(i) instanceof PrescribedDegeneration) {
 				m.add("PrescribedDegeneration");
 			}
 		}
 		return m;
-	}	
-	
+	}
+
 	/**
-	 * This method returns a hash map with the necessary values for a given
-	 * instance.
+	 * This method returns a hash map with the necessary values for a given instance.
 	 * @param s the instance name
 	 * @return the material values
 	 */
@@ -275,7 +277,7 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 				i = degenerationsList.size();
 			}
 		}
-		
+
 		Object values = null;
 
 		HashMap<Object, Object> map = new HashMap<Object, Object>();
@@ -285,10 +287,9 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 
 		return values;
 	}
-	
-	
+
 	/**
-	 * Allows the degeneration creation. 
+	 * Allows the degeneration creation.
 	 * @param label the degeneration's label.
 	 * @param instance the type.
 	 * @param values the degeneration's value.
@@ -300,23 +301,23 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 			PrescribedDegeneration deg = new PrescribedDegeneration();
 			deg.setOriginalLabel(label);
 			deg.setMaterial(this.getMaterialsMap().get(((HashMap<String, Object>) values).get("MATERIAL")));
-									
-			((HashMap<String, Object>) values).remove("MATERIAL");	
-			((HashMap<String, Object>) values).remove("DiscreteDataStructure");	
-			
+
+			((HashMap<String, Object>) values).remove("MATERIAL");
+			((HashMap<String, Object>) values).remove("DiscreteDataStructure");
+
 			deg.setDegenerationValues2((HashMap<String, Double>) values);
 			this.getDegenerationsMap().put(label, deg);
-		} 
-		
+		}
+
 		if (instance.equals("PrescribedDegenerationWithEditor")) {
 			PrescribedDegeneration deg = new PrescribedDegeneration();
 			deg.setOriginalLabel(label);
 			deg.setMaterial(this.getMaterialsMap().get(((HashMap<String, Object>) values).get("MATERIAL")));
-			
+
 			HalfEdgeDataStructure data = ((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure"));
-			
+
 			ArrayList<MaterialPoint> matPoints = new ArrayList<MaterialPoint>();
-			
+
 			for (int i = 0; i < data.getFacesList().size(); i++) {
 				Face f = ((HalfEdgeDataStructure) ((HashMap<String, Object>) values).get("DiscreteDataStructure")).getFacesList().get(i);
 				MaterialPoint matPoint = new MaterialPoint();
@@ -324,31 +325,30 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 				matPoint.setPoint((IPoint3d) f.getValue("point"));
 				matPoint.setVolume((Double) f.getValue("dz"), (Double) f.getValue("dy"), (Double) f.getValue("dx"));
 				matPoints.add(matPoint);
-				
+
 			}
 			deg.setMaterialPoints(matPoints);
-			
-			data.getVerticesList().get(0).setValue("AREA", ((HashMap<String, Object>) values).get("AREA"));						
+
+			data.getVerticesList().get(0).setValue("AREA", ((HashMap<String, Object>) values).get("AREA"));
 			data.getVerticesList().get(0).setValue("PRODUCT_OF_INERTIA_YZ", ((HashMap<String, Object>) values).get("PRODUCT_OF_INERTIA_YZ"));
 			data.getVerticesList().get(0).setValue("INERTIA_X", ((HashMap<String, Object>) values).get("INERTIA_X"));
 			data.getVerticesList().get(0).setValue("INERTIA_y", ((HashMap<String, Object>) values).get("INERTIA_y"));
 			data.getVerticesList().get(0).setValue("INERTIA_Z", ((HashMap<String, Object>) values).get("INERTIA_Z"));
 			data.getVerticesList().get(0).setValue("Centroid", ((HashMap<String, Object>) values).get("Centroid"));
-					
+
 			this.getDegenerationsDataStructureMap().put(label, data);
-			
-			((HashMap<String, Object>) values).remove("PRODUCT_OF_INERTIA_YZ");	
-			((HashMap<String, Object>) values).remove("MATERIAL");	
+
+			((HashMap<String, Object>) values).remove("PRODUCT_OF_INERTIA_YZ");
+			((HashMap<String, Object>) values).remove("MATERIAL");
 			((HashMap<String, Object>) values).remove("DiscreteDataStructure");
 			((HashMap<String, Object>) values).remove("Centroid");
-			
+
 			deg.setDegenerationValues2((HashMap<String, Double>) values);
-			this.getDegenerationsMap().put(label, deg);		
-			
-		} 
+			this.getDegenerationsMap().put(label, deg);
+
+		}
 	}
-	
-	
+
 	/**
 	 * Allows the degeneration creation.
 	 * @param data the data structure
@@ -421,10 +421,10 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 
 		return map;
 	}
-	
+
 	/**
 	 * This method returns an object with the existing degeneration values.
-	 * @param key the material's name  
+	 * @param key the material's name
 	 * @return the map with the materials values
 	 */
 	public HashMap<String, Double> getDegenerationValues(String key) {
@@ -432,14 +432,15 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 		if (this.getDegenerationsMap().keySet().contains(key)) {
 			if (this.getDegenerationsMap().get(key) instanceof PrescribedDegeneration) {
 				map = this.getDegenerationsMap().get(key).getDegenerationValues();
-				
-			} 
+
+			}
 		}
 		return map;
 	}
-	
+
 	/**
-	 * This method sets a degeneration value by receiving the degeneration's label, the value's key and the value itself.
+	 * This method sets a degeneration value by receiving the degeneration's label, the value's key
+	 * and the value itself.
 	 * @param key the values's name
 	 * @param label the degeneration's label
 	 * @param value the value
@@ -447,9 +448,10 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 	public void setDegenerationValues(String label, String key, double value) {
 		((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setDegenerationValues2(key, value);
 	}
-	
+
 	/**
-	 * This method sets a material value by receiving the material's label, the value's key and the value itself.
+	 * This method sets a material value by receiving the material's label, the value's key and the
+	 * value itself.
 	 * @param key the values's name
 	 * @param label the degeneration's label
 	 * @param value the value
@@ -472,7 +474,7 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 	}
 
 	/**
-	 * Gets the material of a prescribed degeneration. 
+	 * Gets the material of a prescribed degeneration.
 	 * @param deg the degeneration's label
 	 * @return mat the material's label
 	 */
@@ -491,9 +493,9 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/**
-	 * Sets a material at a prescribed degeneration. 
+	 * Sets a material at a prescribed degeneration.
 	 * @param label the degeneration's label.
 	 * @param instance the type.
 	 * @param mat the degeneration's material.
@@ -501,101 +503,101 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 	@Override
 	public void setMaterialAtDegeneration(String label, String instance, String mat) {
 		if (instance.equals("PrescribedDegeneration")) {
-			((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setMaterial(this.getMaterialsMap().get(mat));		
-		}		
+			((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setMaterial(this.getMaterialsMap().get(mat));
+		}
 	}
-	
+
 	/**
-	 * Gets the material of a prescribed degeneration. 
+	 * Gets the material of a prescribed degeneration.
 	 * @param dataStructure the data structure
-	 * @return femModel 
+	 * @return femModel
 	 */
 	public FemModel buildFemModel(HalfEdgeDataStructure dataStructure) {
 		ArrayList<String> dOFLabels = super.getAnalysisModelDOFLabels().getPointValue();
-		
+
 		FemModel model = new FemModel();
-		
+
 		// the FEM Model label
 		model.setLabel(dataStructure.getId());
-		
+
 		// the analysis model
 		model.setGlobalAnalysisModel(this.getAnalysisModel());
 		model.add(this.getAnalysisModel());
-		
+
 		// the problem driver
 		model.setProblemDriver(this.getProblemDriver());
-		
+
 		// the materials
-		
+
 		// the degeneration
-		
+
 		// the constitutive models
-		
+
 		// the shapes
-		
+
 		// creating the nodes
 		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
 			Vertex vertex = dataStructure.getVerticesList().get(i);
 			Node node = new Node();
-			
+
 			node.setLabel(vertex.getId());
 			node.setPoint(vertex.getCoords());
 
 			BooleanPointValues restraints = new BooleanPointValues();
 			restraints.setPoint(vertex.getCoords());
-			
+
 			DoublePointValues preDisplacements = new DoublePointValues();
 			preDisplacements.setPoint(vertex.getCoords());
-			
+
 			DoublePointValues mass = new DoublePointValues();
 			mass.setPoint(vertex.getCoords());
-			
+
 			DoublePointValues springs = new DoublePointValues();
 			springs.setPoint(vertex.getCoords());
-			
+
 			for (int j = 0; j < dOFLabels.size(); j++) {
 				try {
 					restraints.addPointValue((Boolean) vertex.getValue("RESTRAINT-" + dOFLabels.get(j)));
 				} catch (NullPointerException e) {
 					restraints.addPointValue(false);
 				}
-				
+
 				try {
 					preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
 				} catch (NullPointerException e) {
 					preDisplacements.addPointValue(0.0);
 				}
-				
+
 				try {
 					mass.addPointValue((Double) vertex.getValue("MASS-" + dOFLabels.get(j)));
 				} catch (NullPointerException e) {
 					mass.addPointValue(0.0);
 				}
-				
+
 				try {
 					springs.addPointValue((Double) vertex.getValue("SPRING-" + dOFLabels.get(j)));
 				} catch (NullPointerException e) {
 					springs.addPointValue(0.0);
 				}
 			}
-			
+
 			node.setNodeValues(Node.RESTRAINTS, restraints);
 			node.setNodeValues(Node.PRE_STATE_VARIABLE, preDisplacements);
 			node.setNodeValues(Node.COEFFICIENTS_C, springs);
 			node.setNodeValues(Node.COEFFICIENTS_A, mass);
-			
+
 			/*****************************************/
 			node.setAngle(0.0);
 			/*****************************************/
-			
+
 			model.add(node);
 		}
-	
+
 		// creating the elements
 		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
 			Edge edge = dataStructure.getEdgesList().get(i);
 			FrameElement element = new FrameElement();
-			
+
 			element.setLabel(edge.getId());
 			element.setAnalysisModel(super.getAnalysisModel());
 			element.setProblemDriver(super.getProblemDriver());
@@ -604,72 +606,72 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 			/*****************************************/
 			element.setConstitutiveModel(super.getConstitutiveModel());
 			element.addDegeneration((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")));
-			
+
 			/*****************************************/
 			if (!model.getDegenerationsList().contains((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")))) {
-				model.add((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")));				
+				model.add((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION")));
 			}
-			
+
 			if (!model.getMaterialsList().contains(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial())) {
 				model.add(((Degeneration) super.getDegenerationsMap().get(edge.getValue("DEGENERATION"))).getMaterial());
 			}
-			
+
 			if (!model.getConstitutiveModelsList().contains(super.getConstitutiveModel())) {
 				model.add(super.getConstitutiveModel());
 			}
 			/*****************************************/
-			
+
 			ArrayList<ElementNode> list = new ArrayList<ElementNode>();
-			
+
 			// initial incidence node
 			ElementNode enStart = new ElementNode();
 			enStart.setNode(model.getNode(edge.getVStart().getId()));
-			
+
 			BooleanPointValues releasesI = new BooleanPointValues();
 			releasesI.setPoint(edge.getVStart().getCoords());
-			
+
 			DoublePointValues preDisplacementsI = new DoublePointValues();
 			preDisplacementsI.setPoint(edge.getVStart().getCoords());
-			
+
 			// final incidence node
 			ElementNode enEnd = new ElementNode();
 			enEnd.setNode(model.getNode(edge.getVEnd().getId()));
-			
+
 			BooleanPointValues releasesF = new BooleanPointValues();
 			releasesF.setPoint(edge.getVEnd().getCoords());
-			
+
 			DoublePointValues preDisplacementsF = new DoublePointValues();
 			preDisplacementsF.setPoint(edge.getVStart().getCoords());
-			
+
 			for (int j = 0; j < dOFLabels.size(); j++) {
 				try {
 					releasesI.addPointValue((Boolean) edge.getValue("RELEASE-" + dOFLabels.get(j) + "-I"));
 				} catch (NullPointerException e) {
 					releasesI.addPointValue(false);
 				}
-				
+
 				try {
 					releasesF.addPointValue((Boolean) edge.getValue("RELEASE-" + dOFLabels.get(j) + "-F"));
 				} catch (NullPointerException e) {
 					releasesF.addPointValue(false);
 				}
-				
+
 				try {
 					preDisplacementsI.addPointValue((Double) edge.getVStart().getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
 				} catch (NullPointerException e) {
 					preDisplacementsI.addPointValue(0.0);
 				}
-				
+
 				try {
 					preDisplacementsF.addPointValue((Double) edge.getVEnd().getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
 				} catch (NullPointerException e) {
 					preDisplacementsF.addPointValue(0.0);
 				}
 			}
-			
+
 			enStart.setNodeValues(ElementNode.LIBERATIONS, releasesI);
 			enEnd.setNodeValues(ElementNode.LIBERATIONS, releasesF);
-			
+
 			enStart.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacementsI);
 			enEnd.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacementsF);
 
@@ -677,22 +679,22 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 			enStart.setAngle(0.0);
 			enEnd.setAngle(0.0);
 			/*****************************************/
-			
+
 			list.add(enStart);
 			list.add(enEnd);
-			
+
 			element.setIncidence(list);
-			
+
 			model.add(element);
 		}
-		
+
 		// setting the Loadings list
 		for (int i = 0; i < this.getLoadings().size(); i++) {
 			Loading loading = this.getLoadings().get(i);
 			FEMLoading newLoading = new FEMLoading();
-					
+
 			newLoading.setLabel(loading.getId());
-					
+
 			// the nodal loads
 			ArrayList<String> keysNodal = new ArrayList<String>();
 			keysNodal.addAll(loading.getNodalLoads().keySet());
@@ -701,132 +703,128 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 				mapNodal.put(model.getNode(keysNodal.get(j)), loading.getNodalLoads().get(keysNodal.get(j)));
 			}
 			newLoading.setNodalValues(mapNodal);
-			
+
 			// the point loads and element line loads
 			ArrayList<String> keysPLoad = new ArrayList<String>();
 			keysPLoad.addAll(loading.getElementLoads().keySet());
 			HashMap<Element, ArrayList<PointLoad>> mapPLoad = new HashMap<Element, ArrayList<PointLoad>>();
 			HashMap<Element, ArrayList<ElementLoad>> mapLLoad = new HashMap<Element, ArrayList<ElementLoad>>();
-		
+
 			for (int j = 0; j < keysPLoad.size(); j++) {
 				ArrayList<DomainLoad> domainLoads = loading.getElementLoads().get(keysPLoad.get(j));
-				
+
 				ArrayList<PointLoad> pointLoads = new ArrayList<PointLoad>();
 				ArrayList<ElementLoad> elementLoads = new ArrayList<ElementLoad>();
-				
+
 				for (int k = 0; k < domainLoads.size(); k++) {
 					if (domainLoads.get(k) instanceof DomainPontualLoad) {
 						PointLoad pl = new PointLoad();
 						pl.setCoord(domainLoads.get(k).getList().get(0).getCoord());
 						pl.setLoad(domainLoads.get(k).getList().get(0).getLoads());
-						
+
 						pointLoads.add(pl);
 					} else if (domainLoads.get(k) instanceof DomainLineLoad) {
 						ElementLoad el = new ElementLineLoad();
-						
+
 						PointLoad pl1 = new PointLoad();
 						pl1.setCoord(domainLoads.get(k).getList().get(0).getCoord());
 						pl1.setLoad(domainLoads.get(k).getList().get(0).getLoads());
-						
+
 						PointLoad pl2 = new PointLoad();
 						pl2.setCoord(domainLoads.get(k).getList().get(1).getCoord());
 						pl2.setLoad(domainLoads.get(k).getList().get(1).getLoads());
-						
+
 						((ElementLineLoad) el).add(pl1);
 						((ElementLineLoad) el).add(pl2);
 						((ElementLineLoad) el).initShape();
-						
-						elementLoads.add(el);						
+
+						elementLoads.add(el);
 					}
 				}
 				mapPLoad.put(model.getElement(keysPLoad.get(j)), pointLoads);
 				mapLLoad.put(model.getElement(keysPLoad.get(j)), elementLoads);
 			}
-			
+
 			newLoading.setElmPointLoads(mapPLoad);
 			newLoading.setElmLineLoads(mapLLoad);
-			
+
 			// adding the Initial Equivalent Nodal Forces
 			ArrayList<String> keysIniEq = new ArrayList<String>();
 			keysIniEq.addAll(loading.getInitialEquivalentNodalLoads().keySet());
 			ArrayList<InitialEquivalentNodalLoad> arrayIniEq = new ArrayList<InitialEquivalentNodalLoad>();
-			
+
 			for (int j = 0; j < loading.getInitialEquivalentNodalLoads().keySet().size(); j++) {
-				
+
 				if (keysIniEq.get(j).split("-")[1].trim().equals("-I")) {
-					
+
 					InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
-					
+
 					iniEqLoad.setElement(model.getElement(keysIniEq.get(j).split("-")[1].trim()));
 					iniEqLoad.setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[1].trim())).getIncidence().get(0).getLabel());
 					iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
 
 					arrayIniEq.add(iniEqLoad);
-					
+
 				} else if (keysIniEq.get(j).split("-")[1].trim().equals("-F")) {
-					
+
 					InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
-					
+
 					iniEqLoad.setElement(model.getElement(keysIniEq.get(j).split("-")[1].trim()));
 					iniEqLoad.setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[1].trim())).getIncidence().get(1).getLabel());
 					iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
-					
+
 					arrayIniEq.add(iniEqLoad);
-					
+
 				}
 			}
 			newLoading.setIniEqNodalLoad(arrayIniEq);
-			
+
 			// adding the temperature loads
 			ArrayList<String> keysTemp = new ArrayList<String>();
 			keysTemp.addAll(loading.getTemperature().keySet());
-			
+
 			for (int j = 0; j < loading.getTemperature().keySet().size(); j++) {
-									
-					DoublePointValues tempLoad = new DoublePointValues(loading.getTemperature().get(keysTemp.get(j)));
-										
-					newLoading.setElmThermalLoad(model.getElement(keysTemp.get(j)), tempLoad);
-							
+
+				DoublePointValues tempLoad = new DoublePointValues(loading.getTemperature().get(keysTemp.get(j)));
+
+				newLoading.setElmThermalLoad(model.getElement(keysTemp.get(j)), tempLoad);
+
 			}
-					
+
 			model.add(newLoading);
 		}
-			
+
 		// setting the LoadCombinations list
 		for (int i = 0; i < this.getLoadCombinations().size(); i++) {
 			LoadCombination loadComb = this.getLoadCombinations().get(i);
 			LoadCombination newLoadComb = new LoadCombination();
-			
+
 			newLoadComb.setLabel(loadComb.getLabel());
-			
+
 			for (int j = 0; j < loadComb.getLoadCasesList().size(); j++) {
 				LoadCase loadCase = loadComb.getLoadCasesList().get(j);
 				LoadCase newLoadCase = new LoadCase();
-				
+
 				newLoadCase.setLabel(loadCase.getLoading().getId());
 				newLoadCase.setIsIncremental(loadCase.isIncremental());
 				newLoadCase.setScalarFunction(loadCase.getScalarFunction());
-				
+
 				model.add(loadCase.getScalarFunction());
-				
+
 				newLoadComb.add(newLoadCase);
 			}
-				
+
 			model.add(newLoadComb);
 		}
-		
+
 		return model;
 	}
-	
+
 	/**
-	 * Verifies if everything is ok with the model information. 
-	 * a) Element without section
-	 * b) Section without material
-	 * c) Section with null inertia
-	 * d) Section without alpha (if there is a temperature change)
-	 * e) Section without height (if there is a temperature change)
-	 * f) Load combination without load cases
-	 * g) No load combinations 
+	 * Verifies if everything is ok with the model information. a) Element without section b)
+	 * Section without material c) Section with null inertia d) Section without alpha (if there is a
+	 * temperature change) e) Section without height (if there is a temperature change) f) Load
+	 * combination without load cases g) No load combinations
 	 * @param dataStructure the Half Edge Data Structure to verify
 	 * @return message The error message.
 	 */
@@ -853,10 +851,7 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 				}
 			}
 		}
-		
-		
-	
-		
+
 		if (super.getLoadCombinations().size() == 0) {
 			g++;
 		} else {
@@ -868,47 +863,47 @@ public class FramedDynamicModalSuperpositionAnalysis extends Combinable implemen
 		}
 
 		String msg = "";
-		
+
 		if (a == 1) {
 			msg += "There is an element without a cross section.\n";
 		} else if (a > 1) {
 			msg += "There are elements without cross section.\n";
 		}
-		
+
 		if (b == 1) {
 			msg += "There is a cross section without a material.\n";
 		} else if (b > 1) {
 			msg += "There are cross sections without material.\n";
 		}
-		
+
 		if (c == 1) {
 			msg += "There is a cross section with a null inertia.\n";
 		} else if (c > 1) {
 			msg += "There are cross sections with null inertia.\n";
 		}
-		
+
 		if (d == 1) {
 			msg += "The thermal coefficient for a material is null (and it is necessary).\n";
 		} else if (d > 1) {
 			msg += "The thermal coefficients for some materials are null (and they are necessary).\n";
 		}
-		
+
 		if (e == 1) {
 			msg += "The height of a cross section is null (and it is necessary).\n";
 		} else if (e > 1) {
 			msg += "The heights of some cross sections are null (and they are necessary).\n";
 		}
-		
+
 		if (f == 1) {
 			msg += "There is a load combination without load cases.\n";
 		} else if (f > 1) {
 			msg += "There are load combinations without load cases.\n";
 		}
-		
+
 		if (g != 0) {
 			msg += "There are no load combinations to analyse.\n";
 		}
-		
+
 		return msg;
 	}
 

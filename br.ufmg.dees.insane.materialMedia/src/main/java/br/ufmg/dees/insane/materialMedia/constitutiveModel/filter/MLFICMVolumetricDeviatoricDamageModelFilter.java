@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -40,7 +41,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This class represents a smeared cracking fixed direction constitutive model with multiples
  * loading functions.
  * @author Samuel Silva Penna
- * @since 23/06/2010
+ * @since 01/02/2011
  */
 public class MLFICMVolumetricDeviatoricDamageModelFilter extends OrthotropicConstitutiveModelFilter implements Serializable {
 
@@ -94,6 +95,9 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends OrthotropicCons
 
 		double m0 = e0 / (2.0 * (1.0 + v));
 		double k0 = e0 / (3.0 * (1.0 - 2.0 * v));
+		if (am instanceof PlaneStress) {
+			k0 = e0 / (3.0 * (1 - v));
+		}
 
 		double m = (1.0 - wd) * m0;
 		double kp = (1.0 - wvp) * k0;
@@ -136,6 +140,9 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends OrthotropicCons
 
 		double m0 = e0 / (2.0 * (1.0 + v));
 		double k0 = e0 / (3.0 * (1.0 - 2.0 * v));
+		if (am instanceof PlaneStress) {
+			k0 = e0 / (3.0 * (1 - v));
+		}
 
 		Tensor strain = (Tensor) cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.STRAIN_TENSOR);
 		double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
@@ -249,6 +256,9 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends OrthotropicCons
 
 		double m0 = e0 / (2.0 * (1.0 + v));
 		double k0 = e0 / (3.0 * (1 - 2.0 * v));
+		if (am instanceof PlaneStress) {
+			k0 = e0 / (3.0 * (1 - v));
+		}
 
 		double m = (1.0 - wd) * m0;
 		double kp = (1.0 - wvp) * k0;

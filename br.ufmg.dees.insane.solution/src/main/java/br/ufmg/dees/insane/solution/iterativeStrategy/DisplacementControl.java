@@ -32,54 +32,61 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-
-/** 
+/**
  * A class defining a Displacement Control.
- *
+ * 
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
 public class DisplacementControl implements IterativeStrategy, Serializable {
 
-	private static final long serialVersionUID = 1L;    
-	
+	private static final long serialVersionUID = 1L;
+
 	public static final int DIRECTION_X = 1;
 	public static final int DIRECTION_Y = 2;
 	public static final int DIRECTION_Z = 3;
-	public static String LOAD_FACTOR = "LOAD_FACTOR";
-	public static String NODE_CONTROL = "NODE_CONTROL";
-	public static String DIRECTION_CONTROL = "DIRECTION_CONTROL";
-	
+	public static final String LOAD_FACTOR = "LOAD_FACTOR";
+	public static final String NODE_CONTROL = "NODE_CONTROL";
+	public static final String DIRECTION_CONTROL = "DIRECTION_CONTROL";
+
 	private Step step;
 	private double loadFactor;
-	private String nodeControl;		
-	private int directionControl;	
+	private String nodeControl;
+	private int directionControl;
 	private int eqCtrl;
 	private double lambda;
 
-	
-	
 	/**
 	 * Constructor method.
 	 */
 	public DisplacementControl() {
 	}
-	
+
+	/**
+	 * (non-Javadoc).
+	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
+	 * @param map map
+	 */
 	public void setIterativeStrategy(HashMap<String, Object> map) {
-		this.loadFactor = (Double)map.get(DisplacementControl.LOAD_FACTOR);
-		this.nodeControl = (String)map.get(DisplacementControl.NODE_CONTROL);
-		this.directionControl = (Integer)map.get(DisplacementControl.DIRECTION_CONTROL);
+		this.loadFactor = (Double) map.get(DisplacementControl.LOAD_FACTOR);
+		this.nodeControl = (String) map.get(DisplacementControl.NODE_CONTROL);
+		this.directionControl = (Integer) map.get(DisplacementControl.DIRECTION_CONTROL);
 	}
-	
-	public String[] getKeys(){
+
+	/**
+	 * (non-Javadoc).
+	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#getKeys()
+	 * @return keys
+	 */
+	public String[] getKeys() {
 		String[] keys = new String[3];
-		keys[0] = DisplacementControl.LOAD_FACTOR;	
-		keys[1] = DisplacementControl.NODE_CONTROL;	
-		keys[2] = DisplacementControl.DIRECTION_CONTROL;	
-		
+		keys[0] = DisplacementControl.LOAD_FACTOR;
+		keys[1] = DisplacementControl.NODE_CONTROL;
+		keys[2] = DisplacementControl.DIRECTION_CONTROL;
+
 		return keys;
 	}
-	
+
 	/**
 	 * Creates new Displacement Control with given attributes.
 	 * @param loadFactor the displacement adopted to the Displacement Control Strategy
@@ -87,23 +94,23 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 	 * @param directionControl direction
 	 */
 	public DisplacementControl(double loadFactor, String nodeControl, int directionControl) {
-		this.loadFactor = loadFactor;			
+		this.loadFactor = loadFactor;
 		this.nodeControl = nodeControl;
 		this.directionControl = directionControl;
 
-	}  
+	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getPredictor() {
 		eqCtrl = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
 		IVector xp = this.step.getDxp();
 		lambda = loadFactor / xp.getElement(eqCtrl - 1);
-		return lambda;			
-	}	
+		return lambda;
+	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getCorrector() throws Exception {
 		eqCtrl = this.step.getAssembler().getModel().getNode(nodeControl).getNodeValues(Node.EQUATIONS).getIntPointValue(directionControl - 1);
 		lambda = -this.step.getDxq().getElement(eqCtrl - 1) / this.step.getDxp().getElement(eqCtrl - 1);
@@ -111,19 +118,19 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getLoadFactor() {
 		return loadFactor;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void setLoadFactor(double lf) {
 		this.loadFactor = lf;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getLambda() {
 		return lambda;
 	}
@@ -159,15 +166,15 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void setStep(Step sp) {
 		this.step = sp;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public Step getStep() {
 		return step;
 	}
-	
+
 }

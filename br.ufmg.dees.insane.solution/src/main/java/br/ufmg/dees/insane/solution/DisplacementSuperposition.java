@@ -38,23 +38,28 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class DisplacementSuperposition extends ModeSuperposition {
 
 	private static final long serialVersionUID = 1L;
-	
-	public static String END_TIME = "END_TIME";
-	public static String TIME_STEP_LENGTH = "TIME_STEP_LENGTH";
-	public static String DAMPING_TYPE = "DAMPING_TYPE";
-	public static String MODAL_SOLVER = "MODAL_SOLVER";
-	public static String PRECISION = "PRECISION";
-	public static String NUMBER_OF_MODES = "NUMBER_OF_MODES";
-	
-	/**Initializes the solution from a map.
-	 * @param map
+
+	public static final String END_TIME = "END_TIME";
+	public static final String TIME_STEP_LENGTH = "TIME_STEP_LENGTH";
+	public static final String DAMPING_TYPE = "DAMPING_TYPE";
+	public static final String MODAL_SOLVER = "MODAL_SOLVER";
+	public static final String PRECISION = "PRECISION";
+	public static final String NUMBER_OF_MODES = "NUMBER_OF_MODES";
+
+	/**
+	 * Initializes the solution from a map.
+	 * @param map map
 	 */
 	public void setDynamicEquilibriumPath(HashMap<String, Object> map) {
 		this.setEndTime((Double) map.get(DisplacementSuperposition.END_TIME));
 		this.setTimeStepLength((Double) map.get(DisplacementSuperposition.TIME_STEP_LENGTH));
 	}
-	
-	public String[] getKeys(){
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.solution.DynamicEquilibriumPath#getKeys()
+	 * @return keys
+	 */
+	public String[] getKeys() {
 		String[] keys = new String[4];
 		keys[0] = DisplacementSuperposition.END_TIME;
 		keys[1] = DisplacementSuperposition.TIME_STEP_LENGTH;
@@ -62,22 +67,22 @@ public class DisplacementSuperposition extends ModeSuperposition {
 		keys[3] = DisplacementSuperposition.MODAL_SOLVER;
 		keys[4] = DisplacementSuperposition.PRECISION;
 		keys[5] = DisplacementSuperposition.NUMBER_OF_MODES;
-				
+
 		return keys;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void kinematicSolver() {
-		
-		//A temporary vector to store the displacements
+
+		// A temporary vector to store the displacements
 		IVector disp;
 
-		//Rigid Body Motion
+		// Rigid Body Motion
 		this.rigidBodyIntegral();
 		disp = new IVector(this.globalDirectionProjector(this.getPrincipalDisplacements()));
 
-		//Elastic Body Motion
+		// Elastic Body Motion
 		this.duhamel();
 		for (int i = this.getMyModal().getNumOfNullEigenValues(); i < this.getMyModal().getNumOfModes(); i++) {
 			disp = new IVector(this.getMyModal().getEigenVectors().getColumn(i));
@@ -88,5 +93,5 @@ public class DisplacementSuperposition extends ModeSuperposition {
 		this.setDerivedX(new IVector(globalDirectionProjector(this.getPrincipalVelocities())));
 		this.setSecondDerivedX(new IVector(globalDirectionProjector(this.getPrincipalAccelerations())));
 	}
-	
+
 }

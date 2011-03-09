@@ -79,10 +79,13 @@ public interface IterativeStrategy extends Serializable {
 	public abstract Step getStep();
 	
 	/**Initializes an iterative strategy from a map.
-	 * @param map
+	 * @param map map
 	 */
 	public void setIterativeStrategy(HashMap<String, Object> map);
 	
+	/**
+	 * @return keys
+	 */
 	public String[] getKeys();
 	
 }

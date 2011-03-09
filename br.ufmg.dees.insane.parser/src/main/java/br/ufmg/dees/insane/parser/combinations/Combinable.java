@@ -49,8 +49,8 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
- * A class to represent a general combination between the classes of the fem
- * model, analysis model, materials and constitutive models.
+ * A class to represent a general combination between the classes of the fem model, analysis model,
+ * materials and constitutive models.
  * @author Samuel Penna & Roque Pitangueira & Debora Cordeiro & Carlos Belem
  * @since 14/07/2009
  */
@@ -61,71 +61,74 @@ public abstract class Combinable implements Serializable {
 	private ProblemDriver problemDriver;
 	private ConstitutiveModel constitutiveModel;
 	private Shape shape;
-	
+
 	private HashMap<String, Material> materialsMap;
 	private HashMap<String, Degeneration> degenerationsMap;
 	private HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap;
-	
+
 	private HashMap<String, Object> solutionMap;
-	
-	private ArrayList<Loading> loadings; 
+
+	private ArrayList<Loading> loadings;
 	private ArrayList<LoadCase> loadCases;
 	private ArrayList<LoadCombination> loadCombinations;
-		
+
 	/**
 	 * @return the analysis type list.
 	 */
 	protected abstract ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE();
-	
+
 	/**
 	 * @return the analysis type list.
 	 */
-	protected ArrayList<Shape> getValidShapesFromINSANE(){
+	protected ArrayList<Shape> getValidShapesFromINSANE() {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
+
 	/**
 	 * @return the analysis type list.
 	 */
+	@SuppressWarnings("rawtypes")
 	protected ArrayList getValidIterativeStrategyFromINSANE() {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
+
 	/**
 	 * @return the analysis type list.
 	 */
 	public String[] getValidStepsFromINSANE() {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
-	/**
-	 * @return the analysis type list.
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.parser.combinations.Combinable#getStep(java.lang.String)
+	 * @param key string
+	 * @return step
 	 */
 	protected Object getStep(String key) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
+
 	/**
 	 * @return the analysis type list.
 	 */
 	public String[] getSolutionValues() {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	  
+
 	/**
 	 * @return the analysis type list.
 	 */
 	public Solution getSolution() {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
+
 	/**
 	 * @return the analysis type list.
 	 */
 	public String getSolutionName() {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
-	
+
 	/**
 	 * @return the array list of materials.
 	 */
@@ -133,13 +136,11 @@ public abstract class Combinable implements Serializable {
 		ArrayList<Material> materialList = Material.getCombinables(this.getConstitutiveModel(), this.getAnalysisModel());
 		return materialList;
 	}
-	
-	
+
 	/**
 	 * @return the array list of degenerations.
 	 */
 	protected abstract ArrayList<Degeneration> getValidDegenerationsFromINSANE();
-	
 
 	/**
 	 * This method returns a String array list with the instanciable material classes.
@@ -155,8 +156,7 @@ public abstract class Combinable implements Serializable {
 	}
 
 	/**
-	 * This method returns a hash map with the necessary keys for a given
-	 * instance.
+	 * This method returns a hash map with the necessary keys for a given instance.
 	 * @param s the instance name
 	 * @return the material values
 	 */
@@ -170,62 +170,59 @@ public abstract class Combinable implements Serializable {
 			}
 		}
 		return mat.getMaterialValues();
-	//HashMap<String, Double> map = new HashMap<String, Double>();
-	//map.put("Teste", 0.0);
-	//return map;
+		// HashMap<String, Double> map = new HashMap<String, Double>();
+		// map.put("Teste", 0.0);
+		// return map;
 	}
-	
+
 	/**
 	 * Returns the label of the materials that are being actually used.
 	 * @return the usedMaterialslist
 	 */
 	public abstract ArrayList<String> getUsedMaterialsList();
-	
+
 	/**
-	 * Allows the material creation. 
+	 * Allows the material creation.
 	 * @param label the material's label.
 	 * @param instance the material's instance.
 	 * @param map the material value's map.
 	 */
-	public void addMaterial(String label, String instance,HashMap<String, Double> map) {
+	public void addMaterial(String label, String instance, HashMap<String, Double> map) {
 		Material mat = Material.createInstance(instance);
 		mat.setMaterialValues(map);
 		this.getMaterialsMap().put(label, mat);
 	}
-		
+
 	/**
 	 * The method removes the material of the materials map.
 	 * @param s the label of the material
 	 */
 	public void removeMaterial(String s) {
-		materialsMap.remove(s);	
-	}	
-	
+		materialsMap.remove(s);
+	}
+
 	/**
 	 * A method that gets the valid.
 	 * @return the array list of materials.
 	 */
 	public abstract ArrayList<String> getValidDegenerationTypes();
-		
+
 	/**
-	 * Allows the degeneration creation. 
+	 * Allows the degeneration creation.
 	 * @param label the degeneration's label.
 	 * @param instance the degeneration's instance.
 	 * @param values the degeneration's values.
 	 */
 	public abstract void addDegeneration(String label, String instance, Object values);
-		
-	
+
 	/**
 	 * Sets the material at a prescribed degeneration.
-	 * @param label the degeneration label 
+	 * @param label the degeneration label
 	 * @param instance the kind of degeneration
 	 * @param mat the material to set
 	 */
 	public abstract void setMaterialAtDegeneration(String label, String instance, String mat);
-	
-	
-	
+
 	/**
 	 * This method returns a hash map with the necessary values for a given instance.
 	 * @param s the instance name
@@ -240,9 +237,10 @@ public abstract class Combinable implements Serializable {
 	public StringPointValues getAnalysisModelDOFLabels() {
 		return analysisModel.getDOFLabels();
 	}
-	
+
 	/**
-	 * A method to get an array of the DOF labels of the analysis model, transformed to labels of forces.
+	 * A method to get an array of the DOF labels of the analysis model, transformed to labels of
+	 * forces.
 	 * @return an array of the DOF labels of the analysis model, transformed to labels of forces.
 	 */
 	public String[] getDualVariableLabels() {
@@ -254,13 +252,13 @@ public abstract class Combinable implements Serializable {
 		}
 		return labels;
 	}
-	
+
 	/**
 	 * A method to get the problem driver.
 	 * @return the ProblemDriver
 	 */
 	public ProblemDriver getProblemDriver() {
-			return problemDriver;
+		return problemDriver;
 	}
 
 	/**
@@ -268,7 +266,7 @@ public abstract class Combinable implements Serializable {
 	 * @param problemDriver the ProblemDriver to set
 	 */
 	public void setProblemDriver(ProblemDriver problemDriver) {
-			this.problemDriver = problemDriver;
+		this.problemDriver = problemDriver;
 	}
 
 	/**
@@ -278,7 +276,7 @@ public abstract class Combinable implements Serializable {
 	public String getAnalysisModelLabel() {
 		return analysisModel.getLabel();
 	}
-	
+
 	/**
 	 * A method to get the analysis model.
 	 * @return the AnalysisModel
@@ -296,8 +294,7 @@ public abstract class Combinable implements Serializable {
 	}
 
 	/**
-	 * The method gets all the analysis model types available for the
-	 * Combinable.
+	 * The method gets all the analysis model types available for the Combinable.
 	 * @return a list of all ananylsis model types
 	 */
 	public String[] getAnalysisModelTypes() {
@@ -323,7 +320,6 @@ public abstract class Combinable implements Serializable {
 		return an;
 	}
 
-	
 	/**
 	 * The method creates a instance of a specified class.
 	 * @param s the label of the "instanciable" class
@@ -334,16 +330,16 @@ public abstract class Combinable implements Serializable {
 			return new FramedStaticLinearAnalysis();
 		} else if (s.equals("Plane Static Linear Analysis")) {
 			return new PlaneStaticLinearAnalysis();
-		} else if (s.equals("Framed Static Phisically Non-Linear Analysis")){
+		} else if (s.equals("Framed Static Phisically Non-Linear Analysis")) {
 			return new FramedStaticPhisicallyNonLinearAnalysis();
-		} else if (s.equals("Framed Static Geometrically Non-Linear Analysis")){
+		} else if (s.equals("Framed Static Geometrically Non-Linear Analysis")) {
 			return new FramedStaticGeometricallyNonLinearAnalysis();
-		} else if (s.equals("Framed Dynamic Linear Modal Analysis")){
+		} else if (s.equals("Framed Dynamic Linear Modal Analysis")) {
 			return new FramedDynamicLinearModalAnalysis();
 		}
 		return null;
 	}
-	
+
 	/**
 	 * @return an instance.
 	 */
@@ -355,11 +351,11 @@ public abstract class Combinable implements Serializable {
 		s.add("Framed Dynamic Linear Modal Analysis");
 		s.add("Framed Dynamic Linear Time History Analysis by Modal Superposition");
 		s.add("Framed Dynamic Non-Linear Analysis");
-//		s.add("Plane Static Linear Analysis");
-//		s.add("Plane Non-Linear Analysis");
+		// s.add("Plane Static Linear Analysis");
+		// s.add("Plane Non-Linear Analysis");
 		return s;
 	}
-	
+
 	/**
 	 * @return the materialsMap
 	 */
@@ -373,17 +369,17 @@ public abstract class Combinable implements Serializable {
 	public void setMaterialsMap(HashMap<String, Material> materialsMap) {
 		this.materialsMap = materialsMap;
 	}
-	
+
 	/**
 	 * @return the materialsMap
 	 */
 	public ArrayList<String> getMaterialsKeys() {
 		ArrayList<String> list = new ArrayList<String>();
 		list.addAll(materialsMap.keySet());
-		
+
 		return list;
 	}
-	
+
 	/**
 	 * @return the degenerationsMaps
 	 */
@@ -397,17 +393,17 @@ public abstract class Combinable implements Serializable {
 	public void setDegenerationsMap(HashMap<String, Degeneration> degenerationsMap) {
 		this.degenerationsMap = degenerationsMap;
 	}
-	
+
 	/**
 	 * @return the materialsMap
 	 */
 	public ArrayList<String> getDegenerationsKeys() {
 		ArrayList<String> list = new ArrayList<String>();
 		list.addAll(degenerationsMap.keySet());
-		
+
 		return list;
 	}
-	
+
 	/**
 	 * Returns the label of the given material.
 	 * @param obj the object
@@ -421,35 +417,34 @@ public abstract class Combinable implements Serializable {
 			if (this.getMaterialsMap().get(aux.get(i)).equals(obj)) {
 				key = aux.get(i);
 			}
-		}		
+		}
 		return key;
-		
-	}
 
+	}
 
 	/**
 	 * This method returns a Hash Map with the existing materials values.
-	 * @param key the material's name  
+	 * @param key the material's name
 	 * @return the map with the materials values
 	 */
 	public HashMap<String, Double> getMaterialValues(String key) {
 		return materialsMap.get(key).getMaterialValues();
 	}
-	
+
 	/**
 	 * This method returns the material of a degeneration.
 	 * @param deg the degeneration name
 	 * @return the material name
 	 */
 	public abstract String getMaterialOfDegeneration(String deg);
-	
+
 	/**
 	 * This method returns a double with the existing degeneration values.
-	 * @param key the degeneration name  
+	 * @param key the degeneration name
 	 * @return the map with the degeneration values
 	 */
 	public abstract HashMap<String, Double> getDegenerationValues(String key);
-	
+
 	/**
 	 * This method sets a value of a degeneration.
 	 * @param label the degeneration type
@@ -457,7 +452,7 @@ public abstract class Combinable implements Serializable {
 	 * @param value the value
 	 */
 	public abstract void setDegenerationValues(String label, String key, double value);
-	
+
 	/**
 	 * This method sets the material values.
 	 * @param label the degeneration type
@@ -465,7 +460,7 @@ public abstract class Combinable implements Serializable {
 	 * @param value the value
 	 */
 	public abstract void setMaterialValues(String label, String key, double value);
-	
+
 	/**
 	 * This method adds a nodal load.
 	 * @param loadingID the loading id
@@ -473,10 +468,10 @@ public abstract class Combinable implements Serializable {
 	 * @param pointValues the values
 	 */
 	public void addNodalLoad(String loadingID, String nodeID, DoublePointValues pointValues) {
-		Loading loading = this.getLoading(loadingID);		
+		Loading loading = this.getLoading(loadingID);
 		loading.getNodalLoads().put(nodeID, pointValues);
 	}
-	
+
 	/**
 	 * This method adds a element load.
 	 * @param loadingID the loading id
@@ -484,39 +479,39 @@ public abstract class Combinable implements Serializable {
 	 * @param domainLoads the array of loads
 	 */
 	public void addElementLoad(String loadingID, String elementID, ArrayList<DomainLoad> domainLoads) {
-		Loading loading = this.getLoading(loadingID);		
+		Loading loading = this.getLoading(loadingID);
 		if (loading.getElementLoads().get(elementID) == null) {
 			loading.getElementLoads().put(elementID, domainLoads);
 		} else {
 			loading.getElementLoads().get(elementID).addAll(domainLoads);
 		}
-		
+
 	}
-	
+
 	/**
 	 * This method adds a load combination.
 	 * @param combinationID the combination id
 	 * @param loadCaseIds the load cases names
 	 */
 	public void addLoadCombination(String combinationID, String[] loadCaseIds) {
-		
+
 		LoadCombination loadCombination = new LoadCombination();
 		loadCombination.setLabel(combinationID);
-		
+
 		for (int i = 0; i < loadCaseIds.length; i++) {
 			loadCombination.add(this.getLoadCase(loadCaseIds[i]));
 		}
-		
+
 		this.getLoadCombinations().add(loadCombination);
-	}		
-	
+	}
+
 	/**
 	 * @return the loadings
 	 */
 	public ArrayList<Loading> getLoadings() {
 		return loadings;
-	} 
-	
+	}
+
 	/**
 	 * @return the loadings labels
 	 */
@@ -527,7 +522,7 @@ public abstract class Combinable implements Serializable {
 		}
 		return loadingsLabel;
 	}
-	
+
 	/**
 	 * @return the combinations labels
 	 */
@@ -538,7 +533,7 @@ public abstract class Combinable implements Serializable {
 		}
 		return combinationsLabel;
 	}
-	
+
 	/**
 	 * @return the load cases labels
 	 */
@@ -549,7 +544,7 @@ public abstract class Combinable implements Serializable {
 		}
 		return loadCasesLabel;
 	}
-	
+
 	/**
 	 * @param id the id to search
 	 * @return the loading
@@ -560,11 +555,11 @@ public abstract class Combinable implements Serializable {
 			String label = this.loadings.get(i).getId();
 			if (label.equals(id)) {
 				load = this.loadings.get(i);
-			} 
+			}
 		}
 		return load;
 	}
-	
+
 	/**
 	 * @param id the id to search
 	 * @return the load case
@@ -591,11 +586,11 @@ public abstract class Combinable implements Serializable {
 			String label = this.loadCombinations.get(i).getLabel();
 			if (label.equals(id)) {
 				load = this.loadCombinations.get(i);
-			} 
+			}
 		}
 		return load;
 	}
-	
+
 	/**
 	 * @param loadings the loadings to set
 	 */
@@ -630,7 +625,7 @@ public abstract class Combinable implements Serializable {
 	public void setLoadCombinations(ArrayList<LoadCombination> loadCombinations) {
 		this.loadCombinations = loadCombinations;
 	}
-	
+
 	/**
 	 * @param cN the matrix
 	 * @return the matrix
@@ -638,37 +633,43 @@ public abstract class Combinable implements Serializable {
 	public IMatrix getRotationMatrix(IMatrix cN) {
 		return this.getAnalysisModel().getRotationMatrix(null, cN);
 	}
-	
+
 	/**
 	 * @param cN the matrix
 	 * @return the double angles
 	 */
 	public double[] getRotationAngles(IMatrix cN) {
 		return this.getAnalysisModel().getSpaceAngles(null, cN);
-	}	
-	
-	/** Build the fem model.
+	}
+
+	/**
+	 * Build the fem model.
 	 * @param dataStructure the data structure
 	 * @return the FemModel
 	 */
 	public abstract FemModel buildFemModel(HalfEdgeDataStructure dataStructure);
-	
-	/** Verifies the consistency of the model.
+
+	/**
+	 * Verifies the consistency of the model.
 	 * @param dataStructure the data structure
 	 * @return the message
 	 */
 	public abstract String verifyDataConsistency(HalfEdgeDataStructure dataStructure);
 
-
+	/**
+	 * @return const model
+	 */
 	public ConstitutiveModel getConstitutiveModel() {
 		return constitutiveModel;
 	}
 
-
+	/**
+	 * @param constitutiveModel const model
+	 */
 	public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
 		this.constitutiveModel = constitutiveModel;
 	}
-	
+
 	/**
 	 * @return the shape
 	 */
@@ -696,46 +697,48 @@ public abstract class Combinable implements Serializable {
 	public void setDegenerationsDataStructureMap(HashMap<String, HalfEdgeDataStructure> degenerationsDataStructureMap) {
 		this.degenerationsDataStructureMap = degenerationsDataStructureMap;
 	}
-	
-	
+
 	/**
 	 * This method returns a Hash Map with the existing materials values.
-	 * @param key the material's name  
+	 * @param key the material's name
 	 * @return the map with the materials values
 	 */
+	@SuppressWarnings("unchecked")
 	public String[] getIterativeStrategyKeys(String key) {
 		ArrayList<IterativeStrategy> visl = this.getValidIterativeStrategyFromINSANE();
-		for(int i = 0; i<visl.size();i++){
+		for (int i = 0; i < visl.size(); i++) {
 			String aux = visl.get(i).getClass().getName().substring(47);
-			if(aux.equals(key)){
+			if (aux.equals(key)) {
 				IterativeStrategy is = visl.get(i);
-			 return is.getKeys();
+				return is.getKeys();
 			}
 		}
 		return null;
 	}
-	
+
 	/**
 	 * 
-	 * @param key the material's name  
+	 * @param key the material's name
 	 * @return the map with the materials values
 	 */
+	@SuppressWarnings("unchecked")
 	public IterativeStrategy getIterativeStrategy(String key) {
 		ArrayList<IterativeStrategy> visl = this.getValidIterativeStrategyFromINSANE();
-		for(int i = 0; i<visl.size();i++){
+		for (int i = 0; i < visl.size(); i++) {
 			String aux = visl.get(i).getClass().getName().substring(47);
-			if(aux.equals(key)){
+			if (aux.equals(key)) {
 				IterativeStrategy is = visl.get(i);
-			 return is;
+				return is;
 			}
 		}
 		return null;
 	}
-	
+
 	/**
 	 * This method returns a String array list with the instanciable material classes.
 	 * @return m the string array list
 	 */
+	@SuppressWarnings("unchecked")
 	public ArrayList<String> getValidIterativeStrategyTypes() {
 		ArrayList<IterativeStrategy> isList = this.getValidIterativeStrategyFromINSANE();
 		ArrayList<String> m = new ArrayList<String>();
@@ -745,13 +748,19 @@ public abstract class Combinable implements Serializable {
 		}
 		return m;
 	}
-	
+
+	/**
+	 * @return map.
+	 */
 	public HashMap<String, Object> getSolutionMap() {
 		return solutionMap;
 	}
 
+	/**
+	 * @param solutionMap map
+	 */
 	public void setSolutionMap(HashMap<String, Object> solutionMap) {
 		this.solutionMap = solutionMap;
 	}
-	
+
 }

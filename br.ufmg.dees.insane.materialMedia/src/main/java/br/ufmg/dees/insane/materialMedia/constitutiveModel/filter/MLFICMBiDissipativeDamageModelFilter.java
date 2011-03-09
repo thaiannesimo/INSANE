@@ -93,6 +93,13 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return secantTensor;
 	}
 
+	/**
+	 * Tangent operator.
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @return tensor
+	 */
 	public Tensor getTangentOperator(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor tangent = this.getSecantTensor(am, mat, cv);
 
@@ -366,6 +373,17 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return h;
 	}
 
+	/**
+	 * (non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFBiDissipativeConstitutiveModelFilter#computeStressTensor(br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap,
+	 *      java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
+	 * @return tensor
+	 */
 	protected Tensor computeStressTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -432,6 +450,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 	 * @param mat material.
 	 * @param cv constitutive variables.
 	 * @param previous constitutive variables.
+	 * @throws Exception exception
 	 */
 	protected void unLoadLaw(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor strain = (Tensor) cv.get(MLFICMBiDissipativeDamageModelFilter.STRAIN_TENSOR);
@@ -462,6 +481,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 	 * @param mat material.
 	 * @param cv constitutive variables.
 	 * @param previous constitutive variables.
+	 * @throws Exception exception
 	 */
 	protected void unLoadLaw3(IVector eigenvalues, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		IVector q = new IVector(2);
@@ -512,6 +532,10 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 
 	}
 
+	/**
+	 * @param x tesnor
+	 * @return trace
+	 */
 	protected double getPositiveTrace(Tensor x) {
 		double r = 0.0;
 		double tr = x.getElement(0, 0) + x.getElement(1, 1) + x.getElement(2, 2);
@@ -519,6 +543,10 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return r;
 	}
 
+	/**
+	 * @param x tesnor
+	 * @return trace
+	 */
 	protected double getNegativeTrace(Tensor x) {
 		double r = 0.0;
 		double tr = x.getElement(0, 0) + x.getElement(1, 1) + x.getElement(2, 2);
@@ -526,6 +554,10 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return r;
 	}
 
+	/**
+	 * @param x value
+	 * @return 1 or 0
+	 */
 	protected double getHeavyside(double x) {
 		double r = 0;
 		if (x >= 0.0) {
@@ -536,6 +568,10 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return r;
 	}
 
+	/**
+	 * @param strain strain
+	 * @return tensor
+	 */
 	protected Tensor getDeviatoricStrain(Tensor strain) {
 		Tensor delta = new Tensor(2);
 		delta.setElement(0, 0, 1.0);
@@ -617,6 +653,12 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 	//
 	// ***************************************************************************************************************************************
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFBiDissipativeConstitutiveModelFilter#getInelasticStrainsIncrements(br.ufmg.dees.insane.util.linearAlgebra.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel)
+	 * @param vector vector
+	 * @param am am
+	 * @return tensor
+	 */
 	protected Tensor getInelasticStrainsIncrements(IVector vector, AnalysisModel am) {
 		IVector incISV = new IVector(am.getNumberOfInternalVariables());
 		for (int i = 0; i < incISV.getSize(); i++) {
@@ -627,6 +669,12 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return dep;
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFBiDissipativeConstitutiveModelFilter#getInternalVariblesIncrements(br.ufmg.dees.insane.util.linearAlgebra.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel)
+	 * @param vector vector
+	 * @param am am
+	 * @return tensor
+	 */
 	protected IVector getInternalVariblesIncrements(IVector vector, AnalysisModel am) {
 		int size = am.getNumberOfInternalVariables();
 		IVector dalpha = new IVector(this.getNumberOfInternalVariables());
@@ -656,6 +704,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return jact;
 	}
 
+	@Override
 	protected IVector getDualInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IMatrix d = getGeneralizedInelasticModulus(am, mat, cv, previous);
 		IVector alpha = new IVector((IVector) cv.get(MLFBiDissipativeConstitutiveModelFilter.INTERNAL_VARIABLES));
@@ -664,6 +713,14 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return q;
 	}
 
+	
+	/**
+	 * @param am am.
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
+	 * @return matrix
+	 */
 	protected IMatrix getGeneralizedInelasticModulus(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IMatrix d = new IMatrix(2, 2);
 		d.setZero();
@@ -683,6 +740,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return d;
 	}
 
+	@Override
 	protected IVector getResidualFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		// current state
 		IVector cIneStrains = am.getActiveInternalVariablesVector(((Tensor) cv.get(MLFICMBiDissipativeDamageModelFilter.INELASTIC_STRAINS)).getTensor());
@@ -750,6 +808,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return residualFlow;
 	}
 
+	@Override
 	protected IMatrix getConsistentTangentModulus(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IMatrix compliance = am.reduceToMatrix(am.getComplianceTensor(mat.getPs()));
 		IMatrix generalizedInelasticModulus = this.getGeneralizedInelasticModulus(am, mat, cv, previous).inverse();
@@ -868,6 +927,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return algorModulus;
 	}
 
+	@Override
 	protected IMatrix getConsistencyParameterOperator(IMatrix a, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IMatrix der = this.getFirstDerivatives(am, mat, cv, previous);
 		IMatrix derT = der.transpose3();
@@ -876,6 +936,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return g;
 	}
 
+	@Override
 	protected IMatrix getFirstDerivatives(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IMatrix derivatives = new IMatrix(this.getNumberOfInternalVariables(), am.getNumberOfInternalVariables() + this.getNumberOfInternalVariables());
 		// Tension
@@ -929,6 +990,15 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return dlb2;
 	}
 
+	
+	/**
+	 * @param a matrix
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
+	 * @return vector
+	 */
 	protected IVector getDeltaOperator(IMatrix a, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector delta = new IVector(2);
 		int jact = (Integer) cv.get(MLFICMBiDissipativeDamageModelFilter.J_ACT);
@@ -976,7 +1046,8 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		}
 		return delta;
 	}
-
+	
+	@Override
 	protected IMatrix getConsistentModulus(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IMatrix compliance = am.reduceToMatrix(am.getComplianceTensor(mat.getPs()));
 		IMatrix generalizedInelasticModulus = this.getGeneralizedInelasticModulus(am, mat, cv, previous).inverse();
@@ -1009,7 +1080,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 	//
 	//
 	// ***************************************************************************************************************************************
-
+	@Override
 	protected double getTensionLoadingFunctionStress(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -1044,7 +1115,7 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 
 		return ft;
 	}
-
+	@Override
 	protected double getTensionLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -1097,7 +1168,12 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 
 		return ft;
 	}
-
+	
+	/**
+	 * @param mat mat
+	 * @param cv cv
+	 * @return derivative
+	 */
 	protected double getDftDt(Material mat, HashMap<Object, Object> cv) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -1151,6 +1227,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return dftdDt;
 	}
 
+	/**
+	 * @param mat mat
+	 * @param cv cv
+	 * @return derivative
+	 */
 	protected double getDftDc(Material mat, HashMap<Object, Object> cv) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -1203,6 +1284,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return dftdDc;
 	}
 
+	/**
+	 * @param mat mat
+	 * @param cv cv
+	 * @return derivative
+	 */
 	protected Tensor getDftDe(Material mat, HashMap<Object, Object> cv) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -1267,6 +1353,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return dftdDe;
 	}
 
+	/**
+	 * @param mat mat
+	 * @param cv cv
+	 * @return derivative
+	 */
 	protected double getD2ftDt2(Material mat, HashMap<Object, Object> cv) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -1320,6 +1411,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return d2ftdDt2;
 	}
 
+	/**
+	 * @param mat mat
+	 * @param cv cv
+	 * @return derivative
+	 */
 	protected double getD2ftDc2(Material mat, HashMap<Object, Object> cv) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -1361,6 +1457,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return d2ftdDc2;
 	}
 
+	/**
+	 * @param mat mat
+	 * @param cv cv
+	 * @return derivative
+	 */
 	protected double getD2ftDtDc(Material mat, HashMap<Object, Object> cv) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -1410,6 +1511,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return d2ftdDtDc;
 	}
 
+	/**
+	 * @param mat mat
+	 * @param cv cv
+	 * @return derivative
+	 */
 	protected Tensor getD2ftDe2(Material mat, HashMap<Object, Object> cv) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -1459,6 +1565,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return d2ftde2;
 	}
 
+	/**
+	 * @param mat mat
+	 * @param cv cv
+	 * @return derivative
+	 */
 	protected Tensor getD2ftDeDt(Material mat, HashMap<Object, Object> cv) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -1509,6 +1620,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return dftdedDt;
 	}
 
+	/**
+	 * @param mat mat
+	 * @param cv cv
+	 * @return derivative
+	 */
 	protected Tensor getD2ftDeDc(Material mat, HashMap<Object, Object> cv) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -1565,6 +1681,15 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 	//
 	//
 	// ***************************************************************************************************************************************
+	
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFBiDissipativeConstitutiveModelFilter#getCompressionLoadingFunction(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @param previous pr
+	 * @return loading function
+	 */
 	protected double getCompressionLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -1615,6 +1740,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return fc;
 	}
 
+	/**
+	 * @param mat mat
+	 * @param cv cv
+	 * @return derivative
+	 */
 	protected double getDfcDt(Material mat, HashMap<Object, Object> cv) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -1664,6 +1794,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return dfcdDt;
 	}
 
+	/**
+	 * @param mat mat
+	 * @param cv cv
+	 * @return derivative
+	 */
 	protected double getDfcDc(Material mat, HashMap<Object, Object> cv) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -1715,6 +1850,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return dfcdDc;
 	}
 
+	/**
+	 * @param mat mat
+	 * @param cv cv
+	 * @return derivative
+	 */
 	protected Tensor getDfcDe(Material mat, HashMap<Object, Object> cv) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -1779,6 +1919,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return dfcdDe;
 	}
 
+	/**
+	 * @param mat mat
+	 * @param cv cv
+	 * @return derivative
+	 */
 	protected double getD2fcDt2(Material mat, HashMap<Object, Object> cv) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wc = q.getElement(1);
@@ -1820,6 +1965,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return d2fcdDt2;
 	}
 
+	/**
+	 * @param mat mat
+	 * @param cv cv
+	 * @return derivative
+	 */
 	protected double getD2fcDc2(Material mat, HashMap<Object, Object> cv) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -1871,6 +2021,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return d2fcdDc2;
 	}
 
+	/**
+	 * @param mat mat
+	 * @param cv cv
+	 * @return derivative
+	 */
 	protected double getD2fcDtDc(Material mat, HashMap<Object, Object> cv) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -1916,6 +2071,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return d2fcdDtDc;
 	}
 
+	/**
+	 * @param mat mat
+	 * @param cv cv
+	 * @return derivative
+	 */
 	protected Tensor getD2fcDe2(Material mat, HashMap<Object, Object> cv) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -1965,6 +2125,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return d2fcde2;
 	}
 
+	/**
+	 * @param mat mat
+	 * @param cv cv
+	 * @return derivative
+	 */
 	protected Tensor getD2fcDeDt(Material mat, HashMap<Object, Object> cv) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -2014,6 +2179,11 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		return dfcdedDt;
 	}
 
+	/**
+	 * @param mat mat
+	 * @param cv cv
+	 * @return derivative
+	 */
 	protected Tensor getD2fcDeDc(Material mat, HashMap<Object, Object> cv) {
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);

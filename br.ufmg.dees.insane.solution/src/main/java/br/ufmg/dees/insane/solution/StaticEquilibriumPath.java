@@ -51,9 +51,9 @@ import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
-/** 
+/**
  * A class defining a Static Equilibrium Path.
- *
+ * 
  * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca
  * @since March 2005, last modified October 2007
  */
@@ -64,39 +64,46 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 	private IterativeStrategy[] iterativeStrategy;
 	private LoadCombination loadCombination;
 
-	public static String STEP = "STEP";
-	public static String NUM_MAX_STEPS = "NUM_MAX_STEPS";
-	public static String NUM_MAX_ITERATIONS = "NUM_MAX_ITERATIONS";
-	public static String TOLERANCE = "TOLERANCE";
-	public static String CONVERGENCE_TYPE = "CONVERGENCE_TYPE";
-	public static String ITERATIVE_STRATEGY = "ITERATIVE_STRATEGY";
-	
-	public StaticEquilibriumPath(){
-		
-	}
-	
-	/**Initializes the solution from a map.
-	 * @param map
+	public static final String STEP = "STEP";
+	public static final String NUM_MAX_STEPS = "NUM_MAX_STEPS";
+	public static final String NUM_MAX_ITERATIONS = "NUM_MAX_ITERATIONS";
+	public static final String TOLERANCE = "TOLERANCE";
+	public static final String CONVERGENCE_TYPE = "CONVERGENCE_TYPE";
+	public static final String ITERATIVE_STRATEGY = "ITERATIVE_STRATEGY";
+
+	/**
+	 * The constructor of this class.
 	 */
-	public void setStaticEquilibriumPath(HashMap<String, Object> map){
-		this.step = (Step)map.get(StaticEquilibriumPath.STEP);
-		this.setNumMaxSteps((Integer)map.get(StaticEquilibriumPath.NUM_MAX_STEPS));
-		this.setNumMaxIterations((Integer)map.get(StaticEquilibriumPath.NUM_MAX_ITERATIONS));
-		this.setTolerance((Double)map.get(StaticEquilibriumPath.TOLERANCE));
-		this.step.setConvType((Byte)map.get(StaticEquilibriumPath.CONVERGENCE_TYPE));
-		this.setIterativeStrategy((IterativeStrategy[])map.get(StaticEquilibriumPath.ITERATIVE_STRATEGY));
+	public StaticEquilibriumPath() {
+
 	}
-	
-	public String[] getKeys(){
+
+	/**
+	 * Initializes the solution from a map.
+	 * @param map map
+	 */
+	public void setStaticEquilibriumPath(HashMap<String, Object> map) {
+		this.step = (Step) map.get(StaticEquilibriumPath.STEP);
+		this.setNumMaxSteps((Integer) map.get(StaticEquilibriumPath.NUM_MAX_STEPS));
+		this.setNumMaxIterations((Integer) map.get(StaticEquilibriumPath.NUM_MAX_ITERATIONS));
+		this.setTolerance((Double) map.get(StaticEquilibriumPath.TOLERANCE));
+		this.step.setConvType((Byte) map.get(StaticEquilibriumPath.CONVERGENCE_TYPE));
+		this.setIterativeStrategy((IterativeStrategy[]) map.get(StaticEquilibriumPath.ITERATIVE_STRATEGY));
+	}
+
+	/**
+	 * @return keys
+	 */
+	public String[] getKeys() {
 		String[] keys = new String[4];
 		keys[0] = StaticEquilibriumPath.NUM_MAX_STEPS;
 		keys[1] = StaticEquilibriumPath.NUM_MAX_ITERATIONS;
 		keys[2] = StaticEquilibriumPath.TOLERANCE;
 		keys[3] = StaticEquilibriumPath.CONVERGENCE_TYPE;
-				
+
 		return keys;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void execute() throws Exception {
@@ -106,7 +113,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
 		System.out.println("Solving for Load Combination " + loadCombination.getLabel());
 
-		//Persisting initial conditions
+		// Persisting initial conditions
 		step.getAssembler().setXp();
 		this.setCurrentStep(0);
 		step.setLabel(this.getCurrentStep());
@@ -120,10 +127,10 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 		this.step.setConstantLoad(this.getAssembler().setConstantLoad());
 
 		do {
-			if(step.getAssembler() instanceof XFemAssembler){
+			if (step.getAssembler() instanceof XFemAssembler) {
 				this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
 				this.step.setConstantLoad(this.getAssembler().setConstantLoad());
-			}			
+			}
 			iterativeStrategy[cont].setStep(step);
 			step.setLabel(this.getCurrentStep());
 			step.execute();
@@ -136,8 +143,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 				step.getAssembler().update();
 				this.setCurrentStep(this.getCurrentStep() + 1);
 			}
-		}
-		while(this.getCurrentStep() <= this.getNumMaxSteps());	
+		} while (this.getCurrentStep() <= this.getNumMaxSteps());
 	}
 
 	/**
@@ -212,30 +218,14 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 		this.getAssembler().getModel().setCurrentLoadCombination(loadCombination.getLabel());
 		this.loadCombination = loadCombination;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof PolarPlaneStrain 
-			|| am instanceof PolarPlaneStress
-			|| am instanceof Axisymmetric
-			|| am instanceof Beam
-			|| am instanceof Grid
-			|| am instanceof Line_1D
-			|| am instanceof Line_2D
-			|| am instanceof Line_3D
-			|| am instanceof PlaneFrame
-			|| am instanceof PlaneStrain
-			|| am instanceof PlaneStress
-			|| am instanceof PlaneTruss
-			|| am instanceof Solid
-			|| am instanceof SpaceFrame
-			|| am instanceof SpaceTruss
-			|| am instanceof TimoSpaceFrame
-			|| am instanceof EulerSpaceFrame) {
+		if (am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress || am instanceof Axisymmetric || am instanceof Beam || am instanceof Grid || am instanceof Line_1D || am instanceof Line_2D || am instanceof Line_3D || am instanceof PlaneFrame || am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PlaneTruss || am instanceof Solid || am instanceof SpaceFrame || am instanceof SpaceTruss || am instanceof TimoSpaceFrame || am instanceof EulerSpaceFrame) {
 			return true;
 		}
 		return false;
 	}
-	
+
 }

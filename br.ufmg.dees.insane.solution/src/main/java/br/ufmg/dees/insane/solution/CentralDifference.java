@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
-/** 
+/**
  * A class defining a Central Difference Dynamic Solution.
  * @author Flavio Fonseca, Roque Pitangueira
  * @since February 2008
@@ -40,28 +40,33 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 public class CentralDifference extends DirectIntegration {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	/** An IVector which stores the state variables of step i-1. */
 	private IVector previousX;
-	
+
 	/** An IVector which stores the state variables of step i. */
 	private IVector actualX;
-	
+
 	/** An IVector which stores the state variables of step i+1. */
 	private IVector nextX;
-	
-	/**Initializes the solution from a map.
-	 * @param map
+
+	/**
+	 * Initializes the solution from a map.
+	 * @param map map
 	 */
 	public void setDynamicEquilibriumPath(HashMap<String, Object> map) {
-		
+
 	}
-	
-	public String[] getKeys(){
-		
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.solution.DynamicEquilibriumPath#getKeys()
+	 * @return keys
+	 */
+	public String[] getKeys() {
+
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void execute() throws Exception {
@@ -70,14 +75,14 @@ public class CentralDifference extends DirectIntegration {
 			this.setCuu(this.getAssembler().getCuu());
 			this.setAuu(this.getAssembler().getAuu());
 			this.setCpu(this.getAssembler().getCpu());
-			
+
 			this.previousX = new IVector(this.getAssembler().getSizeOfXu());
 			this.actualX = new IVector(this.getAssembler().getSizeOfXu());
 			this.nextX = new IVector(this.getAssembler().getSizeOfXu());
 			this.getAssembler().setXp();
 			this.getAssembler().setDerivedXp();
-			
-			//Creating damping matrix accordingly to damping type 
+
+			// Creating damping matrix accordingly to damping type
 			if (this.getDampingType().equals(DynamicEquilibriumPath.MATERIAL_DAMPING)) {
 				this.setBuu(this.getAssembler().getBuu());
 			} else if (this.getDampingType().equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
@@ -88,12 +93,13 @@ public class CentralDifference extends DirectIntegration {
 			}
 
 			System.out.println("Solving for Load Combination " + this.getLoadCombination().getLabel());
-			
+
 			IVector aux = new IVector(this.getAssembler().getSizeOfXu());
 			this.setForces(new IMatrix(this.getAssembler().getSizeOfXu(), 2));
 			this.setNumMaxSteps((int) (this.getEndTime() / this.getTimeStepLength()));
 
-			//The first step is performed out of the "for" loop in order to initialize the acceleration
+			// The first step is performed out of the "for" loop in order to initialize the
+			// acceleration
 			this.getTimeVector()[0] = 0.0;
 			this.getTimeVector()[1] = this.getTimeStepLength();
 
@@ -109,20 +115,20 @@ public class CentralDifference extends DirectIntegration {
 			aux.add(this.getAssembler().getEp());
 			aux.add(this.getPrescribedStateVarEqForces());
 			this.getForces().setColumn(1, aux);
-			
+
 			this.setX(this.getAssembler().getXu());
 			this.setActualX(new IVector(this.getX()));
 			this.setDerivedX(this.getAssembler().getDerivedXu());
-			//initializes the acceleration and previous displacement in the first step only
+			// initializes the acceleration and previous displacement in the first step only
 			this.initialAcceleration();
 			this.previousDisplacements(this.getTimeVector()[1] - this.getTimeVector()[0]);
-			
+
 			this.kinematicSolver();
 
 			this.getAssembler().setXu(this.getX());
 			this.getAssembler().setDerivedXu(this.getDerivedX());
 			this.getAssembler().setSecondDerivedXu(this.getSecondDerivedX());
-			
+
 			this.staticSolver();
 
 			this.setCurrentStep(0);
@@ -130,9 +136,9 @@ public class CentralDifference extends DirectIntegration {
 			this.hasChanged();
 			this.setChanged();
 			this.notifyObservers(this);
-			//End of the first integration step
+			// End of the first integration step
 
-			for (this.setCurrentStep(1); this.getCurrentStep() <= this.getNumMaxSteps(); this.setCurrentStep(this.getCurrentStep() + 1))	{
+			for (this.setCurrentStep(1); this.getCurrentStep() <= this.getNumMaxSteps(); this.setCurrentStep(this.getCurrentStep() + 1)) {
 				this.getTimeVector()[0] = this.getTimeVector()[1];
 				this.getTimeVector()[1] += this.getTimeStepLength();
 
@@ -165,12 +171,12 @@ public class CentralDifference extends DirectIntegration {
 		} else {
 			Iterator<LoadCombination> it = this.getAssembler().getModel().getLoadCombinationsList().iterator();
 			while (it.hasNext()) {
-				//TODO
+				// TODO
 			}
 		}
 	}
 
-	/** 
+	/**
 	 * Solves the kinematic problems of the driver.
 	 */
 	private void kinematicSolver() {
@@ -179,21 +185,21 @@ public class CentralDifference extends DirectIntegration {
 
 		IMatrix kTilde = new IMatrix(this.kTilde(deltaT));
 		IVector fTilde = this.fTilde(f, deltaT);
-		
-		//Calculating displacements
+
+		// Calculating displacements
 		IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
 		IVector p = new IVector(kTilde.getNumRow());
 		kTilde.lud(lu, p);
 		nextX.ludBackSolve(lu, fTilde, p);
 
-		//Calculating velocities
+		// Calculating velocities
 		IVector velocities = new IVector(nextX);
 		velocities.sub(previousX);
 		velocities.scale(1.0 / (2.0 * deltaT));
-		
-		//Calculating accelerations
+
+		// Calculating accelerations
 		IVector accelerations = new IVector(nextX);
-		//Subtracting 2 * actualX
+		// Subtracting 2 * actualX
 		accelerations.sub(actualX);
 		accelerations.sub(actualX);
 		accelerations.add(previousX);
@@ -202,7 +208,7 @@ public class CentralDifference extends DirectIntegration {
 		this.setX(new IVector(actualX));
 		this.setDerivedX(velocities);
 		this.setSecondDerivedX(accelerations);
-		
+
 		this.setPreviousX(new IVector(actualX));
 		this.setActualX(new IVector(nextX));
 	}
@@ -228,31 +234,31 @@ public class CentralDifference extends DirectIntegration {
 	 * @return The fTilde vector
 	 */
 	private IVector fTilde(IVector f, double deltaT) {
-		
-		//Creating matrix A
+
+		// Creating matrix A
 		IMatrix a = new IMatrix(this.getAuu());
 		a.scale(1.0 / (deltaT * deltaT));
 		IMatrix aux = new IMatrix(this.getBuu());
 		aux.scale(1.0 / (2.0 * deltaT));
 		a.sub(aux);
-		
-		//Creating matrix B
+
+		// Creating matrix B
 		IMatrix b = new IMatrix(this.getCuu());
 		aux = new IMatrix(this.getAuu());
 		aux.scale(2.0 / (deltaT * deltaT));
 		b.sub(aux);
-		
-		//Calculating F~
+
+		// Calculating F~
 		IVector fTilde = new IVector(f);
 		IVector aux1 = new IVector(f.getSize());
 		aux1.mul(a, this.getPreviousX());
 		fTilde.sub(aux1);
 		aux1.mul(b, this.getActualX());
 		fTilde.sub(aux1);
-		
+
 		return fTilde;
 	}
-	
+
 	/**
 	 * Calculates the first acceleration of this solution.
 	 */
@@ -263,14 +269,14 @@ public class CentralDifference extends DirectIntegration {
 		f.sub(aux);
 		aux.mul(this.getCuu(), this.getActualX());
 		f.sub(aux);
-		
+
 		IMatrix lu = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());
 		IVector p = new IVector(this.getAuu().getNumRow());
 		this.getAuu().lud(lu, p);
 		aux.ludBackSolve(lu, f, p);
 		this.setSecondDerivedX(new IVector(aux));
 	}
-	
+
 	/**
 	 * Calculates the displacements of the step i-1.
 	 * @param deltaT the time length of the current integration step.
@@ -285,7 +291,7 @@ public class CentralDifference extends DirectIntegration {
 		disp.add(aux);
 		this.setPreviousX(new IVector(disp));
 	}
-	
+
 	/**
 	 * @return the previousX
 	 */
@@ -327,5 +333,5 @@ public class CentralDifference extends DirectIntegration {
 	public void setNextX(IVector nextX) {
 		this.nextX = nextX;
 	}
-		
+
 }

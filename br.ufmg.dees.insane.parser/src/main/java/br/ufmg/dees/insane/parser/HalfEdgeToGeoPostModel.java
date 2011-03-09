@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.model.postp.Patch;
 import br.ufmg.dees.insane.model.postp.PointModel;
 
 /**
- * The class creates a half edge model from a post processor geometric model. 
+ * The class creates a half edge model from a post processor geometric model.
  * @author Samuel Silva Penna
  * @since March 2006
  */
@@ -58,7 +58,7 @@ public class HalfEdgeToGeoPostModel {
 
 	/**
 	 * The Constructor method for this class.
-	 * @param geoPostpModel The post processor geometric model.
+	 * @param heDtSt geometric model.
 	 */
 	public HalfEdgeToGeoPostModel(HalfEdgeDataStructure heDtSt) {
 		this.vertices = heDtSt.getVerticesList();
@@ -67,27 +67,27 @@ public class HalfEdgeToGeoPostModel {
 		this.fillGeoPostModel();
 	}
 
-	/** 
+	/**
 	 * The call another method to fill the half edge model.
 	 */
 	public void fillGeoPostModel() {
 		ArrayList<PointModel> points = new ArrayList<PointModel>(this.vertices.size());
-		for(int i=0; i<this.vertices.size();i++){
+		for (int i = 0; i < this.vertices.size(); i++) {
 			Vertex v = this.vertices.get(i);
-			PointModel point = new PointModel(v.getId(),v.getCoords(),v.getValues());
+			PointModel point = new PointModel(v.getId(), v.getCoords(), v.getValues());
 			points.add(point);
 		}
-		
+
 		ArrayList<Patch> patches = new ArrayList<Patch>(this.faces.size());
-		for(int i=0; i<this.faces.size();i++){
+		for (int i = 0; i < this.faces.size(); i++) {
 			Face f = this.faces.get(i);
 			String[] ids = this.hEDataStructure.getVerticesFaceID(f);
-			Patch patch = new Patch(f.getId(),ids,f.getValues());
+			Patch patch = new Patch(f.getId(), ids, f.getValues());
 			patches.add(patch);
 		}
-		
+
 		this.geoPostpModel = new GeoPostpModel(points, patches, new ArrayList<Boundary>());
-		
+
 	}
 
 	/**
@@ -106,32 +106,36 @@ public class HalfEdgeToGeoPostModel {
 		hEDataStructure = model;
 	}
 
-	/**The method return the getHEDataStructure.
+	/**
+	 * The method return the getHEDataStructure.
 	 * @return the hEDataStructure
 	 */
 	public HalfEdgeDataStructure getHEDataStructure() {
 		return hEDataStructure;
 	}
 
-	/**The method sets the HalfEdgeDataStructure.
+	/**
+	 * The method sets the HalfEdgeDataStructure.
 	 * @param dataStructure the hEDataStructure to set
 	 */
 	public void setHEDataStructure(HalfEdgeDataStructure dataStructure) {
 		hEDataStructure = dataStructure;
 	}
 
-	/**The method return the getGeoPostpModel.
+	/**
+	 * The method return the getGeoPostpModel.
 	 * @return the geoPostpModel
 	 */
 	public GeoPostpModel getGeoPostpModel() {
 		return geoPostpModel;
 	}
 
-	/**The method sets the GeoPostpModel.
+	/**
+	 * The method sets the GeoPostpModel.
 	 * @param geoPostpModel the geoPostpModel to set
 	 */
 	public void setGeoPostpModel(GeoPostpModel geoPostpModel) {
 		this.geoPostpModel = geoPostpModel;
 	}
 
-} //end of this class
+} // end of this class

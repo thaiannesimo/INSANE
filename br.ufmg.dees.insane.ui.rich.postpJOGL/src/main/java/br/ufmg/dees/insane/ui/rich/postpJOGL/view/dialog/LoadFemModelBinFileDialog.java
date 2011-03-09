@@ -602,11 +602,11 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 			//intFrame.setModel(postpModel.getStepList().get(0));
 			owner.addInternalFrame(intFrame);
 			intFrame.toFront();
-			((IViewJOGL)intFrame.getView()).getControllerJOGL().fit();
+			((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 
 			loadDialog.dispose();
-			((PostpViewStateJOGL) ((IViewJOGL)intFrame.getView()).getViewStateJOGL()).setPath(fileChooser.getSelectedFile().getPath());
-			((PostpViewStateJOGL) ((IViewJOGL)intFrame.getView()).getViewStateJOGL()).setAllStepsOpt(allStepsCheckBox.isSelected());
+			((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setPath(fileChooser.getSelectedFile().getPath());
+			((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setAllStepsOpt(allStepsCheckBox.isSelected());
 
 			// check if exists a model with the same name
 			if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
@@ -723,8 +723,8 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 			intFrame.getView().getController().fit();
 
 			loadDialog.dispose();
-			((PostpViewStateJOGL) ((IViewJOGL)intFrame.getView()).getViewStateJOGL()).setPath(fileChooser.getSelectedFile().getPath());
-			((PostpViewStateJOGL) ((IViewJOGL)intFrame.getView()).getViewStateJOGL()).setAllStepsOpt(allStepsCheckBox.isSelected());
+			((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setPath(fileChooser.getSelectedFile().getPath());
+			((PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).setAllStepsOpt(allStepsCheckBox.isSelected());
 
 			// check if exists a model with the same name
 			if (ModelList.getModelList().containsKey(postpModel.getLabel())) {

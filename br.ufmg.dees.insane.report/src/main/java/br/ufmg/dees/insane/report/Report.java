@@ -504,8 +504,10 @@ public abstract class Report {
 	}
 
 	/**
-	 * A method to get a print screen.
-	 * @throws IOException
+	 * @param path path
+	 * @param extension ext
+	 * @throws AWTException awt
+	 * @throws IOException exception
 	 */
 	public void printScreen(String path, String extension) throws AWTException, IOException {
 		Toolkit toolkit = Toolkit.getDefaultToolkit();

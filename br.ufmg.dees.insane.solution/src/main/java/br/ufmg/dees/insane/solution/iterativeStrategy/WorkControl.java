@@ -30,9 +30,9 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
-/** 
+/**
  * A class defining a Work Control.
- *
+ * 
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
@@ -46,22 +46,32 @@ public class WorkControl implements IterativeStrategy {
 	private double workValue;
 	private double lambda;
 	private int q = 1;
-	
-	public static String LOAD_FACTOR = "LOAD_FACTOR";
+
+	public static final String LOAD_FACTOR = "LOAD_FACTOR";
 
 	/**
 	 * Constructor method.
 	 */
 	public WorkControl() {
-	}  
-	
-	public void setIterativeStrategy(HashMap<String, Object> map) {
-		this.loadFactor = (Double)map.get(WorkControl.LOAD_FACTOR);
 	}
-	
-	public String[] getKeys(){
+
+	/**
+	 * (non-Javadoc).
+	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
+	 * @param map map
+	 */
+	public void setIterativeStrategy(HashMap<String, Object> map) {
+		this.loadFactor = (Double) map.get(WorkControl.LOAD_FACTOR);
+	}
+
+	/**
+	 * (non-Javadoc).
+	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#getKeys()
+	 * @return keys
+	 */
+	public String[] getKeys() {
 		String[] keys = new String[1];
-		keys[0] = WorkControl.LOAD_FACTOR;			
+		keys[0] = WorkControl.LOAD_FACTOR;
 		return keys;
 	}
 
@@ -70,54 +80,54 @@ public class WorkControl implements IterativeStrategy {
 	 */
 	public WorkControl(double loadFactor) {
 		this.loadFactor = loadFactor;
-	}  
+	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getPredictor() throws Exception {
 		if (q == 1) {
 			this.workValue = this.loadFactor * this.loadFactor * this.step.getDxp().dot(this.step.getProportionalLoad());
 		}
 
-		lambda = Math.sqrt(Math.abs(this.workValue / this.step.getDxp().dot(this.step.getProportionalLoad()))); 
-		lambda = this.getPivot(this.step.getCuu()) *  lambda;
+		lambda = Math.sqrt(Math.abs(this.workValue / this.step.getDxp().dot(this.step.getProportionalLoad())));
+		lambda = this.getPivot(this.step.getCuu()) * lambda;
 		q++;
-		return lambda;			
-	}	
+		return lambda;
+	}
 
 	/** {@inheritDoc} */
-	
-	public double getCorrector() throws Exception {		
+
+	public double getCorrector() throws Exception {
 		lambda = -(this.step.getDxq().dot(this.step.getProportionalLoad()) / this.step.getDxp().dot(this.step.getProportionalLoad()));
 		return lambda;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getLoadFactor() {
 		return loadFactor;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void setLoadFactor(double lf) {
 		this.loadFactor = lf;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getLambda() {
 		return lambda;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void setStep(Step sp) {
 		this.step = sp;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public Step getStep() {
 		return step;
 	}

@@ -30,9 +30,9 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/** 
+/**
  * A class defining an Arc Length Control.
- *
+ * 
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
@@ -49,26 +49,36 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 	private IVector stepIncX;
 	private int q = 1;
 	private SignControl signControl;
-	
-	public static String LOAD_FACTOR = "LOAD_FACTOR";
+
+	public static final String LOAD_FACTOR = "LOAD_FACTOR";
 
 	/**
 	 * Constructor method.
 	 */
 	public ArcLengthControl() {
-		
+
 	}
 
+	/**
+	 * (non-Javadoc).
+	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
+	 * @param map map
+	 */
 	public void setIterativeStrategy(HashMap<String, Object> map) {
-		this.loadFactor = (Double)map.get(ArcLengthControl.LOAD_FACTOR);
+		this.loadFactor = (Double) map.get(ArcLengthControl.LOAD_FACTOR);
 	}
-	
-	public String[] getKeys(){
+
+	/**
+	 * (non-Javadoc).
+	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#getKeys()
+	 * @return keys
+	 */
+	public String[] getKeys() {
 		String[] keys = new String[1];
-		keys[0] = ArcLengthControl.LOAD_FACTOR;			
+		keys[0] = ArcLengthControl.LOAD_FACTOR;
 		return keys;
 	}
-	
+
 	/**
 	 * @param loadFactor the displacement adopted to the Displacement Control Strategy
 	 */
@@ -77,7 +87,7 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getPredictor() throws Exception {
 		incXinicial = new IVector(this.step.getAssembler().getSizeOfXu());
 		incX = new IVector(this.step.getAssembler().getSizeOfXu());
@@ -112,31 +122,31 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getLoadFactor() {
 		return loadFactor;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void setLoadFactor(double lf) {
 		this.loadFactor = lf;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getLambda() {
 		return lambda;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void setStep(Step sp) {
 		this.step = sp;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public Step getStep() {
 		return step;
 	}
@@ -204,28 +214,32 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 		this.lambda = lambda;
 	}
 
-	/**The method return the getStepIncX.
+	/**
+	 * The method return the getStepIncX.
 	 * @return the stepIncX
 	 */
 	public IVector getStepIncX() {
 		return stepIncX;
 	}
 
-	/**The method sets the IVector.
+	/**
+	 * The method sets the IVector.
 	 * @param stepIncX the stepIncX to set
 	 */
 	public void setStepIncX(IVector stepIncX) {
 		this.stepIncX = stepIncX;
 	}
 
-	/**The method return the getSignControl.
+	/**
+	 * The method return the getSignControl.
 	 * @return the signControl
 	 */
 	public SignControl getSignControl() {
 		return signControl;
 	}
 
-	/**The method sets the SignControl.
+	/**
+	 * The method sets the SignControl.
 	 * @param signControl the signControl to set
 	 */
 	public void setSignControl(SignControl signControl) {

@@ -30,9 +30,9 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.solution.step.Step;
 
-/** 
+/**
  * A class defining a Load Control.
- *
+ * 
  * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005
  */
@@ -41,22 +41,32 @@ public class LoadControl implements IterativeStrategy, Serializable {
 	private static final long serialVersionUID = 1L;
 
 	private double loadFactor;
-	
-	public static String LOAD_FACTOR = "LOAD_FACTOR";
+
+	public static final String LOAD_FACTOR = "LOAD_FACTOR";
 
 	/**
 	 * Constructor method.
 	 */
 	public LoadControl() {
-	} 
-	
-	public void setIterativeStrategy(HashMap<String, Object> map) {
-		this.loadFactor = (Double)map.get(LoadControl.LOAD_FACTOR);
 	}
-	
-	public String[] getKeys(){
+
+	/**
+	 * (non-Javadoc).
+	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
+	 * @param map map
+	 */
+	public void setIterativeStrategy(HashMap<String, Object> map) {
+		this.loadFactor = (Double) map.get(LoadControl.LOAD_FACTOR);
+	}
+
+	/**
+	 * (non-Javadoc).
+	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#getKeys()
+	 * @return keys
+	 */
+	public String[] getKeys() {
 		String[] keys = new String[1];
-		keys[0] = LoadControl.LOAD_FACTOR;			
+		keys[0] = LoadControl.LOAD_FACTOR;
 		return keys;
 	}
 
@@ -64,46 +74,46 @@ public class LoadControl implements IterativeStrategy, Serializable {
 	 * @param loadFactor the load factor adopted to the Load Control Strategy
 	 */
 	public LoadControl(double loadFactor) {
-		this.loadFactor = loadFactor;			
-	}  
+		this.loadFactor = loadFactor;
+	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getPredictor() {
-		return loadFactor;	
-	}	
+		return loadFactor;
+	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getCorrector() {
 		return 0.0;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getLoadFactor() {
 		return loadFactor;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void setLoadFactor(double lf) {
 		this.loadFactor = lf;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getLambda() {
 		return loadFactor;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void setStep(Step sp) {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public Step getStep() {
 		return null;
 	}

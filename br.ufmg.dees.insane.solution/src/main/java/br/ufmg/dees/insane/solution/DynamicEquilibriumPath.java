@@ -107,8 +107,14 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	private IVector secondDerivedX;
 	private IMatrix forces;
 	
+	/**
+	 * @param map map
+	 */
 	public abstract void setDynamicEquilibriumPath(HashMap<String, Object> map);
 	
+	/**
+	 * @return keys
+	 */
 	public abstract String[] getKeys();
 	
 	/**

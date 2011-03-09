@@ -30,14 +30,13 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-
-/** 
+/**
  * A class defining a Generalized Displacement Control.
- *
+ * 
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
  * @since July 2005
  */
-public class GeneralizedDisplacementControl implements IterativeStrategy {    
+public class GeneralizedDisplacementControl implements IterativeStrategy {
 	private static final long serialVersionUID = 1L;
 	private Step step;
 	private double loadFactor;
@@ -47,38 +46,48 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
 	private IVector sumdx;
 	private double aux1;
 	private int q = 1;
-	
-	public static String LOAD_FACTOR = "LOAD_FACTOR";
+
+	public static final String LOAD_FACTOR = "LOAD_FACTOR";
 
 	/**
 	 * Constructor method.
 	 */
 	public GeneralizedDisplacementControl() {
-	} 
-
-	public void setIterativeStrategy(HashMap<String, Object> map) {
-		this.loadFactor = (Double)map.get(GeneralizedDisplacementControl.LOAD_FACTOR);
 	}
-	
-	public String[] getKeys(){
+
+	/**
+	 * (non-Javadoc).
+	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
+	 * @param map map
+	 */
+	public void setIterativeStrategy(HashMap<String, Object> map) {
+		this.loadFactor = (Double) map.get(GeneralizedDisplacementControl.LOAD_FACTOR);
+	}
+
+	/**
+	 * (non-Javadoc).
+	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#getKeys()
+	 * @return keys
+	 */
+	public String[] getKeys() {
 		String[] keys = new String[1];
-		keys[0] = GeneralizedDisplacementControl.LOAD_FACTOR;			
+		keys[0] = GeneralizedDisplacementControl.LOAD_FACTOR;
 		return keys;
 	}
-	
+
 	/**
 	 * @param loadFactor the displacement adopted to the Displacement Control Strategy
 	 */
 	public GeneralizedDisplacementControl(double loadFactor) {
-		this.loadFactor = loadFactor;			
-	}  
+		this.loadFactor = loadFactor;
+	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getPredictor() {
 		if (q == 1) {
 			IVector xp = this.step.getDxp();
-			sumdx = new IVector(step.getAssembler().getSizeOfXu()); 
+			sumdx = new IVector(step.getAssembler().getSizeOfXu());
 			dxi = new IVector(step.getAssembler().getSizeOfXu());
 			dxi1 = new IVector(step.getAssembler().getSizeOfXu());
 			dxi = xp;
@@ -92,16 +101,16 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
 			double gsp = aux1 / dxi1.dot(xp);
 			lambda = this.loadFactor * Math.sqrt(Math.abs(gsp));
 			if ((sumdx.dot(xp)) < 0.0) {
-				lambda *= -1;	
+				lambda *= -1;
 			}
 		}
 		sumdx.scale(lambda, this.step.getDxp());
 		q++;
-		return lambda;			
-	}	
+		return lambda;
+	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getCorrector() throws Exception {
 		IVector unbalancedX = this.step.getDxq();
 		IVector xp = this.step.getDxp();
@@ -115,31 +124,31 @@ public class GeneralizedDisplacementControl implements IterativeStrategy {
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getLoadFactor() {
 		return loadFactor;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void setLoadFactor(double lf) {
 		this.loadFactor = lf;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getLambda() {
 		return lambda;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void setStep(Step sp) {
 		this.step = sp;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public Step getStep() {
 		return step;
 	}

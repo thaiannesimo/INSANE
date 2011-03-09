@@ -79,7 +79,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
 	public StepPostp getStepPostp() throws Exception {
 		NodalFemToGeoPostpModel parserN = new NodalFemToGeoPostpModel(fem, this.solution, parserState);
 		step.addGeoPostpModel(parserN.getGeoPostpModel());
-		GaussFemlToGeoPostpModel parserG = new GaussFemlToGeoPostpModel(fem, parserState,combinable);
+		GaussFemlToGeoPostpModel parserG = new GaussFemlToGeoPostpModel(fem, parserState, combinable);
 		step.addGeoPostpModel(parserG.getGeoPostpModel());
 		setStepValues();
 		return step;

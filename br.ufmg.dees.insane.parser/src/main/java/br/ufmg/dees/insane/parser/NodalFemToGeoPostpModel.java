@@ -461,14 +461,14 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 			}
 			patch.setValue("Incidence", incidence);
 			
-			if(element.getDegenerations().get(0) instanceof PrescribedDegeneration){
+			if (element.getDegenerations().get(0) instanceof PrescribedDegeneration) {
 				double t = 0.0;
-				if(element.getDegenerations().get(0).getDegenerationValues().containsKey(Degeneration.THICKNESS)){
+				if (element.getDegenerations().get(0).getDegenerationValues().containsKey(Degeneration.THICKNESS)) {
 					t = (Double) element.getDegenerations().get(0).getDegenerationValues().get(Degeneration.THICKNESS);
-					patch.setValue("Thickness",t);
-				} 
+					patch.setValue("Thickness", t);
+				}
 			}
-			
+
 			patch.setValue("Material", element.getDegenerations().get(0).getMaterial().getLabel());
 			patches.add(patch);
 		} // end of filling patches elements

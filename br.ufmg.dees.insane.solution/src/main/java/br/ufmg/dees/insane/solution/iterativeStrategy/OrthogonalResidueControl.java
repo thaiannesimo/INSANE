@@ -30,8 +30,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.Step;
 
-
-/** 
+/**
  * A class defining a Orthogonal Residue Control.
  * @author Jamile Fuina, Roque Pitangueira
  * @since July 2005
@@ -42,22 +41,32 @@ public class OrthogonalResidueControl implements IterativeStrategy {
 	private Step step;
 	private double loadFactor;
 	private double lambda;
-	
-	public static String LOAD_FACTOR = "LOAD_FACTOR";
+
+	public static final String LOAD_FACTOR = "LOAD_FACTOR";
 
 	/**
 	 * Constructor method.
 	 */
 	public OrthogonalResidueControl() {
-	} 
-	
-	public void setIterativeStrategy(HashMap<String, Object> map) {
-		this.loadFactor = (Double)map.get(OrthogonalResidueControl.LOAD_FACTOR);
 	}
-	
-	public String[] getKeys(){
+
+	/**
+	 * (non-Javadoc).
+	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#setIterativeStrategy(java.util.HashMap)
+	 * @param map map
+	 */
+	public void setIterativeStrategy(HashMap<String, Object> map) {
+		this.loadFactor = (Double) map.get(OrthogonalResidueControl.LOAD_FACTOR);
+	}
+
+	/**
+	 * (non-Javadoc).
+	 * @see br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy#getKeys()
+	 * @return keys
+	 */
+	public String[] getKeys() {
 		String[] keys = new String[1];
-		keys[0] = OrthogonalResidueControl.LOAD_FACTOR;			
+		keys[0] = OrthogonalResidueControl.LOAD_FACTOR;
 		return keys;
 	}
 
@@ -66,48 +75,48 @@ public class OrthogonalResidueControl implements IterativeStrategy {
 	 */
 	public OrthogonalResidueControl(double loadFactor) {
 		this.loadFactor = loadFactor;
-	}  
-
-	/** {@inheritDoc} */
-	
-	public double getPredictor() {
-		lambda = this.loadFactor;    	
-		return lambda;			
-	}	
-
-	/** {@inheritDoc} */
-	
-	public double getCorrector() {
-		lambda = ((OrthogonalResidueStandardNewtonRaphson) this.step).getCsi() * ((OrthogonalResidueStandardNewtonRaphson) this.step).getDIncFactor();
-		return lambda;    	
 	}
 
 	/** {@inheritDoc} */
-	
+
+	public double getPredictor() {
+		lambda = this.loadFactor;
+		return lambda;
+	}
+
+	/** {@inheritDoc} */
+
+	public double getCorrector() {
+		lambda = ((OrthogonalResidueStandardNewtonRaphson) this.step).getCsi() * ((OrthogonalResidueStandardNewtonRaphson) this.step).getDIncFactor();
+		return lambda;
+	}
+
+	/** {@inheritDoc} */
+
 	public double getLoadFactor() {
 		return loadFactor;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void setLoadFactor(double lf) {
 		this.loadFactor = lf;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public double getLambda() {
 		return lambda;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public void setStep(Step sp) {
 		this.step = sp;
 	}
 
 	/** {@inheritDoc} */
-	
+
 	public Step getStep() {
 		return step;
 	}

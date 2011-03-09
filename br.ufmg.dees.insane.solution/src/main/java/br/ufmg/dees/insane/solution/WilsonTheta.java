@@ -48,13 +48,17 @@ public class WilsonTheta extends DirectIntegration {
 	private IVector deltaX;
 
 	/**Initializes the solution from a map.
-	 * @param map
+	 * @param map map
 	 */
 	public void setDynamicEquilibriumPath(HashMap<String, Object> map) {
 	
 	}
 	
-	public String[] getKeys(){
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.solution.DynamicEquilibriumPath#getKeys()
+	 * @return keys
+	 */
+	public String[] getKeys() {
 		
 		return null;
 	}
