@@ -27,32 +27,49 @@ package br.ufmg.dees.insane.analysisModel;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
+/**
+ * A class representing an three-dimentional Heat Transfer analysis model of.
+ * @author Guilherme Botelho, Roque Pitangueira
+ * @since  December 2010, last modified march 2011
+ */
 public class HeatTransfer_3D extends HeatTransferAM {
 
 	private static final long serialVersionUID = 1L;
 
+	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
 		return "HeatTransfer_3D";
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public int getNumberOfInternalVariables() {
 		return 3;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public int getDominion() {
 		return 3;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public String[] getInternalVariablesLabels() {
 		String[] dLabels = { "dT/dx", "dT/dy", "dT/dz" };
 		return dLabels;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public String[] getDualInternalVariablesLabels() {
 		String[] dLabels = { "qx", "qy", "qz" };
 		return dLabels;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		int n = this.getDominion();
 		IMatrix d = new IMatrix(n, n);
@@ -66,10 +83,14 @@ public class HeatTransfer_3D extends HeatTransferAM {
 		return d;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public int getNumberOfDualInternalVariables() {
 		return 3;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix invertJacobian(IMatrix jac) {
 		IMatrix cof = new IMatrix(jac.getNumRow(), jac.getNumCol());
 		double m00 = jac.getElement(1, 1) * jac.getElement(2, 2) - jac.getElement(1, 2) * jac.getElement(2, 1);

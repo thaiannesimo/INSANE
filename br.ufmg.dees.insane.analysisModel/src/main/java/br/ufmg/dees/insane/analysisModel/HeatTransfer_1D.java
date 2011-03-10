@@ -29,32 +29,49 @@ import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
+/**
+ * A class representing an one-dimentional Heat Transfer analysis model of.
+ * @author Guilherme Botelho, Roque Pitangueira
+ * @since  December 2010, last modified march 2011
+ */
 public class HeatTransfer_1D extends HeatTransferAM {
 
 	private static final long serialVersionUID = 1L;
 
+	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
 		return "HeatTransfer_1D";
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public int getNumberOfInternalVariables() {
 		return 1;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public int getDominion() {
 		return 1;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public String[] getInternalVariablesLabels() {
 		String[] dLabels = { "dT/dx" };
 		return dLabels;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public String[] getDualInternalVariablesLabels() {
 		String[] dLabels = { "qx" };
 		return dLabels;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		int n = this.getDominion();
 		IMatrix d = new IMatrix(n, n);
@@ -64,16 +81,22 @@ public class HeatTransfer_1D extends HeatTransferAM {
 		return d;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public int getNumberOfDualInternalVariables() {
 		return 1;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix invertJacobian(IMatrix jac) {
 		IMatrix b = new IMatrix(1, 1);
 		b.setElement(0, 0, 1.0 / jac.getElement(0, 0));
 		return b;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
 		return (gps.getArea());
 	}
