@@ -92,7 +92,7 @@ public class AreaEquivalentNodalValue extends EquivalentNodalValue {
 		double j;
 		j = (Math.sqrt((aVecB.getX() * aVecB.getX()) + (aVecB.getY() * aVecB.getY()) + (aVecB.getZ() * aVecB.getZ())));
 		
-		if(this.getElement() instanceof Triangular){
+		if (this.getElement() instanceof Triangular) {
 			j *= 0.5;
 		}
 				

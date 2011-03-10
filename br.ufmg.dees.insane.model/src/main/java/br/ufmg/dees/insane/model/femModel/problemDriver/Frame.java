@@ -263,6 +263,7 @@ public class Frame extends SolidMech {
 			ElementLoad bf;
 			PointLoad pf1;
 			PointLoad pf2;
+			@SuppressWarnings("rawtypes")
 			ListIterator<ElementLoad> bfs = ((ArrayList) elm.getElementValues().get(Element.LINE_DUAL_VARIABLE)).listIterator();
 			while (bfs.hasNext()) {
 				bf = bfs.next();

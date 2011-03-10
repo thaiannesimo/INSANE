@@ -31,31 +31,31 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * @author Kelson Wolff
- *
+ * 
  */
-public class Segment implements java.io.Serializable{ 
-	
+public class Segment implements java.io.Serializable {
+
 	private static final long serialVersionUID = 1L;
-	
+
 	/**
-	 * The first point of this segment
+	 * The first point of this segment.
 	 */
-	protected IPoint3d firstPoint;
-	
+	private IPoint3d firstPoint;
+
 	/**
-	 * The second point of this segment
+	 * The second point of this segment.
 	 */
-	protected IPoint3d secondPoint;
-	
+	private IPoint3d secondPoint;
+
 	/**
-	 * The vector of orientation associated with this Segment
+	 * The vector of orientation associated with this Segment.
 	 */
-	protected IPoint3d vector;
-	
+	private IPoint3d vector;
+
 	/**
-	 * The numeric limit used for tolerance computation
+	 * The numeric limit used for tolerance computation.
 	 */
-	protected final double epsilon = 1.0e-6;
+	private final double epsilon = 1.0e-6;
 
 	/**
 	 * The constructor of this Line with parameters.
@@ -65,19 +65,19 @@ public class Segment implements java.io.Serializable{
 	public Segment(IPoint3d firstPoint, IPoint3d secondPoint) {
 		this.firstPoint = firstPoint;
 		this.secondPoint = secondPoint;
-		double x = this.secondPoint.getX()-this.firstPoint.getX();
-		double y = this.secondPoint.getY()-this.firstPoint.getY();
-		double z = this.secondPoint.getZ()-this.firstPoint.getZ();
-		this.vector = new IPoint3d(x,y,z);
+		double x = this.secondPoint.getX() - this.firstPoint.getX();
+		double y = this.secondPoint.getY() - this.firstPoint.getY();
+		double z = this.secondPoint.getZ() - this.firstPoint.getZ();
+		this.vector = new IPoint3d(x, y, z);
 	}
-	
+
 	/**
 	 * The constructor of this Segment without parameters.
 	 */
 	public Segment() {
-		this.firstPoint = new IPoint3d(0.0,0.0,0.0);
-		this.secondPoint = new IPoint3d(0.0,0.0,0.0);
-		this.vector = new IPoint3d(0.0,0.0,0.0);
+		this.firstPoint = new IPoint3d(0.0, 0.0, 0.0);
+		this.secondPoint = new IPoint3d(0.0, 0.0, 0.0);
+		this.vector = new IPoint3d(0.0, 0.0, 0.0);
 	}
 
 	/**
@@ -121,17 +121,18 @@ public class Segment implements java.io.Serializable{
 	public void setVector(IPoint3d vector) {
 		this.vector = vector;
 	}
-	
-	/** Returns True if there is intersection between provided Line l and
-	 * this Segment or False if there isn't intersection.
+
+	/**
+	 * Returns True if there is intersection between provided Line l and this Segment or False if
+	 * there isn't intersection.
 	 * @param l The provided Line for test intersection with this Segment.
-	 * @return True if there is intersection between provided Line l and
-	 * this Segment or False if there isn't intersection.
+	 * @return True if there is intersection between provided Line l and this Segment or False if
+	 *         there isn't intersection.
 	 */
-	public boolean intersects(Line l){
+	public boolean intersects(Line l) {
 		double t = 0;
 		double t0 = 0;
-		
+
 		double vecx = this.getVector().getX();
 		double vecy = this.getVector().getY();
 		double lvx = l.getVector().getX();
@@ -140,162 +141,169 @@ public class Segment implements java.io.Serializable{
 		double loy = l.getOrigin().getY();
 		double fx = this.getFirstPoint().getX();
 		double fy = this.getFirstPoint().getY();
-		
-		if(vecx * lvy - vecy * lvx == 0)
+
+		if (vecx * lvy - vecy * lvx == 0) {
 			return false;
-		else{
-			if(vecx != 0 && vecy != 0){
-				if(lvy != 0 && lvx != 0){
-					t = (loy + (fx - lox) / lvx * lvy) / (vecy + vecx/ lvx * lvy);
-				}
-				else if(lvy == 0){
+		} else {
+			if (vecx != 0 && vecy != 0) {
+				if (lvy != 0 && lvx != 0) {
+					t = (loy + (fx - lox) / lvx * lvy) / (vecy + vecx / lvx * lvy);
+				} else if (lvy == 0) {
 					t = (loy - fy) / vecy;
-				}
-				else if(lvx == 0){
+				} else if (lvx == 0) {
 					t = (lox - fx) / vecx;
 				}
-			}
-			else if(vecx == 0){
+			} else if (vecx == 0) {
 				t0 = (fx - lox) / lvx;
-				t = (loy + t0* loy - fy) / vecy;
-			}
-			else if(vecy == 0){
+				t = (loy + t0 * loy - fy) / vecy;
+			} else if (vecy == 0) {
 				t0 = (fy - loy) / lvy;
-				t = (lox + t0* lvx - fx) / vecx;
+				t = (lox + t0 * lvx - fx) / vecx;
 			}
 			return (t > 0 && t < 1);
-		}	
+		}
 	}
-	
-	/** Returns True if there is intersection between provided Segment s and
-	 * this Segment or False if there isn't intersection.
+
+	/**
+	 * Returns True if there is intersection between provided Segment s and this Segment or False if
+	 * there isn't intersection.
 	 * @param s The provided Segment for test intersection with this Segment.
-	 * @return True if there is intersection between provided Segment s and
-	 * this Segment or False if there isn't intersection.
+	 * @return True if there is intersection between provided Segment s and this Segment or False if
+	 *         there isn't intersection.
 	 */
-	public boolean intersects(Segment s){
-		if((this.getVector().getX() * s.getVector().getY()) - (s.getVector().getX() * this.getVector().getY()) == 0){
+	public boolean intersects(Segment s) {
+		if ((this.getVector().getX() * s.getVector().getY()) - (s.getVector().getX() * this.getVector().getY()) == 0) {
 			return false;
-		}
-		else{
-			IMatrix m = new IMatrix(2,2);
+		} else {
+			IMatrix m = new IMatrix(2, 2);
 			IVector v = new IVector(2);
-			
-			m.setElement(0,0,this.getVector().getX());
-			m.setElement(0,1,-s.getVector().getX());
-			m.setElement(1,0,this.getVector().getY());
-			m.setElement(1,1,-s.getVector().getY());
-			v.setElement(0,s.getFirstPoint().getX() - this.getFirstPoint().getX());
-			v.setElement(1,s.getFirstPoint().getY() - this.getFirstPoint().getY());
-			
+
+			m.setElement(0, 0, this.getVector().getX());
+			m.setElement(0, 1, -s.getVector().getX());
+			m.setElement(1, 0, this.getVector().getY());
+			m.setElement(1, 1, -s.getVector().getY());
+			v.setElement(0, s.getFirstPoint().getX() - this.getFirstPoint().getX());
+			v.setElement(1, s.getFirstPoint().getY() - this.getFirstPoint().getY());
+
 			IVector fac = m.inverse().mul(v);
-			return (((fac.getElement(0)<1 && fac.getElement(0)>0) && (fac.getElement(1)<1 && fac.getElement(1)>0)) ? true:false);
+			
+			boolean res = false;
+			if (((fac.getElement(0) < 1 && fac.getElement(0) > 0) && (fac.getElement(1) < 1 && fac.getElement(1) > 0))) {
+				res = true;
+			} else {
+				res = false;
+			}
+			
+			return res;
 		}
 	}
-	
-	/** Returns True if the provided point p is on this Segment or False if
-	 * it isn't.
+
+	/**
+	 * Returns True if the provided point p is on this Segment or False if it isn't.
 	 * @param p The provided point for positioning test with this Segment.
-	 * @return True if the provided point p is on this Segment or False if
-	 * it isn't.
+	 * @return True if the provided point p is on this Segment or False if it isn't.
 	 */
-	public boolean on(IPoint3d p){
+	public boolean on(IPoint3d p) {
 		boolean result = false;
-		if(this.getVector().getX() == 0 && this.getVector().getY() == 0)
+		if (this.getVector().getX() == 0 && this.getVector().getY() == 0) {
 			result = false;
-		if(!(this.isAligned(p,this.getFirstPoint(),this.getSecondPoint()))){
+		}
+		if (!(this.isAligned(p, this.getFirstPoint(), this.getSecondPoint()))) {
 			result = false;
-		}	
-		else if(Math.abs(this.getVector().getX()) > Math.abs(this.getVector().getY())){
+		} else if (Math.abs(this.getVector().getX()) > Math.abs(this.getVector().getY())) {
 			double t = (p.getX() - this.getFirstPoint().getX()) / this.getVector().getX();
 			result = (((t > (-this.epsilon)) && (t < (1.0 + this.epsilon))));
-		}
-		else{
+		} else {
 			double t = (p.getY() - this.getFirstPoint().getY()) / this.getVector().getY();
 			result = (((t > (-this.epsilon)) && (t < (1.0 + this.epsilon))));
 		}
 		return result;
 	}
-	
-	/** Returns the intersection point between provided Line l and
-	 * this Segment if exists intersection between them.
-	 * @param s The provided Line that intersects this Segment.
-	 * @return The intersection point between provided Line l and
-	 * this Segment if exists intersection between them.
+
+	/**
+	 * Returns the intersection point between provided Line l and this Segment if exists
+	 * intersection between them.
+	 * @param l The provided Line that intersects this Segment.
+	 * @return The intersection point between provided Line l and this Segment if exists
+	 *         intersection between them.
 	 */
-	public IPoint3d intersection(Line l){
-		IMatrix m = new IMatrix(2,2);
+	public IPoint3d intersection(Line l) {
+		IMatrix m = new IMatrix(2, 2);
 		IVector v = new IVector(2);
-		
-		m.setElement(0,0,this.getVector().getX());
-		m.setElement(0,1,-l.getVector().getX());
-		m.setElement(1,0,this.getVector().getY());
-		m.setElement(1,1,-l.getVector().getY());
-		
-		v.setElement(0,l.getOrigin().getX() - this.getFirstPoint().getX());
-		v.setElement(1,l.getOrigin().getY() - this.getFirstPoint().getY());
-		
+
+		m.setElement(0, 0, this.getVector().getX());
+		m.setElement(0, 1, -l.getVector().getX());
+		m.setElement(1, 0, this.getVector().getY());
+		m.setElement(1, 1, -l.getVector().getY());
+
+		v.setElement(0, l.getOrigin().getX() - this.getFirstPoint().getX());
+		v.setElement(1, l.getOrigin().getY() - this.getFirstPoint().getY());
+
 		IVector fac = (m.inverse()).mul(v);
-		
+
 		double x = this.getFirstPoint().getX() + this.getVector().getX() * fac.getElement(0);
 		double y = this.getFirstPoint().getY() + this.getVector().getY() * fac.getElement(0);
-		IPoint3d intersection = new IPoint3d(x,y);
-		
+		IPoint3d intersection = new IPoint3d(x, y);
+
 		return intersection;
 	}
-	
-	/** Returns the intersection point between provided Segment s and
-	 * this Segment if exists intersection between them.
+
+	/**
+	 * Returns the intersection point between provided Segment s and this Segment if exists
+	 * intersection between them.
 	 * @param s The provided Segment that intersects this Segment.
-	 * @return The intersection point between provided Segment s and
-	 * this Segment if exists intersection between them.
+	 * @return The intersection point between provided Segment s and this Segment if exists
+	 *         intersection between them.
 	 */
-	public IPoint3d intersection(Segment s){
-		if(this.intersects(s)){
-			IMatrix m = new IMatrix(2,2);
+	public IPoint3d intersection(Segment s) {
+		if (this.intersects(s)) {
+			IMatrix m = new IMatrix(2, 2);
 			IVector v = new IVector(2);
-			
-			m.setElement(0,0,this.getVector().getX());
-			m.setElement(0,1,-s.getVector().getX());
-			m.setElement(1,0,this.getVector().getY());
-			m.setElement(1,1,-s.getVector().getY());
-			v.setElement(0,s.getFirstPoint().getX() - this.getFirstPoint().getX());
-			v.setElement(1,s.getFirstPoint().getY() - this.getFirstPoint().getY());
-			
+
+			m.setElement(0, 0, this.getVector().getX());
+			m.setElement(0, 1, -s.getVector().getX());
+			m.setElement(1, 0, this.getVector().getY());
+			m.setElement(1, 1, -s.getVector().getY());
+			v.setElement(0, s.getFirstPoint().getX() - this.getFirstPoint().getX());
+			v.setElement(1, s.getFirstPoint().getY() - this.getFirstPoint().getY());
+
 			IVector fac = m.inverse().mul(v);
-			
-			double x = this.getFirstPoint().getX() + fac.getElement(0)*this.getVector().getX();
-			double y = this.getFirstPoint().getY() + fac.getElement(0)*this.getVector().getY();
-			IPoint3d iPoint = new IPoint3d(x,y);
+
+			double x = this.getFirstPoint().getX() + fac.getElement(0) * this.getVector().getX();
+			double y = this.getFirstPoint().getY() + fac.getElement(0) * this.getVector().getY();
+			IPoint3d iPoint = new IPoint3d(x, y);
 			return iPoint;
-		}
-		else{
+		} else {
 			System.out.println("There is no intersection between segments!!!");
 			return null;
 		}
 	}
-	
+
 	/**
-	 * Returns True if the provided IPoint3d test is aligned with segment 
-	 * formed by IPoint3d p0 and IPoint3d p1 and False if it isn't.
+	 * Returns True if the provided IPoint3d test is aligned with segment formed by IPoint3d p0 and
+	 * IPoint3d p1 and False if it isn't.
 	 * @param test The provided point for alignment test.
 	 * @param p0 The first point of provided segment.
 	 * @param p1 The second point of provided segment.
-	 * @return True if the provided IPoint3d test is aligned with segment 
-	 * formed by IPoint3d p0 and IPoint3d p1 and False if it isn't.
+	 * @return True if the provided IPoint3d test is aligned with segment formed by IPoint3d p0 and
+	 *         IPoint3d p1 and False if it isn't.
 	 */
-	public boolean isAligned(IPoint3d test, IPoint3d p0, IPoint3d p1){
-		return((Math.abs(((p1.getX()-test.getX())*(p0.getY()-test.getY()))-((p0.getX()-test.getX())*(p1.getY()-test.getY()))) < this.epsilon) ? true:false);
+	public boolean isAligned(IPoint3d test, IPoint3d p0, IPoint3d p1) {
+		boolean res = false;
+		if (((Math.abs(((p1.getX() - test.getX()) * (p0.getY() - test.getY())) - ((p0.getX() - test.getX()) * (p1.getY() - test.getY()))) < this.epsilon))) {
+			res = true;
+		} else {
+			res = false;
+		}
+		return res;
 	}
-	
+
 	/**
-	 * Returns true if this Segment is coincidental with provided
-	 * Segment s and false if it isn't.
+	 * Returns true if this Segment is coincidental with provided Segment s and false if it isn't.
 	 * @param s The provided Segment for coincidence test with this Segment.
-	 * @return True if this Segment is coincidental with provided
-	 * Segment s and false if it isn't.
+	 * @return True if this Segment is coincidental with provided Segment s and false if it isn't.
 	 */
-	public boolean isCoincidental(Segment s){
+	public boolean isCoincidental(Segment s) {
 		double tFX = this.getFirstPoint().getX();
 		double tFY = this.getFirstPoint().getY();
 		double tSX = this.getSecondPoint().getX();
@@ -304,16 +312,24 @@ public class Segment implements java.io.Serializable{
 		double sFY = s.getFirstPoint().getY();
 		double sSX = s.getSecondPoint().getX();
 		double sSY = s.getSecondPoint().getY();
-		return((((tFX == sFX && tFY == sFY) && (tSX == sSX && tSY == sSY)) || ((tFX == sSX && tFY == sSY) && (tSX == sFX && tSY == sFY))) ? true:false );
+		
+		boolean res = false;
+		if (((((tFX == sFX && tFY == sFY) && (tSX == sSX && tSY == sSY)) || ((tFX == sSX && tFY == sSY) && (tSX == sFX && tSY == sFY))))) {
+			res = true;
+		} else {
+			res = false;
+		}
+
+		return res;
 	}
-	
+
 	/**
 	 * Gets the unitary vector of this Segment.
 	 * @return The unitary vector of this Segment.
 	 */
-	public IVector getUnitaryVector(){
+	public IVector getUnitaryVector() {
 		double norm = this.firstPoint.distance(this.secondPoint);
-		IPoint3d uVector = new IPoint3d(this.vector.getX()/norm,this.vector.getY()/norm,this.vector.getZ()/norm);
+		IPoint3d uVector = new IPoint3d(this.vector.getX() / norm, this.vector.getY() / norm, this.vector.getZ() / norm);
 		IVector unitaryVector = uVector.toVector();
 		return unitaryVector;
 	}

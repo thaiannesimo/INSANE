@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * @author Samuel Silva Penna
  * @since 23/01/2011
  */
-public class MLFICMVolumetricDamageModelFilter extends OrthotropicConstitutiveModelFilter implements Serializable {
+public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

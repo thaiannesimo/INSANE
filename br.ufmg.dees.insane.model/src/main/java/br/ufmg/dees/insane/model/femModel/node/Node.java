@@ -423,47 +423,56 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		Node.nodeLabels = nodeLabels;
 	}
 	
+	/**
+	 * @param stream stream
+	 * @throws IOException IOException
+	 */
 	@SuppressWarnings("unchecked")
-	private void writeObject(ObjectOutputStream stream) throws IOException{
+	private void writeObject(ObjectOutputStream stream) throws IOException {
 		HashMap<String, Object> hm1 = this.getNodeValues();
-		if(hm1.containsKey(XFEMElementNode.XFEM_NODE_VALUES)){
+		if (hm1.containsKey(XFEMElementNode.XFEM_NODE_VALUES)) {
 			HashMap<String, Object> hm2 = (HashMap<String, Object>) hm1.get(XFEMElementNode.XFEM_NODE_VALUES);
-			
-			//ELEMENTS_THAT_I_BELONG_TO ==> ACTIONS BEFORE defaultWriteObject()
+
+			// ELEMENTS_THAT_I_BELONG_TO ==> ACTIONS BEFORE defaultWriteObject()
 			List<XFEMElement> elementsThatIBelongTo = (List<XFEMElement>) hm2.get(XFEMElementNode.ELEMENTS_THAT_I_BELONG_TO);
 			hm2.remove(XFEMElementNode.ELEMENTS_THAT_I_BELONG_TO);
-			
-			//ENRICHMENT_ITEM_LIST_OF_NODE ==> ACTIONS BEFORE defaultWriteObject()
+
+			// ENRICHMENT_ITEM_LIST_OF_NODE ==> ACTIONS BEFORE defaultWriteObject()
 			List<EnrichmentItem> enrichmentItemListOfNode = (List<EnrichmentItem>) hm2.get(XFEMElementNode.ENRICHMENT_ITEM_LIST_OF_NODE);
 			ListIterator<EnrichmentItem> enrichmentItemListOfNodeIterator = enrichmentItemListOfNode.listIterator();
 			List<List<XFEMElement>> listOfenrichmentItemInteractedElements = new ArrayList<List<XFEMElement>>();
-			while(enrichmentItemListOfNodeIterator.hasNext()){
+			while (enrichmentItemListOfNodeIterator.hasNext()) {
 				EnrichmentItem enrichmentItem = enrichmentItemListOfNodeIterator.next();
 				List<XFEMElement> interactedElements = enrichmentItem.getInteractedElements();
 				listOfenrichmentItemInteractedElements.add(interactedElements);
 				enrichmentItem.getInteractedElements().clear();
 			}
-		
+
 			stream.defaultWriteObject();
-			
-			//ELEMENTS_THAT_I_BELONG_TO ==> ACTIONS AFTER defaultWriteObject()
+
+			// ELEMENTS_THAT_I_BELONG_TO ==> ACTIONS AFTER defaultWriteObject()
 			hm2.put(XFEMElementNode.ELEMENTS_THAT_I_BELONG_TO, elementsThatIBelongTo);
-			
-			//ENRICHMENT_ITEM_LIST_OF_NODE ==> ACTIONS AFTER defaultWriteObject()
+
+			// ENRICHMENT_ITEM_LIST_OF_NODE ==> ACTIONS AFTER defaultWriteObject()
 			int i = 0;
 			enrichmentItemListOfNodeIterator = enrichmentItemListOfNode.listIterator();
-			while(enrichmentItemListOfNodeIterator.hasNext()){
+			while (enrichmentItemListOfNodeIterator.hasNext()) {
 				EnrichmentItem enrichmentItem = enrichmentItemListOfNodeIterator.next();
 				List<XFEMElement> interactedElements = listOfenrichmentItemInteractedElements.get(i);
 				enrichmentItem.setInteractedElements(interactedElements);
 				i++;
 			}
-		}
-		else
+		} else {
 			stream.defaultWriteObject();
+		}
 	}
-	
-	private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException{
+
+	/**
+	 * @param stream stream.
+	 * @throws IOException exception
+	 * @throws ClassNotFoundException exception
+	 */
+	private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
 		stream.defaultReadObject();
 	}
 

@@ -40,7 +40,7 @@ import javax.swing.JFileChooser;
  */
 public class Teste {
 
-	private String nomearq;
+//	private String nomearq;
 
 	/**
 	 * @param args arguments.
@@ -131,6 +131,50 @@ public class Teste {
 
 		findLineStartingWithString(fi, "%START_VECTOR");
 		String line = "";
+		@SuppressWarnings("unused")
+		int nt = 0;
+		while (!line.startsWith("%END_VECTOR")) {
+			try {
+				line = leLinha(fi);
+				StringTokenizer st = new StringTokenizer(line);
+				nt = st.countTokens();
+				if (!line.startsWith("%END_VECTOR")) {
+					size++;
+					doubleList.add(Double.parseDouble(st.nextToken()));
+				}
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+		}
+		vector = new IVector(size);
+		for (int i = 0; i < vector.getSize(); i++) {
+			vector.setElement(i, (Double) doubleList.toArray()[i]);
+		}
+		return vector;
+	}
+
+	/**
+	 * This method reads a matrix from a *.dat file.
+	 * @param nomearq string
+	 * @return the matrix read
+	 */
+	public static IVector readVector(String nomearq) {
+
+		FileReader fi = null;
+		try {
+			fi = new FileReader(nomearq);
+		} catch (FileNotFoundException e1) {
+			e1.printStackTrace();
+		}
+
+		ArrayList<Double> doubleList = new ArrayList<Double>();
+
+		IVector vector = null;
+		int size = 0;
+
+		findLineStartingWithString(fi, "%START_VECTOR");
+		String line = "";
+		@SuppressWarnings("unused")
 		int nt = 0;
 		while (!line.startsWith("%END_VECTOR")) {
 			try {
@@ -157,49 +201,6 @@ public class Teste {
 	 * 
 	 * @return the matrix read
 	 */
-	public static IVector readVector(String nomearq) {
-
-		FileReader fi = null;
-		try {
-			fi = new FileReader(nomearq);
-		} catch (FileNotFoundException e1) {
-			e1.printStackTrace();
-		}
-		;
-
-		ArrayList<Double> doubleList = new ArrayList<Double>();
-
-		IVector vector = null;
-		int size = 0;
-
-		findLineStartingWithString(fi, "%START_VECTOR");
-		String line = "";
-		int nt = 0;
-		while (!line.startsWith("%END_VECTOR")) {
-			try {
-				line = leLinha(fi);
-				StringTokenizer st = new StringTokenizer(line);
-				nt = st.countTokens();
-				if (!line.startsWith("%END_VECTOR")) {
-					size++;
-					doubleList.add(Double.parseDouble(st.nextToken()));
-				}
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
-		}
-		vector = new IVector(size);
-		for (int i = 0; i < vector.getSize(); i++) {
-			vector.setElement(i, (Double) doubleList.toArray()[i]);
-		}
-		return vector;
-	}
-
-	/**
-	 * This method reads a matrix from a *.dat file
-	 * 
-	 * @return the matrix read
-	 */
 	public static IMatrix readMatrix() {
 		// Asks the user the file to be read
 		String nomearq = readFile();
@@ -214,7 +215,6 @@ public class Teste {
 		} catch (FileNotFoundException e1) {
 			e1.printStackTrace();
 		}
-		;
 
 		ArrayList<Double> doubleList = new ArrayList<Double>();
 
@@ -255,7 +255,7 @@ public class Teste {
 	 * 
 	 * @param fi file
 	 * @return the line
-	 * @throws Exception
+	 * @throws Exception exception
 	 */
 	public static String leLinha(FileReader fi) throws Exception {
 		try {
@@ -267,10 +267,11 @@ public class Teste {
 				ret = fi.read();
 				if (ret != -1) {
 					tc = (char) ret;
-					if (tc == '\n')
+					if (tc == '\n') {
 						achou = true;
-					else
+					} else {
 						temp += tc;
+					}
 				}
 			}
 			return temp;
@@ -281,9 +282,9 @@ public class Teste {
 	} // fim de leLinha
 
 	/**
-	 * This method finds the line starting with the done parameter
+	 * This method finds the line starting with the done parameter.
 	 * 
-	 * @param fi
+	 * @param fi file reader
 	 * @param s parameter to be found
 	 * @return the line
 	 */
@@ -300,6 +301,9 @@ public class Teste {
 		return temp;
 	}
 
+	/**
+	 * @return string.
+	 */
 	public static String readFile() {
 		JFileChooser fileChooser = new JFileChooser();
 		fileChooser = new JFileChooser();

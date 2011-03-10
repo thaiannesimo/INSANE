@@ -30,7 +30,6 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
@@ -38,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
-public abstract class MLFConstitutiveModelFilter extends UnifiedConstitutiveModelFilter implements Serializable {
+public class MLFConstitutiveModelFilter extends UnifiedConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -66,27 +65,5 @@ public abstract class MLFConstitutiveModelFilter extends UnifiedConstitutiveMode
 	public Tensor getComplianceTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		return new Tensor(am.getComplianceTensor(mat.getPs()));
 	}
-	
-	/**
-	 * @param am The analysis model.
-	 * @param mat The material model.
-	 * @param cv The constitutives variables.
-	 * @return the secant tensor.
-	 */
-	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		return this.getElasticTensor(am, mat, cv);
-	}
-	
-	/** Multiple loading function algorithm.
-	 * @param e strain
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @param previous pr
-	 * @throws NoReturnException exception.
-	 */
-	public void multisurfaceClosestPointProjection(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws NoReturnException {
-		
-	} //end of "closest point" method
 	
 }
