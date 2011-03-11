@@ -29,11 +29,8 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.VolumetricMaterial;
 import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -205,13 +202,13 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
 
 		Tensor strainEigenvalues = new Tensor(2);
 		strainEigenvalues.setTensor(values);
-		cv.put(MLFOCMFixedSCPlaneStressFilter.STRAIN_EIGENVALUES, strainEigenvalues);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.STRAIN_EIGENVALUES, strainEigenvalues);
 		
 		IMatrix eigenvectors = new IMatrix(3, 3);
 		eigenvectors = new IMatrix(ievd.getV());
 		eigenvectors.transpose();
 		IMatrix transMatrix = am.getStrainTransformationMatrix(eigenvectors);
-		cv.put(MLFOCMFixedSCPlaneStressFilter.TRANSFORMATION_MATRIX, transMatrix);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.TRANSFORMATION_MATRIX, transMatrix);
 
 		this.unLoadLaw(e, am, mat, cv, previous);
 		

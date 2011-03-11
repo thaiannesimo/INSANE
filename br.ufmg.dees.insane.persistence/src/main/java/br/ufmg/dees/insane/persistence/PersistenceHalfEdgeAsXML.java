@@ -154,7 +154,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	private LinkedList<Edge> edges = new LinkedList<Edge>();
 	private LinkedList<Face> faces = new LinkedList<Face>();
 
-	HashMap<String, HashMap<String, Vertex>> dgGeoMap = new HashMap<String, HashMap<String, Vertex>>();
+	private HashMap<String, HashMap<String, Vertex>> dgGeoMap = new HashMap<String, HashMap<String, Vertex>>();
 
 	// private HalfEdgeDataStructure crossSection;
 
@@ -1124,6 +1124,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							heModel.setValue("Material" + "-" + label, "MazarsDamage");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("VolumetricMaterial")) {
 							heModel.setValue("Material" + "-" + label, "VolumetricMaterial");
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("DeVreeMaterial")) {
+							heModel.setValue("Material" + "-" + label, "DeVreeMaterial");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteCohesiveCrack")) {
 							heModel.setValue("Material" + "-" + label, "ConcreteCohesiveCrack");
 						} else {
@@ -2146,7 +2148,9 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	/**
 	 * This method fill the elements list.
 	 * @param fileName the with data.
-	 * @throws Exception The exception.
+	 * @param root root
+	 * @param ns ns
+	 * @throws Exception exception
 	 */
 	@SuppressWarnings("unchecked")
 	public void fillElementsListFromFile(String fileName, OMElement root, String ns) throws Exception {

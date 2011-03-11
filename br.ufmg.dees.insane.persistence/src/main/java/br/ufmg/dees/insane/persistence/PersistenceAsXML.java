@@ -162,6 +162,7 @@ import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteSun1993;
 import br.ufmg.dees.insane.materialMedia.material.DamageLaw;
+import br.ufmg.dees.insane.materialMedia.material.DeVreeMaterial;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamageLaw;
@@ -1800,6 +1801,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat = new PseudoRankineDamage();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("MazarsDamage")) {
 							mat = new MazarsDamage();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("DeVreeMaterial")) {
+							mat = new DeVreeMaterial();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("BidissipativeMaterial")) {
 							mat = new BidissipativeMaterial();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("VolumetricMaterial")) {
@@ -2360,6 +2363,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.KAPPA_0_D, Double.parseDouble(text));
 						}
+						
+						// Read "<Kr ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Kr"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(DeVreeMaterial.K_R, Double.parseDouble(text));
+						}
 
 						// Read "<E2 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E2"));
@@ -2550,6 +2560,21 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat.setMaterialValues(BidissipativeMaterial.BTH_C, Double.parseDouble(text));
 						}
 
+						// Read "<DeVreeDamageLaw ...>" used in materials DamageLaw
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DeVreeDamageLaw"));
+						if (!(xmlElement == null)) {
+							DamageLaw dl;
+							if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamageLaw")) {
+								dl = new ExponentialDamageLaw();
+							} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialDamageLaw")) {
+								dl = new PolynomialDamageLaw();
+							} else {
+								dl = new ExponentialDamageLaw();
+							}
+							fillDamageLaw(ns, xmlElement, mat, dl);
+							((DeVreeMaterial) mat).setDamageLaw(dl);
+						}
+						
 						// Read "<VolumetricTensionEvolution ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "VolumetricTensionEvolution"));
 						if (!(xmlElement == null)) {
@@ -2684,7 +2709,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 		internalXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "DLim"));
 		if (!(internalXMLElement == null)) {
 			text = internalXMLElement.getText().trim();
-			((PolynomialDamageLaw) dl).setDLim(Double.parseDouble(text));
+			double dlim = Double.parseDouble(text);
+			((PolynomialDamageLaw) dl).setDLim(dlim);
+			dl.setKappa0(dlim);
 		}
 		internalXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "Eeq"));
 		if (!(internalXMLElement == null)) {
@@ -2931,6 +2958,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 											cm = new UCMSingleLoadingFunction();
 											((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Mazars");
 											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("SLFICM_Mazars");
+											((UnifiedConstitutiveModel) cm).setFilter(filter);
+											model.add(cm);
+										}
+									} else if (text.equals("SLFICM_DeVree")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new UCMSingleLoadingFunction();
+											((UnifiedConstitutiveModel) cm).setLabel("SLFICM_DeVree");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("SLFICM_DeVree");
 											((UnifiedConstitutiveModel) cm).setFilter(filter);
 											model.add(cm);
 										}
@@ -3980,6 +4015,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 									cm = new UCMSingleLoadingFunction();
 									((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Mazars");
 									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("SLFICM_Mazars");
+									((UnifiedConstitutiveModel) cm).setFilter(filter);
+									model.add(cm);
+								}
+							} else if (text.equals("SLFICM_DeVree")) {
+								if (model.getConstitutiveModel(text) == null) {
+									cm = new UCMSingleLoadingFunction();
+									((UnifiedConstitutiveModel) cm).setLabel("SLFICM_DeVree");
+									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("SLFICM_DeVree");
 									((UnifiedConstitutiveModel) cm).setFilter(filter);
 									model.add(cm);
 								}
@@ -6312,6 +6355,47 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmMaterial.addChild(elmMatPar);
 				}
 
+				if (material.getMaterialValues().containsKey(DeVreeMaterial.K_R)) {
+					OMElement elmMatPar = fac.createOMElement("Kr", "http://www.dees.ufmg.br", null);
+					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(DeVreeMaterial.K_R))));
+					elmMaterial.addChild(elmMatPar);
+				}
+				
+				if (material instanceof DeVreeMaterial) {
+
+					OMElement elmTensionDamLaw = fac.createOMElement("DeVreeDamageLaw", "http://www.dees.ufmg.br", null);
+					elmTensionDamLaw.addAttribute("class", "" + ((DeVreeMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+					elmMaterial.addChild(elmTensionDamLaw);
+
+					DamageLaw damLaw = ((DeVreeMaterial) material).getDamageLaw();
+					if (damLaw instanceof ExponentialDamageLaw) {
+						OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getAlpha())));
+						elmTensionDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getBetha())));
+						elmTensionDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getKappa())));
+						elmTensionDamLaw.addChild(elmMatPar);
+					}
+					if (damLaw instanceof PolynomialDamageLaw) {
+						OMElement elmMatPar = fac.createOMElement("TLim", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getTLim())));
+						elmTensionDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("DLim", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getDLim())));
+						elmTensionDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("Eeq", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getEeq())));
+						elmTensionDamLaw.addChild(elmMatPar);
+					}
+				}
+				
 				if (material instanceof VolumetricMaterial || material instanceof VolumetricDeviatoricMaterial) {
 
 					// Tension
