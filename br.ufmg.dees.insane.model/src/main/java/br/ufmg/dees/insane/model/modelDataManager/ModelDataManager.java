@@ -37,7 +37,7 @@ public abstract class ModelDataManager {
 	private Model model;
 	
 	/**
-	 * @return the vector containing the average values. 
+	 * Initialize the model data manager.
 	 */
 	public abstract void init();
 

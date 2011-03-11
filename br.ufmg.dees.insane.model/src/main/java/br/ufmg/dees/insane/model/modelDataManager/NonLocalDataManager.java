@@ -34,24 +34,32 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * A class representing a spatial average applied to nonLocalModels, mfreeModels, xfemModel, gfemModels etc.
+ * A class representing a spatial average applied to nonLocalModels, mfreeModels, xfemModel,
+ * gfemModels etc.
  * @author Samuel Silva Penna
  * @since October 2010 (13/10/2010)
  */
-public class NonLocalDataManager extends ModelDataManager{
-	
+public class NonLocalDataManager extends ModelDataManager {
+
 	private double dimL;
-	
-	public NonLocalDataManager(){	
-		
+
+	/**
+	 * The constructor of this class..
+	 */
+	public NonLocalDataManager() {
+
 	}
-	
-	public NonLocalDataManager(FemModel model){	
+
+	/**
+	 * The constructor of this class.
+	 * @param model fem model.
+	 */
+	public NonLocalDataManager(FemModel model) {
 		this.setModel(model);
 	}
 
 	/**
-	 * @return the vector containing the average values.
+	 * Initialize.
 	 */
 	public void init() {
 		// computing the nonlocal domain of each degeneration.
@@ -97,5 +105,5 @@ public class NonLocalDataManager extends ModelDataManager{
 	public void setDimL(double dimL) {
 		this.dimL = dimL;
 	}
-	
+
 }

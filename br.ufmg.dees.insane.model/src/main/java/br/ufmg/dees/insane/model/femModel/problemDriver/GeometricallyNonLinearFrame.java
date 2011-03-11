@@ -69,7 +69,7 @@ public class GeometricallyNonLinearFrame extends Frame {
 	}
 
 	/**
-	 * Returns the element transformation matrix
+	 * Returns the element transformation matrix.
 	 * @param e the element
 	 * @return the transformation matrix
 	 */
@@ -103,8 +103,8 @@ public class GeometricallyNonLinearFrame extends Frame {
 	}
 
 	/**
-	 * @param e
-	 * @return
+	 * @param e element
+	 * @return matrix
 	 */
 	private IMatrix getUpdatedCartesianNodalCoordsMatrix(Element e) {
 
@@ -147,6 +147,7 @@ public class GeometricallyNonLinearFrame extends Frame {
 		return (cN);
 	}
 
+	/** {@inheritDoc} */
 	public IVector getF(Element e) {
 
 		FrameElement e1 = (FrameElement) e;
@@ -166,10 +167,10 @@ public class GeometricallyNonLinearFrame extends Frame {
 		// calculo de un com o comprimento "l" !!ATUALIZADO!!
 		double ua = deltaUConfigurationC1.getElement(0);
 		double va = deltaUConfigurationC1.getElement(1);
-		double fi_a = deltaUConfigurationC1.getElement(2);
+		double fiA = deltaUConfigurationC1.getElement(2);
 		double ub = deltaUConfigurationC1.getElement(3);
 		double vb = deltaUConfigurationC1.getElement(4);
-		double fi_b = deltaUConfigurationC1.getElement(5);
+		double fiB = deltaUConfigurationC1.getElement(5);
 
 		// double l = e1.getPropertiesArray()[0];
 		double l = this.getUpdatedLength(e1);
@@ -179,8 +180,8 @@ public class GeometricallyNonLinearFrame extends Frame {
 		if (xBarra != 0.0) {
 			tetaR = Math.atan((yBarra) / (xBarra));
 		}
-		double tetaA = fi_a - tetaR;
-		double tetaB = fi_b - tetaR;
+		double tetaA = fiA - tetaR;
+		double tetaB = fiB - tetaR;
 		double uB = (1 / (2 * l)) * ((2 * l) * (ub - ua) + Math.pow((ub - ua), 2) + Math.pow((vb - va), 2));
 
 		un.setElement(0, 0);
@@ -227,7 +228,10 @@ public class GeometricallyNonLinearFrame extends Frame {
 		return globalInternalForce;
 	}
 
-	// retorna matriz de rigidez elastica global
+	/**
+	 * @param e elem
+	 * @return
+	 */
 	private IMatrix getKE(Element e) {
 
 		FrameElement e1 = (FrameElement) e;
