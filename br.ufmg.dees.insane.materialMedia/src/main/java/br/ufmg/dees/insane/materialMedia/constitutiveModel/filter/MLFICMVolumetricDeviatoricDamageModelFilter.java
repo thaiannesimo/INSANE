@@ -38,12 +38,11 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * This class represents a smeared cracking fixed direction constitutive model with multiples
- * loading functions.
+ * This class represents a constitutive model with multiples loading functions.
  * @author Samuel Silva Penna
  * @since 01/02/2011
  */
-public class MLFICMVolumetricDeviatoricDamageModelFilter extends OrthotropicConstitutiveModelFilter implements Serializable {
+public class MLFICMVolumetricDeviatoricDamageModelFilter extends MLFConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
