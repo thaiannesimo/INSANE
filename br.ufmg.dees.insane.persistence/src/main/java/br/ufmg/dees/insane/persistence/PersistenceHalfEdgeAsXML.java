@@ -1,5 +1,4 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
  *
  * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
@@ -1126,6 +1125,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 							heModel.setValue("Material" + "-" + label, "VolumetricMaterial");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("DeVreeMaterial")) {
 							heModel.setValue("Material" + "-" + label, "DeVreeMaterial");
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("LemaitreChabocheMaterial")) {
+							heModel.setValue("Material" + "-" + label, "LemaitreChabocheMaterial");
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteCohesiveCrack")) {
 							heModel.setValue("Material" + "-" + label, "ConcreteCohesiveCrack");
 						} else {
