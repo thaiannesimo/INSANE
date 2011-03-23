@@ -283,8 +283,14 @@ public abstract class ProblemDriver implements Serializable {
 		if (s.equals("FrameGeometricallyNonLinear")) {
 			return new FrameGeometricallyNonLinear();
 		}
-		if (s.equals("GeometricallyNonLinearFrame")) {
-			return new GeometricallyNonLinearFrame();
+		if (s.equals("GeometricallyNonLinearPlaneFrameModel1")) {
+			return new GeometricallyNonLinearPlaneFrameModel1();
+		}
+		if (s.equals("GeometricallyNonLinearPlaneFrameModel2")) {
+			return new GeometricallyNonLinearPlaneFrameModel2();
+		}
+		if (s.equals("GeometricallyNonLinearPlaneFrameModel3")) {
+			return new GeometricallyNonLinearPlaneFrameModel3();
 		}
 		if (s.equals("GeometricallyNonLinearTL")) {
 			return new GeometricallyNonLinearTL();

@@ -3936,7 +3936,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							}
 							elm = new FrameElement();
 							elm.setShape(model.getShape("LinearCubic1DCart"));
-							elm.setMyProblemDriver(new GeometricallyNonLinearFrame());
+							elm.setMyProblemDriver(model.getProblemDriver());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.XFEMElement.XFEMTriangular.XFEMElementT6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMElementT6")) {
 							if (model.getShape("T6") == null) {
 								shp = new T6();
