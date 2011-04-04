@@ -64,16 +64,16 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor strainTensor = (Tensor)cv.get(SLFICMDeVree.STRAIN_TENSOR);
-		double k = ((DeVreeMaterial)mat).getMaterialValues(DeVreeMaterial.K_R);
-		double v = ((DeVreeMaterial)mat).getMaterialValues(Material.POISSON);
-		double tre = strainTensor.getValue(1, 1)+strainTensor.getValue(2, 2)+strainTensor.getValue(3, 3);
-		
+		Tensor strainTensor = (Tensor) cv.get(SLFICMDeVree.STRAIN_TENSOR);
+		double k = ((DeVreeMaterial) mat).getMaterialValues(DeVreeMaterial.K_R);
+		double v = ((DeVreeMaterial) mat).getMaterialValues(Material.POISSON);
+		double tre = strainTensor.getValue(1, 1) + strainTensor.getValue(2, 2) + strainTensor.getValue(3, 3);
+
 		Tensor delta = new Tensor(2);
 		delta.setElement(0, 0, 1.0);
 		delta.setElement(1, 1, 1.0);
 		delta.setElement(2, 2, 1.0);
-		
+
 		Tensor e = new Tensor(2);
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
@@ -83,21 +83,17 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 		}
 
 		double je = 0.5 * e.ijDOTij(e).getValue();
-		
+
 		Tensor n = new Tensor(2);
-		if(je!=0.0&&tre!=0.0){
-			for(int i=1;i<=3;i++){
-				for(int j=1;j<=3;j++){
-					double value = ((k - 1.0) / (2.0 * k * (1.0 - v))) * delta.getValue(i, j) 
-							+ 0.5 * (1.0 / (2.0 * k)) * (Math.pow(Math.pow(((k - 1.0)/(1.0 - 2.0 * v))*tre, 2) 
-							+ ((6.0 * k) / Math.pow(1.0 + v, 2)) * je,-0.5)) 
-							* (Math.pow(((k - 1.0) / (1.0 - 2.0 * v)), 2) * 2.0 * tre * delta.getValue(i, j)
-							+ ((6.0 * k) / (Math.pow(1.0 + v, 2))) * e.getValue(i, j));
+		if (je != 0.0 && tre != 0.0) {
+			for (int i = 1; i <= 3; i++) {
+				for (int j = 1; j <= 3; j++) {
+					double value = ((k - 1.0) / (2.0 * k * (1.0 - v))) * delta.getValue(i, j) + 0.5 * (1.0 / (2.0 * k)) * (Math.pow(Math.pow(((k - 1.0) / (1.0 - 2.0 * v)) * tre, 2) + ((6.0 * k) / Math.pow(1.0 + v, 2)) * je, -0.5)) * (Math.pow(((k - 1.0) / (1.0 - 2.0 * v)), 2) * 2.0 * tre * delta.getValue(i, j) + ((6.0 * k) / (Math.pow(1.0 + v, 2))) * e.getValue(i, j));
 					n.setValue(i, j, value);
 				}
 			}
 		}
-		
+
 		return n;
 	}
 
@@ -116,15 +112,15 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 	 * @return eqv strain
 	 */
 	private double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
-		double k = ((DeVreeMaterial)mat).getMaterialValues(DeVreeMaterial.K_R);
-		double v = ((DeVreeMaterial)mat).getMaterialValues(Material.POISSON);
-		double tre = strainTensor.getValue(1, 1)+strainTensor.getValue(2, 2)+strainTensor.getValue(3, 3);
-		
+		double k = ((DeVreeMaterial) mat).getMaterialValues(DeVreeMaterial.K_R);
+		double v = ((DeVreeMaterial) mat).getMaterialValues(Material.POISSON);
+		double tre = strainTensor.getValue(1, 1) + strainTensor.getValue(2, 2) + strainTensor.getValue(3, 3);
+
 		Tensor delta = new Tensor(2);
 		delta.setElement(0, 0, 1.0);
 		delta.setElement(1, 1, 1.0);
 		delta.setElement(2, 2, 1.0);
-		
+
 		Tensor e = new Tensor(2);
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
@@ -134,9 +130,7 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 		}
 
 		double je = 0.5 * e.ijDOTij(e).getValue();
-		double value = ((k - 1.0) / (2.0 * k * (1.0 - 2.0 * v))) * tre 
-						+ ((1.0 / (2.0 * k)) * Math.sqrt(((Math.pow(k - 1.0, 2)) / (Math.pow(1.0 - 2.0 * v, 2))) * Math.pow(tre, 2) 
-						+ ((6.0 * k) / (Math.pow(1.0 + v, 2))) * je));
+		double value = ((k - 1.0) / (2.0 * k * (1.0 - 2.0 * v))) * tre + ((1.0 / (2.0 * k)) * Math.sqrt(((Math.pow(k - 1.0, 2)) / (Math.pow(1.0 - 2.0 * v, 2))) * Math.pow(tre, 2) + ((6.0 * k) / (Math.pow(1.0 + v, 2))) * je));
 		return value;
 	}
 
@@ -145,7 +139,7 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 		Tensor strainTensor = new Tensor(2);
 		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
 		cv.put(SLFICMDeVree.STRAIN_TENSOR, strainTensor);
-		
+
 		double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
 		cv.put(SLFICMDeVree.EQUIVALENT_STRAIN, eqvs);
 
@@ -174,7 +168,7 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 		double curSDAMAGE = (Double) cv.get(SLFICMDeVree.SDAMAGE);
 		double curTDAMAGE = (Double) cv.get(SLFICMDeVree.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFICMDeVree.SDAMAGE);
-		
+
 		double k0 = ((DeVreeMaterial) mat).getDamageLaw().getKappa0();
 		double kcur = (Double) cv.get(SLFICMDeVree.KAPPA);
 		double kprev = (Double) previous.get(SLFICMDeVree.KAPPA);

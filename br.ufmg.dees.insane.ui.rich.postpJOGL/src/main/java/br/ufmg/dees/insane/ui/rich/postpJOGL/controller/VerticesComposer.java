@@ -144,7 +144,7 @@ public class VerticesComposer implements Composable {
 	 * @param drawable drawable.
 	 */
 	private void drawVertices(GLAutoDrawable drawable) {
-		double delta = ((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit() / 2.0;
+		double delta = ((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().getDrawUnit() / 200.0;
 		GL gl = drawable.getGL();
 		for (int i = 0; i < verticesDraw.size(); i++) {
 			PointDraw pD = (PointDraw) verticesDraw.get(i);

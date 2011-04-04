@@ -89,7 +89,7 @@ public class MLFOCMFixedSCSolidFilter extends OrthotropicConstitutiveModelFilter
 
 	/** Constructs this Constitutive Model. */
 	public MLFOCMFixedSCSolidFilter() {
-
+		this.setSymmetrized(true);
 	}
 
 	/** {@inheritDoc} */

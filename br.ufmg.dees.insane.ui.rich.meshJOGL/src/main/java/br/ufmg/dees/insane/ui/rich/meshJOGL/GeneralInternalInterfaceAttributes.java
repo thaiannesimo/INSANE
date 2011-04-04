@@ -536,7 +536,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 			d = h;
 		}
 		
-		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 60.0);
+		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 100.0);
 		
 		//Setting visible the defaut load combination
 		if (!((AttributesViewState) ((IViewJOGL) this.view).getViewStateJOGL()).getVisibleLoads().containsKey("LoadCombination1")) {

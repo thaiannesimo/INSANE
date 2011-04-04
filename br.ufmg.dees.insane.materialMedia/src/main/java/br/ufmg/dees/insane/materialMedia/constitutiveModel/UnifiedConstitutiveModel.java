@@ -40,6 +40,8 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCP
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCSolidFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMKirchhoffPlateFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMReissnerMindlinPlateFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodynamicalForceDamageModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodynamicalForceEPTFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMDeVree;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMJu;
@@ -278,8 +280,6 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			return filter;
 		} else if (constModel.equals("SLFICM_NeilsenSchreyer")) {
 
-		} else if (constModel.equals("SLFICM_Lemaitre")) {
-
 		} else if (constModel.equals("SLFICM_Mazars")) {
 			filter = new SLFICMMazars();
 			return filter;
@@ -301,7 +301,21 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if (constModel.equals("SLFICM_ReissnerMindlin_Plate")) {
 			filter = new SLFICMReissnerMindlinPlate();
 			return filter;
-		} else if (constModel.equals("SLFOCM_PseudoRankine_PlaneStress")) {
+		} 
+		
+		
+		
+		else if (constModel.equals("MLFOCM_Themodynamical_Force_Damage")) {
+			filter = new MLFOCMThemodynamicalForceDamageModelFilter();
+			return filter;
+		} 
+		else if (constModel.equals("MLFOCM_Themodynamical_Force_Damage_PlaneStress")) {
+			filter = new MLFOCMThemodynamicalForceEPTFilter();
+			return filter;
+		}
+		
+		
+		else if (constModel.equals("SLFOCM_PseudoRankine_PlaneStress")) {
 			filter = new SLFOCMPseudoRankinePlaneStress();
 			return filter;
 		} else if (constModel.equals("SLFOCM_PseudoRankine_PlaneStrain")) {

@@ -78,7 +78,7 @@ public class MLFOCMKirchhoffPlateFilter extends OrthotropicConstitutiveModelFilt
 
 	/** Constructs this Constitutive Model. */
 	public MLFOCMKirchhoffPlateFilter() {
-
+		this.setSymmetrized(true);
 	}
 
 	/**

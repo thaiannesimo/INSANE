@@ -79,7 +79,7 @@ public class MLFOCMReissnerMindlinPlateFilter extends OrthotropicConstitutiveMod
 
 	/** Constructs this Constitutive Model. */
 	public MLFOCMReissnerMindlinPlateFilter() {
-
+		this.setSymmetrized(true);
 	}
 
 	/**

@@ -87,7 +87,7 @@ public class MLFOCMFixedSCPlaneStrainFilter extends OrthotropicConstitutiveModel
 
 	/** Constructs this Constitutive Model. */
 	public MLFOCMFixedSCPlaneStrainFilter() {
-
+		this.setSymmetrized(true);
 	}
 
 	/** {@inheritDoc} */

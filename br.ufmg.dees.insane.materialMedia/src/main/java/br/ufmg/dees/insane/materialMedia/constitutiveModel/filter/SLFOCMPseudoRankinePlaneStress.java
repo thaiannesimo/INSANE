@@ -55,36 +55,32 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 
 	/** {@inheritDoc} */
 	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor i = (Tensor) cv.get(SLFOCMPseudoRankinePlaneStress.INTEGRITY_TENSOR);
-		double fi1 = i.getElement(0, 0);
-		double fi2 = i.getElement(1, 1);
 		double e0 = mat.getMaterialValues(PseudoRankineDamage.ELASTICITY);
 		double v = mat.getMaterialValues(PseudoRankineDamage.POISSON);
-		double coef = e0 / (1.0 - (v * v));
+		double coef = v * e0 / ((1.0 - v * v));
+		double g0 = e0 / (2.0 * (1.0 + v));
+
+		Tensor fi = (Tensor) cv.get(SLFOCMPseudoRankine.INTEGRITY_TENSOR);
 		Tensor secantTensor = new Tensor(4);
-		secantTensor.setElement(0, 0, fi1 * fi1 * coef);
-		secantTensor.setElement(1, 1, fi1 * fi2 * v * coef);
-		secantTensor.setElement(3, 3, fi2 * fi1 * v * coef);
-		secantTensor.setElement(4, 4, fi2 * fi2 * coef);
-
-		double g0 = (e0) / (2.0 * (1.0 + v));
-		double g12 = fi1 * fi2 * g0;
-		// double betha = mat.getMaterialValues(FractureMechanicsBasedMaterials.BTH);
-		// if(g12<g0*betha){
-		// g12 = g0*betha;
-		// }
-
-		secantTensor.setElement(0, 4, g12);
-		secantTensor.setElement(1, 3, g12);
-		secantTensor.setElement(3, 1, g12);
-		secantTensor.setElement(4, 0, g12);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				for (int k = 1; k <= 3; k++) {
+					for (int l = 1; l <= 3; l++) {
+						double value = coef * fi.getValue(i, j) * fi.getValue(k, l) 
+						+ g0 * (fi.getValue(i, k) * fi.getValue(j, l) + fi.getValue(i, l) * fi.getValue(j, k));
+						secantTensor.setValue(i, j, k, l, value);
+					}
+				}
+			}
+		}
+				
 		return secantTensor;
 	}
 
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor m = this.getStiffnessInelasticGrad(am, mat, cv);
-		m.scale(-1.0);
+		// m.scale(-1.0);
 		// return this.getSecantTensor(am, mat, cv).ijklDOTkl(m);
 		return m;
 	}
@@ -111,7 +107,6 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 		w.setValue(3, 3, Math.sqrt(fi.getValue(3, 3)));
 
 		Tensor dCdL = new Tensor(6);
-
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
 				for (int k = 1; k <= 3; k++) {
@@ -129,10 +124,12 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 		}
 
 		Tensor fGrad = this.getFGrad(am, mat, cv);
-		Tensor aux = fGrad.nmDOTnmijkl(dCdL);
+//		Tensor aux = fGrad.nmDOTnmijkl(dCdL);
+		Tensor aux = dCdL.pqijklDOTpq(fGrad);
 
 		Tensor str = (Tensor) cv.get(SLFOCMPseudoRankine.EFF_STRESS_EIGENVALUES);
 		Tensor m = aux.ijklDOTkl(str);
+//		m.scale(0.0);
 
 		return m;
 	}

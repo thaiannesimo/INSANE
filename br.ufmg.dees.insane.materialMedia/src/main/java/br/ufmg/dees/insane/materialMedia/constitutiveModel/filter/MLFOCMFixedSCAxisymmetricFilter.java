@@ -88,7 +88,7 @@ public class MLFOCMFixedSCAxisymmetricFilter extends OrthotropicConstitutiveMode
 
 	/** Constructs this Constitutive Model. */
 	public MLFOCMFixedSCAxisymmetricFilter() {
-
+		this.setSymmetrized(true);
 	}
 
 	/** {@inheritDoc} */

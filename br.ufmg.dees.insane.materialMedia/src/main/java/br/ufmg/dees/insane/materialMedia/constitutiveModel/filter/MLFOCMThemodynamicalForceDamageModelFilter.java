@@ -31,6 +31,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.ThermoForceMaterial;
 import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -44,10 +45,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveModelFilter implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-
-	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
-
-	public static final String STRESS_TENSOR = "STRESS_TENSOR";
 
 	/** The strain eigenvalues matrix. */
 	public static final String STRAIN_EIGENVALUES = "STRAIN_EIGENVALUES";
@@ -101,8 +98,16 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
 		double v = mat.getMaterialValues(Material.POISSON);
 		double g0 = e0 / (2.0 * (1.0 + v));
 		double lambda = e0 / ((1.0 + v) * (1.0 - 2.0 * v));
-		Tensor fi = (Tensor) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.INTEGRITY);
-
+		
+		double w1 = (Double) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.W_1);
+		double w2 = (Double) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.W_2);
+		double w3 = (Double) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.W_3);
+	
+		Tensor fi = new Tensor(2);
+		fi.setValue(1, 1, Math.sqrt(1.0 - w1));
+		fi.setValue(2, 2, Math.sqrt(1.0 - w2));
+		fi.setValue(3, 3, Math.sqrt(1.0 - w3));
+		
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
 				for (int k = 1; k <= 3; k++) {
@@ -127,7 +132,15 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
 		double v = mat.getMaterialValues(Material.POISSON);
 		double g0 = e0 / (2.0 * (1.0 + v));
 		double lambda = e0 / ((1.0 + v) * (1.0 - 2.0 * v));
-		Tensor fi = (Tensor) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.INTEGRITY);
+
+		double w1 = (Double) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.W_1);
+		double w2 = (Double) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.W_2);
+		double w3 = (Double) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.W_3);
+	
+		Tensor fi = new Tensor(2);
+		fi.setValue(1, 1, Math.sqrt(1.0 - w1));
+		fi.setValue(2, 2, Math.sqrt(1.0 - w2));
+		fi.setValue(3, 3, Math.sqrt(1.0 - w3));
 
 		Tensor delta = new Tensor(2);
 		delta.setElement(0, 0, 1.0);
@@ -168,12 +181,10 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor stress = (Tensor) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.STRESS_EIGENVALUES);
-
 		Tensor n = new Tensor(3);
-		n.setValue(1, 1, 1, stress.getValue(1, 1));
-		n.setValue(2, 1, 1, stress.getValue(2, 2));
-		n.setValue(3, 1, 1, stress.getValue(3, 3));
-
+		n.setValue(1, 1, 1, 0.5 * stress.getValue(1, 1));
+		n.setValue(2, 2, 2, 0.5 * stress.getValue(2, 2));
+		n.setValue(3, 3, 3, 0.5 * stress.getValue(3, 3));
 		return n;
 	}
 
@@ -183,9 +194,16 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
 		double dw1dk1 = (Double) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.DW_1);
 		double dw2dk2 = (Double) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.DW_2);
 		double dw3dk3 = (Double) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.DW_3);
-		h.setElement(0, 0, dw1dk1);
-		h.setElement(1, 1, dw2dk2);
-		h.setElement(2, 2, dw3dk3);
+		double w1 = (Double) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.W_1);
+		double w2 = (Double) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.W_2);
+		double w3 = (Double) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.W_3);
+		Tensor fi = new Tensor(2);
+		fi.setValue(1, 1, Math.sqrt(1.0 - w1));
+		fi.setValue(2, 2, Math.sqrt(1.0 - w2));
+		fi.setValue(3, 3, Math.sqrt(1.0 - w3));
+		h.setElement(0, 0, dw1dk1 * 0.5 * (1.0 / fi.getValue(1, 1)));
+		h.setElement(1, 1, dw2dk2 * 0.5 * (1.0 / fi.getValue(2, 2)));
+		h.setElement(2, 2, dw3dk3 * 0.5 * (1.0 / fi.getValue(3, 3)));
 		return h;
 	}
 
@@ -193,7 +211,6 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor strain = new Tensor(2);
 		strain.setTensor(am.getActiveInternalVariablesTensor(e));
-		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.STRAIN_TENSOR, strain);
 		
 		IMatrix aux = am.getActiveInternalVariablesTensor(e);
 		// aux.trim(2, 2); //valido para ept.
@@ -215,17 +232,6 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
 		Tensor stressEigenvalues = this.getSecantTensor(am, mat, cv).ijklDOTkl(strainEigenvalues);
 		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.STRESS_EIGENVALUES, stressEigenvalues);
 		
-		//calcular as forças termodinamicas modificadas.
-		
-		Tensor y = new Tensor(2);
-		for (int i = 1; i <= 3; i++) {
-			for (int j = 1; j <= 3; j++) {
-				double value = 0.5 * strainEigenvalues.getValue(i, j) * stressEigenvalues.getValue(i, j);
-				y.setValue(i, j, value);
-			}
-		}
-		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.THERMODYNAMIC_FORCES, y);
-		
 	}
 
 	/**
@@ -242,131 +248,237 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
 		double e1 = strainEigenvalues.getValue(1, 1);
 		double e2 = strainEigenvalues.getValue(2, 2);
 		double e3 = strainEigenvalues.getValue(3, 3);
+		
+		double d1 = ((ThermoForceMaterial) mat).getSecantDamage(e1);
+		double d2 = ((ThermoForceMaterial) mat).getSecantDamage(e2);
+		double d3 = ((ThermoForceMaterial) mat).getSecantDamage(e3);
+		double dT1 = ((ThermoForceMaterial) mat).getTangentDamage(e1);
+		double dT2 = ((ThermoForceMaterial) mat).getTangentDamage(e2);
+		double dT3 = ((ThermoForceMaterial) mat).getTangentDamage(e3);
+		
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.W_1, d1);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.W_2, d2);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.W_3, d3);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_1, dT1);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_2, dT2);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_3, dT3);
+		
+		Tensor y = this.getModifiedThermoForces(am, mat, cv);
+		double kCur1 = y.getValue(1, 1);
+		double kCur2 = y.getValue(2, 2);
+		double kCur3 = y.getValue(3, 3);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.THERMODYNAMIC_FORCES, y);
+		
+		Tensor yPrev = (Tensor) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.THERMODYNAMIC_FORCES);
+		double kPrev1 = yPrev.getValue(1, 1);
+		double kPrev2 = yPrev.getValue(2, 2);
+		double kPrev3 = yPrev.getValue(3, 3);
+		
+		double k = ((ThermoForceMaterial) mat).getDamageLaw().getKappa0();
+		double k0 = 0.5 * mat.getMaterialValues(Material.ELASTICITY) * k * k;
 
-//		double wp = ((VolumetricMaterial) mat).getSecantVolumetricTensionDamage(trp);
-//		double wn = ((VolumetricMaterial) mat).getSecantVolumetricCompressionDamage(-trn);
-//		double dwpdkp = ((VolumetricMaterial) mat).getTangentVolumetricTensionDamage(trp);
-//		double dwndkn = ((VolumetricMaterial) mat).getTangentVolumetricCompressionDamage(-trn);
-//
-//		double kpCur = (Double) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_P);
-//		double knCur = (Double) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_N);
-//		double kpPrev = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_P);
-//		double knPrev = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_N);
-//
-//		double k0P = ((VolumetricMaterial) mat).getVolumetricTensionLaw().getKappa0();
-//		double k0N = ((VolumetricMaterial) mat).getVolumetricCompressionLaw().getKappa0();
-//
-//		if (Math.abs(trp - kpCur) > 0.00000001) {
-//			kpCur = trp;
-//		}
-//		if (Math.abs(trn) > Math.abs(knCur)) {
-//			knCur = trn;
-//		}
-//		if (kpCur < k0P) {
-//			kpCur = k0P;
-//		}
-//		if (Math.abs(knCur) < k0N) {
-//			knCur = -k0N;
-//		}
-//
-//		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_P, kpCur);
-//		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_N, knCur);
-//
-//		double ft = trp - kpCur;
-//		if (Math.abs(ft) < 0.00000001) {
-//			ft = 0.0;
-//		}
-//		double ftp = ft - (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_P);
-//		double ktp = kpCur - kpPrev;
-//		if (ft <= 0.000000001 && ktp == 0.0 && ftp >= 0.0 && kpCur == k0P) {
-//			// Elastic behavior
-//			wp = ((VolumetricMaterial) mat).getSecantVolumetricTensionDamage(trp);
-//			dwpdkp = ((VolumetricMaterial) mat).getTangentVolumetricTensionDamage(trp);
-//		} else if (ft == 0.0 && ktp >= 0.0 && ftp == 0.0 || ft == 0.0 && ktp >= 0.0 && ftp > 0.0) {
-//			// Loading with damage
-//			wp = ((VolumetricMaterial) mat).getSecantVolumetricTensionDamage(trp);
-//			dwpdkp = ((VolumetricMaterial) mat).getTangentVolumetricTensionDamage(trp);
-//		} else if (ft <= 0.0 && ktp == 0.0 && ftp < 0.0) {
-//			// Unloading
-//			wp = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_P);
-//			dwpdkp = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.DW_P);
-//		} else if (ft <= 0.000000001 && ktp == 0.0 && ftp > 0.0 && kpCur != k0P) {
-//			// Reloading
-//			wp = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_P);
-//			dwpdkp = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.DW_P);
-//		} else {
-//			wp = ((VolumetricMaterial) mat).getSecantVolumetricTensionDamage(trp);
-//			dwpdkp = ((VolumetricMaterial) mat).getTangentVolumetricTensionDamage(trp);
-//		}
-//
-//		double fc = Math.abs(trn) - Math.abs(knCur);
-//		double fcp = fc - (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_N);
-//		double kcp = Math.abs(knCur) - Math.abs(knPrev);
-//		if (fc <= 0.0 && kcp == 0.0 && fcp >= 0.0 && Math.abs(knCur) == k0N) {
-//			// Elastic behavior
-//			wp = ((VolumetricMaterial) mat).getSecantVolumetricTensionDamage(trp);
-//			dwpdkp = ((VolumetricMaterial) mat).getTangentVolumetricTensionDamage(trp);
-//		} else if (fc == 0.0 && kcp >= 0.0 && fcp == 0.0 || fc == 0.0 && kcp >= 0.0 && fcp > 0.0) {
-//			// Loading with damage
-//			wn = ((VolumetricMaterial) mat).getSecantVolumetricCompressionDamage(-trn);
-//			dwndkn = ((VolumetricMaterial) mat).getTangentVolumetricCompressionDamage(-trn);
-//		} else if (fc <= 0.0 && kcp == 0.0 && fcp < 0.0) {
-//			// Unloading
-//			wn = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_N);
-//			dwndkn = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.DW_N);
-//		} else if (fc <= 0.0 && kcp == 0.0 && fcp > 0.0 && Math.abs(knCur) != k0N) {
-//			// Reloading
-//			wn = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_N);
-//			dwndkn = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.DW_N);
-//		} else {
-//			wn = ((VolumetricMaterial) mat).getSecantVolumetricCompressionDamage(-trn);
-//			dwndkn = ((VolumetricMaterial) mat).getTangentVolumetricCompressionDamage(-trn);
-//		}
-//
-//		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.W_P, wp);
-//		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.W_N, wn);
-//		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_P, dwpdkp);
-//		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_N, dwndkn);
+		if (kCur1 < k0) {
+			kCur1 = k0;
+		}
+		if (kCur2 < k0) {
+			kCur2 = k0;
+		}
+		if (kCur3 < k0) {
+			kCur3 = k0;
+		}
+		
+		double kappa1 = (Double) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_1);
+		double kappa2 = (Double) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_2);
+		double kappa3 = (Double) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_3);
+		
+		if (kCur1 < kappa1) {
+			kCur1 = kappa1;
+		}
+		if (kCur2 < kappa2) {
+			kCur2 = kappa2;
+		}
+		if (kCur3 < kappa3) {
+			kCur3 = kappa3;
+		}
+
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_1, kappa1);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_2, kappa2);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_3, kappa3);
+		
+		//Direction 1
+		double f1 = y.getValue(1, 1) - kCur1;
+		if (Math.abs(f1) < 0.00000001) {
+			f1 = 0.0;
+		}
+		double f1p = f1 - (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_1);
+		double k1p = kCur1 - kPrev1;
+		if (Math.abs(k1p) < 0.00000001) {
+			k1p = 0.0;
+		}
+		if (f1 <= 0.000000001 && k1p == 0.0 && f1p >= 0.0 && kCur1 == k0) {
+			// Elastic behavior
+			d1 = ((ThermoForceMaterial) mat).getSecantDamage(e1);
+			dT1 = ((ThermoForceMaterial) mat).getTangentDamage(e1);
+		} else if (f1 == 0.0 && k1p >= 0.0 && f1p == 0.0 || f1 == 0.0 && k1p >= 0.0 && f1p > 0.0) {
+			// Loading with damage
+			d1 = ((ThermoForceMaterial) mat).getSecantDamage(e1);
+			dT1 = ((ThermoForceMaterial) mat).getTangentDamage(e1);
+		} else if (f1 <= 0.0 && k1p == 0.0 && f1p < 0.0) {
+			// Unloading
+			d1 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_1);
+			dT1 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_1);
+		} else if (f1 <= 0.000000001 && k1p == 0.0 && f1p > 0.0 && kCur1 != k0) {
+			// Reloading
+			d1 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_1);
+			dT1 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_1);
+		} else {
+			d1 = ((ThermoForceMaterial) mat).getSecantDamage(e1);
+			dT1 = ((ThermoForceMaterial) mat).getTangentDamage(e1);
+		}
+
+		//Direction2
+		double f2 = y.getValue(2, 2) - kCur2;
+		if (Math.abs(f2) < 0.00000001) {
+			f2 = 0.0;
+		}
+		double f2p = f2 - (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_2);
+		double k2p = kCur2 - kPrev2;
+		if (Math.abs(k2p) < 0.00000001) {
+			k2p = 0.0;
+		}
+		if (f2 <= 0.000000001 && k2p == 0.0 && f2p >= 0.0 && kCur2 == k0) {
+			// Elastic behavior
+			d2 = ((ThermoForceMaterial) mat).getSecantDamage(e2);
+			dT2 = ((ThermoForceMaterial) mat).getTangentDamage(e2);
+		} else if (f2 == 0.0 && k2p >= 0.0 && f2p == 0.0 || f2 == 0.0 && k2p >= 0.0 && f2p > 0.0) {
+			// Loading with damage
+			d2 = ((ThermoForceMaterial) mat).getSecantDamage(e2);
+			dT2 = ((ThermoForceMaterial) mat).getTangentDamage(e2);
+		} else if (f2 <= 0.0 && k2p == 0.0 && f2p < 0.0) {
+			// Unloading
+			d2 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_2);
+			dT2 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_2);
+		} else if (f2 <= 0.000000001 && k2p == 0.0 && f2p > 0.0 && kCur2 != k0) {
+			// Reloading
+			d2 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_2);
+			dT2 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_2);
+		} else {
+			d2 = ((ThermoForceMaterial) mat).getSecantDamage(e2);
+			dT2 = ((ThermoForceMaterial) mat).getTangentDamage(e2);
+		}
+
+		//Direction3
+		double f3 = y.getValue(3, 3) - kCur3;
+		if (Math.abs(f3) < 0.00000001) {
+			f3 = 0.0;
+		}
+		double f3p = f3 - (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_3);
+		double k3p = kCur3 - kPrev3;
+		if (Math.abs(k3p) < 0.00000001) {
+			k3p = 0.0;
+		}
+		if (f3 <= 0.000000001 && k3p == 0.0 && f3p >= 0.0 && kCur3 == k0) {
+			// Elastic behavior
+			d3 = ((ThermoForceMaterial) mat).getSecantDamage(e3);
+			dT3 = ((ThermoForceMaterial) mat).getTangentDamage(e3);
+		} else if (f3 == 0.0 && k3p >= 0.0 && f3p == 0.0 || f3 == 0.0 && k3p >= 0.0 && f3p > 0.0) {
+			// Loading with damage
+			d3 = ((ThermoForceMaterial) mat).getSecantDamage(e3);
+			dT3 = ((ThermoForceMaterial) mat).getTangentDamage(e3);
+		} else if (f3 <= 0.0 && k3p == 0.0 && f3p < 0.0) {
+			// Unloading
+			d3 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_3);
+			dT3 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_3);
+		} else if (f3 <= 0.000000001 && k3p == 0.0 && f3p > 0.0 && kCur3 != k0) {
+			// Reloading
+			d3 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_3);
+			dT3 = (Double) previous.get(MLFOCMThemodynamicalForceDamageModelFilter.W_3);
+		} else {
+			d3 = ((ThermoForceMaterial) mat).getSecantDamage(e3);
+			dT3 = ((ThermoForceMaterial) mat).getTangentDamage(e3);
+		}
+		
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_1, f1);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_2, f2);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_3, f3);
+		
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.W_1, d1);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.W_2, d2);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.W_3, d3);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_1, dT1);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_2, dT2);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_3, dT3);
 	}
 
+	/**
+	 * @param am am
+	 * @param mat mat
+	 * @param cv cv
+	 * @return tensor
+	 */
+	public Tensor getModifiedThermoForces(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		Tensor mY = new Tensor(2);
+		Tensor strainEigenvalues = (Tensor) cv.get(MLFOCMThemodynamicalForceDamageModelFilter.THERMODYNAMIC_FORCES);
+		Tensor stressEigenvalues = this.getSecantTensor(am, mat, cv).ijklDOTkl(strainEigenvalues);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double def = strainEigenvalues.getValue(i, j);
+				double sig = stressEigenvalues.getValue(i, j);
+				if (def > 0) {
+					double value = 0.5 * def * sig;
+					mY.setValue(i, j, value);
+				}
+			}
+		}
+		return mY;
+	}
+	
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
-		return 9;
+		return 14;
 	}
 
 	/** {@inheritDoc} */
 	public int getNumberOfVariables() {
-		return 8;
+		return 	14;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-//		Tensor t = new Tensor(2);
-//
-//		double k0P = ((VolumetricMaterial) mat).getVolumetricTensionLaw().getKappa0();
-//		double k0N = ((VolumetricMaterial) mat).getVolumetricCompressionLaw().getKappa0();
-//
-//		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.STRAIN_TENSOR, t);
-//		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.W_P, 0.0);
-//		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.W_N, 0.0);
-//		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_P, 0.0);
-//		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_P, 0.0);
-//		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_P, k0P);
-//		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_N, k0N);
-//		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_P, -k0P);
-//		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_N, -k0N);
-//
-//		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.STRAIN_TENSOR, t);
-//		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.W_P, 0.0);
-//		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.W_N, 0.0);
-//		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_P, 0.0);
-//		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_N, 0.0);
-//		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_P, k0P);
-//		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_N, k0N);
-//		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_P, -k0P);
-//		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_N, -k0N);
+		Tensor t = new Tensor(2);
+		double k0 = ((ThermoForceMaterial) mat).getDamageLaw().getKappa0();
 
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.THERMODYNAMIC_FORCES, t);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.W_1, 0.0);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.W_2, 0.0);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.W_3, 0.0);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_1, 0.0);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_2, 0.0);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_3, 0.0);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_1, k0);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_2, k0);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_3, k0);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_1, 0.0);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_2, 0.0);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_3, 0.0);
+		cv.put(MLFOCMThemodynamicalForceDamageModelFilter.TRANSFORMATION_MATRIX, am.getStrainTransformationMatrix(new IMatrix(3, 3)));
+
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.THERMODYNAMIC_FORCES, t);
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.W_1, 0.0);
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.W_2, 0.0);
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.W_3, 0.0);
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_1, 0.0);
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_2, 0.0);
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_3, 0.0);
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_1, k0);
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_2, k0);
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_3, k0);
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_1, 0.0);
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_2, 0.0);
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_3, 0.0);
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.TRANSFORMATION_MATRIX, am.getStrainTransformationMatrix(new IMatrix(3, 3)));
+		
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
 	}
@@ -374,14 +486,20 @@ public class MLFOCMThemodynamicalForceDamageModelFilter extends MLFConstitutiveM
 	/** {@inheritDoc} */
 	@Override
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-//		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_P, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_P));
-//		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_N, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_N));
-//		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_P, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_P));
-//		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_N, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_N));
-//		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.W_P, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.W_P));
-//		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.W_N, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.W_N));
-//		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_P, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.DW_P));
-//		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_P, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.DW_N));
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_1, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_1));
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_2, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_2));
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_3, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.KAPPA_3));
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.W_1, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.W_1));
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.W_2, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.W_2));
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.W_3, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.W_3));
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_1, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.DW_1));
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_2, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.DW_2));
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.DW_3, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.DW_3));
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_1, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_1));
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_2, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_2));
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_3, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.LOADING_FUNCTION_3));
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.THERMODYNAMIC_FORCES, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.THERMODYNAMIC_FORCES));
+		previous.put(MLFOCMThemodynamicalForceDamageModelFilter.TRANSFORMATION_MATRIX, cv.get(MLFOCMThemodynamicalForceDamageModelFilter.TRANSFORMATION_MATRIX));
 	}
 
 }

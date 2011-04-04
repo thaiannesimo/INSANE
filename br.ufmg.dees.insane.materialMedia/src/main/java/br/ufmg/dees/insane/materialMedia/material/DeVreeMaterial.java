@@ -58,6 +58,7 @@ public class DeVreeMaterial extends Material implements Serializable {
 	 * The Constructor method for this class.
 	 * @param e0 e0
 	 * @param ni ni
+	 * @param kr kr
 	 */
 	public DeVreeMaterial(double e0, double ni, double kr) {
 		this.setLabel("DeVreeMaterial");

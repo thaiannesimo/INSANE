@@ -533,7 +533,7 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends MLFConstitutive
 		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.W_VN, 0.0);
 		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.W_D, 0.0);
 		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VP, 0.0);
-		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VP, 0.0);
+		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VN, 0.0);
 		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.DW_D, 0.0);
 		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.KAPPA_VP, k0P);
 		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.KAPPA_VN, k0N);
@@ -573,7 +573,7 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends MLFConstitutive
 		previous.put(MLFICMVolumetricDeviatoricDamageModelFilter.W_VN, cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_VN));
 		previous.put(MLFICMVolumetricDeviatoricDamageModelFilter.W_D, cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_D));
 		previous.put(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VP, cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VP));
-		previous.put(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VP, cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VN));
+		previous.put(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VN, cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VN));
 		previous.put(MLFICMVolumetricDeviatoricDamageModelFilter.DW_D, cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.DW_D));
 	}
 

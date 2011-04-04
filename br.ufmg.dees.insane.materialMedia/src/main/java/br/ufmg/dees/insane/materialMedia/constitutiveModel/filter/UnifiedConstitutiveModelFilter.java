@@ -44,6 +44,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	private static final long serialVersionUID = 1L;
 
 	public static final double ZERO = 0.000000001;
+	private boolean isSymmetrized = false;
 
 	/** Constructs this Constitutive Model. */
 	public UnifiedConstitutiveModelFilter() {
@@ -194,6 +195,22 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	 */
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the isSymmetrized the boolean.
+	 */
+	public boolean isSymmetrized() {
+		return isSymmetrized;
+	}
+
+	/**
+	 * Set the boolean to isSymmetrized.
+	 * @param isSymmetrized the isSymmetrized to set
+	 */
+	public void setSymmetrized(boolean isSymmetrized) {
+		this.isSymmetrized = isSymmetrized;
 	}
 
 }

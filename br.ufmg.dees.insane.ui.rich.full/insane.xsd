@@ -313,6 +313,7 @@
 				<xs:element minOccurs="0" ref="btht"/>
 				<xs:element minOccurs="0" ref="bthc"/>
 				
+				<xs:element minOccurs="0" ref="ThermoForceDamageLaw"/>
 				<xs:element minOccurs="0" ref="Kr"/>
 				<xs:element minOccurs="0" ref="DeVreeDamageLaw"/>
 				<xs:element minOccurs="0" ref="LemaitreChabocheDamageLaw"/>
@@ -438,6 +439,23 @@
 	<xs:element name="btht" type="xs:double"/>
 	<xs:element name="bthc" type="xs:double"/>
 	
+	
+	<xs:element name="ThermoForceDamageLaw">
+	    <xs:complexType>
+			    <xs:all>
+	                <xs:element minOccurs="0" ref="ALPHA"/>
+	                <xs:element minOccurs="0" ref="BETHA"/>
+	                <xs:element minOccurs="0" ref="KAPPA"/>
+					<xs:element minOccurs="0" ref="TLim"/>
+	                <xs:element minOccurs="0" ref="DLim"/>
+	                <xs:element minOccurs="0" ref="Eeq"/>
+				    <xs:element minOccurs="0" ref="Kdl0"/>
+	                <xs:element minOccurs="0" ref="KdlF"/>
+	            </xs:all>
+	        <xs:attribute name="class" type="xs:NCName" use="required"/>
+	    </xs:complexType>
+	</xs:element>
+	
 	<xs:element name="Kr" type="xs:double"/>
 	<xs:element name="DeVreeDamageLaw">
 	    <xs:complexType>
@@ -448,6 +466,8 @@
 					<xs:element minOccurs="0" ref="TLim"/>
 	                <xs:element minOccurs="0" ref="DLim"/>
 	                <xs:element minOccurs="0" ref="Eeq"/>
+					<xs:element minOccurs="0" ref="Kdl0"/>
+	                <xs:element minOccurs="0" ref="KdlF"/>
 	            </xs:all>
 	        <xs:attribute name="class" type="xs:NCName" use="required"/>
 	    </xs:complexType>
@@ -461,6 +481,8 @@
 					<xs:element minOccurs="0" ref="TLim"/>
 	                <xs:element minOccurs="0" ref="DLim"/>
 	                <xs:element minOccurs="0" ref="Eeq"/>
+					<xs:element minOccurs="0" ref="Kdl0"/>
+	                <xs:element minOccurs="0" ref="KdlF"/>
 	            </xs:all>
 	        <xs:attribute name="class" type="xs:NCName" use="required"/>
 	    </xs:complexType>
@@ -474,6 +496,8 @@
 					<xs:element minOccurs="0" ref="TLim"/>
 	                <xs:element minOccurs="0" ref="DLim"/>
 	                <xs:element minOccurs="0" ref="Eeq"/>
+				    <xs:element minOccurs="0" ref="Kdl0"/>
+	                <xs:element minOccurs="0" ref="KdlF"/>
 	            </xs:all>
 	        <xs:attribute name="class" type="xs:NCName" use="required"/>
 	    </xs:complexType>
@@ -487,6 +511,8 @@
 					<xs:element minOccurs="0" ref="TLim"/>
 	                <xs:element minOccurs="0" ref="DLim"/>
 	                <xs:element minOccurs="0" ref="Eeq"/>
+				    <xs:element minOccurs="0" ref="Kdl0"/>
+	                <xs:element minOccurs="0" ref="KdlF"/>
 	            </xs:all>
 	        <xs:attribute name="class" type="xs:NCName" use="required"/>
 	    </xs:complexType>
@@ -500,6 +526,8 @@
 					<xs:element minOccurs="0" ref="TLim"/>
 	                <xs:element minOccurs="0" ref="DLim"/>
 	                <xs:element minOccurs="0" ref="Eeq"/>
+				    <xs:element minOccurs="0" ref="Kdl0"/>
+	                <xs:element minOccurs="0" ref="KdlF"/>
 	            </xs:all>
 	        <xs:attribute name="class" type="xs:NCName" use="required"/>
 	    </xs:complexType>
@@ -511,6 +539,8 @@
 	<xs:element name="TLim" type="xs:double"/>
 	<xs:element name="DLim" type="xs:double"/>
 	<xs:element name="Eeq" type="xs:double"/>
+	<xs:element name="Kdl0" type="xs:double"/>
+	<xs:element name="KdlF" type="xs:double"/>
 	
 <!-- XML Schema for DEGENERATION_LIST -->
 	

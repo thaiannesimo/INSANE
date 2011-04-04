@@ -42,8 +42,8 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
 
 	private static final long serialVersionUID = 1L;
 	
-	private DamageLaw volumetricTensionLaw;
-	private DamageLaw volumetricCompressionLaw;
+//	private DamageLaw volumetricTensionLaw;
+//	private DamageLaw volumetricCompressionLaw;
 	private DamageLaw deviatoricLaw;
 
 	/**
@@ -137,42 +137,6 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
 	protected double getPs(double e11) {
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
 		return e0;
-	}
-	
-	/**
-	 * Return the Secant Damage.
-	 * @param eps strain.
-	 * @return damage
-	 */
-	public double getSecantVolumetricTensionDamage(double eps) {
-		return volumetricTensionLaw.getSecantDamage(eps);
-	}
-	
-	/**
-	 * Return the Tangent Damage.
-	 * @param eps strain.
-	 * @return damage
-	 */
-	public double getTangentVolumetricTensionDamage(double eps) {
-		return volumetricTensionLaw.getTangentDamage(eps);
-	}
-	
-	/**
-	 * Return the Secant Damage.
-	 * @param eps strain.
-	 * @return damage
-	 */
-	public double getSecantVolumetricCompressionDamage(double eps) {
-		return volumetricCompressionLaw.getSecantDamage(eps);
-	}
-	
-	/**
-	 * Return the Tangent Damage.
-	 * @param eps strain.
-	 * @return damage
-	 */
-	public double getTangentVolumetricCompressionDamage(double eps) {
-		return volumetricCompressionLaw.getTangentDamage(eps);
 	}
 		
 	/**

@@ -516,7 +516,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 			d = h;
 		}
 
-		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 40.0);
+		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 100.0);
 		((IViewJOGL) this.view).getViewStateJOGL().setLimits(1.0 * w, 1.0 * h, 10 * d);
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(1.0 * w, 1.0 * h, 10 * d);
 

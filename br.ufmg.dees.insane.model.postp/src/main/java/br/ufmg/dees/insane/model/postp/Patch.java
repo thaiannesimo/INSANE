@@ -78,20 +78,19 @@ public class Patch implements Serializable {
 	}
 	
 	/**
-	 * The constructor constructs a pointModel and initialize the coordinates and the HashMap of this point 
-	 * from the parameters points, Keys and values respectively.
+	 * The constructor constructs a pointModel and initialize the coordinates and the HashMap of
+	 * this point from the parameters points, Keys and values respectively.
 	 * @param label The label of this poinModel
-	 * @param point The coordinates of this poinModel
-	 * @param keys The Keys of the values to be set
-	 * @param values All values of this point
+	 * @param pointsLabels The coordinates of this poinModel
+	 * @param map All values of this point
 	 */
-	public Patch(String label, String[] pointsLabels ,HashMap<String, Object> map) {
+	public Patch(String label, String[] pointsLabels, HashMap<String, Object> map) {
 		this.label = label;
 		this.pointsLabels = pointsLabels;
 		this.values = new HashMap<String, Object>(map.size());
 		this.keys = new ArrayList<String>();
 		for (int i = 0; i < map.size(); i++) {
-			String key = (String)map.keySet().toArray()[i];
+			String key = (String) map.keySet().toArray()[i];
 			this.values.put(key, map.get(key));
 			this.keys.add(key);
 		}

@@ -64,35 +64,32 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor strainTensor = (Tensor)cv.get(SLFICMLemaitreChaboche.STRAIN_TENSOR);
+		Tensor strainTensor = (Tensor) cv.get(SLFICMLemaitreChaboche.STRAIN_TENSOR);
 		Tensor elastic = this.getElasticTensor(am, mat, null);
-		double e0 = ((LemaitreChabocheMaterial)mat).getMaterialValues(Material.ELASTICITY);
-			
+		double e0 = ((LemaitreChabocheMaterial) mat).getMaterialValues(Material.ELASTICITY);
+
 		Tensor delta = new Tensor(2);
 		delta.setElement(0, 0, 1.0);
 		delta.setElement(1, 1, 1.0);
 		delta.setElement(2, 2, 1.0);
-		
-		
+
 		double eqv = this.getEquivalentStrain(strainTensor, am, mat);
-		if(eqv!=0.0){
-			eqv = 0.5*Math.pow(this.getEquivalentStrain(strainTensor, am, mat),-0.5);
+		if (eqv != 0.0) {
+			eqv = 0.5 * Math.pow(this.getEquivalentStrain(strainTensor, am, mat), -0.5);
 		}
-		
+
 		Tensor id = new Tensor(4);
-		for(int i=1;i<=3;i++){
-			for(int j=1;j<=3;j++){
-				for(int p=1;p<=3;p++){
-					for(int q=1;q<=3;q++){
-						double value = 0.5*(delta.getValue(i, p)*delta.getValue(j, q)+delta.getValue(i, q)*delta.getValue(j, p));
-						id.setValue(i, j,p,q, value);
-					}	
-				}	
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				for (int p = 1; p <= 3; p++) {
+					for (int q = 1; q <= 3; q++) {
+						double value = 0.5 * (delta.getValue(i, p) * delta.getValue(j, q) + delta.getValue(i, q) * delta.getValue(j, p));
+						id.setValue(i, j, p, q, value);
+					}
+				}
 			}
 		}
-		
-		
-		
+
 		Tensor n = new Tensor(2);
 		double value = 0.0;
 		for (int k = 1; k <= 3; k++) {
@@ -101,15 +98,15 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 					for (int j = 1; j <= 3; j++) {
 						for (int p = 1; p <= 3; p++) {
 							for (int q = 1; q <= 3; q++) {
-								value += (1.+0/e0)*id.getValue(i, j, k, l)*elastic.getValue(i, j, p, q)*id.getValue(p,q,k, l);
+								value += (1. + 0 / e0) * id.getValue(i, j, k, l) * elastic.getValue(i, j, p, q) * id.getValue(p, q, k, l);
 							}
 						}
 					}
 				}
-				n.setValue(k, l, eqv*value);
+				n.setValue(k, l, eqv * value);
 			}
 		}
-		
+
 		return n;
 	}
 
@@ -151,7 +148,7 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 		Tensor strainTensor = new Tensor(2);
 		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
 		cv.put(SLFICMLemaitreChaboche.STRAIN_TENSOR, strainTensor);
-		
+
 		double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
 		cv.put(SLFICMLemaitreChaboche.EQUIVALENT_STRAIN, eqvs);
 
@@ -180,7 +177,7 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 		double curSDAMAGE = (Double) cv.get(SLFICMLemaitreChaboche.SDAMAGE);
 		double curTDAMAGE = (Double) cv.get(SLFICMLemaitreChaboche.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFICMLemaitreChaboche.SDAMAGE);
-		
+
 		double k0 = ((LemaitreChabocheMaterial) mat).getDamageLaw().getKappa0();
 		double kcur = (Double) cv.get(SLFICMLemaitreChaboche.KAPPA);
 		double kprev = (Double) previous.get(SLFICMLemaitreChaboche.KAPPA);

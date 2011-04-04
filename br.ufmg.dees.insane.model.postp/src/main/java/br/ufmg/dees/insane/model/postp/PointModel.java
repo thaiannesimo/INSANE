@@ -125,14 +125,13 @@ public class PointModel implements Serializable {
 	}
 	
 	/**
-	 * The constructor constructs a pointModel and initialize the coordinates and the HashMap of this point 
-	 * from the parameters points, Keys and values respectively.
+	 * The constructor constructs a pointModel and initialize the coordinates and the HashMap of
+	 * this point from the parameters points, Keys and values respectively.
 	 * @param label The label of this poinModel
 	 * @param point The coordinates of this poinModel
-	 * @param keys The Keys of the values to be set
-	 * @param values All values of this point
+	 * @param map All values of this point
 	 */
-	public PointModel(String label, IPoint3d point,HashMap<String, Object> map) {
+	public PointModel(String label, IPoint3d point, HashMap<String, Object> map) {
 		this.label = label;
 		this.x = point.getX();
 		this.y = point.getY();
@@ -141,7 +140,7 @@ public class PointModel implements Serializable {
 		this.values = new HashMap<String, Object>(map.size());
 		this.keys = new ArrayList<String>();
 		for (int i = 0; i < map.size(); i++) {
-			String key = (String)map.keySet().toArray()[i];
+			String key = (String) map.keySet().toArray()[i];
 			this.values.put(key, map.get(key));
 			this.keys.add(key);
 		}

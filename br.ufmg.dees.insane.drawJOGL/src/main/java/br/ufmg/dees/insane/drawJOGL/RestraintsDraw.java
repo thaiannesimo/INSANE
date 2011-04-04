@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public abstract class RestraintsDraw extends Draw {
 
 	private IPoint3d vo;
+	private double deltaScale = 1.35;
 
 	/**
 	 * Inner class DX.
@@ -66,7 +67,7 @@ public abstract class RestraintsDraw extends Draw {
 		@Override
 		public void draw(GL gl) {
 			// delta value;
-			double delta = 1.0 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = this.getDeltaScale() * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
@@ -211,7 +212,7 @@ public abstract class RestraintsDraw extends Draw {
 		@Override
 		public void draw(GL gl) {
 			// delta value;
-			double delta = 1.0 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = this.getDeltaScale() * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
@@ -355,7 +356,7 @@ public abstract class RestraintsDraw extends Draw {
 		@Override
 		public void draw(GL gl) {
 			// delta value;
-			double delta = 1.0 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = this.getDeltaScale() * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
@@ -499,7 +500,7 @@ public abstract class RestraintsDraw extends Draw {
 		@Override
 		public void draw(GL gl) {
 			// delta value;
-			double delta = 1.0 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = this.getDeltaScale() * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 			// delta = 1;
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - (delta / 2.0), this.getVo().getZ() + (delta / 2.0));
@@ -564,7 +565,7 @@ public abstract class RestraintsDraw extends Draw {
 		@Override
 		public void draw(GL gl) {
 			// delta value;
-			double delta = 1.0 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = this.getDeltaScale() * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY(), this.getVo().getZ() + (delta / 2.0));
@@ -629,7 +630,7 @@ public abstract class RestraintsDraw extends Draw {
 		@Override
 		public void draw(GL gl) {
 			// delta value;
-			double delta = 1.0 * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
+			double delta = this.getDeltaScale() * ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 
 			// computing the points of this draw
 			IPoint3d p0 = new IPoint3d(this.getVo().getX() + (delta / 2.0), this.getVo().getY() + (delta / 2.0), this.getVo().getZ());
@@ -720,6 +721,22 @@ public abstract class RestraintsDraw extends Draw {
 	public void setOrientation(int orient) {
 		// TODO Auto-generated method stub
 
+	}
+
+	/**
+	 * Return the double.
+	 * @return the deltaScale the double.
+	 */
+	public double getDeltaScale() {
+		return deltaScale;
+	}
+
+	/**
+	 * Set the double to deltaScale.
+	 * @param deltaScale the deltaScale to set
+	 */
+	public void setDeltaScale(double deltaScale) {
+		this.deltaScale = deltaScale;
 	}
 
 }
