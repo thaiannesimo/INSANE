@@ -1,0 +1,83 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2010
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.model.gfemModel.enrichmentType;
+
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+
+/**
+ * A class representing a general enriched.
+ *
+ * @author Felício Barros, Phillipe Alves, Roque Pitangueira
+ * @since October 2010
+ */
+public abstract class EnrichmentType {
+
+	private static final long serialVersionUID = 1L;
+	
+	public abstract void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ);
+	
+	public abstract void setEnrichmentParameterX(ArrayList<Integer> parX);
+	
+	public abstract void setEnrichmentParameterY(ArrayList<Integer> parY);
+	
+	public abstract void setEnrichmentParameterZ(ArrayList<Integer> parZ);
+	
+	public abstract ArrayList<Double> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode);
+	
+	public abstract ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode);
+	
+	public abstract ArrayList<Double> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode);
+	
+	public abstract ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode);
+	
+	public abstract void setLabel(String label);
+	
+	public abstract String getLabel();
+	
+	/**
+	 * Creates a instance of EnrichmentType according with its label.
+	 * @param s The string label of the EnrichmentType to be created
+	 * @return A instance of PEnrichmentType according with its label
+	 */
+	public static EnrichmentType createInstance(String s) {
+		if (s.equals("PolynomialEnrichment")) {
+			return new PolynomialEnrichment();
+		}
+		return null;
+	}
+
+	public abstract int getNumberOfParameters();
+	
+}
+
+
+
+	
+	

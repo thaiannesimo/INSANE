@@ -1,0 +1,185 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2010
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.model.gfemModel.enrichmentType;
+
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
+
+/**
+ * A class representing a polynomial enriched.
+ *
+ * @author Felício Barros, Phillipe Alves, Roque Pitangueira
+ * @since October 2010
+ */
+public class PolynomialEnrichment extends EnrichmentType {
+
+	public ArrayList<Integer> enrichmentParametersX;
+	public ArrayList<Integer> enrichmentParametersY;
+	public ArrayList<Integer> enrichmentParametersZ;
+	
+	public String label;
+	
+	public void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ){
+		this.enrichmentParametersX = parX;
+		this.enrichmentParametersY = parY;
+		this.enrichmentParametersZ = parZ;
+	}
+	
+	public void setEnrichmentParameterX(ArrayList<Integer> parX){
+		this.enrichmentParametersX = parX;
+	}
+	
+	public void setEnrichmentParameterY(ArrayList<Integer> parY){
+		this.enrichmentParametersY = parY;
+	}
+	
+	public void setEnrichmentParameterZ(ArrayList<Integer> parZ){
+		this.enrichmentParametersZ = parZ;
+	}
+	
+	public String getLabel(){
+		return this.label;
+	}
+	
+	public void setLabel(String label){
+		this.label = label;
+	}
+	
+	public ArrayList<Double> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode){
+		//double a = naturalCoords[0];
+		//double b = naturalCoords[1];
+		//double c = naturalCoords[2];
+		
+		double a = naturalCoordsInGlobalCoords.getElement(0);
+		double b = naturalCoordsInGlobalCoords.getElement(1);
+		double c = naturalCoordsInGlobalCoords.getElement(2);
+		
+		
+		ArrayList<Double> multipliers = new ArrayList<Double>();
+
+		double x_i=currentNode.getX();
+		double y_i=currentNode.getY();
+		double z_i=currentNode.getZ(); 
+		
+		PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+		double h = scf.getDoublePointValue(0);
+			
+		for(int contParameter=0; contParameter<enrichmentParametersX.size(); contParameter++){//percorre a coluna de enriquecimento
+			double mult = Math.pow(((a-x_i)/h),enrichmentParametersX.get(contParameter))*Math.pow(((b-y_i)/h),enrichmentParametersY.get(contParameter))*Math.pow(((c-z_i)/h),enrichmentParametersZ.get(contParameter));
+			multipliers.add(mult);
+		}
+		
+		return multipliers;
+	}
+	
+	public ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords , ElementNode currentNode){
+		double a = naturalCoordsInGlobalCoords.getElement(0);
+		double b = naturalCoordsInGlobalCoords.getElement(1);
+		double c = naturalCoordsInGlobalCoords.getElement(2);
+		
+		ArrayList<Double> XDerivedMult = new ArrayList<Double>();
+
+		double x_i=currentNode.getX();
+		double y_i=currentNode.getY();
+		double z_i=currentNode.getZ(); 
+		
+		PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+		double h = scf.getDoublePointValue(0);
+			
+		for(int contParameter=0; contParameter<enrichmentParametersX.size(); contParameter++){//percorre a coluna de enriquecimento
+			double XDev = ((enrichmentParametersX.get(contParameter))*(Math.pow((1/h), enrichmentParametersX.get(contParameter)))*(Math.pow(((a-x_i)),(enrichmentParametersX.get(contParameter)-1))))*(Math.pow(((b-y_i)/h),enrichmentParametersY.get(contParameter)))*(Math.pow(((c-z_i)/h),enrichmentParametersZ.get(contParameter)));
+			XDerivedMult.add(XDev);
+		}
+		
+		return XDerivedMult;
+	}
+	
+	public ArrayList<Double> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords , ElementNode currentNode){
+		double a = naturalCoordsInGlobalCoords.getElement(0);
+		double b = naturalCoordsInGlobalCoords.getElement(1);
+		double c = naturalCoordsInGlobalCoords.getElement(2);
+		
+		ArrayList<Double> YDerivedMult = new ArrayList<Double>();
+
+		double x_i=currentNode.getX();
+		double y_i=currentNode.getY();
+		double z_i=currentNode.getZ(); 
+		
+		PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+		double h = scf.getDoublePointValue(0);
+			
+		for(int contParameter=0; contParameter<enrichmentParametersY.size(); contParameter++){//percorre a coluna de enriquecimento
+			double YDev = Math.pow(((a-x_i)/h),enrichmentParametersX.get(contParameter))*enrichmentParametersY.get(contParameter)*(Math.pow((1/h), enrichmentParametersY.get(contParameter)))*Math.pow(((b-y_i)),(enrichmentParametersY.get(contParameter)-1))*Math.pow(((c-z_i)/h),enrichmentParametersZ.get(contParameter));
+			YDerivedMult.add(YDev);
+		}
+		
+		return YDerivedMult;
+	}
+
+	public ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords , ElementNode currentNode){
+		double a = naturalCoordsInGlobalCoords.getElement(0);
+		double b = naturalCoordsInGlobalCoords.getElement(1);
+		double c = naturalCoordsInGlobalCoords.getElement(2);
+		
+		ArrayList<Double> ZDerivedMult = new ArrayList<Double>();
+
+		double x_i=currentNode.getX();
+		double y_i=currentNode.getY();
+		double z_i=currentNode.getZ(); 
+		
+		PointValues scf = currentNode.getNode().getNodeValues("SCALING_FACTOR");
+		double h = scf.getDoublePointValue(0);
+			
+		for(int contParameter=0; contParameter<enrichmentParametersZ.size(); contParameter++){//percorre a coluna de enriquecimento
+			double ZDev = Math.pow(((a-x_i)/h),enrichmentParametersX.get(contParameter))*Math.pow(((b-y_i)/h),enrichmentParametersY.get(contParameter))*((enrichmentParametersZ.get(contParameter))*(Math.pow((1/h), enrichmentParametersZ.get(contParameter)))*(Math.pow(((c-z_i)),(enrichmentParametersZ.get(contParameter)-1))));     
+			ZDerivedMult.add(ZDev);
+		}
+		
+		return ZDerivedMult;
+	}
+
+	public int getNumberOfParameters(){
+		return enrichmentParametersX.size();
+	}
+
+	public ArrayList<Integer> getEnrichmentParametersX() {
+		return enrichmentParametersX;
+	}
+
+	public ArrayList<Integer> getEnrichmentParametersY() {
+		return enrichmentParametersY;
+	}
+
+	public ArrayList<Integer> getEnrichmentParametersZ() {
+		return enrichmentParametersZ;
+	}
+	
+}
+
