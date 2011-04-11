@@ -68,6 +68,9 @@ import br.ufmg.dees.insane.analysisModel.DiscreteKirchhoffTriangularPlate;
 import br.ufmg.dees.insane.analysisModel.DiscreteKirchhoffTriangularShell;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
+import br.ufmg.dees.insane.analysisModel.GFemLine_1D;
+import br.ufmg.dees.insane.analysisModel.GFemPlaneStress;
+import br.ufmg.dees.insane.analysisModel.GFemSolid;
 import br.ufmg.dees.insane.analysisModel.Grid;
 import br.ufmg.dees.insane.analysisModel.HeatTransfer_1D;
 import br.ufmg.dees.insane.analysisModel.HeatTransfer_2D;
@@ -254,6 +257,9 @@ import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.model.femModel.shape.T6;
 import br.ufmg.dees.insane.model.femModel.shape.T6QP;
 import br.ufmg.dees.insane.model.femModel.shape.Tetra4;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Brick;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Circle;
@@ -455,6 +461,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 		fillSolutionFromFile(fileName);
 		if (model instanceof NonLocalFemModel) {
 			fillNonLocalParametersFromFile(fileName);
+		}
+		if (model instanceof GFemModel) {
+			fillEnrichmentListFromFile(fileName);
 		}
 		fillProblemDriverFromFile(fileName);
 		fillGlobalAnalysisModelFromFile(fileName);
@@ -935,6 +944,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("XFemModel")) {
 					model = new XFemModel();
+				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("GFemModel")) {
+					model = new GFemModel();
 				} else {
 					throw new Exception("Invalid Model Class");
 				}
@@ -1118,6 +1129,21 @@ public class PersistenceAsXML implements Persistence, Observer {
 				} else if (text.equals("Axisymmetric")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new Axisymmetric();
+						model.add(globAnl);
+					}
+				} else if (text.equals("GFemPlaneStress")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new GFemPlaneStress();
+						model.add(globAnl);
+					}
+				} else if (text.equals("GFemLine_1D")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new GFemLine_1D();
+						model.add(globAnl);
+					}
+				} else if (text.equals("GFemSolid")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new GFemSolid();
 						model.add(globAnl);
 					}
 				} else if (text.equals("Line_1D")) {
@@ -1517,6 +1543,34 @@ public class PersistenceAsXML implements Persistence, Observer {
 									node.setNodeValues(Node.PRE_DERIVED_STATE_VARIABLE, dpv);
 								} // end of Read "<PreVelocities ...>"
 
+								if (model instanceof GFemModel) {
+									// Read "<EnrichmentType ...>"
+									xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "EnrichmentType"));
+									if (!(xmlElement == null)) {
+										text = xmlElement.getText().trim();
+										ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+										StringTokenizer stk = new StringTokenizer(text, " ");
+										int cont = stk.countTokens();
+										for (int i = 0; i < cont; i++) {
+											enrich.add(((GFemModel) model).getEnrichmentType(stk.nextToken()));
+										}
+										node.setNodeValues(Node.ENRICHMENT_TYPE, enrich);
+									} // end of Read "<EnrichmentType ...>"
+									
+									// Read "<Scaling factor "h" ...>"
+									xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "ScalingFactor"));
+									if (!(xmlElement == null)) {
+										text = xmlElement.getText().trim();
+										DoublePointValues dpv = new DoublePointValues();
+										StringTokenizer stk = new StringTokenizer(text, " ");
+										int cont = stk.countTokens();
+										for (int i = 0; i < cont; i++) {
+											dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+										}
+										node.setNodeValues(Node.SCALING_FACTOR, dpv);
+									} // end of Read "<Scaling factor "h" ...>"
+								}
+									
 							} // end of Read "<NodeValues ...>
 						} // end of while (nodeValuesIter.hasNext())
 						if (model instanceof XFemModel) {
@@ -4223,6 +4277,25 @@ public class PersistenceAsXML implements Persistence, Observer {
 							
 							else if (text.equals("SLFOCM_PseudoRankine")) {
 								if (model.getConstitutiveModel(text) == null) {
+									String cmLabel = "MLFOCM_Themodynamical_Force_Damage" + "_" + model.getGlobalAnalysisModel().getLabel();
+									cm = new UCMMultipleLoadingFunction();
+									((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_Themodynamical_Force_Damage");
+									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter(cmLabel);
+									((UnifiedConstitutiveModel) cm).setFilter(filter);
+									model.add(cm);
+								}
+//								if (model.getConstitutiveModel(text) == null) {
+//									String cmLabel = "MLFOCM_Themodynamical_Force_Damage";
+//									cm = new UCMMultipleLoadingFunction();
+//									((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_Themodynamical_Force_Damage");
+//									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter(cmLabel);
+//									((UnifiedConstitutiveModel) cm).setFilter(filter);
+//									model.add(cm);
+//								}
+							}
+							
+							else if (text.equals("SLFOCM_PseudoRankine")) {
+								if (model.getConstitutiveModel(text) == null) {
 									String cmLabel = "SLFOCM_PseudoRankine" + "_" + model.getGlobalAnalysisModel().getLabel();
 									cm = new UCMSingleLoadingFunction();
 									((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_PseudoRankine");
@@ -4299,6 +4372,21 @@ public class PersistenceAsXML implements Persistence, Observer {
 							} else if (text.equals("PlaneStress")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new PlaneStress();
+									model.add(anl);
+								}
+							} else if (text.equals("GFemPlaneStress")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new GFemPlaneStress();
+									model.add(anl);
+								}
+							} else if (text.equals("GFemSolid")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new GFemSolid();
+									model.add(anl);
+								}	
+							} else if (text.equals("GFemLine_1D")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new GFemLine_1D();
 									model.add(anl);
 								}
 							} else if (text.equals("PlaneStressMicroplane")) {
@@ -5241,6 +5329,84 @@ public class PersistenceAsXML implements Persistence, Observer {
 		}
 	}
 
+	
+	/**
+	 * This method fill the enrichment type.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	public void fillEnrichmentListFromFile(String fileName) throws Exception {
+		EnrichmentType enrich;
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			this.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			// Read "<Model ...>"
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+			OMElement xmlElement;
+			
+			// Read "<EnrichmentType ...>"
+			OMElement enrichListElement = modelElement.getFirstChildWithName(new QName(ns, "EnrichmentList"));
+			if (!(enrichListElement == null)) {
+				Iterator enrichListIter = enrichListElement.getChildElements();	
+				while (enrichListIter.hasNext()){
+					OMElement enrichNode = (OMElement) enrichListIter.next();
+					if (!(enrichNode == null) && (enrichNode.getLocalName().trim().equals("Enrichment"))){
+						enrich = null;
+						if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialEnrichment")) {
+							enrich = new PolynomialEnrichment();
+							enrich.setLabel(enrichNode.getAttributeValue(new QName(null, "label")).trim());
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "X"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Integer> enrichX = new ArrayList<Integer>() ;
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									enrichX.add(Integer.parseInt(stk.nextToken()));
+								}
+								enrich.setEnrichmentParameterX(enrichX);
+							}
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Y"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Integer> enrichY = new ArrayList<Integer>() ;
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									enrichY.add(Integer.parseInt(stk.nextToken()));
+								}
+								enrich.setEnrichmentParameterY(enrichY);
+							}
+							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Z"));
+							if (!(xmlElement == null)) {
+								text = xmlElement.getText().trim();
+								ArrayList<Integer> enrichZ = new ArrayList<Integer>() ;
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									enrichZ.add(Integer.parseInt(stk.nextToken()));
+								}
+								enrich.setEnrichmentParameterZ(enrichZ);
+							}
+						}
+						((GFemModel) model).add(enrich);
+					}
+				}
+			}
+		} catch (Exception e) {
+			System.out.println("Error fill Enrichment Type!");
+			System.out.println(e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+		}	
+	}
+	
+	
 	/**
 	 * This method fill the Crack Growth Direction Law to XFEM Model.
 	 * @param fileName the with data.
@@ -6505,6 +6671,93 @@ public class PersistenceAsXML implements Persistence, Observer {
 					OMElement elmMatPar = fac.createOMElement("Kr", "http://www.dees.ufmg.br", null);
 					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(DeVreeMaterial.K_R))));
 					elmMaterial.addChild(elmMatPar);
+				}
+				
+				if (material instanceof ThermoForceMaterial) {
+					OMElement elmTagDamLaw = fac.createOMElement("ThermoForceDamageLaw", "http://www.dees.ufmg.br", null);
+					elmTagDamLaw.addAttribute("class", "" + ((ThermoForceMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+					elmMaterial.addChild(elmTagDamLaw);
+
+					DamageLaw damLaw = ((ThermoForceMaterial) material).getDamageLaw();
+					if (damLaw instanceof ExponentialDamageLaw) {
+						OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getAlpha())));
+						elmTagDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getBetha())));
+						elmTagDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getKappa())));
+						elmTagDamLaw.addChild(elmMatPar);
+					}
+					if (damLaw instanceof PolynomialDamageLaw) {
+						OMElement elmMatPar = fac.createOMElement("TLim", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getTLim())));
+						elmTagDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("DLim", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getDLim())));
+						elmTagDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("Eeq", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getEeq())));
+						elmTagDamLaw.addChild(elmMatPar);
+					}
+					if (damLaw instanceof LinearDamageLaw) {
+						OMElement elmMatPar = fac.createOMElement("Kdl0", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) damLaw).getK0())));
+						elmTagDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("KdlF", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) damLaw).getKf())));
+						elmTagDamLaw.addChild(elmMatPar);
+					}
+				}
+				
+				if (material instanceof DeVreeMaterial) {
+
+					OMElement elmTagDamLaw = fac.createOMElement("ThermoForceDamageLaw", "http://www.dees.ufmg.br", null);
+					elmTagDamLaw.addAttribute("class", "" + ((ThermoForceMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
+					elmMaterial.addChild(elmTagDamLaw);
+
+					DamageLaw damLaw = ((ThermoForceMaterial) material).getDamageLaw();
+					if (damLaw instanceof ExponentialDamageLaw) {
+						OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getAlpha())));
+						elmTagDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getBetha())));
+						elmTagDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getKappa())));
+						elmTagDamLaw.addChild(elmMatPar);
+					}
+					if (damLaw instanceof PolynomialDamageLaw) {
+						OMElement elmMatPar = fac.createOMElement("TLim", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getTLim())));
+						elmTagDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("DLim", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getDLim())));
+						elmTagDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("Eeq", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getEeq())));
+						elmTagDamLaw.addChild(elmMatPar);
+					}
+					if (damLaw instanceof LinearDamageLaw) {
+						OMElement elmMatPar = fac.createOMElement("Kdl0", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) damLaw).getK0())));
+						elmTagDamLaw.addChild(elmMatPar);
+
+						elmMatPar = fac.createOMElement("KdlF", "http://www.dees.ufmg.br", null);
+						elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) damLaw).getKf())));
+						elmTagDamLaw.addChild(elmMatPar);
+					}
 				}
 				
 				if (material instanceof ThermoForceMaterial) {

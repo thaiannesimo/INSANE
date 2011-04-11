@@ -143,6 +143,7 @@
                 <xs:element ref="GlobalAnalysisModel"/>
                 <xs:element ref="MaterialList"/>
                 <xs:element ref="DegenerationList"/>
+                <xs:element ref="EnrichmentList"/>
                 <xs:element ref="NodeList"/>
                 <xs:element ref="ElementList"/>
                 <xs:element minOccurs="0" ref="GeometryDescription"/>
@@ -658,6 +659,30 @@
         </xs:complexType>
     </xs:element>
     
+    <!-- XML Schema for ENRICHMENT_LIST -->
+	
+	<xs:element name="EnrichmentList">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" ref="Enrichment"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+     <xs:element name="Enrichment">
+        <xs:complexType>
+            <xs:all>
+                <xs:element minOccurs="0" ref="X"/>
+                <xs:element minOccurs="0" ref="Y"/>
+                <xs:element minOccurs="0" ref="Z"/>
+            </xs:all>
+            <xs:attribute name="class" type="xs:NCName" use="required"/>
+            <xs:attribute name="label" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="X" type="xs:string"/>
+    <xs:element name="Y" type="xs:string"/>
+    <xs:element name="Z" type="xs:string"/>
+    
 <!-- XML Schema for NODE_LIST -->
 	
 	<xs:element name="NodeList">
@@ -699,6 +724,8 @@
                 <xs:element minOccurs="0" ref="TemperatureFirstTimeDerivate"/>
                 <xs:element minOccurs="0" ref="TemperatureSecondTimeDerivate"/>
                 <xs:element minOccurs="0" ref="ThermalFlux"/>
+                <xs:element minOccurs="0" ref="EnrichmentType"/>
+                <xs:element minOccurs="0" ref="ScalingFactor"/>
             </xs:all>
         </xs:complexType>
     </xs:element>
@@ -721,6 +748,8 @@
     <xs:element name="TemperatureFirstTimeDerivate" type="xs:string"/>
     <xs:element name="TemperatureSecondTimeDerivate" type="xs:string"/>
     <xs:element name="ThermalFlux" type="xs:string"/>
+    <xs:element name="EnrichmentType" type="xs:string"/>
+    <xs:element name="ScalingFactor" type="xs:string"/>
 	
 <!-- XML Schema for ELEMENT_LIST -->
 	

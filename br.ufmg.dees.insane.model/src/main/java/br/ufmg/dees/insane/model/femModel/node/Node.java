@@ -32,6 +32,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
@@ -125,6 +126,11 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	/** The coefficient C. */
 	public static final String COEFFICIENTS_C = "COEFFICIENTS_C";
 
+	/** The type of enrichment */
+	public static final String ENRICHMENT_TYPE = "ENRICHMENT_TYPE";
+
+	/** The scaling factor "h" */
+	public static final String SCALING_FACTOR = "SCALING_FACTOR";
 
 	/** 
 	 * The angle between the local X axis and the global X axis.<p>
@@ -229,6 +235,24 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		this.nodeValues.put(key, pv);
 	}
 
+	/** 
+	 * Sets a point value at a key of Node Values.
+	 * @param key The key to set the point values.
+	 * @param pv The node point values to set.
+	 */
+	public void setNodeValues(String key, ArrayList<EnrichmentType> enrichmentType) {
+		this.nodeValues.put(key, enrichmentType);
+	}
+	
+	/** 
+	 * Sets a point value at a key of Node Values.
+	 * @param key The key to set the point values.
+	 * @param pv The node point values to set.
+	 */
+	public ArrayList<EnrichmentType> getArrayNodeValues(String key) {
+		return (ArrayList<EnrichmentType>) this.nodeValues.get(key);	
+	}
+	
 	/** 
 	 * Sets a hashMap at a key of Node Values.
 	 * @param key The key to set the point values.
@@ -354,6 +378,22 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		return pv.getSize();
 	}
 
+	/** 
+	 * Return the number of enriched degrees of freedom of this Node.
+	 * @return The number of degrees of freedom.
+	 */
+	public int getNumberOfEnrichedDOF() {
+		ArrayList<EnrichmentType> enrichmentArray = new ArrayList<EnrichmentType>();
+		enrichmentArray = this.getArrayNodeValues("ENRICHMENT_TYPE");
+		int numberOfEnrichmentTypes = enrichmentArray.size();
+		int numberOfEnrichmentParameters = 0;
+		for(int contEnrich=0; contEnrich<numberOfEnrichmentTypes; contEnrich++){
+			numberOfEnrichmentParameters += enrichmentArray.get(contEnrich).getNumberOfParameters()*this.getNumberOfDegreesOfFreedom();
+		}
+		int numberOfEnrichedDOF = numberOfEnrichmentParameters;
+		return numberOfEnrichedDOF;
+	}
+	
 	/**
 	 * The method reset the node DOF_LABELS as null.
 	 */

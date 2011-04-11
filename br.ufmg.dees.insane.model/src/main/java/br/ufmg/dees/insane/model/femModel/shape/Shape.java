@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.model.femModel.node.ElementArea;
 import br.ufmg.dees.insane.model.femModel.node.ElementLine;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.ElementVolume;
+import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -195,6 +196,7 @@ public abstract class Shape {
 		is.add(new T6QP());
 		is.add(new Tetra10());
 		is.add(new Tetra4());
+		is.add(new EnrichedShape());
 		return is;
 	}
 
@@ -219,4 +221,33 @@ public abstract class Shape {
 	 * @return The element instance associated with this shape
 	 */
 	public  abstract Element getElement();
+
+	public IVector getShapeFunction(double[] naturalCoords,
+			IVector natCoordsInGlobCoords, IMatrix cartesianNodalCoordsMatrix,
+			ArrayList<ElementNode> incidence) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public IVector getShapeFunction(double[] naturalCoords,
+			IMatrix cartesianNodalCoordsMatrix, ArrayList<ElementNode> incidence) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public void setOriginalShape(Shape shapeAntigo) {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	public Shape getOriginalShape() {
+		return null;
+	}
+
+	public IMatrix getDerivedShapeFunction(double[] naturalCoords, IVector natCoordsInGlobCoords,
+			IMatrix cartesianNodalCoordsMatrix, ArrayList<ElementNode> incidence) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
 }

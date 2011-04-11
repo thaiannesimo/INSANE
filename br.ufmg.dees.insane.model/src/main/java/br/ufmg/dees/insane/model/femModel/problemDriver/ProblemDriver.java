@@ -30,6 +30,7 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.gfemModel.problemDriver.GFemParametric;
 import br.ufmg.dees.insane.model.xfemModel.xfemProblemDriver.CohesiveCrackProblemDriver;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -339,6 +340,9 @@ public abstract class ProblemDriver implements Serializable {
 		}
 		if (s.equals("HeatTransferPD")) {
 			return new HeatTransferPD();
+		}
+		if (s.equals("GFemParametric")) {
+			return new GFemParametric();
 		}
 		return null;
 	}

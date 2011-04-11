@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -529,6 +530,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach 
 		}
 		this.setDOFLabels();
 		this.setElementGlobalIndexes();
+		this.setProblemDriver();
 	}
 
 	/**
@@ -652,7 +654,14 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach 
 	 * @return The number of degrees of freedom.
 	 */
 	public int getNumberOfDegreesOfFreedom() {
-		return this.getAnalysisModel().getNumberOfDOF(this.getIncidence().size());
+		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+		int ndf = 0;
+		while (nds.hasNext()) 
+		{
+			Node node = (Node) nds.next();
+			ndf += node.getNumberOfDegreesOfFreedom();
+		}
+		return ndf;
 	}
 
 	/**
@@ -1315,6 +1324,21 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach 
 				indexes.addPointValue(index);
 			}
 			node.setGlobalDOFIndexes(indexes);
+		}
+	}
+	
+	/**
+	 * Sets the problemDriver in the element according with global analysis model. In case of gfem analysis is necessary store the old shape and replance the real shape.
+	 * <p>
+	 * Method must be called after the method init() of the element.
+	 * 
+	 */
+	public void setProblemDriver() {
+		if(this.problemDriver.getLabel().equals("GFemParametric")){//changing from simple shape to enriched shape
+			Shape oldShape = this.getShape();//store the old shape
+			Shape newShape = new EnrichedShape();//make the new shape (now the shape is enriched)
+			newShape.setOriginalShape(oldShape);//store the old shape into the enrichedShape (will be important to construct the shapeFuction)
+			this.shape = newShape;//now the shape is enriched too
 		}
 	}
 

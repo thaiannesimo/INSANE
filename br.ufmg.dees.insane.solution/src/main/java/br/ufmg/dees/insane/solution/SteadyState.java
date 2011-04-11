@@ -76,7 +76,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	private Assembler assembler;
 	private LoadCombination loadCombination;
 	private int solverType;
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public Assembler getAssembler() {
@@ -162,6 +162,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			assembler.setNu(sel.getBVector());
 			assembler.setXp();
 			assembler.update();
+			
 		} else {
 			Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
 			while (it.hasNext()) {

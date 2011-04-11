@@ -25,15 +25,20 @@
  */
 package br.ufmg.dees.insane.model.femModel.load;
 
+import java.util.ArrayList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
+import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 /**
  * A class to obtain the equivalente nodal values associated with a dual value prescribed in an element.
@@ -92,6 +97,128 @@ public abstract class EquivalentNodalValue {
 		return feq;
 	}
 
+	
+	/**
+	 * Obtains the equivalente nodal values based on the integration of the state variable
+	 * shape function matrix times the prescribed dual value vector.
+	 * @return A vector with the Equivalente Nodal value
+	 */
+	public IVector getGFemEquivalentNodalValues() {
+
+		IVector feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
+		feq.zero();
+		
+//		para 1D
+//		int[] integrationOrder = ((ParametricElement) this.element).getIntegrationOrder();
+//		int intOrder = integrationOrder[0];
+//		IntegrationPoint ip = new GaussPoint();
+//		IMatrix integrationPointsNaturalCoords = new IMatrix(1, intOrder);
+//		for (int m = 0; m < (intOrder); m++) {
+//			integrationPointsNaturalCoords.setElement(0, m, ip.getCoord(intOrder - 1, m));
+//		}
+//		
+//		IVector integrationPointsWeights = new IVector(intOrder);
+//		for (int m = 0; m < (intOrder); m++) {
+//			integrationPointsWeights.setElement(m, ip.getWeight(intOrder - 1, m));
+//		}
+//		
+//		para 2D QUADRILATERIAS
+		int[] integrationOrder = ((ParametricElement) this.element).getIntegrationOrder();
+		int iO = integrationOrder[0];	
+			IntegrationPoint ip = new GaussPoint();
+			IMatrix ipMatrix = new IMatrix(2, iO*iO);
+			int cont = 0;
+			for (int m = 0; m < (iO); m++) {
+				for (int q = 0; q < (iO); q++) {
+					ipMatrix.setElement(0, cont, ip.getCoord(iO - 1, m));
+					ipMatrix.setElement(1, cont, ip.getCoord(iO- 1, q));
+					cont++;
+				}
+			}
+		IMatrix integrationPointsNaturalCoords = ipMatrix;
+			ip = new GaussPoint();
+			IVector weight = new IVector(iO * iO);
+			cont = 0;
+			for (int m = 0; m < (iO); m++) {
+				for (int q = 0; q < (iO); q++) {
+					weight.setElement(cont, ip.getWeight(iO - 1, m) * ip.getWeight(iO - 1, q));
+					cont++;
+				}
+			}
+		IVector integrationPointsWeights = weight;	
+//      fim 2D QUADRILATERAIS
+		
+//      começo 2D TRIANGULAR
+//		int iO = 4;
+//		 	IntegrationPoint ip = new AreaGaussPoint();
+//		IMatrix ipMatrix = new IMatrix(2, iO);
+//		for (int m = 0; m < (iO); m++) {
+//			ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 3 * m));
+//			ipMatrix.setElement(1, m, ip.getCoord(iO - 1, 3 * m + 1));
+//		}
+//		IMatrix integrationPointsNaturalCoords = ipMatrix;
+//			ip = new AreaGaussPoint();
+//			IVector weight = new IVector(iO);
+//			for (int m = 0; m < (iO); m++) {
+//				weight.setElement(m, ip.getWeight(iO - 1, m));
+//			}
+//		IVector integrationPointsWeights = weight;
+//      fim 2D TRIANGULAR		
+		
+//		para3D
+//		int iO = 5;
+//		
+//			IntegrationPoint ip = new GaussPoint();
+//			IMatrix ipMatrix = new IMatrix(3, iO * iO * iO);
+//			int cont = 0;
+//			for (int m = 0; m < (iO); m++) {
+//				for (int q = 0; q < (iO); q++) {
+//					for (int r = 0; r < (iO); r++) {
+//						ipMatrix.setElement(0, cont, ip.getCoord(iO - 1, m));
+//						ipMatrix.setElement(1, cont, ip.getCoord(iO - 1, q));
+//						ipMatrix.setElement(2, cont, ip.getCoord(iO - 1, r));
+//						cont++;
+//					}
+//
+//				}
+//			}
+//		IMatrix integrationPointsNaturalCoords = ipMatrix;
+//			
+//				ip = new GaussPoint();
+//				IVector weight = new IVector(iO * iO * iO);
+//				cont = 0;
+//				for (int m = 0; m < (iO); m++) {
+//					for (int q = 0; q < (iO); q++) {
+//						for (int r = 0; r < (iO); r++) {
+//							weight.setElement(cont, ip.getWeight(iO - 1, m) * ip.getWeight(iO - 1, q) * ip.getWeight(iO - 1, r));
+//							cont++;
+//						}
+//					}
+//				}			
+//		IVector integrationPointsWeights = weight;		
+				
+		for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+			double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+			double [] rst = getParentElementNaturalCoords(naturalCoords); //natural coordinates in the parent element system
+
+			IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+			
+			IVector load = this.getLoadVector(naturalCoords); //Load vector as an interpolation of the load function 
+			
+			double j = this.getTransformationFactor(naturalCoords); //The transformation factor between global and load natural system
+
+			if (element.getAnalysisModel() instanceof Axisymmetric) {
+				j *= this.getAxisymmetricFactor(naturalCoords);
+			}
+			n.transpose();
+			IVector feqi =  n.mul(load);
+			feqi.scale(integrationPointsWeights.getElement(i) * (j));
+			feq.add(feqi); //adds the contribution of each Gauss point
+		}
+		return feq;
+	}
+	
 	/**
 	 * Returns the transformation factor to the natural system and cartesian system.
 	 * @param naturalCoords The natural coordinates of the a point
@@ -110,6 +237,37 @@ public abstract class EquivalentNodalValue {
 		IMatrix cN = null;
 		IMatrix localDerivates = this.element.getShape().getDerivedShapeFunction(naturalCoords, cN);
 		IVector shape = this.element.getShape().getShapeFunction(naturalCoords, cN);
+		IMatrix n = this.element.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
+		return n;	
+	}
+	
+	/**
+	 * Mounts the state variable function matrix.
+	 * @param naturalCoords The natural coordinates of the a point
+	 * @return the state variable function matrix
+	 */
+	public IMatrix getStateVariableFunctionMatrix(double[] naturalCoords, ArrayList<ElementNode> incidence) {
+		int numberOfNodes = incidence.size();
+		int problemDimension = element.getNode(0).getDofLables().getSize();//Attention!! Taking problem dimension from number of dof lables in the first node from element!!
+		IMatrix cN = new IMatrix(numberOfNodes,problemDimension);
+		for(int i=0; i<numberOfNodes; i++){
+			if(problemDimension==1){
+				cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+			}
+			else if(problemDimension==2){
+				cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+				cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
+			}
+			else if(problemDimension==3){
+				cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+				cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
+				cN.setElement(i, 2, incidence.get(i).getNode().getPoint().getZ());
+			}
+		}
+		
+		IVector naturalCoordsInGlobalCoords = this.element.getCartesianPointCoords(naturalCoords);
+		IMatrix localDerivates = this.element.getShape().getDerivedShapeFunction(naturalCoords, naturalCoordsInGlobalCoords, cN, incidence);
+		IVector shape = this.element.getShape().getShapeFunction(naturalCoords, naturalCoordsInGlobalCoords, cN, incidence);
 		IMatrix n = this.element.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
 		return n;	
 	}
