@@ -38,6 +38,7 @@
                 	<xs:element minOccurs="0" ref="IterationMethod"/>
                 	<xs:element minOccurs="0" ref="NumMaxIterations"/>
                 	<xs:element minOccurs="0" ref="ConvergenceType"/>
+					<xs:element minOccurs="0" ref="EquilibriumType"/>
                 	<xs:element minOccurs="0" ref="Tolerance"/>
                 	<xs:element minOccurs="0" ref="IncrementalFactor"/>
                 	<xs:element minOccurs="0" ref="IterationControl"/>
@@ -54,6 +55,7 @@
 	                <xs:element ref="NumMaxIterations"/>
 	                <xs:element ref="Tolerance"/>
 	                <xs:element ref="ConvergenceType"/>
+					<xs:element minOccurs="0" ref="EquilibriumType"/>
 	            </xs:all>
 	            <xs:attribute name="class" type="xs:NCName" use="required"/>
 	        </xs:complexType>
@@ -61,6 +63,7 @@
 	    <xs:element name="NumMaxIterations" type="xs:integer"/>
 	    <xs:element name="Tolerance" type="xs:double"/>
 	    <xs:element name="ConvergenceType" type="xs:integer"/>
+		<xs:element name="EquilibriumType" type="xs:string"/>
 	    
 	    <xs:element name="ToleranceControl">
 	        <xs:complexType>

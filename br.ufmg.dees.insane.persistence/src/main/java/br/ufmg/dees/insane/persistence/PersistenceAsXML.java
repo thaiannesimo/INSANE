@@ -597,6 +597,23 @@ public class PersistenceAsXML implements Persistence, Observer {
 					text = xmlElement.getText().trim();
 					step.setConvType(Byte.parseByte(text));
 				}
+				// Read "<EquilibriumType ...>"
+				xmlElement = stepElement.getFirstChildWithName(new QName(ns, "EquilibriumType"));
+				if (!(xmlElement == null)) {
+					text = xmlElement.getText().trim();
+					try {
+						step.setEquilibriumType(Byte.parseByte(text));
+					} catch (NumberFormatException e) {
+						text = text.toLowerCase();
+						if (text.equals("tangent")) {
+							step.setEquilibriumType((byte) 1);
+						} else if (text.equals("secant")) {
+							step.setEquilibriumType((byte) 2);
+						} else {
+							throw new Exception("Invalid Direction Control");
+						}
+					}
+				}
 
 				// ================================ doubt note:
 				// ====================================
@@ -3222,6 +3239,15 @@ public class PersistenceAsXML implements Persistence, Observer {
 											((UnifiedConstitutiveModel) cm).setFilter(filter);
 											model.add(cm);
 										}
+									} else if (text.equals("MLFOCM_SCM_RD")) {
+										if (model.getConstitutiveModel(text) == null) {
+											String cmLabel = "MLFOCM_SCM_RD" + "_" + model.getGlobalAnalysisModel().getLabel();
+											cm = new UCMMultipleLoadingFunction();
+											((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter(cmLabel);
+											((UnifiedConstitutiveModel) cm).setFilter(filter);
+											model.add(cm);
+										}
 									} else if (text.equals("MLFOCM_SCM_FD")) {
 										if (model.getConstitutiveModel(text) == null) {
 											String cmLabel = "MLFOCM_SCM_FD" + "_" + model.getGlobalAnalysisModel().getLabel();
@@ -4324,6 +4350,15 @@ public class PersistenceAsXML implements Persistence, Observer {
 									cm = new UCMMultipleLoadingFunction();
 									((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Volumetric_Deviatoric_DamageModel");
 									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("MLFICM_Volumetric_Deviatoric_DamageModel");
+									((UnifiedConstitutiveModel) cm).setFilter(filter);
+									model.add(cm);
+								}
+							} else if (text.equals("MLFOCM_SCM_RD")) {
+								if (model.getConstitutiveModel(text) == null) {
+									String cmLabel = "MLFOCM_SCM_RD" + "_" + model.getGlobalAnalysisModel().getLabel();
+									cm = new UCMMultipleLoadingFunction();
+									((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD");
+									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter(cmLabel);
 									((UnifiedConstitutiveModel) cm).setFilter(filter);
 									model.add(cm);
 								}
@@ -5712,6 +5747,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 				OMElement elmConvergenceType = fac.createOMElement("ConvergenceType", "http://www.dees.ufmg.br", null);
 				elmConvergenceType.addChild(fac.createOMText(String.valueOf(((StaticEquilibriumPath) solution).getStep().getConvType())));
 				elmStep.addChild(elmConvergenceType);
+				
+				// Creating element "ConvergenceType"
+				OMElement elmEquilibriumType = fac.createOMElement("EquilibriumType", "http://www.dees.ufmg.br", null);
+				elmEquilibriumType.addChild(fac.createOMText(String.valueOf(((StaticEquilibriumPath) solution).getStep().getEquilibriumType())));
+				elmStep.addChild(elmEquilibriumType);
 
 				// Creating element "IterativeStrategyList"
 				OMElement elmIterativeStrategyList = fac.createOMElement("IterativeStrategyList", "http://www.dees.ufmg.br", null);

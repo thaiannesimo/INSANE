@@ -66,6 +66,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	private IterativeStrategy is;
 	private boolean convResult;
 	private byte convType;
+	private byte equilibriumType = 1;
 	private int label;
 	public static final byte FORCE = 1;
 	public static final byte DISPLACEMENT = 2;
@@ -423,7 +424,14 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			if (toleranceControl.isControled()) {
 				tolerance = toleranceControl.getTolerance(tolerance, j);
 			}
-			this.cuu = assembler.getIncrementalCuu();
+			if(equilibriumType==(byte)1){
+				this.cuu = assembler.getIncrementalCuu();
+			} else if(equilibriumType==(byte)2){
+				this.cuu = assembler.getCuu();
+			} else{
+				this.cuu = assembler.getIncrementalCuu();
+			}
+			
 			this.getXP();
 			this.getXQ();
 			double lf;
@@ -535,6 +543,22 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	 */
 	public void setToleranceControl(ToleranceControl toleranceControl) {
 		this.toleranceControl = toleranceControl;
+	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.solution.step.Step#getEquilibriumType()
+	 * @return
+	 */
+	public byte getEquilibriumType() {
+		return equilibriumType;
+	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.solution.step.Step#setEquilibriumType(byte)
+	 * @param eqlType
+	 */
+	public void setEquilibriumType(byte eqlType) {
+		this.equilibriumType = eqlType;
 	}
 
 }

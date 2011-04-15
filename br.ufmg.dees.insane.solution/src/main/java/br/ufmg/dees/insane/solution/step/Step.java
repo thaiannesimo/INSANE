@@ -188,11 +188,21 @@ public interface Step {
 	 * @return Returns the convType.
 	 */
 	public byte getConvType();
+	
+	/**
+	 * @return Returns the convType.
+	 */
+	public byte getEquilibriumType();
 
 	/**
 	 * @param convType The convType to set.
 	 */
 	public void setConvType(byte convType);
+	
+	/**
+	 * @param convType The convType to set.
+	 */
+	public void setEquilibriumType(byte eqlType);
 
 	/**
 	 * @return Returns the initialLoadFactor.

@@ -196,7 +196,7 @@ public class MazarsDamage extends Material implements Damagable, Serializable {
 				w = 0.0;
 			}
 			if (eps > ko) {
-				w = 1 - (ko / eps) * (1.0 - alpha + alpha * (Math.exp(-betha * (eps - ko))));
+				w = 1 - (1.0 - alpha) * (ko / eps) - alpha * (Math.exp(-betha * (eps - ko)));
 			}
 		}
 
@@ -227,7 +227,7 @@ public class MazarsDamage extends Material implements Damagable, Serializable {
 				w = 0.0;
 			}
 			if (eps > ko) {
-				w = (ko / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - ko)))) + (ko / eps) * (alpha * betha * Math.exp((-betha * (eps - ko))));
+				w = (1.0 - alpha) * (ko / (eps * eps)) + (alpha * betha) * (Math.exp(-betha * (eps - ko)));
 			}
 		}
 
@@ -251,7 +251,7 @@ public class MazarsDamage extends Material implements Damagable, Serializable {
 				w = 0.0;
 			}
 			if (eps > ko) {
-				w = 1 - (ko / eps) * (1.0 - alpha + alpha * (Math.exp(-betha * (eps - ko))));
+				w = 1.0 - (1.0 - alpha) * (ko / eps) - alpha * (Math.exp(-betha * (eps - ko)));
 			}
 		}
 
@@ -274,7 +274,7 @@ public class MazarsDamage extends Material implements Damagable, Serializable {
 				w = 0.0;
 			}
 			if (eps > ko) {
-				w = (ko / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - ko)))) + (ko / eps) * (alpha * betha * Math.exp((-betha * (eps - ko))));
+				w = (1.0 - alpha) * (ko / (eps * eps)) + (alpha * betha) * (Math.exp(-betha * (eps - ko)));
 			}
 		}
 

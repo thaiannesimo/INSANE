@@ -316,10 +316,9 @@ public class MLFOCMThemodynamicalForceEPTFilter extends MLFConstitutiveModelFilt
 			cv.put(MLFOCMThemodynamicalForceEPTFilter.STRESS_EIGENVALUES, stressEigenvalues);
 			
 			Tensor y = this.getModifiedThermoForces(am, mat, cv);
-			double y1 = y.getValue(1, 1);
-			double y2 = y.getValue(2, 2);
 			cv.put(MLFOCMThemodynamicalForceEPTFilter.THERMODYNAMIC_FORCES, y);
-			
+//			double y1 = y.getValue(1, 1);
+//			double y2 = y.getValue(2, 2);
 //			double k = ((ThermoForceMaterial) mat).getDamageLaw().getKappa0();
 //			double k0 = 0.5 * mat.getMaterialValues(Material.ELASTICITY) * k * k;
 //			// Checking if starts cracking

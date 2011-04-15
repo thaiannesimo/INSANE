@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCP
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCSolidFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMKirchhoffPlateFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMReissnerMindlinPlateFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCPlaneStressFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodynamicalForceDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodynamicalForceEPTFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
@@ -303,18 +304,14 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			return filter;
 		} 
 		
-		
-		
 		else if (constModel.equals("MLFOCM_Themodynamical_Force_Damage")) {
 			filter = new MLFOCMThemodynamicalForceDamageModelFilter();
 			return filter;
-		} 
-		else if (constModel.equals("MLFOCM_Themodynamical_Force_Damage_PlaneStress")) {
+		} else if (constModel.equals("MLFOCM_Themodynamical_Force_Damage_PlaneStress")) {
 			filter = new MLFOCMThemodynamicalForceEPTFilter();
 			return filter;
 		}
-		
-		
+
 		else if (constModel.equals("SLFOCM_PseudoRankine_PlaneStress")) {
 			filter = new SLFOCMPseudoRankinePlaneStress();
 			return filter;
@@ -340,6 +337,11 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			return filter;
 		} else if (constModel.equals("MLFICM_Volumetric_Deviatoric_DamageModel")) {
 			filter = new MLFICMVolumetricDeviatoricDamageModelFilter();
+			return filter;
+		} else if (constModel.equals("MLFOCM_SCM_RD_PlaneStress")) {
+			// MLFOCM_SCM_FD_PlaneStress = Multiple Loading Function Orthotropic Constitutive Model
+			// Fixed Direction PlaneStress
+			filter = new MLFOCMRotationalSCPlaneStressFilter();
 			return filter;
 		} else if (constModel.equals("MLFOCM_SCM_FD_PlaneStress")) {
 			// MLFOCM_SCM_FD_PlaneStress = Multiple Loading Function Orthotropic Constitutive Model
