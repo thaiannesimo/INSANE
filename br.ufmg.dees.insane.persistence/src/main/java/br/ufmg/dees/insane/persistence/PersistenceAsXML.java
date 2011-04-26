@@ -165,10 +165,13 @@ import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteSun1993;
 import br.ufmg.dees.insane.materialMedia.material.DamageLaw;
+import br.ufmg.dees.insane.materialMedia.material.DamageLawContinuumPolynomial;
+import br.ufmg.dees.insane.materialMedia.material.DamageLawExponential;
+import br.ufmg.dees.insane.materialMedia.material.DamageLawLinear;
+import br.ufmg.dees.insane.materialMedia.material.DamageLawPolynomial;
 import br.ufmg.dees.insane.materialMedia.material.DeVreeMaterial;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
-import br.ufmg.dees.insane.materialMedia.material.ExponentialDamageLaw;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialSoftening;
 import br.ufmg.dees.insane.materialMedia.material.FMBMBilinear;
 import br.ufmg.dees.insane.materialMedia.material.FMBMBilinearCarreira;
@@ -181,7 +184,6 @@ import br.ufmg.dees.insane.materialMedia.material.FMBMTrilinear;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Leukart;
-import br.ufmg.dees.insane.materialMedia.material.LinearDamageLaw;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearPlasticIsotropic;
@@ -193,7 +195,6 @@ import br.ufmg.dees.insane.materialMedia.material.Ozbolt;
 import br.ufmg.dees.insane.materialMedia.material.PolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.PolarMicroplaneDamage;
 import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
-import br.ufmg.dees.insane.materialMedia.material.PolynomialDamageLaw;
 import br.ufmg.dees.insane.materialMedia.material.PseudoRankineDamage;
 import br.ufmg.dees.insane.materialMedia.material.Steel;
 import br.ufmg.dees.insane.materialMedia.material.StretchPolarLinearElasticIsotropic;
@@ -227,7 +228,6 @@ import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearFrame;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.shape.BFS;
 import br.ufmg.dees.insane.model.femModel.shape.CKZ;
@@ -2643,20 +2643,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(BidissipativeMaterial.BTH_C, Double.parseDouble(text));
 						}
-
+											
 						// Read "<ThermoForceDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ThermoForceDamageLaw"));
 						if (!(xmlElement == null)) {
-							DamageLaw dl;
-							if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamageLaw")) {
-								dl = new ExponentialDamageLaw();
-							} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialDamageLaw")) {
-								dl = new PolynomialDamageLaw();
-							} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("LinearDamageLaw")) {
-								dl = new LinearDamageLaw();
-							} else {
-								dl = new ExponentialDamageLaw();
-							}
+							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
 							fillDamageLaw(ns, xmlElement, mat, dl);
 							((ThermoForceMaterial) mat).setDamageLaw(dl);
 						}
@@ -2664,50 +2655,15 @@ public class PersistenceAsXML implements Persistence, Observer {
 						// Read "<DeVreeDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DeVreeDamageLaw"));
 						if (!(xmlElement == null)) {
-							DamageLaw dl;
-							if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamageLaw")) {
-								dl = new ExponentialDamageLaw();
-							} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialDamageLaw")) {
-								dl = new PolynomialDamageLaw();
-							} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("LinearDamageLaw")) {
-								dl = new LinearDamageLaw();
-							} else {
-								dl = new ExponentialDamageLaw();
-							}
+							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
 							fillDamageLaw(ns, xmlElement, mat, dl);
 							((DeVreeMaterial) mat).setDamageLaw(dl);
-						}
-						
-						// Read "<VolumetricTensionEvolution ...>" used in materials DamageLaw
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "VolumetricTensionEvolution"));
-						if (!(xmlElement == null)) {
-							DamageLaw dl;
-							if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamageLaw")) {
-								dl = new ExponentialDamageLaw();
-							} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialDamageLaw")) {
-								dl = new PolynomialDamageLaw();
-							} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("LinearDamageLaw")) {
-								dl = new LinearDamageLaw();
-							} else {
-								dl = new ExponentialDamageLaw();
-							}
-							fillDamageLaw(ns, xmlElement, mat, dl);
-							((VolumetricMaterial) mat).setVolumetricTensionLaw(dl);
 						}
 						
 						// Read "<LemaitreDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LemaitreChabocheDamageLaw"));
 						if (!(xmlElement == null)) {
-							DamageLaw dl;
-							if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamageLaw")) {
-								dl = new ExponentialDamageLaw();
-							} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialDamageLaw")) {
-								dl = new PolynomialDamageLaw();
-							} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("LinearDamageLaw")) {
-								dl = new LinearDamageLaw();
-							} else {
-								dl = new ExponentialDamageLaw();
-							}
+							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
 							fillDamageLaw(ns, xmlElement, mat, dl);
 							((LemaitreChabocheMaterial) mat).setDamageLaw(dl);
 						}
@@ -2715,16 +2671,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 						// Read "<VolumetricTensionEvolution ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "VolumetricTensionEvolution"));
 						if (!(xmlElement == null)) {
-							DamageLaw dl;
-							if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamageLaw")) {
-								dl = new ExponentialDamageLaw();
-							} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialDamageLaw")) {
-								dl = new PolynomialDamageLaw();
-							} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("LinearDamageLaw")) {
-								dl = new LinearDamageLaw();
-							} else {
-								dl = new ExponentialDamageLaw();
-							}
+							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
 							fillDamageLaw(ns, xmlElement, mat, dl);
 							((VolumetricMaterial) mat).setVolumetricTensionLaw(dl);
 						}
@@ -2732,16 +2679,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 						// Read "<VolumetricCompressionEvolution ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "VolumetricCompressionEvolution"));
 						if (!(xmlElement == null)) {
-							DamageLaw dl;
-							if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamageLaw")) {
-								dl = new ExponentialDamageLaw();
-							} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialDamageLaw")) {
-								dl = new PolynomialDamageLaw();
-							} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("LinearDamageLaw")) {
-								dl = new LinearDamageLaw();
-							} else {
-								dl = new ExponentialDamageLaw();
-							}
+							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
 							fillDamageLaw(ns, xmlElement, mat, dl);
 							((VolumetricMaterial) mat).setVolumetricCompressionLaw(dl);
 						}
@@ -2749,16 +2687,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 						// Read "<DeviatoricEvolution ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DeviatoricEvolution"));
 						if (!(xmlElement == null)) {
-							DamageLaw dl;
-							if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamageLaw")) {
-								dl = new ExponentialDamageLaw();
-							} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialDamageLaw")) {
-								dl = new PolynomialDamageLaw();
-							} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("LinearDamageLaw")) {
-								dl = new LinearDamageLaw();
-							} else {
-								dl = new ExponentialDamageLaw();
-							}
+							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
 							fillDamageLaw(ns, xmlElement, mat, dl);
 							((VolumetricDeviatoricMaterial) mat).setDeviatoricLaw(dl);
 						}
@@ -2814,6 +2743,24 @@ public class PersistenceAsXML implements Persistence, Observer {
 	}
 
 	/**
+	 * @param xmlElement oemelement.
+	 * @return damage law.
+	 */
+	private DamageLaw getDamageLaw(String ns, OMElement xmlElement){
+		DamageLaw dl = null;
+		if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawExponential")) {
+			dl = new DamageLawExponential();
+		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawContinuumPolynomial")) {
+			dl = new DamageLawContinuumPolynomial();
+		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawPolynomial")) {
+			dl = new DamageLawPolynomial();
+		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawLinear")) {
+			dl = new DamageLawLinear();
+		} 
+		return dl;
+	}
+	
+	/**
 	 * @param ns nama space.
 	 * @param xmlElement oemelemet
 	 * @param mat material.
@@ -2821,57 +2768,80 @@ public class PersistenceAsXML implements Persistence, Observer {
 	 */
 	private void fillDamageLaw(String ns, OMElement xmlElement, Material mat, DamageLaw dl) {
 		// Exponential variables to fill
+		OMElement dmlXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "DamageLawVariables"));;
 		OMElement internalXMLElement;
 		String text;
-		internalXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "ALPHA"));
-		if (!(internalXMLElement == null)) {
-			text = internalXMLElement.getText().trim();
-			((ExponentialDamageLaw) dl).setAlpha(Double.parseDouble(text));
-		}
-		internalXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "BETHA"));
-		if (!(internalXMLElement == null)) {
-			text = internalXMLElement.getText().trim();
-			((ExponentialDamageLaw) dl).setBetha(Double.parseDouble(text));
-		}
-		internalXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "KAPPA"));
-		if (!(internalXMLElement == null)) {
-			text = internalXMLElement.getText().trim();
-			double kappa0 = Double.parseDouble(text);
-			((ExponentialDamageLaw) dl).setKappa(kappa0);
-			dl.setKappa0(kappa0);
-		}
-
-		// Polynomial variables to fill
-		internalXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "TLim"));
-		if (!(internalXMLElement == null)) {
-			text = internalXMLElement.getText().trim();
-			((PolynomialDamageLaw) dl).setTLim(Double.parseDouble(text));
-		}
-		internalXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "DLim"));
-		if (!(internalXMLElement == null)) {
-			text = internalXMLElement.getText().trim();
-			double dlim = Double.parseDouble(text);
-			((PolynomialDamageLaw) dl).setDLim(dlim);
-			dl.setKappa0(dlim);
-		}
-		internalXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "Eeq"));
-		if (!(internalXMLElement == null)) {
-			text = internalXMLElement.getText().trim();
-			((PolynomialDamageLaw) dl).setEeq(Double.parseDouble(text));
-		}
-		
-		// Linear variables to fill
-		internalXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "KdlF"));
-		if (!(internalXMLElement == null)) {
-			text = internalXMLElement.getText().trim();
-			((LinearDamageLaw) dl).setKf(Double.parseDouble(text));
-		}
-		internalXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "Kdl0"));
-		if (!(internalXMLElement == null)) {
-			text = internalXMLElement.getText().trim();
-			double dlim = Double.parseDouble(text);
-			((LinearDamageLaw) dl).setK0(dlim);
-			dl.setKappa0(dlim);
+		if(dl instanceof DamageLawExponential){
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "ALPHA"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((DamageLawExponential) dl).setAlpha(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "BETHA"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((DamageLawExponential) dl).setBetha(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "KAPPA"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				double kappa0 = Double.parseDouble(text);
+				((DamageLawExponential) dl).setKappa(kappa0);
+				dl.setKappa0(kappa0);
+			}
+		} else if(dl instanceof DamageLawContinuumPolynomial){
+			// Polynomial variables to fill
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "TLim"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((DamageLawContinuumPolynomial) dl).setTLim(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "DLim"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				double dlim = Double.parseDouble(text);
+				((DamageLawContinuumPolynomial) dl).setDLim(dlim);
+				dl.setKappa0(dlim);
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "Eeq"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((DamageLawContinuumPolynomial) dl).setEeq(Double.parseDouble(text));
+			}
+		} else if(dl instanceof DamageLawPolynomial){
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "ALPHA"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((DamageLawPolynomial) dl).setAlpha(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "BETHA"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((DamageLawPolynomial) dl).setBetha(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "KAPPA"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				double kappa0 = Double.parseDouble(text);
+				((DamageLawPolynomial) dl).setKappa(kappa0);
+				dl.setKappa0(kappa0);
+			}
+		} else if(dl instanceof DamageLawLinear){
+			// Linear variables to fill
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "KdlF"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((DamageLawLinear) dl).setKf(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "Kdl0"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				double dlim = Double.parseDouble(text);
+				((DamageLawLinear) dl).setK0(dlim);
+				dl.setKappa0(dlim);
+			}
+		} else{
+			
 		}
 		
 	}
@@ -6719,350 +6689,51 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmMaterial.addChild(elmTagDamLaw);
 
 					DamageLaw damLaw = ((ThermoForceMaterial) material).getDamageLaw();
-					if (damLaw instanceof ExponentialDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getAlpha())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getBetha())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getKappa())));
-						elmTagDamLaw.addChild(elmMatPar);
-					}
-					if (damLaw instanceof PolynomialDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("TLim", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getTLim())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("DLim", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getDLim())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("Eeq", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getEeq())));
-						elmTagDamLaw.addChild(elmMatPar);
-					}
-					if (damLaw instanceof LinearDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("Kdl0", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) damLaw).getK0())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("KdlF", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) damLaw).getKf())));
-						elmTagDamLaw.addChild(elmMatPar);
-					}
+					fillFileFromDamageLaw(elmTagDamLaw, damLaw);
 				}
 				
 				if (material instanceof DeVreeMaterial) {
-
-					OMElement elmTagDamLaw = fac.createOMElement("ThermoForceDamageLaw", "http://www.dees.ufmg.br", null);
-					elmTagDamLaw.addAttribute("class", "" + ((ThermoForceMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
-					elmMaterial.addChild(elmTagDamLaw);
-
-					DamageLaw damLaw = ((ThermoForceMaterial) material).getDamageLaw();
-					if (damLaw instanceof ExponentialDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getAlpha())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getBetha())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getKappa())));
-						elmTagDamLaw.addChild(elmMatPar);
-					}
-					if (damLaw instanceof PolynomialDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("TLim", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getTLim())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("DLim", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getDLim())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("Eeq", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getEeq())));
-						elmTagDamLaw.addChild(elmMatPar);
-					}
-					if (damLaw instanceof LinearDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("Kdl0", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) damLaw).getK0())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("KdlF", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) damLaw).getKf())));
-						elmTagDamLaw.addChild(elmMatPar);
-					}
-				}
-				
-				if (material instanceof ThermoForceMaterial) {
-
-					OMElement elmTagDamLaw = fac.createOMElement("ThermoForceDamageLaw", "http://www.dees.ufmg.br", null);
-					elmTagDamLaw.addAttribute("class", "" + ((ThermoForceMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
-					elmMaterial.addChild(elmTagDamLaw);
-
-					DamageLaw damLaw = ((ThermoForceMaterial) material).getDamageLaw();
-					if (damLaw instanceof ExponentialDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getAlpha())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getBetha())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getKappa())));
-						elmTagDamLaw.addChild(elmMatPar);
-					}
-					if (damLaw instanceof PolynomialDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("TLim", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getTLim())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("DLim", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getDLim())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("Eeq", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getEeq())));
-						elmTagDamLaw.addChild(elmMatPar);
-					}
-					if (damLaw instanceof LinearDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("Kdl0", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) damLaw).getK0())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("KdlF", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) damLaw).getKf())));
-						elmTagDamLaw.addChild(elmMatPar);
-					}
-				}
-				
-				if (material instanceof DeVreeMaterial) {
-
 					OMElement elmTagDamLaw = fac.createOMElement("DeVreeDamageLaw", "http://www.dees.ufmg.br", null);
 					elmTagDamLaw.addAttribute("class", "" + ((DeVreeMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
 					elmMaterial.addChild(elmTagDamLaw);
 
 					DamageLaw damLaw = ((DeVreeMaterial) material).getDamageLaw();
-					if (damLaw instanceof ExponentialDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getAlpha())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getBetha())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getKappa())));
-						elmTagDamLaw.addChild(elmMatPar);
-					}
-					if (damLaw instanceof PolynomialDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("TLim", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getTLim())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("DLim", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getDLim())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("Eeq", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getEeq())));
-						elmTagDamLaw.addChild(elmMatPar);
-					}
-					if (damLaw instanceof LinearDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("Kdl0", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) damLaw).getK0())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("KdlF", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) damLaw).getKf())));
-						elmTagDamLaw.addChild(elmMatPar);
-					}
+					fillFileFromDamageLaw(elmTagDamLaw, damLaw);
 				}
 				
 				if (material instanceof LemaitreChabocheMaterial) {
-
 					OMElement elmTagDamLaw = fac.createOMElement("LemaitreChabocheDamageLaw", "http://www.dees.ufmg.br", null);
 					elmTagDamLaw.addAttribute("class", "" + ((LemaitreChabocheMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
 					elmMaterial.addChild(elmTagDamLaw);
 
 					DamageLaw damLaw = ((LemaitreChabocheMaterial) material).getDamageLaw();
-					if (damLaw instanceof ExponentialDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getAlpha())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getBetha())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) damLaw).getKappa())));
-						elmTagDamLaw.addChild(elmMatPar);
-					}
-					if (damLaw instanceof PolynomialDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("TLim", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getTLim())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("DLim", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getDLim())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("Eeq", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) damLaw).getEeq())));
-						elmTagDamLaw.addChild(elmMatPar);
-					}
-					if (damLaw instanceof LinearDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("Kdl0", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) damLaw).getK0())));
-						elmTagDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("KdlF", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) damLaw).getKf())));
-						elmTagDamLaw.addChild(elmMatPar);
-					}
+					fillFileFromDamageLaw(elmTagDamLaw, damLaw);
 				}
 				
 				if (material instanceof VolumetricMaterial || material instanceof VolumetricDeviatoricMaterial) {
-
 					// Tension
 					OMElement elmTensionDamLaw = fac.createOMElement("VolumetricTensionEvolution", "http://www.dees.ufmg.br", null);
 					elmTensionDamLaw.addAttribute("class", "" + ((VolumetricMaterial) material).getVolumetricTensionLaw().getClass().getSimpleName(), null);
 					elmMaterial.addChild(elmTensionDamLaw);
-
 					DamageLaw tensionDamLaw = ((VolumetricMaterial) material).getVolumetricTensionLaw();
-					if (tensionDamLaw instanceof ExponentialDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) tensionDamLaw).getAlpha())));
-						elmTensionDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) tensionDamLaw).getBetha())));
-						elmTensionDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) tensionDamLaw).getKappa())));
-						elmTensionDamLaw.addChild(elmMatPar);
-					}
-					if (tensionDamLaw instanceof PolynomialDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("TLim", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) tensionDamLaw).getTLim())));
-						elmTensionDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("DLim", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) tensionDamLaw).getDLim())));
-						elmTensionDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("Eeq", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) tensionDamLaw).getEeq())));
-						elmTensionDamLaw.addChild(elmMatPar);
-					}
-					if (tensionDamLaw instanceof LinearDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("Kdl0", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) tensionDamLaw).getK0())));
-						elmTensionDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("KdlF", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) tensionDamLaw).getKf())));
-						elmTensionDamLaw.addChild(elmMatPar);
-					}
+					fillFileFromDamageLaw(elmTensionDamLaw, tensionDamLaw);
 
 					// Compression
 					OMElement elmCompressionDamLaw = fac.createOMElement("VolumetricCompressionEvolution", "http://www.dees.ufmg.br", null);
 					elmCompressionDamLaw.addAttribute("class", "" + ((VolumetricMaterial) material).getVolumetricCompressionLaw().getClass().getSimpleName(), null);
 					elmMaterial.addChild(elmCompressionDamLaw);
-
 					DamageLaw compressionDamLaw = ((VolumetricMaterial) material).getVolumetricCompressionLaw();
-					if (compressionDamLaw instanceof ExponentialDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) compressionDamLaw).getAlpha())));
-						elmCompressionDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) compressionDamLaw).getBetha())));
-						elmCompressionDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) compressionDamLaw).getKappa())));
-						elmCompressionDamLaw.addChild(elmMatPar);
-					}
-					if (compressionDamLaw instanceof PolynomialDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("TLim", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) compressionDamLaw).getTLim())));
-						elmCompressionDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("DLim", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) compressionDamLaw).getDLim())));
-						elmCompressionDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("Eeq", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) compressionDamLaw).getEeq())));
-						elmCompressionDamLaw.addChild(elmMatPar);
-					}
-					if (compressionDamLaw instanceof LinearDamageLaw) {
-						OMElement elmMatPar = fac.createOMElement("Kdl0", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) compressionDamLaw).getK0())));
-						elmCompressionDamLaw.addChild(elmMatPar);
-
-						elmMatPar = fac.createOMElement("KdlF", "http://www.dees.ufmg.br", null);
-						elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) compressionDamLaw).getKf())));
-						elmCompressionDamLaw.addChild(elmMatPar);
-					}
+					fillFileFromDamageLaw(elmCompressionDamLaw, compressionDamLaw);
 
 					// Deviatoric
 					if (material instanceof VolumetricDeviatoricMaterial) {
 						OMElement elmDeviatoricDamLaw = fac.createOMElement("DeviatoricEvolution", "http://www.dees.ufmg.br", null);
 						elmDeviatoricDamLaw.addAttribute("class", "" + ((VolumetricDeviatoricMaterial) material).getDeviatoricLaw().getClass().getSimpleName(), null);
 						elmMaterial.addChild(elmDeviatoricDamLaw);
-
 						DamageLaw deviatoricDamLaw = ((VolumetricMaterial) material).getVolumetricTensionLaw();
-						if (deviatoricDamLaw instanceof ExponentialDamageLaw) {
-							OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
-							elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) deviatoricDamLaw).getAlpha())));
-							elmDeviatoricDamLaw.addChild(elmMatPar);
-
-							elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
-							elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) deviatoricDamLaw).getBetha())));
-							elmDeviatoricDamLaw.addChild(elmMatPar);
-
-							elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
-							elmMatPar.addChild(fac.createOMText(String.valueOf(((ExponentialDamageLaw) deviatoricDamLaw).getKappa())));
-							elmDeviatoricDamLaw.addChild(elmMatPar);
-						}
-						if (deviatoricDamLaw instanceof PolynomialDamageLaw) {
-							OMElement elmMatPar = fac.createOMElement("TLim", "http://www.dees.ufmg.br", null);
-							elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) deviatoricDamLaw).getTLim())));
-							elmDeviatoricDamLaw.addChild(elmMatPar);
-
-							elmMatPar = fac.createOMElement("DLim", "http://www.dees.ufmg.br", null);
-							elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) deviatoricDamLaw).getDLim())));
-							elmDeviatoricDamLaw.addChild(elmMatPar);
-
-							elmMatPar = fac.createOMElement("Eeq", "http://www.dees.ufmg.br", null);
-							elmMatPar.addChild(fac.createOMText(String.valueOf(((PolynomialDamageLaw) deviatoricDamLaw).getEeq())));
-							elmDeviatoricDamLaw.addChild(elmMatPar);
-						}
-						if (deviatoricDamLaw instanceof LinearDamageLaw) {
-							OMElement elmMatPar = fac.createOMElement("Kdl0", "http://www.dees.ufmg.br", null);
-							elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) deviatoricDamLaw).getK0())));
-							elmDeviatoricDamLaw.addChild(elmMatPar);
-
-							elmMatPar = fac.createOMElement("KdlF", "http://www.dees.ufmg.br", null);
-							elmMatPar.addChild(fac.createOMText(String.valueOf(((LinearDamageLaw) deviatoricDamLaw).getKf())));
-							elmDeviatoricDamLaw.addChild(elmMatPar);
-						}
+						fillFileFromDamageLaw(elmDeviatoricDamLaw, deviatoricDamLaw);
 					}
 				}
-
 			}
 
 			docOutput = root;
@@ -7072,7 +6743,64 @@ public class PersistenceAsXML implements Persistence, Observer {
 		}
 
 	}
+	
+	/**
+	 * @param elmTagDamLaw omelement.
+	 * @param damLaw damage law
+	 */
+	public void fillFileFromDamageLaw(OMElement elmTagDamLaw, DamageLaw damLaw){
+		OMElement elmDLV = fac.createOMElement("DamageLawVariables", "http://www.dees.ufmg.br", null);
+		if (damLaw instanceof DamageLawExponential) {
+			OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponential) damLaw).getAlpha())));
+			elmDLV.addChild(elmMatPar);
 
+			elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponential) damLaw).getBetha())));
+			elmDLV.addChild(elmMatPar);
+
+			elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawExponential) damLaw).getKappa())));
+			elmDLV.addChild(elmMatPar);
+		}
+		if (damLaw instanceof DamageLawContinuumPolynomial) {
+			OMElement elmMatPar = fac.createOMElement("TLim", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawContinuumPolynomial) damLaw).getTLim())));
+			elmDLV.addChild(elmMatPar);
+
+			elmMatPar = fac.createOMElement("DLim", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawContinuumPolynomial) damLaw).getDLim())));
+			elmDLV.addChild(elmMatPar);
+
+			elmMatPar = fac.createOMElement("Eeq", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawContinuumPolynomial) damLaw).getEeq())));
+			elmDLV.addChild(elmMatPar);
+		}
+		if (damLaw instanceof DamageLawPolynomial) {
+			OMElement elmMatPar = fac.createOMElement("ALPHA", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPolynomial) damLaw).getAlpha())));
+			elmDLV.addChild(elmMatPar);
+
+			elmMatPar = fac.createOMElement("BETHA", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPolynomial) damLaw).getBetha())));
+			elmDLV.addChild(elmMatPar);
+
+			elmMatPar = fac.createOMElement("KAPPA", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawPolynomial) damLaw).getKappa())));
+			elmDLV.addChild(elmMatPar);
+		}
+		if (damLaw instanceof DamageLawLinear) {
+			OMElement elmMatPar = fac.createOMElement("Kdl0", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinear) damLaw).getK0())));
+			elmDLV.addChild(elmMatPar);
+
+			elmMatPar = fac.createOMElement("KdlF", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinear) damLaw).getKf())));
+			elmDLV.addChild(elmMatPar);
+		}
+		elmTagDamLaw.addChild(elmDLV);
+	}
+	
 	/**
 	 * This Method fill a xml file with cross sections data.
 	 */

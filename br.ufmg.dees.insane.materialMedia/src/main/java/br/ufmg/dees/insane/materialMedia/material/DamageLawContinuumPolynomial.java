@@ -33,7 +33,7 @@ import java.io.Serializable;
  * @author Samuel Silva Penna
  * @since March 2011
  */
-public class PolynomialDamageLaw extends DamageLaw implements Serializable {
+public class DamageLawContinuumPolynomial extends DamageLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -44,8 +44,8 @@ public class PolynomialDamageLaw extends DamageLaw implements Serializable {
 	/**
 	 * Constructs a Concrete bilinear Material.
 	 */
-	public PolynomialDamageLaw() {
-		this.setLabel("PolynomialDamageLaw");
+	public DamageLawContinuumPolynomial() {
+		this.setLabel("DamageLawContinuumPolynomial");
 		super.setKappa0(0.0);
 	}
 

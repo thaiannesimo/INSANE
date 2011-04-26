@@ -33,7 +33,7 @@ import java.io.Serializable;
  * @author Samuel Silva Penna
  * @since March 2011
  */
-public class LinearDamageLaw extends DamageLaw implements Serializable {
+public class DamageLawLinear extends DamageLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -43,8 +43,8 @@ public class LinearDamageLaw extends DamageLaw implements Serializable {
 	/**
 	 * Constructs a Concrete bilinear Material.
 	 */
-	public LinearDamageLaw() {
-		this.setLabel("LinearDamageLaw");
+	public DamageLawLinear() {
+		this.setLabel("DamageLawLinear");
 		super.setKappa0(0.0);
 	}
 

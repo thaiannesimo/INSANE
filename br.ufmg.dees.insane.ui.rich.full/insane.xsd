@@ -447,14 +447,7 @@
 	<xs:element name="ThermoForceDamageLaw">
 	    <xs:complexType>
 			    <xs:all>
-	                <xs:element minOccurs="0" ref="ALPHA"/>
-	                <xs:element minOccurs="0" ref="BETHA"/>
-	                <xs:element minOccurs="0" ref="KAPPA"/>
-					<xs:element minOccurs="0" ref="TLim"/>
-	                <xs:element minOccurs="0" ref="DLim"/>
-	                <xs:element minOccurs="0" ref="Eeq"/>
-				    <xs:element minOccurs="0" ref="Kdl0"/>
-	                <xs:element minOccurs="0" ref="KdlF"/>
+	                <xs:element minOccurs="0" ref="DamageLawVariables"/>
 	            </xs:all>
 	        <xs:attribute name="class" type="xs:NCName" use="required"/>
 	    </xs:complexType>
@@ -464,14 +457,7 @@
 	<xs:element name="DeVreeDamageLaw">
 	    <xs:complexType>
 			    <xs:all>
-	                <xs:element minOccurs="0" ref="ALPHA"/>
-	                <xs:element minOccurs="0" ref="BETHA"/>
-	                <xs:element minOccurs="0" ref="KAPPA"/>
-					<xs:element minOccurs="0" ref="TLim"/>
-	                <xs:element minOccurs="0" ref="DLim"/>
-	                <xs:element minOccurs="0" ref="Eeq"/>
-					<xs:element minOccurs="0" ref="Kdl0"/>
-	                <xs:element minOccurs="0" ref="KdlF"/>
+					<xs:element minOccurs="0" ref="DamageLawVariables"/>
 	            </xs:all>
 	        <xs:attribute name="class" type="xs:NCName" use="required"/>
 	    </xs:complexType>
@@ -479,14 +465,7 @@
 		<xs:element name="LemaitreChabocheDamageLaw">
 	    <xs:complexType>
 			    <xs:all>
-	                <xs:element minOccurs="0" ref="ALPHA"/>
-	                <xs:element minOccurs="0" ref="BETHA"/>
-	                <xs:element minOccurs="0" ref="KAPPA"/>
-					<xs:element minOccurs="0" ref="TLim"/>
-	                <xs:element minOccurs="0" ref="DLim"/>
-	                <xs:element minOccurs="0" ref="Eeq"/>
-					<xs:element minOccurs="0" ref="Kdl0"/>
-	                <xs:element minOccurs="0" ref="KdlF"/>
+	                <xs:element minOccurs="0" ref="DamageLawVariables"/>
 	            </xs:all>
 	        <xs:attribute name="class" type="xs:NCName" use="required"/>
 	    </xs:complexType>
@@ -494,14 +473,7 @@
 	<xs:element name="VolumetricTensionEvolution">
 	    <xs:complexType>
 			    <xs:all>
-	                <xs:element minOccurs="0" ref="ALPHA"/>
-	                <xs:element minOccurs="0" ref="BETHA"/>
-	                <xs:element minOccurs="0" ref="KAPPA"/>
-					<xs:element minOccurs="0" ref="TLim"/>
-	                <xs:element minOccurs="0" ref="DLim"/>
-	                <xs:element minOccurs="0" ref="Eeq"/>
-				    <xs:element minOccurs="0" ref="Kdl0"/>
-	                <xs:element minOccurs="0" ref="KdlF"/>
+	                <xs:element minOccurs="0" ref="DamageLawVariables"/>
 	            </xs:all>
 	        <xs:attribute name="class" type="xs:NCName" use="required"/>
 	    </xs:complexType>
@@ -509,19 +481,21 @@
 	<xs:element name="VolumetricCompressionEvolution">
 	    <xs:complexType>
 			    <xs:all>
-	                <xs:element minOccurs="0" ref="ALPHA"/>
-	                <xs:element minOccurs="0" ref="BETHA"/>
-	                <xs:element minOccurs="0" ref="KAPPA"/>
-					<xs:element minOccurs="0" ref="TLim"/>
-	                <xs:element minOccurs="0" ref="DLim"/>
-	                <xs:element minOccurs="0" ref="Eeq"/>
-				    <xs:element minOccurs="0" ref="Kdl0"/>
-	                <xs:element minOccurs="0" ref="KdlF"/>
+	                <xs:element minOccurs="0" ref="DamageLawVariables"/>
 	            </xs:all>
 	        <xs:attribute name="class" type="xs:NCName" use="required"/>
 	    </xs:complexType>
 	</xs:element>
 	<xs:element name="DeviatoricEvolution">
+	    <xs:complexType>
+			    <xs:all>
+	                <xs:element minOccurs="0" ref="DamageLawVariables"/>
+	            </xs:all>
+	        <xs:attribute name="class" type="xs:NCName" use="required"/>
+	    </xs:complexType>
+	</xs:element>
+	
+	<xs:element name="DamageLawVariables">
 	    <xs:complexType>
 			    <xs:all>
 	                <xs:element minOccurs="0" ref="ALPHA"/>
@@ -533,10 +507,8 @@
 				    <xs:element minOccurs="0" ref="Kdl0"/>
 	                <xs:element minOccurs="0" ref="KdlF"/>
 	            </xs:all>
-	        <xs:attribute name="class" type="xs:NCName" use="required"/>
 	    </xs:complexType>
 	</xs:element>
-	
 	<xs:element name="ALPHA" type="xs:double"/>
 	<xs:element name="BETHA" type="xs:double"/>
 	<xs:element name="KAPPA" type="xs:double"/>

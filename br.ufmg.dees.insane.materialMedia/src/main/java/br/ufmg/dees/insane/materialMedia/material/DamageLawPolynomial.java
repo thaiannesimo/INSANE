@@ -33,7 +33,7 @@ import java.io.Serializable;
  * @author Samuel Silva Penna
  * @since March 2011
  */
-public class ExponentialDamageLaw extends DamageLaw implements Serializable {
+public class DamageLawPolynomial extends DamageLaw implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
@@ -44,8 +44,8 @@ public class ExponentialDamageLaw extends DamageLaw implements Serializable {
 	/**
 	 * Constructs a Concrete bilinear Material.
 	 */
-	public ExponentialDamageLaw() {
-		this.setLabel("ExponentialDamageLaw");
+	public DamageLawPolynomial() {
+		this.setLabel("DamageLawPolynomial");
 	}
 
 	/**
@@ -61,7 +61,7 @@ public class ExponentialDamageLaw extends DamageLaw implements Serializable {
 				w = 0.0;
 			}
 			if (eps > kappa) {
-				w = 1 - (kappa / eps) * (1.0 - alpha + alpha * (Math.exp(-betha * (eps - kappa))));
+				w = 1 - 1.0 / (1.0 + (betha * (eps - kappa)) + Math.pow((alpha * (eps - kappa)), 2));
 			}
 		}
 		if (eps < 0.0) {
@@ -87,7 +87,7 @@ public class ExponentialDamageLaw extends DamageLaw implements Serializable {
 				dw = 0.0;
 			}
 			if (eps > kappa) {
-				dw = (kappa / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - kappa)))) + (kappa / eps) * (alpha * betha * Math.exp((-betha * (eps - kappa))));
+				dw = 1.0 / (Math.pow(betha * (eps - kappa), 2.0)) + 2.0 / (Math.pow((alpha * (eps - kappa)), 3));
 			}
 		}
 		if (eps < 0.0) {
