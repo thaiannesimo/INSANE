@@ -32,6 +32,7 @@ import java.awt.Point;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
 import java.nio.FloatBuffer;
+import java.nio.IntBuffer;
 import java.text.NumberFormat;
 
 import javax.media.opengl.GL;
@@ -39,6 +40,8 @@ import javax.media.opengl.GLAutoDrawable;
 import javax.media.opengl.GLCapabilities;
 import javax.media.opengl.glu.GLU;
 import javax.media.opengl.glu.GLUquadric;
+
+import com.sun.opengl.util.BufferUtil;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -105,10 +108,13 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 												// coords
 	private double[] zoomCoord = new double[4]; // wx, wy, wz; // returned xyz
 												// coords
+	
+	private double[] pickCoord = new double[4];
 	// view point
 	private Point pV = new Point();
 	private Point inputVPoint = new Point();
 	private double[] vcoord = new double[4];
+	private double[] vcoord2 = new double[4];
 
 	// World max and min grid ;
 	private double xGridMin = -10.0;
@@ -323,6 +329,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	/**
 	 * Sets user cursor.
 	 * @param userCursor The integer that represents a user cursor
+	 * 
 	 */
 	public void setUserCursor(Cursor userCursor) {
 		this.setCursor(userCursor);
@@ -416,6 +423,18 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		return p;
 	}
 
+	/**
+	 * @return the world point to compute zoom limits.
+	 */
+	public IPoint3d getPickCoord() {
+		IPoint3d p = new IPoint3d(pickCoord[0], pickCoord[1], pickCoord[2]);
+		return p;
+	}
+	
+	
+	
+	
+	
 	/**
 	 * @return the world point.
 	 */
@@ -900,6 +919,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glMultMatrixf(matrix, 0);
 		gl.glTranslated(-barycenter.getCoords().getX(), -barycenter.getCoords().getY(), -barycenter.getCoords().getZ());
 
+		
+		
+		
 		this.view.getControllerJOGL().display(dr);
 
 		if (this.getBox() != null) {
@@ -923,7 +945,12 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		}
 
 		capturing(gl, glu);
+		picking(gl, glu,dr);
+		
 		// drawing reference point
+		
+		
+		
 		gl.glPointSize(5);
 		gl.glBegin(GL.GL_POINTS);
 		gl.glColor3d(255, 0, 0);
@@ -953,6 +980,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glPopMatrix();
 
 		gl.glFlush();
+		
 	}
 
 	/** {@inheritDoc} */
@@ -1082,7 +1110,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
 		gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
-		gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
+		gl.glGetDoublev(GL.GL_PROJECTION_MATRIX , projmatrix, 0);
 
 		realY = viewport[3] - (int) y - 1;
 
@@ -1107,8 +1135,162 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		glu.gluProject(inputWPoint.getX(), inputWPoint.getY(), inputWPoint.getZ(), mvmatrix, 0, projmatrix, 0, viewport, 0, auxVc, 0);
 		this.pV = new Point((int) auxVc[0], (int) auxVc[1]);
 
+		
 	}
 
+
+	
+	
+	public void picking(GL gl,GLU glu, GLAutoDrawable dr){
+		
+		int[] selectBuf = new int[4];
+		IntBuffer selectBuffer = BufferUtil.newIntBuffer(4);
+		int hits;
+		
+		int viewport[] = new int[4];
+		double[] mvmatrix = new double[16];
+		double[] projmatrix = new double[16];
+		
+		Vertex barycenter = new Vertex("", new IPoint3d(0, 0, 0));
+		barycenter = this.view.getControllerJOGL().getBarycenter();
+		Vertex auxBary = this.view.getViewStateJOGL().getBasePoint();
+		
+		int x = 0;
+		int y = 0;
+
+		MouseEvent e;
+		if (eventMouseMoved != null) {
+			e = eventMouseMoved;
+		} else if (eventMouseDragged != null) {
+			e = eventMouseDragged;
+		} else if (eventMouseClicked != null) {
+			e = eventMouseClicked;
+		} else if (eventMouseEntered != null) {
+			e = eventMouseEntered;
+		} else if (eventMouseExited != null) {
+			e = eventMouseExited;
+		} else if (eventMousePressed != null) {
+			e = eventMousePressed;
+		} else if (eventMouseReleased != null) {
+			e = eventMouseReleased;
+		} else {
+			e = eventMouseClicked;
+		}
+		
+		int realY = 0; // GL y coord pos
+		pickCoord = new double[4]; // pCx, pCy, pCz; // returned xyz coords
+		vcoord2 = new double[4];
+
+		if (e != null) {
+			x = e.getX();
+			y = e.getY();
+		}
+		
+		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
+		gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
+		gl.glGetDoublev(GL.GL_PROJECTION_MATRIX , projmatrix, 0);	
+		
+		realY = viewport[3] - (int) y - 1;
+
+		int winX = x;
+		int winY = realY;
+
+		gl.glSelectBuffer(4, selectBuffer);
+		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
+		gl.glRenderMode(GL.GL_SELECT);
+
+		gl.glInitNames();
+		gl.glPushName(0);
+
+		gl.glMatrixMode(GL.GL_PROJECTION);	
+		
+		gl.glPushMatrix();
+		gl.glLoadIdentity();
+		
+		/* create 15x15 pixel picking region near cursor location */
+		glu.gluPickMatrix((double) winX,(double) (winY), 5.0, 5.0, viewport, 0);
+	
+		this.setUpLimits(gl, glu);
+		
+		gl.glMatrixMode(GL.GL_MODELVIEW);
+
+		this.view.getControllerJOGL().display(dr);
+		
+		gl.glMatrixMode(GL.GL_PROJECTION);	
+		
+		gl.glPopMatrix();
+		//gl.glFlush();
+		
+		hits = gl.glRenderMode(GL.GL_RENDER);
+		selectBuffer.get( selectBuf );
+		
+		int[] pixels = new int[4];
+		pixels = selectBuf;
+		double winZ;
+		
+		if (pixels[1] < 0){
+			
+			winZ = 1 + ( pixels[1] /( Math.pow(2, 32) - 1 ) );
+			
+		}else{
+			
+			winZ = pixels[1] / ( Math.pow(2, 32) - 1 ); 
+			
+		}
+		
+		glu.gluUnProject( (double) x, (double) realY, winZ, mvmatrix, 0, projmatrix, 0, viewport, 0, pickCoord, 0);
+		
+		glu.gluProject( pickCoord[0], pickCoord[1], pickCoord[2], mvmatrix, 0, projmatrix, 0, viewport, 0, vcoord2, 0);
+		
+		//processHits( hits,  selectBuf ); //Only to verify the world coords and the pick coords;
+		
+		gl.glMatrixMode(GL.GL_MODELVIEW);
+	}
+	
+	private void processHits(int hits, int buffer[])
+	{
+		int names, ptr = 0;
+
+		System.out.println("hits = " + hits);
+		// ptr = (GLuint *) buffer;
+		/*if (hits <0){
+			System.out.println("Coordenada pick x= "+pickCoord[0] +"  world x= "+wcoord[0]);
+			System.out.println("Coordenada pick y= "+pickCoord[1] +"  world y= "+wcoord[1]);
+			System.out.println("Coordenada pick z= "+pickCoord[2] +"  world z= "+wcoord[2]);
+		}*/
+		
+		for (int i = 0; i < hits; i++){ /* for each hit */
+			names = buffer[ptr];
+			System.out.println(" number of names for hit = " + names);
+			ptr++;
+			System.out.println("  z1 is " + buffer[ptr]);
+			ptr++;
+			System.out.println(" z2 is " + buffer[ptr]);
+			ptr++;
+			System.out.println("\n   the name is ");
+			System.out.println("Coordenada pick x= "+pickCoord[0] +"  world x= "+wcoord[0]);
+			System.out.println("Coordenada pick y= "+pickCoord[1] +"  world y= "+wcoord[1]);
+			System.out.println("Coordenada pick z= "+pickCoord[2] +"  world z= "+wcoord[2]);
+			System.out.println("V2 x= "+vcoord2[0]+"  V x= "+vcoord[0]);
+			System.out.println("V2 y= "+vcoord2[1]+"  V y= "+vcoord[1]);
+			System.out.println("V2 z= "+vcoord2[2]+"  V z= "+vcoord[2]);
+			for (int j = 0; j < names; j++){ /* for each name */
+				System.out.println("" + buffer[ptr]);
+				ptr++;
+			}
+			System.out.println();
+		}
+		if(hits==0){
+			System.out.println("  world x= "+wcoord[0]);
+			System.out.println("  world y= "+wcoord[1]);
+			System.out.println("  world z= "+wcoord[2]);
+		}
+	}
+	
+	
+	
+	
+	
 	/**
 	 * Capturing view and world coords.
 	 * @param gl the current gl.
@@ -1165,6 +1347,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		float[] pixels = new float[3];
 		pixels = buffer.array();
 
+		
 		glu.gluUnProject((double) x, (double) realY, pixels[0], mvmatrix, 0, projmatrix, 0, viewport, 0, zoomCoord, 0);
 		glu.gluProject(zoomCoord[0], zoomCoord[1], zoomCoord[2], mvmatrix, 0, projmatrix, 0, viewport, 0, vcoord, 0);
 	}
