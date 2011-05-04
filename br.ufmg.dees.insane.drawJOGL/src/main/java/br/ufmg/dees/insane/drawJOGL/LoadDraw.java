@@ -32,7 +32,6 @@ import java.util.ArrayList;
 
 import javax.media.opengl.GL;
 
-import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -63,7 +62,7 @@ public abstract class LoadDraw extends Draw {
 		 * @param represents represents
 		 * @param m the matrix
 		 */
-		public DX(IPoint3d vo, IView view, Object represents, IMatrix m) {
+		public DX(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -118,8 +117,6 @@ public abstract class LoadDraw extends Draw {
 				list2.add(p2);
 
 			}
-
-			gl.glRenderMode(GL.GL_RENDER);
 
 			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
@@ -231,7 +228,7 @@ public abstract class LoadDraw extends Draw {
 		 * @param represents represents
 		 * @param m the matrix
 		 */
-		public DY(IPoint3d vo, IView view, Object represents, IMatrix m) {
+		public DY(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -285,8 +282,6 @@ public abstract class LoadDraw extends Draw {
 				list2.add(p2);
 
 			}
-
-			gl.glRenderMode(GL.GL_RENDER);
 
 			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
@@ -400,7 +395,7 @@ public abstract class LoadDraw extends Draw {
 		 * @param represents represents
 		 * @param m the matrix
 		 */
-		public DZ(IPoint3d vo, IView view, Object represents, IMatrix m) {
+		public DZ(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -458,8 +453,6 @@ public abstract class LoadDraw extends Draw {
 				// 1).getX() + " y : " + list.get(list.size() - 1).getY() +
 				// " z : " + list.get(list.size() - 1).getZ());
 			}
-
-			gl.glRenderMode(GL.GL_RENDER);
 
 			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
@@ -566,7 +559,7 @@ public abstract class LoadDraw extends Draw {
 		 * @param represents represents
 		 * @param m the matrix
 		 */
-		public RX(IPoint3d vo, IView view, Object represents, IMatrix m) {
+		public RX(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -635,8 +628,6 @@ public abstract class LoadDraw extends Draw {
 			p1 = this.translate(p1);
 			p1 = this.rotate(p1);
 			p1 = this.translateBack(p1);
-
-			gl.glRenderMode(GL.GL_RENDER);
 
 			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
@@ -741,9 +732,6 @@ public abstract class LoadDraw extends Draw {
 			gl.glPopMatrix();
 
 			// cone2
-
-			gl.glRenderMode(GL.GL_RENDER);
-
 			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
@@ -795,7 +783,7 @@ public abstract class LoadDraw extends Draw {
 		 * @param represents represents
 		 * @param m the matrix
 		 */
-		public RY(IPoint3d vo, IView view, Object represents, IMatrix m) {
+		public RY(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -857,8 +845,6 @@ public abstract class LoadDraw extends Draw {
 				list2.add(p2);
 
 			}
-
-			gl.glRenderMode(GL.GL_RENDER);
 
 			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
@@ -971,9 +957,6 @@ public abstract class LoadDraw extends Draw {
 			gl.glPopMatrix();
 
 			// cone2
-
-			gl.glRenderMode(GL.GL_RENDER);
-
 			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
@@ -1024,7 +1007,7 @@ public abstract class LoadDraw extends Draw {
 		 * @param represents represents
 		 * @param m the matrix
 		 */
-		public RZ(IPoint3d vo, IView view, Object represents, IMatrix m) {
+		public RZ(IPoint3d vo, IViewJOGL view, Object represents, IMatrix m) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -1089,8 +1072,6 @@ public abstract class LoadDraw extends Draw {
 				list2.add(p2);
 
 			}
-
-			gl.glRenderMode(GL.GL_RENDER);
 
 			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
@@ -1194,9 +1175,6 @@ public abstract class LoadDraw extends Draw {
 			gl.glPopMatrix();
 
 			// cone2
-
-			gl.glRenderMode(GL.GL_RENDER);
-
 			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);

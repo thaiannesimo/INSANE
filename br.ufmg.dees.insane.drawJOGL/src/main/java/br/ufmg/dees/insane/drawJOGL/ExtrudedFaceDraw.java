@@ -299,8 +299,6 @@ public class ExtrudedFaceDraw extends Draw {
 			// gl.glDisable(GL.GL_TEXTURE_GEN_T);
 
 		} else {
-			gl.glRenderMode(GL.GL_RENDER);
-
 			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);

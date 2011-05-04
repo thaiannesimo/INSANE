@@ -110,6 +110,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 												// coords
 	
 	private double[] pickCoord = new double[4];
+	private boolean pick = false;
 	// view point
 	private Point pV = new Point();
 	private Point inputVPoint = new Point();
@@ -906,7 +907,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			this.view.getViewStateJOGL().setLastZoom(false);
 			this.view.getDrawingAreaJOGL().init(dr);
 		}
-
+		
 		gl.glPushMatrix();
 		gl.glTranslated(this.view.getViewStateJOGL().getTranslationX(), this.view.getViewStateJOGL().getTranslationY(), 0.0);
 
@@ -919,9 +920,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glMultMatrixf(matrix, 0);
 		gl.glTranslated(-barycenter.getCoords().getX(), -barycenter.getCoords().getY(), -barycenter.getCoords().getZ());
 
-		
-		
-		
+		gl.glRenderMode(GL.GL_RENDER);
 		this.view.getControllerJOGL().display(dr);
 
 		if (this.getBox() != null) {
@@ -945,7 +944,11 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		}
 
 		capturing(gl, glu);
-		picking(gl, glu,dr);
+		if (pick) {
+			picking(gl, glu, dr);
+			pick = false;
+		}
+		
 		
 		// drawing reference point
 		
@@ -1137,23 +1140,25 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 		
 	}
-
-
 	
-	
+	/**
+	 * @param gl graphic library
+	 * @param glu utilities
+	 * @param dr drawable
+	 */
 	public void picking(GL gl,GLU glu, GLAutoDrawable dr){
 		
 		int[] selectBuf = new int[4];
 		IntBuffer selectBuffer = BufferUtil.newIntBuffer(4);
-		int hits;
+		int hits = 0;
 		
 		int viewport[] = new int[4];
 		double[] mvmatrix = new double[16];
 		double[] projmatrix = new double[16];
 		
-		Vertex barycenter = new Vertex("", new IPoint3d(0, 0, 0));
-		barycenter = this.view.getControllerJOGL().getBarycenter();
-		Vertex auxBary = this.view.getViewStateJOGL().getBasePoint();
+//		Vertex barycenter = new Vertex("", new IPoint3d(0, 0, 0));
+//		barycenter = this.view.getControllerJOGL().getBarycenter();
+//		Vertex auxBary = this.view.getViewStateJOGL().getBasePoint();
 		
 		int x = 0;
 		int y = 0;
@@ -1213,13 +1218,12 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		this.setUpLimits(gl, glu);
 		
 		gl.glMatrixMode(GL.GL_MODELVIEW);
-
 		this.view.getControllerJOGL().display(dr);
 		
 		gl.glMatrixMode(GL.GL_PROJECTION);	
 		
 		gl.glPopMatrix();
-		//gl.glFlush();
+		gl.glFlush();
 		
 		hits = gl.glRenderMode(GL.GL_RENDER);
 		selectBuffer.get( selectBuf );
@@ -1229,20 +1233,15 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		double winZ;
 		
 		if (pixels[1] < 0){
-			
 			winZ = 1 + ( pixels[1] /( Math.pow(2, 32) - 1 ) );
-			
 		}else{
-			
 			winZ = pixels[1] / ( Math.pow(2, 32) - 1 ); 
-			
 		}
 		
 		glu.gluUnProject( (double) x, (double) realY, winZ, mvmatrix, 0, projmatrix, 0, viewport, 0, pickCoord, 0);
-		
 		glu.gluProject( pickCoord[0], pickCoord[1], pickCoord[2], mvmatrix, 0, projmatrix, 0, viewport, 0, vcoord2, 0);
 		
-		//processHits( hits,  selectBuf ); //Only to verify the world coords and the pick coords;
+		processHits( hits,  selectBuf ); //Only to verify the world coords and the pick coords;
 		
 		gl.glMatrixMode(GL.GL_MODELVIEW);
 	}
@@ -1286,10 +1285,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			System.out.println("  world z= "+wcoord[2]);
 		}
 	}
-	
-	
-	
-	
 	
 	/**
 	 * Capturing view and world coords.
@@ -1652,6 +1647,22 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 */
 	public void setTranslationMatrix(float[] translationMatrix) {
 		this.translationMatrix = translationMatrix;
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the pick the boolean.
+	 */
+	public boolean isPick() {
+		return pick;
+	}
+
+	/**
+	 * Set the boolean to pick.
+	 * @param pick the pick to set
+	 */
+	public void setPick(boolean pick) {
+		this.pick = pick;
 	}
 
 } // End of the Class

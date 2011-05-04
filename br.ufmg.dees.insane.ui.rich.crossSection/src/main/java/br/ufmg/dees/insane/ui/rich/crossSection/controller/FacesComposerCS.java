@@ -379,18 +379,17 @@ public class FacesComposerCS implements Composable {
 			gl.glEndList();
 			glu.gluDeleteTess(tobj);
 			
-			gl.glRenderMode(GL.GL_RENDER);
-			
+//			
 			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			
+//			
 			gl.glNormal3d(0, 0, 1);
 			fD.getColor().getRGBColorComponents(colorsB);
 			
 			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 			gl.glCallList(startList + i);
-						
+					
 			gl.glDisable(GL.GL_LIGHT0);      	// Enable Default Light
 	        gl.glDisable(GL.GL_LIGHTING);		// Enable Lighting
 	        gl.glDisable(GL.GL_COLOR_MATERIAL);

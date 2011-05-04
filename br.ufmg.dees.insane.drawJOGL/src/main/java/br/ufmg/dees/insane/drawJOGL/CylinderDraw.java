@@ -89,8 +89,6 @@ public class CylinderDraw extends Draw {
 
 		}
 
-		gl.glRenderMode(GL.GL_RENDER);
-
 		gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 		gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 		gl.glEnable(GL.GL_COLOR_MATERIAL);

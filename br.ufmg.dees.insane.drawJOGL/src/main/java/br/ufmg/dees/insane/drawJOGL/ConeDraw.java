@@ -87,8 +87,6 @@ public class ConeDraw extends Draw {
 			// list.get(list.size() - 1).getY() + " z : " + list.get(list.size() - 1).getZ());
 		}
 
-		gl.glRenderMode(GL.GL_RENDER);
-
 		gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 		gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 		gl.glEnable(GL.GL_COLOR_MATERIAL);

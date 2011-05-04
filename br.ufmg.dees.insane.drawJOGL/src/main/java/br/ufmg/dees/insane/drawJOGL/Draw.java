@@ -33,7 +33,7 @@ import java.awt.Rectangle;
 import javax.media.opengl.GL;
 
 import br.ufmg.dees.insane.commons.view.GeometricTransformation;
-import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInY;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInZ;
@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  */
 public abstract class Draw implements Drawable, Cloneable, Constants, Selectable {
 
-	private IView view;
+	private IViewJOGL view;
 	private Object represents;
 	private String label = "";
 	private String font = "Arial";
@@ -173,7 +173,7 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	 * Return the IView.
 	 * @return the view the IView.
 	 */
-	public IView getView() {
+	public IViewJOGL getView() {
 		return view;
 	}
 
@@ -181,7 +181,7 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	 * Set the IView to view.
 	 * @param view the view to set
 	 */
-	public void setView(IView view) {
+	public void setView(IViewJOGL view) {
 		this.view = view;
 	}
 

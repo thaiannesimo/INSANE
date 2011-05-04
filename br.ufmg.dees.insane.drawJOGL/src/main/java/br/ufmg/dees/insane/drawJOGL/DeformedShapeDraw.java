@@ -33,7 +33,7 @@ import java.util.ArrayList;
 
 import javax.media.opengl.GL;
 
-import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -61,7 +61,7 @@ public class DeformedShapeDraw extends Draw {
 	 * @param vf point f
 	 * @param view view
 	 */
-	public DeformedShapeDraw(ArrayList<IPoint3d> points, ArrayList<IPoint3d> deltaList, IPoint3d vi, IPoint3d vf, IView view) {
+	public DeformedShapeDraw(ArrayList<IPoint3d> points, ArrayList<IPoint3d> deltaList, IPoint3d vi, IPoint3d vf, IViewJOGL view) {
 		this.setView(view);
 		this.setRepresents(points);
 		this.points = points;

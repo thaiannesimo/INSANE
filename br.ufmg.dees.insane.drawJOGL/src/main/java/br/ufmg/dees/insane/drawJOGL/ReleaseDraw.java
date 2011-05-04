@@ -35,7 +35,6 @@ import javax.media.opengl.GL;
 import javax.media.opengl.glu.GLU;
 import javax.media.opengl.glu.GLUquadric;
 
-import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -63,7 +62,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DXI(Edge e, IView view, Object represents) {
+		public DXI(Edge e, IViewJOGL view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -465,7 +464,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DXF(Edge e, IView view, Object represents) {
+		public DXF(Edge e, IViewJOGL view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -866,7 +865,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DYI(Edge e, IView view, Object represents) {
+		public DYI(Edge e, IViewJOGL view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -1267,7 +1266,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DYF(Edge e, IView view, Object represents) {
+		public DYF(Edge e, IViewJOGL view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -1667,7 +1666,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DZI(Edge e, IView view, Object represents) {
+		public DZI(Edge e, IViewJOGL view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -2084,7 +2083,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DZF(Edge e, IView view, Object represents) {
+		public DZF(Edge e, IViewJOGL view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -2501,7 +2500,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RXI(Edge e, IView view, Object represents) {
+		public RXI(Edge e, IViewJOGL view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -2609,7 +2608,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RXF(Edge e, IView view, Object represents) {
+		public RXF(Edge e, IViewJOGL view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -2709,7 +2708,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param e e
 		 * @param view view
 		 */
-		public RYI(Edge e, IView view) {	
+		public RYI(Edge e, IViewJOGL view) {	
 			this.setE(e);
 			this.setView(view);
 		
@@ -2803,7 +2802,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param e e
 		 * @param view view
 		 */
-		public RYF(Edge e, IView view) {	
+		public RYF(Edge e, IViewJOGL view) {	
 			this.setE(e);
 			this.setView(view);
 		
@@ -2897,7 +2896,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RZI(Edge e, IView view, Object represents) {
+		public RZI(Edge e, IViewJOGL view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -2983,7 +2982,7 @@ public abstract class ReleaseDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RZF(Edge e, IView view, Object represents) {
+		public RZF(Edge e, IViewJOGL view, Object represents) {
 			this.setE(e);
 			this.setView(view);
 			this.setRepresents(represents);

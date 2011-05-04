@@ -33,7 +33,6 @@ import java.util.ArrayList;
 
 import javax.media.opengl.GL;
 
-import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -56,7 +55,7 @@ public abstract class SpringDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DX(IPoint3d vo, IView view, Object represents) {
+		public DX(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -245,7 +244,7 @@ public abstract class SpringDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DY(IPoint3d vo, IView view, Object represents) {
+		public DY(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -432,7 +431,7 @@ public abstract class SpringDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DZ(IPoint3d vo, IView view, Object represents) {
+		public DZ(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -620,7 +619,7 @@ public abstract class SpringDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RX(IPoint3d vo, IView view, Object represents) {
+		public RX(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -808,7 +807,7 @@ public abstract class SpringDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RY(IPoint3d vo, IView view, Object represents) {
+		public RY(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -996,7 +995,7 @@ public abstract class SpringDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RZ(IPoint3d vo, IView view, Object represents) {
+		public RZ(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);

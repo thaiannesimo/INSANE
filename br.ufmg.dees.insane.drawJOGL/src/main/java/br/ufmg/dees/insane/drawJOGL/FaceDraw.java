@@ -161,7 +161,6 @@ public class FaceDraw extends Draw {
 			// gl.glDisable(GL.GL_TEXTURE_GEN_T);
 
 		} else {
-			gl.glRenderMode(GL.GL_RENDER);
 			// float position[] = { 0.0f, 3.0f, 3.0f, 0.0f };
 			// float local_view[] = { 0.0f };
 

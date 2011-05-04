@@ -109,7 +109,7 @@ public class VerticesComposer implements Composable {
 			if (!vertexVisualizable.getInvisibleList().contains(vertices.get(i))) {
 				IPoint3d coords = vertices.get(i).getCoords();
 				PointDraw pD = new PointDraw(coords, (IViewJOGL) this.view, vertices.get(i));
-				pD.setSize(1);
+				pD.setSize(5);
 				verticesDraw.add(pD);
 			}
 		}
@@ -156,16 +156,16 @@ public class VerticesComposer implements Composable {
 				pD.draw(gl);
 			} else {
 				pD.setColor(vertexVisualizable.getColor());
-				pD.setSize(1);
+				pD.setSize(3);
 				pD.draw(gl);
 			}
 
-			if (this.getVisualizable().isLabelOn()) {
+			if (this.getVisualizable().isLabelOn() && !((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
 				gl.glRasterPos3f((float) (v.getCoords().getX() - delta), (float) (v.getCoords().getY() - delta), (float) (v.getCoords().getZ()));
 				glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), ((Vertex) verticesDraw.get(i).getRepresents()).getId());
 			}
 
-			if (((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
+			if (!this.getVisualizable().isLabelOn() && ((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
 				float x = (float) (v.getCoords().getX());
 				float y = (float) (v.getCoords().getY());
 				float z = (float) (v.getCoords().getZ());
@@ -176,6 +176,19 @@ public class VerticesComposer implements Composable {
 				gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
 				glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
 			}
+			
+			if (this.getVisualizable().isLabelOn() && ((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
+				float x = (float) (v.getCoords().getX());
+				float y = (float) (v.getCoords().getY());
+				float z = (float) (v.getCoords().getZ());
+
+				NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+				numberFormat.setMaximumFractionDigits(3);
+
+				gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
+				glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), ((Vertex) verticesDraw.get(i).getRepresents()).getId()+""+"-" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
+			}
+			
 		}
 	}
 

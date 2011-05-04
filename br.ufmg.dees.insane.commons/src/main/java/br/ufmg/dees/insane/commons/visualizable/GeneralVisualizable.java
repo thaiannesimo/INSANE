@@ -30,6 +30,8 @@ import java.awt.Font;
 import java.io.Serializable;
 import java.util.ArrayList;
 
+import javax.media.opengl.GL;
+
 /**
  * A class representing the visualization properties.
  * 

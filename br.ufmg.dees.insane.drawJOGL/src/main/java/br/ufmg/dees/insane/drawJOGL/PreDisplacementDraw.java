@@ -33,7 +33,6 @@ import java.util.ArrayList;
 
 import javax.media.opengl.GL;
 
-import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
@@ -56,7 +55,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DXP(IPoint3d vo, IView view, Object represents) {
+		public DXP(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -156,7 +155,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DXN(IPoint3d vo, IView view, Object represents) {
+		public DXN(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -256,7 +255,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DYP(IPoint3d vo, IView view, Object represents) {
+		public DYP(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -356,7 +355,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DYN(IPoint3d vo, IView view, Object represents) {
+		public DYN(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -456,7 +455,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DZP(IPoint3d vo, IView view, Object represents) {
+		public DZP(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -556,7 +555,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public DZN(IPoint3d vo, IView view, Object represents) {
+		public DZN(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -656,7 +655,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RXP(IPoint3d vo, IView view, Object represents) {
+		public RXP(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -735,7 +734,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RXN(IPoint3d vo, IView view, Object represents) {
+		public RXN(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -813,7 +812,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RYN(IPoint3d vo, IView view, Object represents) {
+		public RYN(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -891,7 +890,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RYP(IPoint3d vo, IView view, Object represents) {
+		public RYP(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -970,7 +969,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RZP(IPoint3d vo, IView view, Object represents) {
+		public RZP(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -1049,7 +1048,7 @@ public abstract class PreDisplacementDraw extends Draw {
 		 * @param view view
 		 * @param represents represents
 		 */
-		public RZN(IPoint3d vo, IView view, Object represents) {
+		public RZN(IPoint3d vo, IViewJOGL view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
 			this.setRepresents(represents);

@@ -86,7 +86,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	/** {@inheritDoc} */
 	
 	public void setDefault() {
-		color = new Color(153, 255, 153);
+		color = new Color(143, 143, 143);
 		openFaceColor = Color.CYAN;
 		label = "";
 		labelColor = Color.RED;

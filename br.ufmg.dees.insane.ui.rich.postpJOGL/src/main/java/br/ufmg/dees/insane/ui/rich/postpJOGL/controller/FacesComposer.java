@@ -273,8 +273,6 @@ public class FacesComposer implements Composable {
 			// gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 			// gl.glCallList(startList + i);
 
-			gl.glRenderMode(GL.GL_RENDER);
-
 			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);

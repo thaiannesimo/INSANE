@@ -32,7 +32,7 @@ import java.util.ArrayList;
 
 import javax.media.opengl.GL;
 
-import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -68,7 +68,7 @@ public abstract class ElementLineLoadDraw extends Draw {
 		 * @param valueB b
 		 * @param lenght l.
 		 */
-		public DX(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
+		public DX(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IViewJOGL view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
 			this.setList(list);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -116,7 +116,7 @@ public abstract class ElementLineLoadDraw extends Draw {
 		 * @param valueB b
 		 * @param lenght l.
 		 */
-		public DY(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
+		public DY(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IViewJOGL view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
 			this.setList(list);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -165,7 +165,7 @@ public abstract class ElementLineLoadDraw extends Draw {
 		 * @param valueB b
 		 * @param lenght l.
 		 */
-		public DZ(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
+		public DZ(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IViewJOGL view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
 			this.setList(list);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -214,7 +214,7 @@ public abstract class ElementLineLoadDraw extends Draw {
 		 * @param valueB b
 		 * @param lenght l.
 		 */
-		public RX(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
+		public RX(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IViewJOGL view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
 			this.setList(list);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -262,7 +262,7 @@ public abstract class ElementLineLoadDraw extends Draw {
 		 * @param valueB b
 		 * @param lenght l.
 		 */
-		public RY(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
+		public RY(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IViewJOGL view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
 			this.setList(list);
 			this.setView(view);
 			this.setRepresents(represents);
@@ -309,7 +309,7 @@ public abstract class ElementLineLoadDraw extends Draw {
 		 * @param valueB b
 		 * @param lenght l.
 		 */
-		public RZ(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IView view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
+		public RZ(ArrayList<IPoint3d> list, ArrayList<Double> vLocal, IViewJOGL view, Object represents, IMatrix m, double scaleFactor, double valueA, double valueB, double lenght) {
 			this.setList(list);
 			this.setView(view);
 			this.setRepresents(represents);
