@@ -51,9 +51,9 @@ import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
-import br.ufmg.dees.insane.model.postp.PointModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPointModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
@@ -65,7 +65,7 @@ public class TensorResultsElementsDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	private InternalInterfacePostp intFrame;
-	private PostpModel postpModel;
+	private OldPostpModel postpModel;
 	private PostpViewState state;
 
 	// Variables declaration - do not modify
@@ -473,12 +473,12 @@ public class TensorResultsElementsDialog extends JDialog {
 	 * Add values in the tensor field.
 	 */
 	private void addValues() {
-		PostpModel postp = this.intFrame.getPostpModel();
+		OldPostpModel postp = this.intFrame.getPostpModel();
 		for (int i = 0; i < postp.getStepList().size(); i++) {
-			StepPostp step = postp.getStepList().get(i);
-			ArrayList<PointModel> points = step.getGeoPostpModelList().get(0).getPoints();
+			OldStepPostp step = postp.getStepList().get(i);
+			ArrayList<OldPointModel> points = step.getGeoPostpModelList().get(0).getPoints();
 			for (int j = 0; j < points.size(); j++) {
-				PointModel point = points.get(j);
+				OldPointModel point = points.get(j);
 				double s1 = (Double) point.getValue(tensorXXTextField.getText());
 				double s2 = (Double) point.getValue(tensorYYTextField.getText());
 				double s3 = (Double) point.getValue(tensorXYTextField.getText());
@@ -525,7 +525,7 @@ public class TensorResultsElementsDialog extends JDialog {
 
 			points = step.getGeoPostpModelList().get(1).getPoints();
 			for (int j = 0; j < points.size(); j++) {
-				PointModel point = points.get(j);
+				OldPointModel point = points.get(j);
 				double s1 = (Double) point.getValue(tensorXXTextField.getText());
 				double s2 = (Double) point.getValue(tensorYYTextField.getText());
 				double s3 = (Double) point.getValue(tensorXYTextField.getText());

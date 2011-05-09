@@ -26,8 +26,8 @@
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.VerticesSettingsDialog;
 
@@ -40,8 +40,8 @@ import br.ufmg.dees.insane.ui.rich.postp.view.dialog.VerticesSettingsDialog;
 public class VerticesSettingsCommand implements Command {
 
 	private InternalInterfacePostp intFrame;
-	private StepPostp model;
-	private PostpModel postpModel;
+	private OldStepPostp model;
+	private OldPostpModel postpModel;
 
 	/**
 	 * The Constructor method for this class.
@@ -74,7 +74,7 @@ public class VerticesSettingsCommand implements Command {
 	 * The method return the model.
 	 * @return Returns The model.
 	 */
-	public StepPostp getModel() {
+	public OldStepPostp getModel() {
 		return model;
 	}
 
@@ -82,7 +82,7 @@ public class VerticesSettingsCommand implements Command {
 	 * The method set the field model from the parameter model.
 	 * @param model The model to set.
 	 */
-	public void setModel(StepPostp model) {
+	public void setModel(OldStepPostp model) {
 		this.model = model;
 	}
 
@@ -90,7 +90,7 @@ public class VerticesSettingsCommand implements Command {
 	 * The method return the postpModel.
 	 * @return Returns The postpModel.
 	 */
-	public PostpModel getPostpModel() {
+	public OldPostpModel getPostpModel() {
 		return postpModel;
 	}
 
@@ -98,7 +98,7 @@ public class VerticesSettingsCommand implements Command {
 	 * The method set the field postpModel from the parameter postpModel.
 	 * @param postpModel The postpModel to set.
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(OldPostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
 

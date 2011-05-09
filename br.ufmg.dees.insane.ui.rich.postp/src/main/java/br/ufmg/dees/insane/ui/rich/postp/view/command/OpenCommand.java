@@ -36,7 +36,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.model.postp.PostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpFile;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
@@ -99,7 +99,7 @@ public class OpenCommand implements Command {
 		if (objAux instanceof PostpFile) {
 			PostpFile file = (PostpFile) objAux;
 
-			PostpModel postpModel = file.getModel();
+			OldPostpModel postpModel = file.getModel();
 
 			postpModel.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".ipp", ""));
 

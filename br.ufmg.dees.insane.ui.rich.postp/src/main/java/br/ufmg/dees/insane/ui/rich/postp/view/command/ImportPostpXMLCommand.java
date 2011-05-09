@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.persistence.postpPersistence.PostpPersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
@@ -51,7 +51,7 @@ public class ImportPostpXMLCommand implements Command {
 	private final InsaneInterface owner;
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "XML Files");
-	private PostpModel postpModel;
+	private OldPostpModel postpModel;
 
 	/**
 	 * Creates new ImportXMLCommand and sets the FileFilter of FileChooser.
@@ -89,10 +89,10 @@ public class ImportPostpXMLCommand implements Command {
 			PostpPersistenceAsXML p = new PostpPersistenceAsXML();
 			p.fillInsaneFromFile(fileChooser.getSelectedFile() + "");
 
-			StepPostp step = new StepPostp();
+			OldStepPostp step = new OldStepPostp();
 			step = p.getStep();
 
-			postpModel = new PostpModel();
+			postpModel = new OldPostpModel();
 			postpModel.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".xml", ""));
 			postpModel.addStep(step);
 

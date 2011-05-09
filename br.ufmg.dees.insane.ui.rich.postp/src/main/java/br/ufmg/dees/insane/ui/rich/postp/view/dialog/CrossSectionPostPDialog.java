@@ -45,8 +45,8 @@ import javax.swing.border.TitledBorder;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.parser.HalfEdgeToGeoPostModel;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.postp.CrossSectionEfforts;
@@ -185,10 +185,10 @@ public class CrossSectionPostPDialog extends JDialog {
 					HalfEdgeDataStructure crossSection = dgPP.getDataStructure();
 						
 					HalfEdgeToGeoPostModel parser = new HalfEdgeToGeoPostModel(crossSection);
-					StepPostp step = new StepPostp();
+					OldStepPostp step = new OldStepPostp();
 					step.addGeoPostpModel(parser.getGeoPostpModel());
 
-					PostpModel postpModel = new PostpModel();
+					OldPostpModel postpModel = new OldPostpModel();
 					postpModel.addStep(step);
 					postpModel.setLabel("CrossSection");
 					

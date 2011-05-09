@@ -30,9 +30,9 @@ import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.model.postp.Patch;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPatch;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.DiagramSelectionDialog;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
@@ -46,8 +46,8 @@ import br.ufmg.dees.insane.util.scalarFunction.Increment;
 public class DiagramSelectionCommand implements Command {
 
 	private InternalInterfacePostp parent;
-	private StepPostp model;
-	private PostpModel postpModel;
+	private OldStepPostp model;
+	private OldPostpModel postpModel;
 
 	/**
 	 * The Constructor method for this class.
@@ -64,7 +64,7 @@ public class DiagramSelectionCommand implements Command {
 			this.model = this.parent.getModel();
 			this.postpModel = this.parent.getPostpModel();
 			for (int i = 0; i < (this.model.getGeoPostpModelList().get(0)).getPatches().size(); i++) {
-				Patch p = (this.model.getGeoPostpModelList().get(0)).getPatches().get(i);
+				OldPatch p = (this.model.getGeoPostpModelList().get(0)).getPatches().get(i);
 				for (int j = 0; j < p.getValues().size(); j++) {
 					String key = (String) (p.getValues()).keySet().toArray()[j];
 					// add the keys if only the keys wasn't add yet.
@@ -118,7 +118,7 @@ public class DiagramSelectionCommand implements Command {
 	 * The method return the model.
 	 * @return Returns The model.
 	 */
-	public StepPostp getModel() {
+	public OldStepPostp getModel() {
 		return model;
 	}
 
@@ -126,7 +126,7 @@ public class DiagramSelectionCommand implements Command {
 	 * The method set the field model from the parameter model.
 	 * @param model The model to set.
 	 */
-	public void setModel(StepPostp model) {
+	public void setModel(OldStepPostp model) {
 		this.model = model;
 	}
 
@@ -134,7 +134,7 @@ public class DiagramSelectionCommand implements Command {
 	 * The method return the postpModel.
 	 * @return Returns The postpModel.
 	 */
-	public PostpModel getPostpModel() {
+	public OldPostpModel getPostpModel() {
 		return postpModel;
 	}
 
@@ -142,7 +142,7 @@ public class DiagramSelectionCommand implements Command {
 	 * The method set the field postpModel from the parameter postpModel.
 	 * @param postpModel The postpModel to set.
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(OldPostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
 

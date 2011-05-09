@@ -30,9 +30,9 @@ import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.model.postp.PointModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPointModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.VectorResultsElementsDialog;
 
@@ -44,8 +44,8 @@ import br.ufmg.dees.insane.ui.rich.postp.view.dialog.VectorResultsElementsDialog
 public class VectorResultsElementsCommand implements Command {
 
 	private InternalInterfacePostp parent;
-	private StepPostp model;
-	private PostpModel postpModel;
+	private OldStepPostp model;
+	private OldPostpModel postpModel;
 
 	/**
 	 * The Constructor method for this class.
@@ -63,7 +63,7 @@ public class VectorResultsElementsCommand implements Command {
 			this.model = parent.getModel();
 			this.postpModel = parent.getPostpModel();
 			for (int i = 0; i < (this.model.getGeoPostpModelList().get(1)).getPoints().size(); i++) {
-				PointModel p = (this.model.getGeoPostpModelList().get(1)).getPoints().get(i);
+				OldPointModel p = (this.model.getGeoPostpModelList().get(1)).getPoints().get(i);
 				for (int j = 0; j < p.getKeys().size(); j++) {
 					String key = (p).getKeys().get(j);
 					if (p.getValue(key) instanceof Double) {
@@ -117,7 +117,7 @@ public class VectorResultsElementsCommand implements Command {
 	 * The method return the model.
 	 * @return Returns The model.
 	 */
-	public StepPostp getModel() {
+	public OldStepPostp getModel() {
 		return model;
 	}
 
@@ -125,7 +125,7 @@ public class VectorResultsElementsCommand implements Command {
 	 * The method set the field model from the parameter model.
 	 * @param model The model to set.
 	 */
-	public void setModel(StepPostp model) {
+	public void setModel(OldStepPostp model) {
 		this.model = model;
 	}
 
@@ -133,7 +133,7 @@ public class VectorResultsElementsCommand implements Command {
 	 * The method return the postpModel.
 	 * @return Returns The postpModel.
 	 */
-	public PostpModel getPostpModel() {
+	public OldPostpModel getPostpModel() {
 		return postpModel;
 	}
 
@@ -141,7 +141,7 @@ public class VectorResultsElementsCommand implements Command {
 	 * The method set the field postpModel from the parameter postpModel.
 	 * @param postpModel The postpModel to set.
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(OldPostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
 

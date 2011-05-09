@@ -51,9 +51,9 @@ import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
-import br.ufmg.dees.insane.model.postp.PointModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPointModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
@@ -64,7 +64,7 @@ public class VectorResultsElementsDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	private InternalInterfacePostp intFrame;
-	private PostpModel postpModel;
+	private OldPostpModel postpModel;
 	private PostpViewState state;
 	// Variables declaration - do not modify
 	private JButton copyButton1;
@@ -363,12 +363,12 @@ public class VectorResultsElementsDialog extends JDialog {
 	 * Add values in the vector field.
 	 */
 	private void addValues() {
-		PostpModel postp = (this.intFrame).getPostpModel();
+		OldPostpModel postp = (this.intFrame).getPostpModel();
 		for (int i = 0; i < postp.getStepList().size(); i++) {
-			StepPostp step = postp.getStepList().get(i);
-			ArrayList<PointModel> points = step.getGeoPostpModelList().get(1).getPoints();
+			OldStepPostp step = postp.getStepList().get(i);
+			ArrayList<OldPointModel> points = step.getGeoPostpModelList().get(1).getPoints();
 			for (int j = 0; j < points.size(); j++) {
-				PointModel point = points.get(j);
+				OldPointModel point = points.get(j);
 				double s1 = (Double) point.getValue(vectoV1TextField.getText());
 				double s2 = (Double) point.getValue(vectoV2TextField.getText());
 				double v1 = Math.sqrt(Math.pow(s1, 2) + Math.pow(s2, 2));
@@ -388,7 +388,7 @@ public class VectorResultsElementsDialog extends JDialog {
 
 			points = step.getGeoPostpModelList().get(0).getPoints();
 			for (int j = 0; j < points.size(); j++) {
-				PointModel point = points.get(j);
+				OldPointModel point = points.get(j);
 				double s1 = (Double) point.getValue(vectoV1TextField.getText());
 				double s2 = (Double) point.getValue(vectoV2TextField.getText());
 				double v1 = Math.sqrt(Math.pow(s1, 2) + Math.pow(s2, 2));

@@ -50,8 +50,8 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
@@ -66,8 +66,8 @@ public class MeshStateListDialog extends JDialog {
 	private final ResourceBundle bundle;
 	private final InternalInterfacePostp intFrame;
 	private PostpViewState state;
-	private PostpModel postpModel;
-	private StepPostp stepPostp;
+	private OldPostpModel postpModel;
+	private OldStepPostp stepPostp;
 
 	private Container container;
 	private GridBagLayout layout;
@@ -425,7 +425,7 @@ public class MeshStateListDialog extends JDialog {
 	 * 
 	 * @return Returns The postpModel.
 	 */
-	public PostpModel getPostpModel() {
+	public OldPostpModel getPostpModel() {
 		return postpModel;
 	}
 
@@ -434,7 +434,7 @@ public class MeshStateListDialog extends JDialog {
 	 * 
 	 * @param postpModel The postpModel to set.
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(OldPostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
 
@@ -443,7 +443,7 @@ public class MeshStateListDialog extends JDialog {
 	 * 
 	 * @return Returns The stePostp.
 	 */
-	public StepPostp getStePostp() {
+	public OldStepPostp getStePostp() {
 		return stepPostp;
 	}
 
@@ -452,7 +452,7 @@ public class MeshStateListDialog extends JDialog {
 	 * 
 	 * @param stePostp The stePostp to set.
 	 */
-	public void setStePostp(StepPostp stePostp) {
+	public void setStePostp(OldStepPostp stePostp) {
 		this.stepPostp = stePostp;
 	}
 

@@ -51,8 +51,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.DiagramVisualizable;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
@@ -89,8 +89,8 @@ public class DiagramSelectionDialog extends JDialog {
 	private JCheckBox openNewWindowJCheckBox;
 	// End of variables declaration
 	private PostpViewState state;
-	private PostpModel postpModel;
-	private StepPostp stepPostp;
+	private OldPostpModel postpModel;
+	private OldStepPostp stepPostp;
 	private InternalInterfacePostp intFrame;
 	private String[] keysList;
 	private int pixelSize;
@@ -451,7 +451,7 @@ public class DiagramSelectionDialog extends JDialog {
 	 * The method return the postpModel.
 	 * @return the postpModel.
 	 */
-	public PostpModel getPostpModel() {
+	public OldPostpModel getPostpModel() {
 		return postpModel;
 	}
 
@@ -459,7 +459,7 @@ public class DiagramSelectionDialog extends JDialog {
 	 * Set the postpModel to postpModel.
 	 * @param postpModel the postpModel to set
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(OldPostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
 
@@ -467,7 +467,7 @@ public class DiagramSelectionDialog extends JDialog {
 	 * The method return the stepPostp.
 	 * @return the stepPostp.
 	 */
-	public StepPostp getStepPostp() {
+	public OldStepPostp getStepPostp() {
 		return stepPostp;
 	}
 
@@ -475,7 +475,7 @@ public class DiagramSelectionDialog extends JDialog {
 	 * Set the stepPostp to stepPostp.
 	 * @param stepPostp the stepPostp to set
 	 */
-	public void setStepPostp(StepPostp stepPostp) {
+	public void setStepPostp(OldStepPostp stepPostp) {
 		this.stepPostp = stepPostp;
 	}
 

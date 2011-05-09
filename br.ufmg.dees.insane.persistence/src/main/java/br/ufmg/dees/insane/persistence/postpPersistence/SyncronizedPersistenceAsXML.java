@@ -53,10 +53,10 @@ import org.xml.sax.Locator;
 import org.xml.sax.SAXException;
 import org.xml.sax.helpers.DefaultHandler;
 
-import br.ufmg.dees.insane.model.postp.Boundary;
-import br.ufmg.dees.insane.model.postp.Patch;
-import br.ufmg.dees.insane.model.postp.PointModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldBoundary;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPatch;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPointModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.Persistence;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -71,7 +71,7 @@ public class SyncronizedPersistenceAsXML implements Persistence, Observer {
 	private static final long serialVersionUID = 1L;
 
 	/** The Model of this persistence. */
-	private static StepPostp stepPostp;
+	private static OldStepPostp stepPostp;
 
 	/** The Object which will be serialized. */
 	private static Object docOutput;
@@ -83,7 +83,7 @@ public class SyncronizedPersistenceAsXML implements Persistence, Observer {
 	 * Returns the Model of this application.
 	 * @return The Model of this application.
 	 */
-	public StepPostp getStep() {
+	public OldStepPostp getStep() {
 		return (stepPostp);
 	}
 
@@ -91,7 +91,7 @@ public class SyncronizedPersistenceAsXML implements Persistence, Observer {
 	 * Sets the Model of this application.
 	 * @param s The Model of this application.
 	 */
-	public void setStepPostp(StepPostp s) {
+	public void setStepPostp(OldStepPostp s) {
 		stepPostp = s;
 	}
 
@@ -112,12 +112,12 @@ public class SyncronizedPersistenceAsXML implements Persistence, Observer {
 				private StringBuffer content = new StringBuffer();
 
 				// All the classes which will be instantiated are declared here
-				private ArrayList<PointModel> pointsList;
-				private ArrayList<Patch> patchesList;
-				private ArrayList<Boundary> boundariesList;
-				private PointModel point;
-				private Boundary boundary;
-				private Patch patch;
+				private ArrayList<OldPointModel> pointsList;
+				private ArrayList<OldPatch> patchesList;
+				private ArrayList<OldBoundary> boundariesList;
+				private OldPointModel point;
+				private OldBoundary boundary;
+				private OldPatch patch;
 				private IPoint3d coord;
 
 				@Override
@@ -135,7 +135,7 @@ public class SyncronizedPersistenceAsXML implements Persistence, Observer {
 
 					if ("PostpData".equals(qName)) {
 					} else if ("Step".equals(qName)) {
-						stepPostp = new StepPostp();
+						stepPostp = new OldStepPostp();
 						stepPostp.setLabel(attributes.getValue("label"));
 
 					// Read "<StepValues ...>"
@@ -143,10 +143,10 @@ public class SyncronizedPersistenceAsXML implements Persistence, Observer {
 
 					// Read "<PointsList ...>"
 					} else if ("PointsList".equals(qName)) {
-						pointsList = new ArrayList<PointModel>();
+						pointsList = new ArrayList<OldPointModel>();
 					// Read "<PointModel ...>"
 					} else if ("PointModel".equals(qName)) {
-						point = new PointModel();
+						point = new OldPointModel();
 						point.setLabel(attributes.getValue("label"));
 
 					// Read "<coord ...>"
@@ -158,11 +158,11 @@ public class SyncronizedPersistenceAsXML implements Persistence, Observer {
 
 					// Read "<PatchesList ...>"
 					} else if ("PatchesList".equals(qName)) {
-						patchesList = new ArrayList<Patch>();
+						patchesList = new ArrayList<OldPatch>();
 
 					// Read "<Patch ...>"
 					} else if ("Patch".equals(qName)) {
-						patch = new Patch();
+						patch = new OldPatch();
 						patch.setLabel(attributes.getValue("label"));
 					
 					// Read "<patchPointsLabels ...>"
@@ -170,11 +170,11 @@ public class SyncronizedPersistenceAsXML implements Persistence, Observer {
 
 						// Read "<BoundariesList ...>"
 					} else if ("BoundariesList".equals(qName)) {
-						boundariesList = new ArrayList<Boundary>();
+						boundariesList = new ArrayList<OldBoundary>();
 
 					// Read "<Boundary ...>"
 					} else if ("Boundary".equals(qName)) {
-						boundary = new Boundary();
+						boundary = new OldBoundary();
 						boundary.setLabel(attributes.getValue("label"));
 
 					// Read "<patchPointsLabels ...>"
@@ -432,11 +432,11 @@ public class SyncronizedPersistenceAsXML implements Persistence, Observer {
 	 * @param pointList pointList
 	 * @return boolean
 	 */
-	public boolean checkPoint(PointModel point, ArrayList<PointModel> pointList) {
+	public boolean checkPoint(OldPointModel point, ArrayList<OldPointModel> pointList) {
 		boolean compare = false;
-		ListIterator<PointModel> itr = pointList.listIterator();
+		ListIterator<OldPointModel> itr = pointList.listIterator();
 		while (itr.hasNext()) {
-			PointModel p = itr.next();
+			OldPointModel p = itr.next();
 			if (p.getLabel().equals(point.getLabel())) {
 				compare = true;
 				return compare;
@@ -453,9 +453,9 @@ public class SyncronizedPersistenceAsXML implements Persistence, Observer {
 	 * @param pointList pointList
 	 * @return PointModel
 	 */
-	public PointModel searchElementNode(PointModel point, ArrayList<PointModel> pointList) {
-		PointModel p = new PointModel();
-		ListIterator<PointModel> itr = pointList.listIterator();
+	public OldPointModel searchElementNode(OldPointModel point, ArrayList<OldPointModel> pointList) {
+		OldPointModel p = new OldPointModel();
+		ListIterator<OldPointModel> itr = pointList.listIterator();
 		while (itr.hasNext()) {
 			p = itr.next();
 			if (p.getLabel().equals(point.getLabel())) {

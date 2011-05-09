@@ -55,9 +55,9 @@ import javax.swing.ListSelectionModel;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.postp.PointModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPointModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.plotModel.Axis;
@@ -77,7 +77,7 @@ public class AddGraphicDialog extends JDialog {
 	private ResourceBundle bundle;
 	private InternalInterfacePostp intFrame;
 	private XYPlotViewState xyPlotViewState;
-	private PostpModel postpModel;
+	private OldPostpModel postpModel;
 	private JList createdSequencesList;
 	private JTextField nodeLabelField;
 	private JTextField sequenceTitleField;
@@ -421,8 +421,8 @@ public class AddGraphicDialog extends JDialog {
 		ini = this.intFrame.getPostpModel().getStepList().indexOf(this.intFrame.getPostpModel().getStep((String) initialStepField.getSelectedItem()));
 		fin = this.intFrame.getPostpModel().getStepList().indexOf(this.intFrame.getPostpModel().getStep((String) finalStepField.getSelectedItem()));
 
-		StepPostp step = new StepPostp();
-		PointModel pointModel;
+		OldStepPostp step = new OldStepPostp();
+		OldPointModel pointModel;
 		ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
 		ISequence sequence = new ISequence();
 
@@ -775,7 +775,7 @@ public class AddGraphicDialog extends JDialog {
 	 * The method returns the postpModel.
 	 * @return the postpModel
 	 */
-	public PostpModel getPostpModel() {
+	public OldPostpModel getPostpModel() {
 		return postpModel;
 	}
 
@@ -783,7 +783,7 @@ public class AddGraphicDialog extends JDialog {
 	 * Set PostpModel to postpModel.
 	 * @param postpModel the postpModel to set
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(OldPostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
 

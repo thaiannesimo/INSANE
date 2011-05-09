@@ -32,10 +32,10 @@ import java.util.LinkedList;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.postp.Boundary;
-import br.ufmg.dees.insane.model.postp.GeoPostpModel;
-import br.ufmg.dees.insane.model.postp.Patch;
-import br.ufmg.dees.insane.model.postp.PointModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldBoundary;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldGeoPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPatch;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPointModel;
 
 /**
  * The class creates a half edge model from a post processor geometric model.
@@ -47,7 +47,7 @@ public class HalfEdgeToGeoPostModel {
 	private HalfEdgeDataStructure hEDataStructure;
 	private LinkedList<Vertex> vertices;
 	private LinkedList<Face> faces;
-	private GeoPostpModel geoPostpModel;
+	private OldGeoPostpModel geoPostpModel;
 
 	/**
 	 * The Constructor method for this class.
@@ -71,22 +71,22 @@ public class HalfEdgeToGeoPostModel {
 	 * The call another method to fill the half edge model.
 	 */
 	public void fillGeoPostModel() {
-		ArrayList<PointModel> points = new ArrayList<PointModel>(this.vertices.size());
+		ArrayList<OldPointModel> points = new ArrayList<OldPointModel>(this.vertices.size());
 		for (int i = 0; i < this.vertices.size(); i++) {
 			Vertex v = this.vertices.get(i);
-			PointModel point = new PointModel(v.getId(), v.getCoords(), v.getValues());
+			OldPointModel point = new OldPointModel(v.getId(), v.getCoords(), v.getValues());
 			points.add(point);
 		}
 
-		ArrayList<Patch> patches = new ArrayList<Patch>(this.faces.size());
+		ArrayList<OldPatch> patches = new ArrayList<OldPatch>(this.faces.size());
 		for (int i = 0; i < this.faces.size(); i++) {
 			Face f = this.faces.get(i);
 			String[] ids = this.hEDataStructure.getVerticesFaceID(f);
-			Patch patch = new Patch(f.getId(), ids, f.getValues());
+			OldPatch patch = new OldPatch(f.getId(), ids, f.getValues());
 			patches.add(patch);
 		}
 
-		this.geoPostpModel = new GeoPostpModel(points, patches, new ArrayList<Boundary>());
+		this.geoPostpModel = new OldGeoPostpModel(points, patches, new ArrayList<OldBoundary>());
 
 	}
 
@@ -126,7 +126,7 @@ public class HalfEdgeToGeoPostModel {
 	 * The method return the getGeoPostpModel.
 	 * @return the geoPostpModel
 	 */
-	public GeoPostpModel getGeoPostpModel() {
+	public OldGeoPostpModel getGeoPostpModel() {
 		return geoPostpModel;
 	}
 
@@ -134,7 +134,7 @@ public class HalfEdgeToGeoPostModel {
 	 * The method sets the GeoPostpModel.
 	 * @param geoPostpModel the geoPostpModel to set
 	 */
-	public void setGeoPostpModel(GeoPostpModel geoPostpModel) {
+	public void setGeoPostpModel(OldGeoPostpModel geoPostpModel) {
 		this.geoPostpModel = geoPostpModel;
 	}
 

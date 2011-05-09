@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.parser.ParserState;
 import br.ufmg.dees.insane.persistence.StepModel;
@@ -60,7 +60,7 @@ public class ImportFemBinCommand implements Command {
 	private InsaneInterface owner;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "isn" }, "INSANE Files");
-	private PostpModel postpModelMesh;
+	private OldPostpModel postpModelMesh;
 	private boolean validFile;
 
 	/**
@@ -118,7 +118,7 @@ public class ImportFemBinCommand implements Command {
 			FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
 			parserPostpModel.setParserState(parserState);
 
-			postpModelMesh = new PostpModel();
+			postpModelMesh = new OldPostpModel();
 			try {
 				postpModelMesh.addStep(parserPostpModel.getStepPostp());
 			} catch (Exception e) {

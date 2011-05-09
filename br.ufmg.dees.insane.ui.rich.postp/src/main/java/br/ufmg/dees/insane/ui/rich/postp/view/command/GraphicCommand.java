@@ -32,9 +32,9 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.postp.PointModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPointModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.AddGraphicDialog;
 
@@ -46,8 +46,8 @@ import br.ufmg.dees.insane.ui.rich.postp.view.dialog.AddGraphicDialog;
 public class GraphicCommand implements Command {
 
 	private InternalInterfacePostp intFrame;
-	private StepPostp model;
-	private PostpModel postpModel;
+	private OldStepPostp model;
+	private OldPostpModel postpModel;
 	private ViewState vs;
 
 	/**
@@ -69,7 +69,7 @@ public class GraphicCommand implements Command {
 
 			// nodes list
 			for (int i = 0; i < (this.model.getGeoPostpModelList().get(0)).getPoints().size(); i++) {
-				PointModel p = (this.model.getGeoPostpModelList().get(0)).getPoints().get(i);
+				OldPointModel p = (this.model.getGeoPostpModelList().get(0)).getPoints().get(i);
 				for (int j = 0; j < p.getKeys().size(); j++) {
 					String key = (p).getKeys().get(j);
 					if (p.getValue(key) instanceof Double) {
@@ -83,7 +83,7 @@ public class GraphicCommand implements Command {
 
 			// degenerations list
 			for (int i = 0; i < (this.model.getGeoPostpModelList().get(1)).getPoints().size(); i++) {
-				PointModel p = (this.model.getGeoPostpModelList().get(1)).getPoints().get(i);
+				OldPointModel p = (this.model.getGeoPostpModelList().get(1)).getPoints().get(i);
 				for (int j = 0; j < p.getKeys().size(); j++) {
 					String key = (p).getKeys().get(j);
 					if (p.getValue(key) instanceof Double) {
@@ -96,7 +96,7 @@ public class GraphicCommand implements Command {
 			}
 
 			for (int i = 0; i < postpModel.getStepList().size(); i++) {
-				StepPostp step = postpModel.getStepList().get(i);
+				OldStepPostp step = postpModel.getStepList().get(i);
 				for (int j = 0; j < step.getKeys().size(); j++) {
 					String key = step.getKeys().get(j);
 					if (step.getStepValue(key) instanceof Double) {
@@ -173,7 +173,7 @@ public class GraphicCommand implements Command {
 	 * The method return the model.
 	 * @return Returns The model.
 	 */
-	public StepPostp getModel() {
+	public OldStepPostp getModel() {
 		return model;
 	}
 
@@ -181,7 +181,7 @@ public class GraphicCommand implements Command {
 	 * The method set the field model from the parameter model.
 	 * @param model The model to set.
 	 */
-	public void setModel(StepPostp model) {
+	public void setModel(OldStepPostp model) {
 		this.model = model;
 	}
 
@@ -189,7 +189,7 @@ public class GraphicCommand implements Command {
 	 * The method return the postpModel.
 	 * @return Returns The postpModel.
 	 */
-	public PostpModel getPostpModel() {
+	public OldPostpModel getPostpModel() {
 		return postpModel;
 	}
 
@@ -197,7 +197,7 @@ public class GraphicCommand implements Command {
 	 * The method set the field postpModel from the parameter postpModel.
 	 * @param postpModel The postpModel to set.
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(OldPostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
 

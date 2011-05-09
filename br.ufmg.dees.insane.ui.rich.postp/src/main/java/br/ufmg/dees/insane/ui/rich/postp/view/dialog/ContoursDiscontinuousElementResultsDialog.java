@@ -51,8 +51,8 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.WindowConstants;
 
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
@@ -69,8 +69,8 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 	private final ResourceBundle bundle;
 	private InternalInterfacePostp intFrame;
 	private PostpViewState state;
-	private PostpModel postpModel;
-	private StepPostp stepPostp;
+	private OldPostpModel postpModel;
+	private OldStepPostp stepPostp;
 	private JList panelList;
 	private JPanel contentPane;
 	private final String[] precisionStr = { "0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000", "0.000000000", "0.0000000000", "0.00000000000", "0.000000000000" };
@@ -335,7 +335,7 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 	 * The method return the postpModel.
 	 * @return Returns The postpModel.
 	 */
-	public PostpModel getPostpModel() {
+	public OldPostpModel getPostpModel() {
 		return postpModel;
 	}
 
@@ -343,7 +343,7 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 	 * The method set the field postpModel from the parameter postpModel.
 	 * @param postpModel The postpModel to set.
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(OldPostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
 
@@ -351,7 +351,7 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 	 * The method return the stePostp.
 	 * @return Returns The stePostp.
 	 */
-	public StepPostp getStePostp() {
+	public OldStepPostp getStePostp() {
 		return stepPostp;
 	}
 
@@ -359,7 +359,7 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 	 * The method set the field stePostp from the parameter stePostp.
 	 * @param stePostp The stePostp to set.
 	 */
-	public void setStePostp(StepPostp stePostp) {
+	public void setStePostp(OldStepPostp stePostp) {
 		this.stepPostp = stePostp;
 	}
 

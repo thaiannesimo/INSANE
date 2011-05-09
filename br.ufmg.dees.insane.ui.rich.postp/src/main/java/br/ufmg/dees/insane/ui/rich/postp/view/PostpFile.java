@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.ui.rich.postp.view;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.model.postp.PostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
 
 /**
  * A class representing the state of the model.
@@ -38,7 +38,7 @@ public class PostpFile implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	private PostpModel model;
+	private OldPostpModel model;
 	private PostpViewState viewState;
 
 	/**
@@ -65,7 +65,7 @@ public class PostpFile implements Serializable {
 	 * The method returns the model.
 	 * @return the model
 	 */
-	public PostpModel getModel() {
+	public OldPostpModel getModel() {
 		return model;
 	}
 
@@ -73,7 +73,7 @@ public class PostpFile implements Serializable {
 	 * Set PostpModel to model. 
 	 * @param model the model to set
 	 */
-	public void setModel(PostpModel model) {
+	public void setModel(OldPostpModel model) {
 		this.model = model;
 	}
 

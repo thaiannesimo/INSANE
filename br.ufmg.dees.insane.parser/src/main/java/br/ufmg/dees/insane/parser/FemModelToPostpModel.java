@@ -29,7 +29,7 @@ import java.util.Observable;
 import java.util.Observer;
 
 import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalVibration;
@@ -47,7 +47,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
 
 	private FemModel fem;
 	private Solution solution;
-	private StepPostp step;
+	private OldStepPostp step;
 	private int stepLabel;
 	private ParserState parserState;
 	private Combinable combinable;
@@ -57,7 +57,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
 	 */
 	public FemModelToPostpModel(FemModel fem) {
 		this.fem = fem;
-		this.step = new StepPostp();
+		this.step = new OldStepPostp();
 	}
 
 	/**
@@ -68,7 +68,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
 	public FemModelToPostpModel(FemModel fem, Solution solution) {
 		this.fem = fem;
 		this.solution = solution;
-		this.step = new StepPostp();
+		this.step = new OldStepPostp();
 	}
 
 	/**
@@ -76,7 +76,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
 	 * @return The step.
 	 * @throws Exception The exception
 	 */
-	public StepPostp getStepPostp() throws Exception {
+	public OldStepPostp getStepPostp() throws Exception {
 		NodalFemToGeoPostpModel parserN = new NodalFemToGeoPostpModel(fem, this.solution, parserState);
 		step.addGeoPostpModel(parserN.getGeoPostpModel());
 		GaussFemlToGeoPostpModel parserG = new GaussFemlToGeoPostpModel(fem, parserState, combinable);
@@ -92,14 +92,14 @@ public class FemModelToPostpModel extends Observable implements Observer {
 		if (this.solution instanceof StaticEquilibriumPath) {
 			StaticEquilibriumPath s = (StaticEquilibriumPath) this.solution;
 			this.step.setLabel("" + stepLabel);
-			this.step.putStepValue(StepPostp.getSolutionType(), s.getClass().getSimpleName());
+			this.step.putStepValue(OldStepPostp.getSolutionType(), s.getClass().getSimpleName());
 			this.step.putStepValue("NumMaxSteps", new Double(s.getNumMaxSteps()));
 			this.step.putStepValue("FinalLoadFactor", new Double(s.getStep().getLoadFactorTotal()));
 			this.step.putStepValue("FinalLoadFactor", new Double(s.getStep().getLoadFactorTotal()));
 		} else if (this.solution instanceof DynamicEquilibriumPath) {
 			DynamicEquilibriumPath s = (DynamicEquilibriumPath) this.solution;
 			this.step.setLabel("" + stepLabel);
-			this.step.putStepValue(StepPostp.getSolutionType(), s.getClass().getSimpleName());
+			this.step.putStepValue(OldStepPostp.getSolutionType(), s.getClass().getSimpleName());
 			this.step.putStepValue("Time", new Double(s.getCurrentStep() * s.getTimeStepLength()));
 		} else if (this.solution instanceof SteadyState) {
 			SteadyState s = (SteadyState) this.solution;
@@ -108,7 +108,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
 		} else if (this.solution instanceof ModalVibration) {
 			ModalVibration s = (ModalVibration) this.solution;
 			this.step.setLabel("" + stepLabel);
-			this.step.putStepValue(StepPostp.getSolutionType(), s.getClass().getSimpleName());
+			this.step.putStepValue(OldStepPostp.getSolutionType(), s.getClass().getSimpleName());
 			for (int i = 0; i < s.getNaturalFrequencies().getSize(); i++) {
 				this.step.putStepValue("NaturalFrequency-" + (i + 1), s.getNaturalFrequencies().getElement(i));
 			}
@@ -116,12 +116,12 @@ public class FemModelToPostpModel extends Observable implements Observer {
 		} else if (this.solution instanceof DynamicEquilibriumPath) {
 			DynamicEquilibriumPath s = (DynamicEquilibriumPath) this.solution;
 			this.step.setLabel("" + stepLabel);
-			this.step.putStepValue(StepPostp.getSolutionType(), s.getClass().getSimpleName());
+			this.step.putStepValue(OldStepPostp.getSolutionType(), s.getClass().getSimpleName());
 			this.step.putStepValue("Time", new Double(s.getCurrentStep() * s.getTimeStepLength()));
 		}
 		if (this.solution instanceof ModeSuperposition) {
 			ModeSuperposition s = (ModeSuperposition) this.solution;
-			this.step.putStepValue(StepPostp.getSolutionType(), s.getClass().getSimpleName());
+			this.step.putStepValue(OldStepPostp.getSolutionType(), s.getClass().getSimpleName());
 			this.step.putStepValue("Normalized Time", new Double(s.getNaturalFrequencies().getElement(0) * s.getCurrentStep() * s.getTimeStepLength() / (2 * Math.PI)));
 		}
 
@@ -132,7 +132,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
 	
 	public void update(Observable o, Object arg) {
 		fem = (FemModel) o;
-		step = new StepPostp();
+		step = new OldStepPostp();
 		try {
 			getStepPostp();
 		} catch (Exception e) {
@@ -211,7 +211,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
 	 * The method return the getStep.
 	 * @return the step
 	 */
-	public StepPostp getStep() {
+	public OldStepPostp getStep() {
 		return step;
 	}
 
@@ -219,7 +219,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
 	 * The method sets the StepPostp.
 	 * @param step the step to set
 	 */
-	public void setStep(StepPostp step) {
+	public void setStep(OldStepPostp step) {
 		this.step = step;
 	}
 

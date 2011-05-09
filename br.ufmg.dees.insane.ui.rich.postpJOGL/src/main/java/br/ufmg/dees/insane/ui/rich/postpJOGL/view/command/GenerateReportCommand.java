@@ -50,6 +50,7 @@ public class GenerateReportCommand implements Command {
 	private final JFileChooser 			fileChooser = new JFileChooser();
 	private final ExtensionFileFilter	filter = new ExtensionFileFilter("pdf", "INSANE-REPORT Files");
 	private boolean 					validFile;
+	private HalfEdgeDataStructure dataStructure;
 
 	/**
 	 * Default constructor.
@@ -58,6 +59,7 @@ public class GenerateReportCommand implements Command {
 	public GenerateReportCommand(InternalInterface parent) {
 		this.intFrame = parent;
 		this.fileChooser.setFileFilter(filter);
+		
 	}
 
 	/**
@@ -65,9 +67,9 @@ public class GenerateReportCommand implements Command {
 	 */
 	public void execute() {
 		String path = "";
-		
+		dataStructure = ((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) intFrame).getView()).getControllerJOGL().getDataStructure();
 		if (intFrame instanceof GeneralInternalInterfacePostpJOGL) {
-			if (((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) intFrame).getView()).getControllerJOGL().getDataStructure() != null) {
+			if (dataStructure != null) {
 				validFile = false;
 				while (!validFile) {
 					fileChooser.setDialogTitle("Save Report");
@@ -116,16 +118,9 @@ public class GenerateReportCommand implements Command {
 		
 		/*******************************************************************************/
 
-		Combinable combinable = intFrame.getCombinable();
-		HalfEdgeDataStructure dataStructure = ((GeneralInternalInterfacePostpJOGL) intFrame).getDataStructures().get(0);
-		String activeLoadCombination = "";
-		try {
-			activeLoadCombination = ((GeneralInternalInterfacePostpJOGL) intFrame).getTitle().split("Post-Processor: model-LoadComb")[1];
-		} catch (Exception e) {
-			activeLoadCombination = ((GeneralInternalInterfacePostpJOGL) intFrame).getTitle().split("Pós-Processador: model-LoadComb")[1];
-		}
+		//Combinable combinable = intFrame.getCombinable();
 		File file = fileChooser.getSelectedFile();
-		boolean generated = Report.getReport(file, path, combinable, dataStructure, activeLoadCombination);
+		boolean generated = Report.getReport(file, path, dataStructure);
 		if (!generated) {
 			System.out.println("ERRO! ERRO! ERRO! RELATÓRIO NÃO GERADO! ERRO! ERRO! ERRO!");
 			file.delete();

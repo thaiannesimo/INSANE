@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.parser.ParserState;
 import br.ufmg.dees.insane.persistence.StepModel;
@@ -52,7 +52,7 @@ public class PostProcessorCommand implements Command {
 
 	//private InternalInterfacePostp intFrame;
 	private InsaneInterface frame;
-	private PostpModel postpModelMesh;
+	private OldPostpModel postpModelMesh;
 
 	//private ResourceBundle bundle;
 
@@ -84,7 +84,7 @@ public class PostProcessorCommand implements Command {
 			parserPostpModel.setCombinable(frame.getActiveFrame().getCombinable());
 			parserPostpModel.setParserState(parserState);
 
-			postpModelMesh = new PostpModel();
+			postpModelMesh = new OldPostpModel();
 			try {
 				postpModelMesh.addStep(parserPostpModel.getStepPostp());
 			} catch (Exception e) {

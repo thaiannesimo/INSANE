@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.model.postp;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.ListIterator;
 
 /**
  * This class represent the basics structures of this PostpModel.
@@ -41,60 +40,27 @@ public class PostpModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
+	public static final String GLOBAL_ANALYSIS_MODEL = "GLOBAL_ANALYSIS_MODEL";
+	public static final String PROBLEM_DRIVER = "PROBLEM_DRIVER";
+	
 	/** 
 	 * The label of this PostpModel.  
 	 */
-	private String label;
+	private String label = "Postp-JOGL";
 	
 	/** 
 	 * The patches list of this PostpModel.
 	 */
-	private ArrayList<StepPostp> stepList;
+	private ArrayList<StepPostp> modelList;
 
 	/** 
 	 * The default constructor. 
 	 */
 	public PostpModel() {
-		this.stepList = new ArrayList<StepPostp>();
+		this.modelList = new ArrayList<StepPostp>();
 	}
 
-	/**
-	 * The method add a step into the step list.
-	 * @param step The step.
-	 */
-	public void addStep(StepPostp step) {
-		this.stepList.add(step);
-	}
-
-	/**
-	 * Remove a Step from the list.
-	 * @param label The label of the step to be removed
-	 * @return the specified step.
-	 */
-	public StepPostp getStep(String label) {
-		ListIterator<StepPostp> i = this.stepList.listIterator();
-		while (i.hasNext()) {
-			StepPostp s = i.next();
-			if (s.getLabel().equals(label)) {
-				return s;
-			}
-		}
-		return null;
-	}
-
-	/**
-	 * Remove a Step from the list.
-	 * @param label The label of the step to be removed
-	 */
-	public void removeStep(String label) {
-		ListIterator<StepPostp> i = this.stepList.listIterator();
-		while (i.hasNext()) {
-			StepPostp s = i.next();
-			if (s.getLabel().equals(label)) {
-				this.stepList.remove(s);
-			}
-		}
-	}
+	
 
 	/**
 	 * The method return the label.
@@ -112,20 +78,24 @@ public class PostpModel implements Serializable {
 		this.label = label;
 	}
 
-	/**
-	 * The method return the stepList.
-	 * @return Returns The stepList.
-	 */
-	public ArrayList<StepPostp> getStepList() {
-		return stepList;
-	}
+
 
 	/**
-	 * The method set the field stepList from the parameter stepList.
-	 * @param stepList The stepList to set.
+	 * Return the ArrayList<HalfEdgeDataStructure>.
+	 * @return the modelList the ArrayList<HalfEdgeDataStructure>.
 	 */
-	public void setStepList(ArrayList<StepPostp> stepList) {
-		this.stepList = stepList;
+	public ArrayList<StepPostp> getModelList() {
+		return modelList;
+	}
+
+
+
+	/**
+	 * Set the ArrayList<HalfEdgeDataStructure> to modelList.
+	 * @param modelList the modelList to set
+	 */
+	public void setModelList(ArrayList<StepPostp> modelList) {
+		this.modelList = modelList;
 	}
 
 } //end of this class

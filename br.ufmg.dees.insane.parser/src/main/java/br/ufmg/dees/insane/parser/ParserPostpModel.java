@@ -27,7 +27,7 @@
 package br.ufmg.dees.insane.parser;
 
 
-import br.ufmg.dees.insane.model.postp.GeoPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldGeoPostpModel;
 
 /**
  * 
@@ -47,12 +47,12 @@ public interface ParserPostpModel {
 	 * The method returns a geometric model.
 	 * @return a geometric model
 	 */
-	public GeoPostpModel getGeoPostpModel();
+	public OldGeoPostpModel getGeoPostpModel();
 	
 	/**
 	 * The method set a geometric model.
 	 * @param model The geomtreic model
 	 */
-	public void setGeoPostpModel(GeoPostpModel model);
+	public void setGeoPostpModel(OldGeoPostpModel model);
 	
 } //end of this interface

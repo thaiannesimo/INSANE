@@ -52,10 +52,10 @@ import br.ufmg.dees.insane.model.femModel.shape.RMCIQ9;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.femModel.shape.T10;
 import br.ufmg.dees.insane.model.femModel.shape.T6QP;
-import br.ufmg.dees.insane.model.postp.Boundary;
-import br.ufmg.dees.insane.model.postp.GeoPostpModel;
-import br.ufmg.dees.insane.model.postp.Patch;
-import br.ufmg.dees.insane.model.postp.PointModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldBoundary;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldGeoPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPatch;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPointModel;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemModel.geometryEntity.PiecewiseLinear;
@@ -92,7 +92,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	private FemModel fem;
 	private Solution solution;
-	private GeoPostpModel geoPostpModel;
+	private OldGeoPostpModel geoPostpModel;
 	private double loadFactor = 0.0;
 	private ParserState parserState;
 
@@ -130,12 +130,12 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	/** {@inheritDoc} */
 	public void fillPostpModel() throws Exception {
-		ArrayList<PointModel> points = fillPointsModel();
-		ArrayList<Patch> patches = new ArrayList<Patch>();
-		ArrayList<Boundary> boundaries = new ArrayList<Boundary>();
+		ArrayList<OldPointModel> points = fillPointsModel();
+		ArrayList<OldPatch> patches = new ArrayList<OldPatch>();
+		ArrayList<OldBoundary> boundaries = new ArrayList<OldBoundary>();
 		ArrayList<Element> elements = this.fem.getElementsList();
-		Patch patch;
-		PointModel pointModel;
+		OldPatch patch;
+		OldPointModel pointModel;
 		String[] patchLabels;
 		// Setting the nodal values into a PointModel
 		// covering the element list
@@ -175,7 +175,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				}
 			}
 
-			patch = new Patch(patchLabels);
+			patch = new OldPatch(patchLabels);
 			patch.setLabel((element).getLabel());
 
 			for (int j = 0; j < element.getIncidence().size(); j++) {
@@ -475,8 +475,8 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 		fillLoadCases(this.fem, patches);
 
-		ArrayList<PointModel> newPoints = setPointModel(points);
-		this.geoPostpModel = new GeoPostpModel(newPoints, patches, boundaries);
+		ArrayList<OldPointModel> newPoints = setPointModel(points);
+		this.geoPostpModel = new OldGeoPostpModel(newPoints, patches, boundaries);
 		this.geoPostpModel.setLabel("NodalGeoPostp");
 	} // end of this method
 
@@ -502,7 +502,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	 * @param patches The patch to be set.
 	 * @return The patch model List with loading data.
 	 */
-	private ArrayList<Patch> fillLoadCases(FemModel fem, ArrayList<Patch> patches) {
+	private ArrayList<OldPatch> fillLoadCases(FemModel fem, ArrayList<OldPatch> patches) {
 		LoadCombination loadComb = fem.getLoadCombination(fem.getCurrentLoadCombination());
 
 		ArrayList<String> elmPointLodasKey = new ArrayList<String>();
@@ -516,7 +516,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 			String loadCaseLabel = loadCase.getLabel();
 			FEMLoading loading = this.getFem().getLoading(loadCaseLabel);
 
-			Patch patch = new Patch();
+			OldPatch patch = new OldPatch();
 			// Fill the elements point dual variable
 			for (int j = 0; j < loading.getElmPointLoads().keySet().size(); j++) {
 				Element element = ((Element) loading.getElmPointLoads().keySet().toArray()[j]);
@@ -679,8 +679,8 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	 * @param patches The list of patch.
 	 * @return The patch.
 	 */
-	private Patch getPatch(String label, ArrayList<Patch> patches) {
-		Patch patch = new Patch();
+	private OldPatch getPatch(String label, ArrayList<OldPatch> patches) {
+		OldPatch patch = new OldPatch();
 		for (int i = 0; i < patches.size(); i++) {
 			patch = patches.get(i);
 			if (label.equals(patch.getLabel())) {
@@ -696,13 +696,13 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	 * @return The point model List
 	 */
 	@SuppressWarnings("unchecked")
-	private ArrayList<PointModel> fillPointsModel() {
-		ArrayList<PointModel> points = new ArrayList<PointModel>();
+	private ArrayList<OldPointModel> fillPointsModel() {
+		ArrayList<OldPointModel> points = new ArrayList<OldPointModel>();
 		ArrayList<Node> nodesList = this.fem.getNodesList();
 		Iterator<Node> itr = nodesList.iterator();
 		while (itr.hasNext()) {
 			Node n = itr.next();
-			PointModel pointModel = new PointModel(new IPoint3d(n.getPoint().getCoords()));
+			OldPointModel pointModel = new OldPointModel(new IPoint3d(n.getPoint().getCoords()));
 			pointModel.setLabel(n.getLabel());
 			Set<String> keys = n.getNodeValues().keySet();
 			Iterator<String> kItr = keys.iterator();
@@ -764,10 +764,10 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	 * @param pointsList The point list
 	 * @return true or false
 	 */
-	private PointModel returnPointModel(String label, ArrayList<PointModel> pointsList) {
-		ListIterator<PointModel> itr = pointsList.listIterator();
+	private OldPointModel returnPointModel(String label, ArrayList<OldPointModel> pointsList) {
+		ListIterator<OldPointModel> itr = pointsList.listIterator();
 		while (itr.hasNext()) {
-			PointModel p = itr.next();
+			OldPointModel p = itr.next();
 			if (p.getLabel().equals(label)) {
 				return p;
 			} else {
@@ -782,10 +782,10 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	 * @param pointsList The point list that will be set.
 	 * @return a point list
 	 */
-	private ArrayList<PointModel> setPointModel(ArrayList<PointModel> pointsList) {
-		ArrayList<PointModel> points = new ArrayList<PointModel>();
+	private ArrayList<OldPointModel> setPointModel(ArrayList<OldPointModel> pointsList) {
+		ArrayList<OldPointModel> points = new ArrayList<OldPointModel>();
 		for (int i = 0; i < pointsList.size(); i++) {
-			PointModel temp = pointsList.get(i);
+			OldPointModel temp = pointsList.get(i);
 			Iterator<String> itr = (temp.getContMap().keySet()).iterator();
 			while (itr.hasNext()) {
 				String key = itr.next();
@@ -806,9 +806,9 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	 * @param pointList The list of points
 	 * @return the point
 	 */
-	public PointModel searchPointModel(PointModel point, ArrayList<PointModel> pointList) {
-		PointModel p = new PointModel();
-		ListIterator<PointModel> itr = pointList.listIterator();
+	public OldPointModel searchPointModel(OldPointModel point, ArrayList<OldPointModel> pointList) {
+		OldPointModel p = new OldPointModel();
+		ListIterator<OldPointModel> itr = pointList.listIterator();
 		while (itr.hasNext()) {
 			p = itr.next();
 			if (p.getLabel().equals(point.getLabel())) {
@@ -856,7 +856,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	 * The method return the getGeoPostpModel.
 	 * @return the geoPostpModel
 	 */
-	public GeoPostpModel getGeoPostpModel() {
+	public OldGeoPostpModel getGeoPostpModel() {
 		return geoPostpModel;
 	}
 
@@ -864,7 +864,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	 * The method sets the GeoPostpModel.
 	 * @param geoPostpModel the geoPostpModel to set
 	 */
-	public void setGeoPostpModel(GeoPostpModel geoPostpModel) {
+	public void setGeoPostpModel(OldGeoPostpModel geoPostpModel) {
 		this.geoPostpModel = geoPostpModel;
 	}
 

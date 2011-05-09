@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.report.framedStaticLinear.BeamStaticLinearReport;
 import br.ufmg.dees.insane.report.framedStaticLinear.GridStaticLinearReport;
@@ -215,7 +216,7 @@ public abstract class Report {
 			line2.closePathStroke();
 			
 			// getting the central image
-			printScreen("/home/users/insane/carlos/", "png");
+			//printScreen("/home/users/insane/carlos/", "png");
 			
 			// the central image
 			Image centralImage = Image.getInstance(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Desktop.gif"));
@@ -255,7 +256,7 @@ public abstract class Report {
 			infoNodes1.setFont(fontBold);
 			bottomInfoPh.add(infoNodes1);
 			
-			Chunk infoNodes2 = new Chunk(dataStructure.getVerticesList().size() + "");
+			Chunk infoNodes2 = new Chunk(dataStructure.getVertices().size() + "");
 			infoNodes2.setFont(font);
 			bottomInfoPh.add(infoNodes2);
 			
@@ -265,7 +266,7 @@ public abstract class Report {
 			infoElem1.setFont(fontBold);
 			bottomInfoPh.add(infoElem1);
 			
-			Chunk infoElem2 = new Chunk(dataStructure.getEdgesList().size() + "");
+			Chunk infoElem2 = new Chunk(dataStructure.getEdges().size() + "");
 			infoElem2.setFont(font);
 			bottomInfoPh.add(infoElem2);
 			
@@ -322,9 +323,10 @@ public abstract class Report {
 			System.err.println("Report - " + de.getMessage());
 		} catch (NullPointerException ne) {
 			System.err.println("Report - " + ne.getMessage());
-		} catch (AWTException awte) {
-			System.err.println("Report - " + awte.getMessage());
-		}
+		} 
+//		catch (AWTException awte) {
+//			System.err.println("Report - " + awte.getMessage());
+//		}
 	}
 	
 	/**
@@ -483,40 +485,52 @@ public abstract class Report {
 	 * @param activeLoadCombination The active Load Combination label
 	 * @return true if the PDF file was correctly generated
 	 */
-	public static boolean getReport(File file, String path, Combinable combinable, HalfEdgeDataStructure dataStructure, String activeLoadCombination) {
+	public static boolean getReport(File file, String path, HalfEdgeDataStructure dataStructure) {
 		Report report = null;
 		
-		if (combinable.getAnalysisModel() instanceof PlaneFrame) {
-			report = new PlaneFrameStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
-		} else if (combinable.getAnalysisModel() instanceof PlaneTruss) {
-			report = new PlaneTrussStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
-		} else if (combinable.getAnalysisModel() instanceof Grid) {
-			report = new GridStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
-		} else if (combinable.getAnalysisModel() instanceof Beam) {
-			report = new BeamStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
-		} else if (combinable.getAnalysisModel() instanceof SpaceTruss) {
-			report = new SpaceTrussStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
-		} else if (combinable.getAnalysisModel() instanceof SpaceFrame) {
-			report = new SpaceFrameStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
-		}
+	if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("PlaneFrame")) {
+		report = new PlaneFrameStaticLinearReport(file, path, dataStructure);
+	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("PlaneTruss")) {
+	
+	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("Grid")) {
+	
+	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("Beam")) {
+	
+	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("SpaceTruss")) {
+	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("SpaceFrame")) {
+	}
+		
+//		if (dataStructure.getValue(PersistenceHalfEdgeAsXML).getAnalysisModel() instanceof PlaneFrame) {
+//			report = new PlaneFrameStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
+//		} else if (combinable.getAnalysisModel() instanceof PlaneTruss) {
+//			report = new PlaneTrussStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
+//		} else if (combinable.getAnalysisModel() instanceof Grid) {
+//			report = new GridStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
+//		} else if (combinable.getAnalysisModel() instanceof Beam) {
+//			report = new BeamStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
+//		} else if (combinable.getAnalysisModel() instanceof SpaceTruss) {
+//			report = new SpaceTrussStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
+//		} else if (combinable.getAnalysisModel() instanceof SpaceFrame) {
+//			report = new SpaceFrameStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
+//		}
 
 		return report.composeReport();
 	}
 
-	/**
-	 * @param path path
-	 * @param extension ext
-	 * @throws AWTException awt
-	 * @throws IOException exception
-	 */
-	public void printScreen(String path, String extension) throws AWTException, IOException {
-		Toolkit toolkit = Toolkit.getDefaultToolkit();
-		Dimension screenSize = toolkit.getScreenSize();
-		Rectangle screenRect = new Rectangle(screenSize);
-		Robot robot = new Robot();
-		BufferedImage screenCapturedImage = robot.createScreenCapture(screenRect);
-		ImageIO.write(screenCapturedImage, extension, new File(path + "printScreen." + extension));
-	}
+//	/**
+//	 * @param path path
+//	 * @param extension ext
+//	 * @throws AWTException awt
+//	 * @throws IOException exception
+//	 */
+//	public void printScreen(String path, String extension) throws AWTException, IOException {
+//		Toolkit toolkit = Toolkit.getDefaultToolkit();
+//		Dimension screenSize = toolkit.getScreenSize();
+//		Rectangle screenRect = new Rectangle(screenSize);
+//		Robot robot = new Robot();
+//		BufferedImage screenCapturedImage = robot.createScreenCapture(screenRect);
+//		ImageIO.write(screenCapturedImage, extension, new File(path + "printScreen." + extension));
+//	}
 	
 	/**
 	 * Inner class "DateUtils" to get the current date and time.

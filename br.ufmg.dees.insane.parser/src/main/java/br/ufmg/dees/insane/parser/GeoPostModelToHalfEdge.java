@@ -31,9 +31,9 @@ import java.util.LinkedList;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.postp.GeoPostpModel;
-import br.ufmg.dees.insane.model.postp.Patch;
-import br.ufmg.dees.insane.model.postp.PointModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldGeoPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPatch;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPointModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -44,9 +44,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class GeoPostModelToHalfEdge {
 
 	private HalfEdgeDataStructure hEDataStructure;
-	private ArrayList<PointModel> points;
-	private ArrayList<Patch> patches;
-	private GeoPostpModel geoPostpModel;
+	private ArrayList<OldPointModel> points;
+	private ArrayList<OldPatch> patches;
+	private OldGeoPostpModel geoPostpModel;
 
 	/**
 	 * The Constructor method for this class.
@@ -59,7 +59,7 @@ public class GeoPostModelToHalfEdge {
 	 * The Constructor method for this class.
 	 * @param geoPostpModel The post processor geometric model.
 	 */
-	public GeoPostModelToHalfEdge(GeoPostpModel geoPostpModel) {
+	public GeoPostModelToHalfEdge(OldGeoPostpModel geoPostpModel) {
 		this.points = geoPostpModel.getPoints();
 		this.patches = geoPostpModel.getPatches();
 		this.hEDataStructure = new HalfEdgeDataStructure();
@@ -84,11 +84,11 @@ public class GeoPostModelToHalfEdge {
 		this.hEDataStructure.initModel(this.geoPostpModel.getLabel());
 		//run through all patches of the model
 		for (int i = 0; i < geoPostpModel.getPatches().size(); i++) {
-			Patch patch = geoPostpModel.getPatches().get(i);
+			OldPatch patch = geoPostpModel.getPatches().get(i);
 			vertices = new LinkedList<Vertex>();
 			//run through all points of the patch and put it on into a LinkedList 
 			for (int j = 0; j < patch.getPointsLabels().length; j++) {
-				PointModel p = geoPostpModel.getPointModel(patch.getPointsLabels()[j]);
+				OldPointModel p = geoPostpModel.getPointModel(patch.getPointsLabels()[j]);
 				IPoint3d coords = new IPoint3d(p.getX(), p.getY(), p.getZ());
 				Vertex v = new Vertex();
 				for (int k = 0; k < p.getKeys().size(); k++) {
@@ -141,42 +141,42 @@ public class GeoPostModelToHalfEdge {
 	/**The method return the getPoints.
 	 * @return the points
 	 */
-	public ArrayList<PointModel> getPoints() {
+	public ArrayList<OldPointModel> getPoints() {
 		return points;
 	}
 
 	/**The method sets the ArrayList.
 	 * @param points the points to set
 	 */
-	public void setPoints(ArrayList<PointModel> points) {
+	public void setPoints(ArrayList<OldPointModel> points) {
 		this.points = points;
 	}
 
 	/**The method return the getPatches.
 	 * @return the patches
 	 */
-	public ArrayList<Patch> getPatches() {
+	public ArrayList<OldPatch> getPatches() {
 		return patches;
 	}
 
 	/**The method sets the ArrayList.
 	 * @param patches the patches to set
 	 */
-	public void setPatches(ArrayList<Patch> patches) {
+	public void setPatches(ArrayList<OldPatch> patches) {
 		this.patches = patches;
 	}
 
 	/**The method return the getGeoPostpModel.
 	 * @return the geoPostpModel
 	 */
-	public GeoPostpModel getGeoPostpModel() {
+	public OldGeoPostpModel getGeoPostpModel() {
 		return geoPostpModel;
 	}
 
 	/**The method sets the GeoPostpModel.
 	 * @param geoPostpModel the geoPostpModel to set
 	 */
-	public void setGeoPostpModel(GeoPostpModel geoPostpModel) {
+	public void setGeoPostpModel(OldGeoPostpModel geoPostpModel) {
 		this.geoPostpModel = geoPostpModel;
 	}
 

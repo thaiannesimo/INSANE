@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.OpenLearnCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.SolutionView;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
@@ -114,7 +114,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	 * Sets the Model.
 	 * @param stepPostp The StepPostp to be set.
 	 */
-	public void setModel(StepPostp stepPostp) {
+	public void setModel(OldStepPostp stepPostp) {
 
 	}
 

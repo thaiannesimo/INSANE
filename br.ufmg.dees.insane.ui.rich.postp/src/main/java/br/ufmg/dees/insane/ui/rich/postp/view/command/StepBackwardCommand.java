@@ -30,8 +30,8 @@ import java.util.ArrayList;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
@@ -42,8 +42,8 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 public class StepBackwardCommand implements Command {
 
 	private InternalInterfacePostp parent;
-	private PostpModel postpModel = new PostpModel();
-	private StepPostp stepPostp = new StepPostp();
+	private OldPostpModel postpModel = new OldPostpModel();
+	private OldStepPostp stepPostp = new OldStepPostp();
 	private ArrayList<String> steps;
 
 	/**
@@ -65,7 +65,7 @@ public class StepBackwardCommand implements Command {
 	
 	public void execute() {
 		//if (((PostpViewState) this.parent.getView().getViewState()).isDeformedOn()) {
-			StepPostp current = (this.parent.getModel());
+			OldStepPostp current = (this.parent.getModel());
 			int index = this.parent.getPostpModel().getStepList().indexOf(current);
 			int cont = (int) InternalInterfacePostp.getCurrentStepField().getValue();
 			if (index == 0) {
@@ -117,28 +117,28 @@ public class StepBackwardCommand implements Command {
 	/**The method return the getPostpModel.
 	 * @return the postpModel
 	 */
-	public PostpModel getPostpModel() {
+	public OldPostpModel getPostpModel() {
 		return postpModel;
 	}
 
 	/**The method sets the PostpModel.
 	 * @param postpModel the postpModel to set
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(OldPostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
 
 	/**The method return the getStepPostp.
 	 * @return the stepPostp
 	 */
-	public StepPostp getStepPostp() {
+	public OldStepPostp getStepPostp() {
 		return stepPostp;
 	}
 
 	/**The method sets the StepPostp.
 	 * @param stepPostp the stepPostp to set
 	 */
-	public void setStepPostp(StepPostp stepPostp) {
+	public void setStepPostp(OldStepPostp stepPostp) {
 		this.stepPostp = stepPostp;
 	}
 

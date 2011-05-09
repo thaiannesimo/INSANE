@@ -35,7 +35,7 @@ import javax.imageio.ImageWriter;
 import javax.imageio.stream.ImageOutputStream;
 
 import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.solution.Solution;
@@ -79,7 +79,7 @@ public class CaptureImage {
 		Solution solution = ((StepModel) isnFile).getSolution();
 		FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
 
-		PostpModel postpModel = new PostpModel();
+		OldPostpModel postpModel = new OldPostpModel();
 		try {
 			postpModel.addStep(parserPostpModel.getStepPostp());
 		} catch (Exception e1) {

@@ -31,9 +31,9 @@ import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalNotepad;
-import br.ufmg.dees.insane.model.postp.PointModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPointModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
@@ -76,7 +76,7 @@ public class ListDataCommand implements Command {
 	 * @param model The current model
 	 * @return The data.
 	 */
-	private String getData(PostpModel model) {
+	private String getData(OldPostpModel model) {
 		DecimalFormat numberFormat = new DecimalFormat();
 		numberFormat.setDecimalSeparatorAlwaysShown(false);
 		numberFormat.setGroupingUsed(true);
@@ -89,7 +89,7 @@ public class ListDataCommand implements Command {
 		data += "No. steps: " + (model.getStepList()).size() + "\n";
 		for (int i = 0; i < model.getStepList().size(); i++) {
 			data += "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
-			StepPostp step = model.getStepList().get(i);
+			OldStepPostp step = model.getStepList().get(i);
 			data += "Step: " + (i + 1) + "\n";
 
 			data += "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
@@ -98,7 +98,7 @@ public class ListDataCommand implements Command {
 
 			for (int j = 0; j < (step.getGeoPostpModelList().get(0)).getPoints().size(); j++) {
 
-				PointModel p = (step.getGeoPostpModelList().get(0)).getPoints().get(j);
+				OldPointModel p = (step.getGeoPostpModelList().get(0)).getPoints().get(j);
 
 				String x = numberFormat.format(p.getX());
 				String y = numberFormat.format(p.getY());

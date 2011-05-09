@@ -55,11 +55,12 @@ import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.postp.PostpModel;
+import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.model.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.LoadingSplashScreen;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
@@ -96,6 +97,15 @@ public final class LoadXMLFileDialog extends JDialog {
 	private int iniStep = 0;
 	private int finStep = 0;
 	private LoadXMLFileDialog thisDialog;
+	private Combinable combinable;
+
+	public Combinable getCombinable() {
+		return combinable;
+	}
+
+	public void setCombinable(Combinable combinable) {
+		this.combinable = combinable;
+	}
 
 	/**
 	 * The constructor of this class.
@@ -594,6 +604,7 @@ public final class LoadXMLFileDialog extends JDialog {
 			LoadingSplashScreen.getInstance().finish();
 
 			intFrame = new GeneralInternalInterfacePostpJOGL();
+			intFrame.setCombinable(getCombinable());
 			intFrame.validate();
 			intFrame.setPostpModel(postpModel);
 			intFrame.setModel(((StepPostp) postpModel.getModelList().get(0)).getModel());

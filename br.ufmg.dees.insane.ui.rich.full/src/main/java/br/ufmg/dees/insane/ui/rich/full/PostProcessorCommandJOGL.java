@@ -87,6 +87,7 @@ public class PostProcessorCommandJOGL implements Command {
 			path += File.separator + "RESULTS" + File.separator + "XMLs";
 
 			LoadXMLFileDialog dlg = new LoadXMLFileDialog(this.frame, path, m);
+			dlg.setCombinable(((InsaneInternalInterface) frame.getActiveInternalFrame()).getCombinable());
 			dlg.setVisible(true);
 			dlg.loadCombinationApprovedPerform();
 

@@ -88,8 +88,8 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.parser.ParserHalfEdge;
 import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
@@ -170,8 +170,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private final InsaneProperties properties = new InsaneProperties();
 	private ParserHalfEdge parser;
 	private ArrayList<HalfEdgeDataStructure> halfEdgeModelList;
-	private PostpModel postpModel;
-	private StepPostp stepPostp;
+	private OldPostpModel postpModel;
+	private OldStepPostp stepPostp;
 	private JPanel drawArea = new JPanel();
 	private NumberFormat numberFormat;
 	private InternalInterfacePostp intFrame = this;
@@ -483,7 +483,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	 * The method sets the Model.
 	 * @param stepPostp The Model to be set.
 	 */
-	public void setModel(StepPostp stepPostp) {
+	public void setModel(OldStepPostp stepPostp) {
 		this.stepPostp = stepPostp;
 		parser = new ParserHalfEdge(stepPostp);
 		this.halfEdgeModelList = parser.getHalfEdgeList();
@@ -559,7 +559,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	 * The method set a stepModel.
 	 * @param stepPostp the step.
 	 */
-	public synchronized void setStep(StepPostp stepPostp) {
+	public synchronized void setStep(OldStepPostp stepPostp) {
 		this.stepPostp = stepPostp;
 		parser = new ParserHalfEdge(this.stepPostp);
 		this.halfEdgeModelList = parser.getHalfEdgeList();
@@ -1893,7 +1893,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	 * The method return the model.
 	 * @return Returns The model.
 	 */
-	public StepPostp getModel() {
+	public OldStepPostp getModel() {
 		return this.stepPostp;
 	}
 
@@ -1901,7 +1901,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	 * The method return the postpModel.
 	 * @return Returns The postpModel.
 	 */
-	public PostpModel getPostpModel() {
+	public OldPostpModel getPostpModel() {
 		return postpModel;
 	}
 
@@ -1909,7 +1909,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	 * The method set the field postpModel from the parameter postpModel.
 	 * @param postpModel The postpModel to set.
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(OldPostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
 
@@ -1935,7 +1935,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	@Override
 	public void update(Observable arg0, Object arg1) {
 		try {
-			StepPostp step = ((FemModelToPostpModel) arg0).getStepPostp();
+			OldStepPostp step = ((FemModelToPostpModel) arg0).getStepPostp();
 			this.setStep(step);
 			this.postpModel.addStep(step);
 			Thread.sleep(100);

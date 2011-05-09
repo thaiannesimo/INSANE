@@ -31,7 +31,7 @@ import java.util.Observable;
 import java.util.Observer;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 
 /**
  * This class creates a half edge model from a post processor model.
@@ -41,13 +41,13 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 public class ParserHalfEdge extends Observable implements Observer {
 
 	private final ArrayList<HalfEdgeDataStructure> dataStructureList;
-	private final StepPostp stepPostp;
+	private final OldStepPostp stepPostp;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param stepPostp The step postp
 	 */
-	public ParserHalfEdge(StepPostp stepPostp) {
+	public ParserHalfEdge(OldStepPostp stepPostp) {
 		dataStructureList = new ArrayList<HalfEdgeDataStructure>();
 		this.stepPostp = stepPostp;
 	}
@@ -83,7 +83,7 @@ public class ParserHalfEdge extends Observable implements Observer {
 	/**The method return the getStepPostp.
 	 * @return the stepPostp
 	 */
-	public StepPostp getStepPostp() {
+	public OldStepPostp getStepPostp() {
 		return stepPostp;
 	}
 

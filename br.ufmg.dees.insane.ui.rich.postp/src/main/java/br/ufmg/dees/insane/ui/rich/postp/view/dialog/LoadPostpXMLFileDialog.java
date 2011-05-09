@@ -55,8 +55,8 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.persistence.postpPersistence.PostpPersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.LoadingSplashScreen;
@@ -72,8 +72,8 @@ public final class LoadPostpXMLFileDialog extends JDialog {
 	private static final long serialVersionUID = 1L;
 	//private ResourceBundle bundle;
 	private InsaneInterface owner;
-	private PostpModel postpModel;
-	private StepPostp stepPostp;
+	private OldPostpModel postpModel;
+	private OldStepPostp stepPostp;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "XML Files");
 	private Container container;
@@ -372,7 +372,7 @@ public final class LoadPostpXMLFileDialog extends JDialog {
 			int indexName = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
 			int cont = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
 			int loadCont = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
-			postpModel = new PostpModel();
+			postpModel = new OldPostpModel();
 			postpModel.setLabel(name.replaceAll("-STEP-" + fmt.format(indexName) + ".xml", ""));
 			owner.setInitialInterface();
 
@@ -407,7 +407,7 @@ public final class LoadPostpXMLFileDialog extends JDialog {
 
 					p.fillInsaneFromFile(path + File.separator + aux);
 
-					stepPostp = new StepPostp();
+					stepPostp = new OldStepPostp();
 					stepPostp = p.getStep();
 					postpModel.addStep(stepPostp);
 					if (allStepsCheckBox.isSelected()) {
@@ -457,7 +457,7 @@ public final class LoadPostpXMLFileDialog extends JDialog {
 
 					p.fillInsaneFromFile(path + File.separator + aux);
 
-					stepPostp = new StepPostp();
+					stepPostp = new OldStepPostp();
 					stepPostp = p.getStep();
 					postpModel.addStep(stepPostp);
 					if (allStepsCheckBox.isSelected()) {

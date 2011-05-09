@@ -39,10 +39,10 @@ import br.ufmg.dees.insane.materialMedia.degeneration.XFEMPrescribedDegeneration
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.postp.Boundary;
-import br.ufmg.dees.insane.model.postp.GeoPostpModel;
-import br.ufmg.dees.insane.model.postp.Patch;
-import br.ufmg.dees.insane.model.postp.PointModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldBoundary;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldGeoPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPatch;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPointModel;
 import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
@@ -60,7 +60,7 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 	// observer of the FemModel...
 	// is observed by parserHalfEdge...
 	private FemModel fem;
-	private GeoPostpModel geoPostpModel;
+	private OldGeoPostpModel geoPostpModel;
 	private ParserState parserState;
 	private Combinable combinable;
 
@@ -97,11 +97,11 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 	/** {@inheritDoc} */
 	public void fillPostpModel() throws Exception {
 		ArrayList<Element> elements = new ArrayList<Element>();
-		ArrayList<PointModel> gaussPoints = new ArrayList<PointModel>();
-		ArrayList<Patch> patches = new ArrayList<Patch>();
-		ArrayList<Boundary> boundaries = new ArrayList<Boundary>();
-		Patch patch;
-		PointModel gaussPointModel;
+		ArrayList<OldPointModel> gaussPoints = new ArrayList<OldPointModel>();
+		ArrayList<OldPatch> patches = new ArrayList<OldPatch>();
+		ArrayList<OldBoundary> boundaries = new ArrayList<OldBoundary>();
+		OldPatch patch;
+		OldPointModel gaussPointModel;
 		String[] patchLabels;
 
 		elements = this.fem.getElementsList();
@@ -143,9 +143,9 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 					ipCoords = (element).getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray();
 
 					if (ipCoords.length == 2) {
-						gaussPointModel = new PointModel(new IPoint3d(ipCoords[0], ipCoords[1], ipCoords[2]));
+						gaussPointModel = new OldPointModel(new IPoint3d(ipCoords[0], ipCoords[1], ipCoords[2]));
 					} else {
-						gaussPointModel = new PointModel(new IPoint3d(ipCoords[0], ipCoords[1], ipCoords[2]));
+						gaussPointModel = new OldPointModel(new IPoint3d(ipCoords[0], ipCoords[1], ipCoords[2]));
 					}
 					gaussPointModel.setLabel("E" + element.getLabel() + "-IP-" + (j + 1));
 
@@ -238,9 +238,9 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 						ipCoords = (element).getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray();
 
 						if (ipCoords.length == 2) {
-							gaussPointModel = new PointModel(new IPoint3d(ipCoords[0], ipCoords[1], ipCoords[2]));
+							gaussPointModel = new OldPointModel(new IPoint3d(ipCoords[0], ipCoords[1], ipCoords[2]));
 						} else {
-							gaussPointModel = new PointModel(new IPoint3d(ipCoords[0], ipCoords[1], ipCoords[2]));
+							gaussPointModel = new OldPointModel(new IPoint3d(ipCoords[0], ipCoords[1], ipCoords[2]));
 						}
 						gaussPointModel.setLabel("E" + element.getLabel() + "-oldIP-" + (p + 1));
 
@@ -299,10 +299,10 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 					}
 				}
 
-				patch = new Patch(patchLabels);
+				patch = new OldPatch(patchLabels);
 				patch.setLabel((elements.get(i)).getLabel());
 				patches.add(patch);
-				this.geoPostpModel = new GeoPostpModel(gaussPoints, patches, boundaries);
+				this.geoPostpModel = new OldGeoPostpModel(gaussPoints, patches, boundaries);
 				this.geoPostpModel.setLabel("IPGeoPostp");
 
 			}
@@ -316,11 +316,11 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 	 * @param pointList The list of points.
 	 * @return True or False.
 	 */
-	public boolean checkPointModel(PointModel point, ArrayList<PointModel> pointList) {
+	public boolean checkPointModel(OldPointModel point, ArrayList<OldPointModel> pointList) {
 		boolean compare = false;
-		ListIterator<PointModel> itr = pointList.listIterator();
+		ListIterator<OldPointModel> itr = pointList.listIterator();
 		while (itr.hasNext()) {
-			PointModel p = itr.next();
+			OldPointModel p = itr.next();
 			if (p.getLabel().equals(point.getLabel())) {
 				return true;
 			} else {
@@ -337,9 +337,9 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 	 * @param pointList The list of points.
 	 * @return The point found in the list.
 	 */
-	public PointModel searchPointModel(PointModel point, ArrayList<PointModel> pointList) {
-		PointModel p = new PointModel();
-		ListIterator<PointModel> itr = pointList.listIterator();
+	public OldPointModel searchPointModel(OldPointModel point, ArrayList<OldPointModel> pointList) {
+		OldPointModel p = new OldPointModel();
+		ListIterator<OldPointModel> itr = pointList.listIterator();
 		while (itr.hasNext()) {
 			p = itr.next();
 			if (p.getLabel().equals(point.getLabel())) {
@@ -374,7 +374,7 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 	 * 
 	 * @return the geoPostpModel
 	 */
-	public GeoPostpModel getGeoPostpModel() {
+	public OldGeoPostpModel getGeoPostpModel() {
 		return geoPostpModel;
 	}
 
@@ -383,7 +383,7 @@ public class GaussFemlToGeoPostpModel implements ParserPostpModel {
 	 * 
 	 * @param geoPostpModel the geoPostpModel to set
 	 */
-	public void setGeoPostpModel(GeoPostpModel geoPostpModel) {
+	public void setGeoPostpModel(OldGeoPostpModel geoPostpModel) {
 		this.geoPostpModel = geoPostpModel;
 	}
 

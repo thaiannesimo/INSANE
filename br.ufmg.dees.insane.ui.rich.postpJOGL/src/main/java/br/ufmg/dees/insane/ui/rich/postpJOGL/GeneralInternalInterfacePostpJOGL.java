@@ -92,8 +92,8 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.controller.PostpJOGLController;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.model.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.AnimationStartStepCommand;
@@ -478,6 +478,8 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 //		if (this.halfEdgeModelList != null) {
 //			((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
 //		}
+		this.halfEdgeModelList  = new ArrayList<HalfEdgeDataStructure>(); 
+		this.halfEdgeModelList.add(model);
 		this.model = model;
 		((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setModel(model);
 		((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setIntFrame(this);

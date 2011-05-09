@@ -48,7 +48,7 @@ import javax.swing.ListSelectionModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
-import br.ufmg.dees.insane.model.postp.PostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
@@ -72,7 +72,7 @@ public class ModelSelectionDialog extends JDialog {
 	private JButton okButton;
 	private JScrollPane scroll;
 	private String[] keysList;
-	private PostpModel postpModel;
+	private OldPostpModel postpModel;
 	
 	/**
 	 * Constructor method, calling super with the specific title.
@@ -151,7 +151,7 @@ public class ModelSelectionDialog extends JDialog {
 
 			public void actionPerformed(ActionEvent event) {
 				if (panelList.getSelectedValues().length != 0) {
-					postpModel = (PostpModel) (ModelList.getModelList().get(panelList.getSelectedValues()[0]));
+					postpModel = (OldPostpModel) (ModelList.getModelList().get(panelList.getSelectedValues()[0]));
 					InternalInterfacePostp newIntFrame = new InternalInterfacePostp();
 					newIntFrame.validate();
 					newIntFrame.setPostpModel(postpModel);

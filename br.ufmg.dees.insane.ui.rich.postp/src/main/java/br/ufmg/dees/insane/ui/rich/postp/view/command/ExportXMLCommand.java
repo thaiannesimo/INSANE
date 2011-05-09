@@ -48,11 +48,11 @@ import org.w3c.dom.Document;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
-import br.ufmg.dees.insane.model.postp.Boundary;
-import br.ufmg.dees.insane.model.postp.GeoPostpModel;
-import br.ufmg.dees.insane.model.postp.Patch;
-import br.ufmg.dees.insane.model.postp.PointModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldBoundary;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldGeoPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPatch;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPointModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
@@ -69,7 +69,7 @@ public class ExportXMLCommand implements Command {
 	private boolean validFile;
 
 	/** The Model of this persistence. */
-	private static StepPostp stepPostp;
+	private static OldStepPostp stepPostp;
 
 	/** The Object which will be serialized. */
 	private static Object docOutput;
@@ -170,9 +170,9 @@ public class ExportXMLCommand implements Command {
 		fmt.setDecimalFormatSymbols(fsym);
 
 		// All the classes which will be instantiated are declared here
-		PointModel point;
-		Boundary boundary;
-		Patch patch;
+		OldPointModel point;
+		OldBoundary boundary;
+		OldPatch patch;
 
 		// Creating root DOM element "PostpData"
 		org.w3c.dom.Element root = doc.createElement("PostpData");
@@ -188,10 +188,10 @@ public class ExportXMLCommand implements Command {
 		elemStep.appendChild(elemGeoPostpModelList);
 
 		// Creating DOM elements "GeoPostpModel"
-		ListIterator<GeoPostpModel> geoPostpModelIT = stepPostp.getGeoPostpModelList().listIterator();
+		ListIterator<OldGeoPostpModel> geoPostpModelIT = stepPostp.getGeoPostpModelList().listIterator();
 
 		while (geoPostpModelIT.hasNext()) {
-			GeoPostpModel geoPostpModel = geoPostpModelIT.next();
+			OldGeoPostpModel geoPostpModel = geoPostpModelIT.next();
 
 			// Creating DOM element "GeoPostpModel"
 			org.w3c.dom.Element elemGeoPostpModel = doc.createElement("GeoPostpModel");
@@ -203,7 +203,7 @@ public class ExportXMLCommand implements Command {
 			elemGeoPostpModel.appendChild(elemPointsList);
 
 			// Creating DOM elements "PointModel"
-			ListIterator<PointModel> pointsIT = geoPostpModel.getPoints().listIterator();
+			ListIterator<OldPointModel> pointsIT = geoPostpModel.getPoints().listIterator();
 			while (pointsIT.hasNext()) {
 				point = pointsIT.next();
 
@@ -237,7 +237,7 @@ public class ExportXMLCommand implements Command {
 			elemGeoPostpModel.appendChild(elemPatchesList);
 
 			// Creating DOM elements "Patch"
-			ListIterator<Patch> patchesIT = geoPostpModel.getPatches().listIterator();
+			ListIterator<OldPatch> patchesIT = geoPostpModel.getPatches().listIterator();
 			while (patchesIT.hasNext()) {
 				patch = patchesIT.next();
 				org.w3c.dom.Element elemPatch = doc.createElement("Patch");
@@ -259,7 +259,7 @@ public class ExportXMLCommand implements Command {
 			elemGeoPostpModel.appendChild(elemBoundariesList);
 
 			// Creating DOM elements "Boundary"
-			ListIterator<Boundary> boundariesIT = geoPostpModel.getBoundaries().listIterator();
+			ListIterator<OldBoundary> boundariesIT = geoPostpModel.getBoundaries().listIterator();
 			while (boundariesIT.hasNext()) {
 				boundary = boundariesIT.next();
 				// Creating DOM element "Boundary"

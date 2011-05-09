@@ -32,8 +32,8 @@ import javax.swing.JInternalFrame;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
@@ -66,17 +66,17 @@ public class AnimationStartStepCommand implements Command {
 	/** {@inheritDoc} */
 	public synchronized void execute() {
 		if (((PostpViewState) this.parent.getView().getViewState()).isDeformedOn()) {
-			if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()) == "StaticEquilibriumPath") {
+			if (this.parent.getModel().getStepValue(OldStepPostp.getSolutionType()) == "StaticEquilibriumPath") {
 				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
 				((PostpViewState) parent.getView().getViewState()).setAnimationActiveted(true);
 				thread = new Thread(start);
 				thread.start();
-			} else if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()) == "NewmarkBeta") {
+			} else if (this.parent.getModel().getStepValue(OldStepPostp.getSolutionType()) == "NewmarkBeta") {
 				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
 				((PostpViewState) parent.getView().getViewState()).setAnimationActiveted(true);
 				thread = new Thread(start);
 				thread.start();
-			} else if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()).equals("ModalVibration")) {
+			} else if (this.parent.getModel().getStepValue(OldStepPostp.getSolutionType()).equals("ModalVibration")) {
 				((PostpController) this.parent.getView().getController()).getModalAnalysisComposer().getVisualizable().setIsOn(true);
 				((PostpViewState) this.parent.getView().getViewState()).getMeshVisualizable().setMeshStateOnOff(false);
 				((PostpViewState) this.parent.getView().getViewState()).setAnimationActiveted(true);
@@ -141,11 +141,11 @@ public class AnimationStartStepCommand implements Command {
 class StartStaticEquilibriumPath implements Runnable {
 
 	private InternalInterfacePostp parent;
-	private PostpModel postpModel = new PostpModel();
-	private StepPostp stepPostp = new StepPostp();
+	private OldPostpModel postpModel = new OldPostpModel();
+	private OldStepPostp stepPostp = new OldStepPostp();
 	private DecimalFormat fmt = new DecimalFormat();
 	private ArrayList<String> steps;
-	private StepPostp current;
+	private OldStepPostp current;
 
 	/**
 	 * The Constructor method for this class.
@@ -232,28 +232,28 @@ class StartStaticEquilibriumPath implements Runnable {
 	/**The method return the getPostpModel.
 	 * @return the postpModel
 	 */
-	public PostpModel getPostpModel() {
+	public OldPostpModel getPostpModel() {
 		return postpModel;
 	}
 
 	/**The method sets the PostpModel.
 	 * @param postpModel the postpModel to set
 	 */
-	public void setPostpModel(PostpModel postpModel) {
+	public void setPostpModel(OldPostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
 
 	/**The method return the getStepPostp.
 	 * @return the stepPostp
 	 */
-	public StepPostp getStepPostp() {
+	public OldStepPostp getStepPostp() {
 		return stepPostp;
 	}
 
 	/**The method sets the StepPostp.
 	 * @param stepPostp the stepPostp to set
 	 */
-	public void setStepPostp(StepPostp stepPostp) {
+	public void setStepPostp(OldStepPostp stepPostp) {
 		this.stepPostp = stepPostp;
 	}
 
@@ -288,14 +288,14 @@ class StartStaticEquilibriumPath implements Runnable {
 	/**The method return the getCurrent.
 	 * @return the current
 	 */
-	public StepPostp getCurrent() {
+	public OldStepPostp getCurrent() {
 		return current;
 	}
 
 	/**The method sets the StepPostp.
 	 * @param current the current to set
 	 */
-	public void setCurrent(StepPostp current) {
+	public void setCurrent(OldStepPostp current) {
 		this.current = current;
 	}
 

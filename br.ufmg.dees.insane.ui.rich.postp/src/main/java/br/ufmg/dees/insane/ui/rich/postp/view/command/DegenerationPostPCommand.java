@@ -31,9 +31,9 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.postp.PointModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPointModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.parser.HalfEdgeToGeoPostModel;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAnalysis;
@@ -90,13 +90,13 @@ public class DegenerationPostPCommand implements Command {
 				}
 			}
 
-			PointModel temp = intFrame.getModel().getGeoPostpModel("IPGeoPostp").getPointModel(selection.getId());
+			OldPointModel temp = intFrame.getModel().getGeoPostpModel("IPGeoPostp").getPointModel(selection.getId());
 
 			HalfEdgeToGeoPostModel parser = new HalfEdgeToGeoPostModel((HalfEdgeDataStructure) temp.getValue("CrossSection"));
-			StepPostp step = new StepPostp();
+			OldStepPostp step = new OldStepPostp();
 			step.addGeoPostpModel(parser.getGeoPostpModel());
 
-			PostpModel postpModel = new PostpModel();
+			OldPostpModel postpModel = new OldPostpModel();
 			postpModel.addStep(step);
 			postpModel.setLabel("CrossSection");
 

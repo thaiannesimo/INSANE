@@ -46,8 +46,8 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.postp.GeoPostpModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldGeoPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
 import br.ufmg.dees.insane.ui.rich.postp.view.Contour;
 import br.ufmg.dees.insane.ui.rich.postp.view.ContourCalculator;
 import br.ufmg.dees.insane.ui.rich.postp.view.ContoursElementsResultsVisualizable;
@@ -577,9 +577,9 @@ public class ContoursElementResultsComposer implements Composable {
 			vMax = (Double) (this.modelFemMesh.getVerticesList().get(1)).getValue(key);
 		}
 
-		PostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		OldPostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
 		for (int j = 0; j < postp.getStepList().size(); j++) {
-			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
+			OldGeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
 			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
 				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
 					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
@@ -606,9 +606,9 @@ public class ContoursElementResultsComposer implements Composable {
 			vMin = (Double) (this.modelFemMesh.getVerticesList().get(1)).getValue(key);
 		}
 
-		PostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		OldPostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
 		for (int j = 0; j < postp.getStepList().size(); j++) {
-			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
+			OldGeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
 			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
 				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
 					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
@@ -634,10 +634,10 @@ public class ContoursElementResultsComposer implements Composable {
 			vMax = (Double) (this.modelFemMesh.getVerticesList().get(1)).getValue(key);
 		}
 
-		PostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		OldPostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
 
 		for (int j = 0; j < postp.getStepList().size(); j++) {
-			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
+			OldGeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
 			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
 				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
 					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
@@ -650,7 +650,7 @@ public class ContoursElementResultsComposer implements Composable {
 		}
 
 		for (int j = 0; j < postp.getStepList().size(); j++) {
-			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(1);
+			OldGeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(1);
 			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
 				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
 					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
@@ -685,9 +685,9 @@ public class ContoursElementResultsComposer implements Composable {
 			vMin = (Double) (this.modelFemMesh.getVerticesList().get(1)).getValue(key);
 		}
 
-		PostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		OldPostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
 		for (int j = 0; j < postp.getStepList().size(); j++) {
-			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
+			OldGeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
 			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
 				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
 					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
@@ -699,7 +699,7 @@ public class ContoursElementResultsComposer implements Composable {
 		}
 
 		for (int j = 0; j < postp.getStepList().size(); j++) {
-			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(1);
+			OldGeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(1);
 			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
 				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
 					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
@@ -768,9 +768,9 @@ public class ContoursElementResultsComposer implements Composable {
 			vMax = (Double) (this.modelDegenerationMesh.getVerticesList().get(1)).getValue(key);
 		}
 
-		PostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		OldPostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
 		for (int j = 0; j < postp.getStepList().size(); j++) {
-			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(1);
+			OldGeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(1);
 			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
 				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
 					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
@@ -797,9 +797,9 @@ public class ContoursElementResultsComposer implements Composable {
 			vMin = (Double) (this.modelDegenerationMesh.getVerticesList().get(1)).getValue(key);
 		}
 
-		PostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		OldPostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
 		for (int j = 0; j < postp.getStepList().size(); j++) {
-			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(1);
+			OldGeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(1);
 			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
 				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
 					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
@@ -819,9 +819,9 @@ public class ContoursElementResultsComposer implements Composable {
 	@SuppressWarnings("unchecked")
 	private double findMaxDiscontinuosGlobalValue() {
 		double vMax = 0;
-		PostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		OldPostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
 		for (int j = 0; j < postp.getStepList().size(); j++) {
-			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
+			OldGeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
 			for (int i = 0; i < geoPostpModel.getPatches().size(); i++) {
 				if ((geoPostpModel.getPatches().get(i)).getValues().containsKey(key)) {
 					ArrayList<Double> temp = (ArrayList<Double>) (geoPostpModel.getPatches().get(i)).getValue(key);
@@ -844,9 +844,9 @@ public class ContoursElementResultsComposer implements Composable {
 	@SuppressWarnings("unchecked")
 	private double findMinDiscontinuosGlobalValue() {
 		double vMin = 0;
-		PostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		OldPostpModel postp = (((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
 		for (int j = 0; j < postp.getStepList().size(); j++) {
-			GeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
+			OldGeoPostpModel geoPostpModel = (postp.getStepList().get(j)).getGeoPostpModelList().get(0);
 			for (int i = 0; i < geoPostpModel.getPatches().size(); i++) {
 				if ((geoPostpModel.getPatches().get(i)).getValues().containsKey(key)) {
 					ArrayList<Double> temp = (ArrayList<Double>) (geoPostpModel.getPatches().get(i)).getValue(key);

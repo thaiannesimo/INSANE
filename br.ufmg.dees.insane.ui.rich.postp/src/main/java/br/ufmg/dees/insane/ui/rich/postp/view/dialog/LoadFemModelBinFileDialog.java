@@ -56,8 +56,8 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldPostpModel;
+import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.parser.ParserState;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
@@ -78,8 +78,8 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	private final InsaneInterface owner;
-	private PostpModel postpModel;
-	private StepPostp stepPostp;
+	private OldPostpModel postpModel;
+	private OldStepPostp stepPostp;
 	private JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "isn" }, "ISN Files");
 	private Container container;
@@ -465,7 +465,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 			int indexName = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
 			int cont = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
 			int loadCont = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
-			postpModel = new PostpModel();
+			postpModel = new OldPostpModel();
 			postpModel.setLabel(name.replaceAll("-STEP-" + fmt.format(indexName), ""));
 			int contFiles = 0;
 
@@ -524,7 +524,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 					FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
 					parserPostpModel.setParserState(parserState);
 					parserPostpModel.setCombinable(owner.getActiveFrame().getCombinable());
-					stepPostp = new StepPostp();
+					stepPostp = new OldStepPostp();
 					try {
 						stepPostp = parserPostpModel.getStepPostp();
 						stepPostp.setLabel(((EquilibriumPath) solution).getCurrentStep() + "");
@@ -578,7 +578,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 					}
 					parserPostpModel.setParserState(parserState);
 
-					stepPostp = new StepPostp();
+					stepPostp = new OldStepPostp();
 					try {
 						stepPostp = parserPostpModel.getStepPostp();
 						stepPostp.setLabel(((EquilibriumPath) solution).getCurrentStep() + "");
@@ -659,7 +659,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 			int indexName = Integer.parseInt(name.substring(name.indexOf("MODE-") + 5, name.indexOf("MODE-") + 8));
 			int cont = Integer.parseInt(name.substring(name.indexOf("MODE-") + 5, name.indexOf("MODE-") + 8));
 			int loadCont = Integer.parseInt(name.substring(name.indexOf("MODE-") + 5, name.indexOf("MODE-") + 8));
-			postpModel = new PostpModel();
+			postpModel = new OldPostpModel();
 			postpModel.setLabel(name.replaceAll("-MODE-" + fmt.format(indexName), ""));
 			int contFiles = 0;
 
@@ -704,7 +704,7 @@ public final class LoadFemModelBinFileDialog extends JDialog {
 				FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
 				parserPostpModel.setParserState(parserState);
 
-				stepPostp = new StepPostp();
+				stepPostp = new OldStepPostp();
 				try {
 					stepPostp = parserPostpModel.getStepPostp();
 					stepPostp.setLabel(((ModalVibration) solution).getCurrentMode() + "");
