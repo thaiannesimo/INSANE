@@ -30,7 +30,6 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.ThermoForceMaterial;
 import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
@@ -89,7 +88,7 @@ public class MLFOCMThemodynamicalForceEPTFilter extends MLFConstitutiveModelFilt
 		double e0 = mat.getMaterialValues(Material.ELASTICITY);
 		double v = mat.getMaterialValues(Material.POISSON);
 		double g0 = e0 / (2.0 * (1.0 + v));
-		double lambda = e0 / ((1.0 + v) * (1.0 - 2.0 * v));
+		double lambda = (e0 * v) / (1.0 + (v * v));
 
 		double w1 = (Double) cv.get(MLFOCMThemodynamicalForceEPTFilter.W_1);
 		double w2 = (Double) cv.get(MLFOCMThemodynamicalForceEPTFilter.W_2);
@@ -130,7 +129,7 @@ public class MLFOCMThemodynamicalForceEPTFilter extends MLFConstitutiveModelFilt
 		double e0 = mat.getMaterialValues(Material.ELASTICITY);
 		double v = mat.getMaterialValues(Material.POISSON);
 		double g0 = e0 / (2.0 * (1.0 + v));
-		double lambda = e0 / ((1.0 + v) * (1.0 - 2.0 * v));
+		double lambda = (e0 * v) / (1.0 + (v * v));
 
 		double w1 = (Double) cv.get(MLFOCMThemodynamicalForceEPTFilter.W_1);
 		double w2 = (Double) cv.get(MLFOCMThemodynamicalForceEPTFilter.W_2);
@@ -406,12 +405,12 @@ public class MLFOCMThemodynamicalForceEPTFilter extends MLFConstitutiveModelFilt
 
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
-		return 14;
+		return 11;
 	}
 
 	/** {@inheritDoc} */
 	public int getNumberOfVariables() {
-		return 14;
+		return 13;
 	}
 
 	/** {@inheritDoc} */

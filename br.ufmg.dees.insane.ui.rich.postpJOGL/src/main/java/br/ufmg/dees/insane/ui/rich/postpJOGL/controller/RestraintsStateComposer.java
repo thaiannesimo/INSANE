@@ -296,6 +296,7 @@ public class RestraintsStateComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
+		gl.glEnable(GL.GL_DEPTH_TEST);
 		if (this.restraintsStateVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
 			// Draws supports
 			Draw draw;
@@ -305,6 +306,7 @@ public class RestraintsStateComposer implements Composable {
 				draw.draw(gl);
 			}
 		}
+		gl.glDisable(GL.GL_DEPTH_TEST);
 	}
 
 	/** {@inheritDoc} */

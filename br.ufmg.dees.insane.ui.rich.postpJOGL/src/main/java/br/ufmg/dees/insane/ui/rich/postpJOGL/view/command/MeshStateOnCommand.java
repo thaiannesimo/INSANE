@@ -81,7 +81,7 @@ public class MeshStateOnCommand implements Command {
 			
 			state.setDeformedOn(true);
 			state.getMeshVisualizable().setMeshStateOnOff(true);
-			state.getVertexStateVisualizable().setIsOn(true);
+			state.getVertexStateVisualizable().setIsOn(false);
 			state.getEdgeStateVisualizable().setIsOn(true);
 			state.getFaceStateVisualizable().setIsOn(true);
 			state.getRestraintsStateVisualizable().setIsOn(true);

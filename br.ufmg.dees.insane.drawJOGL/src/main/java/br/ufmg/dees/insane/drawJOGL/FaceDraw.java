@@ -58,6 +58,7 @@ public class FaceDraw extends Draw {
 	private Polygon shape;
 	private LinkedList<Vertex> verticesList;
 	private double[] normal = new double[3];
+	private float intensity = 1.0f;
 
 	// Atributos
 	private int[] idTexture;
@@ -183,11 +184,15 @@ public class FaceDraw extends Draw {
 			// //float[] lpos0 = {0.0f,0.0f,-100.0f,0.5f};
 			// //gl.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, lpos0, 0);
 
+			gl.glEnable(GL.GL_BLEND);
+			gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
+			gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
+
 			float[] colors = new float[3];
 			this.getColor().getRGBColorComponents(colors);
 			gl.glBegin(GL.GL_POLYGON);
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
-			gl.glColor3f(colors[0], colors[1], colors[2]);
+			gl.glColor4f(colors[0], colors[1], colors[2], intensity);
 			for (int i = 0; i < verticesList.size(); i++) {
 				IPoint3d p = ((Vertex) verticesList.get(i)).getCoords();
 				double x = p.getX();
@@ -197,6 +202,7 @@ public class FaceDraw extends Draw {
 			}
 			gl.glEnd();
 
+			gl.glDisable(GL.GL_BLEND);
 			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glDisable(GL.GL_COLOR_MATERIAL);
@@ -319,5 +325,21 @@ public class FaceDraw extends Draw {
 	 */
 	public void setNormal(double[] normal) {
 		this.normal = normal;
+	}
+
+	/**
+	 * Return the float.
+	 * @return the intensity the float.
+	 */
+	public float getIntensity() {
+		return intensity;
+	}
+
+	/**
+	 * Set the float to intensity.
+	 * @param intensity the intensity to set
+	 */
+	public void setIntensity(float intensity) {
+		this.intensity = intensity;
 	}
 }

@@ -291,9 +291,6 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 			
 		Tensor strainTensor = new Tensor(2);
 		IMatrix acv = am.getInternalVariablesTensor(e, mat.getPs());
-//		if (am instanceof PlaneStress) {
-//			acv.trim(2, 2);
-//		}
 		strainTensor.setTensor(acv);
 		cv.put(SLFICMMazars.STRAIN_TENSOR, strainTensor);
 
@@ -374,8 +371,6 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 		double dTC = 0.0;
 		double alphaTS = (Double) cv.get(SLFICMMazars.ALPHA_T);
 		double alphaCS = (Double) cv.get(SLFICMMazars.ALPHA_C);
-//		double alphaTT = (Double) cv.get(SLFICMMazars.D_ALPHA_T);
-//		double alphaCT = (Double) cv.get(SLFICMMazars.D_ALPHA_C);
 
 		double aT = mat.getMaterialValues(MazarsDamage.ALPHA_T);
 		double aC = mat.getMaterialValues(MazarsDamage.ALPHA_C);
@@ -403,7 +398,6 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 			dTT = ((MazarsDamage) mat).getDamageT(curEQVStrain, aT, bT, koT);
 			dTC = ((MazarsDamage) mat).getDamageT(curEQVStrain, aC, bC, koC);
 			curSDAMAGE = alphaTS * dST + alphaCS * dSC;
-//			curTDAMAGE = alphaTS * dTT + alphaTT * dST + alphaCT * dSC + alphaCS * dTC;
 			curTDAMAGE = alphaTS * dTT + alphaCS * dTC;
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
@@ -419,7 +413,6 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 			dTT = ((MazarsDamage) mat).getDamageT(curEQVStrain, aT, bT, koT);
 			dTC = ((MazarsDamage) mat).getDamageT(curEQVStrain, aC, bC, koC);
 			curSDAMAGE = alphaTS * dST + alphaCS * dSC;
-//			curTDAMAGE = alphaTS * dTT + alphaTT * dST + alphaCT * dSC + alphaCS * dTC;
 			curTDAMAGE = alphaTS * dTT + alphaCS * dTC;
 		}
 

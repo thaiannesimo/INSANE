@@ -70,6 +70,11 @@ public class DamageLawPolynomial extends DamageLaw implements Serializable {
 		if (eps == 0.0) {
 			w = 0.0;
 		}
+		
+		if (this.getDamageThreshold() < w) {
+			this.setRateThreshold(this.getRateThreshold() / w);
+			w = this.getDamageThreshold();
+		}
 
 		return w;
 	}
@@ -97,6 +102,8 @@ public class DamageLawPolynomial extends DamageLaw implements Serializable {
 			dw = 0.0;
 		}
 
+		dw = dw * this.getRateThreshold();
+		
 		return dw;
 	}
 

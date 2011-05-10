@@ -302,17 +302,13 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if (constModel.equals("SLFICM_ReissnerMindlin_Plate")) {
 			filter = new SLFICMReissnerMindlinPlate();
 			return filter;
-		} 
-		
-		else if (constModel.equals("MLFOCM_Themodynamical_Force_Damage")) {
+		} else if (constModel.equals("MLFOCM_Themodynamical_Force_Damage")) {
 			filter = new MLFOCMThemodynamicalForceDamageModelFilter();
 			return filter;
 		} else if (constModel.equals("MLFOCM_Themodynamical_Force_Damage_PlaneStress")) {
 			filter = new MLFOCMThemodynamicalForceEPTFilter();
 			return filter;
-		}
-
-		else if (constModel.equals("SLFOCM_PseudoRankine_PlaneStress")) {
+		} else if (constModel.equals("SLFOCM_PseudoRankine_PlaneStress")) {
 			filter = new SLFOCMPseudoRankinePlaneStress();
 			return filter;
 		} else if (constModel.equals("SLFOCM_PseudoRankine_PlaneStrain")) {

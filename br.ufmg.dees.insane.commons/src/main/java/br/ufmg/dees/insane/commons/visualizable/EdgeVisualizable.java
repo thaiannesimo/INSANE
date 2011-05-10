@@ -56,6 +56,7 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 	private boolean isLabelOn;
 	private boolean isOn;
 	private float width;
+	private float intensity;
 	private byte labelPlace;
 	private boolean isSelectable;
 	private ArrayList<Object> invisibleList;
@@ -82,14 +83,14 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 		labelStyle = Font.PLAIN;
 		isLabelOn = false;
 		isOn = true;
-		//width = 0.75f;
-		width = 1f;
+		width = 1.0f;
 		isSelectable = true;
 		invisibleList = new ArrayList<Object>();
 		labelPlace = (byte) 1;
 //		fontOpenGL = GLUT.BITMAP_HELVETICA_10;
 		isTemperatureOn = true;
 		isCrossSectionOn = true;
+		intensity = 1.0f;
 	}
 
 	/** {@inheritDoc} */
@@ -319,6 +320,22 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 	 */
 	public void setOffSetFactor(double offSetFactor) {
 		this.offSetFactor = offSetFactor;
+	}
+
+	/**
+	 * Return the float.
+	 * @return the intensity the float.
+	 */
+	public float getIntensity() {
+		return intensity;
+	}
+
+	/**
+	 * Set the float to intensity.
+	 * @param intensity the intensity to set
+	 */
+	public void setIntensity(float intensity) {
+		this.intensity = intensity;
 	}
 	
 }

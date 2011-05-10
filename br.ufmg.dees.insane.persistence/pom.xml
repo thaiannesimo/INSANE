@@ -94,19 +94,9 @@
 			<version>1.2</version>
 		</dependency>
 		<dependency>
-			<groupId>org.apache.axis2</groupId>
-			<artifactId>axis2-adb</artifactId>
-			<version>1.2</version>
-		</dependency>
-		<dependency>
-			<groupId>org.apache.ws.commons.axiom</groupId>
-			<artifactId>axiom-api</artifactId>
-			<version>1.2.4</version>
-		</dependency>
-		<dependency>
 			<groupId>org.apache.ws.commons.axiom</groupId>
 			<artifactId>axiom-impl</artifactId>
-			<version>1.2.4</version>
+			<version>1.2.11</version>
 		</dependency>
 		<!-- Others dependencies -->
 		<dependency>

@@ -362,11 +362,11 @@ public class FaceSettingsDialog extends JDialog {
 		jLabel5.setBounds(240, 20, 65, 25);
 
 		intensityFillFaceTextField.setText(this.state.getFaceVisualizable().getIntensity() + "");
-		if (fillTypeFaceComboBox.getSelectedItem() == "TRANSPARENT") {
-			intensityFillFaceTextField.setEnabled(true);
-		} else {
-			intensityFillFaceTextField.setEnabled(false);
-		}
+//		if (fillTypeFaceComboBox.getSelectedItem() == "TRANSPARENT") {
+//			intensityFillFaceTextField.setEnabled(true);
+//		} else {
+//			intensityFillFaceTextField.setEnabled(false);
+//		}
 		intensityFillFaceTextField.setFont(new Font("Arial", 0, 11));
 		faceSettingsPanel.add(intensityFillFaceTextField);
 		intensityFillFaceTextField.setBounds(300, 20, 60, 25);
@@ -426,7 +426,7 @@ public class FaceSettingsDialog extends JDialog {
 		stateFacePanel.add(jLabel8);
 		jLabel8.setBounds(240, 20, 65, 25);
 
-		intensityFillStateFaceTextField.setText(this.state.getFaceVisualizable().getIntensity() + "");
+		intensityFillStateFaceTextField.setText(this.state.getFaceStateVisualizable().getIntensity() + "");
 		if (fillTypeStateFaceComboBox.getSelectedItem() == "TRANSPARENT") {
 			intensityFillStateFaceTextField.setEnabled(true);
 		} else {
@@ -587,7 +587,7 @@ public class FaceSettingsDialog extends JDialog {
 					} else if (aux < 0) {
 						aux = 0f;
 					}
-					faceVisualizable.setIntensity(aux);
+					faceStateVisualizable.setIntensity(aux);
 
 					((IViewJOGL) ((GeneralInternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView()).getDrawingAreaJOGL().recompose();
 				}
@@ -632,7 +632,8 @@ public class FaceSettingsDialog extends JDialog {
 			} else if (aux < 0) {
 				aux = 0f;
 			}
-			faceVisualizable.setIntensity(aux);
+			faceStateVisualizable.setIntensity(aux);
+
 
 			this.intFrame.repaint();
 			((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().display();

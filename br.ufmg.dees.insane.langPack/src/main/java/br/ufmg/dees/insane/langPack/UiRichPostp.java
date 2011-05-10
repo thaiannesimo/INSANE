@@ -435,6 +435,7 @@ public class UiRichPostp extends ListResourceBundle {
 		{"dlgEdgesSettingsEdgesBorder", "Edges Settings"},
 		{"dlgEdgesSettingsEdgesColor", "Edges color"},
 		{"dlgEdgesSettingsLineWidth", "Line width"},
+		{"dlgEdgesSettingsLineIntesity", "Intensity"},
 		{"dlgEdgesSettingsEdgesStateBorder", "Edges State"},
 		{"dlgEdgesSettingsStateColor", "State color"},
 		{"dlgEdgesSettingsStateWidth", "Line width"},

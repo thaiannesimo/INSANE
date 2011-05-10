@@ -50,42 +50,50 @@ public class DamageLawLinear extends DamageLaw implements Serializable {
 
 	/**{@inheritDoc} */
 	public double getSecantDamage(double e11) {
-		double x = 0.0;
+		double w = 0.0;
 
 		if (e11 > k0) {
 			if (e11 > 0.0) {
-				x = (kf / (kf - k0)) * (1.0 - (k0 / e11));
+				w = (kf / (kf - k0)) * (1.0 - (k0 / e11));
 			}
 			if (e11 == 0.0) {
-				x = 0.0;
+				w = 0.0;
 			}
 		}
 		if (e11 > kf) {
-			x = 1.0 - DamageLaw.ZERO;
+			w = 1.0 - DamageLaw.ZERO;
 		}
-		return x;
+		
+		if (this.getDamageThreshold() < w) {
+			this.setRateThreshold(this.getRateThreshold() / w);
+			w = this.getDamageThreshold();
+		}
+		
+		return w;
 	}
 	
 	/**{@inheritDoc} */
 	public double getTangentDamage(double e11) {
-		double x = 0.0;
+		double dw = 0.0;
 		
 		if (e11 > k0) {
 			if (e11 > 0.0) {
-				x = (kf / (kf - k0)) * ((k0 / (e11 * e11)));
+				dw = (kf / (kf - k0)) * ((k0 / (e11 * e11)));
 			}
 			if (Math.abs(e11) < DamageLaw.ZERO) {
-				x = 0.0;
+				dw = 0.0;
 			}
-			if (Math.abs(x) < DamageLaw.ZERO) {
-				x = DamageLaw.ZERO;
+			if (Math.abs(dw) < DamageLaw.ZERO) {
+				dw = DamageLaw.ZERO;
 			}
 		}
 		if (e11 > kf) {
-			x = 0.0;
+			dw = 0.0;
 		}
 
-		return x;
+		dw = dw * this.getRateThreshold();
+		
+		return dw;
 	}
 
 	/**

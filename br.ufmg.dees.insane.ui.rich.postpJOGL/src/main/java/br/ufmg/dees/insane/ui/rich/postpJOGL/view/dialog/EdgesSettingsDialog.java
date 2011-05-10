@@ -81,6 +81,8 @@ public class EdgesSettingsDialog extends JDialog {
 	private JLabel jLabel7;
 	private JLabel jLabel8;
 	private JLabel jLabel9;
+	private JLabel jLabel10;
+	private JLabel jLabel11;
 	private JPanel labelSettingsPanel;
 	private JPanel edgesSettingsPanel;
 	private JPanel stateEdgesSettingsPanel;
@@ -88,6 +90,8 @@ public class EdgesSettingsDialog extends JDialog {
 	private JRadioButton italicRadioButton;
 	private JRadioButton boldRadioButton;
 	private JTextField edgeLineWidthTextField;
+	private JTextField intensityEdgeLineTextField;
+	private JTextField intensityStateEdgeLineTextField;
 	private JTextField edgeColorField;
 	private JTextField stateEdgeLineWidthTextField;
 	private JTextField stateEdgeColorField;
@@ -160,12 +164,16 @@ public class EdgesSettingsDialog extends JDialog {
 		jLabel4 = new JLabel();
 		jLabel5 = new JLabel();
 		edgeLineWidthTextField = new JTextField();
+		intensityEdgeLineTextField = new JTextField();
 		edgeColorChooseButton = new JButton();
 		edgeColorField = new JTextField();
 		stateEdgesSettingsPanel = new JPanel();
 		jLabel7 = new JLabel();
 		jLabel8 = new JLabel();
+		jLabel10 = new JLabel();
+		jLabel11 = new JLabel();
 		stateEdgeLineWidthTextField = new JTextField();
+		intensityStateEdgeLineTextField = new JTextField();
 		stateEdgeColorChooseButton = new JButton();
 		stateEdgeColorField = new JTextField();
 		allWindowsCheckBox = new JCheckBox();
@@ -339,7 +347,17 @@ public class EdgesSettingsDialog extends JDialog {
 		edgeLineWidthTextField.setText(this.state.getEdgeVisualizable().getWidth() + "");
 		edgeLineWidthTextField.setFont(new Font("Arial", Font.PLAIN, 11));
 		edgesSettingsPanel.add(edgeLineWidthTextField);
-		edgeLineWidthTextField.setBounds(70, 20, 60, 25);
+		edgeLineWidthTextField.setBounds(70, 20, 55, 25);
+		
+		jLabel10.setText(bundle.getString("dlgEdgesSettingsLineIntesity"));
+		jLabel10.setFont(new Font("Arial", 0, 11));
+		edgesSettingsPanel.add(jLabel10);
+		jLabel10.setBounds(140, 20, 55, 25);
+		
+		intensityEdgeLineTextField.setText(this.state.getEdgeVisualizable().getIntensity() + "");
+		intensityEdgeLineTextField.setFont(new Font("Arial", Font.PLAIN, 11));
+		edgesSettingsPanel.add(intensityEdgeLineTextField);
+		intensityEdgeLineTextField.setBounds(190, 20, 55, 25);
 
 		jLabel4.setText(bundle.getString("dlgEdgesSettingsEdgesColor"));
 		jLabel4.setFont(new Font("Arial", 0, 11));
@@ -381,6 +399,16 @@ public class EdgesSettingsDialog extends JDialog {
 		stateEdgesSettingsPanel.add(stateEdgeLineWidthTextField);
 		stateEdgeLineWidthTextField.setBounds(70, 20, 60, 25);
 
+		jLabel11.setText(bundle.getString("dlgEdgesSettingsLineIntesity"));
+		jLabel11.setFont(new Font("Arial", 0, 11));
+		stateEdgesSettingsPanel.add(jLabel11);
+		jLabel11.setBounds(140, 20, 55, 25);
+		
+		intensityStateEdgeLineTextField.setText(this.state.getEdgeStateVisualizable().getIntensity() + "");
+		intensityStateEdgeLineTextField.setFont(new Font("Arial", Font.PLAIN, 11));
+		stateEdgesSettingsPanel.add(intensityStateEdgeLineTextField);
+		intensityStateEdgeLineTextField.setBounds(190, 20, 55, 25);
+		
 		jLabel7.setText(bundle.getString("dlgEdgesSettingsStateColor"));
 		jLabel7.setFont(new Font("Arial", Font.PLAIN, 11));
 		stateEdgesSettingsPanel.add(jLabel7);
@@ -502,6 +530,21 @@ public class EdgesSettingsDialog extends JDialog {
 					aux = Float.parseFloat(stateEdgeLineWidthTextField.getText());
 					edgeStateVisualizable.setWidth(aux);
 
+					float intensity = Float.parseFloat(intensityEdgeLineTextField.getText());
+					if (intensity > 1.0f) {
+						intensity = 1.0f;
+					} else if (intensity < 0.0f) {
+						intensity = 0.0f;
+					}
+					edgeVisualizable.setIntensity(intensity);
+					 intensity = Float.parseFloat(intensityStateEdgeLineTextField.getText());
+					if (intensity > 1.0f) {
+						intensity = 1.0f;
+					} else if (intensity < 0.0f) {
+						intensity = 0.0f;
+					}
+					edgeStateVisualizable.setIntensity(intensity);
+					
 					edgeVisualizable.setColor(this.edgeColorField.getBackground());
 					edgeStateVisualizable.setColor(this.stateEdgeColorField.getBackground());
 
@@ -534,6 +577,21 @@ public class EdgesSettingsDialog extends JDialog {
 			edgeVisualizable.setWidth(aux);
 			aux = Float.parseFloat(stateEdgeLineWidthTextField.getText());
 			edgeStateVisualizable.setWidth(aux);
+			
+			float intensity = Float.parseFloat(intensityEdgeLineTextField.getText());
+			if (intensity > 1.0f) {
+				intensity = 1.0f;
+			} else if (intensity < 0.0f) {
+				intensity = 0.0f;
+			}
+			edgeVisualizable.setIntensity(intensity);
+			 intensity = Float.parseFloat(intensityStateEdgeLineTextField.getText());
+			if (intensity > 1.0f) {
+				intensity = 1.0f;
+			} else if (intensity < 0.0f) {
+				intensity = 0.0f;
+			}
+			edgeStateVisualizable.setIntensity(intensity);
 
 			edgeVisualizable.setColor(this.edgeColorField.getBackground());
 			edgeStateVisualizable.setColor(this.stateEdgeColorField.getBackground());

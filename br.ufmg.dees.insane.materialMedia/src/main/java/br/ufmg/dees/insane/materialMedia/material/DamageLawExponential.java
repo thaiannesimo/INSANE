@@ -70,6 +70,11 @@ public class DamageLawExponential extends DamageLaw implements Serializable {
 		if (eps == 0.0) {
 			w = 0.0;
 		}
+		
+		if (this.getDamageThreshold() < w) {
+			this.setRateThreshold(this.getRateThreshold() / w);
+			w = this.getDamageThreshold();
+		}
 
 		return w;
 	}
@@ -96,6 +101,8 @@ public class DamageLawExponential extends DamageLaw implements Serializable {
 		if (eps == 0.0) {
 			dw = 0.0;
 		}
+		
+		dw = dw * this.getRateThreshold();
 
 		return dw;
 	}

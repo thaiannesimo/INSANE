@@ -42,6 +42,8 @@ public abstract class DamageLaw implements Serializable {
 	public static final String POLYNOMIAL = "POLYNOMIAL";
 	private String label;
 	private double kappa0;
+	private double damageThreshold = 1.0;
+	private double rateThreshold = 1.0;
 	
 	protected static final double ZERO = 0.000000001;
 
@@ -96,6 +98,38 @@ public abstract class DamageLaw implements Serializable {
 	 */
 	public void setKappa0(double kappa0) {
 		this.kappa0 = kappa0;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the damageThreshold the double.
+	 */
+	public double getDamageThreshold() {
+		return damageThreshold;
+	}
+
+	/**
+	 * Set the double to damageThreshold.
+	 * @param damageThreshold the damageThreshold to set
+	 */
+	public void setDamageThreshold(double damageThreshold) {
+		this.damageThreshold = damageThreshold;
+	}
+
+	/**
+	 * Return the double.
+	 * @return the rateThreshold the double.
+	 */
+	public double getRateThreshold() {
+		return rateThreshold;
+	}
+
+	/**
+	 * Set the double to rateThreshold.
+	 * @param rateThreshold the rateThreshold to set
+	 */
+	public void setRateThreshold(double rateThreshold) {
+		this.rateThreshold = rateThreshold;
 	}
 
 

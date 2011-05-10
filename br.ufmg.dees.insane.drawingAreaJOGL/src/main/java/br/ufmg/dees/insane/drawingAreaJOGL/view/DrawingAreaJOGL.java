@@ -431,11 +431,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		IPoint3d p = new IPoint3d(pickCoord[0], pickCoord[1], pickCoord[2]);
 		return p;
 	}
-	
-	
-	
-	
-	
+		
 	/**
 	 * @return the world point.
 	 */
@@ -1147,7 +1143,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * @param dr drawable
 	 */
 	public void picking(GL gl,GLU glu, GLAutoDrawable dr){
-		
 		int[] selectBuf = new int[4];
 		IntBuffer selectBuffer = BufferUtil.newIntBuffer(4);
 		int hits = 0;
@@ -1155,10 +1150,6 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		int viewport[] = new int[4];
 		double[] mvmatrix = new double[16];
 		double[] projmatrix = new double[16];
-		
-//		Vertex barycenter = new Vertex("", new IPoint3d(0, 0, 0));
-//		barycenter = this.view.getControllerJOGL().getBarycenter();
-//		Vertex auxBary = this.view.getViewStateJOGL().getBasePoint();
 		
 		int x = 0;
 		int y = 0;

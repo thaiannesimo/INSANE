@@ -506,6 +506,13 @@
 	                <xs:element minOccurs="0" ref="Eeq"/>
 				    <xs:element minOccurs="0" ref="Kdl0"/>
 	                <xs:element minOccurs="0" ref="KdlF"/>
+					<xs:element minOccurs="0" ref="Kdbl0"/>
+	                <xs:element minOccurs="0" ref="KdblCR"/>
+					<xs:element minOccurs="0" ref="KdblU"/>
+					<xs:element minOccurs="0" ref="Fdbl0"/>
+	                <xs:element minOccurs="0" ref="FdblCR"/>
+					<xs:element minOccurs="0" ref="FdblU"/>
+					<xs:element minOccurs="0" ref="DamageThreshold"/>
 	            </xs:all>
 	    </xs:complexType>
 	</xs:element>
@@ -517,6 +524,13 @@
 	<xs:element name="Eeq" type="xs:double"/>
 	<xs:element name="Kdl0" type="xs:double"/>
 	<xs:element name="KdlF" type="xs:double"/>
+	<xs:element name="Kdbl0" type="xs:double"/>
+	<xs:element name="KdblCR" type="xs:double"/>
+	<xs:element name="KdblU" type="xs:double"/>
+	<xs:element name="Fdbl0" type="xs:double"/>
+	<xs:element name="FdblCR" type="xs:double"/>
+	<xs:element name="FdblU" type="xs:double"/>
+	<xs:element name="DamageThreshold" type="xs:double"/>
 	
 <!-- XML Schema for DEGENERATION_LIST -->
 	

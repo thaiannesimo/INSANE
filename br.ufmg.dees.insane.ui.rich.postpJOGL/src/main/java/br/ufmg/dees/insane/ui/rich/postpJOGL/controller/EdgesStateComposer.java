@@ -213,6 +213,7 @@ public class EdgesStateComposer implements Composable {
 				draw = sts.next();
 				((LineDraw) draw).setColor(this.edgeStateVisualizable.getColor());
 				((LineDraw) draw).setWidth(this.edgeStateVisualizable.getWidth());
+				((LineDraw) draw).setIntensity(this.edgeStateVisualizable.getIntensity());
 				draw.draw(gl.getGL());
 			}
 		}

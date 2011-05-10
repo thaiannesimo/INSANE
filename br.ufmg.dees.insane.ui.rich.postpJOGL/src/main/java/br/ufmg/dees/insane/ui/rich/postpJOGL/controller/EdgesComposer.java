@@ -127,6 +127,7 @@ public class EdgesComposer implements Composable {
 				draw = sts.next();
 				draw.setColor(this.edgeVisualizable.getColor());
 				((LineDraw) draw).setWidth(this.edgeVisualizable.getWidth());
+				((LineDraw) draw).setIntensity(this.edgeVisualizable.getIntensity());
 				draw.draw(gl.getGL());
 			}
 		}

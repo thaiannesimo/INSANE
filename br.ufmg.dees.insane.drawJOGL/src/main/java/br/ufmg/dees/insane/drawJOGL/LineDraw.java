@@ -30,7 +30,6 @@ import java.awt.Point;
 import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.Shape;
-import java.awt.geom.GeneralPath;
 import java.util.LinkedList;
 
 import javax.media.opengl.GL;
@@ -49,6 +48,7 @@ public class LineDraw extends Draw {
 	private IPoint3d pi;
 	private IPoint3d pf;
 	private float width = 1.0f;
+	private float intensity = 1.0f;
 	private int tol = 10;
 
 	/**
@@ -79,34 +79,29 @@ public class LineDraw extends Draw {
 
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
-//		gl.glPushMatrix();
-		
-	 // gl.glLineStipple(1, (short) 0x0101); /* dotted */
-	 // gl.glEnable(GL.GL_LINE_SMOOTH);
-	    gl.glEnable(GL.GL_BLEND);
-	    gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
-	    gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
-		
+		gl.glEnable(GL.GL_BLEND);
+		gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
+		gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
+
 		gl.glLineWidth(this.width);
-		 
 		gl.glBegin(GL.GL_LINES);
-			float[] colors = new float[3];
-			this.getColor().getRGBColorComponents(colors);
-			gl.glColor4f(colors[0], colors[1], colors[2], 1.0f);
 		
-			double xi = pi.getX();
-			double yi = pi.getY();
-			double zi = pi.getZ();
-			gl.glVertex3d(xi, yi, zi);
-		
-			double xf = pf.getX();
-			double yf = pf.getY();
-			double zf = pf.getZ();
-			gl.glVertex3d(xf, yf, zf);
-		
-			gl.glEnd();
-//			gl.glFlush();
-//			gl.glPopMatrix();
+		float[] colors = new float[3];
+		this.getColor().getRGBColorComponents(colors);
+		gl.glColor4f(colors[0], colors[1], colors[2], this.getIntensity());
+
+		double xi = pi.getX();
+		double yi = pi.getY();
+		double zi = pi.getZ();
+		gl.glVertex3d(xi, yi, zi);
+
+		double xf = pf.getX();
+		double yf = pf.getY();
+		double zf = pf.getZ();
+		gl.glVertex3d(xf, yf, zf);
+
+		gl.glEnd();
+
 		gl.glDisable(GL.GL_BLEND);
 		gl.glDisable(GL.GL_LINE_STIPPLE);
 	}
@@ -172,36 +167,36 @@ public class LineDraw extends Draw {
 	/** {@inheritDoc} */
 	public boolean contains(IPoint3d p) {
 		boolean control = false;
-		
+
 		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
 		Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
 		IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
-		double delta = aux.distance(aux2);// / 2.0;		
-		
+		double delta = aux.distance(aux2);// / 2.0;
+
 		double IFx = pf.getX() - pi.getX();
 		double IFy = pf.getY() - pi.getY();
 		double IFz = pf.getZ() - pi.getZ();
-		double IF = Math.sqrt(IFx*IFx+IFy*IFy+IFz*IFz);
-		
+		double IF = Math.sqrt(IFx * IFx + IFy * IFy + IFz * IFz);
+
 		double IPx = p.getX() - pi.getX();
 		double IPy = p.getY() - pi.getY();
 		double IPz = p.getZ() - pi.getZ();
-		double IP = Math.sqrt(IPx*IPx+IPy*IPy+IPz*IPz);
-		
-		double ifx = IFx/IF;
-		double ify = IFy/IF;
-		double ifz = IFz/IF;
-		
-		double IQ = IPx*ifx +  IPy*ify +  IPz*ifz;
-		double PQ = Math.sqrt(IP*IP - IQ*IQ);
-		
-		if(IQ > 0.0 && IQ < IF && PQ < delta) {
+		double IP = Math.sqrt(IPx * IPx + IPy * IPy + IPz * IPz);
+
+		double ifx = IFx / IF;
+		double ify = IFy / IF;
+		double ifz = IFz / IF;
+
+		double IQ = IPx * ifx + IPy * ify + IPz * ifz;
+		double PQ = Math.sqrt(IP * IP - IQ * IQ);
+
+		if (IQ > 0.0 && IQ < IF && PQ < delta) {
 			control = true;
-		}else{
+		} else {
 			control = false;
 		}
-		
+
 		return control;
 		
 //		LinkedList<IPoint3d> pList = new LinkedList<IPoint3d>();
@@ -339,6 +334,22 @@ public class LineDraw extends Draw {
 	 */
 	public void setWidth(float width) {
 		this.width = width;
+	}
+
+	/**
+	 * Return the float.
+	 * @return the intensity the float.
+	 */
+	public float getIntensity() {
+		return intensity;
+	}
+
+	/**
+	 * Set the float to intensity.
+	 * @param intensity the intensity to set
+	 */
+	public void setIntensity(float intensity) {
+		this.intensity = intensity;
 	}
 
 }

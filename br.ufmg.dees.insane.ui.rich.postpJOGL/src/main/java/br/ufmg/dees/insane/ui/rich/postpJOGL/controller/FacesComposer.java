@@ -317,8 +317,8 @@ public class FacesComposer implements Composable {
 	 */
 	private synchronized void facesDraw(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-
-		// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+		
+		gl.glEnable(GL.GL_DEPTH_TEST);
 		for (int k = 0; k < this.facesDraw.size(); k++) {
 			FaceDraw face = ((FaceDraw) this.facesDraw.get(k));
 
@@ -330,33 +330,34 @@ public class FacesComposer implements Composable {
 
 			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-			gl.glPolygonOffset(1f, 1f);
+			gl.glPolygonOffset(0.6f, 0.6f);
 			// double[] factor = new double[10];
 			// gl.glGetDoublev(GL.GL_POLYGON_OFFSET_FACTOR,factor,0);
+			face.setIntensity(faceVisualizable.getIntensity());
 			face.draw(gl);
 			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 			// this.view.getViewStateJOGL().getEdgeVisualizable().setOffSetFactor(factor[0]);
-
 		}
+		gl.glDisable(GL.GL_DEPTH_TEST);
 
-		for (int k = 0; k < this.facesDraw.size(); k++) {
-
-			// if (selectedFaces.contains(face.getRepresents())) {
-			// face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
-			// } else {
-			// face.setColor(faceVisualizable.getColor());
-			// }
-
-			Draw draw;
-			ListIterator<Draw> sts = facesDraw2.listIterator();
-			while (sts.hasNext()) {
-				draw = sts.next();
-				draw.setColor(new Color(0, 0, 255));
-				((LineDraw) draw).setWidth(1);
-				draw.draw(gl);
-			}
-
-		}
+//		for (int k = 0; k < this.facesDraw.size(); k++) {
+//
+//			// if (selectedFaces.contains(face.getRepresents())) {
+//			// face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
+//			// } else {
+//			// face.setColor(faceVisualizable.getColor());
+//			// }
+//
+//			Draw draw;
+//			ListIterator<Draw> sts = facesDraw2.listIterator();
+//			while (sts.hasNext()) {
+//				draw = sts.next();
+//				draw.setColor(new Color(0, 0, 255));
+//				((LineDraw) draw).setWidth(1);
+//				draw.draw(gl);
+//			}
+//
+//		}
 
 		// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		// for (int k = 0; k < this.facesDraw.size(); k++) {

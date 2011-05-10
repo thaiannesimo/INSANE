@@ -217,6 +217,7 @@ public class FacesStateComposer implements Composable {
 	private synchronized void facesDraw(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
 
+		gl.glEnable(GL.GL_DEPTH_TEST);
 		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < this.faceOnMeshStateDraw.size(); k++) {
 			FaceDraw face = ((FaceDraw) this.faceOnMeshStateDraw.get(k));
@@ -229,11 +230,12 @@ public class FacesStateComposer implements Composable {
 
 			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-			gl.glPolygonOffset(0.8f, 0.8f);
+			gl.glPolygonOffset(0.5f, 0.5f);
+			face.setIntensity(faceStateVisualizable.getIntensity());
 			face.draw(gl);
 			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-
 		}
+		gl.glDisable(GL.GL_DEPTH_TEST);
 
 		// drawing the faces labels
 		if (this.faceVisualizable.isLabelOn()) {

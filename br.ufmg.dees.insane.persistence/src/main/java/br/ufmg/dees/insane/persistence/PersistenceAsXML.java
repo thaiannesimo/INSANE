@@ -165,6 +165,7 @@ import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteSun1993;
 import br.ufmg.dees.insane.materialMedia.material.DamageLaw;
+import br.ufmg.dees.insane.materialMedia.material.DamageLawBiLinear;
 import br.ufmg.dees.insane.materialMedia.material.DamageLawContinuumPolynomial;
 import br.ufmg.dees.insane.materialMedia.material.DamageLawExponential;
 import br.ufmg.dees.insane.materialMedia.material.DamageLawLinear;
@@ -2756,6 +2757,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 			dl = new DamageLawPolynomial();
 		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawLinear")) {
 			dl = new DamageLawLinear();
+		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("DamageLawBiLinear")) {
+			dl = new DamageLawBiLinear();
 		} 
 		return dl;
 	}
@@ -2840,8 +2843,51 @@ public class PersistenceAsXML implements Persistence, Observer {
 				((DamageLawLinear) dl).setK0(dlim);
 				dl.setKappa0(dlim);
 			}
+		} else if(dl instanceof DamageLawBiLinear){
+			// Linear variables to fill
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "Kdbl0"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				double dlim = Double.parseDouble(text);
+				((DamageLawBiLinear) dl).setK0(dlim);
+				dl.setKappa0(dlim);
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "KdblCR"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((DamageLawBiLinear) dl).setKcr(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "KdblU"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((DamageLawBiLinear) dl).setKu(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "Fdbl0"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				double f0 = Double.parseDouble(text);
+				((DamageLawBiLinear) dl).setF0(f0);
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "FdblCR"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				double fcr = Double.parseDouble(text);
+				((DamageLawBiLinear) dl).setFcr(fcr);
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "FdblU"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				double fu = Double.parseDouble(text);
+				((DamageLawBiLinear) dl).setFu(fu);
+			}			
 		} else{
 			
+		}
+		
+		internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "DamageThreshold"));
+		if (!(internalXMLElement == null)) {
+			text = internalXMLElement.getText().trim();
+			 dl.setDamageThreshold(Double.parseDouble(text));
 		}
 		
 	}
@@ -6798,6 +6844,36 @@ public class PersistenceAsXML implements Persistence, Observer {
 			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawLinear) damLaw).getKf())));
 			elmDLV.addChild(elmMatPar);
 		}
+		if (damLaw instanceof DamageLawBiLinear) {
+			OMElement elmMatPar = fac.createOMElement("Kdbl0", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) damLaw).getK0())));
+			elmDLV.addChild(elmMatPar);
+
+			elmMatPar = fac.createOMElement("KdblCR", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) damLaw).getKcr())));
+			elmDLV.addChild(elmMatPar);
+			
+			elmMatPar = fac.createOMElement("KdblU", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) damLaw).getKu())));
+			elmDLV.addChild(elmMatPar);
+			
+			elmMatPar = fac.createOMElement("Fdbl0", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) damLaw).getF0())));
+			elmDLV.addChild(elmMatPar);
+			
+			elmMatPar = fac.createOMElement("FdblCR", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) damLaw).getFcr())));
+			elmDLV.addChild(elmMatPar);
+			
+			elmMatPar = fac.createOMElement("FdblU", "http://www.dees.ufmg.br", null);
+			elmMatPar.addChild(fac.createOMText(String.valueOf(((DamageLawBiLinear) damLaw).getFu())));
+			elmDLV.addChild(elmMatPar);
+		}
+		
+		OMElement elmMatPar = fac.createOMElement("DamageThreshold", "http://www.dees.ufmg.br", null);
+		elmMatPar.addChild(fac.createOMText(String.valueOf(damLaw.getDamageThreshold())));
+		elmDLV.addChild(elmMatPar);
+		
 		elmTagDamLaw.addChild(elmDLV);
 	}
 	
