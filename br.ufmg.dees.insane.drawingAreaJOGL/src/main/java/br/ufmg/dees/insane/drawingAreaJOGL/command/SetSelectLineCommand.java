@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * This class is a implementation of the interface Command.
- * @author Carlos Belem, Debora Cordeiro, Samuel Penna
+ * @author Carlos Belem, Debora Cordeiro, Samuel Penna, Marco Túlio Silveira
  */
 public class SetSelectLineCommand implements Command {
 
@@ -106,29 +106,30 @@ public class SetSelectLineCommand implements Command {
 							((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().add(ds.getVerticesList().get(k));
 						}
 					}
-					
+
 					LinkedList<Edge> eList =  ds.getEdges(ds.getVerticesList().get(k));
-						for (int j = 0; j < eList.size(); j++) {
+					for (int j = 0; j < eList.size(); j++) {
 							if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().contains(eList.get(j))) {
 								if (((IViewJOGL) parent.getView()).getViewStateJOGL().getEdgeVisualizable().isSelectable()) {
 									((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().add(eList.get(j));
 								}
 							}
-							
-					ArrayList<Face> fList = ds.getFacesWithTheEdge(eList.get(j));	
-						for (int i = 0; i < fList.size(); i++) {
-							if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().contains(fList.get(i))) {
-								if (((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().isSelectable()) {
-									((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().add(fList.get(i));
+
+							ArrayList<Face> fList = ds.getFacesWithTheEdge(eList.get(j));	
+							for (int i = 0; i < fList.size(); i++) {
+								if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().contains(fList.get(i))) {
+									if (((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().isSelectable()) {
+										((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().add(fList.get(i));
+									}
 								}
-							}
-						}
+							}	
 					}
 				}
 			}
 			
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().removeAllCommands();
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SetSelectLineCommand(parent));
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(parent));
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor();
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(null);

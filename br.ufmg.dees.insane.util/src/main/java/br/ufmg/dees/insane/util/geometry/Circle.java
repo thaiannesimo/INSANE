@@ -114,7 +114,7 @@ public class Circle extends Curve implements Serializable {
 
 	/** Makes an array of 3d points to mapping the circle. */
 	public void makeAuxiliarPoints() {
-		IPoint3d aux = new IPoint3d(pCenter.getX() + 5.0, pCenter.getY(), +pCenter.getZ());
+		IPoint3d aux = new IPoint3d(pCenter.getX() + 5.0, pCenter.getY(), + pCenter.getZ());
 
 		double[] vector0 = new double[2];
 		vector0[0] = aux.getX() - pCenter.getX();
@@ -175,6 +175,116 @@ public class Circle extends Curve implements Serializable {
 		} // if
 	}
 
+	
+	/** Makes an array of 3d points to mapping the circle. */
+	public void makeAuxiliarPoints(int axis) {
+		double centerVar0,centerVar1,startVar0,startVar1;
+		IPoint3d aux = new IPoint3d();
+		
+		switch (axis) {
+		case (1): // axis X
+			aux = new IPoint3d(pCenter.getX() + 5.0, pCenter.getY(), + pCenter.getZ());
+
+		centerVar0 = pCenter.getX();
+		centerVar1 = pCenter.getY();
+
+		startVar0 = pStart.getX();
+		startVar1 = pStart.getY();
+
+		drawPlane=1;
+
+		break;
+		case (2): // axis Y
+
+			aux = new IPoint3d(pCenter.getX() , pCenter.getY() +5.0, + pCenter.getZ());
+
+		centerVar0 = pCenter.getY();
+		centerVar1 = pCenter.getZ();
+
+		startVar0 = pStart.getY();
+		startVar1 = pStart.getZ();
+		drawPlane=2;
+
+		break;
+		case (3): // axis Z
+			
+			aux = new IPoint3d(pCenter.getX() , pCenter.getY() , + pCenter.getZ()+5.0);
+
+		centerVar0 = pCenter.getZ();
+		centerVar1 = pCenter.getX();
+
+		startVar0 = pStart.getZ();
+		startVar1 = pStart.getX();
+		drawPlane=3;	
+			
+			break;
+		default:
+			break;
+		}
+		
+		/*IPoint3d*/ aux = new IPoint3d(pCenter.getX() + 5.0, pCenter.getY(), + pCenter.getZ());
+
+		double[] vector0 = new double[2];
+		vector0[0] = aux.getX() - pCenter.getX();
+		vector0[1] = aux.getY() - pCenter.getY();
+		IVector iv0 = new IVector(vector0);
+
+		double[] vector2 = new double[2];
+		vector2[0] = pStart.getX() - pCenter.getX();
+		vector2[1] = pStart.getY() - pCenter.getY();
+		IVector iv2 = new IVector(vector2);
+
+		double angStart = getAngleBetweenVectors(iv2, iv0);
+
+		double diferY = pStart.getY() - pCenter.getY();
+		if (diferY < 0) {
+			angStart = 360 - angStart;
+		}
+
+		double angleIncr = 5.0;
+		int np = (int) (360.0 / angleIncr);
+		double x = 0;
+		double y = 0;
+		double z = 0;
+		double c1, c2, angle;
+
+		this.auxiliarPoints = new IPoint3d[np];
+
+		if (this.getRadius() > 0) {
+			for (int i = 0; i < np; i++) {
+				angle = angStart + (angleIncr * (i + 1));
+				c1 = this.getRadius() * Math.cos(angle * Math.PI / 180);
+				c2 = this.getRadius() * Math.sin(angle * Math.PI / 180);
+
+				switch (drawPlane) {
+				case 3: // draw plane = XY
+					x = c1 + pCenter.getX();
+					y = c2 + pCenter.getY();
+					z = pCenter.getZ();
+					break;
+
+				case 2: // draw plane = XZ
+					x = c1 + pCenter.getX();
+					y = pCenter.getY();
+					z = c2 + pCenter.getZ();
+					break;
+
+				case 1: // draw plane = YZ
+					x = pCenter.getX();
+					y = c2 + pCenter.getY();
+					z = c1 + pCenter.getZ();
+					break;
+				
+				default: 
+					break;
+				}
+				auxiliarPoints[i] = new IPoint3d(x, y, z);
+			} // for
+		} // if
+	}
+	
+	
+	
 	/**
 	 * Discretize this curve. 
 	 */

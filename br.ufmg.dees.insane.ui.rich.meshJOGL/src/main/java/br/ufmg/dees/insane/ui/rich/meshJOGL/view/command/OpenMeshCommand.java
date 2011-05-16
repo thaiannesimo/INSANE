@@ -39,6 +39,8 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceFramedStaticLinearMesh;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceMeshJOGL;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceUnidimensionalMesh;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLFile;
 
@@ -50,7 +52,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLFile;
  */
 public class OpenMeshCommand implements Command {
 
-	private InternalInterfaceUnidimensionalMesh parent;
+	private InternalInterfaceMeshJOGL parent;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter("imesh", "INSANE-MESH Files");
 	private boolean validFile;
@@ -66,6 +68,15 @@ public class OpenMeshCommand implements Command {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
 	}
 
+	
+	public OpenMeshCommand(InternalInterfaceFramedStaticLinearMesh parent) {
+		this.parent = parent;
+		fileChooser.setFileFilter(filter);
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", parent.getLocale());
+	}
+	
+	
+	
 	/**
 	 * Calls the file chooser and opens a stored model.
 	 * @see gui.command.Command#execute()

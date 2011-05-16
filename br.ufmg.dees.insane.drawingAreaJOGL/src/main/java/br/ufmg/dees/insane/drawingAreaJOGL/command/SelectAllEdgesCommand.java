@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 
 /**
  * @author Vilela, Carlos Henrique Belem
@@ -40,6 +41,8 @@ public class SelectAllEdgesCommand implements Command {
 	private InternalInterface	intFrame;
 	private ControllerJOGL		controller;
 	private DrawingAreaJOGL		da;
+	private IViewJOGL 			view;
+	private ViewStateJOGL		viewState;
 	private static final String EDGES_COMPOSER = "EDGES_COMPOSER";
 	private int clicks = 0;
 // ****************************************************************************
@@ -51,6 +54,8 @@ public class SelectAllEdgesCommand implements Command {
 	public SelectAllEdgesCommand(InternalInterface parent) {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.view = (IViewJOGL) intFrame.getView();
+		this.viewState = (ViewStateJOGL) view.getViewStateJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 	}
 
@@ -60,6 +65,8 @@ public class SelectAllEdgesCommand implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
+		
+		viewState.getEdgeVisualizable().setSelectable(true);
 		
 		clicks++;
 		if (clicks % 2 != 0) {

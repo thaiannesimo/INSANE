@@ -202,7 +202,19 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiFrame", "Frame..."},
 		{"uiGrid", "Grid..."},
 		{"uiZPlane", "Lock Z= "},
-
+		{"uiWall", "Wall"},
+		{"uiSlab", "Slab"},
+		{"uiSphericalD", "Spherical Dome"},
+		{"uiPlaneShell", "Plane Shell"},
+		{"uiCylindricalShell", "Cylindrical Shell"},
+		{"uiSection", "Section"},
+		{"uiFWall", "Frame Wall"},
+		{"uiFSlab", "Frame Slab"},
+		{"uiFSphericalD", "Frame Spherical Dome"},
+		{"uiFPlaneShell", "Frame Plane Shell"},
+		{"uiFCylindricalShell", "Frame Cylindrical Shell"},
+		{"uiFSection", "Frame Section"},
+		
 		// Menu Edit
 		{"uiMnuEdit", "Edit"},
 		{"uiUndo", "Undo"},
@@ -279,6 +291,15 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiShowElementCoords", "Show the elements coordinates."},
 		{"uiShowSectionId", "Show the cross sections id."},
 
+		
+		//Builded-Up Show
+		{"uiBuildedUpStructures", "Builded-up Structures"},
+		{"uiBeam", "Beam"},
+		{"uiFrame", "Frame"},
+		{"uiTruss", "Truss"},
+		{"uiGrid", "Grid"},
+		
+		
 //		------------------------------------------------------------------------------
 //		Buttons
 //		------------------------------------------------------------------------------			
@@ -408,6 +429,20 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMdlSelect_btn7", "New Modelo..."},
 
 
+		//BeamGenerator Dialog
+		{"dlgBeamGen_msg1", "Beam Generator"},
+		{"dlgBeamGen_msg2", "Base Point"},
+		{"dlgBeamGen_msg3", "Base Point ID"},
+		{"dlgBeamGen_msg4", "Coord X"},
+		{"dlgBeamGen_msg5", "Coord Y"},
+		{"dlgBeamGen_msg6", "Coord Z"},
+		{"dlgBeamGen_msg7", "Length"},
+		{"dlgBeamGen_msg8", "Openings Number"},
+		{"dlgBeamGen_msg9", "Base Point"},
+		{"dlgBeamGen_msg10", "Base Point ID"},
+		{"dlgBeamGen_msg11", "Features"},
+		
+		
 		// FrameGenerator Dialog
 		{"dlgFrameGen_msg1", "Frame Generator"},
 		{"dlgFrameGen_msg2", "Number of Columns"},
@@ -424,7 +459,7 @@ public class UiRichPrep extends ListResourceBundle {
 
 
 		// GridGenerator Dialog
-		{"dlgGridGen_msg1", "Draw a Grid"},
+		{"dlgGridGen_msg1", "Grid Generator"},
 		{"dlgGridGen_msg2", "divide at"},
 		{"dlgGridGen_msg3", "divide at"},
 		{"dlgGridGen_msg4", "Lx"},
@@ -435,8 +470,22 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgGridGen_msg9", "parts.  Esp Z ="},
 		{"dlgGridGen_msg10", "Make regions between edges."},
 		{"dlgGridGen_msg11", "Update Esp."},
+		{"dlgGridGen_msg12", "Open Grid"},
+		{"dlgGridGen_msg13", "Closed Grid"},
 
-
+		// TrussGenerator Dialog
+		{"dlgTrussGen_msg1", "Truss Generator"},
+		{"dlgTrussGen_msg2", "Number of Panels"},
+		{"dlgTrussGen_msg3", "Panel Width"},
+		{"dlgTrussGen_msg4", "Panel Height"},
+		{"dlgTrussGen_msg5", "Warren Truss"},
+		{"dlgTrussGen_msg6", "Features"},
+		{"dlgTrussGen_msg7", "Start At"},
+		{"dlgTrussGen_msg8", "Triangular"},
+		{"dlgTrussGen_msg9", "Retangular"},
+		{"dlgTrussGen_msg10", "Howe Truss"},
+		{"dlgTrussGen_msg11", "Pratt Truss"},
+		
 		// LimitsSetting Dialog
 		{"dlgLimDialog_msg0", "Drawing Area"},
 		{"dlgLimDialog_msg1", "Limits of the drawing"},

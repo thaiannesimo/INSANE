@@ -940,10 +940,10 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		}
 
 		capturing(gl, glu);
-		if (pick) {
+//		if (pick) {
 			picking(gl, glu, dr);
-			pick = false;
-		}
+//			pick = false;
+//		}
 		
 		
 		// drawing reference point

@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.drawingAreaJOGL.command;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.SetWheelMoveMouseB2Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.SetMoveWheelCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -62,7 +63,7 @@ public class CancelCommandJOGL implements Command {
     	da.recompose();
 		da.display();
 		da.setWheelCommand(new ZoomWheelCommand(intFrame));
-		da.setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(intFrame));
+		da.setMouseWheelDraggedCmd(new /*SetWheelMoveMouseB2Command(intFrame)*/ MoveMouseCommand(intFrame) );
     	da.setCursor();
 	}
 	

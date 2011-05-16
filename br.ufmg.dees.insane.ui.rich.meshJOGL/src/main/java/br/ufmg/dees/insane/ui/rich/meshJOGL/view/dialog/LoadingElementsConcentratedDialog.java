@@ -59,7 +59,7 @@ import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewConcLoadCommand;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.CreateNewLoadingCommand;
@@ -87,7 +87,7 @@ private static final long		serialVersionUID	= 1L;
 	private JTextField				fieldLenght;
 	private JTextField				fieldDistA;
 	private TwoPanelsTable			tableLoads;
-	private GeneralInternalInterfaceAttributes	intFrame;
+	private /*General*/InternalInterfaceAttributes	intFrame;
 	private int						w;
 	private Container				container;
 	private JComboBox               loadings; 
@@ -112,7 +112,7 @@ private static final long		serialVersionUID	= 1L;
 	 * @param parent The InternalInterfaceAttributes
 	 * @param edgeList ArrayList of edges
 	 */
-	public LoadingElementsConcentratedDialog(GeneralInternalInterfaceAttributes parent, ArrayList<Edge> edgeList) {
+	public LoadingElementsConcentratedDialog(/*General*/InternalInterfaceAttributes parent, ArrayList<Edge> edgeList) {
 		this.intFrame = parent;
 		this.edgeList = edgeList;
 		this.combinable = intFrame.getCombinable();

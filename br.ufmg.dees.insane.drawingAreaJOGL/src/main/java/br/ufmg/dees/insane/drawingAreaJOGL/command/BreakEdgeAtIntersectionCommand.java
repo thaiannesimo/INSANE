@@ -51,8 +51,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A command to break edges (at 2 edges' intersection).
- * @author Vilela, Carlos Henrique Belem
+ * @author Vilela, Carlos Henrique Belem & Silveira, Marco Túlio
  * @since 27 abr 2009
+ * @last 2 march 2011
  */
 public class BreakEdgeAtIntersectionCommand implements Command {
 
@@ -61,6 +62,7 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 	private DrawingAreaJOGL			da;
 	private ResourceBundle			bundle;
 	private HalfEdgeDataStructure	dataStructure;
+	private static final double errorTol = 0.001/*000*/;
 
 	/**
 	 * 
@@ -252,6 +254,8 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 		double r2 = vE1.getY() - vS1.getY();
 		double r3 = vE1.getZ() - vS1.getZ();
 		
+		double vec1 = Math.sqrt((Math.pow(r1, 2) + Math.pow(r2, 2) + Math.pow(r3, 2)));
+		
 //		System.out.println("r1 = " + r1);
 //		System.out.println("r2 = " + r2);
 //		System.out.println("r3 = " + r3);
@@ -260,11 +264,13 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 		double r5 = vE2.getY() - vS2.getY();
 		double r6 = vE2.getZ() - vS2.getZ();
 		
+		double vec2 = Math.sqrt((Math.pow(r4, 2) + Math.pow(r5, 2) + Math.pow(r6, 2)));
+		
 //		System.out.println("r4 = " + r4);
 //		System.out.println("r5 = " + r5);
 //		System.out.println("r6 = " + r6);
 		
-		double t1 = 0.0;
+	/*	double t1 = 0.0;
 		double t2 = 0.0;
 		double t3 = 0.0;
 		
@@ -278,13 +284,13 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 		
 		if (r3 != r6) {
 			t3 = (vE2.getZ() - vE1.getZ()) / (r3 - r6);
-		}
+		}*/
 		
 //		System.out.println("t1 = " + t1);
 //		System.out.println("t2 = " + t2);
 //		System.out.println("t3 = " + t3);
 		
-		if (0.0 <= Math.abs(t1) && Math.abs(t1) <= 1.0) {
+		/*if (0.0 <= Math.abs(t1) && Math.abs(t1) <= 1.0) {
 			if (r1 != 0.0) {
 				x = r1 * t1 + vE1.getX();
 			} else if (r4 != 0.0) {
@@ -306,6 +312,53 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 			} else if (r6 != 0.0) {
 				z = r6 * t3 + vE1.getZ();
 			}
+		}*/
+		
+		//XY
+		double hxy2 = vec2*((vS2.getY()-vS1.getY())*r1 - (vS2.getX()-vS1.getX())*r2)/(r4*r2-r5*r1);
+		double hxy1 = ((vS2.getX()-vS1.getX())*vec1/r1) + (r4*vec1*hxy2/(r1*vec2));
+		
+		double z1 = vS1.getZ() + hxy1*r3/vec1;
+		double z2 = vS2.getZ() + hxy2*r6/vec2;
+		
+		//XZ
+		
+		double hxz2 = vec2*((vS2.getZ()-vS1.getZ())*r1 - (vS2.getX()-vS1.getX())*r3)/(r4*r3-r6*r1);
+		double hxz1 = ((vS2.getX()-vS1.getX())*vec1/r1) + (r4*vec1*hxz2/(r1*vec2));
+		
+		double y1 = vS1.getY() + hxz1*r2/vec1;
+		double y2 = vS2.getY() + hxz2*r5/vec2;
+		
+		//YZ
+		
+		double hyz2 = vec2*((vS2.getZ()-vS1.getZ())*r2 - (vS2.getY()-vS1.getY())*r3)/(r5*r3-r6*r2);
+		double hyz1 = ((vS2.getY()-vS1.getY())*vec1/r2) + (r5*vec1*hyz2/(r2*vec2));
+		
+		double x1 = vS1.getX() + hyz1*r1/vec1;
+		double x2 = vS2.getX() + hyz2*r4/vec2;
+		
+		if (Math.abs(Math.abs(z1) - Math.abs(z2)) < errorTol && (0 <= hxy1 && hxy1<= vec1) && (0 <= hxy2 && hxy2<= vec2)){
+			x = vS1.getX() + hxy1*r1/vec1;
+			y = vS1.getY() + hxy1*r2/vec1;	
+			z = z1;
+
+		}else if (Math.abs(Math.abs(y1) - Math.abs(y2)) < errorTol && (0 <= hxz1 && hxz1<= vec1) && (0 <= hxz2 && hxz2<= vec2)){ 
+
+			x = vS1.getX() + hxz1*r1/vec1;
+			y = y1;	
+			z = vS1.getZ() + hxz1*r3/vec1;
+
+		}else if (Math.abs(Math.abs(x1) - Math.abs(x2)) < errorTol && (0 <= hyz1 && hyz1<= vec1) && (0 <= hyz2 && hyz2<= vec2)){ 
+
+			x = x1;
+			y = vS1.getY() + hyz1*r2/vec1;	
+			z = vS1.getZ() + hyz1*r3/vec1;
+
+		}else{
+
+			x = (((vS1.getY()-vS2.getY())*r4*r1) - (vS1.getX()*r2*r4) + (vS2.getX()*r5*r1))/(r5*r1-r2*r4);
+			y = (vS1.getY()-(vS1.getX()*r2/r1))+(r2/r1)*x;
+
 		}
 		
 //		System.out.println("x = " + x);

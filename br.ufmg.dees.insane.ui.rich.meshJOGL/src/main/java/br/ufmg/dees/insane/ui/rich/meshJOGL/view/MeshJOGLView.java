@@ -29,7 +29,8 @@ import javax.media.opengl.GLCapabilities;
 
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceUnidimensionalMesh;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceFramedStaticLinearMesh;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceMeshJOGL;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 
 /**
@@ -39,13 +40,13 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
  */
 public class MeshJOGLView extends IViewJOGL {
 	
-	private InternalInterfaceUnidimensionalMesh parent;
+	private InternalInterfaceMeshJOGL parent;
 	
 	/**
 	 * The default constructor.
 	 * @param parent A InternalInterfaceMeshJOGL.
 	 */
-	public MeshJOGLView(InternalInterfaceUnidimensionalMesh parent) {
+	public MeshJOGLView(InternalInterfaceMeshJOGL parent) {
 		this.parent = parent;
 		super.setViewStateJOGL(new MeshJOGLViewState());
 
@@ -65,7 +66,7 @@ public class MeshJOGLView extends IViewJOGL {
 		super.setViewStateJOGL(meshViewState);
 		
 	}
-	
+
 	/** {@inheritDoc} */
 	public void setCoord(String x, String y) {
     		parent.setCoord(x, y); 
@@ -75,8 +76,11 @@ public class MeshJOGLView extends IViewJOGL {
 	 * Return the parent.
 	 * @return the parent
 	 */
-	public InternalInterfaceUnidimensionalMesh getParent() {
+	public InternalInterfaceMeshJOGL getParent() {
 		return parent;
 	}
 
+	/*public InternalInterfaceFramedStaticLinearMesh getParent() {
+		return parent;
+	}*/
 }  // end of this class

@@ -114,6 +114,7 @@ public class QuadraticCurve extends Curve implements Serializable {
 		this.setDiscrete(mapping);
 	}
 
+
 	/**
 	 * @param ctrl the ctrl to set
 	 */

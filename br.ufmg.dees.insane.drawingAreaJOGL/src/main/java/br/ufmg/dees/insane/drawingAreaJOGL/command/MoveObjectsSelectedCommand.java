@@ -122,6 +122,18 @@ public class MoveObjectsSelectedCommand implements Command {
 		deltaY = finalPoint.getY() - basePoint.getY();
 		deltaZ = finalPoint.getZ() - basePoint.getZ();
 		
+		if (edgesList.size()!=0){
+			for (int i = 0; i < edgesList.size(); i++) {
+				if(!verticesList.contains(edgesList.get(i).getVStart())){
+					verticesList.add(edgesList.get(i).getVStart());
+				}
+				
+				if (!verticesList.contains(edgesList.get(i).getVEnd())){
+					verticesList.add(edgesList.get(i).getVEnd());
+				}
+			}
+		}
+		
 		for (int i = 0; i < edgesList.size(); i++) {
 			moveEdge(edgesList.get(i));
 		}
@@ -136,6 +148,7 @@ public class MoveObjectsSelectedCommand implements Command {
 	 * @return the vertex moved
 	 */
 	private Vertex moveVertex(Vertex v) {
+		Vertex prov = v;
 		IPoint3d coord = v.getCoords();
 		
 		double x = coord.getX() + deltaX;
@@ -144,7 +157,15 @@ public class MoveObjectsSelectedCommand implements Command {
 		
 		IPoint3d coords = new IPoint3d(x, y, z);
 		
-		v.setCoords(coords);
+
+		if (dataStructure.getVertex(coords) == null) {
+			v.setCoords(coords);
+		} else {
+			dataStructure.removeVertexList(prov);
+			v = dataStructure.getVertex(coords);
+		}
+		
+		//v.setCoords(coords);
 		
 		return v;
 	}
@@ -216,6 +237,20 @@ public class MoveObjectsSelectedCommand implements Command {
 			((CubicCurve) e.getShapeCurve()).setPEnd(end.getCoords());
 			// redo the cubic curve
 			((CubicCurve) e.getShapeCurve()).discrete();
+		} else if (curve == null) {
+			
+			// move the start point
+			if(verticesList.contains(e.getVStart())){
+			Vertex start = this.moveVertex(e.getVStart());
+			verticesList.remove((Vertex) start);
+			e.setVStart(start);
+			}
+			// move the end point
+			if(verticesList.contains(e.getVEnd())){
+			Vertex end = this.moveVertex(e.getVEnd());
+			verticesList.remove((Vertex) end);
+			e.setVEnd(end);
+			}
 		}
 	}
 	

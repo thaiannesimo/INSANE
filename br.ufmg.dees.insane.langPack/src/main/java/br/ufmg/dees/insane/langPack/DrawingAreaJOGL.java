@@ -208,6 +208,182 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgDRFPanelV2", "Vertex 2 (border)"},
 		{"dlgDRFMsg", "ATTENTION: The vertices form the rectangle's diagonal."},
 				
+		
+		// Draw Wall (DrawWallDialog)
+		{"dlgDWTitle", "Draw Wall"},
+		{"dlgDWMsg", "ATTENTION: The vertices form the diagonal of the wall."},
+		{"dlgDWSub", "Subdivisions"},
+		{"dlgDWHor", "Horizontal"},
+		{"dlgDWVer", "Vertical"},
+		{"dlgDWPanelV1", "Vertex 1"},
+		{"dlgDWPanelV2", "Vertex 2"},
+		
+		// Draw Frame Wall (DrawFrameWallDialog)
+		{"dlgDFWTitle", "Draw Frame Wall"},
+		{"dlgDFWMsg", "ATTENTION: The vertices form the diagonal of the wall."},
+		{"dlgDFWSub", "Subdivisions"},
+		{"dlgDFWHor", "Horizontal"},
+		{"dlgDFWVer", "Vertical"},
+		{"dlgDFWPanelV1", "Vertex 1"},
+		{"dlgDFWPanelV2", "Vertex 2"},
+
+		//Draw Slab (DrawSlabDialog)
+		{"dlgDSTitle", "Draw Slab"},
+		{"dlgDSMsg", "ATTENTION: The vertices form the diagonal of the slab."},
+		{"dlgDSSub", "Subdivisions"},
+		{"dlgDSAxisX", "Axis X"},
+		{"dlgDSAxisY", "Axis Y"},
+		
+		//Draw Frame Slab (DrawFrameSlabDialog)
+		{"dlgDFSTitle", "Draw Frame Slab"},
+		{"dlgDFSMsg", "ATTENTION: The vertices form the diagonal of the slab."},
+		{"dlgDFSSub", "Subdivisions"},
+		{"dlgDFSAxisX", "Axis X"},
+		{"dlgDFSAxisY", "Axis Y"},
+
+		//Draw Spherical Dome (DrawSphericalDomeDialog)
+		{"dlgDSDTitle", "Draw Spherical Dome"},
+		{"dlgDSDVertexCenter", "Vertex (center)"},
+		{"dlgDSDRay", "Ray"},
+		{"dlgDSDRaySize", "Size"},
+		{"dlgDSDOrientation", "Orientation (axis Z)"},
+		{"dlgDSDZPositive", "Z Positive"},
+		{"dlgDSDZNegative", "Z Negative"},
+		{"dlgDSDSub", "Subdivisions"},
+		{"dlgDSDTrop", "Tropics"},
+		{"dlgDSDMeridian", "Meridians"},
+		{"dlgDSDError1", "ERROR: number format!"},
+		{"dlgDSDError2", "\n\n1- The vertex coordinates and the ray must be real numbers."},
+		{"dlgDSDError3", "\n2- The ray must be positive."},
+		{"dlgDSDError4", "\n3- The subdivisions (tropics and meridians) must be" +
+		" integers: tropics >= 0 and meridians >= 4."},
+		
+		//Draw Frame Spherical Dome (DrawFrameSphericalDomeDialog)
+		{"dlgDFSDTitle", "Draw Frame Spherical Dome"},
+		{"dlgDFSDVertexCenter", "Vertex (center)"},
+		{"dlgDFSDRay", "Ray"},
+		{"dlgDFSDRaySize", "Size"},
+		{"dlgDFSDOrientation", "Orientation (axis Z)"},
+		{"dlgDFSDZPositive", "Z Positive"},
+		{"dlgDFSDZNegative", "Z Negative"},
+		{"dlgDFSDSub", "Subdivisions"},
+		{"dlgDFSDTrop", "Tropics"},
+		{"dlgDFSDMeridian", "Meridians"},
+		{"dlgDFSDError1", "ERROR: number format!"},
+		{"dlgDFSDError2", "\n\n1- The vertex coordinates and the ray must be real numbers."},
+		{"dlgDFSDError3", "\n2- The ray must be positive."},
+		{"dlgDFSDError4", "\n3- The subdivisions (tropics and meridians) must be" +
+		" integers: tropics >= 0 and meridians >= 4."},
+
+		//Draw Plane Shell (DrawPlaneShellDialog)
+		{"dlgDPSTitle", "Draw Plane Shell"},
+		{"dlgDPSVertex1", "Vertex 1"},
+		{"dlgDPSVertex2", "Vertex 2"},
+		{"dlgDPSSubdivisions", "Subdivisions"},
+		{"dlgDPSSubHor", "Horizontal"},
+		{"dlgDPSSubVer", "Vertical"},
+		{"dlgDPSSpace", "Space"},
+		{"dlgDPSXY", "XY Plane"},
+		{"dlgDPSYZ", "YZ Plane"},
+		{"dlgDPSXZ", "XZ Plane"},
+		{"dlgDPSError", "ERROR: number format!"},
+		{"dlgDPSError1", "\n\n1- The vertex 1 and 2 coordinates must be real numbers."},
+		{"dlgDPSError2", "\n2- The subdivisions (horizontal and vertical) must be " +
+		"integers positives."},
+		{"dlgDPSError3", "ERRO: is impossible to create, in this plane, a rectangle" +
+		" whith the given vertexs."},
+		
+		//Draw Frame Plane Shell (DrawFramePlaneShellDialog)
+		{"dlgDFPSTitle", "Draw Frame Plane Shell"},
+		{"dlgDFPSVertex1", "Vertex 1"},
+		{"dlgDFPSVertex2", "Vertex 2"},
+		{"dlgDFPSSubdivisions", "Subdivisions"},
+		{"dlgDFPSSubHor", "Horizontal"},
+		{"dlgDFPSSubVer", "Vertical"},
+		{"dlgDFPSSpace", "Space"},
+		{"dlgDFPSXY", "XY Plane"},
+		{"dlgDFPSYZ", "YZ Plane"},
+		{"dlgDFPSXZ", "XZ Plane"},
+		{"dlgDFPSError", "ERROR: number format!"},
+		{"dlgDFPSError1", "\n\n1- The vertex 1 and 2 coordinates must be real numbers."},
+		{"dlgDFPSError2", "\n2- The subdivisions (horizontal and vertical) must be " +
+		"integers positives."},
+		{"dlgDFPSError3", "ERRO: is impossible to create, in this plane, a rectangle" +
+		" whith the given vertexs."},
+
+		//Draw Cylindrical Shell (DrawCylindricalShell)
+		{"dlgDCYSTitle", "Draw Cylindrical Shell"},
+		{"dlgDCYSVertex", "Vertex (rotation axis)"},
+		{"dlgDCYSSubdivisions", "Subdivisions"},
+		{"dlgDCYSSubHor", "Horizontal"},
+		{"dlgDCYSSubVer", "Vertical"},
+		{"dlgDCYSDim", "Dimensions"},
+		{"dlgDCYSAngle", "Angle (deg.)"},
+		{"dlgDCYSAngleD", ""},
+		{"dlgDCYSSize", "Size"}, 
+		{"dlgDCYSRay", "Ray"},
+		{"dlgDCYSError", "ERROR: number format!"},
+		{"dlgDCYSError1", "\n\n1- The vertex coordinates and the ray must be real " +
+		"numbers (ray > 0)."},
+		{"dlgDCYSError2", "\n2- The subdivisions (horizontal and vertical) must be " +
+		"integers positives."},
+		{"dlgDCYSError3", "\n3- The angle and the size of the cylinder must be real" +
+		" numbers (angle != 0  and  size > 0)."},
+		
+		//Draw Frame Cylindrical Shell (DrawFrameCylindricalShell)
+		{"dlgDFCYSTitle", "Draw Frame Cylindrical Shell"},
+		{"dlgDFCYSVertex", "Vertex (rotation axis)"},
+		{"dlgDFCYSSubdivisions", "Subdivisions"},
+		{"dlgDFCYSSubHor", "Horizontal"},
+		{"dlgDFCYSSubVer", "Vertical"},
+		{"dlgDFCYSDim", "Dimensions"},
+		{"dlgDFCYSAngle", "Angle (deg.)"},
+		{"dlgDFCYSAngleD", ""},
+		{"dlgDFCYSSize", "Size"}, 
+		{"dlgDFCYSRay", "Ray"},
+		{"dlgDFCYSError", "ERROR: number format!"},
+		{"dlgDFCYSError1", "\n\n1- The vertex coordinates and the ray must be real " +
+		"numbers (ray > 0)."},
+		{"dlgDFCYSError2", "\n2- The subdivisions (horizontal and vertical) must be " +
+		"integers positives."},
+		{"dlgDFCYSError3", "\n3- The angle and the size of the cylinder must be real" +
+		" numbers (angle != 0  and  size > 0)."},
+
+		//Draw Section (DrawSectionDialog) 
+		{"dlgDSectionTitle", "Draw Section"},
+		{"dlgDSectionVertex", "Vertex"},
+		{"dlgDSectionDim", "Dimensions"},
+		{"dlgDSectionLength", "Length"},
+		{"dlgDSectionHeight", "Height"},
+		{"dlgDSectionBreadth", "Breadth"},
+		{"dlgDSectionModels", "Model"},
+		{"dlgDSectionModelT", "T"},
+		{"dlgDSectionModelI", "I"},
+		{"dlgDSectionModelC", "C"},
+		{"dlgDSectionModelL", "L"},
+		{"dlgDSectionSub", "Subdivisions"},
+		{"dlgDSectionError", "Error: data input."},
+		{"dlgDSectionError2", "Error: the number of subdivisions on the field Breadth must be a" +
+		" even integer."},
+
+		//Draw Frame Section (DrawFrameSectionDialog) 
+		{"dlgDFSectionTitle", "Draw Frame Section"},
+		{"dlgDFSectionVertex", "Vertex"},
+		{"dlgDFSectionDim", "Dimensions"},
+		{"dlgDFSectionLength", "Length"},
+		{"dlgDFSectionHeight", "Height"},
+		{"dlgDFSectionBreadth", "Breadth"},
+		{"dlgDFSectionModels", "Model"},
+		{"dlgDFSectionModelT", "T"},
+		{"dlgDFSectionModelI", "I"},
+		{"dlgDFSectionModelC", "C"},
+		{"dlgDFSectionModelL", "L"},
+		{"dlgDFSectionSub", "Subdivisions"},
+		{"dlgDFSectionError", "Error: data input."},
+		{"dlgDFSectionError2", "Error: the number of subdivisions on the field Breadth must be a" +
+		" even integer."},
+		
+		
 		// Draw Multiline Dialog
 		{"dlgDMTitle", "Draw Multiline"},
 		{"dlgDMPanelVCoords", "Vertex Coords"},

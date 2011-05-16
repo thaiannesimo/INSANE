@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKFMH;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
@@ -335,13 +336,31 @@ public class CopyObjectsSelectedCommand implements Command {
 				}
 				face = dataStructure.getFacesList().getLast();
 			} else { // if internal loop, add hole to the face
-				Loop loop = new Loop();
+				/*Loop loop = new Loop();
 				loop.setHalfEdgeList(heList);
 				face.getLoopList().add(loop);
 				if (isCircle) {
 					dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
 					dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
 					dataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
+				}*/
+				if (isCircle) {
+					Loop loop = new Loop();
+					loop.setHalfEdgeList(heList);
+					face.getLoopList().add(loop);
+					dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
+					dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
+					dataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
+				
+				} else {			
+				
+				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+				opMF.addFace(heList);
+				Face faceHole = dataStructure.getFacesList().getLast();			
+
+				EulerOperatorKFMH opKFME = new EulerOperatorKFMH(dataStructure);
+				opKFME.makeHole(face, faceHole);
+				
 				}
 			}
 		}

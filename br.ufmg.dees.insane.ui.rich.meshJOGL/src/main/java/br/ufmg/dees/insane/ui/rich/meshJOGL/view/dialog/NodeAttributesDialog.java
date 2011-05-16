@@ -59,7 +59,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceAttributes;
 
 /**
  * This class represents a dialog to set node attributes.
@@ -80,7 +80,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private TwoPanelsTable			tableConstraints;
 	private TwoPanelsTable			tableAngles;
 	
-	private GeneralInternalInterfaceAttributes	intFrame;
+	private /*General*/InternalInterfaceAttributes	intFrame;
 	private int						w;
 	private Container				container;
 	private JTabbedPane				tabbedPane;
@@ -101,7 +101,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	 * @param parent The InternalInterfaceAttributes
 	 * @param vertexList ArrayList of Vertex
 	 */
-	public NodeAttributesDialog(GeneralInternalInterfaceAttributes parent, LinkedList<Vertex> vertexList) {
+	public NodeAttributesDialog(/*General*/InternalInterfaceAttributes parent, LinkedList<Vertex> vertexList) {
 		this.intFrame = parent;
 		this.vertexList = vertexList;
 		this.combinable = intFrame.getCombinable();

@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
+//import java.awt.Cursor;
 import java.awt.Image;
 import java.awt.Point;
 import java.awt.Toolkit;
@@ -37,7 +38,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 
 /**
  * This class is a implementation of the interface Command.
- * @author Carlos Belem, Debora Cordeiro, Samuel Penna
+ * @author Carlos Belem, Debora Cordeiro, Samuel Penna, Marco Túlio Silveira
  */
 public class SelectLineCommand implements Command {
 
@@ -58,15 +59,31 @@ public class SelectLineCommand implements Command {
 
 	/** Execute method. */
 	public void execute() {
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SetSelectLineCommand(parent));
+		/*((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SetSelectLineCommand(parent));
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(parent));
 		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
 		try {
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 		} catch (IndexOutOfBoundsException obe) {
 			System.out.println(obe.toString());
-		}
+		}*/
 
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().removeAllCommands();
+		((IViewJOGL) parent.getView()).getViewState().getVertexVisualizable().setSelectable(true);
+		((IViewJOGL) parent.getView()).getViewState().getEdgeVisualizable().setSelectable(true);
+		((IViewJOGL) parent.getView()).getViewState().getFaceVisualizable().setSelectable(true);
+		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
+		
+		try {
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+		} catch (IndexOutOfBoundsException obe) {
+			System.out.println(obe.toString());
+		}
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SetSelectLineCommand(parent));
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(parent));
+		
+		
+		
 	}
 
 	/**

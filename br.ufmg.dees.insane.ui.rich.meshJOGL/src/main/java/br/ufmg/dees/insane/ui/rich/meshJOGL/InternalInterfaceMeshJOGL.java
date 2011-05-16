@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL;
 
 import javax.swing.event.InternalFrameListener;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
@@ -56,7 +57,8 @@ public abstract class InternalInterfaceMeshJOGL extends InsaneInternalInterface 
 		InternalInterfaceMeshJOGL in = null;
 		
 		if (combinable instanceof FramedStaticLinearAnalysis) {
-			in =  new InternalInterfaceUnidimensionalMesh();
+			//in =  new InternalInterfaceUnidimensionalMesh();
+			in =  new InternalInterfaceFramedStaticLinearMesh();
 		} else if (combinable instanceof FramedStaticPhisicallyNonLinearAnalysis) {
 			in =  new InternalInterfaceUnidimensionalMesh();
 		} else if (combinable instanceof FramedDynamicLinearModalAnalysis) {
@@ -73,5 +75,10 @@ public abstract class InternalInterfaceMeshJOGL extends InsaneInternalInterface 
 	 * @param dataStructure the half-edge data structure
 	 */
 	public abstract void setMeshModel(HalfEdgeDataStructure dataStructure);
+
+	public void setCoord(String x, String y) {
+		InsaneInterface owner = ((InsaneInterface) this.getOwner());
+		owner.setCoord("", "", "");
+	}
 	
 }

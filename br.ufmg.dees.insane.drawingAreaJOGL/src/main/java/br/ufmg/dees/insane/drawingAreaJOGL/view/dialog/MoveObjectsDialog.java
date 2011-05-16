@@ -73,7 +73,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A dialog to move an object.
- * @author Vilela, Carlos Henrique Belem
+ * @author Vilela, Carlos Henrique Belem & Silveira, Marco Túlio
  * @since 05 mar 2009
  */
 public class MoveObjectsDialog extends JDialog implements ActionListener {
@@ -337,10 +337,18 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 				new SetSelectEdgeCommand(intFrame).execute();
 				
 				edgesList = controller.getSelectedEdgesList();
+				
 				int size = edgesList.size();
 				selectedEdgesLabelList = new String[size];
 				for (int i = 0; i < size; i++) {
 					selectedEdgesLabelList[i] = edgesList.get(i).getId();
+					if(!verticesList.contains(edgesList.get(i).getVStart())){
+						verticesList.add(edgesList.get(i).getVStart());
+					}
+					
+					if (!verticesList.contains(edgesList.get(i).getVEnd())){
+						verticesList.add(edgesList.get(i).getVEnd());
+					}
 				}
 				selectedEdgesList = new JList(selectedEdgesLabelList);
 				selectedEdgesList.setBackground(new Color(0, 0, 0));
@@ -387,7 +395,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 				new SetSelectFaceCommand(intFrame).execute();
 				
 				facesList = controller.getSelectedFacesList();
-				int size = edgesList.size();
+				int size = /*edges*/facesList.size();
 				selectedFacesLabelList = new String[size];
 				for (int i = 0; i < size; i++) {
 					selectedFacesLabelList[i] = facesList.get(i).getId();
@@ -808,10 +816,14 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 				deltaZ = v2Coords.getZ() - v1Coords.getZ();
 				
 				for (int i = 0; i < edgesList.size(); i++) {
+					
 					moveEdge(edgesList.get(i));
+					
 				}
 				for (int i = 0; i < verticesList.size(); i++) {
+					
 					moveVertex(verticesList.get(i));
+					
 				}
 				
 				da.recompose();
@@ -890,16 +902,24 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 	 * @return the vertex moved
 	 */
 	private Vertex moveVertex(Vertex v) {
+		Vertex prov = v;
 		IPoint3d coord = v.getCoords();
-		
+
 		double x = coord.getX() + deltaX;
 		double y = coord.getY() + deltaY;
 		double z = coord.getZ() + deltaZ;
-		
+
 		IPoint3d coords = new IPoint3d(x, y, z);
-		
-		v.setCoords(coords);
-		
+
+		if (dataStructure.getVertex(coords) == null) {
+			v.setCoords(coords);
+		} else {
+			dataStructure.removeVertexList(prov);
+			v = dataStructure.getVertex(coords);
+		}
+
+		//	v.setCoords(coords);
+
 		return v;
 	}
 	
@@ -970,6 +990,20 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 			((CubicCurve) e.getShapeCurve()).setPEnd(end.getCoords());
 			// redo the cubic curve
 			((CubicCurve) e.getShapeCurve()).discrete();
+		} else if (curve == null) {
+			
+			// move the start point
+			if (verticesList.contains(e.getVStart())){
+			Vertex start = this.moveVertex(e.getVStart());
+			verticesList.remove((Vertex) start);
+			e.setVStart(start);
+			}
+			// move the end point
+			if (verticesList.contains(e.getVEnd())){
+			Vertex end = this.moveVertex(e.getVEnd());
+			verticesList.remove((Vertex) end);
+			e.setVEnd(end);
+			}
 		}
 	}
 	

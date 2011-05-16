@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.geoJOGL;
 
 import javax.swing.event.InternalFrameListener;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.combinations.FramedDynamicLinearModalAnalysis;
@@ -52,10 +53,10 @@ public abstract class InternalInterfaceGeoJOGL extends InsaneInternalInterface i
 	 * @return the InternalInterfaceMeshJOGL instance
 	 */
 	public static InternalInterfaceGeoJOGL createInstance(Combinable combinable) {
-		InternalInterfaceGeoJOGL in =  new GeneralInternalInterfaceGeoJOGL();
+		InternalInterfaceGeoJOGL in = null ;
 		
 		if (combinable instanceof FramedStaticLinearAnalysis) {
-			
+			 in = new FramedStaticLinearInternalInterfaceGeoJOGL();
 		} else if (combinable instanceof FramedStaticPhisicallyNonLinearAnalysis) {
 
 		} else if (combinable instanceof FramedDynamicLinearModalAnalysis) {
@@ -63,10 +64,16 @@ public abstract class InternalInterfaceGeoJOGL extends InsaneInternalInterface i
 		} else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
 
 		} else {
-			in =  new GeneralInternalInterfaceGeoJOGL();
+			 in =  new FramedStaticLinearInternalInterfaceGeoJOGL()/*GeneralInternalInterfaceGeoJOGL()*/;
+			 //in =  new GeneralInternalInterfaceGeoJOGL();
 		}
 		
 		return in;
+	}
+	
+	public void setCoord(String x, String y) {
+		InsaneInterface owner = ((InsaneInterface) this.getOwner());
+		owner.setCoord("", "", "");
 	}
 	
 } //end of this class

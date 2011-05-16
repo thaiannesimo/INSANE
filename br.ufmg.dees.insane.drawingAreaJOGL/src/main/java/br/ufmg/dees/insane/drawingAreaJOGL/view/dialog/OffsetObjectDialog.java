@@ -52,6 +52,8 @@ import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKF;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKFMH;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
@@ -69,7 +71,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A dialog to offset an object.
- * @author Vilela, Carlos Henrique Belem
+ * @author Vilela, Carlos Henrique Belem  &  Silveira, Marco Túlio
  * @since 09 mar 2009
  */
 public class OffsetObjectDialog extends JDialog implements ActionListener {
@@ -111,6 +113,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 	private int numberOfCopies;
 	private double distance;
 	private Face face;
+	private Face faceProv;
 
 // *****************************************************************************************************************************************
 
@@ -288,7 +291,8 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 				for (int j = 0; j < facesList.size(); j++) {
 					face = offsetFace(facesList.get(j));
 					for (int i = 1; i < numberOfCopies; i++) {
-						offsetFace(face);
+					faceProv = offsetFace(face);
+					face = faceProv;
 					}
 				}
 				for (int i = 0; i < edgesList.size(); i++) {
@@ -345,8 +349,9 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 	 * @param v the vertex to offset
 	 * @return the new vertex
 	 */
-	private Vertex offsetVertex(Vertex v) {
+	private /*Vertex*/ArrayList<Vertex> offsetVertex(Vertex v) {
 		Vertex vertex = null;
+		ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
 		
 		for (int j = 0; j < numberOfCopies; j++) {
 			IPoint3d coords = v.getCoords();
@@ -387,9 +392,12 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 			} else {
 				vertex = dataStructure.getVertex(p);
 			}
+			
+			vertexList.add(vertex);
+			
 		}
 		
-		return vertex;
+		return /*vertex*/vertexList;
 	}
 	
 	/**
@@ -401,105 +409,135 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 		LinkedList<Edge> edges = new LinkedList<Edge>();
 		Curve curve = e.getShapeCurve();
 		Edge edge = new Edge();
-		
-		for (int j = 0; j < numberOfCopies; j++) {
-			if (curve == null) {
-				// copy the start point
-				Vertex start = this.offsetVertex(e.getVStart());
-				this.verticesList.remove((Vertex) e.getVStart());
-				// copy the end point
-				Vertex end = this.offsetVertex(e.getVEnd());
-				this.verticesList.remove((Vertex) e.getVEnd());
-				// make a new straight edge
+
+		//	for (int j = 0; j < numberOfCopies; j++) {
+		if (curve == null) {
+			// copy the start point
+			//Vertex start = this.offsetVertex(e.getVStart());
+			ArrayList<Vertex> vertexStart = this.offsetVertex(e.getVStart());
+			this.verticesList.remove((Vertex) e.getVStart());
+			// copy the end point
+			//Vertex end = this.offsetVertex(e.getVEnd());
+			ArrayList<Vertex> vertexEnd = this.offsetVertex(e.getVEnd());
+			this.verticesList.remove((Vertex) e.getVEnd());
+			// make a new straight edge
+			for (int k = 0; k < numberOfCopies; k++){
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				opME.addEdge(start, end);
+				//opME.addEdge(start, end);
+				opME.addEdge(vertexStart.get(k),vertexEnd.get(k));
 				edge = opME.getEdge();
 				edges.add(edge);
-			} else if (curve instanceof Circle) {
-				// copy the center point
-				Vertex center = this.offsetVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
-				if (dataStructure.getEdges(center).isEmpty()) {
-					center.setCtrlVertex(true);
+			}
+
+		} else if (curve instanceof Circle) {
+			// copy the center point
+			ArrayList<Vertex> vertexCenter = this.offsetVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
+
+			for(int j = 0; j < vertexCenter.size(); j++){
+				if (dataStructure.getEdges(vertexCenter.get(j)).isEmpty()) {
+					vertexCenter.get(j).setCtrlVertex(true);
 				}
-				this.verticesList.remove(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
-				// copy the start point
-				Vertex start = this.offsetVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
-				this.verticesList.remove(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
-				// make a new circle
-				Circle circle = new Circle(center.getCoords(), start.getCoords());
+			}
+			this.verticesList.remove(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
+			// copy the start point
+			ArrayList<Vertex> vertexStart = this.offsetVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
+			this.verticesList.remove(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
+			// make a new circle
+			for (int k = 0; k < numberOfCopies; k++){
+				Circle circle = new Circle(vertexCenter.get(k).getCoords(), vertexStart.get(k).getCoords());
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				opME.addEdge(start, start, circle);
+				opME.addEdge(vertexStart.get(k), vertexStart.get(k), circle);
 				edge = opME.getEdge();
 				edges.add(edge);
-			} else if (curve instanceof Arc) {
-				// copy the center point
-				Vertex center = this.offsetVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
-				if (dataStructure.getEdges(center).isEmpty()) {
-					center.setCtrlVertex(true);
+			}
+
+		} else if (curve instanceof Arc) {
+			// copy the center point
+			ArrayList<Vertex> vertexCenter = this.offsetVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
+			for(int j = 0; j < vertexCenter.size(); j++){
+				if (dataStructure.getEdges(vertexCenter.get(j)).isEmpty()) {
+					vertexCenter.get(j).setCtrlVertex(true);
 				}
-				this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
-				// copy the start point
-				Vertex start = this.offsetVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
-				this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
-				// copy the end point
-				Vertex end = this.offsetVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
-				this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
-				// make a new arc
-				IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
-				Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
+			}
+			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
+			// copy the start point
+			ArrayList<Vertex> vertexStart = this.offsetVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
+			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
+			// copy the end point
+			ArrayList<Vertex> vertexEnd = this.offsetVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
+			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
+			// make a new arc
+			for (int k = 0; k < numberOfCopies; k++){
+				IPoint3d aux = new IPoint3d(vertexCenter.get(k).getCoords().getX() + 10, vertexCenter.get(k).getCoords().getY(), vertexCenter.get(k).getCoords().getZ());
+				Arc arc = new Arc(vertexCenter.get(k).getCoords(), vertexStart.get(k).getCoords(), vertexEnd.get(k).getCoords(), aux);
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				opME.addEdge(start, end, arc);
+				opME.addEdge(vertexStart.get(k), vertexEnd.get(k), arc);
 				edge = opME.getEdge();
 				edges.add(edge);
-			} else if (curve instanceof QuadraticCurve) {
-				// copy the control point
-				Vertex control = this.offsetVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
-				if (dataStructure.getEdges(control).isEmpty()) {
-					control.setCtrlVertex(true);
+			}
+
+		} else if (curve instanceof QuadraticCurve) {
+			// copy the control point
+			ArrayList<Vertex> vertexControl = this.offsetVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
+			for(int j = 0; j < vertexControl.size(); j++){
+				if (dataStructure.getEdges(vertexControl.get(j)).isEmpty()) {
+					vertexControl.get(j).setCtrlVertex(true);
 				}
-				this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
-				// copy the start point
-				Vertex start = this.offsetVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
-				this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
-				// copy the end point
-				Vertex end = this.offsetVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
-				this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
-				// make a new quadratic curve
-				QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
+			}
+			this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
+			// copy the start point
+			ArrayList<Vertex> vertexStart = this.offsetVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
+			this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
+			// copy the end point
+			ArrayList<Vertex> vertexEnd = this.offsetVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
+			this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
+			// make a new quadratic curve
+			for (int k = 0; k < numberOfCopies; k++){
+				QuadraticCurve quad = new QuadraticCurve(vertexStart.get(k).getCoords(), vertexControl.get(k).getCoords(), vertexEnd.get(k).getCoords());
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				opME.addEdge(start, end, quad);
+				opME.addEdge(vertexStart.get(k), vertexEnd.get(k), quad);
 				edge = opME.getEdge();
 				edges.add(edge);
-			} else if (curve instanceof CubicCurve) {
-				// copy the control point 1
-				Vertex control1 = this.offsetVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
-				if (dataStructure.getEdges(control1).isEmpty()) {
-					control1.setCtrlVertex(true);
+			}
+
+
+		} else if (curve instanceof CubicCurve) {
+			// copy the control point 1
+			ArrayList<Vertex> vertexControl1 = this.offsetVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
+			for(int j = 0; j < vertexControl1.size(); j++){
+				if (dataStructure.getEdges(vertexControl1.get(j)).isEmpty()) {
+					vertexControl1.get(j).setCtrlVertex(true);
 				}
-				this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
-				// copy the control point 2
-				Vertex control2 = this.offsetVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
-				if (dataStructure.getEdges(control2).isEmpty()) {
-					control2.setCtrlVertex(true);
+			}
+			this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
+			// copy the control point 2
+			ArrayList<Vertex> vertexControl2 = this.offsetVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
+			for(int k = 0; k < vertexControl2.size(); k++){
+				if (dataStructure.getEdges(vertexControl2.get(k)).isEmpty()) {
+					vertexControl2.get(k).setCtrlVertex(true);
 				}
-				this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
-				// copy the start point
-				Vertex start = this.offsetVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
-				this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
-				// copy the end point
-				Vertex end = this.offsetVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
-				this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
-				// make a new quadratic curve
-				CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
+			}
+			this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
+			// copy the start point
+			ArrayList<Vertex> vertexStart = this.offsetVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
+			this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
+			// copy the end point
+			ArrayList<Vertex> vertexEnd = this.offsetVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
+			this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
+			// make a new quadratic curve
+
+			for (int i = 0; i < numberOfCopies; i++){
+				CubicCurve cubic = new CubicCurve(vertexStart.get(i).getCoords(), vertexControl1.get(i).getCoords(), vertexControl2.get(i).getCoords(), vertexEnd.get(i).getCoords());
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				opME.addEdge(start, end, cubic);
+				opME.addEdge(vertexStart.get(i), vertexEnd.get(i), cubic);
 				edge = opME.getEdge();
 				edges.add(edge);
 			}
 		}
-		
+		//	}
+
 		return edges;
-		
+
 	}
 	
 	/**
@@ -508,6 +546,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 	 * @return the new vertex
 	 */
 	private Vertex offsetVertex2(Vertex v) {
+		Vertex vertex = null;
 		IPoint3d coords = v.getCoords();
 		int j = 0;
 		
@@ -531,18 +570,26 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 		
 		IPoint3d p = new IPoint3d(x, y, z);
 		
-		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-		opMV.addVertex(p);
-		
-		if (v.isCtrlVertex()) {
-			dataStructure.getVertex(p).setCtrlVertex(true);
+		if (dataStructure.getVertex(p) == null) {
+			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+			opMV.addVertex(p);
+			
+			if (v.isCtrlVertex()) {
+				dataStructure.getVertex(p).setCtrlVertex(true);
+			}
+			
+			if (v.isNotMovable()) {
+				dataStructure.getVertex(p).setNotMovable(true);
+			}
+			
+			vertex = dataStructure.getVertex(p);
+		} else {
+			vertex = dataStructure.getVertex(p);
 		}
 		
-		if (v.isNotMovable()) {
-			dataStructure.getVertex(p).setNotMovable(true);
-		}
 		
-		return dataStructure.getVertex(p);
+		
+		return /*dataStructure.getVertex(p);*/vertex;
 	}
 	
 	/**
@@ -657,12 +704,13 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 			boolean isCircle = false;
 			Edge e = new Edge();
 			ArrayList<Edge> copiedEdgesForFaceList = new ArrayList<Edge>();
+
 			// coping the edges (and vertices) of the face
 			if (f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) { // if it's a circle
 				isCircle = true;
 				e = this.offsetEdge2(f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
 				this.edgesList.remove((Edge) f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
-				
+
 				Circle auxCurve = (Circle) e.getShapeCurve();
 				int np = auxCurve.getAuxiliarPoints().length;
 				for (int a = 0; a < (np - 1); a++) {
@@ -687,14 +735,16 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 						edgesOfFaceList.add(f.getLoopList().get(i).getHalfEdgeList().get(j).getEdge());
 					}
 				}
-				for (int j = 0; j < edgesOfFaceList.size(); j++) {
-					e = this.offsetEdge2(edgesOfFaceList.get(j));
-					copiedEdgesForFaceList.add(e);
-					this.edgesList.remove((Edge) edgesOfFaceList.get(j));
-				}
+
+					for (int j = 0; j < edgesOfFaceList.size(); j++) {
+						e = this.offsetEdge2(edgesOfFaceList.get(j));
+						copiedEdgesForFaceList.add(e);
+						this.edgesList.remove((Edge) edgesOfFaceList.get(j));
+					}
+				
 			}
-			
-			// composing the face
+
+			// composing the face	
 			LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(copiedEdgesForFaceList);
 			if (i == 0) { // if external loop, create new face
 				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
@@ -706,18 +756,30 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 				}
 				face = dataStructure.getFacesList().getLast();
 			} else { // if internal loop, add hole to the face
-				Loop loop = new Loop();
-				loop.setHalfEdgeList(heList);
-				face.getLoopList().add(loop);
+
 				if (isCircle) {
+					Loop loop = new Loop();
+					loop.setHalfEdgeList(heList);
+					face.getLoopList().add(loop);
 					dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
 					dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
 					dataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
+				
+				} else {			
+				
+				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+				opMF.addFace(heList);
+				Face faceHole = dataStructure.getFacesList().getLast();			
+
+				EulerOperatorKFMH opKFME = new EulerOperatorKFMH(dataStructure);
+				opKFME.makeHole(face, faceHole);
+				
 				}
+				
 			}
 		}
-		
+
 		return face;
 	}
-	
+
 } // end

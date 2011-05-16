@@ -59,7 +59,7 @@ public class SelectMouseCommandJOGL implements Command {
 	 * Prepares the Interface to receive data to add lines.
 	 */
 	public void execute() {
-
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 		viewState.getVertexVisualizable().setSelectable(true);
 		viewState.getEdgeVisualizable().setSelectable(true);
 		viewState.getFaceVisualizable().setSelectable(true);

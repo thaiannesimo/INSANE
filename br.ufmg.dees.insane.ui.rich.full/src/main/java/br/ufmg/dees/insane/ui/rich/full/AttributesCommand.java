@@ -38,7 +38,9 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.parser.ParserMeshToAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceUnidimensionalMesh;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceFramedStaticLinearMesh;
 
 /**
  * This command makes a new AttributesModel using a copy of Planar Subdivision 
@@ -76,7 +78,14 @@ public class AttributesCommand implements Command {
 				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
 				JOptionPane.showMessageDialog(intFrame, "You have to select the analysis model first.", "Missing Analysis Model", JOptionPane.WARNING_MESSAGE);
 			}
-		} else if (intFrame instanceof GeneralInternalInterfaceAttributes) {
+		} else if (intFrame instanceof InternalInterfaceFramedStaticLinearMesh) {
+			if (intFrame.getCombinable().getAnalysisModel() != null) {
+				this.makeModel();
+			} else {
+				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
+				JOptionPane.showMessageDialog(intFrame, "You have to select the analysis model first.", "Missing Analysis Model", JOptionPane.WARNING_MESSAGE);
+			}
+		}else if (intFrame instanceof GeneralInternalInterfaceAttributes) {
 			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_ATTRIBUTES);
 		}
 	}
@@ -95,7 +104,8 @@ public class AttributesCommand implements Command {
 		HalfEdgeDataStructure meshModel = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
 						
 		// Makes the Internal Interface Attributes
-		GeneralInternalInterfaceAttributes newIntFrame = new GeneralInternalInterfaceAttributes();
+		InternalInterfaceAttributes newIntFrame = InternalInterfaceAttributes.createInstance(intFrame.getCombinable());
+		//GeneralInternalInterfaceAttributes newIntFrame = new GeneralInternalInterfaceAttributes();
 		newIntFrame.setCombinable(intFrame.getCombinable());
 		newIntFrame.setPath(((InsaneInternalInterface) intFrame).getPath());
 		newIntFrame.setModelName(((InsaneInternalInterface) intFrame).getModelName());

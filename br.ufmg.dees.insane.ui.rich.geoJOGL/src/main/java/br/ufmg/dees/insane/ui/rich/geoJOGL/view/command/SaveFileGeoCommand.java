@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.FramedStaticLinearInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.GeneralInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
@@ -119,6 +120,54 @@ public class SaveFileGeoCommand implements Command {
 				}
 				((IViewJOGL) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getDrawingAreaJOGL().display();
 			}
+		} else if (this.parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL){
+			if (((IViewJOGL) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
+				if (((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getPath().equals("")) {
+					validFile = false;
+					while (!validFile) {
+						int retVal = fileChooser.showSaveDialog(parent);
+						if (retVal == JFileChooser.APPROVE_OPTION) {
+							// Getting the file name
+							String s = fileChooser.getSelectedFile().getName();
+							// Getting the file extension
+							String ext = new String();
+							int i = s.lastIndexOf('.');
+							if (i > 0 && i < s.length() - 1) {
+								ext = s.substring(i + 1).toLowerCase();
+							}
+							// Comparing the extension
+							if (!ext.equals("igeo")) {
+								s = s + ".igeo";
+								File file = fileChooser.getSelectedFile();
+								// Changing the file in case of no good extensions
+								fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+							}
+							// Checks if the file exists
+							if (fileChooser.getSelectedFile().exists()) {
+								int value = 10;
+								value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+								if (value == JOptionPane.YES_OPTION) {
+									validFile = true;
+								}
+							} else {
+								validFile = true;
+							}
+						} else {
+							return;
+						}
+					}
+					String modelName = fileChooser.getSelectedFile().getName();
+					String path = fileChooser.getSelectedFile().getPath();
+					this.parent.setModelName(modelName);
+					this.parent.setPath(path);
+					save();
+				} else {
+					String path = this.parent.getPath() + File.separator + this.parent.getModelName() + ".igeo";
+					fileChooser.setSelectedFile(new File(path));
+					save();
+				}
+				((IViewJOGL) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getDrawingAreaJOGL().display();
+			}
 		}
 	}
 
@@ -142,6 +191,23 @@ public class SaveFileGeoCommand implements Command {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 			}
+		} else if (parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
+			try {
+				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
+				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
+
+				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure();
+				GeoJOGLViewState viewState = (GeoJOGLViewState) ((IViewJOGL) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getViewStateJOGL();
+				GeoJOGLFile file = new GeoJOGLFile(dataStructure, viewState);
+
+				stream.writeObject(file);
+				serialStream.flush();
+				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getModelName());
+			} catch (Exception exc) {
+				Toolkit.getDefaultToolkit().beep();
+				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+			}
+			
 		}
 	}
 

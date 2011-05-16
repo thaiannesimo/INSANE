@@ -181,6 +181,18 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 		verticesList = controller.getSelectedVerticesList();
 		edgesList = controller.getSelectedEdgesList();
 		facesList = controller.getSelectedFacesList();
+		
+		/*if (edgesList.size()!=0 && verticesList.size()<(edgesList.size()*2)){
+			verticesList.clear();
+			for (int i = 0; i < edgesList.size(); i++) {
+				if(verticesList.contains(edgesList.get(i).getVStart())==false){
+				verticesList.add(edgesList.get(i).getVStart());
+				}
+				if(verticesList.contains(edgesList.get(i).getVEnd())==false){
+				verticesList.add(edgesList.get(i).getVEnd());
+				}
+			}
+		}*/
 
 		// *****************************************************************************************************************************************
 
@@ -433,6 +445,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 			deltaX = v.getCoords().getX() - position1;
 			deltaY = v.getCoords().getY() - position2;
 
+			
 			x = Math.cos(angle) * deltaX - Math.sin(angle) * deltaY;
 			y = Math.sin(angle) * deltaX + Math.cos(angle) * deltaY;
 			z = v.getCoords().getZ();
@@ -458,6 +471,61 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 		return v;
 	}
 	
+	private Vertex rotateVertex(Vertex v, Vertex c) {
+		double deltaX, deltaY, deltaZ;
+		double x = 0.0;
+		double y = 0.0;
+		double z = 0.0;
+
+		switch (axis) {
+		case (1): // axis X
+			deltaY = v.getCoords().getY() - position1;
+			deltaZ = v.getCoords().getZ() - position2;
+			
+			x = v.getCoords().getX();
+			y = -Math.sin(angle) * deltaZ + Math.cos(angle) * deltaY;
+			z = -Math.cos(angle) * deltaZ - Math.sin(angle) * deltaY;
+			break;
+		case (2): // axis Y
+			deltaX = v.getCoords().getX() - position1;
+			deltaZ = v.getCoords().getZ() - position2;
+										
+			x = Math.sin(angle) * deltaZ + Math.cos(angle) * deltaX;
+			y = v.getCoords().getY();
+			z = Math.cos(angle) * deltaZ - Math.sin(angle) * deltaX;
+			break;
+		case (3): // axis Z
+			deltaX = (v.getCoords().getX()-c.getCoords().getX()) - position1;
+			deltaY = (v.getCoords().getY()-c.getCoords().getY()) - position2;
+
+			
+			x = c.getCoords().getX()+(Math.cos(angle) * deltaX - Math.sin(angle) * deltaY);
+			y = c.getCoords().getY()+(Math.sin(angle) * deltaX + Math.cos(angle) * deltaY);//Math.sin(angle) * deltaX + Math.cos(angle) * deltaY;
+			z = v.getCoords().getZ();
+			break;
+		default:
+			break;
+		}
+
+		IPoint3d coords = new IPoint3d(x, y, z);
+
+		if (checkBoxCopy.isSelected()) {
+			if (dataStructure.verifyVertex(coords)) {
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(coords);
+				v = opMV.getVertex();
+			} else {
+				v = dataStructure.getVertex(coords);
+			}
+		} else {
+			v.setCoords(coords);
+		}
+		
+		return v;
+	}
+	
+	
+	
 	/**
 	 * This method rotates the selected edge.
 	 * @param e the edge to rotate
@@ -478,18 +546,32 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 			((Circle) e.getShapeCurve()).makeAuxiliarPoints();
 		} else if (curve instanceof Arc) {
 			// move the center point
-			Vertex center = this.rotateVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
-			verticesList.remove((Vertex) center);
-			((Arc) e.getShapeCurve()).setCenter(center.getCoords());
-			// move the start point
-			Vertex start = this.rotateVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
-			verticesList.remove((Vertex) start);
-			((Arc) e.getShapeCurve()).setStart(start.getCoords());
+			/*Vertex center = this.rotateVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
+			verticesList.remove((Vertex) center);*/
+			//((Arc) e.getShapeCurve()).setCenter(center.getCoords());	
+			
+			verticesList.remove((Vertex) dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
+			
 			// move the end point
-			Vertex end = this.rotateVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
+			
+			if (verticesList.contains(e.getVEnd())|| (
+					(Math.abs(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()).getCoords().getX()-verticesList.get(verticesList.size()-1).getCoords().getX()))<=0.000000001  &&
+					Math.abs(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()).getCoords().getY()-verticesList.get(verticesList.size()-1).getCoords().getY())<=0.000000001 )){
+			Vertex end = this.rotateVertex(e.getVEnd(), 
+					dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
 			verticesList.remove((Vertex) end);
 			((Arc) e.getShapeCurve()).setEnd(end.getCoords());
+			}
+			// move the start point
+			if (verticesList.contains(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()))){
+			Vertex start = this.rotateVertex(e.getVStart(), 
+					dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
+			verticesList.remove((Vertex) start);
+			((Arc) e.getShapeCurve()).setStart(start.getCoords());
+			}
 			// redo the arc
+			((Arc) curve).setEnd(e.getVEnd().getCoords());
+			((Arc) curve).setStart(e.getVStart().getCoords());	
 			((Arc) e.getShapeCurve()).makeAuxiliarPoints();
 		} else if (curve instanceof QuadraticCurve) {
 			// move the control point
@@ -525,6 +607,19 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 			((CubicCurve) e.getShapeCurve()).setPEnd(end.getCoords());
 			// redo the cubic curve
 			((CubicCurve) e.getShapeCurve()).discrete();
+		} else if (curve == null) {
+			// move the start point
+			if (verticesList.contains(e.getVStart())){
+			Vertex start = this.rotateVertex(e.getVStart());
+			verticesList.remove((Vertex) start);
+			e.setVStart(start);
+			}
+			// move the end point
+			if (verticesList.contains(e.getVEnd())){
+			Vertex end = this.rotateVertex(e.getVEnd());
+			verticesList.remove((Vertex) end);
+			e.setVEnd(end);
+			}
 		}
 	}
 	
@@ -564,17 +659,21 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 			opME.addEdge(start, start, circle);
 			edge = opME.getEdge();
 		} else if (curve instanceof Arc) {
+			
+			
 			// copy the center point
-			Vertex center = this.rotateVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
+			Vertex center = /*this.rotateVertex(*/dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter())/*)*/;
 			if (dataStructure.getEdges(center).isEmpty()) {
 				center.setCtrlVertex(true);
 			}
 			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
 			// copy the start point
-			Vertex start = this.rotateVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
+			Vertex start = this.rotateVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()),
+					dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
 			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
 			// copy the end point
-			Vertex end = this.rotateVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
+			Vertex end = this.rotateVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()),
+					dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
 			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
 			// make a new arc
 			IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
@@ -582,6 +681,8 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
 			opME.addEdge(start, end, arc);
 			edge = opME.getEdge();
+			
+			
 		} else if (curve instanceof QuadraticCurve) {
 			// copy the control point
 			Vertex control = this.rotateVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));

@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 
 /**
  * @author Vilela, Carlos Henrique Belem
@@ -40,6 +41,8 @@ public class SelectAllVerticesCommand implements Command {
 	private InternalInterface	intFrame;
 	private ControllerJOGL		controller;
 	private DrawingAreaJOGL		da;
+	private IViewJOGL 			view;
+	private ViewStateJOGL		viewState;
 	private static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
 	private int clicks = 0;
 // ****************************************************************************
@@ -51,6 +54,8 @@ public class SelectAllVerticesCommand implements Command {
 	public SelectAllVerticesCommand(InternalInterface parent) {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.view = (IViewJOGL) intFrame.getView();
+		this.viewState = (ViewStateJOGL) view.getViewStateJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 	}
 
@@ -60,6 +65,9 @@ public class SelectAllVerticesCommand implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
+		
+		viewState.getVertexVisualizable().setSelectable(true);
+		
 		clicks++;
 		if (clicks % 2 != 0) {
 			controller.getComposer(VERTEX_COMPOSER).selectAll();

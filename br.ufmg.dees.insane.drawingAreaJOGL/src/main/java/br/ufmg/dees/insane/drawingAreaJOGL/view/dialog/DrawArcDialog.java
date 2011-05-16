@@ -48,8 +48,10 @@ import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
+import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtentsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
@@ -67,7 +69,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to draw an arc ---> CENTER - START - END.
- * @author Vilela, Carlos Henrique Belem
+ * @author Vilela, Carlos Henrique Belem , Marco Tulio Silveira
  * @since 03 dez 2008
  */
 public class DrawArcDialog extends JDialog implements ActionListener {
@@ -130,6 +132,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 	private DrawingAreaJOGL da;
 	private ViewStateJOGL state;
 	private ResourceBundle bundle;
+	private Command cmdExtents;
 	
 	private String vStartID;
 	private IPoint3d vStartCoords;
@@ -158,6 +161,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		cmdExtents = new ZoomExtentsCommandJOGL(parent);
 		initComponents();
 	}
 
@@ -441,7 +445,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 					vStartCoords = new IPoint3d(x, y, z);
 
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+					/*if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 						opMVFS.addVertex(vStartCoords);
 					} else {
@@ -457,7 +461,11 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 						} else {
 							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 						}
-					}
+					}*/
+					
+					makeVertex(vStartCoords);
+					
+					
 					vStart = dataStructure.getVertex(vStartCoords);
 				}
 				if (newVEndRadioButton.isSelected()) {
@@ -467,7 +475,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 					vEndCoords = new IPoint3d(x, y, z);
 
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+					/*if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 						opMVFS.addVertex(vEndCoords);
 					} else {
@@ -483,7 +491,10 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 						} else {
 							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 						}
-					}
+					}*/
+					
+					makeVertex(vEndCoords);
+					
 					vEnd = dataStructure.getVertex(vEndCoords);
 				}
 				if (newVCenterRadioButton.isSelected()) {
@@ -494,7 +505,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					//Vertex v = new Vertex();
 					
 					vCenterCoords = new IPoint3d(x, y, z);
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+				/*	if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 						//v = new Vertex("", vCenterCoords);
 						//v.setCtrlVertex(true);
 						//v.setNotMovable(true);
@@ -520,8 +531,11 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 						} else {
 							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
 						}
-					}
+					}*/
+					
+					makeVertex(vCenterCoords);
 					dataStructure.getVertex(vCenterCoords).setCtrlVertex(true);
+					dataStructure.getVertex(vCenterCoords).setNotMovable(true);
 					vCenter = dataStructure.getVertex(vCenterCoords);
 					//vCenter = v;
 				}
@@ -531,6 +545,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					create();
 					clearAll();
 					repaintAll();
+					cmdExtents.execute();
 				} else {
 					dataStructure.removeVertexList(vStart);
 					dataStructure.removeVertexList(vEnd);
@@ -820,6 +835,39 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 
 	// ************************************************************************************************************************************
 	
+	
+	/**
+	 * Transform IPoint3D into Vertex
+	 */
+	private Vertex makeVertex(IPoint3d p){
+		
+		IPoint3d Point = p ;
+		Vertex v;
+
+		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+			opMVFS.addVertex(Point);
+			 v = dataStructure.getVerticesList().getLast();
+		} else {
+			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+				if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+					dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+				}
+			}
+
+			if (dataStructure.verifyVertex(Point)) {
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(Point);
+				 v = dataStructure.getVerticesList().getLast();
+			} else {
+				v = dataStructure.getVertex(p);
+			}
+		}
+		
+	return v;
+	}
+
+	
 	/**
 	 * This method creates the new edge.
 	 */
@@ -829,6 +877,8 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 		
 		if ((vStart != vEnd) & (vStart != null) & (vEnd != null)) {
 			Arc curve = new Arc(vCenter.getCoords(), vStart.getCoords(), vEnd.getCoords(), aux);
+			
+			vEnd.setCoords(curve.getEnd().getCoords());
 											
 			if (dataStructure.verifyEdge(vStart, vEnd, curve)) {
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);

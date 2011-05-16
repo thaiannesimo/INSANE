@@ -30,7 +30,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadingNodesDialog;
 
@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadingNodesDialog;
  */
 public class NodalLoadsCommand implements Command, Cloneable {
 
-	private GeneralInternalInterfaceAttributes	intFrame;
+	private /*General*/InternalInterfaceAttributes	intFrame;
 	private MeshJOGLController			controller;
 
 // *****************************************************************************
@@ -50,7 +50,7 @@ public class NodalLoadsCommand implements Command, Cloneable {
 	 * Default constructor.
 	 * @param parent The InternalInterfaceAttributes
 	 */
-	public NodalLoadsCommand(GeneralInternalInterfaceAttributes parent) {
+	public NodalLoadsCommand(/*General*/InternalInterfaceAttributes parent) {
 		this.intFrame = parent;
 	}
 
@@ -74,6 +74,8 @@ public class NodalLoadsCommand implements Command, Cloneable {
 			new LoadingNodesDialog(intFrame, verticesList);
 			
 		}
+		
+		controller.deSelectAll();
 	}
 	
 // ****************************************************************************

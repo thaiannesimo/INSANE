@@ -33,7 +33,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.ElementAttributesDialog;
 
@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.ElementAttributesDialog;
  */
 public class ElementAttributesCommand implements Command, Cloneable {
 
-	private GeneralInternalInterfaceAttributes	intFrame;
+	private /*General*/InternalInterfaceAttributes	intFrame;
 	private int							pane;
 	private ResourceBundle				bundle;
 
@@ -53,7 +53,7 @@ public class ElementAttributesCommand implements Command, Cloneable {
 	 * @param parent The InternalInterfaceAttributes
 	 * @param pane the number of the pane to open
 	 */
-	public ElementAttributesCommand(GeneralInternalInterfaceAttributes parent, int pane) {
+	public ElementAttributesCommand(/*General*/InternalInterfaceAttributes parent, int pane) {
 		this.intFrame = parent;
 		this.pane = pane;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getLocale());

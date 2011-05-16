@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadCaseIncDialog;
 
 /**
@@ -36,13 +36,13 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadCaseIncDialog;
  */
 public class LoadCaseCommand implements Command {
 	
-	private GeneralInternalInterfaceAttributes	intFrame;
+	private /*General*/InternalInterfaceAttributes	intFrame;
 
     
     /**
      *  @param parent The parent InternalInterface
      */
-    public LoadCaseCommand(GeneralInternalInterfaceAttributes parent) {
+    public LoadCaseCommand(/*General*/InternalInterfaceAttributes parent) {
     	this.intFrame = parent;
 	
     }

@@ -25,6 +25,9 @@
  */
 package br.ufmg.dees.insane.drawingAreaJOGL.command;
 
+import java.awt.Image;
+import java.awt.Point;
+import java.awt.Toolkit;
 import java.awt.geom.GeneralPath;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -111,30 +114,40 @@ public class SetSelectWindowCommand implements Command {
 					}
 					
 					LinkedList<Edge> eList =  ds.getEdges(ds.getVerticesList().get(k));
-						for (int j = 0; j < eList.size(); j++) {
+					for (int j = 0; j < eList.size(); j++) {
+						if ((poly.contains(eList.get(j).getVStart().getCoords().getX(), eList.get(j).getVStart().getCoords().getY())) && (poly.contains(eList.get(j).getVEnd().getCoords().getX(), eList.get(j).getVEnd().getCoords().getY()))){
 							if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().contains(eList.get(j))) {
 								if (((IViewJOGL) parent.getView()).getViewStateJOGL().getEdgeVisualizable().isSelectable()) {
 									((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().add(eList.get(j));
 								}
 							}
-							
+
 							ArrayList<Face> fList = ds.getFacesWithTheEdge(eList.get(j));	
 							for (int i = 0; i < fList.size(); i++) {
-								if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().contains(fList.get(i))) {
-									if (((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().isSelectable()) {
-										((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().add(fList.get(i));
+								if (verifyIfInside(poly,fList.get(i))){
+									if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().contains(fList.get(i))) {
+										if (((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().isSelectable()) {
+											((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().add(fList.get(i));
+										}
 									}
+
 								}
 							}	
+
 						}
 					}
 				}
+			}
 			
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 			
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().removeAllCommands();
+			Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
+			
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SetSelectWindowCommand(parent));
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(parent));
-			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor();
+			//((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor();
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(null);
 			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setBox(null);
@@ -146,7 +159,26 @@ public class SetSelectWindowCommand implements Command {
 		}
 
 	
+	/**
+	 * Verify if the selection contains the elements
+	 */
+	
+	public boolean verifyIfInside(GeneralPath poly, Face f){
+		boolean control = false;
 
+		int modCount = 0;
+		for (int i = 0; i < f.getLoopList().get(0).getHalfEdgeList().size(); i++) {
+			if (poly.contains(f.getLoopList().get(0).getHalfEdgeList().get(i).getVertex().getCoords().getX(), f.getLoopList().get(0).getHalfEdgeList().get(i).getVertex().getCoords().getY())){
+				modCount++;
+			}
+		}
+		if (modCount == f.getLoopList().get(0).getHalfEdgeList().size()){
+			control = true;
+		}
+
+		return control;
+	}
+	
 	/**
 	 * Impossible to undo - not implemented.
 	 */

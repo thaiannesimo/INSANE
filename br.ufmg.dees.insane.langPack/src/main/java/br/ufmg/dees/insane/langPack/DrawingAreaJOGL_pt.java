@@ -208,6 +208,182 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDRFPanelV2", "V\u00e9rtice 2 (borda)"},
 		{"dlgDRFMsg", "ATEN\u00c7\u00c3O: Os v\u00e9rtices formam a diagonal do ret\u00e2ngulo."},
 
+		
+		// Draw Wall (DrawWallDialog)
+		{"dlgDWTitle", "Desenhar Chapa"},
+		{"dlgDWMsg", "ATEN\u00c7\u00c3O: Os v\u00e9rtices formam a diagonal da chapa."},
+		{"dlgDWSub", "Subdivis\u00f5es"},
+		{"dlgDWHor", "Horizontal"},
+		{"dlgDWVer", "Vertical"},
+		{"dlgDWPanelV1", "V\u00e9rtice 1"},
+		{"dlgDWPanelV2", "V\u00e9rtice 2"},
+		
+		// Draw Frame Wall (DrawFrameWallDialog)
+		{"dlgDFWTitle", "Desenhar Chapa Reticulada"},
+		{"dlgDFWMsg", "ATEN\u00c7\u00c3O: Os v\u00e9rtices formam a diagonal da chapa."},
+		{"dlgDFWSub", "Subdivis\u00f5es"},
+		{"dlgDFWHor", "Horizontal"},
+		{"dlgDFWVer", "Vertical"},
+		{"dlgDFWPanelV1", "V\u00e9rtice 1"},
+		{"dlgDFWPanelV2", "V\u00e9rtice 2"},
+
+		//Draw Slab (DrawSlabDialog)
+		{"dlgDSTitle", "Desenhar Placa"},
+		{"dlgDSMsg", "ATEN\u00c7\u00c3O: Os v\u00e9rtices formam a diagonal da placa."},
+		{"dlgDSSub", "Subdivis\u00f5es"},
+		{"dlgDSAxisX", "Eixo X"},
+		{"dlgDSAxisY", "Eixo Y"},
+		
+		//Draw Frame Slab (DrawFrameSlabDialog)
+		{"dlgDFSTitle", "Desenhar Placa Reticulada"},
+		{"dlgDFSMsg", "ATEN\u00c7\u00c3O: Os v\u00e9rtices formam a diagonal da placa."},
+		{"dlgDFSSub", "Subdivis\u00f5es"},
+		{"dlgDFSAxisX", "Eixo X"},
+		{"dlgDFSAxisY", "Eixo Y"},
+
+		//Draw Spherical Dome (DrawSphericalDomeDialog)
+		{"dlgDSDTitle", "Desenhar Domo Esf\u00e9rico"},
+		{"dlgDSDVertexCenter", "V\u00e9rtice (centro)"},
+		{"dlgDSDRay", "Raio"},
+		{"dlgDSDRaySize", "Tamanho"},
+		{"dlgDSDOrientation", "Orienta\u00e7\u00e3o (eixo Z)"},
+		{"dlgDSDZPositive", "Z Positivo"},
+		{"dlgDSDZNegative", "Z Negativo"},
+		{"dlgDSDSub", "Subdivis\u00f5es"},
+		{"dlgDSDTrop", "Tr\u00f3picos"},
+		{"dlgDSDMeridian", "Meridianos"},
+		{"dlgDSDError1", "ERRO: o formato dos n\u00fameros est\u00e1 errado!"},
+		{"dlgDSDError2", "\n\n1- As coordenadas do centro e o raio devem ser n\u00fameros reais."},
+		{"dlgDSDError3", "\n2- O raio deve ser positivo."},
+		{"dlgDSDError4", "\n3- As subdivis\u00f5es (tr\u00f3picos e meridianos) " +
+		"devem ser inteiros: tr\u00f3picos >= 0 e meridianos >= 4."},
+		
+		//Draw Frame Spherical Dome (DrawFrameSphericalDomeDialog)
+		{"dlgDFSDTitle", "Desenhar Domo Esf\u00e9rico Reticulado"},
+		{"dlgDFSDVertexCenter", "V\u00e9rtice (centro)"},
+		{"dlgDFSDRay", "Raio"},
+		{"dlgDFSDRaySize", "Tamanho"},
+		{"dlgDFSDOrientation", "Orienta\u00e7\u00e3o (eixo Z)"},
+		{"dlgDFSDZPositive", "Z Positivo"},
+		{"dlgDFSDZNegative", "Z Negativo"},
+		{"dlgDFSDSub", "Subdivis\u00f5es"},
+		{"dlgDFSDTrop", "Tr\u00f3picos"},
+		{"dlgDFSDMeridian", "Meridianos"},
+		{"dlgDFSDError1", "ERRO: o formato dos n\u00fameros est\u00e1 errado!"},
+		{"dlgDFSDError2", "\n\n1- As coordenadas do centro e o raio devem ser n\u00fameros reais."},
+		{"dlgDFSDError3", "\n2- O raio deve ser positivo."},
+		{"dlgDFSDError4", "\n3- As subdivis\u00f5es (tr\u00f3picos e meridianos) " +
+		"devem ser inteiros: tr\u00f3picos >= 0 e meridianos >= 4."},
+
+		//Draw Plane Shell (DrawPlaneShellDialog)
+		{"dlgDPSTitle", "Desenhar Casca Plana"},
+		{"dlgDPSVertex1", "V\u00e9rtice 1"},
+		{"dlgDPSVertex2", "V\u00e9rtice 2"},
+		{"dlgDPSSubdivisions", "Subdivis\u00f5es"},
+		{"dlgDPSSubHor", "Horizontal"},
+		{"dlgDPSSubVer", "Vertical"},
+		{"dlgDPSSpace", "Espa\u00e7o"},
+		{"dlgDPSXY", "Plano XY"},
+		{"dlgDPSYZ", "Plano YZ"},
+		{"dlgDPSXZ", "Plano XZ"},
+		{"dlgDPSError", "ERRO: o formato dos n\u00fameros est\u00e1 errado!"},
+		{"dlgDPSError1", "\n\n1- As coordenadas dos v\u00e9rtices devem ser n\u00fameros reais."},
+		{"dlgDPSError2", "\n2- As subdivis\u00f5es (horizontal e vertical) devem ser " +
+		"inteiros positivos."},
+		{"dlgDPSError3", "ERRO: n\u00e3o \u00e9 poss\u00edvel fazer, nesse plano, um " +
+		"ret\u00e2ngulo com os v\u00e9rtices dados."},		
+		
+		//Draw Frame Plane Shell (DrawFramePlaneShellDialog)
+		{"dlgDFPSTitle", "Desenhar Casca Plana Reticulada"},
+		{"dlgDFPSVertex1", "V\u00e9rtice 1"},
+		{"dlgDFPSVertex2", "V\u00e9rtice 2"},
+		{"dlgDFPSSubdivisions", "Subdivis\u00f5es"},
+		{"dlgDFPSSubHor", "Horizontal"},
+		{"dlgDFPSSubVer", "Vertical"},
+		{"dlgDFPSSpace", "Espa\u00e7o"},
+		{"dlgDFPSXY", "Plano XY"},
+		{"dlgDFPSYZ", "Plano YZ"},
+		{"dlgDFPSXZ", "Plano XZ"},
+		{"dlgDFPSError", "ERRO: o formato dos n\u00fameros est\u00e1 errado!"},
+		{"dlgDFPSError1", "\n\n1- As coordenadas dos v\u00e9rtices devem ser n\u00fameros reais."},
+		{"dlgDFPSError2", "\n2- As subdivis\u00f5es (horizontal e vertical) devem ser " +
+		"inteiros positivos."},
+		{"dlgDFPSError3", "ERRO: n\u00e3o \u00e9 poss\u00edvel fazer, nesse plano, um " +
+		"ret\u00e2ngulo com os v\u00e9rtices dados."},	
+
+		//Draw Cylindrical Shell (DrawCylindricalShellDialog)
+		{"dlgDCYSTitle", "Desenhar Casca Cil\u00edndrica"},
+		{"dlgDCYSVertex", "V\u00e9rtice (eixo de rota\u00e7\u00e3o)"},
+		{"dlgDCYSSubdivisions", "Subdivis\u00f5es"},
+		{"dlgDCYSSubHor", "Horizontal"},
+		{"dlgDCYSSubVer", "Vertical"},
+		{"dlgDCYSDim", "Dimens\u00f5es"},
+		{"dlgDCYSAngle", "\u00c2ngulo"},
+		{"dlgDCYSAngleD", "\u00b0"},
+		{"dlgDCYSSize", "Comprimento"},
+		{"dlgDCYSRay", "Raio"},
+		{"dlgDCYSError", "ERRO: o formato dos n\u00fameros est\u00e1 errado!"},
+		{"dlgDCYSError1", "\n\n1- As coordenadas do v\u00e9rtice e o raio devem ser n\u00fameros" +
+		" reais (raio > 0)."},
+		{"dlgDCYSError2", "\n2- As subdivis\u00f5es (horizontal e vertical) devem ser " +
+		"inteiros positivos."},
+		{"dlgDCYSError3", "\n3- O \u00e2ngulo e o comprimento do cil\u00edndro devem" +
+		" ser n\u00fameros reais (\u00e2ngulo != 0  e  comprimento > 0)."},
+
+		//Draw Frame Cylindrical Shell (DrawFrameCylindricalShellDialog)
+		{"dlgDFCYSTitle", "Desenhar Casca Cil\u00edndrica Reticulada"},
+		{"dlgDFCYSVertex", "V\u00e9rtice (eixo de rota\u00e7\u00e3o)"},
+		{"dlgDFCYSSubdivisions", "Subdivis\u00f5es"},
+		{"dlgDFCYSSubHor", "Horizontal"},
+		{"dlgDFCYSSubVer", "Vertical"},
+		{"dlgDFCYSDim", "Dimens\u00f5es"},
+		{"dlgDFCYSAngle", "\u00c2ngulo"},
+		{"dlgDFCYSAngleD", "\u00b0"},
+		{"dlgDFCYSSize", "Comprimento"},
+		{"dlgDFCYSRay", "Raio"},
+		{"dlgDFCYSError", "ERRO: o formato dos n\u00fameros est\u00e1 errado!"},
+		{"dlgDFCYSError1", "\n\n1- As coordenadas do v\u00e9rtice e o raio devem ser n\u00fameros" +
+		" reais (raio > 0)."},
+		{"dlgDFCYSError2", "\n2- As subdivis\u00f5es (horizontal e vertical) devem ser " +
+		"inteiros positivos."},
+		{"dlgDFCYSError3", "\n3- O \u00e2ngulo e o comprimento do cil\u00edndro devem" +
+		" ser n\u00fameros reais (\u00e2ngulo != 0  e  comprimento > 0)."},
+		
+		//Draw Section (DrawSectionDialog) 
+		{"dlgDSectionTitle", "Desenhar Perfil"},
+		{"dlgDSectionVertex", "V\u00e9rtice"},
+		{"dlgDSectionDim", "Dimens\u00f5es"},
+		{"dlgDSectionLength", "Comprimento"},
+		{"dlgDSectionBreadth", "Largura"},
+		{"dlgDSectionHeight", "Altura"},
+		{"dlgDSectionModels", "Modelo"},
+		{"dlgDSectionModelT", " T"},
+		{"dlgDSectionModelI", " I"},
+		{"dlgDSectionModelC", " C"},
+		{"dlgDSectionModelL", " L"},
+		{"dlgDSectionSub", "Subdivis\u00f5es"},
+		{"dlgDSectionError", "Erro: entrada de dados."},
+		{"dlgDSectionError2", "Erro: o n\u00famero de subdivis\u00f5es no campo Largura" +
+		" deve ser um inteiro par."},
+
+		//Draw Frame Section (DrawFrameSectionDialog) 
+		{"dlgDFSectionTitle", "Desenhar Perfil Reticulado"},
+		{"dlgDFSectionVertex", "V\u00e9rtice"},
+		{"dlgDFSectionDim", "Dimens\u00f5es"},
+		{"dlgDFSectionLength", "Comprimento"},
+		{"dlgDFSectionBreadth", "Largura"},
+		{"dlgDFSectionHeight", "Altura"},
+		{"dlgDFSectionModels", "Modelo"},
+		{"dlgDFSectionModelT", " T"},
+		{"dlgDFSectionModelI", " I"},
+		{"dlgDFSectionModelC", " C"},
+		{"dlgDFSectionModelL", " L"},
+		{"dlgDFSectionSub", "Subdivis\u00f5es"},
+		{"dlgDFSectionError", "Erro: entrada de dados."},
+		{"dlgDFSectionError2", "Erro: o n\u00famero de subdivis\u00f5es no campo Largura" +
+		" deve ser um inteiro par."},
+		
+		
 		// Draw Multiline Dialog
 		{"dlgDMTitle", "Des. Multilinha"},
 		{"dlgDMPanelVCoords", "Coordenadas do V\u00e9rtice"},

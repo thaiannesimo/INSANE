@@ -114,14 +114,20 @@ public class AxisSettingsDialog extends JDialog implements ActionListener {
 		// txtf_CoordX = new JTextField(nf.format(state.getAxisXPosition()));
 		txtfCoordX = new JTextField("" + x);
 		this.setDimensionComponent(txtfCoordX, dimTxtFields);
+		
+		//txtfCoordX.setEnabled(false);
 
 		// txtf_CoordY = new JTextField(nf.format(state.getAxisYPosition()));
 		txtfCoordY = new JTextField("" + y);
 		this.setDimensionComponent(txtfCoordY, dimTxtFields);
+		
+		//txtfCoordY.setEnabled(false);
 
 		// txtf_CoordZ = new JTextField(nf.format(state.getAxisZPosition()));
 		txtfCoordZ = new JTextField("" + z);
 		this.setDimensionComponent(txtfCoordZ, dimTxtFields);
+		
+		//txtfCoordZ.setEnabled(false);
 
 		txtfSize = new JTextField("" + state.getAxisMarkSize());
 		this.setDimensionComponent(txtfSize, dimTxtFields);
@@ -138,14 +144,40 @@ public class AxisSettingsDialog extends JDialog implements ActionListener {
 		chkVisible = new JCheckBox();
 		chkVisible.setPreferredSize(new Dimension(200, 25));
 		chkVisible.setText(bundle.getString("dlgAxis_msg2"));
-		chkVisible.setSelected(state.getAxisVisualizable().isOn());
+		chkVisible.setSelected(/*true*/state.getAxisVisualizable().isOn());
 		chkVisible.addActionListener(this);
 
 		chkBaricenter = new JCheckBox();
 		chkBaricenter.setPreferredSize(new Dimension(200, 25));
 		chkBaricenter.setText(bundle.getString("dlgAxis_msg4"));
-		chkBaricenter.setSelected(state.getAxisAtBaricenter());
+		chkBaricenter.setSelected(/*true*/state.getAxisAtBaricenter());
 		chkBaricenter.addActionListener(this);
+		
+		/*chkBaricenter.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
+				if (chkBaricenter.isSelected()) {
+					IPoint3d p3d = ((IViewJOGL) intFrame.getView()).getControllerJOGL().computeBarycenter().getCoords();
+					txtfCoordX.setEnabled(false);
+					txtfCoordY.setEnabled(false);
+					txtfCoordZ.setEnabled(false);
+					txtfCoordX.setText("" + p3d.getX());
+					txtfCoordY.setText("" + p3d.getY());
+					txtfCoordZ.setText("" + p3d.getZ());
+					state.setAxisAtBaricenter(true);
+				}
+				if (!chkBaricenter.isSelected()) {
+					txtfCoordX.setEnabled(true);
+					txtfCoordY.setEnabled(true);
+					txtfCoordZ.setEnabled(true);
+					txtfCoordX.setText("0.0");
+					txtfCoordY.setText("0.0");
+					txtfCoordZ.setText("0.0");
+					state.setAxisAtBaricenter(false);
+				}
+			}
+		});*/
+		
 		this.setPosition();
 
 		// ----------------------------------------------------------------------
@@ -266,6 +298,13 @@ public class AxisSettingsDialog extends JDialog implements ActionListener {
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnOk) {
+			/*if(chkVisible.isSelected()){
+				state.getAxisVisualizable().setIsOn(chkVisible.isSelected());
+			}
+			if(chkBaricenter.isSelected()){
+				this.setPosition();
+			}*/
+			
 			this.updateState();
 			this.optionButton = OK_OPTION;
 			this.setVisible(false);
@@ -314,10 +353,10 @@ public class AxisSettingsDialog extends JDialog implements ActionListener {
 	 */
 	private void updateState() {
 		try {
-			state.setAxisXPosition(Double.valueOf(this.txtfCoordX.getText()));
-			state.setAxisYPosition(Double.valueOf(this.txtfCoordY.getText()));
-			state.setAxisZPosition(Double.valueOf(this.txtfCoordZ.getText()));
-			state.setAxisMarkSize(Double.valueOf(this.txtfSize.getText()));
+			state.setAxisXPosition(Double./*valueOf*/parseDouble(this.txtfCoordX.getText()));
+			state.setAxisYPosition(Double./*valueOf*/parseDouble(this.txtfCoordY.getText()));
+			state.setAxisZPosition(Double./*valueOf*/parseDouble(this.txtfCoordZ.getText()));
+			state.setAxisMarkSize(Double./*valueOf*/parseDouble(this.txtfSize.getText()));
 			intFrame.getView().getDrawingArea().repaint();
 		} catch (Exception exc) {
 			String msg = bundle.getString("dlgAlertMsg2");

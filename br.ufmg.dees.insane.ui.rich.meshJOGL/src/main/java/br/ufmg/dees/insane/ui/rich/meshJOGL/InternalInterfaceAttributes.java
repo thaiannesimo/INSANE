@@ -25,9 +25,12 @@
  */
 package br.ufmg.dees.insane.ui.rich.meshJOGL;
 
+import javax.swing.JComponent;
 import javax.swing.event.InternalFrameListener;
 
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.parser.combinations.FramedDynamicLinearModalAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticGeometricallyNonLinearAnalysis;
@@ -67,5 +70,28 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
 		
 		return in;
 	}
+	
+	public void setCoord(String x, String y) {
+    }
+	
+	public void setModel(HalfEdgeDataStructure dataStructure) {
+	}
 
+	public JComponent getBtnExportXMLFem() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public JComponent getItemExportFEM() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public void setFemModel(FemModel buildFemModel) {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	
+	
 } // end of this class

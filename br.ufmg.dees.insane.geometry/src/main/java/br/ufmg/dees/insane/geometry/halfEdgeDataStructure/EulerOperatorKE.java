@@ -73,6 +73,8 @@ public class EulerOperatorKE {
 					if (curve instanceof Circle) {
 						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((Circle) curve).getCenter()).getId());
 					} else if (curve instanceof Arc) {
+						
+					//CONSERTAR	 DELETAR 2 CURVA
 						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((Arc) curve).getCenter()).getId());
 					} else if (curve instanceof QuadraticCurve) {
 						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((QuadraticCurve) curve).getControlPoint()).getId());

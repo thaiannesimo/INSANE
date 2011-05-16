@@ -30,7 +30,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadingElementsConcentratedDialog;
 
@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.LoadingElementsConcentra
  */
 public class ElementsConcentradedLoadsCommand implements Command, Cloneable {
 
-	private GeneralInternalInterfaceAttributes	intFrame;
+	private /*General*/InternalInterfaceAttributes	intFrame;
 	private MeshJOGLController		controller;
 	private ArrayList<Edge>			selected;
 
@@ -51,7 +51,7 @@ public class ElementsConcentradedLoadsCommand implements Command, Cloneable {
 	 * Default constructor.
 	 * @param parent The InternalInterfaceAttributes
 	 */
-	public ElementsConcentradedLoadsCommand(GeneralInternalInterfaceAttributes parent) {
+	public ElementsConcentradedLoadsCommand(/*General*/InternalInterfaceAttributes parent) {
 		this.intFrame = parent;
 	}
 

@@ -50,7 +50,7 @@ import javax.swing.ListSelectionModel;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -68,7 +68,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 	private JButton btnOk, btnCancel;
 	private JButton buttonToRight, buttonToLeft, buttonSelect;
 	private Container container;
-	private GeneralInternalInterfaceAttributes intFrame;
+	private /*General*/InternalInterfaceAttributes intFrame;
 	private InsaneInterface frame;
 	private String gAnModelChoosed;
 	private ResourceBundle bundle;
@@ -88,7 +88,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 	 * Default constructor.
 	 * @param parent The InternalInterfaceMesh
 	 */
-	public VisibleLoadCombinationDialog(GeneralInternalInterfaceAttributes parent) {
+	public VisibleLoadCombinationDialog(/*General*/InternalInterfaceAttributes parent) {
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.viewState = ((AttributesViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL());
