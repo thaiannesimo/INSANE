@@ -2387,4 +2387,4 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	}
 
-} // end of this class
+} // end of this class 

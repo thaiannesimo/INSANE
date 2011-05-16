@@ -76,4 +76,4 @@ public abstract class InternalInterfaceGeoJOGL extends InsaneInternalInterface i
 		owner.setCoord("", "", "");
 	}
 	
-} //end of this class
+} // end of this class
