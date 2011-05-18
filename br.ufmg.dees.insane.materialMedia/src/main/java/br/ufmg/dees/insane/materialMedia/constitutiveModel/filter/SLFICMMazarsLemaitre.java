@@ -30,8 +30,8 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
@@ -126,7 +126,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		double curTDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFICMMazarsLemaitre.SDAMAGE);
 
-		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
+		double k0 = ((MazarsLemaitreMaterial) mat).getDamageLaw().getKappa0();
 		double kcur = (Double) cv.get(SLFICMMazarsLemaitre.KAPPA);
 		double kprev = (Double) previous.get(SLFICMMazarsLemaitre.KAPPA);
 
@@ -140,8 +140,8 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 			curTDAMAGE = 0.0;
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
-			curSDAMAGE = ((ExponentialDamage) mat).getDamageS(curEQVStrain);
-			curTDAMAGE = ((ExponentialDamage) mat).getDamageT(curEQVStrain);
+			curSDAMAGE = ((MazarsLemaitreMaterial) mat).getSecantDamage(curEQVStrain);
+			curTDAMAGE = ((MazarsLemaitreMaterial) mat).getTangentDamage(curEQVStrain);
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
 			curSDAMAGE = prevSDAMAGE;
@@ -178,7 +178,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		previous.put(SLFICMMazarsLemaitre.STRAIN_TENSOR, strp);
 
 		previous.put(SLFICMMazarsLemaitre.LOADING_FUNCTION, new Double(0.0));
-		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
+		double k0 = ((MazarsLemaitreMaterial) mat).getDamageLaw().getKappa0();
 		previous.put(SLFICMMazarsLemaitre.KAPPA, k0);
 
 		cv.put(SLFICMMazarsLemaitre.EQUIVALENT_STRAIN, new Double(0.0));

@@ -31,11 +31,8 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.KirchhoffPlatePoint;
-import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
@@ -101,166 +98,11 @@ public class SLFICMReissnerMindlinPlate extends IsotropicConstitutiveModelFilter
 	}
 
 	/** {@inheritDoc} */
-	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor strainEigenvalues = new Tensor((Tensor) cv.get(SLFICMReissnerMindlinPlate.STRAIN_EIGENVALUES));
-		for (int i = 0; i < strainEigenvalues.getTensor().getNumCol(); i++) {
-			if (strainEigenvalues.getTensor().getElement(i, i) < 0) {
-				strainEigenvalues.getTensor().setElement(i, i, 0);
-			}
-		}
-
-		double eqvs = (Double) cv.get(SLFICMSIDamageDeBorstFilter.EQUIVALENT_STRAIN);
-		Tensor n;
-		if (eqvs > 0) {
-			n = new Tensor(strainEigenvalues.scale(1.0 / eqvs));
-		} else {
-			n = new Tensor(2);
-		}
-		return n;
-	}
-
-	/** {@inheritDoc} */
 	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor h = new Tensor(0);
 		double dwdk = ((Double) cv.get(SLFICMReissnerMindlinPlate.TDAMAGE));
 		h.setElement(0, 0, dwdk);
 		return h;
-	}
-
-	/**
-	 * @param strainTensor strain
-	 * @return eqv strain.
-	 */
-	private double getEquivalentStrain(Tensor strainTensor) {
-		double es = 0.0;
-		for (int i = 0; i < strainTensor.getTensor().getNumCol(); i++) {
-			double aux = strainTensor.getTensor().getElement(i, i);
-			if (aux > 0) {
-				aux = Math.pow(strainTensor.getTensor().getElement(i, i), 2);
-			} else {
-				aux = 0.0;
-			}
-			es += aux;
-		}
-		es = Math.sqrt(es);
-		return es;
-	}
-
-	/** {@inheritDoc} */
-	public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		Tensor strainTensor = new Tensor(2);
-		strainTensor.setTensor(cpm.getActiveInternalVariablesTensor(e));
-		cv.put(SLFICMReissnerMindlinPlate.STRAIN_TENSOR, strainTensor);
-
-		Tensor strainEigenvalues = new Tensor(2);
-		IEigenvalueDecomposition r3 = new IEigenvalueDecomposition(strainTensor.getTensor());
-		IMatrix values = r3.getD();
-		strainEigenvalues.setTensor(values);
-		cv.put(SLFICMReissnerMindlinPlate.STRAIN_EIGENVALUES, strainEigenvalues);
-
-		double eqvs = this.getEquivalentStrain(strainEigenvalues);
-		cv.put(SLFICMReissnerMindlinPlate.EQUIVALENT_STRAIN, eqvs);
-
-		// Computing the historical variable.
-		double preMaxStrain = (Double) previous.get(SLFICMReissnerMindlinPlate.KAPPA);
-		if (preMaxStrain <= eqvs) {
-			cv.put(SLFICMReissnerMindlinPlate.KAPPA, eqvs);
-		} else {
-			cv.put(SLFICMReissnerMindlinPlate.KAPPA, preMaxStrain);
-		}
-		this.unLoadLaw(e, null, mat, cv, previous);
-	}
-
-	/**
-	 * The method computes the unload law.
-	 * @param e strain eigenvalues.
-	 * @param am analysis model.
-	 * @param mat material.
-	 * @param cv constitutive variables.
-	 * @param previous constitutive variables.
-	 */
-	protected void unLoadLaw(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		double curEQVStrain = (Double) cv.get(SLFICMReissnerMindlinPlate.EQUIVALENT_STRAIN);
-		double curSDAMAGE = (Double) cv.get(SLFICMReissnerMindlinPlate.SDAMAGE);
-		double curTDAMAGE = (Double) cv.get(SLFICMReissnerMindlinPlate.TDAMAGE);
-		double prevSDAMAGE = (Double) previous.get(SLFICMReissnerMindlinPlate.SDAMAGE);
-
-		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
-		double kcur = (Double) cv.get(SLFICMReissnerMindlinPlate.KAPPA);
-		double kprev = (Double) previous.get(SLFICMReissnerMindlinPlate.KAPPA);
-
-		double f = curEQVStrain - kcur;
-		double kp = kcur - kprev;
-		double fp = f - ((Double) previous.get(SLFICMReissnerMindlinPlate.LOADING_FUNCTION));
-
-		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
-			// Elastic behavior
-			curSDAMAGE = 0.0;
-			curTDAMAGE = 0.0;
-		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
-			// Loading with damage
-			curSDAMAGE = ((ExponentialDamage) mat).getDamageS(curEQVStrain);
-			curTDAMAGE = ((ExponentialDamage) mat).getDamageT(curEQVStrain);
-		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
-			// Unloading
-			curSDAMAGE = prevSDAMAGE;
-			curTDAMAGE = 0.0;
-		} else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
-			// Reloading
-			curSDAMAGE = prevSDAMAGE;
-			curTDAMAGE = 0.0;
-		} else {
-			// System.out.println("Tilt");
-		}
-
-		cv.put(SLFICMReissnerMindlinPlate.LOADING_FUNCTION, f);
-		cv.put(SLFICMReissnerMindlinPlate.SDAMAGE, curSDAMAGE);
-		cv.put(SLFICMReissnerMindlinPlate.TDAMAGE, curTDAMAGE);
-	}
-
-	/** {@inheritDoc} */
-	public int getNumberOfPreviousVariables() {
-		return 7;
-	}
-
-	/** {@inheritDoc} */
-	public int getNumberOfVariables() {
-		return 7;
-	}
-
-	/** {@inheritDoc} */
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {
-		previous.put(SLFICMReissnerMindlinPlate.EQUIVALENT_STRAIN, new Double(0.0));
-		previous.put(SLFICMReissnerMindlinPlate.SDAMAGE, new Double(0.0));
-		previous.put(SLFICMReissnerMindlinPlate.TDAMAGE, new Double(0.0));
-		Tensor strp = new Tensor(2);
-		previous.put(SLFICMReissnerMindlinPlate.STRAIN_TENSOR, strp);
-		previous.put(SLFICMReissnerMindlinPlate.STRAIN_EIGENVALUES, strp);
-
-		previous.put(SLFICMReissnerMindlinPlate.LOADING_FUNCTION, new Double(0.0));
-		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
-		previous.put(SLFICMReissnerMindlinPlate.KAPPA, k0);
-
-		cv.put(SLFICMReissnerMindlinPlate.EQUIVALENT_STRAIN, new Double(0.0));
-		cv.put(SLFICMReissnerMindlinPlate.SDAMAGE, new Double(0.0));
-		cv.put(SLFICMReissnerMindlinPlate.TDAMAGE, new Double(0.0));
-		Tensor strcv = new Tensor(2);
-		cv.put(SLFICMReissnerMindlinPlate.STRAIN_TENSOR, strcv);
-		cv.put(SLFICMReissnerMindlinPlate.STRAIN_EIGENVALUES, strp);
-
-		cv.put(SLFICMReissnerMindlinPlate.LOADING_FUNCTION, new Double(0.0));
-		cv.put(SLFICMReissnerMindlinPlate.KAPPA, k0);
-	}
-
-	/** {@inheritDoc} */
-	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-		previous.put(SLFICMReissnerMindlinPlate.EQUIVALENT_STRAIN, cv.get(SLFICMReissnerMindlinPlate.EQUIVALENT_STRAIN));
-		previous.put(SLFICMReissnerMindlinPlate.SDAMAGE, cv.get(SLFICMReissnerMindlinPlate.SDAMAGE));
-		previous.put(SLFICMReissnerMindlinPlate.TDAMAGE, cv.get(SLFICMReissnerMindlinPlate.TDAMAGE));
-		previous.put(SLFICMReissnerMindlinPlate.STRAIN_TENSOR, cv.get(SLFICMReissnerMindlinPlate.STRAIN_TENSOR));
-		previous.put(SLFICMReissnerMindlinPlate.STRAIN_EIGENVALUES, cv.get(SLFICMReissnerMindlinPlate.STRAIN_EIGENVALUES));
-		previous.put(SLFICMReissnerMindlinPlate.LOADING_FUNCTION, cv.get(SLFICMReissnerMindlinPlate.LOADING_FUNCTION));
-		previous.put(SLFICMReissnerMindlinPlate.KAPPA, cv.get(SLFICMReissnerMindlinPlate.KAPPA));
 	}
 
 }

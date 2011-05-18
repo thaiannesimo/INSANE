@@ -64,49 +64,18 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor strainTensor = (Tensor) cv.get(SLFICMLemaitreChaboche.STRAIN_TENSOR);
-		Tensor elastic = this.getElasticTensor(am, mat, null);
+		Tensor elasticTensor = am.getDualInternalVariablesOperatorTensor(mat.getPs());
+		Tensor strainTensor = ((Tensor) cv.get(SLFICMLemaitreChaboche.STRAIN_TENSOR));
+		Tensor stressTensor = elasticTensor.ijklDOTkl(strainTensor);
+		double eqvs = (Double) cv.get(SLFICMLemaitreChaboche.EQUIVALENT_STRAIN);
 		double e0 = ((LemaitreChabocheMaterial) mat).getMaterialValues(Material.ELASTICITY);
-
-		Tensor delta = new Tensor(2);
-		delta.setElement(0, 0, 1.0);
-		delta.setElement(1, 1, 1.0);
-		delta.setElement(2, 2, 1.0);
-
-		double eqv = this.getEquivalentStrain(strainTensor, am, mat);
-		if (eqv != 0.0) {
-			eqv = 0.5 * Math.pow(this.getEquivalentStrain(strainTensor, am, mat), -0.5);
+		Tensor n;
+		if (eqvs > 0) {
+			n = new Tensor(stressTensor);
+			n.scale(1.0 / (eqvs * e0));
+		} else {
+			n = new Tensor(2);
 		}
-
-		Tensor id = new Tensor(4);
-		for (int i = 1; i <= 3; i++) {
-			for (int j = 1; j <= 3; j++) {
-				for (int p = 1; p <= 3; p++) {
-					for (int q = 1; q <= 3; q++) {
-						double value = 0.5 * (delta.getValue(i, p) * delta.getValue(j, q) + delta.getValue(i, q) * delta.getValue(j, p));
-						id.setValue(i, j, p, q, value);
-					}
-				}
-			}
-		}
-
-		Tensor n = new Tensor(2);
-		double value = 0.0;
-		for (int k = 1; k <= 3; k++) {
-			for (int l = 1; l <= 3; l++) {
-				for (int i = 1; i <= 3; i++) {
-					for (int j = 1; j <= 3; j++) {
-						for (int p = 1; p <= 3; p++) {
-							for (int q = 1; q <= 3; q++) {
-								value += (1. + 0 / e0) * id.getValue(i, j, k, l) * elastic.getValue(i, j, p, q) * id.getValue(p, q, k, l);
-							}
-						}
-					}
-				}
-				n.setValue(k, l, eqv * value);
-			}
-		}
-
 		return n;
 	}
 
@@ -125,21 +94,11 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 	 * @return eqv strain
 	 */
 	private double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
-		Tensor elastic = this.getElasticTensor(am, mat, null);
+		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 		double e0 = ((LemaitreChabocheMaterial) mat).getMaterialValues(Material.ELASTICITY);
-
-		double value = 0.0;
-		for (int i = 1; i <= 3; i++) {
-			for (int j = 1; j <= 3; j++) {
-				for (int k = 1; k <= 3; k++) {
-					for (int l = 1; l <= 3; l++) {
-						value += (1.0 / e0) * strainTensor.getValue(i, j) * elastic.getValue(i, j, k, l) * strainTensor.getValue(k, l);
-					}
-				}
-			}
-		}
-		value = Math.sqrt(value);
-
+		Tensor delta = elasticTensor.ijklDOTkl(strainTensor);
+		Tensor deltaL = strainTensor.ijDOTij(delta);
+		double value = Math.sqrt((1.0 / e0) * deltaL.getTensor().getElement(0, 0));
 		return value;
 	}
 
@@ -189,7 +148,7 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
 			// Elastic behavior
 			curSDAMAGE = ((LemaitreChabocheMaterial) mat).getSecantDamage(curEQVStrain);
-			curTDAMAGE = ((LemaitreChabocheMaterial) mat).getTangentDamage(curEQVStrain);
+			curTDAMAGE = 0.0;
 		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
 			// Loading with damage
 			curSDAMAGE = ((LemaitreChabocheMaterial) mat).getSecantDamage(curEQVStrain);

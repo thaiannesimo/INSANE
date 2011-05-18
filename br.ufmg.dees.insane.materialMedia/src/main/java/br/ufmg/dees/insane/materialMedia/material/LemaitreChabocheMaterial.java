@@ -48,7 +48,7 @@ public class LemaitreChabocheMaterial extends Material implements Serializable {
 	 * Constructs a Concrete bilinear Material.
 	 */
 	public LemaitreChabocheMaterial() {
-		this.setLabel("DeVreeMaterial");
+		this.setLabel("LemaitreChabocheMaterial");
 		this.setMaterialValues(new HashMap<String, Double>(4, 1));
 	}
 
@@ -58,7 +58,7 @@ public class LemaitreChabocheMaterial extends Material implements Serializable {
 	 * @param ni ni
 	 */
 	public LemaitreChabocheMaterial(double e0, double ni) {
-		this.setLabel("DeVreeMaterial");
+		this.setLabel("LemaitreChabocheMaterial");
 		this.setMaterialValues(new HashMap<String, Double>(4, 1));
 		this.setMaterialValues(Material.ELASTICITY, e0);
 		this.setMaterialValues(Material.POISSON, ni);

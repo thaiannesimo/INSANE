@@ -34,7 +34,13 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
- * A class representing Damage Material.
+ * A class representing Damage Material by Mazars, 1989. 
+ * See article
+ * Continuum Damage Theory -- Application to concrete.
+ * by J. Mazars and G. Pijaudier-Cabot - ASCE vol. 115, n. 2, 1989
+ * 
+ * In this article the original Mazars (Mazars's phd theses, 1984) model is revisited. 
+ * This implementation represents the damage evolution and the material propertis applied in SLFICMMazars. 
  * 
  * @author Samuel Silva Penna
  * @since May 2009

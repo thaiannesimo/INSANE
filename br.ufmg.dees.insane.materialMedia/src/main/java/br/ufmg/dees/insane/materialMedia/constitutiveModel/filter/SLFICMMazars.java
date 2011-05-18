@@ -78,7 +78,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor elasticTensor = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
-		Tensor strains = new Tensor(((Tensor) cv.get(SLFICMSIDamageDeBorstFilter.STRAIN_TENSOR)));
+		Tensor strains = new Tensor(((Tensor) cv.get(SLFICMSIDamageMazars.STRAIN_TENSOR)));
 		Tensor m = new Tensor(elasticTensor.ijklDOTkl(strains));
 		m.scale(-1.0);
 		return m;
@@ -89,7 +89,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 		Tensor strainEigenvalues = (Tensor) cv.get(SLFICMMazars.STRAIN_EIGENVALUES);
 		Tensor  pEv = this.getPositiveStrainsEigenvalues(strainEigenvalues);
 		IMatrix eigenVectors = (IMatrix) cv.get(SLFICMMazars.STRAIN_EIGENVECTORS);
-		double eqvs = (Double) cv.get(SLFICMSIDamageDeBorstFilter.EQUIVALENT_STRAIN);
+		double eqvs = (Double) cv.get(SLFICMSIDamageMazars.EQUIVALENT_STRAIN);
 		Tensor n;
 		if (eqvs != 0) {
 			double c = 1.0 / eqvs;
@@ -243,7 +243,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 	 * @return alpha
 	 */	
 	protected double getAlphaCompressionTangent(Tensor tStrains, Tensor cStrains, HashMap<Object, Object> cv) {
-		Tensor strainEigenvalues = new Tensor((Tensor) cv.get(SLFICMSIDamageDeBorstFilter.STRAIN_EIGENVALUES));
+		Tensor strainEigenvalues = new Tensor((Tensor) cv.get(SLFICMSIDamageMazars.STRAIN_EIGENVALUES));
 		for (int i = 0; i < strainEigenvalues.getTensor().getNumCol(); i++) {
 			if (strainEigenvalues.getTensor().getElement(i, i) < 0) {
 				strainEigenvalues.getTensor().setElement(i, i, 0);

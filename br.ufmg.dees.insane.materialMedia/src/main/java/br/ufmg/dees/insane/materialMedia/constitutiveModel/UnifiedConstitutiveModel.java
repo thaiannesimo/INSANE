@@ -46,12 +46,12 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodyn
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMDeVree;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMJu;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMKirchhoffPlate;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMKPlateSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMLemaitreChaboche;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLemaitre;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMReissnerMindlinPlate;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageDeBorstFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMRMPlateSIDamageMazars;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankine;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankinePlaneStress;
@@ -284,23 +284,23 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if (constModel.equals("SLFICM_Mazars")) {
 			filter = new SLFICMMazars();
 			return filter;
-		} else if (constModel.equals("SLFICM_DeVree")) {
+		} else if (constModel.equals("SLFICM_SIDamage_DeVree")) {
 			filter = new SLFICMDeVree();
 			return filter;
-		}  else if (constModel.equals("SLFICM_LemaitreChaboche")) {
+		}  else if (constModel.equals("SLFICM_SIDamage_LemaitreChaboche")) {
 			filter = new SLFICMLemaitreChaboche();
 			return filter;
-		} else if (constModel.equals("SLFICM_SIDamage_DeBorst")) {
-			filter = new SLFICMSIDamageDeBorstFilter();
+		} else if (constModel.equals("SLFICM_SIDamage_Mazars")) {
+			filter = new SLFICMSIDamageMazars();
 			return filter;
 		} else if (constModel.equals("SLFOCM_SODamage_DeBorst_PlaneStress")) {
 			filter = new SLFOCMSODamageDeBorstFilter();
 			return filter;
-		} else if (constModel.equals("SLFOCM_Kirchhoff_Plate")) {
-			filter = new SLFICMKirchhoffPlate();
+		} else if (constModel.equals("SLFOCM_Kirchhoff_Plate_SIDamage_Mazars")) {
+			filter = new SLFICMKPlateSIDamageMazars();
 			return filter;
-		} else if (constModel.equals("SLFICM_ReissnerMindlin_Plate")) {
-			filter = new SLFICMReissnerMindlinPlate();
+		} else if (constModel.equals("SLFICM_ReissnerMindlin_Plate_SIDamage_Mazars")) {
+			filter = new SLFICMRMPlateSIDamageMazars();
 			return filter;
 		} else if (constModel.equals("MLFOCM_Themodynamical_Force_Damage")) {
 			filter = new MLFOCMThemodynamicalForceDamageModelFilter();

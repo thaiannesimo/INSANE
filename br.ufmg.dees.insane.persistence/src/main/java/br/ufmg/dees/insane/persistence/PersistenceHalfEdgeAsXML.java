@@ -143,11 +143,8 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 
 	private static final long serialVersionUID = 1L;
-    public static final String GLOBAL_ANALYSIS_MODEL = "GLOBAL_ANALYSIS_MODEL";
-	
-	
-	
-	
+	public static final String GLOBAL_ANALYSIS_MODEL = "GLOBAL_ANALYSIS_MODEL";
+
 	/** The Model of this persistence. */
 	private HalfEdgeDataStructure heModel;
 	private LinkedList<PlanarSubdivision> solidsList = new LinkedList<PlanarSubdivision>();
