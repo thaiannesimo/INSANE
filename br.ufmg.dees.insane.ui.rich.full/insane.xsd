@@ -157,6 +157,11 @@
                 <xs:element minOccurs="0" ref="CrackGrowthIncrementLaw"/>
                 <xs:element minOccurs="0" ref="CrackPropagation"/>
                 <xs:element minOccurs="0" ref="NonLinearConstitutiveModel"/>
+<!-- Meshfree begin -->
+                <xs:element ref="MfreeNodeList"/>
+                <xs:element ref="InfluenceDomainList"/>
+                <xs:element ref="MeshFree"/>
+<!-- Meshfree end -->
             </xs:all>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
         </xs:complexType>
@@ -1205,5 +1210,91 @@
             <xs:attribute name="scalarFunction" type="xs:string" use="required"/>
         </xs:complexType>
     </xs:element>
+
+<!-- Meshfree begin -->   
+<!-- XML Schema for Mesh_Free_NODE_LIST -->
 	
+	<xs:element name="MfreeNodeList">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" ref="MfreeNode"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="MfreeNode">
+        <xs:complexType>
+            <xs:all>
+                <xs:element minOccurs="1" maxOccurs="1" ref="MfreeNodeValues"/>
+            </xs:all>
+            <xs:attribute name="label" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="MfreeNodeValues">
+        <xs:complexType>
+            <xs:all>
+                <xs:element minOccurs="1" maxOccurs="1" ref="InfluenceDomain"/>
+<!--                <xs:element minOccurs="1" maxOccurs="1" ref="NodeWeightFunction"/>-->
+            </xs:all>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="InfluenceDomain" type="xs:string"/>
+<!--    <xs:element name="NodeWeightFunction" type="xs:string"/>-->
+    
+<!-- XML Schema for WEIGHT_FUNCTION_LIST -->
+	
+<!--	<xs:element name="WeightFunctionList">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" ref="WeightFunction"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="WeightFunction">
+	    <xs:attribute name="label" type="xs:string" use="required"/>
+    </xs:element>
+-->    
+        
+<!-- XML Schema for Influence_Domain_LIST -->
+	
+	<xs:element name="InfluenceDomainList">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="Geometry"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Geometry">
+        <xs:complexType>
+        <xs:sequence>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="Sides"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="WeightFunction"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="Radius"/>
+            </xs:sequence>
+            <xs:attribute name="class" type="xs:string" use="required"/>
+            <xs:attribute name="label" type="xs:string" use="required"/>
+        </xs:complexType>
+        </xs:element>
+        <xs:element name="Sides" type="xs:string"/>
+        <xs:element name="WeightFunction" type="xs:string"/>
+	<xs:element name="Radius" type="xs:double"/>
+	
+<!-- XML Schema for Mesh Free -->
+
+    <xs:element name="MeshFree">
+        <xs:complexType>
+            <xs:all>
+                <xs:element ref="Method"/>
+                <xs:element ref="Domain"/>
+                <xs:element ref="Degree"/>
+                <xs:element ref="AlphaS"/>
+            </xs:all>
+<!--            <xs:attribute name="type" type="xs:string" use="required"/>-->
+        </xs:complexType>
+     </xs:element>
+           <xs:element name="Method" type="xs:string"/>
+           <xs:element name="Domain" type="xs:integer"/>
+           <xs:element name="Degree" type="xs:integer"/>
+           <xs:element name="AlphaS" type="xs:double"/>
+<!-- Meshfree end -->   
+
 </xs:schema>
