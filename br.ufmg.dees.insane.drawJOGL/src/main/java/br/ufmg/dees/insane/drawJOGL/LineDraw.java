@@ -79,8 +79,9 @@ public class LineDraw extends Draw {
 
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
-		gl.glEnable(GL.GL_BLEND);
-		gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
+		gl.glEnable(GL.GL_DEPTH_TEST);
+//		gl.glEnable(GL.GL_BLEND);
+//		gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
 		gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
 
 		gl.glLineWidth(this.width);
@@ -88,7 +89,7 @@ public class LineDraw extends Draw {
 		
 		float[] colors = new float[3];
 		this.getColor().getRGBColorComponents(colors);
-		gl.glColor4f(colors[0], colors[1], colors[2], this.getIntensity());
+		gl.glColor3f(colors[0], colors[1], colors[2]);
 
 		double xi = pi.getX();
 		double yi = pi.getY();
@@ -102,7 +103,7 @@ public class LineDraw extends Draw {
 
 		gl.glEnd();
 
-		gl.glDisable(GL.GL_BLEND);
+//		gl.glDisable(GL.GL_BLEND);
 		gl.glDisable(GL.GL_LINE_STIPPLE);
 	}
 

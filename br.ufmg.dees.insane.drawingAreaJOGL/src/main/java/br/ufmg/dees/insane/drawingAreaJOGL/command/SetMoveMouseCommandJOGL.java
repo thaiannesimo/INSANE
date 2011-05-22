@@ -70,8 +70,8 @@ public class SetMoveMouseCommandJOGL implements Command {
 		da.setDraggedCommand(new MoveMouseCommand(intFrame));
 		da.setMouseReleasedCmd(new SetMoveMouseCommandJOGL(intFrame));
 		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
-		//SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetMoveMouseCommandJOGL(intFrame));
-		//rlsCmd.execute();
+		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetMoveMouseCommandJOGL(intFrame));
+		rlsCmd.execute();
 	}
 
 	/** Impossible to undo - not implemented. */

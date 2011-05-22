@@ -526,7 +526,7 @@ public class ContoursNodalResultsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
 		GL gl = drawable.getGL();
-
+		gl.glEnable(GL.GL_DEPTH_TEST);
 		if (this.nodalsPlotContoursState.isContourOnOff() && !this.postpViewState.isInAction()) {
 			for (int k = 0; k < this.contours.size(); k++) {
 				LinkedList<Contour> contoursList = new LinkedList<Contour>();

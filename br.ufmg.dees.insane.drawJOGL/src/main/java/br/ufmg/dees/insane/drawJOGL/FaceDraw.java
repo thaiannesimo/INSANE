@@ -103,16 +103,6 @@ public class FaceDraw extends Draw {
 			// Define os filtros de magnificação e minificação
 			gl.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MIN_FILTER, GL.GL_LINEAR);
 			gl.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MAG_FILTER, GL.GL_LINEAR);
-			// gl.glTexGeni(GL.GL_S, GL.GL_TEXTURE_GEN_MODE, GL.GL_SPHERE_MAP);
-			// gl.glTexGeni(GL.GL_T, GL.GL_TEXTURE_GEN_MODE, GL.GL_SPHERE_MAP);
-			// gl.glTexParameterf(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MAG_FILTER, GL.GL_NEAREST);
-			// gl.glTexParameterf(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MIN_FILTER, GL.GL_NEAREST);
-			// gl.glTexParameterf(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_WRAP_S, GL.GL_REPEAT);
-			// gl.glTexParameterf(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_WRAP_T, GL.GL_REPEAT);
-
-			// gl.glEnable(GL.GL_CULL_FACE);
-			// gl.glEnable(GL.GL_TEXTURE_GEN_S);
-			// gl.glEnable(GL.GL_TEXTURE_GEN_T);
 
 			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
@@ -157,20 +147,7 @@ public class FaceDraw extends Draw {
 			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glDisable(GL.GL_COLOR_MATERIAL);
-
-			// gl.glDisable(GL.GL_TEXTURE_GEN_S);
-			// gl.glDisable(GL.GL_TEXTURE_GEN_T);
-
 		} else {
-			// float position[] = { 0.0f, 3.0f, 3.0f, 0.0f };
-			// float local_view[] = { 0.0f };
-
-			// gl.glEnable(GL.GL_DEPTH_TEST);
-			// gl.glDepthFunc(GL.GL_LESS);
-
-			// gl.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, position, 0);
-			// gl.glLightModelfv(GL.GL_LIGHT_MODEL_LOCAL_VIEWER, local_view, 0);
-
 			gl.glFrontFace(GL.GL_CCW);
 
 			gl.glEnable(GL.GL_LIGHTING);
@@ -178,13 +155,9 @@ public class FaceDraw extends Draw {
 			gl.glEnable(GL.GL_AUTO_NORMAL);
 			gl.glEnable(GL.GL_NORMALIZE);
 
-			// gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
-			// gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
-			// //float[] lpos0 = {0.0f,0.0f,-100.0f,0.5f};
-			// //gl.glLightfv(GL.GL_LIGHT0, GL.GL_POSITION, lpos0, 0);
 
-			gl.glEnable(GL.GL_BLEND);
+//			gl.glEnable(GL.GL_BLEND);
 			gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
 			gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
 
@@ -192,7 +165,7 @@ public class FaceDraw extends Draw {
 			this.getColor().getRGBColorComponents(colors);
 			gl.glBegin(GL.GL_POLYGON);
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
-			gl.glColor4f(colors[0], colors[1], colors[2], intensity);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
 			for (int i = 0; i < verticesList.size(); i++) {
 				IPoint3d p = ((Vertex) verticesList.get(i)).getCoords();
 				double x = p.getX();
@@ -202,7 +175,7 @@ public class FaceDraw extends Draw {
 			}
 			gl.glEnd();
 
-			gl.glDisable(GL.GL_BLEND);
+//			gl.glDisable(GL.GL_BLEND);
 			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glDisable(GL.GL_COLOR_MATERIAL);

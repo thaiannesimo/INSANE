@@ -118,6 +118,8 @@ public class ScaleColorsComposer implements Composable {
 			aux2 = new IPoint3d(this.view.getDrawingAreaJOGL().getWorldUnity(auxView2));
 			heigth = aux2.getY();
 			
+			
+			dr.getGL().glLineWidth(1.0f);
 			if (this.scaleColorsVisualizable.getScalePosition().equals("Bottom")) {
 				drawScaleBotton(dr);
 			} else if (this.scaleColorsVisualizable.getScalePosition().equals("Top")) {
@@ -186,8 +188,8 @@ public class ScaleColorsComposer implements Composable {
 			gl.glVertex3d(t3x, t3y, positionZ);
 			gl.glVertex3d(t4x, t4y, positionZ);
 			gl.glEnd();
-
-			if (i % 8 == 0 || i == (palette.size() - 1)) {
+			
+			if (i % 4 == 0 || i == (palette.size() - 1)) {
 				if (!this.view.getViewStateJOGL().getBgcolor().equals(Color.BLACK)) {
 					gl.glColor3f(0.0f, 0.0f, 0.0f);
 				} else {
@@ -276,7 +278,7 @@ public class ScaleColorsComposer implements Composable {
 			gl.glVertex3d(t4x, t4y, positionZ);
 			gl.glEnd();
 
-			if (i % 8 == 0 || i == (palette.size() - 1)) {
+			if (i % 4 == 0 || i == (palette.size() - 1)) {
 				if (!this.view.getViewStateJOGL().getBgcolor().equals(Color.BLACK)) {
 					gl.glColor3f(0.0f, 0.0f, 0.0f);
 				} else {
@@ -367,7 +369,7 @@ public class ScaleColorsComposer implements Composable {
 			gl.glVertex3d(t4x, t4y, positionZ);
 			gl.glEnd();
 
-			if (i % 8 == 0 || i == (palette.size() - 1)) {
+			if (i % 4 == 0 || i == (palette.size() - 1)) {
 				if (!this.view.getViewStateJOGL().getBgcolor().equals(Color.BLACK)) {
 					gl.glColor3f(0.0f, 0.0f, 0.0f);
 				} else {

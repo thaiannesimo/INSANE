@@ -107,6 +107,9 @@ public class Bar extends ParametricElement {
 	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
 		IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
 		IVector values = new IVector(nodeNatCoords.getNumCol());
+		for (int i = 0; i < value.size(); i++) {
+			values.setElement(i, value.get(i));
+		}
 		return values;
 	}
 

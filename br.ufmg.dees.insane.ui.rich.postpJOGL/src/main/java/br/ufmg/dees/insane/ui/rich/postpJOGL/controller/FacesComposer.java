@@ -279,16 +279,16 @@ public class FacesComposer implements Composable {
 
 			if (!faceVisualizable.isOpaqueColors()) {
 
-				gl.glEnable(GL.GL_BLEND);
+//				gl.glEnable(GL.GL_BLEND);
 				gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
 
 				gl.glNormal3d(0, 0, 1);
 				fD.getColor().getRGBColorComponents(colorsB);
 
-				gl.glColor4f(colorsB[0], colorsB[1], colorsB[2], faceVisualizable.getIntensity());
+				gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 				gl.glCallList(startList + i);
 
-				gl.glDisable(GL.GL_BLEND);
+//				gl.glDisable(GL.GL_BLEND);
 
 			} else {
 
