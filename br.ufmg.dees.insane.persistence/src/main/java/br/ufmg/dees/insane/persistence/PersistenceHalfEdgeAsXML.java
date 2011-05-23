@@ -126,6 +126,7 @@ import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.Loading;
 import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
@@ -143,6 +144,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 
 	private static final long serialVersionUID = 1L;
+
 	public static final String GLOBAL_ANALYSIS_MODEL = "GLOBAL_ANALYSIS_MODEL";
 
 	/** The Model of this persistence. */
@@ -259,6 +261,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	/**
 	 * This method fill the solution.
 	 * @param fileName the with data.
+	 * @param root The axiom element 
+	 * @param ns The name space
 	 * @throws Exception The exception.
 	 */
 	@SuppressWarnings("unchecked")
@@ -3150,6 +3154,29 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						}
 						solid.getValues().put("DegenerationsPoints", gaussPoints);
 					} // end of each Element
+
+					//computing diagrams for framed elements
+					if (solid.getValue("AnalysisModel").equals("Grid") ||
+						solid.getValue("AnalysisModel").equals("Beam") ||
+						solid.getValue("AnalysisModel").equals("PlaneFrame") ||
+						solid.getValue("AnalysisModel").equals("PlaneTruss") ||
+						solid.getValue("AnalysisModel").equals("SpaceFrame") ||
+						solid.getValue("AnalysisModel").equals("SpaceTruss") ) {
+						
+						BarDiagramsFromXML bd = new BarDiagramsFromXML(PersistenceHalfEdgeAsXML.getFileName());
+						String solidLabel = solid.getId().trim();
+						HashMap<String, ISequence> forceDiagrams = bd.getForceDiagram(solidLabel, 0.001);
+						if (!(forceDiagrams == null)) {
+							Iterator<String> itLabels = forceDiagrams.keySet().iterator();
+							while (itLabels.hasNext()) {
+								String s = (String) itLabels.next();
+								ISequence diagram = forceDiagrams.get(s);
+								String diagramLabel = "DIAGRAM_" + s;
+								solid.setValue(diagramLabel, diagram);
+								solid.setValue("RotationMatrix", bd.getRotationMatrix());
+							}
+						}
+					}
 					solidsList.add(solid);
 
 				} // end of while (ElementListIter.hasNext())
@@ -3173,6 +3200,23 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 
 					}
 				}
+
+//				// Calculating the bar diagrams
+//				BarDiagramsFromXML bd = new BarDiagramsFromXML(PersistenceHalfEdgeAsXML.getFileName());
+//				Iterator<Face> it = faces.iterator();
+//				while (it.hasNext()) {
+//					Face face = (Face) it.next();
+//					String faceLabel = face.getId().trim();
+//					HashMap<String, ArrayList<IPoint3d>> forceDiagrams = bd.getForceDiagram(faceLabel, 0.1);
+//					Iterator<String> itLabels = forceDiagrams.keySet().iterator();
+//					while (itLabels.hasNext()) {
+//						String s = (String) itLabels.next();
+//						ISequence diagram = new ISequence();
+//						diagram.setPointsList(forceDiagrams.get(s));
+//						String diagramLabel = "DIAGRAM_" + s;
+//						face.setValue(diagramLabel, diagram);
+//					}
+//				}
 
 			} // end of ElementListElement
 		} catch (Exception e) {

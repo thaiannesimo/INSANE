@@ -40,8 +40,8 @@ import org.xml.sax.XMLReader;
 
 /**
  * This class Validates a XML file against The insane.xsd XML Schema.
- * @author     Luciana Camara, adapted from http://java.sun.com/developer/EJTechTips/2005/tt1025.html
- * @created    May 26, 2007
+ * @author   Luciana Camara, adapted from http://java.sun.com/developer/EJTechTips/2005/tt1025.html
+ * @since    May 26, 2007
  */
 public class ValidateSAXStream {
 

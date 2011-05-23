@@ -35,6 +35,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.AbstractListModel;
 import javax.swing.BorderFactory;
@@ -52,6 +53,7 @@ import javax.swing.event.ChangeListener;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
@@ -66,7 +68,7 @@ public class DiagramSelectionDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 
-	// private ResourceBundle bundle;
+	private ResourceBundle bundle;
 	// Variables declaration - do not modify
 	private JButton copyButton;
 	private JButton removeButton;
@@ -91,18 +93,24 @@ public class DiagramSelectionDialog extends JDialog {
 	// End of variables declaration
 	private PostpViewStateJOGL state;
 	private PostpModel postpModel;
-	private StepPostp stepPostp;
+	//private StepPostp stepPostp;
 	private GeneralInternalInterfacePostpJOGL intFrame;
 	private String[] keysList;
 	private int pixelSize;
 	private InnerListModel listModel = new InnerListModel();
-
+	
+	private HalfEdgeDataStructure model;
+	
 	/**
 	 * The constructor of this class.
 	 * @param parent The parent interface.
 	 * @param keys The keys.
 	 */
 	public DiagramSelectionDialog(GeneralInternalInterfacePostpJOGL parent, String[] keys) {
+		this.intFrame = parent;
+		this.postpModel = this.intFrame.getPostpModel();
+		this.model = ((GeneralInternalInterfacePostpJOGL) this.intFrame).getModel();
+		
 		this.setTitle("Contours Range");
 		this.keysList = new String[keys.length + 1];
 		for (int i = 0; i < this.keysList.length - 1; i++) {
@@ -113,14 +121,21 @@ public class DiagramSelectionDialog extends JDialog {
 		this.state = (PostpViewStateJOGL) ((IViewJOGL) parent.getView()).getViewStateJOGL();
 		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
 		// parent.getOwner().getLocale());
-		initComponents();
-		setUp();
+		//initComponents();
+		//setUp();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getOwner().getLocale());
+		new Thread(new Runnable() {
+			public void run() {
+				initComponents();
+				setUp();
+			}
+		}).start();
 	}
 
 	/**
 	 * The constructor of this class.
 	 * @param parent parent.
-	 * @param modal boolena.
+	 * @param modal boolean.
 	 */
 	public DiagramSelectionDialog(Frame parent, boolean modal) {
 		super(parent, modal);
@@ -388,7 +403,8 @@ public class DiagramSelectionDialog extends JDialog {
 			GeneralInternalInterfacePostpJOGL intFrame = new GeneralInternalInterfacePostpJOGL();
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
-			intFrame.setModel(((StepPostp) this.postpModel.getModelList().get(0)).getModel());
+			intFrame.setModel(this.model);
+			//intFrame.setModel(((StepPostp) this.postpModel.getModelList().get(0)).getModel());
 			intFrame.setTitle(postpModel.getLabel());
 			((InsaneInterface) this.intFrame.getOwner()).addInternalFrame(intFrame);
 			intFrame.toFront();
@@ -423,11 +439,11 @@ public class DiagramSelectionDialog extends JDialog {
 		diagramSizeSlider.setValue(pixelSize);
 		this.lineOnOffJCheckBox.setSelected(visualizable.isLineOn());
 		this.fillOnOffJCheckBox.setSelected(visualizable.isFillOn());
-		// if (visualizable.getKeyValues().size() != 0) {
-		// this.listModel = new InnerListModel();
-		// listModel.setStrings(listModel.toArray(visualizable.getKeyValues()));
-		// this.selectedValuesList.setModel(this.listModel);
-		// }
+		 if (visualizable.getKeyValues().size() != 0) {
+		 this.listModel = new InnerListModel();
+		 listModel.setStrings(listModel.toArray(visualizable.getKeyValues()));
+		 this.selectedValuesList.setModel(this.listModel);
+		 }
 	}
 
 	/**
@@ -463,20 +479,36 @@ public class DiagramSelectionDialog extends JDialog {
 	}
 
 	/**
-	 * The method return the stepPostp.
-	 * @return the stepPostp.
+	 * @return the model
 	 */
-	public StepPostp getStepPostp() {
-		return stepPostp;
+	public HalfEdgeDataStructure getModel() {
+		return model;
 	}
 
 	/**
-	 * Set the stepPostp to stepPostp.
-	 * @param stepPostp the stepPostp to set
+	 * @param model the model to set
 	 */
-	public void setStepPostp(StepPostp stepPostp) {
-		this.stepPostp = stepPostp;
+	public void setModel(HalfEdgeDataStructure model) {
+		this.model = model;
 	}
+
+	
+	
+	/**
+	 * The method return the stepPostp.
+	 * @return the stepPostp.
+	 */
+//	public StepPostp getStepPostp() {
+//		return stepPostp;
+//	}
+//
+//	/**
+//	 * Set the stepPostp to stepPostp.
+//	 * @param stepPostp the stepPostp to set
+//	 */
+//	public void setStepPostp(StepPostp stepPostp) {
+//		this.stepPostp = stepPostp;
+//	}
 
 }
 

@@ -847,4 +847,23 @@ public class FrameElement extends Element {
 		return (new IPoint3d(pVector.getElement(0), pVector.getElement(1), pVector.getElement(2)));
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getNodalPointDualInternalVariables() throws Exception {
+		// get the element nodal internal forces
+		IVector initialForces;
+		try {
+			initialForces = ((Frame) this.getProblemDriver()).getLocalF(this);
+		} catch (Exception e) {
+			e.printStackTrace();
+			return null;
+		}
+		int nDOF = this.getAnalysisModel().getDOFLabels().getSize();
+		IMatrix forces = new IMatrix(nDOF, 2);
+		for (int i = 0; i < nDOF; i++) {
+			forces.setElement(i, 0, initialForces.getElement(i));
+			forces.setElement(i, 1, initialForces.getElement(i+nDOF));
+		}
+		return forces;
+	}
 }

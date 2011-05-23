@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.util.documentation.Documentable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -35,10 +36,19 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Marcos Fonseca, Flavio Fonseca, Jamile Fuina
  * @since 04/05/2005, last modified June 2008
  */
-public class LinearElasticIsotropic extends LinearMaterial implements Serializable {
+public class LinearElasticIsotropic extends LinearMaterial implements Serializable, Documentable {
 
+	//XML tags
+	static public String Poisson 	  = "Poisson coeficient";
+	static public String Elasticity   = "Longitudinal elastic modulus";
+	static public String ShearModulus = "Transverse elastic modulus";
+	static public String ThermalCoeff = "Thermal coefficient";
+	static public String Density  	  = "Density";
+	static public String Description  = "\nLinear elastic isotropic material.\n";
+	
 	private static final long serialVersionUID = 1L;
-
+	
+	
 	/**
 	 * Constructs a Linear Elastic Isotropic Material and sets its label to 
 	 * "LinearElasticIsotropic" and its shear factor to 1.
@@ -132,4 +142,16 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
 		return this.getPt();
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public HashMap<String, String> getDocument(){
+		HashMap<String, String> map = new HashMap<String, String>();
+		map.put(this.getClass().getSimpleName(), LinearElasticIsotropic.Description);
+		map.put("Density", LinearElasticIsotropic.Density);
+		map.put("Elasticity", LinearElasticIsotropic.Elasticity);
+		map.put("Poisson", LinearElasticIsotropic.Poisson);
+		map.put("ShearModulus", LinearElasticIsotropic.ShearModulus);
+		map.put("ThermalCoeff", LinearElasticIsotropic.ThermalCoeff);
+		return map;
+	}
 }

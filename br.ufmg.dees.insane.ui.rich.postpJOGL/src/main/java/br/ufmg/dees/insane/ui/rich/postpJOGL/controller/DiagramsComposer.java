@@ -45,6 +45,7 @@ import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.DiagramVisualizable;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
@@ -100,13 +101,13 @@ public class DiagramsComposer implements Composable {
 	 */
 	private void diagramCompose() {
 		diagramDraw = new ArrayList<Draw>();
-		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+		LinkedList<PlanarSubdivision> solids = this.modelFemMesh.getSolidList();//getFacesList();
 
 		for (int i = 0; i < diagramVisualizable.getKeyValues().size(); i++) {
-			Iterator<Face> it = faces.iterator();
+			Iterator<PlanarSubdivision> it = solids.iterator();
 			String key = diagramVisualizable.getKeyValues().get(i);
-			Color color = diagramVisualizable.getColorsMap().get(key);
 			
+			Color color = diagramVisualizable.getColorsMap().get(key);
 			
 			double maxAbsValue = 0.0;
 			if (!key.equals("DeformedShape")) {
@@ -114,10 +115,10 @@ public class DiagramsComposer implements Composable {
 			}
 			if (!key.equals("DeformedShape")) {
 				while (it.hasNext()) {
-					Face face = it.next();
-					Vertex vi = this.modelFemMesh.getVerticesFace(face).getFirst();
-					Vertex vf = this.modelFemMesh.getVerticesFace(face).getLast();
-					ISequence diagram = ((ISequence) face.getValue(key));
+					PlanarSubdivision solid = it.next();
+					Vertex vi = solid.getVertexList().getFirst();
+					Vertex vf = solid.getVertexList().getLast();
+					ISequence diagram = ((ISequence) solid.getValue(key));
 					DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) diagram.getPointsList(), vi.getCoords(), vf.getCoords(), this.view);
 					draw.setWidth(diagramVisualizable.getWidth());
 					draw.setColor(color);
@@ -126,21 +127,21 @@ public class DiagramsComposer implements Composable {
 					draw.setPixelSize(diagramVisualizable.getDiagramSize());
 					draw.setRepresents(diagram);
 					draw.setFactor(maxAbsValue);
-					draw.setRotationMatrix((IMatrix) face.getValue("RotationMatrix"));
+					draw.setRotationMatrix((IMatrix) solid.getValue("RotationMatrix"));
 					diagramDraw.add(draw);
 				}
 			} else {
 				while (it.hasNext()) {
-					Face face = it.next();
-					Vertex vi = this.modelFemMesh.getVerticesFace(face).getFirst();
-					Vertex vf = this.modelFemMesh.getVerticesFace(face).getLast();
-					Increment deformedShape = ((Increment) face.getValue(key));
+					PlanarSubdivision solid = it.next();
+					Vertex vi = solid.getVertexList().getFirst();
+					Vertex vf = solid.getVertexList().getLast();
+					Increment deformedShape = ((Increment) solid.getValue(key));
 					DeformedShapeDraw draw = new DeformedShapeDraw(deformedShape.getPointsList(), deformedShape.getDeltaList(), vi.getCoords(), vf.getCoords(), this.view);
 					draw.setWidth(diagramVisualizable.getWidth());
 					draw.setColor(color);
 					draw.setDeformedScale(diagramVisualizable.getDeformedScale());
 					draw.setRepresents(deformedShape);
-					draw.setRotationMatrix((IMatrix) face.getValue("RotationMatrix"));
+					draw.setRotationMatrix((IMatrix) solid.getValue("RotationMatrix"));
 					diagramDraw.add(draw);
 				}
 			}
@@ -154,13 +155,15 @@ public class DiagramsComposer implements Composable {
 	 */
 	private double findMaxAbsValue(String key) {
 		double maxAbsValue = 1.0;
-		double max = Math.abs(((ISequence) this.modelFemMesh.getFacesList().get(0).getValue(key)).getMax());
-		double min = Math.abs(((ISequence) this.modelFemMesh.getFacesList().get(0).getValue(key)).getMin());
-		Iterator<Face> it = this.modelFemMesh.getFacesList().iterator();
+//		double max = Math.abs(((ISequence) this.modelFemMesh.getFacesList().get(0).getValue(key)).getMax());
+//		double min = Math.abs(((ISequence) this.modelFemMesh.getFacesList().get(0).getValue(key)).getMin());
+		double max = Math.abs(((ISequence) this.modelFemMesh.getSolidList().get(0).getValue(key)).getMax());
+		double min = Math.abs(((ISequence) this.modelFemMesh.getSolidList().get(0).getValue(key)).getMin());
+		Iterator<PlanarSubdivision> it = this.modelFemMesh.getSolidList().iterator();
 		while (it.hasNext()) {
-			Face face = it.next();
-			double fmax = Math.abs(((ISequence) face.getValue(key)).getMax());
-			double fmin = Math.abs(((ISequence) face.getValue(key)).getMin());
+			PlanarSubdivision solid = it.next();
+			double fmax = Math.abs(((ISequence) solid.getValue(key)).getMax());
+			double fmin = Math.abs(((ISequence) solid.getValue(key)).getMin());
 			if (fmax > max) {
 				max = fmax;
 			}
@@ -205,80 +208,80 @@ public class DiagramsComposer implements Composable {
 	 * The method draws the faces.
 	 * @param dr the jogl drawable.
 	 */
-	public void diagramDrawT(GLAutoDrawable dr) {
-		GL gl = dr.getGL();
-		float[] colorsB = new float[3];
-
-		glu = new GLU();
-		TessellatorCallBackFunction tessCallback = new TessellatorCallBackFunction(gl);
-		gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-		startList = gl.glGenLists(diagramDraw.size());
-		GLUtessellator tobj;
-
-		for (int i = 0; i < diagramDraw.size(); i++) {
-			tobj = glu.gluNewTess();
-			DiagramDraw fD = (DiagramDraw) diagramDraw.get(i);
-			//Face f = (Face) fD.getRepresents();
-
-			
-
-			ArrayList<IPoint3d> pointsList = fD.getPoints();
-			LinkedList<double[]> coordsList = new LinkedList<double[]>();
-			double[] temp = new double[3];
-			temp[0] = fD.getVi().getX();
-			temp[1] = fD.getVi().getY();
-			temp[2] = fD.getVi().getZ();
-			coordsList.add(temp);
-			for (int j = 0; j < pointsList.size(); j++) {
-				IPoint3d p = fD.toGlobal(pointsList.get(j));
-				//IPoint3d p = fD.toGlobal(pointsList.get(i));
-				temp = new double[3];
-				temp[0] = p.getX();
-				temp[1] = p.getY();
-				temp[2] = p.getZ();
-
-				coordsList.add(temp);
-			}
-			temp = new double[3];
-			temp[0] = fD.getVf().getX();
-			temp[1] = fD.getVf().getY();
-			temp[2] = fD.getVf().getZ();
-			coordsList.add(temp);
-
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
-			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
-			// glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
-
-			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_ABS_GEQ_TWO, GLU.GLU_TESS_WINDING_ODD);
-
-			gl.glNewList(startList + i, GL.GL_COMPILE);
-			// gl.glShadeModel(GL.GL_FLAT);
-
-			// start the face
-			glu.gluTessBeginPolygon(tobj, null);
-
-			// draw the outer contour
-			glu.gluTessBeginContour(tobj);
-			for (int a = 0; a < coordsList.size(); a++) {
-				glu.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));
-			}
-			glu.gluTessEndContour(tobj);
-
-			// finish the face
-			glu.gluTessEndPolygon(tobj);
-			gl.glEndList();
-			glu.gluDeleteTess(tobj);
-
-			fD.getColor().getRGBColorComponents(colorsB);
-
-			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-			gl.glCallList(startList + i);
-			gl.glFlush();
-
-		}
-	}
+//	public void diagramDrawT(GLAutoDrawable dr) {
+//		GL gl = dr.getGL();
+//		float[] colorsB = new float[3];
+//
+//		glu = new GLU();
+//		TessellatorCallBackFunction tessCallback = new TessellatorCallBackFunction(gl);
+//		gl.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+//		startList = gl.glGenLists(diagramDraw.size());
+//		GLUtessellator tobj;
+//
+//		for (int i = 0; i < diagramDraw.size(); i++) {
+//			tobj = glu.gluNewTess();
+//			DiagramDraw fD = (DiagramDraw) diagramDraw.get(i);
+//			Face f = (Face) fD.getRepresents();
+//
+//			
+//
+//			ArrayList<IPoint3d> pointsList = fD.getPoints();
+//			LinkedList<double[]> coordsList = new LinkedList<double[]>();
+//			double[] temp = new double[3];
+//			temp[0] = fD.getVi().getX();
+//			temp[1] = fD.getVi().getY();
+//			temp[2] = fD.getVi().getZ();
+//			coordsList.add(temp);
+//			for (int j = 0; j < pointsList.size(); j++) {
+//				IPoint3d p = fD.toGlobal(pointsList.get(j));
+//				//IPoint3d p = fD.toGlobal(pointsList.get(i));
+//				temp = new double[3];
+//				temp[0] = p.getX();
+//				temp[1] = p.getY();
+//				temp[2] = p.getZ();
+//
+//				coordsList.add(temp);
+//			}
+//			temp = new double[3];
+//			temp[0] = fD.getVf().getX();
+//			temp[1] = fD.getVf().getY();
+//			temp[2] = fD.getVf().getZ();
+//			coordsList.add(temp);
+//
+//			glu.gluTessCallback(tobj, GLU.GLU_TESS_VERTEX, tessCallback); // glVertex3dv);
+//			glu.gluTessCallback(tobj, GLU.GLU_TESS_BEGIN, tessCallback); // beginCallback);
+//			glu.gluTessCallback(tobj, GLU.GLU_TESS_END, tessCallback); // endCallback);
+//			glu.gluTessCallback(tobj, GLU.GLU_TESS_ERROR, tessCallback); // errorCallback);
+//			glu.gluTessCallback(tobj, GLU.GLU_TESS_COMBINE, tessCallback); // combineCallback);
+//
+//			glu.gluTessProperty(tobj, GLU.GLU_TESS_WINDING_ABS_GEQ_TWO, GLU.GLU_TESS_WINDING_ODD);
+//
+//			gl.glNewList(startList + i, GL.GL_COMPILE);
+//			gl.glShadeModel(GL.GL_FLAT);
+//
+//			// start the face
+//			glu.gluTessBeginPolygon(tobj, null);
+//
+//			// draw the outer contour
+//			glu.gluTessBeginContour(tobj);
+//			for (int a = 0; a < coordsList.size(); a++) {
+//				glu.gluTessVertex(tobj, coordsList.get(a), 0, coordsList.get(a));
+//			}
+//			glu.gluTessEndContour(tobj);
+//
+//			// finish the face
+//			glu.gluTessEndPolygon(tobj);
+//			gl.glEndList();
+//			glu.gluDeleteTess(tobj);
+//
+//			fD.getColor().getRGBColorComponents(colorsB);
+//
+//			gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+//			gl.glCallList(startList + i);
+//			gl.glFlush();
+//
+//		}
+//	}
 
 	/** {@inheritDoc} */
 	public void select(Point p) {

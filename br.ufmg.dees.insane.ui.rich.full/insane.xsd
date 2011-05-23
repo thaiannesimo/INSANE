@@ -158,9 +158,9 @@
                 <xs:element minOccurs="0" ref="CrackPropagation"/>
                 <xs:element minOccurs="0" ref="NonLinearConstitutiveModel"/>
 <!-- Meshfree begin -->
-                <xs:element ref="MfreeNodeList"/>
-                <xs:element ref="InfluenceDomainList"/>
-                <xs:element ref="MeshFree"/>
+                <xs:element minOccurs="0" ref="MfreeNodeList"/>
+                <xs:element minOccurs="0" ref="InfluenceDomainList"/>
+                <xs:element minOccurs="0" ref="MeshFree"/>
 <!-- Meshfree end -->
             </xs:all>
             <xs:attribute name="class" type="xs:NCName" use="required"/>

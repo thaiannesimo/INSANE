@@ -27,10 +27,18 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
 import java.util.ArrayList;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.DiagramSelectionDialog;
+import br.ufmg.dees.insane.util.plotModel.ISequence;
+import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
 /**
  * Command to set the element result dialog.
@@ -39,8 +47,8 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
  */
 public class DiagramSelectionCommand implements Command {
 
-//	private GeneralInternalInterfacePostpJOGL parent;
-	private StepPostp model;
+	private GeneralInternalInterfacePostpJOGL parent;
+	private HalfEdgeDataStructure model;
 	private PostpModel postpModel;
 
 	/**
@@ -48,39 +56,37 @@ public class DiagramSelectionCommand implements Command {
 	 * @param parent The parent interface
 	 */
 	public DiagramSelectionCommand(GeneralInternalInterfacePostpJOGL parent) {
-//		this.parent = parent;
+		this.parent = parent;
 	}
 
 	/** {@inheritDoc} */
 	public void execute() {
-//		if (this.parent != null) {
-//			ArrayList<String> keys = new ArrayList<String>();
-//			this.model = this.parent.getModel();
-//			this.postpModel = this.parent.getPostpModel();
-//			for (int i = 0; i < (this.model.getGeoPostpModelList().get(0)).getPatches().size(); i++) {
-//				Patch p = (this.model.getGeoPostpModelList().get(0)).getPatches().get(i);
-//				for (int j = 0; j < p.getValues().size(); j++) {
-//					String key = (String) (p.getValues()).keySet().toArray()[j];
-//					// add the keys if only the keys wasn't add yet.
-//					if (!this.checkKey(keys, key)) {
-//						if (p.getValue(key) instanceof ISequence || p.getValue(key) instanceof Increment) {
-//							keys.add(key);
-//						}
-//
-//					}
-//				}
-//			}
-//			String[] keysString = new String[keys.size()];
-//			for (int k = 0; k < keys.size(); k++) {
-//				keysString[k] = keys.get(k);
-//			}
-//			DiagramSelectionDialog dlg = new DiagramSelectionDialog(parent, keysString);
-//		    dlg.setPostpModel(this.postpModel);
-//			dlg.setStepPostp(this.model);
-//		} else {
-//			String message = "Select a Frame!";
-//			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
-//		}
+		if (this.parent != null) {
+			ArrayList<String> keys = new ArrayList<String>();
+			this.model = this.parent.getModel();
+			int numberOfBars = this.model.getSolidList().size();
+			for (int i = 0; i < numberOfBars; i++) {
+				PlanarSubdivision solid = this.getModel().getSolidList().get(i);
+				for (int j = 0; j < solid.getValues().size(); j++) {
+					String key = (String) (solid.getValues()).keySet().toArray()[j];
+					// add the keys if only the keys wasn't add yet.
+					if (!this.checkKey(keys, key)) {
+						if (solid.getValue(key) instanceof ISequence || solid.getValue(key) instanceof Increment) {
+							keys.add(key);
+						}
+					}
+				}
+			}
+			String[] keysString = new String[keys.size()];
+			for (int k = 0; k < keys.size(); k++) {
+				keysString[k] = keys.get(k);
+			}
+			DiagramSelectionDialog dlg = new DiagramSelectionDialog(parent, keysString);
+			dlg.setPostpModel(this.postpModel);
+		} else {
+			String message = "Select a Frame!";
+			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
+		}
 	}
 
 	/**
@@ -109,18 +115,16 @@ public class DiagramSelectionCommand implements Command {
 	}
 
 	/**
-	 * The method return the model.
-	 * @return Returns The model.
+	 * @return the model
 	 */
-	public StepPostp getModel() {
+	public HalfEdgeDataStructure getModel() {
 		return model;
 	}
 
 	/**
-	 * The method set the field model from the parameter model.
-	 * @param model The model to set.
+	 * @param model the model to set
 	 */
-	public void setModel(StepPostp model) {
+	public void setModel(HalfEdgeDataStructure model) {
 		this.model = model;
 	}
 

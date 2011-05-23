@@ -35,8 +35,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.report.Report;
+import br.ufmg.dees.insane.persistence.pdfReport.PDFReport;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 
 /**
@@ -59,7 +58,7 @@ public class GenerateReportCommand implements Command {
 	public GenerateReportCommand(InternalInterface parent) {
 		this.intFrame = parent;
 		this.fileChooser.setFileFilter(filter);
-		
+
 	}
 
 	/**
@@ -108,30 +107,37 @@ public class GenerateReportCommand implements Command {
 						return;
 					}
 				}
-				
-//				if (((IViewJOGL) ((InternalInterfacePostpJOGL) intFrame).getView()).getViewStateJOGL().getName().equals("untitled.igeo")) {
-//					((IViewJOGL) ((InternalInterfacePostpJOGL) intFrame).getView()).getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
-//				}
 				path = fileChooser.getSelectedFile().getPath();
 			}
 		} 
-		
-		/*******************************************************************************/
 
-		//Combinable combinable = intFrame.getCombinable();
+		/*******************************************************************************/
+		String XMLFile = ((GeneralInternalInterfacePostpJOGL) intFrame).getPath();
+
+		//Teste da classe BarDiagramsFromXML
+//		BarDiagramsFromXML bd = new BarDiagramsFromXML(XMLFile);
+//
+//		HashMap<String, ArrayList<IPoint3d>> forceDiagrams = bd.getForceDiagram("1", 0.1);
+//		HashMap<String, ArrayList<IPoint3d>> dispDiagrams = bd.getDisplacementDiagram("1", forceDiagrams);
+//		Increment deformada = bd.getDeformedShape("1", dispDiagrams);
+
+		PDFReport report = PDFReport.createInstance(XMLFile);
+		report.setPdfFile(path);
+		report.setPrintAll(true);
 		File file = fileChooser.getSelectedFile();
-		boolean generated = Report.getReport(file, path, dataStructure);
-		if (!generated) {
-			System.out.println("ERRO! ERRO! ERRO! RELATÓRIO NÃO GERADO! ERRO! ERRO! ERRO!");
-			file.delete();
-		} else {
+		try {
+			report.create();
 			File tempFile = new File(path.split(path.split("/")[path.split("/").length - 1].split(".pdf")[0])[0] + path.split("/")[path.split("/").length - 1].split(".pdf")[0] + "-temp.pdf");
 			tempFile.delete();
+		} catch (Exception e) {
+			System.out.println("ERROR: RELATÓRIO NÃO GERADO!");
+			file.delete();
+			e.printStackTrace();
 		}
-		
+
 		/*******************************************************************************/
 	}
-	
+
 	/** Impossible to undo - not implemented. */
 	public void undo() {
 	}

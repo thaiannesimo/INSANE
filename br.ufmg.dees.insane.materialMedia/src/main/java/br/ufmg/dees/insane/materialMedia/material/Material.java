@@ -31,6 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.util.documentation.Documentable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
@@ -39,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Marcos Fonseca, Jamile Fuina, Flavio Fonseca
  * @since 04/05/2005, last modified June 2008
  */
-public abstract class Material implements Serializable {
+public abstract class Material implements Serializable, Documentable {
 
 	private static final long serialVersionUID = 1L;
 	
@@ -285,4 +286,20 @@ public abstract class Material implements Serializable {
 		this.materialValues = materialValues;
 	}
 
+	/**
+	 * Returns a list with all documentable (that implements interface Documentable) materials.
+	 * @return A list with all instanciable (that implements interface Documentable) materials.
+	 */
+	public static ArrayList<Material> getDocumentables() {
+		ArrayList<Material> dmats = new ArrayList<Material>();
+		dmats.add(new FMBMCarreiraIngraffea());
+		dmats.add(new LinearElasticIsotropic());
+		return dmats;
+	}
+	
+
+	/** {@inheritDoc} */
+	public HashMap<String, String> getDocument() {
+		return null;
+	}
 }

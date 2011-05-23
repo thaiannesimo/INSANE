@@ -759,7 +759,11 @@ public class IVector implements Serializable, Cloneable {
 				for (int i = 0; i < rows; i++) {
 					answer.setElement(this.size + i, follower.getElement(i));
 				}
-
+				/**
+				 * Places the vector values into this column matrix.
+				 * @return The column matrix containing the vector (but not modified)
+				 */
+				
 				this.setSize(this.getSize() + rows);
 			}
 		}
@@ -880,6 +884,25 @@ public class IVector implements Serializable, Cloneable {
 		aux.lud(lu, p);
 		coeficients.ludBackSolve(lu, this, p);
 		return (coeficients);
+	}
+
+	/**
+	 * Expands this vector adding the given vector at its end.
+	 * @param v A given vector to be add at the end of this vector
+	 */
+	public void expands(IVector v) {
+		int initialSize = this.getSize();
+		int finalSize = initialSize + v.getSize();
+		IVector fVector = new IVector(finalSize);
+		for (int i = 0; i < this.getSize(); i++) {
+			fVector.setElement(i, this.getElement(i));
+		}
+		
+		for (int i = 0; i < v.getSize(); i++) {
+			fVector.setElement(initialSize + i, v.getElement(i));
+		}
+		this.setSize(finalSize);
+		this.vector = fVector.getVector();
 	}
 
 }

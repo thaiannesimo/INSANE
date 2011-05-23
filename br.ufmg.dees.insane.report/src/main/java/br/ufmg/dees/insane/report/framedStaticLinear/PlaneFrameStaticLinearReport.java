@@ -31,19 +31,13 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Locale;
 
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.parser.combinations.Combinable;
+import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.report.Report;
-import br.ufmg.dees.insane.util.loads.DomainLineLoad;
-import br.ufmg.dees.insane.util.loads.Loading;
-import br.ufmg.dees.insane.util.loads.PointLoad;
-import br.ufmg.dees.insane.util.loads.DomainPontualLoad;
 
 import com.itextpdf.text.BaseColor;
 import com.itextpdf.text.Chunk;
@@ -51,10 +45,10 @@ import com.itextpdf.text.Document;
 import com.itextpdf.text.DocumentException;
 import com.itextpdf.text.Element;
 import com.itextpdf.text.Font;
+import com.itextpdf.text.Font.FontFamily;
 import com.itextpdf.text.Paragraph;
 import com.itextpdf.text.Phrase;
 import com.itextpdf.text.Rectangle;
-import com.itextpdf.text.Font.FontFamily;
 import com.itextpdf.text.pdf.BaseFont;
 import com.itextpdf.text.pdf.ColumnText;
 import com.itextpdf.text.pdf.PdfContentByte;
@@ -83,7 +77,7 @@ public class PlaneFrameStaticLinearReport extends Report {
 	 * @param combinable The Combinable
 	 * @param activeLoadCombination The active Load Combination label
 	 */
-	public PlaneFrameStaticLinearReport(File file, String path, HalfEdgeDataStructure dataStructure) {
+	public PlaneFrameStaticLinearReport(File file, String path, Model dataStructure) {
 		super.setFile(file);
 		super.setPath(path);
 		super.setDataStructure(dataStructure);
@@ -142,12 +136,12 @@ public class PlaneFrameStaticLinearReport extends Report {
 			tableMat.setWidthPercentage(4 * 16);
 			tableMat.setHeaderRows(1);
 			
-			for (int i = 0; i < super.getCombinable().getMaterialsKeys().size(); i++) {
-				HashMap<String, Double> map = super.getCombinable().getMaterialValues(super.getCombinable().getMaterialsKeys().get(i));
-				tableMat.addCell(getCell(super.getCombinable().getMaterialsKeys().get(i)));
-				tableMat.addCell(getCell(nfS.format(map.get(Material.ELASTICITY)) + ""));
-				tableMat.addCell(getCell(nf3.format(map.get(Material.SHEAR_MODULUS)) + ""));
-				tableMat.addCell(getCell(nf2.format(map.get(Material.POISSON)) + ""));
+			for (int i = 0; i < super.getDataStructure().getMaterialsList().size(); i++) {
+				Material mat = super.getDataStructure().getMaterialsList().get(i);
+				tableMat.addCell(getCell(mat.getLabel()));
+				tableMat.addCell(getCell(nfS.format(mat.getMaterialValues(Material.ELASTICITY)) + ""));
+				tableMat.addCell(getCell(nfS.format(mat.getMaterialValues(Material.SHEAR_MODULUS)) + ""));
+				tableMat.addCell(getCell(nfS.format(mat.getMaterialValues(Material.POISSON)) + ""));
 			}
 			
 			inputInfo.add(tableMat);
@@ -167,12 +161,12 @@ public class PlaneFrameStaticLinearReport extends Report {
 			tableCSs.setWidthPercentage(4 * 16);
 			tableCSs.setHeaderRows(1);
 			
-			for (int i = 0; i < super.getCombinable().getDegenerationsKeys().size(); i++) {
-				HashMap<String, Double> map = super.getCombinable().getDegenerationValues(super.getCombinable().getDegenerationsKeys().get(i));
-				tableCSs.addCell(getCell(super.getCombinable().getDegenerationsKeys().get(i)));
-				tableCSs.addCell(getCell(nfS.format(map.get(Degeneration.INERTIA_Z)) + ""));
-				tableCSs.addCell(getCell(nfS.format(map.get(Degeneration.AREA)) + ""));
-				tableCSs.addCell(getCell(super.getCombinable().getMaterialKey(((Degeneration) super.getCombinable().getDegenerationsMap().get(super.getCombinable().getDegenerationsKeys().get(i))).getMaterial())));
+			for (int i = 0; i < super.getDataStructure().getDegenerationsList().size(); i++) {
+				Degeneration dg = super.getDataStructure().getDegenerationsList().get(i);
+				tableCSs.addCell(getCell(dg.getLabel()));
+				tableCSs.addCell(getCell(nfS.format(dg.getDegenerationValues().get(Degeneration.INERTIA_Z)) + ""));
+				tableCSs.addCell(getCell(nfS.format(dg.getDegenerationValues().get(Degeneration.AREA)) + ""));
+				tableCSs.addCell(getCell(dg.getMaterial().getLabel() + ""));
 			}
 			
 			inputInfo.add(tableCSs);
@@ -193,12 +187,12 @@ public class PlaneFrameStaticLinearReport extends Report {
 			tableNodes.setWidthPercentage(5 * 16);
 			tableNodes.setHeaderRows(1);
 			
-			for (int i = 0; i < super.getDataStructure().getVertices().size(); i++) {
-				tableNodes.addCell(getCell(super.getDataStructure().getVertices().get(i).getId()));
-				tableNodes.addCell(getCell(nf3.format(super.getDataStructure().getVertices().get(i).getCoords().getX()) + ""));
-				tableNodes.addCell(getCell(nf3.format(super.getDataStructure().getVertices().get(i).getCoords().getY()) + ""));
-				tableNodes.addCell(getCell(nf3.format(super.getDataStructure().getVertices().get(i).getCoords().getZ()) + ""));
-				//tableNodes.addCell(getCell(nf.format(super.getDataStructure().getVertices().get(i).getValue("ANGLE-X")) + "");
+			for (int i = 0; i < super.getDataStructure().getNodesList().size(); i++) {
+				tableNodes.addCell(getCell(super.getDataStructure().getNodesList().get(i).getLabel()));
+				tableNodes.addCell(getCell(nf3.format(super.getDataStructure().getNodesList().get(i).getPoint().getX()) + ""));
+				tableNodes.addCell(getCell(nf3.format(super.getDataStructure().getNodesList().get(i).getPoint().getY()) + ""));
+				tableNodes.addCell(getCell(nf3.format(super.getDataStructure().getNodesList().get(i).getPoint().getZ()) + ""));
+				//tableNodes.addCell(getCell(nf.format(super.getDataStructure().getNodesList().get(i).getValue("ANGLE-X")) + "");
 				tableNodes.addCell(getCell("0,000"));
 			}
 			
@@ -219,193 +213,194 @@ public class PlaneFrameStaticLinearReport extends Report {
 			tableElements.setWidthPercentage(4 * 16);
 			tableElements.setHeaderRows(1);
 			
-			for (int i = 0; i < super.getDataStructure().getFaces().size(); i++) {
-				tableElements.addCell(getCell(((ArrayList<String>) super.getDataStructure().getFaces().get(i).getValue("Incidence")).get(0) + "-"
-						+ ((ArrayList<String>) super.getDataStructure().getFaces().get(i).getValue("Incidence")).get(1)));
-				tableElements.addCell(getCell(((ArrayList<String>) super.getDataStructure().getFaces().get(i).getValue("Incidence")).get(0)));
-				tableElements.addCell(getCell(((ArrayList<String>) super.getDataStructure().getFaces().get(i).getValue("Incidence")).get(1)));
-				tableElements.addCell(getCell((String) super.getDataStructure().getFaces().get(i).getValue("DEGENERATION")));
+			for (int i = 0; i < super.getDataStructure().getElementsList().size(); i++) {
+				tableElements.addCell(super.getDataStructure().getElementsList().get(i).getIncidence().get(0).getLabel() +"-"
+						+super.getDataStructure().getElementsList().get(i).getIncidence().get(1).getLabel());
+				tableElements.addCell(super.getDataStructure().getElementsList().get(i).getIncidence().get(0).getLabel());
+				tableElements.addCell(super.getDataStructure().getElementsList().get(i).getIncidence().get(1).getLabel());
+				tableElements.addCell(super.getDataStructure().getElementsList().get(i).getDegenerations().get(0).getLabel());
+				
 			}
 			
 			inputInfo.add(tableElements);
 			inputInfo.add(Chunk.NEWLINE);
 			
 			// Releases
-			Chunk inputReleases = new Chunk("Liberações nas Extremidades dos Elementos"); // 0 spaces
-			inputReleases.setFont(super.getFont("bold"));
-			
-			PdfPTable tableReleases = new PdfPTable(7);
-			tableReleases.addCell(getEmptyCell());
-			tableReleases.addCell(getCell("Nó inicial", true, 3));
-			tableReleases.addCell(getCell("Nó final", true, 3));
-			tableReleases.addCell(getCell("Elemento", true));
-			tableReleases.addCell(getCell("Dx", true));
-			tableReleases.addCell(getCell("Dy", true));
-			tableReleases.addCell(getCell("Rz", true));
-			tableReleases.addCell(getCell("Dx", true));
-			tableReleases.addCell(getCell("Dy", true));
-			tableReleases.addCell(getCell("Rz", true));
-			tableReleases.setHorizontalAlignment(Element.ALIGN_LEFT);
-			tableReleases.setWidthPercentage(7 * 14);
-			tableReleases.setHeaderRows(2);
-			
-			for (int i = 0; i < super.getDataStructure().getFaces().size(); i++) {
-				String ini = ((ArrayList<String>) super.getDataStructure().getFaces().get(i).getValue("Incidence")).get(0) + "";
-				String end = ((ArrayList<String>) super.getDataStructure().getFaces().get(i).getValue("Incidence")).get(1) + "";
-				
-				boolean dxi = Boolean.parseBoolean(super.getDataStructure().getVertex(ini).getValue("LIBERATIONS-Dx") + "");
-				boolean dyi = Boolean.parseBoolean(super.getDataStructure().getVertex(ini).getValue("LIBERATIONS-Dy") + "");
-				boolean rzi = Boolean.parseBoolean(super.getDataStructure().getVertex(ini).getValue("LIBERATIONS-Rz") + "");
-				
-				boolean dxf = Boolean.parseBoolean(super.getDataStructure().getVertex(end).getValue("LIBERATIONS-Dx") + "");
-				boolean dyf = Boolean.parseBoolean(super.getDataStructure().getVertex(end).getValue("LIBERATIONS-Dy") + "");
-				boolean rzf = Boolean.parseBoolean(super.getDataStructure().getVertex(end).getValue("LIBERATIONS-Rz") + "");
-				
-				if (dxi || dyi || rzi || dxf || dyf || rzf) {
-					tableReleases.addCell(getCell(super.getDataStructure().getFaces().get(i).getId()));
-					tableReleases.addCell(getCell(dxi + ""));
-					tableReleases.addCell(getCell(dyi + ""));
-					tableReleases.addCell(getCell(rzi + ""));
-					tableReleases.addCell(getCell(dxf + ""));
-					tableReleases.addCell(getCell(dyf + ""));
-					tableReleases.addCell(getCell(rzf + ""));
-				}
-			}
-			
-			if (tableReleases.getRows().size() > 2) {
-				inputInfo.add(inputReleases);
-				inputInfo.add(tableReleases);
-				inputInfo.add(Chunk.NEWLINE);
-			}
-			
-			// Nodal Restraints
-			Chunk inputRestraints = new Chunk("Restrições Nodais"); // 0 spaces
-			inputRestraints.setFont(super.getFont("bold"));
-			
-			PdfPTable tableRestraints = new PdfPTable(4);
-			tableRestraints.addCell(getCell("Nó", true));
-			tableRestraints.addCell(getCell("Dx", true));
-			tableRestraints.addCell(getCell("Dy", true));
-			tableRestraints.addCell(getCell("Rz", true));
-			tableRestraints.setHorizontalAlignment(Element.ALIGN_LEFT);
-			tableRestraints.setWidthPercentage(4 * 14);
-			tableRestraints.setHeaderRows(1);
-			
-			for (int i = 0; i < super.getDataStructure().getVertices().size(); i++) {
-				boolean dx = Boolean.parseBoolean(super.getDataStructure().getVertices().get(i).getValue("RESTRAINTS-Dx") + "");
-				boolean dy = Boolean.parseBoolean(super.getDataStructure().getVertices().get(i).getValue("RESTRAINTS-Dy") + "");
-				boolean rz = Boolean.parseBoolean(super.getDataStructure().getVertices().get(i).getValue("RESTRAINTS-Rz") + "");
-				
-				if (dx || dy || rz) {
-					tableRestraints.addCell(getCell(super.getDataStructure().getVertices().get(i).getId()));
-					tableRestraints.addCell(getCell(dx + ""));
-					tableRestraints.addCell(getCell(dy + ""));
-					tableRestraints.addCell(getCell(rz + ""));
-				}
-			}
-
-			if (tableRestraints.getRows().size() > 1) {
-				inputInfo.add(inputRestraints);
-				inputInfo.add(tableRestraints);
-				inputInfo.add(Chunk.NEWLINE);
-			}
-			
-			// Nodal Springs
-			Chunk inputSprings = new Chunk("Molas"); // 0 spaces
-			inputSprings.setFont(super.getFont("bold"));
-			
-			PdfPTable tableSprings = new PdfPTable(4);
-			tableSprings.addCell(getCell("Nó", true));
-			tableSprings.addCell(getCell("Dx", true));
-			tableSprings.addCell(getCell("Dy", true));
-			tableSprings.addCell(getCell("Rz", true));
-			tableSprings.setHorizontalAlignment(Element.ALIGN_LEFT);
-			tableSprings.setWidthPercentage(4 * 14);
-			tableSprings.setHeaderRows(1);
-			
-			for (int i = 0; i < super.getDataStructure().getVertices().size(); i++) {
-				double dx = Double.parseDouble(super.getDataStructure().getVertices().get(i).getValue("Nodal Stiffness-Dx") + "");
-				double dy = Double.parseDouble(super.getDataStructure().getVertices().get(i).getValue("Nodal Stiffness-Dy") + "");
-				double rz = Double.parseDouble(super.getDataStructure().getVertices().get(i).getValue("Nodal Stiffness-Rz") + "");
-				
-				if (dx != 0.0 || dy != 0.0 || rz != 0.0) {
-					tableSprings.addCell(getCell(super.getDataStructure().getVertices().get(i).getId()));
-					tableSprings.addCell(getCell(nfS.format(dx)));
-					tableSprings.addCell(getCell(nfS.format(dy)));
-					tableSprings.addCell(getCell(nfS.format(rz)));
-				}
-			}
-
-			if (tableSprings.getRows().size() > 1) {
-				inputInfo.add(inputSprings);
-				inputInfo.add(tableSprings);
-				inputInfo.add(Chunk.NEWLINE);
-			}
-			
-			// Nodal Pre-displacements
-			Chunk inputPreDisp = new Chunk("Deslocamentos Prescritos"); // 0 spaces
-			inputPreDisp.setFont(super.getFont("bold"));
-			
-			PdfPTable tablePreDisp = new PdfPTable(4);
-			tablePreDisp.addCell(getCell("Nó", true));
-			tablePreDisp.addCell(getCell("Dx", true));
-			tablePreDisp.addCell(getCell("Dy", true));
-			tablePreDisp.addCell(getCell("Rz", true));
-			tablePreDisp.setHorizontalAlignment(Element.ALIGN_LEFT);
-			tablePreDisp.setWidthPercentage(4 * 14);
-			tablePreDisp.setHeaderRows(1);
-			
-			for (int i = 0; i < super.getDataStructure().getVertices().size(); i++) {
-				double dx = Double.parseDouble(super.getDataStructure().getVertices().get(i).getValue("Prescribed Displacement-Dx") + "");
-				double dy = Double.parseDouble(super.getDataStructure().getVertices().get(i).getValue("Prescribed Displacement-Dy") + "");
-				double rz = Double.parseDouble(super.getDataStructure().getVertices().get(i).getValue("Prescribed Displacement-Rz") + "");
-				
-				if (dx != 0.0 || dy != 0.0 || rz != 0.0) {
-					tablePreDisp.addCell(getCell(super.getDataStructure().getVertices().get(i).getId()));
-					tablePreDisp.addCell(getCell(nfS.format(dx)));
-					tablePreDisp.addCell(getCell(nfS.format(dy)));
-					tablePreDisp.addCell(getCell(nfS.format(rz)));
-				}
-			}
-
-			if (tablePreDisp.getRows().size() > 1) {
-				inputInfo.add(inputPreDisp);
-				inputInfo.add(tablePreDisp);
-				inputInfo.add(Chunk.NEWLINE);
-			}
-			
-			// Nodal Angles
-			Chunk inputAngles = new Chunk("Ângulos Nodais"); // 0 spaces
-			inputAngles.setFont(super.getFont("bold"));
-			
-			PdfPTable tableAngles = new PdfPTable(4);
-			tableAngles.addCell(getCell("Nó", true));
-			tableAngles.addCell(getCell("X/x", true));
-			tableAngles.addCell(getCell("Y/y", true));
-			tableAngles.addCell(getCell("Z/z", true));
-			tableAngles.setHorizontalAlignment(Element.ALIGN_LEFT);
-			tableAngles.setWidthPercentage(4 * 16);
-			tableAngles.setHeaderRows(1);
-			
-			for (int i = 0; i < super.getDataStructure().getVertices().size(); i++) {
-				//double dx = Double.parseDouble(super.getDataStructure().getVertices().get(i).getValue("ANGLE-X") + "");
-				//double dy = Double.parseDouble(super.getDataStructure().getVertices().get(i).getValue("ANGLE-Y") + "");
-				//double rz = Double.parseDouble(super.getDataStructure().getVertices().get(i).getValue("ANGLE-Z") + "");
-				//
-				//if (dx != 0.0 || dy != 0.0 || rz != 0.0) {
-				//	tableAngles.addCell(getCell(super.getDataStructure().getVertices().get(i).getId()));
-				//	tableAngles.addCell(getCell(nf3.format(dx)));
-				//	tableAngles.addCell(getCell(nf3.format(dy)));
-				//	tableAngles.addCell(getCell(nf3.format(rz)));
-				//}
-			}
-
-			if (tableAngles.getRows().size() > 1) {
-				inputInfo.add(inputAngles);
-				inputInfo.add(tableAngles);
-				inputInfo.add(Chunk.NEWLINE);
-			}
-
+//			Chunk inputReleases = new Chunk("Liberações nas Extremidades dos Elementos"); // 0 spaces
+//			inputReleases.setFont(super.getFont("bold"));
+//			
+//			PdfPTable tableReleases = new PdfPTable(7);
+//			tableReleases.addCell(getEmptyCell());
+//			tableReleases.addCell(getCell("Nó inicial", true, 3));
+//			tableReleases.addCell(getCell("Nó final", true, 3));
+//			tableReleases.addCell(getCell("Elemento", true));
+//			tableReleases.addCell(getCell("Dx", true));
+//			tableReleases.addCell(getCell("Dy", true));
+//			tableReleases.addCell(getCell("Rz", true));
+//			tableReleases.addCell(getCell("Dx", true));
+//			tableReleases.addCell(getCell("Dy", true));
+//			tableReleases.addCell(getCell("Rz", true));
+//			tableReleases.setHorizontalAlignment(Element.ALIGN_LEFT);
+//			tableReleases.setWidthPercentage(7 * 14);
+//			tableReleases.setHeaderRows(2);
+//			
+//			for (int i = 0; i < super.getDataStructure().getElementsList().size(); i++) {
+//				String ini = ((ArrayList<String>) super.getDataStructure().getElementsList().get(i).getValue("Incidence")).get(0) + "";
+//				String end = ((ArrayList<String>) super.getDataStructure().getElementsList().get(i).getValue("Incidence")).get(1) + "";
+//				
+//				boolean dxi = Boolean.parseBoolean(super.getDataStructure().getVertex(ini).getValue("LIBERATIONS-Dx") + "");
+//				boolean dyi = Boolean.parseBoolean(super.getDataStructure().getVertex(ini).getValue("LIBERATIONS-Dy") + "");
+//				boolean rzi = Boolean.parseBoolean(super.getDataStructure().getVertex(ini).getValue("LIBERATIONS-Rz") + "");
+//				
+//				boolean dxf = Boolean.parseBoolean(super.getDataStructure().getVertex(end).getValue("LIBERATIONS-Dx") + "");
+//				boolean dyf = Boolean.parseBoolean(super.getDataStructure().getVertex(end).getValue("LIBERATIONS-Dy") + "");
+//				boolean rzf = Boolean.parseBoolean(super.getDataStructure().getVertex(end).getValue("LIBERATIONS-Rz") + "");
+//				
+//				if (dxi || dyi || rzi || dxf || dyf || rzf) {
+//					tableReleases.addCell(getCell(super.getDataStructure().getElementsList().get(i).getId()));
+//					tableReleases.addCell(getCell(dxi + ""));
+//					tableReleases.addCell(getCell(dyi + ""));
+//					tableReleases.addCell(getCell(rzi + ""));
+//					tableReleases.addCell(getCell(dxf + ""));
+//					tableReleases.addCell(getCell(dyf + ""));
+//					tableReleases.addCell(getCell(rzf + ""));
+//				}
+//			}
+//			
+//			if (tableReleases.getRows().size() > 2) {
+//				inputInfo.add(inputReleases);
+//				inputInfo.add(tableReleases);
+//				inputInfo.add(Chunk.NEWLINE);
+//			}
+//			
+//			// Nodal Restraints
+//			Chunk inputRestraints = new Chunk("Restrições Nodais"); // 0 spaces
+//			inputRestraints.setFont(super.getFont("bold"));
+//			
+//			PdfPTable tableRestraints = new PdfPTable(4);
+//			tableRestraints.addCell(getCell("Nó", true));
+//			tableRestraints.addCell(getCell("Dx", true));
+//			tableRestraints.addCell(getCell("Dy", true));
+//			tableRestraints.addCell(getCell("Rz", true));
+//			tableRestraints.setHorizontalAlignment(Element.ALIGN_LEFT);
+//			tableRestraints.setWidthPercentage(4 * 14);
+//			tableRestraints.setHeaderRows(1);
+//			
+//			for (int i = 0; i < super.getDataStructure().getNodesList().size(); i++) {
+//				boolean dx = Boolean.parseBoolean(super.getDataStructure().getNodesList().get(i).getValue("RESTRAINTS-Dx") + "");
+//				boolean dy = Boolean.parseBoolean(super.getDataStructure().getNodesList().get(i).getValue("RESTRAINTS-Dy") + "");
+//				boolean rz = Boolean.parseBoolean(super.getDataStructure().getNodesList().get(i).getValue("RESTRAINTS-Rz") + "");
+//				
+//				if (dx || dy || rz) {
+//					tableRestraints.addCell(getCell(super.getDataStructure().getNodesList().get(i).getId()));
+//					tableRestraints.addCell(getCell(dx + ""));
+//					tableRestraints.addCell(getCell(dy + ""));
+//					tableRestraints.addCell(getCell(rz + ""));
+//				}
+//			}
+//
+//			if (tableRestraints.getRows().size() > 1) {
+//				inputInfo.add(inputRestraints);
+//				inputInfo.add(tableRestraints);
+//				inputInfo.add(Chunk.NEWLINE);
+//			}
+//			
+//			// Nodal Springs
+//			Chunk inputSprings = new Chunk("Molas"); // 0 spaces
+//			inputSprings.setFont(super.getFont("bold"));
+//			
+//			PdfPTable tableSprings = new PdfPTable(4);
+//			tableSprings.addCell(getCell("Nó", true));
+//			tableSprings.addCell(getCell("Dx", true));
+//			tableSprings.addCell(getCell("Dy", true));
+//			tableSprings.addCell(getCell("Rz", true));
+//			tableSprings.setHorizontalAlignment(Element.ALIGN_LEFT);
+//			tableSprings.setWidthPercentage(4 * 14);
+//			tableSprings.setHeaderRows(1);
+//			
+//			for (int i = 0; i < super.getDataStructure().getNodesList().size(); i++) {
+//				double dx = Double.parseDouble(super.getDataStructure().getNodesList().get(i).getValue("Nodal Stiffness-Dx") + "");
+//				double dy = Double.parseDouble(super.getDataStructure().getNodesList().get(i).getValue("Nodal Stiffness-Dy") + "");
+//				double rz = Double.parseDouble(super.getDataStructure().getNodesList().get(i).getValue("Nodal Stiffness-Rz") + "");
+//				
+//				if (dx != 0.0 || dy != 0.0 || rz != 0.0) {
+//					tableSprings.addCell(getCell(super.getDataStructure().getNodesList().get(i).getId()));
+//					tableSprings.addCell(getCell(nfS.format(dx)));
+//					tableSprings.addCell(getCell(nfS.format(dy)));
+//					tableSprings.addCell(getCell(nfS.format(rz)));
+//				}
+//			}
+//
+//			if (tableSprings.getRows().size() > 1) {
+//				inputInfo.add(inputSprings);
+//				inputInfo.add(tableSprings);
+//				inputInfo.add(Chunk.NEWLINE);
+//			}
+//			
+//			// Nodal Pre-displacements
+//			Chunk inputPreDisp = new Chunk("Deslocamentos Prescritos"); // 0 spaces
+//			inputPreDisp.setFont(super.getFont("bold"));
+//			
+//			PdfPTable tablePreDisp = new PdfPTable(4);
+//			tablePreDisp.addCell(getCell("Nó", true));
+//			tablePreDisp.addCell(getCell("Dx", true));
+//			tablePreDisp.addCell(getCell("Dy", true));
+//			tablePreDisp.addCell(getCell("Rz", true));
+//			tablePreDisp.setHorizontalAlignment(Element.ALIGN_LEFT);
+//			tablePreDisp.setWidthPercentage(4 * 14);
+//			tablePreDisp.setHeaderRows(1);
+//			
+//			for (int i = 0; i < super.getDataStructure().getNodesList().size(); i++) {
+//				double dx = Double.parseDouble(super.getDataStructure().getNodesList().get(i).getValue("Prescribed Displacement-Dx") + "");
+//				double dy = Double.parseDouble(super.getDataStructure().getNodesList().get(i).getValue("Prescribed Displacement-Dy") + "");
+//				double rz = Double.parseDouble(super.getDataStructure().getNodesList().get(i).getValue("Prescribed Displacement-Rz") + "");
+//				
+//				if (dx != 0.0 || dy != 0.0 || rz != 0.0) {
+//					tablePreDisp.addCell(getCell(super.getDataStructure().getNodesList().get(i).getId()));
+//					tablePreDisp.addCell(getCell(nfS.format(dx)));
+//					tablePreDisp.addCell(getCell(nfS.format(dy)));
+//					tablePreDisp.addCell(getCell(nfS.format(rz)));
+//				}
+//			}
+//
+//			if (tablePreDisp.getRows().size() > 1) {
+//				inputInfo.add(inputPreDisp);
+//				inputInfo.add(tablePreDisp);
+//				inputInfo.add(Chunk.NEWLINE);
+//			}
+//			
+//			// Nodal Angles
+//			Chunk inputAngles = new Chunk("Ângulos Nodais"); // 0 spaces
+//			inputAngles.setFont(super.getFont("bold"));
+//			
+//			PdfPTable tableAngles = new PdfPTable(4);
+//			tableAngles.addCell(getCell("Nó", true));
+//			tableAngles.addCell(getCell("X/x", true));
+//			tableAngles.addCell(getCell("Y/y", true));
+//			tableAngles.addCell(getCell("Z/z", true));
+//			tableAngles.setHorizontalAlignment(Element.ALIGN_LEFT);
+//			tableAngles.setWidthPercentage(4 * 16);
+//			tableAngles.setHeaderRows(1);
+//			
+//			for (int i = 0; i < super.getDataStructure().getNodesList().size(); i++) {
+//				//double dx = Double.parseDouble(super.getDataStructure().getNodesList().get(i).getValue("ANGLE-X") + "");
+//				//double dy = Double.parseDouble(super.getDataStructure().getNodesList().get(i).getValue("ANGLE-Y") + "");
+//				//double rz = Double.parseDouble(super.getDataStructure().getNodesList().get(i).getValue("ANGLE-Z") + "");
+//				//
+//				//if (dx != 0.0 || dy != 0.0 || rz != 0.0) {
+//				//	tableAngles.addCell(getCell(super.getDataStructure().getNodesList().get(i).getId()));
+//				//	tableAngles.addCell(getCell(nf3.format(dx)));
+//				//	tableAngles.addCell(getCell(nf3.format(dy)));
+//				//	tableAngles.addCell(getCell(nf3.format(rz)));
+//				//}
+//			}
+//
+//			if (tableAngles.getRows().size() > 1) {
+//				inputInfo.add(inputAngles);
+//				inputInfo.add(tableAngles);
+//				inputInfo.add(Chunk.NEWLINE);
+//			}
+//
 			// adding the Input Data to the document
 			Paragraph inputInfoP = new Paragraph(inputInfo);
 			inputInfoP.setSpacingBefore(5);
@@ -509,8 +504,8 @@ public class PlaneFrameStaticLinearReport extends Report {
 //								double mz = load.getLoads().getPointValue(2);
 //								
 //								if (fx != 0.0 || fy != 0.0 || mz != 0.0) {
-//									tableConcentratedLoads.addCell(getCell(((ArrayList<String>) super.getDataStructure().getFaces().get(j).getValue("Incidence")).get(0) + "-"
-//											+ ((ArrayList<String>) super.getDataStructure().getFaces().get(j).getValue("Incidence")).get(1)));
+//									tableConcentratedLoads.addCell(getCell(((ArrayList<String>) super.getDataStructure().getElementsList().get(j).getValue("Incidence")).get(0) + "-"
+//											+ ((ArrayList<String>) super.getDataStructure().getElementsList().get(j).getValue("Incidence")).get(1)));
 //									tableConcentratedLoads.addCell(getCell(nf3.format(a)));
 //									tableConcentratedLoads.addCell(getCell(nf3.format(fx)));
 //									tableConcentratedLoads.addCell(getCell(nf3.format(fy)));
@@ -573,8 +568,8 @@ public class PlaneFrameStaticLinearReport extends Report {
 //							double mzB = loadA.getLoads().getPointValue(2);
 //							
 //							if (fxA != 0.0 || fyA != 0.0 || mzA != 0.0 || fxB != 0.0 || fyB != 0.0 || mzB != 0.0) {
-//								tableDistributedLoads.addCell(getCell(((ArrayList<String>) super.getDataStructure().getFaces().get(j).getValue("Incidence")).get(0) + "-"
-//										+ ((ArrayList<String>) super.getDataStructure().getFaces().get(j).getValue("Incidence")).get(1)));
+//								tableDistributedLoads.addCell(getCell(((ArrayList<String>) super.getDataStructure().getElementsList().get(j).getValue("Incidence")).get(0) + "-"
+//										+ ((ArrayList<String>) super.getDataStructure().getElementsList().get(j).getValue("Incidence")).get(1)));
 //								tableDistributedLoads.addCell(getCell(nf3.format(a)));
 //								tableDistributedLoads.addCell(getCell(nf3.format(b)));
 //								tableDistributedLoads.addCell(getCell(nf3.format(fxA)));
@@ -607,15 +602,15 @@ public class PlaneFrameStaticLinearReport extends Report {
 //				tableTemperatureLoads.setWidthPercentage(4 * 14);
 //				tableTemperatureLoads.setHeaderRows(1);
 //
-//				for (int j = 0; j < super.getDataStructure().getFaces().size(); j++) {
-//					if (loading.getTemperature().containsKey(super.getDataStructure().getFaces().get(j).getId())) {
-//						double ts = loading.getTemperature().get(super.getDataStructure().getFaces().get(j).getId()).getDoublePointValue().get(0);
-//						double tm = loading.getTemperature().get(super.getDataStructure().getFaces().get(j).getId()).getDoublePointValue().get(1);
-//						double ti = loading.getTemperature().get(super.getDataStructure().getFaces().get(j).getId()).getDoublePointValue().get(2);
+//				for (int j = 0; j < super.getDataStructure().getElementsList().size(); j++) {
+//					if (loading.getTemperature().containsKey(super.getDataStructure().getElementsList().get(j).getId())) {
+//						double ts = loading.getTemperature().get(super.getDataStructure().getElementsList().get(j).getId()).getDoublePointValue().get(0);
+//						double tm = loading.getTemperature().get(super.getDataStructure().getElementsList().get(j).getId()).getDoublePointValue().get(1);
+//						double ti = loading.getTemperature().get(super.getDataStructure().getElementsList().get(j).getId()).getDoublePointValue().get(2);
 //						
 //						if (ts != 0.0 || tm != 0.0 || ti != 0.0) {
-//							tableTemperatureLoads.addCell(getCell(((ArrayList<String>) super.getDataStructure().getFaces().get(j).getValue("Incidence")).get(0) + "-"
-//									+ ((ArrayList<String>) super.getDataStructure().getFaces().get(j).getValue("Incidence")).get(1)));
+//							tableTemperatureLoads.addCell(getCell(((ArrayList<String>) super.getDataStructure().getElementsList().get(j).getValue("Incidence")).get(0) + "-"
+//									+ ((ArrayList<String>) super.getDataStructure().getElementsList().get(j).getValue("Incidence")).get(1)));
 //							tableTemperatureLoads.addCell(getCell(nf3.format(ts)));
 //							tableTemperatureLoads.addCell(getCell(nf3.format(tm)));
 //							tableTemperatureLoads.addCell(getCell(nf3.format(ti)));
@@ -648,18 +643,18 @@ public class PlaneFrameStaticLinearReport extends Report {
 //				tablePreStrainsLoads.setWidthPercentage(7 * 14);
 //				tablePreStrainsLoads.setHeaderRows(2);
 //
-//				for (int j = 0; j < super.getDataStructure().getFaces().size(); j++) {
-//					if (loading.getPreStrains().containsKey(super.getDataStructure().getFaces().get(j).getId() + "-I") || loading.getPreStrains().containsKey(super.getDataStructure().getFaces().get(j).getId() + "-F")) {
-//						double fxi = loading.getPreStrains().get(super.getDataStructure().getFaces().get(j).getId() + "-I").getDoublePointValue().get(0);
-//						double fyi = loading.getPreStrains().get(super.getDataStructure().getFaces().get(j).getId() + "-I").getDoublePointValue().get(1);
-//						double mzi = loading.getPreStrains().get(super.getDataStructure().getFaces().get(j).getId() + "-I").getDoublePointValue().get(2);
+//				for (int j = 0; j < super.getDataStructure().getElementsList().size(); j++) {
+//					if (loading.getPreStrains().containsKey(super.getDataStructure().getElementsList().get(j).getId() + "-I") || loading.getPreStrains().containsKey(super.getDataStructure().getElementsList().get(j).getId() + "-F")) {
+//						double fxi = loading.getPreStrains().get(super.getDataStructure().getElementsList().get(j).getId() + "-I").getDoublePointValue().get(0);
+//						double fyi = loading.getPreStrains().get(super.getDataStructure().getElementsList().get(j).getId() + "-I").getDoublePointValue().get(1);
+//						double mzi = loading.getPreStrains().get(super.getDataStructure().getElementsList().get(j).getId() + "-I").getDoublePointValue().get(2);
 //						
-//						double fxf = loading.getPreStrains().get(super.getDataStructure().getFaces().get(j).getId() + "-F").getDoublePointValue().get(0);
-//						double fyf = loading.getPreStrains().get(super.getDataStructure().getFaces().get(j).getId() + "-F").getDoublePointValue().get(1);
-//						double mzf = loading.getPreStrains().get(super.getDataStructure().getFaces().get(j).getId() + "-F").getDoublePointValue().get(2);
+//						double fxf = loading.getPreStrains().get(super.getDataStructure().getElementsList().get(j).getId() + "-F").getDoublePointValue().get(0);
+//						double fyf = loading.getPreStrains().get(super.getDataStructure().getElementsList().get(j).getId() + "-F").getDoublePointValue().get(1);
+//						double mzf = loading.getPreStrains().get(super.getDataStructure().getElementsList().get(j).getId() + "-F").getDoublePointValue().get(2);
 //						
-//						tablePreStrainsLoads.addCell(getCell(((ArrayList<String>) super.getDataStructure().getFaces().get(j).getValue("Incidence")).get(0) + "-"
-//								+ ((ArrayList<String>) super.getDataStructure().getFaces().get(j).getValue("Incidence")).get(1)));
+//						tablePreStrainsLoads.addCell(getCell(((ArrayList<String>) super.getDataStructure().getElementsList().get(j).getValue("Incidence")).get(0) + "-"
+//								+ ((ArrayList<String>) super.getDataStructure().getElementsList().get(j).getValue("Incidence")).get(1)));
 //						tablePreStrainsLoads.addCell(getCell(nf3.format(fxi)));
 //						tablePreStrainsLoads.addCell(getCell(nf3.format(fyi)));
 //						tablePreStrainsLoads.addCell(getCell(nf3.format(mzi)));
@@ -694,18 +689,18 @@ public class PlaneFrameStaticLinearReport extends Report {
 //				tableInitialEqLoads.setWidthPercentage(7 * 14);
 //				tableInitialEqLoads.setHeaderRows(2);
 //
-//				for (int j = 0; j < super.getDataStructure().getFaces().size(); j++) {
-//					if (loading.getInitialEquivalentNodalLoads().containsKey(super.getDataStructure().getFaces().get(j).getId() + "-I") || loading.getInitialEquivalentNodalLoads().containsKey(super.getDataStructure().getFaces().get(j).getId() + "-F")) {
-//						double fxi = loading.getInitialEquivalentNodalLoads().get(super.getDataStructure().getFaces().get(j).getId() + "-I").getDoublePointValue().get(0);
-//						double fyi = loading.getInitialEquivalentNodalLoads().get(super.getDataStructure().getFaces().get(j).getId() + "-I").getDoublePointValue().get(1);
-//						double mzi = loading.getInitialEquivalentNodalLoads().get(super.getDataStructure().getFaces().get(j).getId() + "-I").getDoublePointValue().get(2);
+//				for (int j = 0; j < super.getDataStructure().getElementsList().size(); j++) {
+//					if (loading.getInitialEquivalentNodalLoads().containsKey(super.getDataStructure().getElementsList().get(j).getId() + "-I") || loading.getInitialEquivalentNodalLoads().containsKey(super.getDataStructure().getElementsList().get(j).getId() + "-F")) {
+//						double fxi = loading.getInitialEquivalentNodalLoads().get(super.getDataStructure().getElementsList().get(j).getId() + "-I").getDoublePointValue().get(0);
+//						double fyi = loading.getInitialEquivalentNodalLoads().get(super.getDataStructure().getElementsList().get(j).getId() + "-I").getDoublePointValue().get(1);
+//						double mzi = loading.getInitialEquivalentNodalLoads().get(super.getDataStructure().getElementsList().get(j).getId() + "-I").getDoublePointValue().get(2);
 //						
-//						double fxf = loading.getInitialEquivalentNodalLoads().get(super.getDataStructure().getFaces().get(j).getId() + "-F").getDoublePointValue().get(0);
-//						double fyf = loading.getInitialEquivalentNodalLoads().get(super.getDataStructure().getFaces().get(j).getId() + "-F").getDoublePointValue().get(1);
-//						double mzf = loading.getInitialEquivalentNodalLoads().get(super.getDataStructure().getFaces().get(j).getId() + "-F").getDoublePointValue().get(2);
+//						double fxf = loading.getInitialEquivalentNodalLoads().get(super.getDataStructure().getElementsList().get(j).getId() + "-F").getDoublePointValue().get(0);
+//						double fyf = loading.getInitialEquivalentNodalLoads().get(super.getDataStructure().getElementsList().get(j).getId() + "-F").getDoublePointValue().get(1);
+//						double mzf = loading.getInitialEquivalentNodalLoads().get(super.getDataStructure().getElementsList().get(j).getId() + "-F").getDoublePointValue().get(2);
 //
-//						tableInitialEqLoads.addCell(getCell(((ArrayList<String>) super.getDataStructure().getFaces().get(j).getValue("Incidence")).get(0) + "-"
-//								+ ((ArrayList<String>) super.getDataStructure().getFaces().get(j).getValue("Incidence")).get(1)));
+//						tableInitialEqLoads.addCell(getCell(((ArrayList<String>) super.getDataStructure().getElementsList().get(j).getValue("Incidence")).get(0) + "-"
+//								+ ((ArrayList<String>) super.getDataStructure().getElementsList().get(j).getValue("Incidence")).get(1)));
 //						tableInitialEqLoads.addCell(getCell(nf3.format(fxi)));
 //						tableInitialEqLoads.addCell(getCell(nf3.format(fyi)));
 //						tableInitialEqLoads.addCell(getCell(nf3.format(mzi)));
@@ -764,11 +759,12 @@ public class PlaneFrameStaticLinearReport extends Report {
 			tableDisp.setWidthPercentage(4 * 14);
 			tableDisp.setHeaderRows(1);
 			
-			for (int i = 0; i < super.getDataStructure().getVertices().size(); i++) {
-				tableDisp.addCell(getCell(super.getDataStructure().getVertices().get(i).getId()));
-				tableDisp.addCell(getCell(nfS.format(super.getDataStructure().getVertices().get(i).getValue("Displacement-Dx"))));
-				tableDisp.addCell(getCell(nfS.format(super.getDataStructure().getVertices().get(i).getValue("Displacement-Dy"))));
-				tableDisp.addCell(getCell(nfS.format(super.getDataStructure().getVertices().get(i).getValue("Displacement-Rz"))));
+			for (int i = 0; i < super.getDataStructure().getNodesList().size(); i++) {
+				Node node = super.getDataStructure().getNodesList().get(i);
+				tableDisp.addCell(getCell(node.getLabel()));
+				tableDisp.addCell(getCell(nfS.format(node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(0))));
+				tableDisp.addCell(getCell(nfS.format(node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(1))));
+				tableDisp.addCell(getCell(nfS.format(node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(2))));
 			}
 			
 			outputInfo.add(tableDisp);
@@ -787,16 +783,17 @@ public class PlaneFrameStaticLinearReport extends Report {
 			tableActions.setWidthPercentage(4 * 14);
 			tableActions.setHeaderRows(1);
 			
-			for (int i = 0; i < super.getDataStructure().getVertices().size(); i++) {
-				boolean fx = Boolean.parseBoolean(super.getDataStructure().getVertices().get(i).getValue("RESTRAINTS-Dx") + "");
-				boolean fy = Boolean.parseBoolean(super.getDataStructure().getVertices().get(i).getValue("RESTRAINTS-Dy") + "");
-				boolean mz = Boolean.parseBoolean(super.getDataStructure().getVertices().get(i).getValue("RESTRAINTS-Rz") + "");
+			for (int i = 0; i < super.getDataStructure().getNodesList().size(); i++) {
+				Node node = super.getDataStructure().getNodesList().get(i);
+				boolean fx = node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(0);
+				boolean fy = node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(1);
+				boolean mz = node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(2);
 				
 				if (fx || fy || mz) {
-					tableActions.addCell(getCell(super.getDataStructure().getVertices().get(i).getId()));
-					tableActions.addCell(getCell(nf3.format(super.getDataStructure().getVertices().get(i).getValue("Unknown Force-Dx"))));
-					tableActions.addCell(getCell(nf3.format(super.getDataStructure().getVertices().get(i).getValue("Unknown Force-Dy"))));
-					tableActions.addCell(getCell(nf3.format(super.getDataStructure().getVertices().get(i).getValue("Unknown Force-Rz"))));
+					tableActions.addCell(getCell(node.getLabel()));
+					tableActions.addCell(getCell(nf3.format(node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).getDoublePointValue(0))));
+					tableActions.addCell(getCell(nf3.format(node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).getDoublePointValue(1))));
+					tableActions.addCell(getCell(nf3.format(node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).getDoublePointValue(2))));
 				}
 			}
 			
@@ -806,7 +803,7 @@ public class PlaneFrameStaticLinearReport extends Report {
 				outputInfo.add(Chunk.NEWLINE);
 			}
 			
-			// Actions on the Element's Extremities
+			//Actions on the Element's Extremities
 			Chunk outputActionsElements = new Chunk("Ações nas Extremidades dos Elementos"); // 0 spaces
 			outputActionsElements.setFont(super.getFont("bold"));
 			outputInfo.add(outputActionsElements);
@@ -826,19 +823,19 @@ public class PlaneFrameStaticLinearReport extends Report {
 			tableActionsElements.setWidthPercentage(7 * 14);
 			tableActionsElements.setHeaderRows(2);
 			
-			for (int i = 0; i < super.getDataStructure().getEdges().size(); i++) {
-				tableActionsElements.addCell(getCell(super.getDataStructure().getEdges().get(i).getVStart().getId() + "-" + super.getDataStructure().getEdges().get(i).getVEnd().getId()));
-				
-				for (int j = 0; j < super.getCombinable().getAnalysisModel().getNumberOfDualInternalVariables(); j++) {
-					String key = super.getCombinable().getAnalysisModel().getDualInternalVariablesLabels()[j] + "-i";
-					tableActionsElements.addCell(getCell(nf3.format(Double.parseDouble(super.getDataStructure().getFaces().get(i).getValue(key) + ""))));
-				}
-				
-				for (int j = 0; j < super.getCombinable().getAnalysisModel().getNumberOfDualInternalVariables(); j++) {
-					String key = super.getCombinable().getAnalysisModel().getDualInternalVariablesLabels()[j] + "-f";
-					tableActionsElements.addCell(getCell(nf3.format(Double.parseDouble(super.getDataStructure().getFaces().get(i).getValue(key) + ""))));
-				}
-			}
+//			for (int i = 0; i < super.getDataStructure().getElementsList().size(); i++) {
+//				tableActionsElements.addCell(super.getDataStructure().getElementsList().get(i).getIncidence().get(0).getLabel() +"-"
+//						+super.getDataStructure().getElementsList().get(i).getIncidence().get(1).getLabel());
+//				for (int j = 0; j < super.getDataStructure().getGlobalAnalysisModel().getNumberOfDualInternalVariables(); j++) {
+//					String key = super.getDataStructure().getGlobalAnalysisModel().getDualInternalVariablesLabels()[j] + "-i";
+//					tableActionsElements.addCell(getCell(nf3.format(Double.parseDouble(super.getDataStructure().getElementsList().get(i).getElementValues(key) + ""))));
+//				}
+//				
+//				for (int j = 0; j < super.getDataStructure().getGlobalAnalysisModel().getNumberOfDualInternalVariables(); j++) {
+//					String key = super.getDataStructure().getGlobalAnalysisModel().getDualInternalVariablesLabels()[j] + "-f";
+//					tableActionsElements.addCell(getCell(nf3.format(Double.parseDouble(super.getDataStructure().getElementsList().get(i).getElementValues(key) + ""))));
+//				}
+//			}
 			
 			for (int i = 0; i < tableActionsElements.getChunks().size(); i++) {
 				tableActionsElements.getChunks().get(i).setFont(super.getFont("table"));

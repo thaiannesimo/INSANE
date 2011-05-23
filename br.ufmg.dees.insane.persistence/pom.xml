@@ -124,6 +124,12 @@
 			<artifactId>stax-utils</artifactId>
 			<version>20060502</version>
 		</dependency>
+	  <dependency>
+      	<groupId>iText</groupId>
+      	<artifactId>iText</artifactId>
+      	<version>5.0.1</version>
+      	<type>jar</type>
+   	  </dependency>
 	</dependencies>
 
 	<!-- More Project Information -->

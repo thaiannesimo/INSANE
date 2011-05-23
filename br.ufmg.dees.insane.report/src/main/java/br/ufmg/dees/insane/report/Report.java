@@ -26,19 +26,11 @@
 
 package br.ufmg.dees.insane.report;
 
-import java.awt.AWTException;
-import java.awt.Dimension;
-import java.awt.Rectangle;
-import java.awt.Robot;
-import java.awt.Toolkit;
-import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
-
-import javax.imageio.ImageIO;
 
 import br.ufmg.dees.insane.analysisModel.Beam;
 import br.ufmg.dees.insane.analysisModel.Grid;
@@ -47,14 +39,10 @@ import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.report.framedStaticLinear.BeamStaticLinearReport;
-import br.ufmg.dees.insane.report.framedStaticLinear.GridStaticLinearReport;
 import br.ufmg.dees.insane.report.framedStaticLinear.PlaneFrameStaticLinearReport;
-import br.ufmg.dees.insane.report.framedStaticLinear.PlaneTrussStaticLinearReport;
-import br.ufmg.dees.insane.report.framedStaticLinear.SpaceFrameStaticLinearReport;
-import br.ufmg.dees.insane.report.framedStaticLinear.SpaceTrussStaticLinearReport;
 
 import com.itextpdf.text.BadElementException;
 import com.itextpdf.text.BaseColor;
@@ -62,11 +50,11 @@ import com.itextpdf.text.Chunk;
 import com.itextpdf.text.Document;
 import com.itextpdf.text.DocumentException;
 import com.itextpdf.text.Font;
+import com.itextpdf.text.Font.FontFamily;
 import com.itextpdf.text.Image;
 import com.itextpdf.text.PageSize;
 import com.itextpdf.text.Paragraph;
 import com.itextpdf.text.Phrase;
-import com.itextpdf.text.Font.FontFamily;
 import com.itextpdf.text.pdf.PdfContentByte;
 import com.itextpdf.text.pdf.PdfWriter;
 
@@ -100,7 +88,7 @@ public abstract class Report {
 	/**
 	 * The Half Edge Data Structure.
 	 */
-	private HalfEdgeDataStructure dataStructure;
+	private Model dataStructure;
 	
 	/**
 	 * The Combinable.
@@ -215,9 +203,6 @@ public abstract class Report {
 			line2.lineTo(523, 619);
 			line2.closePathStroke();
 			
-			// getting the central image
-			//printScreen("/home/users/insane/carlos/", "png");
-			
 			// the central image
 			Image centralImage = Image.getInstance(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Desktop.gif"));
 			centralImage.setAbsolutePosition(230, 320);
@@ -256,7 +241,7 @@ public abstract class Report {
 			infoNodes1.setFont(fontBold);
 			bottomInfoPh.add(infoNodes1);
 			
-			Chunk infoNodes2 = new Chunk(dataStructure.getVertices().size() + "");
+			Chunk infoNodes2 = new Chunk(dataStructure.getNodesList().size() + "");
 			infoNodes2.setFont(font);
 			bottomInfoPh.add(infoNodes2);
 			
@@ -266,7 +251,7 @@ public abstract class Report {
 			infoElem1.setFont(fontBold);
 			bottomInfoPh.add(infoElem1);
 			
-			Chunk infoElem2 = new Chunk(dataStructure.getEdges().size() + "");
+			Chunk infoElem2 = new Chunk(dataStructure.getElementsList().size() + "");
 			infoElem2.setFont(font);
 			bottomInfoPh.add(infoElem2);
 			
@@ -276,7 +261,7 @@ public abstract class Report {
 			infoMats1.setFont(fontBold);
 			bottomInfoPh.add(infoMats1);
 			
-			Chunk infoMats2 = new Chunk(combinable.getMaterialsKeys().size() + "");
+			Chunk infoMats2 = new Chunk(dataStructure.getMaterialsList().size() + "");
 			infoMats2.setFont(font);
 			bottomInfoPh.add(infoMats2);
 			
@@ -286,7 +271,7 @@ public abstract class Report {
 			infoCSs1.setFont(fontBold);
 			bottomInfoPh.add(infoCSs1);
 			
-			Chunk infoCSs2 = new Chunk(combinable.getDegenerationsKeys().size() + "");
+			Chunk infoCSs2 = new Chunk(dataStructure.getDegenerationsList().size() + "");
 			infoCSs2.setFont(font);
 			bottomInfoPh.add(infoCSs2);
 			
@@ -296,19 +281,19 @@ public abstract class Report {
 			infoAnModel1.setFont(fontBold);
 			bottomInfoPh.add(infoAnModel1);
 			
-			Chunk infoAnModel2 = new Chunk(getAnalysisModelLabel());
+			Chunk infoAnModel2 = new Chunk(dataStructure.getGlobalAnalysisModel().getLabel());
 			infoAnModel2.setFont(font);
 			bottomInfoPh.add(infoAnModel2);
 			
 			bottomInfoPh.add(Chunk.NEWLINE);
 			
-			Chunk infoLoadComb1 = new Chunk("   Combinação de Carga: "); // 3 spaces
-			infoLoadComb1.setFont(fontBold);
-			bottomInfoPh.add(infoLoadComb1);
-			
-			Chunk infoLoadComb2 = new Chunk(loadComb);
-			infoLoadComb2.setFont(font);
-			bottomInfoPh.add(infoLoadComb2);
+//			Chunk infoLoadComb1 = new Chunk("   Combinação de Carga: "); // 3 spaces
+//			infoLoadComb1.setFont(fontBold);
+//			bottomInfoPh.add(infoLoadComb1);
+//			
+//			Chunk infoLoadComb2 = new Chunk(loadComb);
+//			infoLoadComb2.setFont(font);
+//			bottomInfoPh.add(infoLoadComb2);
 			
 			Paragraph bottomInfoP = new Paragraph(bottomInfoPh);
 			bottomInfoP.setSpacingBefore(260);
@@ -324,9 +309,6 @@ public abstract class Report {
 		} catch (NullPointerException ne) {
 			System.err.println("Report - " + ne.getMessage());
 		} 
-//		catch (AWTException awte) {
-//			System.err.println("Report - " + awte.getMessage());
-//		}
 	}
 	
 	/**
@@ -387,7 +369,7 @@ public abstract class Report {
 	 * A method to set the Half Edge Data Structure.
 	 * @param dataStructure The Half Edge Data Structure
 	 */
-	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+	public void setDataStructure(Model dataStructure) {
 		this.dataStructure = dataStructure;
 	}
 	
@@ -395,7 +377,7 @@ public abstract class Report {
 	 * A method to get the Half Edge Data Structure.
 	 * @return The Half Edge Data Structure
 	 */
-	public HalfEdgeDataStructure getDataStructure() {
+	public Model getDataStructure() {
 		return dataStructure;
 	}
 	
@@ -485,20 +467,22 @@ public abstract class Report {
 	 * @param activeLoadCombination The active Load Combination label
 	 * @return true if the PDF file was correctly generated
 	 */
-	public static boolean getReport(File file, String path, HalfEdgeDataStructure dataStructure) {
-		Report report = null;
-		
-	if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("PlaneFrame")) {
-		report = new PlaneFrameStaticLinearReport(file, path, dataStructure);
-	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("PlaneTruss")) {
-	
-	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("Grid")) {
-	
-	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("Beam")) {
-	
-	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("SpaceTruss")) {
-	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("SpaceFrame")) {
-	}
+//	public static boolean getReport(File file, String path, HalfEdgeDataStructure dataStructure) {
+//		Report report = null;
+//		
+//	if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("PlaneFrame")) {
+//		report = new PlaneFrameStaticLinearReport(file, path, dataStructure);
+//	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("PlaneTruss")) {
+//	
+//	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("Grid")) {
+//	
+//	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("Beam")) {
+//	
+//	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("SpaceTruss")) {
+//	
+//	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("SpaceFrame")) {
+//		
+//	}
 		
 //		if (dataStructure.getValue(PersistenceHalfEdgeAsXML).getAnalysisModel() instanceof PlaneFrame) {
 //			report = new PlaneFrameStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
@@ -513,7 +497,15 @@ public abstract class Report {
 //		} else if (combinable.getAnalysisModel() instanceof SpaceFrame) {
 //			report = new SpaceFrameStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
 //		}
-
+//
+//		return report.composeReport();
+//	}
+	
+	public static boolean getReport(File file, String path, Model model) {
+		Report report = null;
+		if (model.getGlobalAnalysisModel() instanceof PlaneFrame) {
+			report = new PlaneFrameStaticLinearReport(file, path, model);
+		}
 		return report.composeReport();
 	}
 

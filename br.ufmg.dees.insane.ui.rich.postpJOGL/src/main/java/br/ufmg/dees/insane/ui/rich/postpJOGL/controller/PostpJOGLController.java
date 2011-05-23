@@ -71,7 +71,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	private FacesStateComposer facesStateComposer;
 	private ContoursNodalResultsComposer contoursNodalResultsComposer;
 	private ContoursElementResultsComposer contoursElementsResultsComposer;
-//	private DiagramsComposer diagramsComposer;
+	private DiagramsComposer diagramsComposer;
 	private NodalLoadsComposer nodalLoadsComposer;
 	private EdgesComposer edgesComposer;
 	private EdgesStateComposer edgesStateComposer;
@@ -132,8 +132,8 @@ public class PostpJOGLController extends ControllerJOGL {
 		contoursElementsResultsComposer = new ContoursElementResultsComposer(this.view, this.model);
 		this.addComposer(contoursElementsResultsComposer);
 
-//		diagramsComposer = new DiagramsComposer(this.view, this.model);
-//		this.addComposer(diagramsComposer);
+		diagramsComposer = new DiagramsComposer(this.view, this.model);
+		this.addComposer(diagramsComposer);
 
 		edgesComposer = new EdgesComposer(this.view, this.model);
 		this.addComposer(edgesComposer);

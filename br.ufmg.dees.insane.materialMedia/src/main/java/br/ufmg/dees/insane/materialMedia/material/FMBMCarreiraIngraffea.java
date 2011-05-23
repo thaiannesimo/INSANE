@@ -28,12 +28,26 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.util.documentation.Documentable;
+
 /** 
  * A class representing Concrete with Ingrafea tension law and Carreira compression law.
  * @author Samuel Silva Penna  
  * @since 12/06/2008
  */
-public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials implements Serializable {
+public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials implements Serializable, Documentable {
+	//XML tags
+	static public String Poisson 	 = "Poisson coeficient";
+	static public String Fc 		 = "Compressive Strength";
+	static public String Ft 		 = "Tensile Strength";
+	static public String ec			 = "Strain related to maximum compressive stress";
+	static public String et   		 = "Strain related to maximum tensile stress";
+	static public String E0 		 = "Yang Modulus";
+	static public String gf			 = "Fracture Energy";
+	static public String LC          = "Characteristic length";
+	static public String Bth  		 = "Shear retention ratio";
+	static public String Description = "\nMaterial baseado nas leis de Carreira e Ingrafea (1990). Implementado no" +
+									   "sistema por Samuel Silva Pena como parte de sua tese de doutorado.\n";
 
 	private static final long serialVersionUID = 1L;
 
@@ -90,11 +104,11 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
 
 		//Ingrafea
 		if (e11 > 0.0) {
-			
+
 			if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
 				e11 = et;
 			}
-			
+
 			if (e11 < ft / e0) {
 				x = e0;
 			}
@@ -118,7 +132,7 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
 
 		return x;
 	}
-	
+
 	/**{@inheritDoc} */
 	public double getDamageT(double e11) {
 		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
@@ -141,11 +155,11 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
 
 		//Ingrafea
 		if (e11 > 0.0) {
-			
+
 			if (Math.abs(e11 - et) <= FractureMechanicsBasedMaterials.getZERO()) {
 				e11 = et;
 			}
-			
+
 			if (e11 < ft / e0) {
 				x = 0.0;
 			}
@@ -215,7 +229,7 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
 
 		return x;
 	}
-	
+
 	/**{@inheritDoc} */
 	public double getDamageS(double e11) {
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
@@ -260,6 +274,21 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
 		}
 
 		return x;
+	}
+
+	public HashMap<String, String> getDocument(){
+		HashMap<String, String> map = new HashMap<String, String>();
+		map.put(this.getClass().getSimpleName(), FMBMCarreiraIngraffea.Description);
+		map.put("Bth", FMBMCarreiraIngraffea.Bth);
+		map.put("E0", FMBMCarreiraIngraffea.E0);
+		map.put("ec", FMBMCarreiraIngraffea.ec);
+		map.put("et", FMBMCarreiraIngraffea.et);
+		map.put("Fc", FMBMCarreiraIngraffea.Fc);
+		map.put("Ft", FMBMCarreiraIngraffea.Ft);
+		map.put("gf", FMBMCarreiraIngraffea.gf);
+		map.put("LC", FMBMCarreiraIngraffea.LC);
+		map.put("Poisson", FMBMCarreiraIngraffea.Poisson);
+		return map;
 	}
 
 }
