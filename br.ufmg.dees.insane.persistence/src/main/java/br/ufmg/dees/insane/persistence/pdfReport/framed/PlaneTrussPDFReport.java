@@ -53,11 +53,11 @@ public class PlaneTrussPDFReport extends FramedModelPDFReport {
 
 	@Override
 	public String[] getDisplacementLabels() {
-			String[] s = new String[2];
-			s[0] = "Dx";
-			s[1] = "Dy";
-			return s;
-		}
+		String[] s = new String[2];
+		s[0] = "Dx";
+		s[1] = "Dy";
+		return s;
+	}
 
 	@Override
 	public String[] getForceLabels() {

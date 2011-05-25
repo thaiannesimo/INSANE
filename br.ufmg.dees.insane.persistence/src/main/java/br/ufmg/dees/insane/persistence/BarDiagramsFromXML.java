@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
 /**
  * A class to construct force and displacement diagrams from XML file data.
- * @author Pitangueira, Roque Luiz
+ * @author Pitangueira, Roque
  * @since 15.05.2011
  * @version 1.0
  * @see IVector, PointValues, PointValueArray, OMElement
@@ -92,7 +92,7 @@ public class BarDiagramsFromXML {
 	 * @param displacementDiagrams The displacement diagrams.
 	 * @return A bar deformed shape.
 	 */
-	public  Increment getDeformedShape(String bar, HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
+	public  Increment getDeformedShape(String bar, HashMap<String, ISequence> displacementDiagrams) {
 		Increment deformedShape = null;
 		try {
 			OMElement root = PDFReportTools.readXmlFile(this.xmlFile);
@@ -110,14 +110,15 @@ public class BarDiagramsFromXML {
 		return deformedShape;
 	}
 	
+	
 	/**
 	 * Returns a bar displacement Diagrams.
 	 * @param bar The label of the bar
 	 * @param forceDiagrams The force diagrams
 	 * @return  A bar displacement Diagrams
 	 */
-	public HashMap<String, ArrayList<IPoint3d>> getDisplacementDiagram(String bar, HashMap<String, ArrayList<IPoint3d>> forceDiagrams) {
-		HashMap<String, ArrayList<IPoint3d>> dispDriagram = null;
+	public HashMap<String, ISequence> getDisplacementDiagram(String bar, HashMap<String, ISequence> forceDiagrams) {
+		HashMap<String, ISequence> dispDriagram = null;
 		try {
 			OMElement root = PDFReportTools.readXmlFile(this.xmlFile);
 			String ns = root.getNamespace().getNamespaceURI();
@@ -175,13 +176,37 @@ public class BarDiagramsFromXML {
 			OMElement materialElement = this.getOMElementByLabel(materialLabel, materialListElement);
 
 			//creates a instance of SectionProperties
-			double e = Double.parseDouble(materialElement.getFirstChildWithName(new QName(ns, "Elasticity")).getText().trim());
-			double g = Double.parseDouble(materialElement.getFirstChildWithName(new QName(ns, "ShearModulus")).getText().trim());
-			double a =  Double.parseDouble(sectionElement.getFirstChildWithName(new QName(ns, "Area")).getText().trim());
-			double ix =  Double.parseDouble(sectionElement.getFirstChildWithName(new QName(ns, "Ix")).getText().trim());
-			double iy =  Double.parseDouble(sectionElement.getFirstChildWithName(new QName(ns, "Iy")).getText().trim());
-			double iz =  Double.parseDouble(sectionElement.getFirstChildWithName(new QName(ns, "Iz")).getText().trim());
-			SectionProperties secProperties = new SectionProperties(a, ix, iy, iz, e, g);
+			OMElement elasticity = materialElement.getFirstChildWithName(new QName(ns, "Elasticity"));
+			double e = 1.0;
+			if (!(elasticity == null)) {
+				e = Double.parseDouble(elasticity.getText().trim());
+			}
+			OMElement shearModulus = materialElement.getFirstChildWithName(new QName(ns, "ShearModulus"));
+			double g = 1.0;
+			if (!(shearModulus == null)) {
+				g = Double.parseDouble(shearModulus.getText().trim());
+			}
+			OMElement area = sectionElement.getFirstChildWithName(new QName(ns, "Area"));
+			double a = 1.0;
+			if (!(area == null)) {
+				a = Double.parseDouble(area.getText().trim());
+			}
+			OMElement ix = sectionElement.getFirstChildWithName(new QName(ns, "Ix"));
+			double dix = 1.0;
+			if (!(ix == null)) {
+				dix = Double.parseDouble(ix.getText().trim());
+			}
+			OMElement iy = sectionElement.getFirstChildWithName(new QName(ns, "Iy"));
+			double diy = 1.0;
+			if (!(iy == null)) {
+				diy = Double.parseDouble(iy.getText().trim());
+			}
+			OMElement iz = sectionElement.getFirstChildWithName(new QName(ns, "Iz"));
+			double diz = 1.0;
+			if (!(iz == null)) {
+				diz = Double.parseDouble(iz.getText().trim());
+			}
+			SectionProperties secProperties = new SectionProperties(a, dix, diy, diz, e, g);
 
 			dispDriagram = barDiagram.getDisplacementDiagrams(forceDiagrams, dispVector, secProperties);
 		} catch (Exception e) {
@@ -189,113 +214,6 @@ public class BarDiagramsFromXML {
 		}
 		return dispDriagram;
 	}
-
-	/** 
-	 * 
-	 * Returns a bar Force Diagrams into a hash.
-	 * @param bar The label of the bar
-	 * @param inc The precision of the diagram related to the bar length (in percent)
-	 * @return the bar Force Diagrams.
-	 */
-	public HashMap<String, ArrayList<IPoint3d>> getForceDiagram1(String bar, double inc) {
-		HashMap<String, ArrayList<IPoint3d>> aBarForceDiagrams = null;
-		try {
-			OMElement root = PDFReportTools.readXmlFile(this.xmlFile);
-			String ns = root.getNamespace().getNamespaceURI();
-			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
-			//Read "<ElementList ...>"
-			OMElement barListElement =  modelElement.getFirstChildWithName(new QName(ns, "ElementList"));
-			OMElement barElement = this.getOneBarFromXML(bar, barListElement);
-			String analysisModel = barElement.getFirstChildWithName(new QName(ns, "AnalysisModel")).getText().trim();
-			//get nodes as string
-			String incidence =  barElement.getFirstChildWithName(new QName(ns, "Incidence")).getText().trim();
-			StringTokenizer stk = new StringTokenizer(incidence);
-			String initialNode = stk.nextToken();
-			String finalNode = stk.nextToken();
-
-			OMElement nodeListElement =  modelElement.getFirstChildWithName(new QName(ns, "NodeList"));
-			OMElement iNode = this.getOneNodeFromXML(initialNode, nodeListElement);
-			OMElement fNode = this.getOneNodeFromXML(finalNode, nodeListElement);
-
-			//get initial node coordinates
-			String sin =  iNode.getFirstChildWithName(new QName(ns, "Coord")).getText().trim();
-			IPoint3d iNodePoint = this.getNodeCoord(sin);
-
-			//get final node coordinates
-			String sfn =  fNode.getFirstChildWithName(new QName(ns, "Coord")).getText().trim();
-			IPoint3d fNodePoint = this.getNodeCoord(sfn);
-
-			//get forces at initial node
-			OMElement nodalValues = barElement.getFirstChildWithName(new QName(ns, "ElementNodeValues"));
-			OMElement node = nodalValues.getFirstChildWithName(new QName(ns, "ElmNode"));
-			OMElement forceValue = node.getFirstChildWithName(new QName(ns, "NodalGeneralizedStresses"));
-			IVector initialForces = this.getInitialForceVector(forceValue);
-
-			BarDiagrams barDiagram = BarDiagrams.createInstance(analysisModel);
-			barDiagram.setInitialForces(initialForces);
-			barDiagram.setInitialPoint(iNodePoint);
-			barDiagram.setFinalPoint(fNodePoint);
-			this.setRotatioMatrix(barDiagram.getRotationMatrix());
-
-			//get current load combination
-			OMElement loadCombElement = root.getFirstChildWithName(new QName(ns, "LoadCombinations"));
-			OMElement loadCombination = loadCombElement.getFirstChildWithName(new QName(ns, "LoadCombination"));
-
-			//get load cases from the load combination in case
-			ArrayList<OMElement> loadCases = this.getAllValidChild(loadCombination); //each load case has one loading and one load function
-
-			//get loading list
-			OMElement loadingsElement = root.getFirstChildWithName(new QName(ns, "LoadingList"));
-			ArrayList<OMElement> loadings = this.getAllValidChild(loadingsElement);
-
-			//get function load list
-			OMElement functionsElement = root.getFirstChildWithName(new QName(ns, "ScalarFunctions"));
-			ArrayList<OMElement> loadFunctions = this.getAllValidChild(functionsElement);
-
-			//Mount the load combination into the diagrams
-			ListIterator<OMElement> itLoadings = loadCases.listIterator();
-			while (itLoadings.hasNext()) {
-				OMElement lCase = (OMElement) itLoadings.next();
-				String loadingLabel = lCase.getAttributeValue(new QName(null, "loading"));
-				String functionLabel = lCase.getAttributeValue(new QName(null, "scalarFunction"));
-				OMElement loadind = this.getOMElementByLabel(loadingLabel, loadings);
-				OMElement loadFunction = this.getOMElementByLabel(functionLabel, loadFunctions);
-				double loadScale = Double.parseDouble(loadFunction.getFirstChildWithName(new QName(ns, "Amplitude")).getText());
-
-				//Add all point Loads on the bar diagrams
-				ArrayList<OMElement> pointLoadsNode = this.getAllPointLoadsFromXML(loadind);
-				if (!(pointLoadsNode == null)) {
-					ListIterator<OMElement> itPointLoads =  pointLoadsNode.listIterator();
-					while (itPointLoads.hasNext()) {
-						OMElement omElement = (OMElement) itPointLoads.next();
-						String barLabel = omElement.getAttributeValue(new QName(null, "elm"));
-						if (barLabel.equals(bar)) {
-							PointValues pl = this.getPointLoad(omElement, loadScale, ns);
-							barDiagram.getPointForces().add(pl);
-						}
-					}
-				}
-				//Add all line Loads on the bar diagrams
-				ArrayList<OMElement> lineLoadsNode = this.getAllLineLoadsFromXML(loadind);
-				if (!(lineLoadsNode == null)) {
-					ListIterator<OMElement> itLineLoads =  lineLoadsNode.listIterator();
-					while (itLineLoads.hasNext()) {
-						OMElement omElement = (OMElement) itLineLoads.next();
-						String barLabel = omElement.getAttributeValue(new QName(null, "elm"));
-						if (barLabel.equals(bar)) {
-							PointValueArray ll = this.getLineLoad(omElement, loadScale, ns);
-							barDiagram.getLineForces().add(ll);
-						}
-					}
-				}
-			}
-			//aBarForceDiagrams = barDiagram.getForceDiagrams(inc);
-		} catch (Exception e) {
-			System.out.println("Error in BarDiagramsFromXML->getForceDiagram(String bar, double inc): " + e.getMessage());
-		}
-		return aBarForceDiagrams;
-	} //End of getForceDiagram(String bar, double inc)
-
 	
 	/** 
 	 * 
@@ -403,118 +321,6 @@ public class BarDiagramsFromXML {
 		return aBarForceDiagrams;
 	} 
 	
-
-	/**
-	 * Returns all force diagrams of the bars into xml file.
-	 * @param inc The precision of the diagram related to the bar length (in percent)
-	 * @return All force diagrams of the bars into xml file.
-	 */
-	public HashMap <String, HashMap<String, ArrayList<IPoint3d>>> getAllForceDiagrams(double inc) {
-		HashMap <String, HashMap<String, ArrayList<IPoint3d>>> allDiagrams = null;
-		try {
-			OMElement root = PDFReportTools.readXmlFile(this.xmlFile);
-			String ns = root.getNamespace().getNamespaceURI();
-			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
-			//Read "<ElementList ...>"
-			ArrayList<OMElement> bars = this.getAllBarsFromXML(modelElement.getFirstChildWithName(new QName(ns, "ElementList")));
-			ArrayList<OMElement> nodes = this.getAllValidChild(modelElement.getFirstChildWithName(new QName(ns, "NodeList")));
-			HashMap<String, BarDiagrams> diagrams = new HashMap<String, BarDiagrams>();
-			//creates one instance of BarDiagrams to each bar
-			StringTokenizer stk;
-			for (int i = 0; i < bars.size(); i++) {
-				//get label
-				String label = bars.get(i).getAttributeValue(new QName(null, "label")).trim();
-				//get analysis model
-				String analysisModel = bars.get(i).getFirstChildWithName(new QName(ns, "AnalysisModel")).getText().trim();
-				//get nodes as string
-				String incidence =  bars.get(i).getFirstChildWithName(new QName(ns, "Incidence")).getText().trim();
-				stk = new StringTokenizer(incidence);
-				String initialNode = stk.nextToken();
-				String finalNode = stk.nextToken();
-
-				//get initial node coordinates
-				OMElement in = this.getOMElementByLabel(initialNode, nodes);
-				String sin =  in.getFirstChildWithName(new QName(ns, "Coord")).getText().trim();
-				IPoint3d iNode = this.getNodeCoord(sin);
-
-				//get final node coordinates
-				OMElement fn = this.getOMElementByLabel(finalNode, nodes);
-				String sfn =  fn.getFirstChildWithName(new QName(ns, "Coord")).getText().trim();
-				IPoint3d fNode = this.getNodeCoord(sfn);
-
-				//get forces at initial node
-				OMElement nodalValues = bars.get(i).getFirstChildWithName(new QName(ns, "ElementNodeValues"));
-				OMElement node = nodalValues.getFirstChildWithName(new QName(ns, "ElmNode"));
-				OMElement forceValue = node.getFirstChildWithName(new QName(ns, "NodalGeneralizedStresses"));
-				IVector initialForces = this.getInitialForceVector(forceValue);
-
-				BarDiagrams bd = BarDiagrams.createInstance(analysisModel);
-				bd.setInitialForces(initialForces);
-				bd.setInitialPoint(iNode);
-				bd.setFinalPoint(fNode);
-				diagrams.put(label, bd);
-			}
-
-			//get current load combination
-			OMElement loadCombElement = root.getFirstChildWithName(new QName(ns, "LoadCombinations"));
-			OMElement loadCombination = loadCombElement.getFirstChildWithName(new QName(ns, "LoadCombination"));
-
-			//get load cases from the load combination in case
-			ArrayList<OMElement> loadCases = this.getAllValidChild(loadCombination); //each load case has one loading and one load function
-
-			//get loading list
-			OMElement loadingsElement = root.getFirstChildWithName(new QName(ns, "LoadingList"));
-			ArrayList<OMElement> loadings = this.getAllValidChild(loadingsElement);
-
-			//get function load list
-			OMElement functionsElement = root.getFirstChildWithName(new QName(ns, "ScalarFunctions"));
-			ArrayList<OMElement> loadFunctions = this.getAllValidChild(functionsElement);
-
-			//Mount the load combination into the diagrams
-			ListIterator<OMElement> itLoadings = loadCases.listIterator();
-			while (itLoadings.hasNext()) {
-				OMElement lCase = (OMElement) itLoadings.next();
-				String loadingLabel = lCase.getAttributeValue(new QName(null, "loading"));
-				String functionLabel = lCase.getAttributeValue(new QName(null, "scalarFunction"));
-				OMElement loadind = this.getOMElementByLabel(loadingLabel, loadings);
-				OMElement loadFunction = this.getOMElementByLabel(functionLabel, loadFunctions);
-				double loadScale = Double.parseDouble(loadFunction.getFirstChildWithName(new QName(ns, "Amplitude")).getText());
-				//Add all point Loads on the bar diagrams
-				ArrayList<OMElement> pointLoadsNode = this.getAllPointLoadsFromXML(loadind);
-				if (!(pointLoadsNode == null)) {
-					ListIterator<OMElement> itPointLoads =  pointLoadsNode.listIterator();
-					while (itPointLoads.hasNext()) {
-						OMElement omElement = (OMElement) itPointLoads.next();
-						String barLabel = omElement.getAttributeValue(new QName(null, "elm"));
-						PointValues pl = this.getPointLoad(omElement, loadScale, ns);
-						diagrams.get(barLabel).getPointForces().add(pl);
-					}
-				}
-				//Add all line Loads on the bar diagrams
-				ArrayList<OMElement> lineLoadsNode = this.getAllLineLoadsFromXML(loadind);
-				if (!(lineLoadsNode == null)) {
-					ListIterator<OMElement> itLineLoads =  lineLoadsNode.listIterator();
-					while (itLineLoads.hasNext()) {
-						OMElement omElement = (OMElement) itLineLoads.next();
-						String barLabel = omElement.getAttributeValue(new QName(null, "elm"));
-						PointValueArray ll = this.getLineLoad(omElement, loadScale, ns);
-						diagrams.get(barLabel).getLineForces().add(ll);
-					}
-				}
-			}
-			//Calculates force diagrams for all bars
-			allDiagrams = new HashMap <String, HashMap<String, ArrayList<IPoint3d>>>();
-			for (int i = 0; i < bars.size(); i++) {
-				String label = bars.get(i).getAttributeValue(new QName(null, "label")).trim();
-				BarDiagrams d = diagrams.get(label);
-				//allDiagrams.put(label, d.getForceDiagrams(inc));
-			}
-		} catch (Exception e) {
-			System.out.println("Error in BarDiagramsFromXML->getDiagrams(): " + e.getMessage());
-		}
-		return allDiagrams;
-	} //End of getAllForceDiagrams(double inc)
-
 
 	/**
 	 * Transforms a string in a vector of doubles.
@@ -706,25 +512,6 @@ public class BarDiagramsFromXML {
 		return theBar;
 	}
 
-	/**
-	 * Gets all frame bars from a xml file.
-	 * @param barsNode The list of bars
-	 * @return All frame bars from a xml file.
-	 */
-	@SuppressWarnings("rawtypes")
-	private ArrayList<OMElement> getAllBarsFromXML(OMElement barsNode) {
-		ArrayList<OMElement> barList = new ArrayList<OMElement>();
-		if (!(barsNode == null)) {
-			Iterator elementListIter = barsNode.getChildElements();
-			while (elementListIter.hasNext()) {
-				OMElement elementNode = (OMElement) elementListIter.next();
-				if (!(elementNode == null) && elementNode.getAttributeValue(new QName(null, "class")).trim().equals("FrameElement")) {
-					barList.add(elementNode);
-				}
-			}
-		}
-		return barList;
-	}
 
 	/**
 	 * Gets all materials from a xml file.

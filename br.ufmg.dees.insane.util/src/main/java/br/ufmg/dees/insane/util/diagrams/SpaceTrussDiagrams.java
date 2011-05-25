@@ -32,6 +32,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.pointValues.PointValueArray;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
@@ -56,20 +57,54 @@ public class SpaceTrussDiagrams extends BarDiagrams {
 	}
 
 	/** {@inheritDoc} */
-	public HashMap<String, ArrayList<IPoint3d>> getDisplacementDiagrams(HashMap<String, ArrayList<IPoint3d>> forceDiagrams,
-			IVector localDisp, double[] sectiosProperties) {
+	public HashMap<String, ISequence> getDisplacementDiagrams(HashMap<String, ISequence> forceDiagrams,
+			IVector globalDisp, SectionProperties crossSection) {
+		IVector localDisp = this.getLocalDisplacements(globalDisp);
 		StringPointValues displacementLabels = this.getDisplacementLabels();
-		HashMap<String, ArrayList<IPoint3d>> dispDiagrams = new HashMap<String, ArrayList<IPoint3d>>();
+		HashMap<String, ISequence> dispDiagrams = new HashMap<String, ISequence>();
 		double l = this.getLength();
-		dispDiagrams.put(displacementLabels.getStringPointValue(0), new ArrayList<IPoint3d>());
+		double min1 = localDisp.getElement(0);
+		double max1 = localDisp.getElement(0);
+		if (localDisp.getElement(3) > max1) {
+			max1 = localDisp.getElement(3);
+		}
+		if (localDisp.getElement(3) < min1) {
+			min1 = localDisp.getElement(3);
+		}
+		dispDiagrams.put(displacementLabels.getStringPointValue(0), new ISequence());
 		dispDiagrams.get(displacementLabels.getStringPointValue(0)).add(new IPoint3d(0.0, localDisp.getElement(0), 0.0));
 		dispDiagrams.get(displacementLabels.getStringPointValue(0)).add(new IPoint3d(l, localDisp.getElement(3), 0.0));
-		dispDiagrams.put(displacementLabels.getStringPointValue(1), new ArrayList<IPoint3d>());
+		dispDiagrams.get(displacementLabels.getStringPointValue(0)).setMin(min1);
+		dispDiagrams.get(displacementLabels.getStringPointValue(0)).setMax(max1);
+
+		double min2 = localDisp.getElement(1);
+		double max2 = localDisp.getElement(1);
+		if (localDisp.getElement(4) > max2) {
+			max2 = localDisp.getElement(4);
+		}
+		if (localDisp.getElement(4) < min2) {
+			min2 = localDisp.getElement(4);
+		}
+		dispDiagrams.put(displacementLabels.getStringPointValue(1), new ISequence());
 		dispDiagrams.get(displacementLabels.getStringPointValue(1)).add(new IPoint3d(0.0, localDisp.getElement(1), 0.0));
 		dispDiagrams.get(displacementLabels.getStringPointValue(1)).add(new IPoint3d(l, localDisp.getElement(4), 0.0));
-		dispDiagrams.put(displacementLabels.getStringPointValue(2), new ArrayList<IPoint3d>());
+		dispDiagrams.get(displacementLabels.getStringPointValue(1)).setMin(min2);
+		dispDiagrams.get(displacementLabels.getStringPointValue(1)).setMax(max2);
+
+		double min3 = localDisp.getElement(2);
+		double max3 = localDisp.getElement(2);
+		if (localDisp.getElement(5) > max3) {
+			max3 = localDisp.getElement(5);
+		}
+		if (localDisp.getElement(5) < min3) {
+			min3 = localDisp.getElement(5);
+		}
+		dispDiagrams.put(displacementLabels.getStringPointValue(2), new ISequence());
 		dispDiagrams.get(displacementLabels.getStringPointValue(2)).add(new IPoint3d(0.0, localDisp.getElement(2), 0.0));
 		dispDiagrams.get(displacementLabels.getStringPointValue(2)).add(new IPoint3d(l, localDisp.getElement(5), 0.0));
+		dispDiagrams.get(displacementLabels.getStringPointValue(2)).setMin(min3);
+		dispDiagrams.get(displacementLabels.getStringPointValue(2)).setMax(max3);
+
 		return dispDiagrams;
 	}
 
@@ -175,8 +210,8 @@ public class SpaceTrussDiagrams extends BarDiagrams {
 			t.setElement(4, 5, -cy * cz / cxz);
 			t.setElement(5, 3, -cz / cxz);
 			t.setElement(5, 5, cx / cxz);
-		
-		//Setting the value of the matrix for a vertical element
+
+			//Setting the value of the matrix for a vertical element
 		} else {
 			t.setElement(0, 1, cy);
 			t.setElement(1, 0, -cy);
@@ -186,21 +221,20 @@ public class SpaceTrussDiagrams extends BarDiagrams {
 			t.setElement(5, 5, 1);
 		}
 
-
 		return t.mul(globalDisplacements);
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
-		ArrayList<IPoint3d> dx = displacementDiagrams.get("Dx");
-		ArrayList<IPoint3d> dy = displacementDiagrams.get("Dy");
-		ArrayList<IPoint3d> dz = displacementDiagrams.get("Dz");
+	public Increment getDeformedShape(HashMap<String, ISequence> displacementDiagrams) {
+		ISequence dx = displacementDiagrams.get("Dx");
+		ISequence dy = displacementDiagrams.get("Dy");
+		ISequence dz = displacementDiagrams.get("Dz");
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		ArrayList<IPoint3d> delta = new ArrayList<IPoint3d>();
-		for (int i = 0; i < dy.size(); i++) {
-			IPoint3d pd = new IPoint3d(dx.get(i).getY(), dy.get(i).getY(), dz.get(i).getY());
-			IPoint3d po = new IPoint3d(dx.get(i).getX(), 0.0, 0.0);
+		for (int i = 0; i < dy.getNumberOfPoints(); i++) {
+			IPoint3d pd = new IPoint3d(dx.getPoint(i).getY(), dy.getPoint(i).getY(), dz.getPoint(i).getY());
+			IPoint3d po = new IPoint3d(dx.getPoint(i).getX(), 0.0, 0.0);
 			delta.add(pd);
 			points.add(po);
 		}
@@ -229,8 +263,8 @@ public class SpaceTrussDiagrams extends BarDiagrams {
 			t.setElement(1, 2, -cy * cz / cxz);
 			t.setElement(2, 0, -cz / cxz);
 			t.setElement(2, 2, cx / cxz);
-		
-		//Setting the value of the matrix for a vertical element
+
+			//Setting the value of the matrix for a vertical element
 		} else {
 			t.setElement(0, 1, cy);
 			t.setElement(1, 0, -cy);

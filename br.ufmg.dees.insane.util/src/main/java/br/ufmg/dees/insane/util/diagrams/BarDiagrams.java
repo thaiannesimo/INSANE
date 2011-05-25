@@ -51,7 +51,6 @@ public abstract class BarDiagrams {
 	private ArrayList<PointValueArray> lineForces = null;
 	private IPoint3d initialPoint = null;
 	private IPoint3d finalPoint = null;
-	
 
 	/**
 	 * Constructs a instance of BarDiagram.
@@ -112,7 +111,7 @@ public abstract class BarDiagrams {
 		this.lineForces = lineForces;
 	}
 
-	
+
 	/**
 	 * @return the initialPoint
 	 */
@@ -207,14 +206,14 @@ public abstract class BarDiagrams {
 	 * @param crossSection The properties of the bar cross section
 	 * @return A bar displacement Diagrams.
 	 */
-	public HashMap<String, ArrayList<IPoint3d>> getDisplacementDiagrams(HashMap<String, ArrayList<IPoint3d>> forceDiagrams,
+	public HashMap<String, ISequence> getDisplacementDiagrams(HashMap<String, ISequence> forceDiagrams,
 			IVector globalDisp, SectionProperties crossSection) {
 		String[] forceLabels = this.getForceLabels();
 		int numberOfForces = forceLabels.length;
 		StringPointValues displacementLabels = this.getDisplacementLabels();
 		int numberOfDisplacements = displacementLabels.getSize();
 
-		HashMap<String, ArrayList<IPoint3d>> dispDiagrams = new HashMap<String, ArrayList<IPoint3d>>();
+		HashMap<String, ISequence> dispDiagrams = new HashMap<String, ISequence>();
 
 		// initializes displacements at section B as the initial node displacements
 		IVector localDisp = this.getLocalDisplacements(globalDisp);
@@ -224,32 +223,45 @@ public abstract class BarDiagrams {
 		}
 
 		// Initializing the output map
-
 		for (int i = 0; i < numberOfDisplacements; i++) {
-			dispDiagrams.put(displacementLabels.getStringPointValue(i), new ArrayList<IPoint3d>());
+			dispDiagrams.put(displacementLabels.getStringPointValue(i), new ISequence());
 			IPoint3d pt = new IPoint3d(0.0, displacementsB.getDoublePointValue(i), 0.0);
+			ISequence seq = new ISequence();
+			seq.add(pt);
 			dispDiagrams.get(displacementLabels.getStringPointValue(i)).add(pt);
 		}
 
 		// calculates the displacements at section B, given the forces at A and
 		// B and the displacements at A
-		for (int i = 0; i < forceDiagrams.get(forceLabels[0]).size() - 1; i++) {
+		for (int i = 0; i < forceDiagrams.get(forceLabels[0]).getNumberOfPoints() - 1; i++) {
 			PointValues forcesA = new DoublePointValues();
 			PointValues forcesB = new DoublePointValues();
 			PointValues displacementsA = displacementsB;
 			for (int j = 0; j < numberOfForces; j++) {
-				ArrayList<IPoint3d> force = forceDiagrams.get(forceLabels[j]);
-				forcesA.addPointValue(force.get(i).getY());
-				forcesA.setPoint(force.get(i));
-				forcesB.addPointValue(force.get(i + 1).getY());
-				forcesB.setPoint(force.get(i + 1));
+				ISequence force = forceDiagrams.get(forceLabels[j]);
+				forcesA.addPointValue(force.getPoint(i).getY());
+				forcesA.setPoint(force.getPoint(i));
+				forcesB.addPointValue(force.getPoint(i + 1).getY());
+				forcesB.setPoint(force.getPoint(i + 1));
 			}
 			double dX = forcesB.getPoint().getX() - forcesA.getPoint().getX();
 			displacementsB = this.getLocalSectionDisplacements(dX, forcesA, forcesB, displacementsA, crossSection);
 
 			// put the displacements into the map
+			double min = displacementsB.getDoublePointValue(0);
+			double max = displacementsB.getDoublePointValue(0);
 			for (int k = 0; k < displacementsB.getSize(); k++) {
 				IPoint3d pt = new IPoint3d(forcesB.getPoint().getX(), displacementsB.getDoublePointValue(k), 0.0);
+				ISequence seq = dispDiagrams.get(displacementLabels.getStringPointValue(k));
+				seq.add(pt);
+				if (displacementsB.getDoublePointValue(k) > max) {
+					max = displacementsB.getDoublePointValue(k);
+				}
+				if (displacementsB.getDoublePointValue(k) < min) {
+					min = displacementsB.getDoublePointValue(k);
+				}
+				seq.setMax(max);
+				seq.setMin(min);
 				dispDiagrams.get(displacementLabels.getStringPointValue(k)).add(pt);
 			}
 		}
@@ -262,7 +274,7 @@ public abstract class BarDiagrams {
 	 * @param displacementDiagrams The displacement diagrams.
 	 * @return A bar deformed shape.
 	 */
-	public abstract Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams);
+	public abstract Increment getDeformedShape(HashMap<String, ISequence> displacementDiagrams);
 
 	/**
 	 * @param x The section position
@@ -287,7 +299,7 @@ public abstract class BarDiagrams {
 	 */
 	protected abstract PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, PointValues da, SectionProperties cs);
 
-	
+
 	/**
 	 * @return the Force labels
 	 */
@@ -298,14 +310,14 @@ public abstract class BarDiagrams {
 	 */
 	protected abstract StringPointValues getDisplacementLabels();
 
-	
+
 	/**
 	 * Returns the displacements related to the local axis of the bar.
 	 * @param globalDisplacements The bar displacements in glogal coordinates
 	 * @return The displacements related to the local axis of the bar 
 	 */
 	protected abstract IVector getLocalDisplacements(IVector globalDisplacements);
-	
+
 	/**
 	 * Instance factory for BarDiagrams.
 	 * @param type The bar type: Beam, Grid, Plane Frame, Plane Truss, Space Frame or Space Truss
@@ -330,32 +342,10 @@ public abstract class BarDiagrams {
 
 	}
 
-	public IMatrix getRotationMatrix() {
-		double l = this.getLength();
-		double cx = (this.getFinalPoint().getX() - this.getInitialPoint().getX()) / l;
-		double cy = (this.getFinalPoint().getY() - this.getInitialPoint().getY()) / l;
-		double cz = (this.getFinalPoint().getZ() - this.getInitialPoint().getZ()) / l;
-		double cxz = java.lang.Math.sqrt(cx * cx + cz * cz);
+	/**
+	 * Calculates the rotation matrix of a bar.
+	 * @return The rotation matrix of a bar
+	 */
+	public abstract IMatrix getRotationMatrix();
 
-		//"Default" transformation matrix
-		IMatrix t = new IMatrix(3, 3);
-		//Setting the value of the matrix for a non-vertical element
-		if (cy != 1 && cy != -1) {
-			t.setElement(0, 0, cx);
-			t.setElement(0, 1, cy);
-			t.setElement(0, 2, cz);
-			t.setElement(1, 0, -cx * cy / cxz);
-			t.setElement(1, 1, cxz);
-			t.setElement(1, 2, -cy * cz / cxz);
-			t.setElement(2, 0, -cz / cxz);
-			t.setElement(2, 2, cx / cxz);
-		
-		//Setting the value of the matrix for a vertical element
-		} else {
-			t.setElement(0, 1, cy);
-			t.setElement(1, 0, -cy);
-			t.setElement(2, 2, 1);
-		}
-		return t;
-	}
 }

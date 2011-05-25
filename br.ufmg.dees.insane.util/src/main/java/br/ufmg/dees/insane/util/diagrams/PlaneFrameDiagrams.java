@@ -31,6 +31,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValueArray;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -181,20 +182,20 @@ public class PlaneFrameDiagrams extends BarDiagrams {
 		t.setElement(4, 3, -sin);
 		t.setElement(4, 4, cos);
 		t.setElement(5, 5, 1.0);
-		
+
 		return t.mul(globalDisplacements);
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
-		ArrayList<IPoint3d> dx = displacementDiagrams.get("Dx");
-		ArrayList<IPoint3d> dy = displacementDiagrams.get("Dy");
+	public Increment getDeformedShape(HashMap<String, ISequence> displacementDiagrams) {
+		ISequence dx = displacementDiagrams.get("Dx");
+		ISequence dy = displacementDiagrams.get("Dy");
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		ArrayList<IPoint3d> delta = new ArrayList<IPoint3d>();
-		for (int i = 0; i < dy.size(); i++) {
-			IPoint3d pd = new IPoint3d(dx.get(i).getY(), dy.get(i).getY(), 0.0);
-			IPoint3d po = new IPoint3d(dx.get(i).getX(), 0.0, 0.0);
+		for (int i = 0; i < dy.getNumberOfPoints(); i++) {
+			IPoint3d pd = new IPoint3d(dx.getPoint(i).getY(), dy.getPoint(i).getY(), 0.0);
+			IPoint3d po = new IPoint3d(dx.getPoint(i).getX(), 0.0, 0.0);
 			delta.add(pd);
 			points.add(po);
 		}

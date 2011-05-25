@@ -121,7 +121,7 @@ public class PDFReport {
 		this.document = new Document();
 	}
 
-	
+
 	/**
 	 * @param printAll the printAll to set
 	 */
@@ -539,7 +539,6 @@ public class PDFReport {
 			infoDate1.setFont(PDFReportTools.boldFont());
 			topInfoPh.add(infoDate1);
 			Chunk infoDate2;
-//			String s = DateUtils.getDateForHeader();
 			GregorianCalendar calendar = new GregorianCalendar();
 
 			String s = calendar.getTime().toString();

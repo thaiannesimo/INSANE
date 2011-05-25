@@ -198,7 +198,7 @@ public class PDFReportTools {
 		}
 		return table;
 	}
-	
+
 	/**
 	 * Creates a text describing some data from xml.
 	 * @param dataNode The oxiom element with the data
@@ -227,7 +227,7 @@ public class PDFReportTools {
 		}
 		return enumeration;
 	}
-	
+
 	/**
 	 * Creates a table with some data from xml.
 	 * @param dataNodes The oxiom elements with the data
@@ -262,7 +262,7 @@ public class PDFReportTools {
 		}
 		return table;
 	}
-	
+
 	/**
 	 * Creates a table with some data from xml.
 	 * @param titles The titles of the table lines
@@ -299,7 +299,7 @@ public class PDFReportTools {
 		}
 		return table;
 	}
-	
+
 	/**
 	 * A method to get a PdfPCell already formated.
 	 * @param s The PdfPCell text
@@ -359,7 +359,7 @@ public class PDFReportTools {
 			throw new Exception(e.getLocalizedMessage());
 		}
 	}
-	
+
 	/**
 	 * A method to get a PdfPCell already formated.
 	 * @return The PdfPCell
@@ -371,7 +371,7 @@ public class PDFReportTools {
 		cell.setBorder(Rectangle.NO_BORDER);
 		return cell;
 	}
-	
+
 	/**
 	 * A method to get a PdfPCell already formated.
 	 * @param s The PdfPCell text
@@ -392,5 +392,5 @@ public class PDFReportTools {
 		cell.setColspan(span);
 		return cell;
 	}
-	
+
 }

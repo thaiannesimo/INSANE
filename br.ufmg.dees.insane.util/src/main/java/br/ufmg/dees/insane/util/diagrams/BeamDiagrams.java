@@ -31,6 +31,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValueArray;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -159,13 +160,13 @@ public class BeamDiagrams extends BarDiagrams {
 
 	/** {@inheritDoc} */
 	@Override
-	public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
-		ArrayList<IPoint3d> dy = (ArrayList<IPoint3d>) displacementDiagrams.get("Dy");
+	public Increment getDeformedShape(HashMap<String, ISequence> displacementDiagrams) {
+		ISequence dy = displacementDiagrams.get("Dy");
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		ArrayList<IPoint3d> delta = new ArrayList<IPoint3d>();
-		for (int i = 0; i < dy.size(); i++) {
-			IPoint3d pd = new IPoint3d(0.0, dy.get(i).getY(), 0.0);
-			IPoint3d po = new IPoint3d(dy.get(i).getX(), 0.0, 0.0);
+		for (int i = 0; i < dy.getNumberOfPoints(); i++) {
+			IPoint3d pd = new IPoint3d(0.0, dy.getPoint(i).getY(), 0.0);
+			IPoint3d po = new IPoint3d(dy.getPoint(i).getX(), 0.0, 0.0);
 			delta.add(pd);
 			points.add(po);
 		}
@@ -176,8 +177,8 @@ public class BeamDiagrams extends BarDiagrams {
 
 	@Override
 	public IMatrix getRotationMatrix() {
-	    IMatrix rot = new IMatrix(3, 3);
-	    rot.setIdentity();
+		IMatrix rot = new IMatrix(3, 3);
+		rot.setIdentity();
 		return rot;
 	}	
 

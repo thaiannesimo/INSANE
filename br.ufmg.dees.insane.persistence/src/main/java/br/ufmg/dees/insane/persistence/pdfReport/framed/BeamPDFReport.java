@@ -77,5 +77,5 @@ public class BeamPDFReport extends FramedModelPDFReport {
 		s[0] = "Iz";
 		return s;
 	}
-	
+
 }

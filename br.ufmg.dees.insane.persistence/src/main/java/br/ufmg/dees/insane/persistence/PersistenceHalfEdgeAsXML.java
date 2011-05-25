@@ -132,6 +132,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.HarmonicFunction;
+import br.ufmg.dees.insane.util.scalarFunction.Increment;
 import br.ufmg.dees.insane.util.scalarFunction.RampFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
@@ -3165,6 +3166,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						
 						BarDiagramsFromXML bd = new BarDiagramsFromXML(PersistenceHalfEdgeAsXML.getFileName());
 						String solidLabel = solid.getId().trim();
+						//force diagrams
 						HashMap<String, ISequence> forceDiagrams = bd.getForceDiagram(solidLabel, 0.001);
 						if (!(forceDiagrams == null)) {
 							Iterator<String> itLabels = forceDiagrams.keySet().iterator();
@@ -3175,6 +3177,24 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 								solid.setValue(diagramLabel, diagram);
 								solid.setValue("RotationMatrix", bd.getRotationMatrix());
 							}
+						}
+						
+						//displacement diagrams
+						HashMap<String, ISequence> displacementDiagrams = bd.getDisplacementDiagram(solidLabel, forceDiagrams);
+						if (!(displacementDiagrams == null)) {
+							Iterator<String> itLabels = displacementDiagrams.keySet().iterator();
+							while (itLabels.hasNext()) {
+								String s = (String) itLabels.next();
+								ISequence diagram = displacementDiagrams.get(s);
+								String diagramLabel = "DIAGRAM_" + s;
+								solid.setValue(diagramLabel, diagram);
+							}
+						}
+						
+						//deformed shape
+					    Increment deformed = bd.getDeformedShape(solidLabel, displacementDiagrams);
+					    if (!(deformed == null)) {
+								solid.setValue("DeformedShape", deformed);
 						}
 					}
 					solidsList.add(solid);
@@ -3200,24 +3220,6 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 
 					}
 				}
-
-//				// Calculating the bar diagrams
-//				BarDiagramsFromXML bd = new BarDiagramsFromXML(PersistenceHalfEdgeAsXML.getFileName());
-//				Iterator<Face> it = faces.iterator();
-//				while (it.hasNext()) {
-//					Face face = (Face) it.next();
-//					String faceLabel = face.getId().trim();
-//					HashMap<String, ArrayList<IPoint3d>> forceDiagrams = bd.getForceDiagram(faceLabel, 0.1);
-//					Iterator<String> itLabels = forceDiagrams.keySet().iterator();
-//					while (itLabels.hasNext()) {
-//						String s = (String) itLabels.next();
-//						ISequence diagram = new ISequence();
-//						diagram.setPointsList(forceDiagrams.get(s));
-//						String diagramLabel = "DIAGRAM_" + s;
-//						face.setValue(diagramLabel, diagram);
-//					}
-//				}
-
 			} // end of ElementListElement
 		} catch (Exception e) {
 			System.out.println("Error fill Elements list.");

@@ -31,6 +31,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValueArray;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -54,7 +55,6 @@ public class GridDiagrams extends BarDiagrams {
 	public GridDiagrams() {
 		super();
 	}
-
 
 	/** {@inheritDoc} */
 	@Override
@@ -188,13 +188,13 @@ public class GridDiagrams extends BarDiagrams {
 
 	/** {@inheritDoc} */
 	@Override
-	public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
-		ArrayList<IPoint3d> dy = (ArrayList<IPoint3d>) displacementDiagrams.get("Dy");
+	public Increment getDeformedShape(HashMap<String, ISequence> displacementDiagrams) {
+		ISequence dy =  displacementDiagrams.get("Dy");
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		ArrayList<IPoint3d> delta = new ArrayList<IPoint3d>();
-		for (int i = 0; i < dy.size(); i++) {
-			IPoint3d pd = new IPoint3d(0.0, dy.get(i).getY(), 0.0);
-			IPoint3d po = new IPoint3d(dy.get(i).getX(), 0.0, 0.0);
+		for (int i = 0; i < dy.getNumberOfPoints(); i++) {
+			IPoint3d pd = new IPoint3d(0.0, dy.getPoint(i).getY(), 0.0);
+			IPoint3d po = new IPoint3d(dy.getPoint(i).getX(), 0.0, 0.0);
 			delta.add(pd);
 			points.add(po);
 		}
@@ -203,39 +203,8 @@ public class GridDiagrams extends BarDiagrams {
 		return deform;
 	}
 
-//	/** {@inheritDoc} */
-//	@Override
-//	public IMatrix getRotationMatrix() {
-//		double l = this.getLength();
-//		double sin = (this.getFinalPoint().getZ() - this.getInitialPoint().getZ()) / l;
-//		double cos = (this.getFinalPoint().getX() - this.getInitialPoint().getX()) / l;
-//
-//		//"Default" transformation matrix
-//		IMatrix t = new IMatrix(3, 3);
-//		
-//		t.setElement(0, 1, cos);
-//		t.setElement(0, 2, sin);
-//		t.setElement(1, 0, -sin);
-//		t.setElement(1, 1, cos);
-//		t.setElement(2, 2, 1.0);
-//
-//		return t;
-//	}
-	
-//	@Override
-//	public IMatrix getRotationMatrix() {
-//		double l = this.getLength();
-//		double sin = (this.getFinalPoint().getZ() - this.getInitialPoint().getZ()) / l;
-//		double cos = (this.getFinalPoint().getX() - this.getInitialPoint().getX()) / l;
-//
-//		IMatrix t = new IMatrix(3, 3);
-//		t.setElement(0, 0, 1.0);
-//		t.setElement(1, 1, cos);
-//		t.setElement(1, 2, sin);
-//		t.setElement(2, 1, -sin);
-//		t.setElement(2, 2, cos);
-//		return t;
-//	}
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getRotationMatrix() {
 		double l = this.getLength();
 		double cx = (this.getFinalPoint().getX() - this.getInitialPoint().getX()) / l;
@@ -255,8 +224,8 @@ public class GridDiagrams extends BarDiagrams {
 			t.setElement(1, 2, -cy * cz / cxz);
 			t.setElement(2, 0, -cz / cxz);
 			t.setElement(2, 2, cx / cxz);
-		
-		//Setting the value of the matrix for a vertical element
+
+			//Setting the value of the matrix for a vertical element
 		} else {
 			t.setElement(0, 1, cy);
 			t.setElement(1, 0, -cy);
@@ -264,5 +233,5 @@ public class GridDiagrams extends BarDiagrams {
 		}
 		return t;
 	}
-	
+
 }

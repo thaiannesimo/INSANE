@@ -107,7 +107,7 @@ public class SpaceFramePDFReport extends FramedModelPDFReport {
 	@Override
 	@SuppressWarnings("rawtypes")
 	protected  void printForces() {
-        boolean exists = false;
+		boolean exists = false;
 		ArrayList<OMElement> elementList = this.getElements();
 		String[] forcesLabels = this.getForceLabels();
 		PdfPTable table1 = new PdfPTable(forcesLabels.length + 1);
@@ -187,7 +187,7 @@ public class SpaceFramePDFReport extends FramedModelPDFReport {
 			inputInfo.add(table2);
 			inputInfo.add(Chunk.NEWLINE);
 		}
-		
+
 		try {
 			this.getDocument().add(inputInfo);
 		} catch (DocumentException e) {

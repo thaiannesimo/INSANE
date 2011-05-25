@@ -141,18 +141,18 @@ public class NodesPDFReport {
 		case 1:
 			text += "X = " + stk.nextToken().trim() + "; ";
 			break;
-		
+
 		case 2:
 			text += "X = " + stk.nextToken().trim() + "; ";
 			text += "Y = " + stk.nextToken().trim() + "; ";
 			break;
-		
+
 		case 3:
 			text += "X = " + stk.nextToken().trim() + "; ";
 			text += "Y = " + stk.nextToken().trim() + "; ";
 			text += "Z = " + stk.nextToken().trim() + "; ";
 			break;
-	
+
 		default:
 			break;
 		}

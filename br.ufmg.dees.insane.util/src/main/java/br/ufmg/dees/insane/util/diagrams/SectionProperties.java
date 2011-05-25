@@ -39,32 +39,32 @@ public class SectionProperties {
 	 * The cross section area.
 	 */
 	private double area;
-	
+
 	/**
 	 * The cross section 2th moment related do the local axis X of the bar.
 	 */
 	private double inertiaIx;
-	
+
 	/**
 	 * The cross section 2th moment related do the local axis Y of the bar.
 	 */
 	private double inertiaIy;
-	
+
 	/**
 	 * The cross section 2th moment related do the local axis Z of the bar.
 	 */
 	private double inertiaIz;
-	
+
 	/**
 	 * The longitudinal elastic modulus of the material.
 	 */
 	private double elasticLongitudinalModulus;
-	
+
 	/**
 	 * The transverse elastic modulus of the material.
 	 */
 	private double elasticTransverseModulus;
-	
+
 	/**
 	 * @param area The cross section area.
 	 * @param inertiaIx The cross section 2th moment related do the local axis X of the bar
@@ -84,7 +84,7 @@ public class SectionProperties {
 		this.elasticLongitudinalModulus = elasticLongitudinalModulus;
 		this.elasticTransverseModulus = elasticTransverseModulus;
 	}
-	
+
 	/**
 	 * Returns the cross section area.
 	 * @return the area
@@ -92,7 +92,7 @@ public class SectionProperties {
 	public double getArea() {
 		return area;
 	}
-	
+
 	/**
 	 * Set the cross section area.
 	 * @param area the area to set
@@ -100,7 +100,7 @@ public class SectionProperties {
 	public void setArea(double area) {
 		this.area = area;
 	}
-	
+
 	/**
 	 * Returns the cross section 2th moment related do the local axis X of the bar.
 	 * @return the inertiaIx
@@ -108,7 +108,7 @@ public class SectionProperties {
 	public double getInertiaIx() {
 		return inertiaIx;
 	}
-	
+
 	/**
 	 * Set the cross section 2th moment related do the local axis X of the bar.
 	 * @param inertiaIx the inertiaIx to set
@@ -116,7 +116,7 @@ public class SectionProperties {
 	public void setInertiaIx(double inertiaIx) {
 		this.inertiaIx = inertiaIx;
 	}
-	
+
 	/**
 	 * Returns the cross section 2th moment related do the local axis Y of the bar.
 	 * @return the inertiaIy
@@ -124,7 +124,7 @@ public class SectionProperties {
 	public double getInertiaIy() {
 		return inertiaIy;
 	}
-	
+
 	/**
 	 * Set the cross section 2th moment related do the local axis Y of the bar.
 	 * @param inertiaIy the inertiaIy to set
@@ -132,7 +132,7 @@ public class SectionProperties {
 	public void setInertiaIy(double inertiaIy) {
 		this.inertiaIy = inertiaIy;
 	}
-	
+
 	/**
 	 * Returns the cross section 2th moment related do the local axis Z of the bar.
 	 * @return the inertiaIz
@@ -140,7 +140,7 @@ public class SectionProperties {
 	public double getInertiaIz() {
 		return inertiaIz;
 	}
-	
+
 	/**
 	 * Set the cross section 2th moment related do the local axis Z of the bar.
 	 * @param inertiaIz the inertiaIz to set
@@ -148,7 +148,7 @@ public class SectionProperties {
 	public void setInertiaIz(double inertiaIz) {
 		this.inertiaIz = inertiaIz;
 	}
-	
+
 	/**
 	 * Returns the longitudinal elastic modulus of the material.
 	 * @return the elasticLongitudinalModulus
@@ -156,7 +156,7 @@ public class SectionProperties {
 	public double getElasticLongitudinalModulus() {
 		return elasticLongitudinalModulus;
 	}
-	
+
 	/**
 	 * Set the longitudinal elastic modulus of the material.
 	 * @param elasticLongitudinalModulus the elasticLongitudinalModulus to set
@@ -164,7 +164,7 @@ public class SectionProperties {
 	public void setElasticLongitudinalModulus(double elasticLongitudinalModulus) {
 		this.elasticLongitudinalModulus = elasticLongitudinalModulus;
 	}
-	
+
 	/**
 	 * Returns the transverse elastic modulus of the material.
 	 * @return the elasticTransverseModulus
@@ -172,7 +172,7 @@ public class SectionProperties {
 	public double getElasticTransverseModulus() {
 		return elasticTransverseModulus;
 	}
-	
+
 	/**
 	 * Set the transverse elastic modulus of the material.
 	 * @param elasticTransverseModulus the elasticTransverseModulus to set
@@ -180,5 +180,5 @@ public class SectionProperties {
 	public void setElasticTransverseModulus(double elasticTransverseModulus) {
 		this.elasticTransverseModulus = elasticTransverseModulus;
 	}
-	
+
 }
