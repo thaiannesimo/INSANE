@@ -43,6 +43,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JDesktopPane;
 import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
+import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
@@ -185,7 +186,7 @@ public class InsaneInterface extends Interface {
 		this.getContentPane().add(this.getToolPanelW(), BorderLayout.WEST);
 		this.getContentPane().add(status, BorderLayout.SOUTH);
 		
-		this.initDesktop();
+		this.initDesktop2();
 		this.getContentPane().add(this.getDesktop(), BorderLayout.CENTER);
 
 		this.addInterfaceComponent(status);
@@ -200,10 +201,18 @@ public class InsaneInterface extends Interface {
 	public void initDesktop() {
 		Image background = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Desktop.gif"));
 		this.setDesktop(new InsaneDesktopPane(background, InsaneDesktopPane.CENTRE, InsaneDesktopPane.CENTRE));
+		this.getDesktop().setLayout(null);
 		this.getDesktop().setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
 		this.getDesktop().setOpaque(true);
 	}
 	
+	public void initDesktop2() {
+		Image background = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Desktop.gif"));
+		this.setDesktop(new InsaneDesktopPane(background, 75, 75));
+		this.getDesktop().setLayout(null);
+		this.getDesktop().setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
+		this.getDesktop().setOpaque(true);
+	}
 	
 	/**
 	 * @param label the internal interface label's
@@ -220,10 +229,7 @@ public class InsaneInterface extends Interface {
 		return null;
 	}
 	
-	
-	/** {@inheritDoc} */
-	@Override
-	public void setInitialInterface() {
+	public void setDesktopInterface() {
 
 		// Makes the Menu Bar
 		this.getJMenuBar().updateUI();
@@ -254,6 +260,71 @@ public class InsaneInterface extends Interface {
 		this.getDesktop().repaint();
 		this.getDesktop().updateUI();
 		this.repaint();
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public void setInitialInterface() {
+
+		// Makes the Menu Bar
+		this.getJMenuBar().updateUI();
+		this.getJMenuBar().setBackground(Color.WHITE);
+		this.getJMenuBar().setForeground(Color.BLACK);
+		this.getJMenuBar().removeAll();
+		this.getJMenuBar().add(initMenuFile());
+		this.getJMenuBar().add(initMenuHelp());
+
+//		// Makes the North ToolBar
+//		this.getToolPanelN().removeAll();
+//		this.getToolPanelN().setLayout(new BoxLayout(this.getToolPanelN(), BoxLayout.LINE_AXIS));
+//		this.getToolPanelN().setPreferredSize(new Dimension(100, 35));
+//
+//		// Makes the East Toolbar
+//		this.getToolPanelE().removeAll();
+//		this.getToolPanelE().setLayout(new BoxLayout(this.getToolPanelE(), BoxLayout.Y_AXIS));
+//		this.getToolPanelE().setPreferredSize(new Dimension(35, 100));
+//
+//		// Makes the West Toolbar
+//		this.getToolPanelW().removeAll();
+//		this.getToolPanelW().setLayout(new BoxLayout(this.getToolPanelW(), BoxLayout.Y_AXIS));
+//		this.getToolPanelW().setPreferredSize(new Dimension(35, 100));
+
+		// Updates the desktop
+		this.getDesktop().removeAll();
+		this.getDesktop().setBackground(new Color(240,240,240));
+		this.getDesktop().repaint();
+		this.getDesktop().updateUI();
+		this.repaint();
+		this.getDesktop().setLayout(null);
+		
+		ImageIcon img1 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/logo.gif")));
+		JLabel ico1 = new JLabel();
+		ico1.setIcon(img1);
+		this.getDesktop().add(ico1);
+		ico1.setBounds(350, 50, 150, 125);
+		JLabel label1 = new JLabel("Framed Linear Static Analysis");
+		this.getDesktop().add(label1);
+		label1.setBounds(475, 50, 175, 125);
+		
+		ImageIcon img2 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/logo.gif")));
+		JLabel ico2 = new JLabel();
+		ico2.setIcon(img2);
+		this.getDesktop().add(ico2);
+		ico2.setBounds(350, 135, 150, 125);
+		JLabel label2 = new JLabel("Framed Linear Static Analysis");
+		this.getDesktop().add(label2);
+		label2.setBounds(475, 135, 175, 125);
+		
+		ImageIcon img3 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/logo.gif")));
+		JLabel ico3 = new JLabel();
+		ico3.setIcon(img3);
+		this.getDesktop().add(ico3);
+		ico3.setBounds(350, 225, 150, 125);
+		JLabel label3 = new JLabel("Framed Linear Static Analysis");
+		this.getDesktop().add(label3);
+		label3.setBounds(475, 225, 175, 125);
+		
+		
 	}
 
 	/** {@inheritDoc} */

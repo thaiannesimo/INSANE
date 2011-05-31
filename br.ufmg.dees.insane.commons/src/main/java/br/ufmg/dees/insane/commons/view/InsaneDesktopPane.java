@@ -86,6 +86,8 @@ public class InsaneDesktopPane extends JDesktopPane {
 				posX = this.getWidth() - image.getWidth(this);
 			} else if (positionX == CENTRE) {
 				posX = (this.getWidth() - image.getWidth(this)) / 2;
+			} else{
+				posX = positionX;
 			}
 			
 			if (positionY == EXPANDED) {
@@ -97,6 +99,8 @@ public class InsaneDesktopPane extends JDesktopPane {
 				posY = this.getHeight() - image.getHeight(this);
 			} else if (positionY == CENTRE) {
 				posY = (this.getHeight() - image.getHeight(this)) / 2;
+			} else{
+				posY = positionY;
 			}
 			
 			g.drawImage(image, posX, posY, width, height, this);
