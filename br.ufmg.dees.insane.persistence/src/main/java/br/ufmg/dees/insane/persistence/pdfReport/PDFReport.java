@@ -542,8 +542,6 @@ public class PDFReport {
 			GregorianCalendar calendar = new GregorianCalendar();
 
 			String s = calendar.getTime().toString();
-			int size = s.length();
-			s = s.substring(0, size - 6);
 			infoDate2 = new Chunk(s);
 			infoDate2.setFont(PDFReportTools.normalFont());
 			topInfoPh.add(infoDate2);

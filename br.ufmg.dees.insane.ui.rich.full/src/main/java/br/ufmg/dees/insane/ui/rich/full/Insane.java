@@ -70,6 +70,7 @@ public class Insane {
 	Insane(Locale currentLocale) {
 		InsaneInterface frame = new InsaneInterface(currentLocale);
 		initMenuFileCommands(frame);
+		initInitialInterfaceCommands(frame);
 		frame.setAllLabels();
 		frame.setInitialInterface();
 		frame.validate();
@@ -122,6 +123,40 @@ public class Insane {
 		frame.getStatusBar().getPostBtn().setCommand(new PostProcessorCommandJOGL(frame));
 	}
 
+	
+	private void initInitialInterfaceCommands(InsaneInterface frame) {
+		
+		frame.getToolLinearFrameModels().setCommand(new NewJOGLModelCommand(frame));
+		frame.getToolLinearPlaneModels().setCommand(null);
+		frame.getToolLinearPlateModels().setCommand(null);
+		frame.getToolLinearShellModels().setCommand(null);
+		frame.getToolLinearSolidModels().setCommand(null);
+		
+		frame.getToolPhyNonLinearFrameModels().setCommand(null);
+		frame.getToolPhyNonLinarPlaneModels().setCommand(null);
+		frame.getToolPhyNonLinearPlateModels().setCommand(null);
+		frame.getToolPhyNonLinearShellModels().setCommand(null);
+		frame.getToolPhyNonLinearSolidModels().setCommand(null);
+		
+		frame.getToolGeoNonLinearFrameModels().setCommand(null);
+		frame.getToolGeoNonLinarPlaneModels().setCommand(null);
+		frame.getToolGeoNonLinearPlateModels().setCommand(null);
+		frame.getToolGeoNonLinearShellModels().setCommand(null);
+		frame.getToolGeoNonLinearSolidModels().setCommand(null);
+		
+		frame.getToolDynamicLinearFrameModels().setCommand(null);
+		frame.getToolDynamicLinearPlaneModels().setCommand(null);
+		frame.getToolDynamicLinearPlateModels().setCommand(null);
+		frame.getToolDynamicLinearShellModels().setCommand(null);
+		frame.getToolDynamicLinearSolidModels().setCommand(null);
+		
+		frame.getToolSolverFromFile().setCommand(new OpenSolutionCommand(frame));
+		frame.getToolCrossSection().setCommand(new OpenCrossSectionCommand(frame));
+		frame.getToolPosFromFile().setCommand(new ImportPostpXMLCommandJOGL(frame));
+		frame.getToolLearn().setCommand(null);
+		frame.getToolMesh().setCommand(null);
+	}
+	
 	/**
 	 * Sets Look And Feel. Starts Application
 	 * @param args The arguments
