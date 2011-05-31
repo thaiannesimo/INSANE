@@ -198,9 +198,6 @@ public class SpringsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-		//gl.glEnable(GL.GL_BLEND);
-		//gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
-		//if (this.springsVisualizable.isOn() && !this.view.getViewState().isInAction()) {
 			// Draws supports
 			SpringDraw draw;
 			ListIterator<SpringDraw> sts = springsDraw.listIterator();
@@ -208,8 +205,6 @@ public class SpringsComposer implements Composable {
 				draw = sts.next();
 				draw.draw(gl);
 			}
-		//}
-		gl.glDisable(GL.GL_BLEND);
 	}
 
 	/** {@inheritDoc} */

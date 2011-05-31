@@ -100,6 +100,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Concrete;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
@@ -224,9 +225,10 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 	}
 
 	/**
-	 * This method fill the model.
-	 * @param fileName the with data.
-	 * @throws Exception The exception.
+	 * @param fileName the file path
+	 * @param root oemelement
+	 * @param ns namespace
+	 * @throws Exception Exception The exception.
 	 */
 	public void fillModelFromFile(String fileName, OMElement root, String ns) throws Exception {
 		// All the classes which will be instantiated are declared here
@@ -1070,74 +1072,80 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 					if (!(materialNode == null) && (materialNode.getLocalName().trim().equals("Material"))) {
 						label = materialNode.getAttributeValue(new QName(null, "label")).trim();
 						materialsList.add(label);
-						if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearElasticIsotropic")) {
-							heModel.setValue("Material" + "-" + label, "LinearElasticIsotropic");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PolarLinearElasticIsotropic")) {
-							heModel.setValue("Material" + "-" + label, "PolarLinearElasticIsotropic");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("StretchPolarLinearElasticIsotropic")) {
-							heModel.setValue("Material" + "-" + label, "StretchPolarLinearElasticIsotropic");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearElasticOrthotropic")) {
-							heModel.setValue("Material" + "-" + label, "LinearElasticOrthotropic");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearPlasticIsotropic")) {
-							heModel.setValue("Material" + "-" + label, "LinearPlasticIsotropic");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("BilinearPlasticIsotropic")) {
-							heModel.setValue("Material" + "-" + label, "BilinearPlasticIsotropic");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteNB1")) {
-							heModel.setValue("Material" + "-" + label, "ConcreteNB1");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteEC2")) {
-							heModel.setValue("Material" + "-" + label, "ConcreteEC2");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteCarreira")) {
-							heModel.setValue("Material" + "-" + label, "ConcreteCarreira");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteIzzudin2002")) {
-							heModel.setValue("Material" + "-" + label, "ConcreteIzzudin2002");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteSun1993")) {
-							heModel.setValue("Material" + "-" + label, "ConcreteSun1993");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("VonMises")) {
-							heModel.setValue("Material" + "-" + label, "VonMises");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PolarVonMises")) {
-							heModel.setValue("Material" + "-" + label, "PolarVonMises");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("Ozbolt")) {
-							heModel.setValue("Material" + "-" + label, "Ozbolt");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("Leukart")) {
-							heModel.setValue("Material" + "-" + label, "Leukart");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("StretchPolarMicroplaneDamage")) {
-							heModel.setValue("Material" + "-" + label, "StretchPolarMicroplaneDamage");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PolarMicroplaneDamage")) {
-							heModel.setValue("Material" + "-" + label, "PolarMicroplaneDamage");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMBilinear")) {
-							heModel.setValue("Material" + "-" + label, "FMBMBilinear");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMCarreiraIngraffea")) {
-							heModel.setValue("Material" + "-" + label, "FMBMCarreiraIngraffea");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMCarreira")) {
-							heModel.setValue("Material" + "-" + label, "FMBMCarreira");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMCarreiraBilinear")) {
-							heModel.setValue("Material" + "-" + label, "FMBMCarreiraBilinear");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMBilinearIngraffea")) {
-							heModel.setValue("Material" + "-" + label, "FMBMBilinearIngraffea");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMBilinearCarreira")) {
-							heModel.setValue("Material" + "-" + label, "FMBMBilinearCarreira");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMTrilinear")) {
-							heModel.setValue("Material" + "-" + label, "FMBMTrilinear");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMStandardTrilinear")) {
-							heModel.setValue("Material" + "-" + label, "FMBMStandardTrilinear");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamage")) {
-							heModel.setValue("Material" + "-" + label, "ExponentialDamage");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PseudoRankineDamage")) {
-							heModel.setValue("Material" + "-" + label, "PseudoRankineDamage");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("MazarsDamage")) {
-							heModel.setValue("Material" + "-" + label, "MazarsDamage");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("VolumetricMaterial")) {
-							heModel.setValue("Material" + "-" + label, "VolumetricMaterial");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("DeVreeMaterial")) {
-							heModel.setValue("Material" + "-" + label, "DeVreeMaterial");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("LemaitreChabocheMaterial")) {
-							heModel.setValue("Material" + "-" + label, "LemaitreChabocheMaterial");
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteCohesiveCrack")) {
-							heModel.setValue("Material" + "-" + label, "ConcreteCohesiveCrack");
-						} else {
-							throw new Exception("Invalid Material Class");
-						}
+//						if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearElasticIsotropic")) {
+//							heModel.setValue("Material" + "-" + label, "LinearElasticIsotropic");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PolarLinearElasticIsotropic")) {
+//							heModel.setValue("Material" + "-" + label, "PolarLinearElasticIsotropic");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("StretchPolarLinearElasticIsotropic")) {
+//							heModel.setValue("Material" + "-" + label, "StretchPolarLinearElasticIsotropic");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearElasticOrthotropic")) {
+//							heModel.setValue("Material" + "-" + label, "LinearElasticOrthotropic");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearPlasticIsotropic")) {
+//							heModel.setValue("Material" + "-" + label, "LinearPlasticIsotropic");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("BilinearPlasticIsotropic")) {
+//							heModel.setValue("Material" + "-" + label, "BilinearPlasticIsotropic");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteNB1")) {
+//							heModel.setValue("Material" + "-" + label, "ConcreteNB1");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteEC2")) {
+//							heModel.setValue("Material" + "-" + label, "ConcreteEC2");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteCarreira")) {
+//							heModel.setValue("Material" + "-" + label, "ConcreteCarreira");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteIzzudin2002")) {
+//							heModel.setValue("Material" + "-" + label, "ConcreteIzzudin2002");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteSun1993")) {
+//							heModel.setValue("Material" + "-" + label, "ConcreteSun1993");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("VonMises")) {
+//							heModel.setValue("Material" + "-" + label, "VonMises");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PolarVonMises")) {
+//							heModel.setValue("Material" + "-" + label, "PolarVonMises");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("Ozbolt")) {
+//							heModel.setValue("Material" + "-" + label, "Ozbolt");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("Leukart")) {
+//							heModel.setValue("Material" + "-" + label, "Leukart");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("StretchPolarMicroplaneDamage")) {
+//							heModel.setValue("Material" + "-" + label, "StretchPolarMicroplaneDamage");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PolarMicroplaneDamage")) {
+//							heModel.setValue("Material" + "-" + label, "PolarMicroplaneDamage");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMBilinear")) {
+//							heModel.setValue("Material" + "-" + label, "FMBMBilinear");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMCarreiraIngraffea")) {
+//							heModel.setValue("Material" + "-" + label, "FMBMCarreiraIngraffea");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMCarreira")) {
+//							heModel.setValue("Material" + "-" + label, "FMBMCarreira");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMCarreiraBilinear")) {
+//							heModel.setValue("Material" + "-" + label, "FMBMCarreiraBilinear");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMBilinearIngraffea")) {
+//							heModel.setValue("Material" + "-" + label, "FMBMBilinearIngraffea");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMBilinearCarreira")) {
+//							heModel.setValue("Material" + "-" + label, "FMBMBilinearCarreira");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMTrilinear")) {
+//							heModel.setValue("Material" + "-" + label, "FMBMTrilinear");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("FMBMStandardTrilinear")) {
+//							heModel.setValue("Material" + "-" + label, "FMBMStandardTrilinear");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ExponentialDamage")) {
+//							heModel.setValue("Material" + "-" + label, "ExponentialDamage");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PseudoRankineDamage")) {
+//							heModel.setValue("Material" + "-" + label, "PseudoRankineDamage");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("MazarsDamage")) {
+//							heModel.setValue("Material" + "-" + label, "MazarsDamage");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("VolumetricMaterial")) {
+//							heModel.setValue("Material" + "-" + label, "VolumetricMaterial");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("DeVreeMaterial")) {
+//							heModel.setValue("Material" + "-" + label, "DeVreeMaterial");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("LemaitreChabocheMaterial")) {
+//							heModel.setValue("Material" + "-" + label, "LemaitreChabocheMaterial");
+//						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteCohesiveCrack")) {
+//							heModel.setValue("Material" + "-" + label, "ConcreteCohesiveCrack");
+//						} else {
+//							//throw new Exception("Invalid Material Class");
+//							String mat = materialNode.getAttributeValue(new QName(null, "class")).trim();
+//							heModel.setValue("Material" + "-" + label, mat);
+//						}
 
+						String mat = materialNode.getAttributeValue(new QName(null, "class")).trim();
+						heModel.setValue("Material" + "-" + label, mat);
+						
+						
 						// read Material elements
 						// Read "<Elasticity ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Elasticity"));
@@ -2851,97 +2859,97 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "AnalysisModel"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							solid.setValue("AnalysisModel" + "-" + label, text);
-
-							if (text.equals("TimoshenkoSpaceFrame")) {
-								solid.setValue("AnalysisModel", "TimoshenkoSpaceFrame");
-							} else if (text.equals("EulerSpaceFrame")) {
-								solid.setValue("AnalysisModel", "EulerSpaceFrame");
-							} else if (text.equals("Axisymmetric")) {
-								solid.setValue("AnalysisModel", "Axisymmetric");
-							} else if (text.equals("PlaneStress")) {
-								solid.setValue("AnalysisModel", "PlaneStress");
-							} else if (text.equals("PlaneStressMicroplane")) {
-								solid.setValue("AnalysisModel", "PlaneStressMicroplane");
-							} else if (text.equals("PlaneStressMfree")) {
-								solid.setValue("AnalysisModel", "PlaneStressMfree");
-							} else if (text.equals("PlaneStrain")) {
-								solid.setValue("AnalysisModel", "PlaneStrain");
-							} else if (text.equals("PlaneStrainSmearedCracking")) {
-								solid.setValue("AnalysisModel", "PlaneStrainSmearedCracking");
-							} else if (text.equals("ReissnerMindlinPlate")) {
-								solid.setValue("AnalysisModel", "ReissnerMindlinPlate");
-							} else if (text.equals("Heterosis")) {
-								solid.setValue("AnalysisModel", "Heterosis");
-							} else if (text.equals("MZCKirchhoffPlate")) {
-								solid.setValue("AnalysisModel", "MZCKirchhoffPlate");
-							} else if (text.equals("BFSKirchhoffPlate")) {
-								solid.setValue("AnalysisModel", "BFSKirchhoffPlate");
-							} else if (text.equals("CKZKirchhoffPlate")) {
-								solid.setValue("AnalysisModel", "CKZKirchhoffPlate");
-							} else if (text.equals("CowperKirchhoffPlate")) {
-								solid.setValue("AnalysisModel", "CowperKirchhoffPlate");
-							} else if (text.equals("PolarPlaneStrain")) {
-								solid.setValue("AnalysisModel", "PolarPlaneStrain");
-							} else if (text.equals("PolarPlaneStress")) {
-								solid.setValue("AnalysisModel", "PolarPlaneStress");
-							} else if (text.equals("PolarPlaneStressMicroplane")) {
-								solid.setValue("AnalysisModel", "PolarPlaneStressMicroplane");
-							} else if (text.equals("PolarPlaneStrainMicroplane")) {
-								solid.setValue("AnalysisModel", "PolarPlaneStrainMicroplane");
-							} else if (text.equals("StretchPolarPlaneStressMicroplane")) {
-								solid.setValue("AnalysisModel", "StretchPolarPlaneStressMicroplane");
-							} else if (text.equals("StretchPolarPlaneStrainMicroplane")) {
-								solid.setValue("AnalysisModel", "StretchPolarPlaneStrainMicroplane");
-							} else if (text.equals("StretchPolarPlaneStress")) {
-								solid.setValue("AnalysisModel", "StretchPolarPlaneStress");
-							} else if (text.equals("StretchPolarPlaneStrain")) {
-								solid.setValue("AnalysisModel", "StretchPolarPlaneStrain");
-							} else if (text.equals("LineStretch")) {
-								solid.setValue("AnalysisModel", "LineStretch");
-							} else if (text.equals("PlaneTruss")) {
-								solid.setValue("AnalysisModel", "PlaneTruss");
-							} else if (text.equals("Beam")) {
-								solid.setValue("AnalysisModel", "Beam");
-							} else if (text.equals("Grid")) {
-								solid.setValue("AnalysisModel", "Grid");
-							} else if (text.equals("PlaneFrame")) {
-								solid.setValue("AnalysisModel", "PlaneFrame");
-							} else if (text.equals("SpaceTruss")) {
-								solid.setValue("AnalysisModel", "SpaceTruss");
-							} else if (text.equals("SpaceFrame")) {
-								solid.setValue("AnalysisModel", "SpaceFrame");
-							} else if (text.equals("Solid")) {
-								solid.setValue("AnalysisModel", "Solid");
-							} else if (text.equals("Line_1D")) {
-								solid.setValue("AnalysisModel", "Line_1D");
-							} else if (text.equals("Line_2D")) {
-								solid.setValue("AnalysisModel", "Line_2D");
-							} else if (text.equals("Line_3D")) {
-								solid.setValue("AnalysisModel", "Line_3D");
-							} else if (text.equals("ReissnerMindlinPlaneShell")) {
-								solid.setValue("AnalysisModel", "ReissnerMindlinPlaneShell");
-							} else if (text.equals("DiscreteKirchhoffQuadrilateralShell")) {
-								solid.setValue("AnalysisModel", "DiscreteKirchhoffQuadrilateralShell");
-							} else if (text.equals("DiscreteKirchhoffTriangularShell")) {
-								solid.setValue("AnalysisModel", "DiscreteKirchhoffTriangularShell");
-							} else if (text.equals("MZCPlaneShell")) {
-								solid.setValue("AnalysisModel", "MZCPlaneShell");
-							} else if (text.equals("CKZPlaneShell")) {
-								solid.setValue("AnalysisModel", "CKZPlaneShell");
-							} else if (text.equals("DiscreteKirchhoffQuadrilateralPlate")) {
-								solid.setValue("AnalysisModel", "DiscreteKirchhoffQuadrilateralPlate");
-							} else if (text.equals("DiscreteKirchhoffTriangularPlate")) {
-								solid.setValue("AnalysisModel", "DiscreteKirchhoffTriangularPlate");
-							} else if (text.equals("HeatTransfer_1D")) {
-								solid.setValue("AnalysisModel", "HeatTransfer_1D");
-							} else if (text.equals("HeatTransfer_2D")) {
-								solid.setValue("AnalysisModel", "HeatTransfer_2D");
-							} else if (text.equals("HeatTransfer_3D")) {
-								solid.setValue("AnalysisModel", "HeatTransfer_3D");
-							} else {
-								throw new Exception("Invalid AnalysisModel Element");
-							}
+							solid.setValue("AnalysisModel", text);
+							
+//							if (text.equals("TimoshenkoSpaceFrame")) {
+//								solid.setValue("AnalysisModel", "TimoshenkoSpaceFrame");
+//							} else if (text.equals("EulerSpaceFrame")) {
+//								solid.setValue("AnalysisModel", "EulerSpaceFrame");
+//							} else if (text.equals("Axisymmetric")) {
+//								solid.setValue("AnalysisModel", "Axisymmetric");
+//							} else if (text.equals("PlaneStress")) {
+//								solid.setValue("AnalysisModel", "PlaneStress");
+//							} else if (text.equals("PlaneStressMicroplane")) {
+//								solid.setValue("AnalysisModel", "PlaneStressMicroplane");
+//							} else if (text.equals("PlaneStressMfree")) {
+//								solid.setValue("AnalysisModel", "PlaneStressMfree");
+//							} else if (text.equals("PlaneStrain")) {
+//								solid.setValue("AnalysisModel", "PlaneStrain");
+//							} else if (text.equals("PlaneStrainSmearedCracking")) {
+//								solid.setValue("AnalysisModel", "PlaneStrainSmearedCracking");
+//							} else if (text.equals("ReissnerMindlinPlate")) {
+//								solid.setValue("AnalysisModel", "ReissnerMindlinPlate");
+//							} else if (text.equals("Heterosis")) {
+//								solid.setValue("AnalysisModel", "Heterosis");
+//							} else if (text.equals("MZCKirchhoffPlate")) {
+//								solid.setValue("AnalysisModel", "MZCKirchhoffPlate");
+//							} else if (text.equals("BFSKirchhoffPlate")) {
+//								solid.setValue("AnalysisModel", "BFSKirchhoffPlate");
+//							} else if (text.equals("CKZKirchhoffPlate")) {
+//								solid.setValue("AnalysisModel", "CKZKirchhoffPlate");
+//							} else if (text.equals("CowperKirchhoffPlate")) {
+//								solid.setValue("AnalysisModel", "CowperKirchhoffPlate");
+//							} else if (text.equals("PolarPlaneStrain")) {
+//								solid.setValue("AnalysisModel", "PolarPlaneStrain");
+//							} else if (text.equals("PolarPlaneStress")) {
+//								solid.setValue("AnalysisModel", "PolarPlaneStress");
+//							} else if (text.equals("PolarPlaneStressMicroplane")) {
+//								solid.setValue("AnalysisModel", "PolarPlaneStressMicroplane");
+//							} else if (text.equals("PolarPlaneStrainMicroplane")) {
+//								solid.setValue("AnalysisModel", "PolarPlaneStrainMicroplane");
+//							} else if (text.equals("StretchPolarPlaneStressMicroplane")) {
+//								solid.setValue("AnalysisModel", "StretchPolarPlaneStressMicroplane");
+//							} else if (text.equals("StretchPolarPlaneStrainMicroplane")) {
+//								solid.setValue("AnalysisModel", "StretchPolarPlaneStrainMicroplane");
+//							} else if (text.equals("StretchPolarPlaneStress")) {
+//								solid.setValue("AnalysisModel", "StretchPolarPlaneStress");
+//							} else if (text.equals("StretchPolarPlaneStrain")) {
+//								solid.setValue("AnalysisModel", "StretchPolarPlaneStrain");
+//							} else if (text.equals("LineStretch")) {
+//								solid.setValue("AnalysisModel", "LineStretch");
+//							} else if (text.equals("PlaneTruss")) {
+//								solid.setValue("AnalysisModel", "PlaneTruss");
+//							} else if (text.equals("Beam")) {
+//								solid.setValue("AnalysisModel", "Beam");
+//							} else if (text.equals("Grid")) {
+//								solid.setValue("AnalysisModel", "Grid");
+//							} else if (text.equals("PlaneFrame")) {
+//								solid.setValue("AnalysisModel", "PlaneFrame");
+//							} else if (text.equals("SpaceTruss")) {
+//								solid.setValue("AnalysisModel", "SpaceTruss");
+//							} else if (text.equals("SpaceFrame")) {
+//								solid.setValue("AnalysisModel", "SpaceFrame");
+//							} else if (text.equals("Solid")) {
+//								solid.setValue("AnalysisModel", "Solid");
+//							} else if (text.equals("Line_1D")) {
+//								solid.setValue("AnalysisModel", "Line_1D");
+//							} else if (text.equals("Line_2D")) {
+//								solid.setValue("AnalysisModel", "Line_2D");
+//							} else if (text.equals("Line_3D")) {
+//								solid.setValue("AnalysisModel", "Line_3D");
+//							} else if (text.equals("ReissnerMindlinPlaneShell")) {
+//								solid.setValue("AnalysisModel", "ReissnerMindlinPlaneShell");
+//							} else if (text.equals("DiscreteKirchhoffQuadrilateralShell")) {
+//								solid.setValue("AnalysisModel", "DiscreteKirchhoffQuadrilateralShell");
+//							} else if (text.equals("DiscreteKirchhoffTriangularShell")) {
+//								solid.setValue("AnalysisModel", "DiscreteKirchhoffTriangularShell");
+//							} else if (text.equals("MZCPlaneShell")) {
+//								solid.setValue("AnalysisModel", "MZCPlaneShell");
+//							} else if (text.equals("CKZPlaneShell")) {
+//								solid.setValue("AnalysisModel", "CKZPlaneShell");
+//							} else if (text.equals("DiscreteKirchhoffQuadrilateralPlate")) {
+//								solid.setValue("AnalysisModel", "DiscreteKirchhoffQuadrilateralPlate");
+//							} else if (text.equals("DiscreteKirchhoffTriangularPlate")) {
+//								solid.setValue("AnalysisModel", "DiscreteKirchhoffTriangularPlate");
+//							} else if (text.equals("HeatTransfer_1D")) {
+//								solid.setValue("AnalysisModel", "HeatTransfer_1D");
+//							} else if (text.equals("HeatTransfer_2D")) {
+//								solid.setValue("AnalysisModel", "HeatTransfer_2D");
+//							} else if (text.equals("HeatTransfer_3D")) {
+//								solid.setValue("AnalysisModel", "HeatTransfer_3D");
+//							} else {
+//								throw new Exception("Invalid AnalysisModel Element");
+//							}
 						} // end of Read "<AnalysisModel>"
 
 						intVar = new StringPointValues();
@@ -3229,10 +3237,11 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
 
 	/**
 	 * This method fill the loadings.
-	 * @param fileName the with data.
+	 * @param fileName file path
+	 * @param root oemelement
+	 * @param ns name spaca
 	 * @throws Exception The exception.
 	 */
-	@SuppressWarnings("unchecked")
 	public void fillLoadingsFromFile(String fileName, OMElement root, String ns) throws Exception {
 		// All the classes which will be instantiated are declared here
 		ArrayList<Loading> loadingList = new ArrayList<Loading>();

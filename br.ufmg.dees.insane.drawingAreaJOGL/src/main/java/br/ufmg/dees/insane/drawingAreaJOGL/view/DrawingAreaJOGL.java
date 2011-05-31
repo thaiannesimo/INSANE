@@ -1232,7 +1232,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		glu.gluUnProject( (double) x, (double) realY, winZ, mvmatrix, 0, projmatrix, 0, viewport, 0, pickCoord, 0);
 		glu.gluProject( pickCoord[0], pickCoord[1], pickCoord[2], mvmatrix, 0, projmatrix, 0, viewport, 0, vcoord2, 0);
 		
-		processHits( hits,  selectBuf ); //Only to verify the world coords and the pick coords;
+//		processHits( hits,  selectBuf ); //Only to verify the world coords and the pick coords;
 		
 		gl.glMatrixMode(GL.GL_MODELVIEW);
 	}

@@ -278,7 +278,7 @@ public class ScaleColorsComposer implements Composable {
 			gl.glVertex3d(t4x, t4y, positionZ);
 			gl.glEnd();
 
-			if (i % 4 == 0 || i == (palette.size() - 1)) {
+			if (i % 8 == 0 || i == (palette.size() - 1)) {
 				if (!this.view.getViewStateJOGL().getBgcolor().equals(Color.BLACK)) {
 					gl.glColor3f(0.0f, 0.0f, 0.0f);
 				} else {

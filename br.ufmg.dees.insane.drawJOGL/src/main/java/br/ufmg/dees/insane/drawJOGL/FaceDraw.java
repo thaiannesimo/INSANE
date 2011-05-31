@@ -59,6 +59,7 @@ public class FaceDraw extends Draw {
 	private LinkedList<Vertex> verticesList;
 	private double[] normal = new double[3];
 	private float intensity = 1.0f;
+	private boolean isBlend = false;
 
 	// Atributos
 	private int[] idTexture;
@@ -84,69 +85,7 @@ public class FaceDraw extends Draw {
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
 		if (texture) {
-			gl.glPixelStorei(GL.GL_UNPACK_ALIGNMENT, 1);
-			// Habilita o modelo de colorização de Gouraud
-			// gl.glShadeModel(GL.GL_SMOOTH);
-			// Comandos de inicialização para textura
-			if (pass) {
-				loadImage("madeira.jpg");
-				pass = false;
-			}
-
-			// Gera identificador de textura
-			idTexture = new int[10];
-			gl.glGenTextures(1, idTexture, 1);
-			// Especifica qual é a textura corrente pelo identificador
-			gl.glBindTexture(GL.GL_TEXTURE_2D, idTexture[0]);
-			// Envio da textura para OpenGL
-			gl.glTexImage2D(GL.GL_TEXTURE_2D, 0, 3, width, height, 0, GL.GL_BGR, GL.GL_UNSIGNED_BYTE, buffer);
-			// Define os filtros de magnificação e minificação
-			gl.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MIN_FILTER, GL.GL_LINEAR);
-			gl.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MAG_FILTER, GL.GL_LINEAR);
-
-			gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
-			gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glEnable(GL.GL_COLOR_MATERIAL);
-
-			// Primeiro habilita uso de textura
-			gl.glEnable(GL.GL_TEXTURE_2D);
-			this.setColor(Color.white);
-			float[] colors = new float[3];
-			this.getColor().getRGBColorComponents(colors);
-			gl.glBegin(GL.GL_QUADS);
-			gl.glNormal3d(normal[0], normal[1], normal[2]);
-			gl.glColor3f(colors[0], colors[1], colors[2]);
-			for (int i = 0; i < verticesList.size(); i++) {
-				IPoint3d p = ((Vertex) verticesList.get(i)).getCoords();
-				double x = p.getX();
-				double y = p.getY();
-				double z = p.getZ();
-
-				if (i == 0) {
-					gl.glTexCoord2f(0.0f, 0.0f);
-					gl.glVertex3d(x, y, z);
-				}
-				if (i == 1) {
-					gl.glTexCoord2f(1.0f, 0.0f);
-					gl.glVertex3d(x, y, z);
-				}
-				if (i == 2) {
-					gl.glTexCoord2f(1.0f, 1.0f);
-					gl.glVertex3d(x, y, z);
-				}
-				if (i == 3) {
-					gl.glTexCoord2f(0.0f, 1.0f);
-					gl.glVertex3d(x, y, z);
-				}
-
-			}
-			gl.glEnd();
-
-			gl.glDisable(GL.GL_TEXTURE_2D); // Desabilita uso de textura
-
-			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
-			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
-			gl.glDisable(GL.GL_COLOR_MATERIAL);
+			 texture(gl);
 		} else {
 			gl.glFrontFace(GL.GL_CCW);
 
@@ -157,15 +96,25 @@ public class FaceDraw extends Draw {
 
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
 
-//			gl.glEnable(GL.GL_BLEND);
-			gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
-			gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
-
-			float[] colors = new float[3];
-			this.getColor().getRGBColorComponents(colors);
+			if (isBlend()) {
+				gl.glEnable(GL.GL_BLEND);
+				gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
+				gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
+			} else {
+				gl.glEnable(GL.GL_DEPTH_TEST);
+			}
+			
 			gl.glBegin(GL.GL_POLYGON);
+			if (isBlend()) {
+				float[] colors = new float[3];
+				this.getColor().getRGBColorComponents(colors);
+				gl.glColor4f(colors[0], colors[1], colors[2], this.getIntensity());
+			} else {
+				float[] colors = new float[3];
+				this.getColor().getRGBColorComponents(colors);
+				gl.glColor3f(colors[0], colors[1], colors[2]);
+			}
 			gl.glNormal3d(normal[0], normal[1], normal[2]);
-			gl.glColor3f(colors[0], colors[1], colors[2]);
 			for (int i = 0; i < verticesList.size(); i++) {
 				IPoint3d p = ((Vertex) verticesList.get(i)).getCoords();
 				double x = p.getX();
@@ -175,13 +124,90 @@ public class FaceDraw extends Draw {
 			}
 			gl.glEnd();
 
-//			gl.glDisable(GL.GL_BLEND);
+			if (isBlend()) {
+				gl.glDisable(GL.GL_BLEND);
+			} else {
+				gl.glDisable(GL.GL_DEPTH_TEST);
+			}
+
 			gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
 			gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
 			gl.glDisable(GL.GL_COLOR_MATERIAL);
 		}
 	}
 
+	/**
+	 * Draw texture.
+	 * @param gl gl
+	 */
+	private void texture(GL gl){
+		gl.glPixelStorei(GL.GL_UNPACK_ALIGNMENT, 1);
+		// Habilita o modelo de colorização de Gouraud
+		// gl.glShadeModel(GL.GL_SMOOTH);
+		// Comandos de inicialização para textura
+		if (pass) {
+			loadImage("madeira.jpg");
+			pass = false;
+		}
+
+		// Gera identificador de textura
+		idTexture = new int[10];
+		gl.glGenTextures(1, idTexture, 1);
+		// Especifica qual é a textura corrente pelo identificador
+		gl.glBindTexture(GL.GL_TEXTURE_2D, idTexture[0]);
+		// Envio da textura para OpenGL
+		gl.glTexImage2D(GL.GL_TEXTURE_2D, 0, 3, width, height, 0, GL.GL_BGR, GL.GL_UNSIGNED_BYTE, buffer);
+		// Define os filtros de magnificação e minificação
+		gl.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MIN_FILTER, GL.GL_LINEAR);
+		gl.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MAG_FILTER, GL.GL_LINEAR);
+
+		gl.glEnable(GL.GL_LIGHT0); // Enable Default Light
+		gl.glEnable(GL.GL_LIGHTING); // Enable Lighting
+		gl.glEnable(GL.GL_COLOR_MATERIAL);
+
+		// Primeiro habilita uso de textura
+		gl.glEnable(GL.GL_TEXTURE_2D);
+		this.setColor(Color.white);
+		float[] colors = new float[3];
+		this.getColor().getRGBColorComponents(colors);
+		gl.glBegin(GL.GL_QUADS);
+		gl.glNormal3d(normal[0], normal[1], normal[2]);
+		gl.glColor3f(colors[0], colors[1], colors[2]);
+		for (int i = 0; i < verticesList.size(); i++) {
+			IPoint3d p = ((Vertex) verticesList.get(i)).getCoords();
+			double x = p.getX();
+			double y = p.getY();
+			double z = p.getZ();
+
+			if (i == 0) {
+				gl.glTexCoord2f(0.0f, 0.0f);
+				gl.glVertex3d(x, y, z);
+			}
+			if (i == 1) {
+				gl.glTexCoord2f(1.0f, 0.0f);
+				gl.glVertex3d(x, y, z);
+			}
+			if (i == 2) {
+				gl.glTexCoord2f(1.0f, 1.0f);
+				gl.glVertex3d(x, y, z);
+			}
+			if (i == 3) {
+				gl.glTexCoord2f(0.0f, 1.0f);
+				gl.glVertex3d(x, y, z);
+			}
+
+		}
+		gl.glEnd();
+
+		gl.glDisable(GL.GL_TEXTURE_2D); // Desabilita uso de textura
+
+		gl.glDisable(GL.GL_LIGHT0); // Enable Default Light
+		gl.glDisable(GL.GL_LIGHTING); // Enable Lighting
+		gl.glDisable(GL.GL_COLOR_MATERIAL);
+	}
+	
+	
+	
 	/**
 	 * @param fileName image
 	 */
@@ -314,5 +340,21 @@ public class FaceDraw extends Draw {
 	 */
 	public void setIntensity(float intensity) {
 		this.intensity = intensity;
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the isBlend the boolean.
+	 */
+	public boolean isBlend() {
+		return isBlend;
+	}
+
+	/**
+	 * Set the boolean to isBlend.
+	 * @param isBlend the isBlend to set
+	 */
+	public void setBlend(boolean isBlend) {
+		this.isBlend = isBlend;
 	}
 }

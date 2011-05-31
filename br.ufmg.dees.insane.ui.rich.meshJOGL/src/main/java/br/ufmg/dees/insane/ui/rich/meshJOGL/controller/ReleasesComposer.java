@@ -304,18 +304,12 @@ public class ReleasesComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-		//gl.glEnable(GL.GL_BLEND);
-		//gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
-		//if (this.releasesVisualizable.isOn() && !this.view.getViewState().isInAction()) {
-			// Draws releases
 			ReleaseDraw draw;
 			ListIterator<ReleaseDraw> sts = releasesDraw.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
 				draw.draw(gl);
 			}
-		//}
-		gl.glDisable(GL.GL_BLEND);
 	}
 
 	/** {@inheritDoc} */

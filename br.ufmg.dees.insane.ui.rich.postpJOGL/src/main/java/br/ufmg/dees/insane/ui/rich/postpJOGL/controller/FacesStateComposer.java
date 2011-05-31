@@ -148,6 +148,7 @@ public class FacesStateComposer implements Composable {
 				Vertex v3 = deformedFacePoints.get(verticesList.size() - 1);
 				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
 				FaceDraw draw = new FaceDraw(deformedFacePoints, this.view, face);
+				draw.setIntensity(this.view.getViewStateJOGL().getFaceStateVisualizable().getIntensity());
 				draw.setNormal(normal);
 				this.faceOnMeshStateDraw.add(draw);
 			}
@@ -217,7 +218,6 @@ public class FacesStateComposer implements Composable {
 	private synchronized void facesDraw(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
 
-		gl.glEnable(GL.GL_DEPTH_TEST);
 		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < this.faceOnMeshStateDraw.size(); k++) {
 			FaceDraw face = ((FaceDraw) this.faceOnMeshStateDraw.get(k));
@@ -232,10 +232,10 @@ public class FacesStateComposer implements Composable {
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 			gl.glPolygonOffset(0.5f, 0.5f);
 			face.setIntensity(faceStateVisualizable.getIntensity());
+			face.setBlend(faceStateVisualizable.isBlend());
 			face.draw(gl);
 			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 		}
-		gl.glDisable(GL.GL_DEPTH_TEST);
 
 		// drawing the faces labels
 		if (this.faceVisualizable.isLabelOn()) {

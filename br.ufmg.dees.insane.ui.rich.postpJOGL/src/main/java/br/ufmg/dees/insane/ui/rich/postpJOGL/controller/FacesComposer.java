@@ -124,7 +124,7 @@ public class FacesComposer implements Composable {
 		// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
-
+			
 			boolean isLine = false;
 			String aux = (String) face.getPlanarSubdivision().getValue("AnalysisModel");
 			if (aux.trim().equals("TimoshenkoSpaceFrame")) {
@@ -278,18 +278,11 @@ public class FacesComposer implements Composable {
 			gl.glEnable(GL.GL_COLOR_MATERIAL);
 
 			if (!faceVisualizable.isOpaqueColors()) {
-
-//				gl.glEnable(GL.GL_BLEND);
-				gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
-
 				gl.glNormal3d(0, 0, 1);
 				fD.getColor().getRGBColorComponents(colorsB);
 
 				gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
 				gl.glCallList(startList + i);
-
-//				gl.glDisable(GL.GL_BLEND);
-
 			} else {
 
 				gl.glNormal3d(0, 0, 1);
@@ -334,6 +327,7 @@ public class FacesComposer implements Composable {
 			// double[] factor = new double[10];
 			// gl.glGetDoublev(GL.GL_POLYGON_OFFSET_FACTOR,factor,0);
 			face.setIntensity(faceVisualizable.getIntensity());
+			face.setBlend(faceVisualizable.isBlend());
 			face.draw(gl);
 			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
 			// this.view.getViewStateJOGL().getEdgeVisualizable().setOffSetFactor(factor[0]);

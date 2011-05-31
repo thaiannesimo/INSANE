@@ -34,7 +34,6 @@ import javax.media.opengl.GLAutoDrawable;
 
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -52,7 +51,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class EdgesComposer implements Composable {
 
 	private PostpJOGLView view;
-	private ArrayList<Draw> edgesDraw = new ArrayList<Draw>();
+	private ArrayList<LineDraw> edgesDraw = new ArrayList<LineDraw>();
 	private LinkedList<Edge> edges;
 	private EdgeVisualizable edgeVisualizable;
 	private MeshVisualizable meshVisualizable;
@@ -94,11 +93,11 @@ public class EdgesComposer implements Composable {
 	 * Compose edges.
 	 */
 	private synchronized void edgesCompose() {
-		edgesDraw = new ArrayList<Draw>();
+		edgesDraw = new ArrayList<LineDraw>();
 		for (int i = 0; i < this.edges.size(); i++) {
 			Edge edge = this.edges.get(i);
 			if (!edgeVisualizable.getInvisibleList().contains(edge)) {
-				LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords());
+				LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(),this.view,edge);
 				edgesDraw.add(line);
 			}
 		}
@@ -108,7 +107,7 @@ public class EdgesComposer implements Composable {
 	 * Compose edges.
 	 */
 	private synchronized void edgesComposeSelection() {
-		edgesDraw = new ArrayList<Draw>();
+		edgesDraw = new ArrayList<LineDraw>();
 		for (int i = 0; i < this.edges.size(); i++) {
 			Edge edge = this.edges.get(i);
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleEdgesList().contains(edge)) {
@@ -121,13 +120,14 @@ public class EdgesComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable gl) {
 		if (this.edgeVisualizable.isOn()) {
-			Draw draw;
-			ListIterator<Draw> sts = edgesDraw.listIterator();
+			LineDraw draw;
+			ListIterator<LineDraw> sts = edgesDraw.listIterator();
 			while (sts.hasNext()) {
 				draw = sts.next();
 				draw.setColor(this.edgeVisualizable.getColor());
 				((LineDraw) draw).setWidth(this.edgeVisualizable.getWidth());
 				((LineDraw) draw).setIntensity(this.edgeVisualizable.getIntensity());
+				((LineDraw) draw).setBlend(this.edgeVisualizable.isBlend());
 				draw.draw(gl.getGL());
 			}
 		}

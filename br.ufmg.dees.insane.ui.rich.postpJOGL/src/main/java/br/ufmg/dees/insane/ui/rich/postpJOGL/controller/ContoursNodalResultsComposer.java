@@ -542,7 +542,7 @@ public class ContoursNodalResultsComposer implements Composable {
 					gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 					gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 					gl.glPolygonOffset(inc, inc);
-
+					
 					gl.glBegin(GL.GL_POLYGON);
 					float[] colorsB = new float[3];
 					color.getRGBColorComponents(colorsB);

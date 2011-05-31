@@ -109,7 +109,7 @@ public class VerticesComposer implements Composable {
 			if (!vertexVisualizable.getInvisibleList().contains(vertices.get(i))) {
 				IPoint3d coords = vertices.get(i).getCoords();
 				PointDraw pD = new PointDraw(coords, (IViewJOGL) this.view, vertices.get(i));
-				pD.setSize(5);
+				pD.setSize(this.view.getViewStateJOGL().getVertexVisualizable().getMarkSize());
 				verticesDraw.add(pD);
 			}
 		}
@@ -126,7 +126,7 @@ public class VerticesComposer implements Composable {
 			if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().contains(vertex)) {
 				IPoint3d coords = vertex.getCoords();
 				PointDraw pD = new PointDraw(coords, (IViewJOGL) this.view, vertex);
-				pD.setSize(1);
+				pD.setSize(this.view.getViewStateJOGL().getVertexVisualizable().getMarkSize());
 				selectedVerticesDraw.add(pD);
 			}
 		}
@@ -151,12 +151,12 @@ public class VerticesComposer implements Composable {
 			Vertex v = (Vertex) pD.getRepresents();
 			if (controller.getSelectedVerticesList().contains(v)) {
 				pD.setSelected(true);
-				pD.setSize(5);
+				pD.setSize(this.view.getViewStateJOGL().getVertexVisualizable().getMarkSize());
 				pD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getVertexSelectedColor());
 				pD.draw(gl);
 			} else {
 				pD.setColor(vertexVisualizable.getColor());
-				pD.setSize(3);
+				pD.setSize(this.view.getViewStateJOGL().getVertexVisualizable().getMarkSize());
 				pD.draw(gl);
 			}
 

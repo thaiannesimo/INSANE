@@ -61,7 +61,7 @@ public class VertexStateVisualizable extends VertexVisualizable implements Visua
 		this.setIsOn(false);
 		this.setCoordsOn(false);
 		this.setMarkType((byte) 9);
-		this.setMarkSize(2);
+		this.setMarkSize(3);
 		this.setSelectable(false);
 		this.setInvisibleList(new ArrayList<Object>());
 	}

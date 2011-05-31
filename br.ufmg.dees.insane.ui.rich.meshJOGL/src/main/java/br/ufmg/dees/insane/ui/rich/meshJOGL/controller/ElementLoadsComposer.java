@@ -497,8 +497,6 @@ public class ElementLoadsComposer implements Composable {
 			draw = sts.next();
 			draw.draw(gl);
 		}
-
-		gl.glDisable(GL.GL_BLEND);
 	}
 
 	/**

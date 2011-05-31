@@ -62,6 +62,7 @@ public class FaceStateVisualizable extends FaceVisualizable implements Visualiza
 		this.setIsOn(false);
 		this.setFillType("TRANSPARENT");
 		this.setIntensity(0.75f);
+		this.setBlend(false);
 		this.setSelectable(true);
 		this.setInvisibleList(new ArrayList<Object>());
 	}

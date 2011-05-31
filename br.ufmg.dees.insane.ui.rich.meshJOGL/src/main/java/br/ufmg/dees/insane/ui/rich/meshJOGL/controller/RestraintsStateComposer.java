@@ -319,9 +319,6 @@ public class RestraintsStateComposer implements Composable {
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-		gl.glEnable(GL.GL_BLEND);
-		gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE);
-		//if (this.restraintsStateVisualizable.isOn() && !this.view.getViewState().isInAction()) {
 			// Draws supports
 			Draw draw;
 			ListIterator<RestraintsDraw> sts = restraintsOnMeshStateDraw.listIterator();
@@ -329,8 +326,6 @@ public class RestraintsStateComposer implements Composable {
 				draw = sts.next();
 				draw.draw(gl);
 			}
-		///}
-		gl.glDisable(GL.GL_BLEND);
 	}
 
 	/** {@inheritDoc} */

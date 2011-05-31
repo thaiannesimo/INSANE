@@ -66,6 +66,7 @@ public class EdgeStateVisualizable extends EdgeVisualizable implements Visualiza
 		this.setInvisibleList(new ArrayList<Object>());
 		this.setLabelPlace((byte) 1);
 		this.setIntensity(0.5f);
+		this.setBlend(false);
 	}
 
 } // end of this class

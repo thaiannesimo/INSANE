@@ -57,6 +57,7 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 	private boolean isOn;
 	private float width;
 	private float intensity;
+	private boolean isBlend;
 	private byte labelPlace;
 	private boolean isSelectable;
 	private ArrayList<Object> invisibleList;
@@ -91,6 +92,7 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 		isTemperatureOn = true;
 		isCrossSectionOn = true;
 		intensity = 1.0f;
+		isBlend = false;
 	}
 
 	/** {@inheritDoc} */
@@ -336,6 +338,22 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 	 */
 	public void setIntensity(float intensity) {
 		this.intensity = intensity;
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the isBlend the boolean.
+	 */
+	public boolean isBlend() {
+		return isBlend;
+	}
+
+	/**
+	 * Set the boolean to isBlend.
+	 * @param isBlend the isBlend to set
+	 */
+	public void setBlend(boolean isBlend) {
+		this.isBlend = isBlend;
 	}
 	
 }

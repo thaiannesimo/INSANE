@@ -74,18 +74,19 @@ public class VertexDraw extends Draw {
 	
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
+		gl.glEnable(GL.GL_DEPTH_TEST);
+		gl.glPointSize(size);
+		gl.glBegin(GL.GL_POINTS);
 		float[] colors = new float[3];
 		this.getColor().getRGBColorComponents(colors);
 		gl.glColor3f(colors[0], colors[1], colors[2]);
-        
-		gl.glPointSize(size);
-		gl.glBegin(GL.GL_POINTS);
 		double x = point.getX();
 		double y = point.getY();
 		double z = point.getZ();
 		gl.glVertex3d(x, y, z);
 		gl.glEnd();
-		gl.glFlush();
+		gl.glDisable(GL.GL_DEPTH_TEST);
+//		gl.glFlush();
 		
 //		double delta = ((IViewJOGL) this.getView()).getViewStateJOGL().getGeneralVisualizable().getDrawUnit();
 //		gl.glEnable(GL.GL_LIGHT0);			// Enable Default Light

@@ -74,6 +74,11 @@ public class DisplayDialog extends JDialog {
 	private JCheckBox gaussMarksOnOffCheckBox;
 	// private JCheckBox gaussMeshOnOffCheckBox;
 	private JCheckBox elementsLabelsCheckBox;
+	private JCheckBox elementsMaterialsCheckBox;
+	private JCheckBox elementsFaceBlendedCheckBox;
+	private JCheckBox  elementsEdgeBlendedCheckBox;
+	private JCheckBox elementsFaceStateBlendedCheckBox;
+	private JCheckBox elementsEdgeStateBlendedCheckBox;
 	private JCheckBox meshContoursCheckBox;
 	private JCheckBox nodalsLoadsCheckBox;
 	private JPanel mainPanel;
@@ -167,19 +172,44 @@ public class DisplayDialog extends JDialog {
 		elementsPanel.setBorder(BorderFactory.createTitledBorder(new LineBorder(new Color(204, 204, 204), 1, true), bundle.getString("dlgDisplayElementsBorder")));
 
 		elementsLabelsCheckBox = new JCheckBox();
-		elementsLabelsCheckBox.setText(bundle.getString("dlgDisplayElementLabelsOnOff"));
+		elementsLabelsCheckBox.setText("Labels On/Off");
 		elementsPanel.add(elementsLabelsCheckBox);
-		elementsLabelsCheckBox.setBounds(10, 20, 250, 15);
+		elementsLabelsCheckBox.setBounds(10, 20, 140, 15);
+		
+		elementsMaterialsCheckBox = new JCheckBox();
+		elementsMaterialsCheckBox.setText("Materials On/Off");
+		elementsPanel.add(elementsMaterialsCheckBox);
+		elementsMaterialsCheckBox.setBounds(150, 20, 140, 15);
+		
+		elementsFaceBlendedCheckBox = new JCheckBox();
+		elementsFaceBlendedCheckBox.setText("Face Blend On/Off");
+		elementsPanel.add(elementsFaceBlendedCheckBox);
+		elementsFaceBlendedCheckBox.setBounds(10, 40, 140, 15);
+		
+		elementsEdgeBlendedCheckBox = new JCheckBox();
+		elementsEdgeBlendedCheckBox.setText("Edge Blend On/Off");
+		elementsPanel.add(elementsEdgeBlendedCheckBox);
+		elementsEdgeBlendedCheckBox.setBounds(150, 40, 140, 15);
 
 		fillOnOffCheckBox = new JCheckBox();
 		fillOnOffCheckBox.setText(bundle.getString("dlgDisplayFillOnOff"));
 		elementsPanel.add(fillOnOffCheckBox);
-		fillOnOffCheckBox.setBounds(305, 20, 250, 15);
+		fillOnOffCheckBox.setBounds(305, 20, 95, 15);
 
 		fillStateOnOffCheckBox = new JCheckBox();
 		fillStateOnOffCheckBox.setText(bundle.getString("dlgDisplayElementStateOnOff"));
 		elementsPanel.add(fillStateOnOffCheckBox);
-		fillStateOnOffCheckBox.setBounds(305, 40, 200, 15);
+		fillStateOnOffCheckBox.setBounds(305, 40, 95, 15);
+		
+		elementsFaceStateBlendedCheckBox = new JCheckBox();
+		elementsFaceStateBlendedCheckBox.setText("Face State Blend On/Off");
+		elementsPanel.add(elementsFaceStateBlendedCheckBox);
+		elementsFaceStateBlendedCheckBox.setBounds(400, 20, 160, 15);
+		
+		elementsEdgeStateBlendedCheckBox = new JCheckBox();
+		elementsEdgeStateBlendedCheckBox.setText("Edge State Blend On/Off");
+		elementsPanel.add(elementsEdgeStateBlendedCheckBox);
+		elementsEdgeStateBlendedCheckBox.setBounds(400, 40, 160, 15);
 
 		// Setting resultsPanel
 		resultsPanel = new JPanel();
@@ -285,6 +315,7 @@ public class DisplayDialog extends JDialog {
 	 * @param event the event
 	 */
 	public void close(ActionEvent event) {
+		this.setVisible(false);
 		this.dispose();
 	}
 
@@ -306,10 +337,13 @@ public class DisplayDialog extends JDialog {
 		this.state.getElementLoadVisualizable().setIsOn(this.elementsLoadsCheckBox.isSelected());
 
 		this.state.getDegenerationVisualizable().setIsOn(this.gaussMarksOnOffCheckBox.isSelected());
-		//this.state.getDegenerationVisualizable().setMeshOn(this.gaussMeshOnOffCheckBox.isSelected(
-		// ));
 
 		this.state.getFaceVisualizable().setLabelOn(this.elementsLabelsCheckBox.isSelected());
+		this.state.getFaceVisualizable().setBlend(this.elementsFaceBlendedCheckBox.isSelected());
+		this.state.getEdgeVisualizable().setBlend(this.elementsEdgeBlendedCheckBox.isSelected());
+		this.state.getFaceStateVisualizable().setBlend(this.elementsFaceStateBlendedCheckBox.isSelected());
+		this.state.getEdgeStateVisualizable().setBlend(this.elementsEdgeStateBlendedCheckBox.isSelected());
+		this.state.getMaterialsVisualizable().setIsOn(this.elementsMaterialsCheckBox.isSelected());
 		if (this.fillOnOffCheckBox.isSelected()) {
 			this.state.getFaceVisualizable().setFillType("Transparent");
 		} else {
@@ -348,6 +382,7 @@ public class DisplayDialog extends JDialog {
 
 		// Setar os atributos nodais
 		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().recompose();
+		((IViewJOGL) this.intFrame.getView()).getDrawingAreaJOGL().display();
 		this.intFrame.setInternalFrame();
 	}
 
@@ -369,6 +404,14 @@ public class DisplayDialog extends JDialog {
 		// ));
 		this.elementsLabelsCheckBox.setSelected(this.state.getFaceVisualizable().isLabelOn());
 		this.elementsLoadsCheckBox.setSelected(this.state.getElementLoadVisualizable().isOn());
+		
+		this.elementsEdgeBlendedCheckBox.setSelected(this.state.getEdgeVisualizable().isBlend());
+		this.elementsFaceBlendedCheckBox.setSelected(this.state.getFaceVisualizable().isBlend());
+		this.elementsMaterialsCheckBox.setSelected(this.state.getMaterialsVisualizable().isOn());
+		
+		this.elementsFaceStateBlendedCheckBox.setSelected(this.state.getFaceStateVisualizable().isBlend());
+		this.elementsEdgeStateBlendedCheckBox.setSelected(this.state.getEdgeStateVisualizable().isBlend());
+		
 		if (this.state.getFaceVisualizable().getFillType() == "Transparent" || this.state.getFaceVisualizable().getFillType() == "Opaque") {
 			this.fillOnOffCheckBox.setSelected(true);
 		}

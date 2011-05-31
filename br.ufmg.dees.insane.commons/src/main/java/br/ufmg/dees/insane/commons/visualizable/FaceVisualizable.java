@@ -55,6 +55,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	private boolean isOn;
 	private String fillType;
 	private float intensity;
+	private boolean isBlend;
 	private boolean isSelectable;
 	private boolean isBoundarySelectable;
 	private ArrayList<Object> invisibleList;
@@ -98,7 +99,8 @@ public class FaceVisualizable implements Visualizable, Serializable {
 		isOn = true;
 		isBoundarySelectable = false;
 		fillType = "TRANSPARENT";
-		intensity = 1.0f;
+		intensity = 0.5f;
+		isBlend = false;
 		isSelectable = true;
 		invisibleList = new ArrayList<Object>();
 		fontOpenGL = GLUT.BITMAP_HELVETICA_12;
@@ -343,6 +345,22 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	 */
 	public void setOpaqueColors(boolean opaqueColors) {
 		this.opaqueColors = opaqueColors;
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the isBlend the boolean.
+	 */
+	public boolean isBlend() {
+		return isBlend;
+	}
+
+	/**
+	 * Set the boolean to isBlend.
+	 * @param isBlend the isBlend to set
+	 */
+	public void setBlend(boolean isBlend) {
+		this.isBlend = isBlend;
 	}
 
 } // End Of This Class

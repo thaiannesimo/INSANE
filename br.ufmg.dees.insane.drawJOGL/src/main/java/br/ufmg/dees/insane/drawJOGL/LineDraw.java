@@ -49,6 +49,7 @@ public class LineDraw extends Draw {
 	private IPoint3d pf;
 	private float width = 1.0f;
 	private float intensity = 1.0f;
+	private boolean isBlend = false;
 	private int tol = 10;
 
 	/**
@@ -79,18 +80,27 @@ public class LineDraw extends Draw {
 
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
-		gl.glEnable(GL.GL_DEPTH_TEST);
-//		gl.glEnable(GL.GL_BLEND);
-//		gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
-		gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
-
+		if (isBlend()) {
+			gl.glEnable(GL.GL_BLEND);
+			gl.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA);
+			gl.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_DONT_CARE);
+		} else {
+			gl.glEnable(GL.GL_DEPTH_TEST);
+		}
+		
 		gl.glLineWidth(this.width);
 		gl.glBegin(GL.GL_LINES);
 		
-		float[] colors = new float[3];
-		this.getColor().getRGBColorComponents(colors);
-		gl.glColor3f(colors[0], colors[1], colors[2]);
-
+		if (isBlend()) {
+			float[] colors = new float[3];
+			this.getColor().getRGBColorComponents(colors);
+			gl.glColor4f(colors[0], colors[1], colors[2], this.getIntensity());
+		} else {
+			float[] colors = new float[3];
+			this.getColor().getRGBColorComponents(colors);
+			gl.glColor3f(colors[0], colors[1], colors[2]);
+		}
+		
 		double xi = pi.getX();
 		double yi = pi.getY();
 		double zi = pi.getZ();
@@ -103,7 +113,11 @@ public class LineDraw extends Draw {
 
 		gl.glEnd();
 
-//		gl.glDisable(GL.GL_BLEND);
+		if (isBlend()) {
+			gl.glDisable(GL.GL_BLEND);
+		} else {
+			gl.glDisable(GL.GL_DEPTH_TEST);
+		}
 		gl.glDisable(GL.GL_LINE_STIPPLE);
 	}
 
@@ -351,6 +365,22 @@ public class LineDraw extends Draw {
 	 */
 	public void setIntensity(float intensity) {
 		this.intensity = intensity;
+	}
+
+	/**
+	 * Return the boolean.
+	 * @return the isBlend the boolean.
+	 */
+	public boolean isBlend() {
+		return isBlend;
+	}
+
+	/**
+	 * Set the boolean to isBlend.
+	 * @param isBlend the isBlend to set
+	 */
+	public void setBlend(boolean isBlend) {
+		this.isBlend = isBlend;
 	}
 
 }

@@ -77,6 +77,7 @@ public class PointDraw extends Draw {
 	/** {@inheritDoc} */
 	public void draw(GL gl) {
 		if (!isSelected) {
+			gl.glEnable(GL.GL_DEPTH_TEST);
 			gl.glLoadName(label);
 			gl.glPointSize(size);
 			gl.glBegin(GL.GL_POINTS);
@@ -88,6 +89,7 @@ public class PointDraw extends Draw {
 			double z = point.getZ();
 			gl.glVertex3d(x, y, z);
 			gl.glEnd();
+			gl.glDisable(GL.GL_DEPTH_TEST);
 			gl.glFlush();
 		} else {
 

@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.GeneralVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.MaterialsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.PreDisplacementsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.ReleasesVisualizable;
@@ -80,6 +81,7 @@ public class ViewStateJOGL implements Serializable {
 	private AxisVisualizable axisVisualizable = new AxisVisualizable();
 	private BoundaryVisualizable boundaryVisualizable = new BoundaryVisualizable();
 	private SelectionVisualizable selectionVisualizable = new SelectionVisualizable();
+	private MaterialsVisualizable materialsVisualizable = new MaterialsVisualizable();
 
 	private boolean zLocked = true;
 	private double z = 0.0;
@@ -1339,6 +1341,22 @@ public class ViewStateJOGL implements Serializable {
 	 */
 	public void setTranslationZ(double translationZ) {
 		this.translationZ = translationZ;
+	}
+
+	/**
+	 * Return the MaterialsVisualizable.
+	 * @return the materialsVisualizable the MaterialsVisualizable.
+	 */
+	public MaterialsVisualizable getMaterialsVisualizable() {
+		return materialsVisualizable;
+	}
+
+	/**
+	 * Set the MaterialsVisualizable to materialsVisualizable.
+	 * @param materialsVisualizable the materialsVisualizable to set
+	 */
+	public void setMaterialsVisualizable(MaterialsVisualizable materialsVisualizable) {
+		this.materialsVisualizable = materialsVisualizable;
 	}
 	
 }
