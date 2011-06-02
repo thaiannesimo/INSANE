@@ -80,6 +80,13 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	 * <i><b>It must be informed in this node's local axis.</b></i>
 	 */
 	public static final String DUAL_VARIABLE = "DUAL_VARIABLE";
+	
+	/** 
+	 * The key for six possible dualVariables on this Node.<br>
+	 * They are stored in this order: <i>Fx, Fy, Fz, Mx, My, Mz</i><p>
+	 * <i><b>It must be informed in this node's local axis.</b></i>
+	 */
+	public static final String DUAL_VARIABLE_RESTRAINT = "DUAL_VARIABLE_RESTRAINT";
 
 	/** 
 	 * The key for six possible restraints of this Node.<p>
@@ -126,10 +133,10 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	/** The coefficient C. */
 	public static final String COEFFICIENTS_C = "COEFFICIENTS_C";
 
-	/** The type of enrichment */
+	/** The type of enrichment. */
 	public static final String ENRICHMENT_TYPE = "ENRICHMENT_TYPE";
 
-	/** The scaling factor "h" */
+	/** The scaling factor "h". */
 	public static final String SCALING_FACTOR = "SCALING_FACTOR";
 
 	/** 
@@ -238,7 +245,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	/** 
 	 * Sets a point value at a key of Node Values.
 	 * @param key The key to set the point values.
-	 * @param pv The node point values to set.
+	 * @param enrichmentType The node point values to set.
 	 */
 	public void setNodeValues(String key, ArrayList<EnrichmentType> enrichmentType) {
 		this.nodeValues.put(key, enrichmentType);
@@ -247,8 +254,9 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	/** 
 	 * Sets a point value at a key of Node Values.
 	 * @param key The key to set the point values.
-	 * @param pv The node point values to set.
+	 * @return ArrayNodeValues
 	 */
+	@SuppressWarnings("unchecked")
 	public ArrayList<EnrichmentType> getArrayNodeValues(String key) {
 		return (ArrayList<EnrichmentType>) this.nodeValues.get(key);	
 	}
@@ -387,8 +395,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		enrichmentArray = this.getArrayNodeValues("ENRICHMENT_TYPE");
 		int numberOfEnrichmentTypes = enrichmentArray.size();
 		int numberOfEnrichmentParameters = 0;
-		for(int contEnrich=0; contEnrich<numberOfEnrichmentTypes; contEnrich++){
-			numberOfEnrichmentParameters += enrichmentArray.get(contEnrich).getNumberOfParameters()*this.getNumberOfDegreesOfFreedom();
+		for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes; contEnrich++) {
+			numberOfEnrichmentParameters += enrichmentArray.get(contEnrich).getNumberOfParameters() * this.getNumberOfDegreesOfFreedom();
 		}
 		int numberOfEnrichedDOF = numberOfEnrichmentParameters;
 		return numberOfEnrichedDOF;
