@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Felício Bruzzi, Phillipe Alves, Roque Pitangueira
  * @since 2/2011
  */
-public class GFemLine_1D extends Line_1D implements Serializable{
+public class GFemLine_1D extends Line_1D implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
 	

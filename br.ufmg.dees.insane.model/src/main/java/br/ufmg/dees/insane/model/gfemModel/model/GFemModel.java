@@ -1,60 +1,83 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2010
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-*
-* Author's email : insane@dees.ufmg.br
-* Author's Website : http://www.dees.ufmg.br/insane
-*
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-*
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-* GNU General Public License for more details.
-*
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.model.gfemModel.model;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
-
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.generalValue.FEMValues;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
+import br.ufmg.dees.insane.util.values.ValueCombination;
 
+/**
+ * Class representing a GFEM model.
+ * @author Felício Barros, Phillipe Alves, Roque Pitangueira
+ * @since March 2011
+ */
 public class GFemModel extends FemModel { 
 	
-	/**
-	 * Comment for <code>serialVersionUID</code>
-	 */
 	private static final long serialVersionUID = 1L;
 	
+	private double penaltyParameter;
+	
 	private final ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
+	
+	/** This FemModel's current restraintCombination. */
+	private String currentRestraintCombination;
 
+	/** This FemModel's restraintCombination list. */
+	private final ArrayList<ValueCombination> restraintCombinations = new ArrayList<ValueCombination>();
+
+	/** This FemModel's restraints list. */
+	private final ArrayList<FEMValues> restraints = new ArrayList<FEMValues>();
+
+	/**
+	 * @return Enrichment's list.
+	 */
 	public ArrayList<EnrichmentType> getEnrichList() {
 		return enrich;
 	}
 
-	public void add(EnrichmentType enrich){
+	/**
+	 * @param enrich A kind of enrichment
+	 */
+	public void add(EnrichmentType enrich) {
 		this.enrich.add(enrich);
 	}
 	
-	public EnrichmentType getEnrichmentType(String label){
+	/**
+	 * @param label A label
+	 * @return A enrichment type with label name
+	 */
+	public EnrichmentType getEnrichmentType(String label) {
 		ListIterator<EnrichmentType> enrich = this.enrich.listIterator();
-		while(enrich.hasNext()){
+		while (enrich.hasNext()) {
 			EnrichmentType enrichType = (EnrichmentType) enrich.next();
-			if(enrichType.getLabel().equals(label)){
+			if (enrichType.getLabel().equals(label)) {
 				return (enrichType);
 			}
 		}
@@ -71,6 +94,163 @@ public class GFemModel extends FemModel {
 			elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
 			elem.init();
 		}
+	}
+	
+	/** 
+	 * Returns the number of RestraintCombinations of this Model.
+	 * @return The number of RestraintCombinations of this Model.
+	 */
+	public int getNumberOfRestraintCombinations() {
+		return (restraintCombinations.size());
+	}
+
+	/** 
+	 * Returns this Model's RestraintCombinations list.
+	 * @return This Model's RestraintCombinations list.
+	 */
+	public ArrayList<ValueCombination> getRestraintCombinationsList() {
+		return (restraintCombinations);
+	}
+
+	/** 
+	 * Returns the ValueCombination with the specified label.
+	 * @param a The label of the desired ValueCombination.
+	 * @return The ValueCombination with the specified label.
+	 */
+	public ValueCombination getRestraintCombination(String a) {
+		ValueCombination lc;
+		ListIterator<ValueCombination> lcs = restraintCombinations.listIterator();
+		while (lcs.hasNext()) {
+			lc = lcs.next();
+			if (lc.getLabel().equals(a)) {
+				return (lc);
+			}
+		}
+		return (null);
+	}
+
+	/** 
+	 * Adds the specified ValueCombination to the ValueCombinations list.
+	 * @param a The ValueCombination to be added to the ValueCombinations list.
+	 */
+	public void add(ValueCombination a) {
+		restraintCombinations.add(a);
+	}
+
+	/** 
+	 * Removes the specified ValueCombination.
+	 * @param a The ValueCombination to be removed.
+	 */
+	public void remove(ValueCombination a) {
+		ValueCombination lc;
+		ListIterator<ValueCombination> lcs = restraintCombinations.listIterator();
+		while (lcs.hasNext()) {
+			lc = lcs.next();
+			if (lc.getLabel().equals(a.getLabel())) {
+				restraintCombinations.remove(lc);
+			}
+		}
+	}
+	
+	/** 
+	 * Returns the number of Values of this Model.
+	 * @return The number of Values of this Model.
+	 */
+	public int getNumberOfRestraints() {
+		return (restraints.size());
+	}
+
+	/** 
+	 * Returns this Model's Values list.
+	 * @return This Model's Values list.
+	 */
+	public ArrayList<FEMValues> getRestraintsList() {
+		return (restraints);
+	}
+
+	/** 
+	 * Returns the Values with the specified label.
+	 * @param a The label of the desired Values.
+	 * @return The Values with the specified label.
+	 */
+	public FEMValues getRestraints(String a) {
+		FEMValues restraint;
+		ListIterator<FEMValues> lcs = restraints.listIterator();
+		while (lcs.hasNext()) {
+			restraint = lcs.next();
+			if (restraint.getLabel().equals(a)) {
+				return (restraint);
+			}
+		}
+		return (null);
+	}
+
+	/** 
+	 * Adds the specified ValueCase to the Values list.
+	 * @param a The Values to be added to the Values list.
+	 */
+	public void add(FEMValues a) {
+		if (restraints.isEmpty()) {
+			restraints.add(a);
+			return;
+		} else {
+			FEMValues lc;
+			ListIterator<FEMValues> lcs = restraints.listIterator();
+			while (lcs.hasNext()) {
+				lc = lcs.next();
+				if (!lc.getLabel().equals(a.getLabel())) {
+					restraints.add(a);
+					return;
+				}
+			}
+		}
+	}
+
+	/** 
+	 * Removes the specified Values.
+	 * @param a The Values to be removed.
+	 */
+	public void remove(FEMValues a) {
+		FEMValues lc;
+		ListIterator<FEMValues> lcs = restraints.listIterator();
+		while (lcs.hasNext()) {
+			lc = lcs.next();
+			if (lc.getLabel().equals(a.getLabel())) {
+				restraints.remove(lc);
+			}
+		}
+	}
+	
+	/** 
+	 * Returns the current Value Combination.
+	 * @return The current Value Combination label.
+	 */
+	public String getCurrentRestraintCombination() {
+		return currentRestraintCombination;
+	}
+	
+	/**
+	 * Sets the current Value Combination.
+	 * @param lc  The current Value Combination to be set.
+	 */
+	public  void setCurrentRestraintCombination(String lc) {
+		this.currentRestraintCombination = lc;
+	}
+	
+	/**
+	 * Gets the penalty parameter.
+	 * @return penalty parameter
+	 */
+	public double getPenaltyParameter() {
+		return penaltyParameter;
+	}
+
+	/**
+	 * Sets the penalty parameter.
+	 * @param penaltyParameter penalty parameter
+	 */
+	public void setPenaltyParameter(double penaltyParameter) {
+		this.penaltyParameter = penaltyParameter;
 	}
 }
 

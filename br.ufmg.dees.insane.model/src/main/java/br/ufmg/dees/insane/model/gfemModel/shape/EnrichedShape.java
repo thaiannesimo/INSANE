@@ -1,5 +1,3 @@
-package br.ufmg.dees.insane.model.gfemModel.shape;
-
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
@@ -26,6 +24,8 @@ package br.ufmg.dees.insane.model.gfemModel.shape;
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
+package br.ufmg.dees.insane.model.gfemModel.shape;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -49,35 +49,44 @@ public class EnrichedShape extends Shape implements Serializable  {
 	
 	private static final long serialVersionUID = 1L;
 	
-	public Shape originalShape;
+	private Shape originalShape;
 	
+	
+	/** 
+	 * Returns the shape function (gfem implementation).
+	 * @param g g
+	 * @param natCoordsInGlobCoords natCoordsInGlobCoords
+	 * @param cN cN
+	 * @param incidence incidence
+	 * @return shape function (gfem implementation)
+	 **/
 	public IVector getShapeFunction(double[] g, IVector natCoordsInGlobCoords, IMatrix cN, ArrayList<ElementNode> incidence) {
 		
 		IVector originalShapeFunction = originalShape.getShapeFunction(g, cN);
 		IVector nCgC = natCoordsInGlobCoords;
-		ArrayList<Double> newShapeFunction = new ArrayList<Double>();//the new shape function (original + enriched) will be stored in this variable
+		ArrayList<Double> newShapeFunction = new ArrayList<Double>(); //the new shape function (original + enriched) will be stored in this variable
 		ArrayList<EnrichmentType> enrichmentArray = new ArrayList<EnrichmentType>();		
 		
 		//loop all nodes and store each multiplier
 		int numberOfNodes = incidence.size();
-		for(int contNode=0; contNode<numberOfNodes; contNode++){//loop in number of nodes --> contNode=currentNode
+		for (int contNode = 0; contNode < numberOfNodes; contNode++) { //loop in number of nodes --> contNode=currentNode
 			
 			ArrayList<Double> multipliers = new ArrayList<Double>();
-			newShapeFunction.add(originalShapeFunction.getElement(contNode));//store the original shape function in the new Shape function 
-			enrichmentArray = incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE");//storing the enrichment matrix
+			newShapeFunction.add(originalShapeFunction.getElement(contNode)); //store the original shape function in the new Shape function 
+			enrichmentArray = incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE"); //storing the enrichment matrix
 			int numberOfEnrichmentTypes = enrichmentArray.size();
 			int indexMult = 0;
 			
-			for(int contEnrich=0; contEnrich<numberOfEnrichmentTypes; contEnrich++){//loop in the differents Belytschko
+			for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes; contEnrich++) { //loop in the differents Belytschko
 				int numberOfEnrichmentParameters = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode)).size();
-				for(int contParameters=0; contParameters<numberOfEnrichmentParameters; contParameters++){
-					multipliers.add(indexMult, enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode)).get(contParameters));//cada tipo de enriquecimento vai ter o seu array de multiplicação
+				for (int contParameters = 0; contParameters  < numberOfEnrichmentParameters; contParameters++) {
+					multipliers.add(indexMult, enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode)).get(contParameters)); //cada tipo de enriquecimento vai ter o seu array de multiplicação
 					indexMult++;
 				}
 			}
 			
-			for(int contMultiplier=0; contMultiplier<multipliers.size(); contMultiplier++){
-				double nextShapeValue = originalShapeFunction.getElement(contNode)*multipliers.get(contMultiplier);
+			for (int contMultiplier = 0; contMultiplier < multipliers.size(); contMultiplier++) {
+				double nextShapeValue = originalShapeFunction.getElement(contNode) * multipliers.get(contMultiplier);
 				newShapeFunction.add(nextShapeValue);
 			}
 			
@@ -85,13 +94,16 @@ public class EnrichedShape extends Shape implements Serializable  {
 		
 		IVector n = new IVector(newShapeFunction.size());
 		
-		for(int i=0; i<n.getSize(); i++){
+		for (int i = 0; i < n.getSize(); i++) {
 			n.setElement(i, newShapeFunction.get(i));
 		}
 		
 		return n;		
 	}
 
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.femModel.shape.Shape#getDerivedShapeFunction(double[], br.ufmg.dees.insane.util.linearAlgebra.IVector, br.ufmg.dees.insane.util.linearAlgebra.IMatrix, java.util.ArrayList)
+	 */
 	public IMatrix getDerivedShapeFunction(double[] g, IVector natCoordsInGlobCoords, IMatrix cN, ArrayList<ElementNode> incidence) {
 
 		IVector originalShapeFunction = originalShape.getShapeFunction(g, cN);
@@ -105,35 +117,39 @@ public class EnrichedShape extends Shape implements Serializable  {
 		jacobian.setZero();
 		jacobian.mul(PULocalDerivedShapeFunction, cN);
 	
-		//inverse of jacobian
 		int problemDimension = cN.getNumCol();
 		IMatrix j1 = new IMatrix(jacobianNumRows, jacobianNumCol);
 		
-		if(problemDimension==1){
-			j1.setElement(0, 0, (1 / jacobian.getElement(0, 0)));
-		}
-		else if(problemDimension==2){
-			j1.setZero();
-			j1.setElement(0, 0, jacobian.getElement(1, 1));
-			j1.setElement(0, 1, -1.0 * jacobian.getElement(1, 0));
-			j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
-			j1.setElement(1, 1, jacobian.getElement(0, 0));
-			j1.transpose();
-			j1.setScale(1.0 / jacobian.determinantLU());
-		}
-		else if(problemDimension==3){
-			j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
-			j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
-			j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1))) - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
-			j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
-			j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
-			j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
-			j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
-			j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
-			j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
+		//inverse of jacobian
+		if (jacobianNumRows == jacobianNumCol) {
+			if (problemDimension == 1) {
+				j1.setElement(0, 0, (1 / jacobian.getElement(0, 0)));
+			} else if (problemDimension == 2) {
+				j1.setZero();
+				j1.setElement(0, 0, jacobian.getElement(1, 1));
+				j1.setElement(0, 1, -1.0 * jacobian.getElement(1, 0));
+				j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));
+				j1.setElement(1, 1, jacobian.getElement(0, 0));
+				j1.transpose();
+				j1.setScale(1.0 / jacobian.determinantLU());
+			} else if (problemDimension == 3) {
+				j1.setElement(0, 0, (((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 1)))));
+				j1.setElement(0, 1, (-1) * (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(1, 2)) * (jacobian.getElement(2, 0)))));
+				j1.setElement(0, 2, (((jacobian.getElement(1, 0)) * (jacobian.getElement(2, 1))) - ((jacobian.getElement(1, 1)) * (jacobian.getElement(2, 0)))));
+				j1.setElement(1, 0, (-1) * (((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 1)))));
+				j1.setElement(1, 1, (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(2, 0)))));
+				j1.setElement(1, 2, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(2, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(2, 0)))));
+				j1.setElement(2, 0, (((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 1)))));
+				j1.setElement(2, 1, (-1) * (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 2))) - ((jacobian.getElement(0, 2)) * (jacobian.getElement(1, 0)))));
+				j1.setElement(2, 2, (((jacobian.getElement(0, 0)) * (jacobian.getElement(1, 1))) - ((jacobian.getElement(0, 1)) * (jacobian.getElement(1, 0)))));
 
-			j1.transpose();
-			j1.setScale((1.0 / (jacobian.determinantLU())));
+				j1.transpose();
+				j1.setScale((1.0 / (jacobian.determinantLU())));
+			}
+		} else {
+			j1 = new IMatrix(1, 1);
+			j1.setElement(0, 0, 1 / (Math.sqrt(Math.pow(jacobian.getElement(0, 0), 2.0) + Math.pow(jacobian.getElement(0, 1), 2.0) + Math.pow(jacobian.getElement(0, 2), 2.0)))); 
+			problemDimension=1;
 		}
 		
 		//calculing PUGlobalDerived
@@ -148,83 +164,81 @@ public class EnrichedShape extends Shape implements Serializable  {
 		
 		//loop nodes adding multipliers contribution of each node
 		int numberOfNodes = incidence.size();
-		for(int contNode=0; contNode<numberOfNodes; contNode++){//loop in nodes (cont = node analyzed)
+		for (int contNode = 0; contNode < numberOfNodes; contNode++) { //loop in nodes (cont = node analyzed)
 			
 			ArrayList<Double> multipliers = new ArrayList<Double>();
-			ArrayList<Double> XDevMultipliers = new ArrayList<Double>();
-			ArrayList<Double> YDevMultipliers = new ArrayList<Double>();
-			ArrayList<Double> ZDevMultipliers = new ArrayList<Double>();
-			if(problemDimension==1){
-				newXDerivedShapeFunction.add(PUGlobalDerivedShapeFunction.getElement(0,contNode));
-			}
-			else if(problemDimension==2){
-				newXDerivedShapeFunction.add(PUGlobalDerivedShapeFunction.getElement(0,contNode));
-				newYDerivedShapeFunction.add(PUGlobalDerivedShapeFunction.getElement(1,contNode));
-			}
-			else if(problemDimension==3){
-				newXDerivedShapeFunction.add(PUGlobalDerivedShapeFunction.getElement(0,contNode));
-				newYDerivedShapeFunction.add(PUGlobalDerivedShapeFunction.getElement(1,contNode));
-				newZDerivedShapeFunction.add(PUGlobalDerivedShapeFunction.getElement(2,contNode));
+			ArrayList<Double> xDevMultipliers = new ArrayList<Double>();
+			ArrayList<Double> yDevMultipliers = new ArrayList<Double>();
+			ArrayList<Double> zDevMultipliers = new ArrayList<Double>();
+			if (problemDimension == 1) {
+				newXDerivedShapeFunction.add(PUGlobalDerivedShapeFunction.getElement(0, contNode));
+			} else if (problemDimension == 2) {
+				newXDerivedShapeFunction.add(PUGlobalDerivedShapeFunction.getElement(0, contNode));
+				newYDerivedShapeFunction.add(PUGlobalDerivedShapeFunction.getElement(1, contNode));
+			} else if (problemDimension == 3) {
+				newXDerivedShapeFunction.add(PUGlobalDerivedShapeFunction.getElement(0, contNode));
+				newYDerivedShapeFunction.add(PUGlobalDerivedShapeFunction.getElement(1, contNode));
+				newZDerivedShapeFunction.add(PUGlobalDerivedShapeFunction.getElement(2, contNode));
 			}
 			
-			enrichmentArray = incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE");//pega os tipos de enriquecimento
+			enrichmentArray = incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE"); //taking all types of enrichments
 			int numberOfEnrichmentTypes = enrichmentArray.size();
 			int indexMult = 0;
 			
-			for(int contEnrich=0; contEnrich<numberOfEnrichmentTypes; contEnrich++){
+			for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes; contEnrich++) {
 				int numberOfEnrichmentParameters = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode)).size();
-				for(int contParameters=0; contParameters<numberOfEnrichmentParameters; contParameters++){
-					multipliers.add(indexMult, enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode)).get(contParameters));//aux
-					XDevMultipliers.add(indexMult, enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode)).get(contParameters));//auxX	
-					YDevMultipliers.add(indexMult, enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode)).get(contParameters));//auxY
-					ZDevMultipliers.add(indexMult, enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode)).get(contParameters));//auxZ
+				for (int contParameters = 0; contParameters < numberOfEnrichmentParameters; contParameters++) {
+					multipliers.add(indexMult, enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode)).get(contParameters)); //aux
+					xDevMultipliers.add(indexMult, enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode)).get(contParameters)); //auxX	
+					yDevMultipliers.add(indexMult, enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode)).get(contParameters)); //auxY
+					zDevMultipliers.add(indexMult, enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode)).get(contParameters)); //auxZ
 					indexMult++;
 				}
 			}
 			
-			if(problemDimension==1){
-				for(int contMultiplier=0; contMultiplier<XDevMultipliers.size(); contMultiplier++){
-					double nextXDevShapeValue = (originalShapeFunction.getElement(contNode)*XDevMultipliers.get(contMultiplier))+(PUGlobalDerivedShapeFunction.getElement(0, contNode)*multipliers.get(contMultiplier));
+			if (problemDimension == 1) {
+				for (int contMultiplier = 0; contMultiplier < xDevMultipliers.size(); contMultiplier++) {
+					double nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * xDevMultipliers.get(contMultiplier)) + (PUGlobalDerivedShapeFunction.getElement(0, contNode) * multipliers.get(contMultiplier));
 					newXDerivedShapeFunction.add(nextXDevShapeValue);
 				}
 			}
-			else if(problemDimension==2){
-				for(int contMultiplier=0; contMultiplier<XDevMultipliers.size(); contMultiplier++){
-					double nextXDevShapeValue = (originalShapeFunction.getElement(contNode)*XDevMultipliers.get(contMultiplier))+(PUGlobalDerivedShapeFunction.getElement(0, contNode)*multipliers.get(contMultiplier));
+			else if (problemDimension == 2) {
+				for (int contMultiplier = 0; contMultiplier < xDevMultipliers.size(); contMultiplier++) {
+					double nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * xDevMultipliers.get(contMultiplier)) + (PUGlobalDerivedShapeFunction.getElement(0, contNode) * multipliers.get(contMultiplier));
 					newXDerivedShapeFunction.add(nextXDevShapeValue);
 				}
-				for(int contMultiplier=0; contMultiplier<YDevMultipliers.size(); contMultiplier++){
-					double nextYDevShapeValue = (originalShapeFunction.getElement(contNode)*YDevMultipliers.get(contMultiplier))+(PUGlobalDerivedShapeFunction.getElement(1, contNode)*multipliers.get(contMultiplier));
+				for (int contMultiplier = 0; contMultiplier < yDevMultipliers.size(); contMultiplier++) {
+					double nextYDevShapeValue = (originalShapeFunction.getElement(contNode) * yDevMultipliers.get(contMultiplier)) + (PUGlobalDerivedShapeFunction.getElement(1, contNode) * multipliers.get(contMultiplier));
 					newYDerivedShapeFunction.add(nextYDevShapeValue);
 				}
 			}
-			else if(problemDimension==3){
-				for(int contMultiplier=0; contMultiplier<XDevMultipliers.size(); contMultiplier++){
-					double nextXDevShapeValue = (originalShapeFunction.getElement(contNode)*XDevMultipliers.get(contMultiplier))+(PUGlobalDerivedShapeFunction.getElement(0, contNode)*multipliers.get(contMultiplier));
+			else if (problemDimension == 3) {
+				for (int contMultiplier = 0; contMultiplier < xDevMultipliers.size(); contMultiplier++) {
+					double nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * xDevMultipliers.get(contMultiplier)) + (PUGlobalDerivedShapeFunction.getElement(0, contNode) * multipliers.get(contMultiplier));
 					newXDerivedShapeFunction.add(nextXDevShapeValue);
 				}
-				for(int contMultiplier=0; contMultiplier<YDevMultipliers.size(); contMultiplier++){
-					double nextYDevShapeValue = (originalShapeFunction.getElement(contNode)*YDevMultipliers.get(contMultiplier))+(PUGlobalDerivedShapeFunction.getElement(1, contNode)*multipliers.get(contMultiplier));
+				for (int contMultiplier = 0; contMultiplier < yDevMultipliers.size(); contMultiplier++) {
+					double nextYDevShapeValue = (originalShapeFunction.getElement(contNode) * yDevMultipliers.get(contMultiplier)) + (PUGlobalDerivedShapeFunction.getElement(1, contNode) * multipliers.get(contMultiplier));
 					newYDerivedShapeFunction.add(nextYDevShapeValue);
 				}
-				for(int contMultiplier=0; contMultiplier<ZDevMultipliers.size(); contMultiplier++){
-					double nextZDevShapeValue = (originalShapeFunction.getElement(contNode)*ZDevMultipliers.get(contMultiplier))+(PUGlobalDerivedShapeFunction.getElement(2, contNode)*multipliers.get(contMultiplier));
+				for (int contMultiplier = 0; contMultiplier < zDevMultipliers.size(); contMultiplier++) {
+					double nextZDevShapeValue = (originalShapeFunction.getElement(contNode) * zDevMultipliers.get(contMultiplier)) + (PUGlobalDerivedShapeFunction.getElement(2, contNode) * multipliers.get(contMultiplier));
 					newZDerivedShapeFunction.add(nextZDevShapeValue);
 				}
 			}
 		}	
 		
-		IMatrix d = new IMatrix(problemDimension,newXDerivedShapeFunction.size());
+		IMatrix d = new IMatrix(problemDimension, newXDerivedShapeFunction.size());
 		
-		for(int i=0; i<newXDerivedShapeFunction.size(); i++){
-			if(problemDimension==1){
-				d.setElement(0, i, newXDerivedShapeFunction.get(i));
+		for (int i = 0; i < newXDerivedShapeFunction.size(); i++) {
+			if (problemDimension == 1) {
+				d.setElement(0, i, newXDerivedShapeFunction.get(i)); 
 			}
-			else if(problemDimension==2){
+			else if (problemDimension == 2) {
 				d.setElement(0, i, newXDerivedShapeFunction.get(i));
-				d.setElement(1, i, newYDerivedShapeFunction.get(i));
+				d.setElement(1, i, newYDerivedShapeFunction.get(i)); 
 			}
-			else if(problemDimension==3){
+			else if (problemDimension == 3) {
 				d.setElement(0, i, newXDerivedShapeFunction.get(i));
 				d.setElement(1, i, newYDerivedShapeFunction.get(i));
 				d.setElement(2, i, newZDerivedShapeFunction.get(i));
@@ -233,36 +247,71 @@ public class EnrichedShape extends Shape implements Serializable  {
 		return d;
 	}
 	
+	/** 
+	 * Returns the IMatrix containing the values of shape function derived and evalueted in provided points.
+	 * @param g The array containing the natural coordinates in which the shape function will be evaluated.
+	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @return The IMatrix containing the values of shape function derived in and evaluated in provided points.
+	 */
 	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
 		return this.originalShape.getDerivedShapeFunction(g, cN);
 	}
 	
+	/** 
+	 * Return the IMatrix containing nodal coordinates of this shape in natural system.
+	 * @return The IMatrix with nodal coordinates of this shape in natural system.
+	 */
 	public IMatrix getNaturalNodalCoords() {
 		return originalShape.getNaturalNodalCoords();
 	}
 	
+	/** 
+	 * Returns the type of this PU shape function.
+	 * @return The type of this PU shape function.
+	 */
 	public String getType() {
 		return "originalShape.getType()";
 	}
 	
+	/**
+	 * Returns the number of points in one direction to exact integration of PU shape function times itself (element with same iO in all coodinates is necessary).
+	 * @param element The current element.
+	 * @return The number of points to exact integration
+	 */
 	public int getIntegrationOrder(Element element) {
 		int[] io = ((ParametricElement) element).getIntegrationOrder();
 		return io[0];
 	}
 	
-	public int getIntegrationOrder(){
+	/**
+	 * Returns the number of points in one direction to exact integration of PU shape function times itself.
+	 * @return The number of points to exact integration
+	 */
+	public int getIntegrationOrder() {
 		return originalShape.getIntegrationOrder();
 	}
 	
+	/** 
+	 * Returns the integration order to exact integration of the derived of PU shape function times itself.
+	 * @return An array of 3 positions with the integration orders.
+	 */
 	public int[] getDerivedIntegrationOrder() {
 		return originalShape.getDerivedIntegrationOrder();
 	}
 	
+	/**
+	 * Returns the number of nodes of PU shape.
+	 * @return The number of nodes of PU shape.
+	 */
 	public int getNumberOfNodes() {
 		return originalShape.getNumberOfNodes();
 	}
 	
-	public void setOriginalShape(Shape originalShape){
+	/** 
+	 * Sets the PU shape (for GFem model).
+	 * @param originalShape The PU shape to be set.
+	 */
+	public void setOriginalShape(Shape originalShape) {
 		this.originalShape = originalShape;
 	}
 
@@ -326,7 +375,11 @@ public class EnrichedShape extends Shape implements Serializable  {
 		return shapeFunc;
 	}
 	
-	public Shape getOriginalShape(){
+	/** 
+	 * Returns the original shape (PU shape from original FEM shape).
+	 * @return The OriginalShape (PU shape from original FEM shape).
+	 */
+	public Shape getOriginalShape() {
 		return this.originalShape;
 	}
 	

@@ -1,38 +1,54 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2004
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-*
-* Author's email : insane@dees.ufmg.br
-* Author's Website : http://www.dees.ufmg.br/insane
-*
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-*
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-* GNU General Public License for more details.
-*
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.assembler;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.ListIterator;
+import java.util.Set;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementAreaValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementLineValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementVolumeValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.InitialEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
+import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
+import br.ufmg.dees.insane.util.values.PointValue;
+import br.ufmg.dees.insane.util.values.ValueCase;
+import br.ufmg.dees.insane.util.values.ValueCombination;
 
 
 /**
@@ -60,13 +76,15 @@ public class GFemAssembler extends FemAssembler {
 		this.numberEquations();
 	}
 
+	/** {@inheritDoc} */
+	
 	public IVector getXp() {
 		IVector pdv = new IVector(this.getSizeOfXp());
 		ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
 		while (nodes.hasNext()) {
 			Node node = nodes.next();
 			//Storing nodes' equivalent DualVariable vector to model's prescribed X vector
-			for (int i = 0; i < node.getNumberOfDegreesOfFreedom()-node.getNumberOfEnrichedDOF(); i++) {
+			for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF(); i++) {
 				int a = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
 				if (a < 0) {
 					if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
@@ -111,6 +129,7 @@ public class GFemAssembler extends FemAssembler {
 		return equations;
 	}
 	
+	/** {@inheritDoc} */
 	public IMatrix getCuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
 		kr.setZero();
@@ -136,7 +155,7 @@ public class GFemAssembler extends FemAssembler {
 		while (nodes.hasNext()) {
 			Node node = nodes.next();
 			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-				for (int i = 0; i < node.getNumberOfDegreesOfFreedom()-node.getNumberOfEnrichedDOF(); i++) {
+				for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF(); i++) {
 					int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
 					if (pos > 0) {
 						kr.setElement(pos - 1, pos - 1, kr.getElement(pos - 1, pos - 1) + node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i));
@@ -144,6 +163,28 @@ public class GFemAssembler extends FemAssembler {
 				}
 			}
 		}
+		
+		//Adding stiffness related with penalty method
+		double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); //taking penalty factor from model
+		if (penaltyFactor != 0) {
+			elements = this.getModel().getElementsList().listIterator();
+			while (elements.hasNext()) {
+				Element element = elements.next();
+				int[] redEquations = this.getElementEquations(element);
+				IMatrix cpm = ((GFemElement) element).getCpm();
+				cpm.scale(penaltyFactor);
+				//Adding elements' stiffness matrix to model's stiffness matrix
+				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+					for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+						int a = redEquations[i];
+						int b = redEquations[j];
+						if (a > 0 && b > 0) {
+							kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + cpm.getElement(i, j));
+						}
+					}
+				}
+			}
+		}	
 		return (kr);
 	}
 	
@@ -164,7 +205,157 @@ public class GFemAssembler extends FemAssembler {
 				}
 			}
 		}
+		
+		//Adding forces related with penalty method
+		double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); //taking penalty factor from model
+		if (penaltyFactor != 0) {
+			elements = this.getModel().getElementsList().listIterator();
+			while (elements.hasNext()) {
+				Element element = elements.next();
+				int[] redEquations = this.getElementEquations(element);
+				IVector rpm = ((GFemElement) element).getRpm();
+				rpm.scale(penaltyFactor);
+				//Adding elements' equivalent DualVariable vector to model's equivalent DualVariable vector
+				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+					int a = redEquations[i];
+					if (a > 0) {
+						efv.setElement(a - 1, efv.getElement(a - 1) + rpm.getElement(i));
+					}
+				}
+			}
+		}
 		return (efv);
+	}
+	
+	/** {@inheritDoc} */
+	public void addRestraints(ValueCombination vc) {
+		this.addRestraints(vc, 0.0);
+	}
+	
+	/** {@inheritDoc} */
+	public void addRestraints(ValueCombination vc, double time) {
+		this.initRestraints();
+
+		Iterator<ValueCase> iterator = vc.getValueCasesList().iterator();
+		while (iterator.hasNext()) {
+			ValueCase vcase = iterator.next();
+
+			//Setting nodal restraints
+			HashMap<Node, PointValues> vmap = ((GFemModel) this.getModel()).getRestraints(vcase.getLabel()).getNodalValues();
+			Set<Node> keys = vmap.keySet();
+			Iterator<Node> iter = keys.iterator();
+			while (iter.hasNext()) {
+				Node node = iter.next();
+				DoublePointValues dpv = new DoublePointValues((DoublePointValues) vmap.get(node));
+				dpv.scale(vcase.getValue(time));
+				node.addNodeValues(Node.DUAL_VARIABLE_RESTRAINT, dpv);
+			}
+
+			//Setting initial equivalent nodal restraints
+			ArrayList<InitialEquivalentNodalValue> iniEqList = ((GFemModel) this.getModel()).getRestraints(vcase.getLabel()).getIniEqNodalValue();
+			Iterator<InitialEquivalentNodalValue> iniEqIter = iniEqList.iterator();
+			while (iniEqIter.hasNext()) {
+				InitialEquivalentNodalValue ienv = iniEqIter.next();
+				Element elm = ienv.getElement();
+				ElementNode elmNode = elm.getNode(ienv.getNodeLabel());
+				DoublePointValues dpv = new DoublePointValues(ienv.getValues());
+				dpv.scale(vcase.getValue(time));
+				elmNode.getElementNodeValues().put(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE_RESTRAINT, dpv);
+			}
+
+			//Setting element point restraints
+			HashMap<Element, ArrayList<PointValue>> pvmap = ((GFemModel) this.getModel()).getRestraints(vcase.getLabel()).getElmPointValues();
+			Set<Element> elmKeys = pvmap.keySet();
+			Iterator<Element> elmIter = elmKeys.iterator();
+			while (elmIter.hasNext()) {
+				Element elm = elmIter.next();
+				ArrayList<PointValue> pvList = pvmap.get(elm);
+				ListIterator<PointValue> pvIter = pvList.listIterator();
+				while (pvIter.hasNext()) {
+					PointValue pv = new PointValue(pvIter.next());
+					pv.scale(vcase.getValue(time));
+				}
+				elm.getElementValues().put(Element.POINT_DUAL_VARIABLE_RESTRAINT, pvList);
+			}
+
+			//Setting element line restraints
+			HashMap<Element, ArrayList<ElementValue>> elmap = ((GFemModel) this.getModel()).getRestraints(vcase.getLabel()).getElmLineValues();
+			Set<Element> elmLineKeys = elmap.keySet();
+			Iterator<Element> elmLineIter = elmLineKeys.iterator();
+			while (elmLineIter.hasNext()) {
+				Element elm = elmLineIter.next();
+				ArrayList<ElementValue> evList = elmap.get(elm);
+				ListIterator<ElementValue> evIter = evList.listIterator();
+				ArrayList<ElementValue> evLineList = new ArrayList<ElementValue>();
+				while (evIter.hasNext()) {
+					ElementLineValue el = new ElementLineValue(evIter.next());
+					el.scale(vcase.getValue(time));
+					evLineList.add(el);
+				}
+				elm.getElementValues().put(Element.LINE_DUAL_VARIABLE_RESTRAINT, evLineList);
+			}
+
+			//Setting element area restraints
+			HashMap<Element, ArrayList<ElementValue>> eamap = ((GFemModel) this.getModel()).getRestraints(vcase.getLabel()).getElmAreaValues();
+			Set<Element> elmAreaKeys = eamap.keySet();
+			Iterator<Element> elmAreaIter = elmAreaKeys.iterator();
+			while (elmAreaIter.hasNext()) {
+				Element elm = elmAreaIter.next();
+				ArrayList<ElementValue> elList = eamap.get(elm);
+				ListIterator<ElementValue> elIter = elList.listIterator();
+				ArrayList<ElementValue> elAreaList = new ArrayList<ElementValue>();
+				while (elIter.hasNext()) {
+					ElementAreaValue el = new ElementAreaValue(elIter.next());
+					el.scale(vcase.getValue(time));
+					elAreaList.add(el);
+				}
+				elm.getElementValues().put(Element.AREA_DUAL_VARIABLE_RESTRAINT, elAreaList);
+			}
+
+			//Setting element volume loads
+			HashMap<Element, ArrayList<ElementValue>> evmap = ((GFemModel) this.getModel()).getRestraints(vcase.getLabel()).getElmVolumeValues();
+			Set<Element> elmVolumeKeys = evmap.keySet();
+			Iterator<Element> elmVolumeIter = elmVolumeKeys.iterator();
+			while (elmVolumeIter.hasNext()) {
+				Element elm = elmVolumeIter.next();
+				ArrayList<ElementValue> elList = evmap.get(elm);
+				ListIterator<ElementValue> elIter = elList.listIterator();
+				ArrayList<ElementValue> elVolumeList = new ArrayList<ElementValue>();
+				while (elIter.hasNext()) {
+					ElementVolumeValue el = new ElementVolumeValue(elIter.next());
+					el.scale(vcase.getValue(time));
+					elVolumeList.add(el);
+				}
+				elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE_RESTRAINT, elVolumeList);
+			}
+		}
+	}
+	
+/** {@inheritDoc} */
+	public void initRestraints() {
+		Iterator<Node> iterator = this.getModel().getNodesList().iterator();
+		while (iterator.hasNext()) {
+			Node node = iterator.next();
+			DoublePointValues dualVar = new DoublePointValues();
+			for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+				dualVar.addPointValue(0.0);
+			}
+			node.setNodeValues(Node.DUAL_VARIABLE_RESTRAINT, dualVar);
+		}
+
+		Iterator<Element> iteratorElm = this.getModel().getElementsList().iterator();
+		while (iteratorElm.hasNext()) {
+			Element elm = iteratorElm.next();
+			elm.getElementValues().remove(Element.POINT_DUAL_VARIABLE_RESTRAINT);
+			elm.getElementValues().remove(Element.LINE_DUAL_VARIABLE_RESTRAINT);
+			elm.getElementValues().remove(Element.AREA_DUAL_VARIABLE_RESTRAINT);
+			elm.getElementValues().remove(Element.VOLUME_DUAL_VARIABLE_RESTRAINT);
+			Iterator<ElementNode> iteratorElmNode = elm.getIncidence().iterator();
+			while (iteratorElmNode.hasNext()) {
+				ElementNode elmNode = iteratorElmNode.next();
+				elmNode.getElementNodeValues().remove(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE_RESTRAINT);
+			}
+		}
 	}
 	
 //	/* (non-Javadoc)

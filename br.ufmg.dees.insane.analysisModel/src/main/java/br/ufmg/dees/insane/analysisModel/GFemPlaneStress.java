@@ -66,11 +66,13 @@ public class GFemPlaneStress extends PlaneStress implements Serializable {
 		return b;
 	}
 	
-	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN){
-		IMatrix matrixT = new IMatrix(dl.getNumCol()*2,dl.getNumCol()*2);
+	/** {@inheritDoc} */
+	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
+		IMatrix matrixT = new IMatrix(dl.getNumCol() * 2, dl.getNumCol() * 2);
 		matrixT.setIdentity();
 		return matrixT;
 	}
+	
 //	/** {@inheritDoc} */
 //	@Override
 //	public StringPointValues getDOFLabels() {
