@@ -222,6 +222,14 @@ public abstract class Shape {
 	 */
 	public  abstract Element getElement();
 
+	/** 
+	 * Returns the IVector containing the values of shape function evaluated in provided points (calculated in global coordinates - for gfem shape function).
+	 * @param naturalCoords The array containing the natural coordinates in which the shape function will be evaluated.
+	 * @param natCoordsInGlobCoords The naturalCoords mapped in global coords.
+	 * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates in cartesian system.
+	 * @param incidence The ArrayList containing elements' nodes.
+	 * @return The IVector containing the values of shape function evaluated in provided points.
+	 */
 	public IVector getShapeFunction(double[] naturalCoords,
 			IVector natCoordsInGlobCoords, IMatrix cartesianNodalCoordsMatrix,
 			ArrayList<ElementNode> incidence) {
@@ -229,21 +237,44 @@ public abstract class Shape {
 		return null;
 	}
 
+	/** 
+	 * Returns the IVector containing the values of shape function evaluated in provided points (calculated in global coordinates - for gfem shape function).
+	 * @param naturalCoords The array containing the natural coordinates in which the shape function will be evaluated.
+	 * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates in cartesian system.
+	 * @param incidence The ArrayList containing elements' nodes.
+	 * @return The IVector containing the values of shape function evaluated in provided points.
+	 */
 	public IVector getShapeFunction(double[] naturalCoords,
 			IMatrix cartesianNodalCoordsMatrix, ArrayList<ElementNode> incidence) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	public void setOriginalShape(Shape shapeAntigo) {
+	/** 
+	 * Sets the PU shape (for GFem model).
+	 * @param oldShape The PU shape to be set.
+	 */
+	public void setOriginalShape(Shape oldShape) {
 		// TODO Auto-generated method stub
 		
 	}
 	
+	/** 
+	 * Returns the OriginalShape (PU shape from original FEM shape).
+	 * @return The OriginalShape (PU shape from original FEM shape).
+	 */
 	public Shape getOriginalShape() {
 		return null;
 	}
 
+	/** 
+	 * Returns the IMatrix containing the values of shape function derived and evaluated in provided points (calculated in global coordinates - for gfem derived shape function).
+	 * @param naturalCoords The array containing the natural coordinates in which the shape function will be evaluated.
+	 * @param natCoordsInGlobCoords The naturalCoords mapped in global coords.
+	 * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates in cartesian system.
+	 * @param incidence The ArrayList containing elements' nodes.
+	 * @return The IMatrix containing the values of shape function derived in and evaluated in provided points.
+	 */
 	public IMatrix getDerivedShapeFunction(double[] naturalCoords, IVector natCoordsInGlobCoords,
 			IMatrix cartesianNodalCoordsMatrix, ArrayList<ElementNode> incidence) {
 		// TODO Auto-generated method stub
