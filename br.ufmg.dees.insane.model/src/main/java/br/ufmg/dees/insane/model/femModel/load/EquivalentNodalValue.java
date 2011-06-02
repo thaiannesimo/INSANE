@@ -30,15 +30,21 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.Hexahedral;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femModel.element.Quadrilateral;
+import br.ufmg.dees.insane.model.femModel.element.Tetrahedral;
+import br.ufmg.dees.insane.model.femModel.element.Triangular;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
+import br.ufmg.dees.insane.util.numericalIntegration.AreaGaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
+import br.ufmg.dees.insane.util.numericalIntegration.VolumeGaussPoint;
 
 /**
  * A class to obtain the equivalente nodal values associated with a dual value prescribed in an element.
@@ -89,6 +95,11 @@ public abstract class EquivalentNodalValue {
 			if (element.getAnalysisModel() instanceof Axisymmetric) {
 				j *= this.getAxisymmetricFactor(naturalCoords);
 			}
+			
+			if (this.element instanceof Tetrahedral) {
+				j = j / 6;
+			}
+			
 			n.transpose();
 			IVector feqi =  n.mul(load);
 			feqi.scale(integrationPointsWeights.getElement(i) * (j));
@@ -107,37 +118,60 @@ public abstract class EquivalentNodalValue {
 
 		IVector feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
 		feq.zero();
-		
-//		para 1D
-//		int[] integrationOrder = ((ParametricElement) this.element).getIntegrationOrder();
-//		int intOrder = integrationOrder[0];
-//		IntegrationPoint ip = new GaussPoint();
-//		IMatrix integrationPointsNaturalCoords = new IMatrix(1, intOrder);
-//		for (int m = 0; m < (intOrder); m++) {
-//			integrationPointsNaturalCoords.setElement(0, m, ip.getCoord(intOrder - 1, m));
-//		}
-//		
-//		IVector integrationPointsWeights = new IVector(intOrder);
-//		for (int m = 0; m < (intOrder); m++) {
-//			integrationPointsWeights.setElement(m, ip.getWeight(intOrder - 1, m));
-//		}
-//		
-//		para 2D QUADRILATERIAS
+		//int problemDimension = element.getNode(0).getDofLables().getSize();
+		int nrowns = 0;
+		int ncol = 0;
 		int[] integrationOrder = ((ParametricElement) this.element).getIntegrationOrder();
-		int iO = integrationOrder[0];	
+		int iO = integrationOrder[0];
+		
+		if (this.element.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
+			nrowns = 1;
+			ncol = iO;
+		}
+		
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (this.element instanceof Quadrilateral)) || ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (this.element instanceof Hexahedral)))) {
+			nrowns = 2;
+			ncol = iO * iO;
+		}
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (this.element instanceof Triangular)) {
+		 	nrowns = 2;
+		 	ncol = iO;
+		}
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (this.element instanceof Hexahedral)) {
+			nrowns = 3;
+			ncol = iO * iO * iO;
+		}
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (this.element instanceof Tetrahedral)) {
+			nrowns = 3;
+			ncol = iO;
+		}
+		
+		
+		IMatrix ipMatrix = new IMatrix(nrowns, ncol);
+		IVector weight = new IVector(ncol);
+		
+		if (this.element.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
 			IntegrationPoint ip = new GaussPoint();
-			IMatrix ipMatrix = new IMatrix(2, iO*iO);
+			for (int m = 0; m < (iO); m++) {
+				ipMatrix.setElement(0, m, ip.getCoord(iO - 1, m));
+			}
+			
+			for (int m = 0; m < (iO); m++) {
+				weight.setElement(m, ip.getWeight(iO - 1, m));
+			}
+		}
+
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (this.element instanceof Quadrilateral)) || (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (this.element instanceof Hexahedral))) {
+			IntegrationPoint ip = new GaussPoint();
 			int cont = 0;
 			for (int m = 0; m < (iO); m++) {
 				for (int q = 0; q < (iO); q++) {
 					ipMatrix.setElement(0, cont, ip.getCoord(iO - 1, m));
-					ipMatrix.setElement(1, cont, ip.getCoord(iO- 1, q));
+					ipMatrix.setElement(1, cont, ip.getCoord(iO - 1, q));
 					cont++;
 				}
 			}
-		IMatrix integrationPointsNaturalCoords = ipMatrix;
 			ip = new GaussPoint();
-			IVector weight = new IVector(iO * iO);
 			cont = 0;
 			for (int m = 0; m < (iO); m++) {
 				for (int q = 0; q < (iO); q++) {
@@ -145,58 +179,63 @@ public abstract class EquivalentNodalValue {
 					cont++;
 				}
 			}
-		IVector integrationPointsWeights = weight;	
-//      fim 2D QUADRILATERAIS
+		}
+
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (this.element instanceof Triangular)) {
+		 	IntegrationPoint ip = new AreaGaussPoint();
+		 	for (int m = 0; m < (iO); m++) {
+		 		ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 3 * m));
+		 		ipMatrix.setElement(1, m, ip.getCoord(iO - 1, 3 * m + 1));
+		 	}
+		 	ip = new AreaGaussPoint();
+			for (int m = 0; m < (iO); m++) {
+				weight.setElement(m, ip.getWeight(iO - 1, m));
+			}
+		}
 		
-//      começo 2D TRIANGULAR
-//		int iO = 4;
-//		 	IntegrationPoint ip = new AreaGaussPoint();
-//		IMatrix ipMatrix = new IMatrix(2, iO);
-//		for (int m = 0; m < (iO); m++) {
-//			ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 3 * m));
-//			ipMatrix.setElement(1, m, ip.getCoord(iO - 1, 3 * m + 1));
-//		}
-//		IMatrix integrationPointsNaturalCoords = ipMatrix;
-//			ip = new AreaGaussPoint();
-//			IVector weight = new IVector(iO);
-//			for (int m = 0; m < (iO); m++) {
-//				weight.setElement(m, ip.getWeight(iO - 1, m));
-//			}
-//		IVector integrationPointsWeights = weight;
-//      fim 2D TRIANGULAR		
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (this.element instanceof Hexahedral)) {
+			IntegrationPoint ip = new GaussPoint();
+			int cont = 0;
+			for (int m = 0; m < (iO); m++) {
+				for (int q = 0; q < (iO); q++) {
+					for (int r = 0; r < (iO); r++) {
+						ipMatrix.setElement(0, cont, ip.getCoord(iO - 1, m));
+						ipMatrix.setElement(1, cont, ip.getCoord(iO - 1, q));
+						ipMatrix.setElement(2, cont, ip.getCoord(iO - 1, r));
+						cont++;
+					}
+						}
+			}
+			
+			ip = new GaussPoint();
+			cont = 0;
+			for (int m = 0; m < (iO); m++) {
+				for (int q = 0; q < (iO); q++) {
+					for (int r = 0; r < (iO); r++) {
+						weight.setElement(cont, ip.getWeight(iO - 1, m) * ip.getWeight(iO - 1, q) * ip.getWeight(iO - 1, r));
+						cont++;
+					}
+				}
+			}			
+		}
 		
-//		para3D
-//		int iO = 5;
-//		
-//			IntegrationPoint ip = new GaussPoint();
-//			IMatrix ipMatrix = new IMatrix(3, iO * iO * iO);
-//			int cont = 0;
-//			for (int m = 0; m < (iO); m++) {
-//				for (int q = 0; q < (iO); q++) {
-//					for (int r = 0; r < (iO); r++) {
-//						ipMatrix.setElement(0, cont, ip.getCoord(iO - 1, m));
-//						ipMatrix.setElement(1, cont, ip.getCoord(iO - 1, q));
-//						ipMatrix.setElement(2, cont, ip.getCoord(iO - 1, r));
-//						cont++;
-//					}
-//
-//				}
-//			}
-//		IMatrix integrationPointsNaturalCoords = ipMatrix;
-//			
-//				ip = new GaussPoint();
-//				IVector weight = new IVector(iO * iO * iO);
-//				cont = 0;
-//				for (int m = 0; m < (iO); m++) {
-//					for (int q = 0; q < (iO); q++) {
-//						for (int r = 0; r < (iO); r++) {
-//							weight.setElement(cont, ip.getWeight(iO - 1, m) * ip.getWeight(iO - 1, q) * ip.getWeight(iO - 1, r));
-//							cont++;
-//						}
-//					}
-//				}			
-//		IVector integrationPointsWeights = weight;		
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (this.element instanceof Tetrahedral)) {
+			IntegrationPoint ip = new VolumeGaussPoint();
+			for (int m = 0; m < (iO); m++) {
+				ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 4 * m));
+				ipMatrix.setElement(1, m, ip.getCoord(iO - 1, 4 * m + 1));
+				ipMatrix.setElement(2, m, ip.getCoord(iO - 1, 4 * m + 2));
+			}
+			
+			ip = new VolumeGaussPoint();
+			for (int m = 0; m < (iO); m++) {
+				weight.setElement(m, ip.getWeight(iO - 1, m));
+			}
+		}
 				
+		IMatrix integrationPointsNaturalCoords = ipMatrix;
+		IVector integrationPointsWeights = weight;
+		
 		for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
 			double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
@@ -211,6 +250,29 @@ public abstract class EquivalentNodalValue {
 			if (element.getAnalysisModel() instanceof Axisymmetric) {
 				j *= this.getAxisymmetricFactor(naturalCoords);
 			}
+			
+			//quick test
+//			IMatrix cartesianNodalCoordsMatrix = element.getCartesianNodalCoordsMatrix();
+//			IMatrix naturalCoordsInGlobalCoords = new IMatrix(1, cartesianNodalCoordsMatrix.getNumCol());
+//			IVector vectorN = element.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+//			IMatrix vectorNtransp = new IMatrix(1,4);
+//			vectorNtransp.setElement(0,0,vectorN.getElement(0));
+//			vectorNtransp.setElement(0,1,vectorN.getElement(1));
+//			vectorNtransp.setElement(0,2,vectorN.getElement(2));
+//			vectorNtransp.setElement(0,3,vectorN.getElement(3));
+//			naturalCoordsInGlobalCoords=vectorNtransp.mul2(cartesianNodalCoordsMatrix);
+//			
+//			double coordX = naturalCoordsInGlobalCoords.getElement(0,0);
+//			load.setElement(0, -1*coordX+1);
+//load.setElement(0, 1);
+			//end quick test
+			
+			
+			if (this.element instanceof Tetrahedral) {
+				j = j / 6;
+			}	
+			//teste
+			
 			n.transpose();
 			IVector feqi =  n.mul(load);
 			feqi.scale(integrationPointsWeights.getElement(i) * (j));
@@ -244,21 +306,20 @@ public abstract class EquivalentNodalValue {
 	/**
 	 * Mounts the state variable function matrix.
 	 * @param naturalCoords The natural coordinates of the a point
+	 * @param incidence The incidence
 	 * @return the state variable function matrix
 	 */
 	public IMatrix getStateVariableFunctionMatrix(double[] naturalCoords, ArrayList<ElementNode> incidence) {
 		int numberOfNodes = incidence.size();
-		int problemDimension = element.getNode(0).getDofLables().getSize();//Attention!! Taking problem dimension from number of dof lables in the first node from element!!
-		IMatrix cN = new IMatrix(numberOfNodes,problemDimension);
-		for(int i=0; i<numberOfNodes; i++){
-			if(problemDimension==1){
+		int problemDimension = element.getNode(0).getDofLables().getSize(); //Attention!! Taking problem dimension from number of dof lables in the first node from element!!
+		IMatrix cN = new IMatrix(numberOfNodes , problemDimension);
+		for (int i = 0; i < numberOfNodes; i++) {
+			if (problemDimension == 1) {
 				cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
-			}
-			else if(problemDimension==2){
+			} else if (problemDimension == 2) {
 				cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
 				cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
-			}
-			else if(problemDimension==3){
+			} else if (problemDimension == 3) {
 				cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
 				cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
 				cN.setElement(i, 2, incidence.get(i).getNode().getPoint().getZ());

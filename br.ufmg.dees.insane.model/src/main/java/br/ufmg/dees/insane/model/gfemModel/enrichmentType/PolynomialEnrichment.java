@@ -114,7 +114,13 @@ public class PolynomialEnrichment extends EnrichmentType {
 		double h = scf.getDoublePointValue(0);
 			
 		for(int contParameter=0; contParameter<enrichmentParametersX.size(); contParameter++){//percorre a coluna de enriquecimento
-			double XDev = ((enrichmentParametersX.get(contParameter))*(Math.pow((1/h), enrichmentParametersX.get(contParameter)))*(Math.pow(((a-x_i)),(enrichmentParametersX.get(contParameter)-1))))*(Math.pow(((b-y_i)/h),enrichmentParametersY.get(contParameter)))*(Math.pow(((c-z_i)/h),enrichmentParametersZ.get(contParameter)));
+			double XDev;
+			if(a==x_i && enrichmentParametersX.get(contParameter)==0){ //condition added in case of Q8 with a odd number of gp
+				XDev = 0;
+			}
+			else{
+				XDev = ((enrichmentParametersX.get(contParameter))*(Math.pow((1/h), enrichmentParametersX.get(contParameter)))*(Math.pow(((a-x_i)),(enrichmentParametersX.get(contParameter)-1))))*(Math.pow(((b-y_i)/h),enrichmentParametersY.get(contParameter)))*(Math.pow(((c-z_i)/h),enrichmentParametersZ.get(contParameter)));
+			}
 			XDerivedMult.add(XDev);
 		}
 		
@@ -136,7 +142,13 @@ public class PolynomialEnrichment extends EnrichmentType {
 		double h = scf.getDoublePointValue(0);
 			
 		for(int contParameter=0; contParameter<enrichmentParametersY.size(); contParameter++){//percorre a coluna de enriquecimento
-			double YDev = Math.pow(((a-x_i)/h),enrichmentParametersX.get(contParameter))*enrichmentParametersY.get(contParameter)*(Math.pow((1/h), enrichmentParametersY.get(contParameter)))*Math.pow(((b-y_i)),(enrichmentParametersY.get(contParameter)-1))*Math.pow(((c-z_i)/h),enrichmentParametersZ.get(contParameter));
+			double YDev;
+			if(b==y_i && enrichmentParametersY.get(contParameter)==0){ //condition added in case of Q8 with a odd number of gp
+				YDev = 0;
+			}
+			else{
+				YDev = Math.pow(((a-x_i)/h),enrichmentParametersX.get(contParameter))*enrichmentParametersY.get(contParameter)*(Math.pow((1/h), enrichmentParametersY.get(contParameter)))*Math.pow(((b-y_i)),(enrichmentParametersY.get(contParameter)-1))*Math.pow(((c-z_i)/h),enrichmentParametersZ.get(contParameter));
+			} 
 			YDerivedMult.add(YDev);
 		}
 		
@@ -158,7 +170,13 @@ public class PolynomialEnrichment extends EnrichmentType {
 		double h = scf.getDoublePointValue(0);
 			
 		for(int contParameter=0; contParameter<enrichmentParametersZ.size(); contParameter++){//percorre a coluna de enriquecimento
-			double ZDev = Math.pow(((a-x_i)/h),enrichmentParametersX.get(contParameter))*Math.pow(((b-y_i)/h),enrichmentParametersY.get(contParameter))*((enrichmentParametersZ.get(contParameter))*(Math.pow((1/h), enrichmentParametersZ.get(contParameter)))*(Math.pow(((c-z_i)),(enrichmentParametersZ.get(contParameter)-1))));     
+			double ZDev;
+			if(c==z_i && enrichmentParametersZ.get(contParameter)==0){ 
+				ZDev = 0;
+			}
+			else{
+				ZDev = Math.pow(((a-x_i)/h),enrichmentParametersX.get(contParameter))*Math.pow(((b-y_i)/h),enrichmentParametersY.get(contParameter))*((enrichmentParametersZ.get(contParameter))*(Math.pow((1/h), enrichmentParametersZ.get(contParameter)))*(Math.pow(((c-z_i)),(enrichmentParametersZ.get(contParameter)-1))));     
+			}
 			ZDerivedMult.add(ZDev);
 		}
 		
