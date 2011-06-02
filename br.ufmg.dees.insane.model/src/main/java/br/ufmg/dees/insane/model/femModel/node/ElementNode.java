@@ -58,6 +58,7 @@ public class ElementNode extends Node implements java.io.Serializable {
 	public static final String LIBERATIONS = "LIBERATIONS";
 	public static final String ELEMENT_PRE_STATE_VARIABLE = "ELEMENT_PRE_STATE_VARIABLE";
 	public static final String INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE = "INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE";
+	public static final String INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE_RESTRAINT = "INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE_RESTRAINT";
 
 
 	/**
