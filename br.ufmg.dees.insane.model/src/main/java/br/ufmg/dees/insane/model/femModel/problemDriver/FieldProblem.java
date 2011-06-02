@@ -211,5 +211,12 @@ public class FieldProblem extends ProblemDriver {
 	public boolean isCombinable(AnalysisModel am) {
 		// TODO Auto-generated method stub
 		return false;
-	} 
+	}
+
+	@Override
+	public IVector getRpm(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+ 
 }

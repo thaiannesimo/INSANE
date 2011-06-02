@@ -203,4 +203,10 @@ public class FlatShell extends SolidMech {
 		this.membraneProblemDriver = membraneProblemDriver;
 	}
 
+	@Override
+	public IVector getRpm(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

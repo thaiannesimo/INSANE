@@ -506,5 +506,11 @@ public class Frame extends SolidMech {
 		}
 		return false;
 	}
+
+	@Override
+	public IVector getRpm(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
 }

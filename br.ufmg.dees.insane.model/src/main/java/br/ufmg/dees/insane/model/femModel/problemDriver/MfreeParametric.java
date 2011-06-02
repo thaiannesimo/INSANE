@@ -433,5 +433,11 @@ public class MfreeParametric extends SolidMech {
 			return true;
 		}
 		return false;
+	}
+
+	@Override
+	public IVector getRpm(Element e) {
+		// TODO Auto-generated method stub
+		return null;
 	} 
 }
