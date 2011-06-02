@@ -277,7 +277,28 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach 
 
 	/** The key for temperature variation of this Element. */
 	public static final String TEMPERATURE_VARIATION = "TEMPERATURE_VARIATION";
+	
+	/**
+	 * The key for point dual variable (Ex.: Concentrated restraint on structural analysis) of this
+	 * Element.
+	 */
+	public static final String POINT_DUAL_VARIABLE_RESTRAINT = "POINT_DUAL_VARIABLE_RESTRAINT";
 
+	/**
+	 * The key for line dual variable (Ex.: line restraint on structural analysis) of this Element.
+	 */
+	public static final String LINE_DUAL_VARIABLE_RESTRAINT = "LINE_DUAL_VARIABLE_RESTRAINT";
+	
+	/**
+	 * The key for area dual variable (Ex.: surface restraint on structural analysis) of this Element.
+	 */
+	public static final String AREA_DUAL_VARIABLE_RESTRAINT = "AREA_DUAL_VARIABLE_RESTRAINT";
+	
+	/**
+	 * The key for volume dual variable (Ex.: body restraint on structural analysis) of this Element.
+	 */
+	public static final String VOLUME_DUAL_VARIABLE_RESTRAINT = "VOLUME_DUAL_VARIABLE_RESTRAINT";
+	
 	/**
 	 * Returns the label of this Element.
 	 * 
@@ -656,8 +677,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach 
 	public int getNumberOfDegreesOfFreedom() {
 		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
 		int ndf = 0;
-		while (nds.hasNext()) 
-		{
+		while (nds.hasNext()) {
 			Node node = (Node) nds.next();
 			ndf += node.getNumberOfDegreesOfFreedom();
 		}
@@ -1334,11 +1354,11 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach 
 	 * 
 	 */
 	public void setProblemDriver() {
-		if(this.problemDriver.getLabel().equals("GFemParametric")){//changing from simple shape to enriched shape
-			Shape oldShape = this.getShape();//store the old shape
-			Shape newShape = new EnrichedShape();//make the new shape (now the shape is enriched)
-			newShape.setOriginalShape(oldShape);//store the old shape into the enrichedShape (will be important to construct the shapeFuction)
-			this.shape = newShape;//now the shape is enriched too
+		if (this.problemDriver.getLabel().equals("GFemParametric")) { //changing from simple shape to enriched shape
+			Shape oldShape = this.getShape(); //store the old shape
+			Shape newShape = new EnrichedShape(); //make the new shape (now the shape is enriched)
+			newShape.setOriginalShape(oldShape); //store the old shape into the enrichedShape (will be important to construct the shapeFuction)
+			this.shape = newShape; //now the shape is enriched too
 		}
 	}
 
@@ -1405,6 +1425,23 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach 
 	 */
 	public IMatrix getLocalStiffness() {
 		return this.problemDriver.getLocalC(this);
+	}
+
+	/**
+	 * Sets the element.
+	 * @param elm element
+	 */
+	public void setParametricElm(Element elm) {
+		// TODO Auto-generated method stub
+	}
+
+	/**
+	 * Gets the element.
+	 * * @return null
+	 */
+	public Element getParametricElm() {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }
