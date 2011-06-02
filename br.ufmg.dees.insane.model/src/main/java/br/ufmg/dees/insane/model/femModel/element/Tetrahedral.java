@@ -82,6 +82,7 @@ public class Tetrahedral extends ParametricElement {
 			nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, (4 * i)));
 			nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0] - 1, (4 * i + 1)));
 			nc.setCsi3(ip.getCoord(this.getIntegrationOrder()[0] - 1, (4 * i + 2)));
+			nc.setCsi4(ip.getCoord(this.getIntegrationOrder()[0] - 1, (4 * i + 3)));
 			representation.setNaturalcoords(nc);
 			representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i));
 			representation.setAnalysisModel(this.getAnalysisModel());

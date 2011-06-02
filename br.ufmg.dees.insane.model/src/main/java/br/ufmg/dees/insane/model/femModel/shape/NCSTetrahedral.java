@@ -37,8 +37,8 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.ElementVolume;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
+import br.ufmg.dees.insane.util.numericalIntegration.VolumeGaussPoint;
 
 /**
  * A class representing the shape functions of tetrahedral C0 elements.
@@ -59,12 +59,13 @@ public abstract class NCSTetrahedral extends NaturalCoordsShape implements Seria
 	@Override
 	public IMatrix getIntegrationPointsNaturalCoords() {
 
-		IntegrationPoint ip = new GaussPoint();
-		IMatrix ipMatrix = new IMatrix(3, this.getIntegrationOrder());
+		IntegrationPoint ip = new VolumeGaussPoint();
+		IMatrix ipMatrix = new IMatrix(4, this.getIntegrationOrder());
 		for (int m = 0; m < (this.getIntegrationOrder()); m++) {
 			ipMatrix.setElement(0, m, ip.getCoord(this.getIntegrationOrder() - 1, 4 * m));
 			ipMatrix.setElement(1, m, ip.getCoord(this.getIntegrationOrder() - 1, 4 * m + 1));
 			ipMatrix.setElement(2, m, ip.getCoord(this.getIntegrationOrder() - 1, 4 * m + 2));
+			ipMatrix.setElement(3, m, ip.getCoord(this.getIntegrationOrder() - 1, 4 * m + 3));
 		}
 		return ipMatrix;
 	}	
@@ -72,7 +73,7 @@ public abstract class NCSTetrahedral extends NaturalCoordsShape implements Seria
 	/** {@inheritDoc} */
 	@Override
 	public IVector getIntegrationPointsWeights() {
-		IntegrationPoint ip = new GaussPoint();
+		IntegrationPoint ip = new VolumeGaussPoint();
 		IVector weight = new IVector(this.getIntegrationOrder());
 		for (int m = 0; m < (this.getIntegrationOrder()); m++) {
 			weight.setElement(m, ip.getWeight(this.getIntegrationOrder() - 1, m));
