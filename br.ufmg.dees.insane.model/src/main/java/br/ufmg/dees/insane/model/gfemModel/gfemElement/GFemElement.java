@@ -1,0 +1,1063 @@
+package br.ufmg.dees.insane.model.gfemModel.gfemElement;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.ListIterator;
+
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.PlaneShell;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.util.geometry.INaturalCoords;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.pointValues.IntPointValues;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+/**
+ * A class representing a generalized finite element method.
+ *
+ * @author Felício Barros, Phillipe Alves, Roque Pitangueira
+ * @since October 2010
+ */
+public class GFemElement extends ParametricElement {
+
+	public ParametricElement elm;
+	
+	private static final long serialVersionUID = 1L;
+	
+	/**
+	 * Return the Internal Variables in a provided point.
+	 * 
+	 * @param dg The Degeneration located in the point.
+	 * @return The IVector containing the Internal Variables in a provided point
+	 */
+	public IVector getPointInternalVariables(Degeneration dg) {
+		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
+		IVector displ = new IVector(this.getStateVariables());
+		IVector natCoordsInGlobCoords = this.getCartesianPointCoords(a);
+		ArrayList<ElementNode> incidence = this.getIncidence();
+		
+		IMatrix t = elm.getAnalysisModel().getTransformationMatrix(elm.getShape().getDerivedShapeFunction(a, natCoordsInGlobCoords, this.getCartesianNodalCoordsMatrix(), incidence), this.getCartesianNodalCoordsMatrix());
+		IMatrix matrixB;
+		if (elm.getAnalysisModel() instanceof PlaneShell) {
+			Shape ms = this.getMembraneShapeFunction();
+			Shape bs = this.getBendingShapeFunction();
+			matrixB = ((PlaneShell) elm.getAnalysisModel()).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getSecondDerivedShapeFunction(a, this
+					.getCartesianNodalCoordsMatrix()), bs.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		} else {
+			matrixB = elm.getAnalysisModel().getInternalVariablesOperator(elm.getShape().getDerivedShapeFunction(a, natCoordsInGlobCoords, this.getCartesianNodalCoordsMatrix(), incidence), elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), elm.getShape().getShapeFunction(a, natCoordsInGlobCoords, this.getCartesianNodalCoordsMatrix(), incidence), this.getCartesianNodalCoordsMatrix());
+		}
+		matrixB = dg.internalVariableOperatorModifier(matrixB);
+		return (matrixB.mul(t.mul(displ)));
+	}
+	
+	/**
+	 * Return the nodal state variable of this Element.
+	 * 
+	 * @return state variables array
+	 */
+	public double[] getStateVariables() {
+		double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
+		ListIterator<ElementNode> nodes = elm.getIncidence().listIterator();
+		int j = 0;
+		while (nodes.hasNext()) {
+			int k = 0;
+			ElementNode node = nodes.next();
+			//PointValues pv = node.getNodeValues(Node.DOF_LABELS);
+			PointValues dofLabels = node.getNode().getNodeValues(Node.DOF_LABELS);    
+			int nDOF = dofLabels.getSize();
+			for (int i = 0; i < nDOF; i++) {
+				if (nDOF == elm.getGlobalAnalysisModel().getNumberOfDOF(1)) {
+					elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+				} else {
+					elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
+				}
+				k++;
+			}
+			j = (j + nDOF);
+		}
+		return (elmNodeStateVariables);
+	}
+
+	/**
+	 * Return the Internal Variables in a provided point.
+	 * 
+	 * @param a The array containing the tree natural coordinates of the point.
+	 * @return iv The IVector containing the internal variables in a provided
+	 *         point
+	 */
+	public IVector getPointInternalVariables(double[] a) {
+		IMatrix c = this.getCartesianNodalCoordsMatrix();
+		IVector displ = new IVector(this.getStateVariables());
+		IVector natCoordsInGlobCoords = this.getCartesianPointCoords(a);
+		ArrayList<ElementNode> incidence = this.getIncidence();
+		
+		IMatrix t = this.elm.getAnalysisModel().getTransformationMatrix(this.elm.getShape().getDerivedShapeFunction(a, natCoordsInGlobCoords, c, incidence), c);
+		IMatrix matrixB;
+		if (this.elm.getAnalysisModel() instanceof PlaneShell) {
+			Shape ms = this.getMembraneShapeFunction();
+			Shape bs = this.getBendingShapeFunction();
+			IMatrix cl = ((PlaneShell) this.getAnalysisModel()).getLocalCoords(this.getAnalysisModel().getRotationMatrix(null, c), c);
+			matrixB = ((PlaneShell) this.getAnalysisModel()).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), 
+					ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl),
+					bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl), 
+					bs.getShapeFunction(a, cl), c);
+		} else {
+			matrixB = this.getAnalysisModel().getInternalVariablesOperator(this.getShape().getDerivedShapeFunction(a, natCoordsInGlobCoords, c, incidence), this.getShape().getSecondDerivedShapeFunction(a, c), this.getShape().getShapeFunction(a, natCoordsInGlobCoords, c, incidence), c);
+		}
+		matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+		return (matrixB.mul(t.mul(displ)));
+	}
+	
+	/**
+	 * Return the Stresses in a provided point.
+	 * 
+	 * @param a The array containing the tree natural coordinates of point.
+	 * @return sigma The IVector containing the dual internal variables in a
+	 *         provided point
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getPointDualInternalVariables(double[] a) throws Exception {
+		return this.getDegenerations().get(0).mountDualInternalVariableVector(this.getPointInternalVariables(a));
+	}
+	
+	/**
+	 * Return the IMatrix containing the Internal Variables in all element
+	 * nodes. This method places all Internal Variables at each node in one
+	 * column of output matrix. This method was modified from original because for
+	 * Gfem process is necessary add new parameters (incidence and naturalCoords in 
+	 * Global coords)
+	 * 
+	 * @return nodalInternalVar The Internal Variables in all element nodes.
+	 */
+	public IMatrix getNodalPointInternalVariables() {
+		IMatrix natCoords = this.getShape().getNaturalNodalCoords();
+		IMatrix nodalInternalVar = new IMatrix(this.getAnalysisModel().getNumberOfInternalVariables(), natCoords.getNumCol());
+		double[] aNodeNatCoord = new double[natCoords.getNumRow()];
+		// to nodal points
+		for (int i = 0; i < natCoords.getNumCol(); i++) {
+			// to natural coords. (xi, eta, zeta)
+			for (int j = 0; j < natCoords.getNumRow(); j++) {
+				aNodeNatCoord[j] = natCoords.getElement(j, i);
+			}
+			nodalInternalVar.setColumn(i, this.getPointInternalVariables(aNodeNatCoord));
+		}
+		return nodalInternalVar;
+	}
+	
+	/**
+	 * Return the IMatrix containing the Internal Variables in all element
+	 * nodes. This method places all Internal Variables at each node in one
+	 * column of output matrix.
+	 * 
+	 * @return nodalInternalVar The Internal Variables in all element nodes.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IMatrix getNodalPointDualInternalVariables() throws Exception {
+		IMatrix natCoords = this.getShape().getNaturalNodalCoords();
+		IMatrix nodalDualInternalVar = new IMatrix(this.getAnalysisModel().getNumberOfDualInternalVariables(), natCoords.getNumCol());
+		double[] aNodeNatCoord = new double[natCoords.getNumRow()];
+		// this for is to look for all nodal points
+		for (int i = 0; i < natCoords.getNumCol(); i++) {
+			// this for is to look for the coordinates xi, eta, zeta.
+			for (int j = 0; j < natCoords.getNumRow(); j++) {
+				aNodeNatCoord[j] = natCoords.getElement(j, i);
+			}
+			nodalDualInternalVar.setColumn(i, this.getPointDualInternalVariables(aNodeNatCoord));
+		}
+		return nodalDualInternalVar;
+	}
+	
+	public void setParametricElm(Element elm){
+		this.elm = ((ParametricElement) elm);
+	}
+	
+	public Element getParametricElm(){
+		return this.elm;
+	}
+	
+	/**
+	 * Returns the label of this Element.
+	 * 
+	 * @return The label of this Element.
+	 */
+	public String getLabel() {
+		return (this.elm.getLabel());
+	}
+
+	/**
+	 * Sets the label of this Element.
+	 * 
+	 * @param a The label of this Element.
+	 */
+	public void setLabel(String a) {
+		this.elm.setLabel(a);
+	}
+
+	/**
+	 * Returns the AnalysisModel of this Element.
+	 * 
+	 * @return The AnalysisModel of this Element.
+	 */
+	public AnalysisModel getAnalysisModel() {
+		return (this.elm.getAnalysisModel());
+	}
+
+	/**
+	 * Sets the AnalysisModel of this Element.
+	 * 
+	 * @param a The AnalysisModel of this Element.
+	 */
+	public void setAnalysisModel(AnalysisModel a) {
+		this.elm.setAnalysisModel(a);
+	}
+
+	/**
+	 * Returns the constitutiveModel of this Element.
+	 * 
+	 * @return Returns the constitutiveModel.
+	 */
+	public ConstitutiveModel getConstitutiveModel() {
+		return this.elm.getConstitutiveModel();
+	}
+
+	/**
+	 * Sets the constitutiveModel of this Element.
+	 * 
+	 * @param constitutiveModel The constitutiveModel to set.
+	 */
+	public void setConstitutiveModel(ConstitutiveModel constitutiveModel) {
+		this.elm.setConstitutiveModel(constitutiveModel);
+	}
+
+	/**
+	 * Returns the Shape of this Element.
+	 * 
+	 * @return The Shape of this Element.
+	 */
+	public Shape getShape() {
+		return this.elm.getShape();
+	}
+
+	/**
+	 * Return the bending shape of a shell element.
+	 * @return the shape function.
+	 */
+	public Shape getBendingShapeFunction() {
+		return this.elm.getBendingShapeFunction();
+	}
+
+	/**
+	 * Return the membrane shape of a shell element.
+	 * @return the shape function.
+	 */
+	public Shape getMembraneShapeFunction() {
+		return this.elm.getMembraneShapeFunction();
+	}
+
+	/**
+	 * @param shape the shape function.
+	 */
+	public void setBendingShapeFunction(Shape shape) {
+		this.elm.setBendingShapeFunction(shape);
+	}
+
+	/**
+	 * @param shape the shape function.
+	 */
+	public void setMembraneShapeFunction(Shape shape) {
+		this.elm.setMembraneShapeFunction(shape);
+	}
+
+	/**
+	 * Sets the Shape of this Element.
+	 * 
+	 * @param a The Shape of this Element.
+	 */
+	public void setShape(Shape a) {
+		this.elm.setShape(a);
+	}
+
+	/**
+	 * Gets the problem driver of this element.
+	 * 
+	 * @return Returns the problem driver of this element.
+	 */
+	public ProblemDriver getMyProblemDriver() {
+		return this.elm.getMyProblemDriver();
+	}
+
+	/**
+	 * Sets the problem driver of this element.
+	 * 
+	 * @param myProblemDriver The ProblemDriver to set.
+	 */
+	public void setMyProblemDriver(ProblemDriver myProblemDriver) {
+		this.elm.setMyProblemDriver(myProblemDriver);
+	}
+
+	/**
+	 * Returns the incidence of this Element.
+	 * 
+	 * @return The incidence of this Element.
+	 */
+	public ArrayList<ElementNode> getIncidence() {
+		return this.elm.getIncidence();
+	}
+
+	/**
+	 * Sets the incidence of this Element.
+	 * 
+	 * @param a The incidence of this Element.
+	 */
+	public void setIncidence(ArrayList<ElementNode> a) {
+		this.elm.setIncidence(a);
+	}
+
+	/**
+	 * Returns the Node in the specified position of the incidence of this
+	 * Element.
+	 * 
+	 * @param a The position of the desired Node in the incidence.
+	 * @return The Node in the specified position of the incidence of this
+	 *         Element.
+	 */
+	public ElementNode getNode(int a) {
+		return (this.elm.getNode(a));
+	}
+
+	/**
+	 * Returns the Node with the specified label.
+	 * 
+	 * @param a The label of the desired Node.
+	 * @return The Node with the specified label.
+	 */
+	public ElementNode getNode(String a) {
+		return this.elm.getNode(a);
+	}
+
+	/**
+	 * Sets the node to this Element.
+	 * 
+	 * @param a A Node a in a specified position b.
+	 * @param b The position of the Node in the incidence.
+	 */
+	public void setNode(ElementNode a, int b) {
+		this.elm.setNode(a, b);
+	}
+
+	/**
+	 * Adds the specified Node to the incidence.
+	 * 
+	 * @param a The Node to be added to the incidence.
+	 */
+	public void addNode(Node a) {
+		this.elm.addNode(a);
+	}
+
+	/**
+	 * Returns the degeneration list of this Element.
+	 * 
+	 * @return The degeneration list of this Element.
+	 */
+	public ArrayList<Degeneration> getDegenerations() {
+		return (this.elm.getDegenerations());
+	}
+
+	/**
+	 * Returns the degeneration with the specified label.
+	 * 
+	 * @param label The specified label.
+	 * @return The degeneration with the specified label.
+	 */
+	public Degeneration getDegeneration(String label) {
+		return this.elm.getDegeneration(label);
+	}
+
+	/**
+	 * Inits this element.
+	 */
+	public void init() {
+		
+		int[] integrationOrder = this.elm.getIntegrationOrder();
+		
+		//initializing integration order
+		this.initIntegrationOrder();
+
+		//creating correct number of degenerations
+		int dgNumber = integrationOrder[0];
+		if (integrationOrder[1] != 0) {
+			dgNumber = dgNumber * integrationOrder[1]; 
+		}
+		if (integrationOrder[2] != 0) {
+			dgNumber = dgNumber * integrationOrder[2];
+		}
+		for (int i = 1; i < dgNumber; i++) {
+			this.addDegeneration(this.getDegenerations().get(0));
+		}
+		
+		this.elm.setIntegrationOrder(integrationOrder);
+
+		this.initDegenerations();
+		ListIterator<Degeneration> dgs = this.elm.getDegenerations().listIterator();
+		while (dgs.hasNext()) {
+			Degeneration dgn = dgs.next();
+			dgn.init();
+		}
+		this.setDOFLabels();
+		this.setElementGlobalIndexes();
+		this.setProblemDriver();
+	}
+
+	/**
+	 * Assigns initial state.
+	 */
+	public void assignInitialState() {
+		this.elm.assignInitialState();
+	}
+
+	/**
+	 * Returns the matrix A of this Element in the global coords.
+	 * 
+	 * @return The matrix A of this Element in the global coords.
+	 */
+	public IMatrix getA() {
+		return this.elm.getA();
+	}
+
+	/**
+	 * Returns the matrix B of this Element in the global coords.
+	 * 
+	 * @return The matrix B of this Element in the global coords.
+	 */
+	public IMatrix getB() {
+		return this.elm.getB();
+	}
+
+	/**
+	 * Returns the matrix C of this Element in the global coords.
+	 * 
+	 * @return The matrix C of this Element in the global coords.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IMatrix getC() throws Exception {
+		return this.elm.getC();
+	}
+
+	/**
+	 * Returns the vector E of this Element in the global coords.
+	 * 
+	 * @return The vector E of this Element in the global coords.
+	 */
+	public IVector getE() {
+		return this.elm.getE();
+	}
+
+	/**
+	 * Returns the vector F of this Element in the global coords.
+	 * 
+	 * @return The vector F of this Element in the global coords.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getF() throws Exception {
+		return this.elm.getF();
+	}
+
+	/**
+	 * Returns the incremental form of matrix A of this Element in the global
+	 * coords.
+	 * 
+	 * @return The incremental form of matrix A of this Element in the global
+	 *         coords.
+	 */
+	public IMatrix getIncrementalA() {
+		return this.elm.getIncrementalA();
+	}
+
+	/**
+	 * Returns the incremental form of matrix B of this Element in the global
+	 * coords.
+	 * 
+	 * @return The incremental form of matrix B of this Element in the global
+	 *         coords.
+	 */
+	public IMatrix getIncrementalB() {
+		return this.elm.getIncrementalB();
+	}
+
+	/**
+	 * Returns the incremental form of matrix C of this Element in the global
+	 * coords.
+	 * 
+	 * @return The incremental form of matrix C of this Element in the global
+	 *         coords.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IMatrix getIncrementalC() throws Exception {
+		return this.elm.getIncrementalC();
+	}
+
+	/**
+	 * Returns the total form of matrix A of this Element in the global coords.
+	 * 
+	 * @return The total form of matrix A of this Element in the global coords.
+	 */
+	public IMatrix getTotalA() {
+		return this.elm.getTotalA();
+	}
+
+	/**
+	 * Returns the total form of matrix B of this Element in the global coords.
+	 * 
+	 * @return The total form of matrix B of this Element in the global coords.
+	 */
+	public IMatrix getTotalB() {
+		return this.elm.getTotalB();
+	}
+
+	/**
+	 * Returns the total form of matrix C of this Element in the global coords.
+	 * 
+	 * @return The total form of matrix C of this Element in the global coords.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IMatrix getTotalC() throws Exception {
+		return this.elm.getTotalC();
+	}
+
+	/**
+	 * Return the number of degress of freedom of this Element.
+	 * 
+	 * @return The number of degrees of freedom.
+	 */
+	public int getNumberOfDegreesOfFreedom() {
+		return this.elm.getNumberOfDegreesOfFreedom();
+	}
+	
+	/**
+	 * Return the number of enriched degrees of freedom of this Element.
+	 * 
+	 * @return The number of degrees of freedom.
+	 */
+	public int getNumberOfEnrichedDOF() {
+		return this.elm.getNumberOfEnrichedDOF();
+	}
+
+	/**
+	 * Returns the cartesian nodal coordinates matrix of this Element.
+	 * 
+	 * @return The cartesian nodal coordinates matrix.
+	 */
+	public IMatrix getCartesianNodalCoordsMatrix() {
+		return this.elm.getCartesianNodalCoordsMatrix();
+	}
+
+	/**
+	 * Returns the cartesian nodal coordinates matrix of this Element.
+	 * 
+	 * @return The cartesian nodal coordinates matrix.
+	 */
+	public IMatrix getLocalCartesianNodalCoordsMatrix() {
+		return this.elm.getLocalCartesianNodalCoordsMatrix();
+	}
+
+	/**
+	 * Returns the cartesian nodal coordinates matrix of this Element.
+	 * 
+	 * @return The cartesian nodal coordinates matrix.
+	 */
+	public IMatrix getGlobalCartesianNodalCoordsMatrix() {
+		return this.elm.getGlobalCartesianNodalCoordsMatrix();
+	}
+
+	/**
+	 * Returns the cartesian nodal coordinates vector of this Element.
+	 * 
+	 * @return The cartesian nodal coordinates vector.
+	 */
+	public IVector getCartesianNodalCoordsVector() {
+		return this.elm.getCartesianNodalCoordsVector();
+	}
+
+	/**
+	 * Returns the updated cartesian nodal coordinates matrix of this Element.
+	 * 
+	 * @return The updated cartesian nodal coordinates matrix.
+	 */
+	public IMatrix getUpdatedCartesianNodalCoordsMatrix() {
+		return this.elm.getUpdatedCartesianNodalCoordsMatrix();
+	}
+
+	/**
+	 * Returns the cartesian nodal coordinates vector of this Element.
+	 * 
+	 * @return The cartesian nodal coordinates vector.
+	 */
+	public IVector getUpdatedCartesianNodalCoordsVector() {
+		return this.elm.getUpdatedCartesianNodalCoordsVector();
+	}
+
+	/**
+	 * Returns the cartesian nodal displacements matrix of this Element.
+	 * 
+	 * @return The cartesian nodal displacements matrix.
+	 */
+	public IMatrix getCartesianNodalDisplacementsMatrix() {
+		return this.getCartesianNodalDisplacementsMatrix();
+	}
+
+	/**
+	 * Returns the cartesian nodal displacements vector of this Element.
+	 * 
+	 * @return The cartesian nodal displacements vector.
+	 */
+	public IVector getCartesianNodalDisplacementsVector() {
+		return this.elm.getCartesianNodalDisplacementsVector();
+	}
+
+	/**
+	 * Sets DOF labels.
+	 */
+	public void setDOFLabels() {
+		ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDOFLabels(this.elm.getIncidence().size());
+		ListIterator<ElementNode> nodes = this.elm.getIncidence().listIterator();
+		int i = 0;
+		StringPointValues oldDOFs = new StringPointValues();
+		StringPointValues newDOFs = new StringPointValues();
+		while (nodes.hasNext()) {
+			ElementNode node = nodes.next();
+			newDOFs = nodalDOFlabels.get(i);
+			node.setDofLables(newDOFs);
+			if (node.getNodeValues(Node.DOF_LABELS) == null) {
+				this.getNode(i).init(newDOFs);
+			} else {
+				oldDOFs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
+				if (newDOFs.getSize() > oldDOFs.getSize()) {
+					this.getNode(i).init(newDOFs);
+				} else {//gfem
+					this.getNode(i).init(oldDOFs);//gfem
+				}
+			}
+			i++;
+		}
+	}
+
+	/**
+	 * Return the IVector containing the cartesian coordinates of a point.
+	 * 
+	 * @param point The natural coordinates of the point.
+	 * @return The IVector containing the cartesian coordinates of a point.
+	 */
+	public IVector getCartesianPointCoords(double[] point) {
+		return this.elm.getCartesianPointCoords(point);
+	}
+
+	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
+		return this.elm.computeNonLocalVariables(e, am, mat, cv, previous);
+	}
+	
+	/**
+	 * Update the non local variable.
+	 */
+	public void updateNonLocalVariables(){
+		this.elm.updateNonLocalVariables();
+	}
+
+	/**
+	 * Return the Almansi Internal Variables in a provided point.
+	 * 
+	 * @param dg The Degeneration located in the point.
+	 * @return The IVector containing the Almansi Internal Variables in a
+	 *         provided point
+	 */
+	public IVector getPointAlmansiInternalVariables(Degeneration dg) {
+		return this.elm.getPointAlmansiInternalVariables(dg);
+	}
+
+	/**
+	 * Return the Green Internal Variables in a provided point.
+	 * 
+	 * @param dg The Degeneration located in the point.
+	 * @return The IVector containing the Gree Internal Variables in a provided
+	 *         point
+	 */
+	public IVector getPointGreenInternalVariables(Degeneration dg) {
+		return this.elm.getPointGreenInternalVariables(dg);
+	}
+
+	/**
+	 * Return the IMatrix containing the Extrapolated Internal Variables in all
+	 * element nodes. This method places all Extrapolated Internal Variables at
+	 * each node in one column of output matrix.
+	 * 
+	 * @return nodalInternalVar The Extrapolated Internal Variables in all
+	 *         element nodes.
+	 */
+	public IMatrix getExtrapolatedNodalPointInternalVariables() {
+		return this.elm.getExtrapolatedNodalPointInternalVariables();
+	}
+
+	/**
+	 * Return the IMatrix containing the Extrapolated Internal Variables in all
+	 * element nodes. This method places all Extrapolated Internal Variables at
+	 * each node in one column of output matrix.
+	 * 
+	 * @return nodalInternalVar The Extrapolated Internal Variables in all
+	 *         element nodes.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IMatrix getExtrapolatedNodalPointDualInternalVariables() throws Exception {
+		return this.elm.getExtrapolatedNodalPointDualInternalVariables();
+	}
+
+	/**
+	 * Return the Internal Variables in a provided degeneration.
+	 * 
+	 * @param dg The degeneration.
+	 * @return The IVector containing the InternalVariables in a provided
+	 *         degeneration
+	 */
+	public IVector getDegenerationInternalVariables(Degeneration dg) {
+		return this.elm.getDegenerationInternalVariables(dg);
+	}
+
+	/**
+	 * Return the Internal Variables in a provided material point of a
+	 * degeneration.
+	 * 
+	 * @param dg The degeneration.
+	 * @param mplabel The material point label.
+	 * @return The IVector containing the InternalVariables in a provided
+	 *         material point of a degeneration.
+	 */
+	public IVector getMPInternalVariables(Degeneration dg, String mplabel, MaterialPoint mp ) {
+		return this.elm.getMPInternalVariables(dg, mplabel, mp);
+	}
+	
+	/**
+	 * Return the Internal Variables in a provided material point of a
+	 * degeneration.
+	 * 
+	 * @param dg The degeneration.
+	 * @param mplabel The material point label.
+	 * @return The IVector containing the InternalVariables in a provided
+	 *         material point of a degeneration.
+	 */
+	public IVector getMPInternalVariables(Degeneration dg, String mplabel) {
+		return this.elm.getMPInternalVariables(dg, mplabel);
+	}
+
+	/**
+	 * Return the Dual Internal Variables in a provided material point of a
+	 * degeneration.
+	 * 
+	 * @param dg The degeneration.
+	 * @param mplabel The material point label.
+	 * @return sigma The IVector containing the DualInternalVariables in a
+	 *         provided material point of a degeneration.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
+		return this.elm.getMPDualInternalVariables(dg, mplabel);
+	}
+	
+	/**
+	 * Return the Dual Internal Variables in a provided material point of a
+	 * degeneration.
+	 * 
+	 * @param dg The degeneration.
+	 * @param mplabel The material point label.
+	 * @return sigma The IVector containing the DualInternalVariables in a
+	 *         provided material point of a degeneration.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getMPDualInternalVariables(Degeneration dg, String mpLabel, MaterialPoint mp) throws Exception {
+		return this.elm.getMPDualInternalVariables(dg, mpLabel, mp);
+	}
+
+	/**
+	 * The method returns the elementValues.
+	 * 
+	 * @return Returns The elementValues.
+	 */
+	public HashMap<String, Object> getElementValues() {
+		return this.elm.getElementValues();
+	}
+
+	/**
+	 * The method set the field elementValues from the parameter elementValues.
+	 * 
+	 * @param elementValues The elementValues to set.
+	 */
+	public void setElementValues(HashMap<String, Object> elementValues) {
+		this.elm.setElementValues(elementValues);
+	}
+
+	/**
+	 * Sets an object at a key of Element Values.
+	 * 
+	 * @param key The key to set the object.
+	 * @param obj The object to set.
+	 */
+	public void setElementValues(String key, Object obj) {
+		this.elm.setElementValues(key, obj);
+	}
+
+	/**
+	 * Returns true if the element has the values for the key.
+	 * 
+	 * @param key The key of the values.
+	 * @return True if the element has the values for the key.
+	 */
+	public boolean elementValuesContainsKey(String key) {
+		return this.elm.elementValuesContainsKey(key);
+	}
+
+	/**
+	 * Returns the element point values.
+	 * 
+	 * @param key The key of the point values.
+	 * @return The node point values.
+	 */
+	public Object getElementValues(String key) {
+		return this.elm.getElementValues(key);
+	}
+
+	/**
+	 * Returns the given point in natural coordinates.
+	 * 
+	 * @param aPoint The XYZ coordinates of the point.
+	 * @return natCoord The natural coordinates of the point.
+	 */
+	public IPoint3d getNaturalCoords(IPoint3d aPoint) {
+		return this.elm.getNaturalCoords(aPoint);
+	}
+
+	/**
+	 * 
+	 * @param dV dv
+	 * @param v v
+	 * @param tol tol
+	 * @return convergence
+	 */
+	private boolean convergence(IVector dV, IVector v, double tol) {
+		return dV.norm() / v.norm() < tol;
+	}
+
+	/**
+	 * @return the problemDriver
+	 */
+	public ProblemDriver getProblemDriver() {
+		return this.elm.getProblemDriver();
+	}
+
+	/**
+	 * @param problemDriver the problemDriver to set
+	 */
+	public void setProblemDriver(ProblemDriver problemDriver) {
+		this.elm.setProblemDriver(problemDriver);
+	}
+
+	/**
+	 * @param problemDriver the problemDriver to set
+	 */
+	public void setProblemDriver() {
+		this.elm.setProblemDriver();
+	}
+	
+	/**
+	 * Tells the element that the non-linear analysis iteration has ended. Then,
+	 * the element makes what he is supposed to do (default: does nothing).<br>
+	 * Used in FrameElement non-linear analysis.
+	 */
+	public void setIterationEnd() {
+	}
+
+	/**
+	 * @return the globalAnalysisModel
+	 */
+	public AnalysisModel getGlobalAnalysisModel() {
+		return this.elm.getGlobalAnalysisModel();
+	}
+
+	/**
+	 * @param globalAnalysisModel the globalAnalysisModel to set
+	 */
+	public void setGlobalAnalysisModel(AnalysisModel globalAnalysisModel) {
+		this.elm.setGlobalAnalysisModel(globalAnalysisModel);
+	}
+
+	/**
+	 * Sets the dof indexes in the element according with global analysis model.
+	 * <p>
+	 * Method must be called after the method init() of the element.
+	 * 
+	 */
+	public void setElementGlobalIndexes() {
+		this.elm.setElementGlobalIndexes();
+	}
+
+	/**
+	 * Generates a list of the elements that combine with a given analysis
+	 * model.
+	 * @param am The given analysis model
+	 * @return An array with the elements that combine with the given analysis
+	 *         model
+	 */
+	public static ArrayList<Element> getCombinables(AnalysisModel am) {
+		ArrayList<Element> elementList = new ArrayList<Element>();
+		ArrayList<Element> all = Element.getInstanciables();
+		for (int i = 0; i < all.size(); i++) {
+			Element e = all.get(i);
+			if (e.isCombinable(am)) {
+				elementList.add(e);
+			}
+		}
+		return elementList;
+	}
+
+	/**
+	 * Creates a instance of Element according with its label.
+	 * @param s The string label of the Element to be created
+	 * @return A instance of Element according with its label
+	 */
+	public static Element createInstance(String s) {
+		ArrayList<Element> all = Element.getInstanciables();
+		for (int i = 0; i < all.size(); i++) {
+			Element e = all.get(i);
+			if (e.getLabel().equals(s.trim())) {
+				return e;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Returns the local stiffness.
+	 * @return localStifness
+	 */
+	public IMatrix getLocalStiffness() {
+		return this.elm.getLocalStiffness();
+	}
+
+	@Override
+	public void addDegeneration(Degeneration dg) {
+		this.elm.addDegeneration(dg);
+	}
+
+	@Override
+	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d) {
+		return this.elm.extrapolatesToNodes(a, d);
+	}
+
+	@Override
+	public double getElmCoefficient() {
+		return this.elm.getElmCoefficient();
+	}
+
+	@Override
+	public void initDegenerations() {
+		this.elm.initDegenerations();
+	}
+
+	@Override
+	public boolean isCombinable(AnalysisModel a) {
+		return this.elm.isCombinable(a);
+	}
+
+	@Override
+	public void update() {
+		this.elm.update();
+	}
+	
+	/**
+	 * Inits the integration order of this element with the default integration order
+	 * informed by the shape. If another integration order was previously informed,
+	 * as to reduce it, this method does nothing.
+	 */
+	private void initIntegrationOrder() {
+		int[] integrationOrder = this.elm.getIntegrationOrder();
+		if (integrationOrder == null) {
+			integrationOrder = this.getShape().getDerivedIntegrationOrder();
+		}
+		if (integrationOrder[0] == 0) {
+			int[] defaultIO = this.getShape().getDerivedIntegrationOrder();
+			for (int i = 0; i < defaultIO.length; i++) {
+				integrationOrder[i] = defaultIO[i];
+			}
+		}
+	}
+	
+	/**
+	 * Gets the integration order of this element.
+	 * @return Returns the integration order of this element.
+	 */
+	public int[] getIntegrationOrder() {
+		return this.elm.getIntegrationOrder();
+	}
+
+	/**
+	 * Sets the integration order of this element.
+	 * @param io The IntegrationOrder to set.
+	 */
+	public void setIntegrationOrder(int[] io) {
+		this.elm.setIntegrationOrder(io);
+	}	
+	
+	/**
+	 * Geting penalty factor part from C Matrix.
+	 * @return penalty factor part from C Matrix
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IMatrix getCpm() throws Exception {
+		return this.elm.getProblemDriver().getCpm(this);
+	}
+
+	/**
+	 * Geting penalty factor part from E (related with restraint, so Rpm) Matrix.
+	 * @return penalty factor part from e matrix
+	 */
+	public IVector getRpm() {
+		return this.elm.getProblemDriver().getRpm(this);
+	}
+	
+}
+
