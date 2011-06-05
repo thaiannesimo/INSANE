@@ -30,15 +30,18 @@ import java.awt.Font;
 import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileInputStream;
+import java.lang.reflect.Field;
 import java.util.Locale;
 import java.util.Properties;
 
 import javax.swing.UIManager;
 import javax.swing.plaf.FontUIResource;
 
+import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCommand;
+import br.ufmg.dees.insane.ui.rich.geo.view.command.NewGeoModelCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeometryCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoJOGLCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.ImportLearnCommand;
@@ -50,6 +53,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.ModelSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.OpenResultsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportPostpXMLCommandJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.LoadPostpXMLCommand;
+import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.OpenSolutionCommand;
 
 /**
@@ -73,6 +77,7 @@ public class Insane {
 		initInitialInterfaceCommands(frame);
 		frame.setAllLabels();
 		frame.setInitialInterface();
+//		frame.setDesktopInterface();
 		frame.validate();
 
 		// Centers the window
@@ -94,8 +99,8 @@ public class Insane {
 	 * @param frame the containing frame
 	 */
 	private void initMenuFileCommands(InsaneInterface frame) {
-//		frame.getItemNew().setCommand(new NewGeoModelCommand(frame));
-		frame.getItemNew().setCommand(new NewJOGLModelCommand(frame));
+		frame.getItemNew().setCommand(new NewGeoModelCommand(frame));
+		//frame.getItemNew().setCommand(new NewJOGLModelCommand(frame));
 		frame.getItemOpen().setCommand(new OpenCommand(frame));
 		frame.getItemOpenGeometry().setCommand(new OpenGeometryCommand(frame));
 		frame.getItemOpenGeometryJOGL().setCommand(new OpenGeoJOGLCommand(frame));
@@ -115,8 +120,8 @@ public class Insane {
 
 		frame.getItemPostpModelList().setCommand(new ModelSelectionCommand(frame));
 
-		frame.getStatusBar().getMeshBtn().setCommand(new NewMeshJOGLModelCommand(frame));
-//		 frame.getStatusBar().getMeshBtn().setCommand(new NewMeshModelCommand(frame));
+//		frame.getStatusBar().getMeshBtn().setCommand(new NewMeshJOGLModelCommand(frame));
+		frame.getStatusBar().getMeshBtn().setCommand(new NewMeshModelCommand(frame));
 		frame.getStatusBar().getAttributesBtn().setCommand(new AttributesCommand(frame));
 		frame.getStatusBar().getProcessorBtn().setCommand(new NewProcessorCommandJOGL(frame));
 		//frame.getStatusBar().getProcessorBtn().setCommand(new ProcessorCommand(frame));
@@ -150,9 +155,10 @@ public class Insane {
 		frame.getToolDynamicLinearShellModels().setCommand(null);
 		frame.getToolDynamicLinearSolidModels().setCommand(null);
 		
-		frame.getToolSolverFromFile().setCommand(new OpenSolutionCommand(frame));
+		frame.getToolSolverFromFile().setCommand(new LoadSolverCommand(frame));
 		frame.getToolCrossSection().setCommand(new OpenCrossSectionCommand(frame));
 		frame.getToolPosFromFile().setCommand(new ImportPostpXMLCommandJOGL(frame));
+		frame.getToolPosFromFile().setCommand(new LoadPostpXMLCommand(frame));
 		frame.getToolLearn().setCommand(null);
 		frame.getToolMesh().setCommand(null);
 	}
@@ -262,73 +268,22 @@ public class Insane {
 			}
 		} catch (Exception e) {
 		}
+		System.setProperty("sun.java2d.noddraw", "true" );
+		System.setProperty("sun.java2d.ddforcevram","false");
 
-//		System.out.println();
-//		System.out.println("JAVA SYSTEM INFORMATION PROGRAM");
-//		System.out.println();
-//		System.out.println("Java Runtime Information.");
-//		System.out.println(System.getProperty("java.runtime.name") + " version " + System.getProperty("java.runtime.version") + System.getProperty("java.vm.version") + " by " + System.getProperty("java.vm.vendor"));
-//
-//		System.out.println(System.getProperty("sun.arch.data.model"));
-//		System.out.println(System.getProperty("java.home"));
-//
-//		System.out.println("Execution Directory: " + System.getProperty("user.dir"));
-//		System.out.println();
-//		System.out.println("OS / Platform Information.");
-//		System.out.println("OS appears to be: " + System.getProperty("os.name") + " Version " + System.getProperty("os.version") + " on " + System.getProperty("os.arch") + " architechture");
-//		System.out.println("Number of (Logical) CPUs available: " + Runtime.getRuntime().availableProcessors());
-//		System.out.println();
-//		System.out.println("User Information.");
-//		System.out.println("User: " + System.getProperty("user.name") + " has a home directory at: " + System.getProperty("user.home"));
-//		System.out.println("Desktop environment appears to be: " + System.getProperty("sun.desktop"));
-//		File[] roots = File.listRoots();
-//		System.out.println("Filesystem Information.");
-//		System.out.println("Temp directory is: " + System.getProperty("java.io.tmpdir"));
-//		System.out.println();
-//		for (File root : roots) {
-//			System.out.println("File system root path: " + root.getAbsolutePath());
-//			System.out.println("Total space (Megabytes): " + root.getTotalSpace() / 1048576);
-//			System.out.println("Usable space (Megabytes): " + root.getUsableSpace() / 1048576);
-//			System.out.println();
-//		}
-//
-//		System.out.println(System.getProperty("java.library.path"));
-//		System.out.println(System.getProperty("java.class.path"));
-//		System.out.println(System.getProperty("os.arch"));
-//
-//		try {
-//			Class<ClassLoader> clazz = ClassLoader.class;
-//			Field field = clazz.getDeclaredField("sys_paths");
-//
-//			boolean accessible = field.isAccessible();
-//			if (!accessible)
-//				field.setAccessible(true);
-//			Object original = field.get(clazz);
-//
-//			field.set(clazz, null);
-//			try {
-//				System.setProperty("java.library.path", System.getProperty("java.library.path") + ";" + new File("").getAbsolutePath() + File.separator + "lib");
-//
-//				System.setProperty("java.class.path", new File("").getAbsolutePath() + File.separator + "jre6" + File.separator + "bin");
-//				System.setProperty("java.home", new File("").getAbsolutePath() + File.separator + "jre6");
-//
-//				// System.out.println (System.getProperty ("java.library.path"));
-//				System.out.println(System.getProperty("java.class.path"));
-//				System.out.println(System.getProperty("java.home"));
-//				System.loadLibrary("jogl");
-//			} finally {
-//				field.set(clazz, original);
-//				field.setAccessible(accessible);
-//			}
-//		} catch (SecurityException e) {
-//			e.printStackTrace();
-//		} catch (NoSuchFieldException e) {
-//			e.printStackTrace();
-//		} catch (IllegalArgumentException e) {
-//			e.printStackTrace();
-//		} catch (IllegalAccessException e) {
-//			e.printStackTrace();
-//		}
+		
+		 //Get the jvm heap size.
+        long heapSize = Runtime.getRuntime().totalMemory();
+        long maxheapSize = Runtime.getRuntime().maxMemory();
+ 
+        //Print the jvm heap size.
+//        System.out.println("Heap Size = " + heapSize);
+//        System.out.println("Max Heap Size = " + maxheapSize);
+//		
+//        System.out.println("sun.java2d.noddraw: "+System.getProperty("sun.java2d.noddraw"));
+        
+//        settingLibraryPath();
+
   
 		new Insane(currentLocale);
 	}
@@ -365,4 +320,74 @@ public class Insane {
 		return locale;
 	}
 
+	public static void settingLibraryPath(){
+		System.out.println();
+		System.out.println("JAVA SYSTEM INFORMATION PROGRAM");
+		System.out.println();
+		System.out.println("Java Runtime Information.");
+		System.out.println(System.getProperty("java.runtime.name") + " version " + System.getProperty("java.runtime.version") + System.getProperty("java.vm.version") + " by " + System.getProperty("java.vm.vendor"));
+
+		System.out.println(System.getProperty("sun.arch.data.model"));
+		System.out.println(System.getProperty("java.home"));
+
+		System.out.println("Execution Directory: " + System.getProperty("user.dir"));
+		System.out.println();
+		System.out.println("OS / Platform Information.");
+		System.out.println("OS appears to be: " + System.getProperty("os.name") + " Version " + System.getProperty("os.version") + " on " + System.getProperty("os.arch") + " architechture");
+		System.out.println("Number of (Logical) CPUs available: " + Runtime.getRuntime().availableProcessors());
+		System.out.println();
+		System.out.println("User Information.");
+		System.out.println("User: " + System.getProperty("user.name") + " has a home directory at: " + System.getProperty("user.home"));
+		System.out.println("Desktop environment appears to be: " + System.getProperty("sun.desktop"));
+		File[] roots = File.listRoots();
+		System.out.println("Filesystem Information.");
+		System.out.println("Temp directory is: " + System.getProperty("java.io.tmpdir"));
+		System.out.println();
+		for (File root : roots) {
+			System.out.println("File system root path: " + root.getAbsolutePath());
+			System.out.println("Total space (Megabytes): " + root.getTotalSpace() / 1048576);
+			System.out.println("Usable space (Megabytes): " + root.getUsableSpace() / 1048576);
+			System.out.println();
+		}
+
+		System.out.println(System.getProperty("java.library.path"));
+		System.out.println(System.getProperty("java.class.path"));
+		System.out.println(System.getProperty("os.arch"));
+
+		try {
+			Class<ClassLoader> clazz = ClassLoader.class;
+			Field field = clazz.getDeclaredField("sys_paths");
+
+			boolean accessible = field.isAccessible();
+			if (!accessible)
+				field.setAccessible(true);
+			Object original = field.get(clazz);
+
+			field.set(clazz, null);
+			try {
+				System.setProperty("java.library.path", System.getProperty("java.library.path") + ";" + new File("").getAbsolutePath() + File.separator + "lib");
+
+				System.setProperty("java.class.path", new File("").getAbsolutePath() + File.separator + "jre6" + File.separator + "bin");
+				System.setProperty("java.home", new File("").getAbsolutePath() + File.separator + "jre6");
+
+				// System.out.println (System.getProperty ("java.library.path"));
+				System.out.println(System.getProperty("java.class.path"));
+				System.out.println(System.getProperty("java.home"));
+				System.loadLibrary("jogl");
+			} finally {
+				field.set(clazz, original);
+				field.setAccessible(accessible);
+			}
+		} catch (SecurityException e) {
+			e.printStackTrace();
+		} catch (NoSuchFieldException e) {
+			e.printStackTrace();
+		} catch (IllegalArgumentException e) {
+			e.printStackTrace();
+		} catch (IllegalAccessException e) {
+			e.printStackTrace();
+		}
+	}
+	
+	
 }

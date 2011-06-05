@@ -207,7 +207,9 @@ public class ContoursNodalResultsComposer implements Composable {
 							value = this.scaleColorsState.getEspecifiedMin();
 						}
 					}
-					calc.addVertex(he.getVertex().getCoords(), value);
+					Vertex v = he.getVertex();
+					IPoint3d p = v.getCoords();
+					calc.addVertex(p, value);
 				}
 				calc.end();
 				LinkedList<Contour> contoursList = new LinkedList<Contour>();
@@ -535,44 +537,20 @@ public class ContoursNodalResultsComposer implements Composable {
 
 				// This "for" is in regressive way
 				// Bidimensional faces
+				
 				for (int j = (contoursList.size() - 2); j > 0; j--) {
 					Contour contour = contoursList.get(j - 1);
-					Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
-
-					gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
-					gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-					gl.glPolygonOffset(inc, inc);
-					
-					gl.glBegin(GL.GL_POLYGON);
-					float[] colorsB = new float[3];
-					color.getRGBColorComponents(colorsB);
-					gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-					for (int i = 0; i < contour.getContoursVertices().size(); i++) {
-						IPoint3d p = contour.getContoursVertices().get(i);
-						gl.glVertex3d(p.getX(), p.getY(), p.getZ());
-					}
-					gl.glEnd();
-					gl.glFlush();
-					gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-					inc -= 0.01;
-				}
-
-				// This "for" is in regressive way
-				// Unidimensional Faces
-				for (int j = (contoursList.size() - 2); j > 0; j--) {
-					Contour contour = contoursList.get(j - 1);
-					if (contour.isLine()) {
+					if (!contour.isLine()) {
 						Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
 
 						gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 						gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 						gl.glPolygonOffset(inc, inc);
-						gl.glLineWidth(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getRangeWidth());
-						gl.glBegin(GL.GL_LINES);
+
+						gl.glBegin(GL.GL_POLYGON);
 						float[] colorsB = new float[3];
 						color.getRGBColorComponents(colorsB);
 						gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
-
 						for (int i = 0; i < contour.getContoursVertices().size(); i++) {
 							IPoint3d p = contour.getContoursVertices().get(i);
 							gl.glVertex3d(p.getX(), p.getY(), p.getZ());
@@ -584,6 +562,28 @@ public class ContoursNodalResultsComposer implements Composable {
 					}
 				}
 
+				// This "for" is in regressive way
+				// Unidimensional Faces
+				for (int j = (contoursList.size() - 2); j > 0; j--) {
+					Contour contour = contoursList.get(j - 1);
+					if (contour.isLine()) {
+						Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
+						gl.glLineWidth(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getRangeWidth());
+						gl.glBegin(GL.GL_LINE_STRIP);
+						float[] colorsB = new float[3];
+						color.getRGBColorComponents(colorsB);
+						gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
+
+						int size = contour.getContoursVertices().size();
+						for (int i = 0; i < size; i++) {
+							IPoint3d p = contour.getContoursVertices().get(i);
+							gl.glVertex3d(p.getX(), p.getY(), p.getZ());
+						}
+						
+						gl.glEnd();
+						gl.glFlush();
+					}
+				}				
 			}
 		} else if (this.nodalsPlotContoursState.isContourMeshStateOnOff() && !this.postpViewState.isInAction()) {
 			for (int k = 0; k < this.contoursOnMeshState.size(); k++) {
@@ -625,7 +625,7 @@ public class ContoursNodalResultsComposer implements Composable {
 						gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 						gl.glPolygonOffset(inc, inc);
 						gl.glLineWidth(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getRangeWidth());
-						gl.glBegin(GL.GL_LINES);
+						gl.glBegin(GL.GL_LINE_STRIP);
 						float[] colorsB = new float[3];
 						color.getRGBColorComponents(colorsB);
 						gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
@@ -643,7 +643,6 @@ public class ContoursNodalResultsComposer implements Composable {
 
 			}
 		}
-
 	}
 
 	/**

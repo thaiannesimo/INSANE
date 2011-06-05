@@ -552,7 +552,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	/**
 	 * Inits the desktop.
 	 */
-	public abstract void initDesktop();
+	public abstract void initDesktopPane();
 	
 	/**
 	 * Return the number of visible internal frames.

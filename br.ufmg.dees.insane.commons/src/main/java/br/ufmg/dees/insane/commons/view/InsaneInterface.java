@@ -78,6 +78,7 @@ public class InsaneInterface extends Interface {
 	private int printStepIncr = 1;
 	private static String path = "";
 	private static String meshName = "";
+	private static InsaneDesktopPane desktopPane = new InsaneDesktopPane();
 
 	// Commands
 	private final Command englishCmd = new SetToEnglishCommand(this);
@@ -221,7 +222,7 @@ public class InsaneInterface extends Interface {
 		this.getContentPane().add(this.getToolPanelW(), BorderLayout.WEST);
 		this.getContentPane().add(status, BorderLayout.SOUTH);
 		
-		this.initDesktop2();
+		this.initInitialDesktopPane();
 		this.getContentPane().add(this.getDesktop(), BorderLayout.CENTER);
 
 		this.addInterfaceComponent(status);
@@ -233,17 +234,23 @@ public class InsaneInterface extends Interface {
 	
 	/** {@inheritDoc} */
 	@Override
-	public void initDesktop() {
+	public void initDesktopPane() {
 		Image background = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Desktop.gif"));
-		this.setDesktop(new InsaneDesktopPane(background, InsaneDesktopPane.CENTRE, InsaneDesktopPane.CENTRE));
+		desktopPane.setImage(background);
+		desktopPane.setPositionX(InsaneDesktopPane.CENTRE);
+		desktopPane.setPositionY(InsaneDesktopPane.CENTRE);
+		this.setDesktop(desktopPane);
 		this.getDesktop().setLayout(null);
 		this.getDesktop().setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
 		this.getDesktop().setOpaque(true);
 	}
 	
-	public void initDesktop2() {
+	public void initInitialDesktopPane() {
 		Image background = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Desktop.gif"));
-		this.setDesktop(new InsaneDesktopPane(background, InsaneDesktopPane.LEFT, InsaneDesktopPane.CENTRE));
+		desktopPane.setImage(background);
+		desktopPane.setPositionX(InsaneDesktopPane.LEFT+25);
+		desktopPane.setPositionY(InsaneDesktopPane.TOP+35);
+		this.setDesktop(desktopPane);
 		this.getDesktop().setLayout(null);
 		this.getDesktop().setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
 		this.getDesktop().setOpaque(true);
@@ -761,6 +768,9 @@ public class InsaneInterface extends Interface {
 	/** {@inheritDoc} */
 	@Override
 	public void addInternalFrame(JInternalFrame intFrame) {
+		desktopPane.setPositionX(InsaneDesktopPane.CENTRE);
+		desktopPane.setPositionY(InsaneDesktopPane.CENTRE);
+		this.setDesktopInterface();
 		super.addInternalFrame(intFrame);
 		ImageIcon ico = new ImageIcon(((InsaneInternalInterface) intFrame).getInternalFrameIcon().getScaledInstance(16, 16, Image.SCALE_DEFAULT));
 		intFrame.setFrameIcon(ico);

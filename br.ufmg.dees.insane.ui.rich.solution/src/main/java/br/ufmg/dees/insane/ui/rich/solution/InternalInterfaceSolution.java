@@ -60,10 +60,10 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	private static final long serialVersionUID = 1L;
 	private IView view = new SolutionView(this);
 	private Locale currentLocale;
-	
+
 	// Commands
 	private final Command openLearnCmd = new OpenLearnCommand(this);
-	private final Command loadSolverCmd = new LoadSolverCommand(this);
+	private final Command loadSolverCmd = new LoadSolverCommand(null);
 
 	// Menu Solution
 	private static JMenu menuSolution = new JMenu();
@@ -74,9 +74,8 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	private static JToolBar solverBar = new JToolBar();
 	private static CmdButton loadSolverButton = new CmdButton();
 	private static CmdButton openLearnButton = new CmdButton();
-	private String currentPath; 
-	
-	
+	private String currentPath;
+
 	/**
 	 * Constructor method.
 	 */
@@ -146,29 +145,29 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 		menus.add(menuSolution);
 		return menus;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<JToolBar> getNorthToolBarList() {
 		// Setting tools
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
-		//Setting settings bar
+		// Setting settings bar
 		solverBar.removeAll();
 		solverBar.add(openLearnButton);
 		openLearnButton.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Learn16.gif")));
 		openLearnButton.setCommand(openLearnCmd);
 		openLearnButton.removeListeners();
 		openLearnButton.addActionListener(this);
-		
+
 		solverBar.add(loadSolverButton);
 		loadSolverButton.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solve16.gif")));
 		loadSolverButton.setCommand(loadSolverCmd);
 		loadSolverButton.removeListeners();
 		loadSolverButton.addActionListener(this);
-		
+
 		tbs.add(solverBar);
-		
+
 		return tbs;
 	}
 
@@ -240,8 +239,16 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	/** {@inheritDoc} */
 	@Override
 	public void actionPerformed(ActionEvent evt) {
+		this.setInterfaceCommands();
 		CommandHolder obj = (CommandHolder) evt.getSource();
 		obj.getCommand().execute();
+	}
+
+	/**
+	 * The method sets the Interface in use.
+	 */
+	public void setInterfaceCommands() {
+		((LoadSolverCommand)this.loadSolverCmd).setParent((InsaneInterface)this.getOwner());
 	}
 
 	/** Sets the StateButtons of this Interface. */
@@ -266,33 +273,35 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	public void setStateUndoRedo() {
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public void setAllLabels(Locale currentLoc) {
 		this.currentLocale = currentLoc;
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", currentLocale);
-		
+
 		menuSolution.setText(bundle.getString("uiMenuSolution"));
 		itemOpenLearn.setText(bundle.getString("uiOpenLearn"));
 		itemLoadSolver.setText(bundle.getString("uiLoadSolver"));
-		
+
 		openLearnButton.setToolTipText(bundle.getString("uiOpenLearn"));
 		loadSolverButton.setToolTipText(bundle.getString("uiLoadSolver"));
-		
+
 	}
 
-	/**The method return the getCurrentPath.
+	/**
+	 * The method return the getCurrentPath.
 	 * @return the currentPath
 	 */
 	public String getCurrentPath() {
 		return currentPath;
 	}
 
-	/**The method sets the String.
+	/**
+	 * The method sets the String.
 	 * @param currentPath the currentPath to set
 	 */
 	public void setCurrentPath(String currentPath) {
 		this.currentPath = currentPath;
 	}
-	
+
 }

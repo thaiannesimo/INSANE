@@ -29,7 +29,6 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -72,7 +71,7 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 	public MLFICMVolumetricDamageModelFilter() {
 
 	}
-
+	
 	/** {@inheritDoc} */
 	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		double wt = (Double) cv.get(MLFICMVolumetricDamageModelFilter.W_P);
@@ -83,9 +82,9 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 
 		double m0 = e0 / (2.0 * (1.0 + v));
 		double k0 = e0 / (3.0 * (1.0 - 2.0 * v));
-		if (am instanceof PlaneStress) {
-			k0 = e0 / (3.0 * (1 - v));
-		}
+//		if (am instanceof PlaneStress) {
+//			k0 = e0 / (3.0 * (1 - v));
+//		}
 
 		double m = (1.0 - wt) * (1.0 - wc) * m0;
 		double kp = (1.0 - wt) * k0;
@@ -127,9 +126,9 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 
 		double m0 = e0 / (2.0 * (1.0 + v));
 		double k0 = e0 / (3.0 * (1.0 - 2.0 * v));
-		if (am instanceof PlaneStress) {
-			k0 = e0 / (3.0 * (1 - v));
-		}
+//		if (am instanceof PlaneStress) {
+//			k0 = e0 / (3.0 * (1 - v));
+//		}
 
 		Tensor strain = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR);
 		double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
@@ -210,9 +209,9 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 
 		double m0 = e0 / (2.0 * (1.0 + v));
 		double k0 = e0 / (3.0 * (1 - 2.0 * v));
-		if (am instanceof PlaneStress) {
-			k0 = e0 / (3.0 * (1 - v));
-		}
+//		if (am instanceof PlaneStress) {
+//			k0 = e0 / (3.0 * (1 - v));
+//		}
 
 		double m = (1.0 - wt) * (1.0 - wc) * m0;
 		double kp = (1.0 - wt) * k0;
@@ -334,8 +333,8 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 		double kcp = Math.abs(knCur) - Math.abs(knPrev);
 		if (fc <= 0.0 && kcp == 0.0 && fcp >= 0.0 && Math.abs(knCur) == k0N) {
 			// Elastic behavior
-			wp = ((VolumetricMaterial) mat).getSecantVolumetricTensionDamage(trp);
-			dwpdkp = ((VolumetricMaterial) mat).getTangentVolumetricTensionDamage(trp);
+			wn = ((VolumetricMaterial) mat).getSecantVolumetricCompressionDamage(-trn);
+			dwndkn = ((VolumetricMaterial) mat).getTangentVolumetricCompressionDamage(-trn);
 		} else if (fc == 0.0 && kcp >= 0.0 && fcp == 0.0 || fc == 0.0 && kcp >= 0.0 && fcp > 0.0) {
 			// Loading with damage
 			wn = ((VolumetricMaterial) mat).getSecantVolumetricCompressionDamage(-trn);
@@ -449,7 +448,7 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 		previous.put(MLFICMVolumetricDamageModelFilter.W_P, cv.get(MLFICMVolumetricDamageModelFilter.W_P));
 		previous.put(MLFICMVolumetricDamageModelFilter.W_N, cv.get(MLFICMVolumetricDamageModelFilter.W_N));
 		previous.put(MLFICMVolumetricDamageModelFilter.DW_P, cv.get(MLFICMVolumetricDamageModelFilter.DW_P));
-		previous.put(MLFICMVolumetricDamageModelFilter.DW_P, cv.get(MLFICMVolumetricDamageModelFilter.DW_N));
+		previous.put(MLFICMVolumetricDamageModelFilter.DW_N, cv.get(MLFICMVolumetricDamageModelFilter.DW_N));
 	}
 
 }

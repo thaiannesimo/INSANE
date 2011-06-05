@@ -121,4 +121,36 @@ public class InsaneDesktopPane extends JDesktopPane {
 		this.image = image;
 	}
 
+	/**
+	 * Return the int.
+	 * @return the positionX the int.
+	 */
+	public int getPositionX() {
+		return positionX;
+	}
+
+	/**
+	 * Set the int to positionX.
+	 * @param positionX the positionX to set
+	 */
+	public void setPositionX(int positionX) {
+		this.positionX = positionX;
+	}
+
+	/**
+	 * Return the int.
+	 * @return the positionY the int.
+	 */
+	public int getPositionY() {
+		return positionY;
+	}
+
+	/**
+	 * Set the int to positionY.
+	 * @param positionY the positionY to set
+	 */
+	public void setPositionY(int positionY) {
+		this.positionY = positionY;
+	}
+
 }

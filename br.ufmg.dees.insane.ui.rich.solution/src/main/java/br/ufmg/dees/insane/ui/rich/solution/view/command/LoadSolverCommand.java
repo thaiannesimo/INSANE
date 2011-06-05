@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.solution.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.solution.InternalInterfaceSolution;
 import br.ufmg.dees.insane.ui.rich.solution.view.SolverInterface;
 
@@ -41,23 +42,20 @@ import br.ufmg.dees.insane.ui.rich.solution.view.SolverInterface;
  */
 public class LoadSolverCommand implements Command {
 
-	private InternalInterfaceSolution intFrame;
+	private InsaneInterface parent;
 
-	/**
-	 * Constructor method.
-	 * @param intFrame InternalInterfaceSolution
-	 */
-	public LoadSolverCommand(InternalInterfaceSolution intFrame) {
+	
+	public LoadSolverCommand(InsaneInterface frame) {
 		super();
-		this.intFrame = intFrame;
+		this.parent = frame;
 	}
 
 	/** {@inheritDoc} */
 	
 	public void execute() {
-		SolverInterface dlg = new SolverInterface(intFrame.getOwner());
+		SolverInterface dlg = new SolverInterface(this.parent);
 		dlg.setVisible(true);
-		dlg.setLocationRelativeTo(intFrame.getOwner());
+		dlg.setLocationRelativeTo(this.parent);
 	}
 
 	/** {@inheritDoc} */
@@ -73,18 +71,22 @@ public class LoadSolverCommand implements Command {
 	}
 
 	/**
-	 * @return the intFrame
+	 * Return the InsaneInterface.
+	 * @return the parent the InsaneInterface.
 	 */
-	public InternalInterfaceSolution getIntFrame() {
-		return intFrame;
+	public InsaneInterface getParent() {
+		return parent;
 	}
 
 	/**
-	 * @param intFrame the intFrame to set
+	 * Set the InsaneInterface to parent.
+	 * @param parent the parent to set
 	 */
-	public void setIntFrame(InternalInterfaceSolution intFrame) {
-		this.intFrame = intFrame;
+	public void setParent(InsaneInterface parent) {
+		this.parent = parent;
 	}
+
+	
 
 }
 
