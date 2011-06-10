@@ -1,0 +1,169 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.ui.rich.full;
+
+import java.awt.Toolkit;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.ObjectOutputStream;
+
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
+
+import br.ufmg.dees.insane.commons.InsaneProperties;
+import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawBuildedUpBeamCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawBuildedUpFrameCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawBuildedUpGridCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawBuildedUpTrussCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.FramedStaticLinearInternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
+
+/**
+ * BuildedUpChooseCommand
+ * @author Silveira, Marco Tulio
+ * @since 9 June 2011
+ */
+public class BuildedUpChooseCommand implements Command{
+
+	private int mdlChoose;
+	private InsaneInterface frame;
+	private Command drawBeam;
+	private Command drawFrame;
+	private Command drawTruss;
+	private Command drawGrid;
+	private String path;
+	private String mdlName;
+	
+	public BuildedUpChooseCommand(InsaneInterface parent){
+		this.frame = parent;
+	}
+	
+	
+	public void execute() {
+		
+		FramedStaticLinearInternalInterfaceGeoJOGL intFrame = new FramedStaticLinearInternalInterfaceGeoJOGL();
+		intFrame.setOwner(frame);
+		intFrame.setPath(path);
+		intFrame.setModelName(mdlName);
+		intFrame.setName(mdlName);
+
+		if (mdlChoose == 1){
+			this.drawBeam = new DrawBuildedUpBeamCommand(intFrame);
+			drawBeam.execute();
+
+		}else if(mdlChoose == 2){
+			this.drawFrame = new DrawBuildedUpFrameCommand(intFrame);
+			drawFrame.execute();
+
+		}else if(mdlChoose == 3){
+			this.drawTruss = new DrawBuildedUpTrussCommand(intFrame);
+			drawTruss.execute();
+
+		}else if(mdlChoose == 4){
+			this.drawGrid = new DrawBuildedUpGridCommand(intFrame);
+			drawGrid.execute();
+
+		}
+
+		frame.addInternalFrame(intFrame);
+		save(intFrame, path, mdlName);
+		
+	}
+	
+	/**
+	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
+	 */
+	private void save(InternalInterfaceGeoJOGL parent, String path, String label) {
+		if (parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
+			try {
+				File modelFile = new File(path);
+				modelFile.mkdir();
+				
+				FileOutputStream serialStream = new FileOutputStream(path + File.separator + label+".igeo");
+				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
+				
+				HalfEdgeDataStructure dataStructure = ((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure();
+				GeoJOGLViewState viewState = (GeoJOGLViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL();
+				GeoJOGLFile geofile = new GeoJOGLFile(dataStructure, viewState);
+								
+				stream.writeObject(geofile);
+				serialStream.flush();
+				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + parent.getModelName());
+			} catch (Exception exc) {
+				Toolkit.getDefaultToolkit().beep();
+				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+			}
+		}
+	}
+	
+	
+	public int getMdlChoose() {
+		return mdlChoose;
+	}
+
+
+	public void setMdlChoose(int mdlChoose) {
+		this.mdlChoose = mdlChoose;
+	}
+
+
+	public String getPath() {
+		return path;
+	}
+
+
+	public void setPath(String path) {
+		this.path = path;
+	}
+
+
+	public String getMdlName() {
+		return mdlName;
+	}
+
+
+	public void setMdlName(String mdlName) {
+		this.mdlName = mdlName;
+	}
+	public void redo() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void undo() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	
+
+}

@@ -131,7 +131,7 @@ public class Insane {
 	
 	private void initInitialInterfaceCommands(InsaneInterface frame) {
 		
-		frame.getToolLinearFrameModels().setCommand(new NewJOGLModelCommand(frame));
+		frame.getToolLinearFrameModels().setCommand(new NewFrameGeoModelCommand(frame));
 		frame.getToolLinearPlaneModels().setCommand(null);
 		frame.getToolLinearPlateModels().setCommand(null);
 		frame.getToolLinearShellModels().setCommand(null);
