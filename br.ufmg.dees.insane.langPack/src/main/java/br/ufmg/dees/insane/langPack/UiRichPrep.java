@@ -1,3 +1,4 @@
+
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
@@ -336,6 +337,7 @@ public class UiRichPrep extends ListResourceBundle {
 		// Dialog messages
 		{"dlgAlertMsg1", "Alert Message"},
 		{"dlgAlertMsg2", "A value is not valid. Verify!"},
+		{"dlgAlertMsg3", "Alert Message : Set the path!"},
 		{"dlgErrorMsg", "Error Message."},
 		{"dlgInfoMsg", "Information"},
 		{"dlgSelectMsg", "Select any elements."},
