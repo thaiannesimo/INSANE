@@ -1,10 +1,9 @@
 package br.ufmg.dees.insane.ui.rich.full;
 
 import java.util.ResourceBundle;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
+
 
 public class NewFrameGeoModelCommand implements Command{
 	
