@@ -39,8 +39,8 @@ import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.parser.ParserMeshToAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceUnidimensionalMesh;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceFramedStaticLinearMesh;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceUnidimensionalMesh;
 
 /**
  * This command makes a new AttributesModel using a copy of Planar Subdivision 

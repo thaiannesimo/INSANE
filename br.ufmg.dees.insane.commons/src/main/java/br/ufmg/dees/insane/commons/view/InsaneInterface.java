@@ -123,6 +123,7 @@ public class InsaneInterface extends Interface {
 	private final CmdMenu itemHelpTopics = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Help16.gif")));
 	private final CmdMenu itemBugReport = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Bug16.gif")));
 	private final CmdMenu itemAbout = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About16.gif")));
+	private boolean initialized = false;
 
 	// ToolBars
 	// Add toolbars here
@@ -768,9 +769,12 @@ public class InsaneInterface extends Interface {
 	/** {@inheritDoc} */
 	@Override
 	public void addInternalFrame(JInternalFrame intFrame) {
-		desktopPane.setPositionX(InsaneDesktopPane.CENTRE);
-		desktopPane.setPositionY(InsaneDesktopPane.CENTRE);
-		this.setDesktopInterface();
+		if (!initialized) {
+			this.initialized = true;
+			desktopPane.setPositionX(InsaneDesktopPane.CENTRE);
+			desktopPane.setPositionY(InsaneDesktopPane.CENTRE);
+			this.setDesktopInterface();
+		}
 		super.addInternalFrame(intFrame);
 		ImageIcon ico = new ImageIcon(((InsaneInternalInterface) intFrame).getInternalFrameIcon().getScaledInstance(16, 16, Image.SCALE_DEFAULT));
 		intFrame.setFrameIcon(ico);

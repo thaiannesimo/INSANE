@@ -29,6 +29,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
+import java.io.Serializable;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
@@ -367,7 +368,7 @@ import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
  *         Penna, Luciana Camara
  * @since September 2003.
  */
-public class PersistenceAsXML implements Persistence, Observer {
+public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -5719,8 +5720,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 	// ***********************************************************************************************************
 
-	// END OF
-	// FILLMODELFROMFILE**********************************************************
+	// END 
+	//  OF												**********************************************************
+	// FILLMODELFROMFILE                                
 
 	// ***********************************************************************************************************
 

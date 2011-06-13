@@ -37,7 +37,6 @@ import java.util.Properties;
 import javax.swing.UIManager;
 import javax.swing.plaf.FontUIResource;
 
-import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCommand;
@@ -273,8 +272,8 @@ public class Insane {
 
 		
 		 //Get the jvm heap size.
-        long heapSize = Runtime.getRuntime().totalMemory();
-        long maxheapSize = Runtime.getRuntime().maxMemory();
+//        long heapSize = Runtime.getRuntime().totalMemory();
+//        long maxheapSize = Runtime.getRuntime().maxMemory();
  
         //Print the jvm heap size.
 //        System.out.println("Heap Size = " + heapSize);

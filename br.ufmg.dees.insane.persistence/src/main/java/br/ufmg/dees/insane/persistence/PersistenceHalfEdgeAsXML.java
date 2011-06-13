@@ -26,6 +26,7 @@ package br.ufmg.dees.insane.persistence;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -143,7 +144,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
  * @author Samuel Silva Penna
  * @since 07/06/2010
  */
-public class PersistenceHalfEdgeAsXML implements Persistence, Observer {
+public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializable {
 
 	private static final long serialVersionUID = 1L;
 

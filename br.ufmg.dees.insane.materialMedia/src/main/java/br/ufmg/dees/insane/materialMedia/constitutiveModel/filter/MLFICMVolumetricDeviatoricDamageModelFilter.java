@@ -29,7 +29,6 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -94,9 +93,6 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends MLFConstitutive
 
 		double m0 = e0 / (2.0 * (1.0 + v));
 		double k0 = e0 / (3.0 * (1.0 - 2.0 * v));
-//		if (am instanceof PlaneStress) {
-//			k0 = e0 / (3.0 * (1 - v));
-//		}
 
 		double m = (1.0 - wd) * m0;
 		double kp = (1.0 - wvp) * k0;
@@ -130,18 +126,11 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends MLFConstitutive
 
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-//		double wt = (Double) cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_VP);
-//		double wc = (Double) cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_VN);
-//		double wd = (Double) cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.W_D);
-
 		double e0 = mat.getMaterialValues(Material.ELASTICITY);
 		double v = mat.getMaterialValues(ExponentialDamage.POISSON);
 
 		double m0 = e0 / (2.0 * (1.0 + v));
 		double k0 = e0 / (3.0 * (1.0 - 2.0 * v));
-//		if (am instanceof PlaneStress) {
-//			k0 = e0 / (3.0 * (1 - v));
-//		}
 
 		Tensor strain = (Tensor) cv.get(MLFICMVolumetricDeviatoricDamageModelFilter.STRAIN_TENSOR);
 		double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
@@ -255,9 +244,6 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends MLFConstitutive
 
 		double m0 = e0 / (2.0 * (1.0 + v));
 		double k0 = e0 / (3.0 * (1 - 2.0 * v));
-//		if (am instanceof PlaneStress) {
-//			k0 = e0 / (3.0 * (1 - v));
-//		}
 
 		double m = (1.0 - wd) * m0;
 		double kp = (1.0 - wvp) * k0;

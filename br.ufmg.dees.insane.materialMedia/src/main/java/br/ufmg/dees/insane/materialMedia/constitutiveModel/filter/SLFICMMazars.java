@@ -398,7 +398,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 			dTT = ((MazarsDamage) mat).getDamageT(curEQVStrain, aT, bT, koT);
 			dTC = ((MazarsDamage) mat).getDamageT(curEQVStrain, aC, bC, koC);
 			curSDAMAGE = alphaTS * dST + alphaCS * dSC;
-			curTDAMAGE = alphaTS * dTT + alphaCS * dTC;
+			curTDAMAGE = alphaTS * dTT + alphaCS * dTC; //(ver Alvares,1993 pag.52-diss. mestrado USP São Carlos)
 		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
 			// Unloading
 			curSDAMAGE = prevSDAMAGE;
@@ -413,7 +413,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 			dTT = ((MazarsDamage) mat).getDamageT(curEQVStrain, aT, bT, koT);
 			dTC = ((MazarsDamage) mat).getDamageT(curEQVStrain, aC, bC, koC);
 			curSDAMAGE = alphaTS * dST + alphaCS * dSC;
-			curTDAMAGE = alphaTS * dTT + alphaCS * dTC;
+			curTDAMAGE = alphaTS * dTT + alphaCS * dTC; //(ver Alvares,1993 pag.52-diss. mestrado USP São Carlos)
 		}
 
 		cv.put(SLFICMMazars.LOADING_FUNCTION, f);
