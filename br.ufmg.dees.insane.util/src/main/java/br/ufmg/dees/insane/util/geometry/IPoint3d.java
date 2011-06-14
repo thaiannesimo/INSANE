@@ -266,4 +266,28 @@ public class IPoint3d implements Serializable, Cloneable {
 		this.z = z;
 	}
 	
+	/**
+	 * Returns a double with the distance between the two points and evaluates the
+	 * direction cosines of the vector defined with this point, as an initial point,
+	 * to point p1, as the ending point, saving its values in rDirectionCos.
+	 * @param p1 The ending point.
+	 * @param rDirectionCos The direction cosines.
+	 * @return dR The distance.
+	 */
+
+	public double computeDirectionData(IPoint3d p1, IVector rDirectionCos) {
+
+		double dR = this.distance(p1);
+
+		if (dR > 0.001) {
+			for (int i = 0; i < rDirectionCos.getSize(); i++) {
+				rDirectionCos.setElement(i, (1 / dR) * (p1.getCoords()[i] - this.getCoords()[i]));			
+			}
+		} else {
+			System.out.print("Nodes too close or the same coordinates\n");
+		}		
+
+		return dR;
+	}
+	
 }
