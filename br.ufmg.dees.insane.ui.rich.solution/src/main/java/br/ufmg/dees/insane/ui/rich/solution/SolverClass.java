@@ -34,11 +34,13 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.assembler.NonLocalFemAssembler;
 import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
+import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
@@ -82,6 +84,8 @@ public class SolverClass implements Runnable {
 				a = new NonLocalFemAssembler();
 			} else if (p.getModel() instanceof GFemModel) {
 				a = new GFemAssembler();
+			} else if (p.getModel() instanceof MfreeModel) {
+				a = new MfreeAssembler();
 			} else {
 				a = new FemAssembler();
 			}
