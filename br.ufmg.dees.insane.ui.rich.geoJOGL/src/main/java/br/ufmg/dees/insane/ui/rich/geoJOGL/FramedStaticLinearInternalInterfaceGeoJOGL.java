@@ -135,10 +135,12 @@ import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtentsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomWheelCommand;
+import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SaveFileAsGeoCommand;
@@ -556,7 +558,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		this.addInternalFrameListener(this);
 		this.setInitialInterface();
 		
-		((IViewJOGL) this.view).getControllerJOGL().init();
+		((GeoJOGLPrepController) ((GeoJOGLView) this.view).getControllerJOGL()).init();
 		((GeoJOGLView) this.view).getViewStateJOGL().setLimits(((GeoJOGLView) this.view).getViewStateJOGL().getWidth(), ((GeoJOGLView) this.view).getViewStateJOGL().getHeight(), ((GeoJOGLView) this.view).getViewStateJOGL().getWidth() * 9);
 		
 		double[] initialLimits = new double[6];
@@ -583,7 +585,20 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	}
 
 	public HalfEdgeDataStructure getModel(){	
-		return ((IViewJOGL)this.getView()).getControllerJOGL().getDataStructure();
+		
+		HalfEdgeDataStructure dataStructure;
+		dataStructure = ((ControllerJOGL) ((IViewJOGL) this.getView()).getControllerJOGL()).getDataStructure();
+		return dataStructure;
+	}
+	
+	/**
+	 * Sets the Geometry Model to this Internal Interface.
+	 * @param dataStructure the half-edge data structure
+	 */
+	public void setModel(HalfEdgeDataStructure dataStructure) {
+		((GeoJOGLView) this.view).getControllerJOGL().setDataStructure(dataStructure);
+		((GeoJOGLView) this.view).getControllerJOGL().init();
+		((GeoJOGLView) this.view).getControllerJOGL().compose();
 	}
 	
 	/** {@inheritDoc} */
