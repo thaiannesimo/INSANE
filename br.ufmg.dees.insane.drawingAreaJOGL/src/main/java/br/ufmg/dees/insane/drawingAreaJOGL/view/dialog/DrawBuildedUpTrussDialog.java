@@ -22,6 +22,7 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.OffsetObjectCommand;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtentsCommandJOGL;
@@ -84,12 +85,15 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 	private JPanel panelTruss;
 
 
+	private InsaneInterface frame;
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 	private ViewStateJOGL state;
 	private ResourceBundle bundle;
+	private boolean owner = false;
+	private boolean accepted = false;
 	private Command cmdExtents;
 	private Command cmdOffSet;
 
@@ -97,7 +101,6 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 	private IPoint3d BasePointCoords;
 	private Vertex v1;
 	private IPoint3d FinalPointCoords;
-	//private Vertex v2;
 	private ArrayList<Vertex> vWidthList = new ArrayList<Vertex>();
 	public ArrayList<Vertex> getvWidthList() {
 		return vWidthList;
@@ -129,6 +132,31 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 		initComponents();
 	}	
 
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent the InsaneInterface
+	 * @param modal the modal
+	 */
+	public DrawBuildedUpTrussDialog(InsaneInterface parent, boolean modal) {	
+		this.owner = true;
+		this.frame = parent;
+		this.intFrame = this.frame.getActiveInternalFrame();
+		this.controller = ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getDataStructure();
+		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+		initComponents();
+		this.setLocationRelativeTo(frame);
+		this.setResizable(true);
+		this.setModal(true);
+		this.validate();
+		this.setVisible(true);	
+		cmdExtents = new ZoomExtentsCommandJOGL(intFrame);
+		
+	}	
+	
+	
 	/**
 	 * Initializes the components of the dialog.
 	 * 
@@ -811,7 +839,10 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 				}
 
 				
-				cmdExtents.execute();
+				if(!owner){
+					cmdExtents.execute();
+				}
+				accepted = true;
 				if (copy3DCheckBox.isSelected()){
 					eVertex.addAll(getvWidthList());
 					eVertex.addAll(vHeightList);
@@ -822,6 +853,7 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 				}
 				clearAll();
 				repaintAll();
+				dispose();
 				
 			}
 
@@ -1021,18 +1053,33 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 		warrenTrussRadioButton.setBounds(235, 5, 110, 20);
 
 		// initial selection on "existing vertices"
-		newBasePointRadioButton.setSelected(false);
-		labelBasePointCoordX.setEnabled(false);
-		fieldBasePointCoordX.setEnabled(false);
-		labelBasePointCoordY.setEnabled(false);
-		fieldBasePointCoordY.setEnabled(false);
-		labelBasePointCoordZ.setEnabled(false);
-		fieldBasePointCoordZ.setEnabled(false);
-		existingBasePointRadioButton.setSelected(true);
-		labelBasePointID.setEnabled(true);
-		fieldBasePointID.setEnabled(true);
+		if(!owner){
+			newBasePointRadioButton.setSelected(false);
+			labelBasePointCoordX.setEnabled(false);
+			fieldBasePointCoordX.setEnabled(false);
+			labelBasePointCoordY.setEnabled(false);
+			fieldBasePointCoordY.setEnabled(false);
+			labelBasePointCoordZ.setEnabled(false);
+			fieldBasePointCoordZ.setEnabled(false);
+			existingBasePointRadioButton.setSelected(true);
+			labelBasePointID.setEnabled(true);
+			fieldBasePointID.setEnabled(true);
+		}else {
+			newBasePointRadioButton.setSelected(true);
+			labelBasePointCoordX.setEnabled(true);
+			fieldBasePointCoordX.setEnabled(true);
+			labelBasePointCoordY.setEnabled(true);
+			fieldBasePointCoordY.setEnabled(true);
+			labelBasePointCoordZ.setEnabled(true);
+			fieldBasePointCoordZ.setEnabled(true);
+			existingBasePointRadioButton.setSelected(false);
+			existingBasePointRadioButton.setEnabled(false);
+			labelBasePointID.setEnabled(false);
+			fieldBasePointID.setEnabled(false);
+		}
 		panelBasePoint.setVisible(true);
-
+		
+		
 		howeTrussRadioButton.setSelected(true);
 		labelPanelNumber.setEnabled(true);
 		fieldPanelNumber.setEnabled(true);
@@ -1139,9 +1186,10 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 		fieldPanelHeight.repaint();
 
 		
-	
-		da.recompose();
-		da.display();
+		if(!owner){
+			da.recompose();
+			da.display();
+		}
 	}
 
 	/**
@@ -1155,6 +1203,10 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 		vHeightList = new ArrayList<Vertex>();
 
 		eList = new ArrayList<Edge>();
+	}
+
+	public boolean isAccepted() {
+		return accepted;
 	}
 
 

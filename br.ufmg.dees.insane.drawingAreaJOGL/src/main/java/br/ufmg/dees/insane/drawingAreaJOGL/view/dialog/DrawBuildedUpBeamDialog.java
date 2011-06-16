@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.drawingAreaJOGL.view.dialog;
 
 import java.awt.Dimension;
@@ -20,6 +45,7 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtentsCommandJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.controller.ControllerJOGL;
@@ -32,7 +58,11 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-
+/**
+ * DrawBuildedUpBeamDialog - Dialog to create a Beam
+ * @author Silveira, Marco Tulio
+ * @since 15 February 2011
+ */
 public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 
 	private static final long serialVersionUID = 1L;
@@ -69,12 +99,15 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 	private JPanel panelBasePoint;
 	private JPanel panelLenght;
 
+	private InsaneInterface frame;
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
 	private DrawingAreaJOGL da;
 	private ViewStateJOGL state;
 	private ResourceBundle bundle;
+	private boolean owner = false;
+	private boolean accepted = false;
 	private Command cmdExtents;
 
 	private String BasePointID;
@@ -102,6 +135,29 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 		initComponents();
 	}	
 
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent the InsaneInterface
+	 * @param modal the modal
+	 */
+	public DrawBuildedUpBeamDialog(InsaneInterface parent, boolean modal) {	
+		this.owner = true;
+		this.frame = parent;
+		this.intFrame = this.frame.getActiveInternalFrame();
+		this.controller = ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getDataStructure();
+		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+		initComponents();
+		this.setLocationRelativeTo(frame);
+		this.setResizable(true);
+		this.setModal(true);
+		this.validate();
+		this.setVisible(true);	
+		
+	}	
+	
 	/**
 	 * Initializes the components of the dialog.
 	 * 
@@ -347,8 +403,12 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 
 				//create();
 				//clearAll();
+				accepted = true;
 				repaintAll();
-				cmdExtents.execute();
+				if(!owner){
+					cmdExtents.execute();
+				}
+				dispose();
 			}
 
 		});
@@ -494,16 +554,30 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 
 
 		// initial selection on "existing vertices"
-		newBasePointRadioButton.setSelected(false);
-		labelBasePointCoordX.setEnabled(false);
-		fieldBasePointCoordX.setEnabled(false);
-		labelBasePointCoordY.setEnabled(false);
-		fieldBasePointCoordY.setEnabled(false);
-		labelBasePointCoordZ.setEnabled(false);
-		fieldBasePointCoordZ.setEnabled(false);
-		existingBasePointRadioButton.setSelected(true);
-		labelBasePointID.setEnabled(true);
-		fieldBasePointID.setEnabled(true);
+		if(!owner){
+			newBasePointRadioButton.setSelected(false);
+			labelBasePointCoordX.setEnabled(false);
+			fieldBasePointCoordX.setEnabled(false);
+			labelBasePointCoordY.setEnabled(false);
+			fieldBasePointCoordY.setEnabled(false);
+			labelBasePointCoordZ.setEnabled(false);
+			fieldBasePointCoordZ.setEnabled(false);
+			existingBasePointRadioButton.setSelected(true);
+			labelBasePointID.setEnabled(true);
+			fieldBasePointID.setEnabled(true);
+		} else{
+			newBasePointRadioButton.setSelected(true);
+			labelBasePointCoordX.setEnabled(true);
+			fieldBasePointCoordX.setEnabled(true);
+			labelBasePointCoordY.setEnabled(true);
+			fieldBasePointCoordY.setEnabled(true);
+			labelBasePointCoordZ.setEnabled(true);
+			fieldBasePointCoordZ.setEnabled(true);
+			existingBasePointRadioButton.setSelected(false);
+			existingBasePointRadioButton.setEnabled(false);
+			labelBasePointID.setEnabled(false);
+			fieldBasePointID.setEnabled(false);
+		}
 
 		equalOpeningsRadioButton.setSelected(true);
 		labelBeamLenght.setEnabled(true);
@@ -573,8 +647,10 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
 				opME.addEdge(v1, v2);
 				controller.setDataStructure(dataStructure);
+				if(!owner){
 				da.recompose();
 				da.display();
+				}
 				//controller.fit();
 			} else {
 				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
@@ -603,9 +679,10 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 		fieldBeamDifferentLenght.repaint();
 		fieldBeamOpeningsNumber.repaint();
 
-
-		da.recompose();
-		da.display();
+		if(!owner){
+			da.recompose();
+			da.display();
+		}
 	}
 
 	/**
@@ -617,6 +694,11 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 		v1 = null;
 		v2 = null;
 		modCounter = 0;
+	}
+
+
+	public boolean isAccepted() {
+		return accepted;
 	}
 
 }
