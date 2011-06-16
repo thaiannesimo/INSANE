@@ -29,8 +29,6 @@ import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
-
-import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.InsaneProperties;
@@ -75,27 +73,51 @@ public class BuildedUpChooseCommand implements Command{
 		intFrame.setPath(path);
 		intFrame.setModelName(mdlName);
 		intFrame.setName(mdlName);
-
+		frame.setActiveInternalFrame(intFrame);
+		
 		if (mdlChoose == 1){
-			this.drawBeam = new DrawBuildedUpBeamCommand(intFrame);
+			
+			this.drawBeam = new DrawBuildedUpBeamCommand(frame);
 			drawBeam.execute();
 
+			if(((DrawBuildedUpBeamCommand) drawBeam).getDlg().isAccepted()){
+				frame.addInternalFrame(intFrame);
+				centralize(intFrame);
+				save(intFrame, path, mdlName);
+			}
+			
 		}else if(mdlChoose == 2){
-			this.drawFrame = new DrawBuildedUpFrameCommand(intFrame);
+			this.drawFrame = new DrawBuildedUpFrameCommand(frame);
 			drawFrame.execute();
 
+			if(((DrawBuildedUpFrameCommand) drawFrame).getDlg().isAccepted()){
+				frame.addInternalFrame(intFrame);
+				centralize(intFrame);
+				save(intFrame, path, mdlName);
+			}
+
 		}else if(mdlChoose == 3){
-			this.drawTruss = new DrawBuildedUpTrussCommand(intFrame);
+			this.drawTruss = new DrawBuildedUpTrussCommand(frame);
 			drawTruss.execute();
 
+			if(((DrawBuildedUpTrussCommand) drawTruss).getDlg().isAccepted()){
+				frame.addInternalFrame(intFrame);
+				centralize(intFrame);
+				save(intFrame, path, mdlName);
+			}
+			
 		}else if(mdlChoose == 4){
-			this.drawGrid = new DrawBuildedUpGridCommand(intFrame);
+			this.drawGrid = new DrawBuildedUpGridCommand(frame);
 			drawGrid.execute();
-
+			
+			if(((DrawBuildedUpGridCommand) drawGrid).getDlg().isAccepted()){
+				frame.addInternalFrame(intFrame);
+				centralize(intFrame);
+				save(intFrame, path, mdlName);
+			}
+			
 		}
 
-		frame.addInternalFrame(intFrame);
-		save(intFrame, path, mdlName);
 		
 	}
 	
@@ -125,6 +147,14 @@ public class BuildedUpChooseCommand implements Command{
 		}
 	}
 	
+	
+	public void centralize(FramedStaticLinearInternalInterfaceGeoJOGL intFrame){
+		
+		((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+		((IViewJOGL) intFrame.getView()).getControllerJOGL().computeBarycenter();
+		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setBasePoint(((IViewJOGL) intFrame.getView()).getControllerJOGL().getBarycenter()); 
+		
+	}
 	
 	public int getMdlChoose() {
 		return mdlChoose;

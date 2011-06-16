@@ -67,7 +67,6 @@ public class NewFrameGeoModelDialog extends JDialog implements ActionListener{
     private JButton  saveToButton;
     private JFileChooser fileChooser = new JFileChooser();
 	private String modelPath;
-	private String modelName;
 	private JTextField  modelPathTextField;
 	private boolean isPathSet = false;
     private InsaneInterface frame;
@@ -101,7 +100,7 @@ public class NewFrameGeoModelDialog extends JDialog implements ActionListener{
     	this.setResizable(true);
         this.setModal(true);
         this.validate();
-        this.setVisible(true);
+        //this.setVisible(true);
         
 	}
 	
@@ -296,14 +295,12 @@ public class NewFrameGeoModelDialog extends JDialog implements ActionListener{
 				
 				if (retVal == JFileChooser.APPROVE_OPTION) {
 					// Getting the file name
-					modelName = fileChooser.getSelectedFile().getName();
 					modelPath = fileChooser.getSelectedFile().getPath();
 					
 				}
 				
 				if (fileChooser.getSelectedFile() != null) {
 					modelPath = fileChooser.getSelectedFile().getPath();
-					modelName = fileChooser.getSelectedFile().getName();
 					modelPathTextField.setText(modelPath);
 					if (modelPath != "") {
 						isPathSet = true;
