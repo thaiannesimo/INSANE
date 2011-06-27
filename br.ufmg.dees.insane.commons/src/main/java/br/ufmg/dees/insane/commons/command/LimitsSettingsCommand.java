@@ -29,33 +29,39 @@ import br.ufmg.dees.insane.commons.dialogs.LimitsSettingsDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * This command opens a dialog to set the drawing area limits.
- * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna, Reginaldo Ferreira
- * @since July 2004
- * @version 7/2/2008
+ * This command allows the user to change the current limits of the drawing area.
+ * @author Debora Cordeiro, Carlos Belem
+ * @since 23 abr 2009
  */
 public class LimitsSettingsCommand implements Command {
 
-	private InternalInterface intFrame;
+	private InternalInterface parent;
 
 	/**
-	 * Default constructor.
-	 * @param parent An InternalInterface.
+	 * The constructor.
+	 * @param parent the InternalInterfaceCrossSection
 	 */
 	public LimitsSettingsCommand(InternalInterface parent) {
-		this.intFrame = parent;
-	}
+		this.parent = parent;
 
-	/** {@inheritDoc} */
+	}
+	/**
+	 * Calls the Set Limits dialog.
+	 */	
 	public void execute() {
-		new LimitsSettingsDialog(intFrame);
+		LimitsSettingsDialog dlg = new LimitsSettingsDialog(parent, false);
+		dlg.setVisible(true);
 	}
 
-	/** {@inheritDoc} */
+	/**
+	 * Impossible to undo - not implemented.
+	 */
 	public void undo() {
 	}
 
-	/** {@inheritDoc} */
+	/**
+	 * Impossible to redo - not implemented.
+	 */
 	public void redo() {
 	}
 

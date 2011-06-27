@@ -52,9 +52,9 @@ public class InsaneDesktopPane extends JDesktopPane {
 	 * Constructor.
 	 */
 	public InsaneDesktopPane() {
-	
+
 	}
-	
+
 	/**
 	 * Constructor.
 	 * @param image The background image
@@ -66,7 +66,7 @@ public class InsaneDesktopPane extends JDesktopPane {
 		this.positionX = positionX;
 		this.positionY = positionY;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void paintComponent(Graphics g) {
@@ -76,7 +76,7 @@ public class InsaneDesktopPane extends JDesktopPane {
 			int posY = 0;
 			int width = image.getWidth(this);
 			int height = image.getHeight(this);
-			
+
 			if (positionX == EXPANDED) {
 				posX = 0;
 				width = this.getWidth();
@@ -86,10 +86,10 @@ public class InsaneDesktopPane extends JDesktopPane {
 				posX = this.getWidth() - image.getWidth(this);
 			} else if (positionX == CENTRE) {
 				posX = (this.getWidth() - image.getWidth(this)) / 2;
-			} else{
+			} else {
 				posX = positionX;
 			}
-			
+
 			if (positionY == EXPANDED) {
 				posY = 0;
 				height = this.getHeight();
@@ -99,10 +99,10 @@ public class InsaneDesktopPane extends JDesktopPane {
 				posY = this.getHeight() - image.getHeight(this);
 			} else if (positionY == CENTRE) {
 				posY = (this.getHeight() - image.getHeight(this)) / 2;
-			} else{
+			} else {
 				posY = positionY;
 			}
-			
+
 			g.drawImage(image, posX, posY, width, height, this);
 		}
 	}
@@ -113,7 +113,7 @@ public class InsaneDesktopPane extends JDesktopPane {
 	public Image getImage() {
 		return image;
 	}
-	
+
 	/**
 	 * @param image the image to set
 	 */

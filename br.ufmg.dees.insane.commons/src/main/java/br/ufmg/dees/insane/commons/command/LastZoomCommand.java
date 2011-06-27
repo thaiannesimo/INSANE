@@ -31,15 +31,16 @@ import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 
 /**
- * @author Samuel Penna, Roque Pitangueira
+ * @author Samuel Penna, Debora Cordeiro
  */
 public class LastZoomCommand implements Command {
 
 	private InternalInterface parent;
-
-	/** 
+	private int count = 0;
+	/**
 	 * Creates new LastZoomCommand.
 	 * @param parent The parent JInternalFrame
 	 */
@@ -54,20 +55,43 @@ public class LastZoomCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
+		
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
 		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomPrevious"));
-		parent.getView().getDrawingArea().lastZoom();
+	
+		if (count < (((IViewJOGL) parent.getView()).getViewStateJOGL().getPreviousLimits().size() - 1)) {
+			double[] limits = ((IViewJOGL) parent.getView()).getViewStateJOGL().getPreviousLimits().get(((IViewJOGL) parent.getView()).getViewStateJOGL().getPreviousLimits().size() - 2 - count);
+		
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setLimits(limits[3], limits[4], limits[5]);
+		((IViewJOGL) parent.getView()).getViewStateJOGL().setLimits(limits);
+		
+		((IViewJOGL) parent.getView()).getViewStateJOGL().setLastZoom(true);
+		((IViewJOGL) parent.getView()).getViewStateJOGL().setLimitsHasChanged(true);
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().display();
+		count++;
+		} else {
+			count = 0;
+			
+			((IViewJOGL) parent.getView()).getViewStateJOGL().getPreviousLimits().clear();
+			((IViewJOGL) parent.getView()).getViewStateJOGL().getPreviousLimits().add(((IViewJOGL) parent.getView()).getViewStateJOGL().getLimits());
+			
+		}
+		
+		
 	}
 
 	/**
 	 * Impossible to undo - not implemented.
 	 */
-	public void undo() { }
+	public void undo() {
+	}
 
 	/**
 	 * Impossible to redo - not implemented.
 	 */
-	public void redo() { }
+	public void redo() {
+	}
 
 	/**
 	 * Gets the parent InternalInterface of the command.

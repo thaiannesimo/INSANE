@@ -1,0 +1,151 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.commons.command;
+
+import java.awt.geom.GeneralPath;
+import java.util.ArrayList;
+import java.util.LinkedList;
+
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+/**
+ * This class is a implementation of the interface Command.
+ * @author Carlos Belem, Debora Cordeiro, Samuel Penna, Marco Túlio Silveira
+ */
+public class SetSelectLineCommand implements Command {
+
+	private InternalInterface parent;
+	private int click = 0;
+	private IPoint3d po;
+		
+	/**
+	 * The constructor.
+	 * @param parent the InternalInterfaceCrossSection
+	 */
+	public SetSelectLineCommand(InternalInterface parent) {
+		this.parent = parent;
+	}
+
+	/**
+	 * 
+	 */
+	public void execute() {
+	
+		click++;
+		
+		//ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
+		IPoint3d point = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
+		IPoint3d[] shp = new IPoint3d[4];
+		
+		if (click % 2 != 0) {
+			po = point;
+			PreviewEdgeCommand pe = new PreviewEdgeCommand(parent);
+			pe.setInitialPoint(po);
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(pe);
+			//((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg2"));
+		} 
+		
+		if (click % 2 == 0) {
+			
+			IPoint3d fin = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getWorldPoint();
+			IPoint3d p1 = new IPoint3d(po.getX() + 0.5, po.getY() + 0.5, 0.0);
+			IPoint3d p2 = new IPoint3d(po.getX() - 0.5, po.getY() - 0.5, 0.0);
+			IPoint3d p3 = new IPoint3d(fin.getX() - 0.5, fin.getY() - 0.5, 0.0);
+			IPoint3d p4 = new IPoint3d(fin.getX() + 0.5, fin.getY() + 0.5, 0.0);
+			
+			shp[0] = p1;
+			shp[1] = p2;
+			shp[2] = p3;
+			shp[3] = p4;
+						
+			GeneralPath poly = new GeneralPath();
+			poly.moveTo(shp[0].getX(), shp[0].getY());
+			poly.lineTo(shp[1].getX(), shp[1].getY());
+			poly.lineTo(shp[2].getX(), shp[2].getY());
+			poly.lineTo(shp[3].getX(), shp[3].getY());
+			poly.closePath();
+			
+			HalfEdgeDataStructure ds = ((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure();
+			//DrawingAreaJOGL da = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL();
+			//ControllerJOGL controller = ((IViewJOGL) parent.getView()).getControllerJOGL();
+			
+			for (int k = 0; k < ds.getVerticesList().size(); k++) {
+				IPoint3d p = ds.getVerticesList().get(k).getCoords();
+				if (poly.contains(p.getX(), p.getY())) {
+					if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().contains(ds.getVerticesList().get(k))) {
+						if (((IViewJOGL) parent.getView()).getViewStateJOGL().getVertexVisualizable().isSelectable()) {
+							((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList().add(ds.getVerticesList().get(k));
+						}
+					}
+
+					LinkedList<Edge> eList =  ds.getEdges(ds.getVerticesList().get(k));
+					for (int j = 0; j < eList.size(); j++) {
+							if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().contains(eList.get(j))) {
+								if (((IViewJOGL) parent.getView()).getViewStateJOGL().getEdgeVisualizable().isSelectable()) {
+									((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedEdgesList().add(eList.get(j));
+								}
+							}
+
+							ArrayList<Face> fList = ds.getFacesWithTheEdge(eList.get(j));	
+							for (int i = 0; i < fList.size(); i++) {
+								if (!((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().contains(fList.get(i))) {
+									if (((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().isSelectable()) {
+										((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedFacesList().add(fList.get(i));
+									}
+								}
+							}	
+					}
+				}
+			}
+			
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().removeAllCommands();
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setClickedCommand(new SetSelectLineCommand(parent));
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(parent));
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setCursor();
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setMovedCommand(null);
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setBox(null);
+		}
+	}
+
+	/**
+	 * Impossible to undo - not implemented.
+	 */
+	public void undo() {
+	}
+
+	/**
+	 * Impossible to redo - not implemented.
+	 */
+	public void redo() {
+	}
+
+}

@@ -28,102 +28,46 @@ package br.ufmg.dees.insane.commons.command;
 import java.awt.Point;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
-import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInY;
-import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 
 /**
  * Command which prepares the Interface to receive data to add lines.
- * @author Samuel Penna, Roque Pitangueira
- * @since november 2006
- * @version 15/05/2007
+ * @author Samuel Silva Penna.
+ * @since 12/04/2009
  */
 public class RotationMouseCommand implements Command {
-	
-	private final InternalInterface intFrame;
-	private double iniX;
-	private double iniY;
-	private double cX;
-	private double cY;
-	private double cZ;
+
+	private InternalInterface intFrame;
 	private boolean first = true;
-	
-	/** Creates new RotationMouseCommand.
+
+	/**
+	 * Creates new RotationMouseCommand.
 	 * @param parent The parent InternalInterface
 	 */
 	public RotationMouseCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		cX = (intFrame.getView().getController()).getBarycenter().getCoords().getX();
-		cY = (intFrame.getView().getController()).getBarycenter().getCoords().getY();
-		cZ = (intFrame.getView().getController()).getBarycenter().getCoords().getZ();
 	}
-	
+
 	/** {@inheritDoc} */
 	public void execute() {
-		intFrame.getView().getDrawingArea().setRepainting(true);
-		
-		IPoint3d p = new IPoint3d();
-		double th = p.getX();
-		double tv = p.getY();
-		
-		intFrame.getView().getViewState().setInAction(true);
-		
+		((IViewJOGL) intFrame.getView()).getViewStateJOGL().setInAction(true);
 		if (first) {
-			IPoint3d pIni = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getPCX(), intFrame.getView().getDrawingArea().getPCY())));
-			
-			iniX = pIni.getX();
-			iniY = pIni.getY();
-			
-			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
-			
-			th = p.getX();
-			tv = p.getY();
-			
-			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
-			
-			iniX = p.getX();
-			iniY = p.getY();
-			
-			intFrame.getView().getController().compose();
-			intFrame.getView().getDrawingArea().repaint();
-			
+			Point pp = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getEventMousePressed().getPoint();
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().startDrag(pp);
 			first = false;
 		} else {
-			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
-			
-			th = p.getX();
-			tv = p.getY();
-			
-			IPoint3d b = (intFrame.getView().getController()).computeBarycenter().getCoords();
-			cX = b.getX();
-			cY = b.getY();
-			cZ = b.getZ();
-			
-			(intFrame.getView().getViewState()).getGeoTransform().addTransformation(new Translation(-cX, -cY, -cZ));
-			
-			(intFrame.getView().getViewState()).getGeoTransform().addTransformation(new RotationInX(20 * (-tv + iniY)));
-			
-			(intFrame.getView().getViewState()).getGeoTransform().addTransformation(new RotationInY((20 * (th - iniX))));
-			
-			(intFrame.getView().getViewState()).getGeoTransform().addTransformation(new Translation(cX, cY, cZ));
-			
-			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
-			iniX = p.getX();
-			iniY = p.getY();
-			
-			intFrame.getView().getController().compose();
-			intFrame.getView().getDrawingArea().repaint();
-			
+			Point pd = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getEventMouseDragged().getPoint();
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().drag(pd);
 		}
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 	}
-	
+
 	/** Impossible to redo - Not implemented. */
 	public void redo() {
 	}
-	
+
 	/** Impossible to undo - Not implemented. */
 	public void undo() {
 	}
-	
+
 }

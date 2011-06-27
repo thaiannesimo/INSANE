@@ -25,41 +25,91 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 
 /**
- * This class is a implementation of the interface Command.
- * @author Samuel Penna, Roque Pitangueira
- * @see br.ufmg.dees.insane.commons.command.Commad
+ * @author Vilela, Carlos Henrique Belem & Cordeiro, Debora Coelho
+ * @version 16 jan 2009
+ * @version 29 April 2009
  */
 public class SelectAllCommand implements Command {
 
-	private InternalInterface parent;
+	private InternalInterface	intFrame;
+	private ControllerJOGL		controller;
+	private DrawingAreaJOGL		da;
+	private static final String VERTEX_COMPOSER = "VERTEX_COMPOSER";
+	private static final String EDGES_COMPOSER = "EDGES_COMPOSER";
+	private static final String FACES_COMPOSER = "FACES_COMPOSER";
+	private int clicks = 0;
+	// *****************************************************************************
 
 	/**
-	* Creates new SelectAllCommand.
-	* @param parent The parent InternalInterface
-	*/
+	 * Creates new SelectAllCommand.
+	 * @param parent the parent Internal Interface GeoJOGL
+	 */
 	public SelectAllCommand(InternalInterface parent) {
-		this.parent = parent;
+		this.intFrame = parent;
+		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 	}
 
-	/** {@inheritDoc} */
+	// *****************************************************************************
+
+	/**
+	 * The execute method.
+	 */
 	public void execute() {
-		parent.getView().getController().selectAll();
-		parent.getView().getDrawingArea().repaint();
+		clicks++;
+		if (clicks % 2 != 0) {
+			controller.selectAll();
+			
+			controller.getComposer(VERTEX_COMPOSER).selectAll();
+			controller.getComposer(EDGES_COMPOSER).selectAll();
+			
+			try {
+				controller.getComposer(FACES_COMPOSER).selectAll();
+			} catch (Exception e) {	}
+			
+			da.recompose();
+			da.display();
+		} else {
+			controller.deSelectAll();
+			
+			controller.getComposer(VERTEX_COMPOSER).deSelectAll();
+			controller.getComposer(EDGES_COMPOSER).deSelectAll();
+			
+			try {
+				controller.getComposer(FACES_COMPOSER).deSelectAll();
+			} catch (Exception e) {	}
+			
+			da.recompose();
+			da.display();
+		}
+		
 	}
 
-	/** {@inheritDoc} */
+	// *****************************************************************************
+
+	/**
+	 * The undo method.
+	 */
 	public void undo() {
-		parent.getView().getController().deSelectAll();
-		parent.getView().getDrawingArea().repaint();
+		controller.deSelectAll();
+		da.recompose();
+		da.display();
 	}
 
-	/** {@inheritDoc} */
+	// *****************************************************************************
+
+	/**
+	 * The redo method.
+	 */
 	public void redo() {
 		this.execute();
 	}
 
-//	*****************************************************************************
-}
+	// ****************************************************************************
+} // end of this class

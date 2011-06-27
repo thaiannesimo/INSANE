@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 
 /**
  * A class representing the main window on the screen and the manager of the program.<br>
@@ -70,7 +71,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	private JPanel toolPanelE = new JPanel();
 	private JPanel toolPanelW = new JPanel();
 
-	private ArrayList<IView> views = new ArrayList<IView>();
+	private ArrayList<IViewJOGL> views = new ArrayList<IViewJOGL>();
 	private int internalFramesCount = 0;
 	private InternalInterface activeFrame;
 	private ArrayList<InterfaceComponent> interfaceComponents = new ArrayList<InterfaceComponent>();
@@ -243,7 +244,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	 * Returns the views array.
 	 * @return Returns the views.
 	 */
-	public ArrayList<IView> getViews() {
+	public ArrayList<IViewJOGL> getViews() {
 		return views;
 	}
 
@@ -251,7 +252,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	 * Sets the views array.
 	 * @param views The views to set.
 	 */
-	public void setViews(ArrayList<IView> views) {
+	public void setViews(ArrayList<IViewJOGL> views) {
 		this.views = views;
 	}
 
@@ -259,7 +260,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	 * Adds an IView to the views array.
 	 * @param view The views to set.
 	 */
-	public void addView(IView view) {
+	public void addView(IViewJOGL view) {
 		this.views.add(view);
 	}
 

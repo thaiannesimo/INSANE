@@ -34,21 +34,23 @@ import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 
 /**
  * This class is a implementation of the interface Command.
- * @author Samuel Penna, Roque Pitangueira
+ * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class ZoomCommand implements Command {
 
-	private InternalInterface parent;
-
-	/** Creates new ZoomCommand.
+	private InternalInterface intFrame;
+	private int click = 0;
+	/**
+	 * Creates new ZoomCommand.
 	 * @param parent The parent JInternalFrame
 	 */
 	public ZoomCommand(JInternalFrame parent) {
-		this.parent = (InternalInterface) parent;
+		this.intFrame = (InternalInterface) parent;
 	}
 
 	/** Constructor method. */
@@ -56,15 +58,20 @@ public class ZoomCommand implements Command {
 
 	}
 
-	/** Execute method. */
+	/** {@inheritDoc} */
 	public void execute() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
-		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
-		parent.getView().getDrawingArea().setClickedCommand(new SetZoomCommand(parent));
-		parent.getView().getDrawingArea().setRightClickedCommand(new LastZoomCommand(parent));
+		(new RedrawCommandJOGL(this.intFrame)).execute();
+		click++;
+		
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", intFrame.getOwner().getLocale());
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
+		
+	
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new SetZoomCommand(intFrame));
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new LastZoomCommand(intFrame));
 		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom24.gif"));
 		try {
-			parent.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 		} catch (IndexOutOfBoundsException obe) {
 			System.out.println(obe.toString());
 		}
@@ -74,19 +81,21 @@ public class ZoomCommand implements Command {
 	/**
 	 * Impossible to undo - not implemented.
 	 */
-	public void undo() { }
+	public void undo() {
+	}
 
 	/**
 	 * Impossible to redo - not implemented.
 	 */
-	public void redo() { }
+	public void redo() {
+	}
 
 	/**
 	 * Gets the parent InternalInterface of the command.
 	 * @return return the parent InternalInterface of the command
 	 */
 	public InternalInterface getParent() {
-		return parent;
+		return intFrame;
 	}
 
 	/**
@@ -94,7 +103,7 @@ public class ZoomCommand implements Command {
 	 * @param parent The parent InternalInterface to be set
 	 */
 	public void setParent(InternalInterface parent) {
-		this.parent = parent;
+		this.intFrame = parent;
 	}
 
 }

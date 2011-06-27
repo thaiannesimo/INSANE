@@ -51,6 +51,7 @@ import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
+import br.ufmg.dees.insane.commons.CmdMenu;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.AboutCommand;
@@ -88,14 +89,14 @@ public class InsaneInterface extends Interface {
 	private final Command aboutCmd = new AboutCommand(this);
 	private final UndoCommand cmdUndo = new UndoCommand(this);
 	private final RedoCommand cmdRedo = new RedoCommand(this);
-	
+
 	// Menus
 	private final JMenu menuFile = new JMenu("File");
 	private final JMenu menuOpen = new JMenu("Open");
 	private final CmdMenu itemNew = new CmdMenu("New", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/New16.gif")));
 	private final CmdMenu itemOpen = new CmdMenu("Open...");
 	private final CmdMenu itemOpenGeometry = new CmdMenu("Geometry");
-	private final CmdMenu itemOpenGeometryJOGL = new CmdMenu("JOGL Geometry");	
+	private final CmdMenu itemOpenGeometryJOGL = new CmdMenu("JOGL Geometry");
 	private final CmdMenu itemOpenMesh = new CmdMenu("Mesh");
 	private final CmdMenu itemOpenSolution = new CmdMenu("Solution");
 	private final CmdMenu itemOpenResults = new CmdMenu("Results");
@@ -114,7 +115,7 @@ public class InsaneInterface extends Interface {
 	private CmdMenu itemPostpModelList = new CmdMenu("Postp Models");
 	private final CmdMenu itemClose = new CmdMenu("Close");
 	private final CmdMenu itemExit = new CmdMenu("Exit");
-	
+
 	// Menu Help
 	private final JMenu menuHelp = new JMenu();
 	private final JMenu menuLanguages = new JMenu();
@@ -131,41 +132,41 @@ public class InsaneInterface extends Interface {
 	// Componentes JavaHelp
 	// private HelpSet helpset;
 	// private HelpBroker helpBroker;
-	
-    //Initial Interface (INSANE tools + Models)
-	//INSANE tools
+
+	// Initial Interface (INSANE tools + Models)
+	// INSANE tools
 	private final CmdMenu toolCrossSection = new CmdMenu("Cross Section");
 	private final CmdMenu toolMesh = new CmdMenu("FEM Mesh");
 	private final CmdMenu toolSolverFromFile = new CmdMenu("Solver");
 	private final CmdMenu toolPosFromFile = new CmdMenu("View Results");
 	private final CmdMenu toolLearn = new CmdMenu("Learn FEM");
-	
-	//INSANE Models
+
+	// INSANE Models
 	private final CmdMenu toolLinearFrameModels = new CmdMenu("Frames");
 	private final CmdMenu toolLinarPlaneModels = new CmdMenu("Planes");
 	private final CmdMenu toolLinearPlateModels = new CmdMenu("Plates");
 	private final CmdMenu toolLinearShellModels = new CmdMenu("Shells");
 	private final CmdMenu toolLinearSolidModels = new CmdMenu("Solids");
-	
+
 	private final CmdMenu toolPhyNonLinearFrameModels = new CmdMenu("Frames");
 	private final CmdMenu toolPhyNonLinarPlaneModels = new CmdMenu("Planes");
 	private final CmdMenu toolPhyNonLinearPlateModels = new CmdMenu("Plates");
 	private final CmdMenu toolPhyNonLinearShellModels = new CmdMenu("Shells");
 	private final CmdMenu toolPhyNonLinearSolidModels = new CmdMenu("Solids");
-	
+
 	private final CmdMenu toolGeoNonLinearFrameModels = new CmdMenu("Frames");
 	private final CmdMenu toolGeoNonLinarPlaneModels = new CmdMenu("Planes");
 	private final CmdMenu toolGeoNonLinearPlateModels = new CmdMenu("Plates");
 	private final CmdMenu toolGeoNonLinearShellModels = new CmdMenu("Shells");
 	private final CmdMenu toolGeoNonLinearSolidModels = new CmdMenu("Solids");
-	
+
 	private final CmdMenu toolDynamicLinearFrameModels = new CmdMenu("Frames");
 	private final CmdMenu toolDynamicLinarPlaneModels = new CmdMenu("Planes");
 	private final CmdMenu toolDynamicLinearPlateModels = new CmdMenu("Plates");
 	private final CmdMenu toolDynamicLinearShellModels = new CmdMenu("Shells");
 	private final CmdMenu toolDynamicLinearSolidModels = new CmdMenu("Solids");
-	
-	//Status bar
+
+	// Status bar
 	private final StatusBar status = new StatusBar(this);
 
 	/**
@@ -222,17 +223,17 @@ public class InsaneInterface extends Interface {
 		this.getContentPane().add(this.getToolPanelE(), BorderLayout.EAST);
 		this.getContentPane().add(this.getToolPanelW(), BorderLayout.WEST);
 		this.getContentPane().add(status, BorderLayout.SOUTH);
-		
+
 		this.initInitialDesktopPane();
 		this.getContentPane().add(this.getDesktop(), BorderLayout.CENTER);
 
 		this.addInterfaceComponent(status);
 
 		this.setAllLabels();
-		
-		//ToolTipManager.sharedInstance().setEnabled(false);
+
+		// ToolTipManager.sharedInstance().setEnabled(false);
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void initDesktopPane() {
@@ -245,18 +246,18 @@ public class InsaneInterface extends Interface {
 		this.getDesktop().setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
 		this.getDesktop().setOpaque(true);
 	}
-	
+
 	public void initInitialDesktopPane() {
 		Image background = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Desktop.gif"));
 		desktopPane.setImage(background);
-		desktopPane.setPositionX(InsaneDesktopPane.LEFT+25);
-		desktopPane.setPositionY(InsaneDesktopPane.TOP+35);
+		desktopPane.setPositionX(InsaneDesktopPane.LEFT + 25);
+		desktopPane.setPositionY(InsaneDesktopPane.TOP + 35);
 		this.setDesktop(desktopPane);
 		this.getDesktop().setLayout(null);
 		this.getDesktop().setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
 		this.getDesktop().setOpaque(true);
 	}
-	
+
 	/**
 	 * @param label the internal interface label's
 	 * @return the internal interface.
@@ -271,7 +272,7 @@ public class InsaneInterface extends Interface {
 		}
 		return null;
 	}
-	
+
 	public void setDesktopInterface() {
 
 		// Makes the Menu Bar
@@ -304,7 +305,7 @@ public class InsaneInterface extends Interface {
 		this.getDesktop().updateUI();
 		this.repaint();
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void setInitialInterface() {
@@ -318,7 +319,7 @@ public class InsaneInterface extends Interface {
 		this.getJMenuBar().add(initMenuHelp());
 
 		// Updates the desktop
-		Color backColor = new Color(240,240,240);
+		Color backColor = new Color(240, 240, 240);
 		Font titleFont = new Font(Font.SERIF, Font.BOLD, 12);
 		Font toolFont = new Font(Font.SERIF, Font.ITALIC, 12);
 		this.getDesktop().removeAll();
@@ -327,21 +328,21 @@ public class InsaneInterface extends Interface {
 		this.getDesktop().updateUI();
 		this.repaint();
 		this.getDesktop().setLayout(null);
-		
-		//Static Linear Analysis of:
-		JLabel  title1 = new JLabel("Static Linear Analysis of:");
+
+		// Static Linear Analysis of:
+		JLabel title1 = new JLabel("Static Linear Analysis of:");
 		title1.setBounds(350, 50, 200, 20);
 		title1.setBackground(backColor);
 		title1.setFont(titleFont);
 		this.getDesktop().add(title1);
-		
-		//Frames
-		ImageIcon img11 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Frames
+		ImageIcon img11 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico11 = new JLabel();
 		ico11.setIcon(img11);
 		ico11.setBounds(350, 70, 50, 50);
 		this.getDesktop().add(ico11);
-	
+
 		this.getToolLinearFrameModels().setBounds(405, 80, 90, 30);
 		this.getToolLinearFrameModels().setBackground(backColor);
 		this.getToolLinearFrameModels().setBorderPainted(false);
@@ -349,14 +350,14 @@ public class InsaneInterface extends Interface {
 		this.getToolLinearFrameModels().removeListeners();
 		this.getToolLinearFrameModels().addActionListener(this);
 		this.getDesktop().add(this.getToolLinearFrameModels());
-		
-		//Planes
-		ImageIcon img12 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Planes
+		ImageIcon img12 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico12 = new JLabel();
 		ico12.setIcon(img12);
 		ico12.setBounds(500, 70, 50, 50);
 		this.getDesktop().add(ico12);
-	
+
 		this.getToolLinearPlaneModels().setBounds(555, 80, 90, 30);
 		this.getToolLinearPlaneModels().setBackground(backColor);
 		this.getToolLinearPlaneModels().setBorderPainted(false);
@@ -365,14 +366,14 @@ public class InsaneInterface extends Interface {
 		this.getToolLinearPlaneModels().addActionListener(this);
 		this.getToolLinearPlaneModels().setEnabled(false);
 		this.getDesktop().add(this.getToolLinearPlaneModels());
-		
-		//Plates
-		ImageIcon img13 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Plates
+		ImageIcon img13 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico13 = new JLabel();
 		ico13.setIcon(img13);
 		ico13.setBounds(650, 70, 50, 50);
 		this.getDesktop().add(ico13);
-	
+
 		this.getToolLinearPlateModels().setBounds(705, 80, 90, 30);
 		this.getToolLinearPlateModels().setBackground(backColor);
 		this.getToolLinearPlateModels().setBorderPainted(false);
@@ -381,14 +382,14 @@ public class InsaneInterface extends Interface {
 		this.getToolLinearPlateModels().addActionListener(this);
 		this.getToolLinearPlateModels().setEnabled(false);
 		this.getDesktop().add(this.getToolLinearPlateModels());
-		
-		//Shells
-		ImageIcon img14 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Shells
+		ImageIcon img14 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico14 = new JLabel();
 		ico14.setIcon(img14);
 		ico14.setBounds(800, 70, 50, 50);
 		this.getDesktop().add(ico14);
-	
+
 		this.getToolLinearShellModels().setBounds(855, 80, 90, 30);
 		this.getToolLinearShellModels().setBackground(backColor);
 		this.getToolLinearShellModels().setBorderPainted(false);
@@ -397,14 +398,14 @@ public class InsaneInterface extends Interface {
 		this.getToolLinearShellModels().addActionListener(this);
 		this.getToolLinearShellModels().setEnabled(false);
 		this.getDesktop().add(this.getToolLinearShellModels());
-		
-		//Solids
-		ImageIcon img15 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Solids
+		ImageIcon img15 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico15 = new JLabel();
 		ico15.setIcon(img15);
 		ico15.setBounds(950, 70, 50, 50);
 		this.getDesktop().add(ico15);
-	
+
 		this.getToolLinearSolidModels().setBounds(1005, 80, 90, 30);
 		this.getToolLinearSolidModels().setBackground(backColor);
 		this.getToolLinearSolidModels().setBorderPainted(false);
@@ -413,21 +414,21 @@ public class InsaneInterface extends Interface {
 		this.getToolLinearSolidModels().addActionListener(this);
 		this.getToolLinearSolidModels().setEnabled(false);
 		this.getDesktop().add(this.getToolLinearSolidModels());
-		
-		//Static Physically Nonlinear Analysis of:
-		JLabel  title2 = new JLabel("Static Physically Nonlinear Analysis of:");
+
+		// Static Physically Nonlinear Analysis of:
+		JLabel title2 = new JLabel("Static Physically Nonlinear Analysis of:");
 		title2.setBounds(350, 150, 300, 20);
 		title2.setBackground(backColor);
 		title2.setFont(titleFont);
 		this.getDesktop().add(title2);
-		
-		//Frames
-		ImageIcon img21 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Frames
+		ImageIcon img21 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico21 = new JLabel();
 		ico21.setIcon(img21);
 		ico21.setBounds(350, 170, 50, 50);
 		this.getDesktop().add(ico21);
-	
+
 		this.getToolPhyNonLinearFrameModels().setBounds(405, 180, 90, 30);
 		this.getToolPhyNonLinearFrameModels().setBackground(backColor);
 		this.getToolPhyNonLinearFrameModels().setBorderPainted(false);
@@ -436,14 +437,14 @@ public class InsaneInterface extends Interface {
 		this.getToolPhyNonLinearFrameModels().addActionListener(this);
 		this.getToolPhyNonLinearFrameModels().setEnabled(false);
 		this.getDesktop().add(this.getToolPhyNonLinearFrameModels());
-		
-		//Planes
-		ImageIcon img22 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Planes
+		ImageIcon img22 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico22 = new JLabel();
 		ico22.setIcon(img22);
 		ico22.setBounds(500, 170, 50, 50);
 		this.getDesktop().add(ico22);
-	
+
 		this.getToolPhyNonLinarPlaneModels().setBounds(555, 180, 90, 30);
 		this.getToolPhyNonLinarPlaneModels().setBackground(backColor);
 		this.getToolPhyNonLinarPlaneModels().setBorderPainted(false);
@@ -452,14 +453,14 @@ public class InsaneInterface extends Interface {
 		this.getToolPhyNonLinarPlaneModels().addActionListener(this);
 		this.getToolPhyNonLinarPlaneModels().setEnabled(false);
 		this.getDesktop().add(this.getToolPhyNonLinarPlaneModels());
-		
-		//Plates
-		ImageIcon img23 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Plates
+		ImageIcon img23 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico23 = new JLabel();
 		ico23.setIcon(img23);
 		ico23.setBounds(650, 170, 50, 50);
 		this.getDesktop().add(ico23);
-	
+
 		this.getToolPhyNonLinearPlateModels().setBounds(705, 180, 90, 30);
 		this.getToolPhyNonLinearPlateModels().setBackground(backColor);
 		this.getToolPhyNonLinearPlateModels().setBorderPainted(false);
@@ -468,14 +469,14 @@ public class InsaneInterface extends Interface {
 		this.getToolPhyNonLinearPlateModels().addActionListener(this);
 		this.getToolPhyNonLinearPlateModels().setEnabled(false);
 		this.getDesktop().add(this.getToolPhyNonLinearPlateModels());
-		
-		//Shells
-		ImageIcon img24 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Shells
+		ImageIcon img24 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico24 = new JLabel();
 		ico24.setIcon(img24);
 		ico24.setBounds(800, 170, 50, 50);
 		this.getDesktop().add(ico24);
-	
+
 		this.getToolPhyNonLinearShellModels().setBounds(855, 180, 90, 30);
 		this.getToolPhyNonLinearShellModels().setBackground(backColor);
 		this.getToolPhyNonLinearShellModels().setBorderPainted(false);
@@ -484,14 +485,14 @@ public class InsaneInterface extends Interface {
 		this.getToolPhyNonLinearShellModels().addActionListener(this);
 		this.getToolPhyNonLinearShellModels().setEnabled(false);
 		this.getDesktop().add(this.getToolPhyNonLinearShellModels());
-		
-		//Solids
-		ImageIcon img25 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Solids
+		ImageIcon img25 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico25 = new JLabel();
 		ico25.setIcon(img25);
 		ico25.setBounds(950, 170, 50, 50);
 		this.getDesktop().add(ico25);
-	
+
 		this.getToolPhyNonLinearSolidModels().setBounds(1005, 180, 90, 30);
 		this.getToolPhyNonLinearSolidModels().setBackground(backColor);
 		this.getToolPhyNonLinearSolidModels().setBorderPainted(false);
@@ -500,23 +501,21 @@ public class InsaneInterface extends Interface {
 		this.getToolPhyNonLinearSolidModels().addActionListener(this);
 		this.getToolPhyNonLinearSolidModels().setEnabled(false);
 		this.getDesktop().add(this.getToolPhyNonLinearSolidModels());
-		
-		
-		
-		//Static Geometrically Nonlinear Analysis of:
-		JLabel  title3 = new JLabel("Static Geometrically Nonlinear Analysis of:");
+
+		// Static Geometrically Nonlinear Analysis of:
+		JLabel title3 = new JLabel("Static Geometrically Nonlinear Analysis of:");
 		title3.setBounds(350, 250, 300, 20);
 		title3.setBackground(backColor);
 		title3.setFont(titleFont);
 		this.getDesktop().add(title3);
-		
-		//Frames
-		ImageIcon img31 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Frames
+		ImageIcon img31 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico31 = new JLabel();
 		ico31.setIcon(img31);
 		ico31.setBounds(350, 270, 50, 50);
 		this.getDesktop().add(ico31);
-	
+
 		this.getToolGeoNonLinearFrameModels().setBounds(405, 280, 90, 30);
 		this.getToolGeoNonLinearFrameModels().setBackground(backColor);
 		this.getToolGeoNonLinearFrameModels().setBorderPainted(false);
@@ -525,14 +524,14 @@ public class InsaneInterface extends Interface {
 		this.getToolGeoNonLinearFrameModels().addActionListener(this);
 		this.getToolGeoNonLinearFrameModels().setEnabled(false);
 		this.getDesktop().add(this.getToolGeoNonLinearFrameModels());
-		
-		//Planes
-		ImageIcon img32 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Planes
+		ImageIcon img32 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico32 = new JLabel();
 		ico32.setIcon(img32);
 		ico32.setBounds(500, 270, 50, 50);
 		this.getDesktop().add(ico32);
-	
+
 		this.getToolGeoNonLinarPlaneModels().setBounds(555, 280, 90, 30);
 		this.getToolGeoNonLinarPlaneModels().setBackground(backColor);
 		this.getToolGeoNonLinarPlaneModels().setBorderPainted(false);
@@ -541,14 +540,14 @@ public class InsaneInterface extends Interface {
 		this.getToolGeoNonLinarPlaneModels().addActionListener(this);
 		this.getToolGeoNonLinarPlaneModels().setEnabled(false);
 		this.getDesktop().add(this.getToolGeoNonLinarPlaneModels());
-		
-		//Plates
-		ImageIcon img33 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Plates
+		ImageIcon img33 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico33 = new JLabel();
 		ico33.setIcon(img33);
 		ico33.setBounds(650, 270, 50, 50);
 		this.getDesktop().add(ico33);
-	
+
 		this.getToolGeoNonLinearPlateModels().setBounds(705, 280, 90, 30);
 		this.getToolGeoNonLinearPlateModels().setBackground(backColor);
 		this.getToolGeoNonLinearPlateModels().setBorderPainted(false);
@@ -557,14 +556,14 @@ public class InsaneInterface extends Interface {
 		this.getToolGeoNonLinearPlateModels().addActionListener(this);
 		this.getToolGeoNonLinearPlateModels().setEnabled(false);
 		this.getDesktop().add(this.getToolGeoNonLinearPlateModels());
-		
-		//Shells
-		ImageIcon img34 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Shells
+		ImageIcon img34 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico34 = new JLabel();
 		ico34.setIcon(img34);
 		ico34.setBounds(800, 270, 50, 50);
 		this.getDesktop().add(ico34);
-	
+
 		this.getToolGeoNonLinearShellModels().setBounds(855, 280, 90, 30);
 		this.getToolGeoNonLinearShellModels().setBackground(backColor);
 		this.getToolGeoNonLinearShellModels().setBorderPainted(false);
@@ -573,14 +572,14 @@ public class InsaneInterface extends Interface {
 		this.getToolGeoNonLinearShellModels().addActionListener(this);
 		this.getToolGeoNonLinearShellModels().setEnabled(false);
 		this.getDesktop().add(this.getToolGeoNonLinearShellModels());
-		
-		//Solids
-		ImageIcon img35 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Solids
+		ImageIcon img35 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico35 = new JLabel();
 		ico35.setIcon(img35);
 		ico35.setBounds(950, 270, 50, 50);
 		this.getDesktop().add(ico35);
-	
+
 		this.getToolGeoNonLinearSolidModels().setBounds(1005, 280, 90, 30);
 		this.getToolGeoNonLinearSolidModels().setBackground(backColor);
 		this.getToolGeoNonLinearSolidModels().setBorderPainted(false);
@@ -589,22 +588,21 @@ public class InsaneInterface extends Interface {
 		this.getToolGeoNonLinearSolidModels().addActionListener(this);
 		this.getToolGeoNonLinearSolidModels().setEnabled(false);
 		this.getDesktop().add(this.getToolGeoNonLinearSolidModels());
-		
-		
-		//Dynamic Linear Analysis of:
-		JLabel  title4 = new JLabel("Dynamic Linear Analysis of:");
+
+		// Dynamic Linear Analysis of:
+		JLabel title4 = new JLabel("Dynamic Linear Analysis of:");
 		title4.setBounds(350, 350, 300, 20);
 		title4.setBackground(backColor);
 		title4.setFont(titleFont);
 		this.getDesktop().add(title4);
-		
-		//Frames
-		ImageIcon img41 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Frames
+		ImageIcon img41 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico41 = new JLabel();
 		ico41.setIcon(img41);
 		ico41.setBounds(350, 370, 50, 50);
 		this.getDesktop().add(ico41);
-	
+
 		this.getToolDynamicLinearFrameModels().setBounds(405, 380, 90, 30);
 		this.getToolDynamicLinearFrameModels().setBackground(backColor);
 		this.getToolDynamicLinearFrameModels().setBorderPainted(false);
@@ -613,14 +611,14 @@ public class InsaneInterface extends Interface {
 		this.getToolDynamicLinearFrameModels().addActionListener(this);
 		this.getToolDynamicLinearFrameModels().setEnabled(false);
 		this.getDesktop().add(this.getToolDynamicLinearFrameModels());
-		
-		//Planes
-		ImageIcon img42 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Planes
+		ImageIcon img42 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico42 = new JLabel();
 		ico42.setIcon(img42);
 		ico42.setBounds(500, 370, 50, 50);
 		this.getDesktop().add(ico42);
-	
+
 		this.getToolDynamicLinearPlaneModels().setBounds(555, 380, 90, 30);
 		this.getToolDynamicLinearPlaneModels().setBackground(backColor);
 		this.getToolDynamicLinearPlaneModels().setBorderPainted(false);
@@ -629,14 +627,14 @@ public class InsaneInterface extends Interface {
 		this.getToolDynamicLinearPlaneModels().addActionListener(this);
 		this.getToolDynamicLinearPlaneModels().setEnabled(false);
 		this.getDesktop().add(this.getToolDynamicLinearPlaneModels());
-		
-		//Plates
-		ImageIcon img43 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Plates
+		ImageIcon img43 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico43 = new JLabel();
 		ico43.setIcon(img43);
 		ico43.setBounds(650, 370, 50, 50);
 		this.getDesktop().add(ico43);
-	
+
 		this.getToolDynamicLinearPlateModels().setBounds(705, 380, 90, 30);
 		this.getToolDynamicLinearPlateModels().setBackground(backColor);
 		this.getToolDynamicLinearPlateModels().setBorderPainted(false);
@@ -645,14 +643,14 @@ public class InsaneInterface extends Interface {
 		this.getToolDynamicLinearPlateModels().addActionListener(this);
 		this.getToolDynamicLinearPlateModels().setEnabled(false);
 		this.getDesktop().add(this.getToolDynamicLinearPlateModels());
-		
-		//Shells
-		ImageIcon img44 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Shells
+		ImageIcon img44 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico44 = new JLabel();
 		ico44.setIcon(img44);
 		ico44.setBounds(800, 370, 50, 50);
 		this.getDesktop().add(ico44);
-	
+
 		this.getToolDynamicLinearShellModels().setBounds(855, 380, 90, 30);
 		this.getToolDynamicLinearShellModels().setBackground(backColor);
 		this.getToolDynamicLinearShellModels().setBorderPainted(false);
@@ -661,14 +659,14 @@ public class InsaneInterface extends Interface {
 		this.getToolDynamicLinearShellModels().addActionListener(this);
 		this.getToolDynamicLinearShellModels().setEnabled(false);
 		this.getDesktop().add(this.getToolDynamicLinearShellModels());
-		
-		//Solids
-		ImageIcon img45 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Solids
+		ImageIcon img45 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico45 = new JLabel();
 		ico45.setIcon(img45);
 		ico45.setBounds(950, 370, 50, 50);
 		this.getDesktop().add(ico45);
-	
+
 		this.getToolDynamicLinearSolidModels().setBounds(1005, 380, 90, 30);
 		this.getToolDynamicLinearSolidModels().setBackground(backColor);
 		this.getToolDynamicLinearSolidModels().setBorderPainted(false);
@@ -677,21 +675,21 @@ public class InsaneInterface extends Interface {
 		this.getToolDynamicLinearSolidModels().addActionListener(this);
 		this.getToolDynamicLinearSolidModels().setEnabled(false);
 		this.getDesktop().add(this.getToolDynamicLinearSolidModels());
-		
-		//Others INSANE Tools:
-		JLabel  title5 = new JLabel("Others INSANE Tools:");
+
+		// Others INSANE Tools:
+		JLabel title5 = new JLabel("Others INSANE Tools:");
 		title5.setBounds(350, 450, 300, 20);
 		title5.setBackground(backColor);
 		title5.setFont(titleFont);
 		this.getDesktop().add(title5);
-		
-		//Cross section Editor
-		ImageIcon img51 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Cross section Editor
+		ImageIcon img51 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico51 = new JLabel();
 		ico51.setIcon(img51);
 		ico51.setBounds(350, 470, 50, 50);
 		this.getDesktop().add(ico51);
-	
+
 		this.getToolCrossSection().setBounds(405, 480, 90, 30);
 		this.getToolCrossSection().setBackground(backColor);
 		this.getToolCrossSection().setBorderPainted(false);
@@ -699,14 +697,14 @@ public class InsaneInterface extends Interface {
 		this.getToolCrossSection().removeListeners();
 		this.getToolCrossSection().addActionListener(this);
 		this.getDesktop().add(this.getToolCrossSection());
-		
-		//INSANE Mesh
-		ImageIcon img52 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// INSANE Mesh
+		ImageIcon img52 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico52 = new JLabel();
 		ico52.setIcon(img52);
 		ico52.setBounds(500, 470, 50, 50);
 		this.getDesktop().add(ico52);
-	
+
 		this.getToolMesh().setBounds(555, 480, 90, 30);
 		this.getToolMesh().setBackground(backColor);
 		this.getToolMesh().setBorderPainted(false);
@@ -715,55 +713,55 @@ public class InsaneInterface extends Interface {
 		this.getToolMesh().addActionListener(this);
 		this.getToolMesh().setEnabled(false);
 		this.getDesktop().add(this.getToolMesh());
-		
-		//Solver from File
-		ImageIcon img53 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Solver from File
+		ImageIcon img53 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico53 = new JLabel();
 		ico53.setIcon(img53);
 		ico53.setBounds(650, 470, 50, 50);
 		this.getDesktop().add(ico53);
-	
+
 		this.getToolSolverFromFile().setBounds(705, 480, 90, 30);
 		this.getToolSolverFromFile().setBackground(backColor);
 		this.getToolSolverFromFile().setBorderPainted(false);
-		this.getToolSolverFromFile().setFont(toolFont);		
+		this.getToolSolverFromFile().setFont(toolFont);
 		this.getToolSolverFromFile().removeListeners();
 		this.getToolSolverFromFile().addActionListener(this);
 		this.getToolSolverFromFile().setEnabled(true);
 		this.getDesktop().add(this.getToolSolverFromFile());
-		
-		//Post Processor from File
-		ImageIcon img54 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Post Processor from File
+		ImageIcon img54 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico54 = new JLabel();
 		ico54.setIcon(img54);
 		ico54.setBounds(800, 470, 50, 50);
 		this.getDesktop().add(ico54);
-	
+
 		this.getToolPosFromFile().setBounds(855, 480, 90, 30);
 		this.getToolPosFromFile().setBackground(backColor);
 		this.getToolPosFromFile().setBorderPainted(false);
-		this.getToolPosFromFile().setFont(toolFont);		
+		this.getToolPosFromFile().setFont(toolFont);
 		this.getToolPosFromFile().removeListeners();
 		this.getToolPosFromFile().addActionListener(this);
 		this.getToolPosFromFile().setEnabled(true);
 		this.getDesktop().add(this.getToolPosFromFile());
-		
-		//Learn
-		ImageIcon img55 =  new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
+
+		// Learn
+		ImageIcon img55 = new ImageIcon(Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/frameBeamModel.gif")));
 		JLabel ico55 = new JLabel();
 		ico55.setIcon(img55);
 		ico55.setBounds(950, 470, 50, 50);
 		this.getDesktop().add(ico55);
-	
+
 		this.getToolLearn().setBounds(1005, 480, 90, 30);
 		this.getToolLearn().setBackground(backColor);
 		this.getToolLearn().setBorderPainted(false);
-		this.getToolLearn().setFont(toolFont);		
+		this.getToolLearn().setFont(toolFont);
 		this.getToolLearn().removeListeners();
 		this.getToolLearn().addActionListener(this);
 		this.getToolLearn().setEnabled(false);
 		this.getDesktop().add(this.getToolLearn());
-		
+
 	}
 
 	/** {@inheritDoc} */
@@ -780,7 +778,7 @@ public class InsaneInterface extends Interface {
 		intFrame.setFrameIcon(ico);
 	}
 
-	/** 
+	/**
 	 * Returns the cmdUndo.
 	 * @return cmdUndo
 	 */
@@ -788,15 +786,15 @@ public class InsaneInterface extends Interface {
 		return this.cmdUndo;
 	}
 
-	/** 
+	/**
 	 * Returns the cmdRedo.
-	 * @return cmdRedo 
+	 * @return cmdRedo
 	 */
 	public RedoCommand getRedoCmd() {
 		return this.cmdRedo;
 	}
 
-	/** 
+	/**
 	 * Returns the last executed command.
 	 * @return last executed command.
 	 */
@@ -1009,12 +1007,12 @@ public class InsaneInterface extends Interface {
 		menuOpen.add(itemOpen);
 		itemOpen.removeListeners();
 		itemOpen.addActionListener(this);
-		
+
 		menuOpen.add(itemOpenGeometry);
 		itemOpenGeometry.removeListeners();
 		itemOpenGeometry.addActionListener(this);
 		itemOpenGeometry.setMnemonic(KeyEvent.VK_G);
-		
+
 		menuOpen.add(itemOpenGeometryJOGL);
 		itemOpenGeometryJOGL.removeListeners();
 		itemOpenGeometryJOGL.addActionListener(this);
@@ -1034,12 +1032,12 @@ public class InsaneInterface extends Interface {
 		itemOpenResults.removeListeners();
 		itemOpenResults.addActionListener(this);
 		itemOpenResults.setMnemonic(KeyEvent.VK_R);
-		
+
 		menuOpen.add(itemOpenJOGLResults);
 		itemOpenJOGLResults.removeListeners();
 		itemOpenJOGLResults.addActionListener(this);
 		itemOpenJOGLResults.setMnemonic(KeyEvent.VK_R);
-		
+
 		menuOpen.add(itemOpenCrossSection);
 		itemOpenCrossSection.removeListeners();
 		itemOpenCrossSection.addActionListener(this);
@@ -1301,7 +1299,7 @@ public class InsaneInterface extends Interface {
 
 	/**
 	 * Sets itemLoadFemBinFiles.
-	 * @param itemLoadFemBinFiles itemLoadFemBinFiles 
+	 * @param itemLoadFemBinFiles itemLoadFemBinFiles
 	 */
 	public void setItemLoadFemBinFiles(CmdMenu itemLoadFemBinFiles) {
 		InsaneInterface.itemLoadFemBinFiles = itemLoadFemBinFiles;
@@ -1364,7 +1362,7 @@ public class InsaneInterface extends Interface {
 	}
 
 	/**
-	 * Set the itemImportSettings to itemImportSettings. 
+	 * Set the itemImportSettings to itemImportSettings.
 	 * @param itemImportSettings the itemImportSettings to set
 	 */
 	public void setItemImportSettings(CmdMenu itemImportSettings) {
@@ -1380,7 +1378,7 @@ public class InsaneInterface extends Interface {
 	}
 
 	/**
-	 * Set the importSettings to importSettings. 
+	 * Set the importSettings to importSettings.
 	 * @param importSettings the importSettings to set
 	 */
 	public void setImportSettings(ImportSettings importSettings) {
@@ -1401,14 +1399,16 @@ public class InsaneInterface extends Interface {
 		this.stepModel = stepModel;
 	}
 
-	/**The method return the isSolved.
+	/**
+	 * The method return the isSolved.
 	 * @return the isSolved
 	 */
 	public boolean isSolved() {
 		return isSolved;
 	}
 
-	/**The method sets the boolean.
+	/**
+	 * The method sets the boolean.
 	 * @param isSolved the isSolved to set
 	 */
 	public void setSolved(boolean isSolved) {
@@ -1457,7 +1457,8 @@ public class InsaneInterface extends Interface {
 		this.printStepIncr = printStepIncr;
 	}
 
-	/**The method return the getItemOpenCrossSection.
+	/**
+	 * The method return the getItemOpenCrossSection.
 	 * @return the itemOpenCrossSection
 	 */
 	public CmdMenu getItemOpenCrossSection() {
@@ -1471,7 +1472,8 @@ public class InsaneInterface extends Interface {
 		return itemOpenGeometryJOGL;
 	}
 
-	/**The method return the getItemOpenJOGLResults.
+	/**
+	 * The method return the getItemOpenJOGLResults.
 	 * @return the itemOpenJOGLResults
 	 */
 	public CmdMenu getItemOpenJOGLResults() {
@@ -1668,5 +1670,4 @@ public class InsaneInterface extends Interface {
 		return toolDynamicLinearSolidModels;
 	}
 
-	
 }

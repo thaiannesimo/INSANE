@@ -52,17 +52,17 @@ public class SnapCommand implements Command {
     	InternalInterface intFrame = parent.getActiveInternalFrame();
     	
 		if (intFrame != null) {
-			if (intFrame.getView().getViewState().isSnapOn()) {
-				intFrame.getView().getViewState().setSnap(false);
-				intFrame.getView().getDrawingArea().setSnap(false);
+			if (intFrame.getView().getViewStateJOGL().isSnapOn()) {
+				intFrame.getView().getViewStateJOGL().setSnap(false);
+				intFrame.getView().getDrawingAreaJOGL().setSnapOn(false);
 				parent.addOutputText(bundle.getString("cmSnap1"));
 			} else {
-				intFrame.getView().getViewState().setSnap(true);
-				intFrame.getView().getDrawingArea().setSnap(true);
+				intFrame.getView().getViewStateJOGL().setSnap(true);
+				intFrame.getView().getDrawingAreaJOGL().setSnapOn(true);
 				parent.addOutputText(bundle.getString("cmSnap2"));
 			}
 			parent.getStatusBar().setStateButtons();
-			intFrame.getView().getDrawingArea().repaint();
+			intFrame.getView().getDrawingAreaJOGL().repaint();
 		}        
 		
     }

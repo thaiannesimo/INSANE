@@ -25,83 +25,107 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import java.awt.geom.Point2D;
-import java.awt.geom.Rectangle2D;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
-
-import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * This class is a implementation of the interface Command.
- * @author Samuel Penna, Roque Pitangueira
+ * @author Debora Cordeiro, Samuel Penna, Roque Pitangueira
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class SetZoomCommand implements Command {
 
-	private InternalInterface parent;
-	private int click = 0;
-	private Point2D po;
+	private InternalInterface intFrame;
+	private  int click = 0;
+	private IPoint3d po;
 
-	/** Creates new SetZoomCommand.
-	 * @param parent The parent JInternalFrame
+	/**
+	 * The constructor.
+	 * @param parent the InternalInterfaceCrossSection
 	 */
-	public SetZoomCommand(JInternalFrame parent) {
-		this.parent = (InternalInterface) parent;
+	public SetZoomCommand(InternalInterface parent) {
+		this.intFrame = parent;
 	}
 
-	/** 
-	 * Execute method. 
+	/**
+	 * 
 	 */
 	public void execute() {
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
-		
-		Point2D point = parent.getView().getDrawingArea().getWorldPoint();
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", intFrame.getOwner().getLocale());
+		IPoint3d point = new IPoint3d(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getZoomCoord());
 		click++;
+		
+				
 		if (click % 2 != 0) {
 			po = point;
-			PreviewZoomCommand pz = new PreviewZoomCommand(parent);
-			pz.setInitialPoint(parent.getView().getDrawingArea().getViewPoint());
-			parent.getView().getDrawingArea().setMovedCommand(pz);
-			parent.getView().getDrawingArea().setRepainting(true);
-			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg2"));
+			PreviewZoomCommand pz = new PreviewZoomCommand(intFrame);
+			pz.setInitialPoint(po);
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(pz);
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg2"));
 		} else {
+			double width = Math.abs(point.getX() - po.getX());
+			double heigth = Math.abs(point.getY() - po.getY());
 			
-			Rectangle2D.Double ret = new Rectangle2D.Double(Math.min(po.getX(), point.getX()),
-					Math.min(po.getY(), point.getY()),
-					Math.max(po.getX(), point.getX()),
-					Math.max(po.getY(), point.getY()));
+			IPoint3d fin = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getZoomCoord();
+			ArrayList<Vertex> vList = new ArrayList<Vertex>();
 			
-			parent.getView().getViewState().setLimits(ret);
-			parent.getView().getDrawingArea().setZoom(ret);
-			            
-			parent.getView().getController().compose();
-			parent.getView().getDrawingArea().removeAllCommands();
-			parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
-			parent.getView().getDrawingArea().setRightClickedCommand(new SelectCommand(parent));
-			parent.getView().getDrawingArea().setCursor();
+			Vertex p1 = new Vertex("", po);
+			Vertex p2 = new Vertex("", new IPoint3d(fin.getX(), po.getY(), 0.0));
+			Vertex p3 = new Vertex("", new IPoint3d(fin));
+			Vertex p4 = new Vertex("", new IPoint3d(po.getX(), fin.getY(), 0.0));
+			
+			vList.add(p1);
+			vList.add(p2);
+			vList.add(p3);
+			vList.add(p4);
+			
+			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setBasePoint(ComputationalGeometry.barycentre(vList));
+			
+			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimits(width, heigth, ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits()[5]);
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setLimits(width, heigth, ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getLimits()[5]);
 
-			parent.getView().getDrawingArea().setMovedCommand(null);
-			parent.getView().getDrawingArea().setRepainting(false);
-			parent.getView().getDrawingArea().setShape(null);
-			parent.getView().getDrawingArea().repaint();
+
+			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setLimitsHasChanged(true);
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+			
+			double movX = -(point.getX() - po.getX());
+			double movY = -(point.getY() - po.getY());
+			double movZ = 0.0;
+
+			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setMovX(movX);
+			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setMovY(movY);
+			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setMovZ(movZ);
+		
+			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslating(true);
+			
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new SetZoomCommand(intFrame));
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new SelectCommandJOGL(intFrame));
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor();
+
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(null);
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setShape(null);
 		}
+
 	}
 
 	/**
 	 * Impossible to undo - not implemented.
 	 */
 	public void undo() {
-
 	}
 
 	/**
 	 * Impossible to redo - not implemented.
 	 */
 	public void redo() {
-
 	}
 
 }

@@ -25,59 +25,70 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import java.awt.Point;
-import java.awt.Rectangle;
 import java.awt.Toolkit;
 
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * This class is an implementation of Command interface.
- * Its "execute" method gets the current point of DrawingArea
- * and sets its Shape as a line of a given initial point to
- * this new one.
- *
- * The initial point must be set when this class is instantiated,
- * otherwise an NullPointerException will occur.
- *
- * It does exists to be set as a command of the DrawingArea to do
- * set the Shape at run time in order to create a preview when adding
- * a line to the model.
- *
- * <br>Example:<br>
- * <pre>
- * PreviewLineCommand pl = new PreviewLineCommand(parent);
- * pl.setInitialPoint(pt0);
- * drawingArea.setMovedCommand(pl);
- *</pre>
- *
- * @author Samuel Penna, Roque Pitangueira
+ * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
  */
 public class PreviewZoomCommand implements Command {
 
 	private final InternalInterface parent;
-	private Point init;
-
+	private IPoint3d init;
+	private IPoint3d[] shape;
+	
 	/**
-	 * Creates new PreviewZoomCommand and gets the
-	 * DrawingArea from parent.
-	 *
-	 * @param   parent The parent JFrame
+	 * Creates new PreviewZoomCommand and gets the DrawingArea from parent.
+	 * 
+	 * @param parent The parent JFrame
 	 */
 	public PreviewZoomCommand(InternalInterface parent) {
 		this.parent = parent;
 	}
 
 	/**
-	 * Gets the DrawingArea current view point and sets
-	 * its Shape as a line from the initial set point to this one.
+	 * 
 	 */
 	public void execute() {
 		try {
-			Point fin = parent.getView().getDrawingArea().getViewPoint();
-			parent.getView().getDrawingArea().setShape(new Rectangle(Math.min(init.x, fin.x), Math.min(init.y, fin.y), Math.abs(fin.x - init.x), Math.abs(fin.y - init.y)));
+			IPoint3d fin = ((IViewJOGL) parent.getView()).getDrawingAreaJOGL().getZoomCoord();
+			
+			IPoint3d p1 = init;
+			//if Z is locked, get its value;
+			if (((IViewJOGL) parent.getView()).getViewStateJOGL().isZLocked()) {
+					p1.setZ((((IViewJOGL) parent.getView()).getViewStateJOGL().getZ()));
+			}
+			
+			IPoint3d p2 = new IPoint3d(fin.getX(), init.getY(), init.getZ());
+			//if Z is locked, get its value;
+			if (((IViewJOGL) parent.getView()).getViewStateJOGL().isZLocked()) {
+					p2.setZ((((IViewJOGL) parent.getView()).getViewStateJOGL().getZ()));
+			}
+			
+			IPoint3d p3 = new IPoint3d(fin);
+			//if Z is locked, get its value;
+			if (((IViewJOGL) parent.getView()).getViewStateJOGL().isZLocked()) {
+					p3.setZ((((IViewJOGL) parent.getView()).getViewStateJOGL().getZ()));
+			}
+			
+			IPoint3d p4 = new IPoint3d(init.getX(), fin.getY(), fin.getZ());
+			//if Z is locked, get its value;
+			if (((IViewJOGL) parent.getView()).getViewStateJOGL().isZLocked()) {
+					p4.setZ((((IViewJOGL) parent.getView()).getViewStateJOGL().getZ()));
+			}
+			
+			shape = new IPoint3d[4];
+			shape[0] = p1;
+			shape[1] = p2;
+			shape[2] = p3;
+			shape[3] = p4;
+			((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setZoomBox(shape);
 		} catch (NullPointerException e) {
 			Toolkit.getDefaultToolkit().beep();
 			System.out.print(e.toString());
@@ -87,11 +98,10 @@ public class PreviewZoomCommand implements Command {
 
 	/**
 	 * Sets the initial point to the preview line.
-	 *
-	 * @param    po    The desired point
-	 * @see    java.awt.Point
+	 * @param po The desired point
+	 * @see java.awt.Point
 	 */
-	public void setInitialPoint(Point po) {
+	public void setInitialPoint(IPoint3d po) {
 		init = po;
 	}
 
@@ -107,6 +117,13 @@ public class PreviewZoomCommand implements Command {
 	 */
 	public void redo() {
 
+	}
+
+	/**
+	 * @return the shape
+	 */
+	public IPoint3d[] getShape() {
+		return shape;
 	}
 
 }

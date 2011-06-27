@@ -1,0 +1,631 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.commons.dialogs;
+
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Image;
+import java.awt.Insets;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.LinkedList;
+import java.util.ResourceBundle;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+import javax.swing.WindowConstants;
+import javax.swing.border.TitledBorder;
+
+import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+/**
+ * A dialog to create frame spherical domes.
+ * @author Nassrrlh, Jale Peterson.
+ * @since 03/03/2011
+ */
+
+public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListener {
+
+	private static final long serialVersionUID = 1L;
+	// labels
+	private JLabel labelVCoordX;
+	private JLabel labelVCoordY;
+	private JLabel labelVCoordZ;
+	private JLabel labelRaySize;
+	private JLabel labelSubTropic;
+	private JLabel labelSubMeridian;
+
+	// fields
+	private DecimalField fieldVCoordX;
+	private DecimalField fieldVCoordY;
+	private DecimalField fieldVCoordZ;
+	private DecimalField fieldRaySize;
+	private DecimalField fieldSubTropic;
+	private DecimalField fieldSubMeridian;
+
+	// buttons
+	private JButton okButton;
+	private JButton closeButton;
+
+	// radio buttons
+	private JRadioButton ZPositive;
+	private JRadioButton ZNegative;
+
+	// panels 
+	private JPanel panelVertex;
+	private JPanel panelZOrientation;
+	private JPanel panelSubdivisions;
+	private JPanel panelRay;
+
+	private InternalInterface intFrame;
+	private HalfEdgeDataStructure dataStructure;
+	private ControllerJOGL controller;
+	private DrawingAreaJOGL da;
+	private ViewStateJOGL state;
+	private ResourceBundle bundle;
+
+	private IPoint3d vCoords;
+	private int subTropic;
+	private int subMeridian;
+	private double x,y,z;
+	private double ray;
+
+	/**
+	 * The Constructor method for this class.
+	 * @param parent the parent
+	 * @param modal the modal
+	 */
+	public DrawFrameSphericalDomeDialog(InternalInterface parent, boolean modal) {
+		super(parent.getOwner(), modal);
+		this.intFrame = parent;
+		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
+		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
+		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		initComponents();
+	}
+
+	// ****************************************************************************
+
+	/**
+	 * Initializes the components of the dialog.
+	 * 
+	 */
+	public void initComponents() {
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);
+
+		Dimension dim = new Dimension(305, 255);
+		this.setSize(dim);
+		this.setPreferredSize(dim);
+		this.setMaximumSize(dim);
+		this.setMinimumSize(dim);
+
+		this.setResizable(false);
+		this.setTitle(bundle.getString("dlgDFSDTitle"));
+		this.setLocationRelativeTo(this.intFrame.getOwner());
+		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+		getContentPane().setLayout(null);
+
+		// panel vertex 
+		panelVertex = new JPanel();
+		panelVertex.setLayout(null);
+		panelVertex.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFSDVertexCenter"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex.setBounds(5, 5, 140, 100);
+		getContentPane().add(panelVertex);
+
+		// label vertex coordinate X
+		labelVCoordX = new JLabel();
+		labelVCoordX.setText(bundle.getString("dlgCoordX"));
+		labelVCoordX.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex.add(labelVCoordX);
+		labelVCoordX.setBounds(10, 15, 65, 25);
+
+		// field vertex 1 coordinate X
+		fieldVCoordX = new DecimalField();
+		fieldVCoordX.setText("0.0");
+		fieldVCoordX.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex.add(fieldVCoordX);
+		fieldVCoordX.setBounds(80, 15, 50, 25);
+
+		// label vertex coordinate Y
+		labelVCoordY = new JLabel();
+		labelVCoordY.setText(bundle.getString("dlgCoordY"));
+		labelVCoordY.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex.add(labelVCoordY);
+		labelVCoordY.setBounds(10, 40, 65, 25);
+
+		// field vertex coordinate Y
+		fieldVCoordY = new DecimalField();
+		fieldVCoordY.setText("0.0");
+		fieldVCoordY.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex.add(fieldVCoordY);
+		fieldVCoordY.setBounds(80, 40, 50, 25);
+
+		// label vertex coordinate Z
+		labelVCoordZ = new JLabel();
+		labelVCoordZ.setText(bundle.getString("dlgCoordZ"));
+		labelVCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex.add(labelVCoordZ);
+		labelVCoordZ.setBounds(10, 65, 65, 25);
+
+		// field vertex coordinate Z
+		fieldVCoordZ = new DecimalField();
+		fieldVCoordZ.setText("0.0");
+		if (state.isZLocked()) {
+			fieldVCoordZ.setText("" + state.getZ());
+		}
+		fieldVCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelVertex.add(fieldVCoordZ);
+		fieldVCoordZ.setBounds(80, 65, 50, 25);		
+
+		// panel ray
+		panelRay = new JPanel();
+		panelRay.setLayout(null);
+		panelRay.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFSDRay"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelRay.setBounds(150, 5, 140, 50);
+		getContentPane().add(panelRay);
+
+		// label ray size
+		labelRaySize = new JLabel();
+		labelRaySize.setText(bundle.getString("dlgDFSDRay"));
+		labelRaySize.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelRay.add(labelRaySize);
+		labelRaySize.setBounds(10, 15, 65, 25);
+
+		// field ray size
+		fieldRaySize = new DecimalField();
+		fieldRaySize.setText("0.0");
+		fieldRaySize.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelRay.add(fieldRaySize);
+		fieldRaySize.setBounds(80, 15, 50, 25);		
+
+		// panel orientation
+		panelZOrientation = new JPanel();
+		panelZOrientation.setLayout(null);
+		panelZOrientation.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFSDOrientation"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelZOrientation.setBounds(150, 55, 140, 60);
+		getContentPane().add(panelZOrientation);
+
+		// radio button Z positive
+		ZPositive = new JRadioButton();
+		ZPositive.setText(bundle.getString("dlgDFSDZPositive"));
+		ZPositive.setFont(new Font("Arial", Font.PLAIN, 11));
+		ZPositive.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		ZPositive.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
+				if (ZPositive.isSelected()) {
+					ZNegative.setSelected(false);					
+				} else if (!ZPositive.isSelected()) {
+					ZNegative.setSelected(true);
+				}
+			}
+		});
+		ZPositive.setMargin(new Insets(0, 0, 0, 0));
+		panelZOrientation.add(ZPositive);
+		ZPositive.setBounds(5, 15, 130, 20);
+
+		// radio button Z negative
+		ZNegative = new JRadioButton();
+		ZNegative.setText(bundle.getString("dlgDFSDZNegative"));
+		ZNegative.setFont(new Font("Arial", Font.PLAIN, 11));
+		ZNegative.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		ZNegative.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
+				if (ZNegative.isSelected()) {
+					ZPositive.setSelected(false);					
+				} else if (!ZNegative.isSelected()) {
+					ZPositive.setSelected(true);
+				}
+			}
+		});
+		ZNegative.setMargin(new Insets(0, 0, 0, 0));
+		panelZOrientation.add(ZNegative);
+		ZNegative.setBounds(5, 35, 130, 20);
+
+		// initial selection on "Z Positive"
+		ZPositive.setSelected(true);
+		ZNegative.setSelected(false);
+
+		// panel subdivisions
+		panelSubdivisions = new JPanel();
+		panelSubdivisions.setLayout(null);
+		panelSubdivisions.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFSDSub"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelSubdivisions.setBounds(5, 115, 285, 50);
+		getContentPane().add(panelSubdivisions);
+
+		// label subdivisions (tropics)
+		labelSubTropic = new JLabel();
+		labelSubTropic.setText(bundle.getString("dlgDFSDTrop"));
+		labelSubTropic.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelSubdivisions.add(labelSubTropic);
+		labelSubTropic.setBounds(10, 17, 65, 25);
+
+		// field subdivisions (tropics)
+		fieldSubTropic = new DecimalField();
+		fieldSubTropic.setText("0");
+		fieldSubTropic.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelSubdivisions.add(fieldSubTropic);
+		fieldSubTropic.setBounds(80, 17, 50, 25);		
+
+		// label subdivisions (meridians)
+		labelSubMeridian = new JLabel();
+		labelSubMeridian.setText(bundle.getString("dlgDFSDMeridian"));
+		labelSubMeridian.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelSubdivisions.add(labelSubMeridian);
+		labelSubMeridian.setBounds(155, 17, 65, 25);
+
+		// field subdivisions (meridians)
+		fieldSubMeridian = new DecimalField();
+		fieldSubMeridian.setText("4");
+		fieldSubMeridian.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelSubdivisions.add(fieldSubMeridian);
+		fieldSubMeridian.setBounds(225, 17, 50, 25);
+
+		// ok button
+		okButton = new JButton();
+		okButton.setText("OK");
+		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(okButton);
+		okButton.setBounds(35, 180, 80, 25);
+		okButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				boolean ac = false;
+
+				try{
+					x = Double.parseDouble(fieldVCoordX.getText());
+					y = Double.parseDouble(fieldVCoordY.getText());
+					z = Double.parseDouble(fieldVCoordZ.getText());	
+					ray = Double.parseDouble(fieldRaySize.getText());
+					subTropic = Integer.parseInt(fieldSubTropic.getText());
+					subMeridian = Integer.parseInt(fieldSubMeridian.getText());
+
+					vCoords = new IPoint3d(x, y, z);
+					ac = true;
+				} catch (NumberFormatException nfe){
+					ac = false;
+				}
+
+				if((ac) & (subTropic >= 0) & (subMeridian >= 4) & (ray > 0)){
+					create();
+					clearAll();
+					repaintAll();				
+				}else{	
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDFSDError1") +
+							bundle.getString("dlgDFSDError2") + bundle.getString("dlgDFSDError3") +
+							bundle.getString("dlgDFSDError4"), "Ooops...", 2);	
+				}				
+			}
+		});
+
+		// close button
+		closeButton = new JButton();
+		closeButton.setText(bundle.getString("dlgClose"));
+		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(closeButton);
+		closeButton.setBounds(180, 180, 80, 25);
+		closeButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				clearAll();
+				close();
+			}
+		});
+
+	} //end of initComponents
+
+
+	/**
+	 * This method creates the dome.
+	 */
+	private void create(){	
+		int coefZ;
+
+		if (ZPositive.isSelected()){
+			coefZ = 1;
+		}else{
+			coefZ = -1;
+		}
+
+		//Create the top vertex(in order to make the planar subdivision before the loop)
+		IPoint3d topCoords = new IPoint3d(vCoords.getX(), vCoords.getY(), vCoords.getZ() + ray*coefZ);
+		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+			opMVFS.addVertex(topCoords);
+		} else {
+			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+				if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+					dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+				}
+			}
+		}
+		if (dataStructure.verifyVertex(topCoords)) {
+			opMV.addVertex(topCoords);
+
+		}  
+
+		if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+			if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+				dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+			}
+		}
+
+
+		//Creates the dome
+		double dangV = ((Math.PI)/(2))/(subTropic+1);
+		double dangH = ((Math.PI)*(2))/subMeridian;
+		double x = vCoords.getX();
+		double y = vCoords.getY();
+		double z = vCoords.getZ();
+
+		for (int i = 1; i <= subTropic+1; i++){
+			for (int j = 1; j <= subMeridian; j++){
+				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				IPoint3d p1 = new IPoint3d(x + ray*Math.sin(dangV*(i-1))*Math.cos(dangH*(j-1)),
+						y + ray*Math.sin(dangV*(i-1))*Math.sin(dangH*(j-1)), z + coefZ*ray*Math.cos(dangV*(i-1)));
+				IPoint3d p2 = new IPoint3d(x + ray*Math.sin(dangV*i)*Math.cos(dangH*(j-1)),
+						y + ray*Math.sin(dangV*i)*Math.sin(dangH*(j-1)), z + coefZ*ray*Math.cos(dangV*i));
+				IPoint3d p3 = new IPoint3d(x + ray*Math.sin(dangV*i)*Math.cos(dangH*j),
+						y + ray*Math.sin(dangV*i)*Math.sin(dangH*j), z + coefZ*ray*Math.cos(dangV*i));
+
+				if(j == subMeridian){
+					p3 = new IPoint3d(x + ray*Math.sin(dangV*i),y , 
+							z + coefZ*ray*Math.cos(dangV*i));
+				}
+				//Create the vertices
+				LinkedList<Vertex> vList = new LinkedList<Vertex>();
+				IPoint3d p4;
+				if ((i == 1)&(j == 1)){
+					//if (dataStructure.verifyVertex(p1)){
+					//opMV.addVertex(p1);
+					//vList.add(dataStructure.getVerticesList().getLast());
+					//}else{
+					vList.add(dataStructure.getVertex(p1));
+					//}
+
+					//if (dataStructure.verifyVertex(p2)){
+					opMV.addVertex(p2);
+					vList.add(dataStructure.getVerticesList().getLast());
+					//}else{
+					//vList.add(dataStructure.getVertex(p2));
+					//}
+
+					//if (dataStructure.verifyVertex(p3)){
+					opMV.addVertex(p3);
+					vList.add(dataStructure.getVerticesList().getLast());
+					//}else{
+					//vList.add(dataStructure.getVertex(p3));
+					//}
+				}
+
+				if((i == 1)&(j > 1)){
+					//if (dataStructure.verifyVertex(p1)){
+					//opMV.addVertex(p1);
+					//vList.add(dataStructure.getVerticesList().getLast());
+					//}else{
+					vList.add(dataStructure.getVertex(p1));
+					//}
+
+					//if (dataStructure.verifyVertex(p2)){
+					//opMV.addVertex(p2);
+					//vList.add(dataStructure.getVerticesList().getLast());
+					//}else{
+					vList.add(dataStructure.getVertex(p2));
+					//}
+
+					if (dataStructure.verifyVertex(p3)){
+						opMV.addVertex(p3);
+						vList.add(dataStructure.getVerticesList().getLast());
+					}else{
+						vList.add(dataStructure.getVertex(p3));
+					}
+				}
+
+				if ((i > 1)&(j == 1)){
+					//if (dataStructure.verifyVertex(p1)){
+					//opMV.addVertex(p1);
+					//vList.add(dataStructure.getVerticesList().getLast());
+					//}else{
+					vList.add(dataStructure.getVertex(p1));
+					//}
+
+					//if (dataStructure.verifyVertex(p2)){
+					opMV.addVertex(p2);
+					vList.add(dataStructure.getVerticesList().getLast());
+					//}else{
+					//vList.add(dataStructure.getVertex(p2));
+					//}
+
+					//if (dataStructure.verifyVertex(p3)){
+					opMV.addVertex(p3);
+					vList.add(dataStructure.getVerticesList().getLast());
+					//}else{
+					//vList.add(dataStructure.getVertex(p3));
+					//}
+					p4 = new IPoint3d(x + ray*Math.sin(dangV*(i-1))*Math.cos(dangH*j),
+							y + ray*Math.sin(dangV*(i-1))*Math.sin(dangH*j), z + coefZ*ray*Math.cos(dangV*(i-1)));
+					//if (dataStructure.verifyVertex(p4)){
+					//opMV.addVertex(p4);
+					//.add(dataStructure.getVerticesList().getLast());
+					//}else{
+					vList.add(dataStructure.getVertex(p4));
+					//}
+				}
+
+				if((i > 1)&(j > 1)){
+					//if (dataStructure.verifyVertex(p1)){
+					//opMV.addVertex(p1);
+					//vList.add(dataStructure.getVerticesList().getLast());
+					//}else{
+					vList.add(dataStructure.getVertex(p1));
+					//}
+
+					//if (dataStructure.verifyVertex(p2)){
+					//opMV.addVertex(p2);
+					//vList.add(dataStructure.getVerticesList().getLast());
+					//}else{
+					vList.add(dataStructure.getVertex(p2));
+					//}
+
+					if (dataStructure.verifyVertex(p3)){
+						opMV.addVertex(p3);
+						vList.add(dataStructure.getVerticesList().getLast());
+					}else{
+						vList.add(dataStructure.getVertex(p3));
+					}
+
+					p4 = new IPoint3d(x + ray*Math.sin(dangV*(i-1))*Math.cos(dangH*j),
+							y + ray*Math.sin(dangV*(i-1))*Math.sin(dangH*j), z + coefZ*ray*Math.cos(dangV*(i-1)));
+
+					if(j == subMeridian){
+						p4 = new IPoint3d(x + ray*Math.sin(dangV*(i-1)),y ,
+								z + coefZ*ray*Math.cos(dangV*(i-1)));
+					}
+					//if (dataStructure.verifyVertex(p4)){
+					//opMV.addVertex(p4);
+					//.add(dataStructure.getVerticesList().getLast());
+					//}else{
+					vList.add(dataStructure.getVertex(p4));
+					//}
+				}
+
+
+
+
+				//Create the edges
+				if((i == 1)&(j == 1)){
+					opME.addEdge(vList.get(0), vList.get(1));
+
+					opME.addEdge(vList.get(1), vList.get(2));
+
+					opME.addEdge(vList.get(2), vList.get(0));
+				}
+
+				if((i == 1)&(j > 1)){					
+					opME.addEdge(vList.get(1), vList.get(2));
+
+					opME.addEdge(vList.get(2), vList.get(0));					
+				}
+
+				if((i > 1)&(j == 1)){
+					opME.addEdge(vList.get(0), vList.get(1));
+
+					opME.addEdge(vList.get(1), vList.get(2));
+
+					opME.addEdge(vList.get(2), vList.get(3));
+				}
+
+				if((i > 1)&(j > 1)){
+					opME.addEdge(vList.get(1), vList.get(2));
+
+					opME.addEdge(vList.get(2), vList.get(3));
+				}
+
+			}
+		}
+
+
+		controller.setDataStructure(dataStructure);
+		da.recompose();
+		da.display();
+	}//end of create
+
+	/**
+	 * The method disposes this dialog.
+	 */
+	private void close() {
+		this.dispose();
+	}
+
+	/** {@inheritDoc} */
+	public void actionPerformed(ActionEvent e) {
+		// TODO Auto-generated method stub
+
+	}
+
+	/**
+	 * Clears the initial variables. 
+	 */
+	private void clearAll() {
+		vCoords = null;
+		subTropic = -1;
+		subMeridian = 0;
+	}
+
+
+	/**
+	 * Clears and repaints all fields.
+	 */
+	private void repaintAll() {
+		fieldVCoordX.setText("0.0");
+		fieldVCoordY.setText("0.0");
+		fieldVCoordZ.setText("0.0");
+		fieldRaySize.setText("0.0");
+
+		fieldVCoordX.repaint();
+		fieldVCoordY.repaint();
+		fieldVCoordZ.repaint();
+		fieldRaySize.repaint();
+
+		fieldSubTropic.setText("0");
+		fieldSubMeridian.setText("4");
+
+		fieldSubTropic.repaint();
+		fieldSubMeridian.repaint();
+
+		ZPositive.setSelected(true);
+		ZNegative.setSelected(false);
+
+		//da.recompose();
+		//da.display();
+	}
+
+
+
+}

@@ -39,6 +39,7 @@ import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
+import br.ufmg.dees.insane.commons.CmdToggleButton;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.AtributesCommand;
 import br.ufmg.dees.insane.commons.command.Command;
@@ -219,7 +220,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 		InternalInterface intFrame = parent.getActiveInternalFrame();
 		if (intFrame != null) {
 			// Grid state
-			if (intFrame.getView().getViewState().isGridOn()) {
+			if (intFrame.getView().getViewStateJOGL().isGridOn()) {
 				grid.setSelected(true);
 				grid.setForeground(Color.BLUE);
 			} else {
@@ -228,7 +229,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 			}
 
 			// Snap state
-			if (intFrame.getView().getViewState().isSnapOn()) {
+			if (intFrame.getView().getViewStateJOGL().isSnapOn()) {
 				snap.setSelected(true);
 				snap.setForeground(Color.BLUE);
 			} else {

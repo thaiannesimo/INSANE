@@ -27,9 +27,9 @@
 package br.ufmg.dees.insane.commons.command;
 
 import java.awt.Point;
-import java.awt.geom.Rectangle2D;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
@@ -44,87 +44,62 @@ public class MoveMouseCommand implements Command {
 	private final InternalInterface intFrame;
 	private double iniX;
 	private double iniY;
-	@SuppressWarnings("unused")
-	private double cX;
-	@SuppressWarnings("unused")
-	private double cY;
-	@SuppressWarnings("unused")
-	private double cZ;
 	private boolean first = true;
-
-	// *****************************************************************************
 
 	/**
 	 * Cancel all commands and sets the cursor to the selection mode.
-	 * 
 	 * @param parent The parent InternalInterface
 	 */
 	public MoveMouseCommand(InternalInterface parent) {
-		this.intFrame = parent;
-//		cX = (intFrame.getView().getController()).getBarycenter().getCoords().getX();
-//		cY = (intFrame.getView().getController()).getBarycenter().getCoords().getY();
-//		cZ = (intFrame.getView().getController()).getBarycenter().getCoords().getZ();
+		this.intFrame = (InternalInterface) parent;
 	}
 
 	/** {@inheritDoc} */
 	public void execute() {
-		intFrame.getView().getDrawingArea().setRepainting(true);
-
+		((IViewJOGL) this.intFrame.getView()).getViewStateJOGL().setInAction(true);
 		IPoint3d p = new IPoint3d();
 		double th = p.getX();
 		double tv = p.getY();
 
-		intFrame.getView().getViewState().setInAction(true);
-
 		if (first) {
 
-			IPoint3d pIni = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
-					new Point(intFrame.getView().getDrawingArea().getPCX(), intFrame.getView().getDrawingArea().getPCY())));
+			IPoint3d pIni = new IPoint3d(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getWorldUnity(new Point(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getPCX(), ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getPCY())));
 
 			iniX = pIni.getX();
 			iniY = pIni.getY();
 
-			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
-					new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
+			p = new IPoint3d(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getWorldUnity(new Point(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getDCX(), ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
 
 			th = p.getX();
 			tv = p.getY();
 
-			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
-					new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
+			p = new IPoint3d(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getWorldUnity(new Point(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getDCX(), ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
 
 			iniX = p.getX();
 			iniY = p.getY();
-
-			intFrame.getView().getController().compose();
-			intFrame.getView().getDrawingArea().repaint();
-
+			
+			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslating(true);
 			first = false;
 		} else {
-			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
-					new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
+			p = new IPoint3d(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getWorldUnity(new Point(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getDCX(), ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
 
 			th = p.getX();
 			tv = p.getY();
 
-			//IPoint3d b = (intFrame.getView().getController()).computeBarycenter().getCoords();
-//			cX = b.getX();
-//			cY = b.getY();
-//			cZ = b.getZ();
-
+			double movX = -iniX + th + ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getTranslationX();
+			double movY = -iniY + tv + ((IViewJOGL) intFrame.getView()).getViewStateJOGL().getTranslationY();
 			// Using limits and reseting zoom
-			Rectangle2D.Double ret = intFrame.getView().getViewState().getLimits();
-			intFrame.getView().getViewState().setLimits(
-					new Rectangle2D.Double(ret.getX() - th + iniX, ret.getY() - tv + iniY, ret.getWidth() - th + iniX, ret.getHeight() - tv + iniY));
-			intFrame.getView().getDrawingArea().setZoom(
-					new Rectangle2D.Double(ret.getX() - th + iniX, ret.getY() - tv + iniY, ret.getWidth() - th + iniX, ret.getHeight() - tv + iniY));
+			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslationX(movX);
+			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslationY(movY);
 
-			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
+			p = new IPoint3d(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getWorldUnity(new Point(((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getDCX(), ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getDCY())));
 			iniX = p.getX();
 			iniY = p.getY();
 
+			((IViewJOGL) intFrame.getView()).getViewStateJOGL().setTranslating(false);
 		}
-		intFrame.getView().getDrawingArea().repaint();
+		
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 	}
 
 	/**

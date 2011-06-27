@@ -29,6 +29,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 
 /**
  * Command which prepares the Interface to receive data to add lines.
@@ -38,31 +39,31 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  */
 public class PanCursorCommand implements Command {
 
-    private InternalInterface intFrame;
+	private InternalInterface intFrame;
 
-    /** 
-     * This constructor receives a desktop.
-     * @param parent The parent InternalInterface
+	/**
+	 * This constructor receives a desktop.
+	 * @param parent The parent InternalInterface
 	 */
-    public PanCursorCommand(InternalInterface parent) {
-	this.intFrame = parent;
-    }
+	public PanCursorCommand(InternalInterface parent) {
+		this.intFrame = parent;
+	}
 
-    /**
-     * The execute method.<br>
-     * Prepares the Interface to receive data to add lines.
-     */
-    public void execute() {
-	Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanCloseCursor.gif"));
-	intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, intFrame.getView().getDrawingArea().getLocation(), new String()));
-    }
+	/**
+	 * The execute method.<br>
+	 * Prepares the Interface to receive data to add lines.
+	 */
+	public void execute() {
+		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanCloseCursor.gif"));
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().getLocation(), new String()));
+	}
 
-    /** Impossible to undo - not implemented. */
-    public void undo() {
-    }
+	/** Impossible to undo - not implemented. */
+	public void undo() {
+	}
 
-    /** Impossible to redo - not implemented. */
-    public void redo() {
-    }
+	/** Impossible to redo - not implemented. */
+	public void redo() {
+	}
 
 }
