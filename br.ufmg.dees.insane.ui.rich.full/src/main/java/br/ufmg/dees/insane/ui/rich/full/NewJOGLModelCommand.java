@@ -42,7 +42,6 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.drawingAreaJOGL.view.dialog.DrawingAreaSettingsDialog;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.prep.ModelList;
-import br.ufmg.dees.insane.ui.rich.geo.view.dialog.GeoModelListDialog;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.FramedStaticLinearInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
@@ -97,8 +96,8 @@ public class NewJOGLModelCommand implements Command {
 				this.frame.getStatusBar().addText(bundle.getString("cmdNew_msg3"));
 			}
 		} else {
-			GeoModelListDialog dlg = new GeoModelListDialog(frame);
-			dlg.setVisible(true);
+//			GeoModelListDialog dlg = new GeoModelListDialog(frame);
+//			dlg.setVisible(true);
 		}
 	}
 

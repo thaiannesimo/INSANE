@@ -14,14 +14,12 @@
     <module>br.ufmg.dees.insane.assembler</module>
 	<module>br.ufmg.dees.insane.commons</module>
 	<module>br.ufmg.dees.insane.continuousPointModel</module>
-	<module>br.ufmg.dees.insane.draw</module>
 	<module>br.ufmg.dees.insane.geometry</module>
 	<!--<module>br.ufmg.dees.insane.help</module>-->
 	<module>br.ufmg.dees.insane.images</module>
 	<module>br.ufmg.dees.insane.langPack</module>
 	<module>br.ufmg.dees.insane.materialMedia</module>
 	<module>br.ufmg.dees.insane.model</module>
-	<module>br.ufmg.dees.insane.model.learn</module>
 	<module>br.ufmg.dees.insane.model.postp</module>
 	<module>br.ufmg.dees.insane.model.prep</module>
 	<module>br.ufmg.dees.insane.parser</module>
@@ -30,18 +28,12 @@
 	<module>br.ufmg.dees.insane.solution</module>
 	<module>br.ufmg.dees.insane.ui.rich.full</module>
 	<module>br.ufmg.dees.insane.ui.rich.solution</module>
-	<module>br.ufmg.dees.insane.ui.rich.learn</module>
-	<module>br.ufmg.dees.insane.ui.rich.prep</module>
-	<module>br.ufmg.dees.insane.ui.rich.mesh</module>
 	<module>br.ufmg.dees.insane.ui.rich.meshJOGL</module>
 	<module>br.ufmg.dees.insane.ui.rich.attributes</module>
-	<module>br.ufmg.dees.insane.ui.rich.geo</module>
 	<module>br.ufmg.dees.insane.ui.rich.geoJOGL</module>
-	<module>br.ufmg.dees.insane.ui.rich.postp</module>
 	<!--<module>br.ufmg.dees.insane.ui.web</module>-->
 	<module>br.ufmg.dees.insane.util</module>
 	<!--<module>br.ufmg.dees.insane.webServiceClient</module>-->
-	<module>br.ufmg.dees.insane.xyplot</module>
 	<module>br.ufmg.dees.insane.xyzPlotJOGL</module>
 	<module>br.ufmg.dees.insane.drawingAreaJOGL</module>
 	<module>br.ufmg.dees.insane.drawJOGL</module>

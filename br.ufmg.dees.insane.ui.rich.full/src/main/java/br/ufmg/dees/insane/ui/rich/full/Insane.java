@@ -40,16 +40,7 @@ import javax.swing.plaf.FontUIResource;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCommand;
-import br.ufmg.dees.insane.ui.rich.geo.view.command.NewGeoModelCommand;
-import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeometryCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoJOGLCommand;
-import br.ufmg.dees.insane.ui.rich.learn.view.command.ImportLearnCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshModuleCommand;
-import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportFemBinCommand;
-import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportSettingsCommand;
-import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadFemModelBinCommand;
-import br.ufmg.dees.insane.ui.rich.postp.view.command.ModelSelectionCommand;
-import br.ufmg.dees.insane.ui.rich.postp.view.command.OpenResultsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportPostpXMLCommandJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.LoadPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
@@ -98,32 +89,17 @@ public class Insane {
 	 * @param frame the containing frame
 	 */
 	private void initMenuFileCommands(InsaneInterface frame) {
-		frame.getItemNew().setCommand(new NewGeoModelCommand(frame));
-		//frame.getItemNew().setCommand(new NewJOGLModelCommand(frame));
+		frame.getItemNew().setCommand(new NewJOGLModelCommand(frame));
 		frame.getItemOpen().setCommand(new OpenCommand(frame));
-		frame.getItemOpenGeometry().setCommand(new OpenGeometryCommand(frame));
 		frame.getItemOpenGeometryJOGL().setCommand(new OpenGeoJOGLCommand(frame));
 		frame.getItemOpenSolution().setCommand(new OpenSolutionCommand(frame));
-		frame.getItemOpenResults().setCommand(new OpenResultsCommand(frame));
-		frame.getItemOpenMesh().setCommand(new OpenMeshModuleCommand(frame));
 		frame.getItemOpenCrossSection().setCommand(new OpenCrossSectionCommand(frame));
 		frame.getItemOpenJOGLResults().setCommand(new ImportPostpXMLCommandJOGL(frame));
-
-		frame.getitemLearnSolutionXMLFiles().setCommand(new ImportLearnCommand(frame));
-		frame.getItemFemBinaryFiles().setCommand(new ImportFemBinCommand(frame));
 		frame.getItemPostpXMLFiles().setCommand(new ImportPostpXMLCommandJOGL(frame));
-		frame.getItemImportSettings().setCommand(new ImportSettingsCommand(frame));
-
-		frame.getItemLoadFemBinFiles().setCommand(new LoadFemModelBinCommand(frame));
 		frame.getItemLoadPostpXMLFile().setCommand(new LoadPostpXMLCommand(frame));
-
-		frame.getItemPostpModelList().setCommand(new ModelSelectionCommand(frame));
-
-//		frame.getStatusBar().getMeshBtn().setCommand(new NewMeshJOGLModelCommand(frame));
-		frame.getStatusBar().getMeshBtn().setCommand(new NewMeshModelCommand(frame));
+		frame.getStatusBar().getMeshBtn().setCommand(new NewMeshJOGLModelCommand(frame));
 		frame.getStatusBar().getAttributesBtn().setCommand(new AttributesCommand(frame));
 		frame.getStatusBar().getProcessorBtn().setCommand(new NewProcessorCommandJOGL(frame));
-		//frame.getStatusBar().getProcessorBtn().setCommand(new ProcessorCommand(frame));
 		frame.getStatusBar().getPostBtn().setCommand(new PostProcessorCommandJOGL(frame));
 	}
 

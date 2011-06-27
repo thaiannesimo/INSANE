@@ -41,7 +41,6 @@ import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpFile;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
-import br.ufmg.dees.insane.xyplot.view.FileSave;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.InternalInterfaceXYZPlotJOGL;
 
 /**
@@ -197,13 +196,13 @@ public class SaveFileAsCommand implements Command {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-				FileSave file = new FileSave();
-				file.setModel(((InternalInterfaceXYZPlotJOGL) this.parent).getModel());
+//				FileSave file = new FileSave();
+//				file.setModel(((InternalInterfaceXYZPlotJOGL) this.parent).getModel());
 				// file.setState(state)(((XYZPlotViewStateJOGL) ((InternalInterfaceXYZPlotJOGL)
 				// this.parent).getView().getViewStateJOGL()));
 
-				stream.writeObject(file);
-				serialStream.flush();
+//				stream.writeObject(file);
+//				serialStream.flush();
 			} catch (Exception exc) {
 
 				System.out.print(exc);

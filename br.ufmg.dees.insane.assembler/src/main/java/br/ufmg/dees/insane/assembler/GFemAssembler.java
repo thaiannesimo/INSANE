@@ -43,7 +43,6 @@ import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
@@ -52,7 +51,7 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 
 
 /**
- * @author Felício Bruzzi, Phillipe Alves, Roque Pitangueira
+ * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira
  *
  */
 public class GFemAssembler extends FemAssembler {

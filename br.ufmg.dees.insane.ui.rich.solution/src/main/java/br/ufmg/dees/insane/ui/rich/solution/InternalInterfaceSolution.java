@@ -47,7 +47,6 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
-import br.ufmg.dees.insane.ui.rich.learn.view.command.OpenLearnCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.SolutionView;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
 
@@ -62,7 +61,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	private Locale currentLocale;
 
 	// Commands
-	private final Command openLearnCmd = new OpenLearnCommand(this);
 	private final Command loadSolverCmd = new LoadSolverCommand(null);
 
 	// Menu Solution
@@ -126,13 +124,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 		menuSolution.removeAll();
 		menuSolution.setMnemonic(KeyEvent.VK_M);
 
-		menuSolution.add(itemOpenLearn);
-		itemOpenLearn.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Learn16.gif")));
-		itemOpenLearn.setCommand(openLearnCmd);
-		itemOpenLearn.setMnemonic(KeyEvent.VK_O);
-		itemOpenLearn.removeListeners();
-		itemOpenLearn.addActionListener(this);
-
 		menuSolution.addSeparator();
 
 		menuSolution.add(itemLoadSolver);
@@ -154,12 +145,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
 		// Setting settings bar
 		solverBar.removeAll();
-		solverBar.add(openLearnButton);
-		openLearnButton.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Learn16.gif")));
-		openLearnButton.setCommand(openLearnCmd);
-		openLearnButton.removeListeners();
-		openLearnButton.addActionListener(this);
-
+		
 		solverBar.add(loadSolverButton);
 		loadSolverButton.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solve16.gif")));
 		loadSolverButton.setCommand(loadSolverCmd);
