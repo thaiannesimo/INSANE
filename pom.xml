@@ -31,11 +31,8 @@
 	<module>br.ufmg.dees.insane.ui.rich.meshJOGL</module>
 	<module>br.ufmg.dees.insane.ui.rich.attributes</module>
 	<module>br.ufmg.dees.insane.ui.rich.geoJOGL</module>
-	<!--<module>br.ufmg.dees.insane.ui.web</module>-->
 	<module>br.ufmg.dees.insane.util</module>
-	<!--<module>br.ufmg.dees.insane.webServiceClient</module>-->
 	<module>br.ufmg.dees.insane.xyzPlotJOGL</module>
-	<module>br.ufmg.dees.insane.drawingAreaJOGL</module>
 	<module>br.ufmg.dees.insane.drawJOGL</module>
 	<module>br.ufmg.dees.insane.ui.rich.crossSection</module>
 	<module>br.ufmg.dees.insane.ui.rich.postpJOGL</module>
