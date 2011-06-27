@@ -46,72 +46,70 @@ import javax.swing.WindowConstants;
 import javax.swing.event.InternalFrameEvent;
 import javax.swing.event.InternalFrameListener;
 
+import br.ufmg.dees.insane.commons.CmdButton;
+import br.ufmg.dees.insane.commons.CmdCheckBoxMenu;
+import br.ufmg.dees.insane.commons.CmdMenu;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.command.SetSpinMouseCommand;
-import br.ufmg.dees.insane.commons.view.CmdButton;
-import br.ufmg.dees.insane.commons.view.CmdCheckBoxMenu;
-import br.ufmg.dees.insane.commons.view.CmdMenu;
-import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.command.CopyObjectsCommand;
+import br.ufmg.dees.insane.commons.command.DivideEdgesCommand;
+import br.ufmg.dees.insane.commons.command.DrawArcCommand;
+import br.ufmg.dees.insane.commons.command.DrawCubicCommand;
+import br.ufmg.dees.insane.commons.command.DrawEdgeCommand;
+import br.ufmg.dees.insane.commons.command.DrawFaceCirCommand;
+import br.ufmg.dees.insane.commons.command.DrawFaceRecCommand;
+import br.ufmg.dees.insane.commons.command.DrawMultilineCommand;
+import br.ufmg.dees.insane.commons.command.DrawQuadCommand;
+import br.ufmg.dees.insane.commons.command.DrawRegionCommand;
+import br.ufmg.dees.insane.commons.command.DrawVertexCommand;
+import br.ufmg.dees.insane.commons.command.DrawingAreaSetttingsCommand;
+import br.ufmg.dees.insane.commons.command.HideSelectionCommand;
+import br.ufmg.dees.insane.commons.command.LastZoomCommand;
+import br.ufmg.dees.insane.commons.command.LockZCommand;
+import br.ufmg.dees.insane.commons.command.MakeCircularHoleCommand;
+import br.ufmg.dees.insane.commons.command.MakePolygonalHoleCommand;
+import br.ufmg.dees.insane.commons.command.MakeRectangularHoleCommand;
+import br.ufmg.dees.insane.commons.command.MirrorObjectCommand;
+import br.ufmg.dees.insane.commons.command.MoveEdgeCommand;
+import br.ufmg.dees.insane.commons.command.MoveObjectsCommand;
+import br.ufmg.dees.insane.commons.command.MoveVertexCommand;
+import br.ufmg.dees.insane.commons.command.OffsetObjectCommand;
+import br.ufmg.dees.insane.commons.command.RedrawCommandJOGL;
+import br.ufmg.dees.insane.commons.command.RemoveObjectsCommand;
+import br.ufmg.dees.insane.commons.command.RotateObjectCommand;
+import br.ufmg.dees.insane.commons.command.ScaleObjectCommand;
+import br.ufmg.dees.insane.commons.command.SelectAllCommand;
+import br.ufmg.dees.insane.commons.command.SelectAllEdgesCommand;
+import br.ufmg.dees.insane.commons.command.SelectAllFacesCommand;
+import br.ufmg.dees.insane.commons.command.SelectAllVerticesCommand;
+import br.ufmg.dees.insane.commons.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SelectWindowCommand;
+import br.ufmg.dees.insane.commons.command.SetMoveMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetRotationMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetSelectEdgeCommand;
+import br.ufmg.dees.insane.commons.command.SetSelectFaceCommand;
+import br.ufmg.dees.insane.commons.command.SetSelectVertexCommand;
+import br.ufmg.dees.insane.commons.command.SettingsCommand;
+import br.ufmg.dees.insane.commons.command.ShowAllCommand;
+import br.ufmg.dees.insane.commons.command.ShowDefaultCommand;
+import br.ufmg.dees.insane.commons.command.ShowEdgesCommand;
+import br.ufmg.dees.insane.commons.command.ShowEdgesLabelCommand;
+import br.ufmg.dees.insane.commons.command.ShowFacesCommand;
+import br.ufmg.dees.insane.commons.command.ShowFacesLabelCommand;
+import br.ufmg.dees.insane.commons.command.ShowSelectionCommand;
+import br.ufmg.dees.insane.commons.command.ShowVerticesCommand;
+import br.ufmg.dees.insane.commons.command.ShowVerticesCoordsCommand;
+import br.ufmg.dees.insane.commons.command.ShowVerticesLabelCommand;
+import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
+import br.ufmg.dees.insane.commons.command.ZoomCommand;
+import br.ufmg.dees.insane.commons.command.ZoomExtentsCommandJOGL;
+import br.ufmg.dees.insane.commons.command.ZoomInJOGLCommand;
+import br.ufmg.dees.insane.commons.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.CopyObjectsCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DivideEdgesCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawArcCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawCubicCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawEdgeCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawFaceCirCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawFaceRecCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawMultilineCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawQuadCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawRegionCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawVertexCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawingAreaSetttingsCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.LockZCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeCircularHoleCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.MakePolygonalHoleCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.MakeRectangularHoleCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.MirrorObjectCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveEdgeCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveObjectsCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.MoveVertexCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.OffsetObjectCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveObjectsCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.RotateObjectCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ScaleObjectCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllEdgesCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllFacesCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllVerticesCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectWindowCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetMoveMouseCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SettingsCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowAllCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowDefaultCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowEdgesCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowEdgesLabelCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowFacesCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowFacesLabelCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowSelectionCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowVerticesCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowVerticesCoordsCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowVerticesLabelCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomAllCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtentsCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
@@ -407,7 +405,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command zoonPreviousCmd = new LastZoomCommand(this);
 	
 	private final Command setRotationMouseCmd = new SetRotationMouseCommandJOGL(this);
-	private final Command setSpinMouseCmd = new SetSpinMouseCommand(this);
 	private final Command setMoveMouseCmd = new SetMoveMouseCommandJOGL(this);
 
 	// Command Select
@@ -1276,14 +1273,6 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 		scaleButton.removeListeners();
 		scaleButton.addActionListener(this);
 		scaleButton.setEnabled(false);
-
-		mouseToolBar.add(spinButton);
-		setDimensionButtons(spinButton);
-		spinButton.setToolTipText("Spin");
-		spinButton.setCommand(setSpinMouseCmd);
-		spinButton.removeListeners();
-		spinButton.addActionListener(this);
-		spinButton.setEnabled(false);
 			
 		mouseToolBar.add(rotationButton);
 		setDimensionButtons(rotationButton);
@@ -1869,7 +1858,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	}
 
 	/** {@inheritDoc} */
-	public IView getView() {
+	public IViewJOGL getView() {
 		return view;
 	}
 	

@@ -29,9 +29,9 @@ import java.awt.Color;
 import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectClearCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.commons.command.SelectClearCommand;
+import br.ufmg.dees.insane.commons.command.SelectCommandJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 

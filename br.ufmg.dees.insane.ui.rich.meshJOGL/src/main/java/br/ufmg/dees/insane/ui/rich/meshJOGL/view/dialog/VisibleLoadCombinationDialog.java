@@ -48,7 +48,7 @@ import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;

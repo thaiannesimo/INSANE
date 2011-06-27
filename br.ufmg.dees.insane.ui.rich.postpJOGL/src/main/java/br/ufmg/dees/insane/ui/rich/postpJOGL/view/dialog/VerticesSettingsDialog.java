@@ -49,9 +49,9 @@ import javax.swing.JTextField;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.VertexStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
@@ -560,7 +560,7 @@ public class VerticesSettingsDialog extends JDialog {
 					vertexStateVisualizable.setMarkSize(Integer.parseInt(this.markStateSizeTextField.getText()));
 					vertexStateVisualizable.setColor(this.verticesStateColorField.getBackground());
 
-					((GeneralInternalInterfacePostpJOGL) (this.intFrame.getOwner().getDesktop()).getAllFrames()[i]).getView().getDrawingArea().repaint();
+					((GeneralInternalInterfacePostpJOGL) (this.intFrame.getOwner().getDesktop()).getAllFrames()[i]).getView().getDrawingAreaJOGL().repaint();
 					this.intFrame.repaint();
 
 				}

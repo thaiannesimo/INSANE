@@ -33,7 +33,7 @@ import java.awt.Rectangle;
 import javax.media.opengl.GL;
 
 import br.ufmg.dees.insane.commons.view.GeometricTransformation;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInY;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInZ;

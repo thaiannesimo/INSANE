@@ -45,16 +45,16 @@ import javax.swing.WindowConstants;
 import javax.swing.event.InternalFrameEvent;
 import javax.swing.event.InternalFrameListener;
 
+import br.ufmg.dees.insane.commons.CmdButton;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.view.CmdButton;
+import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomWheelCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.PrintableGridCanvasJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.PrintableGridCanvasJOGL;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyzPlotJOGL.controller.XYZPlotControllerJOGL;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.command.AddSequencesCommand;
@@ -195,8 +195,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	}
 
 	/** {@inheritDoc} */
-	@Override
-	public XYZPlotViewJOGL getView() {
+	public IViewJOGL getView() {
 		return (XYZPlotViewJOGL) this.view;
 	}
 
@@ -280,7 +279,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	@Override
 	public void update(Observable arg0, Object arg1) {
 		try {
-			this.getView().getController().fit();
+			this.getView().getControllerJOGL().fit();
 		} catch (Exception e) {
 
 		}

@@ -35,11 +35,10 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.SetSpinMouseCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetMoveMouseCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.commons.command.RedrawCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetMoveMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetRotationMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 
 /**
@@ -136,8 +135,8 @@ public class PopUpCommand implements Command {
 			menuItem4.addActionListener(new ActionListener() {
 
 				public void actionPerformed(ActionEvent event) {
-					SetSpinMouseCommand cmd = new SetSpinMouseCommand((parent));
-					cmd.execute();
+//					SetSpinMouseCommand cmd = new SetSpinMouseCommand((parent));
+//					cmd.execute();
 				}
 			});
 

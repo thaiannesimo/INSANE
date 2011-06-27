@@ -45,60 +45,59 @@ import javax.swing.KeyStroke;
 import javax.swing.event.InternalFrameEvent;
 import javax.swing.event.InternalFrameListener;
 
+import br.ufmg.dees.insane.commons.CmdButton;
+import br.ufmg.dees.insane.commons.CmdMenu;
 import br.ufmg.dees.insane.commons.InsaneConstants;
+import br.ufmg.dees.insane.commons.command.BreakEdgeRelativeCommand;
+import br.ufmg.dees.insane.commons.command.ColorSettingsCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.command.DivideEdgesCommand;
+import br.ufmg.dees.insane.commons.command.DrawingAreaSetttingsCommand;
+import br.ufmg.dees.insane.commons.command.HideSelectionCommand;
+import br.ufmg.dees.insane.commons.command.LastZoomCommand;
+import br.ufmg.dees.insane.commons.command.ListElementsCommand;
+import br.ufmg.dees.insane.commons.command.ObjectsInfoCommand;
+import br.ufmg.dees.insane.commons.command.RedrawCommandJOGL;
+import br.ufmg.dees.insane.commons.command.RemoveObjectsCommand;
+import br.ufmg.dees.insane.commons.command.SelectAllCommand;
+import br.ufmg.dees.insane.commons.command.SelectAllEdgesCommand;
+import br.ufmg.dees.insane.commons.command.SelectAllFacesCommand;
+import br.ufmg.dees.insane.commons.command.SelectAllVerticesCommand;
+import br.ufmg.dees.insane.commons.command.SelectByNameCommand;
+import br.ufmg.dees.insane.commons.command.SelectClearCommand;
+import br.ufmg.dees.insane.commons.command.SelectLineCommand;
+import br.ufmg.dees.insane.commons.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SelectWindowCommand;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetPlanXYCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetPlanXZCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetPlanYZCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetRotationMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetRotationXCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetRotationYCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetRotationZCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetSelectEdgeCommand;
+import br.ufmg.dees.insane.commons.command.SetSelectFaceCommand;
+import br.ufmg.dees.insane.commons.command.SetSelectVertexCommand;
+import br.ufmg.dees.insane.commons.command.SettingsCommand;
+import br.ufmg.dees.insane.commons.command.ShowAllCommand;
+import br.ufmg.dees.insane.commons.command.ShowDistanceBetweenVerticesCommand;
+import br.ufmg.dees.insane.commons.command.ShowEdgesLabelCommand;
+import br.ufmg.dees.insane.commons.command.ShowSelectionCommand;
+import br.ufmg.dees.insane.commons.command.ShowVerticesCoordsCommand;
+import br.ufmg.dees.insane.commons.command.ShowVerticesLabelCommand;
+import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
+import br.ufmg.dees.insane.commons.command.ZoomCommand;
+import br.ufmg.dees.insane.commons.command.ZoomExtentsCommandJOGL;
+import br.ufmg.dees.insane.commons.command.ZoomInJOGLCommand;
+import br.ufmg.dees.insane.commons.command.ZoomOutJOGLCommand;
+import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.view.CmdButton;
-import br.ufmg.dees.insane.commons.view.CmdMenu;
-import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.BreakEdgeRelativeCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ColorSettingsCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DivideEdgesCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawingAreaSetttingsCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.HideSelectionCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ListElementsCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ObjectsInfoCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.RemoveObjectsCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllEdgesCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllFacesCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectAllVerticesCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectByNameCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectClearCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectLineCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectWindowCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPerspectiveSECommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPerspectiveSWCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanXYCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanXZCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanYZCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationXCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationYCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationZCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectEdgeCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectFaceCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetSelectVertexCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SettingsCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowAllCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowDistanceBetweenVerticesCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowEdgesLabelCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowSelectionCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowVerticesCoordsCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ShowVerticesLabelCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomAllCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtentsCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomWheelCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLView;
@@ -120,7 +119,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMeshJO
 
 	private Locale				currentLocale;
 	
-	private IView	 			view					= new MeshJOGLView(this);
+	private IViewJOGL	 			view					= new MeshJOGLView(this);
 	
 	private static DecimalField	dcfAngIncr				= new DecimalField();
 
@@ -432,8 +431,8 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMeshJO
 		// Updates the DrawingArea
 		DrawingAreaJOGL da = ((MeshJOGLView) this.view).getDrawingAreaJOGL();
 
-		da.setBackground(((IViewJOGL) this.view).getViewState().getBgcolor());
-		da.setGridColor(((IViewJOGL) this.view).getViewState().getGridColor());
+		da.setBackground(((IViewJOGL) this.view).getViewStateJOGL().getBgcolor());
+		da.setGridColor(((IViewJOGL) this.view).getViewStateJOGL().getGridColor());
 		da.removeAllCommands();
 		da.setWheelCommand(cmdZoomWheel);
 		//da.setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(this));
@@ -517,7 +516,7 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMeshJO
 	
 	/** {@inheritDoc} */
 	public void update(Observable arg0, Object arg1) {
-		this.getView().getDrawingArea().recompose();
+		this.getView().getDrawingAreaJOGL().recompose();
 		//this.getModel().setIsModified(true);
 		this.setTitle("<+>  " + 	((IViewJOGL) this.view).getControllerJOGL().getDataStructure().getId() + " - " + this.getName());
 
@@ -1794,37 +1793,37 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMeshJO
 	private void updateShowButtons() {
 		
 		Color c = new Color(238, 238, 238);
-		if (this.getView().getViewState().getNodalLoadVisualizable().isOn()) {
+		if (this.getView().getViewStateJOGL().getNodalLoadVisualizable().isOn()) {
 			InternalInterfaceUnidimensionalMesh.getShowNodalLoadsButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfaceUnidimensionalMesh.getShowNodalLoadsButton().setBackground(c);
 		}
 		
-		if (this.getView().getViewState().getElementLoadVisualizable().isOn()) {
+		if (this.getView().getViewStateJOGL().getElementLoadVisualizable().isOn()) {
 			InternalInterfaceUnidimensionalMesh.getShowElementLoadsButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfaceUnidimensionalMesh.getShowElementLoadsButton().setBackground(c);
 		}
 		
-		if (this.getView().getViewState().getVertexVisualizable().isLabelOn()) {
+		if (this.getView().getViewStateJOGL().getVertexVisualizable().isLabelOn()) {
 			InternalInterfaceUnidimensionalMesh.getShowNodesLabelButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfaceUnidimensionalMesh.getShowNodesLabelButton().setBackground(c);
 		}
 		
-		if (this.getView().getViewState().getVertexVisualizable().isCoordsOn()) {
+		if (this.getView().getViewStateJOGL().getVertexVisualizable().isCoordsOn()) {
 			InternalInterfaceUnidimensionalMesh.getShowNodesCoordsButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfaceUnidimensionalMesh.getShowNodesCoordsButton().setBackground(c);
 		}
 		
-		if (this.getView().getViewState().getFaceVisualizable().isLabelOn()) {
+		if (this.getView().getViewStateJOGL().getFaceVisualizable().isLabelOn()) {
 			InternalInterfaceUnidimensionalMesh.getShowElementsLabelsButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfaceUnidimensionalMesh.getShowElementsLabelsButton().setBackground(c);
 		}
 		
-		if (this.getView().getViewState().getFaceVisualizable().isSectionIdOn()) {
+		if (this.getView().getViewStateJOGL().getFaceVisualizable().isSectionIdOn()) {
 			InternalInterfaceUnidimensionalMesh.getShowElementsSectionButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfaceUnidimensionalMesh.getShowElementsSectionButton().setBackground(c);
@@ -1842,14 +1841,14 @@ public class InternalInterfaceUnidimensionalMesh extends InternalInterfaceMeshJO
 	/**
 	 * @return the view
 	 */
-	public IView getView() {
+	public IViewJOGL getView() {
 		return view;
 	}
 
 	/**
 	 * @param view the view to set
 	 */
-	public void setView(IView view) {
+	public void setView(IViewJOGL view) {
 		this.view = view;
 	}
 

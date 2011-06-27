@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
@@ -57,7 +57,7 @@ public class ViewGlobalAxisCommand implements Command {
 		} else {
 			state.setGlobalAxisOn(true);
 		}
-		this.intFrame.getView().getDrawingArea().repaint();
+		this.intFrame.getView().getDrawingAreaJOGL().display();
 	}
 
 	/** {@inheritDoc} */

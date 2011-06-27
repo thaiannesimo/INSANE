@@ -34,11 +34,11 @@ import java.util.ListIterator;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.SpringsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.SpringDraw;
-import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesViewState;

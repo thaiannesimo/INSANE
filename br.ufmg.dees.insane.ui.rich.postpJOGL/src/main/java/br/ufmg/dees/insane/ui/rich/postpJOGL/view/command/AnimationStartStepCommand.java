@@ -31,7 +31,7 @@ import java.util.ArrayList;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
@@ -403,8 +403,8 @@ class StartModalVibration extends Thread {
 	@Override
 	public synchronized void run() {
 		while (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
-			parent.getView().getController().compose();
-			parent.getView().getDrawingArea().repaint();
+			parent.getView().getControllerJOGL().compose();
+			parent.getView().getDrawingAreaJOGL().display();
 			try {
 				Thread.sleep(100);
 			} catch (InterruptedException e) {
@@ -477,8 +477,8 @@ class StartNonLinearAnalysis extends Thread {
 	@Override
 	public synchronized void run() {
 		while (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
-			parent.getView().getController().compose();
-			parent.getView().getDrawingArea().repaint();
+			parent.getView().getControllerJOGL().compose();
+			parent.getView().getDrawingAreaJOGL().display();
 			try {
 				Thread.sleep(100);
 			} catch (InterruptedException e) {

@@ -35,14 +35,14 @@ import java.util.ListIterator;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.ElementLineLoadDraw;
 import br.ufmg.dees.insane.drawJOGL.LoadDraw;
-import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
@@ -52,11 +52,11 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.loads.DomainLoad;
 import br.ufmg.dees.insane.util.loads.DomainLineLoad;
+import br.ufmg.dees.insane.util.loads.DomainLoad;
+import br.ufmg.dees.insane.util.loads.DomainPontualLoad;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.Loading;
-import br.ufmg.dees.insane.util.loads.DomainPontualLoad;
 
 /**
  * The class compose the nodal loads.
@@ -566,7 +566,7 @@ public class ElementLoadsComposer implements Composable {
 	}
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#getLabel()
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#getLabel()
 	 * @return label
 	 */
 	public String getLabel() {
@@ -575,7 +575,7 @@ public class ElementLoadsComposer implements Composable {
 	}
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#getVisualizable()
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#getVisualizable()
 	 * @return visualizable
 	 */
 	public Visualizable getVisualizable() {
@@ -584,7 +584,7 @@ public class ElementLoadsComposer implements Composable {
 	}
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#isOn()
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#isOn()
 	 * @return true or false
 	 */
 	public boolean isOn() {
@@ -593,7 +593,7 @@ public class ElementLoadsComposer implements Composable {
 	}
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#setIsOn(boolean)
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#setIsOn(boolean)
 	 * @param isOn true or false
 	 */ 
 	public void setIsOn(boolean isOn) {
@@ -602,7 +602,7 @@ public class ElementLoadsComposer implements Composable {
 	}
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#setVisualizable(br.ufmg.dees.insane.commons.visualizable.Visualizable)
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#setVisualizable(br.ufmg.dees.insane.commons.visualizable.Visualizable)
 	 * @param visualizable visualizable
 	 */
 	public void setVisualizable(Visualizable visualizable) {

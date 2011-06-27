@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.crossSection.view;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 
 
 /**

@@ -27,8 +27,8 @@ package br.ufmg.dees.insane.ui.rich.attributes.view;
 
 import javax.media.opengl.GLCapabilities;
 
-import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
 
 /**

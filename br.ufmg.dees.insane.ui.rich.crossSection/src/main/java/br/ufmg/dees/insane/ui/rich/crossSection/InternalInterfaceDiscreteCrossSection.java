@@ -42,24 +42,23 @@ import javax.swing.WindowConstants;
 import javax.swing.event.InternalFrameEvent;
 import javax.swing.event.InternalFrameListener;
 
+import br.ufmg.dees.insane.commons.CmdButton;
+import br.ufmg.dees.insane.commons.CmdCheckBoxMenu;
+import br.ufmg.dees.insane.commons.CmdMenu;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.CmdButton;
-import br.ufmg.dees.insane.commons.view.CmdCheckBoxMenu;
-import br.ufmg.dees.insane.commons.view.CmdMenu;
-import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.command.LastZoomCommand;
+import br.ufmg.dees.insane.commons.command.RedrawCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SelectMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetRotationMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
+import br.ufmg.dees.insane.commons.command.ZoomCommand;
+import br.ufmg.dees.insane.commons.command.ZoomExtentsCommandJOGL;
+import br.ufmg.dees.insane.commons.command.ZoomInJOGLCommand;
+import br.ufmg.dees.insane.commons.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.RedrawCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectMouseCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomAllCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtentsCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.DiscreteCrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
@@ -86,7 +85,7 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	private static final long serialVersionUID = 1L;
 	private Locale currentLocale;
 	private ResourceBundle bundle;
-	private IView view = new DiscreteCrossSectionView(this);
+	private IViewJOGL view = new DiscreteCrossSectionView(this);
 	private JPanel drawArea = new JPanel();
 	private static JToolBar toolBar = new JToolBar();
 	private NumberFormat numberFormat;
@@ -683,14 +682,14 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 	/**
 	 * @return the view
 	 */
-	public IView getView() {
+	public IViewJOGL getView() {
 		return view;
 	}
 
 	/**
 	 * @param view the view to set
 	 */
-	public void setView(IView view) {
+	public void setView(IViewJOGL view) {
 		this.view = view;
 	}
 

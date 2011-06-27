@@ -31,11 +31,11 @@ import java.util.LinkedList;
 
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
-import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -216,7 +216,7 @@ public class ElementValuesComposer implements Composable {
 	 * @param drawable The jogl drawable.
 	 */
 	private void elementValuesDraw(GLAutoDrawable drawable) {
-		if (this.view.getViewState().getElementLoadVisualizable().isOn() && !this.view.getViewState().isInAction()) {
+		if (this.view.getViewStateJOGL().getElementLoadVisualizable().isOn() && !this.view.getViewStateJOGL().isInAction()) {
 //			Draw draw;
 			for (int k = 0; k < this.elementValuesDraw.size(); k++) {
 //				draw = (ElementLoadDraw) elementValuesDraw.get(k);

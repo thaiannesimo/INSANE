@@ -30,8 +30,8 @@ import java.io.Serializable;
 import javax.media.opengl.GLCapabilities;
 import javax.swing.JInternalFrame;
 
-import br.ufmg.dees.insane.drawingAreaJOGL.view.DrawingAreaJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.xyzPlotJOGL.controller.XYZPlotControllerJOGL;
 
 /**
@@ -79,12 +79,6 @@ public class XYZPlotViewJOGL extends IViewJOGL implements Serializable {
 	 */
 	public void setInterface(JInternalFrame par) {
 		this.parent = (InternalInterfaceXYZPlotJOGL) par;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void setCoord(String x, String y) {
-		this.parent.setCoord(x, y);
 	}
 
 	/**

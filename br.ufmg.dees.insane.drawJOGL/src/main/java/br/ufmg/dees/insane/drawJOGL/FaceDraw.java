@@ -40,7 +40,7 @@ import javax.imageio.ImageIO;
 import javax.media.opengl.GL;
 import javax.swing.JOptionPane;
 
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -142,9 +142,9 @@ public class FaceDraw extends Draw {
 	 */
 	private void texture(GL gl){
 		gl.glPixelStorei(GL.GL_UNPACK_ALIGNMENT, 1);
-		// Habilita o modelo de colorização de Gouraud
+		// Habilita o modelo de colorizaï¿½ï¿½o de Gouraud
 		// gl.glShadeModel(GL.GL_SMOOTH);
-		// Comandos de inicialização para textura
+		// Comandos de inicializaï¿½ï¿½o para textura
 		if (pass) {
 			loadImage("madeira.jpg");
 			pass = false;
@@ -153,11 +153,11 @@ public class FaceDraw extends Draw {
 		// Gera identificador de textura
 		idTexture = new int[10];
 		gl.glGenTextures(1, idTexture, 1);
-		// Especifica qual é a textura corrente pelo identificador
+		// Especifica qual ï¿½ a textura corrente pelo identificador
 		gl.glBindTexture(GL.GL_TEXTURE_2D, idTexture[0]);
 		// Envio da textura para OpenGL
 		gl.glTexImage2D(GL.GL_TEXTURE_2D, 0, 3, width, height, 0, GL.GL_BGR, GL.GL_UNSIGNED_BYTE, buffer);
-		// Define os filtros de magnificação e minificação
+		// Define os filtros de magnificaï¿½ï¿½o e minificaï¿½ï¿½o
 		gl.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MIN_FILTER, GL.GL_LINEAR);
 		gl.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MAG_FILTER, GL.GL_LINEAR);
 
@@ -220,12 +220,12 @@ public class FaceDraw extends Draw {
 			JOptionPane.showMessageDialog(null, "Erro na leitura do arquivo " + fileName);
 		}
 
-		// Obtém largura e altura
+		// Obtï¿½m largura e altura
 		width = image.getWidth();
 		height = image.getHeight();
 		// Gera uma nova TextureData...
 		td = new TextureData(0, 0, false, image);
-		// ...e obtém um ByteBuffer a partir dela
+		// ...e obtï¿½m um ByteBuffer a partir dela
 		buffer = (Buffer) td.getBuffer();
 	}
 

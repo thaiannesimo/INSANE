@@ -34,16 +34,13 @@ import java.util.LinkedList;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 import javax.media.opengl.glu.GLU;
-import javax.media.opengl.glu.GLUtessellator;
 
+import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.DeformedShapeDraw;
 import br.ufmg.dees.insane.drawJOGL.DiagramDraw;
 import br.ufmg.dees.insane.drawJOGL.Draw;
-import br.ufmg.dees.insane.drawJOGL.TessellatorCallBackFunction;
-import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -91,7 +88,7 @@ public class DiagramsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void compose() {
-		if (diagramVisualizable.isDiagramOnOff() && !this.view.getViewState().isInAction()) {
+		if (diagramVisualizable.isDiagramOnOff() && !this.view.getViewStateJOGL().isInAction()) {
 			diagramCompose();
 		}
 	}

@@ -29,8 +29,8 @@ import java.awt.Color;
 import java.io.Serializable;
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.commons.visualizable.AxisVisualizable;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 
 /**
  * A class representing the state of the model.

@@ -29,16 +29,17 @@ import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
+
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DrawBuildedUpBeamCommand;
+import br.ufmg.dees.insane.commons.command.DrawBuildedUpFrameCommand;
+import br.ufmg.dees.insane.commons.command.DrawBuildedUpGridCommand;
+import br.ufmg.dees.insane.commons.command.DrawBuildedUpTrussCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawBuildedUpBeamCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawBuildedUpFrameCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawBuildedUpGridCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawBuildedUpTrussCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.FramedStaticLinearInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.InternalInterfaceGeoJOGL;

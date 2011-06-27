@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.controller.MeshJOGLController;

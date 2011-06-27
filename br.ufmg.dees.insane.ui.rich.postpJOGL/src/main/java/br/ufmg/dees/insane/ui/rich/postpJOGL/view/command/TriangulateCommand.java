@@ -30,7 +30,7 @@ import java.util.LinkedList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.computationalGeometry.triangulation.Delaunay;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;

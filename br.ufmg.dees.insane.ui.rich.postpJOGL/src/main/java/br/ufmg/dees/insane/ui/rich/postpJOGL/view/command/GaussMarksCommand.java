@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
@@ -56,7 +56,7 @@ public class GaussMarksCommand implements Command {
 			((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).getDegenerationVisualizable().setIsOn(true);
 			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
 		}
-		parent.getView().getDrawingArea().repaint();
+		parent.getView().getDrawingAreaJOGL().display();
 	}
 
 	/** {@inheritDoc} */

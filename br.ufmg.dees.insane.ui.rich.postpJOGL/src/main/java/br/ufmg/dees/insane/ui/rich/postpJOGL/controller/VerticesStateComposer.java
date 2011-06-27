@@ -35,13 +35,13 @@ import java.util.Locale;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.VertexStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.PointDraw;
-import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.MeshVisualizable;
@@ -286,7 +286,7 @@ public class VerticesStateComposer implements Composable {
 	}
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#getDataStructure()
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#getDataStructure()
 	 * @return heds
 	 */
 	public HalfEdgeDataStructure getDataStructure() {
@@ -295,7 +295,7 @@ public class VerticesStateComposer implements Composable {
 	}
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#isOn()
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#isOn()
 	 * @return true or false
 	 */
 	public boolean isOn() {
@@ -304,14 +304,14 @@ public class VerticesStateComposer implements Composable {
 	}
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#removeAll()
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#removeAll()
 	 */
 	public void removeAll() {
 		// TODO Auto-generated method stub
 	}
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#select(br.ufmg.dees.insane.util.geometry.IPoint3d)
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#select(br.ufmg.dees.insane.util.geometry.IPoint3d)
 	 * @param p ip3d
 	 */
 	public void select(IPoint3d p) {
@@ -319,7 +319,7 @@ public class VerticesStateComposer implements Composable {
 	}
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#setDataStructure(br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure)
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#setDataStructure(br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure)
 	 * @param dataStructure heds
 	 */
 	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
@@ -327,7 +327,7 @@ public class VerticesStateComposer implements Composable {
 	}
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#setIsOn(boolean)
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#setIsOn(boolean)
 	 * @param isOn true or false
 	 */
 	public void setIsOn(boolean isOn) {
@@ -335,7 +335,7 @@ public class VerticesStateComposer implements Composable {
 	}
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable#unSelectAll()
+	 * @see br.ufmg.dees.insane.commons.controller.Composable#unSelectAll()
 	 */
 	public void unSelectAll() {
 		// TODO Auto-generated method stub

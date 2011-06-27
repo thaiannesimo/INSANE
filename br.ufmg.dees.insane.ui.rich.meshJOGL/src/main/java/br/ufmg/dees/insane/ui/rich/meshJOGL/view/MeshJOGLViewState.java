@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.view;
 
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 
 /**
  * A class representing the state of the model.

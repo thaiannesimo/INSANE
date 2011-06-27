@@ -31,9 +31,9 @@ import java.util.LinkedList;
 
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -77,7 +77,7 @@ public class MeshTriangleComposer implements Composable {
 	
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable drawable) {
-		if (!this.view.getViewState().isInAction()) {
+		if (!this.view.getViewStateJOGL().isInAction()) {
 			drawTriangulation(drawable);
 		}
 	}

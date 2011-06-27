@@ -33,9 +33,9 @@ import java.util.LinkedList;
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 
+import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.drawingAreaJOGL.controller.Composable;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -98,7 +98,7 @@ public class ContoursNodalResultsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void compose() {
 		// drawing the nodal plot contours
-		if (this.nodalsPlotContoursState.isContourOnOff() && !this.view.getViewState().isInAction()) {
+		if (this.nodalsPlotContoursState.isContourOnOff() && !this.view.getViewStateJOGL().isInAction()) {
 			this.key = this.nodalsPlotContoursState.getKeyValue();
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
 				contoursNodalResultsCompose();
@@ -107,7 +107,7 @@ public class ContoursNodalResultsComposer implements Composable {
 			}
 		}
 		// drawing the nodal plot contours on deformed shape
-		if (this.nodalsPlotContoursState.isContourMeshStateOnOff() && !this.view.getViewState().isInAction()) {
+		if (this.nodalsPlotContoursState.isContourMeshStateOnOff() && !this.view.getViewStateJOGL().isInAction()) {
 			this.key = this.nodalsPlotContoursState.getKeyValue();
 			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
 				contoursNodalResultsOnMeshStateCompose();

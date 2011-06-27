@@ -52,11 +52,11 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
@@ -661,8 +661,10 @@ public final class GeneralSettingsDialog extends JDialog {
 					vs.setGridIncrements(this.gridwidthField.getValue(), this.gridheightField.getValue(), this.gridheightField.getValue());
 					vs.setGridColor(this.gridColorField.getBackground());
 					vs.setBgcolor(this.backgroundColorField.getBackground());
-					((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingArea().setGridColor(this.gridColorField.getBackground());
-					((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingArea().setGridIncs(this.gridwidthField.getValue(), this.gridheightField.getValue());
+					((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingAreaJOGL().setGridColor(this.gridColorField.getBackground());
+					((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingAreaJOGL().setGridIncX(this.gridwidthField.getValue());
+					((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingAreaJOGL().setGridIncY(this.gridheightField.getValue());
+					((GeneralInternalInterfacePostpJOGL) this.desktop.getDesktop().getAllFrames()[i]).getView().getDrawingAreaJOGL().setGridIncZ(0.5);
 
 					// ((InterfacePostp)this.desktop.getDesktop().getAllFrames()[i]).
 					// interfaceSettingsUpdate();

@@ -55,8 +55,8 @@ public class ShowValuesComand implements Command {
 	
 	public void execute() {
 		try {
-			Point p = parent.getView().getDrawingArea().getViewPoint();
-			parent.getView().getController().select(p);
+			Point p = parent.getView().getDrawingAreaJOGL().getViewPoint();
+			parent.getView().getControllerJOGL().select(p);
 			parent.repaint();
 		} catch (Exception e) {
 			Toolkit.getDefaultToolkit().beep();

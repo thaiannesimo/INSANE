@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InternalNotepad;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 
 /**
@@ -53,14 +52,14 @@ public class ListDataCommand implements Command {
 		Thread r = new Thread() {
 			@Override
 			public void run() {
-				intFrame = ((GeneralInternalInterfacePostpJOGL) (intFrame.getOwner()).getDesktop().getSelectedFrame());
-				InternalNotepad window = new InternalNotepad();
-				window.setParentModelTitle(intFrame.getPostpModel().getLabel());
-				window.setCurrentThread(this);
-				//window.getTextArea().setText(getData(intFrame.getPostpModel()));
-				window.setVisible(true);
-				intFrame.getOwner().addInternalFrame(window);
-				window.load();
+//				intFrame = ((GeneralInternalInterfacePostpJOGL) (intFrame.getOwner()).getDesktop().getSelectedFrame());
+//				INotePad window = new INotePad();
+//				window.setParentModelTitle(intFrame.getPostpModel().getLabel());
+//				window.setCurrentThread(this);
+//				//window.getTextArea().setText(getData(intFrame.getPostpModel()));
+//				window.setVisible(true);
+//				intFrame.getOwner().addInternalFrame(window);
+//				window.load();
 			}
 		};
 		r.start();

@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.view;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.drawingAreaJOGL.view.ViewStateJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Projection;
 

@@ -38,14 +38,14 @@ import javax.swing.JMenu;
 import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
+import br.ufmg.dees.insane.commons.CmdButton;
+import br.ufmg.dees.insane.commons.CmdMenu;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.view.CmdButton;
-import br.ufmg.dees.insane.commons.view.CmdMenu;
-import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.ui.rich.solution.view.SolutionView;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
@@ -57,7 +57,7 @@ import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
 public class InternalInterfaceSolution extends InsaneInternalInterface {
 
 	private static final long serialVersionUID = 1L;
-	private IView view = new SolutionView(this);
+	private IViewJOGL view = new SolutionView(this);
 	private Locale currentLocale;
 
 	// Commands
@@ -244,13 +244,13 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
 	/** {@inheritDoc} */
 	@Override
-	public IView getView() {
+	public IViewJOGL getView() {
 		return view;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public void setView(IView view) {
+	public void setView(IViewJOGL view) {
 		this.view = view;
 	}
 

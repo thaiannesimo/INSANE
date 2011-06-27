@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.ui.rich.solution.view;
 import java.awt.Color;
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.commons.view.ViewState;
+import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 
 /**
  * A class representing the state of the model.
@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.commons.view.ViewState;
  * @see postp.DrawingArea
  * @since april 2005
  */
-public class SolutionViewState extends ViewState implements Serializable {
+public class SolutionViewState extends ViewStateJOGL implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -47,7 +47,7 @@ public class SolutionViewState extends ViewState implements Serializable {
 	public SolutionViewState() {
 		super.setBgcolor(Color.BLACK);
 		super.setGridColor(Color.GRAY);
-		super.setGridIncrements(0.5, 0.5);
+		super.setGridIncrements(0.5, 0.5, 0.5);
 		super.setSnap(false);
 		super.setGrid(false);
 	}

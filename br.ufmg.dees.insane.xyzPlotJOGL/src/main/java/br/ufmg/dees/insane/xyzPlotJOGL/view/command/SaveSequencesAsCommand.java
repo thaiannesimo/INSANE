@@ -33,8 +33,8 @@ import java.io.ObjectOutputStream;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
+import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.FileSave;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.InternalInterfaceXYZPlotJOGL;
@@ -75,7 +75,7 @@ public class SaveSequencesAsCommand implements Command {
 			if ((this.parent).getModel() != null) {
 				validFile = false;
 				while (!validFile) {
-					fileChooser.setCurrentDirectory(new File((this.parent).getView().getViewState().getPath()));
+					fileChooser.setCurrentDirectory(new File((this.parent).getView().getViewStateJOGL().getPath()));
 					fileChooser.setDialogTitle("Save as");
 					int retVal = fileChooser.showSaveDialog(parent);
 					if (retVal == JFileChooser.APPROVE_OPTION) {
@@ -96,7 +96,7 @@ public class SaveSequencesAsCommand implements Command {
 						}
 						// Checks if the file exists
 						if (fileChooser.getSelectedFile().exists()) {
-							if ((this.parent).getView().getViewState().getPath().equals(fileChooser.getSelectedFile().getPath())) {
+							if ((this.parent).getView().getViewStateJOGL().getPath().equals(fileChooser.getSelectedFile().getPath())) {
 								validFile = true;
 							} else {
 								int value = 10;
@@ -112,9 +112,9 @@ public class SaveSequencesAsCommand implements Command {
 						return;
 					}
 				}
-				if ((this.parent).getView().getViewState().getName().equals("untitled.seqs")) {
-					(this.parent).getView().getViewState().setName(fileChooser.getSelectedFile().getName());
-				}
+//				if ((this.parent).getView().getViewStateJOGL().getName().equals("untitled.seqs")) {
+//					(this.parent).getView().getViewStateJOGL().setName(fileChooser.getSelectedFile().getName());
+//				}
 				save();
 			}
 		}

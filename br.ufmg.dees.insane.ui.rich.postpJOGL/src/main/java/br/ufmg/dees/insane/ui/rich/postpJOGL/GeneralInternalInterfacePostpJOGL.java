@@ -31,7 +31,6 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.geom.Rectangle2D;
 import java.text.NumberFormat;
@@ -54,44 +53,40 @@ import javax.swing.WindowConstants;
 import javax.swing.event.InternalFrameEvent;
 import javax.swing.event.InternalFrameListener;
 
+import br.ufmg.dees.insane.commons.CmdButton;
+import br.ufmg.dees.insane.commons.CmdCheckBoxMenu;
+import br.ufmg.dees.insane.commons.CmdMenu;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.CascadeViewCommand;
 import br.ufmg.dees.insane.commons.command.CloseCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
-import br.ufmg.dees.insane.commons.command.SelectCommand;
-import br.ufmg.dees.insane.commons.command.SetScaleMouseCommand;
-import br.ufmg.dees.insane.commons.command.SetSpinMouseCommand;
+import br.ufmg.dees.insane.commons.command.DrawingAreaSetttingsCommand;
+import br.ufmg.dees.insane.commons.command.LastZoomCommand;
+import br.ufmg.dees.insane.commons.command.LimitsDialogCommand;
+import br.ufmg.dees.insane.commons.command.SelectCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetMoveMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetPlanXYCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetPlanXZCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetPlanYZCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetRotationMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetRotationXCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetRotationYCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetRotationZCommandJOGL;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
+import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
+import br.ufmg.dees.insane.commons.command.ZoomCommand;
+import br.ufmg.dees.insane.commons.command.ZoomExtentsCommandJOGL;
+import br.ufmg.dees.insane.commons.command.ZoomInJOGLCommand;
+import br.ufmg.dees.insane.commons.command.ZoomOutJOGLCommand;
+import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.view.CmdButton;
-import br.ufmg.dees.insane.commons.view.CmdCheckBoxMenu;
-import br.ufmg.dees.insane.commons.view.CmdMenu;
-import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.DrawingAreaSetttingsCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.LastZoomCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.LimitsDialogCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SelectCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetMoveMouseCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPerspectiveCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPerspectiveSECommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPerspectiveSWCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanXYCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanXZCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetPlanYZCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationMouseCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationXCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationYCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.SetRotationZCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomAllCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomExtentsCommandJOGL;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomInJOGLCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomOutJOGLCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.command.ZoomWheelCommand;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.controller.PostpJOGLController;
@@ -156,7 +151,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 
 	private Locale currentLocale;
 	private InsaneProperties properties = new InsaneProperties();
-	private IView view = new PostpJOGLView(this);
+	private IViewJOGL view = new PostpJOGLView(this);
 	private JPanel drawArea = new JPanel();
 	//private ParserHalfEdge parser;
 	private ArrayList<HalfEdgeDataStructure> halfEdgeModelList;
@@ -213,9 +208,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 	private final Command moveCmd = new MoveCommand(this);
 	private final Command viewGlobalAxisCmd = new ViewGlobalAxisCommand(this);
 	private final Command viewLocalAxisCmd = new ViewLocalAxisCommand(this);
-	private final Command setScaleMouseCmd = new SetScaleMouseCommand(this);
 	private final Command setRotationMouseCmd = new SetRotationMouseCommandJOGL(this);
-	private final Command setSpinMouseCmd = new SetSpinMouseCommand(this);
 	private final Command setMoveMouseCmd = new SetMoveMouseCommandJOGL(this);
 
 	// Selection commands
@@ -489,7 +482,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 		setDefault();
 
 		((PostpJOGLView) this.view).getDrawingAreaJOGL().setRightClickedCommand(new PopUpCommand(this));
-		((PostpJOGLView) this.view).getDrawingAreaJOGL().setClickedCommand(new SelectCommand(this));
+		((PostpJOGLView) this.view).getDrawingAreaJOGL().setClickedCommand(new SelectCommandJOGL(this));
 		((PostpJOGLView) this.view).getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
 		// ((PostpJOGLView)this.view).getDrawingAreaJOGL().setMouseWheelDraggedCmd(new
 		// SetWheelMoveMouseCommand(this));
@@ -1400,20 +1393,6 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 		mouseToolBar.removeAll();
 		mouseToolBar.setFloatable(true);
 
-		mouseToolBar.add(scaleButton);
-		setDimensionButtons(scaleButton);
-		scaleButton.setToolTipText("Scale");
-		scaleButton.setCommand(setScaleMouseCmd);
-		scaleButton.removeListeners();
-		scaleButton.addActionListener(this);
-
-		mouseToolBar.add(spinButton);
-		setDimensionButtons(spinButton);
-		spinButton.setToolTipText("Spin");
-		spinButton.setCommand(setSpinMouseCmd);
-		spinButton.removeListeners();
-		spinButton.addActionListener(this);
-
 		mouseToolBar.add(rotationButton);
 		setDimensionButtons(rotationButton);
 		rotationButton.setToolTipText("Rotate");
@@ -2082,7 +2061,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 
 	/** {@inheritDoc} */
 	@Override
-	public IView getView() {
+	public IViewJOGL getView() {
 		return view;
 	}
 

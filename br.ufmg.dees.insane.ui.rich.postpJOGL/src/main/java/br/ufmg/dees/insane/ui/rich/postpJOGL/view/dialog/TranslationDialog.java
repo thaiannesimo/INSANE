@@ -47,7 +47,7 @@ import javax.swing.JSeparator;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.drawingAreaJOGL.view.IViewJOGL;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
@@ -326,7 +326,7 @@ public class TranslationDialog extends JDialog {
 		if (this.intFrame.getOwner().getDesktop().getSelectedFrame() instanceof GeneralInternalInterfacePostpJOGL) {
 			GeneralInternalInterfacePostpJOGL currentIntFrame = (GeneralInternalInterfacePostpJOGL) this.intFrame.getOwner().getDesktop().getSelectedFrame();
 			((IViewJOGL) currentIntFrame.getView()).getControllerJOGL().compose();
-			currentIntFrame.getView().getDrawingArea().setZoom(((PostpViewStateJOGL) ((IViewJOGL) currentIntFrame.getView()).getViewStateJOGL()).getLimits());
+			currentIntFrame.getView().getDrawingAreaJOGL().setZoom(((PostpViewStateJOGL) ((IViewJOGL) currentIntFrame.getView()).getViewStateJOGL()).getLimits());
 			((IViewJOGL) currentIntFrame.getView()).getControllerJOGL();
 		}
 	}
