@@ -1,0 +1,603 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.commons.controller;
+
+import java.awt.Point;
+import java.awt.geom.Point2D;
+import java.awt.geom.Rectangle2D;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+import javax.media.opengl.GLAutoDrawable;
+
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.geometry.Arc;
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.CubicCurve;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
+
+/**
+ * A interface defining a model controller.
+ * 
+ * @author Penna, Samuel & Pitangueira, Roque & Cordeiro, Débora & Vilela, Carlos
+ * @since april 2005
+ * @version fev 2009
+ */
+public abstract class ControllerJOGL {
+
+	private IViewJOGL view;
+	private ArrayList<Composable> composers = new ArrayList<Composable>();
+	private ArrayList<Object> selections = new ArrayList<Object>();
+	private Vertex barycenter = new Vertex("", new IPoint3d(0.0, 0.0, 0.0));
+	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
+
+	private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
+	private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
+	private ArrayList<Face> selectedFacesList = new ArrayList<Face>();
+
+	/**
+	 * Initialize all composers of this controller.
+	 */
+	public abstract void init();
+
+	/**
+	 * Adds a Draw to the draws list and the necessary part to the model.
+	 * @param obj The object to be added
+	 */
+	public abstract void add(Object obj);
+
+	/**
+	 * Receives a Draw object and removes it from the draws list and removes the referent part of
+	 * the model.
+	 * @param obj The object to be removed
+	 */
+	public abstract void remove(Object obj);
+
+	/**
+	 * Remove all items from the draws list and the model.
+	 */
+	public abstract void removeAll();
+
+	/**
+	 * Removes all the selected draw in the list and the referent part of the model.
+	 * @return The list of selected draws
+	 */
+	public abstract List<ArrayList<Object>> removeSelection();
+
+	/**
+	 * Returns true if there is any selected draw in the list.
+	 * @return true if there is any selected draw in the list
+	 */
+	public abstract boolean isSelected();
+
+	/**
+	 * Returns the draw that contains the given point.
+	 * @param po The given point
+	 * @return The draw that contains the given point
+	 */
+	public abstract Object get(Point2D po);
+
+	/**
+	 * Selects a draw that contains the given point.
+	 * @param p The given point
+	 */
+	public void select(Point p) {
+		Iterator<Composable> it = this.composers.iterator();
+		while (it.hasNext()) {
+			it.next().select(p);
+		}
+	}
+
+	/**
+	 * Selects a draw that contains the given point.
+	 * @param p The given point
+	 */
+	public void select(IPoint3d p) {
+		Iterator<Composable> it = this.composers.iterator();
+		while (it.hasNext()) {
+			it.next().select(p);
+		}
+	}
+
+	/**
+	 * Selects all draw in the draws list.
+	 */
+	public void selectAll() {
+		Iterator<Composable> it = this.composers.iterator();
+		while (it.hasNext()) {
+			it.next().selectAll();
+		}
+	}
+
+	/**
+	 * Deselects all draw in the draws list.
+	 */
+	public void deSelectAll() {
+		Iterator<Composable> it = this.composers.iterator();
+		while (it.hasNext()) {
+			it.next().deSelectAll();
+		}
+	}
+
+	/**
+	 * Returns true if some draw of the list contains the given point.
+	 * @param p3d The given point
+	 * @return true if some draw of the list contains the given point
+	 */
+	public boolean contains(IPoint3d p3d) {
+		boolean b = false;
+		Iterator<Composable> it = composers.iterator();
+		while (it.hasNext()) {
+			it.next().contains(p3d);
+		}
+		return b;
+	}
+
+	//public synchronized void display(GLAutoDrawable dr) {
+	
+	/**
+	 * Creates all drawings necessary to display the model.
+	 */
+	public synchronized void compose() {
+		Iterator<Composable> it = composers.iterator();
+		while (it.hasNext()) {
+			Composable composable = it.next();
+			if (composable.getVisualizable().isOn()) {
+				composable.compose();
+			}
+		}
+	}
+
+	/**
+	 * Draw the composed model - The draws list.
+	 * @param dr The JOGL Graphics.
+	 */
+	public synchronized void display(GLAutoDrawable dr) {
+		Iterator<Composable> it = composers.iterator();
+		while (it.hasNext()) {
+			Composable composable = it.next();
+			if (composable.getVisualizable().isOn()) {
+				composable.display(dr);
+			}
+		}
+	}
+
+	/**
+	 * Fits the space to the drawing boundaries.
+	 */
+	public void fit() {
+//		Rectangle2D.Double limits = findMinMax();
+//		limits.x = limits.x - 0.15 * limits.getWidth();
+//		limits.y = limits.y - 0.15 * limits.getHeight();
+//		limits.width = 1.15 * limits.width;
+//		limits.height = 1.15 * limits.height;
+//		this.view.getViewState().setLimits(limits);
+//		this.view.getDrawingArea().setZoom(limits);
+		
+		
+		ArrayList<IPoint3d> pointsList = this.getAllPointsList();
+		
+		double maxX = calculeMaxX(pointsList);
+		double minX = calculeMinX(pointsList);
+		double maxY = calculeMaxY(pointsList);
+		double minY = calculeMinY(pointsList);
+		double maxZ = calculeMaxZ(pointsList);
+		double minZ = calculeMinZ(pointsList);
+		
+		//sets the appropriate scale
+		double limX = 1 + 1.05 * Math.abs(maxX - minX);
+		double limY = 1 + 1.05 * Math.abs(maxY - minY);
+		double limZ = 50 + 1.05 * Math.abs(maxZ - minZ);
+		double oX = 1.05 * maxX - limX / 2.0;
+		double oY = 1.05 * maxY - limY / 2.0;
+		double oZ = 1.05 * maxZ - limZ / 2.0;
+
+		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
+		this.view.getViewStateJOGL().setLimitsHasChanged(true);
+		
+	}
+
+	/**
+	 * @return The limits of the model
+	 */
+	public abstract Rectangle2D.Double findMinMax();
+
+	/**
+	 * Returns the list of a draw selected.
+	 * @return The list of a draw selected.
+	 */
+	public ArrayList<Object> getSelection() {
+		return this.selections;
+	}
+
+	/**
+	 * Returns the location of a draw that contains the given point.
+	 * @param p The given point
+	 * @return The location of a draw that contains the given point.
+	 */
+	public abstract Point pick(Point p);
+
+	/**
+	 * Returns the location of the barycenter of the model.
+	 * @return The location of the barycenter of the model.
+	 */
+	public abstract Vertex computeBarycenter();
+
+	/**
+	 * Gets the location of the barycenter of the model.
+	 * @return The location of the barycenter of the model.
+	 */
+	public Vertex getBarycenter() {
+		return this.barycenter;
+	}
+
+	/**
+	 * Sets the location of the barycenter of the model.
+	 * @param barycenter The location of the barycenter of the model.
+	 */
+	public void setBarycenter(Vertex barycenter) {
+		this.barycenter = barycenter;
+	}
+
+	/**
+	 * Clears all composers of the controller.
+	 */
+	public void clearComposers() {
+		this.composers.clear();
+	}
+
+	/**
+	 * adds a composer into the controller.
+	 * @param c The composer to be added
+	 */
+	public void addComposer(Composable c) {
+		this.composers.add(c);
+	}
+
+	/**
+	 * Removes a composer from the controller.
+	 * @param label The composer label
+	 */
+	public void removeComposer(String label) {
+		Composable composable;
+		Iterator<Composable> it = composers.iterator();
+		while (it.hasNext()) {
+			composable = it.next();
+			if (composable.getLabel().trim().equals(label)) {
+				composers.remove(composable);
+			}
+		}
+	}
+
+	/**
+	 * Gets the view of the controller.
+	 * @return The view of the controller
+	 */
+	public IViewJOGL getView() {
+		return view;
+	}
+
+	/**
+	 * Sets the view of the controller.
+	 * @param view The view of to be set
+	 */
+	public void setView(IViewJOGL view) {
+		this.view = view;
+	}
+
+	/**
+	 * Gets a composer.
+	 * @param label The composer label
+	 * @return The composer with the given label
+	 */
+	public Composable getComposer(String label) {
+		Composable composable;
+		Iterator<Composable> it = composers.iterator();
+		while (it.hasNext()) {
+			composable = it.next();
+			if (composable.getLabel().trim().equals(label)) {
+				return composable;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Gets all the composers of the controller.
+	 * @return A list with all the composers of the controller
+	 */
+	public ArrayList<Composable> getComposers() {
+		return composers;
+	}
+
+	/**
+	 * Sets all the composers of the controller.
+	 * @param composers A list with all the composers to be set
+	 */
+	public void setComposers(ArrayList<Composable> composers) {
+		this.composers = composers;
+	}
+
+	/**
+	 * @return the selections
+	 */
+	public ArrayList<Object> getSelections() {
+		return selections;
+	}
+
+	/**
+	 * @param selections the selections to set
+	 */
+	public void setSelections(ArrayList<Object> selections) {
+		this.selections = selections;
+	}
+
+	/**
+	 * @return the dataStructure
+	 */
+	public HalfEdgeDataStructure getDataStructure() {
+		return dataStructure;
+	}
+
+	/**
+	 * @param dataStructure the dataStructure to set
+	 */
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+		this.dataStructure = dataStructure;
+
+		Iterator<Composable> it = composers.iterator();
+		while (it.hasNext()) {
+			Composable composable = it.next();
+			if (composable.getVisualizable().isOn()) {
+				composable.setDataStructure(dataStructure);
+			}
+		}
+	}
+
+	/**
+	 * @return the list of selected vertices
+	 */
+	public ArrayList<Vertex> getSelectedVerticesList() {
+		return selectedVerticesList;
+	}
+
+	/**
+	 * @param selectedVerticesList the list of selected vertices to set
+	 */
+	public void setSelectedVerticesList(ArrayList<Vertex> selectedVerticesList) {
+		this.selectedVerticesList = selectedVerticesList;
+	}
+
+	/**
+	 * @return the list of selected edges
+	 */
+	public ArrayList<Edge> getSelectedEdgesList() {
+		return selectedEdgesList;
+	}
+
+	/**
+	 * @param selectedEdgesList the list of selected edges to set
+	 */
+	public void setSelectedEdgesList(ArrayList<Edge> selectedEdgesList) {
+		this.selectedEdgesList = selectedEdgesList;
+	}
+
+	/**
+	 * @return the list of selected faces
+	 */
+	public ArrayList<Face> getSelectedFacesList() {
+		return selectedFacesList;
+	}
+
+	/**
+	 * @param selectedFacesList the list of selected faces to set
+	 */
+	public void setSelectedFacesList(ArrayList<Face> selectedFacesList) {
+		this.selectedFacesList = selectedFacesList;
+	}
+	
+	/**
+	 * This method gets all the points.
+	 * @return pointsList the list
+	 */
+	public ArrayList<IPoint3d> getAllPointsList() {
+		ArrayList<IPoint3d> pointsList = new ArrayList<IPoint3d>();
+
+		for (int i = 0; i < this.getDataStructure().getEdgesList().size(); i++) {
+			Edge edge = this.getDataStructure().getEdgesList().get(i);
+
+			if (edge.getShapeCurve() != null) {
+				if (edge.getShapeCurve() instanceof Circle) {
+
+					IPoint3d pCenter = ((Circle) edge.getShapeCurve()).getCenter();
+					double r = ((Circle) edge.getShapeCurve()).getRadius();
+
+					pointsList.add(pCenter);
+					pointsList.add(new IPoint3d(pCenter.getX() - r, pCenter.getY(), pCenter.getZ()));
+					pointsList.add(new IPoint3d(pCenter.getX(), pCenter.getY() + r, pCenter.getZ()));
+					pointsList.add(new IPoint3d(pCenter.getX() + r, pCenter.getY(), pCenter.getZ()));
+					pointsList.add(new IPoint3d(pCenter.getX(), pCenter.getY() - r, pCenter.getZ()));
+
+				} else {
+
+					if (edge.getShapeCurve() instanceof Arc) {
+						pointsList.add(((Arc) edge.getShapeCurve()).getStart());
+						pointsList.add(((Arc) edge.getShapeCurve()).getEnd());
+						pointsList.add(((Arc) edge.getShapeCurve()).getCenter());
+						pointsList.add(((Arc) edge.getShapeCurve()).getAuxiliarPoints()[((Arc) edge.getShapeCurve()).getAuxiliarPoints().length / 2]);
+					}
+
+					if (edge.getShapeCurve() instanceof QuadraticCurve) {
+						pointsList.add(((QuadraticCurve) edge.getShapeCurve()).getPIni());
+						pointsList.add(((QuadraticCurve) edge.getShapeCurve()).getPEnd());
+						pointsList.add(((QuadraticCurve) edge.getShapeCurve()).getControlPoint());
+
+					}
+
+					if (edge.getShapeCurve() instanceof CubicCurve) {
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getPIni());
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getPEnd());
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getControlPoint1());
+						pointsList.add(((CubicCurve) edge.getShapeCurve()).getControlPoint2());
+
+					}
+				}
+			}
+					
+			}
+		
+		for (int i = 0; i < this.getDataStructure().getVerticesList().size(); i++) {
+			if (!pointsList.contains(this.getDataStructure().getVerticesList().get(i).getCoords())) {
+				pointsList.add(this.getDataStructure().getVerticesList().get(i).getCoords());	
+			}
+		}
+					
+		return pointsList;
+	}
+	
+	
+	/**
+	 * Calculates the maxX. 
+	 * @param pointList the points list.
+	 * @return maxX the maximum x.
+	 */
+	public double calculeMaxX(ArrayList<IPoint3d> pointList) {
+		double maxX = pointList.get(0).getX();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getX() >= maxX) {
+
+				maxX = pointList.get(i).getX();
+
+			} //end of if
+		} // end of for
+		return maxX;
+	} // end of cauculeMaxX
+	
+	/**
+	 * Calculates the maxY. 
+	 * @param pointList the points list.
+	 * @return maxY the maximum y.
+	 */
+	public double calculeMaxY(ArrayList<IPoint3d> pointList) {
+		double maxY = pointList.get(0).getY();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getY() >= maxY) {
+
+				maxY = pointList.get(i).getY();
+
+			} //end of if
+		} // end of for
+		return maxY;
+	} // end of cauculeMaxY
+	
+	/**
+	 * Calculates the maxZ. 
+	 * @param pointList the points list.
+	 * @return maxZ the maximum z.
+	 */
+	public double calculeMaxZ(ArrayList<IPoint3d> pointList) {
+		double maxZ = pointList.get(0).getZ();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getZ() >= maxZ) {
+
+				maxZ = pointList.get(i).getZ();
+
+			} //end of if
+		} // end of for
+		return maxZ;
+	} // end of cauculeMaxZ
+	
+	
+	
+	/**
+	 * Calculates the minX. 
+	 * @param pointList the points list.
+	 * @return minX the minimum x.
+	 */
+	public double calculeMinX(ArrayList<IPoint3d> pointList) {
+		double minX = pointList.get(0).getX();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getX() <= minX) {
+
+				minX = pointList.get(i).getX();
+
+			} //end of if
+		} // end of for
+		
+		return minX;
+	} // end of cauculeMinX
+	
+	/**
+	 * Calculates the minY. 
+	 * @param pointList the points list.
+	 * @return minY the minimum y.
+	 */
+	public double calculeMinY(ArrayList<IPoint3d> pointList) {
+		double minY = pointList.get(0).getY();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getY() <= minY) {
+
+				minY = pointList.get(i).getY();
+
+			} //end of if
+		} // end of for
+		
+		return minY;
+	} // end of cauculeMinY
+	
+	/**
+	 * Calculates the minZ. 
+	 * @param pointList the points list.
+	 * @return minZ the minimum z.
+	 */
+	public double calculeMinZ(ArrayList<IPoint3d> pointList) {
+		double minZ = pointList.get(0).getZ();
+		for (int i = 0; i < pointList.size(); i++) {
+
+			if (pointList.get(i).getZ() <= minZ) {
+
+				minZ = pointList.get(i).getZ();
+
+			} //end of if
+		} // end of for
+		
+		return minZ;
+	} // end of cauculeMinZ
+
+
+}
