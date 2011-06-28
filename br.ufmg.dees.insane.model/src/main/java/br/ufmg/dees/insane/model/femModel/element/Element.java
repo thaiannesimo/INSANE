@@ -31,6 +31,8 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.TreeSet;
 
+import org.netlib.util.doubleW;
+
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PlaneShell;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
@@ -675,13 +677,14 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach 
 	 * @return The number of degrees of freedom.
 	 */
 	public int getNumberOfDegreesOfFreedom() {
-		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
-		int ndf = 0;
-		while (nds.hasNext()) {
-			Node node = (Node) nds.next();
-			ndf += node.getNumberOfDegreesOfFreedom();
-		}
-		return ndf;
+//		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+//		int ndf = 0;
+//		while (nds.hasNext()) {
+//			Node node = (Node) nds.next();
+//			ndf += node.getNumberOfDegreesOfFreedom();
+//		}
+//		return ndf;
+		return this.getAnalysisModel().getNumberOfDOF(this.getIncidence().size());
 	}
 
 	/**
@@ -1121,6 +1124,46 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach 
 		for (int i = 0; i < allValues.getNumRow(); i++) {
 			ArrayList<Double> a = allValues.getRow(i);
 			IVector extrapolated = extrapolatesToNodes(coords, a);
+			values.setRow(i, extrapolated);
+		}
+		return values;
+	}
+	
+	/**
+	 * Return the IMatrix containing the Extrapolated damage Variables in all element nodes. This
+	 * method places all Extrapolated damage Variables at each node in one column of output
+	 * matrix.
+	 * 
+	 * @return nodalDamageVar The Extrapolated damage Variables in all element nodes.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IMatrix getExtrapolatedNodalPointDamageVariables() throws Exception {
+		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
+		IMatrix allValues = new IMatrix(((IVector)this.degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize(), this.degenerations.size());
+		for (int i = 0; i < this.degenerations.size(); i++) {
+			Degeneration dg = (this.degenerations.get(i));
+			coords.add(dg.getRepresentation().getNaturalcoords());
+			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES);
+			for (int j = 0; j < iv.getSize(); j++) {
+				allValues.setElement(j, i, iv.getElement(j));
+			}
+		}
+		IMatrix values = new IMatrix(((IVector)this.degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize(), this.incidence.size());
+		for (int i = 0; i < allValues.getNumRow(); i++) {
+			ArrayList<Double> a = allValues.getRow(i);
+			IVector extrapolated = extrapolatesToNodes(coords, a);
+			double[] normalizing = new double[extrapolated.getSize()];
+			for(int cont = 0; cont< extrapolated.getSize();cont++){
+				double value = extrapolated.getElement(cont);
+				if(value>1.0){
+					value = 1.0;
+				}
+				if(value<0.0){
+					value = 0.0;
+				}
+				normalizing[cont] = value;
+			}
+			extrapolated = new IVector(normalizing);
 			values.setRow(i, extrapolated);
 		}
 		return values;

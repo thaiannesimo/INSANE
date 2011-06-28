@@ -95,6 +95,11 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
 	}
 
 	/** {@inheritDoc} */
+	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
+		return e;
+	}
+	
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		e.setElement(0, 0, e.getElement(0, 0) * gps.getArea());

@@ -101,7 +101,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Concrete;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
@@ -2174,6 +2173,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 		ArrayList<String> incidence;
 		StringPointValues intVar = new StringPointValues();
 		StringPointValues intDualVar = new StringPointValues();
+		StringPointValues damageVar = new StringPointValues();
 		ProblemDriver prbDriver = ProblemDriver.createInstance((String) this.heModel.getValue("ProblemDriver"));
 		try {
 			String text;
@@ -2861,100 +2861,11 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							solid.setValue("AnalysisModel", text);
-							
-//							if (text.equals("TimoshenkoSpaceFrame")) {
-//								solid.setValue("AnalysisModel", "TimoshenkoSpaceFrame");
-//							} else if (text.equals("EulerSpaceFrame")) {
-//								solid.setValue("AnalysisModel", "EulerSpaceFrame");
-//							} else if (text.equals("Axisymmetric")) {
-//								solid.setValue("AnalysisModel", "Axisymmetric");
-//							} else if (text.equals("PlaneStress")) {
-//								solid.setValue("AnalysisModel", "PlaneStress");
-//							} else if (text.equals("PlaneStressMicroplane")) {
-//								solid.setValue("AnalysisModel", "PlaneStressMicroplane");
-//							} else if (text.equals("PlaneStressMfree")) {
-//								solid.setValue("AnalysisModel", "PlaneStressMfree");
-//							} else if (text.equals("PlaneStrain")) {
-//								solid.setValue("AnalysisModel", "PlaneStrain");
-//							} else if (text.equals("PlaneStrainSmearedCracking")) {
-//								solid.setValue("AnalysisModel", "PlaneStrainSmearedCracking");
-//							} else if (text.equals("ReissnerMindlinPlate")) {
-//								solid.setValue("AnalysisModel", "ReissnerMindlinPlate");
-//							} else if (text.equals("Heterosis")) {
-//								solid.setValue("AnalysisModel", "Heterosis");
-//							} else if (text.equals("MZCKirchhoffPlate")) {
-//								solid.setValue("AnalysisModel", "MZCKirchhoffPlate");
-//							} else if (text.equals("BFSKirchhoffPlate")) {
-//								solid.setValue("AnalysisModel", "BFSKirchhoffPlate");
-//							} else if (text.equals("CKZKirchhoffPlate")) {
-//								solid.setValue("AnalysisModel", "CKZKirchhoffPlate");
-//							} else if (text.equals("CowperKirchhoffPlate")) {
-//								solid.setValue("AnalysisModel", "CowperKirchhoffPlate");
-//							} else if (text.equals("PolarPlaneStrain")) {
-//								solid.setValue("AnalysisModel", "PolarPlaneStrain");
-//							} else if (text.equals("PolarPlaneStress")) {
-//								solid.setValue("AnalysisModel", "PolarPlaneStress");
-//							} else if (text.equals("PolarPlaneStressMicroplane")) {
-//								solid.setValue("AnalysisModel", "PolarPlaneStressMicroplane");
-//							} else if (text.equals("PolarPlaneStrainMicroplane")) {
-//								solid.setValue("AnalysisModel", "PolarPlaneStrainMicroplane");
-//							} else if (text.equals("StretchPolarPlaneStressMicroplane")) {
-//								solid.setValue("AnalysisModel", "StretchPolarPlaneStressMicroplane");
-//							} else if (text.equals("StretchPolarPlaneStrainMicroplane")) {
-//								solid.setValue("AnalysisModel", "StretchPolarPlaneStrainMicroplane");
-//							} else if (text.equals("StretchPolarPlaneStress")) {
-//								solid.setValue("AnalysisModel", "StretchPolarPlaneStress");
-//							} else if (text.equals("StretchPolarPlaneStrain")) {
-//								solid.setValue("AnalysisModel", "StretchPolarPlaneStrain");
-//							} else if (text.equals("LineStretch")) {
-//								solid.setValue("AnalysisModel", "LineStretch");
-//							} else if (text.equals("PlaneTruss")) {
-//								solid.setValue("AnalysisModel", "PlaneTruss");
-//							} else if (text.equals("Beam")) {
-//								solid.setValue("AnalysisModel", "Beam");
-//							} else if (text.equals("Grid")) {
-//								solid.setValue("AnalysisModel", "Grid");
-//							} else if (text.equals("PlaneFrame")) {
-//								solid.setValue("AnalysisModel", "PlaneFrame");
-//							} else if (text.equals("SpaceTruss")) {
-//								solid.setValue("AnalysisModel", "SpaceTruss");
-//							} else if (text.equals("SpaceFrame")) {
-//								solid.setValue("AnalysisModel", "SpaceFrame");
-//							} else if (text.equals("Solid")) {
-//								solid.setValue("AnalysisModel", "Solid");
-//							} else if (text.equals("Line_1D")) {
-//								solid.setValue("AnalysisModel", "Line_1D");
-//							} else if (text.equals("Line_2D")) {
-//								solid.setValue("AnalysisModel", "Line_2D");
-//							} else if (text.equals("Line_3D")) {
-//								solid.setValue("AnalysisModel", "Line_3D");
-//							} else if (text.equals("ReissnerMindlinPlaneShell")) {
-//								solid.setValue("AnalysisModel", "ReissnerMindlinPlaneShell");
-//							} else if (text.equals("DiscreteKirchhoffQuadrilateralShell")) {
-//								solid.setValue("AnalysisModel", "DiscreteKirchhoffQuadrilateralShell");
-//							} else if (text.equals("DiscreteKirchhoffTriangularShell")) {
-//								solid.setValue("AnalysisModel", "DiscreteKirchhoffTriangularShell");
-//							} else if (text.equals("MZCPlaneShell")) {
-//								solid.setValue("AnalysisModel", "MZCPlaneShell");
-//							} else if (text.equals("CKZPlaneShell")) {
-//								solid.setValue("AnalysisModel", "CKZPlaneShell");
-//							} else if (text.equals("DiscreteKirchhoffQuadrilateralPlate")) {
-//								solid.setValue("AnalysisModel", "DiscreteKirchhoffQuadrilateralPlate");
-//							} else if (text.equals("DiscreteKirchhoffTriangularPlate")) {
-//								solid.setValue("AnalysisModel", "DiscreteKirchhoffTriangularPlate");
-//							} else if (text.equals("HeatTransfer_1D")) {
-//								solid.setValue("AnalysisModel", "HeatTransfer_1D");
-//							} else if (text.equals("HeatTransfer_2D")) {
-//								solid.setValue("AnalysisModel", "HeatTransfer_2D");
-//							} else if (text.equals("HeatTransfer_3D")) {
-//								solid.setValue("AnalysisModel", "HeatTransfer_3D");
-//							} else {
-//								throw new Exception("Invalid AnalysisModel Element");
-//							}
 						} // end of Read "<AnalysisModel>"
 
 						intVar = new StringPointValues();
 						intDualVar = new StringPointValues();
+						
 						// Read <ElementInternalValues>
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElementInternalValues"));
 						if (!(xmlElement == null)) {
@@ -2981,7 +2892,18 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 										intDualVar.addPointValue(stk.nextToken());
 									}
 								} // End of <IntVarLabels>
-
+																
+								// Read <DamageVarLabels>
+								if (!(elmIntVal == null) && (elmIntVal.getLocalName().trim().equals("DamageVarLabels"))) {
+									damageVar = new StringPointValues();
+									text = elmIntVal.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										damageVar.addPointValue(stk.nextToken());
+									}
+								} // End of <DamageVarLabels>
+								
 							}
 						}
 
@@ -3071,6 +2993,38 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 											}
 										} // End of <NodalGeneralizedStresses>
+										
+										// Read <NodalDamage>
+										if (!(elmNode == null) && (elmNode.getLocalName().trim().equals("NodalDamage"))) {
+											text = elmNode.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											int cont = stk.countTokens();
+											for (int i = 0; i < cont; i++) {
+												String key = damageVar.getPointValue(i);
+												double token = Double.parseDouble(stk.nextToken());
+												if (v.getValues().containsKey(key)) {
+													double value = (Double) v.getValue(key) + token;
+													v.setValue(key, value);
+												} else {
+													double value = token;
+													v.setValue(key, value);
+												}
+
+												if (solid.getValues().containsKey(key)) {
+													double value = token;
+													ArrayList<Double> elmDamageVar = (ArrayList<Double>) solid.getValue(key);
+													elmDamageVar.add(value);
+													solid.setValue(key, elmDamageVar);
+												} else {
+													double value = token;
+													ArrayList<Double> elmDamageVar = new ArrayList<Double>();
+													elmDamageVar.add(value);
+													solid.setValue(key, elmDamageVar);
+												}
+
+											}
+										} // End of <NodalGeneralizedDamage>
+										
 									}
 								} // End of <ElmNode>
 
@@ -3229,6 +3183,23 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 					}
 				}
+				
+				// Smoothing node damage by node average.
+				for (int i = 0; i < vertices.size(); i++) {
+					Vertex v = vertices.get(i);
+					double cont = v.getFacesID().size();
+					for (int j = 0; j < damageVar.getSize(); j++) {
+						String key = damageVar.getPointValue(j);
+						if (v.getValues().containsKey(key)) {
+							double value = ((Double) v.getValue(key)) / cont;
+							v.getValues().put(new String(key), new Double(value));
+						} else {
+							v.getValues().put(new String(key), 0.0);
+						}
+
+					}
+				}
+				
 			} // end of ElementListElement
 		} catch (Exception e) {
 			System.out.println("Error fill Elements list.");

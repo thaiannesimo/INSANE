@@ -540,6 +540,30 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	}
 
 	/**
+	 * Returns a linkedList of faces that contains an specified vertex.
+	 * @param vertex The vertex.
+	 * @param ps The planarSubdivison.
+	 * @return The LinkedList of faces.
+	 */
+	public LinkedList<Face> getFaces(Vertex vertex) {
+		LinkedList<Face> faces = new LinkedList<Face>();
+		LinkedList<Vertex> aux = new LinkedList<Vertex>();
+		
+		for(int k=0;k<this.getSolidList().size();k++){
+			PlanarSubdivision ps = this.getSolidList().get(k);
+			for (int i = 0; i < ps.getFaceList().size(); i++) {
+				aux = this.getVerticesFace(this.planarSubdivision.getFaceList().get(i));
+				for (int j = 0; j < aux.size(); j++) {
+					if (aux.get(j).getId().equals(vertex.getId())) {
+						faces.add(ps.getFaceList().get(i));
+					}
+				}
+			}
+		}
+		return faces;
+	}
+	
+	/**
 	 * Returns a list of faces that contains a specified vertex. The search is made only in the
 	 * boundary of the face.
 	 * @param id The id of the vertex

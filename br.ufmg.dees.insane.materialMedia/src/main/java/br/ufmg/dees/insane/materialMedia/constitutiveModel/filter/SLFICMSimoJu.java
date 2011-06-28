@@ -169,6 +169,11 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 		cv.put(SLFICMSimoJu.LOADING_FUNCTION, f);
 		cv.put(SLFICMSimoJu.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMSimoJu.TDAMAGE, curTDAMAGE);
+		
+		double[] dv = new double[1];
+		dv[0] = curSDAMAGE;
+		IVector dam = new IVector(dv);
+		cv.put(Degeneration.DAMAGE_VALUES, dam);
 	}
 
 	/** {@inheritDoc} */
@@ -204,6 +209,7 @@ public class SLFICMSimoJu extends IsotropicConstitutiveModelFilter implements Se
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
+		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
 	}
 
 	/** {@inheritDoc} */

@@ -57,12 +57,10 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @since December 2008
  */
 public class ContoursNodalResultsComposer implements Composable {
-
-	private IViewJOGL view;
+	
 	public static final String CONTOURS_NODAL_RESULTS = "CONTOURS_NODAL_RESULTS";
-
 	private HalfEdgeDataStructure modelFemMesh;
-	private String key = "";
+	private IViewJOGL view;
 	private LinkedList<Double> resLimits = new LinkedList<Double>();
 	private ArrayList<LinkedList<Contour>> contours = new ArrayList<LinkedList<Contour>>();
 	private ArrayList<LinkedList<Contour>> contoursOnMeshState = new ArrayList<LinkedList<Contour>>();
@@ -70,8 +68,7 @@ public class ContoursNodalResultsComposer implements Composable {
 	private MeshVisualizable meshvisualizable;
 	private ScaleColorsVisualizable scaleColorsState;
 	private ContoursNodalResultsVisualizable nodalsPlotContoursState;
-
-	// private GeometricTransformation geoTransform;
+	private String key = "";
 
 	/**
 	 * The Constructor method for this class.
@@ -92,7 +89,6 @@ public class ContoursNodalResultsComposer implements Composable {
 		this.nodalsPlotContoursState = ((PostpViewStateJOGL) view.getViewStateJOGL()).getNodalsPlotContoursViewState();
 		this.meshvisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getMeshVisualizable();
 		this.modelFemMesh = modelFemMesh;
-		// this.geoTransform = view.getViewState().getGeoTransform();
 	}
 
 	/** {@inheritDoc} */
@@ -100,20 +96,20 @@ public class ContoursNodalResultsComposer implements Composable {
 		// drawing the nodal plot contours
 		if (this.nodalsPlotContoursState.isContourOnOff() && !this.view.getViewStateJOGL().isInAction()) {
 			this.key = this.nodalsPlotContoursState.getKeyValue();
-			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
+//			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
 				contoursNodalResultsCompose();
-			} else {
-				contoursNodalResultsComposeSelection();
-			}
+//			} else {
+//				contoursNodalResultsComposeSelection();
+//			}
 		}
 		// drawing the nodal plot contours on deformed shape
 		if (this.nodalsPlotContoursState.isContourMeshStateOnOff() && !this.view.getViewStateJOGL().isInAction()) {
 			this.key = this.nodalsPlotContoursState.getKeyValue();
-			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
+//			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
 				contoursNodalResultsOnMeshStateCompose();
-			} else {
-				contoursNodalResultsOnMeshStateComposeSelection();
-			}
+//			} else {
+//				contoursNodalResultsOnMeshStateComposeSelection();
+//			}
 		}
 	}
 
@@ -219,7 +215,7 @@ public class ContoursNodalResultsComposer implements Composable {
 		}
 		((PostpJOGLController) this.view.getControllerJOGL()).setResLimits(resLimits);
 	}
-
+	
 	/**
 	 * The method compose the nodal results contours.
 	 */
@@ -651,18 +647,33 @@ public class ContoursNodalResultsComposer implements Composable {
 	 */
 	private double findMaxNodeValue() {
 		double vMax;
-		if ((this.modelFemMesh.getVertices().get(0)).valuesContainsKey(key)) {
-			vMax = (Double) (this.modelFemMesh.getVertices().get(0)).getValue(key);
+		Vertex v = null;
+		for (int i = 0; i < this.modelFemMesh.getVertices().size(); i++) {
+			v = this.modelFemMesh.getVertices().get(i);
+			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
+				break;
+			}
+		}
+
+		if (v == null) {
+			v = this.modelFemMesh.getVertices().get(0);
+		}
+
+		if (v.valuesContainsKey(key)) {
+			vMax = (Double) v.getValue(key);
 		} else {
 			vMax = 0.0;
 		}
 		for (int i = 0; i < this.modelFemMesh.getVertices().size(); i++) {
 			double aux = 0.0;
-			if ((this.modelFemMesh.getVertices().get(i)).valuesContainsKey(key)) {
-				aux = (Double) (this.modelFemMesh.getVertices().get(i)).getValue(key);
-			}
-			if (vMax < aux) {
-				vMax = aux;
+			v = this.modelFemMesh.getVertices().get(i);
+			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
+				if ((this.modelFemMesh.getVertices().get(i)).valuesContainsKey(key)) {
+					aux = (Double) (this.modelFemMesh.getVertices().get(i)).getValue(key);
+				}
+				if (vMax < aux) {
+					vMax = aux;
+				}
 			}
 		}
 		return vMax;
@@ -674,18 +685,33 @@ public class ContoursNodalResultsComposer implements Composable {
 	 */
 	private double findMinNodeValue() {
 		double vMin;
-		if ((this.modelFemMesh.getVertices().get(0)).valuesContainsKey(key)) {
-			vMin = (Double) (this.modelFemMesh.getVertices().get(0)).getValue(key);
+		Vertex v = null;
+		for (int i = 0; i < this.modelFemMesh.getVertices().size(); i++) {
+			v = this.modelFemMesh.getVertices().get(i);
+			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
+				break;
+			}
+		}
+		
+		if (v == null) {
+			v = this.modelFemMesh.getVertices().get(0);
+		}
+		if (v.valuesContainsKey(key)) {
+			vMin = (Double) v.getValue(key);
 		} else {
 			vMin = 0.0;
 		}
+		
 		for (int i = 0; i < this.modelFemMesh.getVertices().size(); i++) {
 			double aux = 0.0;
-			if ((this.modelFemMesh.getVertices().get(i)).valuesContainsKey(key)) {
-				aux = (Double) (this.modelFemMesh.getVertices().get(i)).getValue(key);
-			}
-			if (vMin > aux) {
-				vMin = aux;
+			v = this.modelFemMesh.getVertices().get(i);
+			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(v)) {
+				if (v.valuesContainsKey(key)) {
+					aux = (Double) v.getValue(key);
+				}
+				if (vMin > aux) {
+					vMin = aux;
+				}
 			}
 		}
 		return vMin;

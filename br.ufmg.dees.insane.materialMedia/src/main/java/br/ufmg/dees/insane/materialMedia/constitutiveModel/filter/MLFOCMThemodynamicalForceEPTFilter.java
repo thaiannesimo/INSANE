@@ -268,9 +268,9 @@ public class MLFOCMThemodynamicalForceEPTFilter extends MLFConstitutiveModelFilt
 		double kCur1 = e.getValue(1, 1);
 		double kCur2 = e.getValue(2, 2);
 
-		Tensor yPrev = (Tensor) previous.get(MLFOCMThemodynamicalForceEPTFilter.THERMODYNAMIC_FORCES);
-		double kPrev1 = yPrev.getValue(1, 1);
-		double kPrev2 = yPrev.getValue(2, 2);
+//		Tensor yPrev = (Tensor) previous.get(MLFOCMThemodynamicalForceEPTFilter.THERMODYNAMIC_FORCES);
+//		double kPrev1 = yPrev.getValue(1, 1);
+//		double kPrev2 = yPrev.getValue(2, 2);
 
 		double d1 = ((ThermoForceMaterial) mat).getSecantDamage(kCur1);
 		double d2 = ((ThermoForceMaterial) mat).getSecantDamage(kCur2);

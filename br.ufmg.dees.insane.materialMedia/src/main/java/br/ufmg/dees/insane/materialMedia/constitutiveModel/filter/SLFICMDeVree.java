@@ -201,6 +201,11 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 		cv.put(SLFICMDeVree.LOADING_FUNCTION, f);
 		cv.put(SLFICMDeVree.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMDeVree.TDAMAGE, curTDAMAGE);
+		
+		double[] dv = new double[1];
+		dv[0] = curSDAMAGE;
+		IVector dam = new IVector(dv);
+		cv.put(Degeneration.DAMAGE_VALUES, dam);
 	}
 
 	/** {@inheritDoc} */
@@ -236,6 +241,7 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
+		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
 	}
 
 	/** {@inheritDoc} */

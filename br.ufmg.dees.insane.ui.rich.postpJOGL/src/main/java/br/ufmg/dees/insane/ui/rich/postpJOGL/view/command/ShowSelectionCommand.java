@@ -74,13 +74,13 @@ public class ShowSelectionCommand implements Command {
 		while (it.hasNext()) {
 			Object obj = it.next();
 			if (obj instanceof Vertex) {
-				// state.getVertexVisualizable().getInvisibleList().add(obj);
+				state.getVertexVisualizable().getInvisibleList().add(obj);
 				if (!((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleVerticesList().contains(obj)) {
 					((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleVerticesList().add((Vertex) obj);
 				}
 			}
 			if (obj instanceof Face) {
-				// state.getFaceVisualizable().getInvisibleList().add(obj);
+				state.getFaceVisualizable().getInvisibleList().add(obj);
 				if (!((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleFacesList().contains(obj)) {
 					((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleFacesList().add((Face) obj);
 				}
@@ -90,20 +90,20 @@ public class ShowSelectionCommand implements Command {
 				LinkedList<Edge> edges = dtSt.getEdges((Face) obj);
 				for (Iterator<Edge> iterator = edges.iterator(); iterator.hasNext();) {
 					Edge ed = (Edge) iterator.next();
-					// state.getEdgeVisualizable().getInvisibleList().add(ed);
+					state.getEdgeVisualizable().getInvisibleList().add(ed);
 					if (!((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleEdgesList().contains(ed)) {
 						((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleEdgesList().add((Edge) ed);
 					}
 				}
 
-				LinkedList<Vertex> vertices = dtSt.getVerticesFace((Face) obj);
-				for (Iterator<Vertex> iterator = vertices.iterator(); iterator.hasNext();) {
-					Vertex v = (Vertex) iterator.next();
-					// state.getEdgeVisualizable().getInvisibleList().add(ed);
-					if (!((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleVerticesList().contains(v)) {
-						((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleVerticesList().add((Vertex) v);
-					}
-				}
+//				LinkedList<Vertex> vertices = dtSt.getVerticesFace((Face) obj);
+//				for (Iterator<Vertex> iterator = vertices.iterator(); iterator.hasNext();) {
+//					Vertex v = (Vertex) iterator.next();
+//					state.getEdgeVisualizable().getInvisibleList().add(ed);
+//					if (!((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleVerticesList().contains(v)) {
+//						((PostpJOGLController) ((IViewJOGL) parent.getView()).getControllerJOGL()).getVisibleVerticesList().add((Vertex) v);
+//					}
+//				}
 
 			}
 		}

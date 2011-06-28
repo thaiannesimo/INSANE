@@ -169,6 +169,11 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 		cv.put(SLFICMLemaitreChaboche.LOADING_FUNCTION, f);
 		cv.put(SLFICMLemaitreChaboche.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMLemaitreChaboche.TDAMAGE, curTDAMAGE);
+		
+		double[] dv = new double[1];
+		dv[0] = curSDAMAGE;
+		IVector dam = new IVector(dv);
+		cv.put(Degeneration.DAMAGE_VALUES, dam);
 	}
 
 	/** {@inheritDoc} */
@@ -204,6 +209,7 @@ public class SLFICMLemaitreChaboche extends IsotropicConstitutiveModelFilter imp
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
+		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
 	}
 
 	/** {@inheritDoc} */

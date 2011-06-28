@@ -307,13 +307,13 @@ public class MLFOCMFixedSCAxisymmetricFilter extends OrthotropicConstitutiveMode
 
 	/** {@inheritDoc} */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-
+		Tensor strainEigenvalues = new Tensor(2);
 		if (!((Boolean) cv.get(MLFOCMFixedSCAxisymmetricFilter.IS_DAMAGE))) {
 			IMatrix aux = am.getActiveInternalVariablesTensor(e);
 			IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
 			IMatrix values = ievd.getD();
 
-			Tensor strainEigenvalues = new Tensor(2);
+			strainEigenvalues = new Tensor(2);
 			strainEigenvalues.setTensor(values);
 			cv.put(MLFOCMFixedSCAxisymmetricFilter.STRAIN_EIGENVALUES, strainEigenvalues);
 
@@ -372,12 +372,12 @@ public class MLFOCMFixedSCAxisymmetricFilter extends OrthotropicConstitutiveMode
 			IVector localStrain = ((IMatrix) cv.get(MLFOCMFixedSCAxisymmetricFilter.TRANSFORMATION_MATRIX)).mul(e);
 
 			IMatrix values = am.getActiveInternalVariablesTensor(localStrain);
-			Tensor strainEigenvalues = new Tensor(2);
+			strainEigenvalues = new Tensor(2);
 			strainEigenvalues.setTensor(values);
 
 			cv.put(MLFOCMFixedSCAxisymmetricFilter.STRAIN_EIGENVALUES, strainEigenvalues);
 		}
-		this.unLoadLaw1(e, am, mat, cv, previous); // funciona
+		this.unLoadLaw(e, am, mat, cv, previous); // funciona
 	}
 
 	/**
@@ -389,7 +389,7 @@ public class MLFOCMFixedSCAxisymmetricFilter extends OrthotropicConstitutiveMode
 	 * @param previous constitutive variables.
 	 * @throws Exception exception.
 	 */
-	protected void unLoadLaw1(IVector ev, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	protected void unLoadLaw(IVector ev, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor currentStrainEigenvalues = (Tensor) cv.get(MLFOCMFixedSCAxisymmetricFilter.STRAIN_EIGENVALUES);
 
 		// Getting the KAPPA values;
@@ -692,6 +692,13 @@ public class MLFOCMFixedSCAxisymmetricFilter extends OrthotropicConstitutiveMode
 		cv.put(MLFOCMFixedSCAxisymmetricFilter.DW_2, cDW2);
 		cv.put(MLFOCMFixedSCAxisymmetricFilter.W_3, cW3);
 		cv.put(MLFOCMFixedSCAxisymmetricFilter.DW_3, cDW3);
+		
+		double[] dv = new double[3];
+		dv[0] = cW1;
+		dv[1] = cW2;
+		dv[2] = cW3;
+		IVector dam = new IVector(dv);
+		cv.put(Degeneration.DAMAGE_VALUES, dam);
 
 	}
 

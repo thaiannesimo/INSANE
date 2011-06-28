@@ -419,6 +419,11 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 		cv.put(SLFICMMazars.LOADING_FUNCTION, f);
 		cv.put(SLFICMMazars.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMMazars.TDAMAGE, curTDAMAGE);
+		
+		double[] dv = new double[1];
+		dv[0] = curSDAMAGE;
+		IVector dam = new IVector(dv);
+		cv.put(Degeneration.DAMAGE_VALUES, dam);
 	}
 	
 	/** {@inheritDoc} */
@@ -472,6 +477,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 
 		cv.put(Degeneration.IVAR, new IVector(am.getInternalVariablesLabels().length));
 		cv.put(Degeneration.DIVAR, new IVector(am.getDualInternalVariablesLabels().length));
+		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
 	}
 
 	/** {@inheritDoc} */

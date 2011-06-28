@@ -157,6 +157,11 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 		cv.put(SLFICMMazarsLemaitre.LOADING_FUNCTION, f);
 		cv.put(SLFICMMazarsLemaitre.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMMazarsLemaitre.TDAMAGE, curTDAMAGE);
+		
+		double[] dv = new double[1];
+		dv[0] = curSDAMAGE;
+		IVector dam = new IVector(dv);
+		cv.put(Degeneration.DAMAGE_VALUES, dam);
 	}
 
 	/** {@inheritDoc} */
@@ -192,6 +197,7 @@ public class SLFICMMazarsLemaitre extends IsotropicConstitutiveModelFilter imple
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
+		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
 	}
 
 	/** {@inheritDoc} */

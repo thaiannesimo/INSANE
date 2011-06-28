@@ -6273,19 +6273,19 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					elmMaterial.addChild(elmYielding);
 				}
 
-				if (material.getMaterialValues().containsKey(ElastoPlasticMaterial.YIELDING)) {
-					// Creating element "Yielding"
-					OMElement elmYielding = fac.createOMElement("Yielding", "http://www.dees.ufmg.br", null);
-					elmYielding.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ElastoPlasticMaterial.YIELDING))));
-					elmMaterial.addChild(elmYielding);
-				}
-
-				if (material.getMaterialValues().containsKey(MicromorphicMaterial.YIELDING)) {
-					// Creating element "Yielding"
-					OMElement elmYielding = fac.createOMElement("Yielding", "http://www.dees.ufmg.br", null);
-					elmYielding.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.YIELDING))));
-					elmMaterial.addChild(elmYielding);
-				}
+//				if (material.getMaterialValues().containsKey(ElastoPlasticMaterial.YIELDING)) {
+//					// Creating element "Yielding"
+//					OMElement elmYielding = fac.createOMElement("Yielding", "http://www.dees.ufmg.br", null);
+//					elmYielding.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ElastoPlasticMaterial.YIELDING))));
+//					elmMaterial.addChild(elmYielding);
+//				}
+//
+//				if (material.getMaterialValues().containsKey(MicromorphicMaterial.YIELDING)) {
+//					// Creating element "Yielding"
+//					OMElement elmYielding = fac.createOMElement("Yielding", "http://www.dees.ufmg.br", null);
+//					elmYielding.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.YIELDING))));
+//					elmMaterial.addChild(elmYielding);
+//				}
 
 				if (material.getMaterialValues().containsKey(ElastoPlasticMaterial.HARDENING_MODULUS)) {
 					// Creating element "HardeningModulus"
@@ -6294,12 +6294,12 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					elmMaterial.addChild(elmHardeningModulus);
 				}
 
-				if (material.getMaterialValues().containsKey(MicromorphicMaterial.HARDENING_MODULUS)) {
-					// Creating element "HardeningModulus"
-					OMElement elmHardeningModulus = fac.createOMElement("HardeningModulus", "http://www.dees.ufmg.br", null);
-					elmHardeningModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS))));
-					elmMaterial.addChild(elmHardeningModulus);
-				}
+//				if (material.getMaterialValues().containsKey(MicromorphicMaterial.HARDENING_MODULUS)) {
+//					// Creating element "HardeningModulus"
+//					OMElement elmHardeningModulus = fac.createOMElement("HardeningModulus", "http://www.dees.ufmg.br", null);
+//					elmHardeningModulus.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS))));
+//					elmMaterial.addChild(elmHardeningModulus);
+//				}
 
 				if (material.getMaterialValues().containsKey(Concrete.F_CK)) {
 					// Creating element "Fck"
@@ -6376,7 +6376,31 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(FractureMechanicsBasedMaterials.BTH))));
 					elmMaterial.addChild(elmgf);
 				}
-
+				
+				if (material.getMaterialValues().containsKey(MazarsDamage.ALPHA_T)) {
+					OMElement elmgf = fac.createOMElement("Aph_T", "http://www.dees.ufmg.br", null);
+					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsDamage.ALPHA_T))));
+					elmMaterial.addChild(elmgf);
+				}
+				
+				if (material.getMaterialValues().containsKey(MazarsDamage.ALPHA_C)) {
+					OMElement elmgf = fac.createOMElement("Aph_C", "http://www.dees.ufmg.br", null);
+					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsDamage.ALPHA_C))));
+					elmMaterial.addChild(elmgf);
+				}
+				
+				if (material.getMaterialValues().containsKey(MazarsDamage.BETHA_T)) {
+					OMElement elmgf = fac.createOMElement("Betha_T", "http://www.dees.ufmg.br", null);
+					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsDamage.BETHA_T))));
+					elmMaterial.addChild(elmgf);
+				}
+				
+				if (material.getMaterialValues().containsKey(MazarsDamage.BETHA_C)) {
+					OMElement elmgf = fac.createOMElement("Betha_C", "http://www.dees.ufmg.br", null);
+					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsDamage.BETHA_C))));
+					elmMaterial.addChild(elmgf);
+				}
+				
 				if (material.getMaterialValues().containsKey(ExponentialDamage.KAPPA_0)) {
 					OMElement elmgf = fac.createOMElement("KAPPA_0", "http://www.dees.ufmg.br", null);
 					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(ExponentialDamage.KAPPA_0))));
@@ -6768,7 +6792,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(BidissipativeMaterial.BTH_C))));
 					elmMaterial.addChild(elmMatPar);
 				}
-
+				
 				if (material.getMaterialValues().containsKey(DeVreeMaterial.K_R)) {
 					OMElement elmMatPar = fac.createOMElement("Kr", "http://www.dees.ufmg.br", null);
 					elmMatPar.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(DeVreeMaterial.K_R))));
@@ -7946,32 +7970,24 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					}
 				}
 				elmInternalValues.addChild(dualIntVarLabels);
-
-				// // Creating elements "EffectiveIntVarLabels"
-				// OMElement elmEffIntVarLabels = fac.createOMElement("EffectiveIntVarLabels",
-				// "http://www.dees.ufmg.br", null);
-				// String[] efflabels = elm.getAnalysisModel().getInternalVariablesLabels();
-				// for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
-				// elmEffIntVarLabels.addChild(fac.createOMText("Eff-"+efflabels[i]));
-				// if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
-				// elmEffIntVarLabels.addChild(fac.createOMText(" "));
-				// }
-				// }
-				// elmInternalValues.addChild(elmEffIntVarLabels);
-				//
-				// // Creating elements "EffectiveDualIntVarLabels"
-				// OMElement effDualIntVarLabels = fac.createOMElement("EffectiveDualIntVarLabels",
-				// "http://www.dees.ufmg.br", null);
-				// String[] efflabels2 = elm.getAnalysisModel().getDualInternalVariablesLabels();
-				// for (int i = 0; i < elm.getAnalysisModel().getNumberOfDualInternalVariables();
-				// i++) {
-				// effDualIntVarLabels.addChild(fac.createOMText("Eff-"+efflabels2[i]));
-				// if (i != elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1) {
-				// effDualIntVarLabels.addChild(fac.createOMText(" "));
-				// }
-				// }
-				// elmInternalValues.addChild(effDualIntVarLabels);
-
+				
+				// Creating elements "DamageVarLabels"
+				if(elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)){
+					OMElement damageVarLabels = fac.createOMElement("DamageVarLabels", "http://www.dees.ufmg.br", null);
+					int size = ((IVector)elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize();
+					String[] labelsD = new String[size];
+					for(int i=0;i<size;i++){
+						labelsD[i] = "D_"+(i+1);
+					}
+					for (int i = 0; i < labelsD.length; i++) {
+						damageVarLabels.addChild(fac.createOMText(labelsD[i]));
+						if (i != labelsD.length - 1) {
+							damageVarLabels.addChild(fac.createOMText(" "));
+						}
+					}
+					elmInternalValues.addChild(damageVarLabels);
+				}
+				
 				elmElement.addChild(elmInternalValues);
 
 				// Creating element "ElementNodeValues"
@@ -7981,15 +7997,22 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				// naturals coords.
 				IMatrix intVar;
 				IMatrix intDualVar;
+				IMatrix intDamageVar = null;
 				if (this.getSolution() instanceof StaticEquilibriumPath && !(elm.getAnalysisModel() instanceof FrameElmAnalysis) && !(elm.getAnalysisModel() instanceof EulerSpaceFrame) && !(elm.getAnalysisModel() instanceof TimoSpaceFrame)
 				// //&& !(elm.getAnalysisModel() instanceof MZCKirchhoffPlate) &&
 				// !(elm.getAnalysisModel() instanceof ReissnerMindlinPlate)
 				) {
 					intVar = elm.getExtrapolatedNodalPointInternalVariables();
 					intDualVar = elm.getExtrapolatedNodalPointDualInternalVariables();
+					if(elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)){
+						intDamageVar = elm.getExtrapolatedNodalPointDamageVariables();
+					}
 				} else {
 					intVar = elm.getNodalPointInternalVariables();
 					intDualVar = elm.getNodalPointDualInternalVariables();
+					if(elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)){
+						intDamageVar = elm.getExtrapolatedNodalPointDamageVariables();
+					}
 				}
 
 				Shape shape = elm.getShape();
@@ -8021,21 +8044,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						}
 						elmNode.addChild(elmNodalStrain);
 
-						// // Creating elements "EffectiveNodalGeneralizedStrains"
-						// OMElement elmNodalEffStrain =
-						// fac.createOMElement("EffectiveNodalGeneralizedStrains",
-						// "http://www.dees.ufmg.br", null);
-						// fmt.applyPattern("0.000000E00");
-						// IVector effvar = this.getEffectiveStrains(var);
-						// for (int i = 0; i <
-						// elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
-						// elmNodalEffStrain.addChild(fac.createOMText(String.valueOf(fmt.format(effvar.getElement(i)))));
-						// if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
-						// elmNodalEffStrain.addChild(fac.createOMText(" "));
-						// }
-						// }
-						// elmNode.addChild(elmNodalEffStrain);
-
 						// Creating elements "NodalGeneralizedStress"
 						OMElement elmNodalStress = fac.createOMElement("Nodal" + this.getModel().getProblemDriver().getInternalDualVariableLabel(), "http://www.dees.ufmg.br", null);
 						fmt.applyPattern("0.000000E00");
@@ -8047,22 +8055,24 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							}
 						}
 						elmNode.addChild(elmNodalStress);
-
-						// // Creating elements "EffectiveNodalGeneralizedStress"
-						// OMElement elmNodalEffStress =
-						// fac.createOMElement("EffectiveNodalGeneralizedStresses",
-						// "http://www.dees.ufmg.br", null);
-						// fmt.applyPattern("0.000000E00");
-						// IVector effdvar = this.getEffectiveStress(dvar);
-						// for (int i = 0; i <
-						// elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
-						// elmNodalEffStress.addChild(fac.createOMText(String.valueOf(fmt.format(effdvar.getElement(i)))));
-						// if (i != elm.getAnalysisModel().getNumberOfInternalVariables() - 1) {
-						// elmNodalEffStress.addChild(fac.createOMText(" "));
-						// }
-						// }
-						// elmNode.addChild(elmNodalEffStress);
-
+						
+						// Creating elements "NodalGeneralizedDam"
+						if(elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)){
+							if(intDamageVar!= null){
+								OMElement elmNodalDam = fac.createOMElement("Nodal" + "Damage", "http://www.dees.ufmg.br", null);
+								fmt.applyPattern("0.000000E00");
+								IVector damVar = intDamageVar.getColumn(cont);
+								int size = ((IVector)elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize();
+								for (int i = 0; i < size; i++) {
+									elmNodalDam.addChild(fac.createOMText(String.valueOf(fmt.format(damVar.getElement(i)))));
+									if (i != size - 1) {
+										elmNodalDam.addChild(fac.createOMText(" "));
+									}
+								}
+								elmNode.addChild(elmNodalDam);
+							}
+						}
+						
 						elmNodeValues.addChild(elmNode);
 						cont++;
 					}

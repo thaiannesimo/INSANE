@@ -823,11 +823,13 @@
             <xs:all>
             	<xs:element minOccurs="0" ref="IntVarLabels"/>
             	<xs:element minOccurs="0" ref="DualIntVarLabels"/>
+				<xs:element minOccurs="0" ref="DamageVarLabels"/>
             </xs:all>
         </xs:complexType>
     </xs:element>
     <xs:element name="IntVarLabels" type="xs:string"/>
     <xs:element name="DualIntVarLabels" type="xs:string"/>
+	<xs:element name="DamageVarLabels" type="xs:string"/>
     <xs:element name="ElmDegenerations" type="xs:string"/>
 
     <xs:element name="ElmDegenerationList">
@@ -886,6 +888,7 @@
         	<xs:all>
            		<xs:element minOccurs="0" ref="NodalGeneralizedStrains"/>
                 <xs:element minOccurs="0" ref="NodalGeneralizedStresses"/>
+				<xs:element minOccurs="0" ref="NodalDamage"/>
                 <xs:element minOccurs="0" ref="NodalTemperatureGradient"/>
                 <xs:element minOccurs="0" ref="NodalThermalFlux"/>
             </xs:all>
@@ -895,6 +898,7 @@
     
     <xs:element name="NodalGeneralizedStrains" type="xs:string"/>
     <xs:element name="NodalGeneralizedStresses" type="xs:string"/>
+	<xs:element name="NodalDamage" type="xs:string"/>
     <xs:element name="NodalTemperatureGradient" type="xs:string"/>
     <xs:element name="NodalThermalFlux" type="xs:string"/>
     

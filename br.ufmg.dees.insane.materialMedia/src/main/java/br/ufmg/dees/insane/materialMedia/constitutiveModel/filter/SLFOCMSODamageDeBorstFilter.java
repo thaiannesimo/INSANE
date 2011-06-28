@@ -31,8 +31,6 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ScalarDamageConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.SmearedCrackingConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -323,6 +321,11 @@ public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFil
 		cv.put(SLFOCMSODamageDeBorstFilter.LOADING_FUNCTION, f);
 		cv.put(SLFOCMSODamageDeBorstFilter.SDAMAGE, curSDAMAGE);
 		cv.put(SLFOCMSODamageDeBorstFilter.TDAMAGE, curTDamage);
+		
+		double[] dv = new double[1];
+		dv[0] = curSDAMAGE;
+		IVector dam = new IVector(dv);
+		cv.put(Degeneration.DAMAGE_VALUES, dam);
 	}
 
 	/** {@inheritDoc} */
@@ -374,6 +377,7 @@ public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFil
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
+		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1));
 	}
 
 	/** {@inheritDoc} */
@@ -388,7 +392,6 @@ public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFil
 		previous.put(SLFOCMSODamageDeBorstFilter.TDAMAGE, cv.get(SLFOCMSODamageDeBorstFilter.TDAMAGE));
 		previous.put(SLFOCMSODamageDeBorstFilter.LOADING_FUNCTION, cv.get(SLFOCMSODamageDeBorstFilter.LOADING_FUNCTION));
 		previous.put(SLFOCMSODamageDeBorstFilter.KAPPA, cv.get(SLFOCMSODamageDeBorstFilter.KAPPA));
-
 	}
 
 	/**(non-Javadoc).
@@ -405,7 +408,7 @@ public class SLFOCMSODamageDeBorstFilter extends OrthotropicConstitutiveModelFil
 	 * @param cv cv
 	 * @param previous pr
 	 */
-	private void nonLocalModel(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	protected void nonLocalModel(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		Tensor strainEigenvalues = new Tensor(2);
 		double eqvStrain = 0.0;
 

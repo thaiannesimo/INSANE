@@ -104,6 +104,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GaussSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GeneralSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GenerateReportCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GraphicCommand;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.HideSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.InformationCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ListDataCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.MeshStateOnCommand;
@@ -114,7 +115,6 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.NodalContourSelectionC
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.NodesSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.OpenCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.PopUpCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.RideSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SaveFileAsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.SaveFileCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ScaleColorsSettingsCommand;
@@ -208,7 +208,9 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 	private final Command moveCmd = new MoveCommand(this);
 	private final Command viewGlobalAxisCmd = new ViewGlobalAxisCommand(this);
 	private final Command viewLocalAxisCmd = new ViewLocalAxisCommand(this);
+//	private final Command setScaleMouseCmd = new SetScaleMouseCommand(this);
 	private final Command setRotationMouseCmd = new SetRotationMouseCommandJOGL(this);
+//	private final Command setSpinMouseCmd = new SetSpinMouseCommand(this);
 	private final Command setMoveMouseCmd = new SetMoveMouseCommandJOGL(this);
 
 	// Selection commands
@@ -233,7 +235,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 	private final Command showDefaultCmd = new ShowDefaultCommand();
 	private final Command showSelectionCmd = new ShowSelectionCommand();
 	private final Command showRestoreSelectionCmd = new ShowRestoreSelectionCommand();
-	private final Command hideSelectionCmd = new RideSelectionCommand();
+	private final Command hideSelectionCmd = new HideSelectionCommand();
 
 	// Command Zoom
 	// private Command redrawCmd = new RedrawCommandJOGL(this);
@@ -1393,6 +1395,20 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 		mouseToolBar.removeAll();
 		mouseToolBar.setFloatable(true);
 
+		mouseToolBar.add(scaleButton);
+		setDimensionButtons(scaleButton);
+		scaleButton.setToolTipText("Scale");
+//		scaleButton.setCommand(setScaleMouseCmd);
+		scaleButton.removeListeners();
+		scaleButton.addActionListener(this);
+
+		mouseToolBar.add(spinButton);
+		setDimensionButtons(spinButton);
+		spinButton.setToolTipText("Spin");
+//		spinButton.setCommand(setSpinMouseCmd);
+		spinButton.removeListeners();
+		spinButton.addActionListener(this);
+
 		mouseToolBar.add(rotationButton);
 		setDimensionButtons(rotationButton);
 		rotationButton.setToolTipText("Rotate");
@@ -1652,7 +1668,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 		((ShowDefaultCommand) this.showDefaultCmd).setParent((GeneralInternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
 		((ShowSelectionCommand) this.showSelectionCmd).setParent((GeneralInternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
 		((ShowRestoreSelectionCommand) this.showRestoreSelectionCmd).setParent((GeneralInternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
-		((RideSelectionCommand) this.hideSelectionCmd).setParent((GeneralInternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
+		((HideSelectionCommand) this.hideSelectionCmd).setParent((GeneralInternalInterfacePostpJOGL) this.getOwner().getDesktop().getSelectedFrame());
 	}
 
 	/** {@inheritDoc} */

@@ -307,12 +307,13 @@ public class MLFOCMFixedSCPlaneStrainFilter extends OrthotropicConstitutiveModel
 	/** {@inheritDoc} */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 
+		Tensor strainEigenvalues = new Tensor(2);
 		if (!((Boolean) cv.get(MLFOCMFixedSCAxisymmetricFilter.IS_DAMAGE))) {
 			IMatrix aux = am.getActiveInternalVariablesTensor(e);
 			IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
 			IMatrix values = ievd.getD();
 
-			Tensor strainEigenvalues = new Tensor(2);
+			strainEigenvalues = new Tensor(2);
 			strainEigenvalues.setTensor(values);
 			cv.put(MLFOCMFixedSCAxisymmetricFilter.STRAIN_EIGENVALUES, strainEigenvalues);
 
@@ -371,12 +372,17 @@ public class MLFOCMFixedSCPlaneStrainFilter extends OrthotropicConstitutiveModel
 			IVector localStrain = ((IMatrix) cv.get(MLFOCMFixedSCAxisymmetricFilter.TRANSFORMATION_MATRIX)).mul(e);
 
 			IMatrix values = am.getActiveInternalVariablesTensor(localStrain);
-			Tensor strainEigenvalues = new Tensor(2);
+			strainEigenvalues = new Tensor(2);
 			strainEigenvalues.setTensor(values);
 
 			cv.put(MLFOCMFixedSCAxisymmetricFilter.STRAIN_EIGENVALUES, strainEigenvalues);
 		}
-		this.unLoadLaw1(e, am, mat, cv, previous); // funciona
+		this.unLoadLaw(e, am, mat, cv, previous); // funciona
+		
+		Tensor stressEigenvalues = new Tensor(2);
+		stressEigenvalues = this.getSecantTensor(am, mat, cv).ijklDOTkl(strainEigenvalues);
+		cv.put(Degeneration.EIGENVALUES_IVAR, strainEigenvalues);
+		cv.put(Degeneration.EIGENVALUES_DIVAR, stressEigenvalues);
 	}
 
 	/**
@@ -388,7 +394,7 @@ public class MLFOCMFixedSCPlaneStrainFilter extends OrthotropicConstitutiveModel
 	 * @param previous constitutive variables.
 	 * @throws Exception exception.
 	 */
-	protected void unLoadLaw1(IVector ev, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	protected void unLoadLaw(IVector ev, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor currentStrainEigenvalues = (Tensor) cv.get(MLFOCMFixedSCAxisymmetricFilter.STRAIN_EIGENVALUES);
 
 		// Getting the KAPPA values;
@@ -415,16 +421,6 @@ public class MLFOCMFixedSCPlaneStrainFilter extends OrthotropicConstitutiveModel
 			}
 			isFirst2 = false;
 		}
-		// if (isFirst3) {
-		// if (currentStrainEigenvalues.getElement(2,2) >= 0.0) {
-		// cv.put(MLFOCMFixedSCAxisymmetricFilter.KAPPA_3, et);
-		// previous.put(MLFOCMFixedSCAxisymmetricFilter.KAPPA_3, et);
-		// } else {
-		// cv.put(MLFOCMFixedSCAxisymmetricFilter.KAPPA_3, ec);
-		// previous.put(MLFOCMFixedSCAxisymmetricFilter.KAPPA_3, ec);
-		// }
-		// isFirst3 = false;
-		// }
 
 		// Computing the history variable in direction 1.
 		double preMaxStrain = (Double) previous.get(MLFOCMFixedSCAxisymmetricFilter.KAPPA_1);
@@ -461,24 +457,6 @@ public class MLFOCMFixedSCPlaneStrainFilter extends OrthotropicConstitutiveModel
 				cv.put(MLFOCMFixedSCAxisymmetricFilter.KAPPA_2, preMaxStrain);
 			}
 		}
-
-		// // Computing the history variable in direction 3.
-		// preMaxStrain = (Double) previous.get(MLFOCMFixedSCAxisymmetricFilter.KAPPA_3);
-		// curEQVS = currentStrainEigenvalues.getElement(2,2);
-		// if (curEQVS >= 0.0) {
-		// if (preMaxStrain <= curEQVS) {
-		// cv.put(MLFOCMFixedSCAxisymmetricFilter.KAPPA_3, curEQVS);
-		// } else {
-		// cv.put(MLFOCMFixedSCAxisymmetricFilter.KAPPA_3, preMaxStrain);
-		// }
-		//
-		// } else {
-		// if (Math.abs(preMaxStrain) <= Math.abs(curEQVS)) {
-		// cv.put(MLFOCMFixedSCAxisymmetricFilter.KAPPA_3, curEQVS);
-		// } else {
-		// cv.put(MLFOCMFixedSCAxisymmetricFilter.KAPPA_3, preMaxStrain);
-		// }
-		// }
 
 		double cW1 = 0.0;
 		double cW2 = 0.0;
@@ -620,95 +598,19 @@ public class MLFOCMFixedSCPlaneStrainFilter extends OrthotropicConstitutiveModel
 			cv.put(MLFOCMFixedSCAxisymmetricFilter.LOADING_FUNCTION_2, f2);
 		}
 
-		// aux = currentStrainEigenvalues.getElement(2,2);
-		// if (aux > 0.0) {
-		// // Computing conditions in direction 3;
-		// double k03 = ((FractureMechanicsBasedMaterials)
-		// mat).getMaterialValues(FractureMechanicsBasedMaterials.E_T);
-		// double k3cur = (Double) cv.get(MLFOCMFixedSCAxisymmetricFilter.KAPPA_3);
-		// double k3prev = (Double) previous.get(MLFOCMFixedSCAxisymmetricFilter.KAPPA_3);
-		// double f3 = ev3Cur - k3cur;
-		// double k3p = k3cur - k3prev;
-		// double f3p = f3 - ((Double)
-		// previous.get(MLFOCMFixedSCAxisymmetricFilter.LOADING_FUNCTION_3));
-		//
-		// if (f3 <= 0.0 && k3p == 0.0 && f3p >= 0.0 && k3cur == k03) {
-		// // Elastic behavior
-		// cW3 = ((FractureMechanicsBasedMaterials)
-		// mat).getDamageS(currentStrainEigenvalues.getElement(2, 2));
-		// cDW3 = ((FractureMechanicsBasedMaterials)
-		// mat).getDamageT(currentStrainEigenvalues.getElement(2, 2));
-		// } else if (f3 == 0.0 && k3p >= 0.0 && f3p == 0.0 || f3 == 0.0 && k3p >= 0.0 && f3p > 0.0)
-		// {
-		// // Loading with damage
-		// cW3 = ((FractureMechanicsBasedMaterials)
-		// mat).getDamageS(currentStrainEigenvalues.getElement(2, 2));
-		// cDW3 = ((FractureMechanicsBasedMaterials)
-		// mat).getDamageT(currentStrainEigenvalues.getElement(2, 2));
-		// } else if (f3 <= 0.0 && k3p == 0.0 && f3p < 0.0) {
-		// // Unloading
-		// cW3 = (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_3);
-		// cDW3 = (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_3);
-		// } else if (f3 <= 0.0 && k3p == 0.0 && f3p > 0.0 && k3cur != k03) {
-		// // Reloading
-		// cW3 = (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_3);
-		// cDW3 = (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_3);
-		// } else {
-		// //System.out.println("Tilt");
-		// cW3 = ((FractureMechanicsBasedMaterials)
-		// mat).getDamageS(currentStrainEigenvalues.getElement(2, 2));
-		// cDW3 = ((FractureMechanicsBasedMaterials)
-		// mat).getDamageT(currentStrainEigenvalues.getElement(2, 2));
-		// }
-		// cv.put(MLFOCMFixedSCAxisymmetricFilter.LOADING_FUNCTION_3, f3);
-		// } else {
-		// // Computing conditions in direction 3;
-		// double k03 = Math.abs(((FractureMechanicsBasedMaterials)
-		// mat).getMaterialValues(FractureMechanicsBasedMaterials.E_C));
-		// double k3cur = Math.abs((Double) cv.get(MLFOCMFixedSCAxisymmetricFilter.KAPPA_3));
-		// double k3prev = Math.abs((Double) previous.get(MLFOCMFixedSCAxisymmetricFilter.KAPPA_3));
-		// double f3 = ev3Cur - k3cur;
-		// double k3p = k3cur - k3prev;
-		// double f3p = f3 - ((Double)
-		// previous.get(MLFOCMFixedSCAxisymmetricFilter.LOADING_FUNCTION_3));
-		//
-		// if (f3 <= 0.0 && k3p == 0.0 && f3p >= 0.0 && k3cur == k03) {
-		// // Elastic behavior
-		// cW3 = ((FractureMechanicsBasedMaterials)
-		// mat).getDamageS(currentStrainEigenvalues.getElement(2, 2));
-		// cDW3 = ((FractureMechanicsBasedMaterials)
-		// mat).getDamageT(currentStrainEigenvalues.getElement(2, 2));
-		// } else if (f3 == 0.0 && k3p >= 0.0 && f3p == 0.0 || f3 == 0.0 && k3p >= 0.0 && f3p > 0.0)
-		// {
-		// // Loading with damage
-		// cW3 = ((FractureMechanicsBasedMaterials)
-		// mat).getDamageS(currentStrainEigenvalues.getElement(2, 2));
-		// cDW3 = ((FractureMechanicsBasedMaterials)
-		// mat).getDamageT(currentStrainEigenvalues.getElement(2, 2));
-		// } else if (f3 <= 0.0 && k3p == 0.0 && f3p < 0.0) {
-		// // Unloading
-		// cW3 = (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_3);
-		// cDW3 = (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_3);
-		// } else if (f3 <= 0.0 && k3p == 0.0 && f3p > 0.0 && k3cur != k03) {
-		// // Reloading
-		// cW3 = (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_3);
-		// cDW3 = (Double)previous.get(MLFOCMFixedSCAxisymmetricFilter.W_3);
-		// } else {
-		// //System.out.println("Tilt");
-		// cW3 = ((FractureMechanicsBasedMaterials)
-		// mat).getDamageS(currentStrainEigenvalues.getElement(2, 2));
-		// cDW3 = ((FractureMechanicsBasedMaterials)
-		// mat).getDamageT(currentStrainEigenvalues.getElement(2, 2));
-		// }
-		// cv.put(MLFOCMFixedSCAxisymmetricFilter.LOADING_FUNCTION_3, f3);
-		// }
-
 		cv.put(MLFOCMFixedSCAxisymmetricFilter.W_1, cW1);
 		cv.put(MLFOCMFixedSCAxisymmetricFilter.DW_1, cDW1);
 		cv.put(MLFOCMFixedSCAxisymmetricFilter.W_2, cW2);
 		cv.put(MLFOCMFixedSCAxisymmetricFilter.DW_2, cDW2);
 		cv.put(MLFOCMFixedSCAxisymmetricFilter.W_3, cW3);
 		cv.put(MLFOCMFixedSCAxisymmetricFilter.DW_3, cDW3);
+		
+		double[] dv = new double[3];
+		dv[0] = cW1;
+		dv[1] = cW2;
+		dv[2] = cW3;
+		IVector dam = new IVector(dv);
+		cv.put(Degeneration.DAMAGE_VALUES, dam);
 	}
 
 	/** {@inheritDoc} */
@@ -764,6 +666,9 @@ public class MLFOCMFixedSCPlaneStrainFilter extends OrthotropicConstitutiveModel
 
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
+		cv.put(Degeneration.EIGENVALUES_IVAR, new Tensor(2));
+		cv.put(Degeneration.EIGENVALUES_DIVAR, new Tensor(2));
+		cv.put(Degeneration.DAMAGE_VALUES, new IVector(2));
 	}
 
 	/** {@inheritDoc} */

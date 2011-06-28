@@ -430,6 +430,13 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends MLFConstitutive
 		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VP, dwvpdkp);
 		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.DW_VN, dwvndkn);
 		cv.put(MLFICMVolumetricDeviatoricDamageModelFilter.DW_D, dwdkd);
+		
+		double[] dv = new double[3];
+		dv[0] = wvp;
+		dv[1] = wvn;
+		dv[2] = wd;
+		IVector dam = new IVector(dv);
+		cv.put(Degeneration.DAMAGE_VALUES, dam);
 	}
 	
 	/**
@@ -544,6 +551,7 @@ public class MLFICMVolumetricDeviatoricDamageModelFilter extends MLFConstitutive
 		
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
+		cv.put(Degeneration.DAMAGE_VALUES, new IVector(3));
 	}
 
 	/** {@inheritDoc} */

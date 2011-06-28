@@ -441,9 +441,11 @@ public class FacesComposer implements Composable {
 				if (((FaceDraw) draw).contains(p)) {
 					if (selectedFaces.contains(aux)) {
 						selectedFaces.remove(aux);
+						this.view.getControllerJOGL().getSelectedFacesList().remove(aux);
 						return;
 					} else {
 						selectedFaces.add(aux);
+						this.view.getControllerJOGL().getSelection().add(aux);
 						return;
 					}
 				}
