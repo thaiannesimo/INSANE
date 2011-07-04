@@ -17,6 +17,7 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -59,9 +60,31 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  */
 public class GFemElement extends ParametricElement {
 
-	public ParametricElement elm;
-	
+	private ParametricElement elm;
+
 	private static final long serialVersionUID = 1L;
+	
+	/**
+	 * The key talking for do values interpolation (load, restraints, ...) from element shape function.
+	 */
+	public final String VALUES_INTERPOLATION_FROM_ELEMENT = "VALUES_INTERPOLATION_FROM_ELEMENT";
+	
+	/**
+	 * The key informing who is the global element from local element. 
+	 */
+	public final static String GLOBAL_ELEMENT = "GLOBAL_ELEMENT";
+	
+	/**
+	 * The key informing who are the local element from global element. 
+	 */
+	public final static String LOCAL_ELEMENT = "LOCAL_ELEMENTS";
+	
+	/**
+	 * The key informing how boundary from global element will transfer to local element  
+	 * 0->don't transfer any information  1->transfer original Dirichlet boundary 2->transfer original Neuman boundary
+	 * 3->transfer Dirichlet global answer 4->transfer Neuman global answer 5->transfer Dirichlet and Neuman global answer
+	 */
+	public final String BOUNDARY_INFORMATION = "BOUNDARY_INFORMATION";
 	
 	/**
 	 * Return the Internal Variables in a provided point.
@@ -417,34 +440,82 @@ public class GFemElement extends ParametricElement {
 	 */
 	public void init() {
 		
-		int[] integrationOrder = this.elm.getIntegrationOrder();
+		Boolean glInit = false;
 		
-		//initializing integration order
-		this.initIntegrationOrder();
-
-		//creating correct number of degenerations
-		int dgNumber = integrationOrder[0];
-		if (integrationOrder[1] != 0) {
-			dgNumber = dgNumber * integrationOrder[1]; 
-		}
-		if (integrationOrder[2] != 0) {
-			dgNumber = dgNumber * integrationOrder[2];
-		}
-		for (int i = 1; i < dgNumber; i++) {
-			this.addDegeneration(this.getDegenerations().get(0));
-		}
+		//verify if exist some GlobalLocalEnrichment in this element - if exist the variable glInit will be true, and the init for gl will be invoked
 		
-		this.elm.setIntegrationOrder(integrationOrder);
+//		for (int i = 0; i < this.getIncidence().size(); i++) {
+//			for (int j = 0; j < this.getIncidence().size(); j++) {
+//				if (this.getIncidence().get(i).nodeValuesContainsKey(key) && this.getIncidence().get(i).getArrayNodeValues("ENRICHMENT_TYPE").get(j) instanceof GlobalLocalEnrichment) {
+//					glInit = true;
+//				}
+//			}
+//			
+//		}
+		
+		//init for gl analysis
+		if (glInit) {
+			
+//            int integrationOrder = 
+//			
+//			//initializing integration order
+//			this.initIntegrationOrder();
+//
+//			//creating correct number of degenerations
+//			int dgNumber = integrationOrder[0];
+//			if (integrationOrder[1] != 0) {
+//				dgNumber = dgNumber * integrationOrder[1]; 
+//			}
+//			if (integrationOrder[2] != 0) {
+//				dgNumber = dgNumber * integrationOrder[2];
+//			}
+//			for (int i = 1; i < dgNumber; i++) {
+//				this.addDegeneration(this.getDegenerations().get(0));
+//			}
+//			
+//			this.elm.setIntegrationOrder(integrationOrder);
+//
+//			this.initDegenerations();
+//			ListIterator<Degeneration> dgs = this.elm.getDegenerations().listIterator();
+//			while (dgs.hasNext()) {
+//				Degeneration dgn = dgs.next();
+//				dgn.init();
+//			}
+//			this.setDOFLabels();
+//			this.setElementGlobalIndexes();
+//			this.setProblemDriver();
+			
+		//init for common analysis (not gl analysis)	
+		} else {
+			int[] integrationOrder = this.elm.getIntegrationOrder();
+			
+			//initializing integration order
+			this.initIntegrationOrder();
 
-		this.initDegenerations();
-		ListIterator<Degeneration> dgs = this.elm.getDegenerations().listIterator();
-		while (dgs.hasNext()) {
-			Degeneration dgn = dgs.next();
-			dgn.init();
+			//creating correct number of degenerations
+			int dgNumber = integrationOrder[0];
+			if (integrationOrder[1] != 0) {
+				dgNumber = dgNumber * integrationOrder[1]; 
+			}
+			if (integrationOrder[2] != 0) {
+				dgNumber = dgNumber * integrationOrder[2];
+			}
+			for (int i = 1; i < dgNumber; i++) {
+				this.addDegeneration(this.getDegenerations().get(0));
+			}
+			
+			this.elm.setIntegrationOrder(integrationOrder);
+
+			this.initDegenerations();
+			ListIterator<Degeneration> dgs = this.elm.getDegenerations().listIterator();
+			while (dgs.hasNext()) {
+				Degeneration dgn = dgs.next();
+				dgn.init();
+			}
+			this.setDOFLabels();
+			this.setElementGlobalIndexes();
+			this.setProblemDriver();
 		}
-		this.setDOFLabels();
-		this.setElementGlobalIndexes();
-		this.setProblemDriver();
 	}
 
 	/**
@@ -460,7 +531,7 @@ public class GFemElement extends ParametricElement {
 	 * @return The matrix A of this Element in the global coords.
 	 */
 	public IMatrix getA() {
-		return this.elm.getA();
+		return this.getProblemDriver().getA(this);
 	}
 
 	/**
@@ -469,7 +540,7 @@ public class GFemElement extends ParametricElement {
 	 * @return The matrix B of this Element in the global coords.
 	 */
 	public IMatrix getB() {
-		return this.elm.getB();
+		return this.getProblemDriver().getB(this);
 	}
 
 	/**
@@ -479,7 +550,7 @@ public class GFemElement extends ParametricElement {
 	 * @throws Exception An Exception can be thrown
 	 */
 	public IMatrix getC() throws Exception {
-		return this.elm.getC();
+		return this.getProblemDriver().getC(this);
 	}
 
 	/**
@@ -488,7 +559,7 @@ public class GFemElement extends ParametricElement {
 	 * @return The vector E of this Element in the global coords.
 	 */
 	public IVector getE() {
-		return this.elm.getE();
+		return this.getProblemDriver().getE(this);
 	}
 
 	/**
@@ -569,7 +640,13 @@ public class GFemElement extends ParametricElement {
 	 * @return The number of degrees of freedom.
 	 */
 	public int getNumberOfDegreesOfFreedom() {
-		return this.elm.getNumberOfDegreesOfFreedom();
+		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+		int ndf = 0;
+		while (nds.hasNext()) {
+			Node node = (Node) nds.next();
+			ndf += node.getNumberOfDegreesOfFreedom();
+		}
+		return ndf;
 	}
 	
 	/**
@@ -804,7 +881,7 @@ public class GFemElement extends ParametricElement {
 	 * degeneration.
 	 * 
 	 * @param dg The degeneration.
-	 * @param mplabel The material point label.
+	 * @param mpLabel The material point label.
 	 * @return sigma The IVector containing the DualInternalVariables in a
 	 *         provided material point of a degeneration.
 	 * @throws Exception An Exception can be thrown
@@ -897,7 +974,7 @@ public class GFemElement extends ParametricElement {
 	}
 
 	/**
-	 * @param problemDriver the problemDriver to set
+	 * Sets the problem driver.
 	 */
 	public void setProblemDriver() {
 		this.elm.setProblemDriver();
@@ -1059,5 +1136,13 @@ public class GFemElement extends ParametricElement {
 		return this.elm.getProblemDriver().getRpm(this);
 	}
 	
+	public ParametricElement getElm() {
+		return elm;
+	}
+
+	public void setElm(ParametricElement elm) {
+		this.elm = elm;
+	}
+
 }
 

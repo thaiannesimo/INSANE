@@ -31,6 +31,7 @@ import java.util.Iterator;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
  * A class defining a Central Difference Dynamic Solution.
@@ -332,6 +333,18 @@ public class CentralDifference extends DirectIntegration {
 	 */
 	public void setNextX(IVector nextX) {
 		this.nextX = nextX;
+	}
+
+	@Override
+	public ValueCombination getRestraintCombination() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void setRestraintCombination(ValueCombination rc) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

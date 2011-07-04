@@ -28,7 +28,9 @@ package br.ufmg.dees.insane.model.gfemModel.enrichmentType;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
@@ -51,11 +53,19 @@ public abstract class EnrichmentType {
 	
 	public abstract ArrayList<Double> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode);
 	
+	public abstract ArrayList<Double> getEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element);
+	
 	public abstract ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode);
 	
 	public abstract ArrayList<Double> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode);
 	
 	public abstract ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, ElementNode currentNode);
+	
+	public abstract ArrayList<Double> getXDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element);
+	
+	public abstract ArrayList<Double> getYDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element);
+	
+	public abstract ArrayList<Double> getZDerivedEnrichmentMultipliers(IVector naturalCoordsInGlobalCoords, Element element);
 	
 	public abstract void setLabel(String label);
 	

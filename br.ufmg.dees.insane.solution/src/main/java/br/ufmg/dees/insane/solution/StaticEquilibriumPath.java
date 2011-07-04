@@ -50,6 +50,7 @@ import br.ufmg.dees.insane.assembler.XFemAssembler;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
  * A class defining a Static Equilibrium Path.
@@ -226,6 +227,18 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 			return true;
 		}
 		return false;
+	}
+
+	@Override
+	public ValueCombination getRestraintCombination() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void setRestraintCombination(ValueCombination rc) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

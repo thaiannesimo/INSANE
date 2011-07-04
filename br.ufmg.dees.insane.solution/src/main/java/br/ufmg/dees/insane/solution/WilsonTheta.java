@@ -31,6 +31,7 @@ import java.util.Iterator;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /** 
  * A class defining a Wilson-Theta Dynamic Solution.
@@ -312,6 +313,18 @@ public class WilsonTheta extends DirectIntegration {
 	 */
 	public void setDeltaX(IVector deltaX) {
 		this.deltaX = deltaX;
+	}
+
+	@Override
+	public ValueCombination getRestraintCombination() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void setRestraintCombination(ValueCombination rc) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

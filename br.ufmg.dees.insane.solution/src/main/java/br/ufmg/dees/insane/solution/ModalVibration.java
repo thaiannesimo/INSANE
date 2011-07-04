@@ -59,6 +59,7 @@ import br.ufmg.dees.insane.util.eigenvalueSolver.EigenvalueSolver;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
  * This Solution solves the eigenvalue problem for a vibration modal problem.
@@ -263,6 +264,18 @@ public class ModalVibration extends Solution implements ModalSolution, Observer,
 			return true;
 		}
 		return false;
+	}
+
+	@Override
+	public ValueCombination getRestraintCombination() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void setRestraintCombination(ValueCombination rc) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.solution;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
  * A class representing a modal solution by displacement superposition.
@@ -92,6 +93,18 @@ public class DisplacementSuperposition extends ModeSuperposition {
 
 		this.setDerivedX(new IVector(globalDirectionProjector(this.getPrincipalVelocities())));
 		this.setSecondDerivedX(new IVector(globalDirectionProjector(this.getPrincipalAccelerations())));
+	}
+
+	@Override
+	public ValueCombination getRestraintCombination() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void setRestraintCombination(ValueCombination rc) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

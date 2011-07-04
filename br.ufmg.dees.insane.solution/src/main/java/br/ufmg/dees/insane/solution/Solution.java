@@ -32,6 +32,7 @@ import java.util.Observer;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /** 
  * A class defining a solution for the discretized equation Ax" + Bx' + Cx = R - F.
@@ -68,11 +69,21 @@ public abstract class Solution extends Observable {
 	 * @return the loadCombination
 	 */
 	public abstract LoadCombination getLoadCombination();
-
+	
+	/**
+	 * @return the restraintCombination
+	 */
+	public abstract ValueCombination getRestraintCombination();
+	
 	/**
 	 * @param loadCombination the loadCombination to set
 	 */
 	public abstract void setLoadCombination(LoadCombination loadCombination);
+	
+	/**
+	 * @param rc the restraintCombination to set
+	 */
+	public abstract void setRestraintCombination(ValueCombination rc);
 	
 	/**
 	 * Returns a list with all instanciable solutions.
@@ -88,6 +99,7 @@ public abstract class Solution extends Observable {
 		iss.add(new CentralDifference());
 		iss.add(new NewmarkBeta());
 		iss.add(new WilsonTheta());
+		iss.add(new GlobalLocal());
 		return iss;
 	}
 	
@@ -130,5 +142,4 @@ public abstract class Solution extends Observable {
 		}
 		return null;
 	}
-
 }

@@ -28,7 +28,9 @@ package br.ufmg.dees.insane.model.gfemModel.enrichmentType;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
@@ -198,6 +200,34 @@ public class PolynomialEnrichment extends EnrichmentType {
 	public ArrayList<Integer> getEnrichmentParametersZ() {
 		return enrichmentParametersZ;
 	}
-	
+
+	@Override
+	public ArrayList<Double> getEnrichmentMultipliers(
+			IVector naturalCoordsInGlobalCoords, Element element) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<Double> getXDerivedEnrichmentMultipliers(
+			IVector naturalCoordsInGlobalCoords, Element element) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<Double> getYDerivedEnrichmentMultipliers(
+			IVector naturalCoordsInGlobalCoords, Element element) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<Double> getZDerivedEnrichmentMultipliers(
+			IVector naturalCoordsInGlobalCoords, Element element) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }
 

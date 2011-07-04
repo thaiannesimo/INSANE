@@ -57,11 +57,14 @@ import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.linearAlgebra.TestedeDesempenho;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
  * A class representing a Linear Solver.
@@ -75,6 +78,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	private final LinearEquationSystems sel = new LinearEquationSystems();
 	private Assembler assembler;
 	private LoadCombination loadCombination;
+	private ValueCombination restraintCombination;
 	private int solverType;
 	
 	/** {@inheritDoc} */
@@ -116,12 +120,17 @@ public class SteadyState extends Solution implements Observer, Serializable {
 
 			sel.setBVector(new IVector(assembler.getSizeOfXu()));
 			assembler.addLoading(loadCombination);
+			if ((assembler instanceof GFemAssembler) && (this.restraintCombination != null))  {
+				((GFemAssembler) assembler).addRestraints(restraintCombination);
+			}
 			IVector v = assembler.getNp();
 			sel.addToBVector(v);
 			sel.addToBVector(assembler.getEp());
 			sel.addToBVector(this.getCupXp());
 			IMatrix cuu = assembler.getCuu();
 			sel.setAMatrix(cuu);
+			//solverType = 4;
+			//System.out.println(cuu);
 			// Choice of the solver:
 			if (solverType == 1) { // Cholesky method
 				sel.choleskySolver(cuu, sel.getBVector());
@@ -162,6 +171,13 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			assembler.setNu(sel.getBVector());
 			assembler.setXp();
 			assembler.update();
+			
+			if (solverType == 4) {
+				IVector desl = assembler.getX();
+				IVector forc = assembler.getE();
+				double strainEnergy = (desl.dot(forc)) / 2;
+				System.out.print(strainEnergy);
+			}
 			
 		} else {
 			Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
@@ -228,12 +244,25 @@ public class SteadyState extends Solution implements Observer, Serializable {
 	public LoadCombination getLoadCombination() {
 		return loadCombination;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public ValueCombination getRestraintCombination() {
+		return restraintCombination;
+	}
 
 	/** {@inheritDoc} */
 	@Override
 	public void setLoadCombination(LoadCombination lc) {
 		this.getAssembler().getModel().setCurrentLoadCombination(lc.getLabel());
 		this.loadCombination = lc;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public void setRestraintCombination(ValueCombination lc) {
+		((GFemModel) this.getAssembler().getModel()).setCurrentRestraintCombination(lc.getLabel());
+		this.restraintCombination = lc;
 	}
 
 	/** {@inheritDoc} */
