@@ -72,6 +72,7 @@ import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysisModel.GFemLine_1D;
 import br.ufmg.dees.insane.analysisModel.GFemPlaneStress;
 import br.ufmg.dees.insane.analysisModel.GFemSolid;
+import br.ufmg.dees.insane.analysisModel.GFemTimoSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.Grid;
 import br.ufmg.dees.insane.analysisModel.HeatTransfer_1D;
 import br.ufmg.dees.insane.analysisModel.HeatTransfer_2D;
@@ -226,6 +227,12 @@ import br.ufmg.dees.insane.model.femModel.element.Tetrahedral;
 import br.ufmg.dees.insane.model.femModel.element.ThinPlateElement;
 import br.ufmg.dees.insane.model.femModel.element.Triangular;
 import br.ufmg.dees.insane.model.femModel.element.TriangularThinPlate;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementAreaValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementLineValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.ElementVolumeValue;
+import br.ufmg.dees.insane.model.femModel.generalValue.FEMValues;
+import br.ufmg.dees.insane.model.femModel.generalValue.InitialEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
@@ -262,10 +269,13 @@ import br.ufmg.dees.insane.model.femModel.shape.T10;
 import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.model.femModel.shape.T6;
 import br.ufmg.dees.insane.model.femModel.shape.T6QP;
+import br.ufmg.dees.insane.model.femModel.shape.Tetra10;
 import br.ufmg.dees.insane.model.femModel.shape.Tetra4;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
+import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
+import br.ufmg.dees.insane.model.gfemModel.problemDriver.GFemParametric;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Brick;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Circle;
@@ -306,6 +316,7 @@ import br.ufmg.dees.insane.solution.DisplacementSuperposition;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
+import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.ModalSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.ModeSuperposition;
@@ -354,6 +365,9 @@ import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunc
 import br.ufmg.dees.insane.util.statistics.distributionFunction.GaussianDistribution;
 import br.ufmg.dees.insane.util.statistics.distributionFunction.LinearDistribution;
 import br.ufmg.dees.insane.util.statistics.distributionFunction.StepDistribution;
+import br.ufmg.dees.insane.util.values.PointValue;
+import br.ufmg.dees.insane.util.values.ValueCase;
+import br.ufmg.dees.insane.util.values.ValueCombination;
 import br.ufmg.dees.insane.util.weightFunction.CubicSpline;
 import br.ufmg.dees.insane.util.weightFunction.QuarticSpline;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
@@ -381,8 +395,11 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 	private static int printSteps = 1;
 
+//	/** The Solution of this persistence. */
+//	private static Solution solution;
+	
 	/** The Solution of this persistence. */
-	private static Solution solution;
+	private Solution solution;
 
 	private String path = "";
 
@@ -470,6 +487,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		}
 		if (model instanceof GFemModel) {
 			fillEnrichmentListFromFile(fileName);
+			fillPenaltyParameterFromFile(fileName);
 		}
 		fillProblemDriverFromFile(fileName);
 		fillGlobalAnalysisModelFromFile(fileName);
@@ -492,6 +510,9 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 			fillNonLinearConstitutiveModelFromFile(fileName);
 		}
 		fillLoadingsFromFile(fileName);
+		if (model instanceof GFemModel) {
+			fillRestraintsFromFile(fileName);
+		}
 	}
 
 	/**
@@ -544,16 +565,55 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				solution = new NonLinearNewmarkBeta();
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLinearWilsonTheta")) {
 				solution = new NonLinearWilsonTheta();
+			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocal")) {
+				solution = new GlobalLocal();	
+				((GlobalLocal) solution).setLocalPath(fileName);
 			} else {
 				throw new Exception("Invalid Solution Class");
 			}
 
 			String text;
+						
 			// Read "<NumMaxSteps ...>"
 			OMElement xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumMaxSteps"));
 			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
 				((EquilibriumPath) solution).setNumMaxSteps(Integer.parseInt(text));
+			}
+			
+			// Read "<SolverType ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "SolverType"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				((SteadyState) solution).setSolverType(Integer.parseInt(text));
+			}
+			
+			// Read "<LocalElements ...>"
+//			xmlElement = solElement.getFirstChildWithName(new QName(ns, "LocalElements"));
+//			if (!(xmlElement == null)) {
+//				text = xmlElement.getText().trim();
+//				StringTokenizer stk = new StringTokenizer(text, " ");
+//				ArrayList<Integer> localElements = new ArrayList<Integer>();
+//				int cont = stk.countTokens();
+//				for (int i = 0; i < cont; i++) {
+//					localElements.add(Integer.parseInt(stk.nextToken()));   
+//				}
+//				((GlobalLocal) solution).setLocalElements(localElements);
+//			}
+			
+			// Read "<GlobalEnrichedNodes ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "GlobalEnrichedNodes"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				StringTokenizer stk = new StringTokenizer(text, " ");
+				//ArrayList<Integer> gen = new ArrayList<Integer>();
+				ArrayList<String> gen = new ArrayList<String>();
+				int cont = stk.countTokens();
+				for (int i = 0; i < cont; i++) {
+					//gen.add(Integer.parseInt(stk.nextToken()));
+					gen.add(stk.nextToken());
+				}
+				((GlobalLocal) solution).setGlobalEnrichedNodes(gen);
 			}
 
 			// Read "<PrintSteps ...>"
@@ -1167,6 +1227,11 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				} else if (text.equals("GFemSolid")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new GFemSolid();
+						model.add(globAnl);
+					}
+				} else if (text.equals("GFemTimoshenkoSpaceFrame")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new GFemTimoSpaceFrame();
 						model.add(globAnl);
 					}
 				} else if (text.equals("Line_1D")) {
@@ -1881,13 +1946,9 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							mat = new ThermoForceMaterial();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PseudoRankineDamage")) {
 							mat = new PseudoRankineDamage();
-						} 
-						
-						else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ThermoForceMaterial")) {
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ThermoForceMaterial")) {
 							mat = new ThermoForceMaterial();
-						}
-						
-						else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("MazarsDamage")) {
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("MazarsDamage")) {
 							mat = new MazarsDamage();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("SimoJuMaterial")) {
 							mat = new SimoJuMaterial();
@@ -4082,6 +4143,14 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							elm = new Tetrahedral();
 							elm.setShape(model.getShape("Tetra4"));
 							elm.setMyProblemDriver(model.getProblemDriver());
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Tetrahedral.Tetra10") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Tetra10")) {
+							if (model.getShape("Tetra10") == null) {
+								shp = new Tetra10();
+								model.add(shp);
+							}
+							elm = new Tetrahedral();
+							elm.setShape(model.getShape("Tetra10"));
+							elm.setMyProblemDriver(model.getProblemDriver());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L2")) {
 							if (model.getShape("L2") == null) {
 								shp = new L2();
@@ -4165,6 +4234,13 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						} else {
 							throw new Exception("Invalid Element Class");
 						}
+						
+					    if (this.getModel().getProblemDriver() instanceof GFemParametric) {
+							Element oldElm = elm;
+							elm = new GFemElement();
+							elm.setParametricElm(oldElm);
+					    }
+					    
 						elm.setLabel(elementNode.getAttributeValue(new QName(null, "label")).trim());
 						// Read "<Incidence ...>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "Incidence"));
@@ -4205,7 +4281,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							while (stk.hasMoreTokens()) {
 								io[i] = Integer.parseInt(stk.nextToken());
 								i++;
-							}
+							}							
 							((ParametricElement) elm).setIntegrationOrder(io);
 						} // end of Read "<IntegrationOrder>"
 							// Read "<ConstitutiveModel>"
@@ -4480,6 +4556,11 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									anl = new GFemSolid();
 									model.add(anl);
 								}	
+							} else if (text.equals("GFemTimoshenkoSpaceFrame")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new GFemTimoSpaceFrame();
+									model.add(anl);
+								}
 							} else if (text.equals("GFemLine_1D")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new GFemLine_1D();
@@ -4693,6 +4774,41 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							}
 							elm.setAnalysisModel(model.getAnalysisModel(text));
 						} // end of Read "<AnalysisModel>"
+						
+						// Read "<ValuesInterpolationFrom ...>"
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ValuesInterpolationFrom"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							if (text.equals("Element")) {
+								((GFemElement) elm).setElementValues("VALUES_INTERPOLATION_FROM_ELEMENT", true);
+							} else if (text.equals("ElementValue")) {
+								((GFemElement) elm).setElementValues("VALUES_INTERPOLATION_FROM_ELEMENT", false);
+							} else {
+								throw new Exception("Invalid ValueInterpolationFrom Element");
+							}
+						} // end of Read "<ValuesInterpolationFrom>"
+						
+						// Read "<BoundaryInformation ...>"
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "BoundaryInformation"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+							ArrayList<Integer> boundaryInformation = new ArrayList<Integer>();
+							while (stk.hasMoreTokens()) {
+								boundaryInformation.add(Integer.parseInt(stk.nextToken()));
+							}
+							elm.setElementValues("BOUNDARY_INFORMATION", boundaryInformation);
+						} 
+						// end of Read "<BoundaryInformation ...>"
+						
+						// Read "<GlobalElement ...>"
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "GlobalElement"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							//elm.setElementValues("GLOBAL_ELEMENT", Integer.parseInt(text));
+							elm.setElementValues("GLOBAL_ELEMENT", text);
+						} 
+						// end of Read "<GlobalElement ...>"
 
 						// Read <ElementNodeValues>
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElementNodeValues"));
@@ -5102,7 +5218,358 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 			System.out.println("Error fill loadings.");
 		}
 	}
+	
+	/**
+	 * This method fill the restraints.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillRestraintsFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		Node node;
 
+		Element elm;
+
+		FEMValues restraint;
+
+		ValueCombination restraintComb;
+
+		//ScalarFunction scalarFunction;
+
+		ValueCase restraintCas;
+
+		PointValue ptRestraint;
+
+		ElementValue elmRestraint;
+
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see:
+		// http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			this.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			OMElement xmlElement;
+
+			// ***TAGS FOR RESTRAINTs DATA INPUT***
+			// Read "<RestraintsList ...>"
+			OMElement restraintsListElement = root.getFirstChildWithName(new QName(ns, "RestraintsList"));
+			if (!(restraintsListElement == null)) {
+				Iterator restraintsListIter = restraintsListElement.getChildElements();
+				while (restraintsListIter.hasNext()) {
+					OMElement restraintsNode = (OMElement) restraintsListIter.next();
+					// read each Restraints
+					if (!(restraintsNode == null) && (restraintsNode.getLocalName().trim().equals("GeneralRestraints"))) {
+						restraint = new FEMValues();
+						restraint.setLabel(restraintsNode.getAttributeValue(new QName(null, "label")).trim());
+						// read all Restraints
+						Iterator restraintIter = restraintsNode.getChildElements();
+						while (restraintIter.hasNext()) {
+							// Read each "<NodeRestraint ...>"
+							xmlElement = (OMElement) restraintIter.next();
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("NodeRestraint"))) {
+								text = xmlElement.getText().trim();
+								node = model.getNode(xmlElement.getAttributeValue(new QName(null, "node")).trim());
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								DoublePointValues dpv = new DoublePointValues();
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+								}
+								restraint.setNodalValues(node, dpv);
+							} // end of Read each "<NodeRestraint ...>"
+
+							// Read <InitialEquivalentNodalRestraint>
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("InitialEquivalentNodalRestraint"))) {
+								Element elmElm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
+								InitialEquivalentNodalValue iniEqRestraint = new InitialEquivalentNodalValue();
+								iniEqRestraint.setElement(elmElm);
+								iniEqRestraint.setNodeLabel(xmlElement.getAttributeValue(new QName(null, "node")).trim());
+								text = xmlElement.getText().trim();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								DoublePointValues dpv = new DoublePointValues();
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+								}
+								iniEqRestraint.setValue(dpv);
+								restraint.addInitialEquivalentNodalValue(iniEqRestraint);
+							} // End of <InitialEquivalentNodalRestraint>
+
+							// Read each "<PointRestraint ...>"
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("PointRestraint"))) {
+								text = xmlElement.getText().trim();
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
+								ptRestraint = new PointValue();
+								OMElement coords = xmlElement.getFirstChildWithName(new QName(ns, "Point"));
+								if (!(coords == null)) {
+									text = coords.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									double x = Double.parseDouble(stk.nextToken());
+									double y = Double.parseDouble(stk.nextToken());
+									double z = Double.parseDouble(stk.nextToken());
+									ptRestraint.setCoord(new IPoint3d(x, y, z));
+								}
+								OMElement restraintValue = xmlElement.getFirstChildWithName(new QName(ns, "Restraint"));
+								if (!(restraintValue == null)) {
+									text = restraintValue.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									DoublePointValues dpv = new DoublePointValues();
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+									}
+									ptRestraint.setValue(dpv);
+								}
+								restraint.addPointValue(elm, ptRestraint);
+							} // end of Read each "<PointRestraint ...>"
+
+							// Read each "<LineRestraint ...>"
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineRestraint"))) {
+								text = xmlElement.getText().trim();
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
+								elmRestraint = new ElementLineValue();
+								Iterator elmLoadIter = xmlElement.getChildElements();
+								while (elmLoadIter.hasNext()) {
+									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
+									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointRestraint"))) {
+										text = xmlElement2.getText().trim();
+										ptRestraint = new PointValue();
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "PointRest"));
+										if (!(coords == null)) {
+											text = coords.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											double x = Double.parseDouble(stk.nextToken());
+											double y = Double.parseDouble(stk.nextToken());
+											double z = Double.parseDouble(stk.nextToken());
+											ptRestraint.setCoord(new IPoint3d(x, y, z));
+										}
+										OMElement restraintValue = xmlElement2.getFirstChildWithName(new QName(ns, "Restraint"));
+										if (!(restraintValue == null)) {
+											text = restraintValue.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											DoublePointValues dpv = new DoublePointValues();
+											int cont = stk.countTokens();
+											for (int i = 0; i < cont; i++) {
+												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+											}
+											ptRestraint.setValue(dpv);
+										}
+										elmRestraint.add(ptRestraint);
+									}
+								}
+								elmRestraint.initShape();
+								restraint.addLineValue(elm, elmRestraint);
+							} // end of Read each "<LineRestraint ...>"
+
+							// Read each "<AreaRestraint ...>"
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("AreaRestraint"))) {
+								text = xmlElement.getText().trim();
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
+								elmRestraint = new ElementAreaValue();
+								Iterator elmLoadIter = xmlElement.getChildElements();
+								while (elmLoadIter.hasNext()) {
+									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
+									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointRestraint"))) {
+										text = xmlElement2.getText().trim();
+										ptRestraint = new PointValue();
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
+										if (!(coords == null)) {
+											text = coords.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											double x = Double.parseDouble(stk.nextToken());
+											double y = Double.parseDouble(stk.nextToken());
+											double z = Double.parseDouble(stk.nextToken());
+											ptRestraint.setCoord(new IPoint3d(x, y, z));
+										}
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Restraint"));
+										if (!(loadValue == null)) {
+											text = loadValue.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											DoublePointValues dpv = new DoublePointValues();
+											int cont = stk.countTokens();
+											for (int i = 0; i < cont; i++) {
+												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+											}
+											ptRestraint.setValue(dpv);
+										}
+										elmRestraint.add(ptRestraint);
+									}
+								}
+								elmRestraint.initShape();
+								restraint.addAreaValue(elm, elmRestraint);
+							} // end of Read each "<AreaRestraint ...>"
+
+							// Read each "<VolumeRestraint ...>"
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("VolumeRestraint"))) {
+								text = xmlElement.getText().trim();
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
+								elmRestraint = new ElementVolumeValue();
+								Iterator elmLoadIter = xmlElement.getChildElements();
+								while (elmLoadIter.hasNext()) {
+									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
+									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointRestraint"))) {
+										text = xmlElement2.getText().trim();
+										ptRestraint = new PointValue();
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
+										if (!(coords == null)) {
+											text = coords.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											double x = Double.parseDouble(stk.nextToken());
+											double y = Double.parseDouble(stk.nextToken());
+											double z = Double.parseDouble(stk.nextToken());
+											ptRestraint.setCoord(new IPoint3d(x, y, z));
+										}
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Restraint"));
+										if (!(loadValue == null)) {
+											text = loadValue.getText().trim();
+											StringTokenizer stk = new StringTokenizer(text, " ");
+											DoublePointValues dpv = new DoublePointValues();
+											int cont = stk.countTokens();
+											for (int i = 0; i < cont; i++) {
+												dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+											}
+											ptRestraint.setValue(dpv);
+										}
+										elmRestraint.add(ptRestraint);
+									}
+								}
+								elmRestraint.initShape();
+								restraint.addVolumeValue(elm, elmRestraint);
+							} // end of Read each "<VolumeRestraint ...>"
+
+						} // end of while (loadIter.hasNext())
+						((GFemModel) model).add(restraint);
+					} // end of each Restraint
+				} // end of while (LoadingListIter.hasNext())
+			} // end of RestraintsListElement
+
+			// ***TAGS FOR RESTRAINTCOMBINATIONS DATA INPUT***
+
+			// Read "<ScalarFunctions ...>"
+//			OMElement scalarFunctionsElement = root.getFirstChildWithName(new QName(ns, "ScalarFunctions"));
+//			if (!(scalarFunctionsElement == null)) {
+//				Iterator scalarFunctionsIter = scalarFunctionsElement.getChildElements();
+//				while (scalarFunctionsIter.hasNext()) {
+//					OMElement scalarFunctionNode = (OMElement) scalarFunctionsIter.next();
+//					// read each ScalarFunction
+//					if (!(scalarFunctionNode == null) && (scalarFunctionNode.getLocalName().trim().equals("ScalarFunction"))) {
+//						text = scalarFunctionNode.getAttributeValue(new QName(null, "type")).trim();
+//						String label = scalarFunctionNode.getAttributeValue(new QName(null, "label")).trim();
+//						scalarFunction = null;
+//						if (text.equals("ConstantFunction")) {
+//							if (model.getScalarFunction(label) == null) {
+//								scalarFunction = new ConstantFunction();
+//							}
+//						} else if (text.equals("RampFunction")) {
+//							if (model.getScalarFunction(label) == null) {
+//								scalarFunction = new RampFunction();
+//							}
+//						} else if (text.equals("HarmonicFunction")) {
+//							if (model.getScalarFunction(label) == null) {
+//								scalarFunction = new HarmonicFunction();
+//							}
+//						} else {
+//							throw new Exception("Invalid ScalarFunction Element");
+//						}
+//						scalarFunction.setLabel(label);
+//
+//						// Read "<Amplitude>"
+//						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Amplitude"));
+//						if (!(xmlElement == null)) {
+//							scalarFunction.setAmplitude(Double.parseDouble(xmlElement.getText().trim()));
+//						} // end of Read "<Amplitude>"
+//
+//						// Read "<PhaseAngle>"
+//						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "PhaseAngle"));
+//						if (!(xmlElement == null)) {
+//							scalarFunction.setPhaseAngle(Double.parseDouble(xmlElement.getText().trim()));
+//						} // end of Read "<PhaseAngle>"
+//
+//						// Read "<Period>"
+//						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Period"));
+//						if (!(xmlElement == null)) {
+//							scalarFunction.setPeriod(Double.parseDouble(xmlElement.getText().trim()));
+//						} // end of Read "<Period>"
+//
+//						// Read "<Frequency>"
+//						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Frequency"));
+//						if (!(xmlElement == null)) {
+//							((HarmonicFunction) scalarFunction).setFrequency(Double.parseDouble(xmlElement.getText().trim()));
+//						} // end of Read "<Frequency>"
+//
+//						// Read "<EndAmplitude>"
+//						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "EndAmplitude"));
+//						if (!(xmlElement == null)) {
+//							((RampFunction) scalarFunction).setEndAmplitude(Double.parseDouble(xmlElement.getText().trim()));
+//						} // end of Read "<EndAmplitude>"
+//
+//						// Read "<Duration>"
+//						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Duration"));
+//						if (!(xmlElement == null)) {
+//							((RampFunction) scalarFunction).setDuration(Double.parseDouble(xmlElement.getText().trim()));
+//						} // end of Read "<Duration>"
+//
+//						// Read "<FunctionStart>"
+//						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "FunctionStart"));
+//						if (!(xmlElement == null)) {
+//							scalarFunction.setStart(Double.parseDouble(xmlElement.getText().trim()));
+//						} // end of Read "<FunctionStart>"
+//
+//						// Read "<FunctionEnd>"
+//						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "FunctionEnd"));
+//						if (!(xmlElement == null)) {
+//							scalarFunction.setEnd(Double.parseDouble(xmlElement.getText().trim()));
+//						} // end of Read "<FunctionEnd>"
+//
+//						model.add(scalarFunction);
+//					} // end of read each ScalarFunction
+//				} // end of while (scalarFunctionsIter.hasNext())
+//			} // end of scalarFunctionsElement
+
+			// Read "<RestraintCombinations ...>"
+			OMElement restraintCombinationsElement = root.getFirstChildWithName(new QName(ns, "RestraintCombinations"));
+			if (!(restraintCombinationsElement == null)) {
+				Iterator restraintCombinationIter = restraintCombinationsElement.getChildElements();
+				while (restraintCombinationIter.hasNext()) {
+					OMElement restraintCombinationNode = (OMElement) restraintCombinationIter.next();
+					// read each RestraintCombination
+					if (!(restraintCombinationNode == null) && (restraintCombinationNode.getLocalName().trim().equals("RestraintCombination"))) {
+						restraintCas = null;
+						restraintComb = new ValueCombination();
+						restraintComb.setLabel(restraintCombinationNode.getAttributeValue(new QName(null, "label")).trim());
+						// read all RestraintCases
+						Iterator restraintCaseIter = restraintCombinationNode.getChildElements();
+						while (restraintCaseIter.hasNext()) {
+							// Read each "<RestraintCase ...>"
+							xmlElement = (OMElement) restraintCaseIter.next();
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("RestraintCase"))) {
+								text = xmlElement.getText().trim();
+								restraintCas = new ValueCase();
+								restraintCas.setLabel(xmlElement.getAttributeValue(new QName(null, "restraints")).trim());
+								restraintCas.setIsIncremental(Boolean.parseBoolean(xmlElement.getAttributeValue(new QName(null, "inc")).trim()));
+								restraintCas.setScalarFunction(model.getScalarFunction(xmlElement.getAttributeValue(new QName(null, "scalarFunction")).trim()));
+								restraintComb.add(restraintCas);
+							} // end of Read each "<RestraintCase ...>"
+						} // end of while (RestraintCaseIter.hasNext()) {
+						((GFemModel) model).add(restraintComb);
+					} // end of each RestraintCombination
+				} // end of while (RestraintCombinationIter.hasNext()) {
+			} // end of RestraintCombinationsElement
+		} catch (Exception e) {
+			System.out.println("Error fill restraints.");
+		}
+	}
+	
 	/**
 	 * This method fill the Geometry Description to XFEM Model.
 	 * @param fileName the with data.
@@ -5425,12 +5892,45 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		}
 	}
 
+	/**
+	 * This method fill the penalty parameter.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	public void fillPenaltyParameterFromFile(String fileName) throws Exception {
+		double penaltyParameter;
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			this.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			// Read "<Model ...>"
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+
+			// Read "<PenaltyParameter ...>"
+			OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "PenaltyParameter"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				penaltyParameter = Double.parseDouble(text);
+				((GFemModel) model).setPenaltyParameter(penaltyParameter);
+			} // end of if (!(xmlElement==null))
+		} catch (Exception e) {
+			System.out.println("Error fill Penalty Parameter!");
+			System.out.println(e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+		}
+	}
 	
 	/**
 	 * This method fill the enrichment type.
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
 	 */
+	@SuppressWarnings({ "unchecked" })
 	public void fillEnrichmentListFromFile(String fileName) throws Exception {
 		EnrichmentType enrich;
 		try {
@@ -5450,9 +5950,9 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 			OMElement enrichListElement = modelElement.getFirstChildWithName(new QName(ns, "EnrichmentList"));
 			if (!(enrichListElement == null)) {
 				Iterator enrichListIter = enrichListElement.getChildElements();	
-				while (enrichListIter.hasNext()){
+				while (enrichListIter.hasNext()) {
 					OMElement enrichNode = (OMElement) enrichListIter.next();
-					if (!(enrichNode == null) && (enrichNode.getLocalName().trim().equals("Enrichment"))){
+					if (!(enrichNode == null) && (enrichNode.getLocalName().trim().equals("Enrichment"))) {
 						enrich = null;
 						if (enrichNode.getAttributeValue(new QName(null, "class")).trim().equals("PolynomialEnrichment")) {
 							enrich = new PolynomialEnrichment();
@@ -5460,7 +5960,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "X"));
 							if (!(xmlElement == null)) {
 								text = xmlElement.getText().trim();
-								ArrayList<Integer> enrichX = new ArrayList<Integer>() ;
+								ArrayList<Integer> enrichX = new ArrayList<Integer>();
 								StringTokenizer stk = new StringTokenizer(text, " ");
 								int cont = stk.countTokens();
 								for (int i = 0; i < cont; i++) {
@@ -5471,7 +5971,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Y"));
 							if (!(xmlElement == null)) {
 								text = xmlElement.getText().trim();
-								ArrayList<Integer> enrichY = new ArrayList<Integer>() ;
+								ArrayList<Integer> enrichY = new ArrayList<Integer>();
 								StringTokenizer stk = new StringTokenizer(text, " ");
 								int cont = stk.countTokens();
 								for (int i = 0; i < cont; i++) {
@@ -5482,7 +5982,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							xmlElement = enrichNode.getFirstChildWithName(new QName(ns, "Z"));
 							if (!(xmlElement == null)) {
 								text = xmlElement.getText().trim();
-								ArrayList<Integer> enrichZ = new ArrayList<Integer>() ;
+								ArrayList<Integer> enrichZ = new ArrayList<Integer>();
 								StringTokenizer stk = new StringTokenizer(text, " ");
 								int cont = stk.countTokens();
 								for (int i = 0; i < cont; i++) {

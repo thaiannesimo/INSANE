@@ -3,12 +3,14 @@
 
     <xs:element name="Insane">
         <xs:complexType>
-            <xs:all minOccurs="1">
-                <xs:element ref="Solution"/>
-                <xs:element ref="Model"/>
-                <xs:element ref="LoadingList"/>
-                <xs:element ref="ScalarFunctions"/>
-                <xs:element ref="LoadCombinations"/>
+            <xs:all>
+                <xs:element minOccurs="1" ref="Solution"/>
+                <xs:element minOccurs="1" ref="Model"/>
+                <xs:element minOccurs="1" ref="LoadingList"/>
+                <xs:element minOccurs="0" ref="RestraintsList"/>
+                <xs:element minOccurs="1" ref="ScalarFunctions"/>
+                <xs:element minOccurs="1" ref="LoadCombinations"/>
+                <xs:element minOccurs="0" ref="RestraintCombinations"/>
             </xs:all>
         </xs:complexType>
     </xs:element>
@@ -43,6 +45,8 @@
                 	<xs:element minOccurs="0" ref="IncrementalFactor"/>
                 	<xs:element minOccurs="0" ref="IterationControl"/>
                 	<xs:element minOccurs="0" ref="ToleranceLimit"/>
+                	<xs:element minOccurs="0" ref="SolverType"/>
+                	<xs:element minOccurs="0" ref="GlobalEnrichedNodes"/>	
 	            </xs:all>
 	            <xs:attribute name="class" type="xs:NCName" use="required"/>
 	        </xs:complexType>
@@ -64,7 +68,7 @@
 	    <xs:element name="Tolerance" type="xs:double"/>
 	    <xs:element name="ConvergenceType" type="xs:integer"/>
 		<xs:element name="EquilibriumType" type="xs:string"/>
-	    
+	
 	    <xs:element name="ToleranceControl">
 	        <xs:complexType>
 	            <xs:all>
@@ -135,6 +139,9 @@
 	    </xs:element>
         <xs:element name="ModalDampingVector" type="xs:string"/>
 	    <xs:element name="RayleighCoefficients" type="xs:string"/>
+	    
+	    <xs:element name="SolverType" type="xs:string"/>
+		<xs:element name="GlobalEnrichedNodes" type="xs:string"/>
 	            	
 <!-- XML Schema for MODEL -->
 
@@ -147,6 +154,7 @@
                 <xs:element ref="MaterialList"/>
                 <xs:element ref="DegenerationList"/>
                 <xs:element minOccurs="0" ref="EnrichmentList"/>
+                <xs:element minOccurs="0" ref="PenaltyParameter"/>
                 <xs:element ref="NodeList"/>
                 <xs:element ref="ElementList"/>
                 <xs:element minOccurs="0" ref="GeometryDescription"/>
@@ -193,6 +201,10 @@
 <!-- XML Schema for PROBLEM_DRIVER -->
 
     <xs:element name="ProblemDriver" type="xs:string"/>
+
+<!-- XML Schema for PENALTY_PARAMETER -->
+
+	<xs:element name="PenaltyParameter" type="xs:string"/>
 
 <!-- XML Schema for GLOBAL_ANALYSIS_MODEL -->
 
@@ -809,6 +821,9 @@
                 <xs:element ref="ElmDegenerations"/>
                 <xs:element minOccurs="0" ref="ElmDegenerationList"/>
                 <xs:element minOccurs="0" ref="ElementNodeValues"/>
+                <xs:element minOccurs="0" ref="ValuesInterpolationFrom"/>
+                <xs:element minOccurs="0" ref="GlobalElement"/>
+                <xs:element minOccurs="0" ref="BoundaryInformation"/>
             </xs:all>
             <xs:attribute name="class" use="required"/>
             <xs:attribute name="label" type="xs:string" use="required"/>
@@ -818,6 +833,9 @@
     <xs:element name="AnalysisModel" type="xs:NCName"/>
     <xs:element name="IntegrationOrder" type="xs:string"/>
     <xs:element name="ConstitutiveModel" type="xs:NCName"/>
+    <xs:element name="ValuesInterpolationFrom" type="xs:string"/>
+    <xs:element name="GlobalElement" type="xs:string"/>
+    <xs:element name="BoundaryInformation" type="xs:string"/>
      <xs:element name="ElementInternalValues">
         <xs:complexType>
             <xs:all>
@@ -1156,6 +1174,80 @@
         </xs:complexType>
     </xs:element>
     
+    <!-- XML Schema for RESTRAINTS_LIST -->
+	
+	<xs:element name="RestraintsList">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="GeneralRestraints"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GeneralRestraints">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="NodeRestraint"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="InitialEquivalentNodalRestraint"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="PointRestraint"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="LineRestraint"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="AreaRestraint"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="VolumeRestraint"/>
+            </xs:sequence>
+            <xs:attribute name="label" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="NodeRestraint">
+        <xs:complexType mixed="true">
+            <xs:attribute name="node" type="xs:double" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    
+    <xs:element name="InitialEquivalentNodalRestraint">
+        <xs:complexType mixed="true">
+        	<xs:attribute name="elm" type="xs:string" use="required"/>
+            <xs:attribute name="node" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    
+    <xs:element name="PointRestraint">
+        <xs:complexType>
+        	<xs:all>
+                <xs:element ref="PointRest"/>
+                <xs:element ref="Restraint"/>
+            </xs:all>
+            <xs:attribute name="elm" type="xs:string" use="optional"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="PointRest" type="xs:string"/>
+    <xs:element name="Restraint" type="xs:string"/>
+	
+	<xs:element name="LineRestraint">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="PointRestraint"/>
+            </xs:sequence>
+            <xs:attribute name="elm" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    
+    <xs:element name="AreaRestraint">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="PointRestraint"/>
+            </xs:sequence>
+            <xs:attribute name="elm" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    
+    <xs:element name="VolumeRestraint">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="PointRestraint"/>
+            </xs:sequence>
+            <xs:attribute name="elm" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    
 <!-- XML Schema for SCALAR_FUNCTION -->
 	
 	<xs:element name="ScalarFunctions">
@@ -1210,6 +1302,31 @@
     <xs:element name="LoadCase">
         <xs:complexType>
             <xs:attribute name="loading" type="xs:string" use="required"/>
+            <xs:attribute name="inc" type="xs:boolean" use="required"/>
+            <xs:attribute name="scalarFunction" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+
+<!-- XML Schema for RESTRAINT_COMBINATION -->
+	
+	<xs:element name="RestraintCombinations">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="RestraintCombination"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="RestraintCombination">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" ref="RestraintCase"/>
+            </xs:sequence>
+            <xs:attribute name="label" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="RestraintCase">
+        <xs:complexType>
+            <xs:attribute name="restraints" type="xs:string" use="required"/>
             <xs:attribute name="inc" type="xs:boolean" use="required"/>
             <xs:attribute name="scalarFunction" type="xs:string" use="required"/>
         </xs:complexType>
