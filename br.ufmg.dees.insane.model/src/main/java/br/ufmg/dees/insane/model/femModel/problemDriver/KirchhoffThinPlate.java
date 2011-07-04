@@ -126,6 +126,18 @@ public class KirchhoffThinPlate extends SolidMech {
 		return null;
 	}
 	
+	@Override
+	public IVector getRpm(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getCpm(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	} 
+	
 	/** 
 	 * Returns the centroid of the element.
 	 * @param cN The matrix containing nodal coordinates in cartesian system.
@@ -184,11 +196,5 @@ public class KirchhoffThinPlate extends SolidMech {
 		}
 		return false;
 	}
-
-	@Override
-	public IVector getRpm(Element e) {
-		// TODO Auto-generated method stub
-		return null;
-	} 
 	
 }

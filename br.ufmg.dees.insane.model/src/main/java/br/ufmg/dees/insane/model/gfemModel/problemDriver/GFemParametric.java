@@ -1,7 +1,7 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2011
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
@@ -57,6 +57,7 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.problemDriver.SolidMech;
 import br.ufmg.dees.insane.model.femModel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.PointLoad;
@@ -126,36 +127,6 @@ public class GFemParametric extends SolidMech {
 		}
 		return (finalStiffnessMatrix);
 	}
-
-//	/** {@inheritDoc} */
-//	@Override
-//	public IMatrix getCpm(Element e) throws Exception {
-//		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
-//		IMatrix finalStiffnessMatrixPM = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-//		finalStiffnessMatrixPM.setZero();
-//		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
-//		ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
-//		incidence = e.getIncidence();
-//		Shape shape = e.getShape();
-//		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
-//		
-//		while (gns.hasNext()) {
-//			Degeneration degeneration = gns.next();
-//			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-//			IVector natCoordsInGlobCoords = e.getCartesianPointCoords(naturalCoords);
-//			
-//			IVector shapeFunction = shape.getShapeFunction(naturalCoords, natCoordsInGlobCoords, cartesianNodalCoordsMatrix, incidence);
-//			
-//			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, natCoordsInGlobCoords, cartesianNodalCoordsMatrix, incidence);
-//
-//			IMatrix n = e.getAnalysisModel().getStateVariablesOperator(derivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);	
-//			
-//			IMatrix stiffnessMatrixPM = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-//			stiffnessMatrixPM.mulTransposeLeft(n, n);
-//			finalStiffnessMatrixPM.add(stiffnessMatrixPM);
-//		}
-//		return finalStiffnessMatrixPM;
-//	}
 	
 	/** {@inheritDoc} */
 	@SuppressWarnings("unchecked")
@@ -222,8 +193,10 @@ public class GFemParametric extends SolidMech {
 			while (it.hasNext()) {
 				PointLoad el = it.next();
 				EquivalentNodalValue equivalenteNodalValues = new PointEquivalentNodalValue(e, el);
-				//e1.add(equivalenteNodalValues.getEquivalentNodalValues());
-				e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+//				if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+//					e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+//				}
 			}
 		}
 		
@@ -235,8 +208,24 @@ public class GFemParametric extends SolidMech {
 				ElementLoad el = it.next();
 				EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
 				e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
-				//e1.add(equivalenteNodalValues.getEquivalentNodalValues());
+//				if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+//					e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+//				}
 			}
+		}
+		
+		//add Line Equivalent Node Values for Global Elements
+		if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+			ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) e.getElementValues("BOUNDARY_INFORMATION");
+//			Iterator<ElementLoad> it = dualVariables.iterator();
+//			while (it.hasNext()) {
+//				ElementLoad el = it.next();
+//				EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
+//				e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+//				if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+//					e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+//				}
+//			}
 		}
 
 		//add Area Equivalent Node Values
@@ -246,8 +235,10 @@ public class GFemParametric extends SolidMech {
 			while (it.hasNext()) {
 				ElementLoad el = it.next();
 				EquivalentNodalValue equivalenteNodalValues = new AreaEquivalentNodalValue(e, el);
-				//e1.add(equivalenteNodalValues.getEquivalentNodalValues());
 				e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+//				if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+//					e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+//				}
 			}
 		}
 
@@ -258,14 +249,18 @@ public class GFemParametric extends SolidMech {
 			while (it.hasNext()) {
 				ElementLoad el = it.next();
 				EquivalentNodalValue equivalenteNodalValues = new VolumeEquivalentNodalValue(e, el);
-				//e1.add(equivalenteNodalValues.getEquivalentNodalValues());
 				e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+//				if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+//					e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+//					} else {
+//						e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
+//				}
 			}
 		}
 		return e1;
 
 	}
-	
+		
 	/** {@inheritDoc} */
 	@SuppressWarnings("unchecked")
 	@Override
@@ -278,6 +273,9 @@ public class GFemParametric extends SolidMech {
 			while (it.hasNext()) {
 				PointValue el = it.next();
 				EquivalentNodalGeneralValue equivalenteNodalValues = new PointEquivalentNodalGeneralValue(e, el);
+//				if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+//					e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+//				}
 				e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
 			}
 		}
@@ -292,6 +290,13 @@ public class GFemParametric extends SolidMech {
 				e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
 			}
 		}
+		
+		//add Line Equivalent Node Values for Global Local solution
+		if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+			//ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) e.getElementValues("BOUNDARY_INFORMATION");	
+			EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, null);
+			e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+		}
 
 		//add Area Equivalent Node Values
 		if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT)) {
@@ -300,6 +305,9 @@ public class GFemParametric extends SolidMech {
 			while (it.hasNext()) {
 				ElementValue el = it.next();
 				EquivalentNodalGeneralValue equivalenteNodalValues = new AreaEquivalentNodalGeneralValue(e, el);
+//				if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+//					e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+//				}
 				e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
 			}
 		}
@@ -311,6 +319,9 @@ public class GFemParametric extends SolidMech {
 			while (it.hasNext()) {
 				ElementValue el = it.next();
 				EquivalentNodalGeneralValue equivalenteNodalValues = new VolumeEquivalentNodalGeneralValue(e, el);
+//				if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+//					e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
+//				}
 				e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
 			}
 		}

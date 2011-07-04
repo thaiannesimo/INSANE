@@ -498,6 +498,18 @@ public class Frame extends SolidMech {
 		return null;
 	}
 
+	@Override
+	public IVector getRpm(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getCpm(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel am) {
@@ -507,10 +519,6 @@ public class Frame extends SolidMech {
 		return false;
 	}
 
-	@Override
-	public IVector getRpm(Element e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+
 	
 }

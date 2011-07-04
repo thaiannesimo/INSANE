@@ -177,6 +177,18 @@ public class FieldProblem extends ProblemDriver {
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
+	@Override
+	public IVector getRpm(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getCpm(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -211,12 +223,6 @@ public class FieldProblem extends ProblemDriver {
 	public boolean isCombinable(AnalysisModel am) {
 		// TODO Auto-generated method stub
 		return false;
-	}
-
-	@Override
-	public IVector getRpm(Element e) {
-		// TODO Auto-generated method stub
-		return null;
 	}
  
 }

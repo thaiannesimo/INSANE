@@ -165,6 +165,18 @@ public class FlatShell extends SolidMech {
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
+	@Override
+	public IVector getRpm(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getCpm(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 	/** {@inheritDoc} */
 	public boolean isCombinable(AnalysisModel a) {
@@ -201,12 +213,6 @@ public class FlatShell extends SolidMech {
 	 */
 	public void setMembraneProblemDriver(ProblemDriver membraneProblemDriver) {
 		this.membraneProblemDriver = membraneProblemDriver;
-	}
-
-	@Override
-	public IVector getRpm(Element e) {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 }
