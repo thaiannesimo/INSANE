@@ -170,7 +170,7 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 		this.disableStateButtons();
 
 		this.add(BorderLayout.SOUTH, statusBar);
-		this.add(BorderLayout.NORTH, textArea);
+//		this.add(BorderLayout.NORTH, textArea);
 	}
 
 	/** {@inheritDoc} */

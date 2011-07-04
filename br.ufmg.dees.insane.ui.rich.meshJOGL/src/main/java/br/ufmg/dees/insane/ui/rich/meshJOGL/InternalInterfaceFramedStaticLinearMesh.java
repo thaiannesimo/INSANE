@@ -1892,5 +1892,11 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 		
 	}
 
+	@Override
+	public void setModel(HalfEdgeDataStructure model) {
+		// TODO Auto-generated method stub
+		
+	}
+
 	
 }

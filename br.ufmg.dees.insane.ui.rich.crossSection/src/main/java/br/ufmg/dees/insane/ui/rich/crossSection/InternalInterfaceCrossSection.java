@@ -110,6 +110,7 @@ import br.ufmg.dees.insane.commons.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
@@ -1955,6 +1956,12 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	 */
 	public static void setShowFacesM(CmdCheckBoxMenu showFacesM) {
 		InternalInterfaceCrossSection.showFacesM = showFacesM;
+	}
+
+	@Override
+	public void setModel(HalfEdgeDataStructure model) {
+		// TODO Auto-generated method stub
+		
 	}
 	
 } // end of this class

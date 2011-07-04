@@ -64,6 +64,7 @@ public class Insane {
 	Insane(Locale currentLocale) {
 		InsaneInterface frame = new InsaneInterface(currentLocale);
 		initMenuFileCommands(frame);
+		initMenuFEMCommands(frame);
 		initInitialInterfaceCommands(frame);
 		frame.setAllLabels();
 		frame.setInitialInterface();
@@ -103,10 +104,14 @@ public class Insane {
 		frame.getStatusBar().getPostBtn().setCommand(new PostProcessorCommandJOGL(frame));
 	}
 
+	private void initMenuFEMCommands(InsaneInterface frame) {
+		frame.getItemPlaneFrame().setCommand(new PlaneFrameCommand(frame));
+	}
+	
 	
 	private void initInitialInterfaceCommands(InsaneInterface frame) {
 		
-		frame.getToolLinearFrameModels().setCommand(new NewFrameGeoModelCommand(frame));
+		frame.getToolLinearFrameModels().setCommand(null);
 		frame.getToolLinearPlaneModels().setCommand(null);
 		frame.getToolLinearPlateModels().setCommand(null);
 		frame.getToolLinearShellModels().setCommand(null);

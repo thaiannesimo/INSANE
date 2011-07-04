@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.ZoomExtentsCommandJOGL;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
@@ -146,7 +147,6 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 		initComponents();
 	}	
 
-
 	/**
 	 * The Constructor method for this class.
 	 * @param parent the InsaneInterface
@@ -168,7 +168,7 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 		this.setVisible(true);	
 		
 	}	
-
+	
 	/**
 	 * Initializes the components of the dialog.
 	 * 
@@ -356,249 +356,9 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-
-				double frameColumns = Double.parseDouble(fieldFrameColumns.getText());
-				double frameLevels = Double.parseDouble(fieldFrameLevels.getText());
-				double frameZPlanes = Double.parseDouble(fieldFrameZPlanes.getText());
-				double frameWidth = Double.parseDouble(fieldFrameWidth.getText());
-				double frameHeight = Double.parseDouble(fieldFrameHeight.getText());
-				double frameDeep = Double.parseDouble(fieldFrameDeep.getText());
-
-
-				if (existingBasePointRadioButton.isSelected()) {
-
-					v1 = null;
-					BasePointID = fieldBasePointID.getText().trim();
-					v1 = dataStructure.getVertex(BasePointID);
-					v1.getCoords();
-
-
-					if (planeFrameRadioButton.isSelected()){   	
-						if (frameLevels!=0){
-							for(int i=0; i<=frameColumns; i++){
-
-								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+frameWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-								Vertex vLevel = makeVertex(FinalPointCoords);
-
-								vLevelList.add(vLevel);
-								for(int j=1;j<=frameLevels;j++){
-									IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()),(vLevel.getCoords().getY()+frameHeight*j),vLevel.getCoords().getZ());
-
-									Vertex vColumn = makeVertex(pointColumn);
-									vColumnList.add(vColumn);
-
-									if(j==1){
-										makeEdges(vLevel,vColumn);  
-									} else {
-										makeEdges(vColumnList.get(vColumnList.size()-2),vColumn);
-									}
-
-									if(i>0){
-										makeEdges(vColumnList.get((int) (vColumnList.size()-(frameLevels+1))),vColumn);
-									}
-
-								}
-
-							}
-
-						} 
-					} else if (spaceFrameRadioButton.isSelected()){	
-						if (frameLevels!=0){
-							for(int i=0; i<=frameColumns; i++){
-
-								for(int j=0;j<=frameLevels;j++){
-
-									if(j==0){
-										FinalPointCoords = new IPoint3d((v1.getCoords().getX()+frameWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-										Vertex vLevel = makeVertex(FinalPointCoords);
-
-										vLevelList.add(vLevel);
-
-									} else{
-
-										Vertex vLevelIndex = (vLevelList.get(vLevelList.size()-1));
-
-										IPoint3d pointColumn = new IPoint3d((vLevelIndex.getCoords().getX()),(vLevelIndex.getCoords().getY()+frameHeight*j),vLevelIndex.getCoords().getZ());
-
-										Vertex vColumn = makeVertex(pointColumn);
-										vColumnList.add(vColumn);
-
-										if(j==1){
-											makeEdges(vLevelIndex,vColumn);  
-										} else {
-											makeEdges(vColumnList.get(vColumnList.size()-2),vColumn);
-										}
-
-										if(i>0){
-											makeEdges(vColumnList.get((int) (vColumnList.size()-(frameLevels+1))),vColumn);
-										}
-									}
-									for(int k=1;k<=frameZPlanes;k++){
-										if(j==0){
-											Vertex vLevelIndex = (vLevelList.get(vLevelList.size()-1));
-											IPoint3d pointZPlane = new IPoint3d((vLevelIndex.getCoords().getX()),(vLevelIndex.getCoords().getY()),(vLevelIndex.getCoords().getZ()+frameDeep*k));
-
-											Vertex vZPlane = makeVertex(pointZPlane);
-											vDeepList.add(vZPlane);
-										} else if(j>0){
-											Vertex vColumnIndex = (vColumnList.get(vColumnList.size()-1));
-											IPoint3d pointZPlane = new IPoint3d((vColumnIndex.getCoords().getX()),(vColumnIndex.getCoords().getY()),(vColumnIndex.getCoords().getZ()+frameDeep*k));
-
-											Vertex vZPlane = makeVertex(pointZPlane);
-											vDeepList.add(vZPlane);
-
-											if(k==1){
-												makeEdges(vColumnIndex,vZPlane);
-												makeEdges(vDeepList.get((int) (vDeepList.size()-(frameZPlanes+1))),vZPlane);
-											} else {
-												makeEdges(vDeepList.get(vDeepList.size()-2),vZPlane);
-												makeEdges(vDeepList.get((int) (vDeepList.size()-(frameZPlanes+1))),vZPlane);
-											}
-
-											if(i>0){
-												makeEdges(vDeepList.get((int) (vDeepList.size()-((frameZPlanes*frameLevels)+frameZPlanes+1))),vZPlane);
-											}
-
-										}
-
-
-									}
-
-
-								}
-
-							}
-
-						}
-
-					}
-
-
-				}
-
-				if (newBasePointRadioButton.isSelected()) {
-					double x1 = Double.parseDouble(fieldBasePointCoordX.getText());
-					double y1 = Double.parseDouble(fieldBasePointCoordY.getText());
-					double z1 = Double.parseDouble(fieldBasePointCoordZ.getText());
-
-					BasePointCoords = new IPoint3d(x1, y1, z1);
-
-					v1 = makeVertex(BasePointCoords);
-
-
-					if (planeFrameRadioButton.isSelected()){
-						if (frameLevels!=0){
-							for(int i=0; i<=frameColumns; i++){
-
-								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+frameWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-								Vertex vLevel = makeVertex(FinalPointCoords);
-
-								vLevelList.add(vLevel);
-								for(int j=1;j<=frameLevels;j++){
-									IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()),(vLevel.getCoords().getY()+frameHeight*j),vLevel.getCoords().getZ());
-
-									Vertex vColumn = makeVertex(pointColumn);
-									vColumnList.add(vColumn);
-
-									if(j==1){
-										makeEdges(vLevel,vColumn);  
-									} else {
-										makeEdges(vColumnList.get(vColumnList.size()-2),vColumn);
-									}
-
-									if(i>0){
-										makeEdges(vColumnList.get((int) (vColumnList.size()-(frameLevels+1))),vColumn);
-									}  
-								}		
-							}
-
-						} else {
-
-						}
-
-
-					}else if (spaceFrameRadioButton.isSelected()){
-
-						if (frameLevels!=0){
-							for(int i=0; i<=frameColumns; i++){
-
-								for(int j=0;j<=frameLevels;j++){
-
-									if(j==0){
-										FinalPointCoords = new IPoint3d((v1.getCoords().getX()+frameWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-										Vertex vLevel = makeVertex(FinalPointCoords);
-
-										vLevelList.add(vLevel);
-
-									} else{
-
-										Vertex vLevelIndex = (vLevelList.get(vLevelList.size()-1));
-
-										IPoint3d pointColumn = new IPoint3d((vLevelIndex.getCoords().getX()),(vLevelIndex.getCoords().getY()+frameHeight*j),vLevelIndex.getCoords().getZ());
-
-										Vertex vColumn = makeVertex(pointColumn);
-										vColumnList.add(vColumn);
-
-										if(j==1){
-											makeEdges(vLevelIndex,vColumn);  
-										} else {
-											makeEdges(vColumnList.get(vColumnList.size()-2),vColumn);
-										}
-
-										if(i>0){
-											makeEdges(vColumnList.get((int) (vColumnList.size()-(frameLevels+1))),vColumn);
-										}
-									}
-									for(int k=1;k<=frameZPlanes;k++){
-										if(j==0){
-											Vertex vLevelIndex = (vLevelList.get(vLevelList.size()-1));
-											IPoint3d pointZPlane = new IPoint3d((vLevelIndex.getCoords().getX()),(vLevelIndex.getCoords().getY()),(vLevelIndex.getCoords().getZ()+frameDeep*k));
-
-											Vertex vZPlane = makeVertex(pointZPlane);
-											vDeepList.add(vZPlane);
-										} else if(j>0){
-											Vertex vColumnIndex = (vColumnList.get(vColumnList.size()-1));
-											IPoint3d pointZPlane = new IPoint3d((vColumnIndex.getCoords().getX()),(vColumnIndex.getCoords().getY()),(vColumnIndex.getCoords().getZ()+frameDeep*k));
-
-											Vertex vZPlane = makeVertex(pointZPlane);
-											vDeepList.add(vZPlane);
-
-											if(k==1){
-												makeEdges(vColumnIndex,vZPlane);
-												makeEdges(vDeepList.get((int) (vDeepList.size()-(frameZPlanes+1))),vZPlane);
-											} else {
-												makeEdges(vDeepList.get(vDeepList.size()-2),vZPlane);
-												makeEdges(vDeepList.get((int) (vDeepList.size()-(frameZPlanes+1))),vZPlane);
-											}
-
-											if(i>0){
-												makeEdges(vDeepList.get((int) (vDeepList.size()-((frameZPlanes*frameLevels)+frameZPlanes+1))),vZPlane);
-											}
-
-										}
-
-
-									}
-
-
-								}
-
-							}
-
-						}
-
-					}
-
-
-				}
-
-				accepted = true;
-				clearAll();
-				repaintAll();
-				if(!owner){
-					cmdExtents.execute();
-				}
-				dispose();
+				createFrame();
+				((InsaneInternalInterface)intFrame).setModel(dataStructure);
+				frame.addInternalFrame(intFrame);
 			}
 
 		});
@@ -792,6 +552,252 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 		// TODO Auto-generated method stub
 	}
 
+	public void createFrame() {
+
+		double frameColumns = Double.parseDouble(fieldFrameColumns.getText());
+		double frameLevels = Double.parseDouble(fieldFrameLevels.getText());
+		double frameZPlanes = Double.parseDouble(fieldFrameZPlanes.getText());
+		double frameWidth = Double.parseDouble(fieldFrameWidth.getText());
+		double frameHeight = Double.parseDouble(fieldFrameHeight.getText());
+		double frameDeep = Double.parseDouble(fieldFrameDeep.getText());
+
+
+		if (existingBasePointRadioButton.isSelected()) {
+
+			v1 = null;
+			BasePointID = fieldBasePointID.getText().trim();
+			v1 = dataStructure.getVertex(BasePointID);
+			v1.getCoords();
+
+
+			if (planeFrameRadioButton.isSelected()){   	
+				if (frameLevels!=0){
+					for(int i=0; i<=frameColumns; i++){
+
+						FinalPointCoords = new IPoint3d((v1.getCoords().getX()+frameWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
+						Vertex vLevel = makeVertex(FinalPointCoords);
+
+						vLevelList.add(vLevel);
+						for(int j=1;j<=frameLevels;j++){
+							IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()),(vLevel.getCoords().getY()+frameHeight*j),vLevel.getCoords().getZ());
+
+							Vertex vColumn = makeVertex(pointColumn);
+							vColumnList.add(vColumn);
+
+							if(j==1){
+								makeEdges(vLevel,vColumn);  
+							} else {
+								makeEdges(vColumnList.get(vColumnList.size()-2),vColumn);
+							}
+
+							if(i>0){
+								makeEdges(vColumnList.get((int) (vColumnList.size()-(frameLevels+1))),vColumn);
+							}
+
+						}
+
+					}
+
+				} 
+			} else if (spaceFrameRadioButton.isSelected()){	
+				if (frameLevels!=0){
+					for(int i=0; i<=frameColumns; i++){
+
+						for(int j=0;j<=frameLevels;j++){
+
+							if(j==0){
+								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+frameWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
+								Vertex vLevel = makeVertex(FinalPointCoords);
+
+								vLevelList.add(vLevel);
+
+							} else{
+
+								Vertex vLevelIndex = (vLevelList.get(vLevelList.size()-1));
+
+								IPoint3d pointColumn = new IPoint3d((vLevelIndex.getCoords().getX()),(vLevelIndex.getCoords().getY()+frameHeight*j),vLevelIndex.getCoords().getZ());
+
+								Vertex vColumn = makeVertex(pointColumn);
+								vColumnList.add(vColumn);
+
+								if(j==1){
+									makeEdges(vLevelIndex,vColumn);  
+								} else {
+									makeEdges(vColumnList.get(vColumnList.size()-2),vColumn);
+								}
+
+								if(i>0){
+									makeEdges(vColumnList.get((int) (vColumnList.size()-(frameLevels+1))),vColumn);
+								}
+							}
+							for(int k=1;k<=frameZPlanes;k++){
+								if(j==0){
+									Vertex vLevelIndex = (vLevelList.get(vLevelList.size()-1));
+									IPoint3d pointZPlane = new IPoint3d((vLevelIndex.getCoords().getX()),(vLevelIndex.getCoords().getY()),(vLevelIndex.getCoords().getZ()+frameDeep*k));
+
+									Vertex vZPlane = makeVertex(pointZPlane);
+									vDeepList.add(vZPlane);
+								} else if(j>0){
+									Vertex vColumnIndex = (vColumnList.get(vColumnList.size()-1));
+									IPoint3d pointZPlane = new IPoint3d((vColumnIndex.getCoords().getX()),(vColumnIndex.getCoords().getY()),(vColumnIndex.getCoords().getZ()+frameDeep*k));
+
+									Vertex vZPlane = makeVertex(pointZPlane);
+									vDeepList.add(vZPlane);
+
+									if(k==1){
+										makeEdges(vColumnIndex,vZPlane);
+										makeEdges(vDeepList.get((int) (vDeepList.size()-(frameZPlanes+1))),vZPlane);
+									} else {
+										makeEdges(vDeepList.get(vDeepList.size()-2),vZPlane);
+										makeEdges(vDeepList.get((int) (vDeepList.size()-(frameZPlanes+1))),vZPlane);
+									}
+
+									if(i>0){
+										makeEdges(vDeepList.get((int) (vDeepList.size()-((frameZPlanes*frameLevels)+frameZPlanes+1))),vZPlane);
+									}
+
+								}
+
+
+							}
+
+
+						}
+
+					}
+
+				}
+
+			}
+
+
+		}
+
+		if (newBasePointRadioButton.isSelected()) {
+			double x1 = Double.parseDouble(fieldBasePointCoordX.getText());
+			double y1 = Double.parseDouble(fieldBasePointCoordY.getText());
+			double z1 = Double.parseDouble(fieldBasePointCoordZ.getText());
+
+			BasePointCoords = new IPoint3d(x1, y1, z1);
+
+			v1 = makeVertex(BasePointCoords);
+
+
+			if (planeFrameRadioButton.isSelected()){
+				if (frameLevels!=0){
+					for(int i=0; i<=frameColumns; i++){
+
+						FinalPointCoords = new IPoint3d((v1.getCoords().getX()+frameWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
+						Vertex vLevel = makeVertex(FinalPointCoords);
+
+						vLevelList.add(vLevel);
+						for(int j=1;j<=frameLevels;j++){
+							IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()),(vLevel.getCoords().getY()+frameHeight*j),vLevel.getCoords().getZ());
+
+							Vertex vColumn = makeVertex(pointColumn);
+							vColumnList.add(vColumn);
+
+							if(j==1){
+								makeEdges(vLevel,vColumn);  
+							} else {
+								makeEdges(vColumnList.get(vColumnList.size()-2),vColumn);
+							}
+
+							if(i>0){
+								makeEdges(vColumnList.get((int) (vColumnList.size()-(frameLevels+1))),vColumn);
+							}  
+						}		
+					}
+
+				} else {
+
+				}
+
+
+			}else if (spaceFrameRadioButton.isSelected()){
+
+				if (frameLevels!=0){
+					for(int i=0; i<=frameColumns; i++){
+
+						for(int j=0;j<=frameLevels;j++){
+
+							if(j==0){
+								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+frameWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
+								Vertex vLevel = makeVertex(FinalPointCoords);
+
+								vLevelList.add(vLevel);
+
+							} else{
+
+								Vertex vLevelIndex = (vLevelList.get(vLevelList.size()-1));
+
+								IPoint3d pointColumn = new IPoint3d((vLevelIndex.getCoords().getX()),(vLevelIndex.getCoords().getY()+frameHeight*j),vLevelIndex.getCoords().getZ());
+
+								Vertex vColumn = makeVertex(pointColumn);
+								vColumnList.add(vColumn);
+
+								if(j==1){
+									makeEdges(vLevelIndex,vColumn);  
+								} else {
+									makeEdges(vColumnList.get(vColumnList.size()-2),vColumn);
+								}
+
+								if(i>0){
+									makeEdges(vColumnList.get((int) (vColumnList.size()-(frameLevels+1))),vColumn);
+								}
+							}
+							for(int k=1;k<=frameZPlanes;k++){
+								if(j==0){
+									Vertex vLevelIndex = (vLevelList.get(vLevelList.size()-1));
+									IPoint3d pointZPlane = new IPoint3d((vLevelIndex.getCoords().getX()),(vLevelIndex.getCoords().getY()),(vLevelIndex.getCoords().getZ()+frameDeep*k));
+
+									Vertex vZPlane = makeVertex(pointZPlane);
+									vDeepList.add(vZPlane);
+								} else if(j>0){
+									Vertex vColumnIndex = (vColumnList.get(vColumnList.size()-1));
+									IPoint3d pointZPlane = new IPoint3d((vColumnIndex.getCoords().getX()),(vColumnIndex.getCoords().getY()),(vColumnIndex.getCoords().getZ()+frameDeep*k));
+
+									Vertex vZPlane = makeVertex(pointZPlane);
+									vDeepList.add(vZPlane);
+
+									if(k==1){
+										makeEdges(vColumnIndex,vZPlane);
+										makeEdges(vDeepList.get((int) (vDeepList.size()-(frameZPlanes+1))),vZPlane);
+									} else {
+										makeEdges(vDeepList.get(vDeepList.size()-2),vZPlane);
+										makeEdges(vDeepList.get((int) (vDeepList.size()-(frameZPlanes+1))),vZPlane);
+									}
+
+									if(i>0){
+										makeEdges(vDeepList.get((int) (vDeepList.size()-((frameZPlanes*frameLevels)+frameZPlanes+1))),vZPlane);
+									}
+
+								}
+
+
+							}
+
+
+						}
+
+					}
+
+				}
+
+			}
+
+
+		}
+
+		accepted = true;
+		clearAll();
+		repaintAll();
+		if(!owner){
+			cmdExtents.execute();
+		}
+		dispose();
+	}
+	
 	/**
 	 * Draws the edges between two vertices. 
 	 */
@@ -893,6 +899,14 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 
 	public boolean isAccepted() {
 		return accepted;
+	}
+
+	public InternalInterface getIntFrame() {
+		return intFrame;
+	}
+
+	public void setIntFrame(InternalInterface intFrame) {
+		this.intFrame = intFrame;
 	}
 
 }

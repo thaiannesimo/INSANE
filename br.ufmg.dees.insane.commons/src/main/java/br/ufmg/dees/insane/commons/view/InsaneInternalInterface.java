@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.commons.view;
 
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+
 
 /**
  * A class which defines some common methods to the Insane internal interfaces.
@@ -82,5 +84,10 @@ public abstract class InsaneInternalInterface extends InternalInterface {
 	public void setModelName(String modelName) {
 		this.modelName = modelName;
 	}
+	
+	/**
+	 * @param model half edge data structure.
+	 */
+	public abstract void setModel(HalfEdgeDataStructure model);
 		
 }

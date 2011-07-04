@@ -2369,4 +2369,10 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	}
 
+	@Override
+	public void setModel(HalfEdgeDataStructure model) {
+		// TODO Auto-generated method stub
+		
+	}
+
 } // end of this class

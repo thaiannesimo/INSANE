@@ -35,7 +35,6 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DrawBuildedUpBeamCommand;
-import br.ufmg.dees.insane.commons.command.DrawBuildedUpFrameCommand;
 import br.ufmg.dees.insane.commons.command.DrawBuildedUpGridCommand;
 import br.ufmg.dees.insane.commons.command.DrawBuildedUpTrussCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -88,14 +87,14 @@ public class BuildedUpChooseCommand implements Command{
 			}
 			
 		}else if(mdlChoose == 2){
-			this.drawFrame = new DrawBuildedUpFrameCommand(frame);
-			drawFrame.execute();
-
-			if(((DrawBuildedUpFrameCommand) drawFrame).getDlg().isAccepted()){
-				frame.addInternalFrame(intFrame);
-				centralize(intFrame);
-				save(intFrame, path, mdlName);
-			}
+//			this.drawFrame = new DrawBuildedUpFrameCommand(frame);
+//			drawFrame.execute();
+//
+//			if(((DrawBuildedUpFrameCommand) drawFrame).getDlg().isAccepted()){
+//				frame.addInternalFrame(intFrame);
+//				centralize(intFrame);
+//				save(intFrame, path, mdlName);
+//			}
 
 		}else if(mdlChoose == 3){
 			this.drawTruss = new DrawBuildedUpTrussCommand(frame);

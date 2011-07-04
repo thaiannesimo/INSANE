@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.ui.rich.solution.view.SolutionView;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
@@ -288,6 +289,12 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	 */
 	public void setCurrentPath(String currentPath) {
 		this.currentPath = currentPath;
+	}
+
+	@Override
+	public void setModel(HalfEdgeDataStructure model) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

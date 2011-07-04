@@ -55,6 +55,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.PrintableGridCanvasJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyzPlotJOGL.controller.XYZPlotControllerJOGL;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.command.AddSequencesCommand;
@@ -438,6 +439,12 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	 */
 	public void internalFrameOpened(InternalFrameEvent arg0) {
 		this.getView().getDrawingAreaJOGL().display();
+	}
+
+	@Override
+	public void setModel(HalfEdgeDataStructure model) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }
