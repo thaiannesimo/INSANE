@@ -154,6 +154,7 @@ public class GFemAssembler extends FemAssembler {
 		while (nodes.hasNext()) {
 			Node node = nodes.next();
 			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+				int a = node.getNumberOfEnrichedDOF();
 				for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF(); i++) {
 					int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
 					if (pos > 0) {
@@ -185,6 +186,35 @@ public class GFemAssembler extends FemAssembler {
 			}
 		}	
 		return (kr);
+	}
+	
+/** {@inheritDoc} */
+	public IVector getNp() {
+		IVector pr = new IVector(this.getSizeOfXu());
+		ListIterator<Node> nodes = this.getModel().getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			Node node = nodes.next();
+			
+			if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
+				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+					if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
+						pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1, pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+					}
+				}
+			}
+			
+			//Adding concentrated "restraints" related with penalty method
+			double penaltyFactor = ((GFemModel) this.getModel()).getPenaltyParameter(); //taking penalty factor from model
+			if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE_RESTRAINT)) {
+				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+					if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
+						pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1, pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE_RESTRAINT).getDoublePointValue(i));
+					}
+				}
+				pr.scale(penaltyFactor);
+			}
+		}
+		return (pr);
 	}
 	
 	/** {@inheritDoc} */
@@ -355,6 +385,26 @@ public class GFemAssembler extends FemAssembler {
 				elmNode.getElementNodeValues().remove(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE_RESTRAINT);
 			}
 		}
+	}
+	
+	/** {@inheritDoc} */
+	public IVector getEu() {
+		IVector refv = new IVector(this.getSizeOfXp());
+		refv.zero();
+		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+			int[] redEquations = this.getElementEquations(element);
+			IVector e = element.getE();
+			//Adding elements' stiffness matrix to model's stiffness matrix
+			for (int i = 0; i < element.getE().getSize(); i++) {
+				int a = redEquations[i];
+				if (a < 0) {
+					refv.setElement((-a) - 1, refv.getElement((-a) - 1) + e.getElement(i));
+				}
+			}
+		}
+		return (refv);
 	}
 	
 //	/* (non-Javadoc)
