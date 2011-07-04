@@ -686,6 +686,21 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach 
 //		return ndf;
 		return this.getAnalysisModel().getNumberOfDOF(this.getIncidence().size());
 	}
+	
+	/**
+	 * Return the number of enriched degrees of freedom of this Element.
+	 * 
+	 * @return The number of enriched degrees of freedom.
+	 */
+	public int getNumberOfEnrichedDOF() {
+		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+		int ndf = 0;
+		while (nds.hasNext()) {
+			Node node = (Node) nds.next();
+			ndf += node.getNumberOfDegreesOfFreedom();
+		}
+		return ndf - this.getNumberOfDegreesOfFreedom();
+	}
 
 	/**
 	 * Returns the cartesian nodal coordinates matrix of this Element.

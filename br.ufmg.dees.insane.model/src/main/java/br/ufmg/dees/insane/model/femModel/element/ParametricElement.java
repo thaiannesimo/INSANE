@@ -201,9 +201,4 @@ public abstract class ParametricElement extends Element {
 		}
 	}
 
-	public int getNumberOfEnrichedDOF() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
 }
