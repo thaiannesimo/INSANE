@@ -399,7 +399,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 //	private static Solution solution;
 	
 	/** The Solution of this persistence. */
-	private Solution solution;
+	private static Solution solution;
 
 	private String path = "";
 
