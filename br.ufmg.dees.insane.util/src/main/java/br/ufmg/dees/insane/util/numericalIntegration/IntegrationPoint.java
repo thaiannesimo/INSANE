@@ -39,9 +39,14 @@ public class IntegrationPoint {
 	/** The two dimensional array containing the product of POSSIBLE weights of this GaussPoint. */
 	private double[][] gaussWeights;
 
+	public static final int GAUSS = 1;
+	public static final int AREA_GAUSS = 2;
+	public static final int VOLUME_GAUSS = 3;
+	public static final int LOGARITHMIC = 4;
+	
 	/** 
 	 * Returns the gaussCoord of this IntegrationPoint.
-	 * @param a The integration order wich this IntegrationPoint will be used.
+	 * @param a The integration order which this IntegrationPoint will be used.
 	 * @param b The number of AreaGaussPoint.
 	 * @return the gaussCoord of this IntegrationPoint.
 	 */
@@ -51,7 +56,7 @@ public class IntegrationPoint {
 
 	/** 
 	 * Returns the weight of this IntegrationPoint.
-	 * @param a The integration order wich this IntegrationPoint will be used.
+	 * @param a The integration order which this IntegrationPoint will be used.
 	 * @param b The number of AreaGaussPoint.
 	 * @return the weight of this IntegrationPoint.
 	 */
@@ -85,6 +90,36 @@ public class IntegrationPoint {
 	 */
 	public void setGaussWeights(double[][] gaussWeights) {
 		this.gaussWeights = gaussWeights;
+	}
+	
+	/**
+	 * @param type The type instance to create.
+	 * @return The instance asked.
+	 */
+	
+	public static IntegrationPoint createInstance(int type) {
+		IntegrationPoint ip = null;
+		switch (type) {
+		case 1:
+			ip = new GaussPoint();
+			break;
+			
+		case 2:
+			ip = new AreaGaussPoint();
+			break;
+			
+		case 3:
+			ip = new VolumeGaussPoint();
+			break;
+			
+		case 4:
+			ip = new LogarithmicGaussPoint();
+			break;
+		default:
+			break;
+		}
+		
+		return ip;
 	}
 	
 }
