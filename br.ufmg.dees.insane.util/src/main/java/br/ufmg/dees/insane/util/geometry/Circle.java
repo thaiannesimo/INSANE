@@ -181,6 +181,7 @@ public class Circle extends Curve implements Serializable {
 	 */
 	public void makeAuxiliarPoints(int axis) {
 		IPoint3d aux = new IPoint3d();
+		@SuppressWarnings("unused")
 		double centerVar0, centerVar1, startVar0, startVar1;
 		switch (axis) {
 		case (1): // axis X

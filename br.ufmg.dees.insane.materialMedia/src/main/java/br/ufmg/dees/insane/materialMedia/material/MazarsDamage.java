@@ -49,7 +49,7 @@ public class MazarsDamage extends Material implements Damagable, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/* The keys for the Map. */
+	/* The keys of the Map. */
 
 	/** The initial modulus of elasticity of this Material. */
 	public static final String E0 = "E0";
@@ -91,15 +91,12 @@ public class MazarsDamage extends Material implements Damagable, Serializable {
 	/** The zero value of this Material. */
 	private static final double ZERO = 0.000000001;
 
-	private HashMap<String, Object> variables;
-
 	/**
 	 * Constructs a Concrete bilinear Material.
 	 */
 	public MazarsDamage() {
 		this.setLabel("MazarsDamage");
 		this.setMaterialValues(new HashMap<String, Double>(6, 1));
-		variables = new HashMap<String, Object>();
 	}
 
 	/**
@@ -307,16 +304,6 @@ public class MazarsDamage extends Material implements Damagable, Serializable {
 	 */
 	public static double getZERO() {
 		return ZERO;
-	}
-
-	/** {@inheritDoc} */
-	public HashMap<String, Object> getVariables() {
-		return variables;
-	}
-
-	/** {@inheritDoc} */
-	public void setVariables(HashMap<String, Object> variables) {
-		this.variables = variables;
 	}
 
 	@Override

@@ -41,7 +41,49 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 public class MazarsMaterial extends Material implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+
+	/* The keys of the Map. */
+
+	/** The initial modulus of elasticity of this Material. */
+	public static final String E0 = "E0";
+
+	/** The secante damage value. */
+	public static final String W1 = "W1";
+
+	/** The tangent damage value. */
+	public static final String DW1 = "DW1";
+
+	/** The damage value. */
+	public static final String W2 = "W2";
+
+	/** The Retention Coeficient . */
+	public static final String BTH = "Bth";
+
+	/** The tension resistance limit of this Material . */
+	public static final String KAPPA_0 = "KAPPA_0";
 	
+	/** The tension resistance limit of this Material . */
+	public static final String KAPPA_0_T = "KAPPA_0_T";
+	
+	/** The tension resistance limit of this Material . */
+	public static final String KAPPA_0_C = "KAPPA_0_C";
+
+	/** The tension stretch limit of this Material. */
+	public static final String ALPHA = "Aph";
+	public static final String ALPHA_T = "Aph_T";
+	public static final String ALPHA_C = "Aph_C";
+	
+	/** The tension stretch limit of this Material. */
+	public static final String BETHA = "BETHA";
+	
+	/** The tension stretch limit of this Material. */
+	public static final String BETHA_T = "BETHA_T";
+	
+	public static final String BETHA_C = "BETHA_C";
+
+	/** The zero value of this Material. */
+	private static final double ZERO = 0.000000001;
+
 	private DamageLaw damageLaw;
 
 	/**
@@ -67,75 +109,182 @@ public class MazarsMaterial extends Material implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt() {
-		// Checking if the values are set
-		// Some problems do not require all material attributes to be set
-		// Ex.: A PlaneTruss needs only the elasticity
-		double elasticity = 0;
-		double poisson = 0;
-		double shearModulus = 0;
-		double shearFactor = 0;
-		if (this.getMaterialValues().containsKey(Material.ELASTICITY)) {
-			elasticity = this.getMaterialValues(Material.ELASTICITY);
-		}
-
-		if (this.getMaterialValues().containsKey(Material.POISSON)) {
-			poisson = this.getMaterialValues(Material.POISSON);
-		}
-
-		if (this.getMaterialValues().containsKey(Material.SHEAR_MODULUS)) {
-			shearModulus = this.getMaterialValues(Material.SHEAR_MODULUS);
-		} else {
-			shearModulus = elasticity / (2.0 * (1.0 + poisson));
-		}
-
-		if (this.getMaterialValues().containsKey(Material.SHEAR_FACTOR)) {
-			shearFactor = this.getMaterialValues(Material.SHEAR_FACTOR);
-		}
-		IMatrix pt = new IMatrix(6, 6);
-		pt.setElement(0, 0, elasticity);
-		pt.setElement(0, 1, poisson);
-		pt.setElement(0, 2, poisson);
-		pt.setElement(1, 0, poisson);
-		pt.setElement(1, 1, elasticity);
-		pt.setElement(1, 2, poisson);
-		pt.setElement(2, 0, poisson);
-		pt.setElement(2, 1, poisson);
-		pt.setElement(2, 2, elasticity);
-		pt.setElement(3, 3, shearModulus);
-		pt.setElement(4, 4, shearModulus);
-		pt.setElement(5, 5, shearModulus);
-		pt.setElement(3, 4, shearFactor);
-		pt.setElement(3, 5, shearFactor);
-		pt.setElement(4, 3, shearFactor);
-		pt.setElement(4, 5, shearFactor);
-		pt.setElement(5, 3, shearFactor);
-		pt.setElement(5, 4, shearFactor);
-		return pt;
+		return getPs();
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getPt(IMatrix mat) {
+		return getPs();
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getPt(IMatrix e) {
-		return this.getPt();
-	}	
+	public IMatrix getPs() {
+		IMatrix ps = new IMatrix(6, 6);
+		double e0 = this.getMaterialValues(MazarsMaterial.ELASTICITY).doubleValue();
+		double e1 = e0;
+		double e2 = e0;
+		double e3 = e0;
+		double v = this.getMaterialValues(MazarsMaterial.POISSON).doubleValue();
+		double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
+		double g13 = (e0 * e1 * e3) / (e0 * e1 + e0 * e3 + 2.0 * v * e1 * e3);
+		double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
 
+		ps.setElement(0, 0, e1);
+		ps.setElement(0, 1, v);
+		ps.setElement(0, 2, v);
+		ps.setElement(1, 0, v);
+		ps.setElement(1, 1, e2);
+		ps.setElement(1, 2, v);
+		ps.setElement(2, 0, v);
+		ps.setElement(2, 1, v);
+		ps.setElement(2, 2, e3);
+		ps.setElement(3, 3, g12);
+		ps.setElement(4, 4, g13);
+		ps.setElement(5, 5, g23);
+
+		return ps;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getPs(IMatrix e) {
-		return this.getPt();
+	public IMatrix getPs(IMatrix mat) {
+		IMatrix ps = new IMatrix(6, 6);
+		double e0 = this.getMaterialValues(MazarsMaterial.ELASTICITY).doubleValue();
+		double e1 = e0;
+		double e2 = e0;
+		double e3 = e0;
+		double v = this.getMaterialValues(MazarsMaterial.POISSON).doubleValue();
+		double g12 = (e0 * e1 * e2) / (e0 * e1 + e0 * e2 + 2.0 * v * e1 * e2);
+		double g13 = (e0 * e1 * e3) / (e0 * e1 + e0 * e3 + 2.0 * v * e1 * e3);
+		double g23 = (e0 * e2 * e3) / (e0 * e2 + e0 * e3 + 2.0 * v * e2 * e3);
+
+		ps.setElement(0, 0, e1);
+		ps.setElement(0, 1, v);
+		ps.setElement(0, 2, v);
+		ps.setElement(1, 0, v);
+		ps.setElement(1, 1, e2);
+		ps.setElement(1, 2, v);
+		ps.setElement(2, 0, v);
+		ps.setElement(2, 1, v);
+		ps.setElement(2, 2, e3);
+		ps.setElement(3, 3, g12);
+		ps.setElement(4, 4, g13);
+		ps.setElement(5, 5, g23);
+
+		return ps;
 	}
 	
-	/**{@inheritDoc} */
-	protected double getPt(double e11) {
-		return 0.0;
+	/**
+	 * Return an specified secant material properties.
+	 * @param eps equivalente strain.
+	 * @return an secant material properties
+	 */
+	public double getDamageS(double eps) {
+		double alpha = this.getMaterialValues(MazarsMaterial.ALPHA).doubleValue();
+		double betha = this.getMaterialValues(MazarsMaterial.BETHA).doubleValue();
+		double ko = this.getMaterialValues(MazarsMaterial.KAPPA_0).doubleValue();
+		double w = 0;
+
+		if (eps > 0.0) {
+			if (eps <= ko) {
+				w = 0.0;
+			}
+			if (eps > ko) {
+				w = 1 - (1.0 - alpha) * (ko / eps) - alpha * (Math.exp(-betha * (eps - ko)));
+			}
+		}
+
+		if (eps < 0.0) {
+			w = MazarsMaterial.ZERO;
+		}
+
+		if (eps == 0.0) {
+			w = MazarsMaterial.ZERO;
+		}
+
+		return w;
 	}
 
-	/**{@inheritDoc} */
-	protected double getPs(double e11) {
-		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
-		return e0;
+	/**
+	 * Return an specified tangent material properties.
+	 * @param eps equivalente strain.
+	 * @return an tangent material properties
+	 */
+	public double getDamageT(double eps) {
+		double alpha = this.getMaterialValues(MazarsMaterial.ALPHA).doubleValue();
+		double betha = this.getMaterialValues(MazarsMaterial.BETHA).doubleValue();
+		double ko = this.getMaterialValues(MazarsMaterial.KAPPA_0).doubleValue();
+		double w = 0;
+
+		if (eps > 0.0) {
+			if (eps <= ko) {
+				w = 0.0;
+			}
+			if (eps > ko) {
+				w = (1.0 - alpha) * (ko / (eps * eps)) + (alpha * betha) * (Math.exp(-betha * (eps - ko)));
+			}
+		}
+
+		if (eps < 0.0) {
+			w = MazarsMaterial.ZERO;
+		}
+
+		if (eps == 0.0) {
+			w = MazarsMaterial.ZERO;
+		}
+
+		return w;
 	}
 	
+	/** {@inheritDoc} */
+	public double getDamageS(double eps, double alpha, double betha, double ko) {
+		double w = 0;
+
+		if (eps > 0.0) {
+			if (eps <= ko) {
+				w = 0.0;
+			}
+			if (eps > ko) {
+				w = 1.0 - (1.0 - alpha) * (ko / eps) - alpha * (Math.exp(-betha * (eps - ko)));
+			}
+		}
+
+		if (eps < 0.0) {
+			w = MazarsMaterial.ZERO;
+		}
+
+		if (eps == 0.0) {
+			w = MazarsMaterial.ZERO;
+		}
+		return w;
+	}
+
+	/** {@inheritDoc} */
+	public double getDamageT(double eps, double alpha, double betha, double ko) {
+		double w = 0;
+
+		if (eps > 0.0) {
+			if (eps <= ko) {
+				w = 0.0;
+			}
+			if (eps > ko) {
+				w = (1.0 - alpha) * (ko / (eps * eps)) + (alpha * betha) * (Math.exp(-betha * (eps - ko)));
+			}
+		}
+
+		if (eps < 0.0) {
+			w = MazarsMaterial.ZERO;
+		}
+
+		if (eps == 0.0) {
+			w = MazarsMaterial.ZERO;
+		}
+
+		return w;
+	}
+		
 	/**
 	 * Return the Secant Damage.
 	 * @param eps strain.
@@ -169,7 +318,6 @@ public class MazarsMaterial extends Material implements Serializable {
 	public void setDamageLaw(DamageLaw damageLaw) {
 		this.damageLaw = damageLaw;
 	}
-	
 
 	/**(non-Javadoc).
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getConstitutiveModels()

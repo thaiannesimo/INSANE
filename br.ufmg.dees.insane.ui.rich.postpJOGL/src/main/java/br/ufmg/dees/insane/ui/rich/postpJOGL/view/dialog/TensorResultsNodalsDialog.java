@@ -508,13 +508,14 @@ public class TensorResultsNodalsDialog extends JDialog {
 						tensorDataValues.add(value4TextField.getText());
 					}
 				}
-
 			}
+			step.getModel().setVertices(points);
+			postp.getModelList().set(i, step);
 		}
 		this.tensorList.setListData(tensorDataValues);
 		this.postpModel = postp;
 		this.intFrame.setPostpModel(this.postpModel);
-		this.intFrame.setStep(((StepPostp) this.postpModel.getModelList().get(0)).getModel());
+//		this.intFrame.setStep(((StepPostp) this.postpModel.getModelList().get(0)).getModel());
 	}
 
 	/**

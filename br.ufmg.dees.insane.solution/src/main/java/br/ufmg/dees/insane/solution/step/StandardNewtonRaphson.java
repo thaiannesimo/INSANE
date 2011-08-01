@@ -80,7 +80,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.loadFactorTotal = 0.0;
 		this.sel = new LinearEquationSystems();             
 		this.convResult = false;
-		//curTol = tolerance;
 	}    
 
 	/**
@@ -96,21 +95,18 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.loadFactorTotal = 0.0;
 		this.sel = new LinearEquationSystems();				
 		this.convResult = false;
-		//curTol = tolerance;
 	}    
 
 	/** {@inheritDoc} */
 	
 	public IVector getXP() {
 		dxp = sel.croutSolver(this.cuu, p);
-		//dxp = sel.solverPCCG(this.cuu, p);
 		return dxp;
 	}
 	
 	/** {@inheritDoc} */
 	public IVector getXQ() throws Exception {
 		dxq = sel.croutSolver(this.cuu, q);
-		//dxq = sel.solverPCCG(this.cuu, q);
 		return dxq;
 	}
 
@@ -403,7 +399,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
 	
 	/** {@inheritDoc} */
-	
 	public void execute() throws Exception {
 		this.numEq = assembler.getSizeOfXu();
 		this.dxq = new IVector(numEq);
@@ -456,7 +451,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			}
 		}
 	}
-	
 	
 	/** {@inheritDoc} */
 	public int getLabel() {

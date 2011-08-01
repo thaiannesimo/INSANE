@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
@@ -34,12 +33,9 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.eigenvalueSolver.IEigenvalueDecomposition;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
-import br.ufmg.dees.insane.util.statistics.SpatialAverage;
-import br.ufmg.dees.insane.util.statistics.distributionFunction.DistributionFunction;
 
 /**
  * This class represents a smeared cracking fixed direction constitutive model with multiples
@@ -74,8 +70,6 @@ public class MLFOCMRotationalSCPlaneStressFilter extends OrthotropicConstitutive
 
 	/** The loading function 2. */
 	public static final String LOADING_FUNCTION_2 = "LOADING_FUNCTION_2";
-
-	public static final String IS_DAMAGE = "IS_DAMAGE";
 
 	private boolean isFirst1 = true;
 	private boolean isFirst2 = true;
@@ -178,9 +172,7 @@ public class MLFOCMRotationalSCPlaneStressFilter extends OrthotropicConstitutive
 	/** {@inheritDoc} */
 	public void updateConstitutivesVariables(IVector el, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		IVector e = new IVector(el);
-		if (cv.containsKey(Degeneration.NON_LOCAL_VARIABLE)) {
-			e = this.getNonLocalVariable(el, am, mat, cv, previous);
-		}
+
 		IMatrix aux = am.getActiveInternalVariablesTensor(e);
 		aux.trim(2, 2);
 		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(aux);
@@ -432,39 +424,6 @@ public class MLFOCMRotationalSCPlaneStressFilter extends OrthotropicConstitutive
 		return 11;
 	}
 
-	/**
-	 * @param e vector
-	 * @param am am
-	 * @param mat mat
-	 * @param cv cv
-	 * @param previous pr
-	 * @return vector.
-	 */
-	@SuppressWarnings("unchecked")
-	public IVector getNonLocalVariable(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-		ArrayList<Object> values = new ArrayList<Object>();
-		ArrayList<Object> weights = new ArrayList<Object>();
-		ArrayList<Degeneration> degenerations = (ArrayList<Degeneration>) cv.get(Degeneration.DOMAIN);
-		for (int i = 0; i < degenerations.size(); i++) {
-			Degeneration dg = degenerations.get(i);
-			points.add(i, dg.getRepresentation().getCartesianCoords());
-			IVector nlv = new IVector((IVector) dg.getRepresentation().getConstitutiveVariables(Degeneration.NON_LOCAL_VARIABLE));
-			double w = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.W);
-			double j = (Double) dg.getRepresentation().getConstitutiveVariables(Degeneration.J);
-			weights.add(i, w * j);
-			values.add(i, nlv);
-		}
-		SpatialAverage nlocal = new SpatialAverage();
-		nlocal.setPoints(points);
-		nlocal.setValues(values);
-		nlocal.setWeight(weights);
-		nlocal.setOrigin((IPoint3d) cv.get(Degeneration.ORIGIN));
-		nlocal.setDistributionFunction((DistributionFunction) cv.get(Degeneration.ALPHA));
-		IVector enl = nlocal.getSpatialAverageVector();
-		return enl;
-	}
-
 	/** {@inheritDoc} */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
@@ -475,8 +434,6 @@ public class MLFOCMRotationalSCPlaneStressFilter extends OrthotropicConstitutive
 
 		cv.put(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES, new Tensor(2));
 		cv.put(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX, new IMatrix(3, 3));
-
-		cv.put(MLFOCMRotationalSCPlaneStressFilter.IS_DAMAGE, false);
 
 		cv.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_1, 0.0);
 		cv.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_2, 0.0);
@@ -490,8 +447,6 @@ public class MLFOCMRotationalSCPlaneStressFilter extends OrthotropicConstitutive
 
 		previous.put(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES, new Tensor(2));
 		previous.put(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX, new IMatrix(3, 3));
-
-		previous.put(MLFOCMRotationalSCPlaneStressFilter.IS_DAMAGE, false);
 
 		previous.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_1, 0.0);
 		previous.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_2, 0.0);
@@ -512,7 +467,6 @@ public class MLFOCMRotationalSCPlaneStressFilter extends OrthotropicConstitutive
 		previous.put(MLFOCMRotationalSCPlaneStressFilter.DW_2, cv.get(MLFOCMRotationalSCPlaneStressFilter.DW_2));
 		previous.put(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES, cv.get(MLFOCMRotationalSCPlaneStressFilter.STRAIN_EIGENVALUES));
 		previous.put(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX, cv.get(MLFOCMRotationalSCPlaneStressFilter.TRANSFORMATION_MATRIX));
-		previous.put(MLFOCMRotationalSCPlaneStressFilter.IS_DAMAGE, cv.get(MLFOCMRotationalSCPlaneStressFilter.IS_DAMAGE));
 		previous.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_1, cv.get(MLFOCMRotationalSCPlaneStressFilter.KAPPA_1));
 		previous.put(MLFOCMRotationalSCPlaneStressFilter.KAPPA_2, cv.get(MLFOCMRotationalSCPlaneStressFilter.KAPPA_2));
 		previous.put(MLFOCMRotationalSCPlaneStressFilter.LOADING_FUNCTION_1, cv.get(MLFOCMRotationalSCPlaneStressFilter.LOADING_FUNCTION_1));

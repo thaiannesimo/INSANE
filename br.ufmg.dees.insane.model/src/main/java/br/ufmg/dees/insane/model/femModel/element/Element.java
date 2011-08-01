@@ -31,8 +31,6 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.TreeSet;
 
-import org.netlib.util.doubleW;
-
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PlaneShell;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;

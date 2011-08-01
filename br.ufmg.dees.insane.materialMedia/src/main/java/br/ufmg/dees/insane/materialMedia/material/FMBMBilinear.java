@@ -33,7 +33,7 @@ import java.util.HashMap;
  * @author Samuel Silva Penna
  * @since 12/06/2008
  */
-public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Damagable, Serializable {
+public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

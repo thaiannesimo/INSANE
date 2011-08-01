@@ -98,6 +98,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.DiagramSelectionComman
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.DiscontinuosElementsContourSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.DisplayCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.EdgesSettingsCommand;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.EigenvaluesNodalsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ElementsSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.FaceSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GaussSelectionCommand;
@@ -171,7 +172,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 	private final Command meshStateOnCommand = new MeshStateOnCommand(this);
 	private final Command meshStateScaleCommand = new MeshStateScaleCommand(this);
 	private final Command nodalPlotContoursCmd = new NodalContourSelectionCommand(this);
-//	private final Command eigevaluesNodalsCmd = new EigenvaluesNodalsCommand(this);
+	private final Command eigevaluesNodalsCmd = new EigenvaluesNodalsCommand(this);
 //	private final Command vectorsResultsNodalsCmd = new VectorResultsNodalsCommand(this);
 //	private final Command elementsPlotContoursCmd = new ElementsContourSelectionCommand(this);
 	private final Command diagramCmd = new DiagramSelectionCommand(this);
@@ -309,7 +310,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 	// Menu View Results
 	private static JMenu menuResults = new JMenu("Results");
 	private static CmdMenu itemNodalPlotContours = new CmdMenu("Nodal Contours");
-//	private static CmdMenu itemNodalEigenvalues = new CmdMenu("Compose Eigenvalues Results");
+	private static CmdMenu itemNodalEigenvalues = new CmdMenu("Compose Eigenvalues Results");
 //	private static CmdMenu itemNodalVector = new CmdMenu("Compose Vectors Results");
 //	private static CmdMenu itemElementsPlotContours = new CmdMenu("Smootheness Contours");
 //	private static CmdMenu itemElementEigenvalues = new CmdMenu("Compose Eigenvalues");
@@ -694,11 +695,11 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 //		itemNodalVector.removeListeners();
 //		itemNodalVector.addActionListener(this);
 //
-//		menuResults.add(itemNodalEigenvalues);
-//		// itemNodalEigenvalues.setCommand(eigevaluesNodalsCmd);
-//		itemNodalEigenvalues.setMnemonic(KeyEvent.VK_I);
-//		itemNodalEigenvalues.removeListeners();
-//		itemNodalEigenvalues.addActionListener(this);
+		menuResults.add(itemNodalEigenvalues);
+		itemNodalEigenvalues.setCommand(eigevaluesNodalsCmd);
+		itemNodalEigenvalues.setMnemonic(KeyEvent.VK_I);
+		itemNodalEigenvalues.removeListeners();
+		itemNodalEigenvalues.addActionListener(this);
 //
 //		menuResults.addSeparator();
 //
@@ -1722,7 +1723,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 		menuResults.setText(bundle.getString("uiMenuResults"));
 
 		itemNodalPlotContours.setText(bundle.getString("uiItemNodalContours"));
-//		itemNodalEigenvalues.setText(bundle.getString("uiItemNodalEigenvalues"));
+		itemNodalEigenvalues.setText(bundle.getString("uiItemNodalEigenvalues"));
 //		itemNodalVector.setText(bundle.getString("uiItemNodalVector"));
 //
 //		itemElementsPlotContours.setText(bundle.getString("uiItemElementContours"));

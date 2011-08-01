@@ -29,8 +29,10 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
@@ -82,6 +84,15 @@ public class UCMMLFBiDissipativeModel extends UnifiedConstitutiveModel implement
 		// }
 
 		return r;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+		this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
+		Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
+		IVector stress = am.getActiveDualInternalVariablesVector(s.getTensor());
+		return stress;
 	}
 
 	/** {@inheritDoc} */

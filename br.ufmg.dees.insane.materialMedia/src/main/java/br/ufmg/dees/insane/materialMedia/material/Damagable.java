@@ -52,28 +52,6 @@ public interface Damagable {
 	 * @param eps equivalente strain.
 	 * @return an tangent material properties
 	 */
-	public double getDamageT(double eps);
-	
-	/**
-	 * Return an specified secant material properties.
-	 * @param eps the current equivalent strain.
-	 * @param alpha the maximum damage.
-	 * @param betha the variational damage
-	 * @param ko the limit.
-	 * @return the secant damage propertie
-	 */
-	public double getDamageS(double eps, double alpha, double betha, double ko); 
-
-	/**
-	 * Return an specified secant material properties.
-	 * @param eps the current equivalent strain.
-	 * @param alpha the maximum damage.
-	 * @param betha the variational damage
-	 * @param ko the limit.
-	 * @return the tangent damage propertie
-	 */
-	public double getDamageT(double eps, double alpha, double betha, double ko);
-
-	
+	public double getDamageT(double eps);	
 
 }

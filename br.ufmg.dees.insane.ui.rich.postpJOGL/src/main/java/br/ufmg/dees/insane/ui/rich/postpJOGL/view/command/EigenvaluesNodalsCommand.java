@@ -27,10 +27,14 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.view.command;
 
 import java.util.ArrayList;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.TensorResultsNodalsDialog;
 
 /**
  * Command to set the nodal result dialog.
@@ -40,7 +44,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 public class EigenvaluesNodalsCommand implements Command {
 
 	private GeneralInternalInterfacePostpJOGL parent;
-	private StepPostp model;
+	private HalfEdgeDataStructure model;
 	private PostpModel postpModel;
 
 	/**
@@ -53,33 +57,33 @@ public class EigenvaluesNodalsCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
-//		if (parent != null) {
-//			ArrayList<String> keys = new ArrayList<String>();
-//			this.model = parent.getModel();
-//			this.postpModel = parent.getPostpModel();
-//			for (int i = 0; i < (this.model.getGeoPostpModelList().get(0)).getPoints().size(); i++) {
-//				PointModel p = (this.model.getGeoPostpModelList().get(0)).getPoints().get(i);
-//				for (int j = 0; j < p.getKeys().size(); j++) {
-//					String key = (p).getKeys().get(j);
-//					if (p.getValue(key) instanceof Double) {
-//						// add the keys if only the keys wasn't add yet.
-//						if (!this.checkKey(keys, key)) {
-//							keys.add(key);
-//						}
-//					}
-//				}
-//			}
-//			String[] keysString = new String[keys.size()];
-//			for (int k = 0; k < keys.size(); k++) {
-//				keysString[k] = keys.get(k);
-//			}
-//			TensorResultsNodalsDialog dlg = new TensorResultsNodalsDialog(parent, keysString);
-//			dlg.setPostpModel(this.postpModel);
-//			dlg.setVisible(true);
-//		} else {
-//			String message = "Select a Frame!";
-//			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
-//		}
+		if (parent != null) {
+			ArrayList<String> keys = new ArrayList<String>();
+			this.model = parent.getModel();
+			this.postpModel = parent.getPostpModel();
+			for (int i = 0; i < this.model.getVertices().size(); i++) {
+				Vertex p = this.model.getVertices().get(i);
+				for (int j = 0; j < p.getKeys().size(); j++) {
+					String key = (p).getKeys().get(j);
+					if (p.getValue(key) instanceof Double) {
+						// add the keys if only the keys wasn't add yet.
+						if (!this.checkKey(keys, key)) {
+							keys.add(key);
+						}
+					}
+				}
+			}
+			String[] keysString = new String[keys.size()];
+			for (int k = 0; k < keys.size(); k++) {
+				keysString[k] = keys.get(k);
+			}
+			TensorResultsNodalsDialog dlg = new TensorResultsNodalsDialog(parent, keysString);
+			dlg.setPostpModel(this.postpModel);
+			dlg.setVisible(true);
+		} else {
+			String message = "Select a Frame!";
+			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
+		}
 	}
 
 	/**
@@ -111,7 +115,7 @@ public class EigenvaluesNodalsCommand implements Command {
 	 * The method return the model.
 	 * @return Returns The model.
 	 */
-	public StepPostp getModel() {
+	public HalfEdgeDataStructure getModel() {
 		return model;
 	}
 
@@ -119,7 +123,7 @@ public class EigenvaluesNodalsCommand implements Command {
 	 * The method set the field model from the parameter model.
 	 * @param model The model to set.
 	 */
-	public void setModel(StepPostp model) {
+	public void setModel(HalfEdgeDataStructure model) {
 		this.model = model;
 	}
 

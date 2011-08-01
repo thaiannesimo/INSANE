@@ -3003,8 +3003,14 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 												String key = damageVar.getPointValue(i);
 												double token = Double.parseDouble(stk.nextToken());
 												if (v.getValues().containsKey(key)) {
-													double value = (Double) v.getValue(key) + token;
-													v.setValue(key, value);
+//													double value = (Double) v.getValue(key) + token;
+//													v.setValue(key, value);
+													double value = (Double) v.getValue(key);
+													if (token > value) {
+														v.setValue(key, token);
+													} else {
+														v.setValue(key, value);
+													}
 												} else {
 													double value = token;
 													v.setValue(key, value);
@@ -3184,21 +3190,21 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 					}
 				}
 				
-				// Smoothing node damage by node average.
-				for (int i = 0; i < vertices.size(); i++) {
-					Vertex v = vertices.get(i);
-					double cont = v.getFacesID().size();
-					for (int j = 0; j < damageVar.getSize(); j++) {
-						String key = damageVar.getPointValue(j);
-						if (v.getValues().containsKey(key)) {
-							double value = ((Double) v.getValue(key)) / cont;
-							v.getValues().put(new String(key), new Double(value));
-						} else {
-							v.getValues().put(new String(key), 0.0);
-						}
-
-					}
-				}
+//				// Smoothing node damage by max value.
+//				for (int i = 0; i < vertices.size(); i++) {
+//					Vertex v = vertices.get(i);
+//					double cont = v.getFacesID().size();
+//					for (int j = 0; j < damageVar.getSize(); j++) {
+//						String key = damageVar.getPointValue(j);
+//						if (v.getValues().containsKey(key)) {
+//							double value = ((Double) v.getValue(key)) / cont;
+//							v.getValues().put(new String(key), new Double(value));
+//						} else {
+//							v.getValues().put(new String(key), 0.0);
+//						}
+//
+//					}
+//				}
 				
 			} // end of ElementListElement
 		} catch (Exception e) {

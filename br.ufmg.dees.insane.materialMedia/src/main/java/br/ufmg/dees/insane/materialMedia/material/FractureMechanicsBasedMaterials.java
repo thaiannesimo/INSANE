@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2007
  */
-public abstract class FractureMechanicsBasedMaterials extends Material {
+public abstract class FractureMechanicsBasedMaterials extends Material implements Damagable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -293,16 +293,6 @@ public abstract class FractureMechanicsBasedMaterials extends Material {
 
 	/** {@inheritDoc} */
 	public double getDamageT(double eps) {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
-
-	/** {@inheritDoc} */
-	public double getDamageS(double eps, double alpha, double betha, double ko) {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
-
-	/** {@inheritDoc} */
-	public double getDamageT(double eps, double alpha, double betha, double ko) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
 	

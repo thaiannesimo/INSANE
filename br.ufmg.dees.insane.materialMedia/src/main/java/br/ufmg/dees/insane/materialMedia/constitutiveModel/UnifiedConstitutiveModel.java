@@ -40,7 +40,10 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCP
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCSolidFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMKirchhoffPlateFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMReissnerMindlinPlateFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCAxisymmetricFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCPlaneStrainFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCPlaneStressFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCSolidFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodynamicalForceDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodynamicalForceEPTFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
@@ -116,7 +119,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		IMatrix c = new IMatrix(l.getNumCol(), l.getNumCol());
 		IMatrix aux = new IMatrix(l.getNumCol(), l.getNumRow());
 
-		IMatrix matProps = mat.getPs(cpm.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
+		IMatrix matProps = mat.getPs();
 		aux.mulTransposeLeft(l, cpm.reduceToMatrix(elasticTensor));
 		c.mul(aux, l);
 		cpm.modifyInternalVariableOperator(c, matProps);
@@ -171,24 +174,19 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
+		IVector stress = null;
 		if (this.getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
 			((ElastoPlasticConstitutiveModelFilter) this.getFilter()).closestPointProjection(e, am, mat, cv, previous);
 			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
-			IVector stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-			return stress;
-		} else if (this.getFilter() instanceof MLFICMBiDissipativeDamageModelFilter) {
-			Tensor s = (Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR);
-			IVector stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-			return stress;
+			stress = am.getActiveDualInternalVariablesVector(s.getTensor());
 		} else if (this.getFilter() instanceof MLFICMVolumetricDamageModelFilter) {
 			Tensor s = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRESS_TENSOR);
-			IVector stress = am.getActiveDualInternalVariablesVector(s.getTensor());
-			return stress;
+			stress = am.getActiveDualInternalVariablesVector(s.getTensor());
 		} else {
 			IMatrix secantTensor = this.mountCs(am, mat, cv);
-			IVector stress = secantTensor.mul(e);
-			return stress;
+			stress = secantTensor.mul(e);
 		}
+		return stress;
 	}
 
 	/** {@inheritDoc} */
@@ -279,10 +277,8 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if (constModel.equals("SLFICM_Ju")) {
 			filter = new SLFICMJu();
 			return filter;
-		} else if (constModel.equals("SLFICM_NeilsenSchreyer")) {
-
-		} else if (constModel.equals("SLFICM_Mazars")) {
-			filter = new SLFICMMazars();
+		}  else if (constModel.equals("SLFICM_SIDamage_Mazars")) {
+			filter = new SLFICMSIDamageMazars();
 			return filter;
 		} else if (constModel.equals("SLFICM_SIDamage_DeVree")) {
 			filter = new SLFICMDeVree();
@@ -290,8 +286,8 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		}  else if (constModel.equals("SLFICM_SIDamage_LemaitreChaboche")) {
 			filter = new SLFICMLemaitreChaboche();
 			return filter;
-		} else if (constModel.equals("SLFICM_SIDamage_Mazars")) {
-			filter = new SLFICMSIDamageMazars();
+		} else if (constModel.equals("SLFICM_Mazars")) {
+			filter = new SLFICMMazars();
 			return filter;
 		} else if (constModel.equals("SLFOCM_SODamage_DeBorst_PlaneStress")) {
 			filter = new SLFOCMSODamageDeBorstFilter();
@@ -324,8 +320,6 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			filter = new SLFOCMSpaceFrameFilter();
 			return filter;
 		} else if (constModel.equals("MLFICM_BD_DamageModel")) {
-			// MLFICMBiDissipativeDamageModel = Multiple Loading Function Isotropic Constitutive
-			// Model
 			filter = new MLFICMBiDissipativeDamageModelFilter();
 			return filter;
 		} else if (constModel.equals("MLFICM_Volumetric_DamageModel")) {
@@ -334,43 +328,36 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if (constModel.equals("MLFICM_Volumetric_Deviatoric_DamageModel")) {
 			filter = new MLFICMVolumetricDeviatoricDamageModelFilter();
 			return filter;
-		} else if (constModel.equals("MLFOCM_SCM_RD_PlaneStress")) {
-			// MLFOCM_SCM_FD_PlaneStress = Multiple Loading Function Orthotropic Constitutive Model
-			// Fixed Direction PlaneStress
-			filter = new MLFOCMRotationalSCPlaneStressFilter();
-			return filter;
 		} else if (constModel.equals("MLFOCM_SCM_FD_PlaneStress")) {
-			// MLFOCM_SCM_FD_PlaneStress = Multiple Loading Function Orthotropic Constitutive Model
-			// Fixed Direction PlaneStress
 			filter = new MLFOCMFixedSCPlaneStressFilter();
 			return filter;
 		} else if (constModel.equals("MLFOCM_SCM_FD_PlaneStrain")) {
-			// MLFOCM_SCM_FD_PlaneStrain = Multiple Loading Function Orthotropic Constitutive Model
-			// Fixed Direction Plane Strain
 			filter = new MLFOCMFixedSCPlaneStrainFilter();
 			return filter;
 		} else if (constModel.equals("MLFOCM_SCM_FD_Axisymmetric")) {
-			// MLFOCM_SCM_FD_Axisymmetric = Multiple Loading Function Orthotropic Constitutive Model
-			// Fixed Direction Axisymmetric
 			filter = new MLFOCMFixedSCAxisymmetricFilter();
 			return filter;
 		} else if (constModel.equals("MLFOCM_SCM_FD_Solid")) {
-			// MLFOCM_SCM_FD_Solid = Multiple Loading Function Orthotropic Constitutive Model Fixed
-			// Direction Solid
 			filter = new MLFOCMFixedSCSolidFilter();
 			return filter;
+		} else if (constModel.equals("MLFOCM_SCM_RD_PlaneStress")) {
+			filter = new MLFOCMRotationalSCPlaneStressFilter();
+			return filter;
+		} else if (constModel.equals("MLFOCM_SCM_RD_PlaneStrain")) {
+			filter = new MLFOCMRotationalSCPlaneStrainFilter();
+			return filter;
+		} else if (constModel.equals("MLFOCM_SCM_RD_Axisymmetric")) {
+			filter = new MLFOCMRotationalSCAxisymmetricFilter();
+			return filter;
+		} else if (constModel.equals("MLFOCM_SCM_RD_Solid")) {
+			filter = new MLFOCMRotationalSCSolidFilter();
+			return filter;
 		} else if (constModel.equals("MLFOCM_SCM_FD_KirchhoffPlate")) {
-			// MLFOCM_SCM_FD_Plate = Multiple Loading Function Orthotropic Constitutive Model Fixed
-			// Direction Plate
 			filter = new MLFOCMKirchhoffPlateFilter();
 			return filter;
 		} else if (constModel.equals("MLFOCM_SCM_FD_ReissnerMindlinPlate")) {
-			// MLFOCM_SCM_FD_Plate = Multiple Loading Function Orthotropic Constitutive Model Fixed
-			// Direction Plate
 			filter = new MLFOCMReissnerMindlinPlateFilter();
 			return filter;
-		} else if (constModel.equals("MLFOCM_PrattBazantMicroplane")) {
-
 		} else if (constModel.equals("SLFOCM_Plasticity_VonMises")) {
 			filter = new SLFEPCMVonMises();
 			return filter;

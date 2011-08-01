@@ -375,31 +375,6 @@ public class BidissipativeMaterial extends Material implements Damagable, Serial
 		return volDamageGrad(eps);
 	}
 
-	
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.material.Damagable#getDamageS(double, double, double, double)
-	 * @param eps eqv strain
-	 * @param alpha alpha
-	 * @param betha betha
-	 * @param ko strain limit
-	 * @return value.
-	 */
-	public double getDamageS(double eps, double alpha, double betha, double ko) {
-		return 0.0;
-	}
-
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.material.Damagable#getDamageT(double, double, double, double)
-	 * @param eps eqv strain
-	 * @param alpha alpha
-	 * @param betha betha
-	 * @param ko strain limit
-	 * @return value.
-	 */
-	public double getDamageT(double eps, double alpha, double betha, double ko) {
-		return 0.0;
-	}
-
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<ConstitutiveModel> getConstitutiveModels() {

@@ -91,13 +91,15 @@ public class DamageLawBiLinear extends DamageLaw implements Serializable {
 	
 	/**{@inheritDoc} */
 	public double getTangentDamage(double e) {
-		double eeq = f0 / k0;
+//		double eeq = f0 / k0;
 		double dw = 0.0;
 		
 		if (e > k0 && e < kcr) {
 			if (e > 0.0) {
-				//dw = (f0 * (e * kcr)) / (eeq * (e * e) * (k0 - kcr)) - (f0 / (eeq * e * (k0 - kcr)));
-				dw = (f0 / (eeq * e * e)) - ((fcr - f0) / (kcr - k0)) * (k0 / (eeq * e * e));
+				//dw = (f0 / (eeq * e * e)) - ((fcr - f0) / (kcr - k0)) * (k0 / (eeq * e * e));
+				
+				dw = ((fcr - f0) / (kcr - k0));
+				
 			}
 			if (Math.abs(e) < DamageLaw.ZERO) {
 				dw = 0.0;
@@ -109,8 +111,10 @@ public class DamageLawBiLinear extends DamageLaw implements Serializable {
 
 		if (e >= kcr) {
 			if (e > 0.0) {
-				//dw = (fcr * (e * ku)) / (eeq * (e * e) * (kcr - ku)) - (fcr / (eeq * e * (kcr - ku)));
-				dw = (fcr / (eeq * e * e)) - ((fu - fcr) / (ku - kcr)) * (kcr / (eeq * e * e));
+				//dw = (fcr / (eeq * e * e)) - ((fu - fcr) / (ku - kcr)) * (kcr / (eeq * e * e));
+				
+				dw = ((fu - fcr) / (ku - kcr));
+				
 			}
 			if (Math.abs(e) < DamageLaw.ZERO) {
 				dw = 0.0;

@@ -40,6 +40,8 @@ public abstract class DamageLaw implements Serializable {
 	/* The keys for the Map. */
 	public static final String EXPONENTILAL = "EXPONENTILAL";
 	public static final String POLYNOMIAL = "POLYNOMIAL";
+	public static final String LINEAR = "LINEAR";
+	public static final String BILINEAR = "BILINEAR";
 	private String label;
 	private double kappa0;
 	private double damageThreshold = 1.0;

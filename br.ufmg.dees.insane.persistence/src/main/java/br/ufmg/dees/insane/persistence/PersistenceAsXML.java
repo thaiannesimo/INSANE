@@ -6877,27 +6877,27 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					elmMaterial.addChild(elmgf);
 				}
 				
-				if (material.getMaterialValues().containsKey(MazarsDamage.ALPHA_T)) {
+				if (material.getMaterialValues().containsKey(MazarsMaterial.ALPHA_T)) {
 					OMElement elmgf = fac.createOMElement("Aph_T", "http://www.dees.ufmg.br", null);
-					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsDamage.ALPHA_T))));
+					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMaterial.ALPHA_T))));
 					elmMaterial.addChild(elmgf);
 				}
 				
-				if (material.getMaterialValues().containsKey(MazarsDamage.ALPHA_C)) {
+				if (material.getMaterialValues().containsKey(MazarsMaterial.ALPHA_C)) {
 					OMElement elmgf = fac.createOMElement("Aph_C", "http://www.dees.ufmg.br", null);
-					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsDamage.ALPHA_C))));
+					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMaterial.ALPHA_C))));
 					elmMaterial.addChild(elmgf);
 				}
 				
-				if (material.getMaterialValues().containsKey(MazarsDamage.BETHA_T)) {
+				if (material.getMaterialValues().containsKey(MazarsMaterial.BETHA_T)) {
 					OMElement elmgf = fac.createOMElement("Betha_T", "http://www.dees.ufmg.br", null);
-					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsDamage.BETHA_T))));
+					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMaterial.BETHA_T))));
 					elmMaterial.addChild(elmgf);
 				}
 				
-				if (material.getMaterialValues().containsKey(MazarsDamage.BETHA_C)) {
+				if (material.getMaterialValues().containsKey(MazarsMaterial.BETHA_C)) {
 					OMElement elmgf = fac.createOMElement("Betha_C", "http://www.dees.ufmg.br", null);
-					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsDamage.BETHA_C))));
+					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MazarsMaterial.BETHA_C))));
 					elmMaterial.addChild(elmgf);
 				}
 				
