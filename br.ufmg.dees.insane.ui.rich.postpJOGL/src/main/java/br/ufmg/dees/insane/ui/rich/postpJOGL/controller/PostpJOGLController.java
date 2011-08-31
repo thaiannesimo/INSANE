@@ -399,6 +399,13 @@ public class PostpJOGLController extends ControllerJOGL {
 	 */
 	public synchronized void setModel(HalfEdgeDataStructure model) {
 		this.model = model;
+		Iterator<Composable> it = this.getComposers().iterator();
+		while (it.hasNext()) {
+			Composable composable = it.next();
+			if (composable.getVisualizable().isOn()) {
+				composable.setDataStructure(model);
+			}
+		}
 		// this.gaussVertex = modelDegenerationMesh.getVerticesList();
 		this.vertices = model.getVertices();
 		this.setBarycenter(ComputationalGeometry.barycentre(this.vertices));

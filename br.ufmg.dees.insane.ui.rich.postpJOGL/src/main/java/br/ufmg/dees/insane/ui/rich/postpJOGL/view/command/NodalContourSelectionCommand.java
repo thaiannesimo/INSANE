@@ -59,8 +59,7 @@ public class NodalContourSelectionCommand implements Command {
 	public void execute() {
 		if (parent != null) {
 			ArrayList<String> keys = new ArrayList<String>();
-			this.model = this.parent.getModel();
-			
+			this.model = this.parent.getPostpModel().getModelList().get(0).getModel();
 			for (int i = 0; i < this.model.getVertices().size(); i++) {
 				Vertex v = this.model.getVertices().get(i);
 				for (int j = 0; j < v.getKeys().size(); j++) {

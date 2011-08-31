@@ -82,9 +82,6 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 
 		double m0 = e0 / (2.0 * (1.0 + v));
 		double k0 = e0 / (3.0 * (1.0 - 2.0 * v));
-//		if (am instanceof PlaneStress) {
-//			k0 = e0 / (3.0 * (1 - v));
-//		}
 
 		double m = (1.0 - wt) * (1.0 - wc) * m0;
 		double kp = (1.0 - wt) * k0;
@@ -126,9 +123,6 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 
 		double m0 = e0 / (2.0 * (1.0 + v));
 		double k0 = e0 / (3.0 * (1.0 - 2.0 * v));
-//		if (am instanceof PlaneStress) {
-//			k0 = e0 / (3.0 * (1 - v));
-//		}
 
 		Tensor strain = (Tensor) cv.get(MLFICMVolumetricDamageModelFilter.STRAIN_TENSOR);
 		double tre = strain.getElement(0, 0) + strain.getElement(1, 1) + strain.getElement(2, 2);
@@ -209,9 +203,6 @@ public class MLFICMVolumetricDamageModelFilter extends MLFConstitutiveModelFilte
 
 		double m0 = e0 / (2.0 * (1.0 + v));
 		double k0 = e0 / (3.0 * (1 - 2.0 * v));
-//		if (am instanceof PlaneStress) {
-//			k0 = e0 / (3.0 * (1 - v));
-//		}
 
 		double m = (1.0 - wt) * (1.0 - wc) * m0;
 		double kp = (1.0 - wt) * k0;

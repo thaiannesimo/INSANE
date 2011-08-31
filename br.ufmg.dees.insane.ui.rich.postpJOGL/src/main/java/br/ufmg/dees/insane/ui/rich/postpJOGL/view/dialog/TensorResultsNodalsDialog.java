@@ -459,12 +459,12 @@ public class TensorResultsNodalsDialog extends JDialog {
 
 				// eingenvalue 1
 				if (value1TextField.getText().equals("")) {
-					point.getValues().put("Eigenvalue-1", v1);
+					point.setValue("Eigenvalue-1", v1);
 					if (!tensorDataValues.contains("Eigenvalue-1")) {
 						tensorDataValues.add("Eigenvalue-1");
 					}
 				} else {
-					point.getValues().put(value1TextField.getText(), v1);
+					point.setValue(value1TextField.getText(), v1);
 					if (!tensorDataValues.contains(value1TextField.getText())) {
 						tensorDataValues.add(value1TextField.getText());
 					}
@@ -472,12 +472,12 @@ public class TensorResultsNodalsDialog extends JDialog {
 
 				// eingenvalue 2
 				if (value2TextField.getText().equals("")) {
-					point.getValues().put("Eigenvalue-2", v2);
+					point.setValue("Eigenvalue-2", v2);
 					if (!tensorDataValues.contains("Eigenvalue-2")) {
 						tensorDataValues.add("Eigenvalue-2");
 					}
 				} else {
-					point.getValues().put(value2TextField.getText(), v2);
+					point.setValue(value2TextField.getText(), v2);
 					if (!tensorDataValues.contains(value2TextField.getText())) {
 						tensorDataValues.add(value2TextField.getText());
 					}
@@ -485,12 +485,12 @@ public class TensorResultsNodalsDialog extends JDialog {
 
 				// eingenvalue 3
 				if (value3TextField.getText().equals("")) {
-					point.getValues().put("Eigenvalue-12,21", v3);
+					point.setValue("Eigenvalue-12,21", v3);
 					if (!tensorDataValues.contains("Eigenvalue-12,21")) {
 						tensorDataValues.add("Eigenvalue-12,21");
 					}
 				} else {
-					point.getValues().put(value3TextField.getText(), v3);
+					point.setValue(value3TextField.getText(), v3);
 					if (!tensorDataValues.contains(value3TextField.getText())) {
 						tensorDataValues.add(value3TextField.getText());
 					}
@@ -498,12 +498,12 @@ public class TensorResultsNodalsDialog extends JDialog {
 
 				// Von Mises
 				if (value4TextField.getText().equals("")) {
-					point.getValues().put("VonMises", v4);
+					point.setValue("VonMises", v4);
 					if (!tensorDataValues.contains("VonMises")) {
 						tensorDataValues.add("VonMises");
 					}
 				} else {
-					point.getValues().put(value4TextField.getText(), v4);
+					point.setValue(value4TextField.getText(), v4);
 					if (!tensorDataValues.contains(value4TextField.getText())) {
 						tensorDataValues.add(value4TextField.getText());
 					}
@@ -516,6 +516,9 @@ public class TensorResultsNodalsDialog extends JDialog {
 		this.postpModel = postp;
 		this.intFrame.setPostpModel(this.postpModel);
 //		this.intFrame.setStep(((StepPostp) this.postpModel.getModelList().get(0)).getModel());
+		
+		
+		
 	}
 
 	/**

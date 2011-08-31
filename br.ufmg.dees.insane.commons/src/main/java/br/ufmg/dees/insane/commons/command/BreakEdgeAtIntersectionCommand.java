@@ -51,16 +51,16 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * A command to break edges (at 2 edges' intersection).
  * @author Vilela, Carlos Henrique Belem & Silveira, Marco Túlio
  * @since 27 abr 2009
- * @last 2 march 2011
+ * @version 2 march 2011
  */
 public class BreakEdgeAtIntersectionCommand implements Command {
 
-	private InternalInterface		intFrame;
-	private ControllerJOGL			controller;
-	private DrawingAreaJOGL			da;
-	private ResourceBundle			bundle;
-	private HalfEdgeDataStructure	dataStructure;
-	private static final double errorTol = 0.001/*000*/;
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	private DrawingAreaJOGL da;
+	private ResourceBundle bundle;
+	private HalfEdgeDataStructure dataStructure;
+	private static final double ERRORTOL = 0.001;
 
 	/**
 	 * 
@@ -82,7 +82,7 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 		boolean v = controller.getSelectedVerticesList().size() == 0;
 		boolean e = controller.getSelectedEdgesList().size() == 2;
 		boolean f = controller.getSelectedFacesList().size() == 0;
-		
+
 		da.removeAllCommands();
 
 		if (v && e && f) {
@@ -91,19 +91,19 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 			Edge edge2 = controller.getSelectedEdgesList().get(1);
 			ArrayList<Face> facesListE1 = dataStructure.getFacesWithTheEdge(edge1);
 			ArrayList<Face> facesListE2 = dataStructure.getFacesWithTheEdge(edge2);
-			
+
 			if (intersects(edge1, edge2)) {
 				// making the intersection point
 				IPoint3d p = getIntersection(edge1, edge2);
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(p);
 				Vertex vertex = dataStructure.getVertex(p);
-				
+
 				// removing the original edges
 				EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
 				opKE.removeEdge(dataStructure.getPlanarSubdivision(), edge1.getId());
 				opKE.removeEdge(dataStructure.getPlanarSubdivision(), edge2.getId());
-				
+
 				// creating the new edges
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
 				opME.addEdge(edge1.getVStart(), vertex);
@@ -114,10 +114,10 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 				Edge e3 = dataStructure.getEdgesList().getLast();
 				opME.addEdge(vertex, edge2.getVEnd());
 				Edge e4 = dataStructure.getEdgesList().getLast();
-				
+
 				// recreating the faces that use the broken edge 1 (if they exist)
 				for (int j = 0; j < facesListE1.size(); j++) {
-					
+
 					// getting the original edges, without the divided edge
 					ArrayList<Edge> eList = new ArrayList<Edge>();
 					String id = facesListE1.get(j).getId();
@@ -135,19 +135,19 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 					// adding the new edges
 					eList.add(e1);
 					eList.add(e2);
-					
+
 					// recreating the old face
 					LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 					heList = dataStructure.getHalfEdgesToFace(eList);
 					EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
 					opMF.addFace(heList);
 					dataStructure.getFacesList().getLast().setIndex(id);
-					
+
 				} // end of "for j"
-				
+
 				// recreating the faces that use the broken edge 2 (if they exist)
 				for (int j = 0; j < facesListE2.size(); j++) {
-					
+
 					// getting the original edges, without the divided edge
 					ArrayList<Edge> eList = new ArrayList<Edge>();
 					String id = facesListE2.get(j).getId();
@@ -165,20 +165,20 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 					// adding the new edges
 					eList.add(e3);
 					eList.add(e4);
-					
+
 					// recreating the old face
 					LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 					heList = dataStructure.getHalfEdgesToFace(eList);
 					EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
 					opMF.addFace(heList);
 					dataStructure.getFacesList().getLast().setIndex(id);
-					
+
 				} // end of "for j"
-				
+
 				da.recompose();
 				da.display();
 				controller.deSelectAll();
-				
+
 			} else {
 				JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBEAIMsg1"), "Ooops...", 1);
 			}
@@ -199,26 +199,27 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 	/** Impossible to redo - not implemented. */
 	public void redo() {
 	}
-	
-	/** A method that checks if there is an intersection point of the two given edges.
+
+	/**
+	 * A method that checks if there is an intersection point of the two given edges.
 	 * @param e1 the first edge
 	 * @param e2 the second edge
 	 * @return the result
 	 */
 	public boolean intersects(Edge e1, Edge e2) {
 		boolean control = false;
-		
+
 		IPoint3d vS1 = e1.getVStart().getCoords();
 		IPoint3d vE1 = e1.getVEnd().getCoords();
 		IPoint3d vS2 = e2.getVStart().getCoords();
 		IPoint3d vE2 = e2.getVEnd().getCoords();
-		
+
 		double[] r1 = new double[3];
 		r1[0] = vE1.getX() - vS1.getX();
 		r1[1] = vE1.getY() - vS1.getY();
 		r1[2] = vE1.getZ() - vS1.getZ();
 		IVector vec1 = new IVector(r1);
-		
+
 		double[] r2 = new double[3];
 		r2[0] = vE2.getX() - vS2.getX();
 		r2[1] = vE2.getY() - vS2.getY();
@@ -228,11 +229,12 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 		if (Math.abs(vec1.dot(vec2)) != (vec1.norm() * vec2.norm())) {
 			control = true;
 		}
-		
+
 		return control;
 	}
-	
-	/** A method to get the intersection point of two edges.
+
+	/**
+	 * A method to get the intersection point of two edges.
 	 * @param e1 the first edge
 	 * @param e2 the second edge
 	 * @return the intersection point
@@ -241,130 +243,111 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 		double x = 0.0;
 		double y = 0.0;
 		double z = 0.0;
-		
+
 		IPoint3d vS1 = e1.getVStart().getCoords();
 		IPoint3d vE1 = e1.getVEnd().getCoords();
-		
+
 		IPoint3d vS2 = e2.getVStart().getCoords();
 		IPoint3d vE2 = e2.getVEnd().getCoords();
-		
+
 		double r1 = vE1.getX() - vS1.getX();
 		double r2 = vE1.getY() - vS1.getY();
 		double r3 = vE1.getZ() - vS1.getZ();
-		
+
 		double vec1 = Math.sqrt((Math.pow(r1, 2) + Math.pow(r2, 2) + Math.pow(r3, 2)));
-		
-//		System.out.println("r1 = " + r1);
-//		System.out.println("r2 = " + r2);
-//		System.out.println("r3 = " + r3);
-		
+
+		// System.out.println("r1 = " + r1);
+		// System.out.println("r2 = " + r2);
+		// System.out.println("r3 = " + r3);
+
 		double r4 = vE2.getX() - vS2.getX();
 		double r5 = vE2.getY() - vS2.getY();
 		double r6 = vE2.getZ() - vS2.getZ();
-		
+
 		double vec2 = Math.sqrt((Math.pow(r4, 2) + Math.pow(r5, 2) + Math.pow(r6, 2)));
-		
-//		System.out.println("r4 = " + r4);
-//		System.out.println("r5 = " + r5);
-//		System.out.println("r6 = " + r6);
-		
-	/*	double t1 = 0.0;
-		double t2 = 0.0;
-		double t3 = 0.0;
-		
-		if (r1 != r4) {
-			t1 = (vE2.getX() - vE1.getX()) / (r1 - r4);
-		}
-		
-		if (r2 != r5) {
-			t2 = (vE2.getY() - vE1.getY()) / (r2 - r5);
-		}
-		
-		if (r3 != r6) {
-			t3 = (vE2.getZ() - vE1.getZ()) / (r3 - r6);
-		}*/
-		
-//		System.out.println("t1 = " + t1);
-//		System.out.println("t2 = " + t2);
-//		System.out.println("t3 = " + t3);
-		
-		/*if (0.0 <= Math.abs(t1) && Math.abs(t1) <= 1.0) {
-			if (r1 != 0.0) {
-				x = r1 * t1 + vE1.getX();
-			} else if (r4 != 0.0) {
-				x = r4 * t1 + vE1.getX();
-			}
-		}
-		
-		if (0.0 <= Math.abs(t2) && Math.abs(t2) <= 1.0) {
-			if (r2 != 0.0) {
-				y = r2 * t2 + vE1.getY();
-			} else if (r5 != 0.0) {
-				y = r5 * t2 + vE1.getY();
-			}
-		}
-		
-		if (0.0 <= Math.abs(t3) && Math.abs(t3) <= 1.0) {
-			if (r3 != 0.0) {
-				z = r3 * t3 + vE1.getZ();
-			} else if (r6 != 0.0) {
-				z = r6 * t3 + vE1.getZ();
-			}
-		}*/
-		
-		//XY
-		double hxy2 = vec2*((vS2.getY()-vS1.getY())*r1 - (vS2.getX()-vS1.getX())*r2)/(r4*r2-r5*r1);
-		double hxy1 = ((vS2.getX()-vS1.getX())*vec1/r1) + (r4*vec1*hxy2/(r1*vec2));
-		
-		double z1 = vS1.getZ() + hxy1*r3/vec1;
-		double z2 = vS2.getZ() + hxy2*r6/vec2;
-		
-		//XZ
-		
-		double hxz2 = vec2*((vS2.getZ()-vS1.getZ())*r1 - (vS2.getX()-vS1.getX())*r3)/(r4*r3-r6*r1);
-		double hxz1 = ((vS2.getX()-vS1.getX())*vec1/r1) + (r4*vec1*hxz2/(r1*vec2));
-		
-		double y1 = vS1.getY() + hxz1*r2/vec1;
-		double y2 = vS2.getY() + hxz2*r5/vec2;
-		
-		//YZ
-		
-		double hyz2 = vec2*((vS2.getZ()-vS1.getZ())*r2 - (vS2.getY()-vS1.getY())*r3)/(r5*r3-r6*r2);
-		double hyz1 = ((vS2.getY()-vS1.getY())*vec1/r2) + (r5*vec1*hyz2/(r2*vec2));
-		
-		double x1 = vS1.getX() + hyz1*r1/vec1;
-		double x2 = vS2.getX() + hyz2*r4/vec2;
-		
-		if (Math.abs(Math.abs(z1) - Math.abs(z2)) < errorTol && (0 <= hxy1 && hxy1<= vec1) && (0 <= hxy2 && hxy2<= vec2)){
-			x = vS1.getX() + hxy1*r1/vec1;
-			y = vS1.getY() + hxy1*r2/vec1;	
+
+		// System.out.println("r4 = " + r4);
+		// System.out.println("r5 = " + r5);
+		// System.out.println("r6 = " + r6);
+
+		/*
+		 * double t1 = 0.0; double t2 = 0.0; double t3 = 0.0;
+		 * 
+		 * if (r1 != r4) { t1 = (vE2.getX() - vE1.getX()) / (r1 - r4); }
+		 * 
+		 * if (r2 != r5) { t2 = (vE2.getY() - vE1.getY()) / (r2 - r5); }
+		 * 
+		 * if (r3 != r6) { t3 = (vE2.getZ() - vE1.getZ()) / (r3 - r6); }
+		 */
+
+		// System.out.println("t1 = " + t1);
+		// System.out.println("t2 = " + t2);
+		// System.out.println("t3 = " + t3);
+
+		/*
+		 * if (0.0 <= Math.abs(t1) && Math.abs(t1) <= 1.0) { if (r1 != 0.0) { x = r1 * t1 +
+		 * vE1.getX(); } else if (r4 != 0.0) { x = r4 * t1 + vE1.getX(); } }
+		 * 
+		 * if (0.0 <= Math.abs(t2) && Math.abs(t2) <= 1.0) { if (r2 != 0.0) { y = r2 * t2 +
+		 * vE1.getY(); } else if (r5 != 0.0) { y = r5 * t2 + vE1.getY(); } }
+		 * 
+		 * if (0.0 <= Math.abs(t3) && Math.abs(t3) <= 1.0) { if (r3 != 0.0) { z = r3 * t3 +
+		 * vE1.getZ(); } else if (r6 != 0.0) { z = r6 * t3 + vE1.getZ(); } }
+		 */
+
+		// XY
+		double hxy2 = vec2 * ((vS2.getY() - vS1.getY()) * r1 - (vS2.getX() - vS1.getX()) * r2) / (r4 * r2 - r5 * r1);
+		double hxy1 = ((vS2.getX() - vS1.getX()) * vec1 / r1) + (r4 * vec1 * hxy2 / (r1 * vec2));
+
+		double z1 = vS1.getZ() + hxy1 * r3 / vec1;
+		double z2 = vS2.getZ() + hxy2 * r6 / vec2;
+
+		// XZ
+
+		double hxz2 = vec2 * ((vS2.getZ() - vS1.getZ()) * r1 - (vS2.getX() - vS1.getX()) * r3) / (r4 * r3 - r6 * r1);
+		double hxz1 = ((vS2.getX() - vS1.getX()) * vec1 / r1) + (r4 * vec1 * hxz2 / (r1 * vec2));
+
+		double y1 = vS1.getY() + hxz1 * r2 / vec1;
+		double y2 = vS2.getY() + hxz2 * r5 / vec2;
+
+		// YZ
+
+		double hyz2 = vec2 * ((vS2.getZ() - vS1.getZ()) * r2 - (vS2.getY() - vS1.getY()) * r3) / (r5 * r3 - r6 * r2);
+		double hyz1 = ((vS2.getY() - vS1.getY()) * vec1 / r2) + (r5 * vec1 * hyz2 / (r2 * vec2));
+
+		double x1 = vS1.getX() + hyz1 * r1 / vec1;
+		double x2 = vS2.getX() + hyz2 * r4 / vec2;
+
+		if (Math.abs(Math.abs(z1) - Math.abs(z2)) < ERRORTOL && (0 <= hxy1 && hxy1 <= vec1) && (0 <= hxy2 && hxy2 <= vec2)) {
+			x = vS1.getX() + hxy1 * r1 / vec1;
+			y = vS1.getY() + hxy1 * r2 / vec1;
 			z = z1;
 
-		}else if (Math.abs(Math.abs(y1) - Math.abs(y2)) < errorTol && (0 <= hxz1 && hxz1<= vec1) && (0 <= hxz2 && hxz2<= vec2)){ 
+		} else if (Math.abs(Math.abs(y1) - Math.abs(y2)) < ERRORTOL && (0 <= hxz1 && hxz1 <= vec1) && (0 <= hxz2 && hxz2 <= vec2)) {
 
-			x = vS1.getX() + hxz1*r1/vec1;
-			y = y1;	
-			z = vS1.getZ() + hxz1*r3/vec1;
+			x = vS1.getX() + hxz1 * r1 / vec1;
+			y = y1;
+			z = vS1.getZ() + hxz1 * r3 / vec1;
 
-		}else if (Math.abs(Math.abs(x1) - Math.abs(x2)) < errorTol && (0 <= hyz1 && hyz1<= vec1) && (0 <= hyz2 && hyz2<= vec2)){ 
+		} else if (Math.abs(Math.abs(x1) - Math.abs(x2)) < ERRORTOL && (0 <= hyz1 && hyz1 <= vec1) && (0 <= hyz2 && hyz2 <= vec2)) {
 
 			x = x1;
-			y = vS1.getY() + hyz1*r2/vec1;	
-			z = vS1.getZ() + hyz1*r3/vec1;
+			y = vS1.getY() + hyz1 * r2 / vec1;
+			z = vS1.getZ() + hyz1 * r3 / vec1;
 
-		}else{
+		} else {
 
-			x = (((vS1.getY()-vS2.getY())*r4*r1) - (vS1.getX()*r2*r4) + (vS2.getX()*r5*r1))/(r5*r1-r2*r4);
-			y = (vS1.getY()-(vS1.getX()*r2/r1))+(r2/r1)*x;
+			x = (((vS1.getY() - vS2.getY()) * r4 * r1) - (vS1.getX() * r2 * r4) + (vS2.getX() * r5 * r1)) / (r5 * r1 - r2 * r4);
+			y = (vS1.getY() - (vS1.getX() * r2 / r1)) + (r2 / r1) * x;
 
 		}
-		
-//		System.out.println("x = " + x);
-//		System.out.println("y = " + y);
-//		System.out.println("z = " + z);
-		
+
+		// System.out.println("x = " + x);
+		// System.out.println("y = " + y);
+		// System.out.println("z = " + z);
+
 		IPoint3d point = new IPoint3d(x, y, z);
-		
+
 		return point;
 	}
 

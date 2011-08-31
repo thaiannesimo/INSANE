@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMBiDissipativeDamageModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDamageKirchhoffPlateFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDeviatoricDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCAxisymmetricFilter;
@@ -357,6 +358,9 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			return filter;
 		} else if (constModel.equals("MLFOCM_SCM_FD_ReissnerMindlinPlate")) {
 			filter = new MLFOCMReissnerMindlinPlateFilter();
+			return filter;
+		} else if (constModel.equals("MLFICM_Volumetric_Damage_KirchhoffPlateelse")) {
+			filter = new MLFICMVolumetricDamageKirchhoffPlateFilter();
 			return filter;
 		} else if (constModel.equals("SLFOCM_Plasticity_VonMises")) {
 			filter = new SLFEPCMVonMises();

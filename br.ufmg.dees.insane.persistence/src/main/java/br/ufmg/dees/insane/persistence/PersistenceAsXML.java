@@ -394,9 +394,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	private int cont = 0;
 
 	private static int printSteps = 1;
-
-//	/** The Solution of this persistence. */
-//	private static Solution solution;
 	
 	/** The Solution of this persistence. */
 	private static Solution solution;
@@ -3147,6 +3144,14 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 											cm = new UCMMultipleLoadingFunction();
 											((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD_ReissnerMindlinPlate");
 											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("MLFOCM_SCM_FD_ReissnerMindlinPlate");
+											((UnifiedConstitutiveModel) cm).setFilter(filter);
+											model.add(cm);
+										}
+									} else if (text.equals("MLFICM_Volumetric_Damage_KirchhoffPlate")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new UCMMultipleLoadingFunction();
+											((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_Volumetric_Damage_KirchhoffPlate");
+											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("MLFOCM_Volumetric_Damage_KirchhoffPlate");
 											((UnifiedConstitutiveModel) cm).setFilter(filter);
 											model.add(cm);
 										}

@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * This class represents a isotropic Mazars/Lemaitre constitutive model. '
+ * This class represents a standard isotropic damage Mazars constitutive model.
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */

@@ -154,7 +154,6 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 	private InsaneProperties properties = new InsaneProperties();
 	private IViewJOGL view = new PostpJOGLView(this);
 	private JPanel drawArea = new JPanel();
-	//private ParserHalfEdge parser;
 	private ArrayList<HalfEdgeDataStructure> halfEdgeModelList;
 	private PostpModel postpModel;
 	private HalfEdgeDataStructure model;
