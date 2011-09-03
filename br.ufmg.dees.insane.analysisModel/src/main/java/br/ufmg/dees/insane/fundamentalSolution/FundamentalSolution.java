@@ -26,59 +26,77 @@
 
 package br.ufmg.dees.insane.fundamentalSolution;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A interface containing the signatures of methods to access the main Fundamental Solutions.
- * @author Roque Pitangueira, Tatiana Ribeiro, Filipe Emanuel
- * @since May 2011, last modified May 2011
+ * @author Filipe Emanuel, Roque Pitangueira, Tatiana Ribeiro
+ * @since May 2011
  */
 
 public interface FundamentalSolution {
 	
 	/** 
-	 * Returns the Low Kernel of the State Variable Boundary Integral Equation).
+	 * Returns the Low Kernel of the State Variable Boundary Integral Equation.
 	 * @param nodeP The collocation point.
 	 * @param nodeQ The field point.
-	 * @param mat A vector containing the material properties.
+	 * @param matValues A map containing the material properties values.
 	 * @return The matrix containing the Low Kernel coefficients.
 	 */
 	
-	public IMatrix getUKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector mat);
+	public IMatrix getUKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
 	
 	/** 
-	 * Returns the High Kernel of the State Variable Boundary Integral Equation).
-	 * @param nodeP The collocation point.
-	 * @param nodeQ The field point.
-	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
-	 * @param mat A vector containing the material properties.
-	 * @return The matrix containing the High Kernel coefficients.
-	 */
-	
-	public IMatrix getTKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, IVector mat);
-	
-	/** 
-	 * Returns the Low Kernel of the Dual Internal Variable Boundary Integral Equation).
-	 * @param nodeP The collocation point.
-	 * @param nodeQ The field point.
-	 * @param mat A vector containing the material properties. 
+	 * Returns the Low Kernel C1 constant of the State Variable Boundary Integral Equation.
+	 * @param matValues A map containing the material properties values.
 	 * @return The matrix containing the Low Kernel coefficients.
 	 */
 	
-	public IMatrix getDKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector mat);
+	public double getUC1Kernel(HashMap<String, Double> matValues);
 	
 	/** 
-	 * Returns the High Kernel of the Dual Internal Variable Boundary Integral Equation).
+	 * Returns the Low Kernel C2 constant of the State Variable Boundary Integral Equation.
+	 * @param matValues A map containing the material properties values.
+	 * @return The matrix containing the Low Kernel coefficients.
+	 */
+	
+	public double getUC2Kernel(HashMap<String, Double> matValues);
+	
+	/** 
+	 * Returns the High Kernel of the State Variable Boundary Integral Equation.
 	 * @param nodeP The collocation point.
 	 * @param nodeQ The field point.
 	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
-	 * @param mat A vector containing the material properties.
+	 * @param matValues A map containing the material properties values.
 	 * @return The matrix containing the High Kernel coefficients.
 	 */
 	
-	public IMatrix getSKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, IVector mat);
+	public IMatrix getTKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues);
+	
+	/** 
+	 * Returns the Low Kernel of the Dual Internal Variable Boundary Integral Equation.
+	 * @param nodeP The collocation point.
+	 * @param nodeQ The field point.
+	 * @param matValues A map containing the material properties values. 
+	 * @return The matrix containing the Low Kernel coefficients.
+	 */
+	
+	public IMatrix getDKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
+	
+	/** 
+	 * Returns the High Kernel of the Dual Internal Variable Boundary Integral Equation.
+	 * @param nodeP The collocation point.
+	 * @param nodeQ The field point.
+	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
+	 * @param matValues A map containing the material properties values.
+	 * @return The matrix containing the High Kernel coefficients.
+	 */
+	
+	public IMatrix getSKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues);
 	
 
 }

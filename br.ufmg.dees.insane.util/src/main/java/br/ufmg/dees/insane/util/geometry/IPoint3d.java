@@ -275,7 +275,7 @@ public class IPoint3d implements Serializable, Cloneable {
 	 * @return dR The distance.
 	 */
 
-	public double computeDirectionData(IPoint3d p1, IVector rDirectionCos) {
+	public double computeRadiusAndDirectionData(IPoint3d p1, IVector rDirectionCos) {
 
 		double dR = this.distance(p1);
 

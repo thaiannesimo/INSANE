@@ -26,15 +26,16 @@
 
 package br.ufmg.dees.insane.fundamentalSolution;
 
+import java.util.HashMap;
+
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-
 /** A test of class Kelvin2D.
- * @author Luiza Franco, Carolina Barres, Filipe Emanuel
- * @since may/2011
+ * @author Luiza Barroso, Carolina Resende, Filipe Emanuel
+ * @since May 2011
  */
 
 public class Kelvin3DTest extends TestCase {
@@ -43,7 +44,7 @@ public class Kelvin3DTest extends TestCase {
 	private IPoint3d p1;
 	private IPoint3d p2;
 	private IVector vnormal;
-	private IVector material;
+	private HashMap<String, Double> matValues;
 
 	/**  */
 	@Override
@@ -54,9 +55,10 @@ public class Kelvin3DTest extends TestCase {
 
 		fundSol = new Kelvin3D();
 
-		material = new IVector(3);			// Material
-		material.setElement(0, 26710.3);	// Young's Modulus Ration E
-		material.setElement(1, 0.245);		// Poisson's Ration nu
+		matValues = new HashMap<String, Double>();
+		
+		matValues.put("ELASTICITY", 26710.3);
+		matValues.put("POISSON", 0.245);
 			
 		vnormal = new IVector(3);			// Normal vector
 		vnormal.setElement(0, 0.2691);
@@ -65,11 +67,10 @@ public class Kelvin3DTest extends TestCase {
 
 	}
 
-
 	/**  */
-	public void testGetUKernelPointPoint() {
+	public void testGetUKernelPointPointMat() {
 
-		IMatrix m = new IMatrix(fundSol.getUKernel(p1, p2, material));
+		IMatrix m = new IMatrix(fundSol.getUKernel(p1, p2, matValues));
 
 		assertEquals("error", 5.8087e-007, m.getElement(0, 0), 1e-10);
 		assertEquals("error", -2.12103e-009, m.getElement(0, 1), 1e-12);
@@ -85,9 +86,9 @@ public class Kelvin3DTest extends TestCase {
 	}
 
 	/**  */
-	public void testGetTKernelPointPointVector() {
+	public void testGetTKernelPointPointVectorMat() {
 		
-		IMatrix m = new IMatrix(fundSol.getTKernel(p1, p2, vnormal, material));
+		IMatrix m = new IMatrix(fundSol.getTKernel(p1, p2, vnormal, matValues));
 
 		assertEquals("error", 0.000329428, m.getElement(0, 0), 1e-7);
 		assertEquals("error", -0.000159776, m.getElement(0, 1), 1e-7);
@@ -103,9 +104,9 @@ public class Kelvin3DTest extends TestCase {
 	}
 
 	/**  */
-	public void testGetDKernelPointPoint() {
+	public void testGetDKernelPointPointMat() {
 		
-		IMatrix m = new IMatrix(fundSol.getDKernel(p1, p2, material));
+		IMatrix m = new IMatrix(fundSol.getDKernel(p1, p2, matValues));
 
 		assertEquals("error", -0.00110394, m.getElement(0, 0), 1e-6);
 		assertEquals("error", 8.7419e-006, m.getElement(0, 1), 1e-9);
@@ -133,9 +134,9 @@ public class Kelvin3DTest extends TestCase {
 	}
 
 	/**  */
-	public void testGetSKernelPointPointVector() {
+	public void testGetSKernelPointPointVectorMat() {
 		
-		IMatrix m = new IMatrix(fundSol.getSKernel(p1, p2, vnormal, material));
+		IMatrix m = new IMatrix(fundSol.getSKernel(p1, p2, vnormal, matValues));
 
 		assertEquals("error", -1.26073, m.getElement(0, 0), 1e-4);
 		assertEquals("error", 0.792049, m.getElement(0, 1), 1e-5);
@@ -163,9 +164,9 @@ public class Kelvin3DTest extends TestCase {
 	}
 
 	/**  */
-	public void testGetEKernelPointPointMatrix() {
+	public void testGetEKernelPointPointMat() {
 		
-		IMatrix m = new IMatrix(fundSol.getEKernel(p1, p2, material));
+		IMatrix m = new IMatrix(fundSol.getEKernel(p1, p2, matValues));
 
 		assertEquals("error", 4.40326e-008, m.getElement(0, 0), 1e-12);
 		assertEquals("error", -1.51446e-008, m.getElement(0, 1), 1e-12);
@@ -196,9 +197,9 @@ public class Kelvin3DTest extends TestCase {
 	}
 
 	/**  */
-	public void testGetWKernelPointPointMatrix() {
+	public void testGetWKernelPointPointMat() {
 		
-		IMatrix m = new IMatrix(fundSol.getWKernel(p1, p2, material));
+		IMatrix m = new IMatrix(fundSol.getWKernel(p1, p2, matValues));
 
 		assertEquals("error", -0.000162606, m.getElement(0, 0), 1E-8);
 		assertEquals("error", 6.24004e-005, m.getElement(0, 1), 1E-9);
@@ -253,7 +254,7 @@ public class Kelvin3DTest extends TestCase {
 	public void testGetPlasticityFreeTermMatrix() {
 		
 		
-		IMatrix m = new IMatrix(fundSol.getPlasticityFreeTerm(material));
+		IMatrix m = new IMatrix(fundSol.getPlasticityFreeTerm(matValues));
 		
 		assertEquals("error", -0.490066, m.getElement(0, 0), 1E-4);	 
 		assertEquals("error", 0.0198675, m.getElement(0, 1), 1E-5);
@@ -281,13 +282,13 @@ public class Kelvin3DTest extends TestCase {
 
 		for (int i = 0; i < 3; i++) {
 			for (int j = 3; j < 6; j++) {
-				assertEquals("error", 0, m.getElement(i, j), 1E-3);
+				assertEquals("error", 0, m.getElement(i, j), 1E-10);
 			}
 
 		}
 		for (int i = 3; i < 6; i++) {
 			for (int j = 0; j < 3; j++) {
-				assertEquals("error", 0, m.getElement(i, j), 1E-3);
+				assertEquals("error", 0, m.getElement(i, j), 1E-10);
 			}
 
 		}

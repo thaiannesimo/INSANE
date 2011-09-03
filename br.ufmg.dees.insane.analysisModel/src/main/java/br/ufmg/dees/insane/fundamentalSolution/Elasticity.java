@@ -26,14 +26,17 @@
 
 package br.ufmg.dees.insane.fundamentalSolution;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * A interface containing the signatures of methods to access Fundamental Solutions which are peculiar to elasticity problems.
- * @author Roque Pitangueira, Tatiana Ribeiro, Filipe Emanuel
- * @since May 2011, last modified May 2011
+ * A interface containing the signatures of methods to access Fundamental Solutions
+ * which are peculiar to elasticity problems.
+ * @author Filipe Emanuel, Roque Pitangueira, Tatiana Ribeiro
+ * @since May 2011
  */
 
 public interface Elasticity extends FundamentalSolution {
@@ -43,70 +46,70 @@ public interface Elasticity extends FundamentalSolution {
 	 * Returns the U_ij Kernel of the Displacement Boundary Integral Equation).
 	 * @param nodeP The collocation point.
 	 * @param nodeQ The field point.
-	 * @param mat A vector containing the material properties [ Shear Modulus G , Poisson's ratio nu] 
+	 * @param matValues A map containing the material properties values 
 	 * @return The matrix representing the U_ij.
 	 */
 	
-	public IMatrix getUKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector mat);
+	public IMatrix getUKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
 	
 	/** 
 	 * Returns the T_ij Kernel of the Displacement Boundary Integral Equation).
 	 * @param nodeP The collocation point.
 	 * @param nodeQ The field point.
 	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
-	 * @param mat A vector containing the material properties [ Shear Modulus G , Poisson's ratio nu] 
+	 * @param matValues A map containing the material properties values 
 	 * @return The matrix representing thE T_ij.
 	 */
 	
-	public IMatrix getTKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, IVector mat);
+	public IMatrix getTKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues);
 	
 	/** 
 	 * Returns the E_ij Kernel of the Displacement Boundary Integral Equation).
 	 * @param nodeP The collocation point.
 	 * @param nodeQ The field point.
-	 * @param mat A vector containing the material properties [ Shear Modulus G , Poisson's ratio nu] 
+	 * @param matValues A map containing the material properties values
 	 * @return The matrix representing the E_ij.
 	 */
 	
-	public IMatrix getEKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector mat);
+	public IMatrix getEKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
 	
 	/** 
 	 * Returns the D_ij Kernel of the Stress Boundary Integral Equation).
 	 * @param nodeP The collocation point.
 	 * @param nodeQ The field point.
-	 * @param mat A vector containing the material properties [ Shear Modulus G , Poisson's ratio nu] 
+	 * @param matValues A map containing the material properties values
 	 * @return The matrix representing the D_ij.
 	 */
 	
-	public IMatrix getDKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector mat);
+	public IMatrix getDKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
 	
 	/** 
 	 * Returns the S_ij Kernel of the Stress Boundary Integral Equation).
 	 * @param nodeP The collocation point.
 	 * @param nodeQ The field point.
 	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
-	 * @param mat A vector containing the material properties [ Shear Modulus G , Poisson's ratio nu] 
+	 * @param matValues A map containing the material properties values
 	 * @return The matrix representing the S_ij.
 	 */
 	
-	public IMatrix getSKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, IVector mat);
+	public IMatrix getSKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues);
 	
 	/** 
 	 * Returns the W_ij Kernel of the Stress Boundary Integral Equation).
 	 * @param nodeP The collocation point.
 	 * @param nodeQ The field point.
-	 * @param mat A vector containing the material properties [ Shear Modulus G , Poisson's ratio nu] 
+	 * @param matValues A map containing the material properties values
 	 * @return The matrix representing the Kernel W_ij.
 	 */
 	
-	public IMatrix getWKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector mat);
+	public IMatrix getWKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
 	
 	/** 
 	 * Returns the Plasticity Free Term F_ijkl of the Stress Boundary Integral Equation).
-	 * @param mat A vector containing the material properties [ Shear Modulus G , Poisson's ratio nu] 
+	 * @param matValues A map containing the material properties values
 	 * @return The matrix representing the Plasticity Free Term F_ijkl.
 	 */
 	
-	public IMatrix getPlasticityFreeTerm(IVector mat);
+	public IMatrix getPlasticityFreeTerm(HashMap<String, Double> matValues);
 
 }

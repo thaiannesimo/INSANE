@@ -26,15 +26,16 @@
 
 package br.ufmg.dees.insane.fundamentalSolution;
 
+import java.util.HashMap;
+
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-
 /** A test of class Kelvin2D.
- * @author Luiza Franco, Carolina Barres, Filipe Emanuel
- * @since may/2011
+ * @author Luiza Barroso, Carolina Resende, Filipe Emanuel
+ * @since May 2011
  */
 
 public class Kelvin2DTest extends TestCase {
@@ -43,7 +44,7 @@ public class Kelvin2DTest extends TestCase {
 	private IPoint3d p1;
 	private IPoint3d p2;
 	private IVector vnormal;
-	private IVector material;
+	private HashMap<String, Double> matValues;
 
 	/**  */
 	@Override
@@ -53,12 +54,11 @@ public class Kelvin2DTest extends TestCase {
 		p2 = new IPoint3d(-9.87, -1.54);
 
 		fundSol = new Kelvin2D();
-
-		material = new IVector(3);			// Material
-		material.setElement(0, 26710.3);	// Young's Modulus Ration E
-		material.setElement(1, 0.245);		// Poisson's Ration nu
-		double auxg = material.getElement(0) / (2 * (1 + material.getElement(1)));
-		material.setElement(2, auxg);		// Shear modulus
+		
+		matValues = new HashMap<String, Double>();
+		
+		matValues.put("ELASTICITY", 26710.3);
+		matValues.put("POISSON", 0.245);
 
 		vnormal = new IVector(2);			// Normal vector
 		vnormal.setElement(0, 0.2747);
@@ -67,9 +67,9 @@ public class Kelvin2DTest extends TestCase {
 	}
 
 	/**  */
-	public void testGetUKernelPointPointVector() {
+	public void testGetUKernelPointPointMat() {
 
-		IMatrix m = new IMatrix(fundSol.getUKernel(p1, p2, material));
+		IMatrix m = new IMatrix(fundSol.getUKernel(p1, p2, matValues));
 
 		assertEquals("error", -2.00499e-005, m.getElement(0, 0), 1e-8);
 		assertEquals("error", -5.55951e-008, m.getElement(0, 1), 1e-11);
@@ -79,9 +79,9 @@ public class Kelvin2DTest extends TestCase {
 	}
 
 	/**  */
-	public void testGetTKernelPointPointVectorVector() {
+	public void testGetTKernelPointPointVectorMat() {
 
-		IMatrix m = new IMatrix(fundSol.getTKernel(p1, p2, vnormal, material));
+		IMatrix m = new IMatrix(fundSol.getTKernel(p1, p2, vnormal, matValues));
 
 		assertEquals("error", 0.00564094, m.getElement(0, 0), 1e-6);
 		assertEquals("error", -0.00424208, m.getElement(0, 1), 1e-6);		
@@ -91,9 +91,9 @@ public class Kelvin2DTest extends TestCase {
 	}
 
 	/**  */
-	public void testGetDKernelPointPoint() {
+	public void testGetDKernelPointPointMat() {
 
-		IMatrix m = new IMatrix(fundSol.getDKernel(p1, p2, material));
+		IMatrix m = new IMatrix(fundSol.getDKernel(p1, p2, matValues));
 
 		assertEquals("error", -0.0213819, m.getElement(0, 0), 1e-5);
 		assertEquals("error", 0.000143644, m.getElement(0, 1), 1e-7);
@@ -105,9 +105,9 @@ public class Kelvin2DTest extends TestCase {
 	}
 
 	/**  */
-	public void testGetSKernelPointPointVector() {
+	public void testGetSKernelPointPointVectorMat() {
 
-		IMatrix m = new IMatrix(fundSol.getSKernel(p1, p2, vnormal, material));
+		IMatrix m = new IMatrix(fundSol.getSKernel(p1, p2, vnormal, matValues));
 
 		assertEquals("error", -11.2062, m.getElement(0, 0), 1e-3);
 		assertEquals("error", 14.4681, m.getElement(0, 1), 1e-3);		
@@ -119,9 +119,9 @@ public class Kelvin2DTest extends TestCase {
 	}
 
 	/**  */
-	public void testGetEKernelPointPoint() {
+	public void testGetEKernelPointPointMat() {
 
-		IMatrix m = new IMatrix(fundSol.getEKernel(p1, p2, material));
+		IMatrix m = new IMatrix(fundSol.getEKernel(p1, p2, matValues));
 
 		assertEquals("error", 8.02056e-007, m.getElement(0, 0), 1e-11);
 		assertEquals("error", -3.97006e-007, m.getElement(0, 1), 1e-11);
@@ -133,9 +133,9 @@ public class Kelvin2DTest extends TestCase {
 	}
 
 	/**  */
-	public void testGetWKernelPointPoint() {
+	public void testGetWKernelPointPointMat() {
 
-		IMatrix m = new IMatrix(fundSol.getWKernel(p1, p2, material));
+		IMatrix m = new IMatrix(fundSol.getWKernel(p1, p2, matValues));
 
 		assertEquals("error", -0.00172774, m.getElement(0, 0), 1E-7);
 		assertEquals("error", 0.00102541, m.getElement(0, 1), 1E-7);
@@ -152,16 +152,16 @@ public class Kelvin2DTest extends TestCase {
 	/**  */
 	public void testGetPlasticityFreeTermMatrix() {
 
-		IMatrix m = new IMatrix(fundSol.getPlasticityFreeTerm(material));
+		IMatrix m = new IMatrix(fundSol.getPlasticityFreeTerm(matValues));
 
 		assertEquals("error", -0.334437, m.getElement(0, 0), 1E-4);	 
 		assertEquals("error", -0.00331126	, m.getElement(0, 1), 1E-6);
-		assertEquals("error", 0, m.getElement(0, 2), 1E-4);
+		assertEquals("error", 0, m.getElement(0, 2), 1E-8);
 		assertEquals("error", -0.00331126	, m.getElement(1, 0), 1E6);
 		assertEquals("error", -0.334437, m.getElement(1, 1), 1E-4);
-		assertEquals("error", 0, m.getElement(1, 2), 1E-4);
-		assertEquals("error", 0, m.getElement(2, 0), 1E-4);
-		assertEquals("error", 0, m.getElement(2, 1), 1E-4);
+		assertEquals("error", 0, m.getElement(1, 2), 1E-8);
+		assertEquals("error", 0, m.getElement(2, 0), 1E-8);
+		assertEquals("error", 0, m.getElement(2, 1), 1E-8);
 		assertEquals("error", -0.165563, m.getElement(2, 2), 1E-4);
 
 	}

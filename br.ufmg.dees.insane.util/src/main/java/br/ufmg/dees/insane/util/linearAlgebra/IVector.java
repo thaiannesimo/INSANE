@@ -646,6 +646,15 @@ public class IVector implements Serializable, Cloneable {
 	public final void setElement(int index, double value) {
 		this.vector[index] = value;
 	}
+	
+	/**
+	 * Adds the value at the specified index of this vector.
+	 * @param index the index if the element to modify (zero indexed)
+	 * @param value to be added
+	 */
+	public final void addElement(int index, double value) {
+		this.vector[index] += value;
+	}
 
 	/**
 	 * Sets all the elements of the vector as the specified value.

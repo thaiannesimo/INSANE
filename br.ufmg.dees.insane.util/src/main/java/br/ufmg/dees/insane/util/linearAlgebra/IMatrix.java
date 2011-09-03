@@ -141,6 +141,25 @@ public class IMatrix implements Serializable, Cloneable {
 			a++;
 		}
 	}
+	
+	/**
+	 * Adds the value of the matrix m to current this matrix starting in the row and column specified.
+	 * @param m the matrix to add
+	 * @param row the row where the m2 will be add
+	 * @param col the column where the m2 will be add
+	 */
+	public final void addMatrix(IMatrix m, int row, int col) {
+		int a = 0;
+		int b = 0;
+		for (int i = row; i < row + m.getNumRow(); i++) {
+			b = 0;
+			for (int j = col; j < col + m.getNumCol(); j++) {
+				this.matrix[i][j] = this.matrix[i][j] + m.getElement(a, b);
+				b++;
+			}
+			a++;
+		}
+	}
 
 	/**
 	 * Sets the value of this matrix to sum of itself and matrix m1.
@@ -1029,6 +1048,16 @@ public class IMatrix implements Serializable, Cloneable {
 	public final void setElement(int row, int column, double value) {
 		this.matrix[row][column] = value;
 	}
+	
+	/**
+	 * Adds the value at the specified row and column of this matrix.
+	 * @param row the row number to be added (zero indexed)
+	 * @param column the column number to be added (zero indexed)
+	 * @param value to be added
+	 */
+	public final void addElement(int row, int column, double value) {
+		this.matrix[row][column] += value;
+	}
 
 	/**
 	 * Sets this IMatrix to the identity matrix.
@@ -1322,6 +1351,23 @@ public class IMatrix implements Serializable, Cloneable {
 				this.matrix[i][j] = this.matrix[i][j] * s;
 			}
 		}
+	}
+	
+	/**
+	 * Returns a IMatrix equal to this matrix  scaled by the scale factor s.
+	 * @param s the scalar value
+	 * @return A Matrix equal to this.scale.
+	 */
+	public final IMatrix scaleMatrix(double s) {
+		
+		IMatrix m = new IMatrix(this.numRow, this.numCol);
+		
+		for (int i = 0; i < this.getNumRow(); i++) {
+			for (int j = 0; j < this.getNumCol(); j++) {
+				m.setElement(i, j, this.matrix[i][j] * s);
+			}
+		}
+		return m;
 	}
 
 	/**

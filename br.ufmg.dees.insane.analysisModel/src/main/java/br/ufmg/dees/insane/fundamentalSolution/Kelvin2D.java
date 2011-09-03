@@ -26,60 +26,77 @@
 
 package br.ufmg.dees.insane.fundamentalSolution;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class containing the set of Kelvin's 2D Fundamental Solutions and methods to access them.
- * @author Luiza Franco, Carolina Barres, Roque Pitangueira, Tatiana Ribeiro, Filipe Emanuel
- * @since May 2011, last modified May 2011
+ * @author Luiza Barroso, Carolina Resende, Filipe Emanuel, Roque Pitangueira, Tatiana Ribeiro 
+ * @since May 2011
  */
 
 public class Kelvin2D implements Elasticity {
 
 	/** {@inheritDoc} */
+	public IMatrix getUKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
 
-	public IMatrix getUKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector mat) {
-
-		double dE = mat.getElement(0);		// Young's Modulus Ration E
-		double dNu = mat.getElement(1);		// Poisson's Ration nu
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
 
 		IMatrix statUij = new IMatrix(2, 2);
 		IVector vDrDx = new  IVector(2);  // rDirectionCos vDrDx
 
-		double dR = nodeP.computeDirectionData(nodeQ, vDrDx); // Radius dR
+		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx); // Radius dR
 
 		// Prepare necessary constants
 
 		double dG	= dE / (2.0 * (1.0 + dNu));						// shear modulus
 		double c1	= 3.0 - 4.0 * dNu;								// auxiliary constant
-		double c	= 1.0 / (8.0 * Math.PI * dG * (1.0 - dNu));		// another auxiliary constant
+		double c2	= 1.0 / (8.0 * Math.PI * dG * (1.0 - dNu));		// another auxiliary constant
 		double clog	= -c1 * Math.log(dR);							// (1/r)-part
 
 		// Computation of the statUij
 
-		statUij.setElement(0, 0, c * (clog + vDrDx.getVector()[0] * vDrDx.getVector()[0]));
-		statUij.setElement(0, 1, c * vDrDx.getVector()[0] * vDrDx.getVector()[1]);
+		statUij.setElement(0, 0, c2 * (clog + vDrDx.getVector()[0] * vDrDx.getVector()[0]));
+		statUij.setElement(0, 1, c2 * vDrDx.getVector()[0] * vDrDx.getVector()[1]);
 		statUij.setElement(1, 0, statUij.getMatrix()[0][1]);
-		statUij.setElement(1, 1, c * (clog + vDrDx.getVector()[1] * vDrDx.getVector()[1]));
+		statUij.setElement(1, 1, c2 * (clog + vDrDx.getVector()[1] * vDrDx.getVector()[1]));
 
 		return statUij;
 		
 	}
+	
+	/** {@inheritDoc} */	
+	public double getUC1Kernel(HashMap<String, Double> matValues) {
+		
+		double dNu = matValues.get("POISSON");
+		return (3.0 - 4.0 * dNu);
+		
+	}
+	
+	/** {@inheritDoc} */
+	public double getUC2Kernel(HashMap<String, Double> matValues) {
+		
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double dG	= dE / (2.0 * (1.0 + dNu));	// shear modulus
+		return 1.0 / (8.0 * Math.PI * dG * (1.0 - dNu));
+		
+	}
 
 	/** {@inheritDoc} */
-
 	public IMatrix getTKernel(IPoint3d nodeP, IPoint3d nodeQ,
-			IVector vNormal, IVector mat) {
+			IVector vNormal, HashMap<String, Double> matValues) {
 
-		//double dE = mat.getElement(0);	// Young's Modulus Ration E
-		double dNu = mat.getElement(1);		// Poisson's Ration nu
+		double dNu = matValues.get("POISSON");
 
 		IMatrix statTij = new IMatrix(2, 2);		
 		IVector vDrDx = new  IVector(2);  // rDirectionCos vDrDx
 
-		double dR = nodeP.computeDirectionData(nodeQ, vDrDx); // Radius dR
+		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx); // Radius dR
 
 		// Prepare necessary constants
 
@@ -100,16 +117,14 @@ public class Kelvin2D implements Elasticity {
 	}
 
 	/** {@inheritDoc} */
-
-	public IMatrix getDKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector mat) {
+	public IMatrix getDKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
 		
-		//double dE = mat.getElement(0);	// Young's Modulus Ration E
-		double dNu = mat.getElement(1);		// Poisson's Ration nu
+		double dNu = matValues.get("POISSON");
 
 		IMatrix statDijk = new IMatrix(3, 2);
 		IVector vDrDx = new IVector(2);  // rDirectionCos vDrDx
 
-		double dR = nodeP.computeDirectionData(nodeQ, vDrDx);
+		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
 
 		// prepare necessary constants
 		double c1	= 1.0 - 2.0 * dNu;					            // auxiliary constant
@@ -127,24 +142,23 @@ public class Kelvin2D implements Elasticity {
 	}
 
 	/** {@inheritDoc} */
-
 	public IMatrix getSKernel(IPoint3d nodeP, IPoint3d nodeQ,
-			IVector vNormal, IVector mat) {
+			IVector vNormal, HashMap<String, Double> matValues) {
 
-		//double dE = mat.getElement(0);	// Young's Modulus Ration E
-		double dNu = mat.getElement(1);		// Poisson's Ration nu
-		double dG = mat.getElement(2);	// // Shear modulus G
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
 		
 		IMatrix statSkij = new IMatrix(3, 2);
 		IVector vDrDx = new IVector(2);   // rDirectionCos vDrDx
 
-		double dR = nodeP.computeDirectionData(nodeQ, vDrDx);
+		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
 	
 		// prepare necessary constants
-		double c2	= dG / (2.0 * Math.PI * (1.0 - dNu) * Math.pow((dR), 2));		// auxiliary constant
-		double c3	= 1.0 - 2.0 * dNu;					        // auxiliary constant
-		double c4 = 1.0 - 4.0 * dNu;								// auxiliary constant
-		double costh = vDrDx.dot(vNormal);					  // cos(theta)
+		double dG	= dE / (2.0 * (1.0 + dNu));									// shear modulus
+		double c2	= dG / (2.0 * Math.PI * (1.0 - dNu) * Math.pow((dR), 2));	// auxiliary constant
+		double c3	= 1.0 - 2.0 * dNu;					    				    // auxiliary constant
+		double c4 = 1.0 - 4.0 * dNu;											// auxiliary constant
+		double costh = vDrDx.dot(vNormal);								        // cos(theta)
 
 		// computation of the S_kij
 		statSkij.getMatrix()[0][0]	= c2 * (2 * costh * (c3 * vDrDx.getVector()[0] + dNu * 2 * vDrDx.getVector()[0] - 4 * Math.pow(vDrDx.getVector()[0], 3))
@@ -170,20 +184,19 @@ public class Kelvin2D implements Elasticity {
 	}
 
 	/** {@inheritDoc} */	
+	public IMatrix getEKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
 
-	public IMatrix getEKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector mat) {
-
-		//double dE = mat.getElement(0);	// Young's Modulus Ration E
-		double dNu = mat.getElement(1);		// Poisson's Ration nu
-		double dG = mat.getElement(2);	// // Shear modulus G
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
 		
 		IMatrix statEijk = new IMatrix(2, 3);
 		IVector vDrDx = new IVector(2);   // rDirectionCos vDrDx
 
-		double dR = nodeP.computeDirectionData(nodeQ, vDrDx);
+		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
 
 		// prepare necessary constants
-		double c1	= 1.0 - 2.0 * dNu;					            // auxiliary constant
+		double dG	= dE / (2.0 * (1.0 + dNu));								// shear modulus
+		double c1	= 1.0 - 2.0 * dNu;					            		// auxiliary constant
 		double c	= -1.0 / (8.0 * Math.PI * (1.0 - dNu) * dG * dR);		// another auxiliary constant
 
 		// computation of the E_kij
@@ -198,20 +211,17 @@ public class Kelvin2D implements Elasticity {
 	}
 
 	/** {@inheritDoc} */
-
-	public IMatrix getWKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector mat) {
+	public IMatrix getWKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
 		
-//		double dE = mat.getElement(0);	// Young's Modulus Ration E
-		double dNu = mat.getElement(1);		// Poisson's Ration nu	
+		double dNu = matValues.get("POISSON");	
 		
 		IMatrix statWijkl = new IMatrix(3, 3);
 		IVector vDrDx = new IVector(2);   // rDirectionCos vDrDx
-
 		
-		double dR = nodeP.computeDirectionData(nodeQ, vDrDx);
+		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
 
 		// prepare necessary constants
-		double c1	= 1.0 - 2.0 * dNu;					            // auxiliary constant
+		double c1	= 1.0 - 2.0 * dNu;					     	       // auxiliary constant
 		double c	= 1.0 / (4.0 * Math.PI * (1.0 - dNu) * Math.pow(dR, 2));		// another auxiliary constant
 
 		// computation of the W_ijkl
@@ -238,11 +248,9 @@ public class Kelvin2D implements Elasticity {
 	}
 
 	/** {@inheritDoc} */
-
-	public IMatrix getPlasticityFreeTerm(IVector mat) {
+	public IMatrix getPlasticityFreeTerm(HashMap<String, Double> matValues) {
 		
-		//double dE = mat.getElement(0);	// Young's Modulus Ration E
-		double dNu = mat.getElement(1);		// Poisson's Ration nu	
+		double dNu = matValues.get("POISSON");
 
 		IMatrix statFijkl = new IMatrix(3, 3);
 		

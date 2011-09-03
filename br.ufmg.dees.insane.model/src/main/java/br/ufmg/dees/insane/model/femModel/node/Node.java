@@ -138,6 +138,9 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
 	/** The scaling factor "h". */
 	public static final String SCALING_FACTOR = "SCALING_FACTOR";
+	
+	/** The key for defining internal node.  */
+	public static final String INTERNAL = "INTERNAL";
 
 	/** 
 	 * The angle between the local X axis and the global X axis.<p>
