@@ -538,7 +538,8 @@ public class FemAssembler implements Assembler, Serializable {
 			int[] redEquations = this.getElementEquations(element);
 			IVector e = element.getE();
 			//Adding elements' stiffness matrix to model's stiffness matrix
-			for (int i = 0; i < element.getE().getSize(); i++) {
+//			for (int i = 0; i < element.getE().getSize(); i++) { // changed by rps to speed up 
+			for (int i = 0; i < e.getSize(); i++) {
 				int a = redEquations[i];
 				if (a < 0) {
 					refv.setElement((-a) - 1, refv.getElement((-a) - 1) + e.getElement(i));

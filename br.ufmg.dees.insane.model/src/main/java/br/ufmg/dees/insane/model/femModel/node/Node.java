@@ -158,7 +158,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	}
 
 	/**
-	 * Constructs a Node and and initalize the map.
+	 * Constructs a Node and and initialize the map.
 	 */
 	public Node() {
 		this.nodeValues = new HashMap<String, Object>(3);
@@ -245,6 +245,15 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		this.nodeValues.put(key, pv);
 	}
 
+	/** 
+	 * Sets an object value at a key of Node Values.
+	 * @param key The key to set the point values.
+	 * @param o The object to set.
+	 */
+	public void setNodeValues(String key, Object o) {
+		this.nodeValues.put(key, o);
+	}
+	
 	/** 
 	 * Sets a point value at a key of Node Values.
 	 * @param key The key to set the point values.
@@ -381,7 +390,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	}
 
 	/** 
-	 * Return the number of degress of freedom of this Node.
+	 * Return the number of degrees of freedom of this Node.
 	 * @return The number of degrees of freedom.
 	 */
 	public int getNumberOfDegreesOfFreedom() {

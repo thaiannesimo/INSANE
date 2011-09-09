@@ -30,10 +30,16 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.TreeSet;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.PlaneShell;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
@@ -253,7 +259,7 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 			MfreeNode node = nodes.next();
 			newDOFs = nodalDOFlabels.get(i);
 			node.setDofLables(newDOFs);
-			if (node.getNodeValues(Node.DOF_LABELS) == null) {
+			if ((node.getNodeValues(Node.DOF_LABELS) == null) || (node.getNodeValues(MfreeNode.MLS_PARAMETERS) == null)) {
 				this.getMfreeNode(i).init(newDOFs);
 			} else {
 				oldDOFs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
@@ -325,4 +331,280 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 		return (null);
 	}
 
+	/**
+	 * Cell's list of all coupling elements.
+	 */
+	private ArrayList<Element> couplingElementsList;
+	
+	/**
+	 * Gets this cell's list of all coupling elements.
+	 * @return elemList This cell's list of all coupling elements.
+	 */
+	public ArrayList<Element> getCouplingElementsList() {
+		return this.couplingElementsList;
+	}
+
+	/**
+	 * Sets the list of coupling elements to this cell.
+	 * @param couplingElementsList This cell's list of all coupling elements.
+	 */
+	public void setCouplingElementsList(ArrayList<Element> el) {
+		this.couplingElementsList = el;
+	}
+
+	/**
+	 * Return the IMatrix containing the Internal Variables in all element nodes. This method places
+	 * all Internal Variables at each node in one column of output matrix.
+	 * @return nodalInternalVar The Internal Variables in all element nodes.
+	 */
+	public IMatrix getNodalPointInternalVariables() {
+		IMatrix c = this.getCartesianNodalCoordsMatrix();
+		IMatrix natCoords = getShape().getNaturalNodalCoords();
+		IMatrix nodalInternalVar = new IMatrix(getAnalysisModel().getNumberOfInternalVariables(), natCoords.getNumCol());
+		double[] aNodeNatCoord = new double[natCoords.getNumRow()];
+		// to nodal points
+		for (int i = 0; i < natCoords.getNumCol(); i++) {
+			// to natural coords. (xi, eta, zeta)
+			for (int j = 0; j < natCoords.getNumRow(); j++) {
+//				aNodeNatCoord[j] = natCoords.getElement(j, i);
+				aNodeNatCoord[j] = c.getElement(i, j);
+			}
+			nodalInternalVar.setColumn(i, this.getPointInternalVariables(aNodeNatCoord));
+		}
+		return nodalInternalVar;
+	}
+
+//	/**
+//	 * Return the Stresses in a provided point.
+//	 * 
+//	 * @param a The array containing the tree natural coordinates of point.
+//	 * @return sigma The IVector containing the dual internal variables in a provided point
+//	 * @throws Exception An Exception can be thrown
+//	 */
+//	public IVector getPointDualInternalVariables(double[] a) throws Exception {
+//		return degenerations.get(0).mountDualInternalVariableVector(this.getPointInternalVariables(a));
+//	}
+
+	/**
+	 * Return the IMatrix containing the Internal Variables in all element nodes. This method places
+	 * all Internal Variables at each node in one column of output matrix.
+	 * 
+	 * @return nodalInternalVar The Internal Variables in all element nodes.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IMatrix getNodalPointDualInternalVariables() throws Exception {
+		IMatrix c = this.getCartesianNodalCoordsMatrix();
+		IMatrix natCoords = getShape().getNaturalNodalCoords();
+		IMatrix nodalDualInternalVar = new IMatrix(getAnalysisModel().getNumberOfDualInternalVariables(), natCoords.getNumCol());
+		double[] aNodeNatCoord = new double[natCoords.getNumRow()];
+		// this for is to look for all nodal points
+		for (int i = 0; i < natCoords.getNumCol(); i++) {
+			// this for is to look for the coordinates xi, eta, zeta.
+			for (int j = 0; j < natCoords.getNumRow(); j++) {
+//				aNodeNatCoord[j] = natCoords.getElement(i, j);
+				aNodeNatCoord[j] = c.getElement(i, j);
+			}
+			nodalDualInternalVar.setColumn(i, this.getPointDualInternalVariables(aNodeNatCoord));
+		}
+		return nodalDualInternalVar;
+	}
+
+	/**
+	 * Returns the nodal state variable of this mesh free cell.
+	 * @return state variables array (e.g. displacements).
+	 */
+	public double[] getStateVariables() {
+		double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
+		ListIterator<MfreeNode> nodes = getSupportDomain().listIterator();
+//		ListIterator<ElementNode> nodes = getIncidence().listIterator();
+		int j = 0;
+		while (nodes.hasNext()) {
+			int k = 0;
+			MfreeNode node = nodes.next();
+//			ElementNode node = nodes.next();
+			// PointValues pv = node.getNodeValues(Node.DOF_LABELS);
+			StringPointValues dofLabels = node.getDofLables();
+			int nDOF = dofLabels.getSize();
+			for (int i = 0; i < nDOF; i++) {
+				if (nDOF == getGlobalAnalysisModel().getNumberOfDOF(1)) {
+					elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+//					elmNodeStateVariables[k + j] = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(node.getGlobalDOFIndexes().getIntPointValue(i));
+				} else {
+					elmNodeStateVariables[k + j] = node.getNodeValues(MfreeNode.MLS_PARAMETERS).getDoublePointValue(i);
+//					elmNodeStateVariables[k + j] = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
+				}
+				k++;
+			}
+			j = (j + nDOF);
+		}
+		return (elmNodeStateVariables);
+	}
+
+	/**
+	 * Return the Internal Variables in a provided point.
+	 * @param a The array containing the tree natural coordinates of the point.
+	 * @return iv The IVector containing the internal variables in a provided point
+	 */
+	public IVector getPointInternalVariables(double[] a) {
+		IMatrix c = this.getCartesianNodalCoordsMatrix();
+		IVector displ = new IVector(this.getStateVariables());
+		AnalysisModel am = getAnalysisModel();
+		IPoint3d xq = new IPoint3d();
+		xq.setX(a[0]);
+		xq.setY(a[1]);
+		IMatrix aux = getMfreeShape().getShapeFunction(xq, getSupportDomain());		// aux to phi, dphi		
+		IVector phi = new IVector(aux.getNumCol());									// shape function in global coordinates
+		aux.getRow(0, phi);
+		IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());			// first derivatives of phi
+		aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
+//		IMatrix t = am.getTransformationMatrix(sh.getDerivedShapeFunction(a, c), c);
+		IMatrix matrixB;
+		if (am instanceof PlaneShell) {
+			Shape ms = this.getMembraneShapeFunction();
+			Shape bs = this.getBendingShapeFunction();
+			IMatrix cl = ((PlaneShell) am).getLocalCoords(am.getRotationMatrix(null, c), c);
+			matrixB = ((PlaneShell) am).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl), bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl), bs.getShapeFunction(a, cl), c);
+		} else {
+			matrixB = am.getInternalVariablesOperator(dphi, null, phi, c);
+//			matrixB = am.getInternalVariablesOperator(sh.getDerivedShapeFunction(a, c), sh.getSecondDerivedShapeFunction(a, c), sh.getShapeFunction(a, c), c);
+		}
+		matrixB = getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+//		IVector intVarFem = matrixB.mul(t.mul(displ));
+		IVector intVarMls = matrixB.mul(displ);
+		IVector intVarFem = new IVector(intVarMls.getSize());
+		
+		// Gathers element's contribution
+			// Check whether an element in the coupled region has any contribution to the displacement of this element
+			boolean foundElement = false;
+			Element elem;
+			Iterator<Element> elements = getCouplingElementsList().iterator();
+			while (elements.hasNext() && !foundElement) {
+				elem = elements.next();
+				double[] elemNaturalCoords = elem.getNaturalCoords(xq).getCoords();
+				// Check whether node is inside this element
+				boolean insideElement = true;			
+				for (int i = 0; i < elemNaturalCoords.length; i++) {
+					insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
+				}
+				if (insideElement) {
+					foundElement = true;
+					Shape femShape = elem.getShape();
+					IMatrix elemCartesianNodalCoordsMatrix = elem.getLocalCartesianNodalCoordsMatrix();
+					IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+					IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+					IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+					
+					// Evaluate matrix B for FEM
+					AnalysisModel femAnalysisModel = elem.getAnalysisModel();
+					IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction, femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);	
+					femB = elem.getDegenerations().get(0).internalVariableOperatorModifier(femB);
+					IMatrix femMatrixB = new IMatrix(femB.getNumRow(), femB.getNumCol());
+					femMatrixB.setZero();
+					IVector femDispl = new IVector(elem.getStateVariables());
+
+					// Gather element's ACTIVE nodes displacements 
+					int nodeDOF;
+					for (int i = 0; i < elem.getIncidence().size(); i++) {
+						nodeDOF = elem.getIncidence().get(i).getNumberOfDegreesOfFreedom();
+						if (elem.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
+							for (int n = 0; n < nodeDOF; n++) {
+								for (int j = 0; j < femB.getNumRow(); j++) {
+									femMatrixB.setElement(j, i * nodeDOF + n, femB.getElement(j, i * nodeDOF + n));
+								}
+							}
+						}
+					}
+					intVarFem = femMatrixB.mul(femDispl);
+				} // end inside
+			} // end while
+
+			intVarMls.add(intVarFem);
+
+		return intVarMls;
+//		return (matrixB.mul(displ));
+//		return (matrixB.mul(t.mul(displ)));
+	}
+
+	/**
+	 * Return the Internal Variables in a provided point.
+	 * @param dg The Degeneration located in the point.
+	 * @return The IVector containing the Internal Variables in a provided point
+	 */
+	public IVector getPointInternalVariables(Degeneration dg) {
+		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
+		IMatrix c = this.getCartesianNodalCoordsMatrix();
+		IVector displ = new IVector(this.getStateVariables());
+		AnalysisModel am = getAnalysisModel();
+		IPoint3d xq = new IPoint3d(getCartesianPointCoords(a).toDoubleArray());
+		IMatrix aux = getMfreeShape().getShapeFunction(xq, getSupportDomain());		// aux to phi, dphi		
+		IVector phi = new IVector(aux.getNumCol());									// shape function in global coordinates
+		aux.getRow(0, phi);
+		IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());			// first derivatives of phi
+		aux.copySubMatrix(1, 0, aux.getNumRow() - 1, aux.getNumCol(), 0, 0, dphi);
+//		IMatrix t = am.getTransformationMatrix(shape.getDerivedShapeFunction(a, c), c);
+		IMatrix matrixB;
+		if (am instanceof PlaneShell) {
+			Shape ms = this.getMembraneShapeFunction();
+			Shape bs = this.getBendingShapeFunction();
+			matrixB = ((PlaneShell) am).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, c), ms.getSecondDerivedShapeFunction(a, c), ms.getShapeFunction(a, c), bs.getDerivedShapeFunction(a, c), bs.getSecondDerivedShapeFunction(a, c), bs.getShapeFunction(a, c), c);
+		} else {
+			matrixB = am.getInternalVariablesOperator(dphi, null, phi, c);
+//			matrixB = am.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, c), shape.getSecondDerivedShapeFunction(a, c), shape.getShapeFunction(a, b), b);
+		}
+		matrixB = dg.internalVariableOperatorModifier(matrixB);
+		IVector intVarMls = matrixB.mul(displ);
+		IVector intVarFem = new IVector(intVarMls.getSize());
+		
+		// Gathers element's contribution
+			// Check whether an element in the coupled region has any contribution to the displacement of this element
+			boolean foundElement = false;
+			Element elem;
+			Iterator<Element> elements = getCouplingElementsList().iterator();
+			while (elements.hasNext() && !foundElement) {
+				elem = elements.next();
+				double[] elemNaturalCoords = elem.getNaturalCoords(xq).getCoords();
+				// Check whether node is inside this element
+				boolean insideElement = true;			
+				for (int i = 0; i < elemNaturalCoords.length; i++) {
+					insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
+				}
+				if (insideElement) {
+					foundElement = true;
+					Shape femShape = elem.getShape();
+					IMatrix elemCartesianNodalCoordsMatrix = elem.getLocalCartesianNodalCoordsMatrix();
+					IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+					IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+					IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+					
+					// Evaluate matrix B for FEM
+					AnalysisModel femAnalysisModel = elem.getAnalysisModel();
+					IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction, femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);	
+					femB = elem.getDegenerations().get(0).internalVariableOperatorModifier(femB);
+					IMatrix femMatrixB = new IMatrix(femB.getNumRow(), femB.getNumCol());
+					femMatrixB.setZero();
+					IVector femDispl = new IVector(elem.getStateVariables());
+
+					// Gather element's ACTIVE nodes displacements 
+					int nodeDOF;
+					for (int i = 0; i < elem.getIncidence().size(); i++) {
+						nodeDOF = elem.getIncidence().get(i).getNumberOfDegreesOfFreedom();
+						if (elem.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
+							for (int n = 0; n < nodeDOF; n++) {
+								for (int j = 0; j < femB.getNumRow(); j++) {
+									femMatrixB.setElement(j, i * nodeDOF + n, femB.getElement(j, i * nodeDOF + n));
+								}
+							}
+						}
+					}
+					intVarFem = femMatrixB.mul(femDispl);
+				} // end inside
+			} // end while
+
+			intVarMls.add(intVarFem);
+
+		return intVarMls;
+
+//		IVector res = (matrixB.mul(t.mul(displ)));
+//		return res;
+	}
 }

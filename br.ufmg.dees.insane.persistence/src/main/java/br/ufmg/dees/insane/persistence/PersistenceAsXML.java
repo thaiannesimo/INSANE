@@ -492,6 +492,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		if (model instanceof MfreeModel) {
 			fillInfluenceDomainListFromFile(fileName);
 			fillMfreeNodesListFromFile(fileName);
+			// TODO fillMfreeElementListFromFile(fileName);
 		}
 		fillMaterialsListFromFile(fileName);
 		fillCrossSetionsListFromFile(fileName);
@@ -1040,7 +1041,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
 	 */
-	@SuppressWarnings("unchecked")
+//	@SuppressWarnings("unchecked")
 	public void fillNonLocalParametersFromFile(String fileName) throws Exception {
 		DistributionFunction alpha;
 		NonLocalFemModel nonlocalModel = (NonLocalFemModel) this.getModel();
@@ -1734,6 +1735,24 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									mfnode.setInfluenceDomain(((MfreeModel) model).getInfluenceDomain(text));
 									mfnode.setWeightFunction(((MfreeModel) model).getInfluenceDomain(text).getWeightFunction());
 								} // end of Read "<InfluenceDomain ...>"
+								
+								// Read "<ActiveNode ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "ActiveNode"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									BooleanPointValues bpv = new BooleanPointValues();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										if (stk.nextToken().toLowerCase().equals("true")) {
+											bpv.addPointValue(true);
+										} else {
+											bpv.addPointValue(false);
+										}
+									}
+									mfnode.setNodeValues(MfreeNode.ACTIVE, bpv);
+								} // end of Read "<ActiveNode ...>"
+
 							} // end of Read "<NodeValues ...>
 						} // end of while (nodeValuesIter.hasNext())
 						((MfreeModel) model).add(mfnode);
@@ -4268,11 +4287,19 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								incidenceList.add(5, tempIncidenceList.get(5));
 								ListIterator<String> incidenceListIterator = incidenceList.listIterator();
 								while (incidenceListIterator.hasNext()) {
-									elm.addNode(model.getNode(incidenceListIterator.next()));
+									if (this.getModel() instanceof MfreeModel) {
+										elm.addNode(((MfreeModel) this.getModel()).getMfreeNode(incidenceListIterator.next()));
+								    } else {
+								    	elm.addNode(model.getNode(incidenceListIterator.next()));
+								    }	
 								}
 							} else {
 								while (stk.hasMoreTokens()) {
+									if (this.getModel() instanceof MfreeModel) {
+										elm.addNode(((MfreeModel) this.getModel()).getMfreeNode(stk.nextToken()));
+								    } else {
 									elm.addNode(model.getNode(stk.nextToken()));
+								    }
 								}
 							}
 						} // end of Read "<Incidence ...>"
@@ -4850,7 +4877,11 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 							}
 						} // end of Read "<ElementNodeValues>"
+						if ((model instanceof MfreeModel) && (elm instanceof QuadrilateralCell)) {
+							((MfreeModel) model).addMfreeElement(elm);
+						} else {
 						model.add(elm);
+						}
 					} // end of each Element
 				} // end of while (ElementListIter.hasNext())
 			} // end of ElementListElement
@@ -8401,7 +8432,14 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 			elmModel.addChild(elmElementList);
 
 			// Creating elements "Element"
-			ListIterator<Element> elms = model.getElementsList().listIterator();
+			ListIterator<Element> elms;
+			// Mesh free elements list is the list of integration cells.
+			if (model instanceof MfreeModel) {
+				elms = ((MfreeModel) model).getMfreeElementsList().listIterator();
+			} else {
+				elms = model.getElementsList().listIterator();	
+			}
+			
 			while (elms.hasNext()) {
 				elm = elms.next();
 				OMElement elmElement = fac.createOMElement("Element", "http://www.dees.ufmg.br", null);

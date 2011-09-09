@@ -58,7 +58,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
  * @since September 2003, last modified October 2010 (19/10/2010)
  */
-public abstract class Element implements java.io.Serializable, NonLocalApproach {
+public abstract class Element implements java.io.Serializable, NonLocalApproach, Comparable<Element> {
 
 	private static final long serialVersionUID = 1L;
 
@@ -90,39 +90,44 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach 
 	 * @return An ArrayList containing this cell's support domain.
 	 */
 	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
-		// ArrayList<ElementNode> incidence = getIncidence(); // this cell's incidence
-		// TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making the cell's
-		// support domain
-		// ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node iterator
-		//
-		// // Asks each domain node whether it is inside the influence domain of cell's incidence
-		// nodes
-		// while (nodes.hasNext()) {
-		// MfreeNode node = nodes.next();
-		// for (int i = 0; i < incidence.size(); i++) {
-		// if (node.isInside(incidence.get(i).getPoint())) {
-		// sn.add(node);
-		// }
-		// }
-		// }
-		//
-		// // Eventually, I should convert the TreeSet to an ArrayList since some methods
-		// // expect such an object
-		// // TODO Think about changing this decision by replacing these methods' signatures
-		// ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
-		// Iterator<MfreeNode> nodeIterator = sn.iterator();
-		// int eqn = 0;
-		// while (nodeIterator.hasNext()) {
-		// MfreeNode node = nodeIterator.next();
-		// int nDOF = node.getNumberOfDegreesOfFreedom();
-		// for (int j = 0; j < nDOF; j++) {
-		// node.getNodeValues(MfreeNode.EQUATIONS).setPointValueAsInt(j, eqn);
-		// eqn++;
-		// }
-		// dn.add(node);
-		// }
-		// return dn;
-		return null;
+		ArrayList<ElementNode> incidence = getIncidence();				// this cell's incidence
+		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();				// the set of nodes making the cell's support domain 
+		ListIterator<MfreeNode> nodes = domainNodes.listIterator();		// a node iterator
+		
+		// Asks each domain node whether it is inside the influence domain of cell's incidence nodes   
+		while (nodes.hasNext()) {
+			MfreeNode node = nodes.next();
+			for (int i = 0; i < incidence.size(); i++) {
+					if (node.isInside(incidence.get(i).getPoint())) {
+						sn.add(node);
+				}
+			}
+		}
+//		// Asks each incidence node whether it is inside the influence domain of cell's incidence nodes   
+//		for (int i = 0; i < incidence.size(); i++) {
+//			Iterator<MfreeNode> in = (((MfreeNode) incidence.get(i)).getSupportDomain()).iterator();
+//			while (nodes.hasNext()) {
+//				sn.add(nodes.next());
+//			}
+//		}
+
+		// Eventually, I should convert the TreeSet to an ArrayList since some methods
+		// expect such an object
+		// TODO Think about changing this decision by replacing these methods' signatures
+		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
+		Iterator<MfreeNode> nodeIterator = sn.iterator();
+//		int eqn = 0;
+		while (nodeIterator.hasNext()) {
+			MfreeNode node = nodeIterator.next();
+			// Number the equations of this node
+//			int nDOF = node.getNumberOfDegreesOfFreedom();
+//			for (int j = 0; j < nDOF; j++) {
+//					node.getNodeValues(MfreeNode.EQUATIONS).setPointValueAsInt(j, eqn);
+//					eqn++;
+//			}
+			dn.add(node);
+		}
+		return dn;
 	}
 
 	/**
@@ -222,6 +227,18 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach 
 		this.sd = (nodes);
 	}
 
+	/** {@inheritDoc} */
+	public int compareTo(Element x) { //throws ClassCastException {
+		//		public int compareTo(Object x) throws ClassCastException {
+		//		return this.getLabel().compareTo(((MfreeNode) x).getLabel());
+		// TODO Should explore better ways to compare two nodes
+//		if (!(x instanceof MfreeNode)) {
+//			throw new ClassCastException("A Mesh Free Node object expected.");
+//		}
+		return this.getLabel().compareToIgnoreCase(x.getLabel());
+//		return this.hashCode() - x.hashCode();
+	}
+	
 	// TODO
 
 	/** The label of this Element. */

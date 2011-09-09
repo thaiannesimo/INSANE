@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.util.weightFunction;
  * A class representing a Cubic Spline weight function for use
  * with the Moving Least Squares in Mesh Free methods.
  * @author Ramon Silva, Roque Pitangueira
- * @since April 2008, last modified May 2008
+ * @since April 2008, last modified August 2011
  */
 public class CubicSpline extends WeightFunction implements java.io.Serializable {
 
@@ -38,7 +38,9 @@ public class CubicSpline extends WeightFunction implements java.io.Serializable 
 	/** {@inheritDoc} */
 	@Override
 	public double getValue(double r) {
-		if (r > 0.5) {
+		if (r > 1.0) {
+			return 0;
+		} else if (r > 0.5) {
 			return ((4.0 / 3.0) - 4.0 * r + 4.0 * r * r - (4.0 / 3.0) * r * r * r);
 		} else {
 			return ((2.0 / 3.0) - 4.0 * r * r + 4.0 * r * r * r);
@@ -48,7 +50,9 @@ public class CubicSpline extends WeightFunction implements java.io.Serializable 
 	/** {@inheritDoc} */
 	@Override
 	public double getFirstDerivativeValue(double r) {
-		if (r > 0.5) {
+		if (r > 1.0) {
+			return 0;
+		} else if (r > 0.5) {
 			return (-4.0 + 8.0 * r - 4.0 * r * r);
 		} else {
 			return (-8.0 * r + 12.0 * r * r);

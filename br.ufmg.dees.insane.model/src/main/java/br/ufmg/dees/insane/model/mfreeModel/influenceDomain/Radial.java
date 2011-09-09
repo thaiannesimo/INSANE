@@ -135,4 +135,15 @@ public abstract class Radial extends Geometry implements InfluenceDomain {
 		return (dw);
 	}
 	
+	/** {@inheritDoc} */
+	public IPoint3d getPointShift(IPoint3d x, MfreeNode center) {
+		double[] b = x.getCoords();
+		double[] c = center.getCoords();
+		double[] s = {0, 0, 0};
+		for (int i = 0; i < getDomain(); i++) {
+//			s.setElement(i, (b[i] - c[i]) / getSide(i));
+			s[i] = (b[i] - c[i]) / getRadius();
+		}
+		return new IPoint3d(s);
+	}
 }

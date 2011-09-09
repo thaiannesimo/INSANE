@@ -191,8 +191,10 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 		double [] b = x.getCoords();
 		boolean inside = true;
 		
+		// TODO Which criteria should be used? Border cases
 		// loops over each side
 		for (int i = 0; i < getDomain(); i++) {
+//			inside = inside && ((getSide(i) - Math.abs(b[i] - c[i])) >= 1.0e-16);
 			inside = (inside && (Math.abs(b[i] - c[i]) <= getSide(i)));
 		}
 		return inside;
@@ -253,5 +255,17 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 			dw.setElement(i, tw.getElement(i) * wf.getFirstDerivativeValue(r) * jac);
 		}
 		return (dw);
+	}
+	
+	/** {@inheritDoc} */
+	public IPoint3d getPointShift(IPoint3d x, MfreeNode center) {
+		double[] b = x.getCoords();
+		double[] c = center.getCoords();
+		double[] s = {0, 0, 0};
+		for (int i = 0; i < getDomain(); i++) {
+//			s.setElement(i, (b[i] - c[i]) / getSide(i));
+			s[i] = (b[i] - c[i]) / getSide(i);
+		}
+		return new IPoint3d(s);
 	}
 }

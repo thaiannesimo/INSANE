@@ -31,11 +31,15 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.TreeSet;
 
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 
@@ -56,21 +60,32 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 	/** The DOF indexes of this node according with global analysis model. */
 	private IntPointValues globalDOFIndexes;
 
+//	/** Flag indicating whether this node is active or not. */
+//	private BooleanPointValues activeNode;
+	
+	/** Whether this mesh free node is active or not.  */
+	public static final String ACTIVE = "ACTIVE";
+	
+	/** Nodes MLS solution parameters.  */
+	public static final String MLS_PARAMETERS = "MLS_PARAMETERS";
+	
 	/**
 	 * Constructs a free node.
 	 */
 	public MfreeNode() {
-		super(); // .clone();
+		super();
+// 		super.clone();
 //		this.elementNodeValues = new HashMap<String, Object>(3);
 	}
 	
-//	/**
-//	 * Constructs a free node given a 3D point.
-//	 */
-//	public MfreeNode(IPoint3d n) {
+	/**
+	 * Constructs a free node given a 3D point.
+	 */
+	public MfreeNode(IPoint3d n) {
+		super(n);
 //		this.setPoint(n);
 //		this.setNodeValues(new HashMap<String, Object>(3));
-//	}
+	}
 
 	/**
 	 * Constructs a free node given a Node.
@@ -78,7 +93,6 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 	 */
 	public MfreeNode(Node n) {
 		super(n);
-//		this.setPoint(n);
 		this.setNodeValues(n.getNodeValues());
 		this.setLabel(n.getLabel());
 	}
@@ -115,6 +129,20 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 	public void setGlobalDOFIndexes(IntPointValues globalDOFIndexes) {
 		this.globalDOFIndexes = globalDOFIndexes;
 	}
+
+//	 /**
+//	  * @return Returns true if Mfree node is active, false otherwise.
+//	  */
+//	 public BooleanPointValues getNodeActive() {
+//		 return activeNode;
+//	 }
+//	 
+//	 /**
+//	  * @param active Sets this mfree node is active.
+//	  */
+//	 public void setNodeActive(BooleanPointValues active) {
+//		 this.activeNode = active;
+//	 }
 
 //	/**
 //	 * The geometry of this Influence Domain.
@@ -192,6 +220,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
 			if (node.isInside(this)) {
+//				if (node.isInside(this) && !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0))) {
 				sn.add(node);
 			}
 		}
@@ -208,6 +237,41 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 		return dn;
 	}
 
+	/** Elements connect to this node. */
+//	private ArrayList<Element> elemList;
+	private TreeSet<Element> elemList;
+	
+	/**
+	 * Gets the node's connected elements.
+	 * @return The list of elements connected to this node.
+	 */
+	public TreeSet<Element> getConnectedElements() {
+//		public ArrayList<Element> getConnectedElements() {
+		return this.elemList;
+	}
+
+	/**
+	 * Sets the node's connected elements.
+	 * @param el This node support domain.
+	 */
+	public void setConnectElements(TreeSet<Element> el) {
+//		public void setConnectElements(ArrayList<Element> el) {
+		this.elemList = el;
+	}
+
+	/**
+	 * Adds an element at this node's connected elements.
+	 * @param elem An element to be added.
+	 */
+	public void addElement(Element elem) {
+		if (this.elemList == null) {
+			this.elemList = new TreeSet<Element>();
+			this.elemList.add(elem);
+		} else {
+			this.elemList.add(elem);
+		}
+	}
+	
 	/** Node's influence domain. */
 	private InfluenceDomain id;
 		
@@ -246,6 +310,27 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 	}
 	
 	/**
+	 * Gets the shifted point = (x - this) / rho. 
+	 * @param x The point x.
+	 * @return The shifted point corresponding to this node.
+	 */
+	public IPoint3d getShift(IPoint3d x) {
+		return this.id.getPointShift(x, this);
+	}
+	
+	/**
+	 * Asks whether this node is restrained, i.e., if it has at least one restraint.
+	 * @return true or false.
+	 */	
+	public boolean isRestrained() {
+		boolean restrained = false;
+		for (int i = 0; i < this.getNumberOfDegreesOfFreedom(); i++) {
+			restrained = restrained || this.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i);
+		}
+		return restrained;
+	}
+	
+	/**
 	 * Asks whether point x is inside the influence domain of
 	 * the current free node.
 	 * @param x A point.
@@ -263,7 +348,77 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 		if (!(x instanceof MfreeNode)) {
 			throw new ClassCastException("A Mesh Free Node object expected.");
 		}
-		return this.getLabel().compareToIgnoreCase(x.getLabel());
+//		int n = this.getLabel().compareToIgnoreCase(x.getLabel());
+//		System.out.println("this " + this.getLabel() + " compares to " + x.getLabel() + " = " + n);
+//		int n2 = Integer.parseInt(this.getLabel()) - Integer.parseInt(x.getLabel());
+//		System.out.println("this (Integer) " + Integer.parseInt(this.getLabel()) + " compares to (Integer)" + Integer.parseInt(x.getLabel()) + " = " + n2);
+		return (Integer.parseInt(this.getLabel()) - Integer.parseInt(x.getLabel()));
+//		return this.getLabel().compareToIgnoreCase(x.getLabel());
 //		return this.hashCode() - x.hashCode();
+	}
+	
+	/** 
+	 * The method initilizes the unknown variables of the node.
+	 * @param dofLabels The labels of the degrees of freedom of this Node.
+	 */
+	public void init() {
+//		this.setNodeValues(DOF_LABELS, dofLabels);
+		StringPointValues dofLabels = this.getDofLables();
+		DoublePointValues stateVar = new DoublePointValues();
+		DoublePointValues derivedStateVar = new DoublePointValues();
+		DoublePointValues secondDerivedStateVar = new DoublePointValues();
+		DoublePointValues dualVar = new DoublePointValues();
+		DoublePointValues unknowDualVar = new DoublePointValues();
+		IntPointValues  equations = new IntPointValues();
+		DoublePointValues statePar = new DoublePointValues();
+		for (int i = 0; i < dofLabels.getSize(); i++) {
+			stateVar.addPointValue(0.0);
+			derivedStateVar.addPointValue(0.0);
+			secondDerivedStateVar.addPointValue(0.0);
+			dualVar.addPointValue(0.0);
+			unknowDualVar.addPointValue(0.0);
+			equations.addPointValue(0);
+			statePar.addPointValue(0.0);
+		}
+		this.setNodeValues(Node.STATE_VARIABLE, stateVar);
+		this.setNodeValues(Node.DERIVED_STATE_VARIABLE, derivedStateVar);
+		this.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, secondDerivedStateVar);
+		this.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, unknowDualVar);
+		this.setNodeValues(Node.EQUATIONS, equations);
+		this.setNodeValues(Node.DUAL_VARIABLE, dualVar);
+		this.setNodeValues(MfreeNode.MLS_PARAMETERS, statePar);
+	}
+
+	/** 
+	 * The method initilizes the unknown variables of the mesh free node.
+	 * @param dofLabels The labels of the degrees of freedom of this mesh free Node.
+	 */
+	@Override
+	public void init(PointValues dofLabels) {
+		super.init(dofLabels);
+		DoublePointValues statePar = new DoublePointValues();
+		for (int i = 0; i < dofLabels.getSize(); i++) {
+			statePar.addPointValue(0.0);
+		}
+		this.setNodeValues(MfreeNode.MLS_PARAMETERS, statePar);
+		if (this.getNodeValues(MfreeNode.ACTIVE) == null) {
+			BooleanPointValues bpv = new BooleanPointValues();
+			bpv.addPointValue(false);
+			this.setNodeValues(MfreeNode.ACTIVE, bpv);
+		}
+	}
+	
+	/**
+	 * Assigns initial state.
+	 */
+	@Override
+	public void assignInitialState() {
+		super.assignInitialState();
+		DoublePointValues statePar = new DoublePointValues();
+		for (int i = 0; i < this.getNumberOfDegreesOfFreedom(); i++) {
+			statePar.addPointValue(0.0);
+		}
+		this.setNodeValues(MfreeNode.MLS_PARAMETERS, statePar);
+//		this.setNodeValues(MfreeNode.ACTIVE, false);
 	}
 }

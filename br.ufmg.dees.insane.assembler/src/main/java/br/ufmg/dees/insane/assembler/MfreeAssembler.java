@@ -27,11 +27,15 @@ package br.ufmg.dees.insane.assembler;
 
 import java.util.Iterator;
 import java.util.ListIterator;
+import java.util.Map;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
+import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
@@ -82,32 +86,42 @@ public class MfreeAssembler extends FemAssembler {
 	public IMatrix getCuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
 		kr.setZero();
-		ListIterator<Element> elements = getModel().getElementsList().listIterator();
+//		ListIterator<Element> elements = getModel().getElementsList().listIterator();
+		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
-			int[] redEquations = this.getElementEquations(element);
-			IMatrix c = element.getC();
-			//Adding elements' stiffness matrix to model's stiffness matrix
-			for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
-				for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
-					int a = redEquations[i];
-					int b = redEquations[j];
-					if (a > 0 && b > 0) {
-						kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
+			// TODO Later, change the create a list of "boundary conditions element"
+			if (element instanceof QuadrilateralCell) {
+				int[] redEquations = this.getElementEquations(element);
+				IMatrix c = element.getC();
+				//Adding elements' stiffness matrix to model's stiffness matrix
+				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+					for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+						int a = redEquations[i];
+						int b = redEquations[j];
+						if (a > 0 && b > 0) {
+							kr.setElement(a - 1, b - 1, kr.getElement(a - 1, b - 1) + c.getElement(i, j));
+						}
 					}
 				}
 			}
 		}
-
-		System.out.println("Assembler *** FINAL stiffness matrix ***");
-		for (int i = 0; i < this.getSizeOfXu(); i++) {
-			System.out.format("%2d:", (i + 1));
-			for (int j = 0; j < this.getSizeOfXu(); j++) {
-				System.out.format("%10.0f  ", kr.getElement(i, j));
-			}
-			System.out.println();
+		// get the system environment variables    
+		Map<String, String> envMap = System.getenv();
+		boolean debug = false;
+		if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
+			debug = true;
 		}
-
+		if (debug) {
+			System.out.println("Assembler *** FINAL stiffness matrix ***");
+			for (int i = 0; i < this.getSizeOfXu(); i++) {
+				System.out.format("%2d:", (i + 1));
+				for (int j = 0; j < this.getSizeOfXu(); j++) {
+					System.out.format("%10.0f  ", kr.getElement(i, j));
+				}
+				System.out.println();
+			}
+		}
 		//Adding nodal stiffness to model's stiffness matrix
 //		ListIterator<MfreeNode> nodes = getModel().getMfreeNodesList().listIterator();
 		Iterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().iterator();
@@ -167,13 +181,13 @@ public class MfreeAssembler extends FemAssembler {
 		}
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public void init() {
-		getModel().init();
-		this.numberEquations();
-		this.initLoading();
-	}
+//	/** {@inheritDoc} */
+//	@Override
+//	public void init() {
+//		getModel().init();
+//		this.numberEquations();
+//		this.initLoading();
+//	}
 
 	/** 
 	 * Numbers the equations of an Element.<p>
@@ -185,12 +199,21 @@ public class MfreeAssembler extends FemAssembler {
 	 * @param e The element
 	 * @return The element's equations
 	 */
+//	@Override
 	private int[] getElementEquations(Element e) {
 		int[] equations = new int[e.getNumberOfDegreesOfFreedom()];
-//		ElementNode node;
-//		ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
+//		Node node;
+//		Iterator<Node> nodes;
+		// If Element is a cell, loop over element's support domain.
+		// Otherwise, loop over element's incidence.
+//		if (e instanceof QuadrilateralCell) {
 		MfreeNode node;
-		Iterator<MfreeNode> nodes = e.getSupportDomain().iterator();
+			Iterator<MfreeNode> nodes = e.getSupportDomain().iterator();
+//			nodes = ((MfreeNode) e).getSupportDomain().iterator();
+//		} else {
+//			ElementNode node;
+//			ListIterator<ElementNode> nodes = e.getIncidence().listIterator();
+//		}
 		int i = 0;
 		while (nodes.hasNext()) {
 			node = nodes.next();
@@ -202,12 +225,41 @@ public class MfreeAssembler extends FemAssembler {
 				} else {
 					equations[j + i] = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
 				}
-
 			}
 			i += nDOF;
 		}
 		
 		return equations;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void initLoading() {
+		Iterator<MfreeNode> iterator = ((MfreeModel) this.getModel()).getMfreeNodesList().iterator();
+		while (iterator.hasNext()) {
+			Node node = iterator.next();
+			DoublePointValues dualVar = new DoublePointValues();
+			for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+				dualVar.addPointValue(0.0);
+			}
+			node.setNodeValues(Node.DUAL_VARIABLE, dualVar);
+		}
+
+//		Iterator<Element> iteratorElm = ((MfreeModel) this.getModel()).getMfreeElementsList().iterator();
+		Iterator<Element> iteratorElm = this.getModel().getElementsList().iterator();
+		while (iteratorElm.hasNext()) {
+			Element elm = iteratorElm.next();
+			elm.getElementValues().remove(Element.POINT_DUAL_VARIABLE);
+			elm.getElementValues().remove(Element.LINE_DUAL_VARIABLE);
+			elm.getElementValues().remove(Element.AREA_DUAL_VARIABLE);
+			elm.getElementValues().remove(Element.VOLUME_DUAL_VARIABLE);
+			elm.getElementValues().remove(Element.TEMPERATURE_VARIATION);
+			Iterator<ElementNode> iteratorElmNode = elm.getIncidence().iterator();
+			while (iteratorElmNode.hasNext()) {
+				ElementNode elmNode = iteratorElmNode.next();
+				elmNode.getElementNodeValues().remove(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE);
+			}
+		}
 	}
 
 	/** {@inheritDoc} */
@@ -218,44 +270,117 @@ public class MfreeAssembler extends FemAssembler {
 			Node node = iteratorNode.next();
 			node.assignInitialState();
 		}
-		Iterator<Element> iteratorElm = ((MfreeModel) getModel()).getElementsList().iterator();
+		Iterator<Element> iteratorElm = ((MfreeModel) getModel()).getMfreeElementsList().iterator();
 		while (iteratorElm.hasNext()) {
 			Element elm = iteratorElm.next();
 			elm.assignInitialState();
 		}
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector getEp() {
-		IVector efv = new IVector(this.getSizeOfXu());
-		efv.zero();
-		return efv;
-	}
+//	/** {@inheritDoc} */
+//	@Override
+//	public IVector getEp() {
+//		IVector efv = new IVector(this.getSizeOfXu());
+//		efv.zero();
+//		ListIterator<Element> elements = ((MfreeModel) getModel()).getElementsList().listIterator();
+//		while (elements.hasNext()) {
+//			Element element = elements.next();
+////			if (!(element instanceof QuadrilateralCell)) {
+//				int[] redEquations = getElementEquations(element);
+//				IVector e = element.getE();
+//				//Adding elements' equivalent DualVariable vector to model's equivalent DualVariable vector
+//				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+//					int a = redEquations[i];
+//					if (a > 0) {
+//						efv.setElement(a - 1, efv.getElement(a - 1) + e.getElement(i));
+//					}
+//				}
+////			}
+//		}
+//		return (efv);
+//	}
 	
-	/** {@inheritDoc} */
-	@Override
-	public IVector getNp() {
-		IVector pr = new IVector(this.getSizeOfXu());
-		pr.zero();
-		return pr;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getCup() throws Exception {
-		IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
-		k.setZero();
-		return k;
-	}
-
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getCpu() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
 		k.setZero();
-		return k;
+		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
+//		ListIterator<Element> elements = ((MfreeModel) getModel()).getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+//			if (element instanceof QuadrilateralCell) {
+				int[] redEquations = this.getElementEquations(element);
+				IMatrix c = element.getC();
+				//Adding elements' stiffness matrix to model's stiffness matrix
+				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+					for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+						int a = redEquations[i];
+						int b = redEquations[j];
+						if (a < 0 && b > 0) {
+							k.setElement((-a) - 1, b - 1, k.getElement((-a) - 1, b - 1) + c.getElement(i, j));
+						}
+					}
+				}
+//			}
+		}
+		return (k);
 	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getCup() throws Exception {
+		IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
+		k.setZero();
+		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
+//		ListIterator<Element> elements = ((MfreeModel) getModel()).getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+//			if (element instanceof QuadrilateralCell) {
+				int[] redEquations = this.getElementEquations(element);
+				IMatrix c = element.getC();
+				//Adding elements' stiffness matrix to model's stiffness matrix
+				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+					for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+						int a = redEquations[i];
+						int b = redEquations[j];
+						if (a > 0 && b < 0) {
+							k.setElement(a - 1, (-b) - 1, k.getElement(a - 1, (-b) - 1) + c.getElement(i, j));
+						}
+					}
+				}
+//			}
+		}
+		return (k);
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getCpp() throws Exception {
+		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
+		k.setZero();
+		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
+//		ListIterator<Element> elements = ((MfreeModel) getModel()).getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+//			if (element instanceof QuadrilateralCell) {
+				int[] redEquations = this.getElementEquations(element);
+				IMatrix c = element.getC();
+				//Adding elements' stiffness matrix to model's stiffness matrix
+				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+					for (int j = 0; j < element.getNumberOfDegreesOfFreedom(); j++) {
+						int a = redEquations[i];
+						int b = redEquations[j];
+						if (a < 0 && b < 0) {
+							k.setElement((-a) - 1, (-b) - 1, k.getElement((-a) - 1, (-b) - 1) + c.getElement(i, j));
+						}
+					}
+				}
+//			}
+		}
+		return (k);
+	}
+
 
 	/** {@inheritDoc} */
 	@Override	
@@ -273,21 +398,202 @@ public class MfreeAssembler extends FemAssembler {
 	}
 
 	/** {@inheritDoc} */
-	@Override	
+	@Override
 	public IVector getXp() {
 		IVector pdv = new IVector(this.getSizeOfXp());
-		return pdv;
+		MfreeNode node;
+		ListIterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().listIterator();
+		while (nodes.hasNext()) {
+			node = nodes.next();
+			//Storing nodes' equivalent DualVariable vector to model's prescribed X vector
+			for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+				int a = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+				if (a < 0) {
+					if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+						pdv.setElement(-a - 1, node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i));
+					} else {
+						pdv.setElement(-a - 1, 0.0);
+					}
+				}
+			}
+		}
+		return (pdv);
 	}
 
 	/** {@inheritDoc} */
 	@Override
+	public void setXu(IVector xu) {
+		// get the system environment variables for debugging    
+		Map<String, String> envMap = System.getenv();
+		boolean debug = false;
+		if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
+			debug = true;
+		}
+
+		MfreeNode node;
+		Iterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().iterator();
+		MfreeShape mfShape = ((MfreeModel) this.getModel()).getMfreeShape();
+//		ArrayList<MfreeNode> mfNodes = ((MfreeModel) getModel()).getMfreeNodesList();
+//		ArrayList<Element> cells = ((MfreeModel) getModel()).getElementsList();
+//		Iterator<Element> cellIter = cells.iterator();
+//		Element cell;
+		
+		// List cell incidence
+//		int c = 0;
+//		while (cellIter.hasNext()) {
+//			cell = cellIter.next();
+//			if (cell instanceof QuadrilateralCell) {
+//				c++;
+//				System.out.format("%3d ", c);
+//				for (int j = 0; j < cell.getIncidence().size(); j++) {
+//					System.out.format(" %4d", Integer.parseInt(cell.getIncidence().get(j).getLabel()));
+//				}
+//				System.out.println();
+//			}
+//		}
+//		
+		// List solution parameters
+//		int num;
+//		for (int i = 0; i < mfNodes.size(); i++) {
+//			node = mfNodes.get(i);
+//			System.out.format("%2d", (i + 1));
+//			for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+//				num = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
+//				if (num > 0) {
+//					System.out.format(" %e", xu.getElement(num - 1));
+//				} else {
+//					System.out.format(" %e", 0.0);
+//				} // end if
+//			} // end for
+//			System.out.println();
+//		}
+		
+		// Loop over all mesh free nodes of this model 
+		while (nodes.hasNext()) {
+			node = nodes.next();
+//			System.out.print(" *** Node: " + node.getLabel() + " " + node.getDofLables().getStringPointValue(0) + ", " + node.getDofLables().getStringPointValue(1) + " [nDOF = " + node.getNumberOfDegreesOfFreedom() + "]");
+			// Check whether mesh free node should be initialized
+			if (node.getNumberOfDegreesOfFreedom() == 0) {
+//				node.init(node.getDofLables());
+				System.out.println(" *** Node: " + node.getLabel() + " " + node.getDofLables().getStringPointValue(0) + ", " + node.getDofLables().getStringPointValue(1) + " [nDOF = " + node.getNumberOfDegreesOfFreedom() + "]");				
+			}
+//			System.out.println(" " + node.getNumberOfDegreesOfFreedom() + " dofLabels.size = " + node.getDofLables().getSize());
+			
+			// Get the shape function (phi) of this node
+			IVector phi = mfShape.getShapeFunctionOnly(node.getPoint(), node.getSupportDomain());
+			phi.write(" *** Node " + node.getLabel() + " shape function (" + phi.getSize() + " entries) ");
+			IMatrix xuDOF = new IMatrix(node.getNumberOfDegreesOfFreedom(), node.getSupportDomain().size());
+			IVector dFEM = new IVector(node.getNumberOfDegreesOfFreedom());
+			IVector x = new IVector(node.getNumberOfDegreesOfFreedom());
+//			IMatrix xuDOF = new IMatrix(node.getDofLables().getSize(), node.getSupportDomain().size());
+//			IVector dFEM = new IVector(node.getDofLables().getSize());
+//			IVector x = new IVector(node.getDofLables().getSize());
+
+			// First, gather the solution parameters in xu that belong to the support domain of this node.
+			Iterator<MfreeNode> sdNodes = node.getSupportDomain().iterator();
+			int countNodes = 0;
+			int numEq = 0;
+			if (debug) System.out.println(" *** Node " + node.getLabel() + "'s support domain:");
+			while (sdNodes.hasNext()) {
+				MfreeNode suppNode = sdNodes.next();
+				if (debug) System.out.print(suppNode.getLabel() + " ");
+				for (int i = 0; i < suppNode.getNumberOfDegreesOfFreedom(); i++) {
+					numEq = suppNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+					if (numEq > 0) {
+						xuDOF.setElement(i, countNodes, xu.getElement(numEq - 1));
+					} else {
+						xuDOF.setElement(i, countNodes, 0.0);
+					} // end if
+				} // end for
+				countNodes++;
+			} // end while
+			if (debug) System.out.println();
+
+			// Evaluates the displacement of this node by d_k = sum over j phi(x_k)_j . xu_j
+			// Thus, each node (k) has a set of mls parameters (xu_j) which should be used
+			// to approximate such displacement
+//			IVector d = new IVector(node.getDofLables().getSize());
+			IVector d = new IVector(node.getNumberOfDegreesOfFreedom());
+			d.mul(xuDOF, phi);
+
+			// Check whether an element in the coupled region has any contribution to the displacement of this element
+			boolean foundElement = false;
+			Element elem;
+			Iterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().iterator();
+			while (elements.hasNext() && !foundElement) {
+				elem = elements.next();
+				double[] naturalCoords = elem.getNaturalCoords(node.getPoint()).getCoords();
+				// Check whether node is inside this element
+				boolean insideElement = true;			
+				for (int i = 0; i < naturalCoords.length; i++) {
+					insideElement = insideElement && (Math.abs(naturalCoords[i]) <= (1.0 + 1.0e-8));
+//					insideElement = insideElement && (Math.abs(naturalCoords[i]) <= 1.0);
+//					insideElement = insideElement && (Math.abs(Math.abs(naturalCoords[i]) - 1.0) <= 1.0e-16);
+				}
+				if (insideElement) {
+					if (debug) System.out.println(" Node " + node.getLabel() + " belongs to element " + elem.getLabel());
+					foundElement = true;
+					IMatrix cartesianNodalCoordsMatrix = elem.getLocalCartesianNodalCoordsMatrix();
+					IVector femShapeFunction = elem.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);			
+//					IMatrix femDOF = new IMatrix(node.getDofLables().getSize(), femShapeFunction.getSize());
+					IMatrix femDOF = new IMatrix(node.getNumberOfDegreesOfFreedom(), femShapeFunction.getSize());
+					if (debug) {
+						System.out.println(" *** Element: " + elem.getLabel() + " target node: " + node.getLabel() + " (" + node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0) + ")");
+						for (int i = 0; i < femShapeFunction.getSize(); i++) {
+							System.out.format("  %e", femShapeFunction.getElement(i));
+						}
+						System.out.println();
+						System.out.print(" *** ElementNode: ");
+					}
+
+					// Gather the solution parameters 
+					for (int j = 0; j < elem.getIncidence().size(); j++) {
+						Node incNode = elem.getIncidence().get(j);
+						if (debug) System.out.print(incNode.getLabel() + " ");
+						if (!incNode.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
+							femShapeFunction.setElement(j, 0);
+						}
+						for (int i = 0; i < incNode.getNumberOfDegreesOfFreedom(); i++) {
+							numEq = incNode.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
+							if (numEq > 0) {
+								femDOF.setElement(i, j, xu.getElement(numEq - 1));
+							} else {
+								femDOF.setElement(i, j, 0.0);
+							} // end if
+						} // end for i
+					} // end for j
+					dFEM.mul(femDOF, femShapeFunction);
+				} // end inside
+			} // end while
+
+			dFEM.write(" *** Node " + node.getLabel() + " displacements (from FEM): ");
+			x.add(d, dFEM);
+			
+//			System.out.format(" %s  %e  %e%n", node.getLabel(), d.getElement(0), d.getElement(1));
+//			System.out.format(" %s  %e  %e%n", node.getLabel(), dFEM.getElement(0), dFEM.getElement(1));
+//			System.out.format(" %s  %e  %e%n", node.getLabel(), x.getElement(0), x.getElement(1));
+			
+			for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+				if (debug) System.out.println(" *** Node " + node.getLabel() + ": DOF(" + i + ") ==> Eqn # " + node.getNodeValues(Node.EQUATIONS).getIntPointValue(i));
+				if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
+					node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i, x.getElement(i));
+					//					node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i, xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+					node.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i, xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+				}
+			}
+		}
+}
+
+	/** {@inheritDoc} */
+	@Override
 	public IVector getXu() {
+		MfreeNode node;
 		IVector aux = new IVector(this.getSizeOfXu());
 		aux.zero();
 		Iterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().iterator();
 		int j = 0;
 		while (nodes.hasNext()) {
-			MfreeNode node = nodes.next();
+			node = nodes.next();
 			if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
 				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 					if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
@@ -300,14 +606,74 @@ public class MfreeAssembler extends FemAssembler {
 		return (aux);
 	}
 
+//	/** {@inheritDoc} */
+//	@Override
+//	public IVector getEu() {
+//		IVector refv = new IVector(this.getSizeOfXp());
+//		refv.zero();
+////		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
+//		ListIterator<Element> elements = ((MfreeModel) getModel()).getElementsList().listIterator();
+//		while (elements.hasNext()) {
+//			Element element = elements.next();
+//			if (element instanceof QuadrilateralCell) {
+////				int[] redEquations = this.getElementEquations(element);
+//				int[] redEquations = getElementEquations(element);
+//				IVector e = element.getE();
+//				//Adding elements' stiffness matrix to model's stiffness matrix
+//				for (int i = 0; i < element.getE().getSize(); i++) {
+//					int a = redEquations[i];
+//					if (a < 0) {
+//						refv.setElement((-a) - 1, refv.getElement((-a) - 1) + e.getElement(i));
+//					}
+//				}
+//			}
+//		}
+//		return (refv);
+//	}
+
+//	/** {@inheritDoc} */
+//	public IVector getFp() throws Exception {
+//		IVector efv = new IVector(this.getSizeOfXu());
+//		efv.zero();
+////		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
+//		ListIterator<Element> elements = ((MfreeModel) getModel()).getElementsList().listIterator();
+//		while (elements.hasNext()) {
+//			Element element = elements.next();
+////			if (element instanceof QuadrilateralCell) {
+//				int[] redEquations = getElementEquations(element);
+//				//Adding elements' equivalent DualVariable vector to model's equivalent DualVariable vector
+//				IVector efvLocal = element.getF();
+//				for (int i = 0; i < element.getNumberOfDegreesOfFreedom(); i++) {
+//					int a = redEquations[i];
+//					if (a > 0) {
+//						efv.setElement(a - 1, efv.getElement(a - 1) + efvLocal.getElement(i));
+//					}
+//				}
+////			}
+//		}
+//		return (efv);
+//	}
+
+
 	/** {@inheritDoc} */
 	@Override
-	public IVector getEu() {
-		IVector refv = new IVector(this.getSizeOfXp());
-		refv.zero();
-		return (refv);
+	public IVector getNp() {
+		IVector pr = new IVector(this.getSizeOfXu());
+		MfreeNode node;
+		ListIterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().listIterator();
+		while (nodes.hasNext()) {
+			node = nodes.next();
+			if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
+				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+					if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
+						pr.setElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1, pr.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1) + node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+					}
+				}
+			}
+		}
+		return (pr);
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override	
 	public void setNu(IVector ru) {

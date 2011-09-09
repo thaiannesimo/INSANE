@@ -68,7 +68,6 @@ public class Poly2d extends Polynomial {
 				}
 			}
 		}
-		System.out.println();
 		return p;
 	}
 

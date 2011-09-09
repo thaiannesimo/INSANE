@@ -146,4 +146,13 @@ public interface InfluenceDomain {
 	 * @return true or false.
 	 */	
 	public abstract boolean isInside(IPoint3d x, IPoint3d center);
+	
+	/**
+	 * Gets the shifted point = (x - center) / rho, where rho is defined by this
+	 * node influence domain.
+	 * @param x The point x.
+	 * @param center The field node at which the influence domain is centered.
+	 * @return The shifted point corresponding to this node.
+	 */
+	public abstract IPoint3d getPointShift(IPoint3d x, MfreeNode center);
 }

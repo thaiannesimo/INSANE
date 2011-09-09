@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.util.linearAlgebra;
 
 import java.io.Serializable;
 import java.text.DecimalFormat;
+import java.util.Map;
 
 /**
  * A double precision, general, dynamically-resizable, one-dimensional vector class.
@@ -938,4 +939,24 @@ public class IVector implements Serializable, Cloneable {
 		this.vector = fVector.getVector();
 	}
 
+	/**
+	 * Prints this vector using text as header.
+	 * @param text A header text.
+	 */
+	public void write(String text) {
+		// get the system environment variables    
+		Map<String, String> envMap = System.getenv();
+		boolean debug = false;
+		if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
+			debug = true;
+		}
+		if (debug) {
+			System.out.print(text);
+			for (int i = 0; i < this.getSize(); i++) {
+				System.out.format("  %12.9f  ", this.getElement(i));
+//				System.out.print(this.getElement(i) + ", ");
+			}
+			System.out.println();
+		}
+	}
 }

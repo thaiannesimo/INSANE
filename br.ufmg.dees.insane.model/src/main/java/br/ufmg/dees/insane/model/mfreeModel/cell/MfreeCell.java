@@ -31,6 +31,7 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.TreeSet;
 
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
@@ -248,4 +249,26 @@ public abstract class MfreeCell extends ParametricElement {
 	public int getNumberOfDegreesOfFreedom() {
 		return this.getAnalysisModel().getNumberOfDOF(this.sd.size());
 	}
+	
+	/**
+	 * Cell's list of all coupling elements.
+	 */
+	private ArrayList<Element> elemList;
+	
+	/**
+	 * Gets this cell's list of all coupling elements.
+	 * @return elemList This cell's list of all coupling elements.
+	 */
+	public ArrayList<Element> getElemenList() {
+		return this.elemList;
+	}
+
+	/**
+	 * Sets the list of coupling elements to this cell.
+	 * @param elemList This cell's list of all coupling elements.
+	 */
+	public void setElementList(ArrayList<Element> el) {
+		this.elemList = el;
+	}
+
 }

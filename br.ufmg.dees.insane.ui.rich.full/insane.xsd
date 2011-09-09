@@ -167,6 +167,7 @@
                 <xs:element minOccurs="0" ref="NonLinearConstitutiveModel"/>
 <!-- Meshfree begin -->
                 <xs:element minOccurs="0" ref="MfreeNodeList"/>
+                <!-- xs:element minOccurs="0" ref="MfreeElementList"/-->
                 <xs:element minOccurs="0" ref="InfluenceDomainList"/>
                 <xs:element minOccurs="0" ref="MeshFree"/>
 <!-- Meshfree end -->
@@ -1354,11 +1355,13 @@
         <xs:complexType>
             <xs:all>
                 <xs:element minOccurs="1" maxOccurs="1" ref="InfluenceDomain"/>
+                <xs:element minOccurs="0" maxOccurs="1" ref="ActiveNode"/>
 <!--                <xs:element minOccurs="1" maxOccurs="1" ref="NodeWeightFunction"/>-->
             </xs:all>
         </xs:complexType>
     </xs:element>
     <xs:element name="InfluenceDomain" type="xs:string"/>
+    <xs:element name="ActiveNode" type="xs:string"/>
 <!--    <xs:element name="NodeWeightFunction" type="xs:string"/>-->
     
 <!-- XML Schema for WEIGHT_FUNCTION_LIST -->

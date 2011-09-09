@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.util.linearAlgebra;
 import java.io.Serializable;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
+import java.util.Map;
 
 /**
  * A double precision, general, dynamically-resizable, two-dimensional matrix class. Row and column
@@ -1388,6 +1389,21 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
+	 * Scales this matrix by the scale factor s.
+	 * @param s the scalar value
+	 * @return scaled matrix.
+	 */
+	public final IMatrix scale2(double s) {
+		IMatrix v = new IMatrix(this.getNumRow(), this.getNumCol());
+		for (int i = 0; i < this.getNumRow(); i++) {
+			for (int j = 0; j < this.getNumCol(); j++) {
+				v.setElement(i, j,  this.getElement(i, j) * s);
+			}
+		}
+		return v;
+	}
+	
+	/**
 	 * Returns the inverse of any square matrix.
 	 * @return The inverse matrix of this matrix
 	 */
@@ -1732,4 +1748,27 @@ public class IMatrix implements Serializable, Cloneable {
 		this.matrix = matrix;
 	}
 
+	/**
+	 * Prints this matrix using text as header.
+	 * @param text A header text.
+	 */
+	public void write(String text) {
+		// get the system environment variables    
+		Map<String, String> envMap = System.getenv();
+		boolean debug = false;
+		if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
+			debug = true;
+		}
+		if (debug) {
+			System.out.println(text);
+			for (int j = 0; j < this.getNumRow(); j++) {
+				for (int k = 0; k < this.getNumCol(); k++) {
+					System.out.format("  %12.9f  ", this.getElement(j, k));
+//					System.out.print(this.getElement(j, k) + ", ");
+				}
+				System.out.println();
+			}
+		}
+	}
+	
 }

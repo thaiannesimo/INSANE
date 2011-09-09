@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.model.mfreeModel.basis.BasisFunction;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class representing a Mesh Free nodal shape.
@@ -72,6 +73,14 @@ public abstract class MfreeShape {
 	 */
 	public abstract IMatrix getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes);
 
+	/** 
+	 * Returns the IVector containing the values of shape function evaluated at xq. 
+	 * @param xq The IVector containing the Cartesian coordinates of the point of interest xq.
+	 * @param nodes A subset of mesh free nodes of the MfreeModel stored in an ArrayList.
+	 * @return The IVector containing the values of shape function evaluated at xq.
+	 */
+	public abstract IVector getShapeFunctionOnly(IPoint3d xq, ArrayList<MfreeNode> nodes);
+	
 	/** 
 	 * Returns the IMatrix containing the values of shape function and their first derivatives
 	 * evaluated at xq. Storage is like this:
