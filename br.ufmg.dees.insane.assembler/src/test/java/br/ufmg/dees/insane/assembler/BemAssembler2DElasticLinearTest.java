@@ -30,7 +30,7 @@ import java.util.HashMap;
 
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Line_2D;
+import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -77,15 +78,15 @@ public class BemAssembler2DElasticLinearTest extends TestCase {
 
 		// ------------------------------------
 
-		Node n1 = new Node(new IPoint3d(0.0, 0.0));	n1.setLabel("N1");
-		Node n2 = new Node(new IPoint3d(5.0, 0.0));	n2.setLabel("N2");
-		Node n3 = new Node(new IPoint3d(10.0, 0.0)); n3.setLabel("N3");
-		Node n4 = new Node(new IPoint3d(20.0, 0.0)); n4.setLabel("N4");
-		Node n5 = new Node(new IPoint3d(20.0, 10.0)); n5.setLabel("N5");
-		Node n6 = new Node(new IPoint3d(10.0, 10.0)); n6.setLabel("N6");
-		Node n7 = new Node(new IPoint3d(5.0, 10.0)); n7.setLabel("N7");
-		Node n8 = new Node(new IPoint3d(0.0, 10.0)); n8.setLabel("N8");
-		Node n9 = new Node(new IPoint3d(0.0, 5.0)); n9.setLabel("N9");
+		BemNode n1 = new BemNode(new IPoint3d(0.0, 0.0)); n1.setLabel("N1");
+		BemNode n2 = new BemNode(new IPoint3d(5.0, 0.0)); n2.setLabel("N2");
+		BemNode n3 = new BemNode(new IPoint3d(10.0, 0.0)); n3.setLabel("N3");
+		BemNode n4 = new BemNode(new IPoint3d(20.0, 0.0)); n4.setLabel("N4");
+		BemNode n5 = new BemNode(new IPoint3d(20.0, 10.0)); n5.setLabel("N5");
+		BemNode n6 = new BemNode(new IPoint3d(10.0, 10.0)); n6.setLabel("N6");
+		BemNode n7 = new BemNode(new IPoint3d(5.0, 10.0)); n7.setLabel("N7");
+		BemNode n8 = new BemNode(new IPoint3d(0.0, 10.0)); n8.setLabel("N8");
+		BemNode n9 = new BemNode(new IPoint3d(0.0, 5.0)); n9.setLabel("N9");
 
 		// ------------------------------------
 
@@ -110,7 +111,7 @@ public class BemAssembler2DElasticLinearTest extends TestCase {
 
 		// ------------------------------------	
 
-		AnalysisModel analysisModel = new Line_2D();
+		AnalysisModel analysisModel = new BemPlaneStrain();
 		Shape shape = new L2();
 
 		Material m = new LinearElasticIsotropic();		

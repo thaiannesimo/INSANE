@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.gfemModel.problemDriver.GFemParametric;
 import br.ufmg.dees.insane.model.xfemModel.xfemProblemDriver.CohesiveCrackProblemDriver;
@@ -358,6 +359,9 @@ public abstract class ProblemDriver implements Serializable {
 		}
 		if (s.equals("GFemParametric")) {
 			return new GFemParametric();
+		}
+		if (s.equals("SelfRegBemProblemDriver")) {
+			return new SelfRegBemProblemDriver();
 		}
 		return null;
 	}

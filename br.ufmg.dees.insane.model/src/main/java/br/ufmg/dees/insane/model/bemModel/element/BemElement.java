@@ -27,9 +27,12 @@
 package br.ufmg.dees.insane.model.bemModel.element;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -50,9 +53,8 @@ public class BemElement extends ParametricElement {
 	private static final long serialVersionUID = 1L;
 
 	@Override
-	public void addDegeneration(Degeneration dg) {
-		
-		this.getDegenerations().add(dg);
+	public void addDegeneration(Degeneration dgn) {		
+		this.getDegenerations().add(dgn);
 
 	}
 
@@ -79,13 +81,13 @@ public class BemElement extends ParametricElement {
 		// TODO Auto-generated method stub
 		return false;
 	}
-	
+
 	@Override
 	public void update() {
 		// TODO Auto-generated method stub
-		
+
 	}
-	
+
 	/** {@inheritDoc} */
 
 	public void init() {
@@ -93,18 +95,161 @@ public class BemElement extends ParametricElement {
 		this.setDOFLabels();
 		this.setElementGlobalIndexes();
 		this.setProblemDriver();
-		
+
 	}
-	
-	/** This BemModel's Shapes list.
+
+	/** Get the coefficients of this element.
 	 * @param cp The current collocation node.
 	 * @return The element e coefficients with the collocation point at cp.
 	 */
-	public IMatrix getCoefficients(Node cp) {
-		
+	public IMatrix getCoefficients(BemNode cp) {
+
 		// Exclusive ProblemDriver: Cast BemProblemDriver		
 		return ((BemProblemDriver) this.getProblemDriver()).getCoefficients(this, cp);
+
+	}
+
+	/** {@inheritDoc} */
+
+	public IMatrix getNodalPointInternalVariables() {
+		IMatrix natCoords = this.getShape().getNaturalNodalCoords();
+		IMatrix nodalInternalVar = new IMatrix(this.getAnalysisModel().getNumberOfInternalVariables(), natCoords.getNumCol());
+		return nodalInternalVar;
+	}
+
+	/** {@inheritDoc} */
+
+	public IMatrix getNodalPointDualInternalVariables() throws Exception {
+
+		int iNoDIV = this.getAnalysisModel().getNumberOfDualInternalVariables();
+		int iNoInc = this.getIncidence().size();
+
+		IMatrix nodalDualInternalVar = new IMatrix(iNoDIV, iNoInc);
+
+		for (int i = 0; i < iNoInc; i++) { 
+			for (int j = 0; j < iNoDIV; j++) {
+				double value = this.getIncidence().get(i).getNodeValues("DUAL_INTERNAL_VARIABLE").getDoublePointValue(j);
+				nodalDualInternalVar.setElement(j, i, value);				
+			}
+		}
+
+		return nodalDualInternalVar;
+	}
+	
+	/** Check if the sent node is one of this element ElementNodes.
+	 * @param n A node.
+	 * @return If this element has it as a ElementNode or no.
+	 */
+	public boolean containNode(Node n) {		
+		for (int i = 0; i < this.getIncidence().size(); i++) {			
+			if (n.equals(this.getIncidence().get(i).getNode())) {
+				return true;
+			}
+		}
+		return false;
+	}
+	
+	/** Check in which natural location the sent node is on this element ElementNodes.
+	 * @param n A node.
+	 * @return In which the sent node is.
+	 */
+	public int whichNode(BemNode n) {		
+		int iNodeLocId = 0;		
+		for (int i = 0; i < this.getIncidence().size(); i++) {			
+			if (n.getPoint().equals(this.getNode(i).getPoint())) {
+				iNodeLocId = i;
+			}			
+		}
+		return iNodeLocId;
+	}
+	
+	/**
+	 * Get the value of the outward normal of the boundary of the corresponding BemNode considering this element.
+	 * @param n A BemNode
+	 * @return A IVector containing the values of the outward normal. 
+	 */ 
+	public IVector getNodeNormal(BemNode n) {		
+		
+		IMatrix nodalnaturalCoords = this.getShape().getNaturalNodalCoords();
+		int loc = whichNode(n);
+		
+		double[] naturalCoords = new double[1];
+		
+		naturalCoords [0] = nodalnaturalCoords.getElement(0, loc);		
+		
+		IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
+		IMatrix derivedShapeFunction = this.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+		
+		return ((BemAnalysisModel) this.getAnalysisModel()).getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 		
 	}
+	
+	/**
+	 * Get the value of the displacement gradient Aklr matrix of the corresponding BemNode considering this element.
+	 * @param n A BemNode
+	 * @return A IMatrix containing the values of the displacement gradient Aklr matrix. 
+	 */ 
+	public IMatrix getDisplacementGradientAklrMatrix(BemNode n) {
+		
+		BemAnalysisModel analysisModel = (BemAnalysisModel) this.getAnalysisModel();
+		HashMap<String, Double> matValues = this.getDegenerations().listIterator().next().getMaterial().getMaterialValues();
+		
+		IMatrix nodalnaturalCoords = this.getShape().getNaturalNodalCoords();
+		int loc = whichNode(n);
+		
+		double[] naturalCoords = new double[1];		
+		naturalCoords [0] = nodalnaturalCoords.getElement(0, loc);		
+		
+		IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
+		IMatrix derivedShapeFunction = this.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+		
+		IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+		
+		IMatrix mAklr = analysisModel.getDisplacementGradientMatrixAklr(vNormal, matValues);
+		
+		return mAklr;
+		
+	}
+	
+	/**
+	 * Get the value of the displacement gradient Bklr matrices of the corresponding BemNode considering this element.
+	 * @param n A BemNode
+	 * @return A IMatrix containing the values of the displacement gradient Bklr matrices. 
+	 */ 
+	public IMatrix getDisplacementGradientBklrMatrices(BemNode n) {
+		
+		BemAnalysisModel analysisModel = (BemAnalysisModel) this.getAnalysisModel();
+		HashMap<String, Double> matValues = this.getDegenerations().listIterator().next().getMaterial().getMaterialValues();
+		
+		IMatrix nodalnaturalCoords = this.getShape().getNaturalNodalCoords();
+		int iNodesPerElem = this.getShape().getNumberOfNodes();
+		int loc = whichNode(n);
+		
+		double[] naturalCoords = new double[1];		
+		naturalCoords [0] = nodalnaturalCoords.getElement(0, loc);		
+		
+		IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
+		IMatrix derivedShapeFunction = this.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+		double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+		
+		IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+		
+		IMatrix mBklr = analysisModel.getDisplacementGradientMatrixBklr(jac, vNormal, matValues);
+		
+		IMatrix mNsBklr = new IMatrix(mBklr.getNumRow(), mBklr.getNumCol() * iNodesPerElem);
+		mNsBklr.setZero();
+		
+		for (int i = 0; i < iNodesPerElem; i++) {
+			
+			IMatrix scaledmBklr = mBklr.scaleMatrix(derivedShapeFunction.getElement(0, i));
+			mNsBklr.addMatrix(scaledmBklr, 0, i * mBklr.getNumCol());		
+		
+		}	
+		
+		return mNsBklr;
+		
+	}
+
+
 
 }

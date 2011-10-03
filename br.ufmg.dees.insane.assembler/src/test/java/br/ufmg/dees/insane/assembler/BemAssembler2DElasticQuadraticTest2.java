@@ -30,7 +30,7 @@ import java.util.HashMap;
 
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Line_2D;
+import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -77,33 +78,33 @@ public class BemAssembler2DElasticQuadraticTest2 extends TestCase {
 
 		// ------------------------------------
 
-		Node n1 = new Node(new IPoint3d(10.0, 0.0)); n1.setLabel("N1");
-		Node n2 = new Node(new IPoint3d(12.5, 0.0)); n2.setLabel("N2");
-		Node n3 = new Node(new IPoint3d(15.0, 0.0)); n3.setLabel("N3");
-		Node n4 = new Node(new IPoint3d(17.5, 0.0)); n4.setLabel("N4");
-		Node n5 = new Node(new IPoint3d(20.0, 0.0)); n5.setLabel("N5");
+		BemNode n1 = new BemNode(new IPoint3d(10.0, 0.0)); n1.setLabel("N1");
+		BemNode n2 = new BemNode(new IPoint3d(12.5, 0.0)); n2.setLabel("N2");
+		BemNode n3 = new BemNode(new IPoint3d(15.0, 0.0)); n3.setLabel("N3");
+		BemNode n4 = new BemNode(new IPoint3d(17.5, 0.0)); n4.setLabel("N4");
+		BemNode n5 = new BemNode(new IPoint3d(20.0, 0.0)); n5.setLabel("N5");
 		
-		Node n6 = new Node(new IPoint3d(19.615705608, 3.901806440)); n6.setLabel("N6");
-		Node n7 = new Node(new IPoint3d(18.477590650, 7.653668647)); n7.setLabel("N7");
-		Node n8 = new Node(new IPoint3d(16.629392246, 11.111404660)); n8.setLabel("N8");
-		Node n9 = new Node(new IPoint3d(14.142135624, 14.142135624)); n9.setLabel("N9");
-		Node n10 = new Node(new IPoint3d(11.111404660, 16.629392246)); n10.setLabel("N10");		
-		Node n11 = new Node(new IPoint3d(7.653668647, 18.477590650)); n11.setLabel("N11");
-		Node n12 = new Node(new IPoint3d(3.901806440, 19.615705608)); n12.setLabel("N12");
+		BemNode n6 = new BemNode(new IPoint3d(19.615705608, 3.901806440)); n6.setLabel("N6");
+		BemNode n7 = new BemNode(new IPoint3d(18.477590650, 7.653668647)); n7.setLabel("N7");
+		BemNode n8 = new BemNode(new IPoint3d(16.629392246, 11.111404660)); n8.setLabel("N8");
+		BemNode n9 = new BemNode(new IPoint3d(14.142135624, 14.142135624)); n9.setLabel("N9");
+		BemNode n10 = new BemNode(new IPoint3d(11.111404660, 16.629392246)); n10.setLabel("N10");		
+		BemNode n11 = new BemNode(new IPoint3d(7.653668647, 18.477590650)); n11.setLabel("N11");
+		BemNode n12 = new BemNode(new IPoint3d(3.901806440, 19.615705608)); n12.setLabel("N12");
 		
-		Node n13 = new Node(new IPoint3d(0.0, 20.0)); n13.setLabel("N13");
-		Node n14 = new Node(new IPoint3d(0.0, 17.5)); n14.setLabel("N14");
-		Node n15 = new Node(new IPoint3d(0.0, 15.0)); n15.setLabel("N15");
-		Node n16 = new Node(new IPoint3d(0.0, 12.5)); n16.setLabel("N16");
-		Node n17 = new Node(new IPoint3d(0.0, 10.0)); n17.setLabel("N17");
+		BemNode n13 = new BemNode(new IPoint3d(0.0, 20.0)); n13.setLabel("N13");
+		BemNode n14 = new BemNode(new IPoint3d(0.0, 17.5)); n14.setLabel("N14");
+		BemNode n15 = new BemNode(new IPoint3d(0.0, 15.0)); n15.setLabel("N15");
+		BemNode n16 = new BemNode(new IPoint3d(0.0, 12.5)); n16.setLabel("N16");
+		BemNode n17 = new BemNode(new IPoint3d(0.0, 10.0)); n17.setLabel("N17");
 		
-		Node n18 = new Node(new IPoint3d(1.950903220, 9.807852804)); n18.setLabel("N18");
-		Node n19 = new Node(new IPoint3d(3.826834324, 9.238795325)); n19.setLabel("N19");
-		Node n20 = new Node(new IPoint3d(5.555702330, 8.314696123)); n20.setLabel("N20");
-		Node n21 = new Node(new IPoint3d(7.071067812, 7.071067812)); n21.setLabel("N21");
-		Node n22 = new Node(new IPoint3d(8.314696123, 5.555702330)); n22.setLabel("N22");
-		Node n23 = new Node(new IPoint3d(9.238795325, 3.826834324)); n23.setLabel("N23");
-		Node n24 = new Node(new IPoint3d(9.807852804, 1.950903220)); n24.setLabel("N24");
+		BemNode n18 = new BemNode(new IPoint3d(1.950903220, 9.807852804)); n18.setLabel("N18");
+		BemNode n19 = new BemNode(new IPoint3d(3.826834324, 9.238795325)); n19.setLabel("N19");
+		BemNode n20 = new BemNode(new IPoint3d(5.555702330, 8.314696123)); n20.setLabel("N20");
+		BemNode n21 = new BemNode(new IPoint3d(7.071067812, 7.071067812)); n21.setLabel("N21");
+		BemNode n22 = new BemNode(new IPoint3d(8.314696123, 5.555702330)); n22.setLabel("N22");
+		BemNode n23 = new BemNode(new IPoint3d(9.238795325, 3.826834324)); n23.setLabel("N23");
+		BemNode n24 = new BemNode(new IPoint3d(9.807852804, 1.950903220)); n24.setLabel("N24");
 
 		// ------------------------------------
 
@@ -153,7 +154,7 @@ public class BemAssembler2DElasticQuadraticTest2 extends TestCase {
 
 		// ------------------------------------	
 
-		AnalysisModel analysisModel = new Line_2D();
+		AnalysisModel analysisModel = new BemPlaneStrain();
 		Shape shape = new L3type2();
 
 		Material m = new LinearElasticIsotropic();		

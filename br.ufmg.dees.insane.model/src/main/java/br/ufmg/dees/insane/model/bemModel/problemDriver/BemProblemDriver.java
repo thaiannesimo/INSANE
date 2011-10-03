@@ -28,8 +28,9 @@ package br.ufmg.dees.insane.model.bemModel.problemDriver;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -80,7 +81,7 @@ public class BemProblemDriver extends ProblemDriver {
 	 * @return The element e coefficients with the collocation point at cp.
 	 */
 	
-	public IMatrix getCoefficients(Element e, Node cp) {
+	public IMatrix getCoefficients(BemElement e, BemNode cp) {
 		// TODO Auto-generated method stub
 		return null;
 	}

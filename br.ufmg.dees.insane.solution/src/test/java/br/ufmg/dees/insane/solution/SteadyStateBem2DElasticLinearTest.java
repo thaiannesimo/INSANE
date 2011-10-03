@@ -30,7 +30,7 @@ import java.util.HashMap;
 
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Line_2D;
+import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
 import br.ufmg.dees.insane.assembler.BemAssembler;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -78,31 +79,45 @@ public class SteadyStateBem2DElasticLinearTest extends TestCase {
 
 		// ------------------------------------
 
-		Node n1 = new Node(new IPoint3d(0.0, 0.0));	n1.setLabel("N1");
-		Node n2 = new Node(new IPoint3d(5.0, 0.0));	n2.setLabel("N2");
-		Node n3 = new Node(new IPoint3d(10.0, 0.0)); n3.setLabel("N3");
-		Node n4 = new Node(new IPoint3d(20.0, 0.0)); n4.setLabel("N4");
-		Node n5 = new Node(new IPoint3d(20.0, 10.0)); n5.setLabel("N5");
-		Node n6 = new Node(new IPoint3d(10.0, 10.0)); n6.setLabel("N6");
-		Node n7 = new Node(new IPoint3d(5.0, 10.0)); n7.setLabel("N7");
-		Node n8 = new Node(new IPoint3d(0.0, 10.0)); n8.setLabel("N8");
-		Node n9 = new Node(new IPoint3d(0.0, 5.0)); n9.setLabel("N9");
+		BemNode n1 = new BemNode(new IPoint3d(0.0, 0.0)); n1.setLabel("N1");
+		BemNode n2 = new BemNode(new IPoint3d(5.0, 0.0)); n2.setLabel("N2");
+		BemNode n3 = new BemNode(new IPoint3d(10.0, 0.0)); n3.setLabel("N3");
+		BemNode n4 = new BemNode(new IPoint3d(20.0, 0.0)); n4.setLabel("N4");
+		BemNode n5 = new BemNode(new IPoint3d(20.0, 10.0)); n5.setLabel("N5");
+		BemNode n6 = new BemNode(new IPoint3d(10.0, 10.0)); n6.setLabel("N6");
+		BemNode n7 = new BemNode(new IPoint3d(5.0, 10.0)); n7.setLabel("N7");
+		BemNode n8 = new BemNode(new IPoint3d(0.0, 10.0)); n8.setLabel("N8");
+		BemNode n9 = new BemNode(new IPoint3d(0.0, 5.0)); n9.setLabel("N9");
 		
 		// INTERNAL NODES
-		Node n10 = new Node(new IPoint3d(5.0, 5.0)); n10.setLabel("N10");		
-		Node n11 = new Node(new IPoint3d(10.0, 5.0)); n11.setLabel("N11");		
-		Node n12 = new Node(new IPoint3d(15.0, 5.0)); n12.setLabel("N12");
-		Node n13 = new Node(new IPoint3d(15.0, 2.5)); n13.setLabel("N13");
-		Node n14 = new Node(new IPoint3d(15.0, 7.5)); n14.setLabel("N14");
+		BemNode n10 = new BemNode(new IPoint3d(5.0, 5.0)); n10.setLabel("N10");		
+		BemNode n11 = new BemNode(new IPoint3d(10.0, 5.0)); n11.setLabel("N11");		
+		BemNode n12 = new BemNode(new IPoint3d(15.0, 5.0)); n12.setLabel("N12");
+		BemNode n13 = new BemNode(new IPoint3d(10.0, 2.5)); n13.setLabel("N13");
+		BemNode n14 = new BemNode(new IPoint3d(10.0, 7.5)); n14.setLabel("N14");
+		BemNode n15 = new BemNode(new IPoint3d(10.0, 8.75)); n15.setLabel("N15");
+		BemNode n16 = new BemNode(new IPoint3d(10.0, 9.375)); n16.setLabel("N16");
+		BemNode n17 = new BemNode(new IPoint3d(10.0, 9.6875)); n17.setLabel("N17");
+		BemNode n18 = new BemNode(new IPoint3d(10.0, 9.84375)); n18.setLabel("N18");
+		BemNode n19 = new BemNode(new IPoint3d(10.0, 9.921875)); n19.setLabel("N19");
+		BemNode n20 = new BemNode(new IPoint3d(10.0, 9.9609375)); n20.setLabel("N20");
 		
-		BooleanPointValues bpvINTERNALtrue = new BooleanPointValues();
-		bpvINTERNALtrue.addPointValue(true);
+		BemNode n21 = new BemNode(new IPoint3d(5.0, 0.01)); n21.setLabel("N21");
+		BemNode n22 = new BemNode(new IPoint3d(19.99, 0.01)); n22.setLabel("N22");
 		
-		n10.setNodeValues(Node.INTERNAL, bpvINTERNALtrue);
-		n11.setNodeValues(Node.INTERNAL, bpvINTERNALtrue);
-		n12.setNodeValues(Node.INTERNAL, bpvINTERNALtrue);
-		n13.setNodeValues(Node.INTERNAL, bpvINTERNALtrue);
-		n14.setNodeValues(Node.INTERNAL, bpvINTERNALtrue);
+		n10.setInternal(true);
+		n11.setInternal(true);
+		n12.setInternal(true);
+		n13.setInternal(true);
+		n14.setInternal(true);
+		n15.setInternal(true);
+		n16.setInternal(true);
+		n17.setInternal(true);
+		n18.setInternal(true);
+		n19.setInternal(true);
+		n20.setInternal(true);
+		n21.setInternal(true);
+		n22.setInternal(true);
 
 		// ------------------------------------
  
@@ -127,7 +142,7 @@ public class SteadyStateBem2DElasticLinearTest extends TestCase {
 
 		// ------------------------------------	
 		
-		AnalysisModel analysisModel = new Line_2D();
+		AnalysisModel analysisModel = new BemPlaneStrain();
 		Shape shape = new L2();
 
 		Material m = new LinearElasticIsotropic();		
@@ -216,7 +231,7 @@ public class SteadyStateBem2DElasticLinearTest extends TestCase {
 		// ------------------------------------
 		
 		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
-		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2D());
+		problemDriver.setFundamentalSolution(new Kelvin2D());
 		
 		// ------------------------------------
 
@@ -234,6 +249,14 @@ public class SteadyStateBem2DElasticLinearTest extends TestCase {
 		linearModel.add(n12);
 		linearModel.add(n13);
 		linearModel.add(n14);
+		linearModel.add(n15);
+		linearModel.add(n16);
+		linearModel.add(n17);
+		linearModel.add(n18);
+		linearModel.add(n19);
+		linearModel.add(n20);
+		linearModel.add(n21);
+		linearModel.add(n22);
 
 		linearModel.add(el1);
 		linearModel.add(el2);
@@ -269,7 +292,6 @@ public class SteadyStateBem2DElasticLinearTest extends TestCase {
 		ptLoad42.setLoad(dpv);
 		elmLoad4.add(ptLoad42);		
 
-		elmLoad4.initShape();
 		load.addLineLoad(el4, elmLoad4);
 
 		// ------------------------------------
@@ -314,15 +336,11 @@ public class SteadyStateBem2DElasticLinearTest extends TestCase {
 		
 		solution.setAssembler(assembler);
 		
-		solution.setLoadCombination(loadComb);		
-		
-		assembler.setLoading(loadCas, 0.0);		
-		
-		assembler.assembleMatrices();
+		solution.setLoadCombination(loadComb);
 		
 		try {						
 			solution.execute();
-		} catch (Exception e) {	}		
+		} catch (Exception e) { }		
 	}
 	
 	/** Test - Linear Elements - Solution.
@@ -359,18 +377,61 @@ public class SteadyStateBem2DElasticLinearTest extends TestCase {
 	public void testAssembleLinearIntSol() throws Exception {
 
 		IVector v = assembler.getNu();
-
-		assertEquals("error", 0.0129835, v.getElement(0), 1e-5);
-		assertEquals("error", 0.0, v.getElement(1), 1e-10);		
-		assertEquals("error", 0.026897, v.getElement(2), 1e-5);
-		assertEquals("error", 0.0, v.getElement(3), 1e-10);
-		assertEquals("error", 0.040652, v.getElement(4), 1e-5);
-		assertEquals("error", 0.0, v.getElement(5), 1e-10);
 		
-		assertEquals("error", 0.0406855, v.getElement(6), 1e-4);
-		assertEquals("error", 0.00171278, v.getElement(7), 1e-4);
-		assertEquals("error", 0.0406855, v.getElement(8), 1e-4);
-		assertEquals("error", -0.00171278, v.getElement(9), 1e-4);
+		// N10
+		assertEquals("error", 0.0129835, v.getElement(27), 1e-5);
+		assertEquals("error", 0.0, v.getElement(28), 1e-8);
+		assertEquals("error", 20.3798, v.getElement(29), 1e-2);
+		assertEquals("error", 0.53959, v.getElement(30), 1e-4);
+		assertEquals("error", 0.0, v.getElement(31), 1e-8);
+		
+		// N11
+		assertEquals("error", 0.026897, v.getElement(32), 1e-5);
+		assertEquals("error", 0.0, v.getElement(33), 1e-8);
+		assertEquals("error", 20.1147, v.getElement(34), 1e-2);
+		assertEquals("error", -0.1898, v.getElement(35), 1e-2);
+		assertEquals("error", 0.0, v.getElement(36), 1e-8);
+		
+		// N12
+		assertEquals("error", 0.040652, v.getElement(37), 1e-5);
+		assertEquals("error", 0.0, v.getElement(38), 1e-8);
+		assertEquals("error", 19.9726, v.getElement(39), 1e-2);
+		assertEquals("error", -0.0658689, v.getElement(40), 1e-3);
+		assertEquals("error", 0.0, v.getElement(41), 1e-8);
+		
+		// N13
+		assertEquals("error", 0.0269429, v.getElement(42), 1e-4);
+		assertEquals("error", 0.0017839, v.getElement(43), 1e-4);
+		
+		// N14
+		assertEquals("error", 0.0269429, v.getElement(47), 1e-4);
+		assertEquals("error", -0.0017839, v.getElement(48), 1e-4);		
+		
+		// N15
+		assertEquals("error", 0.0269773, v.getElement(52), 1e-4);
+		assertEquals("error", -0.00265953, v.getElement(53), 1e-4);
+		
+		// N16
+		assertEquals("error", 0.026987, v.getElement(57), 1e-4);
+		assertEquals("error", -0.00309363, v.getElement(58), 1e-4);
+		
+		assertEquals("error", 0.0269866, v.getElement(62), 1e-4);
+		assertEquals("error", -0.00330999, v.getElement(63), 1e-4);
+		
+		assertEquals("error", 0.0269838, v.getElement(67), 1e-4);
+		assertEquals("error", -0.00341816, v.getElement(68), 1e-4);
+		
+		assertEquals("error", 0.0269812, v.getElement(72), 1e-4);
+		assertEquals("error", -0.00347231, v.getElement(73), 1e-4);
+		
+		assertEquals("error", 0.0269792, v.getElement(77), 1e-4);
+		assertEquals("error", -0.00349945, v.getElement(78), 1e-4);
+		
+		assertEquals("error", 0.0137301, v.getElement(82), 1e-4);
+		assertEquals("error", 0.00335344, v.getElement(83), 1e-4);
+		
+		assertEquals("error", 0.0543, v.getElement(87), 1e-4);
+		assertEquals("error", 0.0034, v.getElement(88), 1e-4);
 		
 	}
 

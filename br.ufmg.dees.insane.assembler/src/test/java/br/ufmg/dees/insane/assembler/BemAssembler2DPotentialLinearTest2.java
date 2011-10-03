@@ -30,7 +30,7 @@ import java.util.HashMap;
 
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.HeatTransfer_Line2D;
+import br.ufmg.dees.insane.analysisModel.BemPlaneHeatTransfer;
 import br.ufmg.dees.insane.fundamentalSolution.Potential2D;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -77,10 +78,10 @@ public class BemAssembler2DPotentialLinearTest2 extends TestCase {
 
 		// ------------------------------------
 
-		Node n1 = new Node(new IPoint3d(0.0, 0.0));	n1.setLabel("N1");
-		Node n2 = new Node(new IPoint3d(4.33833961, 2.48572112)); n2.setLabel("N2");
-		Node n3 = new Node(new IPoint3d(1.85261849, 6.82406072)); n3.setLabel("N3");
-		Node n4 = new Node(new IPoint3d(-2.48572112, 4.33833961)); n4.setLabel("N4");
+		BemNode n1 = new BemNode(new IPoint3d(0.0, 0.0)); n1.setLabel("N1");
+		BemNode n2 = new BemNode(new IPoint3d(4.33833961, 2.48572112)); n2.setLabel("N2");
+		BemNode n3 = new BemNode(new IPoint3d(1.85261849, 6.82406072)); n3.setLabel("N3");
+		BemNode n4 = new BemNode(new IPoint3d(-2.48572112, 4.33833961)); n4.setLabel("N4");
 		
 
 		// ------------------------------------
@@ -99,7 +100,7 @@ public class BemAssembler2DPotentialLinearTest2 extends TestCase {
 
 		// ------------------------------------	
 		
-		AnalysisModel analysisModel = new HeatTransfer_Line2D();
+		AnalysisModel analysisModel = new BemPlaneHeatTransfer();
 		Shape shape = new L2();
 
 		Material m = new LinearElasticIsotropic();		

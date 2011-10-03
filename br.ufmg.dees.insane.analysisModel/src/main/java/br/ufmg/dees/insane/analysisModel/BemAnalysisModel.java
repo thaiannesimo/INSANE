@@ -1,0 +1,184 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.analysisModel;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+
+import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+
+/**
+ * A class representing a generic BemAnalysisModel.
+ * Temporary.
+ * @author Filipe Emanuel
+ * @since September 2011
+ */
+
+public class BemAnalysisModel extends AnalysisModel {
+	
+	private static final long serialVersionUID = 1L;
+
+	@Override
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2,
+			IVector n, IMatrix c) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix modifyDualInternalVariablesOperator(IMatrix e,
+			GeometricProperties gps) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IVector modifyDualInternalVariablesVector(IVector s,
+			GeometricProperties gps) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public int getNumberOfInternalVariables() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public int getNumberOfDualInternalVariables() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public String[] getInternalVariablesLabels() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String[] getDualInternalVariablesLabels() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String getLabel() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public int getDominion() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public StringPointValues getDOFLabels() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public int getNumberOfDOF(int n) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public int getDOFindex(String s) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public boolean containsDOFlabel(String d) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+	
+	/**
+	 * Get the value of the outward normal of the boundary of the corresponding point considering an element.
+	 * @param derivedShapeFunction The derivative of the shape function on the corresponding point.
+	 * @param cartesianNodalCoordsMatrix The coordinates of the nodal point of the considered element.
+	 * @return A IVector containing the values of the outward normal. 
+	 */ 
+	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {
+		return null;		
+	}
+	
+	/**
+	 * Get the self-regular stress BIE Aklr matrix.
+	 * @param vNormal A IVector containing the values of the outward normal.
+	 * @param matValues A map containing the material properties values.
+	 * @return The self-regular stress BIE Aklr matrix. 
+	 */ 
+	public IMatrix getDisplacementGradientMatrixAklr(IVector vNormal, HashMap<String, Double> matValues) {
+		return null;		
+	}
+	
+	/**
+	 * Get the self-regular stress BIE Bklr matrix.
+	 * @param dJacobian The Jacobian of this point.
+	 * @param vNormal A IVector containing the values of the outward normal.
+	 * @param matValues A map containing the material properties values.
+	 * @return The self-regular stress BIE Bklr matrix. 
+	 */ 
+	public IMatrix getDisplacementGradientMatrixBklr(double dJacobian, IVector vNormal, HashMap<String, Double> matValues) {
+		return null;		
+	}
+
+}
