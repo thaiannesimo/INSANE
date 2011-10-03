@@ -220,7 +220,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
 			if (node.isInside(this)) {
-//				if (node.isInside(this) && !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0))) {
+//			if (node.isInside(this) && !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0))) {
 				sn.add(node);
 			}
 		}

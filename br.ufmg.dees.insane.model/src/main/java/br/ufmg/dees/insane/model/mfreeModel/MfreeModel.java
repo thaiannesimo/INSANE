@@ -33,6 +33,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
@@ -382,11 +383,12 @@ public class MfreeModel extends FemModel {
 		// List of integration cells
 		// TODO set the support domain for each degeneration
 		ListIterator<Element> jm = getMfreeElementsList().listIterator();
+		int count = 0;
 		while (jm.hasNext()) {
-			Element elem = jm.next();
-			elem.setGlobalAnalysisModel(getGlobalAnalysisModel());
-			elem.setSupportDomain(elem.findCellSupportDomain(mfNodes));
-			elem.init();
+			Element cell = jm.next();
+			cell.setGlobalAnalysisModel(getGlobalAnalysisModel());
+			cell.setSupportDomain(cell.findCellSupportDomain(mfNodes));
+			cell.init();
 
 //			// Find elements attached to each mesh free node
 //			for (int ie = 0; ie < elem.getIncidence().size(); ie++) {
@@ -394,9 +396,29 @@ public class MfreeModel extends FemModel {
 //			}
 
 			// Sets the list of coupling elements to this cell
-			((QuadrilateralCell) elem).setCouplingElementsList(getElementsList());
-		}
+			((QuadrilateralCell) cell).setCouplingElementsList(getElementsList());
+			
+			// Instead, finds which coupling element is associated to this cell
+			j = getElementsList().listIterator();
+			boolean foundElement;
 
-	}
+			if (count <= getElementsList().size()) {
+				do {
+					Element couplingElement = j.next();
+					ArrayList<ElementNode> incidence = couplingElement.getIncidence();
+					foundElement = true;
+					for (int ie = 0; ie < incidence.size(); ie++) {
+						foundElement = foundElement && (incidence.get(ie).getNode() == cell.getIncidence().get(ie).getNode());
+					}
+					if (foundElement) {
+						((QuadrilateralCell) cell).setCouplingElement(couplingElement);
+						count++;
+//						System.out.println("Coupling element " + ((QuadrilateralCell) elem).getCouplingElement().getLabel() + " belongs to cell " + elem.getLabel());
+					} // endif
+				} while (j.hasNext() && !foundElement);
+			}
+		} // end while jm
 		
+	} // end init()
+	
 }

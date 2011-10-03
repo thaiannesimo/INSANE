@@ -209,8 +209,12 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 		double[] c = center.getCoords();
 		
 		for (int i = 0; i < getDomain(); i++) {
-			r = Math.abs(b[i] - c[i]) / getSide(i);
-			w *= wf.getValue(r); 
+			if (getSide(i) > 0) {
+				r = Math.abs(b[i] - c[i]) / getSide(i);
+				w *= wf.getValue(r); 
+			} else {
+				w = 0;
+			}
 		}
 		return (w);
 	}

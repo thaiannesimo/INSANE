@@ -66,8 +66,9 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
 			for (int i = 0; i < incidence.size(); i++) {
-					if (node.isInside(incidence.get(i).getPoint())) {
-						sn.add(node);
+				if (node.isInside(incidence.get(i).getPoint())) {
+//				if (node.isInside(incidence.get(i).getPoint()) && !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0))) {
+					sn.add(node);
 				}
 			}
 		}
@@ -152,6 +153,7 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
 			if (node.isInside(x)) {
+//				if (node.isInside(x) && !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0))) {
 				sn.add(node);
 			}
 		}
@@ -353,6 +355,26 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 	}
 
 	/**
+	 * This cell's coupling element.
+	 */
+	private Element couplingElement;
+	
+	/**
+	 * Gets this cell's coupling element.
+	 * @return couplingElement This cell's coupling element.
+	 */
+	public Element getCouplingElement() {
+		return couplingElement;
+	}
+
+	/**
+	 * Sets this cell's coupling element.
+	 */
+	public void setCouplingElement(Element couplingElement) {
+		this.couplingElement = couplingElement;
+	}
+
+	/**
 	 * Return the IMatrix containing the Internal Variables in all element nodes. This method places
 	 * all Internal Variables at each node in one column of output matrix.
 	 * @return nodalInternalVar The Internal Variables in all element nodes.
@@ -452,7 +474,10 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 		IPoint3d xq = new IPoint3d();
 		xq.setX(a[0]);
 		xq.setY(a[1]);
-		IMatrix aux = getMfreeShape().getShapeFunction(xq, getSupportDomain());		// aux to phi, dphi		
+//		Element couplingElement = ((QuadrilateralCell) this).getCouplingElement();
+		Element couplingElement = this.getElementContainingPoint(xq, this.getCouplingElementsList());
+		IMatrix aux = getMfreeShape().getShapeFunction(xq, getSupportDomain(), couplingElement);	// aux to phi, dphi		
+//		IMatrix aux = getMfreeShape().getShapeFunction(xq, getSupportDomain(), this.getCouplingElementsList());		// aux to phi, dphi
 		IVector phi = new IVector(aux.getNumCol());									// shape function in global coordinates
 		aux.getRow(0, phi);
 		IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());			// first derivatives of phi
@@ -475,50 +500,51 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 		
 		// Gathers element's contribution
 			// Check whether an element in the coupled region has any contribution to the displacement of this element
-			boolean foundElement = false;
-			Element elem;
-			Iterator<Element> elements = getCouplingElementsList().iterator();
-			while (elements.hasNext() && !foundElement) {
-				elem = elements.next();
-				double[] elemNaturalCoords = elem.getNaturalCoords(xq).getCoords();
-				// Check whether node is inside this element
-				boolean insideElement = true;			
-				for (int i = 0; i < elemNaturalCoords.length; i++) {
-					insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
-				}
-				if (insideElement) {
-					foundElement = true;
-					Shape femShape = elem.getShape();
-					IMatrix elemCartesianNodalCoordsMatrix = elem.getLocalCartesianNodalCoordsMatrix();
-					IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
-					IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
-					IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
-					
-					// Evaluate matrix B for FEM
-					AnalysisModel femAnalysisModel = elem.getAnalysisModel();
-					IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction, femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);	
-					femB = elem.getDegenerations().get(0).internalVariableOperatorModifier(femB);
-					IMatrix femMatrixB = new IMatrix(femB.getNumRow(), femB.getNumCol());
-					femMatrixB.setZero();
-					IVector femDispl = new IVector(elem.getStateVariables());
+//			boolean foundElement = false;
+//			Element couplingElement;
+//			Iterator<Element> elements = getCouplingElementsList().iterator();
+//			while (elements.hasNext() && !foundElement) {
+//				elem = elements.next();
+		if (couplingElement != null) {
+			double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
+			// Check whether node is inside this element
+			boolean insideElement = true;			
+			for (int i = 0; i < elemNaturalCoords.length; i++) {
+				insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
+			}
+			if (insideElement) {
+				//					foundElement = true;
+				Shape femShape = couplingElement.getShape();
+				IMatrix elemCartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
+				IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+				IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+				IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
 
-					// Gather element's ACTIVE nodes displacements 
-					int nodeDOF;
-					for (int i = 0; i < elem.getIncidence().size(); i++) {
-						nodeDOF = elem.getIncidence().get(i).getNumberOfDegreesOfFreedom();
-						if (elem.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
-							for (int n = 0; n < nodeDOF; n++) {
-								for (int j = 0; j < femB.getNumRow(); j++) {
-									femMatrixB.setElement(j, i * nodeDOF + n, femB.getElement(j, i * nodeDOF + n));
-								}
+				// Evaluate matrix B for FEM
+				AnalysisModel femAnalysisModel = couplingElement.getAnalysisModel();
+				IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction, femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);	
+				femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
+				IMatrix femMatrixB = new IMatrix(femB.getNumRow(), femB.getNumCol());
+				femMatrixB.setZero();
+				IVector femDispl = new IVector(couplingElement.getStateVariables());
+
+				// Gather element's ACTIVE nodes displacements 
+				int nodeDOF;
+				for (int i = 0; i < couplingElement.getIncidence().size(); i++) {
+					nodeDOF = couplingElement.getIncidence().get(i).getNumberOfDegreesOfFreedom();
+					if (couplingElement.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
+						for (int n = 0; n < nodeDOF; n++) {
+							for (int j = 0; j < femB.getNumRow(); j++) {
+								femMatrixB.setElement(j, i * nodeDOF + n, femB.getElement(j, i * nodeDOF + n));
 							}
 						}
 					}
-					intVarFem = femMatrixB.mul(femDispl);
-				} // end inside
-			} // end while
+				}
+				intVarFem = femMatrixB.mul(femDispl);
+			} // end inside
+		} // end while
 
-			intVarMls.add(intVarFem);
+		intVarMls.add(intVarFem);
 
 		return intVarMls;
 //		return (matrixB.mul(displ));
@@ -536,7 +562,10 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 		IVector displ = new IVector(this.getStateVariables());
 		AnalysisModel am = getAnalysisModel();
 		IPoint3d xq = new IPoint3d(getCartesianPointCoords(a).toDoubleArray());
-		IMatrix aux = getMfreeShape().getShapeFunction(xq, getSupportDomain());		// aux to phi, dphi		
+//		Element couplingElement = ((QuadrilateralCell) this).getCouplingElement();
+		Element couplingElement = this.getElementContainingPoint(xq, this.getCouplingElementsList());
+		IMatrix aux = getMfreeShape().getShapeFunction(xq, getSupportDomain(), couplingElement);		// aux to phi, dphi	
+//		IMatrix aux = getMfreeShape().getShapeFunction(xq, getSupportDomain(), getCouplingElementsList());		// aux to phi, dphi
 		IVector phi = new IVector(aux.getNumCol());									// shape function in global coordinates
 		aux.getRow(0, phi);
 		IMatrix dphi = new IMatrix(aux.getNumRow() - 1, aux.getNumCol());			// first derivatives of phi
@@ -557,54 +586,83 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 		
 		// Gathers element's contribution
 			// Check whether an element in the coupled region has any contribution to the displacement of this element
-			boolean foundElement = false;
-			Element elem;
-			Iterator<Element> elements = getCouplingElementsList().iterator();
-			while (elements.hasNext() && !foundElement) {
-				elem = elements.next();
-				double[] elemNaturalCoords = elem.getNaturalCoords(xq).getCoords();
-				// Check whether node is inside this element
-				boolean insideElement = true;			
-				for (int i = 0; i < elemNaturalCoords.length; i++) {
-					insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
-				}
-				if (insideElement) {
-					foundElement = true;
-					Shape femShape = elem.getShape();
-					IMatrix elemCartesianNodalCoordsMatrix = elem.getLocalCartesianNodalCoordsMatrix();
-					IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
-					IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
-					IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
-					
-					// Evaluate matrix B for FEM
-					AnalysisModel femAnalysisModel = elem.getAnalysisModel();
-					IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction, femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);	
-					femB = elem.getDegenerations().get(0).internalVariableOperatorModifier(femB);
-					IMatrix femMatrixB = new IMatrix(femB.getNumRow(), femB.getNumCol());
-					femMatrixB.setZero();
-					IVector femDispl = new IVector(elem.getStateVariables());
+//			boolean foundElement = false;
+//			Element couplingElement;
+//			Iterator<Element> elements = getCouplingElementsList().iterator();
+//			while (elements.hasNext() && !foundElement) {
+//				couplingElement = elements.next();
+		if (couplingElement != null) {
+			double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
+			// Check whether node is inside this element
+			boolean insideElement = true;			
+			for (int i = 0; i < elemNaturalCoords.length; i++) {
+				insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
+			}
+			if (insideElement) {
+				//					foundElement = true;
+				Shape femShape = couplingElement.getShape();
+				IMatrix elemCartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
+				IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+				IMatrix femDerivedShapeFunction = femShape.getDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
+				IMatrix femSecondDerivedShapeFunction = femShape.getSecondDerivedShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
 
-					// Gather element's ACTIVE nodes displacements 
-					int nodeDOF;
-					for (int i = 0; i < elem.getIncidence().size(); i++) {
-						nodeDOF = elem.getIncidence().get(i).getNumberOfDegreesOfFreedom();
-						if (elem.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
-							for (int n = 0; n < nodeDOF; n++) {
-								for (int j = 0; j < femB.getNumRow(); j++) {
-									femMatrixB.setElement(j, i * nodeDOF + n, femB.getElement(j, i * nodeDOF + n));
-								}
+				// Evaluate matrix B for FEM
+				AnalysisModel femAnalysisModel = couplingElement.getAnalysisModel();
+				IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction, femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);	
+				femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
+				IMatrix femMatrixB = new IMatrix(femB.getNumRow(), femB.getNumCol());
+				femMatrixB.setZero();
+				IVector femDispl = new IVector(couplingElement.getStateVariables());
+
+				// Gather element's ACTIVE nodes displacements 
+				int nodeDOF;
+				for (int i = 0; i < couplingElement.getIncidence().size(); i++) {
+					nodeDOF = couplingElement.getIncidence().get(i).getNumberOfDegreesOfFreedom();
+					if (couplingElement.getIncidence().get(i).getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
+						for (int n = 0; n < nodeDOF; n++) {
+							for (int j = 0; j < femB.getNumRow(); j++) {
+								femMatrixB.setElement(j, i * nodeDOF + n, femB.getElement(j, i * nodeDOF + n));
 							}
 						}
 					}
-					intVarFem = femMatrixB.mul(femDispl);
-				} // end inside
-			} // end while
+				}
+				intVarFem = femMatrixB.mul(femDispl);
+			} // end inside
+		} // end while
 
-			intVarMls.add(intVarFem);
+		intVarMls.add(intVarFem);
 
 		return intVarMls;
 
 //		IVector res = (matrixB.mul(t.mul(displ)));
 //		return res;
+	}
+	
+	/**
+	 * Check whether point x is inside one of the elements of elemList.
+	 * @param x A query point.
+	 * @param elemList A list of elements to be searched.
+	 * @return Returns a reference to an element in case x is inside it, otherwise returns null. 
+	 */
+	public Element getElementContainingPoint(IPoint3d x, ArrayList<Element> elemList) {
+		boolean foundElement = false;
+		ListIterator<Element> elemIter = elemList.listIterator();
+		Element elem = null;
+		while (elemIter.hasNext() && !foundElement) {
+			elem = elemIter.next();
+			double[] elemNaturalCoords = elem.getNaturalCoords(x).getCoords();
+
+			// Check whether x is inside element
+			boolean insideElement = true;
+			for (int i = 0; i < elemNaturalCoords.length; i++) {
+				insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
+			}
+			if (insideElement) {
+				foundElement = true;
+			} else {
+				elem = null;
+			}
+		}
+		return elem;
 	}
 }

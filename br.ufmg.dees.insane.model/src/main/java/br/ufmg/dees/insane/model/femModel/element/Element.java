@@ -98,8 +98,9 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
 			for (int i = 0; i < incidence.size(); i++) {
-					if (node.isInside(incidence.get(i).getPoint())) {
-						sn.add(node);
+				if (node.isInside(incidence.get(i).getPoint())) {
+//				if (node.isInside(incidence.get(i).getPoint()) && !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0))) {
+					sn.add(node);
 				}
 			}
 		}
