@@ -52,7 +52,7 @@ public class Kelvin2DTest extends TestCase {
 
 		p1 = new IPoint3d(2.5, -1.68);
 		p2 = new IPoint3d(-9.87, -1.54);
-
+		
 		fundSol = new Kelvin2D();
 		
 		matValues = new HashMap<String, Double>();
