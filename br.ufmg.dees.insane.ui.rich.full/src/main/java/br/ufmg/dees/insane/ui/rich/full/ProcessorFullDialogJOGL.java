@@ -56,6 +56,7 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.model.femModel.problemDriver.FrameGeometricallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearTL;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearUL;
+import br.ufmg.dees.insane.model.femModel.problemDriver.MfreePhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
 import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
@@ -983,7 +984,11 @@ public class ProcessorFullDialogJOGL extends JDialog implements ActionListener {
     	if (problemDriverKey.equals("PhysicallyNonLinear")) {
     		problemDriver = new PhysicallyNonLinear();
     		
-    	} else if (problemDriverKey.equals("FrameGeometricallyNonLinear")) {
+    	} else if (problemDriverKey.equals("MfreePhysicallyNonLinear")) {
+    		problemDriver = new MfreePhysicallyNonLinear();
+    		
+    	} else 
+    		if (problemDriverKey.equals("FrameGeometricallyNonLinear")) {
     		problemDriver = new FrameGeometricallyNonLinear();
 
     	} else if (problemDriverKey.equals("GeometricallyNonLinearTL")) {

@@ -499,12 +499,6 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 		IVector intVarFem = new IVector(intVarMls.getSize());
 		
 		// Gathers element's contribution
-			// Check whether an element in the coupled region has any contribution to the displacement of this element
-//			boolean foundElement = false;
-//			Element couplingElement;
-//			Iterator<Element> elements = getCouplingElementsList().iterator();
-//			while (elements.hasNext() && !foundElement) {
-//				elem = elements.next();
 		if (couplingElement != null) {
 			double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
 			// Check whether node is inside this element
@@ -513,7 +507,6 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 				insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
 			}
 			if (insideElement) {
-				//					foundElement = true;
 				Shape femShape = couplingElement.getShape();
 				IMatrix elemCartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
 				IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
@@ -585,12 +578,6 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 		IVector intVarFem = new IVector(intVarMls.getSize());
 		
 		// Gathers element's contribution
-			// Check whether an element in the coupled region has any contribution to the displacement of this element
-//			boolean foundElement = false;
-//			Element couplingElement;
-//			Iterator<Element> elements = getCouplingElementsList().iterator();
-//			while (elements.hasNext() && !foundElement) {
-//				couplingElement = elements.next();
 		if (couplingElement != null) {
 			double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
 			// Check whether node is inside this element
@@ -599,7 +586,7 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 				insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
 			}
 			if (insideElement) {
-				//					foundElement = true;
+				// foundElement = true;
 				Shape femShape = couplingElement.getShape();
 				IMatrix elemCartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
 				IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);

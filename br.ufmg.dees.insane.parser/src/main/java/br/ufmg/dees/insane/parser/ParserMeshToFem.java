@@ -85,6 +85,7 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.FrameGeometricallyNonLin
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearTL;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearUL;
 import br.ufmg.dees.insane.model.femModel.problemDriver.KirchhoffThinPlate;
+import br.ufmg.dees.insane.model.femModel.problemDriver.MfreePhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.NonLinearHeatTransfer;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
 import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
@@ -207,6 +208,9 @@ public class ParserMeshToFem {
 		} else if (text.equals("PhysicallyNonLinear")) {
 			probDriver = new PhysicallyNonLinear();
 
+		} else if (text.equals("MfreePhysicallyNonLinear")) {
+			probDriver = new MfreePhysicallyNonLinear();
+			
 		} else if (text.equals("FrameGeometricallyNonLinear")) {
 			probDriver = new FrameGeometricallyNonLinear();
 
@@ -1801,6 +1805,9 @@ public class ParserMeshToFem {
 		} else if (text.equals("PhysicallyNonLinear")) {
 			probDriver = new PhysicallyNonLinear();
 
+		} else if (text.equals("MfreePhysicallyNonLinear")) {
+			probDriver = new MfreePhysicallyNonLinear();
+			
 		} else if (text.equals("FrameGeometricallyNonLinear")) {
 			probDriver = new FrameGeometricallyNonLinear();
 

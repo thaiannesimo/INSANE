@@ -419,11 +419,11 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			if (toleranceControl.isControled()) {
 				tolerance = toleranceControl.getTolerance(tolerance, j);
 			}
-			if(equilibriumType==(byte)1){
+			if (equilibriumType == (byte) 1) {
 				this.cuu = assembler.getIncrementalCuu();
-			} else if(equilibriumType==(byte)2){
+			} else if (equilibriumType == (byte) 2) {
 				this.cuu = assembler.getCuu();
-			} else{
+			} else {
 				this.cuu = assembler.getIncrementalCuu();
 			}
 			

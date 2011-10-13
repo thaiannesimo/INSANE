@@ -290,7 +290,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if (constModel.equals("SLFICM_Mazars")) {
 			filter = new SLFICMMazars();
 			return filter;
-		} else if (constModel.equals("SLFOCM_SODamage_DeBorst_PlaneStress")) {
+		} else if (constModel.equals("SLFOCM_SODamage_DeBorst_PlaneStress") || constModel.equals("SLFOCM_SODamage_DeBorst_PlaneStressMfree")) {
 			filter = new SLFOCMSODamageDeBorstFilter();
 			return filter;
 		} else if (constModel.equals("SLFOCM_Kirchhoff_Plate_SIDamage_Mazars")) {
@@ -302,10 +302,10 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if (constModel.equals("MLFOCM_Themodynamical_Force_Damage")) {
 			filter = new MLFOCMThemodynamicalForceDamageModelFilter();
 			return filter;
-		} else if (constModel.equals("MLFOCM_Themodynamical_Force_Damage_PlaneStress")) {
+		} else if (constModel.equals("MLFOCM_Themodynamical_Force_Damage_PlaneStress") || constModel.equals("MLFOCM_Themodynamical_Force_Damage_PlaneStressMfree")) {
 			filter = new MLFOCMThemodynamicalForceEPTFilter();
 			return filter;
-		} else if (constModel.equals("SLFOCM_PseudoRankine_PlaneStress")) {
+		} else if (constModel.equals("SLFOCM_PseudoRankine_PlaneStress") || constModel.equals("SLFOCM_PseudoRankine_PlaneStressMfree")) {
 			filter = new SLFOCMPseudoRankinePlaneStress();
 			return filter;
 		} else if (constModel.equals("SLFOCM_PseudoRankine_PlaneStrain")) {
@@ -329,7 +329,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if (constModel.equals("MLFICM_Volumetric_Deviatoric_DamageModel")) {
 			filter = new MLFICMVolumetricDeviatoricDamageModelFilter();
 			return filter;
-		} else if (constModel.equals("MLFOCM_SCM_FD_PlaneStress")) {
+		} else if (constModel.equals("MLFOCM_SCM_FD_PlaneStress") || constModel.equals("MLFOCM_SCM_FD_PlaneStressMfree")) {
 			filter = new MLFOCMFixedSCPlaneStressFilter();
 			return filter;
 		} else if (constModel.equals("MLFOCM_SCM_FD_PlaneStrain")) {
@@ -341,7 +341,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if (constModel.equals("MLFOCM_SCM_FD_Solid")) {
 			filter = new MLFOCMFixedSCSolidFilter();
 			return filter;
-		} else if (constModel.equals("MLFOCM_SCM_RD_PlaneStress")) {
+		} else if (constModel.equals("MLFOCM_SCM_RD_PlaneStress") || constModel.equals("MLFOCM_SCM_RD_PlaneStressMfree")) {
 			filter = new MLFOCMRotationalSCPlaneStressFilter();
 			return filter;
 		} else if (constModel.equals("MLFOCM_SCM_RD_PlaneStrain")) {

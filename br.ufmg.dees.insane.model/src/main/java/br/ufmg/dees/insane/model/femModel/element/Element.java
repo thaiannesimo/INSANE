@@ -1170,16 +1170,16 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 */
 	public IMatrix getExtrapolatedNodalPointDamageVariables() throws Exception {
 		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
-		IMatrix allValues = new IMatrix(((IVector)this.degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize(), this.degenerations.size());
+		IMatrix allValues = new IMatrix(((IVector) this.degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize(), this.degenerations.size());
 		for (int i = 0; i < this.degenerations.size(); i++) {
-			Degeneration dg = (this.degenerations.get(i));
+			Degeneration dg = this.degenerations.get(i);
 			coords.add(dg.getRepresentation().getNaturalcoords());
 			IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES);
 			for (int j = 0; j < iv.getSize(); j++) {
 				allValues.setElement(j, i, iv.getElement(j));
 			}
 		}
-		IMatrix values = new IMatrix(((IVector)this.degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize(), this.incidence.size());
+		IMatrix values = new IMatrix(((IVector) this.degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize(), this.incidence.size());
 		for (int i = 0; i < allValues.getNumRow(); i++) {
 			ArrayList<Double> a = allValues.getRow(i);
 			IVector extrapolated = extrapolatesToNodes(coords, a);
