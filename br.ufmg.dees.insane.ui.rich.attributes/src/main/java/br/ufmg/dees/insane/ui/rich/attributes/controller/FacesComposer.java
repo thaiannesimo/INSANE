@@ -1,0 +1,399 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.ui.rich.attributes.controller;
+
+import java.awt.Color;
+import java.awt.Point;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.ListIterator;
+
+import javax.media.opengl.GL;
+import javax.media.opengl.GLAutoDrawable;
+import javax.media.opengl.glu.GLU;
+import javax.media.opengl.glu.GLUtessellator;
+
+import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.SelectionVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
+import br.ufmg.dees.insane.drawJOGL.Draw;
+import br.ufmg.dees.insane.drawJOGL.FaceDraw;
+import br.ufmg.dees.insane.drawJOGL.LineDraw;
+import br.ufmg.dees.insane.drawJOGL.TessellatorCallBackFunction;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesView;
+import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+
+import com.sun.opengl.util.GLUT;
+
+/**
+ * The class compose the faces.
+ * @author Igor
+ * @since October 2011
+ */
+public class FacesComposer implements Composable {
+
+	/* The view */
+	private AttributesView view;
+
+	/* Halfedge model data */
+	private HalfEdgeDataStructure modelFemMesh;
+	private LinkedList<Face> faces;
+	private FaceVisualizable faceVisualizable;
+
+	/* Internal variables */
+	private LinkedList<Face> selectedFaces = new LinkedList<Face>();
+	private ArrayList<Draw> facesDraw = new ArrayList<Draw>();
+	private ArrayList<Draw> facesDraw2 = new ArrayList<Draw>();
+
+	/* Jogl Variables */
+	private int startList;
+	private GLUT glut = new GLUT();
+	private GLU glu;
+
+	public static final String FACES_COMPOSER = "FACES_COMPOSER";
+
+	/**
+	 * The Constructor method for this class.
+	 */
+	public FacesComposer() {
+
+	}
+
+	/**
+	 * The Constructor method for this class.
+	 * @param view The view
+	 * @param model The model
+	 */
+	public FacesComposer(IViewJOGL view, HalfEdgeDataStructure model) {
+		this.view = (AttributesView)view;
+		this.modelFemMesh = model;
+		this.faces = model.getFaces();
+		this.faceVisualizable = ((AttributesViewState) view.getViewStateJOGL()).getFaceVisualizable();
+	}
+
+	/** {@inheritDoc} */
+	public synchronized void compose() {
+//			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
+				facesCompose();
+//			} else {
+//				facesComposeSelection();
+//			}
+//		}
+	}
+
+	/**
+	 * The method compose the faces.
+	 */
+	private synchronized void facesCompose() {
+		facesDraw = new ArrayList<Draw>();
+		facesDraw2 = new ArrayList<Draw>();
+		// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+		for (int k = 0; k < faces.size(); k++) {
+			Face face = faces.get(k);
+			
+			boolean isLine = false;
+			String aux = (String) face.getPlanarSubdivision().getValue("AnalysisModel");
+			if (aux.trim().equals("TimoshenkoSpaceFrame")) {
+				isLine = true;
+			} else if (aux.trim().equals("EulerSpaceFrame")) {
+				isLine = true;
+			} else if (aux.trim().equals("LineStretch")) {
+				isLine = true;
+			} else if (aux.trim().equals("PlaneTruss")) {
+				isLine = true;
+			} else if (aux.trim().equals("Beam")) {
+				isLine = true;
+			} else if (aux.trim().equals("Grid")) {
+				isLine = true;
+			} else if (aux.trim().equals("PlaneFrame")) {
+				isLine = true;
+			} else if (aux.trim().equals("SpaceTruss")) {
+				isLine = true;
+			} else if (aux.trim().equals("SpaceFrame")) {
+				isLine = true;
+			} else if (aux.trim().equals("Line_1D")) {
+				isLine = true;
+			} else if (aux.trim().equals("Line_2D")) {
+				isLine = true;
+			} else if (aux.trim().equals("Line_3D")) {
+				isLine = true;
+			} else if (aux.trim().equals("HeatTransfer_1D")) {
+				isLine = true;
+			}
+
+			LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
+			if (!faceVisualizable.getInvisibleList().contains(face)) {
+				if (!isLine) {
+					Vertex v1 = verticesList.get(0);
+					Vertex v2 = verticesList.get(1);
+					Vertex v3 = verticesList.get(verticesList.size() - 1);
+					double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
+					FaceDraw draw = new FaceDraw(verticesList, this.view, face);
+					draw.setNormal(normal);
+					this.facesDraw.add(draw);
+				} else {
+					LineDraw line = new LineDraw(verticesList.get(0).getCoords(), verticesList.get(1).getCoords());
+					line.setColor(new Color(0, 0, 255));
+					this.facesDraw2.add(line);
+				}
+
+			}
+
+		}
+	}
+
+	/**
+	 * The method compose the faces.
+	 */
+	private synchronized void facesComposeSelection() {
+//		facesDraw = new ArrayList<Draw>();
+//		// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+//		for (int k = 0; k < faces.size(); k++) {
+//			Face face = faces.get(k);
+//			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().contains(face)) {
+//				LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
+//				FaceDraw draw = new FaceDraw(verticesList, this.view, face);
+//				this.facesDraw.add(draw);
+//			}
+//		}
+	}
+
+	/** {@inheritDoc} */
+	public void display(GLAutoDrawable dr) {
+		if (faceVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
+			facesDraw(dr);
+		}
+	}
+
+	/**
+	 * The method draws the faces.
+	 * @param dr the jogl drawable.
+	 */
+	private synchronized void facesDraw(GLAutoDrawable dr) {
+		GL gl = dr.getGL();
+		
+		gl.glEnable(GL.GL_DEPTH_TEST);
+		for (int k = 0; k < this.facesDraw.size(); k++) {
+			FaceDraw face = ((FaceDraw) this.facesDraw.get(k));
+
+			if (selectedFaces.contains(face.getRepresents())) {
+				face.setColor(this.view.getViewStateJOGL().getSelectionVisualizable().getFaceSelectedColor());
+			} else {
+				face.setColor(faceVisualizable.getColor());
+			}
+
+			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
+			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
+			gl.glPolygonOffset(1.0f,1.0f);
+			// double[] factor = new double[10];
+			// gl.glGetDoublev(GL.GL_POLYGON_OFFSET_FACTOR,factor,0);
+			face.setIntensity(faceVisualizable.getIntensity());
+			face.setBlend(faceVisualizable.isBlend());
+			face.draw(gl);
+			gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
+			// this.view.getViewStateJOGL().getEdgeVisualizable().setOffSetFactor(factor[0]);
+		}
+		gl.glDisable(GL.GL_DEPTH_TEST);
+
+		// getting delta value
+		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+		Point auxView = ((AttributesView) this.view).getDrawingAreaJOGL().getViewUnity(aux);
+		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+		IPoint3d aux2 = new IPoint3d(((AttributesView) this.view).getDrawingAreaJOGL().getWorldUnity(auxView2));
+		double delta = aux2.distance(aux);
+		//((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).setDelta(delta);
+
+		// drawing the faces labels
+		if (this.faceVisualizable.isLabelOn()) {
+			for (int k = 0; k < faces.size(); k++) {
+				if (faceVisualizable.isLabelOn()) {
+					Face face = faces.get(k);
+					double[] center = center(face);
+					// center[2]+=(float)((AttributesViewState)((PostpJOGLView)
+					// this.view).getViewStateJOGL()).getDelta();
+
+					gl.glColor3i(255, 255, 255);
+					gl.glRasterPos3f((float) center[0], (float) center[1], (float) center[2]);
+					gl.glEnable(GL.GL_DEPTH_TEST);
+					glut.glutBitmapString(faceVisualizable.getFontOpenGL(), face.getId());
+					gl.glDisable(GL.GL_DEPTH_TEST);
+				}
+			}
+		}
+
+	}
+
+	/**
+	 * The method return the center's coordinates of the face passed as parameter.
+	 * @param f the face.
+	 * @return the coordinates.
+	 */
+	public double[] center(Face f) {
+		LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+		verticesList = this.modelFemMesh.getVerticesFace(f);
+		double x = 0;
+		double y = 0;
+		double z = 0;
+		for (int i = 0; i < verticesList.size(); i++) {
+			IMatrix m = new IMatrix(4, 4);
+			m = this.view.getViewStateJOGL().getGeoTransform().getMatrix();
+			IMatrix pt = new IMatrix(1, 4);
+			pt.setElement(0, 0, (verticesList.get(i)).getCoords().getX());
+			pt.setElement(0, 1, (verticesList.get(i)).getCoords().getY());
+			pt.setElement(0, 2, (verticesList.get(i)).getCoords().getZ());
+			pt.setElement(0, 3, 1);
+			pt.mul(m);
+			x += pt.getElement(0, 0);
+			y += pt.getElement(0, 1);
+			z += pt.getElement(0, 2);
+		}
+		double[] d = new double[3];
+		d[0] = x / verticesList.size();
+		d[1] = y / verticesList.size();
+		d[2] = z / verticesList.size();
+		return d;
+	}
+
+	/** {@inheritDoc} */
+	public void select(IPoint3d p) {
+		Draw draw;
+		if (((AttributesViewState) view.getViewStateJOGL()).getFaceVisualizable().isSelectable()) {
+			ListIterator<Draw> fcs = facesDraw.listIterator();
+			while (fcs.hasNext()) {
+				draw = fcs.next();
+				Face aux = (Face) ((FaceDraw) draw).getRepresents();
+				if (((FaceDraw) draw).contains(p)) {
+					if (selectedFaces.contains(aux)) {
+						selectedFaces.remove(aux);
+						this.view.getControllerJOGL().getSelectedFacesList().remove(aux);
+						return;
+					} else {
+						selectedFaces.add(aux);
+						this.view.getControllerJOGL().getSelection().add(aux);
+						return;
+					}
+				}
+			}
+			this.view.getDrawingAreaJOGL().recompose();
+		}
+	}
+
+	/** {@inheritDoc} */
+	public void selectAll() {
+		ListIterator<Face> fcs = modelFemMesh.getFacesList().listIterator();
+		while (fcs.hasNext()) {
+			Face aux = fcs.next();
+			selectedFaces.add(aux);
+		}
+		this.view.getDrawingAreaJOGL().recompose();
+	}
+
+	/** {@inheritDoc} */
+	public boolean contains(IPoint3d arg0) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	/** {@inheritDoc} */
+	public void unSelectAll() {
+		selectedFaces = new LinkedList<Face>();
+	}
+
+	/** {@inheritDoc} */
+	public void removeAll() {
+		this.facesDraw = new ArrayList<Draw>();
+	}
+
+	/** {@inheritDoc} */
+	public Visualizable getVisualizable() {
+		return faceVisualizable;
+	}
+
+	/** {@inheritDoc} */
+	public String getLabel() {
+		return FacesComposer.FACES_COMPOSER;
+	}
+
+	/** {@inheritDoc} */
+	public void setVisualizable(Visualizable visualizable) {
+		this.faceVisualizable = (FaceVisualizable) visualizable;
+	}
+
+	/**
+	 * The method return the getSelectedFaces.
+	 * @return the selectedFaces
+	 */
+	public LinkedList<Face> getSelectedFaces() {
+		return selectedFaces;
+	}
+
+	/**
+	 * The method sets the LinkedList.
+	 * @param selectedFaces the selectedFaces to set
+	 */
+	public void setSelectedFaces(LinkedList<Face> selectedFaces) {
+		this.selectedFaces = selectedFaces;
+	}
+
+	/** {@inheritDoc} */
+	public boolean isOn() {
+		return this.faceVisualizable.isOn();
+	}
+
+	/** {@inheritDoc} */
+	public void setIsOn(boolean isOn) {
+		this.faceVisualizable.setIsOn(isOn);
+	}
+
+	/** {@inheritDoc} */
+	public HalfEdgeDataStructure getDataStructure() {
+		return this.modelFemMesh;
+	}
+
+	/** {@inheritDoc} */
+	public void setDataStructure(HalfEdgeDataStructure dataStructure) {
+		this.modelFemMesh = dataStructure;
+	}
+
+	/** {@inheritDoc} */
+	public void deSelectAll() {
+		// TODO Auto-generated method stub
+	}
+
+	/** {@inheritDoc} */
+	public void select(Point p) {
+		// TODO Auto-generated method stub
+	}
+
+}

@@ -507,7 +507,7 @@ public final class ComputationalGeometry {
 
 		double[] vec3 = new double[3];
 		vec3[0] = vec1[1] * vec2[2] - vec2[1] * vec1[2];
-		vec3[1] = -(vec1[0] * vec2[2] - vec2[2] * vec1[2]);
+		vec3[1] = -(vec1[0] * vec2[2] - vec2[0] * vec1[2]);
 		vec3[2] = vec1[0] * vec2[1] - vec2[0] * vec1[1];
 
 		double norma = Math.sqrt(Math.pow(vec3[0], 2) + Math.pow(vec3[1], 2) + Math.pow(vec3[2], 2));
@@ -537,7 +537,7 @@ public final class ComputationalGeometry {
 
 		double[] vec3 = new double[3];
 		vec3[0] = vec1[1] * vec2[2] - vec2[1] * vec1[2];
-		vec3[1] = -(vec1[0] * vec2[2] - vec2[2] * vec1[2]);
+		vec3[1] = -(vec1[0] * vec2[2] - vec2[0] * vec1[2]);
 		vec3[2] = vec1[0] * vec2[1] - vec2[0] * vec1[1];
 
 		double norma = Math.sqrt(Math.pow(vec3[0], 2) + Math.pow(vec3[1], 2) + Math.pow(vec3[2], 2));

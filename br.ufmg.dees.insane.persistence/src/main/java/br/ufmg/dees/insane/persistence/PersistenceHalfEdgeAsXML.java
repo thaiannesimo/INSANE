@@ -2677,8 +2677,14 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(0)));
+							vList.add(verticesMap.get(incidence.get(2)));
 							vList.add(verticesMap.get(incidence.get(1)));
+							createFace(vList, label, solid);
+
+							vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(0)));
 							vList.add(verticesMap.get(incidence.get(3)));
+							vList.add(verticesMap.get(incidence.get(2)));
 							createFace(vList, label, solid);
 
 							vList = new LinkedList<Vertex>();
@@ -2689,14 +2695,51 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(0)));
+							vList.add(verticesMap.get(incidence.get(1)));
 							vList.add(verticesMap.get(incidence.get(3)));
+							createFace(vList, label, solid);
+
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Tetrahedral.Tetra10") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Tetra10")) {
+							solid.setValue("Shape", "Tetra10");
+							for (int i = 0; i < incidence.size(); i++) {
+								Vertex v = verticesMap.get(incidence.get(i));
+								v.getFacesID().add(label);
+							}
+
+							LinkedList<Vertex> vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(0)));
+							vList.add(verticesMap.get(incidence.get(6)));
 							vList.add(verticesMap.get(incidence.get(2)));
+							vList.add(verticesMap.get(incidence.get(5)));
+							vList.add(verticesMap.get(incidence.get(1)));
+							vList.add(verticesMap.get(incidence.get(4)));
 							createFace(vList, label, solid);
 
 							vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(0)));
+							vList.add(verticesMap.get(incidence.get(7)));
+							vList.add(verticesMap.get(incidence.get(3)));
+							vList.add(verticesMap.get(incidence.get(9)));
 							vList.add(verticesMap.get(incidence.get(2)));
+							vList.add(verticesMap.get(incidence.get(6)));
+							createFace(vList, label, solid);
+
+							vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(3)));
+							vList.add(verticesMap.get(incidence.get(8)));
 							vList.add(verticesMap.get(incidence.get(1)));
+							vList.add(verticesMap.get(incidence.get(5)));
+							vList.add(verticesMap.get(incidence.get(2)));
+							vList.add(verticesMap.get(incidence.get(9)));
+							createFace(vList, label, solid);
+
+							vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(0)));
+							vList.add(verticesMap.get(incidence.get(4)));
+							vList.add(verticesMap.get(incidence.get(1)));
+							vList.add(verticesMap.get(incidence.get(8)));
+							vList.add(verticesMap.get(incidence.get(3)));
+							vList.add(verticesMap.get(incidence.get(7)));
 							createFace(vList, label, solid);
 
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L2")) {

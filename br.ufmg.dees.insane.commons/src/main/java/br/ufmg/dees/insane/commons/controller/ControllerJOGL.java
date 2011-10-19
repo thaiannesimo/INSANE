@@ -215,9 +215,9 @@ public abstract class ControllerJOGL {
 		double minZ = calculeMinZ(pointsList);
 		
 		//sets the appropriate scale
-		double limX = 1 + 1.05 * Math.abs(maxX - minX);
-		double limY = 1 + 1.05 * Math.abs(maxY - minY);
-		double limZ = 50 + 1.05 * Math.abs(maxZ - minZ);
+		double limX = 1.0 + 1.05 * Math.abs(maxX - minX);
+		double limY = 1.0 + 1.05 * Math.abs(maxY - minY);
+		double limZ = 50.0 + 1.05 * Math.abs(maxZ - minZ);
 		double oX = 1.05 * maxX - limX / 2.0;
 		double oY = 1.05 * maxY - limY / 2.0;
 		double oZ = 1.05 * maxZ - limZ / 2.0;

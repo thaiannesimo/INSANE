@@ -30,6 +30,7 @@ import javax.media.opengl.GLCapabilities;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
 
 /**
  * This class makes the view for the preprocessor (adapted do JOGL).
@@ -56,7 +57,7 @@ public class AttributesView extends IViewJOGL {
 		DrawingAreaJOGL canvas = new DrawingAreaJOGL(this, caps);
 
 		super.setDrawingAreaJOGL(canvas);
-	//	super.setControllerJOGL(            );
+		super.setControllerJOGL(new AttributesController(this));
 		
 		AttributesViewState attributesViewState = new AttributesViewState();
 		//attributesViewState.setDistort(false);

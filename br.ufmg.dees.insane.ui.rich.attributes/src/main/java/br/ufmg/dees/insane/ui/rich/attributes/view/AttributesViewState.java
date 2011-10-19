@@ -225,7 +225,7 @@ public class AttributesViewState extends ViewStateJOGL implements Serializable {
 	public void setVisibleLoadCombination(String visibleLoadCombination) {
 		this.visibleLoadCombination = visibleLoadCombination;
 	}
-
+	
 	/**
 	 * @param loadValue load.
 	 */

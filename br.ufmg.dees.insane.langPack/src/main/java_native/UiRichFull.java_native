@@ -64,6 +64,7 @@ public class UiRichFull extends ListResourceBundle {
 		{"mLoad", "Load"},
 		{"itmLoadFemBinFiles", "Load FEM Files"},
 		{"itmLoadPostpXMLFiles", "Load Postp XML"},
+		{"itmGfemXMLFiles", "Import file .xml - ANSYS"},
 		{"itmImportSettings", "Import Settings"},
 		{"itmPostpModelList", "Postp Models"},
 		{"itmClose", "Close"},
