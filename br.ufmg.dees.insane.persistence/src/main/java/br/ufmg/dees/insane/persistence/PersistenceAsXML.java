@@ -8437,11 +8437,11 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 			// Mesh free elements list is the list of integration cells.
 			if (model instanceof MfreeModel) {
 				ArrayList<Element> cellList = ((MfreeModel) model).getMfreeElementsList();
-				ListIterator<Element> elemIter = elemList.listIterator();
-				while (elemIter.hasNext()) {
-					elm = elemIter.next();
-					cellList.add(elm);
-				}
+//				ListIterator<Element> elemIter = elemList.listIterator();
+//				while (elemIter.hasNext()) {
+//					elm = elemIter.next();
+//					cellList.add(elm);
+//				}
 				elms = cellList.listIterator();
 //				elms = ((MfreeModel) model).getMfreeElementsList().listIterator();
 			} else {

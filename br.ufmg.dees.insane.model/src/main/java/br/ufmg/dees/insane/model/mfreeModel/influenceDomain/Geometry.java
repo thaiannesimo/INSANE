@@ -41,7 +41,7 @@ public abstract class Geometry {
 	/**
 	 * The influence domain's dimension.
 	 */	
-	private int domain;
+	private int domain = 1;
 	
 	/**
 	 * Returns the influence domain's dimension.

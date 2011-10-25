@@ -340,7 +340,7 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 	
 	/**
 	 * Gets this cell's list of all coupling elements.
-	 * @return elemList This cell's list of all coupling elements.
+	 * @return This cell's list of all coupling elements.
 	 */
 	public ArrayList<Element> getCouplingElementsList() {
 		return this.couplingElementsList;
@@ -348,7 +348,7 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 
 	/**
 	 * Sets the list of coupling elements to this cell.
-	 * @param couplingElementsList This cell's list of all coupling elements.
+	 * @param el This cell's list of all coupling elements.
 	 */
 	public void setCouplingElementsList(ArrayList<Element> el) {
 		this.couplingElementsList = el;
@@ -369,6 +369,7 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 
 	/**
 	 * Sets this cell's coupling element.
+	 * @param couplingElement This cell coupling element.
 	 */
 	public void setCouplingElement(Element couplingElement) {
 		this.couplingElement = couplingElement;
@@ -517,6 +518,7 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 				AnalysisModel femAnalysisModel = couplingElement.getAnalysisModel();
 				IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction, femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);	
 				femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
+//				femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
 				IMatrix femMatrixB = new IMatrix(femB.getNumRow(), femB.getNumCol());
 				femMatrixB.setZero();
 				IVector femDispl = new IVector(couplingElement.getStateVariables());
@@ -595,8 +597,9 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 
 				// Evaluate matrix B for FEM
 				AnalysisModel femAnalysisModel = couplingElement.getAnalysisModel();
-				IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction, femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);	
-				femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
+				IMatrix femB = femAnalysisModel.getInternalVariablesOperator(femDerivedShapeFunction, femSecondDerivedShapeFunction, femShapeFunction, elemCartesianNodalCoordsMatrix);
+				femB = dg.internalVariableOperatorModifier(femB);
+//				femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
 				IMatrix femMatrixB = new IMatrix(femB.getNumRow(), femB.getNumCol());
 				femMatrixB.setZero();
 				IVector femDispl = new IVector(couplingElement.getStateVariables());

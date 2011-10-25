@@ -234,7 +234,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 			int [] degLocalEqn = new int[dgDOF];
 			k = 0;
 			int n = 0;
-			int r = 0;
+//			int r = 0;
 
 			while (dgNodes.hasNext()) {
 				MfreeNode node = dgNodes.next();
@@ -244,7 +244,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 					degLocalEqn[k] = cellEq.get(n).getIntPointValue(i);
 					k++;
 				}
-				r++;
+//				r++;
 			}
 
 			for (int i = 0; i < dgDOF; i++) {
@@ -452,7 +452,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 			int [] degLocalEqn = new int[dgDOF];
 			k = 0;
 			int n = 0;
-			int r = 0;
+//			int r = 0;
 
 			while (dgNodes.hasNext()) {
 				MfreeNode node = dgNodes.next();
@@ -462,7 +462,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 					degLocalEqn[k] = cellEq.get(n).getIntPointValue(i);
 					k++;
 				}
-				r++;
+//				r++;
 			}
 
 			for (int i = 0; i < dgDOF; i++) {

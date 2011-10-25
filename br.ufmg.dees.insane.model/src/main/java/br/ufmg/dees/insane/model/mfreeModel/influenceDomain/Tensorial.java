@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
-
+import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Geometry;
 
 /**
  * A class representing an Influence Domain's tensorial-type geometry.
