@@ -373,7 +373,6 @@ public class MfreeModel extends FemModel {
 			elem.setGlobalAnalysisModel(getGlobalAnalysisModel());
 			elem.setSupportDomain(elem.findCellSupportDomain(mfNodes));
 			elem.init();
-			
 			// Find elements attached to each mesh free node
 			for (int ie = 0; ie < elem.getIncidence().size(); ie++) {
 				this.getMfreeNode(elem.getIncidence().get(ie).getLabel()).addElement(elem);
@@ -388,7 +387,7 @@ public class MfreeModel extends FemModel {
 			Element cell = jm.next();
 			cell.setGlobalAnalysisModel(getGlobalAnalysisModel());
 			cell.setSupportDomain(cell.findCellSupportDomain(mfNodes));
-			cell.init();
+//			cell.init();
 
 //			// Find elements attached to each mesh free node
 //			for (int ie = 0; ie < elem.getIncidence().size(); ie++) {
@@ -417,8 +416,39 @@ public class MfreeModel extends FemModel {
 					} // endif
 				} while (j.hasNext() && !foundElement);
 			}
+			cell.init();
+			
+			// Evaluates the cell's nodes shape functions
+			MfreeShape mfShape = this.getMfreeShape();
+			// Find elements attached to each mesh free node
+			for (int ie = 0; ie < cell.getIncidence().size(); ie++) {
+				MfreeNode node = this.getMfreeNode(cell.getIncidence().get(ie).getLabel());
+				if (node.getShapeFunctions() == null) {
+					node.setShapeFunctions(mfShape.getShapeFunction(node.getPoint(), node.getSupportDomain(), ((QuadrilateralCell) cell).getCouplingElement()));
+				}
+			}
 		} // end while jm
 		
 	} // end init()
 	
+	/** {@inheritDoc} */
+	@Override
+	public void update() throws Exception {
+		this.setChanged();
+		this.hasChanged();
+		this.notifyObservers(this);
+		ListIterator<Element> elements = this.getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element elm = elements.next();
+			elm.update();
+		}
+		
+		ListIterator<Element> cells = this.getMfreeElementsList().listIterator();
+		while (cells.hasNext()) {
+			Element cell = cells.next();
+			cell.update();
+		}
+
+	}
+
 }

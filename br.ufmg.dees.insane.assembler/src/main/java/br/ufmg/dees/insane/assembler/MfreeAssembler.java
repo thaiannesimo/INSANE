@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
-import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
@@ -300,7 +299,12 @@ public class MfreeAssembler extends FemAssembler {
 			Node node = iteratorNode.next();
 			node.assignInitialState();
 		}
-		Iterator<Element> iteratorElm = ((MfreeModel) getModel()).getMfreeElementsList().iterator();
+		Iterator<Element> iteratorCell = ((MfreeModel) getModel()).getMfreeElementsList().iterator();
+		while (iteratorCell.hasNext()) {
+			Element cell = iteratorCell.next();
+			cell.assignInitialState();
+		}
+		Iterator<Element> iteratorElm = ((MfreeModel) getModel()).getElementsList().iterator();
 		while (iteratorElm.hasNext()) {
 			Element elm = iteratorElm.next();
 			elm.assignInitialState();
@@ -462,7 +466,8 @@ public class MfreeAssembler extends FemAssembler {
 
 		MfreeNode node;
 		Iterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().iterator();
-		MfreeShape mfShape = ((MfreeModel) this.getModel()).getMfreeShape();
+//		MfreeShape mfShape = ((MfreeModel) this.getModel()).getMfreeShape();
+		
 //		ArrayList<MfreeNode> mfNodes = ((MfreeModel) getModel()).getMfreeNodesList();
 //		ArrayList<Element> cells = ((MfreeModel) getModel()).getElementsList();
 //		Iterator<Element> cellIter = cells.iterator();
@@ -533,8 +538,10 @@ public class MfreeAssembler extends FemAssembler {
 			}
 			
 			// Get the shape function (phi) of this node
-//			couplingElement = 
-			IVector phi = mfShape.getShapeFunctionOnly(node.getPoint(), node.getSupportDomain(), couplingElement);
+//			IVector phi = mfShape.getShapeFunctionOnly(node.getPoint(), node.getSupportDomain(), couplingElement);
+			IMatrix aux = node.getShapeFunctions();
+			IVector phi = new IVector(aux.getNumCol());							// shape function in global coordinates
+			aux.getRow(0, phi);
 			phi.write(" *** Node " + node.getLabel() + " shape function (" + phi.getSize() + " entries) ");
 			IMatrix xuDOF = new IMatrix(node.getNumberOfDegreesOfFreedom(), node.getSupportDomain().size());
 			IVector dFEM = new IVector(node.getNumberOfDegreesOfFreedom());

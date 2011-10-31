@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
@@ -205,6 +206,25 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 	 */
 	public void setSupportDomain(ArrayList<MfreeNode> nsd) {
 		this.sd = nsd;
+	}
+
+	/** Node's mesh free shape functions and their first derivatives. */
+	private IMatrix shapeFunctions;
+
+	/**
+	 * Gets the node's mesh free shape functions and their first derivatives.
+	 * @return The support domain for this node.
+	 */
+	public IMatrix getShapeFunctions() {
+		return shapeFunctions;
+	}
+
+	/**
+	 * Sets the node's mesh free shape functions and their first derivatives.
+	 * @param shapeFunctions 
+	 */
+	public void setShapeFunctions(IMatrix shapeFunctions) {
+		this.shapeFunctions = shapeFunctions;
 	}
 
 	/**

@@ -40,10 +40,8 @@ import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
-import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -65,7 +63,8 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 	}
 	
 	/** {@inheritDoc} */
-	@Override
+		@SuppressWarnings("unchecked")
+		@Override
 	public IMatrix getIncrementalC(Element e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
@@ -75,7 +74,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();
-		MfreeShape mfShape = e.getMfreeShape();
+//		MfreeShape mfShape = e.getMfreeShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
 		ArrayList<MfreeNode> sd = e.getSupportDomain();
 		Element couplingElement = null;
@@ -111,10 +110,14 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 			// Find degeneration's Cartesian coordinates 
 			IPoint3d xq = new IPoint3d(e.getCartesianPointCoords(naturalCoords).toDoubleArray());
 			// Find degeneration's support domain
-			ArrayList<MfreeNode> degsd = e.findPointSupportDomain(xq, sd);
+//			ArrayList<MfreeNode> degsd = e.findPointSupportDomain(xq, sd);
+			ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+			couplingElement = (Element) degeneration.getMeshFreeValues().get(Degeneration.COUPLING_ELEMENT);
+			IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
+
 			// Finally, evaluates shape function and its derivatives
-			couplingElement = ((QuadrilateralCell) e).getElementContainingPoint(xq, ((QuadrilateralCell) e).getCouplingElementsList());
-			IMatrix aux = mfShape.getShapeFunction(xq, degsd, couplingElement);			// aux to phi, dphi		
+//			couplingElement = ((QuadrilateralCell) e).getElementContainingPoint(xq, ((QuadrilateralCell) e).getCouplingElementsList());
+//			IMatrix aux = mfShape.getShapeFunction(xq, degsd, couplingElement);			// aux to phi, dphi		
 //			IMatrix aux = mfShape.getShapeFunction(xq, degsd, ((QuadrilateralCell) e).getCouplingElementsList());			// aux to phi, dphi
 			IVector phi = new IVector(aux.getNumCol());							// shape function in global coordinates
 			aux.getRow(0, phi);
@@ -283,6 +286,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 
 	
 	/** {@inheritDoc} */
+	@SuppressWarnings("unchecked")
 	@Override
 	public IMatrix getTotalC(Element e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
@@ -293,7 +297,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();
-		MfreeShape mfShape = e.getMfreeShape();
+//		MfreeShape mfShape = e.getMfreeShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
 		ArrayList<MfreeNode> sd = e.getSupportDomain();
 		Element couplingElement = null;
@@ -329,10 +333,14 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 			// Find degeneration's Cartesian coordinates 
 			IPoint3d xq = new IPoint3d(e.getCartesianPointCoords(naturalCoords).toDoubleArray());
 			// Find degeneration's support domain
-			ArrayList<MfreeNode> degsd = e.findPointSupportDomain(xq, sd);
+//			ArrayList<MfreeNode> degsd = e.findPointSupportDomain(xq, sd);
+			ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
+			couplingElement = (Element) degeneration.getMeshFreeValues().get(Degeneration.COUPLING_ELEMENT);
+			IMatrix aux = (IMatrix) degeneration.getMeshFreeValues().get(Degeneration.SHAPE_FUNCTIONS);
+			
 			// Finally, evaluates shape function and its derivatives
-			couplingElement = ((QuadrilateralCell) e).getElementContainingPoint(xq, ((QuadrilateralCell) e).getCouplingElementsList());
-			IMatrix aux = mfShape.getShapeFunction(xq, degsd, couplingElement);			// aux to phi, dphi		
+//			couplingElement = ((QuadrilateralCell) e).getElementContainingPoint(xq, ((QuadrilateralCell) e).getCouplingElementsList());
+//			IMatrix aux = mfShape.getShapeFunction(xq, degsd, couplingElement);			// aux to phi, dphi		
 //			IMatrix aux = mfShape.getShapeFunction(xq, degsd, ((QuadrilateralCell) e).getCouplingElementsList());			// aux to phi, dphi
 			IVector phi = new IVector(aux.getNumCol());							// shape function in global coordinates
 			aux.getRow(0, phi);
