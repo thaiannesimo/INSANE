@@ -80,6 +80,8 @@ public abstract class Degeneration implements Serializable {
 	
 	public static final String COUPLING_ELEMENT = "COUPLING_ELEMENT";
 	
+	public static final String SHOULD_PERSIST = "SHOULD_PERSIST";
+	
 	/** The area.*/
 	public static final String AREA = "AREA";
 

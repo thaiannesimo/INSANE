@@ -400,12 +400,18 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 				(this.getDegenerations().get(k - 1)).setRepresentation(representation);
 				(this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
 				// Mesh free settings
-				HashMap<String, Object> meshFreeValues = new HashMap<String, Object>(3);
+				HashMap<String, Object> meshFreeValues = new HashMap<String, Object>(4);
 				meshFreeValues.put(Degeneration.COUPLING_ELEMENT, this.getCouplingElement());
 				IPoint3d xq = new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).toDoubleArray());
 				ArrayList<MfreeNode> degsd = this.findPointSupportDomain(xq, this.getSupportDomain());
 				meshFreeValues.put(Degeneration.SUPPORT_DOMAIN, degsd);
 				meshFreeValues.put(Degeneration.SHAPE_FUNCTIONS, mfShape.getShapeFunction(xq, degsd, couplingElement));
+				if ( (i == 0 || i == (this.getIntegrationOrder()[0] - 1)) && (j == 0 || j == (this.getIntegrationOrder()[1] - 1)) ) {
+					meshFreeValues.put(Degeneration.SHOULD_PERSIST, true);
+				} else {
+					meshFreeValues.put(Degeneration.SHOULD_PERSIST, false);
+				}
+//				System.out.println((this.getDegenerations().get(k - 1)).getLabel() + " (" + nc.getCsi1() + "," + nc.getCsi2() + "): i = " + i + " j = " + j + " => " + meshFreeValues.get(Degeneration.SHOULD_PERSIST));
 				(this.getDegenerations().get(k - 1)).setMeshFreeValues(meshFreeValues);
 				// end mesh free settings
 				k++;
