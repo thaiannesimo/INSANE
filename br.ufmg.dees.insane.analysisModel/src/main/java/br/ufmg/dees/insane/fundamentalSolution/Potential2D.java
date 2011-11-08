@@ -50,7 +50,7 @@ public class Potential2D implements FundamentalSolution {
 	 */
 
 	public IMatrix getUKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
-		
+
 		double dc = matValues.get("CONDUCTIVITY");
 		double dR = nodeP.distance(nodeQ); // Radius dR
 
@@ -59,7 +59,7 @@ public class Potential2D implements FundamentalSolution {
 		statU.setElement(0, 0, -Math.log(dR) / (2.0 * Math.PI * dc));
 
 		return statU;	
-		
+
 	}
 
 	/** {@inheritDoc} */	
@@ -96,7 +96,7 @@ public class Potential2D implements FundamentalSolution {
 		statT.setElement(0, 0, -aux2 / aux1);
 
 		return statT;
-		
+
 	}
 
 	/** {@inheritDoc} */	
@@ -104,10 +104,57 @@ public class Potential2D implements FundamentalSolution {
 		// TODO Auto-generated method stub
 		return new IMatrix(1, 1);
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getSKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,
 			HashMap<String, Double> matValues) {
+		// TODO Auto-generated method stub
+		return new IMatrix(1, 1);
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getEKernel(IPoint3d nodeP, IPoint3d nodeQ,
+			HashMap<String, Double> matValues) {
+		// TODO Auto-generated method stub
+		return new IMatrix(1, 1);
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getWKernel(IPoint3d nodeP, IPoint3d nodeQ,
+			HashMap<String, Double> matValues) {
+		// TODO Auto-generated method stub
+		return new IMatrix(1, 1);
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getNonLinearFreeTermF(HashMap<String, Double> matValues) {
+		// TODO Auto-generated method stub
+		return new IMatrix(1, 1);
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getDeKernel(IPoint3d nodeP, IPoint3d nodeQ,
+			HashMap<String, Double> matValues) {
+		// TODO Auto-generated method stub
+		return new IMatrix(1, 1);
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getSeKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,
+			HashMap<String, Double> matValues) {
+		// TODO Auto-generated method stub
+		return new IMatrix(1, 1);
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getWeKernel(IPoint3d nodeP, IPoint3d nodeQ,
+			HashMap<String, Double> matValues) {
+		// TODO Auto-generated method stub
+		return new IMatrix(1, 1);
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getNonLinearFreeTermFe(HashMap<String, Double> matValues) {
 		// TODO Auto-generated method stub
 		return new IMatrix(1, 1);
 	}

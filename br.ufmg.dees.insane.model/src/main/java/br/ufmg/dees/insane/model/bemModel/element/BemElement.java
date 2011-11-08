@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -53,7 +54,7 @@ public class BemElement extends ParametricElement {
 	private static final long serialVersionUID = 1L;
 
 	@Override
-	public void addDegeneration(Degeneration dgn) {		
+	public void addDegeneration(Degeneration dgn) {	
 		this.getDegenerations().add(dgn);
 
 	}
@@ -100,9 +101,9 @@ public class BemElement extends ParametricElement {
 
 	/** Get the coefficients of this element.
 	 * @param cp The current collocation node.
-	 * @return The element e coefficients with the collocation point at cp.
+	 * @return The element's coefficients with the collocation point at cp.
 	 */
-	public IMatrix getCoefficients(BemNode cp) {
+	public HashMap<String, IMatrix> getCoefficients(BemNode cp) {
 
 		// Exclusive ProblemDriver: Cast BemProblemDriver		
 		return ((BemProblemDriver) this.getProblemDriver()).getCoefficients(this, cp);
@@ -114,6 +115,7 @@ public class BemElement extends ParametricElement {
 	public IMatrix getNodalPointInternalVariables() {
 		IMatrix natCoords = this.getShape().getNaturalNodalCoords();
 		IMatrix nodalInternalVar = new IMatrix(this.getAnalysisModel().getNumberOfInternalVariables(), natCoords.getNumCol());
+		nodalInternalVar.setZero();
 		return nodalInternalVar;
 	}
 
@@ -123,12 +125,22 @@ public class BemElement extends ParametricElement {
 
 		int iNoDIV = this.getAnalysisModel().getNumberOfDualInternalVariables();
 		int iNoInc = this.getIncidence().size();
+		
+		
 
 		IMatrix nodalDualInternalVar = new IMatrix(iNoDIV, iNoInc);
 
-		for (int i = 0; i < iNoInc; i++) { 
+		for (int i = 0; i < iNoInc; i++) {
+			
+			ElementNode elementNode = this.getIncidence().get(i);
+			BemNode node = (BemNode) elementNode.getNode();
+			
+			@SuppressWarnings("unchecked")
+			ArrayList<IVector> nodalMapofDualInternalVariables = (ArrayList<IVector>) node.getDgn().getRepresentation().getPreviousVariables("STRESSES");			
+			IVector nodalDualInternalVariables = nodalMapofDualInternalVariables.get(nodalMapofDualInternalVariables.size() - 1);
+			
 			for (int j = 0; j < iNoDIV; j++) {
-				double value = this.getIncidence().get(i).getNodeValues("DUAL_INTERNAL_VARIABLE").getDoublePointValue(j);
+				double value = nodalDualInternalVariables.getElement(j);
 				nodalDualInternalVar.setElement(j, i, value);				
 			}
 		}
@@ -230,7 +242,7 @@ public class BemElement extends ParametricElement {
 		
 		IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
 		IMatrix derivedShapeFunction = this.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-		double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+		double jac = analysisModel.getElementJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 		
 		IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 		
@@ -249,7 +261,28 @@ public class BemElement extends ParametricElement {
 		return mNsBklr;
 		
 	}
+	
+	/**
+	 * Get the value of the tractions of the boundary of the corresponding BemNode considering this element.
+	 * @param n A BemNode
+	 * @return A IVector containing the values of the tractions. 
+	 */ 
 
+	public IVector getNodeTraction(BemNode n) {
+		
+		int iDoF = n.getNumberOfDegreesOfFreedom();
+		int loc = whichNode(n);
+		
+		IVector vTractions = new IVector(iDoF);
+				
+				for (int i = 0; i < iDoF; i++) {
+					
+					vTractions.setElement(i, this.getIncidence().get(loc).getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue(i));
+					
+				}			
+		
+		return vTractions;
 
+	}
 
 }

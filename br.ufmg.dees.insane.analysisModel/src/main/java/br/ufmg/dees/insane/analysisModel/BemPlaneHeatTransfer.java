@@ -46,7 +46,7 @@ public class BemPlaneHeatTransfer extends BemPlaneAnalysisModel {
 	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
-		return "BemHeatTransfer_Line2D";
+		return "BemPlaneHeatTransfer";
 	}
 	
 	/** {@inheritDoc} */
@@ -88,6 +88,12 @@ public class BemPlaneHeatTransfer extends BemPlaneAnalysisModel {
 		mBklr.setZero();
 		
 		return mBklr;		
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public int getNumberOfDOF(int n) {
+		return 1 * n;
 	}
 
 }

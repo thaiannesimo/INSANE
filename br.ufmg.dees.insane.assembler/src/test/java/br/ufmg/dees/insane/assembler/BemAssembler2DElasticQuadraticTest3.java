@@ -26,12 +26,15 @@
 
 package br.ufmg.dees.insane.assembler;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.ListIterator;
 
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
@@ -214,6 +217,8 @@ public class BemAssembler2DElasticQuadraticTest3 extends TestCase {
 		Degeneration dgn = new PrescribedDegeneration();
 		((PrescribedDegeneration) dgn).setThickness(1.0);
 		((PrescribedDegeneration) dgn).setMaterial(m);
+		quadraticModel.add(m);
+		quadraticModel.add(new LinearElasticConstModel());
 
 		// ------------------------------------
 
@@ -898,6 +903,20 @@ public class BemAssembler2DElasticQuadraticTest3 extends TestCase {
 		assertEquals("error", 0.0185952, v.getElement(93), 1e-5);
 		assertEquals("error", 0.0948793, v.getElement(94), 1e-5);		
 		assertEquals("error", 0.00933623, v.getElement(95), 1e-5);
+
+		assembler.setXu(v);		
+
+		ListIterator<Node> nodeslist = quadraticModel.getNodesList().listIterator();
+		while (nodeslist.hasNext()) {
+
+			BemNode node = (BemNode) nodeslist.next();			
+			@SuppressWarnings("unchecked")
+			ArrayList<IVector> nodalMapofDualInternalVariables = (ArrayList<IVector>) node.getDgn().getRepresentation().getPreviousVariables("STRESSES");
+
+			System.out.print(node.getLabel() + ": ");
+			System.out.println(nodalMapofDualInternalVariables.get(0));			
+
+		}
 
 	}
 

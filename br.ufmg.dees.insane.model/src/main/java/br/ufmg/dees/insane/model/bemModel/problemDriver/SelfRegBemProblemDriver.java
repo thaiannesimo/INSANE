@@ -26,12 +26,17 @@
 
 package br.ufmg.dees.insane.model.bemModel.problemDriver;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.bemModel.element.BemCell;
+import br.ufmg.dees.insane.model.bemModel.element.BemCellOuterBoundary;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemSubCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
@@ -83,47 +88,18 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 	 * @return The element e coefficients with the collocation point at cp.
 	 */
 
-	// Get element coefficients
-	//   | Tij(n1)  | Tij(n2)  | ... | Tij(nn) |
-	//   | -------- | -------- |-----| ------- |
-	//   | Uij(n1)  | Uij(n2)  | ... | Uij(nn) |
-	//   | -------- | -------- |-----| ------- |
-	//   | Tij(sr)  |          | ... |         |
-	//   | -------- | -------- |-----| ------- |
-	//   | Sij(n1)  | Sij(n2)  | ... | Sij(nn) |
-	//   | -------- | -------- |-----| ------- |
-	//   | Dij(n1)  | Dij(n2)  | ... | Dij(nn) |
-	//   | -------- | -------- |-----| ------- |
-	//   |       xSmij(sr)     |     |         |
-	//   | -------- | -------- |-----| ------- |
-	//   | Sij(sr)  | Dij(sr)  |     |         |
+	public HashMap<String, IMatrix> getCoefficients(BemElement e, BemNode cp) {
 
-	public IMatrix getCoefficients(BemElement e, BemNode cp) {
+		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 
-		// OBS. Considering that all nodes in an element has the same number of DoF.
-		int iNodesPerElem	= e.getShape().getNumberOfNodes();
-		int iDofPerNode		= cp.getNumberOfDegreesOfFreedom();
-		int iDofPerElem		= iNodesPerElem * iDofPerNode;	
-		int iNoDIV = e.getAnalysisModel().getNumberOfDualInternalVariables();
-
-		// number of rows, 5 (H and G and Tij, S and D) * number of degree of freedom.
-		IMatrix coefficients = new IMatrix(3 * iDofPerNode + 4 * iNoDIV, iDofPerElem);
-		coefficients.setZero();
-
-		boolean singular = false;
-
-		// check if any of the element nodes' points coincide with the collocation point.			
-		for (int i = 0; i < iNodesPerElem; i++) {			
-			if (cp.getPoint().equals(e.getNode(i).getPoint())) {
-				singular = true;
-			}			
-		}
+		// check if any of the element nodes' points coincide with the collocation point.
+		boolean singular = e.containNode(cp);					
 
 		if (singular) {
 			integrateSingular(coefficients, e, cp);
 		} else {
 			integrateRegular(coefficients, e, cp, 10);
-		}		
+		}
 
 		return coefficients;	
 
@@ -137,7 +113,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 	 * @param io The integration order to be used in the  regular integration
 	 */
 
-	private void integrateRegular(IMatrix coefficients, BemElement e, BemNode cp, int io) {
+	private void integrateRegular(HashMap<String, IMatrix> coefficients, BemElement e, BemNode cp, int io) {
 
 		// OBS. Considering constant integration order.
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
@@ -153,8 +129,27 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 
 		// OBS. Considering that all nodes in the element has the same number of DoF and DIV (dual internal variables)
 		int iNodesPerElem = shape.getNumberOfNodes();
-		int iDofPerNode	= cp.getNumberOfDegreesOfFreedom();
-		int iDIVPerNode = e.getAnalysisModel().getNumberOfDualInternalVariables();
+		int iDoF = cp.getNumberOfDegreesOfFreedom();
+		int iDIV = e.getAnalysisModel().getNumberOfDualInternalVariables();
+
+		// displacement BIE coefficients (SR = SELF-REG)
+		coefficients.put("mTij", new IMatrix(iDoF, iDoF * iNodesPerElem));  coefficients.get("mTij").setZero();
+		coefficients.put("mUij", new IMatrix(iDoF, iDoF * iNodesPerElem));  coefficients.get("mUij").setZero();
+		coefficients.put("mTijSR", new IMatrix(iDoF, iDoF)); 				coefficients.get("mTijSR").setZero();
+
+		// stress BIE coefficients (SR = SELF-REG)
+		coefficients.put("mSij", new IMatrix(iDIV, iDoF * iNodesPerElem));  coefficients.get("mSij").setZero();
+		coefficients.put("mDij", new IMatrix(iDIV, iDoF * iNodesPerElem));  coefficients.get("mDij").setZero();
+		coefficients.put("mxSijSR", new IMatrix(iDIV, iDoF * iDoF));        coefficients.get("mxSijSR").setZero();
+		coefficients.put("mSijSR", new IMatrix(iDIV, iDoF));                coefficients.get("mSijSR").setZero();
+		coefficients.put("mDijSR", new IMatrix(iDIV, iDoF));                coefficients.get("mDijSR").setZero();
+
+		// strain BIE coefficients (SR = SELF-REG)
+		coefficients.put("mSeij", new IMatrix(iDIV, iDoF * iNodesPerElem));  coefficients.get("mSeij").setZero();
+		coefficients.put("mDeij", new IMatrix(iDIV, iDoF * iNodesPerElem));  coefficients.get("mDeij").setZero();
+		coefficients.put("mxSeijSR", new IMatrix(iDIV, iDoF * iDoF));        coefficients.get("mxSeijSR").setZero();
+		coefficients.put("mSeijSR", new IMatrix(iDIV, iDoF));                coefficients.get("mSeijSR").setZero();
+		coefficients.put("mDeijSR", new IMatrix(iDIV, iDoF));                coefficients.get("mDeijSR").setZero();
 
 		for (int k = 0; k < iIntegrationOrder; k++) {
 
@@ -164,50 +159,65 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
 			IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());			
 			double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
-			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);			
-			
+			double jac = analysisModel.getElementJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);			
+
 			IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 			// compute fundamental solutions
-			IMatrix mTij = getFundamentalSolution().getTKernel(cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
-			IMatrix mUij = getFundamentalSolution().getUKernel(cp.getPoint(), cartesianGaussPoint, materialvalues);
-			IMatrix mSij = getFundamentalSolution().getSKernel(cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
-			IMatrix mDij = getFundamentalSolution().getDKernel(cp.getPoint(), cartesianGaussPoint, materialvalues);
+			IMatrix fundTij = getFundamentalSolution().getTKernel(cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
+			IMatrix fundUij = getFundamentalSolution().getUKernel(cp.getPoint(), cartesianGaussPoint, materialvalues);			
+			IMatrix fundSij = getFundamentalSolution().getSKernel(cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
+			IMatrix fundDij = getFundamentalSolution().getDKernel(cp.getPoint(), cartesianGaussPoint, materialvalues);
+			IMatrix fundSeij = getFundamentalSolution().getSeKernel(cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
+			IMatrix fundDeij = getFundamentalSolution().getDeKernel(cp.getPoint(), cartesianGaussPoint, materialvalues);
 
 			// Loop over the element nodes
 			for (int i = 0; i < iNodesPerElem; i++) {
 
-				IMatrix scaledmQTij = mTij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);
-				coefficients.addMatrix(scaledmQTij, 0, i * iDofPerNode);
+				// displacement BIE terms
+				IMatrix scaledmQTij = fundTij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);
+				coefficients.get("mTij").addMatrix(scaledmQTij, 0, i * iDoF);
+				IMatrix scaledmQUij = fundUij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);						
+				coefficients.get("mUij").addMatrix(scaledmQUij, 0, i * iDoF);	
 
-				IMatrix scaledmUij = mUij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);						
-				coefficients.addMatrix(scaledmUij, iDofPerNode, i * iDofPerNode);
+				// stress BIE terms
+				IMatrix scaledmQSij = fundSij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);
+				coefficients.get("mSij").addMatrix(scaledmQSij, 0, i * iDoF);
+				IMatrix scaledmQDij = fundDij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);						
+				coefficients.get("mDij").addMatrix(scaledmQDij, 0, i * iDoF);
 
-				IMatrix scaledmQSij = mSij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);
-				coefficients.addMatrix(scaledmQSij, 3 * iDofPerNode, i * iDofPerNode);
-
-				IMatrix scaledmQDij = mDij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);						
-				coefficients.addMatrix(scaledmQDij, 3 * iDofPerNode + iDIVPerNode, i * iDofPerNode);				
+				// strain BIE terms
+				IMatrix scaledmQSeij = fundSeij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);
+				coefficients.get("mSeij").addMatrix(scaledmQSeij, 0, i * iDoF);
+				IMatrix scaledmQDeij = fundDeij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);						
+				coefficients.get("mDeij").addMatrix(scaledmQDeij, 0, i * iDoF);
 
 			}
 
 			// displacement BIE self-regular term
-
-			IMatrix scaledmPTij = mTij.scaleMatrix(jac * weight);
-			coefficients.addMatrix(scaledmPTij, 2 * iDofPerNode, 0);
+			IMatrix scaledmPTij = fundTij.scaleMatrix(jac * weight);
+			coefficients.get("mTijSR").addMatrix(scaledmPTij, 0, 0);
 
 			// stress BIE self-regular terms
-
-			for (int i = 0; i < iDofPerNode; i++) {				
-				IMatrix scaledmxSmij = mSij.scaleMatrix(cartesianGaussPoint.getCoords()[i] * jac * weight);
-				coefficients.addMatrix(scaledmxSmij, 3 * iDofPerNode + 2 * iDIVPerNode, i * iDofPerNode);				
+			IMatrix scaledmPSij = fundSij.scaleMatrix(jac * weight);
+			coefficients.get("mSijSR").addMatrix(scaledmPSij, 0, 0);
+			IMatrix scaledmPDij = fundDij.scaleMatrix(jac * weight);
+			coefficients.get("mDijSR").addMatrix(scaledmPDij, 0, 0);
+			for (int i = 0; i < iDoF; i++) {				
+				IMatrix scaledmxSmij = fundSij.scaleMatrix(cartesianGaussPoint.getCoords()[i] * jac * weight);
+				coefficients.get("mxSijSR").addMatrix(scaledmxSmij, 0, i * iDoF);				
 			}
 
-			IMatrix scaledmPSij = mSij.scaleMatrix(jac * weight);
-			coefficients.addMatrix(scaledmPSij, 3 * iDofPerNode + 3 * iDIVPerNode, 0);
+			// stress BIE self-regular terms
+			IMatrix scaledmPSeij = fundSeij.scaleMatrix(jac * weight);
+			coefficients.get("mSeijSR").addMatrix(scaledmPSeij, 0, 0);
+			IMatrix scaledmPDeij = fundDeij.scaleMatrix(jac * weight);
+			coefficients.get("mDeijSR").addMatrix(scaledmPDeij, 0, 0);
+			for (int i = 0; i < iDoF; i++) {				
+				IMatrix scaledmxSemij = fundSeij.scaleMatrix(cartesianGaussPoint.getCoords()[i] * jac * weight);
+				coefficients.get("mxSeijSR").addMatrix(scaledmxSemij, 0, i * iDoF);				
+			}
 
-			IMatrix scaledmPDij = mDij.scaleMatrix(jac * weight);
-			coefficients.addMatrix(scaledmPDij, 3 * iDofPerNode + 3 * iDIVPerNode, iDofPerNode);
 
 		}
 
@@ -218,10 +228,9 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 	 * @param coefficients Matrix that will contain the integration coefficients.
 	 * @param e The element to be integrated.
 	 * @param cp The current collocation node.
-	 * @return The element e coefficients with the collocation point at cp.
 	 */
 
-	private IMatrix integrateSingular(IMatrix coefficients, BemElement e, BemNode cp) {
+	private void integrateSingular(HashMap<String, IMatrix> coefficients, BemElement e, BemNode cp) {
 
 		// OBS. Considering constant integration order.
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
@@ -238,13 +247,102 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 
 		// OBS. Considering that all nodes in the element has the same number of DoF and DIV (dual internal variables)
 		int iNodesPerElem = shape.getNumberOfNodes();
-		int iDofPerNode	= cp.getNumberOfDegreesOfFreedom();
-		int iDIVPerNode = e.getAnalysisModel().getNumberOfDualInternalVariables();
+		int iDoF = cp.getNumberOfDegreesOfFreedom();
+		int iDIV = e.getAnalysisModel().getNumberOfDualInternalVariables();
 
-		double c1 = getFundamentalSolution().getUC1Kernel(materialvalues);
-		double c2 = getFundamentalSolution().getUC2Kernel(materialvalues);
+		// displacement BIE coefficients (SR = SELF-REG)
+		coefficients.put("mTij", new IMatrix(iDoF, iDoF * iNodesPerElem));  coefficients.get("mTij").setZero();
+		coefficients.put("mUij", new IMatrix(iDoF, iDoF * iNodesPerElem));  coefficients.get("mUij").setZero();
+		coefficients.put("mTijSR", new IMatrix(iDoF, iDoF)); 				coefficients.get("mTijSR").setZero();
 
-		IVector vG1x = new IVector(2);		
+		// stress BIE coefficients (SR = SELF-REG)
+		coefficients.put("mSij", new IMatrix(iDIV, iDoF * iNodesPerElem));  coefficients.get("mSij").setZero();
+		coefficients.put("mDij", new IMatrix(iDIV, iDoF * iNodesPerElem));  coefficients.get("mDij").setZero();
+		coefficients.put("mxSijSR", new IMatrix(iDIV, iDoF * iDoF));        coefficients.get("mxSijSR").setZero();
+		coefficients.put("mSijSR", new IMatrix(iDIV, iDoF));                coefficients.get("mSijSR").setZero();
+		coefficients.put("mDijSR", new IMatrix(iDIV, iDoF));                coefficients.get("mDijSR").setZero();
+
+		// strain BIE coefficients (SR = SELF-REG)
+		coefficients.put("mSeij", new IMatrix(iDIV, iDoF * iNodesPerElem));  coefficients.get("mSeij").setZero();
+		coefficients.put("mDeij", new IMatrix(iDIV, iDoF * iNodesPerElem));  coefficients.get("mDeij").setZero();
+		coefficients.put("mxSeijSR", new IMatrix(iDIV, iDoF * iDoF));        coefficients.get("mxSeijSR").setZero();
+		coefficients.put("mSeijSR", new IMatrix(iDIV, iDoF));                coefficients.get("mSeijSR").setZero();
+		coefficients.put("mDeijSR", new IMatrix(iDIV, iDoF));                coefficients.get("mDeijSR").setZero();
+
+		// -------------------------------------------------------------------------------
+		// -------------------------------------------------------------------------------
+		// REGULAR INTEGRATION: OF THE HIGH KERNEL H MATRIX (Tij*) & SELF-REGULAR Tij* FREETERM & Dij e Sij.
+		// -------------------------------------------------------------------------------
+		// -------------------------------------------------------------------------------
+
+		for (int k = 0; k < iIntegrationOrder; k++) {
+
+			double[] naturalGaussCoords = new double[1];
+			naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(iIntegrationOrder - 1, k);			
+			IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
+			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
+			IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());			
+			double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
+			double jac = analysisModel.getElementJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);			
+
+			IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);  
+
+			// compute fundamental solutions
+			IMatrix fundTij = getFundamentalSolution().getTKernel(cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);			
+			IMatrix fundSij = getFundamentalSolution().getSKernel(cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
+			IMatrix fundDij = getFundamentalSolution().getDKernel(cp.getPoint(), cartesianGaussPoint, materialvalues);
+			IMatrix fundSeij = getFundamentalSolution().getSeKernel(cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
+			IMatrix fundDeij = getFundamentalSolution().getDeKernel(cp.getPoint(), cartesianGaussPoint, materialvalues);
+
+			// Loop over the element nodes
+			for (int i = 0; i < iNodesPerElem; i++) {
+
+				// displacement BIE term
+				IMatrix scaledmQTij = fundTij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);
+				coefficients.get("mTij").addMatrix(scaledmQTij, 0, i * iDoF);
+
+				// stress BIE terms
+				IMatrix scaledmQSij = fundSij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);
+				coefficients.get("mSij").addMatrix(scaledmQSij, 0, i * iDoF);
+				IMatrix scaledmQDij = fundDij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);						
+				coefficients.get("mDij").addMatrix(scaledmQDij, 0, i * iDoF);
+
+				// strain BIE terms
+				IMatrix scaledmQSeij = fundSeij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);
+				coefficients.get("mSeij").addMatrix(scaledmQSeij, 0, i * iDoF);
+				IMatrix scaledmQDeij = fundDeij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);						
+				coefficients.get("mDeij").addMatrix(scaledmQDeij, 0, i * iDoF);
+
+			}
+
+			// displacement BIE self-regular term
+			IMatrix scaledmPTij = fundTij.scaleMatrix(jac * weight);
+			coefficients.get("mTijSR").addMatrix(scaledmPTij, 0, 0);
+
+			// stress BIE self-regular terms
+			IMatrix scaledmPSij = fundSij.scaleMatrix(jac * weight);
+			coefficients.get("mSijSR").addMatrix(scaledmPSij, 0, 0);
+			IMatrix scaledmPDij = fundDij.scaleMatrix(jac * weight);
+			coefficients.get("mDijSR").addMatrix(scaledmPDij, 0, 0);
+			for (int i = 0; i < iDoF; i++) {				
+				IMatrix scaledmxSmij = fundSij.scaleMatrix(cartesianGaussPoint.getCoords()[i] * jac * weight);
+				coefficients.get("mxSijSR").addMatrix(scaledmxSmij, 0, i * iDoF);				
+			}
+
+			// stress BIE self-regular terms
+			IMatrix scaledmPSeij = fundSeij.scaleMatrix(jac * weight);
+			coefficients.get("mSeijSR").addMatrix(scaledmPSeij, 0, 0);
+			IMatrix scaledmPDeij = fundDeij.scaleMatrix(jac * weight);
+			coefficients.get("mDeijSR").addMatrix(scaledmPDeij, 0, 0);
+			for (int i = 0; i < iDoF; i++) {				
+				IMatrix scaledmxSemij = fundSeij.scaleMatrix(cartesianGaussPoint.getCoords()[i] * jac * weight);
+				coefficients.get("mxSeijSR").addMatrix(scaledmxSemij, 0, i * iDoF);				
+			}
+
+		}
+
+
+
 
 		// -------------------------------------------------------------------------------
 		// -------------------------------------------------------------------------------
@@ -253,7 +351,12 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 		// -------------------------------------------------------------------------------
 
 		// check which node coincides with the collocation point
-		int iNodeLocId = e.whichNode(cp);		
+		int iNodeLocId = e.whichNode(cp);
+
+		double c1 = getFundamentalSolution().getUC1Kernel(materialvalues);
+		double c2 = getFundamentalSolution().getUC2Kernel(materialvalues);
+
+		IVector vG1x = new IVector(2);
 
 		switch (iNodeLocId) {
 
@@ -272,7 +375,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
 				double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
-				double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+				double jac = analysisModel.getElementJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 				// Get the terms g1x (according to Huang 1993)
 				IVector vUnit = new IVector(iNodesPerElem);
@@ -295,13 +398,13 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				double dNonSing = -0.5 * (c1 * Math.log(vG1x.getElement(0) + vG1x.getElement(1)));
 
 				// computation of the non-singular part of U_ij
-				IMatrix mUij = new IMatrix(iDofPerNode, iDofPerNode);
+				IMatrix mUij = new IMatrix(iDoF, iDoF);
 
-				if (iDofPerNode == 1) {
+				if (iDoF == 1) {
 					mUij.setElement(0, 0, c2 * dNonSing);
 				}				
 
-				if (iDofPerNode == 2) {
+				if (iDoF == 2) {
 					IVector vDrDx = new IVector(2);
 					cp.getPoint().computeRadiusAndDirectionData(cartesianGaussPoint, vDrDx);
 					mUij.setElement(0, 0, c2 * (dNonSing + vDrDx.getElement(0) * vDrDx.getElement(0)));
@@ -315,7 +418,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				for (int i = 0; i < iNodesPerElem; i++) {
 
 					IMatrix scaledmUij = mUij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);						
-					coefficients.addMatrix(scaledmUij, iDofPerNode, i * iDofPerNode);	
+					coefficients.get("mUij").addMatrix(scaledmUij, 0, i * iDoF);	
 
 				}	
 
@@ -335,12 +438,12 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				//evaluate new mapping function values and the Jacobian for the new Gauss point
 				IVector shapeFunctionNew1 = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
 				IMatrix derivedShapeFunctionNew1 = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
-				double jacNew = analysisModel.getJacobianTransformation(derivedShapeFunctionNew1, cartesianNodalCoordsMatrix);
+				double jacNew = analysisModel.getElementJacobianTransformation(derivedShapeFunctionNew1, cartesianNodalCoordsMatrix);
 
 				// computation of the singular part of U_ij			
 
-				for (int i = 0; i < iDofPerNode; i++) {					
-					for (int j = 0; j < iDofPerNode; j++) {						
+				for (int i = 0; i < iDoF; i++) {					
+					for (int j = 0; j < iDoF; j++) {						
 						if (i == j) {							
 							mUij.setElement(i, j, 2 * c1 * c2);						
 						} else {						
@@ -353,7 +456,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				for (int i = 0; i < iNodesPerElem; i++) {
 
 					IMatrix scaledmUij = mUij.scaleMatrix(shapeFunctionNew1.getElement(i) * jacNew * weight);						
-					coefficients.addMatrix(scaledmUij, iDofPerNode, i * iDofPerNode);	
+					coefficients.get("mUij").addMatrix(scaledmUij, 0, i * iDoF);	
 
 				}
 
@@ -375,7 +478,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
 				double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
-				double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+				double jac = analysisModel.getElementJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 				// Get the terms g1x (according to Huang 1993)
 				IVector vUnit = new IVector(iNodesPerElem);
@@ -397,13 +500,13 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				double dNonSing = -0.5 * (c1 * Math.log(vG1x.getElement(0) + vG1x.getElement(1)));				
 
 				// computation of the non-singular part of U_ij
-				IMatrix mUij = new IMatrix(iDofPerNode, iDofPerNode);
+				IMatrix mUij = new IMatrix(iDoF, iDoF);
 
-				if (iDofPerNode == 1) {
+				if (iDoF == 1) {
 					mUij.setElement(0, 0, c2 * dNonSing);
 				}				
 
-				if (iDofPerNode == 2) {
+				if (iDoF == 2) {
 					IVector vDrDx = new IVector(2);
 					cp.getPoint().computeRadiusAndDirectionData(cartesianGaussPoint, vDrDx);
 					mUij.setElement(0, 0, c2 * (dNonSing + vDrDx.getElement(0) * vDrDx.getElement(0)));
@@ -416,7 +519,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				for (int i = 0; i < iNodesPerElem; i++) {
 
 					IMatrix scaledmUij = mUij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);						
-					coefficients.addMatrix(scaledmUij, iDofPerNode, i * iDofPerNode);	
+					coefficients.get("mUij").addMatrix(scaledmUij, 0, i * iDoF);	
 
 				}	
 
@@ -437,12 +540,12 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				//evaluate new mapping function values and the Jacobian for the new gauss point
 				IVector shapeFunctionNew1 = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
 				IMatrix derivedShapeFunctionNew1 = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
-				double jacNew = analysisModel.getJacobianTransformation(derivedShapeFunctionNew1, cartesianNodalCoordsMatrix);
+				double jacNew = analysisModel.getElementJacobianTransformation(derivedShapeFunctionNew1, cartesianNodalCoordsMatrix);
 
 				// computation of the singular part of U_ij
 
-				for (int i = 0; i < iDofPerNode; i++) {					
-					for (int j = 0; j < iDofPerNode; j++) {						
+				for (int i = 0; i < iDoF; i++) {					
+					for (int j = 0; j < iDoF; j++) {						
 						if (i == j) {							
 							mUij.setElement(i, j, 2 * c1 * c2);						
 						} else {						
@@ -455,7 +558,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				for (int i = 0; i < iNodesPerElem; i++) {
 
 					IMatrix scaledmUij = mUij.scaleMatrix(shapeFunctionNew1.getElement(i) * jacNew * weight);						
-					coefficients.addMatrix(scaledmUij, iDofPerNode, i * iDofPerNode);	
+					coefficients.get("mUij").addMatrix(scaledmUij, 0, i * iDoF);	
 
 				}		
 
@@ -477,7 +580,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
 				double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
-				double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+				double jac = analysisModel.getElementJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 				// Get the terms g1x (according to Huang 1993)
 				IVector vUnit = new IVector(iNodesPerElem);
@@ -498,13 +601,13 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				double dNonSing = -0.5 * (c1 * Math.log(vG1x.getElement(0) + vG1x.getElement(1)));
 
 				// computation of the non-singular part of U_ij
-				IMatrix mUij = new IMatrix(iDofPerNode, iDofPerNode);
+				IMatrix mUij = new IMatrix(iDoF, iDoF);
 
-				if (iDofPerNode == 1) {
+				if (iDoF == 1) {
 					mUij.setElement(0, 0, c2 * dNonSing);
 				}				
 
-				if (iDofPerNode == 2) {
+				if (iDoF == 2) {
 					IVector vDrDx = new IVector(2);
 					cp.getPoint().computeRadiusAndDirectionData(cartesianGaussPoint, vDrDx);
 					mUij.setElement(0, 0, c2 * (dNonSing + vDrDx.getElement(0) * vDrDx.getElement(0)));
@@ -517,7 +620,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				for (int i = 0; i < iNodesPerElem; i++) {
 
 					IMatrix scaledmUij = mUij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);						
-					coefficients.addMatrix(scaledmUij, iDofPerNode, i * iDofPerNode);	
+					coefficients.get("mUij").addMatrix(scaledmUij, 0, i * iDoF);	
 
 				}	
 
@@ -542,13 +645,13 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				IVector shapeFunctionNew2 = shape.getShapeFunction(intrinsicNewGaussCoords2, cartesianNodalCoordsMatrix);
 				IMatrix derivedShapeFunctionNew1 = shape.getDerivedShapeFunction(intrinsicNewGaussCoords1, cartesianNodalCoordsMatrix);
 				IMatrix derivedShapeFunctionNew2 = shape.getDerivedShapeFunction(intrinsicNewGaussCoords2, cartesianNodalCoordsMatrix);
-				double jacNew1 = analysisModel.getJacobianTransformation(derivedShapeFunctionNew1, cartesianNodalCoordsMatrix);
-				double jacNew2 = analysisModel.getJacobianTransformation(derivedShapeFunctionNew2, cartesianNodalCoordsMatrix);
+				double jacNew1 = analysisModel.getElementJacobianTransformation(derivedShapeFunctionNew1, cartesianNodalCoordsMatrix);
+				double jacNew2 = analysisModel.getElementJacobianTransformation(derivedShapeFunctionNew2, cartesianNodalCoordsMatrix);
 
 				// computation of the singular part of U_ij
 
-				for (int i = 0; i < iDofPerNode; i++) {					
-					for (int j = 0; j < iDofPerNode; j++) {						
+				for (int i = 0; i < iDoF; i++) {					
+					for (int j = 0; j < iDoF; j++) {						
 						if (i == j) {							
 							mUij.setElement(i, j, c1 * c2);						
 						} else {						
@@ -561,7 +664,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				for (int i = 0; i < iNodesPerElem; i++) {
 
 					IMatrix scaledmUij = mUij.scaleMatrix((shapeFunctionNew1.getElement(i) * jacNew1 + shapeFunctionNew2.getElement(i) * jacNew2) * weight);						
-					coefficients.addMatrix(scaledmUij, iDofPerNode, i * iDofPerNode);	
+					coefficients.get("mUij").addMatrix(scaledmUij, 0, i * iDoF);	
 
 				}
 
@@ -573,64 +676,228 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 			break;
 		}
 
-		// -------------------------------------------------------------------------------
-		// -------------------------------------------------------------------------------
-		// REGULAR INTEGRATION: OF THE HIGH KERNEL H MATRIX (Tij*) & SELF-REGULAR Tij* FREETERM & Dij e Sij.
-		// -------------------------------------------------------------------------------
-		// -------------------------------------------------------------------------------
+	}
 
-		for (int k = 0; k < iIntegrationOrder; k++) {
+	/**
+	 * The method responsible to manage the different types of integration needed
+	 * and return a matrix with the cell coefficients with the collocation point at cp.
+	 * @param cp The current collocation node.
+	 * @param c The cell to be integrated.
+	 * @return The cell c coefficients with the collocation point at cp.
+	 */
 
-			double[] naturalGaussCoords = new double[1];
-			naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(iIntegrationOrder - 1, k);			
-			IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
-			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
-			IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());			
-			double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
-			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);			
+	public HashMap<String, IMatrix> getCoefficients(BemCell c, BemNode cp) {
 
-			IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 
-			// compute fundamental solutions
-			IMatrix mTij = getFundamentalSolution().getTKernel(cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);			
-			IMatrix mSij = getFundamentalSolution().getSKernel(cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
-			IMatrix mDij = getFundamentalSolution().getDKernel(cp.getPoint(), cartesianGaussPoint, materialvalues);
+		// check if any of the cells nodes' points coincide with the collocation point.
+		boolean singular = c.containNode(cp);					
 
-			// Loop over the element nodes
-			for (int i = 0; i < iNodesPerElem; i++) {
+		if (singular) {
+			integrateSingular(coefficients, c, cp);
+		} else {
+			integrateRegular(coefficients, c, cp, 10, 10);
+		}		
 
-				IMatrix scaledmQTij = mTij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);
-				coefficients.addMatrix(scaledmQTij, 0, i * iDofPerNode);
+		return coefficients;	
 
-				IMatrix scaledmQSij = mSij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);
-				coefficients.addMatrix(scaledmQSij, 3 * iDofPerNode, i * iDofPerNode);
-				IMatrix scaledmQDij = mDij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);						
-				coefficients.addMatrix(scaledmQDij, 3 * iDofPerNode + iDIVPerNode, i * iDofPerNode);	
+	}
+
+	/**
+	 * The method responsible to evaluate the regular integrations of cells.
+	 * @param coefficients Matrix that will contain the integration coefficients.
+	 * @param c The cell to be integrated.
+	 * @param cp The current collocation node.
+	 * @param xsiIntegrationOrder The first direction integration order to be used in the regular integration
+	 * @param etaIntegrationOrder The second direction integration order to be used in the regular integration
+	 */
+
+	private void integrateRegular(HashMap<String, IMatrix> coefficients, BemCell c, BemNode cp, int xsiIntegrationOrder, int etaIntegrationOrder) {
+
+		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
+
+		// OBS. Each boundary element has only one degeneration which holds the element material.
+		Degeneration degeneration = c.getDegenerations().listIterator().next();
+		HashMap<String, Double> materialvalues = degeneration.getMaterial().getMaterialValues();
+
+		BemAnalysisModel analysisModel = (BemAnalysisModel) c.getAnalysisModel();
+		Shape shape = c.getShape();
+		IMatrix cartesianNodalCoordsMatrix = c.getLocalCartesianNodalCoordsMatrix();
+
+		// OBS. Considering that all nodes in the element has the same number of DoF and DIV (dual internal variables)
+		int iNodesPerElem = shape.getNumberOfNodes();
+		int iDoF = cp.getNumberOfDegreesOfFreedom();
+		int iDIV = c.getAnalysisModel().getNumberOfDualInternalVariables();
+
+		// Displacement, Stress and Strain BIEs cells coefficients
+		coefficients.put("mEijk", new IMatrix(iDoF, iDIV * iNodesPerElem));  coefficients.get("mEijk").setZero();
+		coefficients.put("mWijkl", new IMatrix(iDIV, iDIV * iNodesPerElem)); coefficients.get("mWijkl").setZero();
+		coefficients.put("mWeijkl", new IMatrix(iDIV, iDIV * iNodesPerElem)); coefficients.get("mWeijkl").setZero();
+
+		for (int i = 0; i < xsiIntegrationOrder; i++) {			
+
+			for (int j = 0; j < etaIntegrationOrder; j++) {
+
+				double[] naturalGaussCoords = new double[2];
+
+				naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(xsiIntegrationOrder - 1, i);
+				double xsiWeight = iGaussIntegrationPoints.getWeight(xsiIntegrationOrder - 1, i);
+
+				naturalGaussCoords [1] = iGaussIntegrationPoints.getCoord(etaIntegrationOrder - 1, j);				
+				double etaWeight = iGaussIntegrationPoints.getWeight(etaIntegrationOrder - 1, j);
+
+				IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
+				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
+				IPoint3d cartesianGaussPoint = new IPoint3d(c.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());				
+				double jac = analysisModel.getCellJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+
+				// compute fundamental solutions
+				IMatrix fundEijk = getFundamentalSolution().getEKernel(cp.getPoint(), cartesianGaussPoint, materialvalues);
+				IMatrix fundWijkl = getFundamentalSolution().getWKernel(cp.getPoint(), cartesianGaussPoint, materialvalues);
+				IMatrix fundWeijkl = getFundamentalSolution().getWeKernel(cp.getPoint(), cartesianGaussPoint, materialvalues);
+
+				// Loop over the element nodes
+				for (int k = 0; k < iNodesPerElem; k++) {
+					IMatrix scaledmQEijk = fundEijk.scaleMatrix(shapeFunction.getElement(k) * jac * xsiWeight * etaWeight);
+					coefficients.get("mEijk").addMatrix(scaledmQEijk, 0, k * iDIV);
+					IMatrix scaledmQWijkl = fundWijkl.scaleMatrix(shapeFunction.getElement(k) * jac * xsiWeight * etaWeight);						
+					coefficients.get("mWijkl").addMatrix(scaledmQWijkl, 0, k * iDIV);
+					IMatrix scaledmQWeijkl = fundWeijkl.scaleMatrix(shapeFunction.getElement(k) * jac * xsiWeight * etaWeight);						
+					coefficients.get("mWeijkl").addMatrix(scaledmQWeijkl, 0, k * iDIV);
+				}
 
 			}
-
-			// displacement BIE self-regular term
-
-			IMatrix scaledmPTij = mTij.scaleMatrix(jac * weight);
-			coefficients.addMatrix(scaledmPTij, 2 * iDofPerNode, 0);
-
-			// stress BIE self-regular terms
-
-			for (int i = 0; i < iDofPerNode; i++) {				
-				IMatrix scaledmxSmij = mSij.scaleMatrix(cartesianGaussPoint.getCoords()[i] * jac * weight);
-				coefficients.addMatrix(scaledmxSmij, 3 * iDofPerNode + 2 * iDIVPerNode, i * iDofPerNode);				
-			}
-
-			IMatrix scaledmPSij = mSij.scaleMatrix(jac * weight);
-			coefficients.addMatrix(scaledmPSij, 3 * iDofPerNode + 3 * iDIVPerNode, 0);
-
-			IMatrix scaledmPDij = mDij.scaleMatrix(jac * weight);
-			coefficients.addMatrix(scaledmPDij, 3 * iDofPerNode + 3 * iDIVPerNode, iDofPerNode);
 
 		}
 
-		return  coefficients;
+	}
 
+	/**
+	 * The method responsible to evaluate the singular integrations of cells.
+	 * @param coefficients Matrix that will contain the integration coefficients.
+	 * @param c The cell to be integrated.
+	 * @param cp The current collocation node.
+	 */
+
+	private void integrateSingular(HashMap<String, IMatrix> coefficients, BemCell c, BemNode cp) {
+
+		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
+		int xsiIntegrationOrder = 8;
+		int etaIntegrationOrder = 8;
+
+		// OBS. Each boundary element has only one degeneration which holds the element material.
+		Degeneration degeneration = c.getDegenerations().listIterator().next();
+		HashMap<String, Double> materialvalues = degeneration.getMaterial().getMaterialValues();
+
+		BemAnalysisModel analysisModel = (BemAnalysisModel) c.getAnalysisModel();
+		Shape shape = c.getShape();
+		IMatrix cartesianNodalCoordsMatrix = c.getLocalCartesianNodalCoordsMatrix();
+
+		// OBS. Considering that all nodes in the element has the same number of DoF and DIV (dual internal variables)
+		int iNodesPerElem = shape.getNumberOfNodes();
+		int iDoF = cp.getNumberOfDegreesOfFreedom();
+		int iDIV = c.getAnalysisModel().getNumberOfDualInternalVariables();
+
+		// Displacement, Stress and Strain BIEs cells coefficients
+		coefficients.put("mEijk", new IMatrix(iDoF, iDIV * iNodesPerElem));  coefficients.get("mEijk").setZero();
+		coefficients.put("mWijkl", new IMatrix(iDIV, iDIV * iNodesPerElem)); coefficients.get("mWijkl").setZero();
+		coefficients.put("mWeijkl", new IMatrix(iDIV, iDIV * iNodesPerElem)); coefficients.get("mWeijkl").setZero();
+
+		// check which node coincides with the collocation point
+		int iSingularNode = c.whichNode(cp);
+		IVector vKroneckerDelta = new IVector(iNodesPerElem);
+		vKroneckerDelta.setElement(iSingularNode, 1);
+
+		// Evaluation of the mEijk and mWijkl subcell terms.
+		ArrayList<BemSubCell> subCellsList = c.getSubCells(cp);
+		ListIterator<BemSubCell> subCells = subCellsList.listIterator();
+		while (subCells.hasNext()) {
+
+			BemSubCell cSubCell = subCells.next();
+
+			for (int i = 0; i < xsiIntegrationOrder; i++) {
+
+				for (int j = 0; j < etaIntegrationOrder; j++) {
+
+					double[] naturalGaussCoords = new double[2];
+
+					naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(xsiIntegrationOrder - 1, i);
+					double xsiWeight = iGaussIntegrationPoints.getWeight(xsiIntegrationOrder - 1, i);
+
+					naturalGaussCoords [1] = iGaussIntegrationPoints.getCoord(etaIntegrationOrder - 1, j);				
+					double etaWeight = iGaussIntegrationPoints.getWeight(etaIntegrationOrder - 1, j);
+
+					// get the modified coordinates
+					double[] modifiedNaturalCoords = cSubCell.getTransformedCoordinates(naturalGaussCoords);
+
+					// mapping function values
+					IVector shapeFunctionS = c.getSInterpolation(modifiedNaturalCoords);					
+
+					// jacobian
+					IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix);
+					double dModifiedJacobian = analysisModel.getCellJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+					double dJacobian = cSubCell.getJacobian(naturalGaussCoords);
+					double jac = dModifiedJacobian * dJacobian;
+
+					IPoint3d cartesianGaussPoint = new IPoint3d(c.getCartesianPointCoords(modifiedNaturalCoords).toDoubleArray());
+
+					// compute fundamental solution
+					IMatrix fundEijk = getFundamentalSolution().getEKernel(cp.getPoint(), cartesianGaussPoint, materialvalues);
+					IMatrix fundWijkl = getFundamentalSolution().getWKernel(cp.getPoint(), cartesianGaussPoint, materialvalues);
+					IMatrix fundWeijkl = getFundamentalSolution().getWeKernel(cp.getPoint(), cartesianGaussPoint, materialvalues);
+
+					// Loop over the element nodes
+					for (int k = 0; k < iNodesPerElem; k++) {
+						IMatrix scaledmQEijk = fundEijk.scaleMatrix(shapeFunctionS.getElement(k) * jac * xsiWeight * etaWeight);
+						coefficients.get("mEijk").addMatrix(scaledmQEijk, 0, k * iDIV);
+						IMatrix scaledmQWijkl = fundWijkl.scaleMatrix((shapeFunctionS.getElement(k) - vKroneckerDelta.getElement(k)) * jac * xsiWeight * etaWeight);						
+						coefficients.get("mWijkl").addMatrix(scaledmQWijkl, 0, k * iDIV);
+						IMatrix scaledmQWeijkl = fundWeijkl.scaleMatrix((shapeFunctionS.getElement(k) - vKroneckerDelta.getElement(k)) * jac * xsiWeight * etaWeight);						
+						coefficients.get("mWeijkl").addMatrix(scaledmQWeijkl, 0, k * iDIV);
+					}					
+				}
+			}
+		}
+
+		// Evaluation of the mWijkl outer boundary terms.
+		ArrayList<BemCellOuterBoundary> outerBoundariesList = c.getOuterBoundaries(cp);
+		ListIterator<BemCellOuterBoundary> outerBoundaries = outerBoundariesList.listIterator();
+		while (outerBoundaries.hasNext()) {
+
+			BemCellOuterBoundary cOuterBoundary = outerBoundaries.next();
+
+			for (int i = 0; i < xsiIntegrationOrder; i++) {	
+
+				double[] naturalGaussCoords = new double[1];
+
+				naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(xsiIntegrationOrder - 1, i);
+				double xsiWeight = iGaussIntegrationPoints.getWeight(xsiIntegrationOrder - 1, i);
+
+				int iFaceNumber = 0;
+				IVector vNormal = cOuterBoundary.getNormalVector(naturalGaussCoords, iFaceNumber);
+				double jac = cOuterBoundary.getJacobian(naturalGaussCoords);
+
+				IPoint3d cartesianGaussPoint = new IPoint3d(cOuterBoundary.getCartesianCoords(naturalGaussCoords));
+
+				// compute fundamental solution
+				IMatrix fundWijkl = getFundamentalSolution().getWKernel(cp.getPoint(), cartesianGaussPoint, materialvalues);
+				IMatrix fundWeijkl = getFundamentalSolution().getWeKernel(cp.getPoint(), cartesianGaussPoint, materialvalues);
+
+				IVector vDistanceVector = new IVector(2);
+				double dR = cp.getPoint().computeRadiusAndDirectionData(cartesianGaussPoint, vDistanceVector);
+				vDistanceVector.scale(dR);
+
+				double dot = vDistanceVector.dot(vNormal);
+
+				double clog = Math.log(dR);
+
+				IMatrix scaledmQWijkl = fundWijkl.scaleMatrix(jac * xsiWeight * dot * clog);						
+				coefficients.get("mWijkl").addMatrix(scaledmQWijkl, 0, iSingularNode * iDIV);
+				IMatrix scaledmQWeijkl = fundWeijkl.scaleMatrix(jac * xsiWeight * dot * clog);						
+				coefficients.get("mWeijkl").addMatrix(scaledmQWeijkl, 0, iSingularNode * iDIV);
+
+			}
+		}
 	}
 
 	@Override

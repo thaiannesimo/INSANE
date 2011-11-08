@@ -31,6 +31,9 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.IntPointValues;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /** A class representing a BEM node.
  * @author Filipe Emanuel, Roque Pitangueira
@@ -45,7 +48,7 @@ public class BemNode extends Node {
 	private static final long serialVersionUID = 1L;	
 	private Degeneration dgn;
 	private boolean internal;
-	
+
 	/**
 	 * Constructs a BemNode settings its point and initializing the map.
 	 * @param p The point of this Node.
@@ -57,14 +60,21 @@ public class BemNode extends Node {
 	}
 	
 	/**
+	 * Constructs a Node and and initialize the map.
+	 */
+	public BemNode() {
+		this.setNodeValues(new HashMap<String, Object>(3));
+	}
+
+	/**
 	 *  Get this node Degeneration.
 	 *  @return this node degeneration.
 	 */	
 	public Degeneration getDgn() {
 		return dgn;
 	}
-	
-	
+
+
 	/**
 	 *  Set this node degeneration.
 	 *  @param dgn the degeneration to be set.
@@ -72,7 +82,7 @@ public class BemNode extends Node {
 	public void setDgn(Degeneration dgn) {
 		this.dgn = dgn;
 	}
-	
+
 	/**
 	 *  Get if this node is internal or not.
 	 *  @return this node internal status (true/false).
@@ -80,7 +90,7 @@ public class BemNode extends Node {
 	public boolean isInternal() {
 		return internal;
 	}
-	
+
 	/**
 	 *  Set this node internal status (true/false).
 	 *  @param internal the boolean value to be set.
@@ -88,7 +98,22 @@ public class BemNode extends Node {
 	public void setInternal(boolean internal) {
 		this.internal = internal;
 	}
-	
-	
 
+	/** {@inheritDoc} */
+	@Override
+	public void init(PointValues dofLabels) {
+
+		this.setNodeValues(DOF_LABELS, dofLabels);
+
+		DoublePointValues stateVar = new DoublePointValues();			
+		IntPointValues  equations = new IntPointValues();
+		for (int i = 0; i < dofLabels.getSize(); i++) {
+			stateVar.addPointValue(0.0);
+			equations.addPointValue(0);
+		}
+		this.setNodeValues(Node.STATE_VARIABLE, stateVar);
+		this.setNodeValues(Node.EQUATIONS, equations);
+		
+	}
+	
 }

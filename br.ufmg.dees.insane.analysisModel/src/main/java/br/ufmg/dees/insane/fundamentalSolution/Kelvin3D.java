@@ -387,7 +387,7 @@ public class Kelvin3D implements Elasticity {
 	}
 
 	/** {@inheritDoc} */		
-	public IMatrix getPlasticityFreeTerm(HashMap<String, Double> matValues) {
+	public IMatrix getNonLinearFreeTermF(HashMap<String, Double> matValues) {
 
 		double dNu = matValues.get("POISSON");
 
@@ -435,6 +435,33 @@ public class Kelvin3D implements Elasticity {
 		statFijkl.getMatrix()[5][5] = statFijkl.getMatrix()[3][3];
 
 		return statFijkl;
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getDeKernel(IPoint3d nodeP, IPoint3d nodeQ,
+			HashMap<String, Double> matValues) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getSeKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,
+			HashMap<String, Double> matValues) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getWeKernel(IPoint3d nodeP, IPoint3d nodeQ,
+			HashMap<String, Double> matValues) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getNonLinearFreeTermFe(HashMap<String, Double> matValues) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 

@@ -1731,6 +1731,32 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 	}
+	
+	/**
+	 * This method returns an IMatrix which is part of this IMatrix.
+	 * @param iRow A integer which marks the initial row.
+	 * @param iCol A integer which marks the initial column.
+	 * @param fRow A integer which marks the final row.
+	 * @param fCol A integer which marks the final column.
+	 * @return The new IMatrix.
+	 */
+	public IMatrix getMatrix(int iRow, int iCol, int fRow, int fCol) {
+		
+		int newRow = fRow - iRow;
+		int newCol = fCol - iCol;
+		
+		IMatrix mSel = new IMatrix(fRow - iRow, fCol - iCol);
+		
+		for (int i = 0; i < newRow; i++) {
+			for (int j = 0; j < newCol; j++) {
+				
+				mSel.setElement(i, j, this.getElement(iRow + i, iCol + j));			
+				
+			}
+		}
+		
+		return mSel;
+	}
 
 	/**
 	 * This method returns the getMatrix.

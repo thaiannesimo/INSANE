@@ -32,7 +32,10 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Set;
 
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.model.bemModel.BemModel;
+import br.ufmg.dees.insane.model.bemModel.element.BemCell;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -46,7 +49,6 @@ import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
 /** A class representing an assembler BemModel equation Ax" + Bx' + Cx = R - F.
  * @author Filipe Emanuel, Tatiana Ribeiro, Roque Pitangueira
@@ -56,7 +58,7 @@ import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 public class BemAssembler implements Assembler {
 
 	/**The BemModel of this Assembler.*/
-	private Model bemModel;	
+	private BemModel bemModel;	
 
 	/** Represents the matrix Cuu in the smaller equation: CuuXu + CupXp = Np + Ep, derived from the state
 	 * variable boundary integral equation. Holds the coefficients relatives to
@@ -89,6 +91,10 @@ public class BemAssembler implements Assembler {
 	 * */
 
 	private IMatrix mCpp;
+
+	/** TEMPORARY - Holds the equations numbers of vXu.	
+	 * */
+	private IVector vXuEquations;
 
 	/** Represents the vector Xu in the smaller equation: CpuXu + CppXp = Nu + Eu, derived from the state
 	 * variable boundary integral equation. May hold the values of the UNKNOWN boundary values after the solution
@@ -132,26 +138,22 @@ public class BemAssembler implements Assembler {
 
 	/** 
 	 * The size of the vector Xu 
-	 * It is the same of the number of unknown degrees of freedom of the FemModel.
+	 * It is the same of the number of unknown degrees of freedom of the BemModel.
 	 */
 	private int sizeOfXu;
 
 	/** 
 	 * The size of the vector Xp
-	 * It is the same of the number of prescribed degrees of freedom of the FemModel.
+	 * It is the same of the number of prescribed degrees of freedom of the BemModel.
 	 */
 	private int sizeOfXp;
 
 	/** 
 	 * The size of the vector X 
-	 * It is the same of the number of total degrees of freedom of the FemModel.
+	 * It is the same of the number of total degrees of freedom of the BemModel.
 	 */
 	private int sizeOfX;
 
-	/**
-	 * the number of internal equations (Dof).
-	 */	
-	private int sizeOfInternalEqs;
 
 	/** Indicates if the equation system is singular or not.*/
 	private boolean isSingular = false;
@@ -167,7 +169,7 @@ public class BemAssembler implements Assembler {
 	/** {@inheritDoc} */
 
 	public void setModel(Model a) {
-		this.bemModel = a;
+		this.bemModel = (BemModel) a;
 	}
 
 	/** {@inheritDoc} */
@@ -200,16 +202,6 @@ public class BemAssembler implements Assembler {
 	}
 
 	/** {@inheritDoc} */
-	public int getSizeOfInternalEqs() {
-		return sizeOfInternalEqs;
-	}
-	/** {@inheritDoc} */
-	public void setSizeOfInternalEqs(int sizeOfInternalEqs) {
-		this.sizeOfInternalEqs = sizeOfInternalEqs;
-	}
-
-
-	/** {@inheritDoc} */
 
 	public void setSingular(boolean a) {
 		isSingular = a;
@@ -219,6 +211,18 @@ public class BemAssembler implements Assembler {
 
 	public boolean isSingular() {
 		return isSingular;
+	}
+
+	/** {@inheritDoc} */
+
+	public IVector getvXuEquations() {
+		return vXuEquations;
+	}
+
+	/** {@inheritDoc} */
+
+	public void setvXuEquations(IVector vXuEquations) {
+		this.vXuEquations = vXuEquations;
 	}
 
 	/** {@inheritDoc} */
@@ -354,8 +358,32 @@ public class BemAssembler implements Assembler {
 	public IVector getNu() {
 		return vNu;
 	}
-	/** {@inheritDoc}. */
+
+	/** This method sets up the assembler Nu vector and also sets up:
+	 - the calculated internal displacements values in the correspondent internal NODE'S map with the key "STATE VARIABLE".
+	 @param vNu The vector vNu. 
+	 */
+
 	public void setNu(IVector vNu) {
+
+		BemNode node;
+
+		ListIterator<Node> nodes = bemModel.getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			node = (BemNode) nodes.next();
+
+			if (node.isInternal()) {
+
+				for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+
+					int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
+					double du = vNu.getElement(tempRow);
+					node.getNodeValues(ElementNode.STATE_VARIABLE).setPointValueAsDouble(j, du);
+
+				}
+			}
+		}
+
 		this.vNu = vNu;
 	}
 
@@ -383,13 +411,630 @@ public class BemAssembler implements Assembler {
 	public IVector getXu() {
 		return vXu;
 	}
+
 	/** {@inheritDoc}. */
-	public void setXu(IVector vXu) {
+	//temporary method.
+	public void zeroXu(IVector vXu) {
+		this.vXu = vXu;
+	}
+
+	/** This method sets up the assembler Xu vector and also sets up:
+		 - the calculated displacements values in the correspondent NODE'S map with the key "STATE VARIABLE".
+		 - the calculated tractions values in the correspondent ELEMENTNODE'S map with the key "DUAL VARIABLE".
+		 OBS. this procedure is done for the model prescribed values in the sister method setXp(),
+		 before the solving of the system.
+		 @param vXu The vector vXu. 
+	 */
+
+	public void setXu(IVector vXu) {	
+
+		Node node;
+		ElementNode elmnode;
+		Element element;
+
+		ListIterator<Element> elements = bemModel.getElementsList().listIterator();
+		while (elements.hasNext()) {
+
+			element = elements.next();
+
+			if (element instanceof BemElement) {
+
+				for (int i = 0; i < element.getIncidence().size(); i++) {
+
+					elmnode = element.getIncidence().get(i);
+					node = elmnode.getNode();
+
+					for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+
+						if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
+
+							if (!elmnode.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(j)) {
+
+								int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
+								double dt = vXu.getElement(tempRow);
+								elmnode.getElementNodeValues(ElementNode.DUAL_VARIABLE).setPointValueAsDouble(j, dt);
+							}
+
+
+						} else {
+
+							int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
+							double du = vXu.getElement(tempRow);
+							node.getNodeValues(ElementNode.STATE_VARIABLE).setPointValueAsDouble(j, du);
+
+						}
+					}
+				}
+			}
+		}
 
 		this.vXu = vXu;
 
+
+		// COMPLETELY TEMPORARY
+		if (bemModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables() == 3) {
+			this.evaluateStressStates();
+			this.evaluateStrainStates();
+		}
+
+
 	}
 
+	/** Evaluate the displacement gradient at given boundary node.
+	 * @param nbn A boundary node.
+	 * @param be An element that share the given node.
+	 * @return A IMatrix containing the gradient values.*/
+	public IMatrix getDisplacementGradient(BemNode nbn, BemElement be) {
+
+		int iDoF = nbn.getNumberOfDegreesOfFreedom();
+
+		IMatrix mdukm = new IMatrix(iDoF, iDoF);
+		mdukm.setZero();
+
+		int loc = be.whichNode(nbn);
+		ElementNode nbnElementNode = be.getIncidence().get(loc);
+
+		IMatrix mAklrs = be.getDisplacementGradientAklrMatrix(nbn);
+		IMatrix mBklrs = be.getDisplacementGradientBklrMatrices(nbn);		
+
+		for (int k = 0; k < iDoF; k++) {
+
+			for (int m = 0; m < iDoF; m++) {
+
+				for (int r = 0; r < iDoF; r++) {
+
+					double dTr =  nbnElementNode.getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue(r);
+					double dAklrs = mAklrs.getElement(iDoF * m + k, r);
+					mdukm.addElement(k, m, dAklrs * dTr);
+
+					for (int i = 0; i < be.getIncidence().size(); i++) {
+
+						double dUri = be.getIncidence().get(i).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(r);
+						double dBklrs = mBklrs.getElement(iDoF * m + k, iDoF * i + r);
+						mdukm.addElement(k, m, dBklrs * dUri);		
+
+					}
+
+				}
+
+			}
+
+		}
+
+		return mdukm;
+
+	}
+
+	/** Evaluate the stresses at all nodes. */
+	public void evaluateStressStates() {
+
+		ListIterator<Node> nodeslist = bemModel.getNodesList().listIterator();
+		while (nodeslist.hasNext()) {
+
+			// ccp = current collocation point
+			BemNode ccp = (BemNode) nodeslist.next();
+			int iDoF = ccp.getNumberOfDegreesOfFreedom();
+			int iDIV = bemModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables();					
+
+			@SuppressWarnings("unchecked")
+			HashMap<String, HashMap<String, IMatrix>> nodalMapOfCofficients = (HashMap<String, HashMap<String, IMatrix>>) ccp.getDgn().getRepresentation().getPreviousVariables("COEFFICIENTS");
+			@SuppressWarnings("unchecked")
+			ArrayList<IVector> nodalMapofDualInternalVariables = (ArrayList<IVector>) ccp.getDgn().getRepresentation().getPreviousVariables("STRESSES");
+
+			IVector vDualInternalVariables = new IVector(iDIV);
+
+			// -----------------------------------------
+			// self-regular and stress recovery BIEs needed information
+			// -----------------------------------------
+
+			BemNode nearestBoundaryNode = getNearestBoundaryNode(ccp);
+			ArrayList<BemElement> nbnElements = getNearestBoundaryNodeElements(nearestBoundaryNode);
+
+			HashMap<String, IVector> boundaryNormal = new HashMap<String, IVector>();
+			IVector vNormal = new IVector(2);
+			HashMap<String, IVector> boundaryTraction = new HashMap<String, IVector>();
+			IVector vTraction = new IVector(iDoF);
+			HashMap<String, IMatrix> nodalDisplacementGradient = new HashMap<String, IMatrix>();
+			IMatrix mUkm = new IMatrix(iDoF, iDoF);			
+			mUkm.setZero();			
+
+			for (int i = 0; i < nbnElements.size(); i++) {
+
+				BemElement be = nbnElements.get(i);
+				String eLabel = be.getLabel();
+
+				boundaryNormal.put(eLabel, be.getNodeNormal(nearestBoundaryNode));				
+				vNormal.add(boundaryNormal.get(eLabel));
+
+				boundaryTraction.put(eLabel, be.getNodeTraction(nearestBoundaryNode));				
+				vTraction.add(boundaryTraction.get(eLabel));
+
+				nodalDisplacementGradient.put(eLabel, getDisplacementGradient(nearestBoundaryNode, be));
+				mUkm.add(nodalDisplacementGradient.get(eLabel));
+
+			}
+
+			vNormal.scale(1.0 / vNormal.norm());			
+			boundaryNormal.put("AVERAGE", vNormal);
+			vTraction.scale(1.0 / nbnElements.size());		
+			boundaryTraction.put("AVERAGE", vTraction);
+			mUkm.scale(1.0 / nbnElements.size());
+			nodalDisplacementGradient.put("AVERAGE", mUkm);
+
+			//-----------------------------------------------------------------------------------
+			// ----------------------------------------------------------------------------------
+			// STRESS RECOVERY FORMULATION TERMS
+			// ----------------------------------------------------------------------------------
+			//-----------------------------------------------------------------------------------
+
+			IVector vRecoveredStress  = new IVector(iDIV);
+
+			// auxiliary material constants (find a better place to put - now elasticity specific)
+			Degeneration degeneration = nbnElements.get(0).getDegenerations().listIterator().next();
+			HashMap<String, Double> matValues = degeneration.getMaterial().getMaterialValues();
+			double dE = matValues.get("ELASTICITY");
+			double dNu = matValues.get("POISSON");
+			double dG	= dE / (2.0 * (1.0 + dNu));	
+			double dmc = (2.0 * dG * dNu) / (1.0 - 2.0 * dNu);			
+
+			// still specific for 2D - YET TO FIND BETTER PLACE!			
+			vRecoveredStress.setElement(0, 2.0 * dG * mUkm.getElement(0, 0) + dmc * (mUkm.getElement(0, 0) + mUkm.getElement(1, 1)));
+			vRecoveredStress.setElement(1, 2.0 * dG * mUkm.getElement(1, 1) + dmc * (mUkm.getElement(0, 0) + mUkm.getElement(1, 1)));
+			vRecoveredStress.setElement(2, dG * (mUkm.getElement(0, 1) + mUkm.getElement(1, 0)));
+
+
+			// RecoveredStress due to residual stress -- code still specific for 2D -- YET TO FIND BETTER PLACE!
+			// OBS: Check: Should it be really evaluated this way? Not through the average normal? Differently from the traction and displacement derivative?
+			@SuppressWarnings("unchecked")
+			ArrayList<IVector> nodalMapofResidualDualInternalVariables = (ArrayList<IVector>) ccp.getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES");
+			if (nodalMapofResidualDualInternalVariables.size() != 0) {
+
+				for (int i = 0; i < nbnElements.size(); i++) {
+
+					BemElement be = nbnElements.get(i);
+					String eLabel = be.getLabel();
+					double nbn = nbnElements.size();
+					//double nbn = 1.0;					
+
+					double n0 = boundaryNormal.get(eLabel).getElement(0);
+					double n1 = boundaryNormal.get(eLabel).getElement(1);
+					//double n0 = boundaryNormal.get("AVERAGE").getElement(0);
+					//double n1 = boundaryNormal.get("AVERAGE").getElement(1);
+
+					double res0 = nodalMapofResidualDualInternalVariables.get(nodalMapofResidualDualInternalVariables.size() - 1).getElement(0);
+					double res1 = nodalMapofResidualDualInternalVariables.get(nodalMapofResidualDualInternalVariables.size() - 1).getElement(1);
+					double res2 = nodalMapofResidualDualInternalVariables.get(nodalMapofResidualDualInternalVariables.size() - 1).getElement(2);
+
+					double vCTerm0 = -n1 * n1 * (1 - (1 / (1 - dNu)) * n0 * n0);
+					double vCTerm1 = -n1 * n1 * (-(1 / (1 - dNu)) * n0 * n1);
+					double vCTerm2 = -n1 * n1 * (1 - (1 / (1 - dNu)) * n1 * n1);
+
+					vRecoveredStress.addElement(0, (vCTerm0 * res0 + 2.0 * vCTerm1 * res2 + vCTerm2 * res1) / nbn);
+
+					double vCTerm3 = n0 * n1 * (1 - (1 / (1 - dNu)) * n0 * n0);
+					double vCTerm4 = n0 * n1 * (-(1 / (1 - dNu)) * n0 * n1);
+					double vCTerm5 = n0 * n1 * (1 - (1 / (1 - dNu)) * n1 * n1);
+
+					vRecoveredStress.addElement(2, (vCTerm3 * res0 + 2.0 * vCTerm4 * res2 + vCTerm5 * res1) / nbn);
+
+					double vCTerm6 = -n0 * n0 * (1 - (1 / (1 - dNu)) * n0 * n0);
+					double vCTerm7 = -n0 * n0 * (-(1 / (1 - dNu)) * n0 * n1);
+					double vCTerm8 = -n0 * n0 * (1 - (1 / (1 - dNu)) * n1 * n1);
+
+					vRecoveredStress.addElement(1, (vCTerm6 * res0 + 2.0 * vCTerm7 * res2 + vCTerm8 * res1) / nbn);
+
+				}
+			}			
+
+			//----------------------------------------------------------------------------------
+			//----------------------------------------------------------------------------------
+			// CLASSIC FORMULATION TERMS
+			//----------------------------------------------------------------------------------
+			//----------------------------------------------------------------------------------
+
+			IVector classic = new IVector(iDIV);
+
+			for (int i = 0; i < iDIV; i++) {
+
+				ListIterator<Element> elementslist = bemModel.getElementsList().listIterator();
+				while (elementslist.hasNext()) {
+					Element element = elementslist.next();
+
+					if (element instanceof BemElement) {
+						BemElement bemElement = (BemElement) element;
+
+						String eLabel = bemElement.getLabel();
+						int elementNodes = bemElement.getIncidence().size();
+
+						// integration matrices
+						IMatrix mSij = nodalMapOfCofficients.get(eLabel).get("mSij");
+						IMatrix mDij = nodalMapOfCofficients.get(eLabel).get("mDij");					
+
+						// EVALUATION OF - Uk(Q) Sik(p,Q) + Tk(Q) Dik(p,Q) INTEGRAL TERMS
+						for (int j = 0; j < elementNodes; j++) {
+
+							// cen = current element node
+							ElementNode cen = bemElement.getIncidence().get(j);
+							int cenDoF = cen.getNumberOfDegreesOfFreedom();						
+
+							for (int k = 0; k < cenDoF; k++) {
+
+								double du =  cen.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k);
+								double dSik = mSij.getElement(i, (cenDoF * j) + k);
+								double dt =  cen.getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue(k);
+								double dDik = mDij.getElement(i, (cenDoF * j) + k);
+								classic.addElement(i, -du * dSik + dt * dDik);
+
+							}
+						}
+					}
+
+					if (element instanceof BemCell) {
+						BemCell bemCell = (BemCell) element;
+
+						String cLabel = bemCell.getLabel();
+						int nCellNodes = bemCell.getIncidence().size();
+
+						// integration matrix
+						IMatrix mWijkl = nodalMapOfCofficients.get(cLabel).get("mWijkl");						
+
+						for (int j = 0; j < nCellNodes; j++) {
+
+							// ccn = current cell node
+							ElementNode ccn = bemCell.getIncidence().get(j);
+							@SuppressWarnings("unchecked")
+							ArrayList<IVector> ccnMapofResidualDualInternalVariables = (ArrayList<IVector>) ((BemNode) ccn.getNode()).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES");							
+
+							if (ccnMapofResidualDualInternalVariables.size() != 0) {	
+								for (int k = 0; k < iDIV; k++) {
+
+									double ds = ccnMapofResidualDualInternalVariables.get(ccnMapofResidualDualInternalVariables.size() - 1).getElement(k);
+									double dWijkl = mWijkl.getElement(i, (iDIV * j) + k);
+									classic.addElement(i, ds * dWijkl);
+								}
+							}
+						}
+					}
+				}				
+
+				IMatrix mFijkl = (IMatrix) ccp.getDgn().getRepresentation().getPreviousVariables("mFijkl");
+				if (nodalMapofResidualDualInternalVariables.size() != 0) {
+					for (int k = 0; k < iDIV; k++) {
+
+						double ds = nodalMapofResidualDualInternalVariables.get(nodalMapofResidualDualInternalVariables.size() - 1).getElement(k);
+						double dFijkl = mFijkl.getElement(i, k);
+						classic.addElement(i, ds * dFijkl);
+					}
+				}				
+			}					
+
+			//----------------------------------------------------------------------------------
+			//----------------------------------------------------------------------------------
+			// SELF-REGULAR FORMULATION TERMS
+			//----------------------------------------------------------------------------------
+			//----------------------------------------------------------------------------------
+
+			IVector selfreg = new IVector(iDIV);
+
+			for (int i = 0; i < iDIV; i++) {
+
+				ListIterator<Element> elementslist = bemModel.getElementsList().listIterator();
+				while (elementslist.hasNext()) {
+
+					Element element = elementslist.next();
+
+					if (element instanceof BemElement) {
+
+						BemElement bemElement = (BemElement) element;
+						String eLabel = bemElement.getLabel();
+
+						boolean currentElement = false;
+						for (int j = 0; j < nbnElements.size(); j++) {
+							BemElement be = nbnElements.get(j);
+							if (be.getLabel().equals(eLabel)) {
+								mUkm = nodalDisplacementGradient.get(eLabel);
+								vNormal = boundaryNormal.get(eLabel);
+								vTraction = boundaryTraction.get(eLabel);
+								currentElement = true;							
+							} else {
+								if (!currentElement) {
+									mUkm = nodalDisplacementGradient.get("AVERAGE");
+									vNormal = boundaryNormal.get("AVERAGE");
+									vTraction = boundaryTraction.get("AVERAGE");
+								}
+							}
+						}
+
+						// integration matrices
+						IMatrix mxSijSR = nodalMapOfCofficients.get(eLabel).get("mxSijSR");
+						IMatrix mSijSR = nodalMapOfCofficients.get(eLabel).get("mSijSR");
+						IMatrix mDijSR = nodalMapOfCofficients.get(eLabel).get("mDijSR");
+
+
+
+						// EVALUATION OF + Uk(P) SikSR(p,Q) INTEGRAL TERM
+						for (int k = 0; k < iDoF; k++) {					
+
+							double dSikSR = mSijSR.getElement(i, k);						
+							double duPk = nearestBoundaryNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k);
+							selfreg.addElement(i, duPk * dSikSR);
+
+						}
+
+						// EVALUATION OF - Uk,m(P) Xm(P) SikSR(p,Q) INTEGRAL TERM
+						for (int k = 0; k < iDoF; k++) {
+
+							double dSikSR = mSijSR.getElement(i, k);
+
+							for (int m = 0; m < iDoF; m++) {
+
+								double dukm = mUkm.getElement(k, m);
+								double dxPm = nearestBoundaryNode.getPoint().getCoords()[m];						
+								selfreg.addElement(i, -dukm * dxPm * dSikSR);
+
+							}												
+						}
+
+						// EVALUATION OF + Uk,m(P) Xm(Q) SikSR(p,Q) INTEGRAL TERM
+						for (int k = 0; k < iDoF; k++) {
+
+							for (int m = 0; m < iDoF; m++) {
+
+								double dukm = mUkm.getElement(k, m);
+								double dxSijSR = mxSijSR.getElement(i, 2 * m + k);
+								selfreg.addElement(i, dukm * dxSijSR);
+
+							}
+						}
+
+						// EVALUATION OF - dmc Ul,l(P) Dmk Nm DikSR(p,Q) INTEGRAL TERMS
+						for (int k = 0; k < iDoF; k++) {
+
+							double dDijSR = mDijSR.getElement(i, k);
+
+							for (int m = 0; m < iDoF; m++) {
+
+								if (m == k) {				
+
+									for (int l = 0; l < iDoF; l++) {									
+										double dull =  mUkm.getElement(l, l);
+										double normal = vNormal.getElement(m);
+										selfreg.addElement(i, -dmc * dull * normal * dDijSR);
+
+									}
+								}
+							}
+						}
+
+						// EVALUATION OF - G (Um,k(P) + Uk,m(P)) Nm DikSR(p,Q) INTEGRAL TERMS
+						for (int k = 0; k < iDoF; k++) {
+
+							double dDijSR = mDijSR.getElement(i, k);
+
+							for (int m = 0; m < iDoF; m++) {
+
+								double dumk = mUkm.getElement(m, k);
+								double dukm = mUkm.getElement(k, m);
+								double normal = vNormal.getElement(m);
+								selfreg.addElement(i, -dG * (dumk + dukm) * normal * dDijSR);
+
+							}
+						}
+
+						// TEST ONLY DIFFERENT FORM OF EVALUATION OF TL SELFREG TERM
+						// EVALUATION OF + Tk(P) DikSR(p,Q) INTEGRAL TERM
+						//for (int k = 0; k < iDoF; k++) {					
+						//
+						//	double dDikSR = mDijSR.getElement(i, k);						
+						//	double dtPk = vTraction.getElement(k);
+						//	selfreg.addElement(i, -dtPk * dDikSR);
+						//
+						//					
+
+					}
+				}
+			}
+
+
+
+			if (!ccp.isInternal()) { vDualInternalVariables.add(vRecoveredStress); }
+			if (ccp.isInternal()) { vDualInternalVariables.add(classic); }
+
+			//vDualInternalVariables.add(vRecoveredStress);
+			//vDualInternalVariables.add(classic);			
+			//vDualInternalVariables.add(selfreg);
+
+			nodalMapofDualInternalVariables.add(vDualInternalVariables);
+
+		}
+	}
+
+	/** Evaluate the strains at all nodes. */
+	public void evaluateStrainStates() {
+
+		ListIterator<Node> nodeslist = bemModel.getNodesList().listIterator();
+		while (nodeslist.hasNext()) {
+
+			// ccp = current collocation point
+			BemNode ccp = (BemNode) nodeslist.next();
+			int iDoF = ccp.getNumberOfDegreesOfFreedom();
+			int iDIV = bemModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables();					
+
+			@SuppressWarnings("unchecked")
+			HashMap<String, HashMap<String, IMatrix>> nodalMapOfCofficients = (HashMap<String, HashMap<String, IMatrix>>) ccp.getDgn().getRepresentation().getPreviousVariables("COEFFICIENTS");
+			@SuppressWarnings("unchecked")
+			ArrayList<IVector> nodalMapofStateInternalVariables = (ArrayList<IVector>) ccp.getDgn().getRepresentation().getPreviousVariables("STRAINS");
+
+			IVector vStateInternalVariables = new IVector(iDIV);
+
+			// -----------------------------------------
+			// self-regular and strain recovery BIEs needed information
+			// -----------------------------------------
+
+			BemNode nearestBoundaryNode = getNearestBoundaryNode(ccp);
+			ArrayList<BemElement> nbnElements = getNearestBoundaryNodeElements(nearestBoundaryNode);
+
+			HashMap<String, IVector> boundaryNormal = new HashMap<String, IVector>();
+			IVector vNormal = new IVector(2);
+			HashMap<String, IVector> boundaryTraction = new HashMap<String, IVector>();
+			IVector vTraction = new IVector(iDoF);
+			HashMap<String, IMatrix> nodalDisplacementGradient = new HashMap<String, IMatrix>();
+			IMatrix mUkm = new IMatrix(iDoF, iDoF);			
+			mUkm.setZero();			
+
+			for (int i = 0; i < nbnElements.size(); i++) {
+
+				BemElement be = nbnElements.get(i);
+				String eLabel = be.getLabel();
+
+				boundaryNormal.put(eLabel, be.getNodeNormal(nearestBoundaryNode));				
+				vNormal.add(boundaryNormal.get(eLabel));
+
+				boundaryTraction.put(eLabel, be.getNodeTraction(nearestBoundaryNode));				
+				vTraction.add(boundaryTraction.get(eLabel));
+
+				nodalDisplacementGradient.put(eLabel, getDisplacementGradient(nearestBoundaryNode, be));
+				mUkm.add(nodalDisplacementGradient.get(eLabel));
+
+			}
+
+			vNormal.scale(1.0 / vNormal.norm());			
+			boundaryNormal.put("AVERAGE", vNormal);
+			vTraction.scale(1.0 / nbnElements.size());		
+			boundaryTraction.put("AVERAGE", vTraction);
+			mUkm.scale(1.0 / nbnElements.size());
+			nodalDisplacementGradient.put("AVERAGE", mUkm);
+
+			//-----------------------------------------------------------------------------------
+			// ----------------------------------------------------------------------------------
+			// STRAIN RECOVERY FORMULATION TERMS
+			// ----------------------------------------------------------------------------------
+			//-----------------------------------------------------------------------------------
+
+			IVector vRecoveredStrain  = new IVector(iDIV);
+
+			// still specific for 2D - YET TO FIND BETTER PLACE!			
+			vRecoveredStrain.setElement(0, mUkm.getElement(0, 0));
+			vRecoveredStrain.setElement(1, mUkm.getElement(1, 1));
+			vRecoveredStrain.setElement(2, 0.5 * (mUkm.getElement(0, 1) + mUkm.getElement(1, 0)));
+
+			@SuppressWarnings("unchecked")
+			ArrayList<IVector> nodalMapofResidualDualInternalVariables = (ArrayList<IVector>) ccp.getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES");
+
+			//----------------------------------------------------------------------------------
+			//----------------------------------------------------------------------------------
+			// CLASSIC FORMULATION TERMS
+			//----------------------------------------------------------------------------------
+			//----------------------------------------------------------------------------------
+
+			IVector classic = new IVector(iDIV);
+
+			for (int i = 0; i < iDIV; i++) {
+
+				ListIterator<Element> elementslist = bemModel.getElementsList().listIterator();
+				while (elementslist.hasNext()) {
+					Element element = elementslist.next();
+
+					if (element instanceof BemElement) {
+						BemElement bemElement = (BemElement) element;
+
+						String eLabel = bemElement.getLabel();
+						int elementNodes = bemElement.getIncidence().size();
+
+						// integration matrices
+						IMatrix mSeij = nodalMapOfCofficients.get(eLabel).get("mSeij");
+						IMatrix mDeij = nodalMapOfCofficients.get(eLabel).get("mDeij");					
+
+						// EVALUATION OF - Uk(Q) Sik(p,Q) + Tk(Q) Dik(p,Q) INTEGRAL TERMS
+						for (int j = 0; j < elementNodes; j++) {
+
+							// cen = current element node
+							ElementNode cen = bemElement.getIncidence().get(j);
+							int cenDoF = cen.getNumberOfDegreesOfFreedom();						
+
+							for (int k = 0; k < cenDoF; k++) {
+
+								double du =  cen.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k);
+								double dSeik = mSeij.getElement(i, (cenDoF * j) + k);
+								double dt =  cen.getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue(k);
+								double dDeik = mDeij.getElement(i, (cenDoF * j) + k);
+								classic.addElement(i, -du * dSeik + dt * dDeik);
+
+							}
+						}
+					}
+
+					if (element instanceof BemCell) {
+						BemCell bemCell = (BemCell) element;
+
+						String cLabel = bemCell.getLabel();
+						int nCellNodes = bemCell.getIncidence().size();
+
+						// integration matrix
+						IMatrix mWeijkl = nodalMapOfCofficients.get(cLabel).get("mWeijkl");						
+
+						for (int j = 0; j < nCellNodes; j++) {
+
+							// ccn = current cell node
+							ElementNode ccn = bemCell.getIncidence().get(j);
+							@SuppressWarnings("unchecked")
+							ArrayList<IVector> ccnMapofResidualDualInternalVariables = (ArrayList<IVector>) ((BemNode) ccn.getNode()).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES");							
+
+							if (ccnMapofResidualDualInternalVariables.size() != 0) {	
+								for (int k = 0; k < iDIV; k++) {
+
+									double ds = ccnMapofResidualDualInternalVariables.get(ccnMapofResidualDualInternalVariables.size() - 1).getElement(k);
+									double dWeijkl = mWeijkl.getElement(i, (iDIV * j) + k);
+									classic.addElement(i, ds * dWeijkl);
+								}
+							}
+						}
+					}
+				}
+
+				IMatrix mFeijkl = (IMatrix) ccp.getDgn().getRepresentation().getPreviousVariables("mFeijkl");
+				if (nodalMapofResidualDualInternalVariables.size() != 0) {
+					for (int k = 0; k < iDIV; k++) {
+
+						double ds = nodalMapofResidualDualInternalVariables.get(nodalMapofResidualDualInternalVariables.size() - 1).getElement(k);
+						double dFeijkl = mFeijkl.getElement(i, k);
+						classic.addElement(i, ds * dFeijkl);
+					}
+				}	
+			}
+
+
+			if (!ccp.isInternal()) { vStateInternalVariables.add(vRecoveredStrain); }
+			if (ccp.isInternal()) { vStateInternalVariables.add(classic); }
+
+			//vDualInternalVariables.add(vRecoveredStress);
+			//vDualInternalVariables.add(classic);			
+			//vDualInternalVariables.add(selfreg);
+
+			nodalMapofStateInternalVariables.add(vStateInternalVariables);
+
+		}
+	}
 
 	/** {@inheritDoc}. */
 	public IVector getXp() {
@@ -399,49 +1044,99 @@ public class BemAssembler implements Assembler {
 	public void setXp(IVector vXp) {
 		this.vXp = vXp;
 	}
-	/** {@inheritDoc}. */
-	public void setXp() {
 
-		Node node;
+	/**  This method sets up the assembler Xp vector and also sets up:
+		 - the prescribed displacements values in the correspondent NODE'S map with the key "STATE VARIABLE".
+		 - the prescribed tractions values in the correspondent ELEMENTNODE'S map with the key "DUAL VARIABLE".
+		 OBS. this procedure is done for the model unknowns values in the sister method setXu(),
+		 after the solving of the system. */
+
+	public void setXp() {		
+
+		BemNode node;
 		ElementNode elmnode;
 		Element element;
 
 		ListIterator<Element> elements = bemModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
+
 			element = elements.next();
-			for (int i = 0; i < element.getIncidence().size(); i++) {
-				elmnode = element.getIncidence().get(i);
-				node = elmnode.getNode();
-				for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
 
-					if (elmnode.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(j)) {
+			if (element instanceof BemElement) {
 
-						double dt = 0;
-						if (element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE))	{
+				BemElement bemElement = (BemElement) element;
 
-							@SuppressWarnings("unchecked")
-							ElementLoad eload = ((ArrayList<ElementLoad>) element.getElementValues().get(Element.LINE_DUAL_VARIABLE)).get(0);
+				for (int i = 0; i < bemElement.getIncidence().size(); i++) {
 
-							PointLoad pload = eload.getPointLoadsList().get(i);
-							dt = pload.getLoad(j);
+					elmnode = bemElement.getIncidence().get(i);
+					node = (BemNode) elmnode.getNode();
+
+					for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+
+						if (elmnode.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(j)) {
+							double dt = 0;
+							if (bemElement.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE))	{
+
+								@SuppressWarnings("unchecked")
+								ElementLoad eload = ((ArrayList<ElementLoad>) bemElement.getElementValues().get(Element.LINE_DUAL_VARIABLE)).get(0);
+								PointLoad pload = eload.getPointLoadsList().get(i);
+								dt = pload.getLoad(j);
+							}
+
+							elmnode.getElementNodeValues(ElementNode.DUAL_VARIABLE).setPointValueAsDouble(j, dt);
+
+							int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);						
+							vXp.setElement(tempRow - 1, dt);
+
+						} else {
+
+							if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
+
+								double du = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j);
+
+								node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, du);
+
+								int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
+								vXp.setElement(tempRow - 1, du);
+							}
 						}
-
-						int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
-						vXp.setElement(tempRow - 1, dt);
-
-					} else {
-
-						if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
-
-							double du = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j);
-
-							int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
-							vXp.setElement(tempRow - 1, du);
-						}
-
 					}
 				}
+			}		
+
+
+
+			// find a better way to add initial/residual stresses to the vector vXp;
+			if (element instanceof BemCell) {
+
+				BemCell bemCell = (BemCell) element;
+				int cellNodes = bemCell.getIncidence().size();
+				int iDIV = bemCell.getAnalysisModel().getNumberOfDualInternalVariables();
+
+				for (int i = 0; i < cellNodes; i++) {
+					elmnode = bemCell.getIncidence().get(i);
+					node = (BemNode) elmnode.getNode();
+
+					@SuppressWarnings("unchecked")
+					ArrayList<IVector> nodalMapofResidualDualInternalVariables = (ArrayList<IVector>) node.getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES");
+					int resSize = nodalMapofResidualDualInternalVariables.size();
+
+					if (resSize != 0) {
+						IVector vResidualDualInternalVariables = nodalMapofResidualDualInternalVariables.get(resSize - 1);
+
+						for (int j = 0; j < iDIV; j++) {
+
+							double dsigma = vResidualDualInternalVariables.getElement(j);
+							int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
+							vXp.setElement(tempRow - 1, dsigma);
+
+						}						
+					}					
+				}
 			}
+
+
+
 		}
 	}
 
@@ -762,6 +1457,8 @@ public class BemAssembler implements Assembler {
 	 * 
 	 * */
 
+
+
 	public void assembleMatrices() {
 
 		setXp();
@@ -772,343 +1469,323 @@ public class BemAssembler implements Assembler {
 			// ccp = current collocation point
 			BemNode ccp = (BemNode) nodeslist.next();
 			int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
-			int ccpNoDIV = bemModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
 			int [] ccpEquations = getNodeEquations(ccp);
 
-			// -----------------------------------------
-			// self-regular BIEs needed information
-			// -----------------------------------------
-			
 			BemNode nearestBoundaryNode = getNearestBoundaryNode(ccp);
 			int [] nbnEquations = getNodeEquations(nearestBoundaryNode);
-			ArrayList<BemElement> nbnElements = getNearestBoundaryNodeElements(nearestBoundaryNode);
-			
-			ArrayList<IMatrix> mAklrs = new ArrayList<IMatrix>();
-			ArrayList<IMatrix> mBklrs = new ArrayList<IMatrix>();
-			
-			IVector vMedianNormal = new IVector(bemModel.getGlobalAnalysisModel().getDominion());					
-			
-			for (int i = 0; i < nbnElements.size(); i++) {
-				
-				BemElement be = nbnElements.get(i);
-				
-				vMedianNormal.add(be.getNodeNormal(nearestBoundaryNode));
-				
-				mAklrs.add(i, be.getDisplacementGradientAklrMatrix(nearestBoundaryNode));
-				mAklrs.get(i).scale(1.0 / nbnElements.size());
-				
-				mBklrs.add(i, be.getDisplacementGradientBklrMatrices(nearestBoundaryNode));				
-				mBklrs.get(i).scale(1.0 / nbnElements.size());
-				
-			}			
 
-			vMedianNormal.scale(1.0 / vMedianNormal.norm());
-			
-			// -----------------------------------------
-			// -----------------------------------------
+			@SuppressWarnings("unchecked")
+			HashMap<String, HashMap<String, IMatrix>> nodeMapOfCofficients = (HashMap<String, HashMap<String, IMatrix>>) ccp.getDgn().getRepresentation().getPreviousVariables("COEFFICIENTS");
+
+			// Yet to find better way to access material properties! ideal those to be in the model! check with the idea of degeneration.
+			ccp.getDgn().getRepresentation().setPreviousVariables("mFijkl", bemModel.getFundamentalSolution().getNonLinearFreeTermF(bemModel.getMaterialsList().get(0).getMaterialValues()));
+			ccp.getDgn().getRepresentation().setPreviousVariables("mFeijkl", bemModel.getFundamentalSolution().getNonLinearFreeTermFe(bemModel.getMaterialsList().get(0).getMaterialValues()));
 
 			ListIterator<Element> elementslist = bemModel.getElementsList().listIterator();
-			while (elementslist.hasNext()) {
+			while (elementslist.hasNext()) {				
 
-				BemElement element = (BemElement) elementslist.next();
-				int elementNodes = element.getIncidence().size();
+				Element element = elementslist.next();
 
-				// OBS. Considering that all nodes in an element has the same number of DoF.
-				int iDoFPerElemNode = element.getNode(0).getNumberOfDegreesOfFreedom();
+				if (element instanceof BemElement) {
 
-				// Get element coefficients
-				//   | Tij(n1)  | Tij(n2)  | ... | Tij(nn) |
-				//   | -------- | -------- |-----| ------- |
-				//   | Uij(n1)  | Uij(n2)  | ... | Uij(nn) |
-				//   | -------- | -------- |-----| ------- |
-				//   | Tij(sr)  |          | ... |         |
-				//   | -------- | -------- |-----| ------- |
-				//   | Sij(n1)  | Sij(n2)  | ... | Sij(nn) |
-				//   | -------- | -------- |-----| ------- |
-				//   | Dij(n1)  | Dij(n2)  | ... | Dij(nn) |
-				//   | -------- | -------- |-----| ------- |
-				//   | Sij(sr)  | xSij(sr) | ... |         |
-				//   | -------- | -------- |-----| ------- |
-				//   | Dij(sr)  |          | ... |         |
+					BemElement bemElement = (BemElement) element;
+					String eLabel = bemElement.getLabel();
+					int elementNodes = bemElement.getIncidence().size();
+					int iDoFPerElemNode = bemElement.getNode(0).getNumberOfDegreesOfFreedom();				
 
-				// Exclusive element: Cast BemElement
+					// Saving the coefficients on the degeneration of the collocation point for future use.			
+					nodeMapOfCofficients.put(bemElement.getLabel(), bemElement.getCoefficients(ccp));
 
-				IMatrix mCofficients = element.getCoefficients(ccp);
+					IMatrix mTij = nodeMapOfCofficients.get(eLabel).get("mTij");
+					IMatrix mUij = nodeMapOfCofficients.get(eLabel).get("mUij");
+					IMatrix mTijSR = nodeMapOfCofficients.get(eLabel).get("mTijSR");				
 
-				for (int i = 0; i < elementNodes; i++) {
+					for (int i = 0; i < elementNodes; i++) {
 
-					// cen = current element node
-					ElementNode cen = element.getIncidence().get(i);
-					int cenDoF = cen.getNumberOfDegreesOfFreedom();
-					int [] cenEquations = getNodeEquations(cen);
-					int [] cenExpEquations = getElementNodeExpEquations(cen);
+						// cen = current element node
+						ElementNode cen = bemElement.getIncidence().get(i);
+						int cenDoF = cen.getNumberOfDegreesOfFreedom();
+						int [] cenEquations = getNodeEquations(cen);
+						int [] cenExpEquations = getElementNodeExpEquations(cen);
 
-					for (int j = 0; j < cenDoF; j++) {
+						for (int j = 0; j < cenDoF; j++) {
 
-						// -------------------------------------------------------------
-						// asking node i if it is restrained in the j direction.
-						// -------------------------------------------------------------
-						if (cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
+							// -------------------------------------------------------------
+							// asking node i if it is restrained in the j direction.
+							// -------------------------------------------------------------
+							if (cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
 
-							// >> DISPLACEMENT PRESCRIBED
+								// >> DISPLACEMENT PRESCRIBED
 
-							for (int k = 0; k < ccpDoF; k++) {
+								for (int k = 0; k < ccpDoF; k++) {
 
-								// allocating displacement BIE coefficients (for internal and boundary collocation points)
+									// allocating displacement BIE coefficients (for internal and boundary collocation points)
 
-								int tempRow = k;
-								int tempColumn = iDoFPerElemNode * i + j;
-								double coefficient = mCofficients.getElement(tempRow, tempColumn);
+									int tempRow = k;
+									int tempColumn = iDoFPerElemNode * i + j;
+									double coefficient = mTij.getElement(tempRow, tempColumn);
 
-								if (ccp.isInternal()) {
-									tempRow = ccpEquations[k] - 1;
-									tempColumn = cenExpEquations[j] - 1;
-									mCpp.addElement(tempRow, tempColumn, -coefficient);
-								} else {
-									tempRow = ccpEquations[k] - 1;
-									tempColumn = cenExpEquations[j] - 1;
-									mCup.addElement(tempRow, tempColumn, coefficient);
-								}
-
-							}
-
-							for (int k = 0; k < ccpNoDIV; k++) {
-
-								// allocating stress BIE coefficients (for internal and boundary collocation points)
-
-								int tempRow = 3 * ccpDoF + k;
-								int tempColumn = iDoFPerElemNode * i + j;
-								double coefficient = mCofficients.getElement(tempRow, tempColumn);
-
-								tempRow = ccpEquations[ccpDoF + k] - 1;
-								tempColumn = cenExpEquations[j] - 1;
-								mCpp.addElement(tempRow, tempColumn, -coefficient);
-
-							}
-
-						} else {
-
-							// >> DISPLACEMENT NOT PRESCRIBED
-
-							for (int k = 0; k < ccpDoF; k++) {
-
-								// allocating displacement BIE coefficients (for internal and boundary collocation points)
-
-								int tempRow = k;
-								int tempColumn = iDoFPerElemNode * i + j;								
-								double coefficient = mCofficients.getElement(tempRow, tempColumn);
-
-								if (ccp.isInternal()) {
-									tempRow = ccpEquations[k] - 1;
-									tempColumn = cenEquations[j] - 1;
-									mCpu.addElement(tempRow, tempColumn, -coefficient);
-								} else {
-									tempRow = ccpEquations[k] - 1;
-									tempColumn = cenEquations[j] - 1;
-									mCuu.addElement(tempRow, tempColumn, coefficient);
-								}
-
-							}
-
-							for (int k = 0; k < ccpNoDIV; k++) {
-
-								// allocating stress BIE coefficients (for internal and boundary collocation points)
-
-								int tempRow = 3 * ccpDoF + k;
-								int tempColumn = iDoFPerElemNode * i + j;
-								double coefficient = mCofficients.getElement(tempRow, tempColumn);
-
-								tempRow = ccpEquations[ccpDoF + k] - 1;
-								tempColumn = cenEquations[j] - 1;
-								mCpu.addElement(tempRow, tempColumn, -coefficient);	
-
-							}
-
-						}
-
-						// -------------------------------------------------------------------------------
-						// asking element node if it has tractions prescribed in direction j.
-						// -------------------------------------------------------------------------------
-
-
-						if (cen.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(j)) {
-
-							// >> TRACTION PRESCRIBED
-
-							for (int k = 0; k < ccpDoF; k++) {
-
-								// allocating displacement BIE coefficients (for internal and boundary collocation points)
-
-								int tempRow = ccpDoF + k;
-								int tempColumn = iDoFPerElemNode * i + j;								
-								double coefficient = mCofficients.getElement(tempRow, tempColumn);
-
-								if (ccp.isInternal()) {
-									tempRow = ccpEquations[k] - 1;
-									tempColumn = cenExpEquations[j] - 1;
-									mCpp.addElement(tempRow, tempColumn, coefficient);
-								} else {
-									tempRow = ccpEquations[k] - 1;
-									tempColumn = cenExpEquations[j] - 1;
-									mCup.addElement(tempRow, tempColumn, -coefficient);
-								}
-
-							}
-
-							for (int k = 0; k < ccpNoDIV; k++) {
-
-								// allocating stress BIE coefficients (for internal and boundary collocation points)
-
-								int tempRow = 3 * ccpDoF + ccpNoDIV + k;
-								int tempColumn = iDoFPerElemNode * i + j;
-								double coefficient = mCofficients.getElement(tempRow, tempColumn);
-
-								tempRow = ccpEquations[ccpDoF + k] - 1;
-								tempColumn = cenExpEquations[j] - 1;
-								mCpp.addElement(tempRow, tempColumn, coefficient);	
-
-							}
-
-						} else {
-
-							// >> TRACTION NOT PRESCRIBED
-
-							for (int k = 0; k < ccpDoF; k++) {
-
-								// allocating displacement BIE coefficients (for internal and boundary collocation points)
-
-								int tempRow = ccpDoF + k;
-								int tempColumn = iDoFPerElemNode * i + j;								
-								double coefficient = mCofficients.getElement(tempRow, tempColumn);
-
-								if (ccp.isInternal()) {
-									tempRow = ccpEquations[k] - 1;
-									tempColumn = cenEquations[j] - 1;
-									mCpu.addElement(tempRow, tempColumn, coefficient);
-								} else {
-									tempRow = ccpEquations[k] - 1;
-									tempColumn = cenEquations[j] - 1;
-									mCuu.addElement(tempRow, tempColumn, -coefficient);
-								}
-
-							}
-
-							for (int k = 0; k < ccpNoDIV; k++) {
-
-								// allocating stress BIE coefficients (for internal and boundary collocation points)
-
-								int tempRow = 3 * ccpDoF + ccpNoDIV + k;
-								int tempColumn = iDoFPerElemNode * i + j;
-								double coefficient = mCofficients.getElement(tempRow, tempColumn);
-
-								tempRow = ccpEquations[ccpDoF + k] - 1;
-								tempColumn = cenEquations[j] - 1;
-								mCpu.addElement(tempRow, tempColumn, coefficient);	
-
-							}
-
-						}
-
-
-						// -------------------------------------------------------------
-						// asking collocation node if it is restrained in the j direction.
-						//(self regular displacement formulation term - for boundary nodes)
-						// -------------------------------------------------------------
-
-						if (!ccp.isInternal()) {
-
-							if (i == 0) {
-								if (ccp.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
-
-									for (int k = 0; k < ccpDoF; k++) {
-
-										int tempRow = 2 * ccpDoF + k;
-										int tempColumn = j;
-										double coefficient = mCofficients.getElement(tempRow, tempColumn);
-
-										double du = ccp.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j);
-
+									if (ccp.isInternal()) {
 										tempRow = ccpEquations[k] - 1;
-										double aux = (coefficient * du);
-										vEp.addElement(tempRow, aux);
-
+										tempColumn = cenExpEquations[j] - 1;
+										mCpp.addElement(tempRow, tempColumn, -coefficient);
+									} else {
+										tempRow = ccpEquations[k] - 1;
+										tempColumn = cenExpEquations[j] - 1;
+										mCup.addElement(tempRow, tempColumn, coefficient);
 									}
 
-								} else {
+								}
 
-									for (int k = 0; k < ccpDoF; k++) {										
+							} else {
 
-										int tempRow = 2 * ccpDoF + k;
-										int tempColumn = j;								
-										double coefficient = mCofficients.getElement(tempRow, tempColumn);
+								// >> DISPLACEMENT NOT PRESCRIBED
 
+								for (int k = 0; k < ccpDoF; k++) {
+
+									// allocating displacement BIE coefficients (for internal and boundary collocation points)
+
+									int tempRow = k;
+									int tempColumn = iDoFPerElemNode * i + j;								
+									double coefficient = mTij.getElement(tempRow, tempColumn);
+
+									if (ccp.isInternal()) {
 										tempRow = ccpEquations[k] - 1;
-										tempColumn = ccpEquations[j] - 1;
-										mCuu.addElement(tempRow, tempColumn, -coefficient);
-
-
+										tempColumn = cenEquations[j] - 1;
+										mCpu.addElement(tempRow, tempColumn, -coefficient);
+									} else {
+										tempRow = ccpEquations[k] - 1;
+										tempColumn = cenEquations[j] - 1;
+										mCuu.addElement(tempRow, tempColumn, coefficient);
 									}
-								}							
+
+								}
+
 							}
-						}
+
+							// -------------------------------------------------------------------------------
+							// asking element node if it has tractions prescribed in direction j.
+							// -------------------------------------------------------------------------------
 
 
-						// -------------------------------------------------------------
-						// asking nearest boundary node if it is restrained in the j direction.
-						// (self regular displacement formulation term - for internal nodes)
-						// -------------------------------------------------------------
+							if (cen.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(j)) {
 
-						if (ccp.isInternal()) {
+								// >> TRACTION PRESCRIBED
 
-							if (i == 0) {
+								for (int k = 0; k < ccpDoF; k++) {
 
-								if (nearestBoundaryNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
+									// allocating displacement BIE coefficients (for internal and boundary collocation points)
 
-									for (int k = 0; k < ccpDoF; k++) {
+									int tempRow = k;
+									int tempColumn = iDoFPerElemNode * i + j;								
+									double coefficient = mUij.getElement(tempRow, tempColumn);
 
-										int tempRow = 2 * ccpDoF + k;
-										int tempColumn = j;
-										IMatrix mtemp = new IMatrix(ccpDoF, ccpDoF);
-										mtemp.scale(1.0 / bemModel.getElementsList().size());
-										double coefficient = mtemp.getElement(k, tempColumn) + mCofficients.getElement(tempRow, tempColumn);
-
-										double du = nearestBoundaryNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j);
-
+									if (ccp.isInternal()) {
 										tempRow = ccpEquations[k] - 1;
-										double aux = (coefficient * du);
-										vEu.addElement(tempRow, aux);
-
+										tempColumn = cenExpEquations[j] - 1;
+										mCpp.addElement(tempRow, tempColumn, coefficient);
+									} else {
+										tempRow = ccpEquations[k] - 1;
+										tempColumn = cenExpEquations[j] - 1;
+										mCup.addElement(tempRow, tempColumn, -coefficient);
 									}
 
-								} else {
+								}
 
-									for (int k = 0; k < ccpDoF; k++) {										
 
-										int tempRow = 2 * ccpDoF + k;
-										int tempColumn = j;
-										IMatrix mtemp = new IMatrix(ccpDoF, ccpDoF);
-										mtemp.scale(1.0 / bemModel.getElementsList().size());
-										double coefficient = mtemp.getElement(k, tempColumn) + mCofficients.getElement(tempRow, tempColumn);
+							} else {
 
+								// >> TRACTION NOT PRESCRIBED
+
+								for (int k = 0; k < ccpDoF; k++) {
+
+									// allocating displacement BIE coefficients (for internal and boundary collocation points)
+
+									int tempRow = k;
+									int tempColumn = iDoFPerElemNode * i + j;								
+									double coefficient = mUij.getElement(tempRow, tempColumn);
+
+									if (ccp.isInternal()) {
 										tempRow = ccpEquations[k] - 1;
-										tempColumn = nbnEquations[j] - 1;
+										tempColumn = cenEquations[j] - 1;
 										mCpu.addElement(tempRow, tempColumn, coefficient);
-
-
+									} else {
+										tempRow = ccpEquations[k] - 1;
+										tempColumn = cenEquations[j] - 1;
+										mCuu.addElement(tempRow, tempColumn, -coefficient);
 									}
-								}							
+
+								}
+
 							}
+
+
+							// -------------------------------------------------------------
+							// asking collocation node if it is restrained in the j direction.
+							//(self regular displacement formulation term --- for boundary nodes)
+							// -------------------------------------------------------------
+
+							if (!ccp.isInternal()) {
+
+								if (i == 0) {
+									if (ccp.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
+
+										for (int k = 0; k < ccpDoF; k++) {
+
+											int tempRow = k;
+											int tempColumn = j;
+											double coefficient = mTijSR.getElement(tempRow, tempColumn);
+
+											double du = ccp.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j);
+
+											tempRow = ccpEquations[k] - 1;
+											double aux = (coefficient * du);
+											vEp.addElement(tempRow, aux);
+
+										}
+
+									} else {
+
+										for (int k = 0; k < ccpDoF; k++) {										
+
+											int tempRow = k;
+											int tempColumn = j;								
+											double coefficient = mTijSR.getElement(tempRow, tempColumn);
+
+											tempRow = ccpEquations[k] - 1;
+											tempColumn = ccpEquations[j] - 1;
+											mCuu.addElement(tempRow, tempColumn, -coefficient);
+
+
+										}
+									}							
+								}
+							}
+
+
+							// -------------------------------------------------------------
+							// asking nearest boundary node if it is restrained in the j direction.
+							// (self regular displacement formulation term ---- for internal nodes)
+							// -------------------------------------------------------------
+
+							if (ccp.isInternal()) {
+
+								if (i == 0) {
+
+									if (nearestBoundaryNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
+
+										for (int k = 0; k < ccpDoF; k++) {
+
+											int tempRow = k;
+											int tempColumn = j;
+											IMatrix mtemp = new IMatrix(ccpDoF, ccpDoF);
+											mtemp.scale(1.0 / bemModel.getElementsListSize());
+											double coefficient = mtemp.getElement(k, tempColumn) + mTijSR.getElement(tempRow, tempColumn);
+
+											double du = nearestBoundaryNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j);
+
+											tempRow = ccpEquations[k] - 1;
+											double aux = (coefficient * du);
+											vEu.addElement(tempRow, aux);
+
+										}
+
+									} else {
+
+										for (int k = 0; k < ccpDoF; k++) {										
+
+											int tempRow = k;
+											int tempColumn = j;
+											IMatrix mtemp = new IMatrix(ccpDoF, ccpDoF);
+											mtemp.scale(1.0 / bemModel.getElementsListSize());
+											double coefficient = mtemp.getElement(k, tempColumn) + mTijSR.getElement(tempRow, tempColumn);
+
+											tempRow = ccpEquations[k] - 1;
+											tempColumn = nbnEquations[j] - 1;
+											mCpu.addElement(tempRow, tempColumn, coefficient);
+
+
+										}
+									}							
+								}
+							}
+
+							// end line of j (DoF) loop.						
 						}
 
-
-						// end line of j (DoF) loop.						
+						// end line of i (number of element nodes) loop.
 					}
 
-					// end line of i (number of element nodes) loop.
 				}
 
-				// end line of current element loop.
+
+
+
+				if (element instanceof BemCell) {
+
+					BemCell bemCell = (BemCell) element;
+					String cLabel = bemCell.getLabel();
+					int cellNodes = bemCell.getIncidence().size();
+					int iDIV = bemCell.getAnalysisModel().getNumberOfDualInternalVariables();
+
+					// Evaluating and saving the all cell coefficients on the degeneration of the collocation point for future use.			
+					nodeMapOfCofficients.put(bemCell.getLabel(), bemCell.getCoefficients(ccp));
+
+					IMatrix mEijk = nodeMapOfCofficients.get(cLabel).get("mEijk");
+
+					for (int i = 0; i < cellNodes; i++) {
+
+						// ccn = current cell node
+						ElementNode ccn = bemCell.getIncidence().get(i);
+						int [] ccnExpEquations = getElementNodeExpEquations(ccn);
+
+						for (int j = 0; j < iDIV; j++) {
+
+							if (!ccp.isInternal()) {
+
+								for (int k = 0; k < ccpDoF; k++) {
+
+									int tempRow = k;
+									int tempColumn = iDIV * i + j;
+									double coefficient = mEijk.getElement(tempRow, tempColumn);
+
+									tempRow = ccpEquations[k] - 1;
+									tempColumn = ccnExpEquations[j] - 1;
+									mCup.addElement(tempRow, tempColumn, -coefficient);
+
+								}
+							} else {
+
+								for (int k = 0; k < ccpDoF; k++) {										
+
+									int tempRow = k;
+									int tempColumn = iDIV * i + j;						
+									double coefficient = mEijk.getElement(tempRow, tempColumn);
+
+									tempRow = ccpEquations[k] - 1;
+									tempColumn = ccnExpEquations[j] - 1;
+									mCpp.addElement(tempRow, tempColumn, coefficient);
+
+
+								}
+							}							
+
+						}
+
+						// end line of j (DoF) loop.					
+					}
+
+					// end line of i (number of cell nodes) loop.
+				}
+
+
+
+
+				// end line of current element/cell loop.
 			}
+
+
+
 
 			// end line of current collocation node loop.
 		}
@@ -1146,10 +1823,6 @@ public class BemAssembler implements Assembler {
 					nunEqBoundaryNodes++;					
 					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqBoundaryNodes);
 				}
-				for (int i = node.getNumberOfDegreesOfFreedom(); i < node.getNumberOfDegreesOfFreedom() + bemModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables(); i++) {
-					nunEqInternalNodes++;
-					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqInternalNodes);
-				}
 			}
 
 			if (node.isInternal()) {
@@ -1157,11 +1830,6 @@ public class BemAssembler implements Assembler {
 					nunEqInternalNodes++;
 					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqInternalNodes);
 				}
-				for (int i = node.getNumberOfDegreesOfFreedom(); i < node.getNumberOfDegreesOfFreedom() + bemModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables(); i++) {
-					nunEqInternalNodes++;
-					node.getNodeValues(Node.EQUATIONS).setPointValueAsInt(i, nunEqInternalNodes);
-				}
-
 			}
 
 		}
@@ -1169,15 +1837,31 @@ public class BemAssembler implements Assembler {
 
 		ListIterator<Element> elements = bemModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
-			element = elements.next();
-			for (int i = 0; i < element.getIncidence().size(); i++) {
-				elmnode = element.getIncidence().get(i);
-				for (int j = 0; j < elmnode.getNumberOfDegreesOfFreedom(); j++) {
-					nunExpEqBoundaryElementNodes++;					
-					elmnode.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, nunExpEqBoundaryElementNodes);
-				}
 
+			element = elements.next();
+
+			if (element instanceof BemElement) {
+
+				for (int i = 0; i < element.getIncidence().size(); i++) {
+					elmnode = element.getIncidence().get(i);
+					for (int j = 0; j < elmnode.getNumberOfDegreesOfFreedom(); j++) {
+						nunExpEqBoundaryElementNodes++;					
+						elmnode.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, nunExpEqBoundaryElementNodes);
+					}
+				}
 			}
+
+			if (element instanceof BemCell) {
+
+				for (int i = 0; i < element.getIncidence().size(); i++) {
+					elmnode = element.getIncidence().get(i);
+					for (int j = 0; j < element.getAnalysisModel().getNumberOfDualInternalVariables(); j++) {
+						nunExpEqBoundaryElementNodes++;					
+						elmnode.getElementNodeValues(ElementNode.EQUATIONS).setPointValueAsInt(j, nunExpEqBoundaryElementNodes);
+					}
+				}
+			}
+
 		}		
 
 		IMatrix mCuu = new IMatrix(nunEqBoundaryNodes, nunEqBoundaryNodes);		
@@ -1198,7 +1882,8 @@ public class BemAssembler implements Assembler {
 
 		IVector vXu = new IVector(nunEqBoundaryNodes);		
 		vXu.zero();
-		setXu(vXu);
+		//temporary method to avoid unneeded loop.
+		zeroXu(vXu);
 
 		IVector vXp = new IVector(nunExpEqBoundaryElementNodes);		
 		vXp.zero();
@@ -1222,7 +1907,6 @@ public class BemAssembler implements Assembler {
 
 		this.setSizeOfXu(nunEqBoundaryNodes);
 		this.setSizeOfXp(nunExpEqBoundaryElementNodes);
-		this.setSizeOfInternalEqs(nunEqInternalNodes);
 
 	}
 
@@ -1230,40 +1914,38 @@ public class BemAssembler implements Assembler {
 
 	public void initEquations() {
 
-		this.setSizeOfX(0);
-		this.setSizeOfXu(0);
-		this.setSizeOfXp(0);
+		//		this.setSizeOfX(0);
+		//		this.setSizeOfXu(0);
+		//		this.setSizeOfXp(0);
+		//
+		//		// Zeroing IntPointValuesin to Equations PointValues.
+		//		// The number of point values equals DoF;
+		//		ListIterator<Node> nodes = bemModel.getNodesList().listIterator();
+		//		while (nodes.hasNext()) {
+		//			IntPointValues ipv = new IntPointValues();
+		//			Node node = nodes.next();
+		//			for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+		//				ipv.addPointValue(0);
+		//			}
+		//			node.setNodeValues(Node.EQUATIONS, ipv);
+		//		}
+		//
+		//		// Zeroing IntPointValues in ElementNodes Equations PointValues.
+		//		ListIterator<Element> elements = bemModel.getElementsList().listIterator();
+		//		while (elements.hasNext()) {
+		//			Element element = elements.next();
+		//			for (int i = 0; i < element.getIncidence().size(); i++) {
+		//				ElementNode elmnode = element.getIncidence().get(i);
+		//
+		//				IntPointValues ipv = new IntPointValues();
+		//				for (int j = 0; j < elmnode.getNumberOfDegreesOfFreedom(); j++) {
+		//					ipv.addPointValue(0);
+		//				}				
+		//				elmnode.getElementNodeValues().put(ElementNode.EQUATIONS, ipv);
+		//
+		//			}
+		//		}
 
-		// Adding IntPointValues to Equations PointValues.
-		// The number of point values equal DoF + DualInetrnalVariable; In order to to enlarge the matrix
-		// equation system to also evaluate the stresses.
-		ListIterator<Node> nodes = bemModel.getNodesList().listIterator();
-		while (nodes.hasNext()) {
-			IntPointValues ipv = new IntPointValues();
-			Node node = nodes.next();
-			for (int i = 0; i < node.getNumberOfDegreesOfFreedom() + bemModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables(); i++) {
-				ipv.addPointValue(0);
-			}
-			node.setNodeValues(Node.EQUATIONS, ipv);
-		}
-
-		// Adding IntPointValues to ElementNodes Equations PointValues.
-		ListIterator<Element> elements = bemModel.getElementsList().listIterator();
-		while (elements.hasNext()) {
-			Element element = elements.next();
-			for (int i = 0; i < element.getIncidence().size(); i++) {
-				ElementNode elmnode = element.getIncidence().get(i);
-
-				HashMap<String, Object> hash = new HashMap<String, Object>();
-				IntPointValues ipv = new IntPointValues();
-				for (int j = 0; j < elmnode.getNumberOfDegreesOfFreedom(); j++) {
-					ipv.addPointValue(0);
-				}				
-				hash.put(ElementNode.EQUATIONS, ipv);
-				elmnode.getElementNodeValues().put(ElementNode.EQUATIONS, ipv);
-
-			}
-		}
 	}	
 
 	/** @param n A node
@@ -1272,10 +1954,9 @@ public class BemAssembler implements Assembler {
 	private int[] getNodeEquations(Node n) {
 
 		int nDOF = n.getNumberOfDegreesOfFreedom();
-		int ccpNoDIV = bemModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
-		int[] equations = new int[nDOF + ccpNoDIV];
+		int[] equations = new int[nDOF];
 
-		for (int j = 0; j < nDOF + ccpNoDIV; j++) {
+		for (int j = 0; j < nDOF; j++) {
 			equations[j] = n.getNodeValues(Node.EQUATIONS).getIntPointValue(j);
 		}
 
@@ -1287,10 +1968,11 @@ public class BemAssembler implements Assembler {
 
 	private int[] getElementNodeExpEquations(ElementNode en) {
 
-		int nDOF = en.getNumberOfDegreesOfFreedom();
-		int[] expequations = new int[nDOF];
+		int sizes = en.getElementNodeValues(ElementNode.EQUATIONS).getSize();
 
-		for (int j = 0; j < nDOF; j++) {
+		int[] expequations = new int[sizes];
+
+		for (int j = 0; j < sizes; j++) {
 			expequations[j] = en.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
 		}
 
@@ -1333,9 +2015,16 @@ public class BemAssembler implements Assembler {
 
 		ListIterator<Element> elementslist = bemModel.getElementsList().listIterator();
 		while (elementslist.hasNext()) {
-			BemElement element = (BemElement) elementslist.next();
-			if (element.containNode(nearestBoundaryNode)) {
-				bes.add(element);
+
+			Element element = elementslist.next();
+
+			if (element instanceof BemElement) {
+
+				BemElement bemElement = (BemElement) element;
+
+				if (bemElement.containNode(nearestBoundaryNode)) {
+					bes.add(bemElement);
+				}
 			}
 		}
 		return bes;
@@ -1509,32 +2198,6 @@ public class BemAssembler implements Assembler {
 	/** {@inheritDoc}. */
 
 	public void update() throws Exception {
-
-		BemNode node;
-		ListIterator<Node> nodes = bemModel.getNodesList().listIterator();
-		while (nodes.hasNext()) {
-			node = (BemNode) nodes.next();
-			int iNoDoF	= node.getNumberOfDegreesOfFreedom();
-			int iNoDIV = bemModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
-
-			for (int i = 0; i < iNoDoF; i++) {
-
-				if (!node.isInternal()) {				
-					node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i, vXu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
-				} else {
-					node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i, vNu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));					
-				}
-
-			}
-
-
-			DoublePointValues dpvDualInternalVariables = new DoublePointValues();			
-
-			for (int j = 0; j < iNoDIV; j++) {
-				dpvDualInternalVariables.addPointValue(vNu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(iNoDoF + j) - 1));
-			}
-			node.setNodeValues("DUAL_INTERNAL_VARIABLE", dpvDualInternalVariables);			
-		}
 
 		this.bemModel.update();		
 	}

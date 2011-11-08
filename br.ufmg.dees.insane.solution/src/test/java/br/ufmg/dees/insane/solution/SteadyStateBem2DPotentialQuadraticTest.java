@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneHeatTransfer;
 import br.ufmg.dees.insane.assembler.BemAssembler;
 import br.ufmg.dees.insane.fundamentalSolution.Potential2D;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
@@ -153,6 +154,8 @@ public class SteadyStateBem2DPotentialQuadraticTest extends TestCase {
 		Degeneration dgn = new PrescribedDegeneration();
 		((PrescribedDegeneration) dgn).setThickness(1.0);
 		((PrescribedDegeneration) dgn).setMaterial(m);
+		quadraticModel.add(m);
+		quadraticModel.add(new LinearElasticConstModel());
 
 		// ------------------------------------
 
@@ -355,17 +358,17 @@ public class SteadyStateBem2DPotentialQuadraticTest extends TestCase {
 
 		IVector v = assembler.getNu();
 
-		assertEquals("error", 25, v.getElement(12), 1e-5);
-		assertEquals("error", 50, v.getElement(14), 1e-5);		
-		assertEquals("error", 75, v.getElement(16), 1e-5);
-		assertEquals("error", 75, v.getElement(18), 1e-5);
-		assertEquals("error", 75, v.getElement(20), 1e-5);
-		assertEquals("error", 75, v.getElement(22), 1e-5);
-		assertEquals("error", 75, v.getElement(24), 1e-5);
-		assertEquals("error", 75, v.getElement(26), 1e-5);
-		assertEquals("error", 75, v.getElement(28), 1e-5);
-		assertEquals("error", 75, v.getElement(30), 1e-5);
-		assertEquals("error", 75, v.getElement(32), 1e-5);
+		assertEquals("error", 25, v.getElement(0), 1e-5);
+		assertEquals("error", 50, v.getElement(1), 1e-5);		
+		assertEquals("error", 75, v.getElement(2), 1e-5);
+		assertEquals("error", 75, v.getElement(3), 1e-5);
+		assertEquals("error", 75, v.getElement(4), 1e-5);
+		assertEquals("error", 75, v.getElement(5), 1e-5);
+		assertEquals("error", 75, v.getElement(6), 1e-5);
+		assertEquals("error", 75, v.getElement(7), 1e-5);
+		assertEquals("error", 75, v.getElement(8), 1e-5);
+		assertEquals("error", 75, v.getElement(9), 1e-5);
+		assertEquals("error", 75, v.getElement(10), 1e-5);
 		
 	}
 

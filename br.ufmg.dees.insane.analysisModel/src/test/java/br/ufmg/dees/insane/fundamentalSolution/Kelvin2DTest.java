@@ -152,7 +152,7 @@ public class Kelvin2DTest extends TestCase {
 	/**  */
 	public void testGetPlasticityFreeTermMatrix() {
 
-		IMatrix m = new IMatrix(fundSol.getPlasticityFreeTerm(matValues));
+		IMatrix m = new IMatrix(fundSol.getNonLinearFreeTermF(matValues));
 
 		assertEquals("error", -0.334437, m.getElement(0, 0), 1E-4);	 
 		assertEquals("error", -0.00331126	, m.getElement(0, 1), 1E-6);

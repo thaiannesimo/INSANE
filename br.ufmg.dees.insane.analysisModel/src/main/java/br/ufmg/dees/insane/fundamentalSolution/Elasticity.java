@@ -64,11 +64,11 @@ public interface Elasticity extends FundamentalSolution {
 	public IMatrix getTKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues);
 	
 	/** 
-	 * Returns the E_ij Kernel of the Displacement Boundary Integral Equation).
+	 * Returns the E_ijk Kernel of the Displacement Boundary Integral Equation).
 	 * @param nodeP The collocation point.
 	 * @param nodeQ The field point.
 	 * @param matValues A map containing the material properties values
-	 * @return The matrix representing the E_ij.
+	 * @return The matrix representing the E_ijk.
 	 */
 	
 	public IMatrix getEKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
@@ -95,11 +95,11 @@ public interface Elasticity extends FundamentalSolution {
 	public IMatrix getSKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues);
 	
 	/** 
-	 * Returns the W_ij Kernel of the Stress Boundary Integral Equation).
+	 * Returns the W_ijkl Kernel of the Stress Boundary Integral Equation).
 	 * @param nodeP The collocation point.
 	 * @param nodeQ The field point.
 	 * @param matValues A map containing the material properties values
-	 * @return The matrix representing the Kernel W_ij.
+	 * @return The matrix representing the Kernel W_ijkl.
 	 */
 	
 	public IMatrix getWKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
@@ -110,6 +110,6 @@ public interface Elasticity extends FundamentalSolution {
 	 * @return The matrix representing the Plasticity Free Term F_ijkl.
 	 */
 	
-	public IMatrix getPlasticityFreeTerm(HashMap<String, Double> matValues);
+	public IMatrix getNonLinearFreeTermF(HashMap<String, Double> matValues);
 
 }

@@ -32,6 +32,7 @@ import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
@@ -122,6 +123,8 @@ public class BemAssembler2DElasticLinearTest extends TestCase {
 		Degeneration dgn = new PrescribedDegeneration();
 		((PrescribedDegeneration) dgn).setThickness(1.0);
 		((PrescribedDegeneration) dgn).setMaterial(m);
+		linearModel.add(m);
+		linearModel.add(new LinearElasticConstModel());
 
 		// ------------------------------------
 

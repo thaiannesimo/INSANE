@@ -254,7 +254,7 @@ public class Kelvin3DTest extends TestCase {
 	public void testGetPlasticityFreeTermMatrix() {
 		
 		
-		IMatrix m = new IMatrix(fundSol.getPlasticityFreeTerm(matValues));
+		IMatrix m = new IMatrix(fundSol.getNonLinearFreeTermF(matValues));
 		
 		assertEquals("error", -0.490066, m.getElement(0, 0), 1E-4);	 
 		assertEquals("error", 0.0198675, m.getElement(0, 1), 1E-5);

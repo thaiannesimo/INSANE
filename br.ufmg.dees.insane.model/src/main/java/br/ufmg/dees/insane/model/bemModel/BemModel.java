@@ -27,14 +27,27 @@
 package br.ufmg.dees.insane.model.bemModel;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
+import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.model.bemModel.element.BemCell;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** A class representing a BEM model.
@@ -56,30 +69,83 @@ public class BemModel extends FemModel {
 
 	/** {@inheritDoc} */
 	public void init() {
+
 		this.initKeys();
 
 		ListIterator<Node> i = this.getNodesList().listIterator();
 		while (i.hasNext()) {
 			BemNode node = (BemNode) i.next();
-			node.clearDOFLables();	
+			node.clearDOFLables();
 
-			// Adding DOFs to, and initializing, internal nodes.
-			if (node.isInternal()) {
-				ArrayList<StringPointValues> nodalDOFlabels = this.getGlobalAnalysisModel().getDOFLabels(1);
-				StringPointValues newDOFs = new StringPointValues();
-				newDOFs = nodalDOFlabels.get(0);
-				node.init(newDOFs);
-			}
+			ArrayList<StringPointValues> nodalDOFlabels = this.getGlobalAnalysisModel().getDOFLabels(1);
+			StringPointValues newDOFs = new StringPointValues();
+			newDOFs = nodalDOFlabels.get(0);
+			node.init(newDOFs);
+
+			// Yet to see a nice place to put this initialization.
+			PrescribedDegeneration dgn = new PrescribedDegeneration();			
+			Material mat = this.getMaterialsList().get(0);
+			
+			
+			ConstitutiveModel cm = this.getConstitutiveModelsList().get(0);
+			AnalysisModel am = this.getGlobalAnalysisModel();
+			Representation rep = new Representation(cm, am);
+			
+			rep.setPreviousVariables(new HashMap<Object, Object>());
+
+			dgn.setRepresentation(rep);	
+			dgn.setMaterial(mat);
+			node.setDgn(dgn);
+
+			// Preparing the maps to save elements coefficients on the degeneration of
+			// the collocation point for future use.
+			// MAP1, KEY: "COEFFICIENTS" // MAP2, KEY: "ELEMENT LABEL" // MAP3, KEY: "MATRIX LABEL"  
+			HashMap<String, HashMap<String, IMatrix>> nodalMapOfCofficients = new HashMap<String, HashMap<String, IMatrix>>();
+			
+			ArrayList<IVector> nodalMapofDualInternalVariables = new ArrayList<IVector>();
+			ArrayList<IVector> nodalMapofStateInternalVariables = new ArrayList<IVector>();	
+			ArrayList<IVector> nodalMapofResidualDualInternalVariables = new ArrayList<IVector>();
+
+			node.getDgn().getRepresentation().setPreviousVariables("COEFFICIENTS", nodalMapOfCofficients);
+			node.getDgn().getRepresentation().setPreviousVariables("STRESSES", nodalMapofDualInternalVariables);
+			node.getDgn().getRepresentation().setPreviousVariables("STRAINS", nodalMapofStateInternalVariables);
+			node.getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", nodalMapofResidualDualInternalVariables);
 
 		}
 
 		ListIterator<Element> j = this.getElementsList().listIterator();
 		while (j.hasNext()) {
 			Element elem = j.next();
+			
+			// Yet to see a nice place to put this initialization.
+			int sizes = 0;
+			if (elem instanceof BemElement) {
+				sizes = elem.getAnalysisModel().getNumberOfDOF(1);
+			} else if (elem instanceof BemCell) {
+				sizes = elem.getAnalysisModel().getNumberOfDualInternalVariables();
+			}
+
 			elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
 			elem.setMyProblemDriver(this.getProblemDriver());
-			elem.init();
+
+
+			// initiating the two ELEMENTNODE needed keys for BEM analysis.
+
+			for (int n = 0; n < elem.getIncidence().size(); n++) {				
+				ElementNode elmnode = elem.getIncidence().get(n);				
+				DoublePointValues dualVar = new DoublePointValues();
+				IntPointValues  equations = new IntPointValues();
+
+				for (int k = 0; k < sizes; k++) {
+					dualVar.addPointValue(0.0);
+					equations.addPointValue(0);					
+				}				
+				elmnode.getElementNodeValues().put(ElementNode.EQUATIONS, equations);
+				elmnode.getElementNodeValues().put(ElementNode.DUAL_VARIABLE, dualVar);			
+
+			}
 		}
+
 	}
 
 	/** {@inheritDoc} */
@@ -94,10 +160,43 @@ public class BemModel extends FemModel {
 		((BemProblemDriver) this.getProblemDriver()).setFundamentalSolution(a);		
 	}
 
+	/** {@inheritDoc} */
+
+	public int getElementsListSize() {
+
+		int size = 0;
+
+		ListIterator<Element> elements = this.getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+			if (element instanceof BemElement) {
+				size++;
+			}
+		}
+
+		return size;		
+	}
+
+	/** {@inheritDoc} */
+
+	public int getCellssListSize() {
+
+		int size = 0;
+
+		ListIterator<Element> elements = this.getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+			if (element instanceof BemCell) {
+				size++;
+			}
+		}
+
+		return size;		
+	}
+
 }
 
 
-	
-	
 
-	
+
+

@@ -73,7 +73,7 @@ public class BemPlaneAnalysisModel extends BemAnalysisModel {
 
 	/** {@inheritDoc}*/
 	@Override
-	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
+	public double getElementJacobianTransformation(IMatrix dl, IMatrix cN) {
 		
 		IMatrix jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
 		jacobian.mul(dl, cN);
@@ -84,6 +84,18 @@ public class BemPlaneAnalysisModel extends BemAnalysisModel {
 		}
 
 		return Math.sqrt(j);
+	}
+	
+	/** {@inheritDoc}*/
+	@Override
+	public double getCellJacobianTransformation(IMatrix dl, IMatrix cN) {
+		
+		IMatrix jacobian = new IMatrix(2, 2);
+		jacobian.setZero();
+		jacobian.mul(dl, cN);
+		double detJ = jacobian.determinantLU();
+		return detJ;
+		
 	}
 	
 	/** {@inheritDoc}*/

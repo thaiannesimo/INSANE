@@ -44,7 +44,7 @@ public class BemPlaneStrain extends BemPlaneAnalysisModel {
 	/** {@inheritDoc}*/
 	@Override
 	public String getLabel() {
-		return "BemPlaneStrain_Line2D";
+		return "BemPlaneStrain";
 	}
 	
 	/** {@inheritDoc}*/
@@ -84,12 +84,6 @@ public class BemPlaneStrain extends BemPlaneAnalysisModel {
 	@Override
 	public int getNumberOfDOF(int n) {
 		return 2 * n;
-	}
-	
-	/** {@inheritDoc}*/
-	@Override
-	public int getDominion() {
-		return 2;
 	}
 	
 	@Override
@@ -143,7 +137,7 @@ public class BemPlaneStrain extends BemPlaneAnalysisModel {
 		mAklr.setElement(0, 1, n1n1 * n2 / c1);
 		mAklr.setElement(1, 1, n1 * (n1n1 * (2 * dNu - 2) + n2n2 * (2 * dNu - 1)) / c1);
 		mAklr.setElement(2, 1, n2n2 * n1 / c1);
-		mAklr.setElement(1, 1, n2 * (n1n1 * (2 * dNu - 2) + n2n2 * (2 * dNu - 1)) / c1);
+		mAklr.setElement(3, 1, n2 * (n1n1 * (2 * dNu - 2) + n2n2 * (2 * dNu - 1)) / c1);
 		
 		return mAklr;
 		
@@ -172,7 +166,7 @@ public class BemPlaneStrain extends BemPlaneAnalysisModel {
 		mBklr.setElement(0, 1,  n1 * (n1n1 * dNu + n2n2 * (dNu - 1)) / c1);
 		mBklr.setElement(1, 1,  n2 * (n1n1 * (2 - dNu) + n2n2 * (1 - dNu)) / c1);
 		mBklr.setElement(2, 1,  n2 * (n1n1 * dNu + n2n2 * (dNu - 1)) / c1);
-		mBklr.setElement(1, 1,  n1 * (n1n1 * (dNu - 1) + n2n2 * dNu) / c1);
+		mBklr.setElement(3, 1,  n1 * (n1n1 * (dNu - 1) + n2n2 * dNu) / c1);
 		
 		return mBklr;		
 	}

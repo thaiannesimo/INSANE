@@ -180,5 +180,15 @@ public class BemAnalysisModel extends AnalysisModel {
 	public IMatrix getDisplacementGradientMatrixBklr(double dJacobian, IVector vNormal, HashMap<String, Double> matValues) {
 		return null;		
 	}
+	
+	/** {@inheritDoc} */
+	public double getElementJacobianTransformation(IMatrix dl, IMatrix cN) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** {@inheritDoc} */
+	public double getCellJacobianTransformation(IMatrix dl, IMatrix cN) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 }
