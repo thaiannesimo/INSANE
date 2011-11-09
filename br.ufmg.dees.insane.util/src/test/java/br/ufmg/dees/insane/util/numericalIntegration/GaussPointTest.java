@@ -51,8 +51,10 @@ public class GaussPointTest extends TestCase {
 	 */
 	public void testGetCoord() {
 		assertEquals("ERROR!!", 0.0, gp.getCoord(0, 0), 0.0000000001);
-		assertEquals("ERROR!!", 0.9324695142, gp.getCoord(5, 3), 0.0000000001);
-		assertEquals("ERROR!!", 0.1834346425, gp.getCoord(7, 7), 0.0000000001);
+//		assertEquals("ERROR!!", 0.9324695142, gp.getCoord(5, 3), 0.0000000001);
+		assertEquals("ERROR!!", 0.9324695142, gp.getCoord(5, 5), 0.0000000001);
+		assertEquals("ERROR!!", 0.1834346425, gp.getCoord(7, 4), 0.0000000001);
+//		assertEquals("ERROR!!", 0.1834346425, gp.getCoord(7, 7), 0.0000000001);
 
 	}
 
@@ -61,8 +63,10 @@ public class GaussPointTest extends TestCase {
 	 */
 	public void testGetWeight() {
 		assertEquals("ERROR!!", 2.0, gp.getWeight(0, 0), 0.0000000001);
-		assertEquals("ERROR!!", 0.1713244924, gp.getWeight(5, 3), 0.0000000001);
-		assertEquals("ERROR!!", 0.3626837834, gp.getWeight(7, 7), 0.0000000001);
+//		assertEquals("ERROR!!", 0.1713244924, gp.getWeight(5, 3), 0.0000000001);
+		assertEquals("ERROR!!", 0.1713244924, gp.getWeight(5, 5), 0.0000000001);
+		assertEquals("ERROR!!", 0.3626837834, gp.getWeight(7, 4), 0.0000000001);
+//		assertEquals("ERROR!!", 0.3626837834, gp.getWeight(7, 7), 0.0000000001);
 	}
 	
 	/** 	 */	
