@@ -318,6 +318,7 @@ import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.GlobalLocal;
+import br.ufmg.dees.insane.solution.InfluenceLine;
 import br.ufmg.dees.insane.solution.ModalSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.ModeSuperposition;
@@ -508,7 +509,13 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 			fillCrackPropagationFromFile(fileName);
 			fillNonLinearConstitutiveModelFromFile(fileName);
 		}
-		fillLoadingsFromFile(fileName);
+		
+		if(!(solution instanceof InfluenceLine)){
+			fillLoadingsFromFile(fileName);
+		} else{
+			fillInfluenceLineLoadingsFromFile(fileName);
+		}
+		
 		if (model instanceof GFemModel) {
 			fillRestraintsFromFile(fileName);
 		}
@@ -546,6 +553,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 			OMElement solElement = root.getFirstChildWithName(new QName(ns, "Solution"));
 			if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("SteadyState")) {
 				solution = new SteadyState();
+			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("InfluenceLine")) {
+				solution = new InfluenceLine();
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("StaticEquilibriumPath")) {
 				solution = new StaticEquilibriumPath();
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModalVibration")) {
@@ -940,6 +949,14 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					throw new Exception("Invalid Damping Type");
 				}
 			}
+			
+			// Read "<NumIncrements ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumIncrements"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				((InfluenceLine) solution).setNumIncrements(Integer.parseInt(text));
+			}
+			
 		} catch (Exception e) {
 			System.out.println("Error loading Solution from file!");
 		}
@@ -5257,6 +5274,81 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		} catch (Exception e) {
 			System.out.println("Error fill loadings.");
 		}
+	}
+	
+	/**
+	 * This method fill the loadings.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillInfluenceLineLoadingsFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		Node node;
+
+		Element elm;
+
+		FEMLoading load  = new FEMLoading();
+
+		LoadCombination loadComb;
+
+		ScalarFunction scalarFunction;
+
+		LoadCase loadCas;
+
+		PointLoad ptLoad;
+
+		ElementLoad elmLoad;
+
+		//ArrayList<FEMLoading> loadings = new ArrayList<FEMLoading>();
+		
+		int cont=1;
+		int nInc = ((InfluenceLine) solution).getNumIncrements();
+		for (int i = 0; i < model.getElementsList().size(); i++) {
+			FrameElement e = (FrameElement) model.getElementsList().get(i);
+			
+			double length = e.getLength();
+			double delta = (double) (length / nInc);
+
+			for (int j = 0; j < (nInc + 1); j++) {
+				load = new FEMLoading();
+				load.setLabel("loading-" + cont);
+				
+				PointLoad pL = new PointLoad();
+				double x = (double) ((j) * delta);
+				double y = 0.0;
+				double z = 0.0;
+				pL.setCoord(new IPoint3d(x, y, z));
+				
+				DoublePointValues dpv = new DoublePointValues();
+				dpv.addPointValue(0.0);
+				dpv.addPointValue(-1.0);
+				dpv.addPointValue(0.0);
+				pL.setLoad(dpv);
+				
+				load.addPointLoad(e, pL);
+				
+				model.add(load);
+				cont++;
+			}
+			
+		}
+		
+		scalarFunction = new ConstantFunction();
+		scalarFunction.setAmplitude(1.0);
+		model.add(scalarFunction);
+		
+		for (int i = 0; i < (cont - 1); i++) {
+			LoadCombination lC = new LoadCombination();
+			lC.setLabel("LoadingCombination-" + (i + 1));
+			LoadCase loadCase = new LoadCase();
+			loadCase.setLabel("loading-" + (i + 1));
+			loadCase.setIsIncremental(true);
+			loadCase.setScalarFunction(scalarFunction);
+			lC.add(loadCase);
+			model.add(lC);
+		}
+				
 	}
 	
 	/**

@@ -20,6 +20,7 @@
 	<xs:element name="Solution">
 	        <xs:complexType>
 	            <xs:all>
+					<xs:element minOccurs="0" ref="NumIncrements"/>
 	                <xs:element minOccurs="0" ref="NumMaxSteps"/>
 	                <xs:element minOccurs="0" ref="PrintSteps"/>
 	                <xs:element minOccurs="0" ref="Step"/>
@@ -52,6 +53,7 @@
 	        </xs:complexType>
 	    </xs:element>
 	    <xs:element name="NumMaxSteps" type="xs:integer"/>
+		<xs:element name="NumIncrements" type="xs:integer"/>
 	    <xs:element name="PrintSteps" type="xs:integer"/>
 	    <xs:element name="Step">
 	        <xs:complexType>
@@ -843,12 +845,14 @@
             	<xs:element minOccurs="0" ref="IntVarLabels"/>
             	<xs:element minOccurs="0" ref="DualIntVarLabels"/>
 				<xs:element minOccurs="0" ref="DamageVarLabels"/>
+				<xs:element minOccurs="0" ref="EquivalentStrainLabels"/>
             </xs:all>
         </xs:complexType>
     </xs:element>
     <xs:element name="IntVarLabels" type="xs:string"/>
     <xs:element name="DualIntVarLabels" type="xs:string"/>
 	<xs:element name="DamageVarLabels" type="xs:string"/>
+	<xs:element name="EquivalentStrainLabels" type="xs:string"/>
     <xs:element name="ElmDegenerations" type="xs:string"/>
 
     <xs:element name="ElmDegenerationList">
@@ -864,6 +868,8 @@
                 <xs:element ref="IPCoord"/>
                 <xs:element ref="GeneralizedStrains"/>
                 <xs:element ref="GeneralizedStresses"/>
+				<xs:element ref="Damage"/>
+				<xs:element ref="EquivalentStrain"/>
                 <xs:element ref="TemperatureGradient"/>
                 <xs:element ref="ThermalFlux"/>
                 <xs:element ref="MPIntVarLabels"/>
@@ -876,6 +882,8 @@
     <xs:element name="IPCoord" type="xs:string"/>
     <xs:element name="GeneralizedStrains" type="xs:string"/>
     <xs:element name="GeneralizedStresses" type="xs:string"/>
+	<xs:element name="Damage" type="xs:string"/>
+	<xs:element name="EquivalentStrain" type="xs:string"/>
     <xs:element name="TemperatureGradient" type="xs:string"/>
     <xs:element name="MPIntVarLabels" type="xs:string"/>
     <xs:element name="MPDualIntVarLabels" type="xs:string"/>
@@ -908,6 +916,7 @@
            		<xs:element minOccurs="0" ref="NodalGeneralizedStrains"/>
                 <xs:element minOccurs="0" ref="NodalGeneralizedStresses"/>
 				<xs:element minOccurs="0" ref="NodalDamage"/>
+				<xs:element minOccurs="0" ref="NodalEquivalentStrain"/>
                 <xs:element minOccurs="0" ref="NodalTemperatureGradient"/>
                 <xs:element minOccurs="0" ref="NodalThermalFlux"/>
             </xs:all>
@@ -918,6 +927,7 @@
     <xs:element name="NodalGeneralizedStrains" type="xs:string"/>
     <xs:element name="NodalGeneralizedStresses" type="xs:string"/>
 	<xs:element name="NodalDamage" type="xs:string"/>
+	<xs:element name="NodalEquivalentStrain" type="xs:string"/>
     <xs:element name="NodalTemperatureGradient" type="xs:string"/>
     <xs:element name="NodalThermalFlux" type="xs:string"/>
     

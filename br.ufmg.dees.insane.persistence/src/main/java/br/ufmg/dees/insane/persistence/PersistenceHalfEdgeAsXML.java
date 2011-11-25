@@ -275,6 +275,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 			// Read "<Solution ...>"
 			OMElement solElement = root.getFirstChildWithName(new QName(ns, "Solution"));
 			if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("SteadyState")) {
+				heModel.setValue("Solution", "InfluenceLine");
+			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("InfluenceLine")) {
 				heModel.setValue("Solution", "SteadyState");
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("StaticEquilibriumPath")) {
 				heModel.setValue("Solution", "StaticEquilibriumPath");
@@ -624,9 +626,6 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 				text = xmlElement.getText().trim();
 				ProblemDriver probDriver = ProblemDriver.createInstance(text);
 				heModel.setValue("ProblemDriver", probDriver.getLabel());
-				if (probDriver == null) {
-					throw new Exception("Invalid ProblemDriver");
-				}
 			} // end of if (!(xmlElement==null))
 		} catch (Exception e) {
 			System.out.println("Error fill Problem Driver!");
@@ -847,7 +846,6 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
 	 */
-	@SuppressWarnings("unchecked")
 	public void fillNodesListFromFile(String fileName, OMElement root, String ns) throws Exception {
 		Vertex vertex;
 		IPoint3d coord;
@@ -3168,6 +3166,13 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 						solid.getValues().put("DegenerationsPoints", gaussPoints);
 					} // end of each Element
 
+					
+					
+					//
+					//
+					//  Drawing The Efforts Diagrams
+					//
+					//
 					//computing diagrams for framed elements
 					if (solid.getValue("AnalysisModel").equals("Grid") ||
 						solid.getValue("AnalysisModel").equals("Beam") ||
@@ -3209,9 +3214,11 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								solid.setValue("DeformedShape", deformed);
 						}
 					}
+					
 					solidsList.add(solid);
 
 				} // end of while (ElementListIter.hasNext())
+				
 				this.heModel.setSolidList(solidsList);
 
 				// Smoothing node internal variables and dual variables by node average.
