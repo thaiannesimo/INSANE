@@ -1428,7 +1428,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 * 
 	 */
 	public void setProblemDriver() {
-		if (this.problemDriver.getLabel().equals("GFemParametric")) { //changing from simple shape to enriched shape
+		if (this.problemDriver.getLabel().equals("GFemParametric")||this.problemDriver.getLabel().equals("GFEMPhysicallyNonLinear")) { //changing from simple shape to enriched shape
 			Shape oldShape = this.getShape(); //store the old shape
 			Shape newShape = new EnrichedShape(); //make the new shape (now the shape is enriched)
 			newShape.setOriginalShape(oldShape); //store the old shape into the enrichedShape (will be important to construct the shapeFuction)

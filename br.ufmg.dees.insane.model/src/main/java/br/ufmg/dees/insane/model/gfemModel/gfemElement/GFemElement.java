@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 /**
  * A class representing a generalized finite element method.
  *
- * @author Felício Barros, Phillipe Alves, Roque Pitangueira
+ * @author Felï¿½cio Barros, Phillipe Alves, Roque Pitangueira
  * @since October 2010
  */
 public class GFemElement extends ParametricElement {
@@ -119,7 +119,7 @@ public class GFemElement extends ParametricElement {
 	 */
 	public double[] getStateVariables() {
 		double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
-		ListIterator<ElementNode> nodes = elm.getIncidence().listIterator();
+		ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
 		int j = 0;
 		while (nodes.hasNext()) {
 			int k = 0;
@@ -569,7 +569,7 @@ public class GFemElement extends ParametricElement {
 	 * @throws Exception An Exception can be thrown
 	 */
 	public IVector getF() throws Exception {
-		return this.elm.getF();
+		return this.getProblemDriver().getF(this);
 	}
 
 	/**
@@ -580,7 +580,7 @@ public class GFemElement extends ParametricElement {
 	 *         coords.
 	 */
 	public IMatrix getIncrementalA() {
-		return this.elm.getIncrementalA();
+		return this.getProblemDriver().getIncrementalA(this);
 	}
 
 	/**
@@ -603,7 +603,7 @@ public class GFemElement extends ParametricElement {
 	 * @throws Exception An Exception can be thrown
 	 */
 	public IMatrix getIncrementalC() throws Exception {
-		return this.elm.getIncrementalC();
+		return this.elm.getProblemDriver().getIncrementalC(this);
 	}
 
 	/**
@@ -1136,11 +1136,11 @@ public class GFemElement extends ParametricElement {
 		return this.elm.getProblemDriver().getRpm(this);
 	}
 	
-	public ParametricElement getElm() {
+	public ParametricElement getElement() {
 		return elm;
 	}
 
-	public void setElm(ParametricElement elm) {
+	public void setElement(ParametricElement elm) {
 		this.elm = elm;
 	}
 

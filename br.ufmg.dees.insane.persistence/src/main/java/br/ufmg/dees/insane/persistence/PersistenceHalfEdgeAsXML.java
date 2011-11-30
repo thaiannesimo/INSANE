@@ -246,6 +246,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 					heModel.setId("MfreeModel");
 				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("XFemModel")) {
 					heModel.setId("XFemModel");
+				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("GFemModel")) {
+					heModel.setId("GFemModel");
 				} else {
 					throw new Exception("Invalid Model Class");
 				}
@@ -753,6 +755,10 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 					heModel.setValue("GlobalAnalysisModel", "PlaneStress");
 					PlaneStress anl = new PlaneStress();
 					this.dofLabels = anl.getDOFLabels();
+				} else if (text.equals("GFemPlaneStress")) {
+					heModel.setValue("GlobalAnalysisModel", "GFemPlaneStress");
+					PlaneStress anl = new PlaneStress();
+					this.dofLabels = anl.getDOFLabels();
 				} else if (text.equals("PlaneStressMicroplane")) {
 					heModel.setValue("GlobalAnalysisModel", "PlaneStressMicroplane");
 					PlaneStressMicroplane anl = new PlaneStressMicroplane();
@@ -910,6 +916,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 										String s = stk.nextToken();
 										dof.addPointValue(s);
 									}
+									this.dofLabels = dof;
 									vertex.setValue(Node.DOF_LABELS, dof);
 								} // end of Read "<DOFLabels ...>"
 

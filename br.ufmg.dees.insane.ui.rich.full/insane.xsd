@@ -20,7 +20,7 @@
 	<xs:element name="Solution">
 	        <xs:complexType>
 	            <xs:all>
-					<xs:element minOccurs="0" ref="NumIncrements"/>
+			<xs:element minOccurs="0" ref="NumIncrements"/>
 	                <xs:element minOccurs="0" ref="NumMaxSteps"/>
 	                <xs:element minOccurs="0" ref="PrintSteps"/>
 	                <xs:element minOccurs="0" ref="Step"/>
@@ -41,7 +41,7 @@
                 	<xs:element minOccurs="0" ref="IterationMethod"/>
                 	<xs:element minOccurs="0" ref="NumMaxIterations"/>
                 	<xs:element minOccurs="0" ref="ConvergenceType"/>
-					<xs:element minOccurs="0" ref="EquilibriumType"/>
+			<xs:element minOccurs="0" ref="EquilibriumType"/>
                 	<xs:element minOccurs="0" ref="Tolerance"/>
                 	<xs:element minOccurs="0" ref="IncrementalFactor"/>
                 	<xs:element minOccurs="0" ref="IterationControl"/>
@@ -1338,6 +1338,7 @@
     <xs:element name="RestraintCase">
         <xs:complexType>
             <xs:attribute name="restraints" type="xs:string" use="required"/>
+
             <xs:attribute name="inc" type="xs:boolean" use="required"/>
             <xs:attribute name="scalarFunction" type="xs:string" use="required"/>
         </xs:complexType>

@@ -241,6 +241,7 @@ import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.problemDriver.GFEMPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.shape.BFS;
 import br.ufmg.dees.insane.model.femModel.shape.CKZ;
@@ -4280,7 +4281,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							throw new Exception("Invalid Element Class");
 						}
 						
-					    if (this.getModel().getProblemDriver() instanceof GFemParametric) {
+					    if (this.getModel().getProblemDriver() instanceof GFemParametric || this.getModel().getProblemDriver() instanceof GFEMPhysicallyNonLinear) {
 							Element oldElm = elm;
 							elm = new GFemElement();
 							elm.setParametricElm(oldElm);
@@ -8551,7 +8552,15 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				if (elm instanceof FrameElement) {
 					elmElement.addAttribute("class", "" + elm.getClass().getSimpleName(), null);
 				} else {
-					elmElement.addAttribute("class", "" + elm.getClass().getSuperclass().getSimpleName() + "." + elm.getClass().getSimpleName() + "." + elm.getShape().getClass().getSimpleName(), null);
+					String auxShape = elm.getShape().getClass().getSimpleName();
+					String auxElm = elm.getClass().getSimpleName();
+					if(model instanceof GFemModel){
+						auxShape = elm.getShape().getOriginalShape().getClass().getSimpleName();
+						auxElm = ((GFemElement)elm).getElement().getClass().getSimpleName();
+						
+					}
+					String s = elm.getClass().getSuperclass().getSimpleName() + "." + auxElm + "." + auxShape;
+					elmElement.addAttribute("class", ""+s, null);
 				}
 				elmElement.addAttribute("label", "" + elm.getLabel(), null);
 				elmElementList.addChild(elmElement);
@@ -8650,16 +8659,16 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					// //&& !(elm.getAnalysisModel() instanceof MZCKirchhoffPlate) &&
 					// !(elm.getAnalysisModel() instanceof ReissnerMindlinPlate)
 					//				) {
-					if (model instanceof MfreeModel) {
+					if (model instanceof MfreeModel || model instanceof GFemModel) {
 						intVar = elm.getNodalPointInternalVariables();
 						intDualVar = elm.getNodalPointDualInternalVariables();
 					} else {
 						intVar = elm.getExtrapolatedNodalPointInternalVariables();
 						intDualVar = elm.getExtrapolatedNodalPointDualInternalVariables();
 					}
-					if(elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)){
-						intDamageVar = elm.getExtrapolatedNodalPointDamageVariables();
-					}
+//					if(elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)){
+//						intDamageVar = elm.getExtrapolatedNodalPointDamageVariables();
+//					}
 				} else {
 					intVar = elm.getNodalPointInternalVariables();
 					intDualVar = elm.getNodalPointDualInternalVariables();
