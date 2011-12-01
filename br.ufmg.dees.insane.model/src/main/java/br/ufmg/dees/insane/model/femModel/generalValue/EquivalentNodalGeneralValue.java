@@ -126,19 +126,19 @@ public abstract class EquivalentNodalGeneralValue {
 			ncol = iO;
 		}
 		
-		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && ((((GFemElement) this.element).getElm()) instanceof Quadrilateral)) || ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)))) {
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && ((((GFemElement) this.element).getElement()) instanceof Quadrilateral)) || ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Hexahedral)))) {
 			nrowns = 2;
 			ncol = iO * iO;
 		}
-		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Triangular)) {
 		 	nrowns = 2;
 		 	ncol = iO;
 		}
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm()instanceof Hexahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement()instanceof Hexahedral)) {
 			nrowns = 3;
 			ncol = iO * iO * iO;
 		}
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Tetrahedral)) {
 			nrowns = 3;
 			ncol = iO;
 		}
@@ -158,7 +158,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 
-		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Quadrilateral)) || (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral))) {
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Quadrilateral)) || (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Hexahedral))) {
 			IntegrationPoint ip = new GaussPoint();
 			int cont = 0;
 			for (int m = 0; m < (iO); m++) {
@@ -178,7 +178,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 
-		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Triangular)) {
 		 	IntegrationPoint ip = new AreaGaussPoint();
 		 	for (int m = 0; m < (iO); m++) {
 		 		ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 3 * m));
@@ -190,7 +190,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 		
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Hexahedral)) {
 			IntegrationPoint ip = new GaussPoint();
 			int cont = 0;
 			for (int m = 0; m < (iO); m++) {
@@ -216,7 +216,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}			
 		}
 		
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Tetrahedral)) {
 			IntegrationPoint ip = new VolumeGaussPoint();
 			for (int m = 0; m < (iO); m++) {
 				ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 4 * m));
@@ -297,19 +297,19 @@ public abstract class EquivalentNodalGeneralValue {
 			ncol = iO;
 		}
 		
-		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && ((((GFemElement) this.element).getElm()) instanceof Quadrilateral)) || ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Hexahedral)))) {
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && ((((GFemElement) this.element).getElement()) instanceof Quadrilateral)) || ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElement() instanceof Hexahedral)))) {
 			nrowns = 2;
 			ncol = iO * iO;
 		}
-		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElement() instanceof Triangular)) {
 		 	nrowns = 2;
 		 	ncol = iO;
 		}
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Hexahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElement() instanceof Hexahedral)) {
 			nrowns = 3;
 			ncol = iO * iO * iO;
 		}
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElement() instanceof Tetrahedral)) {
 			nrowns = 3;
 			ncol = iO;
 		}
@@ -329,7 +329,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 
-		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Quadrilateral)) || (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Hexahedral))) {
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElement() instanceof Quadrilateral)) || (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElement() instanceof Hexahedral))) {
 			IntegrationPoint ip = new GaussPoint();
 			int cont = 0;
 			for (int m = 0; m < (iO); m++) {
@@ -349,7 +349,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 
-		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElement() instanceof Triangular)) {
 		 	IntegrationPoint ip = new AreaGaussPoint();
 		 	for (int m = 0; m < (iO); m++) {
 		 		ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 3 * m));
@@ -361,7 +361,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 		
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Hexahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElement() instanceof Hexahedral)) {
 			IntegrationPoint ip = new GaussPoint();
 			int cont = 0;
 			for (int m = 0; m < (iO); m++) {
@@ -387,7 +387,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}			
 		}
 		
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElement() instanceof Tetrahedral)) {
 			IntegrationPoint ip = new VolumeGaussPoint();
 			for (int m = 0; m < (iO); m++) {
 				ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 4 * m));
@@ -463,7 +463,7 @@ public abstract class EquivalentNodalGeneralValue {
 //				j *= this.getAxisymmetricFactor(naturalCoords);
 //			}
 //					
-//			if (((GFemElement) this.element).getElm() instanceof Tetrahedral) {
+//			if (((GFemElement) this.element).getElement() instanceof Tetrahedral) {
 //				j = j / 6;
 //			}	
 			
@@ -680,19 +680,19 @@ public abstract class EquivalentNodalGeneralValue {
 			ncol = iO;
 		}
 		
-		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && ((((GFemElement) this.element).getElm()) instanceof Quadrilateral)) || ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)))) {
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && ((((GFemElement) this.element).getElement()) instanceof Quadrilateral)) || ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Hexahedral)))) {
 			nrowns = 2;
 			ncol = iO * iO;
 		}
-		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Triangular)) {
 		 	nrowns = 2;
 		 	ncol = iO;
 		}
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Hexahedral)) {
 			nrowns = 3;
 			ncol = iO * iO * iO;
 		}
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Tetrahedral)) {
 			nrowns = 3;
 			ncol = iO;
 		}
@@ -712,7 +712,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 
-		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Quadrilateral)) || (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral))) {
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Quadrilateral)) || (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Hexahedral))) {
 			IntegrationPoint ip = new GaussPoint();
 			int cont = 0;
 			for (int m = 0; m < (iO); m++) {
@@ -732,7 +732,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 
-		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Triangular)) {
 		 	IntegrationPoint ip = new AreaGaussPoint();
 		 	for (int m = 0; m < (iO); m++) {
 		 		ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 3 * m));
@@ -744,7 +744,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 		
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Hexahedral)) {
 			IntegrationPoint ip = new GaussPoint();
 			int cont = 0;
 			for (int m = 0; m < (iO); m++) {
@@ -770,7 +770,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}			
 		}
 		
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Tetrahedral)) {
 			IntegrationPoint ip = new VolumeGaussPoint();
 			for (int m = 0; m < (iO); m++) {
 				ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 4 * m));
