@@ -20,7 +20,11 @@
 	<xs:element name="Solution">
 	        <xs:complexType>
 	            <xs:all>
-			<xs:element minOccurs="0" ref="NumIncrements"/>
+			        <xs:element minOccurs="0" ref="Increment"/>
+					<xs:element minOccurs="0" ref="LoadingPath"/>
+					<xs:element minOccurs="0" ref="ElementSectionsList"/>
+					<xs:element minOccurs="0" ref="ElementSections"/>
+					<xs:element minOccurs="0" ref="PositionSections"/>
 	                <xs:element minOccurs="0" ref="NumMaxSteps"/>
 	                <xs:element minOccurs="0" ref="PrintSteps"/>
 	                <xs:element minOccurs="0" ref="Step"/>
@@ -41,7 +45,7 @@
                 	<xs:element minOccurs="0" ref="IterationMethod"/>
                 	<xs:element minOccurs="0" ref="NumMaxIterations"/>
                 	<xs:element minOccurs="0" ref="ConvergenceType"/>
-			<xs:element minOccurs="0" ref="EquilibriumType"/>
+					<xs:element minOccurs="0" ref="EquilibriumType"/>
                 	<xs:element minOccurs="0" ref="Tolerance"/>
                 	<xs:element minOccurs="0" ref="IncrementalFactor"/>
                 	<xs:element minOccurs="0" ref="IterationControl"/>
@@ -52,8 +56,29 @@
 	            <xs:attribute name="class" type="xs:NCName" use="required"/>
 	        </xs:complexType>
 	    </xs:element>
-	    <xs:element name="NumMaxSteps" type="xs:integer"/>
-		<xs:element name="NumIncrements" type="xs:integer"/>
+		
+		<xs:element name="Increment" type="xs:double"/>
+		<xs:element name="LoadingPath" type="xs:string"/>
+		
+		<xs:element name="ElementSectionsList">
+	        <xs:complexType>
+	            <xs:sequence>
+			        <xs:element minOccurs="0" maxOccurs="unbounded" ref="ElementSections"/>	
+	            </xs:sequence>
+	        </xs:complexType>
+	    </xs:element>
+		
+		<xs:element name="ElementSections">
+	        <xs:complexType>
+	            <xs:all>
+			        <xs:element minOccurs="0" ref="PositionSections"/>	
+	            </xs:all>
+	            <xs:attribute name="elmLabel" type="xs:string" use="required"/>
+	        </xs:complexType>
+	    </xs:element>
+		
+		<xs:element name="PositionSections" type="xs:string"/>
+		<xs:element name="NumMaxSteps" type="xs:integer"/>
 	    <xs:element name="PrintSteps" type="xs:integer"/>
 	    <xs:element name="Step">
 	        <xs:complexType>

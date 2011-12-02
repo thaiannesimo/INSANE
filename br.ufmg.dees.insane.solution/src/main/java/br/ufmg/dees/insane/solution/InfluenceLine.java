@@ -26,40 +26,54 @@
 package br.ufmg.dees.insane.solution;
 
 import java.io.Serializable;
+import java.util.HashMap;
 import java.util.Observer;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+
 /**
  * A class representing a Linear Solver.
- * @author 
- * @since 
+ * 
+ * @author
+ * @since
  */
 
 public class InfluenceLine extends SteadyState implements Observer, Serializable {
-	
-	private static final long serialVersionUID = 1L;
-	
-//	// *****************************************************
-//	private LinearEquationSystems sel = new LinearEquationSystems();
-//	private Assembler assembler;
-//	private LoadCombination loadCombination;
-//	private int solverType;
 
-	private int numSections;	//número de posições que a carga vai ocupar em toda a estrutura (calculado)
-	private int numIncrements;	//em quantas vezes cada elemento será dividido, dado pelo usuário 
-	private IVector positions;	//vetor que guarda as posições da carga móvel		
-	private IVector dx;
+	private static final long serialVersionUID = 1L;
+
+	private String[] loadingPath; 
+
+	private double increment; 
 	
+	private HashMap<String,double[]> sectionsMap = new HashMap<String,double[]>();
+
 	public InfluenceLine() {
 
 	}
 
-	public void setNumIncrements(int a) {
-		this.numIncrements = a;
+	public void setIncrement(double a) {
+		this.increment = a;
 	}
 
-	public int getNumIncrements() {
-		return this.numIncrements;
+	public double getIncrement() {
+		return this.increment;
+	}
+	
+	public String[] getLoadingPath() {
+		return loadingPath;
 	}
 
+	public void setLoadingPath(String[] loadingPath) {
+		this.loadingPath = loadingPath;
+	}
+
+	public HashMap<String, double[]> getSectionsMap() {
+		return sectionsMap;
+	}
+
+	public void setSectionsMap(HashMap<String, double[]> sectionsMap) {
+		this.sectionsMap = sectionsMap;
+	}
+	
 }

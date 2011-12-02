@@ -951,13 +951,53 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				}
 			}
 			
-			// Read "<NumIncrements ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumIncrements"));
+			// Read "<Increment ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "Increment"));
 			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
-				((InfluenceLine) solution).setNumIncrements(Integer.parseInt(text));
+				((InfluenceLine) solution).setIncrement(Double.parseDouble(text));
 			}
 			
+			// Read "<LoadingPath ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "LoadingPath"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				StringTokenizer stk = new StringTokenizer(text, " ");
+				int cont = stk.countTokens();
+				String[] loadingPath = new String[cont];
+				for (int i = 0; i < cont; i++) {
+					loadingPath[i] = stk.nextToken();
+				}
+				((InfluenceLine) solution).setLoadingPath(loadingPath);
+			}
+			
+			// Read "<ElementSectionsList ...>"
+			OMElement elmSectionsListElement = solElement.getFirstChildWithName(new QName(ns, "ElementSectionsList"));
+			if (!(elmSectionsListElement == null)) {
+				HashMap<String,double[]> sectionsMap = new HashMap<String,double[]>();
+				Iterator<OMElement> sectionsListIter = elmSectionsListElement.getChildElements();
+				while (sectionsListIter.hasNext()) {
+					// Read "<ElementSections ...>"
+					OMElement elmSectionsElement = sectionsListIter.next();
+					if (!(elmSectionsElement == null)) {
+						String label = elmSectionsElement.getAttributeValue(new QName(null, "elmLabel")).trim();
+						
+						OMElement positionSectionsElement = elmSectionsElement.getFirstChildWithName(new QName(ns, "PositionSections"));
+						if (!(positionSectionsElement == null)) {
+							text = positionSectionsElement.getText().trim();
+							StringTokenizer stk = new StringTokenizer(text, " ");
+							int cont = stk.countTokens();
+							double[] positionSections = new double[cont];
+							for (int i = 0; i < cont; i++) {
+								positionSections[i] = Double.parseDouble(stk.nextToken());
+							}
+							sectionsMap.put(label, positionSections);
+						}
+					}
+				}
+				((InfluenceLine) solution).setSectionsMap(sectionsMap);
+			}
+
 		} catch (Exception e) {
 			System.out.println("Error loading Solution from file!");
 		}
@@ -5304,22 +5344,42 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		//ArrayList<FEMLoading> loadings = new ArrayList<FEMLoading>();
 		
 		int cont=1;
-		int nInc = ((InfluenceLine) solution).getNumIncrements();
-		for (int i = 0; i < model.getElementsList().size(); i++) {
-			FrameElement e = (FrameElement) model.getElementsList().get(i);
+		double dx = ((InfluenceLine) solution).getIncrement();
+		//int nInc = ((InfluenceLine) solution).getIncrement();
+		for (int i = 0; i < ((InfluenceLine) solution).getLoadingPath().length; i++) {
+			String barLabel = ((InfluenceLine) solution).getLoadingPath()[i];
+			FrameElement e = (FrameElement) model.getElement(barLabel);
 			
 			double length = e.getLength();
-			double delta = (double) (length / nInc);
+			int nInc = (int) (length / dx);
 
-			for (int j = 0; j < (nInc + 1); j++) {
+			int secCont = 0;
+			for (int j = 0; j <= nInc; j++) {
 				load = new FEMLoading();
 				load.setLabel("loading-" + cont);
 				
+				double[] sections = new double[1];
+				if(((InfluenceLine) solution).getSectionsMap().containsKey(barLabel)){
+					sections = ((InfluenceLine) solution).getSectionsMap().get(barLabel);
+				}
+				
 				PointLoad pL = new PointLoad();
-				double x = (double) ((j) * delta);
+				double x = (double) ((j) * dx);
 				double y = 0.0;
 				double z = 0.0;
-				pL.setCoord(new IPoint3d(x, y, z));
+				
+				if(x >= sections[secCont]){
+					pL.setCoord(new IPoint3d(sections[secCont], y, z));
+					if(x != sections[secCont]){
+						pL.setCoord(new IPoint3d(x, y, z));
+					}
+					secCont++;
+					if(secCont>(sections.length-1)){
+						secCont = (sections.length-1);
+					}
+				} else{
+					pL.setCoord(new IPoint3d(x, y, z));
+				}
 				
 				DoublePointValues dpv = new DoublePointValues();
 				dpv.addPointValue(0.0);
