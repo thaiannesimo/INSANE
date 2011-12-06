@@ -115,7 +115,6 @@ public class DiagramDraw extends Draw {
 
 			for (int i = 0; i < points.size(); i++) {
 				IPoint3d p = toGlobal(points.get(i));
-//				IPoint3d p = points.get(i);
 				gl.glVertex3d(p.getX(), p.getY(), p.getZ());
 			}
 

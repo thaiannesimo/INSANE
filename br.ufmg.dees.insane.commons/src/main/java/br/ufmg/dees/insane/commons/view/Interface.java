@@ -300,7 +300,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 		intFrame.setMaximizable(true);
 		intFrame.setClosable(true);
 		intFrame.pack();
-		intFrame.setSize(this.getWidth() - (this.toolPanelW.getWidth() + this.toolPanelE.getWidth() + 6), this.getHeight() - (this.jMenuBar.getHeight() + (this.toolPanelN.getHeight()) + 87));
+		intFrame.setSize(this.getWidth() - (this.toolPanelW.getWidth() + this.toolPanelE.getWidth() + 6), this.getHeight() - (this.jMenuBar.getHeight() + (this.toolPanelN.getHeight())));
 		intFrame.addInternalFrameListener(this);
 
 		desktop.add(intFrame);

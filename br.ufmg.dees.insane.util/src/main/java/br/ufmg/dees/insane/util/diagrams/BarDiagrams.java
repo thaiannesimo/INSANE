@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.util.diagrams;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -151,7 +152,6 @@ public abstract class BarDiagrams {
 		return this.initialPoint.distance(finalPoint);
 	}
 
-
 	/**
 	 * Returns a bar Force Diagrams.
 	 * @param inc The precision of the diagram related to the bar length (in percent)
@@ -178,24 +178,46 @@ public abstract class BarDiagrams {
 			IVector forces = this.getLocalSectionForces(x, initialForces, pointForces, lineForces);
 			// puts the forces at section x into the map according with the
 			// label
-			double min = forces.getElement(0);
-			double max = forces.getElement(0);
+//			double min = forces.getElement(0);
+//			double max = forces.getElement(0);
 			for (int j = 0; j < forces.getSize(); j++) {
-				IPoint3d pt = new IPoint3d(x, forces.getElement(j), 0.0);
+				double val = forces.getElement(j);
+				IPoint3d pt = new IPoint3d(x, val, 0.0);
 				ISequence seq = diagrams.get(labels[j]);
+//				if (val > max) {
+//					max = val;
+//				}
+//				if (val < min) {
+//					min = val;
+//				}
+//				seq.setMax(max);
+//				seq.setMin(min);
 				seq.add(pt);
-				if (forces.getElement(j) > max) {
-					max = forces.getElement(j);
-				}
-				if (forces.getElement(j) < min) {
-					min = forces.getElement(j);
-				}
-				seq.setMax(max);
-				seq.setMin(min);
-				diagrams.get(labels[j]).add(pt);
 			}
 			x += dX;
 		}
+				
+		
+		Iterator<String> it = diagrams.keySet().iterator();
+		while(it.hasNext()){
+			String key = (String)it.next();
+			ISequence seq = diagrams.get(key);
+			ArrayList<IPoint3d> pl = (ArrayList<IPoint3d>)seq.getPointsList();
+			double max = seq.getPoint(0).getY();
+			double min = seq.getPoint(0).getY();;
+			for(int i=0;i<pl.size();i++){
+				double val = pl.get(i).getY();
+				if(val>max){
+					max = val;
+				}
+				if(val<min){
+					min = val;
+				}
+			}
+			seq.setMax(max);
+			seq.setMin(min);
+		}
+		
 		return diagrams;
 	}
 
