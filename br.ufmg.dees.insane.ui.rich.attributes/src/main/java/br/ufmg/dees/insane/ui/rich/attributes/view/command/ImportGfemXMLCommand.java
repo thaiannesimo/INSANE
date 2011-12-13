@@ -88,6 +88,17 @@ public class ImportGfemXMLCommand implements Command {
 			if (retVal == JFileChooser.APPROVE_OPTION) {
 				// Checks if the file exists and is readable
 				File file = fileChooser.getSelectedFile();
+				System.out.println(file.getAbsolutePath());
+				System.out.println(file.getName());
+				
+				
+				File file2 = fileChooser.getCurrentDirectory();
+				System.out.println(file2.getParent());
+				System.out.println(file2.getPath());
+				System.out.println(file2.getParentFile());
+				System.out.println(file2.getAbsolutePath());
+				System.out.println(file2.getName());
+				
 				if (file.exists() && file.isFile() && file.canRead()) {
 					validFile = true;
 				} else {

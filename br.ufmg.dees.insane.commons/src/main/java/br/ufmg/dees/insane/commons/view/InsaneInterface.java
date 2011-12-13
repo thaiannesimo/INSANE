@@ -109,6 +109,7 @@ public class InsaneInterface extends Interface {
 	private static CmdMenu itemFemBinaryFiles = new CmdMenu("Fem Model Binary File", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
 	private static CmdMenu itemPostpXMLFiles = new CmdMenu("Postp Model XML File", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
 	private static CmdMenu itemGfemXMLFiles = new CmdMenu("GFEM Model XML File", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
+	private static CmdMenu itemAnsysToInsaneFiles = new CmdMenu("Ansys Files To Attributes", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
 	private static CmdMenu itemImportSettings = new CmdMenu("Import Settings", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ImportSettings.gif")));
 	private final JMenu menuLoad = new JMenu("Load Data");
 	private static CmdMenu itemLoadFemBinFiles = new CmdMenu("...  Fem Model Binary Files", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
@@ -981,6 +982,7 @@ public class InsaneInterface extends Interface {
 		itemFemBinaryFiles.setText(bundle.getString("itmFemBinFiles"));
 		itemPostpXMLFiles.setText(bundle.getString("itmPostpXMLFiles"));
 		itemGfemXMLFiles.setText(bundle.getString("itmGfemXMLFiles"));
+		itemAnsysToInsaneFiles.setText(bundle.getString("itemAnsysToInsaneFiles"));
 		itemImportSettings.setText(bundle.getString("itmImportSettings"));
 		itemLoadFemBinFiles.setText(bundle.getString("itmLoadFemBinFiles"));
 		itemLoadPostpXMLFile.setText(bundle.getString("itmLoadPostpXMLFiles"));
@@ -1089,6 +1091,11 @@ public class InsaneInterface extends Interface {
 		itemGfemXMLFiles.removeListeners();
 		itemGfemXMLFiles.addActionListener(this);
 		itemGfemXMLFiles.setMnemonic(KeyEvent.VK_P);
+		
+		menuImport.add(itemAnsysToInsaneFiles);
+		itemAnsysToInsaneFiles.removeListeners();
+		itemAnsysToInsaneFiles.addActionListener(this);
+		itemAnsysToInsaneFiles.setMnemonic(KeyEvent.VK_A);
 
 		menuImport.addSeparator();
 
@@ -1719,6 +1726,14 @@ public class InsaneInterface extends Interface {
 
 	public CmdMenu getItemPlaneFrame() {
 		return itemPlaneFrame;
+	}
+
+	public CmdMenu getItemAnsysToInsaneFiles() {
+		return itemAnsysToInsaneFiles;
+	}
+
+	public void setItemAnsysToInsaneFiles(CmdMenu itemAnsysToInsaneFiles) {
+		InsaneInterface.itemAnsysToInsaneFiles = itemAnsysToInsaneFiles;
 	}
 
 }

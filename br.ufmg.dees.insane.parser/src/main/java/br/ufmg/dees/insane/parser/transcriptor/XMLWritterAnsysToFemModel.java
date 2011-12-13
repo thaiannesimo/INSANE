@@ -1,0 +1,145 @@
+package br.ufmg.dees.insane.parser.transcriptor;
+
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.PrintStream;
+
+import br.ufmg.dees.insane.parser.transcriptor.modelData.ElementTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.modelData.MaterialTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.modelData.NodeTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.modelData.SectionTranscription;
+import br.ufmg.dees.insane.parser.transcriptor.modelData.TranscriptionModel;
+
+public class XMLWritterAnsysToFemModel {
+
+	private TranscriptionModel model;
+	
+	private String fileName;
+	
+	public XMLWritterAnsysToFemModel(String fileName){
+		this.fileName = fileName;
+		this.model = new TranscriptionModel();
+	}
+	
+	public void fillXMLFromModelData() throws IOException{
+
+		String nomeArq = fileName;
+		File arquivodesaida = new File(nomeArq);
+		DataOutputStream fo = new DataOutputStream(new FileOutputStream(arquivodesaida));
+		PrintStream text = new PrintStream(fo);
+
+		text.println("<?xml version='1.0' encoding='utf-8'?>");
+		text.println("<Insane xmlns='http://www.dees.ufmg.br' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='http://www.dees.ufmg.br insane.xsd'>\n");
+		text.println("<Solution class='SteadyState'>");
+		text.println("</Solution>");
+		text.println();
+		text.println();
+
+		text.println("<Model class='"+model.getClasse()+"'>");
+		text.println("\t<ProblemDriver>"+model.getProblema()+"</ProblemDriver>");
+		text.println("\t<GlobalAnalysisModel>"+model.getAnalise()+"</GlobalAnalysisModel>");
+		text.println();
+
+		MaterialTranscription[] materiais = model.getMateriais();
+		text.println("\t<MaterialList>");
+		for (int i = 0; i < materiais.length; i++) {
+			text.println("\t\t<Material class='"+materiais[i].getClasse()+"' label='"+materiais[i].getId()+"'>");
+			text.println("\t\t\t<Elasticity>"+materiais[i].getE()+"</Elasticity>");
+			text.println("\t\t\t<Poisson>"+materiais[i].getN()+"</Poisson>");
+			text.println("\t\t\t<ShearModulus>"+materiais[i].getG()+"</ShearModulus>");
+			text.println("\t\t</Material>");
+		}
+		text.println("\t</MaterialList>");		
+		text.println();
+
+		
+		SectionTranscription[] secoes= model.getSecoes();
+		text.println("\t<DegenerationList>");
+		for (int i = 0; i < secoes.length; i++) {
+			text.println("\t\t<Degeneration class='"+secoes[i].getClasse()+"' label='"+secoes[i].getId()+"'>");
+			text.println("\t\t\t<Height>"+secoes[i].getH()+"</Height>");
+			text.println("\t\t\t<CSMaterial>"+secoes[i].getMat().getId()+"</CSMaterial>");
+			text.println("\t\t\t<Thickness>"+secoes[i].getT()+"</Thickness>");
+			text.println("\t\t</Degeneration>");
+		}		
+		text.println("\t</DegenerationList>");		
+		text.println();
+		
+		NodeTranscription[] nos = model.getNodes();
+		text.println("\t<NodeList>");
+		for (int i = 0; i < nos.length; i++) {
+			text.println("\t  <Node label='"+nos[i].getId()+"'>");
+			text.println("\t     <Coord>"+nos[i].printCoord()+"</Coord>");
+			text.println("\t     <NodeValues>");
+			text.println("\t       <DOFLabels>"+nos[i].grauLibFEM()+"</DOFLabels>");
+			text.println("\t       <Restraints>"+nos[i].printRestricao()+"</Restraints>");
+			text.println("\t     </NodeValues>");
+			text.println("\t  </Node>");
+		}
+		text.println("\t</NodeList>");		
+		text.println();
+
+		ElementTranscription[] elementos = model.getElementos();
+		text.println("\t<ElementList>");
+		for (int i = 0; i < elementos.length; i++) {
+			text.println("\t  <Element class='"+elementos[i].getClasse()+"' label='"+elementos[i].getId()+"'>");
+			text.println("\t     <Incidence>"+elementos[i].printInc()+"</Incidence>");
+			text.println("\t     <AnalysisModel>"+elementos[i].getMd().getAnalise()+"</AnalysisModel>");
+			text.println("\t     <ConstitutiveModel>"+elementos[i].getModConst()+"</ConstitutiveModel>");
+			text.println("\t     <ElmDegenerations>"+elementos[i].getSec().getId()+"</ElmDegenerations>");
+			text.println("\t  </Element>");
+		}
+		text.println("\t</ElementList>");
+		text.println();
+		text.println("</Model>");
+		text.println();
+
+		
+		
+		
+		
+//		text.println("\t<ScalarFunctions>");
+//		text.println("\t  <ScalarFunction type='ConstantFunction' label='Constant'>");
+//		text.println("\t     <Amplitude>"+1.0+"</Amplitude>");
+//		text.println("\t  </ScalarFunction>");
+//		text.println("\t</ScalarFunctions>");
+//		text.println();
+//
+//		if (nC == 0) {
+//			text.println("\t<LoadCombinations>");
+//			text.println("\t</LoadCombinations>");
+//			text.println();
+//		}
+//		else {
+//			LoadingTranscription[] carreg = model.getCar();
+//			text.println("\t<LoadCombinations>");
+//			text.println("\t  <LoadCombination label='1_PP'>");
+//			for (int i = 0; i < carreg.length; i++) {
+//				text.println("\t     <LoadCase loading='"+carreg[i].getId()+"' inc='false' scalarFunction='Constant' />");
+//			}
+//			text.println("\t  </LoadCombination>");
+//			text.println("\t</LoadCombinations>");
+//			text.println();
+//		}
+		text.println("</Insane>");
+	}
+
+	public TranscriptionModel getModel() {
+		return model;
+	}
+
+	public void setModel(TranscriptionModel model) {
+		this.model = model;
+	}
+
+	public String getFileName() {
+		return fileName;
+	}
+
+	public void setFileName(String fileName) {
+		this.fileName = fileName;
+	}
+
+}
