@@ -50,6 +50,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 
 /**
  * A class representing creation dialog on screen.<br>
@@ -61,7 +62,7 @@ public class InformationDialog extends JDialog {
 	private static final long serialVersionUID = 1L;
 
 	private final ResourceBundle bundle;
-	private GeneralInternalInterfaceAttributes intFrame;
+	private InternalInterfaceAttributes intFrame;
 	private ArrayList<Object> selection;
 	private JTabbedPane jTabbedPane;
 	private JScrollPane scroll;
@@ -76,7 +77,7 @@ public class InformationDialog extends JDialog {
 	 * @param parent The parent interface.
 	 * @param selection The objects selected.
 	 */
-	public InformationDialog(GeneralInternalInterfaceAttributes parent, ArrayList<Object> selection) {
+	public InformationDialog(InternalInterfaceAttributes parent, ArrayList<Object> selection) {
 		this.intFrame = parent;
 		this.selection = selection;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
@@ -276,7 +277,7 @@ public class InformationDialog extends JDialog {
 	 * The method returns the intFrame.
 	 * @return the intFrame
 	 */
-	public GeneralInternalInterfaceAttributes getIntFrame() {
+	public InternalInterfaceAttributes getIntFrame() {
 		return intFrame;
 	}
 
@@ -284,7 +285,7 @@ public class InformationDialog extends JDialog {
 	 * Set InternalInterfacePostp to intFrame.
 	 * @param intFrame the intFrame to set
 	 */
-	public void setIntFrame(GeneralInternalInterfaceAttributes intFrame) {
+	public void setIntFrame(InternalInterfaceAttributes intFrame) {
 		this.intFrame = intFrame;
 	}
 

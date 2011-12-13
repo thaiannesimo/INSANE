@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.commons.command.SetMoveMouseCommandJOGL;
 import br.ufmg.dees.insane.commons.command.SetRotationMouseCommandJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 
 /**
  * Command to initialialize This class is a implementation of the interface Command.
@@ -48,13 +49,13 @@ import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes
  */
 public class PopUpCommand implements Command {
 
-	private GeneralInternalInterfaceAttributes parent;
+	private InternalInterfaceAttributes parent;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public PopUpCommand(GeneralInternalInterfaceAttributes parent) {
+	public PopUpCommand(InternalInterfaceAttributes parent) {
 		this.parent = parent;
 		PopupMenu demo = new PopupMenu();
 		demo.createPopupMenu();
@@ -225,7 +226,7 @@ public class PopUpCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfaceAttributes getParent() {
+	public InternalInterfaceAttributes getParent() {
 		return parent;
 	}
 

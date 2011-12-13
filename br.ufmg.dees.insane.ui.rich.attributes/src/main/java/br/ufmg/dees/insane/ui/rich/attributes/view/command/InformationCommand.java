@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.InformationDialog;
 
 /**
@@ -41,7 +42,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.InformationDialog;
  */
 public class InformationCommand implements Command {
 
-	private GeneralInternalInterfaceAttributes parent;
+	private InternalInterfaceAttributes parent;
 	private StepPostp model;
 	private PostpModel postpModel;
 
@@ -49,13 +50,13 @@ public class InformationCommand implements Command {
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
-	public InformationCommand(GeneralInternalInterfaceAttributes parent) {
+	public InformationCommand(InternalInterfaceAttributes parent) {
 		this.parent = parent;
 	}
 
 	/** {@inheritDoc} */
 	public void execute() {
-		GeneralInternalInterfaceAttributes intFrame = parent;
+		InternalInterfaceAttributes intFrame = parent;
 		ArrayList<Object> selection = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelection();
 		InformationDialog dlg = new InformationDialog(intFrame, selection);
 		dlg.setVisible(true);
@@ -122,7 +123,7 @@ public class InformationCommand implements Command {
 	 * The method return the getParent.
 	 * @return the parent
 	 */
-	public GeneralInternalInterfaceAttributes getParent() {
+	public InternalInterfaceAttributes getParent() {
 		return parent;
 	}
 
@@ -130,7 +131,7 @@ public class InformationCommand implements Command {
 	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
-	public void setParent(GeneralInternalInterfaceAttributes parent) {
+	public void setParent(InternalInterfaceAttributes parent) {
 		this.parent = parent;
 	}
 

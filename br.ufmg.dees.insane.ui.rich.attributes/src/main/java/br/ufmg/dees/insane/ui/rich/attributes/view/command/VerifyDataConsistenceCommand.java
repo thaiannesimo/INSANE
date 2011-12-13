@@ -31,7 +31,7 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 
 /**
  * A command to call the combinable's method that verifies the DataStructure's consistency.
@@ -40,13 +40,13 @@ import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes
  */
 public class VerifyDataConsistenceCommand implements Command {
 
-	private GeneralInternalInterfaceAttributes intFrame;
+	private InternalInterfaceAttributes intFrame;
 	private ResourceBundle bundle;
 
 	/**
 	 * @param parent The parent InternalInterface
 	 */
-	public VerifyDataConsistenceCommand(GeneralInternalInterfaceAttributes parent) {
+	public VerifyDataConsistenceCommand(InternalInterfaceAttributes parent) {
 		this.intFrame = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getLocale());
 	}

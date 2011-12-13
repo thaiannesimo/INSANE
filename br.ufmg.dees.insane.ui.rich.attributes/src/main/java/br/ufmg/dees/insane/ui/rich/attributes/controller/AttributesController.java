@@ -51,6 +51,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKVF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesView;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -76,7 +77,7 @@ public class AttributesController extends ControllerJOGL {
 	private NodalLoadsComposer			nodalLoadsComposer;
 	private PreDiscplacementsComposer   preDiscplacementsComposer;
 	private ElementLoadsComposer        elementLoadsComposer;
-	private GeneralInternalInterfaceAttributes intFrame;
+	private InternalInterfaceAttributes intFrame;
 	private LinkedList<Vertex> vertices;
 	
 //	private HashMap<String, ArrayList<String>> 	visibleLoads = new HashMap<String, ArrayList<String>>();
@@ -445,14 +446,14 @@ public class AttributesController extends ControllerJOGL {
 	/**
 	 * @return the intFrame
 	 */
-	public GeneralInternalInterfaceAttributes getIntFrame() {
+	public InternalInterfaceAttributes getIntFrame() {
 		return intFrame;
 	}
 
 	/**
 	 * @param intFrame the intFrame to set
 	 */
-	public void setIntFrame(GeneralInternalInterfaceAttributes intFrame) {
+	public void setIntFrame(InternalInterfaceAttributes intFrame) {
 		this.intFrame = intFrame;
 	}
 	

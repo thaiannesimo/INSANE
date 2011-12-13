@@ -64,8 +64,10 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
 
 		} else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
 
+		} else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
+
 		} else {
-			in = new GeneralInternalInterfaceAttributes();
+			in = new GFEMInternalInterfaceAttributes();
 		}
 		
 		return in;

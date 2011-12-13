@@ -35,10 +35,8 @@ import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
-import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.GFEMInternalInterfaceAttributes;
 
 /**
  * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
@@ -113,7 +111,7 @@ public class ImportGfemXMLCommand implements Command {
 			e.printStackTrace();
 		}
 
-		GeneralInternalInterfaceAttributes intFrame = new GeneralInternalInterfaceAttributes();
+		GFEMInternalInterfaceAttributes intFrame = new GFEMInternalInterfaceAttributes();
 		intFrame.setPath(fileChooser.getSelectedFile().getPath());
 		intFrame.setModelName(fileChooser.getSelectedFile().getName());
 		intFrame.validate();
@@ -127,7 +125,7 @@ public class ImportGfemXMLCommand implements Command {
 		
 		intFrame.setModel(hemodel);
 		intFrame.setInitialInterface();
-		intFrame.setTitle(hemodel.getId());
+		intFrame.setTitle(intFrame.getLabel()+"-"+hemodel.getId());
 		this.owner.addInternalFrame(intFrame);
 		intFrame.toFront();
 	}
