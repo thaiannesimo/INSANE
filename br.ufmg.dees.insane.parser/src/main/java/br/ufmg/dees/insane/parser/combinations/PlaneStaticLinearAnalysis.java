@@ -48,8 +48,12 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.Loading;
@@ -76,16 +80,30 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 		this.setConstitutiveModel(new LinearElasticConstModel());
 		this.setDegenerationsDataStructureMap(new HashMap<String, HalfEdgeDataStructure>());
 		super.setMaterialsMap(new HashMap<String, Material>());
-		this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
+		
+		//Setting the defaut Degeneration
+		this.addDegeneration("PrescribedDegeneration", "PrescribedDegeneration", this.getValidDegenerationMap("PrescribedDegeneration"));
+		this.setDegenerationValues("PrescribedDegeneration", "Thickness", 1.0);
+		
+		//setting the defaut Material
+		this.addMaterial("Material", "LinearElasticIsotropic", this.getValidMaterialMap("LinearElasticIsotropic"));
+		this.setMaterialValues("Material", Material.ELASTICITY , 2.0e8);
+		this.setMaterialValues("Material", Material.POISSON , 0.2);
+		this.setMaterialValues("Material", Material.SHEAR_MODULUS , 8.3333333e7);
+		this.setMaterialValues("Material", Material.SHEAR_FACTOR , 1.0);
+		this.setMaterialValues("Material", Material.THERMAL_COEFF , 0.0);
+		
+		//setting problemDriver
 		super.setProblemDriver(new Parametric());
+		
+		//setting loading
 		super.setLoadings(new ArrayList<Loading>());
 		ArrayList<LoadCombination> combinationList = new ArrayList<LoadCombination>();
 		LoadCombination loadCombination = new LoadCombination("LoadCombination1");
 		combinationList.add(loadCombination);
 		super.setLoadCombinations(combinationList);
 		super.setLoadCases(new ArrayList<LoadCase>());
-		
 	}
 	
 	/**
@@ -109,7 +127,6 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 	protected ArrayList<Degeneration> getValidDegenerationsFromINSANE() {
 		ArrayList<Degeneration> degenerationsList = Degeneration.getCombinables(this.getAnalysisModel());
 		return degenerationsList;
-		
 	}
 	
 	/**
@@ -128,7 +145,6 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 			}
 		}
 		return m;
-
 	}	
 	
 	/**
@@ -178,10 +194,7 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 			this.getDegenerationsMap().put(label, deg);
 		} 
 	}
-	
-	
-	
-	
+		
 	/**
 	 * This method returns an object with the existing degeneration values.
 	 * @param key the material's name  
@@ -200,10 +213,7 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 		}
 		
 		return map;
-		
 	}
-	
-	
 	
 	/**
 	 * This method sets a degeneration value by receiving the degeneration's label, the value's key and the value itself.
@@ -212,9 +222,7 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 	 * @param value the value
 	 */
 	public void setDegenerationValues(String label, String key, double value) {
-		
 		((PrescribedDegeneration) this.getDegenerationsMap().get(label)).setDegenerationValues2(key, value);
-		
 	}
 	
 	/**
@@ -265,7 +273,6 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 		Degeneration degeneretion = this.getDegenerationsMap().get(deg);
 		String mat = "";
 		if (degeneretion instanceof PrescribedDegeneration) {
-			    
 				mat = this.getMaterialKey(degeneretion.getMaterial());
 		}
 		
@@ -279,312 +286,7 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 	 * @return femModel 
 	 */
 	public FemModel buildFemModel(HalfEdgeDataStructure dataStructure) {
-//		ArrayList<String> dOFLabels = super.getAnalysisModelDOFLabels().getPointValue();
-//		
-//		FemModel model = new FemModel();
-//		
-//		// the FEM Model label
-//		model.setLabel(dataStructure.getId());
-//		
-//		// the analysis model
-//		model.setGlobalAnalysisModel(this.getAnalysisModel());
-//		model.add(this.getAnalysisModel());
-//		
-//		// the problem driver
-//		model.setProblemDriver(this.getProblemDriver());
-//		
-//		// the materials
-//		
-//		// the degeneration
-//		
-//		// the constitutive models
-//		
-//		// the shapes
-//		
-//		// creating the nodes
-//		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
-//			Vertex vertex = dataStructure.getVerticesList().get(i);
-//			Node node = new Node();
-//			
-//			node.setLabel(vertex.getId());
-//			node.setPoint(vertex.getCoords());
-//
-//			BooleanPointValues restraints = new BooleanPointValues();
-//			restraints.setPoint(vertex.getCoords());
-//			
-//			DoublePointValues preDisplacements = new DoublePointValues();
-//			preDisplacements.setPoint(vertex.getCoords());
-//			
-//			DoublePointValues mass = new DoublePointValues();
-//			mass.setPoint(vertex.getCoords());
-//			
-//			DoublePointValues springs = new DoublePointValues();
-//			springs.setPoint(vertex.getCoords());
-//			
-//			for (int j = 0; j < dOFLabels.size(); j++) {
-//				try {
-//					restraints.addPointValue((Boolean) vertex.getValue("RESTRAINT-" + dOFLabels.get(j)));
-//				} catch (NullPointerException e) {
-//					restraints.addPointValue(false);
-//				}
-//				
-//				try {
-//					preDisplacements.addPointValue((Double) vertex.getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
-//				} catch (NullPointerException e) {
-//					preDisplacements.addPointValue(0.0);
-//				}
-//				
-//				try {
-//					mass.addPointValue((Double) vertex.getValue("MASS-" + dOFLabels.get(j)));
-//				} catch (NullPointerException e) {
-//					mass.addPointValue(0.0);
-//				}
-//				
-//				try {
-//					springs.addPointValue((Double) vertex.getValue("SPRING-" + dOFLabels.get(j)));
-//				} catch (NullPointerException e) {
-//					springs.addPointValue(0.0);
-//				}
-//			}
-//			
-//			node.setNodeValues(Node.RESTRAINTS, restraints);
-//			node.setNodeValues(Node.PRE_STATE_VARIABLE, preDisplacements);
-//			node.setNodeValues(Node.COEFFICIENTS_C, springs);
-//			node.setNodeValues(Node.COEFFICIENTS_A, mass);
-//			
-//			/*****************************************/
-//			node.setAngle(0.0);
-//			/*****************************************/
-//			
-//			model.add(node);
-//		}
-//	
-//		// creating the elements
-//		for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
-//			Face face = dataStructure.getFacesList().get(i);
-//			FrameElement element = new FrameElement();
-//			
-//			element.setLabel(face.getId());
-//			element.setAnalysisModel(super.getAnalysisModel());
-//			element.setProblemDriver(super.getProblemDriver());
-//			/*****************************************/
-//			element.setShape(new LinearCubic1DCart());
-//			/*****************************************/
-//			element.setConstitutiveModel(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial().getConstitutiveModels().get(0));
-//			element.addDegeneration((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));
-//			
-//			/*****************************************/
-//			if (!model.getDegenerationsList().contains((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")))) {
-//				model.add((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION")));				
-//			}
-//			
-//			if (!model.getMaterialsList().contains(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial())) {
-//				model.add(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial());
-//			}
-//			
-//			if (!model.getConstitutiveModelsList().contains(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial().getConstitutiveModels().get(0))) {
-//				model.add(((Degeneration) super.getDegenerationsMap().get(face.getValue("DEGENERATION"))).getMaterial().getConstitutiveModels().get(0));
-//			}
-//			/*****************************************/
-//			
-//			ArrayList<ElementNode> list = new ArrayList<ElementNode>();
-//			
-//			// initial incidence node
-//			ElementNode enStart = new ElementNode();
-//			enStart.setNode(model.getNode(face.getVStart().getId()));
-//			
-//			BooleanPointValues releasesI = new BooleanPointValues();
-//			releasesI.setPoint(face.getVStart().getCoords());
-//			
-//			DoublePointValues preDisplacementsI = new DoublePointValues();
-//			preDisplacementsI.setPoint(face.getVStart().getCoords());
-//			
-//			// final incidence node
-//			ElementNode enEnd = new ElementNode();
-//			enEnd.setNode(model.getNode(face.getVEnd().getId()));
-//			
-//			BooleanPointValues releasesF = new BooleanPointValues();
-//			releasesF.setPoint(face.getVEnd().getCoords());
-//			
-//			DoublePointValues preDisplacementsF = new DoublePointValues();
-//			preDisplacementsF.setPoint(face.getVStart().getCoords());
-//			
-//			for (int j = 0; j < dOFLabels.size(); j++) {
-//				try {
-//					releasesI.addPointValue((Boolean) face.getValue("RELEASE-" + dOFLabels.get(j) + "-I"));
-//				} catch (NullPointerException e) {
-//					releasesI.addPointValue(false);
-//				}
-//				
-//				try {
-//					releasesF.addPointValue((Boolean) face.getValue("RELEASE-" + dOFLabels.get(j) + "-F"));
-//				} catch (NullPointerException e) {
-//					releasesF.addPointValue(false);
-//				}
-//				
-//				try {
-//					preDisplacementsI.addPointValue((Double) face.getVStart().getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
-//				} catch (NullPointerException e) {
-//					preDisplacementsI.addPointValue(0.0);
-//				}
-//				
-//				try {
-//					preDisplacementsF.addPointValue((Double) face.getVEnd().getValue("PREDISPLACEMENT-" + dOFLabels.get(j)));
-//				} catch (NullPointerException e) {
-//					preDisplacementsF.addPointValue(0.0);
-//				}
-//			}
-//			
-//			enStart.setNodeValues(ElementNode.LIBERATIONS, releasesI);
-//			enEnd.setNodeValues(ElementNode.LIBERATIONS, releasesF);
-//			
-//			enStart.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacementsI);
-//			enEnd.setNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE, preDisplacementsF);
-//
-//			/*****************************************/
-//			enStart.setAngle(0.0);
-//			enEnd.setAngle(0.0);
-//			/*****************************************/
-//			
-//			list.add(enStart);
-//			list.add(enEnd);
-//			
-//			element.setIncidence(list);
-//			
-//			model.add(element);
-//		}
-//		
-//		// setting the Loadings list
-//		for (int i = 0; i < this.getLoadings().size(); i++) {
-//			LoadingUtil loading = this.getLoadings().get(i);
-//			Loading newLoading = new Loading();
-//					
-//			newLoading.setLabel(loading.getId());
-//					
-//			// the nodal loads
-//			ArrayList<String> keysNodal = new ArrayList<String>();
-//			keysNodal.addAll(loading.getNodalLoads().keySet());
-//			HashMap<Node, PointValues> mapNodal = new HashMap<Node, PointValues>();
-//			for (int j = 0; j < loading.getNodalLoads().keySet().size(); j++) {
-//				mapNodal.put(model.getNode(keysNodal.get(j)), loading.getNodalLoads().get(keysNodal.get(j)));
-//			}
-//			newLoading.setNodalValues(mapNodal);
-//			
-//			// the point loads and element line loads
-//			ArrayList<String> keysPLoad = new ArrayList<String>();
-//			keysPLoad.addAll(loading.getElementLoads().keySet());
-//			HashMap<Element, ArrayList<PointLoad>> mapPLoad = new HashMap<Element, ArrayList<PointLoad>>();
-//			HashMap<Element, ArrayList<ElementLoad>> mapLLoad = new HashMap<Element, ArrayList<ElementLoad>>();
-//		
-//			for (int j = 0; j < keysPLoad.size(); j++) {
-//				ArrayList<DomainLoad> domainLoads = loading.getElementLoads().get(keysPLoad.get(j));
-//				
-//				ArrayList<PointLoad> pointLoads = new ArrayList<PointLoad>();
-//				ArrayList<ElementLoad> elementLoads = new ArrayList<ElementLoad>();
-//				
-//				for (int k = 0; k < domainLoads.size(); k++) {
-//					if (domainLoads.get(k) instanceof PontualLoad) {
-//						PointLoad pl = new PointLoad();
-//						pl.setCoord(domainLoads.get(k).getList().get(0).getCoord());
-//						pl.setLoad(domainLoads.get(k).getList().get(0).getLoads());
-//						
-//						pointLoads.add(pl);
-//					} else if (domainLoads.get(k) instanceof LineLoad) {
-//						ElementLoad el = new ElementLineLoad();
-//						
-//						PointLoad pl1 = new PointLoad();
-//						pl1.setCoord(domainLoads.get(k).getList().get(0).getCoord());
-//						pl1.setLoad(domainLoads.get(k).getList().get(0).getLoads());
-//						
-//						PointLoad pl2 = new PointLoad();
-//						pl2.setCoord(domainLoads.get(k).getList().get(1).getCoord());
-//						pl2.setLoad(domainLoads.get(k).getList().get(1).getLoads());
-//						
-//						((ElementLineLoad) el).add(pl1);
-//						((ElementLineLoad) el).add(pl2);
-//						((ElementLineLoad) el).initShape();
-//						
-//						elementLoads.add(el);						
-//					}
-//				}
-//				mapPLoad.put(model.getElement(keysPLoad.get(j)), pointLoads);
-//				mapLLoad.put(model.getElement(keysPLoad.get(j)), elementLoads);
-//			}
-//			
-//			newLoading.setElmPointLoads(mapPLoad);
-//			newLoading.setElmLineLoads(mapLLoad);
-//			
-//			// adding the Initial Equivalent Nodal Forces
-//			ArrayList<String> keysIniEq = new ArrayList<String>();
-//			keysIniEq.addAll(loading.getInitialEquivalentNodalLoads().keySet());
-//			ArrayList<InitialEquivalentNodalLoad> arrayIniEq = new ArrayList<InitialEquivalentNodalLoad>();
-//			
-//			for (int j = 0; j < loading.getInitialEquivalentNodalLoads().keySet().size(); j++) {
-//				
-//				if (keysIniEq.get(j).split("-")[1].trim().equals("-I")) {
-//					
-//					InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
-//					
-//					iniEqLoad.setElement(model.getElement(keysIniEq.get(j).split("-")[1].trim()));
-//					iniEqLoad.setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[1].trim())).getIncidence().get(0).getLabel());
-//					iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
-//
-//					arrayIniEq.add(iniEqLoad);
-//					
-//				} else if (keysIniEq.get(j).split("-")[1].trim().equals("-F")) {
-//					
-//					InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
-//					
-//					iniEqLoad.setElement(model.getElement(keysIniEq.get(j).split("-")[1].trim()));
-//					iniEqLoad.setNodeLabel((model.getElement(keysIniEq.get(j).split("-")[1].trim())).getIncidence().get(1).getLabel());
-//					iniEqLoad.setLoad(loading.getInitialEquivalentNodalLoads().get(keysIniEq.get(j)));
-//					
-//					arrayIniEq.add(iniEqLoad);
-//					
-//				}
-//			}
-//			newLoading.setIniEqNodalLoad(arrayIniEq);
-//			
-//			
-//			// adding the temperature loads
-//			ArrayList<String> keysTemp = new ArrayList<String>();
-//			keysTemp.addAll(loading.getTemperature().keySet());
-//			
-//			for (int j = 0; j < loading.getTemperature().keySet().size(); j++) {
-//									
-//					DoublePointValues tempLoad = new DoublePointValues(loading.getTemperature().get(keysTemp.get(j)));
-//										
-//					newLoading.setElmThermalLoad(model.getElement(keysTemp.get(j)), tempLoad);
-//							
-//			}
-//					
-//			model.add(newLoading);
-//		}
-//		
-//			
-//		// setting the LoadCombinations list
-//		for (int i = 0; i < this.getLoadCombinations().size(); i++) {
-//			LoadCombinationUtil loadComb = this.getLoadCombinations().get(i);
-//			LoadCombination newLoadComb = new LoadCombination();
-//			
-//			newLoadComb.setLabel(loadComb.getLabel());
-//			
-//			for (int j = 0; j < loadComb.getLoadCasesList().size(); j++) {
-//				LoadCaseUtil loadCase = loadComb.getLoadCasesList().get(j);
-//				LoadCase newLoadCase = new LoadCase();
-//				
-//				newLoadCase.setLabel(loadCase.getLoading().getId());
-//				newLoadCase.setIsIncremental(loadCase.isIncremental());
-//				newLoadCase.setScalarFunction(loadCase.getScalarFunction());
-//				
-//				model.add(loadCase.getScalarFunction());
-//				
-//				newLoadComb.add(newLoadCase);
-//			}
-//				
-//			model.add(newLoadComb);
-//		}
-		
+
 		return null;
 	}
 	
@@ -730,6 +432,67 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 		return msg;
 	}
 
+	/**
+	 * This method returns a String array list with the instanciable material
+	 * classes.
+	 * 
+	 * @return m the string array list
+	 */
+	public ArrayList<String> getValidIterativeStrategyTypes() {
+		ArrayList<String> m = new ArrayList<String>();
+		m.add("Not Supported");
+		return m;
+	}
+	
+	/**
+	 * @return the analysis type list.
+	 */
+	protected ArrayList<IterativeStrategy> getValidIterativeStrategyFromINSANE() {
+		return null;
+	}
+	
+	/**
+	 * This method returns a Hash Map with the existing materials values.
+	 * @param key the material's name  
+	 * @return the map with the materials values
+	 */
+	public String[] getIterativeStrategyKeys(String key) {
+		String[] isKeys = new String[1];
+		isKeys[0] = "Not Supported";
+		return isKeys;
+	}
+	
+	/**
+	 * @return the analysis type list.
+	 */
+	public String getSolutionName() {
+		return "SteadyState";
+	}
+	/**
+	 * @return the analysis type list.
+	 */
+	public String[] getValidStepsFromINSANE() {
+		String[] keys = new String[1];
+		keys[0] = "Not Supported";
+		return keys;
+	}  
+	
+	/**
+	 * @return the analysis type list.
+	 */
+	public String[] getSolutionValues() {
+		SteadyState sol = new SteadyState();
+		return sol.getKeys();
+	}
+	
+	/**
+	 * @return the analysis type list.
+	 */
+	public Solution getSolution() {
+		SteadyState sep = new SteadyState();
+		return sep;
+	}
+	
 	/**
 	 * @return the degenerationsDataStructureMap
 	 */

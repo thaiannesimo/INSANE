@@ -351,7 +351,7 @@ public abstract class Combinable implements Serializable {
 		s.add("Framed Dynamic Linear Modal Analysis");
 		s.add("Framed Dynamic Linear Time History Analysis by Modal Superposition");
 		s.add("Framed Dynamic Non-Linear Analysis");
-		// s.add("Plane Static Linear Analysis");
+		s.add("Plane Static Linear Analysis");
 		// s.add("Plane Non-Linear Analysis");
 		return s;
 	}

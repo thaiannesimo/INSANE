@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.parser.combinations.FramedDynamicLinearModalAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticGeometricallyNonLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAnalysis;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticLinearAnalysis;
 
 /**
  * This class makes an Intenalframe for a Desktop, adapted for OpenGL.
@@ -65,7 +66,9 @@ public abstract class InternalInterfaceMeshJOGL extends InsaneInternalInterface 
 			in =  new InternalInterfaceUnidimensionalMesh();
 		} else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
 			in =  new InternalInterfaceUnidimensionalMesh();
-		}
+		} else if (combinable instanceof PlaneStaticLinearAnalysis) {
+			in =  new InternalInterfaceUnidimensionalMesh();
+		} 
 		
 		return in;
 	}
