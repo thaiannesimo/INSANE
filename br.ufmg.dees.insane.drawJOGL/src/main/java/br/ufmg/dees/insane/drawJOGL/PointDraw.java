@@ -48,7 +48,7 @@ public class PointDraw extends Draw {
 	private IPoint3d point;
 	private int size;
 	private int tol = 20;
-	private int label;
+	private String label;
 	private boolean isSelected = false;
 
 	/**
@@ -70,7 +70,7 @@ public class PointDraw extends Draw {
 		this.setView(view);
 		this.setRepresents(represents);
 		this.size = view.getViewStateJOGL().getVertexVisualizable().getMarkSize();
-		this.label = Integer.parseInt(((Vertex) represents).getId());
+		this.label = ((Vertex) represents).getId();
 		super.setLabel("" + label);
 	}
 
@@ -78,7 +78,7 @@ public class PointDraw extends Draw {
 	public void draw(GL gl) {
 		if (!isSelected) {
 			gl.glEnable(GL.GL_DEPTH_TEST);
-			gl.glLoadName(label);
+//			gl.glLoadName(label);
 			gl.glPointSize(size);
 			gl.glBegin(GL.GL_POINTS);
 			float[] colors = new float[3];
