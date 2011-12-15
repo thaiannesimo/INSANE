@@ -52,7 +52,7 @@ public class NodeAttributesCommand implements Command, Cloneable {
 	 * Default constructor.
 	 * @param parent The InternalInterfaceAttributes
 	 */
-	public NodeAttributesCommand(/*General*/InternalInterfaceAttributes parent) {
+	public NodeAttributesCommand(InternalInterfaceAttributes parent) {
 		this.intFrame = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getLocale());
 	}

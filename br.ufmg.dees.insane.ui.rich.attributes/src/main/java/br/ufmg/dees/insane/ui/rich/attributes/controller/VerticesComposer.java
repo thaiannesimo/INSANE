@@ -182,7 +182,7 @@ public class VerticesComposer implements Composable {
 				pD.setSelected(true);
 				pD.setColor(view.getViewStateJOGL().getSelectionVisualizable().getVertexSelectedColor());
 			}
-			pD.setSize(1);
+			pD.setSize(this.view.getViewStateJOGL().getVertexVisualizable().getMarkSize());
 			pD.draw(gl);
 			
 			if (this.getVisualizable().isLabelOn()) {

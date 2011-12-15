@@ -83,9 +83,9 @@ public class NodalLoadsComposer implements Composable {
 	public void compose() {
 		if (this.nodalLoadsVisualizable.isOn() && !this.attributesViewState.isInAction()) {
 //			if (((AttributesViewState) ((IViewJOGL) view).getControllerJOGL()).getVisibleVerticesList().size() == 0) {
-//				nodalLoadsCompose();
+				nodalLoadsCompose();
 //			} else {
-				nodalLoadsComposeSelection();
+				//nodalLoadsComposeSelection();
 //			}
 		}
 	}

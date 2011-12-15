@@ -360,15 +360,18 @@ private static final long		serialVersionUID	= 1L;
 					values.addPointValue((Double) tableLoads.getComponentValue(k));
 					((AttributesViewState) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL()).setLoadValue((Double) tableLoads.getComponentValue(k));
 				}
-
 				this.combinable.getLoading((String) loadings.getSelectedItem()).getNodalLoads().put(vertexList.get(i).getId(), values);
+				
+				for (int k = 0; k < leftList.size(); k++) {
+					vertexList.get(i).setValue("Force-"+leftList.get(k), values.getDoublePointValue(k));
+				}
 			}
 			
 		} else if (e.getSource() == loadings) {
 			updateValues();	
 			btnModify.setEnabled(true);
 		}
-		
+		this.intFrame.getView().getDrawingAreaJOGL().recompose();
 	}
 
 	/** {@inheritDoc} */

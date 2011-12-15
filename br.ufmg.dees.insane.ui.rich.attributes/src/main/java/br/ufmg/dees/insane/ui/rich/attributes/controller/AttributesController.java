@@ -126,13 +126,11 @@ public class AttributesController extends ControllerJOGL {
 		preDiscplacementsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(preDiscplacementsComposer);
 
-		releasesComposer = new ReleasesComposer(this.view, this
-				.getDataStructure().getEdges());
+		releasesComposer = new ReleasesComposer(this.view, this.getDataStructure().getEdges());
 		releasesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(releasesComposer);
 
-		nodalLoadsComposer = new NodalLoadsComposer(this.view,
-				this.getDataStructure());
+		nodalLoadsComposer = new NodalLoadsComposer(this.view,this.getDataStructure());
 		nodalLoadsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(nodalLoadsComposer);
 

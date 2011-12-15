@@ -101,7 +101,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	 * @param parent The InternalInterfaceAttributes
 	 * @param vertexList ArrayList of Vertex
 	 */
-	public NodeAttributesDialog(/*General*/InternalInterfaceAttributes parent, LinkedList<Vertex> vertexList) {
+	public NodeAttributesDialog(InternalInterfaceAttributes parent, LinkedList<Vertex> vertexList) {
 		this.intFrame = parent;
 		this.vertexList = vertexList;
 		this.combinable = intFrame.getCombinable();
@@ -192,7 +192,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		
 		for (int i = 0; i < leftList.size(); i++) {
 			try {
-				if ((Boolean) dataStructure.getVertex(vertexList.get(0).getId()).getValue("RESTRAINT-" + leftList.get(i))) {
+				if ((Boolean) dataStructure.getVertex(vertexList.get(0).getId()).getValue("RESTRAINTS-" + leftList.get(i))) {
 					tableRestraints.setComponentValue(i, true);
 				} else {
 					tableRestraints.setComponentValue(i, false);
@@ -445,7 +445,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 						String direction = this.combinable.getAnalysisModelDOFLabels().getPointValue(j);
 						
 						Boolean valueR = (Boolean) tableRestraints.getComponentValue(j);
-						this.vertexList.get(i).setValue("RESTRAINT-" + direction, valueR);
+						this.vertexList.get(i).setValue("RESTRAINTS-" + direction, valueR);
 						
 						Double valueS = (Double) tableSprings.getComponentValue(j);
 						this.vertexList.get(i).setValue("SPRING-" + direction, valueS);
