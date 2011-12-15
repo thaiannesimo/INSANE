@@ -12,6 +12,12 @@ import br.ufmg.dees.insane.parser.transcriptor.modelData.NodeTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modelData.SectionTranscription;
 import br.ufmg.dees.insane.parser.transcriptor.modelData.TranscriptionModel;
 
+/**
+ * Class responsible for writing a file with information from the data model of ANSYS.
+ * @author Igor Silva & Samuel Penna
+ * @since 14/12/2011
+ */
+
 public class XMLWritterAnsysToFemModel {
 
 	private TranscriptionModel model;
@@ -37,15 +43,15 @@ public class XMLWritterAnsysToFemModel {
 		text.println();
 		text.println();
 
-		text.println("<Model class='"+model.getClasse()+"'>");
-		text.println("\t<ProblemDriver>"+model.getProblema()+"</ProblemDriver>");
-		text.println("\t<GlobalAnalysisModel>"+model.getAnalise()+"</GlobalAnalysisModel>");
+		text.println("<Model class='"+model.getClassC()+"'>");
+		text.println("\t<ProblemDriver>"+model.getProblemP()+"</ProblemDriver>");
+		text.println("\t<GlobalAnalysisModel>"+model.getAnalysis()+"</GlobalAnalysisModel>");
 		text.println();
 
-		MaterialTranscription[] materiais = model.getMateriais();
+		MaterialTranscription[] materiais = model.getMaterials();
 		text.println("\t<MaterialList>");
 		for (int i = 0; i < materiais.length; i++) {
-			text.println("\t\t<Material class='"+materiais[i].getClasse()+"' label='"+materiais[i].getId()+"'>");
+			text.println("\t\t<Material class='"+materiais[i].getClassM()+"' label='"+materiais[i].getId()+"'>");
 			text.println("\t\t\t<Elasticity>"+materiais[i].getE()+"</Elasticity>");
 			text.println("\t\t\t<Poisson>"+materiais[i].getN()+"</Poisson>");
 			text.println("\t\t\t<ShearModulus>"+materiais[i].getG()+"</ShearModulus>");
@@ -55,7 +61,7 @@ public class XMLWritterAnsysToFemModel {
 		text.println();
 
 		
-		SectionTranscription[] secoes= model.getSecoes();
+		SectionTranscription[] secoes= model.getSections();
 		text.println("\t<DegenerationList>");
 		for (int i = 0; i < secoes.length; i++) {
 			text.println("\t\t<Degeneration class='"+secoes[i].getClasse()+"' label='"+secoes[i].getId()+"'>");
@@ -81,12 +87,12 @@ public class XMLWritterAnsysToFemModel {
 		text.println("\t</NodeList>");		
 		text.println();
 
-		ElementTranscription[] elementos = model.getElementos();
+		ElementTranscription[] elementos = model.getElements();
 		text.println("\t<ElementList>");
 		for (int i = 0; i < elementos.length; i++) {
 			text.println("\t  <Element class='"+elementos[i].getClasse()+"' label='"+elementos[i].getId()+"'>");
 			text.println("\t     <Incidence>"+elementos[i].printInc()+"</Incidence>");
-			text.println("\t     <AnalysisModel>"+elementos[i].getMd().getAnalise()+"</AnalysisModel>");
+			text.println("\t     <AnalysisModel>"+elementos[i].getMd().getAnalysis()+"</AnalysisModel>");
 			text.println("\t     <ConstitutiveModel>"+elementos[i].getModConst()+"</ConstitutiveModel>");
 			text.println("\t     <ElmDegenerations>"+elementos[i].getSec().getId()+"</ElmDegenerations>");
 			text.println("\t  </Element>");
@@ -96,33 +102,27 @@ public class XMLWritterAnsysToFemModel {
 		text.println("</Model>");
 		text.println();
 
+		text.println("\t<LoadingList>");
+		text.println("\t  <Loading label='C1'>");
+		text.println("\t     <NodeLoad node='1'>0 0 0</NodeLoad>");
+		text.println("\t  </Loading>");
+		text.println("\t</LoadingList>");
+		text.println();
 		
+		text.println("\t<ScalarFunctions>");
+		text.println("\t  <ScalarFunction type='ConstantFunction' label='Constant'>");
+		text.println("\t     <Amplitude>"+1.0+"</Amplitude>");
+		text.println("\t  </ScalarFunction>");
+		text.println("\t</ScalarFunctions>");
+		text.println();
+
+		text.println("\t<LoadCombinations>");
+		text.println("\t  <LoadCombination label='1_PP'>");
+		text.println("\t     <LoadCase loading='C1' inc='false' scalarFunction='Constant' />");
+		text.println("\t  </LoadCombination>");
+		text.println("\t</LoadCombinations>");
+		text.println();
 		
-		
-		
-//		text.println("\t<ScalarFunctions>");
-//		text.println("\t  <ScalarFunction type='ConstantFunction' label='Constant'>");
-//		text.println("\t     <Amplitude>"+1.0+"</Amplitude>");
-//		text.println("\t  </ScalarFunction>");
-//		text.println("\t</ScalarFunctions>");
-//		text.println();
-//
-//		if (nC == 0) {
-//			text.println("\t<LoadCombinations>");
-//			text.println("\t</LoadCombinations>");
-//			text.println();
-//		}
-//		else {
-//			LoadingTranscription[] carreg = model.getCar();
-//			text.println("\t<LoadCombinations>");
-//			text.println("\t  <LoadCombination label='1_PP'>");
-//			for (int i = 0; i < carreg.length; i++) {
-//				text.println("\t     <LoadCase loading='"+carreg[i].getId()+"' inc='false' scalarFunction='Constant' />");
-//			}
-//			text.println("\t  </LoadCombination>");
-//			text.println("\t</LoadCombinations>");
-//			text.println();
-//		}
 		text.println("</Insane>");
 	}
 

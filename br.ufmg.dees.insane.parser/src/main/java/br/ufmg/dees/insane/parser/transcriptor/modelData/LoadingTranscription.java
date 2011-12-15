@@ -1,14 +1,20 @@
 package br.ufmg.dees.insane.parser.transcriptor.modelData;
 
+/**
+ * A class that represents the loading for the model of ANSYS.
+ * @author Igor Silva & Samuel Penna
+ * @since 14/12/2011
+ */
+
 public class LoadingTranscription {
 
 	private String id;
-	private String tipo;
+	private String type;
 
 	public LoadingTranscription(String id, String tipo) {
 		super();
 		this.id = id;
-		this.tipo = tipo;
+		this.type = tipo;
 	}
 	
 	public LoadingTranscription(String id) {
@@ -28,12 +34,12 @@ public class LoadingTranscription {
 		this.id = id;
 	}
 
-	public String getTipo() {
-		return tipo;
+	public String getType() {
+		return type;
 	}
 
-	public void setTipo(String tipo) {
-		this.tipo = tipo;
+	public void setType(String tipo) {
+		this.type = tipo;
 	}
 
 }

@@ -1,5 +1,11 @@
 package br.ufmg.dees.insane.parser.transcriptor.modelData;
 
+/**
+ * A class that represents the section in the model of ANSYS.
+ * @author Igor Silva & Samuel Penna
+ * @since 14/12/2011
+ */
+
 public class SectionTranscription {
 
 	private double a;

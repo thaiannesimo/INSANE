@@ -1,16 +1,22 @@
 package br.ufmg.dees.insane.parser.transcriptor.modelData;
 
+/**
+ * A class that represents the model for the enrichment of the ANSYS.
+ * @author Igor Silva & Samuel Penna
+ * @since 14/12/2011
+ */
+
 public class EnrichedTranscription {
 
 	private String id;
-	private String classe;
+	private String classE;
 	private int[][] g;
 	private int nG;
 
 	public EnrichedTranscription(String id, String classe, int[][] g, int nG) {
 		super();
 		this.id = id;
-		this.classe = classe;
+		this.classE = classe;
 		this.g = g;
 		this.nG = nG;
 	}
@@ -18,7 +24,7 @@ public class EnrichedTranscription {
 	public EnrichedTranscription(String id, int nG) {
 		super();
 		this.id = id;
-		this.classe = "PolynomialEnrichment";
+		this.classE = "PolynomialEnrichment";
 		this.g = new int[3][nG];
 		this.nG = nG;
 	}
@@ -40,12 +46,12 @@ public class EnrichedTranscription {
 		this.id = id;
 	}
 
-	public String getClasse() {
-		return classe;
+	public String getClassE() {
+		return classE;
 	}
 
-	public void setClasse(String classe) {
-		this.classe = classe;
+	public void setClassE(String classe) {
+		this.classE = classe;
 	}
 
 	public int[][] getG() {
@@ -64,7 +70,7 @@ public class EnrichedTranscription {
 		this.nG = nG;
 	}
 
-	public int[][] preenchimento(int[] X, int[] Y, int[] Z){
+	public int[][] fillingEnrichment(int[] X, int[] Y, int[] Z){
 		int[][] g = new int[3][this.getnG()];
 
 		for (int i = 0; i < 3; i++) {		

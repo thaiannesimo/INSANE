@@ -85,7 +85,7 @@ public class ImportAnsysFilesCommand implements Command {
 	 */
 	
 	public void execute() {
-		File[] files = new File[6];
+		File[] files = new File[5];
 		String path = "";
 		validFile = false;
 		while (!validFile) {
@@ -100,7 +100,7 @@ public class ImportAnsysFilesCommand implements Command {
 				files[2] = new File(path + File.separator + "NLIST.lis");
 				files[3] = new File(path + File.separator + "DLIST.lis");
 				files[4] = new File(path + File.separator + "ELIST.lis");
-				files[5] = new File(path + File.separator + "FLIST.lis");
+//				files[5] = new File(path + File.separator + "FLIST.lis");
 				
 				for(int i=0;i<files.length;i++){
 					File file = files[i];
@@ -122,7 +122,7 @@ public class ImportAnsysFilesCommand implements Command {
 		String nodeListFile = files[2].getPath();
 		String restraintsListFile = files[3].getPath();
 		String elementListFile = files[4].getPath();
-		String loadingListFile = files[5].getPath();
+//		String loadingListFile = files[5].getPath();
 		
 		TranscriptionAnsysToModelData transcriptor = new TranscriptionAnsysToModelData();
 		transcriptor.setElementTypeFile(elementTypeFile);
@@ -130,7 +130,7 @@ public class ImportAnsysFilesCommand implements Command {
 		transcriptor.setMaterialListFile(materialListFile);
 		transcriptor.setNodeListFile(nodeListFile);
 		transcriptor.setRestraintsListFile(restraintsListFile);
-		transcriptor.setLoadingListFile(loadingListFile);
+//		transcriptor.setLoadingListFile(loadingListFile);
 		
 		try {
 			transcriptor.fillModelFromAnsys();
@@ -165,6 +165,7 @@ public class ImportAnsysFilesCommand implements Command {
 		intFrame.setTitle(intFrame.getLabel()+"-"+hemodel.getId());
 		this.owner.addInternalFrame(intFrame);
 		intFrame.toFront();
+		
 	}
 
 	/**

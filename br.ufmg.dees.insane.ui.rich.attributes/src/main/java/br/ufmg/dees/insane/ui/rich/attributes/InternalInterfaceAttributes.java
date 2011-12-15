@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.parser.combinations.FramedDynamicLinearModalAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticGeometricallyNonLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticLinearAnalysis;
 import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAnalysis;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticLinearAnalysis;
 
 /**
  * @author Samuel Silva Penna
@@ -43,6 +44,8 @@ import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAn
  */
 public abstract class InternalInterfaceAttributes extends InsaneInternalInterface implements InternalFrameListener {
 
+	private FemModel femModel;
+	
 	/**
 	 * The default serial version ID.
 	 */
@@ -66,6 +69,8 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
 
 		} else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
 
+		} else if (combinable instanceof PlaneStaticLinearAnalysis) {
+			in = new GFEMInternalInterfaceAttributes();
 		} else {
 			in = new GFEMInternalInterfaceAttributes();
 		}
@@ -89,9 +94,18 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
 		return null;
 	}
 
-	public void setFemModel(FemModel buildFemModel) {
-		// TODO Auto-generated method stub
-		
+	/**
+	 * @param model the model to set
+	 */
+	public void setFemModel(FemModel model) {
+		this.femModel = model;
+	}
+	
+	/**
+	 * @return the femModel
+	 */
+	public FemModel getFemModel() {
+		return femModel;
 	}
 	
 	

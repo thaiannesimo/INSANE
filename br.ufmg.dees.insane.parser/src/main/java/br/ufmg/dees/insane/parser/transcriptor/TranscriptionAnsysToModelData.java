@@ -5,6 +5,12 @@ import java.io.IOException;
 
 import br.ufmg.dees.insane.parser.transcriptor.modelData.TranscriptionModel;
 
+/**
+ * Class responsible for transcription file information of ANSYS to model the data.
+ * @author Igor Silva & Samuel Penna
+ * @since 14/12/2011
+ */
+
 public class TranscriptionAnsysToModelData {
 
 	private TranscriptionModel model;
@@ -14,7 +20,7 @@ public class TranscriptionAnsysToModelData {
 	private String nodeListFile;
 	private String restraintsListFile;
 	private String elementListFile;
-	private String loadingListFile;
+//	private String loadingListFile;
 	
 	public TranscriptionAnsysToModelData(){
 		this.model = new TranscriptionModel();
@@ -33,7 +39,7 @@ public class TranscriptionAnsysToModelData {
 		try {
 			fiTE = new FileReader(nomeArqElemT);
 
-			val = FillingModelDataFromAnsysFiles.lerTipoElemento(fiTE, model);		
+			val = FillingModelDataFromAnsysFiles.readElementType(fiTE, model);		
 
 		} catch (Exception e) {
 			String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
@@ -50,7 +56,7 @@ public class TranscriptionAnsysToModelData {
 		try {
 			fiM = new FileReader(nomeArqMaterial);
 
-			FillingModelDataFromAnsysFiles.lerMaterial(fiM, model);			
+			FillingModelDataFromAnsysFiles.readMaterial(fiM, model);			
 
 		} catch (Exception e) {
 			String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
@@ -60,7 +66,7 @@ public class TranscriptionAnsysToModelData {
 		
 		//Secao
 		for (int i = 0; i < 1; i++) {
-			model.setSecoes(FillingModelDataFromAnsysFiles.lerSecao(model));
+			model.setSections(FillingModelDataFromAnsysFiles.readSection(model));
 		}
 
 		
@@ -70,7 +76,7 @@ public class TranscriptionAnsysToModelData {
 		try {
 			fiN = new FileReader(nomeArqNo);
 
-			FillingModelDataFromAnsysFiles.lerNo(fiN, model, gL);			
+			FillingModelDataFromAnsysFiles.readNode(fiN, model, gL);			
 
 		} catch (Exception e) {
 			String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
@@ -83,7 +89,7 @@ public class TranscriptionAnsysToModelData {
 		try {
 			fiR = new FileReader(nomeArqRestr);
 
-			FillingModelDataFromAnsysFiles.lerRestricao(fiR, gL, model);			
+			FillingModelDataFromAnsysFiles.readRestriction(fiR, gL, model);			
 
 		} catch (Exception e) {
 			String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
@@ -106,7 +112,7 @@ public class TranscriptionAnsysToModelData {
 		try {
 			fiE = new FileReader(nomeArqElem);
 
-			FillingModelDataFromAnsysFiles.lerElemento(fiE, model, ref, model.getSecoes()[0]);			
+			FillingModelDataFromAnsysFiles.readElement(fiE, model, ref, model.getSections()[0]);			
 
 		} catch (Exception e) {
 			String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
@@ -187,12 +193,12 @@ public class TranscriptionAnsysToModelData {
 		this.elementListFile = elementListFile;
 	}
 
-	public String getLoadingListFile() {
-		return loadingListFile;
-	}
-
-	public void setLoadingListFile(String loadingListFile) {
-		this.loadingListFile = loadingListFile;
-	}
+//	public String getLoadingListFile() {
+//		return loadingListFile;
+//	}
+//
+//	public void setLoadingListFile(String loadingListFile) {
+//		this.loadingListFile = loadingListFile;
+//	}
 	
 }

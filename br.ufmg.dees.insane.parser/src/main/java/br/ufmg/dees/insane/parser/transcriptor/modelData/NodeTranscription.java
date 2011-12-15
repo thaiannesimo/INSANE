@@ -1,5 +1,11 @@
 package br.ufmg.dees.insane.parser.transcriptor.modelData;
 
+/**
+ * A class that represents the node model in ANSYS.
+ * @author Igor Silva & Samuel Penna
+ * @since 14/12/2011
+ */
+
 public class NodeTranscription {
 
 	private double x;

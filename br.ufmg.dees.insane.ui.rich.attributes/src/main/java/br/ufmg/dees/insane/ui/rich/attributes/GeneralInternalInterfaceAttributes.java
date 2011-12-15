@@ -132,7 +132,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private Locale				currentLocale;
 	private IViewJOGL	 			view				= new AttributesView(this);
 	private static DecimalField	dcfAngIncr				= new DecimalField();
-	private FemModel			femModel;
+	
 	private ArrayList<HalfEdgeDataStructure> halfEdgeModelList;
 	private HalfEdgeDataStructure model;
 	private GeneralInternalInterfaceAttributes intFrame = this;
@@ -2292,24 +2292,6 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	public CmdMenu getItemExportFEM() {
 		return itemExportFEM;
 	}	
-	
-// ****************************************************************************	
-
-	/**
-	 * @param model the model to set
-	 */
-	public void setFemModel(FemModel model) {
-		this.femModel = model;
-	}
-	
-	/**
-	 * @return the femModel
-	 */
-	public FemModel getFemModel() {
-		return femModel;
-	}
-	
-// ****************************************************************************
 	
 	/**
 	 * Updates the state of the show buttons.

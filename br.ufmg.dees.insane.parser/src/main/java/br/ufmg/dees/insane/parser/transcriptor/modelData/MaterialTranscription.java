@@ -1,12 +1,18 @@
 package br.ufmg.dees.insane.parser.transcriptor.modelData;
 
+/**
+ * A class that represents the material model of ANSYS.
+ * @author Igor Silva & Samuel Penna
+ * @since 14/12/2011
+ */
+
 public class MaterialTranscription {
 
 	private double e;
 	private double n;
 	private double g;
 	private String id;
-	private String classe;
+	private String classM;
 
 	public MaterialTranscription(double e, double n, double g, String id, String classe) {
 		super();
@@ -14,7 +20,7 @@ public class MaterialTranscription {
 		this.n = n;
 		this.g = g;
 		this.id = id;
-		this.classe = classe;
+		this.classM = classe;
 	}
 
 	public MaterialTranscription(double e, double n, double g) {
@@ -23,7 +29,7 @@ public class MaterialTranscription {
 		this.n = n;
 		this.g = g;
 		this.id = "mat1";
-		this.classe = "LinearElasticIsotropic";
+		this.classM = "LinearElasticIsotropic";
 	}
 
 	public MaterialTranscription() {
@@ -62,12 +68,12 @@ public class MaterialTranscription {
 		this.id = id;
 	}
 
-	public String getClasse() {
-		return classe;
+	public String getClassM() {
+		return classM;
 	}
 
-	public void setClasse(String classe) {
-		this.classe = classe;
+	public void setClassM(String classe) {
+		this.classM = classe;
 	}
 
 }

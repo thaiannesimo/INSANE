@@ -1,5 +1,10 @@
 package br.ufmg.dees.insane.parser.transcriptor.modelData;
 
+/**
+ * A class that represents the incidence of model elements of the ANSYS.
+ * @author Igor Silva & Samuel Penna
+ * @since 14/12/2011
+ */
 
 public class ElementTranscription {
 
@@ -9,7 +14,7 @@ public class ElementTranscription {
 	private String modConst;
 	private SectionTranscription sec;
 	private TranscriptionModel md;
-	private int[] ordemIntegracao;
+	private int[] orderIntegration;
 
 	public ElementTranscription(NodeTranscription[] inc, String id, String classe, String modConst,
 			SectionTranscription sec, TranscriptionModel md, int[] ordemIntegracao) {
@@ -20,7 +25,7 @@ public class ElementTranscription {
 		this.modConst = modConst;
 		this.sec = sec;
 		this.md = md;
-		this.ordemIntegracao = ordemIntegracao;
+		this.orderIntegration = ordemIntegracao;
 	}
 
 	public ElementTranscription(NodeTranscription[] inc, String id, String classe, SectionTranscription sec, TranscriptionModel md) {
@@ -85,12 +90,12 @@ public class ElementTranscription {
 		this.md = md;
 	}
 
-	public int[] getOrdemIntegracao() {
-		return ordemIntegracao;
+	public int[] getOrderIntegration() {
+		return orderIntegration;
 	}
 
-	public void setOrdemIntegracao(int[] ordemIntegracao) {
-		this.ordemIntegracao = ordemIntegracao;
+	public void setOrderIntegration(int[] ordemIntegracao) {
+		this.orderIntegration = ordemIntegracao;
 	}
 
 	public String printInc(){
@@ -109,11 +114,11 @@ public class ElementTranscription {
 	public String printOrdInt(){
 		String s = "";
 
-		for (int i = 0; i < this.getOrdemIntegracao().length - 1; i++) {		
-			s += this.getOrdemIntegracao()[i] +" ";
+		for (int i = 0; i < this.getOrderIntegration().length - 1; i++) {		
+			s += this.getOrderIntegration()[i] +" ";
 		}
-		for (int i = this.getOrdemIntegracao().length - 1; i < this.getOrdemIntegracao().length; i++) {		
-			s += this.getOrdemIntegracao()[i] +"";
+		for (int i = this.getOrderIntegration().length - 1; i < this.getOrderIntegration().length; i++) {		
+			s += this.getOrderIntegration()[i] +"";
 		}
 
 		return s;

@@ -43,6 +43,8 @@ import br.ufmg.dees.insane.parser.combinations.FramedStaticPhisicallyNonLinearAn
  */
 public abstract class InternalInterfaceAttributes extends InsaneInternalInterface implements InternalFrameListener {
 
+	private FemModel femModel;
+	
 	/**
 	 * The default serial version ID.
 	 */
@@ -87,11 +89,18 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
 		return null;
 	}
 
-	public void setFemModel(FemModel buildFemModel) {
-		// TODO Auto-generated method stub
-		
+	/**
+	 * @param model the model to set
+	 */
+	public void setFemModel(FemModel model) {
+		this.femModel = model;
 	}
 	
-	
+	/**
+	 * @return the femModel
+	 */
+	public FemModel getFemModel() {
+		return femModel;
+	}
 	
 } // end of this class

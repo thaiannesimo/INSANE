@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.parser.combinations.PlaneStaticLinearAnalysis;
 import br.ufmg.dees.insane.persistence.PersistenceHalfEdgeAsXML;
 import br.ufmg.dees.insane.ui.rich.attributes.GFEMInternalInterfaceAttributes;
 
@@ -88,17 +89,6 @@ public class ImportGfemXMLCommand implements Command {
 			if (retVal == JFileChooser.APPROVE_OPTION) {
 				// Checks if the file exists and is readable
 				File file = fileChooser.getSelectedFile();
-				System.out.println(file.getAbsolutePath());
-				System.out.println(file.getName());
-				
-				
-				File file2 = fileChooser.getCurrentDirectory();
-				System.out.println(file2.getParent());
-				System.out.println(file2.getPath());
-				System.out.println(file2.getParentFile());
-				System.out.println(file2.getAbsolutePath());
-				System.out.println(file2.getName());
-				
 				if (file.exists() && file.isFile() && file.canRead()) {
 					validFile = true;
 				} else {
@@ -127,6 +117,9 @@ public class ImportGfemXMLCommand implements Command {
 		intFrame.setModelName(fileChooser.getSelectedFile().getName());
 		intFrame.validate();
 		
+		PlaneStaticLinearAnalysis combinable = new PlaneStaticLinearAnalysis();
+		combinable.setAnalysisModel("PlaneStress");
+		intFrame.setCombinable(combinable);
 //		PostpModel postpModel = new PostpModel();
 //		StepPostp step = new StepPostp();
 //		step.setLabel(fileChooser.getSelectedFile().getName());

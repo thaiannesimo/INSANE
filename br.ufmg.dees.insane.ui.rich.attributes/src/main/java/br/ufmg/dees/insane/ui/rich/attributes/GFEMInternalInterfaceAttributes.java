@@ -97,7 +97,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesView;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
@@ -132,7 +131,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	private Locale				currentLocale;
 	private IViewJOGL	 			view				= new AttributesView(this);
 	private static DecimalField	dcfAngIncr				= new DecimalField();
-	private FemModel			femModel;
 	private ArrayList<HalfEdgeDataStructure> halfEdgeModelList;
 	private HalfEdgeDataStructure model;
 	private GFEMInternalInterfaceAttributes intFrame = this;
@@ -2293,24 +2291,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	public CmdMenu getItemExportFEM() {
 		return itemExportFEM;
 	}	
-	
-// ****************************************************************************	
-
-	/**
-	 * @param model the model to set
-	 */
-	public void setFemModel(FemModel model) {
-		this.femModel = model;
-	}
-	
-	/**
-	 * @return the femModel
-	 */
-	public FemModel getFemModel() {
-		return femModel;
-	}
-	
-// ****************************************************************************
 	
 	/**
 	 * Updates the state of the show buttons.
