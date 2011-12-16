@@ -254,7 +254,7 @@ public class Kelvin3DTest extends TestCase {
 	public void testGetPlasticityFreeTermMatrix() {
 		
 		
-		IMatrix m = new IMatrix(fundSol.getNonLinearFreeTermF(matValues));
+		IMatrix m = new IMatrix(fundSol.getNonLinearFreeTermFs(matValues));
 		
 		assertEquals("error", -0.490066, m.getElement(0, 0), 1E-4);	 
 		assertEquals("error", 0.0198675, m.getElement(0, 1), 1E-5);
@@ -292,6 +292,60 @@ public class Kelvin3DTest extends TestCase {
 			}
 
 		}
+
+	}
+	
+	/**  */
+	public void testPlasticityFreeTermsMatrices() {
+		
+		IVector residualStress = new IVector(6);
+		residualStress.setElement(0, 31.0);
+		residualStress.setElement(1, 19.0);
+		residualStress.setElement(2, -27.0);
+		residualStress.setElement(3, -21.0);
+		residualStress.setElement(4, -13.0);
+		residualStress.setElement(5, 13.0);
+		
+		IMatrix mFSijkl = new IMatrix(fundSol.getNonLinearFreeTermFs(matValues));		
+		IMatrix mFEijkl = new IMatrix(fundSol.getNonLinearFreeTermFe(matValues));
+		
+		IVector actualStress = new IVector(6);
+		IVector actualStrain = new IVector(6);
+		
+		for (int i = 0; i < 6; i++) {
+			for (int j = 0; j < 6; j++) {
+				double dResidual = residualStress.getElement(j);
+				actualStress.addElement(i, dResidual * mFSijkl.getElement(i, j));
+				actualStrain.addElement(i, dResidual * mFEijkl.getElement(i, j));				
+			}			
+		}
+		
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double c1 = (1 + dNu) / dE;
+		double c2 = dNu / dE;
+		
+		double s11 = actualStress.getElement(0);
+		double s22 = actualStress.getElement(1);
+		double s33 = actualStress.getElement(2);
+		double s12 = actualStress.getElement(3);
+		double s13 = actualStress.getElement(4);
+		double s23 = actualStress.getElement(5);		
+		double dI1 = s11 + s22 + s33;
+		
+		double d11 = actualStrain.getElement(0);
+		double d22 = actualStrain.getElement(1);
+		double d33 = actualStrain.getElement(2);
+		double d12 = actualStrain.getElement(3);
+		double d13 = actualStrain.getElement(4);
+		double d23 = actualStrain.getElement(5);
+		
+		assertEquals("error", 1, d11 / (c1 * s11 - c2 * dI1), 1e-4);
+		assertEquals("error", 1, d22 / (c1 * s22 - c2 * dI1), 1e-4);
+		assertEquals("error", 1, d33 / (c1 * s33 - c2 * dI1), 1e-4);
+		assertEquals("error", 1, d12 / (c1 * s12), 1e-4);
+		assertEquals("error", 1, d13 / (c1 * s13), 1e-4);
+		assertEquals("error", 1, d23 / (c1 * s23), 1e-4);
 
 	}
 }

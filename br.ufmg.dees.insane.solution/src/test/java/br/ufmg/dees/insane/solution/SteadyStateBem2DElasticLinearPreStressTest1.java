@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.solution;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
 
@@ -35,9 +34,10 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
 import br.ufmg.dees.insane.assembler.BemAssembler;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
@@ -132,93 +132,81 @@ public class SteadyStateBem2DElasticLinearPreStressTest1 extends TestCase {
 		n6.setNodeValues(Node.RESTRAINTS, bpvfalse);
 		n7.setNodeValues(Node.RESTRAINTS, bpvfalse);
 
-		// ------------------------------------	
+		// ------------------------------------
 
-		AnalysisModel analysisModel = new BemPlaneStrain();
+		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
+		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2D());
+
+		AnalysisModel am = new BemPlaneStrain();
+
 		Shape shapeL2 = new L2();
 		Shape shapeQ4 = new Q4();
+
+		ConstitutiveModel cm = new LinearElasticConstModel();
 		
-		double dE = 7000;
-		double dNu = 0.2;
-		m.setMaterialValues(Material.ELASTICITY, dE);
-		m.setMaterialValues(Material.POISSON, dNu);
-		Degeneration dgn = new PrescribedDegeneration();
-		((PrescribedDegeneration) dgn).setThickness(1.0);
-		((PrescribedDegeneration) dgn).setMaterial(m);
+		m.setMaterialValues(Material.ELASTICITY, 7000.0);
+		m.setMaterialValues(Material.POISSON, 0.2);				
+
 		linearModel.add(m);
-		linearModel.add(new LinearElasticConstModel());
+		linearModel.add(cm);
+		linearModel.add(shapeL2);
+		linearModel.add(shapeQ4);
+		linearModel.setGlobalAnalysisModel(am);
+		linearModel.setProblemDriver(problemDriver);
 
 		// ------------------------------------
 
 		Element el1 = new BemElement();
 		el1.setLabel("E1");
 		el1.setShape(shapeL2);
-		el1.setAnalysisModel(analysisModel);
-		el1.addDegeneration(dgn);
 		el1.addNode(n1);
 		el1.addNode(n2);
 
 		Element el2 = new BemElement();
 		el2.setLabel("E2");
 		el2.setShape(shapeL2);
-		el2.setAnalysisModel(analysisModel);
-		el2.addDegeneration(dgn);
 		el2.addNode(n2);
 		el2.addNode(n3);
 
 		Element el3 = new BemElement();
 		el3.setLabel("E3");
 		el3.setShape(shapeL2);
-		el3.setAnalysisModel(analysisModel);
-		el3.addDegeneration(dgn);
 		el3.addNode(n3);
 		el3.addNode(n4);
 
 		Element el4 = new BemElement();	
 		el4.setLabel("E4");
 		el4.setShape(shapeL2);
-		el4.setAnalysisModel(analysisModel);
-		el4.addDegeneration(dgn);
 		el4.addNode(n4);
 		el4.addNode(n5);
 
 		Element el5 = new BemElement();	
 		el5.setLabel("E5");
 		el5.setShape(shapeL2);
-		el5.setAnalysisModel(analysisModel);
-		el5.addDegeneration(dgn);
 		el5.addNode(n5);
 		el5.addNode(n6);
 
 		Element el6 = new BemElement();
 		el6.setLabel("E6");
 		el6.setShape(shapeL2);
-		el6.setAnalysisModel(analysisModel);
-		el6.addDegeneration(dgn);
 		el6.addNode(n6);
 		el6.addNode(n7);
 
 		Element el7 = new BemElement();	
 		el7.setLabel("E7");
 		el7.setShape(shapeL2);
-		el7.setAnalysisModel(analysisModel);
-		el7.addDegeneration(dgn);
 		el7.addNode(n7);
 		el7.addNode(n8);
 
 		Element el8 = new BemElement();	
 		el8.setLabel("E8");
 		el8.setShape(shapeL2);
-		el8.setAnalysisModel(analysisModel);
-		el8.addDegeneration(dgn);
 		el8.addNode(n8);
 		el8.addNode(n9);
 
 		Element el9 = new BemElement();
 		el9.setLabel("E9");
 		el9.setShape(shapeL2);
-		el9.setAnalysisModel(analysisModel);
-		el9.addDegeneration(dgn);
 		el9.addNode(n9);
 		el9.addNode(n1);
 
@@ -226,8 +214,6 @@ public class SteadyStateBem2DElasticLinearPreStressTest1 extends TestCase {
 		Element cell1 = new BemCell2D4Nodes();
 		cell1.setLabel("C1");
 		cell1.setShape(shapeQ4);
-		cell1.setAnalysisModel(analysisModel);
-		cell1.addDegeneration(dgn);
 		cell1.addNode(n10);
 		cell1.addNode(n11);
 		cell1.addNode(n14);
@@ -236,17 +222,10 @@ public class SteadyStateBem2DElasticLinearPreStressTest1 extends TestCase {
 		Element cell2 = new BemCell2D4Nodes();
 		cell2.setLabel("C2");
 		cell2.setShape(shapeQ4);
-		cell2.setAnalysisModel(analysisModel);
-		cell2.addDegeneration(dgn);
 		cell2.addNode(n11);
 		cell2.addNode(n12);
 		cell2.addNode(n15);
 		cell2.addNode(n14);
-
-		// ------------------------------------
-
-		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
-		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2D());
 
 		// ------------------------------------
 
@@ -280,8 +259,23 @@ public class SteadyStateBem2DElasticLinearPreStressTest1 extends TestCase {
 		linearModel.add(cell1);
 		linearModel.add(cell2);
 
-		linearModel.setGlobalAnalysisModel(analysisModel);
-		linearModel.setProblemDriver(problemDriver);
+		// ------------------------------------
+
+		for (int i = 0; i < 11; i++) {			
+
+			PrescribedDegeneration dgn = new PrescribedDegeneration();
+			dgn.setThickness(1.0);
+			dgn.setMaterial(m);
+
+			Representation rep = new Representation(cm, am);		
+			rep.init();
+
+			dgn.setRepresentation(rep);				
+
+			linearModel.getElementsList().get(i).addDegeneration(dgn);
+			linearModel.getElementsList().get(i).setAnalysisModel(am);
+
+		}
 
 		// ------------------------------------
 
@@ -355,7 +349,6 @@ public class SteadyStateBem2DElasticLinearPreStressTest1 extends TestCase {
 
 	/** Assembler Test - Linear Elements - Solution.
 	 * @throws Exception   */
-	@SuppressWarnings("unchecked")
 	public void testAssembleLinearSol() throws Exception {
 
 		try {						
@@ -401,44 +394,39 @@ public class SteadyStateBem2DElasticLinearPreStressTest1 extends TestCase {
 		assertEquals("error", 0.0406855  , v.getElement(10), 1e-4);
 		assertEquals("error", -0.00171278, v.getElement(11), 1e-4);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N1")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N1")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 21.2197, v.getElement(0), 1e-2);
 		assertEquals("error", 2.80116, v.getElement(1), 1e-3);
 		assertEquals("error", 2.79418, v.getElement(2), 1e-3);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N2")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N2")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 19.6707, v.getElement(0), 1e-2);
 		assertEquals("error", 0.0, v.getElement(1), 1e-5);
 		assertEquals("error", 0.0, v.getElement(2), 1e-5);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N3")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N3")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 19.6251, v.getElement(0), 1e-2);
 		assertEquals("error", 0.0, v.getElement(1), 1e-5);
 		assertEquals("error", 0.0, v.getElement(2), 1e-5);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N10")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N10")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 20.2565, v.getElement(0), 1e-2);
 		assertEquals("error", 0.255476, v.getElement(1), 1e-2);
 		assertEquals("error", 0.0482078, v.getElement(2), 1e-2);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 19.9874, v.getElement(0), 1e-1);
 		assertEquals("error", -0.155685, v.getElement(1), 1e-2);
-		assertEquals("error", -0.119862, v.getElement(2), 1e-2);
+		assertEquals("error", -0.119862, v.getElement(2), 1e-1);
 		
-		testCheckStressStrainElasticRelation(linearModel);
+		testCheckStressStrainElasticRelation(linearModel);		
 		
-//		IVector vstrains = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().getPreviousVariables("STRAINS")).get(0);
-//		
-//		v = ((BemNode) linearModel.getNode("N11")).getDgn().mountDualInternalVariableVector(vstrains);
-//		
-//		testCheckStressStrainElasticRelation(linearModel);
+		testPlotStressesAndENF(linearModel);
 
 	}
 
 	/** Assembler Test - Linear Elements - Solution with PreStress Case1.
 	 * @throws Exception   */
-	@SuppressWarnings("unchecked")
 	public void testAssembleLinearSolPreStress1() throws Exception {
 
 		//-------------------------------
@@ -450,13 +438,13 @@ public class SteadyStateBem2DElasticLinearPreStressTest1 extends TestCase {
 		vResidualDualInternalVariables.setElement(0, 2.0);
 		vResidualDualInternalVariables.setElement(1, 0.0);
 		vResidualDualInternalVariables.setElement(2, 0.0);
-
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N10")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N12")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N13")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N14")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N15")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables);
+		
+		((BemNode) linearModel.getNode("N10")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) linearModel.getNode("N12")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) linearModel.getNode("N13")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) linearModel.getNode("N14")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) linearModel.getNode("N15")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
 
 		//-------------------------------
 
@@ -503,30 +491,34 @@ public class SteadyStateBem2DElasticLinearPreStressTest1 extends TestCase {
 		assertEquals("error", 0.0420575  , v.getElement(10), 1e-4);
 		assertEquals("error", -0.00175917, v.getElement(11), 1e-4);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N1")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N1")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 21.5319, v.getElement(0), 1e-2);
 		assertEquals("error", 2.83264, v.getElement(1), 1e-3);
 		assertEquals("error", 2.72256, v.getElement(2), 1e-3);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N2")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N2")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 20.1762, v.getElement(0), 1e-2);
 		assertEquals("error", 0.0, v.getElement(1), 1e-5);
 		assertEquals("error", 0.0, v.getElement(2), 1e-5);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N3")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N3")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 20.1756, v.getElement(0), 1e-2);
 		assertEquals("error", 0.0, v.getElement(1), 1e-5);
 		assertEquals("error", 0.0, v.getElement(2), 1e-5);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N10")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N10")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 19.7259, v.getElement(0), 1e-2);
 		assertEquals("error", 0.199628, v.getElement(1), 1e-2);
 		assertEquals("error", -0.210341, v.getElement(2), 1e-2);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 19.646, v.getElement(0), 1e-2);
 		assertEquals("error", -0.313833, v.getElement(1), 1e-2);
-		assertEquals("error", -0.113412, v.getElement(2), 1e-2);
+		assertEquals("error", -0.113412, v.getElement(2), 1e-1);		
+		
+		testCheckStressStrainElasticRelation(linearModel);
+		
+		testPlotStressesAndENF(linearModel);
 
 	}
 	
@@ -534,7 +526,6 @@ public class SteadyStateBem2DElasticLinearPreStressTest1 extends TestCase {
 
 	/** Assembler Test - Linear Elements - Solution with PreStress Case2.
 	 * @throws Exception   */
-	@SuppressWarnings("unchecked")
 	public void testAssembleLinearSolPreStress2() throws Exception {
 
 		//-------------------------------
@@ -547,13 +538,13 @@ public class SteadyStateBem2DElasticLinearPreStressTest1 extends TestCase {
 		vResidualDualInternalVariables.setElement(1, -75.0);
 		vResidualDualInternalVariables.setElement(2, 0.0);
 
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N10")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N12")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N13")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N14")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N15")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables);		
-
+		((BemNode) linearModel.getNode("N10")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) linearModel.getNode("N12")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) linearModel.getNode("N13")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) linearModel.getNode("N14")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) linearModel.getNode("N15")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		
 		//-------------------------------
 
 		try {						
@@ -599,36 +590,39 @@ public class SteadyStateBem2DElasticLinearPreStressTest1 extends TestCase {
 		assertEquals("error", 0.0533365 , v.getElement(10), 1e-4);
 		assertEquals("error", -0.0144421, v.getElement(11), 1e-4);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N1")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N1")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 34.6572, v.getElement(0), 1e-2);
 		assertEquals("error", 4.65329, v.getElement(1), 1e-3);
 		assertEquals("error", 1.79566, v.getElement(2), 1e-3);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N2")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N2")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 24.0522, v.getElement(0), 1e-2);
 		assertEquals("error", 0.0, v.getElement(1), 1e-5);
 		assertEquals("error", 0.0, v.getElement(2), 1e-5);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N3")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N3")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 19.2244, v.getElement(0), 1e-2);
 		assertEquals("error", 0.0, v.getElement(1), 1e-5);
 		assertEquals("error", 0.0, v.getElement(2), 1e-5);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N10")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N10")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 22.1127, v.getElement(0), 1e-2);
 		assertEquals("error", 19.21, v.getElement(1), 1e-2);
 		assertEquals("error", 7.39378, v.getElement(2), 1e-2);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 24.1161, v.getElement(0), 1e-2);
 		assertEquals("error", 12.9452, v.getElement(1), 1e-2);
-		assertEquals("error", -0.30042, v.getElement(2), 1e-2);
+		assertEquals("error", -0.30042, v.getElement(2), 1e-1);		
+		
+		testCheckStressStrainElasticRelation(linearModel);
+		
+		testPlotStressesAndENF(linearModel);
 
 	}
 
 	/** Assembler Test - Linear Elements - Solution with PreStress Case3.
 	 * @throws Exception   */
-	@SuppressWarnings("unchecked")
 	public void testAssembleLinearSolPreStress3() throws Exception {
 
 		//-------------------------------
@@ -641,13 +635,13 @@ public class SteadyStateBem2DElasticLinearPreStressTest1 extends TestCase {
 		vResidualDualInternalVariables.setElement(1, 42.0);
 		vResidualDualInternalVariables.setElement(2, -9.0);
 
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N10")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N12")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N13")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N14")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N15")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables);		
-
+		((BemNode) linearModel.getNode("N10")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) linearModel.getNode("N12")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) linearModel.getNode("N13")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) linearModel.getNode("N14")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) linearModel.getNode("N15")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		
 		//-------------------------------
 
 		try {						
@@ -693,36 +687,39 @@ public class SteadyStateBem2DElasticLinearPreStressTest1 extends TestCase {
 		assertEquals("error", 0.0214779  , v.getElement(10), 1e-4);
 		assertEquals("error", -0.00276417, v.getElement(11), 1e-4);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N1")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N1")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 10.881, v.getElement(0), 1e-2);
 		assertEquals("error", 1.52374, v.getElement(1), 1e-3);
 		assertEquals("error", 4.08121, v.getElement(2), 1e-3);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N2")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N2")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 12.3498, v.getElement(0), 1e-2);
 		assertEquals("error", 0.0, v.getElement(1), 1e-5);
 		assertEquals("error", 0.0, v.getElement(2), 1e-5);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N3")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N3")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 14.7059, v.getElement(0), 1e-2);
 		assertEquals("error", 0.0, v.getElement(1), 1e-5);
 		assertEquals("error", 0.0, v.getElement(2), 1e-5);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N10")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N10")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 25.3882, v.getElement(0), 1e-2);
 		assertEquals("error", -8.82499, v.getElement(1), 1e-2);
 		assertEquals("error", -0.74471, v.getElement(2), 1e-2);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
-		assertEquals("error", 20.3157, v.getElement(0), 1e-2);
-		assertEquals("error", -6.00485, v.getElement(1), 1e-2);
-		assertEquals("error", 0.994604, v.getElement(2), 1e-2);
+		v = (IVector) ((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
+		assertEquals("error", 20.3157, v.getElement(0), 1e-1);
+		assertEquals("error", -6.00485, v.getElement(1), 1e-1);
+		assertEquals("error", 0.994604, v.getElement(2), 1e-2);		
+		
+		testCheckStressStrainElasticRelation(linearModel);
+		
+		testPlotStressesAndENF(linearModel);
 
 	}
 
 	/** Assembler Test - Linear Elements - Solution with PreStress Case4.
 	 * @throws Exception   */
-	@SuppressWarnings("unchecked")
 	public void testAssembleLinearSolPreStress4() throws Exception {
 
 		//-------------------------------
@@ -734,20 +731,20 @@ public class SteadyStateBem2DElasticLinearPreStressTest1 extends TestCase {
 		vResidualDualInternalVariables1.setElement(0, -20.0);
 		vResidualDualInternalVariables1.setElement(1, -100.0);
 		vResidualDualInternalVariables1.setElement(2, 0.0);
-
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N10")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables1);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables1);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N12")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables1);
-
+		
+		((BemNode) linearModel.getNode("N10")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
+		((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
+		((BemNode) linearModel.getNode("N12")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
+		
 		IVector vResidualDualInternalVariables2 = new IVector(iDIV);		
 		vResidualDualInternalVariables2.setElement(0, 20.0);
 		vResidualDualInternalVariables2.setElement(1, 100.0);
 		vResidualDualInternalVariables2.setElement(2, 0.0);		
 
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N13")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables2);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N14")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables2);
-		((ArrayList<IVector>) ((BemNode) linearModel.getNode("N15")).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).add(vResidualDualInternalVariables2);
-
+		((BemNode) linearModel.getNode("N13")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
+		((BemNode) linearModel.getNode("N14")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
+		((BemNode) linearModel.getNode("N15")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
+		
 		//-------------------------------
 
 		try {						
@@ -793,30 +790,34 @@ public class SteadyStateBem2DElasticLinearPreStressTest1 extends TestCase {
 		assertEquals("error", 0.0385046 , v.getElement(10), 1e-4);
 		assertEquals("error", 0.0024691 , v.getElement(11), 1e-4);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N1")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N1")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 21.9407, v.getElement(0), 1e-2);
 		assertEquals("error", 2.77793, v.getElement(1), 1e-3);
 		assertEquals("error", 1.94663, v.getElement(2), 1e-3);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N2")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N2")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 20.0639, v.getElement(0), 1e-2);
 		assertEquals("error", 0.0, v.getElement(1), 1e-5);
 		assertEquals("error", 0.0, v.getElement(2), 1e-5);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N3")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N3")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 19.3199, v.getElement(0), 1e-2);
 		assertEquals("error", 0.0, v.getElement(1), 1e-5);
 		assertEquals("error", 0.0, v.getElement(2), 1e-5);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N10")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N10")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 26.7502, v.getElement(0), 1e-2);
 		assertEquals("error", 26.4581, v.getElement(1), 1e-2);
 		assertEquals("error", -2.62073, v.getElement(2), 1e-2);
 		
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);
+		v = (IVector) ((BemNode) linearModel.getNode("N11")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
 		assertEquals("error", 25.3045, v.getElement(0), 1e-2);
 		assertEquals("error", 16.2079, v.getElement(1), 1e-2);
-		assertEquals("error", -0.136932, v.getElement(2), 1e-2);
+		assertEquals("error", -0.136932, v.getElement(2), 1e-1);		
+		
+		testCheckStressStrainElasticRelation(linearModel);
+		
+		testPlotStressesAndENF(linearModel);
 
 	}
 	
@@ -834,9 +835,7 @@ public class SteadyStateBem2DElasticLinearPreStressTest1 extends TestCase {
 	}
 	
 	/** Check Stress - Strain elastic relation.
-	 * @param node Node label.
-	 */
-	@SuppressWarnings("unchecked")
+	 * @param node Node label. */
 	private void testCheckStressStrainElasticRelation(String node) {
 
 		IVector v = new IVector(3);
@@ -848,14 +847,48 @@ public class SteadyStateBem2DElasticLinearPreStressTest1 extends TestCase {
 		double c3 = (1 + dNu) / dE;	
 		double d11 = 0.0; double d22 = 0.0; double d12 = 0.0;
 
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode(node)).getDgn().getRepresentation().getPreviousVariables("STRESSES")).get(0);		
+		v = (IVector) ((BemNode) linearModel.getNode(node)).getDgn().getRepresentation().getPreviousVariables("STRESSES");		
 		d11 = c1 * (v.getElement(0) - c2 * v.getElement(1)); d22 = c1 * (v.getElement(1) - c2 * v.getElement(0)); d12 = c3 * v.getElement(2);
 
-		v = ((ArrayList<IVector>) ((BemNode) linearModel.getNode(node)).getDgn().getRepresentation().getPreviousVariables("STRAINS")).get(0);	
+		v = (IVector) ((BemNode) linearModel.getNode(node)).getDgn().getRepresentation().getPreviousVariables("STRAINS");	
 
 		if (Math.abs(d11) > 1e-10) { assertEquals("error", 1, v.getElement(0) / d11, 1e-3); } else { assertEquals("error", 0.0, v.getElement(0), 1e-10); }
 		if (Math.abs(d22) > 1e-10) { assertEquals("error", 1, v.getElement(1) / d22, 1e-3); } else { assertEquals("error", 0.0, v.getElement(1), 1e-10); }
 		if (Math.abs(d12) > 1e-10) { assertEquals("error", 1, v.getElement(2) / d12, 1e-3); } else { assertEquals("error", 0.0, v.getElement(2), 1e-10); }
+
+	}
+	
+	/** Test - Print stresses and equivalent nodal forces.
+	 * @param model Current BemModel
+	 * @throws Exception */
+	private void testPlotStressesAndENF(BemModel model) throws Exception {
+
+		System.out.println("STRESSES: ");
+		ListIterator<Node> nodeslist1 = model.getNodesList().listIterator();
+		while (nodeslist1.hasNext()) {
+			BemNode node = (BemNode) nodeslist1.next();			
+			IVector nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables("STRESSES");
+
+			System.out.print(node.getLabel() + ": ");
+			System.out.println(nodalDualInternalVariables);			
+
+		}
+
+		System.out.println("EQUIVALENTNODALFORCES: ");
+		IVector rF = new IVector(2);		
+		ListIterator<Node> nodeslist2 = model.getNodesList().listIterator();
+		while (nodeslist2.hasNext()) {
+			BemNode node = (BemNode) nodeslist2.next();			
+			IVector nodalEquivalentForces = (IVector) node.getDgn().getRepresentation().getPreviousVariables("EQUIVALENTNODALFORCES");
+
+			System.out.print(node.getLabel() + ": ");
+			System.out.println(nodalEquivalentForces);
+
+			rF.add(nodalEquivalentForces);
+		}
+
+		System.out.print("ResultantForce: ");
+		System.out.println(rF);
 
 	}
 

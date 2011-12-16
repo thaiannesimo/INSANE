@@ -32,9 +32,10 @@ import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneHeatTransfer;
 import br.ufmg.dees.insane.fundamentalSolution.Potential2D;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
@@ -96,14 +97,14 @@ public class BemAssembler2DPotentialQuadraticTest extends TestCase {
 
 		BooleanPointValues bpvtrue = new BooleanPointValues();
 		bpvtrue.addPointValue(true);
-		
+
 		n1.setNodeValues(Node.RESTRAINTS, bpvtrue);
 		n11.setNodeValues(Node.RESTRAINTS, bpvtrue);
 		n12.setNodeValues(Node.RESTRAINTS, bpvtrue);
-		
+
 		BooleanPointValues bpvfalse = new BooleanPointValues();
 		bpvfalse.addPointValue(false);
-		
+
 		n2.setNodeValues(Node.RESTRAINTS, bpvfalse);
 		n3.setNodeValues(Node.RESTRAINTS, bpvfalse);
 		n4.setNodeValues(Node.RESTRAINTS, bpvfalse);
@@ -116,25 +117,29 @@ public class BemAssembler2DPotentialQuadraticTest extends TestCase {
 
 		// ------------------------------------	
 
-		AnalysisModel analysisModel = new BemPlaneHeatTransfer();
+		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
+		((BemProblemDriver) problemDriver).setFundamentalSolution(new Potential2D());
+
+		AnalysisModel am = new BemPlaneHeatTransfer();
+
 		Shape shape = new L3type2();
 
+		ConstitutiveModel cm = new LinearElasticConstModel();
+
 		Material m = new LinearElasticIsotropic();		
-		double dC = 1;
-		m.setMaterialValues(Material.CONDUCTIVITY, dC);
-		Degeneration dgn = new PrescribedDegeneration();
-		((PrescribedDegeneration) dgn).setThickness(1.0);
-		((PrescribedDegeneration) dgn).setMaterial(m);
+		m.setMaterialValues(Material.CONDUCTIVITY, 1.0);		
+
 		quadraticModel.add(m);
-		quadraticModel.add(new LinearElasticConstModel());
+		quadraticModel.add(cm);
+		quadraticModel.add(shape);
+		quadraticModel.setGlobalAnalysisModel(am);
+		quadraticModel.setProblemDriver(problemDriver);
 
 		// ------------------------------------
 
 		Element el1 = new BemElement();
 		el1.setLabel("E1");
 		el1.setShape(shape);
-		el1.setAnalysisModel(analysisModel);
-		el1.addDegeneration(dgn);
 		el1.addNode(n1);
 		el1.addNode(n3);
 		el1.addNode(n2);
@@ -142,8 +147,6 @@ public class BemAssembler2DPotentialQuadraticTest extends TestCase {
 		Element el2 = new BemElement();
 		el2.setLabel("E2");
 		el2.setShape(shape);
-		el2.setAnalysisModel(analysisModel);
-		el2.addDegeneration(dgn);
 		el2.addNode(n3);
 		el2.addNode(n5);
 		el2.addNode(n4);
@@ -151,8 +154,6 @@ public class BemAssembler2DPotentialQuadraticTest extends TestCase {
 		Element el3 = new BemElement();
 		el3.setLabel("E3");
 		el3.setShape(shape);
-		el3.setAnalysisModel(analysisModel);
-		el3.addDegeneration(dgn);
 		el3.addNode(n5);
 		el3.addNode(n7);
 		el3.addNode(n6);
@@ -160,8 +161,6 @@ public class BemAssembler2DPotentialQuadraticTest extends TestCase {
 		Element el4 = new BemElement();	
 		el4.setLabel("E4");
 		el4.setShape(shape);
-		el4.setAnalysisModel(analysisModel);
-		el4.addDegeneration(dgn);
 		el4.addNode(n7);
 		el4.addNode(n9);
 		el4.addNode(n8);
@@ -169,8 +168,6 @@ public class BemAssembler2DPotentialQuadraticTest extends TestCase {
 		Element el5 = new BemElement();	
 		el5.setLabel("E5");
 		el5.setShape(shape);
-		el5.setAnalysisModel(analysisModel);
-		el5.addDegeneration(dgn);
 		el5.addNode(n9);
 		el5.addNode(n11);
 		el5.addNode(n10);
@@ -178,16 +175,9 @@ public class BemAssembler2DPotentialQuadraticTest extends TestCase {
 		Element el6 = new BemElement();
 		el6.setLabel("E6");
 		el6.setShape(shape);
-		el6.setAnalysisModel(analysisModel);
-		el6.addDegeneration(dgn);
 		el6.addNode(n11);
 		el6.addNode(n1);
 		el6.addNode(n12);
-
-		// ------------------------------------
-
-		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
-		((BemProblemDriver) problemDriver).setFundamentalSolution(new Potential2D());
 
 		// ------------------------------------
 
@@ -211,8 +201,23 @@ public class BemAssembler2DPotentialQuadraticTest extends TestCase {
 		quadraticModel.add(el5);
 		quadraticModel.add(el6);
 
-		quadraticModel.setGlobalAnalysisModel(analysisModel);
-		quadraticModel.setProblemDriver(problemDriver);
+		// ------------------------------------
+
+		for (int i = 0; i < 6; i++) {			
+
+			PrescribedDegeneration dgn = new PrescribedDegeneration();
+			dgn.setThickness(1.0);
+			dgn.setMaterial(m);
+
+			Representation rep = new Representation(cm, am);		
+			rep.init();
+
+			dgn.setRepresentation(rep);				
+
+			quadraticModel.getElementsList().get(i).addDegeneration(dgn);
+			quadraticModel.getElementsList().get(i).setAnalysisModel(am);
+
+		}
 
 		// ------------------------------------
 
@@ -276,7 +281,7 @@ public class BemAssembler2DPotentialQuadraticTest extends TestCase {
 				}
 			}
 		}
-		
+
 		// ------------------------------------
 
 		assembler.setModel(quadraticModel);
@@ -302,19 +307,19 @@ public class BemAssembler2DPotentialQuadraticTest extends TestCase {
 		sel.croutSolver(assembler.getCuu(), fed);
 		IVector v = sel.getXVector();
 
-		assertEquals("error", -5, v.getElement(0), 1e-7);
-		assertEquals("error", 25, v.getElement(1), 1e-7);		
-		assertEquals("error", 50, v.getElement(2), 1e-7);
-		assertEquals("error", 75, v.getElement(3), 1e-7);
-		assertEquals("error", 100, v.getElement(4), 1e-7);
-		assertEquals("error", 100, v.getElement(5), 1e-7);
-		assertEquals("error", 100, v.getElement(6), 1e-7);
-		assertEquals("error", 75, v.getElement(7), 1e-7);
-		assertEquals("error", 50, v.getElement(8), 1e-7);
-		assertEquals("error", 25, v.getElement(9), 1e-7);
-		assertEquals("error", -5, v.getElement(10), 1e-7);
-		assertEquals("error", -5, v.getElement(11), 1e-7);
-		
+		assertEquals("error", -5, v.getElement(0), 1e-6);
+		assertEquals("error", 25, v.getElement(1), 1e-6);		
+		assertEquals("error", 50, v.getElement(2), 1e-6);
+		assertEquals("error", 75, v.getElement(3), 1e-5);
+		assertEquals("error", 100, v.getElement(4), 1e-5);
+		assertEquals("error", 100, v.getElement(5), 1e-5);
+		assertEquals("error", 100, v.getElement(6), 1e-5);
+		assertEquals("error", 75, v.getElement(7), 1e-5);
+		assertEquals("error", 50, v.getElement(8), 1e-6);
+		assertEquals("error", 25, v.getElement(9), 1e-6);
+		assertEquals("error", -5, v.getElement(10), 1e-6);
+		assertEquals("error", -5, v.getElement(11), 1e-6);
+
 	}
 
 }

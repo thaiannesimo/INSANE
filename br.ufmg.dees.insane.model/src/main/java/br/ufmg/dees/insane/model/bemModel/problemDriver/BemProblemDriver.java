@@ -77,6 +77,28 @@ public class BemProblemDriver extends ProblemDriver {
 	}
 	
 	/**
+	 * The method responsible to integrate the ENF (equivalent nodal forces) matrix of the given element.
+	 * @param e The given element.
+	 * @return The element's ENF matrix.
+	 */
+	
+	public IMatrix getENFMatrix(BemElement e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/**
+	 * The method responsible to integrate the ENF (equivalent nodal forces) matrix of the given cell.
+	 * @param c The given cell.
+	 * @return The cells's ENF matrix.
+	 */
+	
+	public IMatrix getENFMatrix(BemCell c) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/**
 	 * The method responsible to manage the different types of integration needed
 	 * and return a map of matrices with the element coefficients with the collocation point at cp.
 	 * @param cp The current collocation node.
@@ -255,5 +277,7 @@ public class BemProblemDriver extends ProblemDriver {
 	public void setFundamentalSolution(FundamentalSolution fundamentalSolution) {
 		this.fundamentalSolution = fundamentalSolution;
 	}
+
+	
 
 }

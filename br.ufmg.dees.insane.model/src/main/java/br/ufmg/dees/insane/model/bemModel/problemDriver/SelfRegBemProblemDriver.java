@@ -79,6 +79,107 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
+	/**
+	 * The method responsible to integrate the ENF (equivalent nodal forces) matrix of the given element.
+	 * @param e The given element.
+	 * @return The element's ENF matrix.
+	 */
+	
+	public IMatrix getENFMatrix(BemElement e) {		
+		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
+		int iIntegrationOrder = 6;
+		
+		Shape shape = e.getShape();
+		double[] lb = e.getShiftLambda();
+		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
+		
+		int iNodesPerElem = shape.getNumberOfNodes();
+		int iDoF = analysisModel.getNumberOfDOF(1);
+		
+		IMatrix mENFij = new IMatrix(iDoF * iNodesPerElem, iDoF * iNodesPerElem);
+		mENFij.setZero();		
+		
+		for (int k = 0; k < iIntegrationOrder; k++) {
+			double[] naturalGaussCoords = new double[1];
+			naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(iIntegrationOrder - 1, k);			
+			IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+			double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
+			double jac = analysisModel.getElementJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+
+			for (int i = 0; i < iNodesPerElem; i++) {
+				for (int j = 0; j < iNodesPerElem; j++) {
+					for (int h = 0; h < iDoF; h++) {
+						mENFij.addElement(iDoF * i + h, iDoF * j + h, shapeFunction.getElement(j) * shapeFunction.getElement(i) * jac * weight);
+					}					
+				}
+			}			
+		}
+		
+		return mENFij;
+	}
+	
+	/**
+	 * The method responsible to integrate the ENF (equivalent nodal forces) matrix of the given cell.
+	 * @param c The given cell.
+	 * @return The cell's ENF matrix.
+	 */
+	
+	public IMatrix getENFMatrix(BemCell c) {		
+		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
+		int xsiIntegrationOrder = 6;
+		int etaIntegrationOrder = 6;
+		
+		Shape shape = c.getShape();
+		double[] lb = c.getShiftLambda();
+		IMatrix cartesianNodalCoordsMatrix = c.getLocalCartesianNodalCoordsMatrix();
+		BemAnalysisModel analysisModel = (BemAnalysisModel) c.getAnalysisModel();
+		
+		int iNodesPerElem = shape.getNumberOfNodes();
+		int iDoF = analysisModel.getNumberOfDOF(1);
+		int iDIV = analysisModel.getNumberOfDualInternalVariables();
+		
+		IMatrix mENFij = new IMatrix(iDoF * iNodesPerElem, iDIV * iNodesPerElem);
+		mENFij.setZero();
+		
+		for (int i = 0; i < xsiIntegrationOrder; i++) {			
+
+			for (int j = 0; j < etaIntegrationOrder; j++) {
+
+				double[] naturalGaussCoords = new double[2];
+
+				naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(xsiIntegrationOrder - 1, i);
+				double xsiWeight = iGaussIntegrationPoints.getWeight(xsiIntegrationOrder - 1, i);
+
+				naturalGaussCoords [1] = iGaussIntegrationPoints.getCoord(etaIntegrationOrder - 1, j);				
+				double etaWeight = iGaussIntegrationPoints.getWeight(etaIntegrationOrder - 1, j);
+
+				IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);	
+				double jac = analysisModel.getCellJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+
+				for (int s = 0; s < iNodesPerElem; s++) {
+					for (int r = 0; r < iNodesPerElem; r++) {
+						
+						        //specific for 2D elasticity!
+								mENFij.addElement(iDoF * s + 0, iDIV * r + 0, shapeFunction.getElement(r) * derivedShapeFunction.getElement(0, s)  * jac * xsiWeight * etaWeight);
+								mENFij.addElement(iDoF * s + 1, iDIV * r + 1, shapeFunction.getElement(r) * derivedShapeFunction.getElement(1, s)  * jac * xsiWeight * etaWeight);
+								mENFij.addElement(iDoF * s + 0, iDIV * r + 2, 0.5 * shapeFunction.getElement(r) * derivedShapeFunction.getElement(1, s)  * jac * xsiWeight * etaWeight);
+								mENFij.addElement(iDoF * s + 1, iDIV * r + 2, 0.5 * shapeFunction.getElement(r) * derivedShapeFunction.getElement(0, s)  * jac * xsiWeight * etaWeight);
+													
+						}
+						
+					}
+				}	
+
+			}
+
+		
+		
+		return mENFij;
+	}
 
 	/**
 	 * The method responsible to manage the different types of integration needed
@@ -125,6 +226,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 
 		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
 		Shape shape = e.getShape();
+		double[] lb = e.getShiftLambda();
 		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
 
 		// OBS. Considering that all nodes in the element has the same number of DoF and DIV (dual internal variables)
@@ -150,13 +252,13 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 		coefficients.put("mxSeijSR", new IMatrix(iDIV, iDoF * iDoF));        coefficients.get("mxSeijSR").setZero();
 		coefficients.put("mSeijSR", new IMatrix(iDIV, iDoF));                coefficients.get("mSeijSR").setZero();
 		coefficients.put("mDeijSR", new IMatrix(iDIV, iDoF));                coefficients.get("mDeijSR").setZero();
-
+		
 		for (int k = 0; k < iIntegrationOrder; k++) {
 
 			double[] naturalGaussCoords = new double[1];
 			naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(iIntegrationOrder - 1, k);			
-			IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
-			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
+			IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 			IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());			
 			double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
 			double jac = analysisModel.getElementJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);			
@@ -191,7 +293,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				coefficients.get("mSeij").addMatrix(scaledmQSeij, 0, i * iDoF);
 				IMatrix scaledmQDeij = fundDeij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);						
 				coefficients.get("mDeij").addMatrix(scaledmQDeij, 0, i * iDoF);
-
+				
 			}
 
 			// displacement BIE self-regular term
@@ -235,7 +337,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 		// OBS. Considering constant integration order.
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 		IntegrationPoint iLogarithmicIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.LOGARITHMIC);
-		int iIntegrationOrder = 10;
+		int iIntegrationOrder = 8;
 
 		// OBS. Each element has only one degeneration which holds the element material.
 		Degeneration degeneration = e.getDegenerations().listIterator().next();
@@ -243,13 +345,14 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 
 		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
 		Shape shape = e.getShape();
+		double[] lb = e.getShiftLambda();
 		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
 
 		// OBS. Considering that all nodes in the element has the same number of DoF and DIV (dual internal variables)
 		int iNodesPerElem = shape.getNumberOfNodes();
 		int iDoF = cp.getNumberOfDegreesOfFreedom();
 		int iDIV = e.getAnalysisModel().getNumberOfDualInternalVariables();
-
+		
 		// displacement BIE coefficients (SR = SELF-REG)
 		coefficients.put("mTij", new IMatrix(iDoF, iDoF * iNodesPerElem));  coefficients.get("mTij").setZero();
 		coefficients.put("mUij", new IMatrix(iDoF, iDoF * iNodesPerElem));  coefficients.get("mUij").setZero();
@@ -279,8 +382,8 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 
 			double[] naturalGaussCoords = new double[1];
 			naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(iIntegrationOrder - 1, k);			
-			IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
-			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
+			IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 			IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());			
 			double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
 			double jac = analysisModel.getElementJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);			
@@ -371,8 +474,8 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				// evaluation of the regular part of the integrand using GAUSS QUADRATURE
 				double[] naturalGaussCoords = new double[1];
 				naturalGaussCoords[0] = iGaussIntegrationPoints.getCoord(iIntegrationOrder - 1, k);
-				IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
-				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
+				IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
 				double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
 				double jac = analysisModel.getElementJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
@@ -436,8 +539,8 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				naturalGaussCoords[0] = dTemp;
 
 				//evaluate new mapping function values and the Jacobian for the new Gauss point
-				IVector shapeFunctionNew1 = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
-				IMatrix derivedShapeFunctionNew1 = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
+				IVector shapeFunctionNew1 = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+				IMatrix derivedShapeFunctionNew1 = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 				double jacNew = analysisModel.getElementJacobianTransformation(derivedShapeFunctionNew1, cartesianNodalCoordsMatrix);
 
 				// computation of the singular part of U_ij			
@@ -474,8 +577,8 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				// evaluation of the regular part of the integrand using GAUSS QUADRATURE
 				double[] naturalGaussCoords = new double[1];
 				naturalGaussCoords[0] = iGaussIntegrationPoints.getCoord(iIntegrationOrder - 1, k);
-				IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
-				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
+				IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
 				double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
 				double jac = analysisModel.getElementJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
@@ -538,8 +641,8 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				naturalGaussCoords[0] = dTemp;
 
 				//evaluate new mapping function values and the Jacobian for the new gauss point
-				IVector shapeFunctionNew1 = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
-				IMatrix derivedShapeFunctionNew1 = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
+				IVector shapeFunctionNew1 = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+				IMatrix derivedShapeFunctionNew1 = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 				double jacNew = analysisModel.getElementJacobianTransformation(derivedShapeFunctionNew1, cartesianNodalCoordsMatrix);
 
 				// computation of the singular part of U_ij
@@ -576,8 +679,8 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				// evaluation of the regular part of the integrand using GAUSS QUADRATURE
 				double[] naturalGaussCoords = new double[1];
 				naturalGaussCoords[0] = iGaussIntegrationPoints.getCoord(iIntegrationOrder - 1, k);
-				IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
-				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
+				IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
 				double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
 				double jac = analysisModel.getElementJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
@@ -641,10 +744,10 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				intrinsicNewGaussCoords2[0] = -dTemp;
 
 				//evaluate new mapping function values and the Jacobian for the new gauss point
-				IVector shapeFunctionNew1 = shape.getShapeFunction(intrinsicNewGaussCoords1, cartesianNodalCoordsMatrix);
-				IVector shapeFunctionNew2 = shape.getShapeFunction(intrinsicNewGaussCoords2, cartesianNodalCoordsMatrix);
-				IMatrix derivedShapeFunctionNew1 = shape.getDerivedShapeFunction(intrinsicNewGaussCoords1, cartesianNodalCoordsMatrix);
-				IMatrix derivedShapeFunctionNew2 = shape.getDerivedShapeFunction(intrinsicNewGaussCoords2, cartesianNodalCoordsMatrix);
+				IVector shapeFunctionNew1 = shape.getShapeFunction(intrinsicNewGaussCoords1, cartesianNodalCoordsMatrix, lb);
+				IVector shapeFunctionNew2 = shape.getShapeFunction(intrinsicNewGaussCoords2, cartesianNodalCoordsMatrix, lb);
+				IMatrix derivedShapeFunctionNew1 = shape.getDerivedShapeFunction(intrinsicNewGaussCoords1, cartesianNodalCoordsMatrix, lb);
+				IMatrix derivedShapeFunctionNew2 = shape.getDerivedShapeFunction(intrinsicNewGaussCoords2, cartesianNodalCoordsMatrix, lb);
 				double jacNew1 = analysisModel.getElementJacobianTransformation(derivedShapeFunctionNew1, cartesianNodalCoordsMatrix);
 				double jacNew2 = analysisModel.getElementJacobianTransformation(derivedShapeFunctionNew2, cartesianNodalCoordsMatrix);
 
@@ -722,6 +825,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 
 		BemAnalysisModel analysisModel = (BemAnalysisModel) c.getAnalysisModel();
 		Shape shape = c.getShape();
+		double[] lb = c.getShiftLambda();
 		IMatrix cartesianNodalCoordsMatrix = c.getLocalCartesianNodalCoordsMatrix();
 
 		// OBS. Considering that all nodes in the element has the same number of DoF and DIV (dual internal variables)
@@ -746,8 +850,8 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				naturalGaussCoords [1] = iGaussIntegrationPoints.getCoord(etaIntegrationOrder - 1, j);				
 				double etaWeight = iGaussIntegrationPoints.getWeight(etaIntegrationOrder - 1, j);
 
-				IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
-				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
+				IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 				IPoint3d cartesianGaussPoint = new IPoint3d(c.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());				
 				double jac = analysisModel.getCellJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
@@ -791,13 +895,14 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 
 		BemAnalysisModel analysisModel = (BemAnalysisModel) c.getAnalysisModel();
 		Shape shape = c.getShape();
+		double[] lb = c.getShiftLambda();
 		IMatrix cartesianNodalCoordsMatrix = c.getLocalCartesianNodalCoordsMatrix();
 
 		// OBS. Considering that all nodes in the element has the same number of DoF and DIV (dual internal variables)
 		int iNodesPerElem = shape.getNumberOfNodes();
 		int iDoF = cp.getNumberOfDegreesOfFreedom();
 		int iDIV = c.getAnalysisModel().getNumberOfDualInternalVariables();
-
+		
 		// Displacement, Stress and Strain BIEs cells coefficients
 		coefficients.put("mEijk", new IMatrix(iDoF, iDIV * iNodesPerElem));  coefficients.get("mEijk").setZero();
 		coefficients.put("mWijkl", new IMatrix(iDIV, iDIV * iNodesPerElem)); coefficients.get("mWijkl").setZero();
@@ -834,7 +939,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 					IVector shapeFunctionS = c.getSInterpolation(modifiedNaturalCoords);					
 
 					// jacobian
-					IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix);
+					IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix, lb);
 					double dModifiedJacobian = analysisModel.getCellJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 					double dJacobian = cSubCell.getJacobian(naturalGaussCoords);
 					double jac = dModifiedJacobian * dJacobian;

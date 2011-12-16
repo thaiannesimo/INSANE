@@ -127,7 +127,7 @@ public class Potential2D implements FundamentalSolution {
 	}
 
 	/** {@inheritDoc} */
-	public IMatrix getNonLinearFreeTermF(HashMap<String, Double> matValues) {
+	public IMatrix getNonLinearFreeTermFs(HashMap<String, Double> matValues) {
 		// TODO Auto-generated method stub
 		return new IMatrix(1, 1);
 	}

@@ -318,6 +318,11 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	public static final String VOLUME_DUAL_VARIABLE_RESTRAINT = "VOLUME_DUAL_VARIABLE_RESTRAINT";
 	
 	/**
+	 * The key for the shift in discontinuous elements in BEM analysis.
+	 */
+	public static final String LAMBDA = "LAMBDA";
+	
+	/**
 	 * Returns the label of this Element.
 	 * 
 	 * @return The label of this Element.

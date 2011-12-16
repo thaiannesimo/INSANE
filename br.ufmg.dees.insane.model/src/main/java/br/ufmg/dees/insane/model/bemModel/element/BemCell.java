@@ -31,6 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -67,6 +68,19 @@ public abstract class BemCell extends Quadrilateral {
 		return 0;
 	}
 	
+	/** Get the cell's shift lambda.
+	 * @return The cell's shift lambda. */
+	
+	public double[] getShiftLambda() {
+		
+		double[] lb = new double[0];
+		if (this.getElementValues().containsKey(Element.LAMBDA)) {
+			lb = (double []) this.getElementValues(Element.LAMBDA);
+		}
+		
+		return lb;		
+	}
+	
 	/** Get the coefficients of this cell.
 	 * @param cp The current collocation node.
 	 * @return The cell's coefficients with the collocation point at cp.
@@ -76,6 +90,16 @@ public abstract class BemCell extends Quadrilateral {
 		// Exclusive ProblemDriver: Cast BemProblemDriver		
 		return ((BemProblemDriver) this.getProblemDriver()).getCoefficients(this, cp);
 
+	}
+	
+	/**
+	 * Evaluate the ENF (equivalent nodal forces) matrix of the corresponding cell.
+	 * @return The ENF matrix of the corresponding cell. 
+	 */ 
+	public IMatrix evaluateENFMatrix() {		
+		// Exclusive ProblemDriver: Cast BemProblemDriver		
+		return ((BemProblemDriver) this.getProblemDriver()).getENFMatrix(this);
+	
 	}
 
 	/** {@inheritDoc} */

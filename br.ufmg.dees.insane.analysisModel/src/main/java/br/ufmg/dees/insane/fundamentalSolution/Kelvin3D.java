@@ -387,54 +387,112 @@ public class Kelvin3D implements Elasticity {
 	}
 
 	/** {@inheritDoc} */		
-	public IMatrix getNonLinearFreeTermF(HashMap<String, Double> matValues) {
-
+	public IMatrix getNonLinearFreeTermFs(HashMap<String, Double> matValues) {
+		
 		double dNu = matValues.get("POISSON");
 
-		IMatrix statFijkl = new IMatrix(6, 6);
-
-		// prepare necessary constant
-		double c	= -1.0 / (30.0 * (1.0 - dNu));		// auxiliary constant
+		// auxiliary constants
+		double c1 = -1.0 / (30.0 * (1.0 - dNu));
+		double c2 = 7.0 - 5.0 * dNu;
+		double c3 = 2.0 - 10.0 * dNu;
 
 		// computation of the F_ijkl
-		statFijkl.getMatrix()[0][0]	= c * (16.0 - 20.0 * dNu);
-		statFijkl.getMatrix()[0][1]	= c * (2.0 - 10.0 * dNu);
-		statFijkl.getMatrix()[0][2] = statFijkl.getMatrix()[0][1];	
-		statFijkl.getMatrix()[0][3] = 0;	
-		statFijkl.getMatrix()[0][4] = 0;	
-		statFijkl.getMatrix()[0][5] = 0;	
-		statFijkl.getMatrix()[1][0] = 	statFijkl.getMatrix()[0][1];
-		statFijkl.getMatrix()[1][1] = statFijkl.getMatrix()[0][0];
-		statFijkl.getMatrix()[1][2] = statFijkl.getMatrix()[0][1];	
-		statFijkl.getMatrix()[1][3] = 0;	
-		statFijkl.getMatrix()[1][4] = 0;	
-		statFijkl.getMatrix()[1][5] = 0;	
-		statFijkl.getMatrix()[2][0] = statFijkl.getMatrix()[0][1];	
-		statFijkl.getMatrix()[2][1] = statFijkl.getMatrix()[0][1];	
-		statFijkl.getMatrix()[2][2]	= statFijkl.getMatrix()[0][0];
-		statFijkl.getMatrix()[2][3] = 0;
-		statFijkl.getMatrix()[2][4] = 0;
-		statFijkl.getMatrix()[2][5] = 0;
-		statFijkl.getMatrix()[3][0] = 0;
-		statFijkl.getMatrix()[3][1] = 0;
-		statFijkl.getMatrix()[3][2] = 0;
-		statFijkl.getMatrix()[3][3] = c * (7.0 - 5.0 * dNu);
-		statFijkl.getMatrix()[3][4] = 0;
-		statFijkl.getMatrix()[3][5] = 0;
-		statFijkl.getMatrix()[4][0] = 0;
-		statFijkl.getMatrix()[4][1] = 0;
-		statFijkl.getMatrix()[4][2] = 0;
-		statFijkl.getMatrix()[4][3] = 0;
-		statFijkl.getMatrix()[4][4] = statFijkl.getMatrix()[3][3];
-		statFijkl.getMatrix()[4][5] = 0;
-		statFijkl.getMatrix()[5][0] = 0;
-		statFijkl.getMatrix()[5][1] = 0;
-		statFijkl.getMatrix()[5][2] = 0;
-		statFijkl.getMatrix()[5][3] = 0;
-		statFijkl.getMatrix()[5][4] = 0;
-		statFijkl.getMatrix()[5][5] = statFijkl.getMatrix()[3][3];
+		IMatrix statFsijkl = new IMatrix(6, 6);
 
-		return statFijkl;
+		statFsijkl.getMatrix()[0][0] = c1 * (2 * c2 + c3);
+		statFsijkl.getMatrix()[0][1] = c1 * c3;
+		statFsijkl.getMatrix()[0][2] = statFsijkl.getElement(0, 1);	
+		statFsijkl.getMatrix()[0][3] = 0;	
+		statFsijkl.getMatrix()[0][4] = 0;	
+		statFsijkl.getMatrix()[0][5] = 0;	
+		statFsijkl.getMatrix()[1][0] = statFsijkl.getElement(0, 1);
+		statFsijkl.getMatrix()[1][1] = statFsijkl.getElement(0, 0);
+		statFsijkl.getMatrix()[1][2] = statFsijkl.getElement(0, 1);
+		statFsijkl.getMatrix()[1][3] = 0;	
+		statFsijkl.getMatrix()[1][4] = 0;	
+		statFsijkl.getMatrix()[1][5] = 0;	
+		statFsijkl.getMatrix()[2][0] = statFsijkl.getElement(0, 1);	
+		statFsijkl.getMatrix()[2][1] = statFsijkl.getElement(0, 1);	
+		statFsijkl.getMatrix()[2][2] = statFsijkl.getElement(0, 0);
+		statFsijkl.getMatrix()[2][3] = 0;
+		statFsijkl.getMatrix()[2][4] = 0;
+		statFsijkl.getMatrix()[2][5] = 0;
+		statFsijkl.getMatrix()[3][0] = 0;
+		statFsijkl.getMatrix()[3][1] = 0;
+		statFsijkl.getMatrix()[3][2] = 0;
+		statFsijkl.getMatrix()[3][3] = c1 * c2;
+		statFsijkl.getMatrix()[3][4] = 0;
+		statFsijkl.getMatrix()[3][5] = 0;
+		statFsijkl.getMatrix()[4][0] = 0;
+		statFsijkl.getMatrix()[4][1] = 0;
+		statFsijkl.getMatrix()[4][2] = 0;
+		statFsijkl.getMatrix()[4][3] = 0;
+		statFsijkl.getMatrix()[4][4] = statFsijkl.getElement(3, 3);
+		statFsijkl.getMatrix()[4][5] = 0;
+		statFsijkl.getMatrix()[5][0] = 0;
+		statFsijkl.getMatrix()[5][1] = 0;
+		statFsijkl.getMatrix()[5][2] = 0;
+		statFsijkl.getMatrix()[5][3] = 0;
+		statFsijkl.getMatrix()[5][4] = 0;
+		statFsijkl.getMatrix()[5][5] = statFsijkl.getElement(3, 3);
+
+		return statFsijkl;
+		
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getNonLinearFreeTermFe(HashMap<String, Double> matValues) {
+		
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+
+		// auxiliary constants
+		double c1 = -1.0 / (30.0 * dE * (1.0 - dNu));
+		double c2 = (1.0 + dNu) * (7.0 - 5.0 * dNu);
+		double c3 = (1.0 + dNu) * (2.0 - 10.0 * dNu) - dNu * (20.0 - 40.0 * dNu);
+
+		// computation of the F_ijkl
+		IMatrix statFeijkl = new IMatrix(6, 6);
+
+		statFeijkl.getMatrix()[0][0] = c1 * (2 * c2 + c3);
+		statFeijkl.getMatrix()[0][1] = c1 * c3;
+		statFeijkl.getMatrix()[0][2] = statFeijkl.getElement(0, 1);	
+		statFeijkl.getMatrix()[0][3] = 0;	
+		statFeijkl.getMatrix()[0][4] = 0;	
+		statFeijkl.getMatrix()[0][5] = 0;	
+		statFeijkl.getMatrix()[1][0] = statFeijkl.getElement(0, 1);
+		statFeijkl.getMatrix()[1][1] = statFeijkl.getElement(0, 0);
+		statFeijkl.getMatrix()[1][2] = statFeijkl.getElement(0, 1);
+		statFeijkl.getMatrix()[1][3] = 0;	
+		statFeijkl.getMatrix()[1][4] = 0;	
+		statFeijkl.getMatrix()[1][5] = 0;	
+		statFeijkl.getMatrix()[2][0] = statFeijkl.getElement(0, 1);	
+		statFeijkl.getMatrix()[2][1] = statFeijkl.getElement(0, 1);	
+		statFeijkl.getMatrix()[2][2] = statFeijkl.getElement(0, 0);
+		statFeijkl.getMatrix()[2][3] = 0;
+		statFeijkl.getMatrix()[2][4] = 0;
+		statFeijkl.getMatrix()[2][5] = 0;
+		statFeijkl.getMatrix()[3][0] = 0;
+		statFeijkl.getMatrix()[3][1] = 0;
+		statFeijkl.getMatrix()[3][2] = 0;
+		statFeijkl.getMatrix()[3][3] = c1 * c2;
+		statFeijkl.getMatrix()[3][4] = 0;
+		statFeijkl.getMatrix()[3][5] = 0;
+		statFeijkl.getMatrix()[4][0] = 0;
+		statFeijkl.getMatrix()[4][1] = 0;
+		statFeijkl.getMatrix()[4][2] = 0;
+		statFeijkl.getMatrix()[4][3] = 0;
+		statFeijkl.getMatrix()[4][4] = statFeijkl.getElement(3, 3);
+		statFeijkl.getMatrix()[4][5] = 0;
+		statFeijkl.getMatrix()[5][0] = 0;
+		statFeijkl.getMatrix()[5][1] = 0;
+		statFeijkl.getMatrix()[5][2] = 0;
+		statFeijkl.getMatrix()[5][3] = 0;
+		statFeijkl.getMatrix()[5][4] = 0;
+		statFeijkl.getMatrix()[5][5] = statFeijkl.getElement(3, 3);
+
+		return statFeijkl;
+		
 	}
 
 	/** {@inheritDoc} */
@@ -458,11 +516,7 @@ public class Kelvin3D implements Elasticity {
 		return null;
 	}
 
-	/** {@inheritDoc} */
-	public IMatrix getNonLinearFreeTermFe(HashMap<String, Double> matValues) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+	
 
 
 }

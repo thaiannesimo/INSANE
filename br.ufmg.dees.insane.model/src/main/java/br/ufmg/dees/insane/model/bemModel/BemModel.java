@@ -80,19 +80,18 @@ public class BemModel extends FemModel {
 			ArrayList<StringPointValues> nodalDOFlabels = this.getGlobalAnalysisModel().getDOFLabels(1);
 			StringPointValues newDOFs = new StringPointValues();
 			newDOFs = nodalDOFlabels.get(0);
-			node.init(newDOFs);
-
+			node.init(newDOFs);			
+			
 			// Yet to see a nice place to put this initialization.
-			PrescribedDegeneration dgn = new PrescribedDegeneration();			
-			Material mat = this.getMaterialsList().get(0);
+			PrescribedDegeneration dgn = new PrescribedDegeneration();
 			
-			
+			Material mat = this.getMaterialsList().get(0);			
 			ConstitutiveModel cm = this.getConstitutiveModelsList().get(0);
 			AnalysisModel am = this.getGlobalAnalysisModel();
-			Representation rep = new Representation(cm, am);
 			
-			rep.setPreviousVariables(new HashMap<Object, Object>());
-
+			Representation rep = new Representation(cm, am);
+			rep.init();
+						
 			dgn.setRepresentation(rep);	
 			dgn.setMaterial(mat);
 			node.setDgn(dgn);
@@ -102,14 +101,20 @@ public class BemModel extends FemModel {
 			// MAP1, KEY: "COEFFICIENTS" // MAP2, KEY: "ELEMENT LABEL" // MAP3, KEY: "MATRIX LABEL"  
 			HashMap<String, HashMap<String, IMatrix>> nodalMapOfCofficients = new HashMap<String, HashMap<String, IMatrix>>();
 			
-			ArrayList<IVector> nodalMapofDualInternalVariables = new ArrayList<IVector>();
-			ArrayList<IVector> nodalMapofStateInternalVariables = new ArrayList<IVector>();	
-			ArrayList<IVector> nodalMapofResidualDualInternalVariables = new ArrayList<IVector>();
-
+			int iDoF = node.getNumberOfDegreesOfFreedom();
+			int iIV = am.getNumberOfInternalVariables();
+			int iDIV = am.getNumberOfDualInternalVariables();
+			
+			IVector nodalInternalVariables = new IVector(iIV);
+			IVector nodalDualInternalVariables = new IVector(iDIV);
+			IVector nodalResidualDualInternalVariables = new IVector(iDIV);
+			IVector nodalEquivalentForces = new IVector(iDoF);
+			
 			node.getDgn().getRepresentation().setPreviousVariables("COEFFICIENTS", nodalMapOfCofficients);
-			node.getDgn().getRepresentation().setPreviousVariables("STRESSES", nodalMapofDualInternalVariables);
-			node.getDgn().getRepresentation().setPreviousVariables("STRAINS", nodalMapofStateInternalVariables);
-			node.getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", nodalMapofResidualDualInternalVariables);
+			node.getDgn().getRepresentation().setPreviousVariables("STRAINS", nodalInternalVariables);
+			node.getDgn().getRepresentation().setPreviousVariables("STRESSES", nodalDualInternalVariables);			
+			node.getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", nodalResidualDualInternalVariables);
+			node.getDgn().getRepresentation().setPreviousVariables("EQUIVALENTNODALFORCES", nodalEquivalentForces);
 
 		}
 
@@ -130,7 +135,6 @@ public class BemModel extends FemModel {
 
 
 			// initiating the two ELEMENTNODE needed keys for BEM analysis.
-
 			for (int n = 0; n < elem.getIncidence().size(); n++) {				
 				ElementNode elmnode = elem.getIncidence().get(n);				
 				DoublePointValues dualVar = new DoublePointValues();

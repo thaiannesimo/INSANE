@@ -171,4 +171,62 @@ public class BemPlaneStrain extends BemPlaneAnalysisModel {
 		return mBklr;		
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
+		IMatrix d = new IMatrix(4, 4);
+
+		double ex = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+		double vxz = e.getElement(0, 2);
+
+		double vyx = e.getElement(1, 0);
+		double ey = e.getElement(1, 1);
+		double vyz = e.getElement(1, 2);
+
+		double vzx = e.getElement(2, 0);
+		double vzy = e.getElement(2, 1);
+		double ez = e.getElement(2, 2);
+
+		double gxy = e.getElement(3, 3);
+
+		double ax = 1.0 - vyz * vzy;
+		double ay = vxy + vxz * vzy;
+		double az = vxz + vyz * vxy;
+
+		double bx = vyx + vyz * vzx;
+		double by = 1.0 - vxz * vzx;
+		double bz = vyz + vxz * vyx;
+
+		double cx = vzx + vyx * vzy;
+		double cy = vzy + vxy * vzx;
+		double cz = 1.0 - vxy * vyx;
+
+		double k = 1.0 / (ax * by - ay * bx);
+
+		d.setElement(0, 0, ax * ex);
+		d.setElement(0, 1, ay * ex);
+		d.setElement(0, 2, 0.0);
+		d.setElement(0, 3, az * ex);
+
+		d.setElement(1, 0, bx * ey);
+		d.setElement(1, 1, by * ey);
+		d.setElement(1, 2, 0.0);
+		d.setElement(1, 3, bz * ey);
+
+		d.setElement(2, 0, 0.0);
+		d.setElement(2, 1, 0.0);
+		d.setElement(2, 2, gxy / k);
+		d.setElement(2, 3, 0.0);
+
+		d.setElement(3, 0, cx * ez);
+		d.setElement(3, 1, cy * ez);
+		d.setElement(3, 2, 0.0);
+		d.setElement(3, 3, cz * ez);
+
+		d.setScale(k);
+
+		return (d);
+	}
+	
 }

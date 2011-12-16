@@ -247,27 +247,56 @@ public class Kelvin2D implements Elasticity {
 	}
 
 	/** {@inheritDoc} */
-	public IMatrix getNonLinearFreeTermF(HashMap<String, Double> matValues) {
+	public IMatrix getNonLinearFreeTermFs(HashMap<String, Double> matValues) {
 
 		double dNu = matValues.get("POISSON");
 
-		IMatrix statFijkl = new IMatrix(3, 3);
-
-		// prepare necessary constant
-		double c	= -1.0 / (8.0 * (1.0 - dNu));		// auxiliary constant
+		// auxiliary constants
+		double c1 = -1.0 / (8.0 * (1.0 - dNu));
+		double c2 = 1.0 - 4.0 * dNu;
 
 		// computation of the F_ijkl
-		statFijkl.getMatrix()[0][0]  = c * (3.0 - 4.0 * dNu);
-		statFijkl.getMatrix()[0][1]  = c * (1.0 - 4.0 * dNu);
+		IMatrix statFijkl = new IMatrix(3, 3);
+
+		statFijkl.getMatrix()[0][0]  = c1 * (2 + c2);
+		statFijkl.getMatrix()[0][1]  = c1 * c2;
 		statFijkl.getMatrix()[0][2]  = 0;	
-		statFijkl.getMatrix()[1][0]  = statFijkl.getMatrix()[0][1];
-		statFijkl.getMatrix()[1][1]  = statFijkl.getMatrix()[0][0];
+		statFijkl.getMatrix()[1][0]  = statFijkl.getElement(0, 1);
+		statFijkl.getMatrix()[1][1]  = statFijkl.getElement(0, 0);
 		statFijkl.getMatrix()[1][2]  = 0;	
 		statFijkl.getMatrix()[2][0]  = 0;	
 		statFijkl.getMatrix()[2][1]  = 0;
-		statFijkl.getMatrix()[2][2]  = c;
+		statFijkl.getMatrix()[2][2]  = c1;
 
 		return statFijkl;
+
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getNonLinearFreeTermFe(HashMap<String, Double> matValues) {
+
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+
+		// auxiliary constants
+		double c1 = -(1.0 + dNu) / (8.0 * dE * (1.0 - dNu));
+		double c2 = 1.0 - 4.0 * dNu - dNu * (4.0 - 8.0 * dNu);
+
+		// computation of the F_ijkl
+		IMatrix statFijkl = new IMatrix(3, 3);
+
+		statFijkl.getMatrix()[0][0]  = c1 * (2 + c2);
+		statFijkl.getMatrix()[0][1]  = c1 * c2;
+		statFijkl.getMatrix()[0][2]  = 0;	
+		statFijkl.getMatrix()[1][0]  = statFijkl.getElement(0, 1);
+		statFijkl.getMatrix()[1][1]  = statFijkl.getElement(0, 0);
+		statFijkl.getMatrix()[1][2]  = 0;	
+		statFijkl.getMatrix()[2][0]  = 0;	
+		statFijkl.getMatrix()[2][1]  = 0;
+		statFijkl.getMatrix()[2][2]  = c1;
+
+		return statFijkl;	
+
 	}
 
 	/** {@inheritDoc} */
@@ -276,7 +305,7 @@ public class Kelvin2D implements Elasticity {
 		double dE = matValues.get("ELASTICITY");
 		double dNu = matValues.get("POISSON");
 		double dG = dE / (2.0 * (1.0 + dNu));
-		
+
 		IVector vDrDx = new IVector(2); // rDirectionCos vDrDx
 		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
 
@@ -296,7 +325,7 @@ public class Kelvin2D implements Elasticity {
 
 		// computation of the D_kij
 		IMatrix statDeijk = new IMatrix(3, 2);
-		
+
 		statDeijk.getMatrix()[0][0]	 = c1 * (-r1 + 2 * c2r1 + 2 * r1r1r1);
 		statDeijk.getMatrix()[0][1]	 = c1 * (-r2  + 2 * r1r1 * r2);
 		statDeijk.getMatrix()[1][0]	 = c1 * (-r1  + 2 * r1 * r2r2);
@@ -311,7 +340,7 @@ public class Kelvin2D implements Elasticity {
 	public IMatrix getSeKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,	HashMap<String, Double> matValues) {
 
 		double dNu = matValues.get("POISSON");
-		
+
 		IVector vDrDx = new IVector(2); // rDirectionCos vDrDx
 		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
 
@@ -333,7 +362,7 @@ public class Kelvin2D implements Elasticity {
 
 		// computation of the S_kij
 		IMatrix statSekij = new IMatrix(3, 2);
-		
+
 		statSekij.getMatrix()[0][0]	= c1 * (co * ((2 * dNu + 1) * r1 - 4 * r1r1r1) + c2 * (n1 + 2 * r1r1 * n1) + 4 * dNu * (r1r1 * n1));
 		statSekij.getMatrix()[0][1]	= c1 * (co * (r2 - 4 * r1r1 * r2) + c2 * (-n2 + 2 * r1r1 * n2) + 4 * dNu * (r1r2 * n1));
 		statSekij.getMatrix()[1][0]	= c1 * (co * (r1 - 4 * r2r2 * r1) + c2 * (-n1 + 2 * r2r2 * n1) + 4 * dNu * (r1r2 * n2));
@@ -350,7 +379,7 @@ public class Kelvin2D implements Elasticity {
 		double dE = matValues.get("ELASTICITY");
 		double dNu = matValues.get("POISSON");
 		double dG = dE / (2.0 * (1.0 + dNu));
-		
+
 		IVector vDrDx = new IVector(2); // rDirectionCos vDrDx
 		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
 
@@ -369,7 +398,7 @@ public class Kelvin2D implements Elasticity {
 
 		// computation of the W_kijl
 		IMatrix statWeijkl = new IMatrix(3, 3);
-		
+
 		statWeijkl.getMatrix()[0][0]	 = c1 * (-1 + 2 * c2 + 4 * r1r1 + 8 * dNu * r1r1 - 8 * r1r1r1r1);
 		statWeijkl.getMatrix()[0][1]	 = c1 * (-1 - 8 * r1r1 * r2r2 + 2 * (r1r1 + r2r2));
 		statWeijkl.getMatrix()[0][2]	 = c1 * (2 * r1 * r2 + 4 * dNu * r1 * r2 - 8 * r1r1r1 * r2);	
@@ -383,33 +412,6 @@ public class Kelvin2D implements Elasticity {
 		return statWeijkl;
 	}
 
-	/** {@inheritDoc} */
-	public IMatrix getNonLinearFreeTermFe(HashMap<String, Double> matValues) {
-		
-		// in need to re-check equation!
 
-		double dE = matValues.get("ELASTICITY");
-		double dNu = matValues.get("POISSON");
-		double dG = dE / (2.0 * (1.0 + dNu));
-
-		// auxiliary constants
-		double c1 = -1.0 / (16.0 * (1.0 - dNu) * dG);
-		double c2 = 3.0 - 4.0 * dNu;
-
-		// computation of the F_ijkl
-		IMatrix statFeijkl = new IMatrix(3, 3);
-		
-		statFeijkl.getMatrix()[0][0]  = c1 * (1 - 2 * c2);
-		statFeijkl.getMatrix()[0][1]  = -c1 * c2;
-		statFeijkl.getMatrix()[0][2]  = 0;	
-		statFeijkl.getMatrix()[1][0]  = -c1 * c2;
-		statFeijkl.getMatrix()[1][1]  = c1 * (1 - 2 * c2);
-		statFeijkl.getMatrix()[1][2]  = 0;	
-		statFeijkl.getMatrix()[2][0]  = 0;	
-		statFeijkl.getMatrix()[2][1]  = 0;
-		statFeijkl.getMatrix()[2][2]  = -c1 * c2;
-
-		return statFeijkl;
-	}
 
 }

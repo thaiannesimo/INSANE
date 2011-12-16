@@ -51,7 +51,9 @@ public abstract class Shape {
 	 * @param cN The matrix containing nodal coordinates in cartesian system.
 	 * @return The IVector containing the values of shape function evaluated in provided points.
 	 */
-	public abstract IVector getShapeFunction(double[] g, IMatrix cN);
+	public IVector getShapeFunction(double[] g, IMatrix cN) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/** 
 	 * Returns the IMatrix containing the values of shape function derived and evalueted in provided points.
@@ -59,7 +61,31 @@ public abstract class Shape {
 	 * @param cN The matrix containing nodal coordinates in cartesian system.
 	 * @return The IMatrix containing the values of shape function derived in and evaluated in provided points.
 	 */
-	public abstract IMatrix getDerivedShapeFunction(double[] g, IMatrix cN);
+	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** 
+	 * Returns the IVector containing the values of shape function evalueted in provided points.
+	 * @param g The array containing the natural coordinates in which the shape function will be evaluated.
+	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @param lb The shift parameter.
+	 * @return The IVector containing the values of shape function evaluated in provided points.
+	 */
+	public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb) {
+		return getShapeFunction(g, cN);
+	}
+
+	/** 
+	 * Returns the IMatrix containing the values of shape function derived and evalueted in provided points.
+	 * @param g The array containing the natural coordinates in which the shape function will be evaluated.
+	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @param lb The shift parameter.
+	 * @return The IMatrix containing the values of shape function derived in and evaluated in provided points.
+	 */
+	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN, double[] lb) {
+		return getDerivedShapeFunction(g, cN);
+	}
 
 	/** 
 	 * Returns the IMatrix containing the values of shape function derived twice and evalueted in provided points.

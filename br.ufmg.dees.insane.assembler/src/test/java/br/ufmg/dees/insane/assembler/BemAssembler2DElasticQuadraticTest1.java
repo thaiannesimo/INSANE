@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.assembler;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
 
@@ -34,9 +33,10 @@ import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
@@ -127,29 +127,32 @@ public class BemAssembler2DElasticQuadraticTest1 extends TestCase {
 		bpvtruetrue.addPointValue(true); // x direction
 		bpvtruetrue.addPointValue(true); // y direction
 
-		// ------------------------------------	
+		// ------------------------------------
 
-		AnalysisModel analysisModel = new BemPlaneStrain();
+		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
+		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2D());
+
+		AnalysisModel am = new BemPlaneStrain();
+
 		Shape shape = new L3type2();
 
+		ConstitutiveModel cm = new LinearElasticConstModel();
+
 		Material m = new LinearElasticIsotropic();		
-		double dE = 200000;
-		double dNu = 0.3;
-		m.setMaterialValues(Material.ELASTICITY, dE);
-		m.setMaterialValues(Material.POISSON, dNu);
-		Degeneration dgn = new PrescribedDegeneration();
-		((PrescribedDegeneration) dgn).setThickness(1.0);
-		((PrescribedDegeneration) dgn).setMaterial(m);
+		m.setMaterialValues(Material.ELASTICITY, 200000.0);
+		m.setMaterialValues(Material.POISSON, 0.3);				
+
 		quadraticModel.add(m);
-		quadraticModel.add(new LinearElasticConstModel());
+		quadraticModel.add(cm);
+		quadraticModel.add(shape);
+		quadraticModel.setGlobalAnalysisModel(am);
+		quadraticModel.setProblemDriver(problemDriver);
 
 		// ------------------------------------
 
 		Element el1 = new BemElement();
 		el1.setLabel("E1");
 		el1.setShape(shape);
-		el1.setAnalysisModel(analysisModel);
-		el1.addDegeneration(dgn);
 		el1.addNode(n1);
 		el1.addNode(n3);
 		el1.addNode(n2);
@@ -157,8 +160,6 @@ public class BemAssembler2DElasticQuadraticTest1 extends TestCase {
 		Element el2 = new BemElement();
 		el2.setLabel("E2");
 		el2.setShape(shape);
-		el2.setAnalysisModel(analysisModel);
-		el2.addDegeneration(dgn);
 		el2.addNode(n3);
 		el2.addNode(n5);
 		el2.addNode(n4);
@@ -166,8 +167,6 @@ public class BemAssembler2DElasticQuadraticTest1 extends TestCase {
 		Element el3 = new BemElement();
 		el3.setLabel("E3");
 		el3.setShape(shape);
-		el3.setAnalysisModel(analysisModel);
-		el3.addDegeneration(dgn);
 		el3.addNode(n5);
 		el3.addNode(n7);
 		el3.addNode(n6);
@@ -175,8 +174,6 @@ public class BemAssembler2DElasticQuadraticTest1 extends TestCase {
 		Element el4 = new BemElement();	
 		el4.setLabel("E4");
 		el4.setShape(shape);
-		el4.setAnalysisModel(analysisModel);
-		el4.addDegeneration(dgn);
 		el4.addNode(n7);
 		el4.addNode(n9);
 		el4.addNode(n8);
@@ -184,8 +181,6 @@ public class BemAssembler2DElasticQuadraticTest1 extends TestCase {
 		Element el5 = new BemElement();	
 		el5.setLabel("E5");
 		el5.setShape(shape);
-		el5.setAnalysisModel(analysisModel);
-		el5.addDegeneration(dgn);
 		el5.addNode(n9);
 		el5.addNode(n11);
 		el5.addNode(n10);
@@ -193,16 +188,9 @@ public class BemAssembler2DElasticQuadraticTest1 extends TestCase {
 		Element el6 = new BemElement();
 		el6.setLabel("E6");
 		el6.setShape(shape);
-		el6.setAnalysisModel(analysisModel);
-		el6.addDegeneration(dgn);
 		el6.addNode(n11);
 		el6.addNode(n1);
 		el6.addNode(n12);
-
-		// ------------------------------------
-
-		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
-		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2D());
 
 		// ------------------------------------
 
@@ -226,8 +214,23 @@ public class BemAssembler2DElasticQuadraticTest1 extends TestCase {
 		quadraticModel.add(el5);
 		quadraticModel.add(el6);
 
-		quadraticModel.setGlobalAnalysisModel(analysisModel);
-		quadraticModel.setProblemDriver(problemDriver);
+		// ------------------------------------
+
+		for (int i = 0; i < 6; i++) {			
+
+			PrescribedDegeneration dgn = new PrescribedDegeneration();
+			dgn.setThickness(1.0);
+			dgn.setMaterial(m);
+
+			Representation rep = new Representation(cm, am);		
+			rep.init();
+
+			dgn.setRepresentation(rep);				
+
+			quadraticModel.getElementsList().get(i).addDegeneration(dgn);
+			quadraticModel.getElementsList().get(i).setAnalysisModel(am);
+
+		}
 
 		// ------------------------------------
 
@@ -316,22 +319,22 @@ public class BemAssembler2DElasticQuadraticTest1 extends TestCase {
 		// hashtruefalse: traction prescribed only in the x direction.
 		// hashtruetrue: traction prescribed in both directions.
 		// hashfalsetrue: traction prescribed only in the y direction.
-		
+
 		for (int i = 0; i < 6; i++) {
 			for (int j = 0; j < 3; j++) {
-				
+
 				if (i == 0) {
 					HashMap<String, Object> hashtruefalse = new HashMap<String, Object>();
 					hashtruefalse.put(ElementNode.LIBERATIONS, bpvtruefalse);	
 					quadraticModel.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashtruefalse);					
 				}
-				
+
 				if (i == 1 || i == 2 || i == 4 || i == 5) {
 					HashMap<String, Object> hashtruetrue = new HashMap<String, Object>();
 					hashtruetrue.put(ElementNode.LIBERATIONS, bpvtruetrue);	
 					quadraticModel.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashtruetrue);					
 				}
-				
+
 				if (i == 3) {
 					HashMap<String, Object> hashfalsetrue = new HashMap<String, Object>();
 					hashfalsetrue.put(ElementNode.LIBERATIONS, bpvfalsetrue);	
@@ -358,7 +361,7 @@ public class BemAssembler2DElasticQuadraticTest1 extends TestCase {
 
 		IMatrix cup = assembler.getCup();
 		IVector xp = assembler.getXp();
-	
+
 		IVector v = new IVector(cup.getNumRow());		
 		v.mul(cup, xp);
 		v.negate();
@@ -518,7 +521,7 @@ public class BemAssembler2DElasticQuadraticTest1 extends TestCase {
 		assertEquals("error", 5.42693e-006, m.getElement(23, 5), 1e-9);
 
 	}
-	
+
 	/** Assembler Test - Quadratic Elements - Solution.
 	 * @throws Exception   */
 	public void testAssembleQuadraticSol() throws Exception {
@@ -527,7 +530,7 @@ public class BemAssembler2DElasticQuadraticTest1 extends TestCase {
 		IVector fed = new IVector(cup.getNumRow());
 		fed.mul(cup, assembler.getXp());
 		fed.negate();
-		
+
 		LinearEquationSystems sel = new LinearEquationSystems();
 		sel.croutSolver(assembler.getCuu(), fed);
 		IVector v = sel.getXVector();	
@@ -535,46 +538,70 @@ public class BemAssembler2DElasticQuadraticTest1 extends TestCase {
 		assertEquals("error", -1587.17, v.getElement(1), 1e-0);
 		assertEquals("error", -659.669, v.getElement(5), 1e-0);
 		assertEquals("error", -937.236, v.getElement(3), 1e-0);
-		
+
 		assertEquals("error", -659.669, v.getElement(12), 1e-0);
 		assertEquals("error", -1587.17, v.getElement(16), 1e-0);
 		assertEquals("error", -937.236, v.getElement(14), 1e-0);
-		
+
 		assertEquals("error", 0.0951755, v.getElement(0), 1e-5);
 		assertEquals("error", 0.0706651, v.getElement(2), 1e-5);
 		assertEquals("error", 0.0605898, v.getElement(4), 1e-5);
 		assertEquals("error", 0.0559365, v.getElement(6), 1e-5);
 		assertEquals("error", 0.0232322, v.getElement(7), 1e-5);
 		assertEquals("error", 0.0427812, v.getElement(8), 1e-5);
-		
+
 		assertEquals("error", 0.0427812, v.getElement(9), 1e-5);
 		assertEquals("error", 0.0232322, v.getElement(10), 1e-5);
 		assertEquals("error", 0.0559365, v.getElement(11), 1e-5);
 		assertEquals("error", 0.0605898, v.getElement(13), 1e-5);
 		assertEquals("error", 0.0706651, v.getElement(15), 1e-5);
 		assertEquals("error", 0.0951755, v.getElement(17), 1e-5);
-		
+
 		assertEquals("error", 0.0362758, v.getElement(18), 1e-5);
 		assertEquals("error", 0.0880172, v.getElement(19), 1e-5);
 		assertEquals("error", 0.0672186, v.getElement(20), 1e-5);
 		assertEquals("error", 0.0672186, v.getElement(21), 1e-5);
 		assertEquals("error", 0.0880172, v.getElement(22), 1e-5);
 		assertEquals("error", 0.0362758, v.getElement(23), 1e-5);
-		
+
 		assembler.setXu(v);		
-		
-		ListIterator<Node> nodeslist = quadraticModel.getNodesList().listIterator();
-		while (nodeslist.hasNext()) {
-			
-			BemNode node = (BemNode) nodeslist.next();			
-			@SuppressWarnings("unchecked")
-			ArrayList<IVector> nodalMapofDualInternalVariables = (ArrayList<IVector>) node.getDgn().getRepresentation().getPreviousVariables("STRESSES");
-		
+
+		testPlotStressesAndENF(quadraticModel);
+
+	}
+
+	/** Test - Print stresses and equivalent nodal forces.
+	 * @param model Current BemModel
+	 * @throws Exception */
+	private void testPlotStressesAndENF(BemModel model) throws Exception {
+
+		System.out.println("STRESSES: ");
+		ListIterator<Node> nodeslist1 = model.getNodesList().listIterator();
+		while (nodeslist1.hasNext()) {
+			BemNode node = (BemNode) nodeslist1.next();			
+			IVector nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables("STRESSES");
+
 			System.out.print(node.getLabel() + ": ");
-			System.out.println(nodalMapofDualInternalVariables.get(0));			
-			
-		}	
-		
+			System.out.println(nodalDualInternalVariables);			
+
+		}
+
+		System.out.println("EQUIVALENTNODALFORCES: ");
+		IVector rF = new IVector(2);		
+		ListIterator<Node> nodeslist2 = model.getNodesList().listIterator();
+		while (nodeslist2.hasNext()) {
+			BemNode node = (BemNode) nodeslist2.next();			
+			IVector nodalEquivalentForces = (IVector) node.getDgn().getRepresentation().getPreviousVariables("EQUIVALENTNODALFORCES");
+
+			System.out.print(node.getLabel() + ": ");
+			System.out.println(nodalEquivalentForces);
+
+			rF.add(nodalEquivalentForces);
+		}
+
+		System.out.print("ResultantForce: ");
+		System.out.println(rF);
+
 	}
 
 }

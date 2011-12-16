@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -88,6 +89,31 @@ public class BemElement extends ParametricElement {
 		// TODO Auto-generated method stub
 
 	}
+	
+	/** Get the element's shift lambda.
+	 * @return The element's shift lambda. */
+	
+	public double[] getShiftLambda() {
+		
+		double[] lb = new double[0];
+		if (this.getElementValues().containsKey(Element.LAMBDA)) {
+			lb = (double []) this.getElementValues(Element.LAMBDA);
+		}
+		
+		return lb;		
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getCartesianPointCoords(double[] point) {
+		
+		double[] lb = this.getShiftLambda();
+		
+		IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix(), lb));
+		IVector pointCoords = new IVector(matrixN.getNumRow());
+		pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
+		return pointCoords;
+	}
 
 	/** {@inheritDoc} */
 
@@ -104,10 +130,19 @@ public class BemElement extends ParametricElement {
 	 * @return The element's coefficients with the collocation point at cp.
 	 */
 	public HashMap<String, IMatrix> getCoefficients(BemNode cp) {
-
 		// Exclusive ProblemDriver: Cast BemProblemDriver		
 		return ((BemProblemDriver) this.getProblemDriver()).getCoefficients(this, cp);
 
+	}
+	
+	/**
+	 * Evaluate the ENF (equivalent nodal forces) matrix of the corresponding element.
+	 * @return The ENF matrix of the corresponding element. 
+	 */ 
+	public IMatrix evaluateENFMatrix() {		
+		// Exclusive ProblemDriver: Cast BemProblemDriver		
+		return ((BemProblemDriver) this.getProblemDriver()).getENFMatrix(this);
+	
 	}
 
 	/** {@inheritDoc} */
@@ -187,10 +222,12 @@ public class BemElement extends ParametricElement {
 		
 		double[] naturalCoords = new double[1];
 		
-		naturalCoords [0] = nodalnaturalCoords.getElement(0, loc);		
+		naturalCoords [0] = nodalnaturalCoords.getElement(0, loc);	
+		
+		double[] lb = this.getShiftLambda();
 		
 		IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
-		IMatrix derivedShapeFunction = this.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+		IMatrix derivedShapeFunction = this.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix, lb);
 		
 		return ((BemAnalysisModel) this.getAnalysisModel()).getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 		
@@ -210,10 +247,12 @@ public class BemElement extends ParametricElement {
 		int loc = whichNode(n);
 		
 		double[] naturalCoords = new double[1];		
-		naturalCoords [0] = nodalnaturalCoords.getElement(0, loc);		
+		naturalCoords [0] = nodalnaturalCoords.getElement(0, loc);
+		
+		double[] lb = this.getShiftLambda();
 		
 		IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
-		IMatrix derivedShapeFunction = this.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+		IMatrix derivedShapeFunction = this.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix, lb);
 		
 		IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 		
@@ -238,10 +277,12 @@ public class BemElement extends ParametricElement {
 		int loc = whichNode(n);
 		
 		double[] naturalCoords = new double[1];		
-		naturalCoords [0] = nodalnaturalCoords.getElement(0, loc);		
+		naturalCoords [0] = nodalnaturalCoords.getElement(0, loc);
+		
+		double[] lb = this.getShiftLambda();
 		
 		IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
-		IMatrix derivedShapeFunction = this.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+		IMatrix derivedShapeFunction = this.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix, lb);
 		double jac = analysisModel.getElementJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 		
 		IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);

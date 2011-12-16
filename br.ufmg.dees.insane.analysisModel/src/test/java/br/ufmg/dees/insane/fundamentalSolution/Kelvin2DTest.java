@@ -152,7 +152,7 @@ public class Kelvin2DTest extends TestCase {
 	/**  */
 	public void testGetPlasticityFreeTermMatrix() {
 
-		IMatrix m = new IMatrix(fundSol.getNonLinearFreeTermF(matValues));
+		IMatrix m = new IMatrix(fundSol.getNonLinearFreeTermFs(matValues));
 
 		assertEquals("error", -0.334437, m.getElement(0, 0), 1E-4);	 
 		assertEquals("error", -0.00331126	, m.getElement(0, 1), 1E-6);
@@ -163,6 +163,49 @@ public class Kelvin2DTest extends TestCase {
 		assertEquals("error", 0, m.getElement(2, 0), 1E-8);
 		assertEquals("error", 0, m.getElement(2, 1), 1E-8);
 		assertEquals("error", -0.165563, m.getElement(2, 2), 1E-4);
+
+	}
+	
+	/**  */
+	public void testPlasticityFreeTermsMatrices() {
+		
+		IVector residualStress = new IVector(3);
+		residualStress.setElement(0, 31.0);
+		residualStress.setElement(1, 19.0);
+		residualStress.setElement(2, -27.0);
+		
+		IMatrix mFSijkl = new IMatrix(fundSol.getNonLinearFreeTermFs(matValues));		
+		IMatrix mFEijkl = new IMatrix(fundSol.getNonLinearFreeTermFe(matValues));
+		
+		IVector actualStress = new IVector(3);
+		IVector actualStrain = new IVector(3);
+		
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 3; j++) {
+				double dResidual = residualStress.getElement(j);
+				actualStress.addElement(i, dResidual * mFSijkl.getElement(i, j));
+				actualStrain.addElement(i, dResidual * mFEijkl.getElement(i, j));				
+			}			
+		}
+		
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double c1 = (1 - dNu * dNu) / dE;
+		double c2 = dNu / (1 - dNu);
+		double c3 = (1 + dNu) / dE;
+		
+		double s11 = actualStress.getElement(0);
+		double s22 = actualStress.getElement(1);
+		double s12 = actualStress.getElement(2);
+		
+		double d11 = actualStrain.getElement(0);
+		double d22 = actualStrain.getElement(1);
+		double d12 = actualStrain.getElement(2);
+		
+		assertEquals("error", 1, d11 / (c1 * s11 - c1 * c2 * s22), 1e-4);
+		assertEquals("error", 1, d22 / (c1 * s22 - c1 * c2 * s11), 1e-4);
+		assertEquals("error", 1, d12 / (c3 * s12), 1e-4);
+
 
 	}
 }

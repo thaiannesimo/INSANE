@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.analysisModel;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
@@ -61,14 +62,6 @@ public class BemPlaneAnalysisModel extends BemAnalysisModel {
 		vNormal.setElement(1, -tangentVectors.getElement(0, 0));
 		vNormal.scale(1 / vNormal.norm());
 		return vNormal;		
-	}
-	
-	/** {@inheritDoc}*/
-	public IMatrix getJacobian(IMatrix dl, IMatrix cN) { 
-		IMatrix jacobian = new IMatrix(dl.getNumRow(), dl.getNumRow());
-		jacobian.setZero();
-		jacobian.mul(dl, cN);
-		return jacobian;
 	}
 
 	/** {@inheritDoc}*/
@@ -107,6 +100,12 @@ public class BemPlaneAnalysisModel extends BemAnalysisModel {
 			al.add(i, spv);
 		}
 		return al;
-	}	
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
+		return s;
+	}
 
 }
