@@ -55,8 +55,7 @@ import br.ufmg.dees.insane.commons.view.TwoPanelsTable;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceAttributes;
 
 /**
  * This class represents a dialog to set nodal load.

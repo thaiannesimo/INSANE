@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.FramedStaticLinearInternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.GeneralInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
 
 /**
@@ -50,7 +51,7 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
  */
 public class OpenGeoCommand implements Command {
 
-	private /*GeneralInternalInterfaceGeoJOGL*/FramedStaticLinearInternalInterfaceGeoJOGL parent;
+	private GeneralInternalInterfaceGeoJOGL parent;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter("igeo", "INSANE-GEOMETRY Files");
 	private boolean validFile;
@@ -59,7 +60,7 @@ public class OpenGeoCommand implements Command {
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
 	 * @param parent The JFrame parent.
 	 */
-	public OpenGeoCommand(/*GeneralInternalInterfaceGeoJOGL*/FramedStaticLinearInternalInterfaceGeoJOGL parent) {
+	public OpenGeoCommand(GeneralInternalInterfaceGeoJOGL parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
 	}

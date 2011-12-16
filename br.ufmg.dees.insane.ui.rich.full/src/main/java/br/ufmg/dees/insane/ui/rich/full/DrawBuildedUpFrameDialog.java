@@ -44,7 +44,6 @@ import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
-import br.ufmg.dees.insane.commons.command.AtributesCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.ZoomExtentsCommandJOGL;
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;

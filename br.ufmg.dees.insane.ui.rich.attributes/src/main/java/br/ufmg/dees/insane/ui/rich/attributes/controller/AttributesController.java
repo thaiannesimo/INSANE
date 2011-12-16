@@ -29,7 +29,6 @@ import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
@@ -41,23 +40,11 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawJOGL.PointDraw;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKE;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKVF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesView;
-import br.ufmg.dees.insane.util.geometry.Arc;
-import br.ufmg.dees.insane.util.geometry.Circle;
-import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
@@ -114,7 +101,7 @@ public class AttributesController extends ControllerJOGL {
 		nodesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(nodesComposer);
 
-		restraintsComposer = new RestraintsComposer(this.view,this.getDataStructure());
+		restraintsComposer = new RestraintsComposer(this.view, this.getDataStructure());
 		restraintsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(restraintsComposer);
 
@@ -122,7 +109,7 @@ public class AttributesController extends ControllerJOGL {
 		springsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(springsComposer);
 
-		preDiscplacementsComposer = new PreDiscplacementsComposer(this.view,this.getDataStructure().getVerticesList());
+		preDiscplacementsComposer = new PreDiscplacementsComposer(this.view, this.getDataStructure().getVerticesList());
 		preDiscplacementsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(preDiscplacementsComposer);
 
@@ -130,7 +117,7 @@ public class AttributesController extends ControllerJOGL {
 		releasesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(releasesComposer);
 
-		nodalLoadsComposer = new NodalLoadsComposer(this.view,this.getDataStructure());
+		nodalLoadsComposer = new NodalLoadsComposer(this.view, this.getDataStructure());
 		nodalLoadsComposer.getVisualizable().setIsOn(true);
 		this.addComposer(nodalLoadsComposer);
 
@@ -152,21 +139,7 @@ public class AttributesController extends ControllerJOGL {
 			}
 		}
 
-		//this.setBarycenter(new Vertex());
-		//this.setBarycenter(this.computeBarycenter());
-		//IPoint3d p3d = this.getBarycenter().getCoords();
-		//this.getBarycenter().setCoords(InquiryView.getPoint3dTransformed(this.getView(), p3d));
-
 	} // end Compose
-
-//	/** 
-//	 * Sets the MeshModel and calculates its barycenter.
-//	 * @param dataStructure the data structure of the model
-//	 */
-//	public void setModel(HalfEdgeDataStructure dataStructure) {
-//		this.setDataStructure((HalfEdgeDataStructure) dataStructure);
-//		this.setBarycenter(this.computeBarycenter());
-//	}
 
 	/**
 	 * The method set the half-edge models of this controller.
@@ -181,7 +154,6 @@ public class AttributesController extends ControllerJOGL {
 				composable.setDataStructure(model);
 			}
 		}
-		// this.gaussVertex = modelDegenerationMesh.getVerticesList();
 		this.vertices = model.getVertices();
 		this.setBarycenter(ComputationalGeometry.barycentre(this.vertices));
 		this.init();
@@ -196,8 +168,6 @@ public class AttributesController extends ControllerJOGL {
 	public void remove(Object obj) {
 		
 	}
-
-// ****************************************************************************
 
 	/** Remove all draw elements. */
 	@Override

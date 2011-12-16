@@ -394,13 +394,7 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		
 		return map;
 	}
-	
-	/** {@inheritDoc} */
-	public synchronized Rectangle2D.Double findMinMax() {
-
-		return null;
-	}
-	
+		
 	/** {@inheritDoc} */
 	public Object get(Point2D arg0) {
 		// TODO Auto-generated method stub

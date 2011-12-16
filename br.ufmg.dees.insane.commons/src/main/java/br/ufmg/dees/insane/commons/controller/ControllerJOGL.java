@@ -31,6 +31,7 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.LinkedList;
 import java.util.List;
 
 import javax.media.opengl.GLAutoDrawable;
@@ -45,6 +46,7 @@ import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * A interface defining a model controller.
@@ -60,6 +62,7 @@ public abstract class ControllerJOGL {
 	private ArrayList<Object> selections = new ArrayList<Object>();
 	private Vertex barycenter = new Vertex("", new IPoint3d(0.0, 0.0, 0.0));
 	private HalfEdgeDataStructure dataStructure = new HalfEdgeDataStructure();
+	private LinkedList<Vertex> vertices = new LinkedList<Vertex>();
 
 	private ArrayList<Vertex> selectedVerticesList = new ArrayList<Vertex>();
 	private ArrayList<Edge> selectedEdgesList = new ArrayList<Edge>();
@@ -192,45 +195,65 @@ public abstract class ControllerJOGL {
 		}
 	}
 
-	/**
-	 * Fits the space to the drawing boundaries.
-	 */
+	/** {@inheritDoc} */
 	public void fit() {
-//		Rectangle2D.Double limits = findMinMax();
-//		limits.x = limits.x - 0.15 * limits.getWidth();
-//		limits.y = limits.y - 0.15 * limits.getHeight();
-//		limits.width = 1.15 * limits.width;
-//		limits.height = 1.15 * limits.height;
-//		this.view.getViewState().setLimits(limits);
-//		this.view.getDrawingArea().setZoom(limits);
-		
-		
-		ArrayList<IPoint3d> pointsList = this.getAllPointsList();
-		
-		double maxX = calculeMaxX(pointsList);
-		double minX = calculeMinX(pointsList);
-		double maxY = calculeMaxY(pointsList);
-		double minY = calculeMinY(pointsList);
-		double maxZ = calculeMaxZ(pointsList);
-		double minZ = calculeMinZ(pointsList);
-		
-		//sets the appropriate scale
-		double limX = 1.0 + 1.05 * Math.abs(maxX - minX);
-		double limY = 1.0 + 1.05 * Math.abs(maxY - minY);
-		double limZ = 50.0 + 1.05 * Math.abs(maxZ - minZ);
-		double oX = 1.05 * maxX - limX / 2.0;
-		double oY = 1.05 * maxY - limY / 2.0;
-		double oZ = 1.05 * maxZ - limZ / 2.0;
+		Rectangle2D.Double limits = findMinMax();
+
+		double maxX = limits.width;
+		double minX = limits.x;
+		double maxY = limits.height;
+		double minY = limits.y;
+
+		// sets the appropriate scale
+		double limX = 1.05 * Math.abs(maxX - minX);
+		double limY = 1.05 * Math.abs(maxY - minY);
+		double limZ = 50 * limX;
+		double oX = 0.0;
+		double oY = 0.0;
+		double oZ = 0.0;
 
 		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
+		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
 		this.view.getViewStateJOGL().setLimitsHasChanged(true);
-		
+
 	}
 
-	/**
-	 * @return The limits of the model
-	 */
-	public abstract Rectangle2D.Double findMinMax();
+	/** {@inheritDoc} */
+	public synchronized Rectangle2D.Double findMinMax() {
+		IMatrix pt = new IMatrix(1, 4);
+		
+		double xMin = ((vertices.get(0)).getCoords()).getX();
+		double yMin = ((vertices.get(0)).getCoords()).getY();
+		double xMax = ((vertices.get(0)).getCoords()).getX();
+		double yMax = ((vertices.get(0)).getCoords()).getY();
+
+		for (int i = 0; i < vertices.size(); i++) {
+			pt.setElement(0, 0, ((vertices.get(i)).getCoords()).getX());
+			pt.setElement(0, 1, ((vertices.get(i)).getCoords()).getY());
+			pt.setElement(0, 2, ((vertices.get(i)).getCoords()).getZ());
+			pt.setElement(0, 3, 1);
+
+			if (pt.getElement(0, 0) <= xMin) {
+				xMin = pt.getElement(0, 0);
+			}
+			if (pt.getElement(0, 1) <= yMin) {
+				yMin = pt.getElement(0, 1);
+			}
+			if (pt.getElement(0, 0) >= xMax) {
+				xMax = pt.getElement(0, 0);
+			}
+			if (pt.getElement(0, 1) >= yMax) {
+				yMax = pt.getElement(0, 1);
+			}
+		}
+		yMin -= 0.000005;
+		yMax += 0.000005;
+		xMin -= 0.000005;
+		xMax += 0.000005;
+
+		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
+		return limits;
+	}
 
 	/**
 	 * Returns the list of a draw selected.
@@ -598,6 +621,20 @@ public abstract class ControllerJOGL {
 		
 		return minZ;
 	} // end of cauculeMinZ
+
+	/**
+	 * @return the data structure vertices list.
+	 */
+	public LinkedList<Vertex> getVertices() {
+		return vertices;
+	}
+
+	/** Set the data structure vertices list.
+	 * @param vertices vertices list.
+	 */
+	public void setVertices(LinkedList<Vertex> vertices) {
+		this.vertices = vertices;
+	}
 
 
 }

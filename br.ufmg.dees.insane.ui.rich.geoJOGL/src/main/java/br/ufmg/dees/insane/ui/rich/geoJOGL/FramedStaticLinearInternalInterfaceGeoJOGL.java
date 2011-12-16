@@ -139,7 +139,7 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenFrameGeoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SaveFileAsGeoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SaveFileGeoCommand;
 
@@ -158,7 +158,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private static DecimalField	dcfAngIncr				= new DecimalField();
 
 	// File Commands
-	private Command				cmdOpen					=  new OpenGeoCommand(this);
+	private Command				cmdOpen					=  new OpenFrameGeoCommand(this);
 	private Command				cmdSaveFile				=  new SaveFileGeoCommand(this);
 	private Command				cmdSaveFileAs			=  new SaveFileAsGeoCommand(this);
 	private Command				cmdClose;				//= new CloseCommand(this);
