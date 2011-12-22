@@ -34,6 +34,7 @@ import java.util.TreeSet;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Poly2d;
+import br.ufmg.dees.insane.model.mfreeModel.basis.Lagrange2d;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Polynomial;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -57,6 +58,19 @@ public class MlsShape2D extends MfreeShape {
 		setBf(new Poly2d(order));
 	}
 
+
+	/**
+	 *  Constructor for moving least square shape function in 2D space.
+	 *  @param order The order of the polynomial approximation (1=linear, 2=quadratic, ...)
+	 *  @param Lagrange If true, the polynomial basis function will be of Lagrange type. If not, Pascal type.
+	 */
+	public MlsShape2D(int order, boolean Lagrange) {
+		if (Lagrange) {
+			setBf(new Lagrange2d(order));
+		} else {
+			setBf(new Poly2d(order));
+		}
+	}
 
 	/** {@inheritDoc} */	
 	public IMatrix getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes) {	
@@ -572,7 +586,8 @@ public class MlsShape2D extends MfreeShape {
 //		if (mfNode.getLabel().equals("22")) {
 //			
 //		}
-		aux = a.inverse();				// Here I should have used a LU decomposition
+		aux = a.inverse();				// Here I should have used a LU decomposition	
+//		aux = a.pseudoInverse();		// Here I should have used a LU decomposition
 		// begin debug
 //		if (xq.getX() == 0) {
 //			System.out.format("xQ [%8.3f, %8.3f]%n", xq.getX(), xq.getY());

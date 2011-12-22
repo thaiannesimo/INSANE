@@ -409,7 +409,7 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 				if ( (i == 0 || i == (this.getIntegrationOrder()[0] - 1)) && (j == 0 || j == (this.getIntegrationOrder()[1] - 1)) ) {
 					meshFreeValues.put(Degeneration.SHOULD_PERSIST, true);
 				} else {
-					meshFreeValues.put(Degeneration.SHOULD_PERSIST, false);
+					meshFreeValues.put(Degeneration.SHOULD_PERSIST, true);
 				}
 //				System.out.println((this.getDegenerations().get(k - 1)).getLabel() + " (" + nc.getCsi1() + "," + nc.getCsi2() + "): i = " + i + " j = " + j + " => " + meshFreeValues.get(Degeneration.SHOULD_PERSIST));
 				(this.getDegenerations().get(k - 1)).setMeshFreeValues(meshFreeValues);

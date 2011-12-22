@@ -406,8 +406,10 @@ public class MfreeModel extends FemModel {
 					Element couplingElement = j.next();
 					ArrayList<ElementNode> incidence = couplingElement.getIncidence();
 					foundElement = true;
-					for (int ie = 0; ie < incidence.size(); ie++) {
-						foundElement = foundElement && (incidence.get(ie).getNode() == cell.getIncidence().get(ie).getNode());
+					int cellNumNodes = cell.getIncidence().size();
+					int index = incidence.size() / cellNumNodes;
+					for (int ie = 0; ie < cellNumNodes; ie++) {
+						foundElement = foundElement && (incidence.get(index * ie).getNode() == cell.getIncidence().get(ie).getNode());
 					}
 					if (foundElement) {
 						((QuadrilateralCell) cell).setCouplingElement(couplingElement);

@@ -272,4 +272,13 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 		}
 		return new IPoint3d(s);
 	}
+	
+	/** {@inheritDoc} */
+	public double getRho() {
+		double sum = 0.0;
+		for (int i = 0; i < getDomain(); i++) {
+			sum += getSide(i);
+		}
+		return (sum / getDomain());
+	}
 }

@@ -339,6 +339,14 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 	}
 	
 	/**
+	 * Gets rho. 
+	 * @return rho.
+	 */
+	public double getRho() {
+		return this.id.getRho();
+	}
+
+	/**
 	 * Asks whether this node is restrained, i.e., if it has at least one restraint.
 	 * @return true or false.
 	 */	

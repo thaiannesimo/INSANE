@@ -27,14 +27,12 @@
 package br.ufmg.dees.insane.model.mfreeModel.shape;
 
 import java.util.ArrayList;
-import java.util.TreeSet;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.mfreeModel.basis.BasisFunction;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class representing a Mesh Free nodal shape.

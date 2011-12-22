@@ -146,4 +146,10 @@ public abstract class Radial extends Geometry implements InfluenceDomain {
 		}
 		return new IPoint3d(s);
 	}
+	
+	/** {@inheritDoc} */
+	public double getRho() {
+		return getRadius();
+	}
+
 }

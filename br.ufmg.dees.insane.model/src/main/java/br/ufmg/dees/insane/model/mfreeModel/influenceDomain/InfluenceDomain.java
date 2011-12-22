@@ -155,4 +155,11 @@ public interface InfluenceDomain {
 	 * @return The shifted point corresponding to this node.
 	 */
 	public abstract IPoint3d getPointShift(IPoint3d x, MfreeNode center);
+	
+	/**
+	 * Gets rho.
+	 * @return rho.
+	 */
+	public abstract double getRho();
+	
 }
