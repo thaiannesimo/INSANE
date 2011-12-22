@@ -1447,6 +1447,8 @@
                 <xs:element ref="Domain"/>
                 <xs:element ref="Degree"/>
                 <xs:element ref="AlphaS"/>
+                <xs:element minOccurs="0" ref="Lagrange"/>
+                <xs:element minOccurs="0" ref="Shifted"/>
             </xs:all>
 <!--            <xs:attribute name="type" type="xs:string" use="required"/>-->
         </xs:complexType>
@@ -1455,6 +1457,8 @@
            <xs:element name="Domain" type="xs:integer"/>
            <xs:element name="Degree" type="xs:integer"/>
            <xs:element name="AlphaS" type="xs:double"/>
+           <xs:element name="Lagrange" type="xs:boolean"/>
+           <xs:element name="Shifted" type="xs:boolean"/>
 <!-- Meshfree end -->   
 
 </xs:schema>

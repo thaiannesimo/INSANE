@@ -1053,9 +1053,11 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							if (text.equals("EFG")) {
-								int domain = 0;
-								int degree = 0;
-								 double alphaS = 1;
+								int domain = 2;
+								int degree = 1;
+								boolean lagrange = false; 	// default type is Pascal
+								boolean shifted = false; 	// default no shift
+								double alphaS = 2;
 								// Read Domain dimension
 								xmlElement = meshFreeElement.getFirstChildWithName(new QName(ns, "Domain"));
 								if (!(xmlElement == null)) {
@@ -1068,18 +1070,38 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									text = xmlElement.getText().trim();
 									degree = Integer.parseInt(text);
 								}
+								// Read Polynomial type (Lagrange = false means Pascal;  Lagrange = true means Lagrange)
+								xmlElement = meshFreeElement.getFirstChildWithName(new QName(ns, "Lagrange"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									if (text.toLowerCase().equals("true")) {
+										lagrange = true;
+									} else {
+										lagrange = false;
+									}
+								}
+								// Read shifted evaluation of MLS basis functions
+								xmlElement = meshFreeElement.getFirstChildWithName(new QName(ns, "Shifted"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									if (text.toLowerCase().equals("true")) {
+										shifted = true;
+									} else {
+										shifted = false;
+									}
+								}
 								// Read Alpha_S
-								 xmlElement = meshFreeElement.getFirstChildWithName(new QName(ns, "AlphaS"));
-								 if (!(xmlElement == null)) {
-								 text = xmlElement.getText().trim();
-								 alphaS = Double.parseDouble(text);
-								 }
+								xmlElement = meshFreeElement.getFirstChildWithName(new QName(ns, "AlphaS"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									alphaS = Double.parseDouble(text);
+								}
 								// Sets mesh free shape function
 								if (domain == 2) {
-									if (alphaS != 0) {
-										mfs = new MlsShape2D(degree);
+									if (shifted) {
+										mfs = new MlsShape2DShifted(degree, lagrange);
 									} else {
-										mfs = new MlsShape2DShifted(degree);
+										mfs = new MlsShape2D(degree, lagrange);
 									}
 								}
 								((MfreeModel) model).setMfreeShape(mfs);
@@ -3886,6 +3908,15 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							}
 							elm = new QuadrilateralCell();
 							elm.setShape(model.getShape("Q4"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+							elm.setMfreeShape(((MfreeModel) model).getMfreeShape());
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CELLQ8")) {
+							if (model.getShape("Q8") == null) {
+								shp = new Q8();
+								model.add(shp);
+							}
+							elm = new QuadrilateralCell();
+							elm.setShape(model.getShape("Q8"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 							elm.setMfreeShape(((MfreeModel) model).getMfreeShape());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8")) {
@@ -8720,16 +8751,16 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					// //&& !(elm.getAnalysisModel() instanceof MZCKirchhoffPlate) &&
 					// !(elm.getAnalysisModel() instanceof ReissnerMindlinPlate)
 					//				) {
-					if (model instanceof MfreeModel || model instanceof GFemModel) {
+					if (model instanceof MfreeModel) {
 						intVar = elm.getNodalPointInternalVariables();
 						intDualVar = elm.getNodalPointDualInternalVariables();
 					} else {
 						intVar = elm.getExtrapolatedNodalPointInternalVariables();
 						intDualVar = elm.getExtrapolatedNodalPointDualInternalVariables();
 					}
-//					if(elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)){
-//						intDamageVar = elm.getExtrapolatedNodalPointDamageVariables();
-//					}
+					if(elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)){
+						intDamageVar = elm.getExtrapolatedNodalPointDamageVariables();
+					}
 				} else {
 					intVar = elm.getNodalPointInternalVariables();
 					intDualVar = elm.getNodalPointDualInternalVariables();
