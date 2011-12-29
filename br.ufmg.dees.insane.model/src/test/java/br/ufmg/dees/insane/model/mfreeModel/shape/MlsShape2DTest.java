@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 public class MlsShape2DTest extends TestCase {
     
 	private MlsShape2D shape;					// a shape
+	private MlsShape2DShifted shapeShift;		// a shape
 	private IVector p;							// basis function known value
     private IVector pt;							// basis function
 	private IMatrix dp;							// basis function known values
@@ -488,6 +489,27 @@ public class MlsShape2DTest extends TestCase {
 		  assertEquals("*** Error: computeBasisFirstDerivative(" + i + ")@x / degree=1 Lagrange ***", dp.getElement(i, 0), dpt.getElement(i, 0));
 		  assertEquals("*** Error: computeBasisFirstDerivative(" + i + ")@y / degree=1 Lagrange ***", dp.getElement(i, 1), dpt.getElement(i, 1));
 		}
+
+		// Shift approach
+		shapeShift = new MlsShape2DShifted(2, false);
+		x = 0;
+		y = 0;
+		xI.setX(x);
+		xI.setY(y);
+		m = ((Polynomial) shapeShift.getBf()).getNumberOfBasisFunctions();
+		dp = new IMatrix(m, 2);
+		// p = [1, x, x^2, y, xy, y^2]
+		dp.setElement(0, 0, 0.0); dp.setElement(1, 0, 1.0); dp.setElement(2, 0, 2 * x);
+		dp.setElement(3, 0, 0.0); dp.setElement(4, 0, y);   dp.setElement(5, 0, 0.0);
+		dp.setElement(0, 1, 0.0); dp.setElement(1, 1, 0.0); dp.setElement(2, 1, 0.0);
+		dp.setElement(3, 1, 1.0); dp.setElement(4, 1, x);   dp.setElement(5, 1, 2 * y);
+		dpt = new IMatrix(m, 2);
+		dpt = shapeShift.getBf().computeBasisFirstDerivative(xI);
+		for (int i = 0; i < m; i++) {
+			  assertEquals("*** Error: computeBasisFirstDerivative(" + i + ")@x / degree=2 ***", dp.getElement(i, 0), dpt.getElement(i, 0));
+			  assertEquals("*** Error: computeBasisFirstDerivative(" + i + ")@y / degree=2 ***", dp.getElement(i, 1), dpt.getElement(i, 1));
+		}
+
 
 	}
 	

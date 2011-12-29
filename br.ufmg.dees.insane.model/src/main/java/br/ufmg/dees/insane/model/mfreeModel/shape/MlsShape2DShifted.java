@@ -31,8 +31,8 @@ import java.util.ListIterator;
 import java.util.Map;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.mfreeModel.basis.Poly2d;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Lagrange2d;
+import br.ufmg.dees.insane.model.mfreeModel.basis.Poly2d;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Polynomial;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -77,7 +77,7 @@ public class MlsShape2DShifted extends MfreeShape {
 		if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
 			debug = true;
 		}
-
+		
 		// Setup element contribution
 		// TODO Check dimensions of matrices
 		int m = ((Polynomial) getBf()).getNumberOfBasisFunctions();
@@ -148,7 +148,7 @@ public class MlsShape2DShifted extends MfreeShape {
 //						ph  = ((Polynomial) getBf()).computeBasis(xq);
 //						dph = ((Polynomial) getBf()).computeBasisFirstDerivative(xq);
 						phnh.add(ph.scale2(femShapeFunction.getElement(i)));
-//						dphnh.add(dph.scale2(femShapeFunction.getElement(i)));
+						dphnh.add(dph.scale2(femShapeFunction.getElement(i)));
 //						dphnh.add(dph.scale2(femShapeFunction.getElement(i) / rho));
 						phdnx.add(ph.scale2(femDerivedShapeFunction.getElement(0, i)));
 						phdny.add(ph.scale2(femDerivedShapeFunction.getElement(1, i)));
@@ -166,10 +166,10 @@ public class MlsShape2DShifted extends MfreeShape {
 					} // end if
 				} // end element contribution
 // begin test
-//				phdnx.add(dphnh.getColumn(0));
-//				phdny.add(dphnh.getColumn(1));
-//				phdnx.write(" --> (phdnx): ");
-//				phdny.write(" --> (phdny): ");
+				phdnx.add(dphnh.getColumn(0));
+				phdny.add(dphnh.getColumn(1));
+				phdnx.write(" --> (phdnx): ");
+				phdny.write(" --> (phdny): ");
 // end test				
 				// dphnh now holds dnh.ph + (nh.dph) * 0  <== incluir qdo usar shift 
 				dphnh.setColumn(0, phdnx);
@@ -276,6 +276,7 @@ public class MlsShape2DShifted extends MfreeShape {
 		// compute the shape function and its first derivative
 		xqShift.setX(0);
 		xqShift.setY(0);
+		xqShift.setZ(0);
 		p = ((Polynomial) getBf()).computeBasis(xqShift);
 		dp = ((Polynomial) getBf()).computeBasisFirstDerivative(xqShift);
 //		dp.scale(1.0 / 6.4);
@@ -293,8 +294,8 @@ public class MlsShape2DShifted extends MfreeShape {
 //			}
 //			System.out.println();
 //		}
-		aux = a.pseudoInverse();		// Here I should have used a LU decomposition
-//		aux = a.inverse();
+//		aux = a.pseudoInverse();		// Here I should have used a LU decomposition
+		aux = a.inverse();
 
 		phnh.negate();					// -sum([ph.nh]) (ph here stands for the fem contribution)
 		p.add(phnh);					// [p_aux] = [p] - sum([ph . nh])
@@ -304,33 +305,38 @@ public class MlsShape2DShifted extends MfreeShape {
 		dphi.setColumn(0, phi);
 
 		// dphidx
+
 		p.mul(dAdx, gamma);				// [p] =  [dAdx] . [gamma]
-		p.negate();						// [p] = -[dAdx] . [gamma]
-		paux.set(dphnh.getColumn(0));	// [paux] =  sum(dnhdx . [ph] + nh . [dphdx])
-		paux.negate();					// [paux] = -sum(dnhdx . [ph] + nh . [dphdx])
-		paux.add(dp.getColumn(0));		// [paux] = dpdx - sum(dnhdx . [ph] + nh . [dphdx])
-		p.add(paux);					// [p_x] = [paux] - [dAdx] . [gamma]
+//		p.negate();						// [p] = -[dAdx] . [gamma]
+//		paux.set(dphnh.getColumn(0));	// [paux] =  sum(dnhdx . [ph] + nh . [dphdx])
+//		paux.negate();					// [paux] = -sum(dnhdx . [ph] + nh . [dphdx])
+//		paux.add(dp.getColumn(0));		// [paux] = dpdx - sum(dnhdx . [ph] + nh . [dphdx])
+//		p.add(paux);					// [p_x] = [paux] - [dAdx] . [gamma]
+		p.add(dphnh.getColumn(0));		// [p] = [dAdx] . [gamma] + sum(dnhdx . [ph] + nh . [dphdx])
+		p.negate();						// [p] = -[p]
 		dGamma.mul(p, aux);				// [dGammaDx] = [A]^(-1) . [p_x] 
-		// bt.transpose(b);
+		// no need bt.transpose(b);
 		phi.mul(bt, dGamma);			// [B]^T . [dGammaDx]
-		dphi.setColumn(1, phi);
-		bt.transpose(dBdx);			
+		dphi.setColumn(1, phi);			// temporary result
+		bt.transpose(dBdx);				// [bt] = [dBdx]^T
 		phi.mul(bt, gamma);				// [dBdx]^T . [gamma]
 		phi.add(dphi.getColumn(1));		// [B]^T . [dGammaDx] + [dBdx]^T . [gamma]
 		dphi.setColumn(1, phi);			// dphidx
 
 		// dphidy
 		p.mul(dAdy, gamma);				// [p] =  [dAdy] . [gamma]
-		p.negate();						// [p] = -[dAdy] . [gamma]
-		paux.set(dphnh.getColumn(1));	// [paux] =  sum(dnhdy . [ph] + nh . [dphdy])
-		paux.negate();					// [paux] = -sum(dnhdy . [ph] + nh . [dphdy])
-		paux.add(dp.getColumn(1));		// [paux] = dpdy - sum(dnhdy . [ph] + nh . [dphdy])
-		p.add(paux);					// [p_y] = [paux] - [dAdy] . [gamma]
+//		p.negate();						// [p] = -[dAdy] . [gamma]
+//		paux.set(dphnh.getColumn(1));	// [paux] =  sum(dnhdy . [ph] + nh . [dphdy])
+//		paux.negate();					// [paux] = -sum(dnhdy . [ph] + nh . [dphdy])
+//		paux.add(dp.getColumn(1));		// [paux] = dpdy - sum(dnhdy . [ph] + nh . [dphdy])
+//		p.add(paux);					// [p_y] = [paux] - [dAdy] . [gamma]
+		p.add(dphnh.getColumn(1));		// [p] = [dAdy] . [gamma] + sum(dnhdy . [ph] + nh . [dphdy])
+		p.negate();						// [p] = -[p]
 		dGamma.mul(p, aux);				// [dGammaDy] = [A]^(-1) . [p_y]
-		bt.transpose(b);
+		bt.transpose(b);				// [bt] = [B]^T
 		phi.mul(bt, dGamma);			// [B]^T . [dGammaDy] 
-		dphi.setColumn(2, phi);
-		bt.transpose(dBdy);
+		dphi.setColumn(2, phi);			// temporary result
+		bt.transpose(dBdy);				// [bt] = [dBdy]^T
 		phi.mul(bt, gamma);				// [dBdy]^T . [gamma]
 		phi.add(dphi.getColumn(2));		// [B]^T . [dGammaDy] + [dBdy]^T . [gamma]
 		dphi.setColumn(2, phi);			// dphidy
