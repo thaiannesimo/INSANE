@@ -113,8 +113,8 @@ public class Insane {
 	}
 
 	private void initMenuFEMCommands(InsaneInterface frame) {
-		frame.getItemBeginModels().setCommand(new NewStartMenuCommand(frame));
-		frame.getItemPlaneFrame().setCommand(new PlaneFrameCommand(frame));
+		//frame.getItemBeginModels().setCommand(new NewStartMenuCommand(frame));
+		//frame.getItemPlaneFrame().setCommand(new PlaneFrameCommand(frame));
 	}
 	
 	
