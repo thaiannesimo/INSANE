@@ -97,7 +97,9 @@ public class Commons extends ListResourceBundle {
 //		------------------------------------------------------------------------------					
 
 		{"btnOk", "Ok"},
+		{"btnOk2", "OK"},
 		{"btnCancel", "Cancel"},	
+		{"btnClose", "Close"},
 		{"btnApply", "Apply"},
 		{"btnCaptureLimits", "Capture"},
 		{"btnBackgroundChoose", "Choose"},
@@ -138,13 +140,19 @@ public class Commons extends ListResourceBundle {
 		{"dlgLimDialog_msg1", "Limits of the drawing"},
 		{"dlgLimDialog_msg2", "X start"},
 		{"dlgLimDialog_msg3", "Y start"},
-		{"dlgLimDialog_msg4", "Width"},
-		{"dlgLimDialog_msg5", "Height"},
-		{"dlgLimDialog_msg6", "Colors"},
-		{"dlgLimDialog_msg7", "Grid"},
+		{"dlgLimDialog_msg4", "Z start"},
+		{"dlgLimDialog_msg5", "Width"},
+		{"dlgLimDialog_msg6", "Height"},
+		{"dlgLimDialog_msg52", "     Width"},
+		{"dlgLimDialog_msg62", "     Height"},
+		{"dlgLimDialog_msg7", "     Depth"},
 		{"dlgLimDialog_msg8", "Background"},
-		{"dlgLimDialog_msg9", "Current limits"},
-		{"dlgLimDialog_msg10", "Apply to all views"},
+		{"dlgLimDialog_msg9", "Grid"},
+		{"dlgLimDialog_msg10", "Current limits"},
+		{"dlgLimDialog_msg11", "Apply to all views"},
+		{"dlgLimDialog_msgError", "Error in data input"},
+		{"dlgLimDialog_msgError1", "The values at the panel Limits of the drawing must be" 
+				+ " real numbers."},
 
 		// Grid Dialog
 		{"dlgGrid_msg1", "Grid"},

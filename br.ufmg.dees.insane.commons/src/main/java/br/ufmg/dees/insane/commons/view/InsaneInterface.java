@@ -96,7 +96,6 @@ public class InsaneInterface extends Interface {
 	private final CmdMenu itemNew = new CmdMenu("New", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/New16.gif")));
 	private final CmdMenu itemOpen = new CmdMenu("Open...");
 	private final CmdMenu itemOpenGeometry = new CmdMenu("Geometry");
-	private final CmdMenu itemOpenGeometryJOGL = new CmdMenu("JOGL Geometry");
 	private final CmdMenu itemOpenMesh = new CmdMenu("Mesh");
 	private final CmdMenu itemOpenSolution = new CmdMenu("Solution");
 	private final CmdMenu itemOpenResults = new CmdMenu("Results");
@@ -119,12 +118,11 @@ public class InsaneInterface extends Interface {
 	private final CmdMenu itemExit = new CmdMenu("Exit");
 
 	// Menu FEM
-	private final JMenu menuTools = new JMenu("Tools");
 	private final JMenu menuFEM = new JMenu("FEM");
+	private final CmdMenu itemBeginModels = new CmdMenu("Begin Model");
 	private final JMenu menuStaticLinearAnalysis = new JMenu("Static Linear Analysis");
 	private final CmdMenu itemPlaneFrame = new CmdMenu("Plane Frame");
-	
-	
+
 	// Menu Help
 	private final JMenu menuHelp = new JMenu();
 	private final JMenu menuLanguages = new JMenu();
@@ -240,7 +238,7 @@ public class InsaneInterface extends Interface {
 
 		this.setAllLabels();
 
-//		 ToolTipManager.sharedInstance().setEnabled(false);
+		//		 ToolTipManager.sharedInstance().setEnabled(false);
 	}
 
 	/** {@inheritDoc} */
@@ -871,6 +869,7 @@ public class InsaneInterface extends Interface {
 		for (JMenu menu : menus) {
 			this.getJMenuBar().add(menu);
 		}
+		this.getJMenuBar().add(getMenuFEM());
 		this.getJMenuBar().add(getMenuHelp());
 		this.getJMenuBar().updateUI();
 		this.getJMenuBar().repaint();
@@ -1026,11 +1025,6 @@ public class InsaneInterface extends Interface {
 		itemOpenGeometry.addActionListener(this);
 		itemOpenGeometry.setMnemonic(KeyEvent.VK_G);
 
-		menuOpen.add(itemOpenGeometryJOGL);
-		itemOpenGeometryJOGL.removeListeners();
-		itemOpenGeometryJOGL.addActionListener(this);
-		itemOpenGeometryJOGL.setMnemonic(KeyEvent.VK_G);
-
 		menuOpen.add(itemOpenMesh);
 		itemOpenMesh.removeListeners();
 		itemOpenMesh.addActionListener(this);
@@ -1086,12 +1080,12 @@ public class InsaneInterface extends Interface {
 		itemPostpXMLFiles.removeListeners();
 		itemPostpXMLFiles.addActionListener(this);
 		itemPostpXMLFiles.setMnemonic(KeyEvent.VK_P);
-		
+
 		menuImport.add(itemGfemXMLFiles);
 		itemGfemXMLFiles.removeListeners();
 		itemGfemXMLFiles.addActionListener(this);
 		itemGfemXMLFiles.setMnemonic(KeyEvent.VK_P);
-		
+
 		menuImport.add(itemAnsysToInsaneFiles);
 		itemAnsysToInsaneFiles.removeListeners();
 		itemAnsysToInsaneFiles.addActionListener(this);
@@ -1151,16 +1145,20 @@ public class InsaneInterface extends Interface {
 	 * @return The Help menu
 	 */
 	private JMenu initMenuFEM() {
+		itemBeginModels.removeListeners();
+		itemBeginModels.addActionListener(this);
+		menuFEM.add(itemBeginModels);
+		menuFEM.addSeparator();		
 		
 		menuStaticLinearAnalysis.add(itemPlaneFrame);
 		itemPlaneFrame.removeListeners();
 		itemPlaneFrame.addActionListener(this);
-		
+
 		menuFEM.add(menuStaticLinearAnalysis);
-		
+
 		return menuFEM;
 	}
-	
+
 	/**
 	 * Makes the Help menu with its components.
 	 * @return The Help menu
@@ -1206,6 +1204,14 @@ public class InsaneInterface extends Interface {
 	private JMenu getMenuHelp() {
 		return menuHelp;
 	}
+	
+	/**
+	 * Returns the FEM menu.
+	 * @return the FEm menu
+	 */
+	private JMenu getMenuFEM() {
+		return menuFEM;
+	}
 
 	/**
 	 * Returns the File menu.
@@ -1229,6 +1235,14 @@ public class InsaneInterface extends Interface {
 	 */
 	public CmdMenu getItemClose() {
 		return itemClose;
+	}
+	
+	/**
+	 * Returns the itemBeginModels CmdMenu.
+	 * @return the itemBeginModels CmdMenu
+	 */
+	public CmdMenu getItemBeginModels() {
+		return itemBeginModels;
 	}
 
 	/**
@@ -1286,6 +1300,8 @@ public class InsaneInterface extends Interface {
 	public CmdMenu getItemSave() {
 		return itemSave;
 	}
+
+
 
 	/**
 	 * Returns the itemSaveAs CmdMenu.
@@ -1374,7 +1390,7 @@ public class InsaneInterface extends Interface {
 	public void setItemPostpXMLFiles(CmdMenu itemPostpXMLFiles) {
 		InsaneInterface.itemPostpXMLFiles = itemPostpXMLFiles;
 	}
-	
+
 	/**
 	 * Returns itemGfemXMLFiles.
 	 * @return itemGfemXMLFiles
@@ -1382,7 +1398,7 @@ public class InsaneInterface extends Interface {
 	public CmdMenu getItemGfemXMLFiles() {
 		return itemGfemXMLFiles;
 	}
-	
+
 	/**
 	 * Sets itemPostpXMLFiles.
 	 * @param itemPostpXMLFiles itemPostpXMLFiles
@@ -1517,13 +1533,6 @@ public class InsaneInterface extends Interface {
 	 */
 	public CmdMenu getItemOpenCrossSection() {
 		return itemOpenCrossSection;
-	}
-
-	/**
-	 * @return the itemOpenGeometryJOGL.
-	 */
-	public CmdMenu getItemOpenGeometryJOGL() {
-		return itemOpenGeometryJOGL;
 	}
 
 	/**
@@ -1735,5 +1744,4 @@ public class InsaneInterface extends Interface {
 	public void setItemAnsysToInsaneFiles(CmdMenu itemAnsysToInsaneFiles) {
 		InsaneInterface.itemAnsysToInsaneFiles = itemAnsysToInsaneFiles;
 	}
-
 }

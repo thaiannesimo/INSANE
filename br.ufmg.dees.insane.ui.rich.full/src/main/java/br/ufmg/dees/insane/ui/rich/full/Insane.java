@@ -42,7 +42,8 @@ import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAnsysFilesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportGfemXMLCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCommand;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoJOGLCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoCommand;
+import br.ufmg.dees.insane.ui.rich.full.OpenMeshCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportPostpXMLCommandJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.LoadPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
@@ -70,7 +71,6 @@ public class Insane {
 		initInitialInterfaceCommands(frame);
 		frame.setAllLabels();
 		frame.setInitialInterface();
-//		frame.setDesktopInterface();
 		frame.validate();
 
 		// Centers the window
@@ -94,10 +94,14 @@ public class Insane {
 	private void initMenuFileCommands(InsaneInterface frame) {
 		frame.getItemNew().setCommand(new NewJOGLModelCommand(frame));
 		frame.getItemOpen().setCommand(new OpenCommand(frame));
-		frame.getItemOpenGeometryJOGL().setCommand(new OpenGeoJOGLCommand(frame));
+		frame.getItemOpenGeometry().setCommand(new OpenGeoCommand(frame));
+		frame.getItemOpenMesh().setCommand(new OpenMeshCommand(frame));
 		frame.getItemOpenSolution().setCommand(new OpenSolutionCommand(frame));
 		frame.getItemOpenCrossSection().setCommand(new OpenCrossSectionCommand(frame));
-		frame.getItemOpenJOGLResults().setCommand(new ImportPostpXMLCommandJOGL(frame));
+		frame.getItemOpenResults().setCommand(new ImportPostpXMLCommandJOGL(frame));
+		frame.getItemOpenJOGLResults().setVisible(false);
+		frame.getItemSave().setVisible(false);
+		frame.getItemSaveAs().setVisible(false);
 		frame.getItemPostpXMLFiles().setCommand(new ImportPostpXMLCommandJOGL(frame));
 		frame.getItemGfemXMLFiles().setCommand(new ImportGfemXMLCommand(frame));
 		frame.getItemAnsysToInsaneFiles().setCommand(new ImportAnsysFilesCommand(frame));
@@ -109,6 +113,7 @@ public class Insane {
 	}
 
 	private void initMenuFEMCommands(InsaneInterface frame) {
+		frame.getItemBeginModels().setCommand(new NewStartMenuCommand(frame));
 		frame.getItemPlaneFrame().setCommand(new PlaneFrameCommand(frame));
 	}
 	
@@ -254,20 +259,6 @@ public class Insane {
 		}
 		System.setProperty("sun.java2d.noddraw", "true" );
 		System.setProperty("sun.java2d.ddforcevram","false");
-
-		
-		 //Get the jvm heap size.
-//        long heapSize = Runtime.getRuntime().totalMemory();
-//        long maxheapSize = Runtime.getRuntime().maxMemory();
- 
-        //Print the jvm heap size.
-//        System.out.println("Heap Size = " + heapSize);
-//        System.out.println("Max Heap Size = " + maxheapSize);
-//		
-//        System.out.println("sun.java2d.noddraw: "+System.getProperty("sun.java2d.noddraw"));
-        
-//        settingLibraryPath();
-
   
 		new Insane(currentLocale);
 	}

@@ -25,6 +25,10 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import java.util.ResourceBundle;
+
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.dialogs.MirrorObjectsDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -41,7 +45,7 @@ public class MirrorObjectCommand implements Command {
 	private InternalInterface	intFrame;
 	private ControllerJOGL		controller;
 	private DrawingAreaJOGL		da;
-//	private ResourceBundle		bundle;
+	private ResourceBundle		bundle;
 
 	/**
 	 * Default constructor.
@@ -51,7 +55,7 @@ public class MirrorObjectCommand implements Command {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		//this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getLocale());
 	}
 
 	/**
@@ -61,11 +65,11 @@ public class MirrorObjectCommand implements Command {
 		boolean v = controller.getSelectedVerticesList().size() == 0;
 		boolean e = controller.getSelectedEdgesList().size() == 0;
 		boolean f = controller.getSelectedFacesList().size() == 0;
-		
+
 		da.removeAllCommands();
 
 		if (v && e && f) {
-			//JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdSelect"), "Info", 1);
+			new MirrorObjectNoneSelectedCommand(intFrame).execute();
 		} else {
 			MirrorObjectsDialog dlg = new MirrorObjectsDialog(intFrame, false);
 			dlg.setVisible(true);

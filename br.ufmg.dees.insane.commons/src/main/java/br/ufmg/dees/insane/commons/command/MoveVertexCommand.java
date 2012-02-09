@@ -66,7 +66,7 @@ public class MoveVertexCommand implements Command {
 		da.removeAllCommands();
 
 		if (controller.getSelectedVerticesList().size() == 0) {
-			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdMVMsg"), "Ooops...", 1);
+			new MoveVertexNoneSelectedCommand(intFrame).execute();
 		} else {
 			MoveVertexDialog dlg = new MoveVertexDialog(intFrame, false);
 			dlg.setVisible(true);

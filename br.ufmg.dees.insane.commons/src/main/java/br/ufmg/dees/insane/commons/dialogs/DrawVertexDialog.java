@@ -38,6 +38,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
@@ -60,21 +61,21 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class DrawVertexDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	// fields
 	private DecimalField fieldForX;
 	private DecimalField fieldForY;
 	private DecimalField fieldForZ;
-	
+
 	// labels
 	private JLabel labelX;
 	private JLabel labelY;
 	private JLabel labelZ;
-	
+
 	// buttons
 	private JButton okButton;
 	private JButton closeButton;
-	
+
 	// panel
 	private JPanel panel;
 
@@ -129,7 +130,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 		panel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDVCoords"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel.setBounds(5, 5, 128, 180);
 		getContentPane().add(panel);
-		
+
 		// labels
 		// X
 		labelX = new JLabel();
@@ -183,47 +184,62 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				double x = Double.parseDouble(fieldForX.getText());
-				double y = Double.parseDouble(fieldForY.getText());
-				double z = Double.parseDouble(fieldForZ.getText());
+				boolean ac = false;
+				double x, y, z;
+				x = 0;
+				y = 0;
+				z = 0;
+				try {
+					x = Double.parseDouble(fieldForX.getText());
+					y = Double.parseDouble(fieldForY.getText());
+					z = Double.parseDouble(fieldForZ.getText());
+					ac = true;
+				} catch (NumberFormatException nfe) {
+					ac = false;
+				}
 
-				coords = new IPoint3d(x, y, z);
 
-				if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-					EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-					opMVFS.addVertex(coords);
-					controller.setDataStructure(dataStructure);
-				} else {
-					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-							dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
-						}	
-					}
-					
-					if (dataStructure.verifyVertex(coords)) {
+				if (ac) {
+					coords = new IPoint3d(x, y, z);
+
+					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+						opMVFS.addVertex(coords);
+						controller.setDataStructure(dataStructure);
+					} else {
+						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+							}	
+						}
 						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 						opMV.addVertex(coords);
 						controller.setDataStructure(dataStructure);
-					} else {
-						//JOptionPane.showMessageDialog(intFrame, opMV.getMessage(), "Ooops...", 2);
 					}
+
+					fieldForX.setText("0.0");
+					fieldForY.setText("0.0");
+					fieldForZ.setText("0.0");
+					if (state.isZLocked()) {
+						fieldForZ.setText("" + state.getZ());
+					}
+					fieldForX.repaint();
+					fieldForY.repaint();
+					fieldForZ.repaint();
+
+					da.recompose();
+					da.display();
+					ac = false;
+				} else {
+					JOptionPane.showMessageDialog(
+							intFrame,
+							bundle.getString("dlgDVError1"),
+							bundle.getString("dlgDVError"), 2);
 				}
-				
-				fieldForX.setText("0.0");
-				fieldForY.setText("0.0");
-				fieldForZ.setText("0.0");
-				if (state.isZLocked()) {
-					fieldForZ.setText("" + state.getZ());
-				}
-				fieldForX.repaint();
-				fieldForY.repaint();
-				fieldForZ.repaint();
-				
-				da.recompose();
-				da.display();
-				
+
 			}
 		});
+		getRootPane().setDefaultButton(okButton);
 
 		// close button
 		closeButton = new JButton();
@@ -238,9 +254,9 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 			}
 		});
 
-		
+
 		//panel.updateUI();
-		
+
 	} // end of initComponents
 
 	/**

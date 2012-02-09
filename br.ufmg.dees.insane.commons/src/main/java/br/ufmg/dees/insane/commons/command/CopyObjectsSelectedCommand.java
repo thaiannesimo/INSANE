@@ -73,12 +73,14 @@ public class CopyObjectsSelectedCommand implements Command {
 	private double 						deltaY;
 	private double 						deltaZ;
 	private Face						face;
+	private boolean                     hasFaces;
 
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public CopyObjectsSelectedCommand(InternalInterface parent) {
+	public CopyObjectsSelectedCommand(InternalInterface parent, boolean hasFaces) {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
@@ -87,6 +89,7 @@ public class CopyObjectsSelectedCommand implements Command {
 		this.edgesList = controller.getSelectedEdgesList();
 		this.facesList = controller.getSelectedFacesList();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		this.hasFaces = hasFaces;
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCOMsg1"));
 	}
 
@@ -97,19 +100,22 @@ public class CopyObjectsSelectedCommand implements Command {
 		clicks++;
 		countClicks();
 	}
-	
+
 	/**
 	 * Decides what to do, depending on the number of clicks.
 	 */
 	private void countClicks() {
-		
+
 		if (clicks == 1) {
 			basePoint = da.getWorldPoint();
 			da.recompose();
 			da.display();
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCOMsg2"));
+			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
+			pl.setInitialPoint(basePoint);
+			da.setMovedCommand(pl);
 		}
-		
+
 		if (clicks == 2) {
 			finalPoint = da.getWorldPoint();
 			copy();
@@ -117,11 +123,12 @@ public class CopyObjectsSelectedCommand implements Command {
 			da.recompose();
 			da.display();
 			clicks = 0;
+			da.setMovedCommand(null);
 			da.setClickedCommand(new CancelCommandJOGL(intFrame));
 		}
-		
+
 	}
-	
+
 	/**
 	 * Copies the selected object(s).
 	 */
@@ -129,18 +136,22 @@ public class CopyObjectsSelectedCommand implements Command {
 		deltaX = finalPoint.getX() - basePoint.getX();
 		deltaY = finalPoint.getY() - basePoint.getY();
 		deltaZ = finalPoint.getZ() - basePoint.getZ();
-		
-		for (int i = 0; i < facesList.size(); i++) {
-			copyFace(facesList.get(i));
+
+		if (hasFaces) {
+			for (int i = 0; i < facesList.size(); i++) {
+				copyFace(facesList.get(i));
+			}
 		}
 		for (int i = 0; i < edgesList.size(); i++) {
 			copyEdge(edgesList.get(i));
 		}
+
 		for (int i = 0; i < verticesList.size(); i++) {
 			copyVertex(verticesList.get(i));
 		}
+
 	}	
-	
+
 	/**
 	 * This method copies the selected vertex.
 	 * @param v the vertex to copy
@@ -149,32 +160,29 @@ public class CopyObjectsSelectedCommand implements Command {
 	private Vertex copyVertex(Vertex v) {
 		IPoint3d p = new IPoint3d(v.getCoords());
 		Vertex newV = new Vertex();
-		
+
 		double x = p.getX() + deltaX;
 		double y = p.getY() + deltaY;
 		double z = p.getZ() + deltaZ;
-		
+
 		IPoint3d coords = new IPoint3d(x, y, z);
-		
-		if (dataStructure.verifyVertex(coords)) {
-			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-			opMV.addVertex(coords);
-			newV = opMV.getVertex();
-		} else {
-			newV = dataStructure.getVertex(coords);
-		}
-		
+
+		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+		opMV.addVertex(coords);
+		newV = opMV.getVertex();
+
+
 		if (v.isCtrlVertex()) {
 			newV.setCtrlVertex(true);
 		}
-		
+
 		if (v.isNotMovable()) {
 			newV.setNotMovable(true);
 		}
-		
+
 		return newV;
 	}
-	
+
 	/**
 	 * This method copies the selected edge.
 	 * @param e the edge to copy
@@ -183,7 +191,7 @@ public class CopyObjectsSelectedCommand implements Command {
 	private Edge copyEdge(Edge e) {
 		Curve curve = e.getShapeCurve();
 		Edge edge = new Edge();
-		
+
 		if (curve == null) {
 			// copy the start point
 			Vertex start = this.copyVertex(e.getVStart());
@@ -272,11 +280,11 @@ public class CopyObjectsSelectedCommand implements Command {
 			opME.addEdge(start, end, cubic);
 			edge = opME.getEdge();
 		}
-		
+
 		return edge;
-		
+
 	}
-	
+
 	/**
 	 * This method copies the face.
 	 * @param f the face to copy
@@ -291,7 +299,7 @@ public class CopyObjectsSelectedCommand implements Command {
 				isCircle = true;
 				e = this.copyEdge(f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
 				this.edgesList.remove((Edge) f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
-				
+
 				Circle auxCurve = (Circle) e.getShapeCurve();
 				int np = auxCurve.getAuxiliarPoints().length;
 				for (int a = 0; a < (np - 1); a++) {
@@ -322,7 +330,7 @@ public class CopyObjectsSelectedCommand implements Command {
 					this.edgesList.remove((Edge) edgesOfFaceList.get(j));
 				}
 			}
-			
+
 			// composing the face
 			LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(copiedEdgesForFaceList);
 			if (i == 0) { // if external loop, create new face
@@ -350,29 +358,29 @@ public class CopyObjectsSelectedCommand implements Command {
 					dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
 					dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
 					dataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
-				
-				} else {			
-				
-				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-				opMF.addFace(heList);
-				Face faceHole = dataStructure.getFacesList().getLast();			
 
-				EulerOperatorKFMH opKFME = new EulerOperatorKFMH(dataStructure);
-				opKFME.makeHole(face, faceHole);
-				
+				} else {			
+
+					EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
+					opMF.addFace(heList);
+					Face faceHole = dataStructure.getFacesList().getLast();			
+
+					EulerOperatorKFMH opKFME = new EulerOperatorKFMH(dataStructure);
+					opKFME.makeHole(face, faceHole);
+
 				}
 			}
 		}
 	}
-	
+
 	/** The undo method. */
 	public void undo() {
-		
+
 	}
 
 	/** The redo method. */
 	public void redo() {
-		
+
 	}
-	
+
 }

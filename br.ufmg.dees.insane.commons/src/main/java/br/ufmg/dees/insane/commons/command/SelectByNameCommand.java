@@ -37,20 +37,22 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 public class SelectByNameCommand implements Command {
 
 	private InternalInterface parent;
+	private boolean hasFaces;
 
 	/**
 	 * @param parent the parent internal interface
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public SelectByNameCommand(InternalInterface parent) {
+	public SelectByNameCommand(InternalInterface parent, boolean hasFaces) {
 		this.parent = parent;
-	
+		this.hasFaces = hasFaces;
 	}
 
 	/**
 	 * 	The execute method.
 	 */
 	public void execute() {
-		SelectByNameDialog dlg = new SelectByNameDialog(parent, false);
+		SelectByNameDialog dlg = new SelectByNameDialog(parent, false, hasFaces);
 		dlg.setVisible(true);
 	}
 

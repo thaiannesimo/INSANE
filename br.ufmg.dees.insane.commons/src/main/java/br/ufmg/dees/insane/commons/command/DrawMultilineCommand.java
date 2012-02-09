@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 public class DrawMultilineCommand implements Command {
 
 	private InternalInterface	intFrame;
+	boolean hasFaces;
 
 // *****************************************************************************
 
@@ -47,9 +48,11 @@ public class DrawMultilineCommand implements Command {
 	 * 
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public DrawMultilineCommand(InternalInterface parent) {
+	public DrawMultilineCommand(InternalInterface parent, boolean hasFaces) {
 		this.intFrame = parent;
+		this.hasFaces = hasFaces;
 	}
 
 // ***************************************************************************
@@ -62,7 +65,7 @@ public class DrawMultilineCommand implements Command {
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
 		if (intFrame.isKeyboardOn()) {
-			new DrawMultilineKeyboardCommand(intFrame).execute();
+			new DrawMultilineKeyboardCommand(intFrame, hasFaces).execute();
 		} else {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawMultilineMouseCommand(intFrame));
 		}

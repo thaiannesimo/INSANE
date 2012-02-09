@@ -131,6 +131,8 @@ public class ImportGfemXMLCommand implements Command {
 		intFrame.setInitialInterface();
 		intFrame.setTitle(intFrame.getLabel()+"-"+hemodel.getId());
 		this.owner.addInternalFrame(intFrame);
+		this.owner.getItemSave().setVisible(true);
+		this.owner.getItemSaveAs().setVisible(true);
 		intFrame.toFront();
 	}
 

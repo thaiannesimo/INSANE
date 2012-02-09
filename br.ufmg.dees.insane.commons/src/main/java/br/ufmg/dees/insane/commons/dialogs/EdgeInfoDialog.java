@@ -38,6 +38,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
@@ -71,7 +72,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 	private DecimalField fieldEnterID;
 	private DecimalField fieldEnterVStart;
 	private DecimalField fieldEnterVEnd;
-	
+
 	// buttons
 	private JButton getVerticesButton;
 	private JButton swapVerticesButton;
@@ -81,7 +82,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 	// panels
 	private JPanel panelVertices;
 	private JPanel panelEdgeID;
-	
+
 	private IPoint3d zero = new IPoint3d();
 	private Vertex vertex = new Vertex(null, zero);
 	private Edge edge = new Edge(vertex, vertex);
@@ -113,7 +114,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(280, 230);
+		Dimension dim = new Dimension(276, 230);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -139,14 +140,14 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		labelEnterID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertices.add(labelEnterID);
 		labelEnterID.setBounds(10, 15, 50, 25);
-		
+
 		// enter vertex ID field
 		fieldEnterID = new DecimalField();
 		fieldEnterID.setText("0");
 		fieldEnterID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertices.add(fieldEnterID);
-		fieldEnterID.setBounds(65, 15, 50, 25);
-		
+		fieldEnterID.setBounds(65, 15, 30, 25);
+
 		// get vertices button
 		getVerticesButton = new JButton();
 		getVerticesButton.setText(bundle.getString("dlgEIGetV"));
@@ -157,27 +158,37 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				edge = null;
-				int edgeIDNum = (int) (Double.parseDouble(fieldEnterID.getText()));
-				String edgeID = (String) (edgeIDNum + "");
-				
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-					if ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId().trim()).equals(edgeID.trim())) {
-						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
-					} 
+				boolean aux = false;
+				try {
+					int edgeIDNum = (int) (Double.parseDouble(fieldEnterID.getText()));
+					String edgeID = (String) (edgeIDNum + "");
+
+					for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
+						if ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId().trim()).equals(edgeID.trim())) {
+							edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
+							labelVStart.setText(bundle.getString("dlgEIIniV") + edge.getVStart().getId());
+							labelVEnd.setText(bundle.getString("dlgEIFinV") + edge.getVEnd().getId());
+							labelVStart.repaint();
+							labelVEnd.repaint();
+							aux = true;
+						} 
+					}
+				} catch (NumberFormatException nfe) {
+					aux = false;
+				} catch (NullPointerException npe) {
+					aux = false;
 				}
-				
-				if (edge == null) {
+
+				if (!aux) {
 					labelVStart.setText(bundle.getString("dlgEIIniV") + bundle.getString("dlgNull"));
 					labelVEnd.setText(bundle.getString("dlgEIFinV") + bundle.getString("dlgNull"));
 					labelVStart.repaint();
 					labelVEnd.repaint();
-				} else {
-					labelVStart.setText(bundle.getString("dlgEIIniV") + edge.getVStart().getId());
-					labelVEnd.setText(bundle.getString("dlgEIFinV") + edge.getVEnd().getId());
-					labelVStart.repaint();
-					labelVEnd.repaint();
+					JOptionPane.showMessageDialog(
+							intFrame,
+							bundle.getString("dlgEIError1"),
+							bundle.getString("dlgEIError"), 2);
 				}
-								
 			}
 		});
 
@@ -186,7 +197,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		labelVStart.setText(bundle.getString("dlgEIIniV") + bundle.getString("dlgNull"));
 		labelVStart.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertices.add(labelVStart);
-		labelVStart.setBounds(15, 75, 125, 25);
+		labelVStart.setBounds(10, 75, 125, 25);
 		panelVertices.updateUI();
 
 		// vertex end label
@@ -194,9 +205,9 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		labelVEnd.setText(bundle.getString("dlgEIFinV") + bundle.getString("dlgNull"));
 		labelVEnd.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertices.add(labelVEnd);
-		labelVEnd.setBounds(15, 100, 125, 25);
+		labelVEnd.setBounds(10, 100, 125, 25);
 		panelVertices.updateUI();
-		
+
 		// swap vertices button
 		swapVerticesButton = new JButton();
 		swapVerticesButton.setText(bundle.getString("dlgEISwap"));
@@ -209,7 +220,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 				edge = null;
 				int edgeIDNum = (int) (Double.parseDouble(fieldEnterID.getText()));
 				String edgeID = (String) (edgeIDNum + "");
-				
+
 				for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
 					if ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId().trim()).equals(edgeID.trim())) {
 						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
@@ -223,7 +234,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 						dataStructure.getPlanarSubdivision().getEdgeList().get(i).setLeftHalfEdge(auxHeR);
 					} 
 				}
-				
+
 				if (edge == null) {
 					labelVStart.setText(bundle.getString("dlgEIIniV") + bundle.getString("dlgNull"));
 					labelVEnd.setText(bundle.getString("dlgEIFinV") + bundle.getString("dlgNull"));
@@ -237,7 +248,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 				}
 			}
 		});
-		
+
 		// edge ID panel
 		panelEdgeID = new JPanel();
 		panelEdgeID.setLayout(null);
@@ -251,14 +262,14 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		labelEnterVStart.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelEdgeID.add(labelEnterVStart);
 		labelEnterVStart.setBounds(10, 15, 80, 25);
-		
+
 		// enter vertex start ID field
 		fieldEnterVStart = new DecimalField();
 		fieldEnterVStart.setText("0");
 		fieldEnterVStart.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelEdgeID.add(fieldEnterVStart);
-		fieldEnterVStart.setBounds(80, 15, 40, 25);
-		
+		fieldEnterVStart.setBounds(90, 15, 30, 25);
+
 		// enter vertex final ID label
 		labelEnterVEnd = new JLabel();
 		labelEnterVEnd.setText(bundle.getString("dlgEISecVID"));
@@ -271,7 +282,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 		fieldEnterVEnd.setText("0");
 		fieldEnterVEnd.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelEdgeID.add(fieldEnterVEnd);
-		fieldEnterVEnd.setBounds(80, 40, 40, 25);
+		fieldEnterVEnd.setBounds(90, 40, 30, 25);
 
 		// get edge ID button
 		getEdgeIDButton = new JButton();
@@ -283,40 +294,56 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				edge = null;
-				int vStartIDNum = (int) (Double.parseDouble(fieldEnterVStart.getText()));
-				String vStartID = (String) (vStartIDNum + "");
-				
-				int vEndIDNum = (int) (Double.parseDouble(fieldEnterVEnd.getText()));
-				String vEndID = (String) (vEndIDNum + "");
-				
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-					if (((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVStart().getId().trim()).equals(vStartID.trim())
-							& (dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVEnd().getId().trim()).equals(vEndID.trim()))
-							| ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVEnd().getId().trim()).equals(vStartID.trim())
-							& (dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVStart().getId().trim()).equals(vEndID.trim()))) {
-						edge = dataStructure.getPlanarSubdivision().getEdgeList().get(i);
-					} 
+				boolean aux = false;
+				String ID = "";
+				try {
+					String vStartID = fieldEnterVStart.getText().trim();
+					String vEndID = fieldEnterVEnd.getText().trim();
+
+					int f = 0;
+					for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
+						if (((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVStart().getId().trim()).equals(vStartID.trim())
+								& (dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVEnd().getId().trim()).equals(vEndID.trim()))
+								| ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVEnd().getId().trim()).equals(vStartID.trim())
+										& (dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVStart().getId().trim()).equals(vEndID.trim()))) {
+							if (f == 0) {
+								ID += dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId();
+								f = 1;
+								aux = true;
+							} else {
+								ID += ", " + dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId();
+							}
+						} 
+					}
+				} catch (NumberFormatException nfe) {
+					aux = false;
+				} catch (NullPointerException npe) {
+					aux = false;
 				}
-								
-				if (edge == null) {
-					labelID.setText("ID : " + bundle.getString("dlgNull"));
+
+				if (aux) {
+					labelID.setText("ID: " + ID);
 					labelID.repaint();
 				} else {
-					labelID.setText("ID : " + edge.getId());
+					JOptionPane.showMessageDialog(
+							intFrame,
+							bundle.getString("dlgEIError1"),
+							bundle.getString("dlgEIError"), 2);
+					labelID.setText("ID: " + bundle.getString("dlgNull"));
 					labelID.repaint();
 				}
-								
+
 			}
 		});
-		
+
 		// ID label
 		labelID = new JLabel();
-		labelID.setText("ID : " + bundle.getString("dlgNull"));
+		labelID.setText("ID: " + bundle.getString("dlgNull"));
 		labelID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelEdgeID.add(labelID);
-		labelID.setBounds(50, 117, 80, 25);
+		labelID.setBounds(15, 117, 100, 25);
 		panelVertices.updateUI();
-	
+
 		// close button
 		closeButton = new JButton();
 		closeButton.setText(bundle.getString("dlgClose"));

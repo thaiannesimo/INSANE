@@ -165,7 +165,7 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 	private Command				cmdSelectObj			= new SelectMouseCommandJOGL(this);
 	private Command				cmdSelectByLine			= new SelectLineCommand(this);
 	private Command				cmdSelectByWindow		= new SelectWindowCommand(this);
-	private Command				cmdSelectByName			= new SelectByNameCommand(this);
+	private Command				cmdSelectByName			= new SelectByNameCommand(this, false);
 //	private Command				cmdSelectAllFaces		= new SelectAllFacesCommand(this);
 	private Command				cmdSelectAllEdges		= new SelectAllEdgesCommand(this);
 	private Command				cmdSelectAllVertex		= new SelectAllVerticesCommand(this);
@@ -179,18 +179,18 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 	private Command				cmdSetAttributes		= new ChooseAnalysisModelCommand(this);
 	private Command				cmdBreakRelative		= new BreakEdgeRelativeCommand(this);
 	private Command				cmdDivideOpenFace		= new DivideEdgesCommand(this);
-	private Command				cmdDelete				= new RemoveObjectsCommand(this);
+	private Command				cmdDelete				= new RemoveObjectsCommand(this, false);
 
 	// Inquiry Commands
 	private Command				cmdDistance				= new ShowDistanceBetweenVerticesCommand(this);
-	private Command				cmdInquiry				= new ObjectsInfoCommand(this);
+	private Command				cmdInquiry				= new ObjectsInfoCommand(this, false);
 
 	// Settings Commands
 	private Command				cmdSettings				= new SettingsCommand(this, false);
 	private Command 			cmdDrawingAreaSettings  = new DrawingAreaSetttingsCommand(this);
 	private Command 			cmdGridSettings; 		//= new GridSettingsCommand(this);
 	private Command				cmdAxisSettings;		//= new AxisSettingsCommand(this);
-	private Command				cmdColorsSettings		= new ColorSettingsCommand(this);
+	private Command				cmdColorsSettings		= new ColorSettingsCommand(this, false);
 
 	private Command				cmdListElements			= new ListElementsCommand(this);
 

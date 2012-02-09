@@ -37,12 +37,15 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 public class CopyObjectsNoneSelectedCommand implements Command {
 
 	private InternalInterface parent;
+	private boolean hasFaces;
 
 	/**
 	 * @param parent the parent internal interface
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public CopyObjectsNoneSelectedCommand(InternalInterface parent) {
+	public CopyObjectsNoneSelectedCommand(InternalInterface parent, boolean hasFaces) {
 		this.parent = parent;
+		this.hasFaces = hasFaces;
 	
 	}
 
@@ -50,7 +53,7 @@ public class CopyObjectsNoneSelectedCommand implements Command {
 	 * 	The execute method.
 	 */
 	public void execute() {
-		CopyObjectsDialog dlg = new CopyObjectsDialog(parent, false);
+		CopyObjectsDialog dlg = new CopyObjectsDialog(parent, false, hasFaces);
 		dlg.setVisible(true);
 	}
 

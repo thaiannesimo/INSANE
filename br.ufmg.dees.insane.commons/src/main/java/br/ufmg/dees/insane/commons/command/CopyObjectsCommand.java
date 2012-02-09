@@ -36,13 +36,16 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 public class CopyObjectsCommand implements Command {
 
 	private InternalInterface	intFrame;
+	private boolean hasFaces;
 
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public CopyObjectsCommand(InternalInterface parent) {
+	public CopyObjectsCommand(InternalInterface parent, boolean hasFaces) {
 		this.intFrame = parent;
+		this.hasFaces = hasFaces;
 	}
 
 	/**
@@ -56,9 +59,9 @@ public class CopyObjectsCommand implements Command {
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
 		if (v && e && f) {
-			new CopyObjectsNoneSelectedCommand(intFrame).execute();
+			new CopyObjectsNoneSelectedCommand(intFrame, hasFaces).execute();
 		} else {
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new CopyObjectsSelectedCommand(intFrame));
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new CopyObjectsSelectedCommand(intFrame, hasFaces));
 		}
 
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));

@@ -83,8 +83,8 @@ public class OpenCommand implements Command {
 		fileChooser.setFileFilter(filter5);
 		fileChooser.setFileFilter(filter4);
 		fileChooser.setFileFilter(filter3);
-		fileChooser.setFileFilter(filter2);
 		fileChooser.setFileFilter(filter);
+		fileChooser.setFileFilter(filter2);
 	}
 
 	/**
@@ -134,11 +134,11 @@ public class OpenCommand implements Command {
 				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).setCrossSection(model);
 				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).init();
 				intFrame.setTitle(model.getLabel());
-				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
 				parent.addInternalFrame(intFrame);
 				intFrame.toFront();
 				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceCrossSection) intFrame).getModelName());
-			//	((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+				parent.getItemSave().setVisible(true);
+				parent.getItemSaveAs().setVisible(true);
 				
 				String message = "A model with same name was found and overrided!";
 				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
@@ -153,12 +153,12 @@ public class OpenCommand implements Command {
 				((CrossSectionView) intFrame.getView()).setViewStateJOGL(((CrossSectionFile) objAux).getViewState());
 				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).setCrossSection(model);
 				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).init();
-				intFrame.setTitle(model.getLabel());
-				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
+				intFrame.setTitle(model.getLabel());;
 				parent.addInternalFrame(intFrame);
 				intFrame.toFront();
 				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceCrossSection) intFrame).getModelName());
-				// ((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+				parent.getItemSave().setVisible(true);
+				parent.getItemSaveAs().setVisible(true);
 			}
 
 		} else if (objAux instanceof DiscreteCrossSectionFile) {
@@ -176,14 +176,12 @@ public class OpenCommand implements Command {
 				
 				((DiscreteCrossSectionView) intFrame.getView()).setViewStateJOGL(((DiscreteCrossSectionFile) objAux).getViewState());
 				intFrame.setModel(model);
-				//((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getControllerJOGL()).setModel(model);
-				//((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getControllerJOGL()).init();
 				intFrame.setTitle(model.getLabel());
-				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
 				parent.addInternalFrame(intFrame);
 				intFrame.toFront();
 				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceDiscreteCrossSection) intFrame).getModelName());
-			//	((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+				parent.getItemSave().setVisible(true);
+				parent.getItemSaveAs().setVisible(true);
 				
 				String message = "A model with same name was found and overrided!";
 				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
@@ -198,15 +196,13 @@ public class OpenCommand implements Command {
 				
 				((DiscreteCrossSectionView) intFrame.getView()).setViewStateJOGL(((DiscreteCrossSectionFile) objAux).getViewState());
 				intFrame.setModel(model);
-				//((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getControllerJOGL()).setModel(model);
-				//((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) intFrame).getView()).getControllerJOGL()).init();
 				intFrame.setTitle(model.getLabel());
 				
-				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
 				parent.addInternalFrame(intFrame);
 				intFrame.toFront();
 				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceDiscreteCrossSection) intFrame).getModelName());
-			 //	((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+				parent.getItemSave().setVisible(true);
+				parent.getItemSaveAs().setVisible(true);
 			}
 
 		} else if (objAux instanceof GeoJOGLFile) {
@@ -225,10 +221,10 @@ public class OpenCommand implements Command {
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
-				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
 				parent.addInternalFrame(intFrame);
+				parent.getItemSave().setVisible(true);
+				parent.getItemSaveAs().setVisible(true);
 				intFrame.toFront();
-				//intFrame.getView().getController().fit();
 
 				String message = "A model with same name was found and overrided!";
 				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
@@ -243,10 +239,10 @@ public class OpenCommand implements Command {
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				intFrame.setTitle(dataStructure.getId());
-				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
+				parent.getItemSave().setVisible(true);
+				parent.getItemSaveAs().setVisible(true);
 				parent.addInternalFrame(intFrame);
 				intFrame.toFront();
-				//((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 			}
 		} else if (objAux instanceof MeshJOGLFile) {
 			MeshJOGLFile file = (MeshJOGLFile) objAux;
@@ -265,10 +261,10 @@ public class OpenCommand implements Command {
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				intFrame.setCombinable(file.getCombinable());
-				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
 				parent.addInternalFrame(intFrame);
+				parent.getItemSave().setVisible(true);
+				parent.getItemSaveAs().setVisible(true);
 				intFrame.toFront();
-				//((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 
 				String message = "A model with same name was found and overrided!";
 				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
@@ -284,10 +280,10 @@ public class OpenCommand implements Command {
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				intFrame.setCombinable(file.getCombinable());
 				intFrame.setTitle(dataStructure.getId());
-				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
+				parent.getItemSave().setVisible(true);
+				parent.getItemSaveAs().setVisible(true);
 				parent.addInternalFrame(intFrame);
 				intFrame.toFront();
-				//intFrame.getView().getController().fit();
 			}
 		} else if (objAux instanceof AttributesJOGLFile) {
 			AttributesJOGLFile file = (AttributesJOGLFile) objAux;
@@ -307,10 +303,10 @@ public class OpenCommand implements Command {
 				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 				(((IViewJOGL) ((GeneralInternalInterfaceAttributes) intFrame).getView()).getControllerJOGL()).init();
-				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
 				parent.addInternalFrame(intFrame);
+				parent.getItemSave().setVisible(true);
+				parent.getItemSaveAs().setVisible(true);
 				intFrame.toFront();
-				//((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 
 				String message = "A model with same name was found and overrided!";
 				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
@@ -328,10 +324,10 @@ public class OpenCommand implements Command {
 				(((IViewJOGL) ((GeneralInternalInterfaceAttributes) intFrame).getView()).getControllerJOGL()).init();
 				
 				intFrame.setTitle(dataStructure.getId());
-				//((InsaneInterface) parent.getOwner()).addInternalFrame(intFrame);
 				parent.addInternalFrame(intFrame);
+				parent.getItemSave().setVisible(true);
+				parent.getItemSaveAs().setVisible(true);
 				intFrame.toFront();
-				//intFrame.getView().getController().fit();
 			}
 		}
 

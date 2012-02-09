@@ -38,6 +38,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
@@ -72,7 +73,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 	private DecimalField fieldEnterX;
 	private DecimalField fieldEnterY;
 	private DecimalField fieldEnterZ;
-	
+
 	// buttons
 	private JButton getVertexCoordsButton;
 	private JButton getVertexIDButton;
@@ -81,7 +82,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 	// panels
 	private JPanel panelVertexCoords;
 	private JPanel panelVertexID;
-	
+
 	private IPoint3d zero = new IPoint3d();
 	private Vertex vertex = new Vertex(null, zero);
 
@@ -138,14 +139,14 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		labelEnterID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexCoords.add(labelEnterID);
 		labelEnterID.setBounds(10, 15, 50, 25);
-		
+
 		// enter ID field
 		fieldEnterID = new DecimalField();
 		fieldEnterID.setText("0");
 		fieldEnterID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexCoords.add(fieldEnterID);
-		fieldEnterID.setBounds(65, 15, 50, 25);
-		
+		fieldEnterID.setBounds(65, 15, 30, 25);
+
 		// get coords button
 		getVertexCoordsButton = new JButton();
 		getVertexCoordsButton.setText(bundle.getString("dlgVIGetCoords"));
@@ -156,31 +157,44 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				vertex = null;
-				int vertexIDNum = (int) (Double.parseDouble(fieldEnterID.getText()));
-				String vertexID = (String) (vertexIDNum + "");
-				
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-					if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexID.trim())) {
-						vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
-					} 
-				}
-				
-				if (vertex == null) {
-					labelX.setText("X: " + bundle.getString("dlgNull"));
-					labelY.setText("Y: " + bundle.getString("dlgNull"));
-					labelZ.setText("Z: " + bundle.getString("dlgNull"));
-					labelX.repaint();
-					labelY.repaint();
-					labelZ.repaint();
-				} else {
+				int vertexIDNum = 0;
+				String vID = "";
+				boolean aux = false;
+				try {
+					vertexIDNum = Integer.parseInt(fieldEnterID.getText());
+					vertex = dataStructure.getVertex(fieldEnterID.getText().trim());
 					labelX.setText("X: " + vertex.getCoords().getX());
 					labelY.setText("Y: " + vertex.getCoords().getY());
 					labelZ.setText("Z: " + vertex.getCoords().getZ());
 					labelX.repaint();
 					labelY.repaint();
 					labelZ.repaint();
+					aux = true;
+				} catch (NumberFormatException nfe) {
+					aux = false;
+					labelX.setText("X: " + bundle.getString("dlgNull"));
+					labelY.setText("Y: " + bundle.getString("dlgNull"));
+					labelZ.setText("Z: " + bundle.getString("dlgNull"));
+					labelX.repaint();
+					labelY.repaint();
+					labelZ.repaint();
+				} catch (NullPointerException npe) {
+					aux = false;
+					labelX.setText("X: " + bundle.getString("dlgNull"));
+					labelY.setText("Y: " + bundle.getString("dlgNull"));
+					labelZ.setText("Z: " + bundle.getString("dlgNull"));
+					labelX.repaint();
+					labelY.repaint();
+					labelZ.repaint();
 				}
-								
+
+				if (!aux) {
+					JOptionPane.showMessageDialog(
+							intFrame,
+							bundle.getString("dlgVIError1"),
+							bundle.getString("dlgVIError"), 2);
+				}
+
 			}
 		});
 
@@ -189,7 +203,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		labelX.setText("X: " + bundle.getString("dlgNull"));
 		labelX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexCoords.add(labelX);
-		labelX.setBounds(50, 75, 75, 25);
+		labelX.setBounds(15, 75, 100, 25);
 		panelVertexCoords.updateUI();
 
 		// Y coordinate label
@@ -197,17 +211,17 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		labelY.setText("Y: " + bundle.getString("dlgNull"));
 		labelY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexCoords.add(labelY);
-		labelY.setBounds(50, 100, 75, 25);
+		labelY.setBounds(15, 100, 100, 25);
 		panelVertexCoords.updateUI();
-		
+
 		// Z coordinate label
 		labelZ = new JLabel();
 		labelZ.setText("Z: " + bundle.getString("dlgNull"));
 		labelZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexCoords.add(labelZ);
-		labelZ.setBounds(50, 125, 75, 25);
+		labelZ.setBounds(15, 125, 100, 25);
 		panelVertexCoords.updateUI();
-			
+
 		// vertex ID panel
 		panelVertexID = new JPanel();
 		panelVertexID.setLayout(null);
@@ -221,14 +235,14 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		labelEnterX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexID.add(labelEnterX);
 		labelEnterX.setBounds(10, 15, 50, 25);
-		
+
 		// enter coord X field
 		fieldEnterX = new DecimalField();
 		fieldEnterX.setText("0.0");
 		fieldEnterX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexID.add(fieldEnterX);
-		fieldEnterX.setBounds(65, 15, 50, 25);
-		
+		fieldEnterX.setBounds(70, 15, 50, 25);
+
 		// enter coord Y label
 		labelEnterY = new JLabel();
 		labelEnterY.setText(bundle.getString("dlgCoordY2"));
@@ -241,22 +255,22 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		fieldEnterY.setText("0.0");
 		fieldEnterY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexID.add(fieldEnterY);
-		fieldEnterY.setBounds(65, 40, 50, 25);
+		fieldEnterY.setBounds(70, 40, 50, 25);
 
 		// enter coord Z label
 		labelEnterZ = new JLabel();
 		labelEnterZ.setText(bundle.getString("dlgCoordZ2"));
 		labelEnterZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexID.add(labelEnterZ);
-		labelEnterZ.setBounds(10, 65, 50, 25);
-		
+		labelEnterZ.setBounds(10, 65, 55, 25);
+
 		// enter coord Z field
 		fieldEnterZ = new DecimalField();
 		fieldEnterZ.setText("0.0");
 		fieldEnterZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexID.add(fieldEnterZ);
-		fieldEnterZ.setBounds(65, 65, 50, 25);
-		
+		fieldEnterZ.setBounds(70, 65, 50, 25);
+
 		// get vertex ID button
 		getVertexIDButton = new JButton();
 		getVertexIDButton.setText(bundle.getString("dlgVIGetVID"));
@@ -266,38 +280,61 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 		getVertexIDButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				vertex = null;
-				double x = Double.parseDouble(fieldEnterX.getText());
-				double y = Double.parseDouble(fieldEnterY.getText());
-				double z = Double.parseDouble(fieldEnterZ.getText());
+				boolean aux;
+				String ID = "";
+				double x, y, z;
+				try {
+					x = Double.parseDouble(fieldEnterX.getText());
+					y = Double.parseDouble(fieldEnterY.getText());
+					z = Double.parseDouble(fieldEnterZ.getText());
 
-				IPoint3d coords = new IPoint3d(x, y, z);
-				
-				for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-					if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getCoords()).equals(coords)) {
-						vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
+					IPoint3d coords = new IPoint3d(x, y, z);
+
+					int f = 0;
+					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
+						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getCoords()).equals(coords)) {
+							if (f == 0) {
+								ID += dataStructure.getPlanarSubdivision().getVertexList().get(i).getId();
+								f = 1;
+							} else {
+								ID += ", " + dataStructure.getPlanarSubdivision().getVertexList().get(i).getId();
+							}
+						}
 					}
+					aux = true;
+					if (f == 0) {
+						aux = false;
+					}
+				} catch (NumberFormatException nfe) {
+					aux = false;
+				} catch (NullPointerException npe) {
+					aux = false;
 				}
-				
-				if (vertex == null) {
-					labelID.setText("ID: " + null);
+
+
+				if (aux) {
+					labelID.setText("ID: " + ID);
 					labelID.repaint();
 				} else {
-					labelID.setText("ID: " + vertex.getId());
+					JOptionPane.showMessageDialog(
+							intFrame,
+							bundle.getString("dlgVIError2"),
+							bundle.getString("dlgVIError"), 2);
+					labelID.setText("ID: " + bundle.getString("dlgNull"));
 					labelID.repaint();
 				}
-								
+
 			}
 		});
-		
+
 		// ID label
 		labelID = new JLabel();
 		labelID.setText("ID : " + bundle.getString("dlgNull"));
 		labelID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertexID.add(labelID);
-		labelID.setBounds(50, 125, 80, 25);
+		labelID.setBounds(15, 125, 100, 25);
 		panelVertexCoords.updateUI();
-	
+
 		// close button
 		closeButton = new JButton();
 		closeButton.setText(bundle.getString("dlgClose"));

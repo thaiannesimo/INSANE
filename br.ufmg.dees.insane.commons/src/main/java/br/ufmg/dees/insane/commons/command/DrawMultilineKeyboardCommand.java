@@ -38,20 +38,22 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 public class DrawMultilineKeyboardCommand implements Command {
 
 	private InternalInterface parent;
+	boolean hasFaces;
 
 	/**
 	 * @param parent the parent internal interface
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public DrawMultilineKeyboardCommand(InternalInterface parent) {
+	public DrawMultilineKeyboardCommand(InternalInterface parent, boolean hasFaces) {
 		this.parent = parent;
-	
+		this.hasFaces = hasFaces;	
 	}
 
 	/**
 	 * 	The execute method.
 	 */
 	public void execute() {
-		DrawMultilineDialog dlg = new DrawMultilineDialog(parent, false);
+		DrawMultilineDialog dlg = new DrawMultilineDialog(parent, false, hasFaces);
 		dlg.setVisible(true);
 	}
 

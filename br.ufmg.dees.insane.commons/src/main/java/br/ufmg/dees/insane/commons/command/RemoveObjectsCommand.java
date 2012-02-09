@@ -40,18 +40,20 @@ public class RemoveObjectsCommand implements Command {
 	private InternalInterface	intFrame;
 	private ControllerJOGL		controller;
 	private DrawingAreaJOGL		da;
+	private boolean hasFaces;
 
 	/**
 	 * 
 	 * Default constructor.
 	 * @param parent The InternalInterface
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public RemoveObjectsCommand(InternalInterface parent) {
+	public RemoveObjectsCommand(InternalInterface parent, boolean hasFaces) {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		this.hasFaces = hasFaces;	
 	}
-
 	/**
 	 * The execute method.<br>
 	 */
@@ -63,7 +65,7 @@ public class RemoveObjectsCommand implements Command {
 		da.removeAllCommands();
 
 		if (v && e && f) {
-			new RemoveObjectsNoneSelectedCommand(intFrame).execute();
+			new RemoveObjectsNoneSelectedCommand(intFrame, hasFaces).execute();
 		} else {
 			da.setClickedCommand(new RemoveObjectsSelectedCommand(intFrame));
 		}

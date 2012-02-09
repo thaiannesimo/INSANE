@@ -57,30 +57,28 @@ import br.ufmg.dees.insane.commons.command.AxisSettingsCommand;
 import br.ufmg.dees.insane.commons.command.BreakEdgeAtIntersectionCommand;
 import br.ufmg.dees.insane.commons.command.BreakEdgeRelativeCommand;
 import br.ufmg.dees.insane.commons.command.BreakEdgeUsingVertexCommand;
-import br.ufmg.dees.insane.commons.command.CancelCommandJOGL;
 import br.ufmg.dees.insane.commons.command.ColorSettingsCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.command.CopyObjectsCommand;
 import br.ufmg.dees.insane.commons.command.DivideEdgesCommand;
 import br.ufmg.dees.insane.commons.command.DrawArcCommand;
-import br.ufmg.dees.insane.commons.command.DrawBuildedUpBeamCommand;
-import br.ufmg.dees.insane.commons.command.DrawBuildedUpFrameCommand;
-import br.ufmg.dees.insane.commons.command.DrawBuildedUpGridCommand;
-import br.ufmg.dees.insane.commons.command.DrawBuildedUpTrussCommand;
+import br.ufmg.dees.insane.commons.command.DrawBeamCommand;
 import br.ufmg.dees.insane.commons.command.DrawCircleCommand;
 import br.ufmg.dees.insane.commons.command.DrawCubicCommand;
 import br.ufmg.dees.insane.commons.command.DrawEdgeCommand;
-import br.ufmg.dees.insane.commons.command.DrawFaceRecCommand;
 import br.ufmg.dees.insane.commons.command.DrawFrameCylindricalShellCommand;
-import br.ufmg.dees.insane.commons.command.DrawFramePlaneShellCommand;
-import br.ufmg.dees.insane.commons.command.DrawFrameSectionCommand;
-import br.ufmg.dees.insane.commons.command.DrawFrameSlabCommand;
 import br.ufmg.dees.insane.commons.command.DrawFrameSphericalDomeCommand;
-import br.ufmg.dees.insane.commons.command.DrawFrameWallCommand;
+import br.ufmg.dees.insane.commons.command.DrawGridCommand;
+import br.ufmg.dees.insane.commons.command.DrawHoweTrussCommand;
 import br.ufmg.dees.insane.commons.command.DrawMultilineCommand;
+import br.ufmg.dees.insane.commons.command.DrawPlaneFrameCommand;
+import br.ufmg.dees.insane.commons.command.DrawPrattTrussCommand;
 import br.ufmg.dees.insane.commons.command.DrawQuadCommand;
 import br.ufmg.dees.insane.commons.command.DrawRectangleCommand;
+import br.ufmg.dees.insane.commons.command.DrawRectangularHoweTrussCommand;
+import br.ufmg.dees.insane.commons.command.DrawRectangularPrattTrussCommand;
+import br.ufmg.dees.insane.commons.command.DrawSpaceFrameCommand;
 import br.ufmg.dees.insane.commons.command.DrawVertexCommand;
 import br.ufmg.dees.insane.commons.command.DrawingAreaSetttingsCommand;
 import br.ufmg.dees.insane.commons.command.HideSelectionCommand;
@@ -118,7 +116,6 @@ import br.ufmg.dees.insane.commons.command.SetRotationXCommandJOGL;
 import br.ufmg.dees.insane.commons.command.SetRotationYCommandJOGL;
 import br.ufmg.dees.insane.commons.command.SetRotationZCommandJOGL;
 import br.ufmg.dees.insane.commons.command.SetSelectEdgeCommand;
-import br.ufmg.dees.insane.commons.command.SetSelectFaceCommand;
 import br.ufmg.dees.insane.commons.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.commons.command.SettingsCommand;
 import br.ufmg.dees.insane.commons.command.ShowAllCommand;
@@ -143,12 +140,12 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenFrameGeoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SaveFileAsGeoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SaveFileGeoCommand;
 
-public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL implements InternalFrameListener{
+public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL implements InternalFrameListener {
 
 	private static final long 	serialVersionUID		= 1L;
 	private Locale				currentLocale;
 
-	private IViewJOGL	 			view					= new GeoJOGLView(this);
+	private IViewJOGL	 		view					= new GeoJOGLView(this);
 	private InsaneProperties 	properties				= new InsaneProperties();
 	private JPanel 				drawArea				= new JPanel();
 	private ArrayList<Command> 	undoList				= new ArrayList<Command>();
@@ -163,13 +160,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private Command				cmdSaveFileAs			=  new SaveFileAsGeoCommand(this);
 	private Command				cmdClose;				//= new CloseCommand(this);
 	private Command				cmdExit;				//= new ExitCommand(this);
-	private Command				cmdNewModel;			//= new NewGeoModelCommand((InsaneInterface) this.getOwner());
-
-	// Windows Commands
-	private Command				cmdTileView;			//= new TileViewCommand(this);
-	private Command				cmdCascadeView;			//= new CascadeViewCommand(this);
-	private Command				cmdAddView;				//= new NewViewCommand(this);
-	private Command				cmdModelView;			//= new GeoModelListCommand(this);
+	private Command				cmdNewModel; 			//= new NewJOGLFrameModelCommand((InsaneInterface) this.getOwner());
 
 	// View Commands
 	private Command				cmdPan					= new SetMoveMouseCommandJOGL(this);
@@ -191,18 +182,15 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private Command				cmdShowSelected			= new ShowSelectionCommand(this);
 	private Command				cmdHideSelected			= new HideSelectionCommand(this);
 	private Command				cmdShowAll				= new ShowAllCommand(this);
-	private Command				setScaleMouseCmd;		//= new SetScaleMouseCommand(this);
 	private Command				setRotationMouseCmd		= new SetRotationMouseCommandJOGL(this);
-	private Command				setSpinMouseCmd;		//= new SetSpinMouseCommandJOGL(this);
 
 	// Modify Commands
-	private Command				cmdCancel				= new CancelCommandJOGL(this);
-	private Command				cmdCopyObj				= new CopyObjectsCommand(this);
-	private Command				cmdMoveObj				= new MoveObjectsCommand(this);
+	private Command				cmdCopyObj				= new CopyObjectsCommand(this, false);
+	private Command				cmdMoveObj				= new MoveObjectsCommand(this, false);
 	private Command				cmdMirror				= new MirrorObjectCommand(this);
 	private Command				cmdRotate				= new RotateObjectCommand(this);
 	private Command				cmdScale				= new ScaleObjectCommand(this);
-	private Command 			cmdDelete 				= new RemoveObjectsCommand(this);
+	private Command 			cmdDelete 				= new RemoveObjectsCommand(this, false);
 	private Command				cmdDistance				= new ShowDistanceBetweenVerticesCommand(this);
 	private Command				cmdOffset				= new OffsetObjectCommand(this);
 	private Command				cmdMoveEdge				= new MoveEdgeCommand(this);
@@ -212,61 +200,51 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private Command				cmdBreakAtLineInters	= new BreakEdgeAtIntersectionCommand(this);
 	private Command				cmdJoinFrames			= new JoinEdgesCommand(this);
 	private Command				cmdDivideFrames			= new DivideEdgesCommand(this);
-	//private Command				cmdMakeHole				= new MakePolygonalHoleCommand(this);
-	//private Command				cmdMakeCircularHole		= new MakeCircularHoleCommand(this);
-	//private Command				cmdMakeRetangularHole	= new MakeRectangularHoleCommand(this);
-	//private Command				cmdRemoveHole			= new RemoveHoleCommand(this);
 
 	// Draw Commands
-	private Command				cmdDrawMultiline		= new DrawMultilineCommand(this);
+	private Command				cmdDrawMultiline		= new DrawMultilineCommand(this, false);
 	private Command				cmdDrawEdge				= new DrawEdgeCommand(this);
 	private Command				cmdDrawVertex			= new DrawVertexCommand(this);
-	//private Command				cmdDrawRegion			= new DrawRegionCommand(this);
-	private Command				cmdDrawRectangularFace	= new DrawFaceRecCommand(this);
-	//private Command				cmdDrawCircularFace		= new DrawFaceCirCommand(this);
-	private Command				cmdDrawRectangle		= new DrawRectangleCommand(this);
-	private Command				cmdDrawQuadCurve		= new DrawQuadCommand(this);
-	private Command				cmdDrawCubicCurve		= new DrawCubicCommand(this);
-	private Command				cmdDrawCircle			= new DrawCircleCommand(this);
-	private Command				cmdDrawArc				= new DrawArcCommand(this);
-
-	private Command cmdDrawFWall            = new DrawFrameWallCommand(this); 
-	private Command cmdDrawFSlab            = new DrawFrameSlabCommand(this);
-	private Command cmdDrawFSphericalDome   = new DrawFrameSphericalDomeCommand(this);
-	private Command cmdDrawFPlaneShell      = new DrawFramePlaneShellCommand(this);
-	private Command cmdDrawFCylindricalShell= new DrawFrameCylindricalShellCommand(this);
-	private Command cmdDrawFSection         = new DrawFrameSectionCommand(this);
+	private Command				cmdDrawRectangle    	= new DrawRectangleCommand(this);
+	private Command				cmdDrawQuadCurve		= new DrawQuadCommand(this, false);
+	private Command				cmdDrawCubicCurve		= new DrawCubicCommand(this, false);
+	private Command				cmdDrawCircle			= new DrawCircleCommand(this, false);
+	private Command				cmdDrawArc				= new DrawArcCommand(this, false);
 	
 	// Settings Commands
-	private Command				cmdSettings				= new SettingsCommand(this, true);
+	private Command				cmdSettings				= new SettingsCommand(this, false);
 	private Command				cmdDrawingAreaSettings	= new DrawingAreaSetttingsCommand(this);
-	private Command				cmdGridSettings;		//= new GridSettingsCommand(this);
 	private Command				cmdAxisSettings		    = new AxisSettingsCommand(this);
-	private Command				cmdColorsSettings		= new ColorSettingsCommand(this);
+	private Command				cmdColorsSettings		= new ColorSettingsCommand(this, false);
 
 	// Select Commands
 	private Command				cmdSelectObj			= new SelectMouseCommandJOGL(this);
 	private Command				cmdSelectByLine			= new SelectLineCommand(this);
 	private Command				cmdSelectByWindow		= new SelectWindowCommand(this);
 	private Command				cmdSelectAll			= new SelectAllCommand(this);
-	//private Command				cmdSelectAllFaces		= new SelectAllFacesCommand(this);
 	private Command				cmdSelectAllEdges		= new SelectAllEdgesCommand(this);
 	private Command				cmdSelectAllVertex		= new SelectAllVerticesCommand(this);
 	private Command				cmdSelectClear			= new SelectClearCommand(this);
 	private Command				cmdSelectOnlyVertex		= new SetSelectVertexCommand(this);
 	private Command				cmdSelectOnlyEdges		= new SetSelectEdgeCommand(this);
-	private Command				cmdSelectOnlyFaces		= new SetSelectFaceCommand(this);
-	private Command				cmdSelectByName			= new SelectByNameCommand(this);
+	private Command				cmdSelectByName			= new SelectByNameCommand(this, false);
 
 	// Inquiry Commands
 	private Command				cmdListElements			= new ListElementsCommand(this);
-	private Command 			cmdObjectsInfo			= new ObjectsInfoCommand(this);
+	private Command 			cmdObjectsInfo			= new ObjectsInfoCommand(this, false);
 
 	//Builded-Up Structures Commands
-	private Command             cmdBuildUpBeam          = new DrawBuildedUpBeamCommand(this);
-	private Command             cmdBuildUpFrame         = new DrawBuildedUpFrameCommand(this);
-	private Command             cmdBuildUpGrid          = new DrawBuildedUpGridCommand(this);
-	private Command             cmdBuildUpTruss         = new DrawBuildedUpTrussCommand(this);
+	private Command             cmdDrawPlaneFrame       = new DrawPlaneFrameCommand(this);
+	private Command             cmdDrawSpaceFrame       = new DrawSpaceFrameCommand(this);
+	private Command             cmdDrawGrid             = new DrawGridCommand(this);
+	private Command             cmdDrawBeam             = new DrawBeamCommand(this);
+	private Command             cmdDrawPrattTruss       = new DrawPrattTrussCommand(this);
+	private Command             cmdDrawRPrattTruss      = new DrawRectangularPrattTrussCommand(this);
+	private Command             cmdDrawHoweTruss        = new DrawHoweTrussCommand(this);
+	private Command             cmdDrawRHoweTruss       = new DrawRectangularHoweTrussCommand(this);
+	private Command             cmdDrawFSphericalDome   = new DrawFrameSphericalDomeCommand(this);
+	private Command             cmdDrawFCyShell         = new DrawFrameCylindricalShellCommand(this);
+
 	
 	// WorkPlane Command
 //	private Command 			cmdWorkPlane; 			//= new SetWorkPlaneCommand(this);
@@ -292,12 +270,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private static CmdMenu		itemMirror				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mirror.gif")));
 	private static CmdMenu		itemRotate				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rotate16.gif")));
 	private static CmdMenu		itemScale				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
-	//private static CmdMenu		itemMakeRegion			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
-
-	//private static CmdMenu		itemMakeHole			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HolePoly.gif")));
-	//private static CmdMenu		itemMakeHoleRet			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hole.gif")));
-	//private static CmdMenu		itemMakeHoleCir			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HoleCir.gif")));
-	//private static CmdMenu		itemRemoveHole			= new CmdMenu();
 
 	// Menu Inquiry
 	private static JMenu		menuInquiry				= new JMenu();
@@ -331,25 +303,23 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private static JMenu		menuDraw				= new JMenu();
 	private static CmdMenu		itemDrawVertex			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
 	private static CmdMenu		itemDrawEdge			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Line16.gif")));
-	private static CmdMenu		itemDrawFaceR			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
-	//private static CmdMenu		itemDrawFaceC			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CircleS16.gif")));
 	private static CmdMenu		itemMultiline			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Polyline16.gif")));
 	private static CmdMenu		itemRectangle			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
 	private static CmdMenu		itemQuad				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
 	private static CmdMenu		itemCubic				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
 	private static CmdMenu		itemDrawCircle			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Circle.gif")));
 	private static CmdMenu		itemDrawArc				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArcCSE.gif")));
-	private static CmdMenu		itemDrawBeam			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VigaCont16.gif")));
-	private static CmdMenu		itemDrawFrame			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame.gif")));
-	private static CmdMenu		itemDrawGrid			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
-	private static CmdMenu      itemDrawTruss           = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame16.gif")));
 
-	private static CmdMenu      itemDrawFWall           = new CmdMenu();
-	private static CmdMenu      itemDrawFSlab           = new CmdMenu();
+	private static CmdMenu      itemDrawPFrame          = new CmdMenu();
+	private static CmdMenu      itemDrawSpaceFrame      = new CmdMenu();
+	private static CmdMenu      itemDrawGrid            = new CmdMenu();
+	private static CmdMenu      itemDrawBeam            = new CmdMenu();
+	private static CmdMenu      itemDrawPrattTruss      = new CmdMenu();
+	private static CmdMenu      itemDrawRPrattTruss     = new CmdMenu();
+	private static CmdMenu      itemDrawHoweTruss       = new CmdMenu();
+	private static CmdMenu      itemDrawRHoweTruss     = new CmdMenu();
 	private static CmdMenu      itemDrawFSphericalDome  = new CmdMenu();
-	private static CmdMenu      itemDrawFPlaneShell     = new CmdMenu();
 	private static CmdMenu      itemDrawFCyShell        = new CmdMenu();
-	private static CmdMenu      itemDrawFSection        = new CmdMenu();
 	
 	// Menu Edit
 	private static JMenu		menuEdit				= new JMenu();
@@ -366,7 +336,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private static CmdMenu		itemSelectByLine		= new CmdMenu();
 	private static CmdMenu		itemSelectByWindow		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionWindow.gif")));
 	private static CmdMenu		itemSelectByName		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAllText16.gif")));
-	//private static CmdMenu		itemSelAllFaces			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllF16.gif")));
 	private static CmdMenu		itemSelAllEdges			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
 	private static CmdMenu		itemSelAllVertex		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
 	private static CmdMenu		itemSelectAll			= new CmdMenu();
@@ -424,7 +393,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	// ToolBar Mouse Motion
 	private static JToolBar		mouseToolBar			= new JToolBar("MouseMotion");
 	private static CmdButton	btnPan					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
-	private static CmdButton	btnScaleView			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
 	private static CmdButton	btnSpin					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
 	private static CmdButton	btnRotation				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
 
@@ -446,10 +414,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private static CmdButton	btnVertex				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
 	private static CmdButton	btnEdge					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Line16.gif")));
 	private static CmdButton	btnMultiline			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Polyline16.gif")));
-	private static CmdButton	btnFaceR				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
-	//private static CmdButton	btnFaceC				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CircleS16.gif")));
 	private static CmdButton	btnRectangle			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
-	//private static CmdButton	btnRegion				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
 	private static CmdButton	btnQuadCurve			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
 	private static CmdButton	btnCubicCurve			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
 	private static CmdButton	btnCircle				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Circle.gif")));
@@ -479,7 +444,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private static CmdButton	btnUndo					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
 	private static CmdButton	btnRedo					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));
 	private static CmdButton	btnParalela				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Offset.gif")));
-	//private static CmdButton	btnMakeHole				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hole.gif")));
 
 	// ToolBar Inquiry
 	private static JToolBar		inquiryToolBar			= new JToolBar();
@@ -505,18 +469,16 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	
 	//ToolBar BuildedUp Structures
 	private static JToolBar     buildUpStructures       = new JToolBar();
-	private static CmdButton    btnBuildUpFrame         = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame.gif"))); 
-	private static CmdButton    btnBuildUpGrid          = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
-	private static CmdButton    btnBuildUpBeam          = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VigaCont16.gif")));
-	private static CmdButton    btnBuildUpTruss         = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame16.gif")));
-	
-	
-	private static CmdButton    btnFWall                = new CmdButton();
-	private static CmdButton    btnFSlab                = new CmdButton();
+	private static CmdButton    btnPlaneFrame           = new CmdButton(); 
+	private static CmdButton    btnSpaceFrame           = new CmdButton(); 
+	private static CmdButton    btnGrid                 = new CmdButton();
+	private static CmdButton    btnBeam                 = new CmdButton();
+	private static CmdButton    btnPrattTruss           = new CmdButton();
+	private static CmdButton    btnRPrattTruss          = new CmdButton();
+	private static CmdButton    btnHoweTruss            = new CmdButton();
+	private static CmdButton    btnRHoweTruss           = new CmdButton();
 	private static CmdButton    btnFSphericalDome       = new CmdButton();
-	private static CmdButton    btnFPlaneShell          = new CmdButton();
 	private static CmdButton    btnFCylindricalShell    = new CmdButton();
-	private static CmdButton    btnFSection             = new CmdButton();
 	
 //	private static CmdButton cut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
 //	private static CmdButton copy = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
@@ -577,10 +539,11 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		((GeoJOGLView) this.view).getDrawingAreaJOGL().setWheelMousePressedCommand(new SetMoveWheelCommandJOGL(this));
 		//((GeoJOGLView) this.view).getDrawingAreaJOGL().setGridOn(true);
 		//((GeoJOGLView) this.view).getDrawingAreaJOGL().setSnapOn(true);
+		((GeoJOGLView) this.view).getControllerJOGL().setVertices(this.view.getControllerJOGL().getDataStructure().getVerticesList());
 		
 	}
 
-	public HalfEdgeDataStructure getModel(){	
+	public HalfEdgeDataStructure getModel() {	
 		
 		HalfEdgeDataStructure dataStructure;
 		dataStructure = ((ControllerJOGL) ((IViewJOGL) this.getView()).getControllerJOGL()).getDataStructure();
@@ -593,6 +556,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	 */
 	public void setModel(HalfEdgeDataStructure dataStructure) {
 		((GeoJOGLView) this.view).getControllerJOGL().setDataStructure(dataStructure);
+		((GeoJOGLView) this.view).getControllerJOGL().setVertices(dataStructure.getVerticesList());
 		((GeoJOGLView) this.view).getControllerJOGL().init();
 		((GeoJOGLView) this.view).getControllerJOGL().compose();
 	}
@@ -610,13 +574,11 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	/** {@inheritDoc} */
 	public ArrayList<JMenu> getMenuList() {
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
-		menus.add(getMenuEdit());
 		menus.add(getMenuView());
 		menus.add(getMenuSelect());
 		menus.add(getMenuSettings());
 		menus.add(getMenuDraw());
 		menus.add(getMenuModify());
-		menus.add(getMenuWindow());
 
 		((DrawingAreaJOGL) ((GeoJOGLView) this.view).getDrawingAreaJOGL()).removeAllCommands();
 		this.setMenuFile();
@@ -711,16 +673,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		itemScale.setText(bundle.getString("uiScale"));
 		btnScale.setToolTipText(bundle.getString("uiScale"));
 
-		/*itemMakeHole.setText(bundle.getString("uiMakeHole"));
-		btnMakeHole.setToolTipText(bundle.getString("uiMakeHole"));
-
-		itemMakeHoleCir.setText(bundle.getString("uiMakeHoleCir"));
-		itemMakeHoleRet.setText(bundle.getString("uiMakeHoleRet"));
-		itemRemoveHole.setText(bundle.getString("uiRemoveHole"));
-
-		itemMakeRegion.setText(bundle.getString("uiRegion"));
-		btnRegion.setToolTipText(bundle.getString("uiRegion"));*/
-
 		itemDivide.setText(bundle.getString("uiDivide"));
 		btnDivide.setToolTipText(bundle.getString("uiDivide"));
 
@@ -760,8 +712,8 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		itemGrid.setText(bundle.getString("uiGridSpacing"));
 		itemLimits.setText(bundle.getString("uiDrawingArea"));
 
-		itemVEF.setText(bundle.getString("uiVEF"));
-		btnVEF.setToolTipText(bundle.getString("uiVEF"));
+		itemVEF.setText(bundle.getString("uiFVEF"));
+		btnVEF.setToolTipText(bundle.getString("uiFVEF"));
 
 		itemColors.setText(bundle.getString("uiColors"));
 		btnColors.setToolTipText(bundle.getString("uiColors"));
@@ -772,18 +724,14 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		// Menu Draw
 		menuDraw.setText(bundle.getString("uiMnuDraw"));
 		drawToolBar.setName(bundle.getString("uiDrawToolBar"));
+		
+		buildUpStructures.setName(bundle.getString("uiBuildUpStructures"));
 
 		itemDrawVertex.setText(bundle.getString("uiVertex"));
 		btnVertex.setToolTipText(bundle.getString("uiVertex"));
 
 		itemDrawEdge.setText(bundle.getString("uiEdge"));
 		btnEdge.setToolTipText(bundle.getString("uiEdge"));
-
-		itemDrawFaceR.setText(bundle.getString("uiFace"));
-		btnFaceR.setToolTipText(bundle.getString("uiFace"));
-
-		/*itemDrawFaceC.setText(bundle.getString("uiFaceC"));
-		btnFaceC.setToolTipText(bundle.getString("uiFaceC"));*/
 
 		itemMultiline.setText(bundle.getString("uiPolyline"));
 		btnMultiline.setToolTipText(bundle.getString("uiPolyline"));
@@ -802,11 +750,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 
 		itemDrawArc.setText(bundle.getString("uiArc"));
 		btnArc.setToolTipText(bundle.getString("uiArc"));
-
-		itemDrawBeam.setText(bundle.getString("uiBeam"));
-		itemDrawFrame.setText(bundle.getString("uiFrame"));
-		itemDrawGrid.setText(bundle.getString("uiGrid"));
-		itemDrawTruss.setText(bundle.getString("uiTruss"));
 
 		// Menu Edit
 		menuEdit.setText(bundle.getString("uiMnuEdit"));
@@ -833,7 +776,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		itemSelectByLine.setText(bundle.getString("uiSelectByLine"));
 		itemSelectByWindow.setText(bundle.getString("uiSelectByWindow"));
 		itemSelectByName.setText(bundle.getString("uiSelectByName"));
-		//itemSelAllFaces.setText(bundle.getString("uiSelectAllFaces"));
 		itemSelAllEdges.setText(bundle.getString("uiSelectAllEdges"));
 		itemSelAllVertex.setText(bundle.getString("uiSelectAllVertex"));
 		itemSelectAll.setText(bundle.getString("uiSelectAll"));
@@ -927,34 +869,37 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		// Work Plane ToolBar
 		workPlaneToolBar.setName(bundle.getString("uiWorkPlaneToolBar"));
 		
-		// Builded-Up Structures ToolBar
-		buildUpStructures.setName(bundle.getString("uiBuildedUpStructures"));
-		btnBuildUpBeam.setToolTipText(bundle.getString("uiBeam"));
-		btnBuildUpFrame.setToolTipText(bundle.getString("uiFrame"));
-		btnBuildUpTruss.setToolTipText(bundle.getString("uiTruss"));
-		btnBuildUpGrid.setToolTipText(bundle.getString("uiGrid"));
+		// Builded-Up Structures ToolBar	
+		itemDrawBeam.setText(bundle.getString("uiBeam"));
+		btnBeam.setToolTipText(bundle.getString("uiBeam"));
 		
+		itemDrawPFrame.setText(bundle.getString("uiPFrame"));
+		btnPlaneFrame.setToolTipText(bundle.getString("uiPFrame"));
 		
-		itemDrawFWall.setText(bundle.getString("uiFWall"));
-		btnFWall.setToolTipText(bundle.getString("uiFWall"));
+		itemDrawSpaceFrame.setText(bundle.getString("uiSFrame"));
+		btnSpaceFrame.setToolTipText(bundle.getString("uiSFrame"));
 		
-		itemDrawFSlab.setText(bundle.getString("uiFSlab"));
-		btnFSlab.setToolTipText(bundle.getString("uiFSlab"));
+		itemDrawPrattTruss.setText(bundle.getString("uiPTruss"));
+		btnPrattTruss.setToolTipText(bundle.getString("uiPTruss"));
+		
+		itemDrawRPrattTruss.setText(bundle.getString("uiRPTruss"));
+		btnRPrattTruss.setToolTipText(bundle.getString("uiRPTruss"));
+		
+		itemDrawHoweTruss.setText(bundle.getString("uiHTruss"));
+		btnHoweTruss.setToolTipText(bundle.getString("uiHTruss"));
+		
+		itemDrawRHoweTruss.setText(bundle.getString("uiRHTruss"));
+		btnRHoweTruss.setToolTipText(bundle.getString("uiRHTruss"));
+		
+		itemGrid.setText(bundle.getString("uiGrid"));
+		btnGrid.setToolTipText(bundle.getString("uiGrid"));
 		
 		itemDrawFSphericalDome.setText(bundle.getString("uiFSphericalD"));
 		btnFSphericalDome.setToolTipText(bundle.getString("uiFSphericalD"));
 		
 		itemDrawFCyShell.setText(bundle.getString("uiFCylindricalShell"));
 		btnFCylindricalShell.setToolTipText(bundle.getString("uiFCylindricalShell"));
-		
-		itemDrawFPlaneShell.setText(bundle.getString("uiFPlaneShell"));
-		btnFPlaneShell.setToolTipText(bundle.getString("uiFPlaneShell"));
-		
-		itemDrawFSection.setText(bundle.getString("uiFSection"));
-		btnFSection.setToolTipText(bundle.getString("uiFSection"));
-		
-
-		
+				
 	}
 	
 	// ****************************************************************************
@@ -1095,63 +1040,9 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 
 			menuModify.addSeparator();
 
-			/*menuModify.add(itemMakeRegion);
-			itemMakeRegion.removeListeners();
-			itemMakeRegion.setCommand(cmdDrawRegion);
-			itemMakeRegion.addActionListener(this);
-			itemMakeRegion.setAccelerator(KeyStroke.getKeyStroke("R"));
-			
-			menuModify.addSeparator();
-
-			menuModify.add(itemMakeHole);
-			itemMakeHole.removeListeners();
-			itemMakeHole.setCommand(cmdMakeHole);
-			itemMakeHole.addActionListener(this);
-			itemMakeHole.setAccelerator(KeyStroke.getKeyStroke("H"));
-
-			menuModify.add(itemMakeHoleRet);
-			itemMakeHoleRet.removeListeners();
-			itemMakeHoleRet.setCommand(cmdMakeRetangularHole);
-			itemMakeHoleRet.addActionListener(this);
-			
-			menuModify.add(itemMakeHoleCir);
-			itemMakeHoleCir.removeListeners();
-			itemMakeHoleCir.setCommand(cmdMakeCircularHole);
-			itemMakeHoleCir.addActionListener(this);
-			
-			menuModify.add(itemRemoveHole);
-			itemRemoveHole.removeListeners();
-			itemRemoveHole.setCommand(cmdRemoveHole);
-			itemRemoveHole.addActionListener(this);*/
-
-			//menuModify.addSeparator();
-
 			menuModify.add(getMenuInquiry());
 
 			return menuModify;
-		}
-
-		/** 
-		 * Makes the Window menu with its components. 
-		 * @return menuWindow
-		 */
-		private JMenu getMenuWindow() {
-			menuWindow.removeAll();
-			menuWindow.setMnemonic(KeyEvent.VK_W);
-
-			menuWindow.add(itemCascade);
-			itemCascade.setCommand(cmdCascadeView);
-			itemCascade.addActionListener(this);
-			itemCascade.setMnemonic(KeyEvent.VK_C);
-			itemCascade.setEnabled(false);
-
-			menuWindow.add(itemTile);
-			itemTile.setCommand(cmdTileView);
-			itemTile.addActionListener(this);
-			itemTile.setMnemonic(KeyEvent.VK_T);
-			itemTile.setEnabled(false);
-			
-			return menuWindow;
 		}
 
 		/** 
@@ -1185,12 +1076,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 			itemLimits.setCommand(cmdDrawingAreaSettings);
 			itemLimits.addActionListener(this);
 
-			menuSettings.add(itemGrid);
-			itemGrid.removeListeners();
-			itemGrid.setCommand(cmdGridSettings);
-			itemGrid.addActionListener(this);
-			itemGrid.setEnabled(false);
-
 			return menuSettings;
 		}
 
@@ -1201,21 +1086,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		private JMenu getMenuView() {
 			menuView.removeAll();
 			menuView.setMnemonic(KeyEvent.VK_V);
-
-			menuView.add(itemAddView);
-			itemAddView.removeListeners();
-			itemAddView.setCommand(cmdAddView);
-			itemAddView.addActionListener(this);
-			itemAddView.setEnabled(false);
-
-			menuView.add(itemViews);
-			itemViews.removeListeners();
-			itemViews.setToolTipText("Manager Models and Views.");
-			itemViews.setCommand(cmdModelView);
-			itemViews.addActionListener(this);
-			itemViews.setEnabled(false);
-
-			menuView.addSeparator();
 
 			menuView.add(itemRedraw);
 			itemRedraw.removeListeners();
@@ -1318,18 +1188,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 			itemPan.setCommand(cmdPan);
 			itemPan.addActionListener(this);
 			itemPan.setEnabled(true);
-			
-			menuView.add(itemViewScale);
-			itemViewScale.removeListeners();
-			itemViewScale.setCommand(setScaleMouseCmd);
-			itemViewScale.addActionListener(this);
-			itemViewScale.setEnabled(false);
-			
-			menuView.add(itemSpin);
-			itemSpin.removeListeners();
-			itemSpin.setCommand(setSpinMouseCmd);
-			itemSpin.addActionListener(this);
-			itemSpin.setEnabled(false);
 
 			menuView.add(itemRotation);
 			itemRotation.removeListeners();
@@ -1384,8 +1242,12 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 			itemCubic.setCommand(cmdDrawCubicCurve);
 			itemCubic.addActionListener(this);
 			itemCubic.setAccelerator(KeyStroke.getKeyStroke("B"));
-
-			menuDraw.addSeparator();
+			
+			menuDraw.add(itemDrawCircle);
+			itemDrawCircle.removeListeners();
+			itemDrawCircle.setCommand(cmdDrawCircle);
+			itemDrawCircle.addActionListener(this);
+			itemDrawCircle.setAccelerator(KeyStroke.getKeyStroke("C"));
 
 			menuDraw.add(itemRectangle);
 			itemRectangle.removeListeners();
@@ -1393,128 +1255,59 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 			itemRectangle.addActionListener(this);
 			itemRectangle.setAccelerator(KeyStroke.getKeyStroke("T"));
 			
-			menuDraw.add(itemDrawFaceR);
-			itemDrawFaceR.removeListeners();
-			itemDrawFaceR.setCommand(cmdDrawRectangularFace);
-			itemDrawFaceR.addActionListener(this);
-
-			menuDraw.add(itemDrawCircle);
-			itemDrawCircle.removeListeners();
-			itemDrawCircle.setCommand(cmdDrawCircle);
-			itemDrawCircle.addActionListener(this);
-			itemDrawCircle.setAccelerator(KeyStroke.getKeyStroke("C"));
-			
-			/*menuDraw.add(itemDrawFaceC);
-			itemDrawFaceC.removeListeners();
-			itemDrawFaceC.setCommand(cmdDrawCircularFace);
-			itemDrawFaceC.addActionListener(this);*/
+			menuDraw.addSeparator();
 			
 			menuDraw.add(itemDrawBeam);
 			itemDrawBeam.removeListeners();
-			itemDrawBeam.setCommand(cmdBuildUpBeam);
+			itemDrawBeam.setCommand(cmdDrawBeam);
 			itemDrawBeam.addActionListener(this);
 			
-			menuDraw.add(itemDrawFrame);
-			itemDrawFrame.removeListeners();
-			itemDrawFrame.setCommand(cmdBuildUpFrame);
-			itemDrawFrame.addActionListener(this);
+			menuDraw.add(itemDrawPFrame);
+			itemDrawPFrame.removeListeners();
+			itemDrawPFrame.setCommand(cmdDrawSpaceFrame);
+			itemDrawPFrame.addActionListener(this);
+			
+			menuDraw.add(itemDrawSpaceFrame);
+			itemDrawSpaceFrame.removeListeners();
+			itemDrawSpaceFrame.setCommand(cmdDrawSpaceFrame);
+			itemDrawSpaceFrame.addActionListener(this);
+			
+			menuDraw.add(itemDrawPrattTruss);
+			itemDrawPrattTruss.removeListeners();
+			itemDrawPrattTruss.setCommand(cmdDrawPrattTruss);
+			itemDrawPrattTruss.addActionListener(this);
+			
+			menuDraw.add(itemDrawRPrattTruss);
+			itemDrawRPrattTruss.removeListeners();
+			itemDrawRPrattTruss.setCommand(cmdDrawRPrattTruss);
+			itemDrawRPrattTruss.addActionListener(this);
+			
+			menuDraw.add(itemDrawHoweTruss);
+			itemDrawHoweTruss.removeListeners();
+			itemDrawHoweTruss.setCommand(cmdDrawHoweTruss);
+			itemDrawHoweTruss.addActionListener(this);
+			
+			menuDraw.add(itemDrawRHoweTruss);
+			itemDrawRHoweTruss.removeListeners();
+			itemDrawRHoweTruss.setCommand(cmdDrawRHoweTruss);
+			itemDrawRHoweTruss.addActionListener(this);
 			
 			menuDraw.add(itemDrawGrid);
 			itemDrawGrid.removeListeners();
-			itemDrawGrid.setCommand(cmdBuildUpGrid);
+			itemDrawGrid.setCommand(cmdDrawGrid);
 			itemDrawGrid.addActionListener(this);
-			
-			menuDraw.add(itemDrawTruss);
-			itemDrawTruss.removeListeners();
-			itemDrawTruss.setCommand(cmdBuildUpTruss);
-			itemDrawTruss.addActionListener(this);
-			
-			menuDraw.addSeparator();
-			
-			menuDraw.add(itemDrawFWall);
-			itemDrawFWall.removeListeners();
-			itemDrawFWall.setCommand(cmdDrawFWall);
-			itemDrawFWall.addActionListener(this);
-			
-			menuDraw.add(itemDrawFSlab);
-			itemDrawFSlab.removeListeners();
-			itemDrawFSlab.setCommand(cmdDrawFSlab);
-			itemDrawFSlab.addActionListener(this);
 			
 			menuDraw.add(itemDrawFSphericalDome);
 			itemDrawFSphericalDome.removeListeners();
 			itemDrawFSphericalDome.setCommand(cmdDrawFSphericalDome);
 			itemDrawFSphericalDome.addActionListener(this);
 			
-			menuDraw.add(itemDrawFPlaneShell);
-			itemDrawFPlaneShell.removeListeners();
-			itemDrawFPlaneShell.setCommand(cmdDrawFPlaneShell);
-			itemDrawFPlaneShell.addActionListener(this);
-			
 			menuDraw.add(itemDrawFCyShell);
 			itemDrawFCyShell.removeListeners();
-			itemDrawFCyShell.setCommand(cmdDrawFCylindricalShell);
-			itemDrawFCyShell.addActionListener(this);
-			
-			menuDraw.add(itemDrawFSection);
-			itemDrawFSection.removeListeners();
-			itemDrawFSection.setCommand(cmdDrawFSection);
-			itemDrawFSection.addActionListener(this);
-			
+			itemDrawFCyShell.setCommand(cmdDrawFCyShell);
+			itemDrawFCyShell.addActionListener(this);		
 			
 			return menuDraw;
-		}
-
-		/** 
-		 * Makes the Edit menu with its components. 
-		 * @return menuEdit
-		 */
-		private JMenu getMenuEdit() {
-			menuEdit.removeAll();
-			menuEdit.setMnemonic(KeyEvent.VK_E);
-
-			menuEdit.add(itemUndo);
-			itemUndo.removeListeners();
-			itemUndo.setEnabled(true);
-			itemUndo.setCommand(((InsaneInterface) this.getOwner()).getUndoCmd());
-			itemUndo.addActionListener(this);
-			itemUndo.setEnabled(false);
-
-			menuEdit.add(itemRedo);
-			itemRedo.removeListeners();
-			itemRedo.setEnabled(true);
-			itemRedo.setCommand(((InsaneInterface) this.getOwner()).getRedoCmd());
-			itemRedo.addActionListener(this);
-			itemRedo.setEnabled(false);
-
-			menuEdit.addSeparator();
-
-			menuEdit.add(itemCut);
-			itemCut.addActionListener(this);
-			itemCut.setEnabled(false);
-			
-			menuEdit.add(itemCopy);
-			itemCopy.addActionListener(this);
-			itemCopy.setEnabled(false);
-
-			menuEdit.add(itemPaste);
-			itemPaste.addActionListener(this);
-			itemPaste.setEnabled(false);
-			
-			menuEdit.addSeparator();
-
-			menuEdit.add(itemDelete);
-			itemDelete.removeListeners();
-			itemDelete.setCommand(cmdDelete);
-			itemDelete.addActionListener(this);
-			itemDelete.setAccelerator(KeyStroke.getKeyStroke("DELETE"));
-
-			menuEdit.add(itemCancel);
-			itemCancel.removeListeners();
-			itemCancel.setCommand(cmdCancel);
-			itemCancel.addActionListener(this);
-			
-			return menuEdit;
 		}
 
 		/** 
@@ -1562,12 +1355,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 			itemSelAllEdges.addActionListener(this);
 			itemSelAllEdges.setAccelerator(KeyStroke.getKeyStroke("F6"));
 			
-			/*menuSelect.add(itemSelAllFaces);
-			itemSelAllFaces.removeListeners();
-			itemSelAllFaces.setCommand(cmdSelectAllFaces);
-			itemSelAllFaces.addActionListener(this);
-			itemSelAllFaces.setAccelerator(KeyStroke.getKeyStroke("F7"));*/
-			
 			menuSelect.addSeparator();
 
 			menuSelect.add(itemSelectAll);
@@ -1604,7 +1391,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 			btnNewMdl.removeListeners();
 			btnNewMdl.setCommand(cmdNewModel);
 			btnNewMdl.addActionListener(this);
-			btnNewMdl.setEnabled(false);
+			btnNewMdl.setEnabled(true);
 
 			fileToolBar.add(btnOpen);
 			setDimensionButtons(btnOpen);
@@ -1623,38 +1410,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 			btnSaveAs.removeListeners();
 			btnSaveAs.setCommand(cmdSaveFileAs);
 			btnSaveAs.addActionListener(this);
-
-			fileToolBar.addSeparator();
-
-			fileToolBar.add(btnUndo);
-			setDimensionButtons(btnUndo);
-			btnUndo.removeListeners();
-			btnUndo.setCommand(((InsaneInterface) this.getOwner()).getUndoCmd());
-			btnUndo.addActionListener(this);
-			btnUndo.setEnabled(false);
-
-			fileToolBar.add(btnRedo);
-			setDimensionButtons(btnRedo);
-			btnRedo.removeListeners();
-			btnRedo.setCommand(((InsaneInterface) this.getOwner()).getRedoCmd());
-			btnRedo.addActionListener(this);
-			btnRedo.setEnabled(false);
-
-			fileToolBar.addSeparator();
-
-			fileToolBar.add(btnMdlViews);
-			setDimensionButtons(btnMdlViews);
-			btnMdlViews.removeListeners();
-			btnMdlViews.setCommand(cmdModelView);
-			btnMdlViews.addActionListener(this);
-			btnMdlViews.setEnabled(false);
-
-			fileToolBar.add(btnAddView);
-			setDimensionButtons(btnAddView);
-			btnAddView.removeListeners();
-			btnAddView.setCommand(cmdAddView);
-			btnAddView.addActionListener(this);
-			btnAddView.setEnabled(false);
 
 			return fileToolBar;
 		}
@@ -1756,20 +1511,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 			btnPan.setCommand(cmdPan);
 			btnPan.addActionListener(this);
 			btnPan.setEnabled(true);
-			
-			mouseToolBar.add(btnScaleView);
-			setDimensionButtons(btnScaleView);
-			btnScaleView.removeListeners();
-			btnScaleView.setCommand(setScaleMouseCmd);
-			btnScaleView.addActionListener(this);
-			btnScaleView.setEnabled(false);
-
-			mouseToolBar.add(btnSpin);
-			setDimensionButtons(btnSpin);
-			btnSpin.removeListeners();
-			btnSpin.setCommand(setSpinMouseCmd);
-			btnSpin.addActionListener(this);
-			btnSpin.setEnabled(false);
 
 			mouseToolBar.add(btnRotation);
 			setDimensionButtons(btnRotation);
@@ -1911,25 +1652,12 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 			btnCircle.removeListeners();
 			btnCircle.setCommand(cmdDrawCircle);
 			btnCircle.addActionListener(this);
-
-			/*drawToolBar.add(btnFaceC);
-			setDimensionButtons(btnFaceC);
-			btnFaceC.removeListeners();
-			btnFaceC.setCommand(cmdDrawCircularFace);
-			btnFaceC.addActionListener(this);*/
 			
 			drawToolBar.add(btnRectangle);
 			setDimensionButtons(btnRectangle);
 			btnRectangle.removeListeners();
 			btnRectangle.setCommand(cmdDrawRectangle);
-			btnRectangle.addActionListener(this);
-			
-			drawToolBar.add(btnFaceR);
-			setDimensionButtons(btnFaceR);
-			btnFaceR.removeListeners();
-			btnFaceR.setCommand(cmdDrawRectangularFace);
-			btnFaceR.addActionListener(this);
-			
+			btnRectangle.addActionListener(this);			
 			
 			return drawToolBar;
 		}
@@ -1959,12 +1687,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 			btnSelectEdge.removeListeners();
 			btnSelectEdge.setCommand(cmdSelectOnlyEdges);
 			btnSelectEdge.addActionListener(this);
-			
-			selectToolBar.add(btnSelectFace);
-			setDimensionButtons(btnSelectFace);
-			btnSelectFace.removeListeners();
-			btnSelectFace.setCommand(cmdSelectOnlyFaces);
-			btnSelectFace.addActionListener(this);
 			
 			selectToolBar.add(btnSelectClear);
 			setDimensionButtons(btnSelectClear);
@@ -2100,18 +1822,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 			btnBreakRelative.setCommand(this.cmdBreakRelative);
 			btnBreakRelative.addActionListener(this);
 
-			/*modifyToolBar.add(btnRegion);
-			setDimensionButtons(btnRegion);
-			btnRegion.removeListeners();
-			btnRegion.setCommand(cmdDrawRegion);
-			btnRegion.addActionListener(this);
-			
-			modifyToolBar.add(btnMakeHole);
-			setDimensionButtons(btnMakeHole);
-			btnMakeHole.removeListeners();
-			btnMakeHole.setCommand(cmdMakeRetangularHole);
-			btnMakeHole.addActionListener(this);*/
-
 			return modifyToolBar;
 		}
 
@@ -2123,67 +1833,65 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 			buildUpStructures.removeAll();
 			buildUpStructures.setFloatable(true);
 			
-			buildUpStructures.add(btnBuildUpBeam);
-			setDimensionButtons(btnBuildUpBeam);
-			btnBuildUpBeam.removeListeners();
-			btnBuildUpBeam.setCommand(cmdBuildUpBeam);
-			btnBuildUpBeam.addActionListener(this);
+			buildUpStructures.add(btnBeam);
+			setDimensionButtons(btnBeam);
+			btnBeam.removeListeners();
+			btnBeam.setCommand(cmdDrawBeam);
+			btnBeam.addActionListener(this);
 			
-			buildUpStructures.add(btnBuildUpFrame);
-			setDimensionButtons(btnBuildUpFrame);
-			btnBuildUpFrame.removeListeners();
-			btnBuildUpFrame.setCommand(cmdBuildUpFrame);
-			btnBuildUpFrame.addActionListener(this);
+			buildUpStructures.add(btnPlaneFrame);
+			setDimensionButtons(btnPlaneFrame);
+			btnPlaneFrame.removeListeners();
+			btnPlaneFrame.setCommand(cmdDrawPlaneFrame);
+			btnPlaneFrame.addActionListener(this);
 			
-			buildUpStructures.add(btnBuildUpTruss);
-			setDimensionButtons(btnBuildUpTruss);
-			btnBuildUpTruss.removeListeners();
-			btnBuildUpTruss.setCommand(cmdBuildUpTruss);
-			btnBuildUpTruss.addActionListener(this);
+			buildUpStructures.add(btnSpaceFrame);
+			setDimensionButtons(btnSpaceFrame);
+			btnSpaceFrame.removeListeners();
+			btnSpaceFrame.setCommand(cmdDrawSpaceFrame);
+			btnSpaceFrame.addActionListener(this);
+		
+			buildUpStructures.add(btnPrattTruss);
+			setDimensionButtons(btnPrattTruss);
+			btnPrattTruss.removeListeners();
+			btnPrattTruss.setCommand(cmdDrawPrattTruss);
+			btnPrattTruss.addActionListener(this);
 			
-			buildUpStructures.add(btnBuildUpGrid);
-			setDimensionButtons(btnBuildUpGrid);
-			btnBuildUpGrid.removeListeners();
-			btnBuildUpGrid.setCommand(cmdBuildUpGrid);
-			btnBuildUpGrid.addActionListener(this);
+			buildUpStructures.add(btnRPrattTruss);
+			setDimensionButtons(btnRPrattTruss);
+			btnRPrattTruss.removeListeners();
+			btnRPrattTruss.setCommand(cmdDrawRPrattTruss);
+			btnRPrattTruss.addActionListener(this);
 			
-
-			drawToolBar.add(btnFWall);
-			setDimensionButtons(btnFWall);
-			btnFWall.removeListeners();
-			btnFWall.setCommand(cmdDrawFWall);
-			btnFWall.addActionListener(this);
+			buildUpStructures.add(btnHoweTruss);
+			setDimensionButtons(btnHoweTruss);
+			btnHoweTruss.removeListeners();
+			btnHoweTruss.setCommand(cmdDrawHoweTruss);
+			btnHoweTruss.addActionListener(this);
 			
-			drawToolBar.add(btnFSlab);
-			setDimensionButtons(btnFSlab);
-			btnFSlab.removeListeners();
-			btnFSlab.setCommand(cmdDrawFSlab);
-			btnFSlab.addActionListener(this);
+			buildUpStructures.add(btnRHoweTruss);
+			setDimensionButtons(btnRHoweTruss);
+			btnRHoweTruss.removeListeners();
+			btnRHoweTruss.setCommand(cmdDrawRHoweTruss);
+			btnRHoweTruss.addActionListener(this);
 			
-			drawToolBar.add(btnFSphericalDome);
+			buildUpStructures.add(btnGrid);
+			setDimensionButtons(btnGrid);
+			btnGrid.removeListeners();
+			btnGrid.setCommand(cmdDrawGrid);
+			btnGrid.addActionListener(this);
+			
+			buildUpStructures.add(btnFSphericalDome);
 			setDimensionButtons(btnFSphericalDome);
 			btnFSphericalDome.removeListeners();
 			btnFSphericalDome.setCommand(cmdDrawFSphericalDome);
 			btnFSphericalDome.addActionListener(this);
 			
-			drawToolBar.add(btnFPlaneShell);
-			setDimensionButtons(btnFPlaneShell);
-			btnFPlaneShell.removeListeners();
-			btnFPlaneShell.setCommand(cmdDrawFPlaneShell);
-			btnFPlaneShell.addActionListener(this);
-			
-			drawToolBar.add(btnFCylindricalShell);
+			buildUpStructures.add(btnFCylindricalShell);
 			setDimensionButtons(btnFCylindricalShell);
 			btnFCylindricalShell.removeListeners();
-			btnFCylindricalShell.setCommand(cmdDrawFCylindricalShell);
+			btnFCylindricalShell.setCommand(cmdDrawFCyShell);
 			btnFCylindricalShell.addActionListener(this);
-			
-			drawToolBar.add(btnFSection);
-			setDimensionButtons(btnFSection);
-			btnFSection.removeListeners();
-			btnFSection.setCommand(cmdDrawFSection);
-			btnFSection.addActionListener(this);
-			
 			
 			return buildUpStructures;
 		}

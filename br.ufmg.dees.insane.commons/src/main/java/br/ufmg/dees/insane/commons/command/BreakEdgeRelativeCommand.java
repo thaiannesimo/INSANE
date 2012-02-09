@@ -45,7 +45,6 @@ public class BreakEdgeRelativeCommand implements Command {
 	private InternalInterface	intFrame;
 	private ControllerJOGL		controller;
 	private DrawingAreaJOGL		da;
-	private ResourceBundle		bundle;
 
 	/**
 	 * 
@@ -56,7 +55,6 @@ public class BreakEdgeRelativeCommand implements Command {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getLocale());
 	}
 
 	/**
@@ -74,12 +72,12 @@ public class BreakEdgeRelativeCommand implements Command {
 				BreakEdgeRelativeDialog dlg = new BreakEdgeRelativeDialog(intFrame, false);
 				dlg.setVisible(true);
 			} else {
-				JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBERMsg1"), "Ooops...", 1);
+				new BreakEdgeRelativeNoneSelectedCommand(intFrame).execute1();
 			}
 		} else if (e) {
-			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBERMsg2"), "Ooops...", 1);
+			new BreakEdgeRelativeNoneSelectedCommand(intFrame).execute2();
 		} else if (!v || !f || controller.getSelectedEdgesList().size() > 1) {
-			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdBERMsg3"), "Ooops...", 1);
+			new BreakEdgeRelativeNoneSelectedCommand(intFrame).execute3();
 		}
 
 		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));

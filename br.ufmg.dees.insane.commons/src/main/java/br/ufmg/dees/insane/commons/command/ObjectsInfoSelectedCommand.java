@@ -25,12 +25,16 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import java.awt.Dimension;
+import java.awt.Rectangle;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
 
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -55,16 +59,19 @@ public class ObjectsInfoSelectedCommand implements Command {
 	private ArrayList<Edge>				eList;
 	private ArrayList<Face>				fList;
 	private String						info;
-	
+	private boolean                     hasFaces;
+
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public ObjectsInfoSelectedCommand(InternalInterface parent) {
+	public ObjectsInfoSelectedCommand(InternalInterface parent, boolean hasFaces) {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
+		this.hasFaces = hasFaces;
 		this.execute();
 	}
 
@@ -75,23 +82,23 @@ public class ObjectsInfoSelectedCommand implements Command {
 		fList = controller.getSelectedFacesList();
 		eList = controller.getSelectedEdgesList();
 		vList = controller.getSelectedVerticesList();
-		
+
 		NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 		numberFormat.setMinimumFractionDigits(3);
-		
+
 		int size = fList.size() + eList.size() + vList.size();
-		
+
 		info = "";
 		info += bundle.getString("cmdOIS1");
-			
+
 		if (size == 1) {
 			info += size + bundle.getString("cmdOIS2");
 		} else {
 			info += size + bundle.getString("cmdOIS3");
 		}
-		
-		
+
+
 		if (vList.size() == 1) {
 			info += bundle.getString("cmdOIS4");			
 		} else {
@@ -102,12 +109,18 @@ public class ObjectsInfoSelectedCommand implements Command {
 		} else {
 			info += eList.size() + bundle.getString("cmdOIS7");
 		}
-		if (fList.size() == 1) {
-			info += bundle.getString("cmdOIS8");
-		} else {
-			info += fList.size() + bundle.getString("cmdOIS9");
+		if (hasFaces) {
+			if (fList.size() == 1) {
+				info += bundle.getString("cmdOIS8");
+			} else {
+				info += fList.size() + bundle.getString("cmdOIS9");
+			}
 		}
 		
+		if (!hasFaces) {
+			info += "\n\n";
+		}
+
 		if (vList.size() != 0) {
 			for (int v = 0; v < vList.size(); v++) {
 				info += bundle.getString("cmdOIS10") + vList.get(v).getId() + bundle.getString("cmdOIS11")
@@ -121,43 +134,50 @@ public class ObjectsInfoSelectedCommand implements Command {
 		if (eList.size() != 0) {
 			for (int e = 0; e < eList.size(); e++) {
 				info += bundle.getString("cmdOIS12") + eList.get(e).getId() + bundle.getString("cmdOIS13")
-				+ eList.get(e).getVStart().getId() + bundle.getString("cmdOIS14") + eList.get(e).getVEnd().getId() + ").\n";
+						+ eList.get(e).getVStart().getId() + bundle.getString("cmdOIS14") + eList.get(e).getVEnd().getId() + ").\n";
 			}
 			info += "\n";
 		}
-		
-		if (fList.size() != 0) {
-			for (int f = 0; f < fList.size(); f++) {
-				String vID = "";
-				for (int a = 0; a < dataStructure.getVerticesFace(fList.get(f)).size(); a++) {
-					String temp = dataStructure.getVerticesFace(fList.get(f)).get(a).getId();
-					if (temp != null) {
-						vID = vID + temp + ", ";
+
+		if (hasFaces) {
+			if (fList.size() != 0) {
+				for (int f = 0; f < fList.size(); f++) {
+					String vID = "";
+					for (int a = 0; a < dataStructure.getVerticesFace(fList.get(f)).size(); a++) {
+						String temp = dataStructure.getVerticesFace(fList.get(f)).get(a).getId();
+						if (temp != null) {
+							vID = vID + temp + ", ";
+						}
 					}
+					String eID = "";
+					for (int b = 0; b < dataStructure.getEdges(fList.get(f)).size(); b++) {
+						eID = eID + dataStructure.getEdges(fList.get(f)).get(b).getId() + ", ";
+					}
+					info += "Face " + fList.get(f).getId() + bundle.getString("cmdOIS15")
+							+ eID + bundle.getString("cmdOIS16") + vID + ".\n";
 				}
-				String eID = "";
-				for (int b = 0; b < dataStructure.getEdges(fList.get(f)).size(); b++) {
-					eID = eID + dataStructure.getEdges(fList.get(f)).get(b).getId() + ", ";
-				}
-				info += "Face " + fList.get(f).getId() + bundle.getString("cmdOIS15")
-				+ eID + bundle.getString("cmdOIS16") + vID + ".\n";
 			}
 		}
-		
-		info += bundle.getString("cmdOIS17");
 
-		JOptionPane.showMessageDialog(intFrame, info, "INFO", 1);
+		info += bundle.getString("cmdOIS17");
 		
+		JTextArea textArea;  
+		textArea = new JTextArea(info);
+		textArea.setEditable(false);
+		JScrollPane scrollPane;  
+		scrollPane = new JScrollPane(textArea);  
+		scrollPane.setPreferredSize(new Dimension(600, 400));
+		JOptionPane.showMessageDialog(intFrame, scrollPane, "INFO", 1, null);
 	}
 
 	/** The undo method. */
 	public void undo() {
-		
+
 	}
 
 	/** The redo method. */
 	public void redo() {
-		
+
 	}
-	
+
 }

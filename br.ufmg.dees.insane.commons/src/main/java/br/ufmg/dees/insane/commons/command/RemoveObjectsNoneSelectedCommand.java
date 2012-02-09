@@ -38,20 +38,22 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 public class RemoveObjectsNoneSelectedCommand implements Command {
 
 	private InternalInterface parent;
+	private boolean hasFaces;
 
 	/**
 	 * @param parent the parent internal interface
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public RemoveObjectsNoneSelectedCommand(InternalInterface parent) {
+	public RemoveObjectsNoneSelectedCommand(InternalInterface parent, boolean hasFaces) {
 		this.parent = parent;
-	
+		this.hasFaces = hasFaces;
 	}
 
 	/**
 	 * 	
 	 */
 	public void execute() {
-		RemoveObjectsDialog dlg = new RemoveObjectsDialog(parent, false);
+		RemoveObjectsDialog dlg = new RemoveObjectsDialog(parent, false, hasFaces);
 		dlg.setVisible(true);
 	}
 

@@ -40,6 +40,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
@@ -65,21 +66,21 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 public class MoveEdgeDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	// fields
 	private DecimalField fieldForX;
 	private DecimalField fieldForY;
 	private DecimalField fieldForZ;
-	
+
 	// labels
 	private JLabel labelX;
 	private JLabel labelY;
 	private JLabel labelZ;
-	
+
 	// buttons
 	private JButton moveButton;
 	private JButton cancelButton;
-	
+
 	// panel
 	private JPanel panel;
 
@@ -117,7 +118,7 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(150, 220);
+		Dimension dim = new Dimension(140, 220);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -136,7 +137,7 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
 		panel.setBorder(BorderFactory.createTitledBorder(null, "Deltas", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel.setBounds(5, 5, 128, 185);
 		getContentPane().add(panel);
-		
+
 		// labels
 		// X
 		labelX = new JLabel();
@@ -187,75 +188,97 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
 		moveButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				
-				double deltaX = Double.parseDouble(fieldForX.getText());
-				double deltaY = Double.parseDouble(fieldForY.getText());
-				double deltaZ = Double.parseDouble(fieldForZ.getText());
-				
-				for (int i = 0; i < eList.size(); i++) {
-					Curve curve = eList.get(i).getShapeCurve();
-					
-					if (curve instanceof Circle) {
-						
-						if (!vList.contains(dataStructure.getVertex(((Circle) curve).getCenter()))) {
-							vList.add(dataStructure.getVertex(((Circle) curve).getCenter()));
-						}
-						
-					} else if (curve instanceof Arc) {
-						
-						if (!vList.contains(dataStructure.getVertex(((Arc) curve).getCenter()))) {
-							vList.add(dataStructure.getVertex(((Arc) curve).getCenter()));
-						}
-						
-						/*if (!vList.contains(dataStructure.getVertex(((Arc) curve).getAuxiliarPoint()))) {
+				boolean aux = false;
+				double deltaX = 0;
+				double deltaY = 0;
+				double deltaZ = 0;
+				try {
+					deltaX = Double.parseDouble(fieldForX.getText());
+					deltaY = Double.parseDouble(fieldForY.getText());
+					deltaZ = Double.parseDouble(fieldForZ.getText());
+					aux = true;
+				} catch (NumberFormatException nfe) {
+					aux = false;
+				}
+
+				if (aux) {
+					if ((deltaX != 0) || (deltaY != 0) || (deltaZ != 0)) {				
+						for (int i = 0; i < eList.size(); i++) {
+							Curve curve = eList.get(i).getShapeCurve();
+
+							if (curve instanceof Circle) {
+
+								if (!vList.contains(dataStructure.getVertex(((Circle) curve).getCenter()))) {
+									vList.add(dataStructure.getVertex(((Circle) curve).getCenter()));
+								}
+
+							} else if (curve instanceof Arc) {
+
+								if (!vList.contains(dataStructure.getVertex(((Arc) curve).getCenter()))) {
+									vList.add(dataStructure.getVertex(((Arc) curve).getCenter()));
+								}
+
+								/*if (!vList.contains(dataStructure.getVertex(((Arc) curve).getAuxiliarPoint()))) {
 							vList.add(dataStructure.getVertex(((Arc) curve).getAuxiliarPoint()));
 						}*/
-						
-					} else if (curve instanceof QuadraticCurve) {
-						
-						if (!vList.contains(dataStructure.getVertex(((QuadraticCurve) curve).getControlPoint()))) {
-							vList.add(dataStructure.getVertex(((QuadraticCurve) curve).getControlPoint()));
+
+							} else if (curve instanceof QuadraticCurve) {
+
+								if (!vList.contains(dataStructure.getVertex(((QuadraticCurve) curve).getControlPoint()))) {
+									vList.add(dataStructure.getVertex(((QuadraticCurve) curve).getControlPoint()));
+								}
+
+							} else if (curve instanceof CubicCurve) {
+
+								if (!vList.contains(dataStructure.getVertex(((CubicCurve) curve).getControlPoint1()))) {
+									vList.add(dataStructure.getVertex(((CubicCurve) curve).getControlPoint1()));
+								}
+
+								if (!vList.contains(dataStructure.getVertex(((CubicCurve) curve).getControlPoint2()))) {
+									vList.add(dataStructure.getVertex(((CubicCurve) curve).getControlPoint2()));
+								}
+							}
 						}
-						
-					} else if (curve instanceof CubicCurve) {
-						
-						if (!vList.contains(dataStructure.getVertex(((CubicCurve) curve).getControlPoint1()))) {
-							vList.add(dataStructure.getVertex(((CubicCurve) curve).getControlPoint1()));
+
+						for (int i = 0; i < vList.size(); i++) {		
+							vList.get(i).getCoords().setX(vList.get(i).getCoords().getX() + deltaX);
+							vList.get(i).getCoords().setY(vList.get(i).getCoords().getY() + deltaY);
+							vList.get(i).getCoords().setZ(vList.get(i).getCoords().getZ() + deltaZ);
 						}
-						
-						if (!vList.contains(dataStructure.getVertex(((CubicCurve) curve).getControlPoint2()))) {
-							vList.add(dataStructure.getVertex(((CubicCurve) curve).getControlPoint2()));
+
+						for (int i = 0; i < eList.size(); i++) {
+							Curve curve = eList.get(i).getShapeCurve();
+
+							if (curve instanceof Circle) {
+								((Circle) curve).makeAuxiliarPoints();
+							} else if (curve instanceof Arc) {
+								((Arc) curve).makeAuxiliarPoints();
+							}
 						}
+
+						da.recompose();
+						da.display();
+
+						controller.deSelectAll();
+						close();
+					} else {
+						JOptionPane.showMessageDialog(
+								intFrame,
+								bundle.getString("dlgMEError2"),
+								bundle.getString("dlgMEError"), 2);
 					}
+				} else {
+					JOptionPane.showMessageDialog(
+							intFrame,
+							bundle.getString("dlgMEError1"),
+							bundle.getString("dlgMEError"), 2);
 				}
-				
-				for (int i = 0; i < vList.size(); i++) {		
-					vList.get(i).getCoords().setX(vList.get(i).getCoords().getX() + deltaX);
-					vList.get(i).getCoords().setY(vList.get(i).getCoords().getY() + deltaY);
-					vList.get(i).getCoords().setZ(vList.get(i).getCoords().getZ() + deltaZ);
-				}
-				
-				for (int i = 0; i < eList.size(); i++) {
-					Curve curve = eList.get(i).getShapeCurve();
-					
-					if (curve instanceof Circle) {
-						((Circle) curve).makeAuxiliarPoints();
-					} else if (curve instanceof Arc) {
-						((Arc) curve).makeAuxiliarPoints();
-					}
-				}
-				
-				da.recompose();
-				da.display();
-				
-				controller.deSelectAll();
-				close();
 			}
 		});
 
 		// cancel button
 		cancelButton = new JButton();
-		cancelButton.setText(bundle.getString("dlgCancel"));
+		cancelButton.setText(bundle.getString("dlgClose"));
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(cancelButton);
 		cancelButton.setBounds(25, 150, 80, 25);
@@ -266,9 +289,9 @@ public class MoveEdgeDialog extends JDialog implements ActionListener {
 			}
 		});
 
-		
+
 		//panel.updateUI();
-		
+
 	} // end of initComponents
 
 	/**

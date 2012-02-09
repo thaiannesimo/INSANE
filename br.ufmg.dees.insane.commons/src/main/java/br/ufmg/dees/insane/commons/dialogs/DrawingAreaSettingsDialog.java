@@ -41,12 +41,10 @@ import java.util.ResourceBundle;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
-import javax.swing.JCheckBox;
 import javax.swing.JColorChooser;
 import javax.swing.JDialog;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
@@ -79,7 +77,6 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 	private final InsaneInterface frame;
 	private final ResourceBundle bundle;
 	private JTextField txtfX0, txtfY0, txtfZ0, txtfW, txtfH, txtfD, txtfGw, txtfGh, txtfGridColor, txtfBackground;
-	private JCheckBox chkBoxAllWindows;
 	private JLabel lblX0, lblY0, lblZ0, lblW, lblH, lblD, lblGw, lblGh, lblCapture, lblColor1, lblColor2;
 	private double gridw;
 	private double gridh;
@@ -107,7 +104,7 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 
 		initialize();
 
-		this.setDimensionComponent(this, new Dimension(270, 397));
+		this.setDimensionComponent(this, new Dimension(270, 367));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		this.setAlwaysOnTop(true);
 		this.setResizable(false);
@@ -144,79 +141,70 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 		txtfGridColor = new JTextField();
 		txtfGridColor.setEditable(false);
 		txtfGridColor.setBackground(state.getGridColor());
-		this.setDimensionComponent(txtfGridColor, new Dimension(75, 25));
+		this.setDimensionComponent(txtfGridColor, new Dimension(50, 25));
 
 		txtfBackground = new JTextField();
 		txtfBackground.setEditable(false);
 		txtfBackground.setBackground(state.getBgcolor());
-		this.setDimensionComponent(txtfBackground, new Dimension(75, 25));
-
-		Dimension dimLbl = new Dimension(65, 25);
+		this.setDimensionComponent(txtfBackground, new Dimension(50, 25));
 
 		lblX0 = new JLabel(bundle.getString("dlgLimDialog_msg2"));
-		this.setDimensionComponent(lblX0, dimLbl);
+		this.setDimensionComponent(lblX0, new Dimension(55, 25));
 
 		lblY0 = new JLabel(bundle.getString("dlgLimDialog_msg3"));
-		this.setDimensionComponent(lblY0, dimLbl);
+		this.setDimensionComponent(lblY0, new Dimension(55, 25));
 
-		lblZ0 = new JLabel("Z-start");
-		this.setDimensionComponent(lblZ0, dimLbl);
+		lblZ0 = new JLabel(bundle.getString("dlgLimDialog_msg4"));
+		this.setDimensionComponent(lblZ0, new Dimension(55, 25));
 
-		lblW = new JLabel(bundle.getString("dlgLimDialog_msg4"));
-		this.setDimensionComponent(lblW, dimLbl);
+		lblW = new JLabel(bundle.getString("dlgLimDialog_msg52"));
+		this.setDimensionComponent(lblW, new Dimension(85, 25));
 
-		lblH = new JLabel(bundle.getString("dlgLimDialog_msg5"));
-		this.setDimensionComponent(lblH, dimLbl);
+		lblH = new JLabel(bundle.getString("dlgLimDialog_msg62"));
+		this.setDimensionComponent(lblH, new Dimension(85, 25));
 
-		lblD = new JLabel("Depth");
-		this.setDimensionComponent(lblD, dimLbl);
+		lblD = new JLabel(bundle.getString("dlgLimDialog_msg7"));
+		this.setDimensionComponent(lblD, new Dimension(85, 25));
 
-		lblGw = new JLabel(bundle.getString("dlgGrid_msg4"));
+		lblGw = new JLabel(bundle.getString("dlgLimDialog_msg5"));
 		this.setDimensionComponent(lblGw, new Dimension(50, 25));
 
-		lblGh = new JLabel(bundle.getString("dlgGrid_msg5"));
+		lblGh = new JLabel(bundle.getString("dlgLimDialog_msg6"));
 		this.setDimensionComponent(lblGh, new Dimension(50, 25));
 
-		lblCapture = new JLabel(bundle.getString("dlgLimDialog_msg9"));
-		this.setDimensionComponent(lblCapture, new Dimension(105, 25));
+		lblCapture = new JLabel(bundle.getString("dlgLimDialog_msg10"));
+		this.setDimensionComponent(lblCapture, new Dimension(120, 25));
 
-		lblColor1 = new JLabel(bundle.getString("dlgLimDialog_msg7"));
-		this.setDimensionComponent(lblColor1, new Dimension(70, 25));
+		lblColor1 = new JLabel(bundle.getString("dlgLimDialog_msg8"));
+		this.setDimensionComponent(lblColor1, new Dimension(80, 25));
 
-		lblColor2 = new JLabel(bundle.getString("dlgLimDialog_msg8"));
-		this.setDimensionComponent(lblColor2, new Dimension(70, 25));
+		lblColor2 = new JLabel(bundle.getString("dlgLimDialog_msg9"));
+		this.setDimensionComponent(lblColor2, new Dimension(80, 25));
 
 		// ----------------------------------------------------------------------
 		// Buttons
 		Dimension dimButtons = new Dimension(85, 25);
 
 		btnCaptureLimits = new JButton(bundle.getString("btnCaptureLimits"));
-		this.setDimensionComponent(btnCaptureLimits, dimButtons);
+		this.setDimensionComponent(btnCaptureLimits, new Dimension(100, 25));
 		btnCaptureLimits.addActionListener(this);
 
-		btnOk = new JButton(bundle.getString("btnOk"));
+		btnOk = new JButton(bundle.getString("btnOk2"));
 		this.setDimensionComponent(btnOk, dimButtons);
 		btnOk.addActionListener(this);
 
-		btnCancel = new JButton(bundle.getString("btnCancel"));
+		btnCancel = new JButton(bundle.getString("btnClose"));
 		this.setDimensionComponent(btnCancel, dimButtons);
 		btnCancel.addActionListener(this);
 		getRootPane().setDefaultButton(btnCancel);
 
 		btnBackground = new JButton(bundle.getString("btnBackgroundChoose"));
-		this.setDimensionComponent(btnBackground, new Dimension(85, 25));
+		this.setDimensionComponent(btnBackground, new Dimension(100, 25));
 		btnBackground.addActionListener(this);
 
 		btnGridColor = new JButton(bundle.getString("btnGridColorChoose"));
-		this.setDimensionComponent(btnGridColor, new Dimension(85, 25));
+		this.setDimensionComponent(btnGridColor, new Dimension(100, 25));
 		btnGridColor.addActionListener(this);
-
-		// ----------------------------------------------------------------------
-		// CheckBox
-
-		chkBoxAllWindows = new JCheckBox(bundle.getString("dlgLimDialog_msg10"));
-		this.setDimensionComponent(chkBoxAllWindows, new Dimension(270, 30));
-		chkBoxAllWindows.setSelected(false);
 
 		// ----------------------------------------------------------------------
 		// panel Limits
@@ -282,9 +270,9 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 		// layout2.setHgap(15);
 
 		JPanel panelColor = new JPanel();
-		panelColor.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgLimDialog_msg6")));
+		panelColor.setBorder(BorderFactory.createTitledBorder(bundle.getString("uiColorsGridSettings")));
 		panelColor.setLayout(new BoxLayout(panelColor, BoxLayout.Y_AXIS));
-		this.setDimensionComponent(panelColor, new Dimension(270, 90));
+		this.setDimensionComponent(panelColor, new Dimension(270, 85));
 
 		JPanel panelGridColor = new JPanel();
 		panelGridColor.setLayout(layout2);
@@ -318,8 +306,7 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 		FlowLayout layout3 = new FlowLayout(FlowLayout.CENTER);
 		layout3.setHgap(35);
 		panelButtons.setLayout(layout3);
-		this.setDimensionComponent(panelButtons, new Dimension(270, 70));
-		panelButtons.add(chkBoxAllWindows);
+		this.setDimensionComponent(panelButtons, new Dimension(270, 40));
 		panelButtons.add(btnOk);
 		panelButtons.add(btnCancel);
 		panelButtons.add(new JLabel(" "));
@@ -375,50 +362,6 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 
 	/** Apply the chooses. */
 	private void applySettings() {
-		if (chkBoxAllWindows.isSelected()) {
-
-			try {
-				gridw = Double.valueOf(this.txtfGw.getText());
-				gridh = Double.valueOf(this.txtfGh.getText());
-				// state.setGridIncrements(gridw, gridh);
-				// intFrame.getView().getDrawingArea().setGridIncs(gridw, gridh);
-				
-				limits[0] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfX0.getText())));
-				limits[1] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfY0.getText())));
-				limits[2] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfZ0.getText())));
-				limits[3] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfW.getText())));
-				limits[4] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfH.getText())));
-				limits[5] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfD.getText())));
-
-				JInternalFrame[] desktopViews = frame.getDesktop().getAllFrames();
-				int nViewsDtk = desktopViews.length;
-				InternalInterface intF;
-
-				for (int i = 0; i < nViewsDtk; i++) {
-					intF = (InternalInterface) desktopViews[i];
-
-					((IViewJOGL) intF.getView()).getViewStateJOGL().setFirstLimits(limits);
-					((IViewJOGL) intF.getView()).getViewStateJOGL().setLimits(limits);
-					((IViewJOGL) intF.getView()).getViewStateJOGL().setBasePoint(new Vertex("", new IPoint3d(limits[0], limits[1], limits[2])));
-					((IViewJOGL) intF.getView()).getViewStateJOGL().setLimitsHasChanged(true);
-					((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();
-					((IViewJOGL) intF.getView()).getDrawingAreaJOGL().display();
-
-				}
-			} catch (Exception exc) {
-				String msg = bundle.getString("dlgAlertMsg2");
-				JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
-				txtfX0.requestFocus();
-			}
-
-		} else {
-
-			// try {
-			// gridw = Double.valueOf(this.txtfGw.getText());
-			// gridh = Double.valueOf(this.txtfGh.getText());
-			// state.setGridIncrements(gridw, gridh);
-			// intFrame.getView().getDrawingArea().setGridIncs(gridw, gridh);
-
 			limits[0] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfX0.getText())));
 			limits[1] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfY0.getText())));
 			limits[2] = Double.valueOf(numberFormat.format(Double.parseDouble(this.txtfZ0.getText())));
@@ -434,45 +377,13 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 			((IViewJOGL) intF.getView()).getViewStateJOGL().setLimitsHasChanged(true);
 			((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();
 			((IViewJOGL) intF.getView()).getDrawingAreaJOGL().display();
-
-			// } catch (Exception exc) {
-			// String msg = bundle.getString("dlgAlertMsg2");
-			// JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"),
-			// JOptionPane.INFORMATION_MESSAGE);
-			// txtfX0.requestFocus();
-			// }
-		}
-
 	}
 
 	/** Apply the colors. */
-	private void applyColors() {
-		if (chkBoxAllWindows.isSelected()) {
-			JInternalFrame[] desktopViews = frame.getDesktop().getAllFrames();
-			int nViewsDtk = desktopViews.length;
-			InternalInterface intF;
-
-			for (int i = 0; i < nViewsDtk; i++) {
-				intF = (InternalInterface) desktopViews[i];
-
-				((IViewJOGL) intF.getView()).getViewStateJOGL().setGridColor(txtfGridColor.getBackground());
-
-				((IViewJOGL) intF.getView()).getViewStateJOGL().setBgcolor(txtfBackground.getBackground());
-
-				((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();
-				((IViewJOGL) intF.getView()).getDrawingAreaJOGL().display();
-			}
-
-		} else {
-			InternalInterface intF = (InternalInterface) frame.getDesktop().getSelectedFrame();
-
-			state.setGridColor(txtfGridColor.getBackground());
-			state.setBgcolor(txtfBackground.getBackground());
-
-			((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();
-			((IViewJOGL) intF.getView()).getDrawingAreaJOGL().display();
-		}
-
+	private void applyColors() {					InternalInterface intF = (InternalInterface) frame.getDesktop().getSelectedFrame();
+					state.setGridColor(txtfGridColor.getBackground());					state.setBgcolor(txtfBackground.getBackground());
+					((IViewJOGL) intF.getView()).getDrawingAreaJOGL().recompose();					((IViewJOGL) intF.getView()).getDrawingAreaJOGL().display(
+);
 	}
 
 	/** Apply the limits. */

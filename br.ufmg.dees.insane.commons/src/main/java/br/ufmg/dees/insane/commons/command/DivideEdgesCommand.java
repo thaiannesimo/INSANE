@@ -25,6 +25,10 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import java.util.ResourceBundle;
+
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.dialogs.DivideEdgesDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -41,6 +45,7 @@ public class DivideEdgesCommand implements Command {
 	private InternalInterface	intFrame;
 	private ControllerJOGL		controller;
 	private DrawingAreaJOGL		da;
+	private ResourceBundle	    bundle;
 
 	/**
 	 * 
@@ -51,31 +56,38 @@ public class DivideEdgesCommand implements Command {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getLocale());
 	}
 
 	/**
 	 * The execute method.<br>
 	 */
 	public void execute() {
-		boolean v = controller.getSelectedVerticesList().size() == 0;
-		boolean e = controller.getSelectedEdgesList().size() == 0;
-		boolean f = controller.getSelectedFacesList().size() == 0;
-		
-		da.removeAllCommands();
+	boolean e = controller.getSelectedEdgesList().size() == 0;
 
-		if (v && e && f) {
-			controller.getSelectedEdgesList().addAll(controller.getDataStructure().getEdgesList());
+	da.removeAllCommands();
+
+	if (e) {
+		new DivideEdgesNoneSelectedCommand(intFrame).execute();
+	} else {
+		boolean aux = true;
+		for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
+			if (controller.getSelectedEdgesList().get(i).getShapeCurve() != null) {
+				aux = false;
+			}
+		}
+		if (aux) {
 			DivideEdgesDialog dlg = new DivideEdgesDialog(intFrame, false);
 			dlg.setVisible(true);
 		} else {
-			DivideEdgesDialog dlg = new DivideEdgesDialog(intFrame, false);
-			dlg.setVisible(true);
+			new DivideEdgesNoneSelectedCommand(intFrame).execute2();
 		}
+	}
 
-		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
-		da.setCursor();
-		da.setShape(null);
-		da.setMovedCommand(new DoesNothingCommand());
+	da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
+	da.setCursor();
+	da.setShape(null);
+	da.setMovedCommand(new DoesNothingCommand());
 	}
 
 	/** Impossible to undo - not implemented. */

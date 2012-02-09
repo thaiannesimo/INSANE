@@ -38,14 +38,16 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 public class ColorSettingsCommand implements Command {
 
 	private InternalInterface parent;
+	private boolean hasFaces;
 
 	/**
 	 * The constructor. 
 	 * @param parent The InternalInterfaceCrossSection
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public ColorSettingsCommand(InternalInterface parent) {
+	public ColorSettingsCommand(InternalInterface parent, boolean hasFaces) {
 		this.parent = parent;
-	
+		this.hasFaces = hasFaces;	
 	}
 	
 	/**
@@ -53,7 +55,7 @@ public class ColorSettingsCommand implements Command {
 	 */
 	public void execute() {
 		
-		ColorSettingsDialog dlg = new ColorSettingsDialog(parent, false);
+		ColorSettingsDialog dlg = new ColorSettingsDialog(parent, false, hasFaces);
 		dlg.setVisible(true);	
 			
 	}

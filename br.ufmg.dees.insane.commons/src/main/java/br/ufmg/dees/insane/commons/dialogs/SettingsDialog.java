@@ -170,7 +170,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
         
     	Dimension dim1 = new Dimension(width - 20, 120);
     	Dimension dim2 = new Dimension(width - 20, 80);
-    	Dimension dim3 = new Dimension(width - 20, 70);
+    	Dimension dim3 = new Dimension(width - 20, 74);
     	
 		JPanel verticesPanel = new JPanel();
 		
@@ -279,7 +279,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			markSizeValues.addItem((i + 1) + "");
 		}
 		markSizeValues.setFont(new Font("Arial", Font.PLAIN, 11));
-		markSizeValues.setBounds(105, 65, 105, 25);
+		markSizeValues.setBounds(115, 65, 100, 25);
 		markSizeValues.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				vertexVisualizable.setMarkSize(markSizeValues.getSelectedIndex() + 1);
@@ -338,7 +338,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		colorsPanel.add(unselected);
 		
 		unselectedColor.setBackground(vColorUS);
-		unselectedColor.setBounds(105, 15, 105, 25);
+		unselectedColor.setBounds(115, 15, 100, 25);
 		unselectedColor.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				unselectedColor.setBackground(JColorChooser.showDialog(intFrame, "", unselectedColor.getBackground()));
@@ -368,7 +368,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		colorsPanel.add(selected);
 		
 		selectedColor.setBackground(vColorS);
-		selectedColor.setBounds(105, 45, 105, 25);
+		selectedColor.setBounds(115, 45, 100, 25);
 		selectedColor.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				selectedColor.setBackground(JColorChooser.showDialog(intFrame, "", selectedColor.getBackground()));
@@ -431,7 +431,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		fontSizeOptions.addItem(bundle.getString("dlgSFontR"));
 		fontSizeOptions.addItem(bundle.getString("dlgSFontL"));
 		fontSizeOptions.setFont(new Font("Arial", Font.PLAIN, 11));
-		fontSizeOptions.setBounds(105, 40, 105, 25);
+		fontSizeOptions.setBounds(115, 40, 100, 25);
 		fontSizeOptions.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (fontSizeOptions.getSelectedIndex() == 0) {
@@ -484,7 +484,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 	       
 		Dimension dim1 = new Dimension(width - 20, 120);
 	   	Dimension dim2 = new Dimension(width - 20, 80);
-	   	Dimension dim3 = new Dimension(width - 20, 70);
+	   	Dimension dim3 = new Dimension(width - 20, 74);
 	    	
 		JPanel edgesPanel = new JPanel();
 		
@@ -593,7 +593,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			thicknessValues.addItem((i + 1) + "");
 		}
 		thicknessValues.setFont(new Font("Arial", Font.PLAIN, 11));
-		thicknessValues.setBounds(105, 65, 105, 25);
+		thicknessValues.setBounds(115, 65, 100, 25);
 		thicknessValues.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				edgeVisualizable.setWidth(thicknessValues.getSelectedIndex() + 1);
@@ -652,7 +652,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		colorsPanel.add(unselected);
 		
 		unselectedColor.setBackground(eColorUS);
-		unselectedColor.setBounds(105, 15, 105, 25);
+		unselectedColor.setBounds(115, 15, 100, 25);
 		unselectedColor.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				unselectedColor.setBackground(JColorChooser.showDialog(intFrame, "", unselectedColor.getBackground()));
@@ -682,7 +682,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		colorsPanel.add(selected);
 		
 		selectedColor.setBackground(eColorS);
-		selectedColor.setBounds(105, 45, 105, 25);
+		selectedColor.setBounds(115, 45, 100, 25);
 		selectedColor.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				selectedColor.setBackground(JColorChooser.showDialog(intFrame, "", selectedColor.getBackground()));
@@ -745,7 +745,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		fontSizeOptions.addItem(bundle.getString("dlgSFontR"));
 		fontSizeOptions.addItem(bundle.getString("dlgSFontL"));
 		fontSizeOptions.setFont(new Font("Arial", Font.PLAIN, 11));
-		fontSizeOptions.setBounds(105, 40, 105, 25);
+		fontSizeOptions.setBounds(115, 40, 100, 25);
 		fontSizeOptions.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (fontSizeOptions.getSelectedIndex() == 0) {
@@ -798,7 +798,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 	       
 		Dimension dim1 = new Dimension(width - 20, 120);
 	   	Dimension dim2 = new Dimension(width - 20, 80);
-	   	Dimension dim3 = new Dimension(width - 20, 70);
+	   	Dimension dim3 = new Dimension(width - 20, 74);
 	    	
 		JPanel facesPanel = new JPanel();
 		

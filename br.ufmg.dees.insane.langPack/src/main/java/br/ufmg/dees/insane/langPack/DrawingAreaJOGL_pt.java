@@ -63,6 +63,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 
 		{"dlgFill", "Preencher pol\u00edgono (face)"},
 		{"dlgExisting", "Usar v\u00e9rtice existente"},
+		{"dlgExisting2", "V\u00e9rtice existente"},
 		{"dlgCreateNew", "Criar novo v\u00e9rtice"},
 		{"dlgFit", "Enquadrar o desenho automaticamente."},
 
@@ -76,7 +77,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgVertexExists", "Este v\u00e9rtice j\u00e1 existe!"},
 		{"dlgEdgeExists", "Esta aresta j\u00e1 existe!"},
 		{"dlgFaceExists", "Esta face j\u00e1 existe!"},
-		
+
 		// Lock Z Dialog
 		{"dlgLockZTitle", "Fixar Coordenada Z"},
 		{"dlgLockZPR", "Escolher Refer\u00eancia"},
@@ -152,8 +153,13 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgCOPanelFinal", "Ponto final"},
 		{"dlgCOGetFinalPoint", "Pegar ponto final"},
 		{"dlgCOExistingVertex", "V\u00e9rtice existente"},
-		{"dlgCONonExistingVertex", "V\u00e9rtice n\u00e3o existente"},
+		{"dlgCONonExistingVertex", "V\u00e9rt. n\u00e3o existente"},
 		{"dlgCOGetPointFromView", "Pegar ponto da vista"},
+		{"dlgCOError", "Erro na entrada de dados"},
+		{"dlgCOError1", "1- As coordenadas do v\u00e9rtice devem ser n\u00fameros reais;"},
+		{"dlgCOError2", "\n2- O ID deve ser v\u00e1lido."},
+		{"dlgCOError3", "Os v\u00e9rtices devem ser diferentes."},
+		{"dlgCOError4", "Nenhum objeto foi selecionado."},
 
 		// Divide Edges Dialog
 		{"dlgDETitle", "Dividir Arestas"},
@@ -165,39 +171,60 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDEMsg1", "ATEN\u00c7\u00c3O: Quando se quebra a aresta"},
 		{"dlgDEMsg2", "original, este comando cria arestas retas"},
 		{"dlgDEMsg3", "conectando seus v\u00e9rtices."},
+		{"dlgDEError", "Erro na entrada de dados"},
+		{"dlgDEError1", "O n\u00famero de segmentos deve ser um inteiro positivo"},
 
 		// Draw Arc Dialog
 		{"dlgDATitle", "Desenhar Arco"},
 		{"dlgDAMakeCircularRegion", "Formar regi\u00e3o circular (pol\u00edgono fechado)"},
-		{"dlgDAMsg1", "ATEN\u00c7\u00c3O: As dist\u00e2ncias entre o centro e o v\u00e9rtice inicial e o v\u00e9rtice final devem ser iguais!"},
-		{"dlgDAMsg2", "                Se n\u00e3o, use os comandos 'Desenhar Curva C\u00fabica' ou 'Desenhar Curva Quadr\u00e1tica'."},
-		{"dlgDAMsgDist1", "Dist\u00e2nica CENTRO-INICIAL = "},
+		{"dlgDAMsg1", "ATEN\u00c7\u00c3O: As dist\u00e2ncias entre o centro e o v\u00e9rtice inicial e o v\u00e9rtice final devem ser iguais."},
+		{"dlgDAMsg2", "Se n\u00e3o, use os comandos 'Desenhar Curva C\u00fabica' ou 'Desenhar Curva Quadr\u00e1tica'."},
+		{"dlgDAError", "Erro na entrada de dados"},
+		{"dlgDAError1", "1-  As coordenadas do v\u00e9rtice devem ser n\u00fameros " 
+		 + "reais;"},
+		{"dlgDAError2", "\n2- O ID deve ser v\u00e1lido."},
+		{"dlgDAError3", "Os v\u00e9rtices devem ser diferentes."},
+		{"dlgDAMsgDist1", "\nDist\u00e2nica CENTRO-INICIAL = "},
 		{"dlgDAMsgDist2", "\nDist\u00e2ncia CENTRO-FINAL = "},
-		{"dlgDAMsgDist3", "\n\nAs dist\u00e2ncias entre os pares [centro-inicial]\ne [centro-final] s\u00e3o diferentes!"},
+		{"dlgDAMsgDist3", "As dist\u00e2ncias entre os pares [centro-inicial] e [centro-final] s\u00e3o diferentes:"},
 
 		// Draw Circle Dialog
 		{"dlgDCTitle", "Desenhar C\u00edrculo"},
-		{"dlgDCUseExisting", "Usar v\u00e9rtice existente como centro."},
-		{"dlgDCCreateNew", "Criar novo v\u00e9rtice para usar como centro."},
+		{"dlgDCUseExisting", "Usar v\u00e9rtice existente"},
+		{"dlgDCVertexID", "ID do v\u00e9rtice"},
+		{"dlgDCCreateNew", "Criar novo v\u00e9rtice"},
 		{"dlgDCPanelExisting", "V\u00e9rtice Existente"},
 		{"dlgDCPanelNew", "Novo V\u00e9rtice"},
 		{"dlgDCRay", "Raio"},
 		{"dlgDCEdgePosition", "Posi\u00e7\u00e3o do V\u00e9rtice"},
 		{"dlgDCRight", "Direita"},
-		{"dlgDCLeft", "Esq."},
+		{"dlgDCLeft", "Esquerda"},
 		{"dlgDCUp", "Acima"},
 		{"dlgDCDown", "Abaixo"},
+		{"dlgDCError", "Erro na entrada de dados"},
+		{"dlgDCError2", "\n2- As coordenadas do v\u00e9rtice devem ser n\u00fameros" +
+		" reais."},
+		{"dlgDCError1", "1- O raio deve ser um n\u00famero real positivo;"},
+		{"dlgDCError3", "\n2- O ID deve ser v\u00e1lido."},
 
 		// Draw Cubic Curve Dialog
 		{"dlgDCCTitle", "Desenhar Curva C\u00fabica"},
 		{"dlgDCCControl1", "Controle 1"},
 		{"dlgDCCControl2", "Controle 2"},
 		{"dlgDCCClosePoly", "Formar regi\u00e3o circular (pol\u00edgono fechado) usando o ponto Controle 1."},
+		{"dlgDCCError", "Erro na entrada de dados"},
+		{"dlgDCCError1", "1- As coordenadas do v\u00e9rtice devem ser n\u00fameros reais;"},
+		{"dlgDCCError2", "\n2- O ID deve ser v\u00e1lido;"},
+		{"dlgDCCError3", "\n3- Os v\u00e9rtices devem ser diferentes."},
 
 		// Draw Edge Dialog
 		{"dlgDEdTitle", "Desenhar Aresta"},
 		{"dlgDEPanelV1", "V\u00e9rtice 1"},
 		{"dlgDEPanelV2", "V\u00e9rtice 2"},
+		{"dlgDEdError", "Erro na entrada de dados"},
+		{"dlgDEdError1", "1- As coordenadas do v\u00e9rtice devem ser n\u00fameros reais;"},
+		{"dlgDEdError2", "\n2- O ID deve ser v\u00e1lido."},
+		{"dlgDEdError3", "Os v\u00e9rtices devem ser diferentes"},
 
 		// Draw Circular Face Dialog (DrawFaceCirDialog)
 		{"dlgDCFTitle", "Desenhar Face Circular"},
@@ -208,7 +235,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDRFPanelV2", "V\u00e9rtice 2 (borda)"},
 		{"dlgDRFMsg", "ATEN\u00c7\u00c3O: Os v\u00e9rtices formam a diagonal do ret\u00e2ngulo."},
 
-		
+
 		// Draw Wall (DrawWallDialog)
 		{"dlgDWTitle", "Desenhar Chapa"},
 		{"dlgDWMsg", "ATEN\u00c7\u00c3O: Os v\u00e9rtices formam a diagonal da chapa."},
@@ -217,7 +244,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDWVer", "Vertical"},
 		{"dlgDWPanelV1", "V\u00e9rtice 1"},
 		{"dlgDWPanelV2", "V\u00e9rtice 2"},
-		
+
 		// Draw Frame Wall (DrawFrameWallDialog)
 		{"dlgDFWTitle", "Desenhar Chapa Reticulada"},
 		{"dlgDFWMsg", "ATEN\u00c7\u00c3O: Os v\u00e9rtices formam a diagonal da chapa."},
@@ -233,7 +260,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDSSub", "Subdivis\u00f5es"},
 		{"dlgDSAxisX", "Eixo X"},
 		{"dlgDSAxisY", "Eixo Y"},
-		
+
 		//Draw Frame Slab (DrawFrameSlabDialog)
 		{"dlgDFSTitle", "Desenhar Placa Reticulada"},
 		{"dlgDFSMsg", "ATEN\u00c7\u00c3O: Os v\u00e9rtices formam a diagonal da placa."},
@@ -257,7 +284,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDSDError3", "\n2- O raio deve ser positivo."},
 		{"dlgDSDError4", "\n3- As subdivis\u00f5es (tr\u00f3picos e meridianos) " +
 		"devem ser inteiros: tr\u00f3picos >= 0 e meridianos >= 4."},
-		
+
 		//Draw Frame Spherical Dome (DrawFrameSphericalDomeDialog)
 		{"dlgDFSDTitle", "Desenhar Domo Esf\u00e9rico Reticulado"},
 		{"dlgDFSDVertexCenter", "V\u00e9rtice (centro)"},
@@ -274,6 +301,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDFSDError3", "\n2- O raio deve ser positivo."},
 		{"dlgDFSDError4", "\n3- As subdivis\u00f5es (tr\u00f3picos e meridianos) " +
 		"devem ser inteiros: tr\u00f3picos >= 0 e meridianos >= 4."},
+		{"dlgDSDWMsg", "ATEN\u00c7\u00c3O: este atalho apagar\u00e1 toda a geometria atual"},
 
 		//Draw Plane Shell (DrawPlaneShellDialog)
 		{"dlgDPSTitle", "Desenhar Casca Plana"},
@@ -292,7 +320,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		"inteiros positivos."},
 		{"dlgDPSError3", "ERRO: n\u00e3o \u00e9 poss\u00edvel fazer, nesse plano, um " +
 		"ret\u00e2ngulo com os v\u00e9rtices dados."},		
-		
+
 		//Draw Frame Plane Shell (DrawFramePlaneShellDialog)
 		{"dlgDFPSTitle", "Desenhar Casca Plana Reticulada"},
 		{"dlgDFPSVertex1", "V\u00e9rtice 1"},
@@ -313,7 +341,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 
 		//Draw Cylindrical Shell (DrawCylindricalShellDialog)
 		{"dlgDCYSTitle", "Desenhar Casca Cil\u00edndrica"},
-		{"dlgDCYSVertex", "V\u00e9rtice (eixo de rota\u00e7\u00e3o)"},
+		{"dlgDCYSVertex", "V\u00e9rtice (eixo de rot.)"},
 		{"dlgDCYSSubdivisions", "Subdivis\u00f5es"},
 		{"dlgDCYSSubHor", "Horizontal"},
 		{"dlgDCYSSubVer", "Vertical"},
@@ -322,7 +350,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDCYSAngleD", "\u00b0"},
 		{"dlgDCYSSize", "Comprimento"},
 		{"dlgDCYSRay", "Raio"},
-		{"dlgDCYSError", "ERRO: o formato dos n\u00fameros est\u00e1 errado!"},
+		{"dlgDCYSError", "Erro na entrada de dados"},
 		{"dlgDCYSError1", "\n\n1- As coordenadas do v\u00e9rtice e o raio devem ser n\u00fameros" +
 		" reais (raio > 0)."},
 		{"dlgDCYSError2", "\n2- As subdivis\u00f5es (horizontal e vertical) devem ser " +
@@ -332,7 +360,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 
 		//Draw Frame Cylindrical Shell (DrawFrameCylindricalShellDialog)
 		{"dlgDFCYSTitle", "Desenhar Casca Cil\u00edndrica Reticulada"},
-		{"dlgDFCYSVertex", "V\u00e9rtice (eixo de rota\u00e7\u00e3o)"},
+		{"dlgDFCYSVertex", "V\u00e9rtice (eixo)"},
 		{"dlgDFCYSSubdivisions", "Subdivis\u00f5es"},
 		{"dlgDFCYSSubHor", "Horizontal"},
 		{"dlgDFCYSSubVer", "Vertical"},
@@ -348,7 +376,8 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		"inteiros positivos."},
 		{"dlgDFCYSError3", "\n3- O \u00e2ngulo e o comprimento do cil\u00edndro devem" +
 		" ser n\u00fameros reais (\u00e2ngulo != 0  e  comprimento > 0)."},
-		
+		{"dlgDCYSWMsg", "ATEN\u00c7\u00c3O: este atalho apagar\u00e1 toda a geometria atual"},
+
 		//Draw Section (DrawSectionDialog) 
 		{"dlgDSectionTitle", "Desenhar Perfil"},
 		{"dlgDSectionVertex", "V\u00e9rtice"},
@@ -366,6 +395,90 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDSectionError2", "Erro: o n\u00famero de subdivis\u00f5es no campo Largura" +
 		" deve ser um inteiro par."},
 
+		//Draw Plane Frame Dialog (DrawPlaneFrameDialog)
+		{"dlgDPFrameTitle", "Desenhar P\u00f3rtico Plano"},
+		{"dlgDPFVertex", "V\u00e9rtice"},
+		{"dlgPFPanelDist", "Dist\u00e2ncias"},
+		{"dlgDPFHor", "Horizontal"},
+		{"dlgDPFVer", "Vertical"},
+		{"dlgPFSub", "Subdivis\u00f5es"},
+		{"dlgPFError", "Erro na entrada de dados"},
+		{"dlgPFError1", "1- As coordenadas do v\u00e9rtice devem ser n\u00fameros" +
+		" reais;"},
+		{"dlgPFError2", "\n2- As dist\u00e2ncias (horizontal e vertical) devem ser" +
+		" n\u00fameros reais positivos;"},
+		{"dlgPFError3", "\n3- As subdivis\u00f5es (horizontal e vertical) devem ser " +
+		"inteiros positivos."},
+		{"dlgDPFWMsg", "ATEN\u00c7\u00c3O: este atalho apagar\u00e1 toda a geometria atual"},
+
+		//Draw Space Frame Dialog (DrawSpaceFrameDialog)
+		{"dlgDSFrameTitle", "Desenhar P\u00f3rtico Espacial"},
+		{"dlgDSFVertex", "V\u00e9rtice"},
+		{"dlgPSPanelDist", "Dist\u00e2ncias"},
+		{"dlgDSFX", "dx"},
+		{"dlgDSFY", "dy"},
+		{"dlgDSFZ", "dz"},
+		{"dlgSFSub", "Subdivis\u00f5es segundo os eixos"},
+		{"dlgDSFAX", "X"},
+		{"dlgDSFAY", "Y"},
+		{"dlgDSFAZ", "Z"},
+		{"dlgSFError", "Erro na entrada de dados"},
+		{"dlgSFError1", "1- As coordenadas do v\u00e9rtice devem ser n\u00fameros" +
+		" reais;"},
+		{"dlgSFError2", "\n2- As dist\u00e2ncias (dx, dx e dz) devem ser n\u00fameros " +
+		"reais positivos;"},
+		{"dlgSFError3", "\n3- As subdivis\u00f5es (eixos X, Y e Z) devem ser " +
+		"inteiros positivos."},
+		{"dlgSPFWMsg", "ATEN\u00c7\u00c3O: este atalho apagar\u00e1 toda a geometria atual"},
+
+		//Draw Grid Dialog (DrawGridDialog)
+		{"dlgDGridTitle", "Desenhar Grelha"},
+		{"dlgDGVertex", "V\u00e9rtice"},
+		{"dlgDGPanelDist", "Dist\u00e2ncias"},
+		{"dlgDGDistHor", "dx"},
+		{"dlgDGDistVer", "dz"},
+		{"dlgDGSub", "Subdivis\u00f5es"},
+		{"dlgDGHor", "X"},
+		{"dlgDGVer", "Z"},
+		{"dlgDGError", "Erro na entrada de dados"},
+		{"dlgDGError1", "1- As coordenadas do v\u00e9rtice devem ser n\u00fameros" +
+		" reais;"},
+		{"dlgDGError2", "\n2- As dist\u00e2ncias (dx e dz) devem ser" +
+		" n\u00fameros reais positivos;"},
+		{"dlgDGError3", "\n3- As subdivis\u00f5es (eixos X e Z) devem ser " +
+		"inteiros positivos."},
+		{"dlgDGWMsg", "ATEN\u00c7\u00c3O: este atalho apagar\u00e1 toda a geometria atual"},
+
+		//Draw Beam Dialog (DrawBeamDialog)
+		{"dlgDBeamTitle", "Desenhar Viga"},
+		{"dlgDBVertex", "V\u00e9rtice"},
+		{"dlgDBPanelDetails", "Detalhes"},
+		{"dlgDBLength", "Comprimento"},
+		{"dlgDBSub", "Subdivis\u00f5es"},
+		{"dlgDBError", "Erro na entrada de dados"},
+		{"dlgDBError1", "1- As coordenadas do v\u00e9rtice devem ser n\u00fameros" +
+		" reais;"},
+		{"dlgDBError2", "\n2- O comprimento deve ser um n\u00famero real positivo;"},
+		{"dlgDBError3", "\n3- O n\u00famero de subdivis\u00f5es deve ser um inteiro positivo."},
+		{"dlgDBWMsg", "ATEN\u00c7\u00c3O: este atalho apagar\u00e1 toda a geometria atual"},
+
+		//Draw Truss
+		{"dlgDPTTitle", "Desenhar Treli\u00e7a Pratt"},
+		{"dlgDRPTTitle", "Desenhar Treli\u00e7a Pratt Retangular"},
+		{"dlgDHTTitle", "Desenhar Treli\u00e7a Howe"},
+		{"dlgDRHTTitle", "Desenhar Treli\u00e7a Howe Retangular"},
+		{"dlgDPTVertex", "V\u00e9rtice"},
+		{"dlgDPTPanelDetails", "Detalhes"},
+		{"dlgDPTLength", "Comprimento"},
+		{"dlgDPTSub", "Subdivis\u00f5es"},
+		{"dlgDPTHeight", "Altura"},
+		{"dlgDPTError", "Erro na entrada de dados"},
+		{"dlgDPTError1", "1- As coordenadas do v\u00e9rtice devem ser n\u00fameros" +
+		" reais;"},
+		{"dlgDPTError2", "\n2- O comprimento e a altura devem ser n\u00fameros reais positivos;"},
+		{"dlgDPTError3", "\n3- O n\u00famero de subdivis\u00f5es deve ser um inteiro par positivo."},
+		{"dlgDPTWMsg", "ATEN\u00c7\u00c3O: este atalho apagar\u00e1 toda a geometria atual"},
+
 		//Draw Frame Section (DrawFrameSectionDialog) 
 		{"dlgDFSectionTitle", "Desenhar Perfil Reticulado"},
 		{"dlgDFSectionVertex", "V\u00e9rtice"},
@@ -382,23 +495,40 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDFSectionError", "Erro: entrada de dados."},
 		{"dlgDFSectionError2", "Erro: o n\u00famero de subdivis\u00f5es no campo Largura" +
 		" deve ser um inteiro par."},
-		
-		
+
+
 		// Draw Multiline Dialog
 		{"dlgDMTitle", "Des. Multilinha"},
-		{"dlgDMPanelVCoords", "Coordenadas do V\u00e9rtice"},
+		{"dlgDMPanelVCoords", "Coordenadas"},
 		{"dlgDMAddV", "+ V\u00e9rtice"},
-		{"dlgDMClosePoly", "Fechar Pol\u00edg."},
+		{"dlgDMClosePoly", "Fechar Pol."},
 		{"dlgDMMakeFace", "Formar Face"},
 		{"dlgDMMsg", "Devem existir ao menos 3 arestas para compor uma face!"},
+		{"dlgDMError", "Erro: entrada de dados."},
+		{"dlgDMError1", "As coordenadas do v\u00e9rtice devem ser n\u00fameros" +
+		" reais"},
 
 		// Draw Quad Dialog
 		{"dlgDQCTitle", "Desenhar Curva Qu\u00e1drica"},
 		{"dlgDQCControl", "Controle"},
-		{"dlgDQCClosePoly", "Fechar pol\u00edgono (com uma aresta reta)."},
+		{"dlgDQCID", "ID do vértice"},
+		{"dlgDQCX", "Coord. X"},
+		{"dlgDQCY", "Coord. Y"},
+		{"dlgDQCZ", "Coord. Z"},
+		{"dlgDQCClosePoly", "Fechar pol\u00edgono (com uma aresta reta)"},
+		{"dlgDQDExisting", "V\u00e9rtice existente"},
+		{"dlgDQError", "Erro na entrada de dados"},
+		{"dlgDQError1", "1- As coordenadas do v\u00e9rtice devem ser n\u00fameros reais;"},
+		{"dlgDQError2", "\n2- O ID deve ser v\u00e1lido;"},
+		{"dlgDQError3", "\n3- Os v\u00e9rtices devem ser diferentes."},
 
 		// Draw Rectangle Dialog
 		{"dlgDRTitle", "Desenhar Ret\u00e2ngulo"},
+		{"dlgDRError", "Erro na entrada de dados"},
+		{"dlgDRError1", "1- As coordenadas do v\u00e9rtice devem ser n\u00fameros reais;"},
+		{"dlgDRError2", "\n2- O ID deve ser v\u00e1lido."},
+		{"dlgDRError3", "Imposs\u00edvel criar nos planos fundamentais um ret\u00e2ngulo" +
+		" com os v\u00e9rtices fornecidos."},
 
 		// Draw Region Dialog
 		{"dlgDReTitle", "Desenhar Regi\u00e3o"},
@@ -423,17 +553,21 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		// Draw Vertex Dialog
 		{"dlgDVTitle", "Des. V\u00e9rtice"},
 		{"dlgDVCoords", "Coordenadas"},
+		{"dlgDVError", "Erro na entrada de dados"},
+		{"dlgDVError1", "As coordenadas do v\u00e9rtice devem ser n\u00fameros reais"},
 
 		// Edge Info Dialog
 		{"dlgEITitle", "Info Arestas"},
 		{"dlgEIPanelIFV", "V\u00e9rtices Inicial/Final"},
-		{"dlgEIGetV", "obter v\u00e9rtices"},
-		{"dlgEIIniV", "ID v\u00e9rtice inicial: "},
-		{"dlgEIFinV", "ID v\u00e9rtice final: "},
-		{"dlgEISwap", "trocar v\u00e9rtices"},
+		{"dlgEIGetV", "Obter v\u00e9rtices"},
+		{"dlgEIIniV", "ID v\u00e9rt. inicial: "},
+		{"dlgEIFinV", "ID v\u00e9rt. final: "},
+		{"dlgEISwap", "Trocar v\u00e9rtices"},
 		{"dlgEIFirstVID", "ID 1\u00b0 v\u00e9rtice"},
 		{"dlgEISecVID", "ID 2\u00b0 v\u00e9rtice"},
-		{"dlgEIGetEID", "obter ID da aresta"},
+		{"dlgEIGetEID", "Obter ID"},
+		{"dlgEIError", "Erro na entrada de dados"},
+		{"dlgEIError1", "ID inv\u00e1lido."},
 
 		// Face Info Dialog
 		{"dlgFITitle", "Info Faces"},
@@ -459,24 +593,35 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		// Mirror Object Dialog
 		{"dlgMOTitle", "Espelhar Objetos"},
 		{"dlgMOPanelPlane", "Plano de espelhamento"},
-		{"dlgMOPositionZ", "Posi\u00e7\u00e3o do plano no eixo Z ="},
-		{"dlgMOPositionY", "Posi\u00e7\u00e3o do plano no eixo Y ="},
-		{"dlgMOPositionX", "Posi\u00e7\u00e3o do plano no eixo X ="},
+		{"dlgMOPositionZ", "Posi\u00e7\u00e3o do plano no eixo Z   ="},
+		{"dlgMOPositionY", "Posi\u00e7\u00e3o do plano no eixo Y   ="},
+		{"dlgMOPositionX", "Posi\u00e7\u00e3o do plano no eixo X   ="},
 		{"dlgMOPanelDetails", "Detalhes"},
 		{"dlgMODelete", "Deletar os objetos originais."},
 
 		// Move Edge Dialog
 		{"dlgMETitle", "Mov. Arestas"},
 		{"dlgMEMove", "Mover"},
+		{"dlgMEError", "Erro na entrada de dados"},
+		{"dlgMEError1", "Os deltas devem ser n\u00fameros reais."},
+		{"dlgMError2", "Ao menos um dos deltas deve ser diferente de zero."},
 
 		// Move Object Dialog
 		{"dlgMoObTitle", "Mover Objetos"},
 		{"dlgMoObPanelV", "V\u00e9rtices a Mover"},
 		{"dlgMoObPanelE", "Arestas a Mover"},
 		{"dlgMoObPanelF", "Faces a Mover"},
+		{"dlgMoObError", "Erro na entrada de dados"},
+		{"dlgMoObError1", "1- As coordenadas do v\u00e9rtice devem ser n\u00fameros reais;"},
+		{"dlgMoObError2", "\n2- O ID deve ser v\u00e1lido."},
+		{"dlgMoObError3", "Os v\u00e9rtices devem ser diferentes."},
+		{"dlgMoObError4", "Nenhum objeto foi selecionado."},
 
 		// Move Vertex Dialog
 		{"dlgMVTitle", "Mover V\u00e9rt."},
+		{"dlgMVError", "Erro na entrada de dados"},
+		{"dlgMVError1", "Os deltas devem ser n\u00fameros reais."},
+		{"dlgMVError2", "Ao menos um dos deltas deve ser diferente de zero."},
 
 		// Objects Info Dialog
 		{"dlgOITitle", "Info Objetos"},
@@ -491,7 +636,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgOfOPanelAxis", "Eixo"},
 		{"dlgOfONumberOfCopies", "N\u00famero de c\u00f3pias:"},
 		{"dlgOfODistance", "Dist\u00e2ncia (+/-):"},
-		
+
 		// Remove Hole Dialog
 		{"dlgRHTitle", "Remover Furo"},
 		{"dlgRHHoles", "Furos"},
@@ -506,19 +651,27 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgRORemove", "Remover"},
 		{"dlgROEdge", "Aresta"},
 		{"dlgROFace", "Face"},
-		{"dlgRORemoveAll", "Remover todos os obj."},
+		{"dlgRORemoveAll", "Remover tudo"},
+		{"dlgROError", "Erro na entrada de dados"},
+		{"dlgROError1", "ID inv\u00e1lido"},
 
 		// Rotate Object Dialog
 		{"dlgRotOTitle", "Rotacionar Objetos"},
 		{"dlgRotORotAxis", "Eixo de Rota\u00e7\u00e3o"},
 		{"dlgRotOAxisPosition", "Posi\u00e7\u00e3o dos Eixos"},
-		{"dlgRotORotAngle", "\u00c2ng de rota\u00e7\u00e3o =              \u00b0."},
+		{"dlgRotORotAngle", "\u00c2ngulo de rota\u00e7\u00e3o (graus)"},
 		{"dlgRotOMakeCopies", "Fazer c\u00f3pias"},
+		{"dlgRotOError", "Erro na entrada de dados"},
+		{"dlgRotOError1", "1- As coordenadas devem ser n\u00fameros reais;"},
+		{"dlgRotOError2", "\n2- O \u00e2ngulo deve ser diferente de zero."},
 
 		// Scale Objects Dialog
 		{"dlgSOTitle", "Escalonar Objetos"},
 		{"dlgSOScaleFactor", "Fator de Escala"},
 		{"dlgSOUniform", "Escala uniforme"},
+		{"dlgSOError", "Erro na entrada de dados"},
+		{"dlgSOError1", "1- As escalas devem ser n\u00fameros reais positivos;"},
+		{"dlgSOError2", "\n2- As coordenadas do ponto base devem ser n\u00fameros reais."},
 
 		// Select By Name Dialog
 		{"dlgSBNTitle", "Selecionar por Nome"},
@@ -564,8 +717,12 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 
 		// Vertex Info Dialog
 		{"dlgVITitle", "Info V\u00e9rtices"},
-		{"dlgVIGetCoords", "obter coord."},
-		{"dlgVIGetVID", "obter ID do v\u00e9rt."},
+		{"dlgVIGetCoords", "Obter coord."},
+		{"dlgVIGetVID", "Obter ID"},
+		{"dlgVIError", "Erro na entrada de dados"},
+		{"dlgVIError1", "ID inv\u00e1lido."},
+		{"dlgVIError2", "Coordenadas inv\u00e1lidas."},
+		
 
 		// Mouse Commands
 
@@ -582,6 +739,9 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"cmdBERMsg1", "N\u00e3o \u00e9 poss\u00edvel quebrar arestas curvas."},
 		{"cmdBERMsg2", "Selecione uma aresta."},
 		{"cmdBERMsg3", "Selecione apenas uma aresta."},
+		{"cmdBERError", "Erro na entrada de dados"},
+		{"cmdBERError1", "A dist\u00e2ncia deve ser um n\u00famero real entre zero " 
+		           + "e o comprimento da barra"},
 
 		// Break Edge Using Vertex Command
 		{"cmdBEUVMsg", "Selecione apenas uma aresta e um v\u00e9rtice."},
@@ -655,7 +815,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"cmdMPHMsg1", "Selecione uma face para fazer o furo."},
 		{"cmdMPHMsg2", "Selecione o ponto inicial do furo poligonal."},
 		{"cmdMPHMsg3", "Selecione outros pontos para continuar o pol\u00edgono."},
-		
+
 		// Make Rectangular Hole Mouse Command
 		{"cmdMRHMsg1", "Selecione uma face para fazer o furo."},
 		{"cmdMRHMsg2", "Selecione o ponto inicial do furo retangular."},
@@ -668,7 +828,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 
 		// Move Edge Command
 		{"cmdMEMsg", "Selecione pelo menos uma aresta."},
-		
+
 		// Move Vertex Command
 		{"cmdMVMsg", "Selecione pelo menos um v\u00e9rtice."},
 
@@ -678,10 +838,10 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"cmdOIS3", " objetos selecionados.\n\n"},
 		{"cmdOIS4", "1 v\u00e9rtice selecionado, "},
 		{"cmdOIS5", " v\u00e9rtices selecionados, "},
-		{"cmdOIS6", "1 aresta selecionada e "},
-		{"cmdOIS7", " arestas selecionadas e "},
-		{"cmdOIS8", "1 face selecionada.\n\n"},
-		{"cmdOIS9", " faces selecionadas.\n\n"},
+		{"cmdOIS6", "1 aresta selecionada"},
+		{"cmdOIS7", " arestas selecionadas"},
+		{"cmdOIS8", " e 1 face selecionada.\n"},
+		{"cmdOIS9", " e faces selecionadas.\n"},
 		{"cmdOIS10", "V\u00e9rtice "},
 		{"cmdOIS11", " >> coordenadas ( "},
 		{"cmdOIS12", "Aresta "},
@@ -689,20 +849,21 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"cmdOIS14", "), v\u00e9rtice 2 (ID: "},
 		{"cmdOIS15", ">> arestas "},
 		{"cmdOIS16", "/ v\u00e9rtices "},
-		{"cmdOIS17", "---- fim ----"},
+		{"cmdOIS17", "-- fim --"},
 
 		// Remove Objects Selected Command
 		{"cmdROSMsg", "Objetos removidos."},
 
 		// Scale Objects None Selected Command
-		{"cmdSOMsg", "Selecione algumas arestas/faces."},
+		{"cmdSOMsg", "Selecione algumas arestas."},
+		{"cmdSOMsg2", "N\u00e3o \u00e9 poss\u00edvel dividir arestas curvas."},
 
 		// Show Distance Between Vertices Command
 		{"cmdSDMsg1", "Selecione dois v\u00e9rtices."},
 		{"cmdSDMsg2", "Dist\u00e2ncias ----> "},
 		{"cmdSDMsg3", "Dist\u00e2ncia total entre os v\u00e9rtices: "},
 		{"cmdSDMsg4", "Selecione apenas dois v\u00e9rtices."},
-	
+
 	};
 
 }

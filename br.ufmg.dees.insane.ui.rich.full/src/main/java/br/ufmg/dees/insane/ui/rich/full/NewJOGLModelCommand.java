@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.prep.ModelList;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.FramedStaticLinearInternalInterfaceGeoJOGL;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.GeneralInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 
@@ -79,12 +79,14 @@ public class NewJOGLModelCommand implements Command {
 				String path = fileChooser.getSelectedFile().getPath();
 				frame.setPath(path);	
 				
-				/*GeneralInternalInterfaceGeoJOGL*/FramedStaticLinearInternalInterfaceGeoJOGL intFrame = new /*GeneralInternalInterfaceGeoJOGL*/FramedStaticLinearInternalInterfaceGeoJOGL();
+				GeneralInternalInterfaceGeoJOGL intFrame = new GeneralInternalInterfaceGeoJOGL();
 				intFrame.setPath(path);
 				intFrame.setModelName(modelName);
 				
 				frame.addInternalFrame(intFrame);
-				((/*GeneralInternalInterfaceGeoJOGL*/FramedStaticLinearInternalInterfaceGeoJOGL)intFrame).getModel().setId(modelName);
+				((GeneralInternalInterfaceGeoJOGL)intFrame).getModel().setId(modelName);
+				frame.getItemSave().setVisible(true);
+				frame.getItemSaveAs().setVisible(true);
 
 				// Saving the model.
 				save(intFrame, path, modelName);
@@ -104,8 +106,8 @@ public class NewJOGLModelCommand implements Command {
 	/**
 	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
 	 */
-	private void save(/*GeneralInternalInterfaceGeoJOGL*/FramedStaticLinearInternalInterfaceGeoJOGL parent, String path, String label) {
-		if (parent instanceof /*GeneralInternalInterfaceGeoJOGL*/FramedStaticLinearInternalInterfaceGeoJOGL) {
+	private void save(GeneralInternalInterfaceGeoJOGL parent, String path, String label) {
+		if (parent instanceof GeneralInternalInterfaceGeoJOGL) {
 			try {
 				File modelFile = new File(path);
 				modelFile.mkdir();

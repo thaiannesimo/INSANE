@@ -72,7 +72,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	private JButton buttonSelect;
 	private JButton buttonDeselect;
 	private JButton buttonClose;
-	
+
 	// check boxes
 	private JCheckBox checkVertices;
 	private JCheckBox checkVCtrlPts;
@@ -85,12 +85,12 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	private JCheckBox checkFaces;
 	private JCheckBox checkFCompletes;
 	private JCheckBox checkFWithHoles;
-	
+
 	// panels
 	private JPanel panelObjects;
 	private JPanel panelSelected;
 	private JPanel panelShow;
-	
+
 	// scroll panes
 	private JScrollPane scrollObjects;
 	private JScrollPane scrollSelected;
@@ -98,11 +98,11 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	// lists
 	private JList listObjects;
 	private JList listSelected;
-	
+
 	// label lists
 	private String[] labelListObjects;
 	private String[] labelListSelected;
-	
+
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
@@ -114,27 +114,34 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	private ArrayList<Object> objects = new ArrayList<Object>();
 	private ArrayList<Object> selected = new ArrayList<Object>();
 	private ArrayList<Object> removed = new ArrayList<Object>();
+	private boolean hasFaces;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent the parent
 	 * @param modal the modal
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public SelectByNameDialog(InternalInterface parent, boolean modal) {
+	public SelectByNameDialog(InternalInterface parent, boolean modal, boolean hasFaces) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		initComponents();
+		this.hasFaces = hasFaces;
+		if (hasFaces) {
+			initComponents1();
+		} else {
+			initComponents2();
+		}
 	}
 
 	/**
-	 * Initializes the components of the dialog.
+	 * Initializes the components of the dialog if the model has faces.
 	 * 
 	 */
-	public void initComponents() {
+	public void initComponents1() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
@@ -173,27 +180,27 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		scrollSelected = new JScrollPane();
 		listObjects = new JList();
 		listSelected = new JList();
-		
+
 		objects.addAll(dataStructure.getVerticesList());
 		objects.addAll(dataStructure.getEdgesList());
 		objects.addAll(dataStructure.getFacesList());
-		
+
 		selected.addAll(controller.getSelectedVerticesList());
 		selected.addAll(controller.getSelectedEdgesList());
 		selected.addAll(controller.getSelectedFacesList());
 		totalSel = selected.size();
-		
+
 		for (int i = 0; i < selected.size(); i++) {
 			objects.remove(selected.get(i));
 		}
 		totalObj = objects.size();
-		
+
 		// panel all objects
 		panelObjects.setLayout(new GridLayout());
 		panelObjects.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSBNPanelObj"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelObjects.setBounds(5, 5, 100, 256);
 		getContentPane().add(panelObjects);
-		
+
 		// total objects list
 		if (totalObj != 0) {
 			labelListObjects = new String[totalObj];
@@ -217,7 +224,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		scrollObjects = new JScrollPane();
 		scrollObjects.setViewportView(listObjects);
 		panelObjects.add(scrollObjects);
-		
+
 		// button select
 		buttonSelect.setText(">>");
 		buttonSelect.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -231,7 +238,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				da.repaint();
 			}
 		});
-		
+
 		// button deselect
 		buttonDeselect.setText("<<");
 		buttonDeselect.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -245,13 +252,13 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				da.repaint();
 			}
 		});
-		
+
 		// panel selected objects
 		panelSelected.setLayout(new GridLayout());
 		panelSelected.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSBNPanelSel"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelSelected.setBounds(165, 5, 100, 256);
 		getContentPane().add(panelSelected);
-		
+
 		// selected objects list
 		if (totalSel != 0) {
 			labelListSelected = new String[totalSel];
@@ -281,7 +288,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		panelShow.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSBNPanelShow"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelShow.setBounds(270, 5, 155, 256);
 		getContentPane().add(panelShow);
-		
+
 		// check box vertices
 		checkVertices.setText(bundle.getString("dlgSBNCheckV"));
 		checkVertices.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -307,7 +314,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		});
 		checkVertices.setSelected(true);
-		
+
 		// check box vertices - control points
 		checkVCtrlPts.setText(bundle.getString("dlgSBNCheckV_Ctrl"));
 		checkVCtrlPts.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -329,7 +336,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		});
 		checkVCtrlPts.setSelected(true);
-		
+
 		// check box edges
 		checkEdges.setText(bundle.getString("dlgSBNCheckE"));
 		checkEdges.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -371,7 +378,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		});
 		checkEdges.setSelected(true);
-		
+
 		// check box edges - straight lines
 		checkEStraights.setText(bundle.getString("dlgSBNCheckE_S"));
 		checkEStraights.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -393,7 +400,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		});
 		checkEStraights.setSelected(true);
-		
+
 		// check box edges - circles
 		checkECircles.setText(bundle.getString("dlgSBNCheckE_C"));
 		checkECircles.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -415,7 +422,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		});
 		checkECircles.setSelected(true);
-		
+
 		// check box edges - arcs
 		checkEArcs.setText(bundle.getString("dlgSBNCheckE_A"));
 		checkEArcs.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -437,7 +444,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		});
 		checkEArcs.setSelected(true);
-		
+
 		// check box edges - quadratic curves
 		checkEQuads.setText(bundle.getString("dlgSBNCheckE_Q"));
 		checkEQuads.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -459,7 +466,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		});
 		checkEQuads.setSelected(true);
-		
+
 		// check box edges - cubic curves
 		checkECubics.setText(bundle.getString("dlgSBNCheckE_Cu"));
 		checkECubics.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -481,7 +488,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		});
 		checkECubics.setSelected(true);
-		
+
 		// check box faces
 		checkFaces.setText("Faces");
 		checkFaces.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -511,7 +518,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		});
 		checkFaces.setSelected(true);
-		
+
 		// check box faces - completes
 		checkFCompletes.setText(bundle.getString("dlgSBNCheckF_C"));
 		checkFCompletes.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -533,7 +540,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		});
 		checkFCompletes.setSelected(true);
-		
+
 		// check box faces - with holes
 		checkFWithHoles.setText(bundle.getString("dlgSBNCheckF_W"));
 		checkFWithHoles.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -555,7 +562,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		});
 		checkFWithHoles.setSelected(true);
-		
+
 		// button close
 		buttonClose = new JButton();
 		buttonClose.setText(bundle.getString("dlgClose"));
@@ -568,9 +575,373 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				close();
 			}
 		});
-				
-	} // end of initComponents
 
+	} // end of initComponents1
+
+	/**
+	 * Initializes the components of the dialog if the model has not faces.
+	 * 
+	 */
+	public void initComponents2() {
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);
+
+		Dimension dim = new Dimension(505, 300);
+		this.setSize(dim);
+		this.setPreferredSize(dim);
+		this.setMaximumSize(dim);
+		this.setMinimumSize(dim);
+
+		this.setResizable(false);
+		this.setTitle(bundle.getString("dlgSBNTitle"));
+		this.setLocationRelativeTo(this.intFrame.getOwner());
+		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+		getContentPane().setLayout(null);
+
+		// initializing all the variables
+		buttonSelect = new JButton();
+		buttonDeselect = new JButton();
+		buttonClose = new JButton();
+		checkVertices = new JCheckBox();
+		checkVCtrlPts = new JCheckBox();
+		checkEdges = new JCheckBox();
+		checkEStraights = new JCheckBox();
+		checkECircles = new JCheckBox();
+		checkEArcs = new JCheckBox();
+		checkEQuads = new JCheckBox();
+		checkECubics = new JCheckBox();
+		panelObjects = new JPanel();
+		panelSelected = new JPanel();
+		panelShow = new JPanel();
+		scrollObjects = new JScrollPane();
+		scrollSelected = new JScrollPane();
+		listObjects = new JList();
+		listSelected = new JList();
+
+		objects.addAll(dataStructure.getVerticesList());
+		objects.addAll(dataStructure.getEdgesList());
+		objects.addAll(dataStructure.getFacesList());
+
+		selected.addAll(controller.getSelectedVerticesList());
+		selected.addAll(controller.getSelectedEdgesList());
+		selected.addAll(controller.getSelectedFacesList());
+		totalSel = selected.size();
+
+		for (int i = 0; i < selected.size(); i++) {
+			objects.remove(selected.get(i));
+		}
+		totalObj = objects.size();
+
+		// panel all objects
+		panelObjects.setLayout(new GridLayout());
+		panelObjects.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSBNPanelObj"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelObjects.setBounds(5, 5, 120, 256);
+		getContentPane().add(panelObjects);
+
+		// total objects list
+		if (totalObj != 0) {
+			labelListObjects = new String[totalObj];
+			for (int i = 0; i < totalObj; i++) {
+				if (objects.get(i) instanceof Vertex) {
+					labelListObjects[i] = "Vertex " + ((Vertex) objects.get(i)).getId();
+				} else if (objects.get(i) instanceof Edge) {
+					labelListObjects[i] = "Edge " + ((Edge) objects.get(i)).getId();
+				} else if (objects.get(i) instanceof Face) {
+					labelListObjects[i] = "Face " + ((Face) objects.get(i)).getId();
+				}
+			}	
+		} else {
+			labelListObjects = new String[1];
+			labelListObjects[0] = bundle.getString("dlgNull");
+		}
+		listObjects = new JList(labelListObjects);
+		listObjects.setBackground(new Color(0, 0, 0));
+		listObjects.setForeground(new Color(0, 255, 0));
+		listObjects.setFont(new Font("Arial", Font.PLAIN, 11));
+		scrollObjects = new JScrollPane();
+		scrollObjects.setViewportView(listObjects);
+		panelObjects.add(scrollObjects);
+
+		// button select
+		buttonSelect.setText(">>");
+		buttonSelect.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(buttonSelect);
+		buttonSelect.setBounds(130, 78, 60, 25);
+		buttonSelect.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
+				copyToSelectionList();
+				updateLists();
+				da.repaint();
+			}
+		});
+
+		// button deselect
+		buttonDeselect.setText("<<");
+		buttonDeselect.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(buttonDeselect);
+		buttonDeselect.setBounds(130, 178, 60, 25);
+		buttonDeselect.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
+				removeFromSelectionList();
+				updateLists();
+				da.repaint();
+			}
+		});
+
+		// panel selected objects
+		panelSelected.setLayout(new GridLayout());
+		panelSelected.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSBNPanelSel"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelSelected.setBounds(195, 5, 120, 256);
+		getContentPane().add(panelSelected);
+
+		// selected objects list
+		if (totalSel != 0) {
+			labelListSelected = new String[totalSel];
+			for (int i = 0; i < totalSel; i++) {
+				if (selected.get(i) instanceof Vertex) {
+					labelListSelected[i] = "Vertex " + ((Vertex) selected.get(i)).getId();
+				} else if (selected.get(i) instanceof Edge) {
+					labelListSelected[i] = "Edge " + ((Edge) selected.get(i)).getId();
+				} else if (selected.get(i) instanceof Face) {
+					labelListSelected[i] = "Face " + ((Face) selected.get(i)).getId();
+				}
+			}	
+		} else {
+			labelListSelected = new String[1];
+			labelListSelected[0] = bundle.getString("dlgNull");
+		}
+		listSelected = new JList(labelListSelected);
+		listSelected.setBackground(new Color(0, 0, 0));
+		listSelected.setForeground(new Color(0, 255, 0));
+		listSelected.setFont(new Font("Arial", Font.PLAIN, 11));
+		scrollSelected = new JScrollPane();
+		scrollSelected.setViewportView(listSelected);
+		panelSelected.add(scrollSelected);
+
+		// panel show
+		panelShow.setLayout(null);
+		panelShow.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSBNPanelShow"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelShow.setBounds(320, 5, 175, 196);
+		getContentPane().add(panelShow);
+
+		// check box vertices
+		checkVertices.setText(bundle.getString("dlgSBNCheckV"));
+		checkVertices.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelShow.add(checkVertices);
+		checkVertices.setBounds(10, 15, 100, 25);
+		checkVertices.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (!checkVertices.isSelected()) {
+					checkVCtrlPts.setSelected(false);
+					checkVCtrlPts.setEnabled(false);
+					while (contains(objects, 1) || contains(selected, 1)) { // repeat while contains vertices
+						hideVertices();
+					}
+					updateLists();
+				} else {
+					checkVCtrlPts.setSelected(true);
+					checkVCtrlPts.setEnabled(true);
+					while (contains(removed, 1)) { // repeat while contains vertices
+						showVertices();
+					}
+					updateLists();
+				}
+			}
+		});
+		checkVertices.setSelected(true);
+
+		// check box vertices - control points
+		checkVCtrlPts.setText(bundle.getString("dlgSBNCheckV_Ctrl"));
+		checkVCtrlPts.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelShow.add(checkVCtrlPts);
+		checkVCtrlPts.setBounds(30, 35, 120, 25);
+		checkVCtrlPts.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (!checkVCtrlPts.isSelected()) {
+					while (contains(objects, 2) || contains(selected, 2)) { // repeat while contains control points
+						hideCtrlPts();
+					}
+					updateLists();
+				} else {
+					while (contains(removed, 2)) { // repeat while contains control points
+						showCtrlPts();
+					}
+					updateLists();
+				}
+			}
+		});
+		checkVCtrlPts.setSelected(true);
+
+		// check box edges
+		checkEdges.setText(bundle.getString("dlgSBNCheckE"));
+		checkEdges.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelShow.add(checkEdges);
+		checkEdges.setBounds(10, 60, 100, 25);
+		checkEdges.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (!checkEdges.isSelected()) {
+					checkEStraights.setSelected(false);
+					checkEStraights.setEnabled(false);
+					checkECircles.setSelected(false);
+					checkECircles.setEnabled(false);
+					checkEArcs.setSelected(false);
+					checkEArcs.setEnabled(false);
+					checkEQuads.setSelected(false);
+					checkEQuads.setEnabled(false);
+					checkECubics.setSelected(false);
+					checkECubics.setEnabled(false);
+					while (contains(objects, 3) || contains(selected, 3)) { // repeat while contains edges
+						hideEdges();
+					}
+					updateLists();
+				} else {
+					checkEStraights.setSelected(true);
+					checkEStraights.setEnabled(true);
+					checkECircles.setSelected(true);
+					checkECircles.setEnabled(true);
+					checkEArcs.setSelected(true);
+					checkEArcs.setEnabled(true);
+					checkEQuads.setSelected(true);
+					checkEQuads.setEnabled(true);
+					checkECubics.setSelected(true);
+					checkECubics.setEnabled(true);
+					while (contains(removed, 3)) { // repeat while contains edges
+						showEdges();						
+					}
+					updateLists();
+				}
+			}
+		});
+		checkEdges.setSelected(true);
+
+		// check box edges - straight lines
+		checkEStraights.setText(bundle.getString("dlgSBNCheckE_S"));
+		checkEStraights.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelShow.add(checkEStraights);
+		checkEStraights.setBounds(30, 80, 120, 25);
+		checkEStraights.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (!checkEStraights.isSelected()) {
+					while (contains(objects, 4) || contains(selected, 4)) { // repeat while contains straight lines
+						hideStraights();	
+					}
+					updateLists();
+				} else {
+					while (contains(removed, 4)) { // repeat while contains straight lines
+						showStraights();	
+					}
+					updateLists();
+				}
+			}
+		});
+		checkEStraights.setSelected(true);
+
+		// check box edges - circles
+		checkECircles.setText(bundle.getString("dlgSBNCheckE_C"));
+		checkECircles.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelShow.add(checkECircles);
+		checkECircles.setBounds(30, 100, 100, 25);
+		checkECircles.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (!checkECircles.isSelected()) {
+					while (contains(objects, 5) || contains(selected, 5)) { // repeat while contains circles
+						hideCircles();
+					}
+					updateLists();
+				} else {
+					while (contains(removed, 5)) { // repeat while contains circles
+						showCircles();						
+					}
+					updateLists();
+				}
+			}
+		});
+		checkECircles.setSelected(true);
+
+		// check box edges - arcs
+		checkEArcs.setText(bundle.getString("dlgSBNCheckE_A"));
+		checkEArcs.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelShow.add(checkEArcs);
+		checkEArcs.setBounds(30, 120, 100, 25);
+		checkEArcs.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (!checkEArcs.isSelected()) {
+					while (contains(objects, 6) || contains(selected, 6)) { // repeat while contains arcs
+						hideArcs();
+					}
+					updateLists();
+				} else {
+					while (contains(removed, 6)) { // repeat while contains control points
+						showArcs();						
+					}
+					updateLists();
+				}
+			}
+		});
+		checkEArcs.setSelected(true);
+
+		// check box edges - quadratic curves
+		checkEQuads.setText(bundle.getString("dlgSBNCheckE_Q"));
+		checkEQuads.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelShow.add(checkEQuads);
+		checkEQuads.setBounds(30, 140, 140, 25);
+		checkEQuads.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (!checkEQuads.isSelected()) {
+					while (contains(objects, 7) || contains(selected, 7)) { // repeat while contains quadratic curves
+						hideQuads();	
+					}
+					updateLists();
+				} else {
+					while (contains(removed, 7)) { // repeat while contains quadratic curves
+						showQuads();						
+					}
+					updateLists();
+				}
+			}
+		});
+		checkEQuads.setSelected(true);
+
+		// check box edges - cubic curves
+		checkECubics.setText(bundle.getString("dlgSBNCheckE_Cu"));
+		checkECubics.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelShow.add(checkECubics);
+		checkECubics.setBounds(30, 160, 120, 25);
+		checkECubics.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (!checkECubics.isSelected()) {
+					while (contains(objects, 8) || contains(selected, 8)) { // repeat while contains cubic curves
+						hideCubics();						
+					}
+					updateLists();
+				} else {
+					while (contains(removed, 8)) { // repeat while contains cubic curves
+						showCubics();						
+					}
+					updateLists();
+				}
+			}
+		});
+		checkECubics.setSelected(true);
+
+		// button close
+		buttonClose = new JButton();
+		buttonClose.setText(bundle.getString("dlgClose"));
+		buttonClose.setFont(new Font("Arial", Font.PLAIN, 11));
+		getContentPane().add(buttonClose);
+		buttonClose.setBounds(370, 220, 80, 25);
+		buttonClose.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				close();
+			}
+		});
+
+	} // end of initComponents2
+	
 	/**
 	 * The method disposes this dialog.
 	 */
@@ -587,7 +958,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	private void copyToSelectionList() {
 		Object[] selectedObjects = this.listObjects.getSelectedValues();
 		int size = selectedObjects.length;
-		
+
 		if (size != 0) {
 			String[] choices = new String[size];
 			for (int i = 0; i < size; i++) {
@@ -609,14 +980,14 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			updateArrays();
 		}
 	}
-	
+
 	/**
 	 * This method removes the labels from the selected objects list.
 	 */
 	private void removeFromSelectionList() {
 		Object[] selectedObjects = this.listSelected.getSelectedValues();
 		int size = selectedObjects.length;
-		
+
 		if (size != 0) {
 			String[] choices = new String[size];
 			for (int i = 0; i < size; i++) {
@@ -638,7 +1009,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			updateArrays();
 		}
 	}
-	
+
 	/**
 	 * This method updates the lists.
 	 */
@@ -646,7 +1017,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		// update the not selected objects' list
 		totalObj = objects.size();
 		if (totalObj != 0) {
-			
+
 			labelListObjects = new String[totalObj];
 			for (int i = 0; i < totalObj; i++) {
 				if (objects.get(i) instanceof Vertex) {
@@ -668,7 +1039,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		scrollObjects.setViewportView(listObjects);
 		panelObjects.add(scrollObjects);
 		panelObjects.repaint();
-		
+
 		// update the selected objects' list
 		totalSel = selected.size();
 		if (totalSel != 0) {
@@ -678,8 +1049,6 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 					labelListSelected[i] = "Vertex " + ((Vertex) selected.get(i)).getId();
 				} else if (selected.get(i) instanceof Edge) {
 					labelListSelected[i] = "Edge " + ((Edge) selected.get(i)).getId();
-				} else if (selected.get(i) instanceof Face) {
-					labelListSelected[i] = "Face " + ((Face) selected.get(i)).getId();
 				}
 			}	
 		} else {
@@ -694,7 +1063,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		panelSelected.add(scrollSelected);
 		panelSelected.repaint();
 	}
-	
+
 	/**
 	 * This method updates the objects' arrays.
 	 */
@@ -703,16 +1072,16 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		selected.addAll(controller.getSelectedVerticesList());
 		selected.addAll(controller.getSelectedEdgesList());
 		selected.addAll(controller.getSelectedFacesList());
-		
+
 		objects.clear();
 		objects.addAll(dataStructure.getVerticesList());
 		objects.addAll(dataStructure.getEdgesList());
 		objects.addAll(dataStructure.getFacesList());
-		
+
 		for (int i = 0; i < selected.size(); i++) {
 			objects.remove(selected.get(i));
 		}
-		
+
 		checkVertices.setSelected(true);
 		checkVCtrlPts.setEnabled(true);
 		checkVCtrlPts.setSelected(true);
@@ -727,13 +1096,8 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkEQuads.setEnabled(true);
 		checkECubics.setSelected(true);
 		checkECubics.setEnabled(true);
-		checkFaces.setSelected(true);
-		checkFCompletes.setSelected(true);
-		checkFCompletes.setEnabled(true);
-		checkFWithHoles.setSelected(true);
-		checkFWithHoles.setEnabled(true);
 	}
-	
+
 	/**
 	 * A method to check if the lists contain a certain type of object.<br>
 	 * OBS.:<br>
@@ -754,7 +1118,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	 */
 	private boolean contains(ArrayList<Object> list, int obj) {
 		boolean contains = false;
-		
+
 		switch(obj) {
 		case 1:
 			for (int i = 0; i < list.size(); i++) {
@@ -852,10 +1216,10 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		default:
 			break;
 		}
-		
+
 		return contains;
 	}
-	
+
 	/**
 	 * A method to hide all vertices.
 	 */
@@ -877,7 +1241,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to show all vertices.
 	 */
@@ -897,7 +1261,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to hide all edges.
 	 */
@@ -919,7 +1283,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to show all edges.
 	 */
@@ -939,7 +1303,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to hide all faces.
 	 */
@@ -961,7 +1325,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to show all faces.
 	 */
@@ -981,7 +1345,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to hide all control points.
 	 */
@@ -1007,7 +1371,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to show all control points.
 	 */
@@ -1029,7 +1393,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to hide all straight lines.
 	 */
@@ -1055,7 +1419,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to show all straight lines.
 	 */
@@ -1077,7 +1441,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to hide all circles.
 	 */
@@ -1103,7 +1467,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to show all circles.
 	 */
@@ -1125,7 +1489,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to hide all arcs.
 	 */
@@ -1151,7 +1515,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to show all arcs.
 	 */
@@ -1173,7 +1537,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to hide all quadratic curves.
 	 */
@@ -1199,7 +1563,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to show all quadratic curves.
 	 */
@@ -1221,7 +1585,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to hide all cubic curves.
 	 */
@@ -1247,7 +1611,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to show all quadratic curves.
 	 */
@@ -1269,7 +1633,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to hide all faces without holes.
 	 */
@@ -1295,7 +1659,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to show all faces without holes.
 	 */
@@ -1317,7 +1681,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to hide all faces with holes.
 	 */
@@ -1343,7 +1707,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * A method to show all faces with holes.
 	 */
@@ -1365,5 +1729,5 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 } // end

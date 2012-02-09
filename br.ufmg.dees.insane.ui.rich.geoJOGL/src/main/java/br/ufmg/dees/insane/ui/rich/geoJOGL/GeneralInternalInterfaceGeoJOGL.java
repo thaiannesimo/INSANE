@@ -201,12 +201,12 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 
 	// Modify Commands
 	private Command cmdCancel = new CancelCommandJOGL(this);
-	private Command cmdCopyObj = new CopyObjectsCommand(this);
-	private Command cmdMoveObj = new MoveObjectsCommand(this);
+	private Command cmdCopyObj = new CopyObjectsCommand(this, true);
+	private Command cmdMoveObj = new MoveObjectsCommand(this, true);
 	private Command cmdMirror = new MirrorObjectCommand(this);
 	private Command cmdRotate = new RotateObjectCommand(this);
 	private Command cmdScale = new ScaleObjectCommand(this);
-	private Command cmdDelete = new RemoveObjectsCommand(this);
+	private Command cmdDelete = new RemoveObjectsCommand(this, true);
 	private Command cmdDistance = new ShowDistanceBetweenVerticesCommand(this);
 	private Command cmdOffset = new OffsetObjectCommand(this);
 	private Command cmdMoveEdge = new MoveEdgeCommand(this);
@@ -222,17 +222,17 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 	private Command cmdRemoveHole = new RemoveHoleCommand(this);
 
 	// Draw Commands
-	private Command cmdDrawMultiline = new DrawMultilineCommand(this);
+	private Command cmdDrawMultiline = new DrawMultilineCommand(this, true);
 	private Command cmdDrawEdge = new DrawEdgeCommand(this);
 	private Command cmdDrawVertex = new DrawVertexCommand(this);
 	private Command cmdDrawRegion = new DrawRegionCommand(this);
 	private Command cmdDrawRectangularFace = new DrawFaceRecCommand(this);
 	private Command cmdDrawCircularFace = new DrawFaceCirCommand(this);
 	private Command cmdDrawRectangle = new DrawRectangleCommand(this);
-	private Command cmdDrawQuadCurve = new DrawQuadCommand(this);
-	private Command cmdDrawCubicCurve = new DrawCubicCommand(this);
-	private Command cmdDrawCircle = new DrawCircleCommand(this);
-	private Command cmdDrawArc = new DrawArcCommand(this);
+	private Command cmdDrawQuadCurve = new DrawQuadCommand(this, true);
+	private Command cmdDrawCubicCurve = new DrawCubicCommand(this, true);
+	private Command cmdDrawCircle = new DrawCircleCommand(this, true);
+	private Command cmdDrawArc = new DrawArcCommand(this, true);
 
 	private Command cmdDrawFWall = new DrawFrameWallCommand(this);
 	private Command cmdDrawFSlab = new DrawFrameSlabCommand(this);
@@ -246,7 +246,7 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 	private Command cmdDrawingAreaSettings = new DrawingAreaSetttingsCommand(this);
 	private Command cmdGridSettings; // = new GridSettingsCommand(this);
 	private Command cmdAxisSettings; // = new AxisSettingsCommand(this);
-	private Command cmdColorsSettings = new ColorSettingsCommand(this);
+	private Command cmdColorsSettings = new ColorSettingsCommand(this, true);
 
 	// Select Commands
 	private Command cmdSelectObj = new SelectMouseCommandJOGL(this);
@@ -260,11 +260,11 @@ public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL im
 	private Command cmdSelectOnlyVertex = new SetSelectVertexCommand(this);
 	private Command cmdSelectOnlyEdges = new SetSelectEdgeCommand(this);
 	private Command cmdSelectOnlyFaces = new SetSelectFaceCommand(this);
-	private Command cmdSelectByName = new SelectByNameCommand(this);
+	private Command cmdSelectByName = new SelectByNameCommand(this, true);
 
 	// Inquiry Commands
 	private Command cmdListElements = new ListElementsCommand(this);
-	private Command cmdObjectsInfo = new ObjectsInfoCommand(this);
+	private Command cmdObjectsInfo = new ObjectsInfoCommand(this, true);
 
 	// WorkPlane Command
 	// private Command cmdWorkPlane; //= new SetWorkPlaneCommand(this);

@@ -55,7 +55,7 @@ public class ChangeColorCommand implements Command {
 	 */
 	public void execute() {
 		
-		ColorSettingsDialog dlg = new ColorSettingsDialog(parent, false);
+		ColorSettingsDialog dlg = new ColorSettingsDialog(parent, false, true);
 		dlg.setVisible(true);	
 		
 	}

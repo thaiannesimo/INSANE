@@ -27,7 +27,9 @@ package br.ufmg.dees.insane.commons.command;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -42,14 +44,13 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 public class ShowSelectionCommand implements Command {
 
 	private InternalInterface parent;
-	//private ViewStateJOGL state;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent The parent interface.
 	 */
 	public ShowSelectionCommand(InternalInterface parent) {
-		this.parent = parent;
+		this.parent = parent;		
 	}
 
 	/**
@@ -94,14 +95,10 @@ public class ShowSelectionCommand implements Command {
 			}
 		}
 		
+		((IViewJOGL) parent.getView()).getViewStateJOGL().getVertexVisualizable().setInvisibleList(invisibleVList);
+		((IViewJOGL) parent.getView()).getViewStateJOGL().getEdgeVisualizable().setInvisibleList(invisibleEList);
+		((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().setInvisibleList(invisibleFList);
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
-		
-		ArrayList<Object> invisibleList = new ArrayList<Object>();
-		
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getVertexVisualizable().setInvisibleList(invisibleList);
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getEdgeVisualizable().setInvisibleList(invisibleList);
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().setInvisibleList(invisibleList);
-				
 	}
 
 	/** {@inheritDoc} */

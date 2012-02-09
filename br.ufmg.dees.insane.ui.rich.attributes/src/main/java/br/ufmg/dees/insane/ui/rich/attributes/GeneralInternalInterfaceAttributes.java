@@ -182,7 +182,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private Command				cmdSelectObj			= new SelectMouseCommandJOGL(this);
 	private Command				cmdSelectByLine			= new SelectLineCommand(this);
 	private Command				cmdSelectByWindow		= new SelectWindowCommand(this);
-	private Command				cmdSelectByName			= new SelectByNameCommand(this);
+	private Command				cmdSelectByName			= new SelectByNameCommand(this, true);
 	private Command				cmdSelectAllFaces		= new SelectAllFacesCommand(this);
 	private Command				cmdSelectAllEdges		= new SelectAllEdgesCommand(this);
 	private Command				cmdSelectAllVertex		= new SelectAllVerticesCommand(this);
@@ -207,14 +207,14 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	
 	// Inquiry Commands
 	private Command				cmdDistance				= new ShowDistanceBetweenVerticesCommand(this);
-	private Command				cmdInquiry				= new ObjectsInfoCommand(this);
+	private Command				cmdInquiry				= new ObjectsInfoCommand(this, true);
 
 	// Settings Commands
 	private Command				cmdSettings				= new SettingsCommand(this);
 	private Command				cmdDrawingAreaSettings	= new DrawingAreaSetttingsCommand(this);
 	private Command 			cmdGridSettings; 		//= new GridSettingsCommand(this);
 	private Command				cmdAxisSettings;		//= new AxisSettingsCommand(this);
-	private Command				cmdColorsSettings		= new ColorSettingsCommand(this);
+	private Command				cmdColorsSettings		= new ColorSettingsCommand(this, true);
 
 	// Mesh Commands
 	private Command				cmdCrossSectionList 	= new CreateCrossSectionCommand(this);

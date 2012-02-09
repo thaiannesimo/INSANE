@@ -120,7 +120,7 @@ public class SaveFileGeoCommand implements Command {
 				}
 				((IViewJOGL) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getDrawingAreaJOGL().display();
 			}
-		} else if (this.parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL){
+		} else if (this.parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
 			if (((IViewJOGL) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
 				if (((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getPath().equals("")) {
 					validFile = false;
@@ -162,8 +162,9 @@ public class SaveFileGeoCommand implements Command {
 					this.parent.setPath(path);
 					save();
 				} else {
-					String path = this.parent.getPath() + File.separator + this.parent.getModelName() + ".igeo";
+					String path = this.parent.getPath();
 					fileChooser.setSelectedFile(new File(path));
+					System.out.println(this.parent.getPath());
 					save();
 				}
 				((IViewJOGL) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getDrawingAreaJOGL().display();
@@ -186,7 +187,7 @@ public class SaveFileGeoCommand implements Command {
 
 				stream.writeObject(file);
 				serialStream.flush();
-				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((GeneralInternalInterfaceGeoJOGL) this.parent).getModelName());
+				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + dataStructure.getId());
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
@@ -202,7 +203,7 @@ public class SaveFileGeoCommand implements Command {
 
 				stream.writeObject(file);
 				serialStream.flush();
-				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getModelName());
+				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + dataStructure.getId());
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);

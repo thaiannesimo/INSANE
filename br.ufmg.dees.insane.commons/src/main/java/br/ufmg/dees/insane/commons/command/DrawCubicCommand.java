@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 public class DrawCubicCommand implements Command {
 
 	private InternalInterface	intFrame;
+	private boolean hasFaces;
 
 // *****************************************************************************
 
@@ -47,9 +48,11 @@ public class DrawCubicCommand implements Command {
 	 * 
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public DrawCubicCommand(InternalInterface parent) {
+	public DrawCubicCommand(InternalInterface parent, boolean hasFaces) {
 		this.intFrame = parent;
+		this.hasFaces = hasFaces;
 	}
 
 // ***************************************************************************
@@ -62,7 +65,7 @@ public class DrawCubicCommand implements Command {
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
 		if (intFrame.isKeyboardOn()) {
-			new DrawCubicKeyboardCommand(intFrame).execute();
+			new DrawCubicKeyboardCommand(intFrame, hasFaces).execute();
 		} else {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawCubicMouseCommand(intFrame));
 		}

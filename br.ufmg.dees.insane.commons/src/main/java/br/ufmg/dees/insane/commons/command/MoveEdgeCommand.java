@@ -69,7 +69,7 @@ public class MoveEdgeCommand implements Command {
 			MoveEdgeDialog dlg = new MoveEdgeDialog(intFrame, false);
 			dlg.setVisible(true);
 		} else {
-			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdMEMsg"), "Ooops...", 1);
+			new MoveEdgeNoneSelectedCommand(intFrame).execute();
 		}
 
 		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));

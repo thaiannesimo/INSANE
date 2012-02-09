@@ -123,6 +123,8 @@ public class ImportPostpXMLCommandJOGL implements Command {
 		intFrame.setModel(hemodel);
 		intFrame.setTitle(hemodel.getId());
 		this.owner.addInternalFrame(intFrame);
+		this.owner.getItemSave().setVisible(true);
+		this.owner.getItemSaveAs().setVisible(true);
 		intFrame.toFront();
 	}
 

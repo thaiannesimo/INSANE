@@ -37,13 +37,16 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 public class MoveObjectsCommand implements Command {
 
 	private InternalInterface	intFrame;
+	private boolean hasFaces;
 
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public MoveObjectsCommand(InternalInterface parent) {
+	public MoveObjectsCommand(InternalInterface parent, boolean hasFaces) {
 		this.intFrame = parent;
+		this.hasFaces = hasFaces;
 	}
 
 	/**
@@ -57,7 +60,7 @@ public class MoveObjectsCommand implements Command {
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
 		if (v && e && f) {
-			MoveObjectsDialog dlg = new MoveObjectsDialog(intFrame, false);
+			MoveObjectsDialog dlg = new MoveObjectsDialog(intFrame, false, hasFaces);
 			dlg.setVisible(true);
 		} else {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MoveObjectsSelectedCommand(intFrame));

@@ -39,6 +39,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
@@ -111,6 +112,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 	private String v2ID;
 	private IPoint3d v2Coords;
 	private Vertex v2;
+	private double x1,y1,z1,x2,y2,z2;
 
 	/**
 	 * The Constructor method for this class.
@@ -163,18 +165,18 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		labelV1ID.setText(bundle.getString("dlgVertexID"));
 		labelV1ID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelV1ID);
-		labelV1ID.setBounds(10, 38, 65, 25);
+		labelV1ID.setBounds(10, 38, 85, 25);
 
 		// field vertex 1 ID
 		fieldV1ID = new DecimalField();
 		fieldV1ID.setText("0");
 		fieldV1ID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(fieldV1ID);
-		fieldV1ID.setBounds(80, 38, 50, 25);
+		fieldV1ID.setBounds(100, 38, 30, 25);
 
 		// label vertex 1 coordinate X
 		labelV1CoordX = new JLabel();
-		labelV1CoordX.setText(bundle.getString("dlgCoordX"));
+		labelV1CoordX.setText(bundle.getString("dlgCoordX2"));
 		labelV1CoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelV1CoordX);
 		labelV1CoordX.setBounds(10, 85, 65, 25);
@@ -188,7 +190,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 		// label vertex 1 coordinate Y
 		labelV1CoordY = new JLabel();
-		labelV1CoordY.setText(bundle.getString("dlgCoordY"));
+		labelV1CoordY.setText(bundle.getString("dlgCoordY2"));
 		labelV1CoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelV1CoordY);
 		labelV1CoordY.setBounds(10, 110, 65, 25);
@@ -202,7 +204,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 		// label vertex 1 coordinate Z
 		labelV1CoordZ = new JLabel();
-		labelV1CoordZ.setText(bundle.getString("dlgCoordZ"));
+		labelV1CoordZ.setText(bundle.getString("dlgCoordZ2"));
 		labelV1CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelV1CoordZ);
 		labelV1CoordZ.setBounds(10, 135, 65, 25);
@@ -229,18 +231,18 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		labelV2ID.setText(bundle.getString("dlgVertexID"));
 		labelV2ID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelV2ID);
-		labelV2ID.setBounds(10, 38, 65, 25);
+		labelV2ID.setBounds(10, 38, 85, 25);
 
 		// field vertex 2 ID
 		fieldV2ID = new DecimalField();
 		fieldV2ID.setText("0");
 		fieldV2ID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(fieldV2ID);
-		fieldV2ID.setBounds(80, 38, 50, 25);
+		fieldV2ID.setBounds(100, 38, 30, 25);
 
 		// label vertex 2 coordinate X
 		labelV2CoordX = new JLabel();
-		labelV2CoordX.setText(bundle.getString("dlgCoordX"));
+		labelV2CoordX.setText(bundle.getString("dlgCoordX2"));
 		labelV2CoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelV2CoordX);
 		labelV2CoordX.setBounds(10, 85, 65, 25);
@@ -254,7 +256,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 		// label vertex 2 coordinate Y
 		labelV2CoordY = new JLabel();
-		labelV2CoordY.setText(bundle.getString("dlgCoordY"));
+		labelV2CoordY.setText(bundle.getString("dlgCoordY2"));
 		labelV2CoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelV2CoordY);
 		labelV2CoordY.setBounds(10, 110, 65, 25);
@@ -268,7 +270,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 		// label vertex 2 coordinate Z
 		labelV2CoordZ = new JLabel();
-		labelV2CoordZ.setText(bundle.getString("dlgCoordZ"));
+		labelV2CoordZ.setText(bundle.getString("dlgCoordZ2"));
 		labelV2CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelV2CoordZ);
 		labelV2CoordZ.setBounds(10, 135, 65, 25);
@@ -292,74 +294,139 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				if (existingV1RadioButton.isSelected()) {
-					v1 = null;
-					v1ID = fieldV1ID.getText().trim();
-					v1 = dataStructure.getVertex(v1ID);
+				boolean ac = true;
+				try {
+					if (existingV1RadioButton.isSelected()) {
+						v1 = null;
+						v1ID = fieldV1ID.getText().trim();
+						v1 = dataStructure.getVertex(v1ID);
+						x1 = v1.getCoords().getX();
+						y1 = v1.getCoords().getY();
+						z1 = v1.getCoords().getZ();
+					}
+					if (existingV2RadioButton.isSelected()) {
+						v2 = null;
+						v2ID = fieldV2ID.getText().trim();
+						v2 = dataStructure.getVertex(v2ID);
+						x2 = v2.getCoords().getX();
+						y2 = v2.getCoords().getY();
+						z2 = v2.getCoords().getZ();
+					}
+					if (newV1RadioButton.isSelected()) {
+						x1 = Double.parseDouble(fieldV1CoordX.getText());
+						y1 = Double.parseDouble(fieldV1CoordY.getText());
+						z1 = Double.parseDouble(fieldV1CoordZ.getText());
+					}
+					if (newV2RadioButton.isSelected()) {
+						x2 = Double.parseDouble(fieldV2CoordX.getText());
+						y2 = Double.parseDouble(fieldV2CoordY.getText());
+						z2 = Double.parseDouble(fieldV2CoordZ.getText());
+					}
+				} catch (NumberFormatException nfe) {
+					x1 = 0;
+					x2 = 0;
+					y1 = 0;
+					y2 = 0;
+					z1 = 0;
+					z2 = 0;
+					ac = false;
+				}catch(NullPointerException npe){
+					x1 = 0;
+					x2 = 0;
+					y1 = 0;
+					y2 = 0;
+					z1 = 0;
+					z2 = 0;
+					ac = false;
 				}
-				if (existingV2RadioButton.isSelected()) {
-					v2 = null;
-					v2ID = fieldV2ID.getText().trim();
-					v2 = dataStructure.getVertex(v2ID);
-				}
-				if (newV1RadioButton.isSelected()) {
-					double x1 = Double.parseDouble(fieldV1CoordX.getText());
-					double y1 = Double.parseDouble(fieldV1CoordY.getText());
-					double z1 = Double.parseDouble(fieldV1CoordZ.getText());
 
-					v1Coords = new IPoint3d(x1, y1, z1);
-
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-						opMVFS.addVertex(v1Coords);
-					} else {
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+				if (ac) {
+					if (((x1 == x2) & (y1 == y2)) & (z1 == z2)) {
+						JOptionPane.showMessageDialog(
+								intFrame,
+								bundle.getString("dlgDEdError3"),
+								bundle.getString("dlgDEdError"), 2);
+					}else{
+						boolean aux = true;
+						v1Coords = new IPoint3d(x1, y1, z1);
+						v2Coords = new IPoint3d(x2, y2, z2);
+						if (dataStructure.getPlanarSubdivision().getFaceList()
+								.size() != 0) {
+							if ((dataStructure.getPlanarSubdivision().getFaceList()
+									.getFirst().getId()) == null) {
+								dataStructure.getPlanarSubdivision().getFaceList()
+								.removeFirst();
+							}
+						} else {
+							if(dataStructure.verifyVertex(v1Coords)){
+								aux = false;
+								EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(
+										dataStructure);
+								opMVFS.addVertex(v1Coords);
+								v1 = dataStructure.getVerticesList().getLast();
 							}
 						}
 
-						if (dataStructure.verifyVertex(v1Coords)) {
-							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-							opMV.addVertex(v1Coords);
-						} else {
-							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
-						}
-					}
-					v1 = dataStructure.getVerticesList().getLast();
-				}
-				if (newV2RadioButton.isSelected()) {
-					double x2 = Double.parseDouble(fieldV2CoordX.getText());
-					double y2 = Double.parseDouble(fieldV2CoordY.getText());
-					double z2 = Double.parseDouble(fieldV2CoordZ.getText());
-
-					v2Coords = new IPoint3d(x2, y2, z2);
-
-					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-						opMVFS.addVertex(v2Coords);
-					} else {
-						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						if (aux) {
+							if (dataStructure.verifyVertex(v1Coords)) {
+								EulerOperatorMV opMV = new EulerOperatorMV(
+										dataStructure);
+								opMV.addVertex(v1Coords);
+								v1 = dataStructure.getVerticesList().getLast();
+							} else {
+								if(newV1RadioButton.isSelected()){
+									EulerOperatorMV opMV = new EulerOperatorMV(
+											dataStructure);
+									opMV.addVertex(v1Coords);
+									v1 = dataStructure.getVerticesList().getLast();
+								}else{
+									v1 = dataStructure.getVertex(v1Coords);
+								}
 							}
 						}
 
 						if (dataStructure.verifyVertex(v2Coords)) {
-							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+							EulerOperatorMV opMV = new EulerOperatorMV(
+									dataStructure);
 							opMV.addVertex(v2Coords);
+							v2 = dataStructure.getVerticesList().getLast();
 						} else {
-							//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
+							if(newV2RadioButton.isSelected()){
+								EulerOperatorMV opMV = new EulerOperatorMV(
+										dataStructure);
+								opMV.addVertex(v2Coords);
+								v2 = dataStructure.getVerticesList().getLast();
+							}else{
+								v2 = dataStructure.getVertex(v2Coords);
+							}
 						}
-					}
-					v2 = dataStructure.getVerticesList().getLast();
-				}
 
-				create();
-				clearAll();
-				repaintAll();
+						if (dataStructure.getPlanarSubdivision().getFaceList()
+								.size() != 0) {
+							if ((dataStructure.getPlanarSubdivision().getFaceList()
+									.getFirst().getId()) == null) {
+								dataStructure.getPlanarSubdivision().getFaceList()
+								.removeFirst();
+							}
+						}
+						EulerOperatorME opME = new EulerOperatorME(dataStructure);
+						opME.addEdge(v1, v2);
+						controller.setDataStructure(dataStructure);
+						da.recompose();
+						da.display();
+						clearAll();
+						repaintAll();
+					}
+				}else{
+					JOptionPane.showMessageDialog(
+							intFrame,
+							bundle.getString("dlgDEdError1")
+							+ bundle.getString("dlgDEdError2"),
+							bundle.getString("dlgDEdError"), 2);
+				}
 			}
 		});
+		getRootPane().setDefaultButton(okButton);
 
 		// close button
 		closeButton = new JButton();
@@ -377,7 +444,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 		// use existing vertex 1 radio button
 		existingV1RadioButton = new JRadioButton();
-		existingV1RadioButton.setText(bundle.getString("dlgExisting"));
+		existingV1RadioButton.setText(bundle.getString("dlgExisting2"));
 		existingV1RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		existingV1RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		existingV1RadioButton.addActionListener(new ActionListener() {
@@ -428,10 +495,10 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		newV1RadioButton.setMargin(new Insets(0, 0, 0, 0));
 		panelVertex1.add(newV1RadioButton);
 		newV1RadioButton.setBounds(5, 65, 130, 20);
-		
+
 		// use existing vertex 2 radio button
 		existingV2RadioButton = new JRadioButton();
-		existingV2RadioButton.setText(bundle.getString("dlgExisting"));
+		existingV2RadioButton.setText(bundle.getString("dlgExisting2"));
 		existingV2RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		existingV2RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		existingV2RadioButton.addActionListener(new ActionListener() {
@@ -482,7 +549,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		newV2RadioButton.setMargin(new Insets(0, 0, 0, 0));
 		panelVertex2.add(newV2RadioButton);
 		newV2RadioButton.setBounds(5, 65, 130, 20);
-		
+
 		// initial selection on "existing vertices"
 		newV1RadioButton.setSelected(false);
 		labelV1CoordX.setEnabled(false);
@@ -521,25 +588,6 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method creates the new edge.
-	 */
-	private void create() {
-
-		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
-			if (dataStructure.verifyEdge(v1, v2)) {
-				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				opME.addEdge(v1, v2);
-				controller.setDataStructure(dataStructure);
-				da.recompose();
-				da.display();
-				//controller.fit();
-			} else {
-				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
-			}
-		}
-	}
-
-	/**
 	 * Clears and repaints all fields.
 	 */
 	private void repaintAll() {
@@ -560,11 +608,11 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		fieldV2CoordY.repaint();
 		fieldV2CoordZ.repaint();
 		fieldV2ID.repaint();
-		
+
 		da.recompose();
 		da.display();
 	}
-	
+
 	/**
 	 * Clears the initial variables. 
 	 */
@@ -573,6 +621,12 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 		v2Coords = null;
 		v1 = null;
 		v2 = null;
+		x1 = 0;
+		y1 = 0;
+		z1 = 0;
+		x2 = 0;
+		y2 = 0;
+		z2 = 0;
 	}
 
 } // end

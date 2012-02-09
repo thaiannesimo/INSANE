@@ -61,6 +61,8 @@ public class OpenCrossSectionCommand implements Command {
 	 */
 	public void execute() {
 		owner.addInternalFrame(new InternalInterfaceCrossSection());
+		owner.getItemSave().setVisible(true);
+		owner.getItemSaveAs().setVisible(true);
 	}
 
 	/**

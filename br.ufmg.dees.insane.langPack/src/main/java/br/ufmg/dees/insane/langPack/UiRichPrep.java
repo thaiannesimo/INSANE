@@ -88,25 +88,25 @@ public class UiRichPrep extends ListResourceBundle {
 
 		//Menu Modify
 		{"uiMnuModify", "Modify"},
-		{"uiParallel", "Copy in 3D..."},
+		{"uiParallel", "Copy in 3D"},
 		{"uiCopyObj", "Copy"},
 		{"uiMoveObj", "Move"},
-		{"uiMove", "Move edges..."},
-		{"uiMoveNodes", "Move vertex..."},
+		{"uiMove", "Move edges"},
+		{"uiMoveNodes", "Move vertex"},
 		{"uiJoin", "Join two edges"},
-		{"uiReflexion", "Reflexion..."},
-		{"uiRotation", "Rotation..."},
-		{"uiScale", "Scale..."},
+		{"uiReflexion", "Reflexion"},
+		{"uiRotation", "Rotation"},
+		{"uiScale", "Scale"},
 		{"uiStretch", "Stretch / Move"},
 		{"uiRegion", "Make Region"},
 		{"uiMakeHole", "Insert poligonal hole"},
 		{"uiMakeHoleCir", "Insert circular hole"},
 		{"uiMakeHoleRet", "Inserir retangular hole"},
 		{"uiRemoveHole", "Remove hole"},
-		{"uiDivide", "Divide in N parts..."},
-		{"uiDivideFrame", "Divide frame element..."},
-		{"uiDivideBoundary", "Divide element boundary..."},
-		{"uiBreak", "Break at indicated position..."},
+		{"uiDivide", "Divide in N parts"},
+		{"uiDivideFrame", "Divide frame element"},
+		{"uiDivideBoundary", "Divide element boundary"},
+		{"uiBreak", "Break at indicated position"},
 
 		// Menu Model
 		{"uiModel", "Model"},
@@ -180,15 +180,17 @@ public class UiRichPrep extends ListResourceBundle {
 
 		// Menu Settings
 		{"uiMnuSettings", "Settings"},
-		{"uiShowAxis", "XYZ Axis..."},
+		{"uiShowAxis", "XYZ Axis"},
 		{"uiToolBars", "ToolBars"},
-		{"uiGridSpacing", "Grid..."},
-		{"uiDrawingArea", "Drawing area..." },
-		{"uiVEF", "Vertex / Edge / Face..." },
-		{"uiColors", "Colors..."},
+		{"uiGridSpacing", "Grid"},
+		{"uiDrawingArea", "Drawing area" },
+		{"uiVEF", "Vertex / Edge / Face" },
+		{"uiFVEF", "Vertex / Edge" },
+		{"uiColors", "Colors"},
 
 		// Menu Draw
 		{"uiMnuDraw", "Draw"},
+		{"uiBuildUpStructures", "Structures"},
 		{"uiVertex", "Point"},
 		{"uiEdge", "Line"},
 		{"uiFace", "Retangular region"},
@@ -199,9 +201,6 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiCubicCurve", "Cubic Curve"},
 		{"uiCircle", "Circle"},
 		{"uiArc", "Arc (Center, Start, End"},
-		{"uiBeam", "Beam..."},
-		{"uiFrame", "Frame..."},
-		{"uiGrid", "Grid..."},
 		{"uiZPlane", "Lock Z= "},
 		{"uiWall", "Wall"},
 		{"uiSlab", "Slab"},
@@ -215,6 +214,14 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiFPlaneShell", "Frame Plane Shell"},
 		{"uiFCylindricalShell", "Frame Cylindrical Shell"},
 		{"uiFSection", "Frame Section"},
+		{"uiPFrame", "Plane Frame"},
+		{"uiSFrame", "Space Frame"},
+		{"uiGrid", "Grid"},
+		{"uiBeam", "Beam"},
+		{"uiPTruss", "Pratt Truss"},
+		{"uiRPTruss", "Rectangular Pratt Truss"},
+		{"uiHTruss", "Howe Truss"},
+		{"uiRHTruss", "Rectangular Howe Truss"},
 		
 		// Menu Edit
 		{"uiMnuEdit", "Edit"},
@@ -338,7 +345,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgAlertMsg1", "Alert Message"},
 		{"dlgAlertMsg2", "A value is not valid. Verify!"},
 		{"dlgAlertMsg3", "Alert Message : Set the path!"},
-		{"dlgErrorMsg", "Error Message."},
+		{"dlgErrorMsg", "Error Message"},
 		{"dlgInfoMsg", "Information"},
 		{"dlgSelectMsg", "Select any elements."},
 		{"dlgSelectNode", "Select any nodes."},
@@ -351,6 +358,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgExistFace", "Already exist a face or hole inside this bondary."},
 		
 		{"NotImplemented", "It's not implemented yet."},
+		{"dlgExistModel", "A model with the same name is already opened!"},
 
 		//Bug report dialog
 		{"bug1", "For comments, feedback and bug reports, please send a mail to:"},
@@ -359,6 +367,9 @@ public class UiRichPrep extends ListResourceBundle {
 		//AboutDialog
 		{"aboutClose", "Close"},
 		{"aboutTitle", "About INSANE"},
+		
+		// Dialog NewStartMenuDialog
+		{"dlgNSMDTitle", "New Project"},
 
 		// Dialog Model Name
 		{"dlgModelName_msg0", "New folder and new geometric model"},
@@ -367,7 +378,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgModelName_msg3", "Already exist a model with this name."},
 		{"dlgModelName_msg4", "Mesh "},
 		{"dlgModelName_msg5", "Unnamed"},
-
+		{"dlgModelName_msg6", "The file can not be opened as a frame model."},
+		{"dlgModelName_msg7", "The file already exists."},
 
 		// Mirror Dialog
 		{"dlgMirror_msg1", "Mirror"},

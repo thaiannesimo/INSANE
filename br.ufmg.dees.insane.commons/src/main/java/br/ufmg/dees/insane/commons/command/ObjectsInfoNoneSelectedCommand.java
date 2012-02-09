@@ -38,20 +38,22 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 public class ObjectsInfoNoneSelectedCommand implements Command {
 
 	private InternalInterface parent;
+	private boolean hasFaces;
 
 	/**
 	 * @param parent the parent internal interface
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public ObjectsInfoNoneSelectedCommand(InternalInterface parent) {
+	public ObjectsInfoNoneSelectedCommand(InternalInterface parent, boolean hasFaces) {
 		this.parent = parent;
-	
+		this.hasFaces = hasFaces;
 	}
 
 	/**
 	 * 	
 	 */
 	public void execute() {
-		ObjectsInfoDialog dlg = new ObjectsInfoDialog(parent, false);
+		ObjectsInfoDialog dlg = new ObjectsInfoDialog(parent, false, hasFaces);
 		dlg.setVisible(true);
 	}
 

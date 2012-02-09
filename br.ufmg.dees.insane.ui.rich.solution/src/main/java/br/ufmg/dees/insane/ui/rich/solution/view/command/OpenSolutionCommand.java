@@ -67,6 +67,8 @@ public class OpenSolutionCommand implements Command {
 		intFrame.setInitialInterface();
 		owner.addInternalFrame(intFrame);
 		owner.getDesktop().remove(intFrame);
+		owner.getItemSave().setVisible(true);
+		owner.getItemSaveAs().setVisible(true);
 		intFrame.toFront();
 	}
 

@@ -37,20 +37,22 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 public class DrawArcKeyboardCommand implements Command {
 
 	private InternalInterface parent;
+	private boolean hasFaces;
 
 	/**
 	 * @param parent the parent internal interface
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public DrawArcKeyboardCommand(InternalInterface parent) {
+	public DrawArcKeyboardCommand(InternalInterface parent, boolean hasFaces) {
 		this.parent = parent;
-	
+		this.hasFaces = hasFaces;	
 	}
 
 	/**
 	 * 	The execute method.
 	 */
 	public void execute() {
-		DrawArcDialog dlg = new DrawArcDialog(parent, false);
+		DrawArcDialog dlg = new DrawArcDialog(parent, false, hasFaces);
 		dlg.setVisible(true);
 	}
 

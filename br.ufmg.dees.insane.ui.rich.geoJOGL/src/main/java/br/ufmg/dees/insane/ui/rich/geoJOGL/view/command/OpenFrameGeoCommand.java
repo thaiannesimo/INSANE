@@ -29,17 +29,18 @@ import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.ObjectInputStream;
+import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
+import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.FramedStaticLinearInternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.GeneralInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
 
 /**
@@ -55,6 +56,7 @@ public class OpenFrameGeoCommand implements Command {
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter("igeo", "INSANE-GEOMETRY Files");
 	private boolean validFile;
+	private ResourceBundle bundle;
 
 	/**
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
@@ -63,6 +65,7 @@ public class OpenFrameGeoCommand implements Command {
 	public OpenFrameGeoCommand(FramedStaticLinearInternalInterfaceGeoJOGL parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
 	}
 
 	/**
@@ -98,34 +101,31 @@ public class OpenFrameGeoCommand implements Command {
 			GeoJOGLFile file = (GeoJOGLFile) objAux;
 
 			HalfEdgeDataStructure dataStructure = file.getDataStructure();
-			
+
 			dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".igeo", ""));
-			
-			if (ModelList.getModelList().containsKey(dataStructure.getId())) {
-				ModelList.getModelList().remove(dataStructure.getId());
-				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				FramedStaticLinearInternalInterfaceGeoJOGL intFrame = new FramedStaticLinearInternalInterfaceGeoJOGL();
-				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
-				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
-				parent.getOwner().addInternalFrame(intFrame);
-				intFrame.toFront();
-				intFrame.getView().getControllerJOGL().fit();
+			if ((dataStructure.getFacesList().size() == 0) || ((dataStructure.getFacesList().size() == 1) & dataStructure.getFacesList().get(0) == null)) {
 
-				String message = "A model with same name was found and overrided!";
-				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+				if (ModelList.getModelList().containsKey(dataStructure.getId())) {
 
+					JOptionPane.showMessageDialog(parent.getOwner(), bundle.getString("dlgExistModel"), "Warning", JOptionPane.INFORMATION_MESSAGE);
+
+				} else {
+					dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".igeo", ""));
+					ModelList.getModelList().put(dataStructure.getId(), dataStructure);
+					FramedStaticLinearInternalInterfaceGeoJOGL intFrame = new FramedStaticLinearInternalInterfaceGeoJOGL();
+					intFrame.validate();
+					((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
+					((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
+					intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + dataStructure.getId());
+					parent.getOwner().addInternalFrame(intFrame);
+					intFrame.toFront();
+					((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+				}
 			} else {
-				dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".igeo", ""));
-				ModelList.getModelList().put(dataStructure.getId(), dataStructure);
-				/*GeneralInternalInterfaceGeoJOGL*/FramedStaticLinearInternalInterfaceGeoJOGL intFrame = new /*GeneralInternalInterfaceGeoJOGL*/FramedStaticLinearInternalInterfaceGeoJOGL();
-				intFrame.validate();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
-				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
-				intFrame.setTitle(dataStructure.getId());
-				parent.getOwner().addInternalFrame(intFrame);
-				intFrame.toFront();
-				((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
+				JOptionPane.showMessageDialog(parent,
+						bundle.getString("dlgModelName_msg6"), 
+						bundle.getString("dlgErrorMsg"),
+						JOptionPane.ERROR_MESSAGE);
 			}
 
 		}

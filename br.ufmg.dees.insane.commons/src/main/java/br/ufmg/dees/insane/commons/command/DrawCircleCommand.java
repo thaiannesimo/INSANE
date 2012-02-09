@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 public class DrawCircleCommand implements Command {
 
 	private InternalInterface	intFrame;
+	private boolean hasFaces;
 
 // *****************************************************************************
 
@@ -47,9 +48,11 @@ public class DrawCircleCommand implements Command {
 	 * 
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public DrawCircleCommand(InternalInterface parent) {
+	public DrawCircleCommand(InternalInterface parent, boolean hasFaces) {
 		this.intFrame = parent;
+		this.hasFaces = hasFaces;
 	}
 
 // ***************************************************************************
@@ -62,7 +65,7 @@ public class DrawCircleCommand implements Command {
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
 		if (intFrame.isKeyboardOn()) {
-			new DrawCircleKeyboardCommand(intFrame).execute();
+			new DrawCircleKeyboardCommand(intFrame, hasFaces).execute();
 		} else {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawCircleMouseCommand(intFrame));
 		}

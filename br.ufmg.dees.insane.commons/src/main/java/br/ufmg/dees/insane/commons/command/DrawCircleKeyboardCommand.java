@@ -38,20 +38,22 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 public class DrawCircleKeyboardCommand implements Command {
 
 	private InternalInterface parent;
+	private boolean hasFaces;
 
 	/**
 	 * @param parent the parent internal interface
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public DrawCircleKeyboardCommand(InternalInterface parent) {
+	public DrawCircleKeyboardCommand(InternalInterface parent, boolean hasFaces) {
 		this.parent = parent;
-	
+	    this.hasFaces = hasFaces;
 	}
 
 	/**
 	 * 	The execute method.
 	 */
 	public void execute() {
-		DrawCircleDialog dlg = new DrawCircleDialog(parent, false);
+		DrawCircleDialog dlg = new DrawCircleDialog(parent, false, hasFaces);
 		dlg.setVisible(true);
 	}
 

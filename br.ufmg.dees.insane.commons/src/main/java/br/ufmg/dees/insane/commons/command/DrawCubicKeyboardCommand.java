@@ -38,20 +38,22 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 public class DrawCubicKeyboardCommand implements Command {
 
 	private InternalInterface parent;
+	private boolean hasFaces;
 
 	/**
 	 * @param parent the parent internal interface
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public DrawCubicKeyboardCommand(InternalInterface parent) {
+	public DrawCubicKeyboardCommand(InternalInterface parent, boolean hasFaces) {
 		this.parent = parent;
-	
+		this.hasFaces = hasFaces;	
 	}
 
 	/**
 	 * 	The execute method.
 	 */
 	public void execute() {
-		DrawCubicDialog dlg = new DrawCubicDialog(parent, false);
+		DrawCubicDialog dlg = new DrawCubicDialog(parent, false, hasFaces);
 		dlg.setVisible(true);
 	}
 

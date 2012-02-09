@@ -46,7 +46,10 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 
-/**This is the dialog box for the ColorSettingsCommand. It allows the user to choose the colors of the elements.
+/**
+ * This is the dialog box for the ColorSettingsCommand. It allows the user to
+ * choose the colors of the elements.
+ * 
  * @author Carlos Belem, Debora Cordeiro
  * @since 22 abr 2009
  */
@@ -54,7 +57,7 @@ public class ColorSettingsDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	private ResourceBundle bundle;
-	
+
 	// labels
 	private JLabel labelColorVertices;
 	private JLabel labelColorCtrlPts;
@@ -78,29 +81,47 @@ public class ColorSettingsDialog extends JDialog {
 	private JButton btnColorSelectionsV;
 	private JButton btnColorSelectionsE;
 	private JButton btnColorSelectionsF;
-	
+
 	private JPanel panel;
 	private InternalInterface intFrame;
 	private ViewStateJOGL state;
 
 	/**
 	 * The constructor method for this class.
-	 * @param parent the parent
-	 * @param modal the modal
+	 * 
+	 * @param parent
+	 *            the parent
+	 * @param modal
+	 *            the modal
+	 * @param hasFaces
+	 *            a boolean indicating whether the model has faces or not
 	 */
-	public ColorSettingsDialog(InternalInterface parent, boolean modal) {
+	public ColorSettingsDialog(InternalInterface parent, boolean modal,
+			boolean hasFaces) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.state = (ViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		initComponents();
+		this.state = (ViewStateJOGL) ((IViewJOGL) this.intFrame.getView())
+				.getViewStateJOGL();
+		this.bundle = ResourceBundle.getBundle(
+				"br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame
+						.getOwner().getLocale());
+		if (hasFaces == true) {
+			initComponents();
+		} else {
+			initComponents2();
+		}
+
 	}
-	
+
 	/**
-	 * The constructor initializes this dialog.
+	 * The constructor initializes this dialog if the model has faces.
 	 */
 	private void initComponents() {
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		Image ico = Toolkit
+				.getDefaultToolkit()
+				.getImage(
+						ClassLoader
+								.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
 		this.setSize(new Dimension(280, 370));
@@ -117,7 +138,10 @@ public class ColorSettingsDialog extends JDialog {
 
 		panel = new JPanel();
 		panel.setLayout(null);
-		panel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCSElements"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel.setBorder(BorderFactory.createTitledBorder(null,
+				bundle.getString("dlgCSElements"),
+				TitledBorder.DEFAULT_JUSTIFICATION,
+				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panel.setBounds(5, 5, 260, 330);
 		getContentPane().add(panel);
 
@@ -128,63 +152,63 @@ public class ColorSettingsDialog extends JDialog {
 		labelColorVertices.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorVertices);
 		labelColorVertices.setBounds(10, 20, 120, 25);
-		
+
 		// control points
 		labelColorCtrlPts = new JLabel();
 		labelColorCtrlPts.setText(bundle.getString("dlgCSCtrl"));
 		labelColorCtrlPts.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorCtrlPts);
 		labelColorCtrlPts.setBounds(10, 50, 120, 25);
-		
+
 		// edges
 		labelColorEdges = new JLabel();
 		labelColorEdges.setText(bundle.getString("dlgCSEdges"));
 		labelColorEdges.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorEdges);
 		labelColorEdges.setBounds(10, 80, 120, 25);
-		
+
 		// faces
 		labelColorFaces = new JLabel();
 		labelColorFaces.setText("Faces");
 		labelColorFaces.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorFaces);
 		labelColorFaces.setBounds(10, 110, 120, 25);
-		
+
 		// faces' ids
 		labelColorFacesID = new JLabel();
 		labelColorFacesID.setText(bundle.getString("dlgCSFID"));
 		labelColorFacesID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorFacesID);
 		labelColorFacesID.setBounds(10, 140, 120, 25);
-		
+
 		// drawing area
 		labelColorDrawingArea = new JLabel();
 		labelColorDrawingArea.setText(bundle.getString("dlgCSDA"));
 		labelColorDrawingArea.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorDrawingArea);
 		labelColorDrawingArea.setBounds(10, 170, 120, 25);
-		
+
 		// grid
 		labelColorGrid = new JLabel();
 		labelColorGrid.setText(bundle.getString("dlgCSGrid"));
 		labelColorGrid.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorGrid);
 		labelColorGrid.setBounds(10, 200, 120, 25);
-		
+
 		// selections (vertices)
 		labelColorSelectionsV = new JLabel();
 		labelColorSelectionsV.setText(bundle.getString("dlgCSSelV"));
 		labelColorSelectionsV.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorSelectionsV);
 		labelColorSelectionsV.setBounds(10, 230, 120, 25);
-		
+
 		// selections (edges)
 		labelColorSelectionsE = new JLabel();
 		labelColorSelectionsE.setText(bundle.getString("dlgCSSelE"));
 		labelColorSelectionsE.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelColorSelectionsE);
 		labelColorSelectionsE.setBounds(10, 260, 120, 25);
-		
+
 		// selections (faces)
 		labelColorSelectionsF = new JLabel();
 		labelColorSelectionsF.setText(bundle.getString("dlgCSSelF"));
@@ -195,146 +219,389 @@ public class ColorSettingsDialog extends JDialog {
 		// ------- buttons ------- //
 		// vertices
 		btnColorVertices = new JButton();
-		btnColorVertices.setBackground(state.getVertexVisualizable().getColor());
+		btnColorVertices
+				.setBackground(state.getVertexVisualizable().getColor());
 		btnColorVertices.setBounds(130, 20, 100, 25);
 		btnColorVertices.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				btnColorVertices.setBackground(JColorChooser.showDialog(intFrame, "", btnColorVertices.getBackground()));
-				state.getVertexVisualizable().setColor(btnColorVertices.getBackground());
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				btnColorVertices.setBackground(JColorChooser.showDialog(
+						intFrame, "", btnColorVertices.getBackground()));
+				state.getVertexVisualizable().setColor(
+						btnColorVertices.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL()
+						.recompose();
 				setVisible(true);
 			}
 		});
 		panel.add(btnColorVertices);
-		
+
 		// control points
 		btnColorCtrlPts = new JButton();
-		btnColorCtrlPts.setBackground(state.getVertexVisualizable().getCtrlPtsColor());
+		btnColorCtrlPts.setBackground(state.getVertexVisualizable()
+				.getCtrlPtsColor());
 		btnColorCtrlPts.setBounds(130, 50, 100, 25);
 		btnColorCtrlPts.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				btnColorCtrlPts.setBackground(JColorChooser.showDialog(intFrame, "", btnColorCtrlPts.getBackground()));
-				state.getVertexVisualizable().setCtrlPtsColor(btnColorCtrlPts.getBackground());
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				btnColorCtrlPts.setBackground(JColorChooser.showDialog(
+						intFrame, "", btnColorCtrlPts.getBackground()));
+				state.getVertexVisualizable().setCtrlPtsColor(
+						btnColorCtrlPts.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL()
+						.recompose();
 				setVisible(true);
 			}
 		});
 		panel.add(btnColorCtrlPts);
-		
+
 		// edges
 		btnColorEdges = new JButton();
 		btnColorEdges.setBackground(state.getEdgeVisualizable().getColor());
 		btnColorEdges.setBounds(130, 80, 100, 25);
 		btnColorEdges.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				btnColorEdges.setBackground(JColorChooser.showDialog(intFrame, "", btnColorEdges.getBackground()));
-				state.getEdgeVisualizable().setColor(btnColorEdges.getBackground());
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				btnColorEdges.setBackground(JColorChooser.showDialog(intFrame,
+						"", btnColorEdges.getBackground()));
+				state.getEdgeVisualizable().setColor(
+						btnColorEdges.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL()
+						.recompose();
 				setVisible(true);
 			}
 		});
 		panel.add(btnColorEdges);
-		
+
 		// faces
 		btnColorFaces = new JButton();
 		btnColorFaces.setBackground(state.getFaceVisualizable().getColor());
 		btnColorFaces.setBounds(130, 110, 100, 25);
 		btnColorFaces.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				btnColorFaces.setBackground(JColorChooser.showDialog(intFrame, "", btnColorFaces.getBackground()));
-				state.getFaceVisualizable().setColor(btnColorFaces.getBackground());
-				state.getFaceVisualizable().getColorBodyList().put("colorCrossSection", btnColorFaces.getBackground());
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				btnColorFaces.setBackground(JColorChooser.showDialog(intFrame,
+						"", btnColorFaces.getBackground()));
+				state.getFaceVisualizable().setColor(
+						btnColorFaces.getBackground());
+				state.getFaceVisualizable()
+						.getColorBodyList()
+						.put("colorCrossSection", btnColorFaces.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL()
+						.recompose();
 				setVisible(true);
 			}
 		});
 		panel.add(btnColorFaces);
-		
+
 		// faces' IDs
 		btnColorFacesID = new JButton();
-		btnColorFacesID.setBackground(state.getFaceVisualizable().getLabelColor());
+		btnColorFacesID.setBackground(state.getFaceVisualizable()
+				.getLabelColor());
 		btnColorFacesID.setBounds(130, 140, 100, 25);
 		btnColorFacesID.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				btnColorFacesID.setBackground(JColorChooser.showDialog(intFrame, "", btnColorFacesID.getBackground()));
-				state.getFaceVisualizable().setLabelColor(btnColorFacesID.getBackground());
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				btnColorFacesID.setBackground(JColorChooser.showDialog(
+						intFrame, "", btnColorFacesID.getBackground()));
+				state.getFaceVisualizable().setLabelColor(
+						btnColorFacesID.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL()
+						.recompose();
 				setVisible(true);
 			}
 		});
 		panel.add(btnColorFacesID);
-		
+
 		// drawing area
 		btnColorDrawingArea = new JButton();
 		btnColorDrawingArea.setBackground(state.getBgcolor());
 		btnColorDrawingArea.setBounds(130, 170, 100, 25);
 		btnColorDrawingArea.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				btnColorDrawingArea.setBackground(JColorChooser.showDialog(intFrame, "", btnColorDrawingArea.getBackground()));
+				btnColorDrawingArea.setBackground(JColorChooser.showDialog(
+						intFrame, "", btnColorDrawingArea.getBackground()));
 				state.setBgcolor(btnColorDrawingArea.getBackground());
 				state.setLimitsHasChanged(true);
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL()
+						.recompose();
 				setVisible(true);
 			}
 		});
 		panel.add(btnColorDrawingArea);
-		
+
 		// grid
 		btnColorGrid = new JButton();
 		btnColorGrid.setBackground(state.getGridColor());
 		btnColorGrid.setBounds(130, 200, 100, 25);
 		btnColorGrid.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				btnColorGrid.setBackground(JColorChooser.showDialog(intFrame, "", btnColorGrid.getBackground()));
+				btnColorGrid.setBackground(JColorChooser.showDialog(intFrame,
+						"", btnColorGrid.getBackground()));
 				state.setGridColor(btnColorGrid.getBackground());
 				state.setLimitsHasChanged(true);
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL()
+						.recompose();
 				setVisible(true);
 			}
 		});
 		panel.add(btnColorGrid);
-		
+
 		// selections (vertices)
 		btnColorSelectionsV = new JButton();
-		btnColorSelectionsV.setBackground(state.getSelectionVisualizable().getVertexSelectedColor());
+		btnColorSelectionsV.setBackground(state.getSelectionVisualizable()
+				.getVertexSelectedColor());
 		btnColorSelectionsV.setBounds(130, 230, 100, 25);
 		btnColorSelectionsV.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				btnColorSelectionsV.setBackground(JColorChooser.showDialog(intFrame, "", btnColorSelectionsV.getBackground()));
-				state.getSelectionVisualizable().setVertexSelectedColor(btnColorSelectionsV.getBackground());
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				btnColorSelectionsV.setBackground(JColorChooser.showDialog(
+						intFrame, "", btnColorSelectionsV.getBackground()));
+				state.getSelectionVisualizable().setVertexSelectedColor(
+						btnColorSelectionsV.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL()
+						.recompose();
 				setVisible(true);
 			}
 		});
 		panel.add(btnColorSelectionsV);
-		
+
 		// selections (edges)
 		btnColorSelectionsE = new JButton();
-		btnColorSelectionsE.setBackground(state.getSelectionVisualizable().getEdgeSelectedColor());
+		btnColorSelectionsE.setBackground(state.getSelectionVisualizable()
+				.getEdgeSelectedColor());
 		btnColorSelectionsE.setBounds(130, 260, 100, 25);
 		btnColorSelectionsE.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				btnColorSelectionsE.setBackground(JColorChooser.showDialog(intFrame, "", btnColorSelectionsE.getBackground()));
-				state.getSelectionVisualizable().setEdgeSelectedColor(btnColorSelectionsE.getBackground());
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				btnColorSelectionsE.setBackground(JColorChooser.showDialog(
+						intFrame, "", btnColorSelectionsE.getBackground()));
+				state.getSelectionVisualizable().setEdgeSelectedColor(
+						btnColorSelectionsE.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL()
+						.recompose();
 				setVisible(true);
 			}
 		});
 		panel.add(btnColorSelectionsE);
-		
+
 		// selections (faces)
 		btnColorSelectionsF = new JButton();
-		btnColorSelectionsF.setBackground(state.getSelectionVisualizable().getFaceSelectedColor());
+		btnColorSelectionsF.setBackground(state.getSelectionVisualizable()
+				.getFaceSelectedColor());
 		btnColorSelectionsF.setBounds(130, 290, 100, 25);
 		btnColorSelectionsF.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				btnColorSelectionsF.setBackground(JColorChooser.showDialog(intFrame, "", btnColorSelectionsF.getBackground()));
-				state.getSelectionVisualizable().setFaceSelectedColor(btnColorSelectionsF.getBackground());
-				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				btnColorSelectionsF.setBackground(JColorChooser.showDialog(
+						intFrame, "", btnColorSelectionsF.getBackground()));
+				state.getSelectionVisualizable().setFaceSelectedColor(
+						btnColorSelectionsF.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL()
+						.recompose();
 				setVisible(true);
 			}
 		});
 		panel.add(btnColorSelectionsF);
 
+	}
+
+	/**
+	 * The constructor initializes this dialog if the model has not faces.
+	 */
+	private void initComponents2() {
+		Image ico = Toolkit
+				.getDefaultToolkit()
+				.getImage(
+						ClassLoader
+								.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);
+
+		this.setSize(new Dimension(253, 273));
+		this.setPreferredSize(new Dimension(253, 273));
+		this.setMaximumSize(new Dimension(253, 273));
+		this.setMinimumSize(new Dimension(253, 273));
+
+		this.setResizable(false);
+		this.setTitle(bundle.getString("dlgCSTitle"));
+		this.setLocationRelativeTo(this.intFrame.getOwner());
+		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+
+		getContentPane().setLayout(null);
+
+		panel = new JPanel();
+		panel.setLayout(null);
+		panel.setBorder(BorderFactory.createTitledBorder(null,
+				bundle.getString("dlgCSElements"),
+				TitledBorder.DEFAULT_JUSTIFICATION,
+				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panel.setBounds(5, 5, 240, 235);
+		getContentPane().add(panel);
+
+		// ------- labels ------- //
+		// vertices
+		labelColorVertices = new JLabel();
+		labelColorVertices.setText(bundle.getString("dlgCSVertices"));
+		labelColorVertices.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(labelColorVertices);
+		labelColorVertices.setBounds(10, 20, 120, 25);
+
+		// control points
+		labelColorCtrlPts = new JLabel();
+		labelColorCtrlPts.setText(bundle.getString("dlgCSCtrl"));
+		labelColorCtrlPts.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(labelColorCtrlPts);
+		labelColorCtrlPts.setBounds(10, 50, 120, 25);
+
+		// edges
+		labelColorEdges = new JLabel();
+		labelColorEdges.setText(bundle.getString("dlgCSEdges"));
+		labelColorEdges.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(labelColorEdges);
+		labelColorEdges.setBounds(10, 80, 120, 25);
+
+		// drawing area
+		labelColorDrawingArea = new JLabel();
+		labelColorDrawingArea.setText(bundle.getString("dlgCSDA"));
+		labelColorDrawingArea.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(labelColorDrawingArea);
+		labelColorDrawingArea.setBounds(10, 110, 120, 25);
+
+		// grid
+		labelColorGrid = new JLabel();
+		labelColorGrid.setText(bundle.getString("dlgCSGrid"));
+		labelColorGrid.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(labelColorGrid);
+		labelColorGrid.setBounds(10, 140, 120, 25);
+
+		// selections (vertices)
+		labelColorSelectionsV = new JLabel();
+		labelColorSelectionsV.setText(bundle.getString("dlgCSSelV"));
+		labelColorSelectionsV.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(labelColorSelectionsV);
+		labelColorSelectionsV.setBounds(10, 170, 120, 25);
+
+		// selections (edges)
+		labelColorSelectionsE = new JLabel();
+		labelColorSelectionsE.setText(bundle.getString("dlgCSSelE"));
+		labelColorSelectionsE.setFont(new Font("Arial", Font.PLAIN, 11));
+		panel.add(labelColorSelectionsE);
+		labelColorSelectionsE.setBounds(10, 200, 120, 25);
+
+		// ------- buttons ------- //
+		// vertices
+		btnColorVertices = new JButton();
+		btnColorVertices
+				.setBackground(state.getVertexVisualizable().getColor());
+		btnColorVertices.setBounds(130, 20, 100, 25);
+		btnColorVertices.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				btnColorVertices.setBackground(JColorChooser.showDialog(
+						intFrame, "", btnColorVertices.getBackground()));
+				state.getVertexVisualizable().setColor(
+						btnColorVertices.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL()
+						.recompose();
+				setVisible(true);
+			}
+		});
+		panel.add(btnColorVertices);
+
+		// control points
+		btnColorCtrlPts = new JButton();
+		btnColorCtrlPts.setBackground(state.getVertexVisualizable()
+				.getCtrlPtsColor());
+		btnColorCtrlPts.setBounds(130, 50, 100, 25);
+		btnColorCtrlPts.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				btnColorCtrlPts.setBackground(JColorChooser.showDialog(
+						intFrame, "", btnColorCtrlPts.getBackground()));
+				state.getVertexVisualizable().setCtrlPtsColor(
+						btnColorCtrlPts.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL()
+						.recompose();
+				setVisible(true);
+			}
+		});
+		panel.add(btnColorCtrlPts);
+
+		// edges
+		btnColorEdges = new JButton();
+		btnColorEdges.setBackground(state.getEdgeVisualizable().getColor());
+		btnColorEdges.setBounds(130, 80, 100, 25);
+		btnColorEdges.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				btnColorEdges.setBackground(JColorChooser.showDialog(intFrame,
+						"", btnColorEdges.getBackground()));
+				state.getEdgeVisualizable().setColor(
+						btnColorEdges.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL()
+						.recompose();
+				setVisible(true);
+			}
+		});
+		panel.add(btnColorEdges);
+
+		// drawing area
+		btnColorDrawingArea = new JButton();
+		btnColorDrawingArea.setBackground(state.getBgcolor());
+		btnColorDrawingArea.setBounds(130, 110, 100, 25);
+		btnColorDrawingArea.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				btnColorDrawingArea.setBackground(JColorChooser.showDialog(
+						intFrame, "", btnColorDrawingArea.getBackground()));
+				state.setBgcolor(btnColorDrawingArea.getBackground());
+				state.setLimitsHasChanged(true);
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL()
+						.recompose();
+				setVisible(true);
+			}
+		});
+		panel.add(btnColorDrawingArea);
+
+		// grid
+		btnColorGrid = new JButton();
+		btnColorGrid.setBackground(state.getGridColor());
+		btnColorGrid.setBounds(130, 140, 100, 25);
+		btnColorGrid.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				btnColorGrid.setBackground(JColorChooser.showDialog(intFrame,
+						"", btnColorGrid.getBackground()));
+				state.setGridColor(btnColorGrid.getBackground());
+				state.setLimitsHasChanged(true);
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL()
+						.recompose();
+				setVisible(true);
+			}
+		});
+		panel.add(btnColorGrid);
+
+		// selections (vertices)
+		btnColorSelectionsV = new JButton();
+		btnColorSelectionsV.setBackground(state.getSelectionVisualizable()
+				.getVertexSelectedColor());
+		btnColorSelectionsV.setBounds(130, 170, 100, 25);
+		btnColorSelectionsV.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				btnColorSelectionsV.setBackground(JColorChooser.showDialog(
+						intFrame, "", btnColorSelectionsV.getBackground()));
+				state.getSelectionVisualizable().setVertexSelectedColor(
+						btnColorSelectionsV.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL()
+						.recompose();
+				setVisible(true);
+			}
+		});
+		panel.add(btnColorSelectionsV);
+
+		// selections (edges)
+		btnColorSelectionsE = new JButton();
+		btnColorSelectionsE.setBackground(state.getSelectionVisualizable()
+				.getEdgeSelectedColor());
+		btnColorSelectionsE.setBounds(130, 200, 100, 25);
+		btnColorSelectionsE.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				btnColorSelectionsE.setBackground(JColorChooser.showDialog(
+						intFrame, "", btnColorSelectionsE.getBackground()));
+				state.getSelectionVisualizable().setEdgeSelectedColor(
+						btnColorSelectionsE.getBackground());
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL()
+						.recompose();
+				setVisible(true);
+			}
+		});
+		panel.add(btnColorSelectionsE);
 	}
 }

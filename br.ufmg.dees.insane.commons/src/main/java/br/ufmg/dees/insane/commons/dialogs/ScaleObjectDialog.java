@@ -40,6 +40,7 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
@@ -102,7 +103,8 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 	// array lists
 	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
 	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
-	
+	private ArrayList<Vertex> alreadyMoveds = new ArrayList<Vertex>();
+
 	private double sX = 1.0;
 	private double sY = 1.0;
 	private double sZ = 1.0;
@@ -110,7 +112,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 	private double cY = 0.0;
 	private double cZ = 0.0;
 
-// *****************************************************************************************************************************************
+	// *****************************************************************************************************************************************
 
 	/**
 	 * The Constructor method for this class.
@@ -127,7 +129,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		initComponents();
 	}
 
-// *****************************************************************************************************************************************
+	// *****************************************************************************************************************************************
 
 	/**
 	 * Initializes the components of the dialog.
@@ -149,7 +151,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 
 		getContentPane().setLayout(null);
 
-// *****************************************************************************************************************************************
+		// *****************************************************************************************************************************************
 
 		// initializing all the variables
 		labelSx = new JLabel();
@@ -171,20 +173,16 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		panelBasePoint = new JPanel();
 
 		verticesList = controller.getSelectedVerticesList();
-		for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
-			if (controller.getSelectedEdgesList().get(i).getShapeCurve() != null) {
-				edgesList.add(controller.getSelectedEdgesList().get(i));
-			}
-		}
+		edgesList = controller.getSelectedEdgesList();
 
-// *****************************************************************************************************************************************
+		// *****************************************************************************************************************************************
 
 		// panel scale factor
 		panelScaleFactor.setLayout(null);
 		panelScaleFactor.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSOScaleFactor"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelScaleFactor.setBounds(5, 5, 230, 80);
 		getContentPane().add(panelScaleFactor);
-		
+
 		// check box uniform scale
 		checkBoxUniformScale.setText(bundle.getString("dlgSOUniform"));
 		checkBoxUniformScale.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -193,7 +191,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		checkBoxUniformScale.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-			
+
 				if (checkBoxUniformScale.isSelected()) {
 					labelSy.setEnabled(false);
 					fieldSy.setEnabled(false);
@@ -217,8 +215,8 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 				}
 			}
 		});
-		
-				// label Sx
+
+		// label Sx
 		labelSx.setText("Sx =");
 		labelSx.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelScaleFactor.add(labelSx);
@@ -229,7 +227,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		fieldSx.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelScaleFactor.add(fieldSx);
 		fieldSx.setBounds(40, 45, 30, 25);
-		
+
 		// label Sy
 		labelSy.setText("Sy =");
 		labelSy.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -241,7 +239,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		fieldSy.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelScaleFactor.add(fieldSy);
 		fieldSy.setBounds(110, 45, 30, 25);
-		
+
 		// label Sz
 		labelSz.setText("Sz =");
 		labelSz.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -253,8 +251,8 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		fieldSz.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelScaleFactor.add(fieldSz);
 		fieldSz.setBounds(180, 45, 30, 25);
-		
-// *****************************************************************************************************************************************
+
+		// *****************************************************************************************************************************************
 
 		// panel base point
 		panelBasePoint.setLayout(null);
@@ -273,7 +271,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		fieldX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelBasePoint.add(fieldX);
 		fieldX.setBounds(40, 15, 30, 25);
-		
+
 		// label Y
 		labelY.setText("Y =");
 		labelY.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -285,7 +283,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		fieldY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelBasePoint.add(fieldY);
 		fieldY.setBounds(110, 15, 30, 25);
-		
+
 		// label Z
 		labelZ.setText("Z =");
 		labelZ.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -298,7 +296,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		panelBasePoint.add(fieldZ);
 		fieldZ.setBounds(180, 15, 30, 25);
 
-// *****************************************************************************************************************************************
+		// *****************************************************************************************************************************************
 
 		// button ok
 		buttonOk = new JButton();
@@ -309,41 +307,65 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		buttonOk.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				
-				// scale factors
-				sX = Double.parseDouble(fieldSx.getText().trim());
-				if (checkBoxUniformScale.isSelected()) {
-					sY = sX;
-					sZ = sX;
-				} else {
-					sY = Double.parseDouble(fieldSy.getText().trim());
-					sZ = Double.parseDouble(fieldSz.getText().trim());
-				}
-				
-				// base point
-				cX = Double.parseDouble(fieldX.getText().trim());
-				cY = Double.parseDouble(fieldY.getText().trim());
-				cZ = Double.parseDouble(fieldZ.getText().trim());
-				
-				// scaling
-				for (int i = 0; i < edgesList.size(); i++) {
-					scaleEdge(edgesList.get(i));
-				}
-				for (int i = 0; i < verticesList.size(); i++) {
-					scaleVertex(verticesList.get(i));
-				}
-				
-				da.recompose();
-				da.display();
-				controller.deSelectAll();
-				close();
+				boolean aux = false;
+				try {
+					// scale factors
+					sX = Double.parseDouble(fieldSx.getText().trim());
+					if (checkBoxUniformScale.isSelected()) {
+						sY = sX;
+						sZ = sX;
+					} else {
+						sY = Double.parseDouble(fieldSy.getText().trim());
+						sZ = Double.parseDouble(fieldSz.getText().trim());
+					}
 
+					// base point
+					cX = Double.parseDouble(fieldX.getText().trim());
+					cY = Double.parseDouble(fieldY.getText().trim());
+					cZ = Double.parseDouble(fieldZ.getText().trim());
+
+					aux = true;
+				} catch (NumberFormatException nfe) {
+					aux = false;
+				}
+
+				if (aux) {
+					if ((sX > 0) & (sY > 0) & (sZ > 0)) {
+						// scaling
+						for (int i = 0; i < edgesList.size(); i++) {
+							scaleEdge(edgesList.get(i));
+						}
+						for (int i = 0; i < verticesList.size(); i++) {
+							scaleVertex(verticesList.get(i));
+						}
+						for (int i = 0; i < alreadyMoveds.size(); i++) {
+							alreadyMoveds.remove(i);
+						}
+
+						da.recompose();
+						da.display();
+						controller.deSelectAll();
+						close();
+					} else {
+						JOptionPane.showMessageDialog(
+								intFrame,
+								bundle.getString("dlgSOError1")
+								+ bundle.getString("dlgSOError2"),
+								bundle.getString("dlgSOError"), 2);
+					}
+				} else {
+					JOptionPane.showMessageDialog(
+							intFrame,
+							bundle.getString("dlgSOError1")
+							+ bundle.getString("dlgSOError2"),
+							bundle.getString("dlgSOError"), 2);
+				}
 			}
 		});
 
 		// close button
 		buttonCancel = new JButton();
-		buttonCancel.setText(bundle.getString("dlgCancel"));
+		buttonCancel.setText(bundle.getString("dlgClose"));
 		buttonCancel.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(buttonCancel);
 		buttonCancel.setBounds(140, 150, 80, 25);
@@ -356,7 +378,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 
 	} // end of initComponents
 
-// *****************************************************************************************************************************************
+	// *****************************************************************************************************************************************
 
 	/**
 	 * The method disposes this dialog.
@@ -370,25 +392,32 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 		// TODO Auto-generated method stub
 
 	}
-	
+
 	/**
 	 * This method moves the selected vertex to the new scaled position of the object.
 	 * @param v the vertex to move
 	 * @return the vertex moved
 	 */
 	private Vertex scaleVertex(Vertex v) {
-		double deltaX = v.getCoords().getX() - cX;
-		double deltaY = v.getCoords().getY() - cY;
-		double deltaZ = v.getCoords().getZ() - cZ;
-		
-		double x = sX * deltaX;
-		double y = sY * deltaY;
-		double z = sZ * deltaZ;
-		
-		IPoint3d coords = new IPoint3d(x, y, z);
-		
-		v.setCoords(coords);
-		
+		if (!alreadyMoveds.contains(v)) {
+			alreadyMoveds.add(v);
+			double deltaX = v.getCoords().getX() - cX;
+			double deltaY = v.getCoords().getY() - cY;
+			double deltaZ = v.getCoords().getZ() - cZ;
+
+			double x = sX * deltaX;
+			double y = sY * deltaY;
+			double z = sZ * deltaZ;
+			
+			x = x + cX;
+			y = y + cY;
+			z = z + cZ;
+
+			IPoint3d coords = new IPoint3d(x, y, z);
+
+			v.setCoords(coords);
+		}
+
 		return v;
 	}
 
@@ -398,8 +427,15 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 	 */
 	private void scaleEdge(Edge e) {
 		Curve curve = e.getShapeCurve();
+
+		if (curve == null) {
+			// move the start point
+			scaleVertex(e.getVStart());
 		
-		if (curve instanceof Circle) {
+			// move the end point
+			scaleVertex(e.getVEnd());
+		
+		} else if (curve instanceof Circle) {
 			// move the center point
 			Vertex center = this.scaleVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
 			verticesList.remove((Vertex) center);
@@ -459,7 +495,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 			((CubicCurve) e.getShapeCurve()).setPEnd(end.getCoords());
 			// redo the cubic curve
 			((CubicCurve) e.getShapeCurve()).discrete();
-		}
+		}		
 	}
-	
+
 } // end

@@ -29,13 +29,14 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 
 /**
- * A command to add circles.
+ * A command to add quadratic curves.
  * @author Vilela, Carlos Henrique Belem
  * @since 18 dez 2008
  */
 public class DrawQuadCommand implements Command {
 
 	private InternalInterface	intFrame;
+	private boolean hasFaces;
 
 // *****************************************************************************
 
@@ -47,9 +48,11 @@ public class DrawQuadCommand implements Command {
 	 * 
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public DrawQuadCommand(InternalInterface parent) {
+	public DrawQuadCommand(InternalInterface parent, boolean hasFaces) {
 		this.intFrame = parent;
+		this.hasFaces = hasFaces;
 	}
 
 // ***************************************************************************
@@ -62,7 +65,7 @@ public class DrawQuadCommand implements Command {
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
 		if (intFrame.isKeyboardOn()) {
-			new DrawQuadKeyboardCommand(intFrame).execute();
+			new DrawQuadKeyboardCommand(intFrame, hasFaces).execute();
 		} else {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new DrawQuadMouseCommand(intFrame));
 		}

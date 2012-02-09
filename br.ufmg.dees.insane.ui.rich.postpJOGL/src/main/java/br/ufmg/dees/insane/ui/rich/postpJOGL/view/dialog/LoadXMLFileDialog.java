@@ -776,6 +776,8 @@ public final class LoadXMLFileDialog extends JDialog {
 			intFrame.setModel(((StepPostp) postpModel.getModelList().get(0)).getModel());
 			intFrame.setTitle(postpModel.getLabel());
 			owner.addInternalFrame(intFrame);
+			owner.getItemSave().setVisible(true);
+			owner.getItemSaveAs().setVisible(true);
 			intFrame.toFront();
 
 			loadDialog.dispose();
@@ -942,6 +944,8 @@ public final class LoadXMLFileDialog extends JDialog {
 			intFrame.setModel(((StepPostp) postpModel.getModelList().get(0)).getModel());
 			intFrame.setTitle(postpModel.getLabel());
 			owner.addInternalFrame(intFrame);
+			owner.getItemSave().setVisible(true);
+			owner.getItemSaveAs().setVisible(true);
 			intFrame.toFront();
 
 			loadDialog.dispose();

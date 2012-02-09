@@ -40,15 +40,18 @@ public class ObjectsInfoCommand implements Command {
 	private InternalInterface	intFrame;
 	private ControllerJOGL		controller;
 	private DrawingAreaJOGL		da;
+	private boolean             hasFaces;
 
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceGeo
+	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
-	public ObjectsInfoCommand(InternalInterface parent) {
+	public ObjectsInfoCommand(InternalInterface parent, boolean hasFaces) {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
+		this.hasFaces = hasFaces;
 	}
 
 	/**
@@ -62,9 +65,9 @@ public class ObjectsInfoCommand implements Command {
 		da.removeAllCommands();
 
 		if (v && e && f) {
-			new ObjectsInfoNoneSelectedCommand(intFrame).execute();
+			new ObjectsInfoNoneSelectedCommand(intFrame, hasFaces).execute();
 		} else {
-			da.setClickedCommand(new ObjectsInfoSelectedCommand(intFrame));
+			new ObjectsInfoSelectedCommand(intFrame, hasFaces);
 		}
 
 		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));

@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -32,7 +33,6 @@ import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
@@ -66,36 +66,180 @@ public class ShowDistanceBetweenVerticesCommand implements Command {
 	 */
 	public void execute() {
 		boolean v = controller.getSelectedVerticesList().size() == 0;
-		boolean e = controller.getSelectedEdgesList().size() == 0;
-		boolean f = controller.getSelectedFacesList().size() == 0;
-		
+
 		da.removeAllCommands();
 
-		if (v && e && f) {
-			JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdSDMsg1"), "Info", 1);
+		if (v) {
+			new ShowDistanceBetweenVerticesNoneSelectedCommand(intFrame).execute();
 		} else {
-			if ((!v && e && f) && (controller.getSelectedVerticesList().size() == 2)) {
+			if ((controller.getSelectedVerticesList().size() == 2)) {
 				NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-				numberFormat.setMaximumFractionDigits(3);
-				numberFormat.setMinimumFractionDigits(3);
-				
+				numberFormat.setMaximumFractionDigits(4);
+				numberFormat.setMinimumFractionDigits(4);
+
 				IPoint3d p1 = controller.getSelectedVerticesList().get(0).getCoords();
 				IPoint3d p2 = controller.getSelectedVerticesList().get(1).getCoords();
-				
+
 				double distX = Math.sqrt((p1.getX() - p2.getX()) * (p1.getX() - p2.getX()));
 				double distY = Math.sqrt((p1.getY() - p2.getY()) * (p1.getY() - p2.getY()));
 				double distZ = Math.sqrt((p1.getZ() - p2.getZ()) * (p1.getZ() - p2.getZ()));
 				double dist = Math.sqrt(distX * distX + distY * distY + distZ * distZ);
+
+				String dist1, dist2, dist3, dist4;
+				dist1 = "";
+				dist2 = "";
+				dist3 = "";
+				dist4 = "";
+				if (distX < 0.001) {
+					if (distX == 0) {
+						dist1 = "0.000";
+					} else {
+						double d = distX;
+						Integer p = 0;
+						while (d < 1) {
+							p = p + 1;
+							d = d * 10;
+						}
+						DecimalFormat fmt1 = new DecimalFormat("0.0000");
+						String string1 = fmt1.format(d);  
+						String[] part1 = string1.split("[,]");    
+						dist1 = part1[0] + "." + part1[1] + "E-" + p;
+					}
+				}
+				if (distY < 0.001) {
+					if (distY == 0) {
+						dist2 = "0.0000";
+					} else {
+						double d = distY;
+						Integer p = 0;
+						while (d < 1) {
+							p = p + 1;
+							d = d * 10;
+						}
+						DecimalFormat fmt1 = new DecimalFormat("0.0000");
+						String string1 = fmt1.format(d);  
+						String[] part1 = string1.split("[,]");    
+						dist2 = part1[0] + "." + part1[1] + "E-" + p;
+					}
+				}
+				if (distZ < 0.001) {
+					if (distZ == 0) {
+						dist3 = "0.0000";
+					} else {
+						double d = distZ;
+						Integer p = 0;
+						while (d < 1) {
+							p = p + 1;
+							d = d * 10;
+						}
+						DecimalFormat fmt1 = new DecimalFormat("0.0000");
+						String string1 = fmt1.format(d);  
+						String[] part1 = string1.split("[,]");    
+						dist3 = part1[0] + "." + part1[1] + "E-" + p;
+					}
+				}
+				if (dist < 0.001) {
+					if (dist == 0) {
+						dist4 = "0.0000";
+					} else {
+						double d = dist;
+						Integer p = 0;
+						while (d < 1) {
+							p = p + 1;
+							d = d * 10;
+						}
+						DecimalFormat fmt1 = new DecimalFormat("0.0000");
+						String string1 = fmt1.format(d);  
+						String[] part1 = string1.split("[,]");    
+						dist4 = part1[0] + "." + part1[1] + "E-" + p;
+					}
+				}
+
+				if (distX > 100) {
+					double d = distX;
+					Integer p = 0;
+					while (d > 10) {
+						p = p + 1;
+						d = d / 10;
+					}
+					DecimalFormat fmt1 = new DecimalFormat("0.0000");
+					String string1 = fmt1.format(d);  
+					String[] part1 = string1.split("[,]");    
+					dist1 = part1[0] + "." + part1[1] + "E" + p;
+				}
+				if (distY > 100) {
+					double d = distY;
+					Integer p = 0;
+					while (d > 10) {
+						p = p + 1;
+						d = d / 10;
+					}
+					DecimalFormat fmt1 = new DecimalFormat("0.0000");
+					String string1 = fmt1.format(d);  
+					String[] part1 = string1.split("[,]");    
+					dist2 = part1[0] + "." + part1[1] + "E" + p;
+				}
+				if (distZ > 100) {
+					double d = distZ;
+					Integer p = 0;
+					while (d > 10) {
+						p = p + 1;
+						d = d / 10;
+					}
+					DecimalFormat fmt1 = new DecimalFormat("0.0000");
+					String string1 = fmt1.format(d);  
+					String[] part1 = string1.split("[,]");    
+					dist3 = part1[0] + "." + part1[1] + "E" + p;
+				}
+				if (dist > 100) {
+					double d = dist;
+					Integer p = 0;
+					while (d > 10) {
+						p = p + 1;
+						d = d / 10;
+					}
+					DecimalFormat fmt1 = new DecimalFormat("0.0000");
+					String string1 = fmt1.format(d);  
+					String[] part1 = string1.split("[,]");    
+					dist4 = part1[0] + "." + part1[1] + "E" + p;
+				}
 				
-				String message = bundle.getString("cmdSDMsg2");
-				message += "X: " + numberFormat.format(distX) + "          Y: " + numberFormat.format(distY)
-						+ "          Z: " + numberFormat.format(distZ) + "\n";
-				message += bundle.getString("cmdSDMsg3") + numberFormat.format(dist);
-				
-				((InsaneInterface) intFrame.getOwner()).getStatusBar().setText(message);
-				((InsaneInterface) intFrame.getOwner()).getStatusBar().repaint();
+				if ((distX <= 100) & (distX >= 0.001)) {
+					DecimalFormat fmt1 = new DecimalFormat("0.0000");
+					String string1 = fmt1.format(distX);  
+					String[] part1 = string1.split("[,]");    
+					dist1 = part1[0] + "." + part1[1];
+				}
+				if ((distY <= 100) & (distY >= 0.001)) {
+					DecimalFormat fmt1 = new DecimalFormat("0.0000");
+					String string1 = fmt1.format(distY);  
+					String[] part1 = string1.split("[,]");    
+					dist2 = part1[0] + "." + part1[1];
+				}
+				if ((distZ <= 100) & (distZ >= 0.001)) {
+					DecimalFormat fmt1 = new DecimalFormat("0.0000");
+					String string1 = fmt1.format(distZ);  
+					String[] part1 = string1.split("[,]");    
+					dist3 = part1[0] + "." + part1[1];
+				}
+				if ((dist <= 100) & (dist >= 0.001)) {
+					DecimalFormat fmt1 = new DecimalFormat("0.0000");
+					String string1 = fmt1.format(dist);  
+					String[] part1 = string1.split("[,]");    
+					dist4 = part1[0] + "." + part1[1];
+				}
+
+				JOptionPane.showMessageDialog(
+						intFrame,
+						bundle.getString("cmdSDMsg2") 
+						+ "  X: " + dist1
+						+ "      Y: " + dist2
+						+ "      Z: " + dist3
+						+ "  \n" + bundle.getString("cmdSDMsg3")
+						+ dist4,
+						bundle.getString("cmdSDMsg3"), 2);
 			} else {
-				JOptionPane.showMessageDialog(intFrame, bundle.getString("cmdSDMsg4"), "Info", 1);
+				new ShowDistanceBetweenVerticesNoneSelectedCommand(intFrame).execute2();
 			}
 		}
 

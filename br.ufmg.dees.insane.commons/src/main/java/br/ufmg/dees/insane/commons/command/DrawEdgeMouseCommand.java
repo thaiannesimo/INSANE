@@ -81,9 +81,9 @@ public class DrawEdgeMouseCommand implements Command {
 		if ((v1 != null) && (v2 != null)) {
 			makeEdge();
 		}
-		
+
 		controller.deSelectAll();
-		
+
 	}
 
 	/**
@@ -93,28 +93,28 @@ public class DrawEdgeMouseCommand implements Command {
 	private void getVertex() {
 		point = new IPoint3d(da.getWorldPoint());
 		controller.select(point);
-		
+
 		if (!controller.getSelectedVerticesList().isEmpty()) {
-			
+
 			point = controller.getSelectedVerticesList().get(0).getCoords();
-			
+
 			//if Z is locked, get its value;
 			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 				point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 			}
-			
+
 		} else {
-			
+
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 				opMVFS.addVertex(point);
 				Vertex v = dataStructure.getVertex(point);
-				
+
 				//if Z is locked, get its value;
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
-				
+
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
@@ -124,7 +124,7 @@ public class DrawEdgeMouseCommand implements Command {
 						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 					}	
 				}
-			
+
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
 				Vertex v = dataStructure.getVertex(point);
@@ -133,14 +133,14 @@ public class DrawEdgeMouseCommand implements Command {
 				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 				}
-				
+
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
 			}
 		}
 	}
-	
+
 	/**
 	 * Decides what to do, depending on the number of clicks.
 	 */
@@ -157,7 +157,7 @@ public class DrawEdgeMouseCommand implements Command {
 			da.setMovedCommand(pl);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDEMsg2"));
 		}
-		
+
 		if (clicks == 2) {
 			getVertex();
 			dataStructure.getVertex(point).setCtrlVertex(false);
@@ -171,32 +171,28 @@ public class DrawEdgeMouseCommand implements Command {
 		}
 
 	}
-	
+
 	/**
 	 * Makes a line connecting the two selected vertices.
 	 */
 	private void makeEdge() {
-		if (dataStructure.verifyEdge(v1, v2)) {
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(v1, v2);
-			controller.setDataStructure(dataStructure);
-			da.recompose();
-			da.display();
-		} else {
-			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
-		}
-		
+		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		opME.addEdge(v1, v2);
+		controller.setDataStructure(dataStructure);
+		da.recompose();
+		da.display();
+
 		clicks = 0;
 	}
 
 	/** The undo method. */
 	public void undo() {
-		
+
 	}
 
 	/** The redo method. */
 	public void redo() {
-		
+
 	}
-	
+
 }

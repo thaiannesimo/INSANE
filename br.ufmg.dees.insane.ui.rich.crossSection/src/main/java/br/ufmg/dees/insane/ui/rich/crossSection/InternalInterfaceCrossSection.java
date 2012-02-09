@@ -419,7 +419,7 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command cmdSelectAllEdges = new SelectAllEdgesCommand(this);
 	private Command cmdSelectAllVertices = new SelectAllVerticesCommand(this);
 	private Command cmdSelectAll = new SelectAllCommand(this);
-	private Command cmdDelete = new RemoveObjectsCommand(this);
+	private Command cmdDelete = new RemoveObjectsCommand(this, true);
 
 	// Command Show
 	private Command cdmShowVertices = new ShowVerticesCommand(this);
@@ -437,14 +437,14 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 
 	// Command draw
 
-	private Command addcmdDrawMultiline = new DrawMultilineCommand(this);
+	private Command addcmdDrawMultiline = new DrawMultilineCommand(this, true);
 	private Command cmdDrawCircularFace = new DrawFaceCirCommand(this);
 	private Command cmdDrawEdge = new DrawEdgeCommand(this);
 	private Command cmdDrawRectangularFace = new DrawFaceRecCommand(this);
 	private Command cmdDrawVertex = new DrawVertexCommand(this);
-	private Command cmdDrawQuadCurve = new DrawQuadCommand(this);
-	private Command cmdDrawCubicCurve = new DrawCubicCommand(this);
-	private Command cmdDrawArc = new DrawArcCommand(this);
+	private Command cmdDrawQuadCurve = new DrawQuadCommand(this, true);
+	private Command cmdDrawCubicCurve = new DrawCubicCommand(this, true);
+	private Command cmdDrawArc = new DrawArcCommand(this, true);
 
 	private Command cmdDrawRegion = new DrawRegionCommand(this);
 
@@ -453,8 +453,8 @@ public class InternalInterfaceCrossSection extends InsaneInternalInterface imple
 	private Command cmdMakeCircularHole = new MakeCircularHoleCommand(this);
 	
 	// Modify Commands
-	private Command cmdCopyObj = new CopyObjectsCommand(this);
-	private Command cmdMoveObj = new MoveObjectsCommand(this);
+	private Command cmdCopyObj = new CopyObjectsCommand(this, true);
+	private Command cmdMoveObj = new MoveObjectsCommand(this, true);
 	private Command cmdMirror = new MirrorObjectCommand(this);
 	private Command cmdRotate = new RotateObjectCommand(this);
 	private Command cmdScale = new ScaleObjectCommand(this);

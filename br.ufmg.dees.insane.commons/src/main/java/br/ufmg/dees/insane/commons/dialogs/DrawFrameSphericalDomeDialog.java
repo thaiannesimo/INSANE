@@ -74,6 +74,7 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 	private JLabel labelRaySize;
 	private JLabel labelSubTropic;
 	private JLabel labelSubMeridian;
+	private JLabel warning;
 
 	// fields
 	private DecimalField fieldVCoordX;
@@ -158,7 +159,7 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 
 		// label vertex coordinate X
 		labelVCoordX = new JLabel();
-		labelVCoordX.setText(bundle.getString("dlgCoordX"));
+		labelVCoordX.setText(bundle.getString("dlgCoordX2"));
 		labelVCoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex.add(labelVCoordX);
 		labelVCoordX.setBounds(10, 15, 65, 25);
@@ -172,7 +173,7 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 
 		// label vertex coordinate Y
 		labelVCoordY = new JLabel();
-		labelVCoordY.setText(bundle.getString("dlgCoordY"));
+		labelVCoordY.setText(bundle.getString("dlgCoordY2"));
 		labelVCoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex.add(labelVCoordY);
 		labelVCoordY.setBounds(10, 40, 65, 25);
@@ -186,7 +187,7 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 
 		// label vertex coordinate Z
 		labelVCoordZ = new JLabel();
-		labelVCoordZ.setText(bundle.getString("dlgCoordZ"));
+		labelVCoordZ.setText(bundle.getString("dlgCoordZ2"));
 		labelVCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex.add(labelVCoordZ);
 		labelVCoordZ.setBounds(10, 65, 65, 25);
@@ -342,6 +343,7 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 				}				
 			}
 		});
+		getRootPane().setDefaultButton(okButton);
 
 		// close button
 		closeButton = new JButton();
@@ -357,6 +359,13 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 			}
 		});
 
+		// warnings
+		warning = new JLabel();
+		warning.setText(bundle.getString("dlgDSDWMsg"));
+		warning.setFont(new Font("Arial", Font.ITALIC, 9));
+		getContentPane().add(warning);
+		warning.setBounds(5, 205, 300, 25);
+
 	} //end of initComponents
 
 
@@ -371,6 +380,11 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 		}else{
 			coefZ = -1;
 		}
+		
+		dataStructure.getPlanarSubdivision().getEdgeList()
+		.clear();
+		dataStructure.getPlanarSubdivision().getVertexList()
+		.clear();
 
 		//Create the top vertex(in order to make the planar subdivision before the loop)
 		IPoint3d topCoords = new IPoint3d(vCoords.getX(), vCoords.getY(), vCoords.getZ() + ray*coefZ);
