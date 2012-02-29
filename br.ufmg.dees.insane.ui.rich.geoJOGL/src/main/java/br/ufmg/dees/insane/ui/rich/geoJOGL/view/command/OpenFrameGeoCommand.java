@@ -115,7 +115,7 @@ public class OpenFrameGeoCommand implements Command {
 					FramedStaticLinearInternalInterfaceGeoJOGL intFrame = new FramedStaticLinearInternalInterfaceGeoJOGL();
 					intFrame.validate();
 					((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
-					((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
+					//((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 					intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + dataStructure.getId());
 					parent.getOwner().addInternalFrame(intFrame);
 					intFrame.toFront();

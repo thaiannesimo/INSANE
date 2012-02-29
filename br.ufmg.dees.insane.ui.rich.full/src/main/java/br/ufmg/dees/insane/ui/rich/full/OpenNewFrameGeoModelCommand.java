@@ -157,8 +157,8 @@ public class OpenNewFrameGeoModelCommand implements Command {
 						intFrame.validate();
 						((IViewJOGL) intFrame.getView()).getControllerJOGL()
 						.setDataStructure(dataStructure);
-						((IViewJOGL) intFrame.getView()).setViewStateJOGL(file
-								.getViewState());
+						//((IViewJOGL) intFrame.getView()).setViewStateJOGL(file
+						//		.getViewState());
 						intFrame.toFront();
 						intFrame.getView().getControllerJOGL().fit();
 						frame.getItemSave().setVisible(true);
@@ -181,8 +181,8 @@ public class OpenNewFrameGeoModelCommand implements Command {
 						intFrame.validate();
 						((IViewJOGL) intFrame.getView()).getControllerJOGL()
 						.setDataStructure(dataStructure);
-						((IViewJOGL) intFrame.getView()).setViewStateJOGL(file
-								.getViewState());
+						//((IViewJOGL) intFrame.getView()).setViewStateJOGL(file
+						//		.getViewState());
 						intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + dataStructure.getId());
 						frame.addInternalFrame(intFrame);
 						frame.getItemSave().setVisible(true);

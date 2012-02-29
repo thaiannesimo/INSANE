@@ -42,7 +42,7 @@ public class GeoJOGLFile implements Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 	private HalfEdgeDataStructure dataStructure;
-	private GeoJOGLViewState viewState;
+	//private GeoJOGLViewState viewState;
 	
 	/**
 	 * The constructor.
@@ -51,7 +51,7 @@ public class GeoJOGLFile implements Serializable {
 	 */
 	public GeoJOGLFile(HalfEdgeDataStructure dataStructure, GeoJOGLViewState viewState) {
 		this.dataStructure = dataStructure;
-		this.viewState = viewState;
+		//this.viewState = viewState;
 	}
 	
 	/**
@@ -67,17 +67,17 @@ public class GeoJOGLFile implements Serializable {
 		this.dataStructure = dataStructure;
 	}
 	
-	/**
-	 * @return the viewState
-	 */
-	public GeoJOGLViewState getViewState() {
-		return viewState;
-	}
-	/**
-	 * @param viewState the viewState to set
-	 */
-	public void setViewState(GeoJOGLViewState viewState) {
-		this.viewState = viewState;
-	}
+//	/**
+//	 * @return the viewState
+//	 */
+//	public GeoJOGLViewState getViewState() {
+//		return viewState;
+//	}
+//	/**
+//	 * @param viewState the viewState to set
+//	 */
+//	public void setViewState(GeoJOGLViewState viewState) {
+//		this.viewState = viewState;
+//	}
 
 }

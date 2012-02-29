@@ -220,7 +220,7 @@ public class OpenCommand implements Command {
 				intFrame.setModelName(modelName);
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
-				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
+				//((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				parent.addInternalFrame(intFrame);
 				parent.getItemSave().setVisible(true);
 				parent.getItemSaveAs().setVisible(true);
@@ -237,7 +237,7 @@ public class OpenCommand implements Command {
 				intFrame.setModelName(modelName);
 				intFrame.validate();
 				((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
-				((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
+				//((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
 				intFrame.setTitle(dataStructure.getId());
 				parent.getItemSave().setVisible(true);
 				parent.getItemSaveAs().setVisible(true);
