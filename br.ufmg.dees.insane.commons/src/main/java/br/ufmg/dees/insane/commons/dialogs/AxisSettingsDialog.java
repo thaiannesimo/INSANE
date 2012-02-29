@@ -182,7 +182,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener {
 
 		// ----------------------------------------------------------------------
 		// Buttons
-		Dimension dimButtons = new Dimension(85, 25);
+		Dimension dimButtons = new Dimension(95, 25);
 
 		btnOk = new JButton(bundle.getString("btnOk"));
 		this.setDimensionComponent(btnOk, dimButtons);

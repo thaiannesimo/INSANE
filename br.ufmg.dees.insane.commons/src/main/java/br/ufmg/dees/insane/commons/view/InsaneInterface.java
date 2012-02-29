@@ -119,7 +119,6 @@ public class InsaneInterface extends Interface {
 
 	// Menu FEM
 	private final JMenu menuFEM = new JMenu("FEM");
-	private final CmdMenu itemBeginModels = new CmdMenu("Begin Model");
 	private final JMenu menuStaticLinearAnalysis = new JMenu("Static Linear Analysis");
 	private final CmdMenu itemPlaneFrame = new CmdMenu("Plane Frame");
 
@@ -1144,12 +1143,7 @@ public class InsaneInterface extends Interface {
 	 * Makes the Help menu with its components.
 	 * @return The Help menu
 	 */
-	private JMenu initMenuFEM() {
-		itemBeginModels.removeListeners();
-		itemBeginModels.addActionListener(this);
-		menuFEM.add(itemBeginModels);
-		menuFEM.addSeparator();		
-		
+	private JMenu initMenuFEM() {	
 		menuStaticLinearAnalysis.add(itemPlaneFrame);
 		itemPlaneFrame.removeListeners();
 		itemPlaneFrame.addActionListener(this);
@@ -1237,14 +1231,6 @@ public class InsaneInterface extends Interface {
 		return itemClose;
 	}
 	
-	/**
-	 * Returns the itemBeginModels CmdMenu.
-	 * @return the itemBeginModels CmdMenu
-	 */
-	public CmdMenu getItemBeginModels() {
-		return itemBeginModels;
-	}
-
 	/**
 	 * Returns the itemExit CmdMenu.
 	 * @return the itemExit CmdMenu

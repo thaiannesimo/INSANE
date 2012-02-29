@@ -62,11 +62,7 @@ public class ShowSelectionCommand implements Command {
 
 	/** {@inheritDoc} */
 
-	public void execute() {
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
-		
+	public void execute() {		
 		HalfEdgeDataStructure dataStructure = ((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure();		
 		
 		ArrayList<Vertex> selectedVList = ((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList();

@@ -1200,7 +1200,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					edgeVisualizable.setSelectable(eSelFINAL);
 					edgeVisualizable.setWidth(eWidthFINAL);
 					vertexVisualizable.setCtrlPtsOn(eControlFINAL);
-					edgeVisualizable.setFontOpenGL(eFontSizeFINAL);
+					edgeVisualizable.setFontOpenGL(eFontSize);
 					edgeVisualizable.setColor(eColorUSFINAL);
 					selectionVisualizable.setEdgeSelectedColor(eColorSFINAL);
 					
@@ -1254,7 +1254,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 						edgeV.setSelectable(eSel);
 						edgeV.setWidth(eWidth);
 						vertV.setCtrlPtsOn(eControl);
-						edgeV.setFontOpenGL(eFontSize);
+						edgeV.setFontOpenGL(eFontSizeFINAL);
 						edgeV.setColor(eColorUS);
 						seleV.setEdgeSelectedColor(eColorS);
 						

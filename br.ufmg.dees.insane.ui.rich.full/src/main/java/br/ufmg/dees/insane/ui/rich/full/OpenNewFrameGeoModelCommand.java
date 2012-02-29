@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.FramedStaticLinearInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
+import br.ufmg.dees.insane.ui.rich.full.NewJOGLFrameModelCommand;
 
 /**
  * @author jale
@@ -58,6 +59,9 @@ public class OpenNewFrameGeoModelCommand implements Command {
 	private JFileChooser fileChooser;
 	private ResourceBundle bundle;
 
+	private NewStartMenuDialog dialog;
+	private boolean hasDialog;
+
 	/**
 	 * @param parent
 	 *            The InternalInterface
@@ -66,6 +70,20 @@ public class OpenNewFrameGeoModelCommand implements Command {
 		this.frame = parent;
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 	}
+
+	/**
+	 * @param parent
+	 *            The InternalInterface
+	 * @param dialog
+	 *            The NewStartMenuDialog
+	 */
+	public OpenNewFrameGeoModelCommand(InsaneInterface parent, NewStartMenuDialog dialog) {
+		this.frame = parent;
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+		this.dialog = dialog;
+		this.hasDialog = true;
+	}
+
 
 	/**
 	 * Makes the model.
@@ -129,6 +147,9 @@ public class OpenNewFrameGeoModelCommand implements Command {
 							.replaceAll(".igeo", ""));
 
 					if (ModelList.getModelList().containsKey(dataStructure.getId())) {
+						if (hasDialog) {
+							this.dialog.dispose();
+						}
 						ModelList.getModelList().remove(dataStructure.getId());
 						ModelList.getModelList().put(dataStructure.getId(),
 								dataStructure);
@@ -143,13 +164,15 @@ public class OpenNewFrameGeoModelCommand implements Command {
 						frame.getItemSave().setVisible(true);
 						frame.getItemSaveAs().setVisible(true);
 						intFrame.setPath(path);
-						frame.getItemNew().setCommand(new NewJOGLFrameModelCommand(frame));
+						//frame.getItemNew().setCommand(new NewJOGLFrameModelCommand(frame));
 
 						String message = "A model with same name was found and overrided!";
 						JOptionPane.showMessageDialog(intFrame.getOwner(), message,
 								"Warning", JOptionPane.INFORMATION_MESSAGE);
-
 					} else {
+						if (hasDialog) {
+							this.dialog.dispose();
+						}
 						dataStructure.setId(fileChooser.getSelectedFile().getName()
 								.replaceAll(".igeo", ""));
 						ModelList.getModelList().put(dataStructure.getId(),
@@ -165,7 +188,7 @@ public class OpenNewFrameGeoModelCommand implements Command {
 						frame.getItemSave().setVisible(true);
 						frame.getItemSaveAs().setVisible(true);
 						intFrame.setPath(path);
-						frame.getItemNew().setCommand(new NewJOGLFrameModelCommand(frame));
+						//frame.getItemNew().setCommand(new NewJOGLFrameModelCommand(frame));
 						intFrame.toFront();
 						((IViewJOGL) intFrame.getView()).getControllerJOGL().fit();
 					}
@@ -177,16 +200,22 @@ public class OpenNewFrameGeoModelCommand implements Command {
 				}
 
 			} else {
+				if (hasDialog) {
+					this.dialog.dispose();
+				}
 				frame.addInternalFrame(parent);
 				frame.getItemSave().setVisible(true);
 				frame.getItemSaveAs().setVisible(true);
-				frame.getItemNew().setCommand(new NewJOGLFrameModelCommand(frame));
+				//frame.getItemNew().setCommand(new NewJOGLFrameModelCommand(frame));
 
 				// Opening a dialog to set the limits.
 				DrawingAreaSettingsDialog dlg = new DrawingAreaSettingsDialog(
 						parent);
 				dlg.setVisible(true);
 				try {
+					if (hasDialog) {
+						this.dialog.dispose();
+					}
 					File modelFile = new File(path);
 					modelFile.mkdir();
 

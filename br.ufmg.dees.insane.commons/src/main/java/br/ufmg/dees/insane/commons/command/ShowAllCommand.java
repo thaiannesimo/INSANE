@@ -53,14 +53,14 @@ public class ShowAllCommand implements Command {
 	public void execute() {
 
 		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setLabelOn(true);
 
 		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setLabelOn(true);
 
 		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setLabelOn(true);
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setCoordsOn(true);
+		
+		((IViewJOGL) parent.getView()).getViewStateJOGL().getVertexVisualizable().getInvisibleList().clear();
+		((IViewJOGL) parent.getView()).getViewStateJOGL().getEdgeVisualizable().getInvisibleList().clear();
+		((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().getInvisibleList().clear();
 
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 

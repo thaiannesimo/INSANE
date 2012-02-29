@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.full;
 
+import java.awt.Dialog;
 import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -52,12 +53,25 @@ public class NewJOGLFrameModelCommand implements Command {
 	private InsaneInterface frame;
 	private JFileChooser fileChooser;
 	private ResourceBundle bundle;
+	private Dialog dialog;
+	private boolean hasDialog = false;
 
 	/**
 	 * @param parent The InternalInterface
 	 */
 	public NewJOGLFrameModelCommand(InsaneInterface parent) {
 		this.frame = parent;
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+	}
+	
+	/**
+	 * @param parent The InternalInterface
+	 * @param dlg The dialog that calls this command and will be closed
+	 */
+	public NewJOGLFrameModelCommand(InsaneInterface parent, Dialog dlg) {
+		this.frame = parent;
+		this.dialog = dlg;
+		this.hasDialog = true;
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 	}
 
@@ -103,6 +117,10 @@ public class NewJOGLFrameModelCommand implements Command {
 					// Opening a dialog to set the limits.
 					DrawingAreaSettingsDialog  dlg = new DrawingAreaSettingsDialog(intFrame);
 					dlg.setVisible(true);
+					
+					if (hasDialog) {
+						this.dialog.dispose();
+					}
 				}
 			} 
 		}

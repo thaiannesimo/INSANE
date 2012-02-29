@@ -61,11 +61,7 @@ public class HideSelectionCommand implements Command {
 
 	/** {@inheritDoc} */
 
-	public void execute() {
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setIsOn(true);
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
-		(((IViewJOGL) parent.getView()).getViewStateJOGL()).getVertexVisualizable().setIsOn(true);
-		
+	public void execute() {		
 		HalfEdgeDataStructure dataStructure = ((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure();		
 		
 		ArrayList<Vertex> selectedVList = ((IViewJOGL) parent.getView()).getControllerJOGL().getSelectedVerticesList();
@@ -96,11 +92,6 @@ public class HideSelectionCommand implements Command {
 		
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 		
-		ArrayList<Object> invisibleList = new ArrayList<Object>();
-		
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getVertexVisualizable().setInvisibleList(invisibleList);
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getEdgeVisualizable().setInvisibleList(invisibleList);
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getFaceVisualizable().setInvisibleList(invisibleList);
 		
 		
 	}

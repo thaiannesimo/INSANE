@@ -92,7 +92,7 @@ public class Insane {
 	 * @param frame the containing frame
 	 */
 	private void initMenuFileCommands(InsaneInterface frame) {
-		frame.getItemNew().setCommand(new NewJOGLModelCommand(frame));
+		frame.getItemNew().setCommand(new NewStartMenuCommand(frame));
 		frame.getItemOpen().setCommand(new OpenCommand(frame));
 		frame.getItemOpenGeometry().setCommand(new OpenGeoCommand(frame));
 		frame.getItemOpenMesh().setCommand(new OpenMeshCommand(frame));
@@ -113,6 +113,7 @@ public class Insane {
 	}
 
 	private void initMenuFEMCommands(InsaneInterface frame) {
+		frame.getItemPlaneFrame().setCommand(new PlaneFrameCommand(frame));
 		//frame.getItemBeginModels().setCommand(new NewStartMenuCommand(frame));
 		//frame.getItemPlaneFrame().setCommand(new PlaneFrameCommand(frame));
 	}
