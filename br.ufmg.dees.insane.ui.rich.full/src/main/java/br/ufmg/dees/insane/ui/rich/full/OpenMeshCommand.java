@@ -34,26 +34,12 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.InternalInterfaceDiscreteCrossSection;
-import br.ufmg.dees.insane.ui.rich.crossSection.controller.CrossSectionController;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionFile;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionFile;
-import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionView;
-import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionView;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.GeneralInternalInterfaceGeoJOGL;
-import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceUnidimensionalMesh;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesJOGLFile;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLFile;
 
 /**
