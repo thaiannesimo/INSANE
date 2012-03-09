@@ -37,8 +37,8 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.parser.ParserMeshToAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceFramedStaticLinearMesh;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceUnidimensionalMesh;
 

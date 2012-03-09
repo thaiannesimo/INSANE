@@ -47,58 +47,58 @@ public class UiRichMeshJOGL_pt extends ListResourceBundle {
 		// Commands
 		
 		//ElementsAttributesCommand
-		{"cmdElementAtt", "N\ufffdo existe nenhuma aresta!"},
+		{"cmdElementAtt", "N\u00e3o existe nenhuma aresta!"},
 					
 		//NodeAttributesCommand
-		{"cmdNodeAtt", "N\ufffdo existe nenhum v\ufffdrtice!"},
+		{"cmdNodeAtt", "N\u00e3o existe nenhum v\u00e9rtice!"},
 
 		//VerifyDataConsistence
-		{"cmdVerifyDataOk", "Os dados est\ufffdo corretos!"},
-		{"cmdVerifyDataProblem", "Os dados est\ufffdo incorretos!"},
+		{"cmdVerifyDataOk", "Os dados est\u00e3o corretos!"},
+		{"cmdVerifyDataProblem", "Os dados est\u00e3o incorretos!"},
 
 		//Dialogs
 		//ChooseCombinableDialog
-		{"dlgCombinableWarning", "Escolha outro tipo de combinable, o escolhido n\ufffdo \ufffd v\ufffdlido!"},
+		{"dlgCombinableWarning", "Escolha outro tipo de combinable, o escolhido n\u00e3o \u00e9 v\u00e1lido!"},
 		
 		//CreateNewConcLoadDialog
 		{"dlgCNCLTitle", "Carga Concentrada"},
-		{"dlgCNCLWarning", "Uma carga concentrada com o mesmo nome j\ufffd existe!"},
+		{"dlgCNCLWarning", "Uma carga concentrada com o mesmo nome j\u00e1 existe!"},
 		
 		//CreateNewLineLoadDialog
 		{"dlgCNLLTitle", "Carga Linear"},
-		{"dlgCNLLWarning", "Uma carga linear com o mesmo nome j\ufffd existe!"},
+		{"dlgCNLLWarning", "Uma carga linear com o mesmo nome j\u00e1 existe!"},
 
 		//CreateNewLoadCombinationDialog
-		{"dlgCNLCTitle", "Combina\ufffd\ufffdo de Cargas"},
-		{"dlgCNLCNewCombination", "< Nova Combina\ufffd\ufffdo >"},
+		{"dlgCNLCTitle", "Combina\u00e7\u00e3o de Cargas"},
+		{"dlgCNLCNewCombination", "< Nova Combina\u00e7\u00e3o >"},
 		{"dlgCNLCNoLoadCasesToShow", "Nenhum caso de carga para mostrar!"},
-		{"dlgCNLCWarning", "Uma combina\ufffd\ufffdo de carga com o mesmo nome j\ufffd existe!"},
+		{"dlgCNLCWarning", "Uma combina\u00e7\u00e3o de carga com o mesmo nome j\u00e1 existe!"},
 		
 		//CreateNewLoadingAndLoadCaseDialog
 		{"dlgCNLATitle", "Carregamento e Caso de Carga"},
 		{"dlgCNLANewLoadCase", "Novo Caso de Carga:"},
 		{"dlgCNLANoLoadCasesToShow", "Nenhum caso de carga para mostrar!"},
 		{"dlgCNLAScaleFactor", "Fator de Escala"},		
-		{"dlgCNLAWarning", "Um carregamento / caso de carga com o mesmo nome j\ufffd existe!"},
+		{"dlgCNLAWarning", "Um carregamento / caso de carga com o mesmo nome j\u00e1 existe!"},
 		
 		//CreateNewLoadingDialog
-		{"dlgCNLWarning", "Um carregamento com o mesmo nome j\ufffd existe!"},
+		{"dlgCNLWarning", "Um carregamento com o mesmo nome j\u00e1 existe!"},
 		
 		//ElementsAttibutesDialog
 		{"dlgElementAttTitle", "Atributos dos Elementos"},
-		{"dlgElementAttDegeneration", "Degenera\ufffd\ufffdo"},
-		{"dlgElementAttTemperature", "Mundan\ufffdas de Temperatura"},
-		{"dlgElementAttReleases", "Libera\ufffd\ufffdes"},
-		{"dlgElementAttPreStrains", "Deforma\ufffd\ufffdes pr\ufffdvias"},
+		{"dlgElementAttDegeneration", "Degenera\u00e7\u00e3o"},
+		{"dlgElementAttTemperature", "Mundan\u00e7as de Temperatura"},
+		{"dlgElementAttReleases", "Libera\u00e7\u00f5es"},
+		{"dlgElementAttPreStrains", "Deforma\u00e7\u00f5es pr\u00e9vias"},
 		{"dlgElementAttInitial", "Carregamento nodal inicial equivalente"},
-		{"dlgElementAttChooseDegeneration", "Escolha a degenera\ufffd\ufffdo do elemento:"},
-		{"dlgElementAttNoDegenerationsToSelect", "Nenhuma degenera\ufffd\ufffdo para mostrar!"},
-		{"dlgElementAttTemperaturePosition", "Posi\ufffd\ufffdo da Varia\ufffd\ufffdo"},
-		{"dlgElementAttReleaseDirection", "Dire\ufffd\ufffdo da Libera\ufffd\ufffdo"},
-		{"dlgElementAttPreStrainDirection", "Dire\ufffd\ufffdo da Deforma\ufffd\ufffdo Pr\ufffdvia"},
+		{"dlgElementAttChooseDegeneration", "Escolha a degenera\u00e7\u00e3o do elemento:"},
+		{"dlgElementAttNoDegenerationsToSelect", "Nenhuma degenera\u00e7\u00e3o para mostrar!"},
+		{"dlgElementAttTemperaturePosition", "Posi\u00e7\u00e3o da Varia\u00e7\u00e3o"},
+		{"dlgElementAttReleaseDirection", "Dire\u00e7\u00e3o da Libera\u00e7\u00e3o"},
+		{"dlgElementAttPreStrainDirection", "Dire\u00e7\u00e3o da Deforma\u00e7\u00e3o Pr\u00e9via"},
 		{"dlgElementAttInitialEquivalentLoads", "Carregamento nodal inicial equivalente"},
 		{"dlgElementAttChooseCurrentLoading", "Escolha o carregamento corrente"},
-		{"dlgElementAttWarning", "Alguns valores n\ufffdo foram digitados corretamente. "},
+		{"dlgElementAttWarning", "Alguns valores n\u00e3o foram digitados corretamente. "},
 		
 		//LoadCaseDialog
 		{"dlgLCAddLoading", "Adicionar Carregamento"},
@@ -107,58 +107,59 @@ public class UiRichMeshJOGL_pt extends ListResourceBundle {
 		{"dlgLCScaleFactor", "Fator de Escala"},
 		
 		//LoadCombinationDialog
-		{"dlgLCombLoadCombination", "Combina\ufffd\ufffdo de Carga"},
-		{"dlgLCombCombinations", "Combina\ufffd\ufffdes"},
+		{"dlgLCombLoadCombination", "Combina\u00e7\u00e3o de Carga"},
+		{"dlgLCombCombinations", "Combina\u00e7\u00f5es"},
 		{"dlgLCombLoadCasesInUse", "Casos de Carga utilizados"},
-		{"dlgLCombLoadCasesNotInUse", "Casos de Carga n\ufffdo utilizados"},
-		{"dlgLCombNewCombination", "< Nova Combina\ufffd\ufffdo >"},
+		{"dlgLCombLoadCasesNotInUse", "Casos de Carga n\u00e3o utilizados"},
+		{"dlgLCombNewCombination", "< Nova Combina\u00e7\u00e3o >"},
 		{"dlgLCombNoLoadCasesToShow", "Nenhum caso de carga para mostrar!"},
 		
 		//LoadingElementsConcentratedDialog
 		{"dlgLECTitle", "Carga Concentrada no Elemento"},
 		{"dlgLECChooseLoading", "Escolha o carregamento corrente"},
 		{"dlgLECChooseConcLoad", "Escolha a carga concentrada corrente"},
-		{"dlgLECWarning", "As dst\ufffdncias s\ufffdo inv\ufffdlidas!"},
+		{"dlgLECWarning", "As dst\u00e2ncias s\u00e3o inv\u00e1lidas!"},
 		
 		//LoadingElementsDistributedDialog
-		{"dlgLEDTitle", "Carga Distribu\ufffdda no Elemento"},
+		{"dlgLEDTitle", "Carga Distribu\u00edda no Elemento"},
 		{"dlgLEDChooseLoading", "Escolha o carregamento corrente"},
-		{"dlgLEDChooseLineLoad", "Escolha a carga distribu\ufffdda corrente"},
-		{"dlgLEDWarning", "As dist\ufffdncias s\ufffdo inv\ufffdlidas!"},
-		{"dlgLEDWarning2", "Alguns valores n\ufffdo est\ufffdo corretos!"},
+		{"dlgLEDChooseLineLoad", "Escolha a carga distribu\u00edda corrente"},
+		{"dlgLEDWarning", "As dist\u00e2ncias s\u00e3o inv\u00e1lidas!"},
+		{"dlgLEDWarning2", "Alguns valores n\u00e3o est\u00e3o corretos!"},
 		
 		//LoadingNodesDialog
 		{"dlgLNTitle", "Carga Nodal"},
 		{"dlgLNChooseLoading", "Escolha o carregamento corrente"},
-		{"dlgLNWarning", "Alguns valores n\ufffdo est\ufffdo corretos!"},
+		{"dlgLNWarning", "Alguns valores n\u00e3o est\u00e3o corretos!"},
 		
 		//LoadNameDialog
 		{"dlgLNameNewLoad", "Nova Carga"},
 
 		//ModelCrossSectionList
-		{"dlgMCSLTitle", "Degenera\ufffd\ufffdo"},
+		{"dlgMCSLTitle", "Degenera\u00e7\u00e3o"},
 		
 		//NodeAttributesDialog
-		{"dlgNodeAttTitle", "Atributos dos N\ufffds"},
-		{"dlgNodeAttRestraintDirection", "Dire\ufffd\ufffdo da Restri\ufffd\ufffdo"},
-		{"dlgNodeAttSpringDirection", "Dire\ufffd\ufffdo da Mola"},
-		{"dlgNodeAttPreDispDirection", "Dir. do Pr\ufffd-deslocamento"},
-		{"dlgNodeAttMassDirection", "Dore\ufffd\ufffdo da Massa"},
-		{"dlgNodeAttConstraintDirection", "Dire\ufffd\ufffdo da Constri\ufffd\ufffdo"},
-		{"dlgNodeAttAngleDirection", "Dire\ufffd\ufffdo do \ufffdngulo"},
-		{"dlgNodeAttWarning", "Alguns valores n\ufffdo est\ufffdo corretos!"},	
+		{"dlgNodeAttTitle", "Atributos dos N\u00f3s"},
+		{"dlgNodeAttRestraintDirection", "Dire\u00e7\u00e3o da Restri\u00e7\u00e3o"},
+		{"dlgNodeAttSpringDirection", "Dire\u00e7\u00e3o da Mola"},
+		{"dlgNodeAttPreDispDirection", "Dir. do Pr\u00e9-deslocamento"},
+		{"dlgNodeAttMassDirection", "Dore\u00e7\u00e3o da Massa"},
+		{"dlgNodeAttConstraintDirection", "Dire\u00e7\u00e3o da Constri\u00e7\u00e3o"},
+		{"dlgNodeAttAngleDirection", "Dire\u00e7\u00e3o do \u00c2ngulo"},
+		{"dlgNodeAttWarning", "Alguns valores n\u00e3o est\u00e3o corretos!"},
+		{"dlgNodeAttEnrichmentType", "Tipos de Enriquecimento"},
 		
 		//Commons
-		{"warning", "Aten\ufffd\ufffdo"},
+		{"warning", "Aten\u00e7\u00e3o"},
 		{"file", "Arquivo"},
-		{"doesntExist", "n\ufffdo existe"},
+		{"doesntExist", "n\u00e3o existe"},
 		{"errorMessage", "Mensagem de Erro"},
-		{"openError", "N\ufffdo \ufffd poss\ufffdvel abrir o arquivo!"},
-		{"fileOverrided", "Um modelo com mesmo nome foi encontrado e substitu\ufffddo!"},
+		{"openError", "N\u00e3o \u00e9 poss\u00edvel abrir o arquivo!"},
+		{"fileOverrided", "Um modelo com mesmo nome foi encontrado e substitu\u00eddo!"},
 		{"saveAs", "Salvar como"},
 		{"exists", "existe"},
-		{"replaceFile", "Quer substitu\ufffd-lo?"},
-		{"saveError", "N\ufffdo \ufffd poss\ufffdvel salvar o arquivo!"},
+		{"replaceFile", "Quer substitu\u00ed-lo?"},
+		{"saveError", "N\u00e3o \u00e9 poss\u00edvel salvar o arquivo!"},
 		{"newLoading", "Novo Carregamento:"},
 		{"loading", "Carregamento"},
 		{"loadCase", "Caso de Carga"},
@@ -175,7 +176,7 @@ public class UiRichMeshJOGL_pt extends ListResourceBundle {
 		{"add", "Adicionar"},		
 		{"length", "Comprimento:"},
 		{"dist", "Dist:"},
-		{"loadDirection", "Dire\ufffd\ufffdo da Carga"},
+		{"loadDirection", "Dire\u00e7\u00e3o da Carga"},
 		{"distA", "Dist (A):"},
 		{"distB", "Dist (B):"},
 		{"valueA", "Valor (A)"},

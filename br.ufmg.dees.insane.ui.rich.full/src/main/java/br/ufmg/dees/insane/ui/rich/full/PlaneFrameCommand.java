@@ -8,7 +8,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.dialogs.DrawBuildedUpFrameDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.GeneralInternalInterfaceAttributes;
+import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
 
 public class PlaneFrameCommand implements Command{
 	

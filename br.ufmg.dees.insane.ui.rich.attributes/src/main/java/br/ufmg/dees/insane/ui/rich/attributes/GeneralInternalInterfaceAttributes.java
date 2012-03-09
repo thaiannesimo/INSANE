@@ -97,7 +97,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesView;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
@@ -596,7 +595,9 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		this.halfEdgeModelList  = new ArrayList<HalfEdgeDataStructure>(); 
 		this.halfEdgeModelList.add(model);
 		this.model = model;
+		
 		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setModel(model);
+		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setVertices(model.getVertices());
 		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setIntFrame(this);
 		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setView(((AttributesView) this.view));
 		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).init();

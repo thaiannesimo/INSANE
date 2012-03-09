@@ -141,6 +141,7 @@ public class UiRichPrep extends ListResourceBundle {
 		// Menu Element
 		{"uiFem_Element", "Element"},
 		{"uiFem_MaterialList", "Define material list..."},
+		{"uiFem_EnrichmentList", "Set list enrichment..."},
 		{"uiFem_SectionList", "Define section list..."},
 		{"uiFem_EndReleases", "End Releases"},
 		{"uiFem_TempChanges", "Temperature Changes"},
@@ -345,7 +346,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgAlertMsg1", "Alert Message"},
 		{"dlgAlertMsg2", "A value is not valid. Verify!"},
 		{"dlgAlertMsg3", "Alert Message : Set the path!"},
-		{"dlgErrorMsg", "Error Message"},
+		{"dlgErrorMsg", "Error Message."},
 		{"dlgInfoMsg", "Information"},
 		{"dlgSelectMsg", "Select any elements."},
 		{"dlgSelectNode", "Select any nodes."},
@@ -358,7 +359,6 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgExistFace", "Already exist a face or hole inside this bondary."},
 		
 		{"NotImplemented", "It's not implemented yet."},
-		{"dlgExistModel", "A model with the same name is already opened!"},
 
 		//Bug report dialog
 		{"bug1", "For comments, feedback and bug reports, please send a mail to:"},
@@ -367,9 +367,6 @@ public class UiRichPrep extends ListResourceBundle {
 		//AboutDialog
 		{"aboutClose", "Close"},
 		{"aboutTitle", "About INSANE"},
-		
-		// Dialog NewStartMenuDialog
-		{"dlgNSMDTitle", "New Project"},
 
 		// Dialog Model Name
 		{"dlgModelName_msg0", "New folder and new geometric model"},
@@ -378,8 +375,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgModelName_msg3", "Already exist a model with this name."},
 		{"dlgModelName_msg4", "Mesh "},
 		{"dlgModelName_msg5", "Unnamed"},
-		{"dlgModelName_msg6", "The file can not be opened as a frame model."},
-		{"dlgModelName_msg7", "The file already exists."},
+
 
 		// Mirror Dialog
 		{"dlgMirror_msg1", "Mirror"},
@@ -738,6 +734,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgNodeAttr_msg41", "Wxy: twisting bend"},
 		{"dlgNodeAttr_msg42", "Wyy: bend at Y"},
 		{"dlgNodeAttr_msg43", "Bends"},
+		{"dlgNodeAttr_msg44", "Enrichment"},
 
 
 		// Cross Section Dialog
@@ -815,6 +812,16 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMaterial_msg13", "The materials wasn't defined yet!"},
 		{"dlgMaterial_msg14", "This material is being used, can not be removed!"},
 		{"dlgMaterial_msg15", "None"},
+
+		// Enrichment Dialog
+		{"dlgEnrichment_msg0", "Polynomial"},
+		{"dlgEnrichment_msg1", "Global-Local"},
+		{"dlgEnrichment_msg2", "Crack"},
+		{"dlgEnrichment_msg3", "Set enrichment"},
+		{"dlgEnrichment_msg4", "Types of enrichment"},
+		{"dlgEnrichment_msg5", "Monomials"},
+		{"dlgEnrichment_msg6", "Number of monomials:"},
+		{"dlgEnrichment_msg7", "Enter a valid number."},
 
 
 		// Loading Dialog

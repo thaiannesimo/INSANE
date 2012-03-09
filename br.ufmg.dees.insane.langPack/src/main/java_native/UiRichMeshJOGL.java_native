@@ -146,7 +146,8 @@ public class UiRichMeshJOGL extends ListResourceBundle {
 		{"dlgNodeAttMassDirection", "Mass Direction"},
 		{"dlgNodeAttConstraintDirection", "Constraint Direction"},
 		{"dlgNodeAttAngleDirection", "Angle Direction"},
-		{"dlgNodeAttWarning", "Some values weren't correctly entered!"},	
+		{"dlgNodeAttWarning", "Some values weren't correctly entered!"},
+		{"dlgNodeAttEnrichmentType", "Enrichment Type"},	
 		
 		//Commons
 		{"warning", "Warning"},

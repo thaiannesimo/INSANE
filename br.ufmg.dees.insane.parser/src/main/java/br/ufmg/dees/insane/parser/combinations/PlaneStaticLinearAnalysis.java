@@ -79,6 +79,7 @@ public class PlaneStaticLinearAnalysis extends Combinable implements Serializabl
 		this.setConstitutiveModel(new LinearElasticConstModel());
 		this.setDegenerationsDataStructureMap(new HashMap<String, HalfEdgeDataStructure>());
 		super.setMaterialsMap(new HashMap<String, Material>());
+		
 		super.setDegenerationsMap(new HashMap<String, Degeneration>());
 		
 		//Setting the defaut Degeneration

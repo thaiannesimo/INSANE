@@ -1,3 +1,4 @@
+
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
@@ -87,25 +88,25 @@ public class UiRichPrep extends ListResourceBundle {
 
 		//Menu Modify
 		{"uiMnuModify", "Modify"},
-		{"uiParallel", "Copy in 3D..."},
+		{"uiParallel", "Copy in 3D"},
 		{"uiCopyObj", "Copy"},
 		{"uiMoveObj", "Move"},
-		{"uiMove", "Move edges..."},
-		{"uiMoveNodes", "Move vertex..."},
+		{"uiMove", "Move edges"},
+		{"uiMoveNodes", "Move vertex"},
 		{"uiJoin", "Join two edges"},
-		{"uiReflexion", "Reflexion..."},
-		{"uiRotation", "Rotation..."},
-		{"uiScale", "Scale..."},
+		{"uiReflexion", "Reflexion"},
+		{"uiRotation", "Rotation"},
+		{"uiScale", "Scale"},
 		{"uiStretch", "Stretch / Move"},
 		{"uiRegion", "Make Region"},
 		{"uiMakeHole", "Insert poligonal hole"},
 		{"uiMakeHoleCir", "Insert circular hole"},
 		{"uiMakeHoleRet", "Inserir retangular hole"},
 		{"uiRemoveHole", "Remove hole"},
-		{"uiDivide", "Divide in N parts..."},
-		{"uiDivideFrame", "Divide frame element..."},
-		{"uiDivideBoundary", "Divide element boundary..."},
-		{"uiBreak", "Break at indicated position..."},
+		{"uiDivide", "Divide in N parts"},
+		{"uiDivideFrame", "Divide frame element"},
+		{"uiDivideBoundary", "Divide element boundary"},
+		{"uiBreak", "Break at indicated position"},
 
 		// Menu Model
 		{"uiModel", "Model"},
@@ -140,6 +141,7 @@ public class UiRichPrep extends ListResourceBundle {
 		// Menu Element
 		{"uiFem_Element", "Element"},
 		{"uiFem_MaterialList", "Define material list..."},
+		{"uiFem_EnrichmentList", "Set list enrichment..."},
 		{"uiFem_SectionList", "Define section list..."},
 		{"uiFem_EndReleases", "End Releases"},
 		{"uiFem_TempChanges", "Temperature Changes"},
@@ -179,15 +181,17 @@ public class UiRichPrep extends ListResourceBundle {
 
 		// Menu Settings
 		{"uiMnuSettings", "Settings"},
-		{"uiShowAxis", "XYZ Axis..."},
+		{"uiShowAxis", "XYZ Axis"},
 		{"uiToolBars", "ToolBars"},
-		{"uiGridSpacing", "Grid..."},
-		{"uiDrawingArea", "Drawing area..." },
-		{"uiVEF", "Vertex / Edge / Face..." },
-		{"uiColors", "Colors..."},
+		{"uiGridSpacing", "Grid"},
+		{"uiDrawingArea", "Drawing area" },
+		{"uiVEF", "Vertex / Edge / Face" },
+		{"uiFVEF", "Vertex / Edge" },
+		{"uiColors", "Colors"},
 
 		// Menu Draw
 		{"uiMnuDraw", "Draw"},
+		{"uiBuildUpStructures", "Structures"},
 		{"uiVertex", "Point"},
 		{"uiEdge", "Line"},
 		{"uiFace", "Retangular region"},
@@ -198,11 +202,28 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiCubicCurve", "Cubic Curve"},
 		{"uiCircle", "Circle"},
 		{"uiArc", "Arc (Center, Start, End"},
-		{"uiBeam", "Beam..."},
-		{"uiFrame", "Frame..."},
-		{"uiGrid", "Grid..."},
 		{"uiZPlane", "Lock Z= "},
-
+		{"uiWall", "Wall"},
+		{"uiSlab", "Slab"},
+		{"uiSphericalD", "Spherical Dome"},
+		{"uiPlaneShell", "Plane Shell"},
+		{"uiCylindricalShell", "Cylindrical Shell"},
+		{"uiSection", "Section"},
+		{"uiFWall", "Frame Wall"},
+		{"uiFSlab", "Frame Slab"},
+		{"uiFSphericalD", "Frame Spherical Dome"},
+		{"uiFPlaneShell", "Frame Plane Shell"},
+		{"uiFCylindricalShell", "Frame Cylindrical Shell"},
+		{"uiFSection", "Frame Section"},
+		{"uiPFrame", "Plane Frame"},
+		{"uiSFrame", "Space Frame"},
+		{"uiGrid", "Grid"},
+		{"uiBeam", "Beam"},
+		{"uiPTruss", "Pratt Truss"},
+		{"uiRPTruss", "Rectangular Pratt Truss"},
+		{"uiHTruss", "Howe Truss"},
+		{"uiRHTruss", "Rectangular Howe Truss"},
+		
 		// Menu Edit
 		{"uiMnuEdit", "Edit"},
 		{"uiUndo", "Undo"},
@@ -279,6 +300,15 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiShowElementCoords", "Show the elements coordinates."},
 		{"uiShowSectionId", "Show the cross sections id."},
 
+		
+		//Builded-Up Show
+		{"uiBuildedUpStructures", "Builded-up Structures"},
+		{"uiBeam", "Beam"},
+		{"uiFrame", "Frame"},
+		{"uiTruss", "Truss"},
+		{"uiGrid", "Grid"},
+		
+		
 //		------------------------------------------------------------------------------
 //		Buttons
 //		------------------------------------------------------------------------------			
@@ -315,6 +345,7 @@ public class UiRichPrep extends ListResourceBundle {
 		// Dialog messages
 		{"dlgAlertMsg1", "Alert Message"},
 		{"dlgAlertMsg2", "A value is not valid. Verify!"},
+		{"dlgAlertMsg3", "Alert Message : Set the path!"},
 		{"dlgErrorMsg", "Error Message."},
 		{"dlgInfoMsg", "Information"},
 		{"dlgSelectMsg", "Select any elements."},
@@ -408,6 +439,20 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMdlSelect_btn7", "New Modelo..."},
 
 
+		//BeamGenerator Dialog
+		{"dlgBeamGen_msg1", "Beam Generator"},
+		{"dlgBeamGen_msg2", "Base Point"},
+		{"dlgBeamGen_msg3", "Base Point ID"},
+		{"dlgBeamGen_msg4", "Coord X"},
+		{"dlgBeamGen_msg5", "Coord Y"},
+		{"dlgBeamGen_msg6", "Coord Z"},
+		{"dlgBeamGen_msg7", "Length"},
+		{"dlgBeamGen_msg8", "Openings Number"},
+		{"dlgBeamGen_msg9", "Base Point"},
+		{"dlgBeamGen_msg10", "Base Point ID"},
+		{"dlgBeamGen_msg11", "Features"},
+		
+		
 		// FrameGenerator Dialog
 		{"dlgFrameGen_msg1", "Frame Generator"},
 		{"dlgFrameGen_msg2", "Number of Columns"},
@@ -424,7 +469,7 @@ public class UiRichPrep extends ListResourceBundle {
 
 
 		// GridGenerator Dialog
-		{"dlgGridGen_msg1", "Draw a Grid"},
+		{"dlgGridGen_msg1", "Grid Generator"},
 		{"dlgGridGen_msg2", "divide at"},
 		{"dlgGridGen_msg3", "divide at"},
 		{"dlgGridGen_msg4", "Lx"},
@@ -435,8 +480,22 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgGridGen_msg9", "parts.  Esp Z ="},
 		{"dlgGridGen_msg10", "Make regions between edges."},
 		{"dlgGridGen_msg11", "Update Esp."},
+		{"dlgGridGen_msg12", "Open Grid"},
+		{"dlgGridGen_msg13", "Closed Grid"},
 
-
+		// TrussGenerator Dialog
+		{"dlgTrussGen_msg1", "Truss Generator"},
+		{"dlgTrussGen_msg2", "Number of Panels"},
+		{"dlgTrussGen_msg3", "Panel Width"},
+		{"dlgTrussGen_msg4", "Panel Height"},
+		{"dlgTrussGen_msg5", "Warren Truss"},
+		{"dlgTrussGen_msg6", "Features"},
+		{"dlgTrussGen_msg7", "Start At"},
+		{"dlgTrussGen_msg8", "Triangular"},
+		{"dlgTrussGen_msg9", "Retangular"},
+		{"dlgTrussGen_msg10", "Howe Truss"},
+		{"dlgTrussGen_msg11", "Pratt Truss"},
+		
 		// LimitsSetting Dialog
 		{"dlgLimDialog_msg0", "Drawing Area"},
 		{"dlgLimDialog_msg1", "Limits of the drawing"},
@@ -675,6 +734,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgNodeAttr_msg41", "Wxy: twisting bend"},
 		{"dlgNodeAttr_msg42", "Wyy: bend at Y"},
 		{"dlgNodeAttr_msg43", "Bends"},
+		{"dlgNodeAttr_msg44", "Enrichment"},
 
 
 		// Cross Section Dialog
@@ -753,6 +813,16 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMaterial_msg14", "This material is being used, can not be removed!"},
 		{"dlgMaterial_msg15", "None"},
 
+		// Enrichment Dialog
+		{"dlgEnrichment_msg0", "Polynomial"},
+		{"dlgEnrichment_msg1", "Global-Local"},
+		{"dlgEnrichment_msg2", "Crack"},
+		{"dlgEnrichment_msg3", "Set enrichment"},
+		{"dlgEnrichment_msg4", "Types of enrichment"},
+		{"dlgEnrichment_msg5", "Monomials"},
+		{"dlgEnrichment_msg6", "Number of monomials:"},
+		{"dlgEnrichment_msg7", "Enter a valid number."},
+
 
 		// Loading Dialog
 		{"dlgLoading_msg0", "Loading and Combination"},
@@ -826,7 +896,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgElLineLoads_msg4", "Select one load at table."},
 		{"dlgElLineLoads_msg5", "Line loads."},
 		{"dlgElLineLoads_msg6", "Elem ref: "},
-		{"dlgElLineLoads_msg7", "- line load nº "},
+		{"dlgElLineLoads_msg7", "- line load n\u00ba "},
 		{"dlgElLineLoads_msg8", "Segment: "},
 		{"dlgElLineLoads_msg9", "On boundary"},
 		
@@ -839,7 +909,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgElAreaLoads_msg4", "Select one load at table."},
 		{"dlgElAreaLoads_msg5", "Area loads"},
 		{"dlgElAreaLoads_msg6", "Elem ref: "},
-		{"dlgElAreaLoads_msg7", "- area load nº "},
+		{"dlgElAreaLoads_msg7", "- area load n\u00ba "},
 		{"dlgElAreaLoads_msg8", "Uniform"},
 		
 

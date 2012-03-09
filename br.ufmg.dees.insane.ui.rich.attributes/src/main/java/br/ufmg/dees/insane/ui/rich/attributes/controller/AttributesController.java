@@ -316,67 +316,6 @@ public class AttributesController extends ControllerJOGL {
 		EdegesComposer composer = (EdegesComposer) this.getComposer(EdegesComposer.ELEMENTS_COMPOSER);
 		composer.selectAll();
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void fit() {
-		Rectangle2D.Double limits = findMinMax();
-
-		double maxX = limits.width;
-		double minX = limits.x;
-		double maxY = limits.height;
-		double minY = limits.y;
-
-		// sets the appropriate scale
-		double limX = 1.05 * Math.abs(maxX - minX);
-		double limY = 1.05 * Math.abs(maxY - minY);
-		double limZ = 50 * limX;
-		double oX = 0.0;
-		double oY = 0.0;
-		double oZ = 0.0;
-
-		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
-		this.view.getViewStateJOGL().setLimitsHasChanged(true);
-
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public synchronized Rectangle2D.Double findMinMax() {
-		IMatrix pt = new IMatrix(1, 4);
-
-		double xMin = ((vertices.get(0)).getCoords()).getX();
-		double yMin = ((vertices.get(0)).getCoords()).getY();
-		double xMax = ((vertices.get(0)).getCoords()).getX();
-		double yMax = ((vertices.get(0)).getCoords()).getY();
-
-		for (int i = 0; i < vertices.size(); i++) {
-			pt.setElement(0, 0, ((vertices.get(i)).getCoords()).getX());
-			pt.setElement(0, 1, ((vertices.get(i)).getCoords()).getY());
-			pt.setElement(0, 2, ((vertices.get(i)).getCoords()).getZ());
-			pt.setElement(0, 3, 1);
-
-			if (pt.getElement(0, 0) <= xMin) {
-				xMin = pt.getElement(0, 0);
-			}
-			if (pt.getElement(0, 1) <= yMin) {
-				yMin = pt.getElement(0, 1);
-			}
-			if (pt.getElement(0, 0) >= xMax) {
-				xMax = pt.getElement(0, 0);
-			}
-			if (pt.getElement(0, 1) >= yMax) {
-				yMax = pt.getElement(0, 1);
-			}
-		}
-		yMin -= 0.000005;
-		yMax += 0.000005;
-		xMin -= 0.000005;
-		xMax += 0.000005;
-
-		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
-		return limits;
-	}
+	
 	
 } // end of this class

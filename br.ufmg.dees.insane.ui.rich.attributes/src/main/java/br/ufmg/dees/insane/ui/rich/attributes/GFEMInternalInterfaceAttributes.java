@@ -101,6 +101,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.controller.AttributesController;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesView;
 import br.ufmg.dees.insane.ui.rich.attributes.view.AttributesViewState;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateCrossSectionCommand;
+import br.ufmg.dees.insane.ui.rich.attributes.view.command.CreateEnrichmentCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsConcentradedLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ElementsDistributedLoadsCommand;
@@ -222,6 +223,8 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	private Command				cmdChooseLoadingsToShow = new VisibleLoadCombinationCommand(this); 
 	private Command				cmdListElements			= new ListElementsCommand(this);
 	
+	private Command				cmdEnrichmentList		= new CreateEnrichmentCommand(this);
+	
 	private Command				cmdCheckData			= new VerifyDataConsistenceCommand(this);
 	private Command             cmdExportFemModel;      //= new ExportXMLCommand(this);
 	
@@ -337,7 +340,8 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	private static CmdMenu		itemElemTempChanges		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TempChange16.gif")));
 	private static CmdMenu		itemElemPreStrains		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PreStrains16.gif")));
 	private static CmdMenu		itemElemIniEqNForce		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/IniEqForce16.gif")));
-
+	private static CmdMenu		itemModelEnrList		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
+	
 	// Menu Loads
 	private static JMenu		menuLoads				= new JMenu();
 	private static CmdMenu		itemLoadCombinations	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadComb16.gif")));
@@ -428,6 +432,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	private static JToolBar		secmatToolBar			= new JToolBar();
 	private static CmdButton	btnSectionList			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Section.gif")));
 	private static CmdButton	btnMaterialList			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
+	private static CmdButton	btnEnrichmentList	    = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
 	
 	private static JToolBar		modelToolBar		    = new JToolBar();
 	private static CmdButton	btnCheckData            = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
@@ -596,6 +601,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		this.halfEdgeModelList.add(model);
 		this.model = model;
 		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setModel(model);
+		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setVertices(model.getVertices());
 		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setIntFrame(this);
 		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setView(((AttributesView) this.view));
 		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).init();
@@ -903,6 +909,8 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		itemElemTempChanges.setText(bundle.getString("uiFem_TempChanges"));
 		itemElemPreStrains.setText(bundle.getString("uiFem_PreStrains"));
 		itemElemIniEqNForce.setText(bundle.getString("uiFem_IniEquiNodeForces"));
+		
+		itemModelEnrList.setText(bundle.getString("uiFem_EnrichmentList"));
 
 		elmToolBar.setName(bundle.getString("uiFem_Element"));
 		btnElmAttributes.setToolTipText(bundle.getString("uiFem_ElemAtt"));
@@ -915,6 +923,8 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		secmatToolBar.setName(bundle.getString("uiSecMatToolBar"));
 		btnMaterialList.setToolTipText(bundle.getString("uiFem_MaterialList"));
 		btnSectionList.setToolTipText(bundle.getString("uiFem_SectionList"));
+		
+		btnEnrichmentList.setToolTipText(bundle.getString("uiFem_EnrichmentList"));
 
 		// Menu Loads
 		menuLoads.setText(bundle.getString("uiFem_Load"));
@@ -1421,6 +1431,10 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		menuModel.add(itemModelMatList);
 		itemModelMatList.setCommand(cmdMaterialList);
 		itemModelMatList.addActionListener(this);
+		
+		menuModel.add(itemModelEnrList);
+		itemModelEnrList.setCommand(cmdEnrichmentList);
+		itemModelEnrList.addActionListener(this);
 
 		menuModel.add(itemModelSecList);
 		itemModelSecList.setCommand(cmdCrossSectionList);
@@ -1702,6 +1716,12 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		btnMaterialList.removeListeners();
 		btnMaterialList.setCommand(cmdMaterialList);
 		btnMaterialList.addActionListener(this);
+		
+		secmatToolBar.add(btnEnrichmentList);
+		setDimensionButtons(btnEnrichmentList);
+		btnEnrichmentList.removeListeners();
+		btnEnrichmentList.setCommand(cmdEnrichmentList);
+		btnEnrichmentList.addActionListener(this);
 
 		secmatToolBar.add(btnSectionList);
 		setDimensionButtons(btnSectionList);

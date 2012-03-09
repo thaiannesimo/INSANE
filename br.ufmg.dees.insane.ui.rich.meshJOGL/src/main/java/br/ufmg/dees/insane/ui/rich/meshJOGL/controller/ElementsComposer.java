@@ -43,7 +43,6 @@ import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesView;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.MeshJOGLView;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -82,11 +81,7 @@ public class ElementsComposer implements Composable {
 		this.edgeVisualizable = (view.getViewStateJOGL()).getEdgeVisualizable();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) this.view).getDrawingAreaJOGL();
 		this.controller = (MeshJOGLController) ((IViewJOGL) this.view).getControllerJOGL();
-		try {
-			this.combinable = ((InternalInterface) ((AttributesView) view).getParent()).getCombinable();
-		} catch (Exception e) {
-			this.combinable = ((InternalInterface) ((MeshJOGLView) view).getParent()).getCombinable();
-		}
+		this.combinable = ((InternalInterface) ((MeshJOGLView) view).getParent()).getCombinable();
 		this.meshModel = meshModel;
 	}
 

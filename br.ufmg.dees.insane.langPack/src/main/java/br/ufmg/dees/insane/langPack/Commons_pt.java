@@ -97,9 +97,7 @@ public class Commons_pt extends ListResourceBundle {
 //		------------------------------------------------------------------------------					
 
 		{"btnOk", "Aceitar"},
-		{"btnOk2", "OK"},
 		{"btnCancel", "Cancelar"},	
-		{"btnClose", "Fechar"},
 		{"btnApply", "Aplicar"},		
 		{"btnCaptureLimits", "Capturar"},
 		{"btnBackgroundChoose", "Escolher"},
@@ -136,26 +134,17 @@ public class Commons_pt extends ListResourceBundle {
 		{"uiAtModelAxisXYZSettings", "No baricentro do modelo"},
 
 		// LimitsSetting Dialog
-		{"dlgLimDialog_msg5", "Width"},
-		{"dlgLimDialog_msg6", "Height"},
-		{"dlgLimDialog_msg7", "Depth"},
 		{"dlgLimDialog_msg0", "\u00c1rea de Desenho"},
 		{"dlgLimDialog_msg1", "Limites do desenho"},
 		{"dlgLimDialog_msg2", "X inicial"},
 		{"dlgLimDialog_msg3", "Y inicial"},
-		{"dlgLimDialog_msg4", "Z inicial"},
-		{"dlgLimDialog_msg5", "Largura"},
-		{"dlgLimDialog_msg6", "Altura"},
-		{"dlgLimDialog_msg52", "Largura"},
-		{"dlgLimDialog_msg62", "Altura"},
-		{"dlgLimDialog_msg7", "Profundidade"},
-		{"dlgLimDialog_msg8", "  Fundo"},
-		{"dlgLimDialog_msg9", "  Grade"},
-		{"dlgLimDialog_msg10", "Limites correntes"},
-		{"dlgLimDialog_msg11", "Aplicar a todas as vistas"},
-		{"dlgLimDialog_msgError", "Erro na entrada de dados"},
-		{"dlgLimDialog_msgError1", "Os valores fornecidos no painel Limites do desenho devem ser" 
-				+ " n\u00fameros reais."},
+		{"dlgLimDialog_msg4", "Largura"},
+		{"dlgLimDialog_msg5", "Altura"},
+		{"dlgLimDialog_msg6", "Cores"},
+		{"dlgLimDialog_msg7", "Grade"},
+		{"dlgLimDialog_msg8", "Fundo"},
+		{"dlgLimDialog_msg9", "Limites correntes"},
+		{"dlgLimDialog_msg10", "Aplicar a todas as vistas"},
 
 		// Grid Dialog
 		{"dlgGrid_msg1", "Grid"},

@@ -49,7 +49,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerKVF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.meshJOGL.view.AttributesView;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
@@ -67,13 +66,7 @@ public class MeshJOGLController extends ControllerJOGL {
 	private ElementsComposer			elementsComposer;
 	//private AxisComposer                axisComposer;
 	private NodesComposer				nodesComposer;
-	private RestraintsComposer			restraintsComposer;
-	private SpringsComposer			    springsComposer;
-	private ReleasesComposer			releasesComposer;
-	private NodalLoadsComposer			nodalLoadsComposer;
-	private PreDiscplacementsComposer   preDiscplacementsComposer;
-	private ElementLoadsComposer        elementLoadsComposer;
-	
+
 //	private HashMap<String, ArrayList<String>> 	visibleLoads = new HashMap<String, ArrayList<String>>();
 //	private String						visibleLoadCombination = "";
 	// ****************************************************************************
@@ -108,33 +101,6 @@ public class MeshJOGLController extends ControllerJOGL {
 //		axisComposer.getVisualizable().setIsOn(true);
 //		this.addComposer(axisComposer);
 		
-		if (view instanceof AttributesView) {
-			restraintsComposer = new RestraintsComposer(this.view, this.getDataStructure().getVerticesList());
-			restraintsComposer.getVisualizable().setIsOn(true);
-			this.addComposer(restraintsComposer);
-			
-			springsComposer = new SpringsComposer(this.view, this.getDataStructure().getVerticesList());
-			springsComposer.getVisualizable().setIsOn(true);
-			this.addComposer(springsComposer);
-			
-			preDiscplacementsComposer = new PreDiscplacementsComposer(this.view, this.getDataStructure().getVerticesList());
-			preDiscplacementsComposer.getVisualizable().setIsOn(true);
-			this.addComposer(preDiscplacementsComposer);
-			
-			releasesComposer = new ReleasesComposer(this.view, this.getDataStructure().getEdgesList());
-			releasesComposer.getVisualizable().setIsOn(true);
-			this.addComposer(releasesComposer);
-			
-			nodalLoadsComposer = new NodalLoadsComposer(this.view);
-			nodalLoadsComposer.getVisualizable().setIsOn(true);
-			this.addComposer(nodalLoadsComposer);
-			
-			elementLoadsComposer = new ElementLoadsComposer(this.view);
-			elementLoadsComposer.getVisualizable().setIsOn(true);
-			this.addComposer(elementLoadsComposer);
-			
-			
-		}
 		
 	}
 	

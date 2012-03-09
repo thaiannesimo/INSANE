@@ -26,6 +26,9 @@
 package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 
 import java.util.ArrayList;
+import java.util.ResourceBundle;
+
+import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
@@ -71,6 +74,7 @@ public class ElementsDistributedLoadsCommand implements Command, Cloneable {
 		} else {
 			new LoadingElementsDistributedDialog(intFrame, edgesList);
 		}
+		
 	}
 	
 // ****************************************************************************

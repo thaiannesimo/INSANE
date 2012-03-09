@@ -112,6 +112,7 @@ public class TwoPanelsTable extends Container {
 
         jPanel2.setBorder(BorderFactory.createLineBorder(Color.GRAY));
         jPanel2.setLayout(new BoxLayout(jPanel2, BoxLayout.PAGE_AXIS));
+
         
         jPanel3.setBorder(BorderFactory.createLineBorder(Color.GRAY));
         jPanel3.setLayout(null);
@@ -340,7 +341,6 @@ public class TwoPanelsTable extends Container {
     	jPanel1.repaint();
     	jPanel2.repaint();
     	jPanel3.repaint();
-    	
     }
     
 }

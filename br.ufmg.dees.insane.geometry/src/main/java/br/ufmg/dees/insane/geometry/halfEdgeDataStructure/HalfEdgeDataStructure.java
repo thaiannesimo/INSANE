@@ -60,9 +60,6 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	private LinkedList<Edge> edges;
 	private LinkedList<Face> faces;
 	
-//	private HashMap<String, Vertex> verticesMap = new HashMap<String, Vertex>();
-//	private HashMap<String, Edge> edgesMap = new HashMap<String, Edge>();
-//	private HashMap<String, Face> facesMap = new HashMap<String, Face>();
 	private HashMap<String, Object> values;
 	private ArrayList<String> keys;
 
