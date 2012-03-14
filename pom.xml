@@ -216,6 +216,19 @@
         <enabled>false</enabled>
       </snapshots>
     </repository>
+
+
+  <!--  <repository>
+      <id>central2</id>
+      <name>Maven Repository Switchboard</name>
+      <layout>default</layout>
+      <url>http://search.maven.org/#browse%7C47</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>-->
+
+
     <repository>
        <id>insane-repo</id>
        <name>Insane Maven2 Repository</name>

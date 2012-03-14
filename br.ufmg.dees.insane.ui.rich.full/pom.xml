@@ -173,17 +173,22 @@
 	<dependency>
 		<groupId>org.apache.axis2</groupId>
 		<artifactId>axis2</artifactId>
-		<version>1.2</version>
+		<version>1.6.1</version>
 	</dependency>
 	<dependency>
 		<groupId>org.apache.axis2</groupId>
 		<artifactId>axis2-adb</artifactId>
-		<version>1.2</version>
+		<version>1.6.1</version>
+	</dependency>
+	<dependency>
+		<groupId>org.apache.ws.commons.axiom</groupId>
+		<artifactId>axiom-api</artifactId>
+		<version>1.2.9</version>
 	</dependency>
 	<dependency>
 		<groupId>org.apache.ws.commons.axiom</groupId>
 		<artifactId>axiom-impl</artifactId>
-		<version>1.2.4</version>
+		<version>1.2.12</version>
 	</dependency>
 	<!-- Others dependencies -->
 	<dependency>
@@ -220,7 +225,7 @@
   <inceptionYear>2004</inceptionYear>
   <licenses>
   	<license>
-		<name>GPL</name>
+	<name>GPL</name>
     	<url>http://www.gnu.org/licenses/gpl.txt</url>
     	<distribution>repo</distribution>
   	</license>
