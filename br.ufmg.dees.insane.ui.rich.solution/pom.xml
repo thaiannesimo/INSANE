@@ -102,6 +102,7 @@
       <type>jar</type>
     </dependency> -->
     <!-- Axis 2 dependencies -->
+<!--	
 	<dependency>
 		<groupId>org.apache.axis2</groupId>
 		<artifactId>axis2</artifactId>
@@ -122,6 +123,29 @@
 		<artifactId>axiom-impl</artifactId>
 		<version>1.2.12</version>
 	</dependency>
+-->
+
+		<dependency>
+			<groupId>org.apache.axis2</groupId>
+			<artifactId>axis2</artifactId>
+			<version>1.6.1</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.axis2</groupId>
+			<artifactId>axis2-adb</artifactId>
+			<version>1.6.1</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.ws.commons.axiom</groupId>
+			<artifactId>axiom-api</artifactId>
+			<version>1.2.4</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.ws.commons.axiom</groupId>
+			<artifactId>axiom-impl</artifactId>
+			<version>1.2.4</version>
+		</dependency>
+
 	<!-- Others dependencies -->
 	<dependency>
 		<groupId>javax.activation</groupId>
