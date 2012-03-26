@@ -468,7 +468,7 @@ public class GFemParametric extends SolidMech {
 				while (it.hasNext()) {
 					ElementLoad el = it.next();
 					EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
-					e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesRevised());	
+					e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());	
 //					if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
 //						e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
 //					}
@@ -496,7 +496,7 @@ public class GFemParametric extends SolidMech {
 				while (it.hasNext()) {
 					ElementLoad el = it.next();
 					EquivalentNodalValue equivalenteNodalValues = new AreaEquivalentNodalValue(e, el);
-					e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesRevised());
+					e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
 //					System.out.println("forca");
 //					System.out.println(equivalenteNodalValues.getGFemEquivalentNodalValues());
 //					System.out.println("soTermosNaoEnriquecidos");
@@ -525,7 +525,7 @@ public class GFemParametric extends SolidMech {
 				while (it.hasNext()) {
 					ElementLoad el = it.next();
 					EquivalentNodalValue equivalenteNodalValues = new VolumeEquivalentNodalValue(e, el);
-					e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesRevised());
+					e1.add(equivalenteNodalValues.getGFemEquivalentNodalValues());
 //					if (((GFemElement) e).elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
 //						e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
 //						} else {

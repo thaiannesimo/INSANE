@@ -43,6 +43,8 @@ import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.loads.LoadCase;
+import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
@@ -534,6 +536,58 @@ public class GFemAssembler extends FemAssembler {
 			}
 		}
 		return (refv);
+	}
+	
+/** {@inheritDoc} */
+	
+	public IVector setProportionalLoad() throws Exception {
+		return this.setProportionalLoad(0.0);
+	}
+
+	/** {@inheritDoc} */
+	
+	public IVector setProportionalLoad(double time) throws Exception {
+		IVector efv = new IVector(this.getSizeOfXu());
+		efv.zero();
+		LoadCombination lcomb = this.getModel().getLoadCombinationsList().get(0);
+		Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
+		while (ite.hasNext()) {
+			LoadCase lcase = ite.next();
+			if (lcase.isIncremental()) {
+				this.setLoading(lcase, time);
+				efv = this.getEp();
+				IVector aux = new IVector(this.getSizeOfXu());
+				aux.sub(this.getNp(), this.getCupXp());
+				efv.add(aux);
+			}
+		}
+		return efv;
+	}
+
+	/** {@inheritDoc} */
+	
+	public IVector setConstantLoad() throws Exception {
+		return this.setConstantLoad(0.0);
+	}
+
+	/** {@inheritDoc} */
+	
+	public IVector setConstantLoad(double time) throws Exception {
+		IVector efv = new IVector(this.getSizeOfXu());
+		efv.zero();
+		LoadCombination lcomb = this.getModel().getLoadCombinationsList().get(0);
+		Iterator<LoadCase> ite = lcomb.getLoadCasesList().iterator();
+		while (ite.hasNext()) {
+			LoadCase lcase = ite.next();
+			if (!lcase.isIncremental()) {
+				this.setLoading(lcase, time);
+				efv = this.getEp();
+				IVector aux = new IVector(this.getSizeOfXu());
+				aux.sub(this.getNp(), this.getCupXp());
+				efv.add(aux);
+			}
+		}
+		return efv;
 	}
 	
 	/** 

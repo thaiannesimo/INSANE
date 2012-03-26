@@ -1227,7 +1227,7 @@ public class FemAssembler implements Assembler, Serializable {
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	private IVector getCupXp() throws Exception {
+	protected IVector getCupXp() throws Exception {
 		IMatrix cup = this.getCup();
 		IVector fed = new IVector(cup.getNumRow());
 		fed.mul(cup, this.getXp());

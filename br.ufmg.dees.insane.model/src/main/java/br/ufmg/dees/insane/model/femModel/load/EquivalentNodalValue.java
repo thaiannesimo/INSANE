@@ -114,14 +114,13 @@ public abstract class EquivalentNodalValue {
 		}
 		return feq;
 	}
-
 	
 	/**
 	 * Obtains the equivalente nodal values based on the integration of the state variable
 	 * shape function matrix times the prescribed dual value vector.
 	 * @return A vector with the Equivalente Nodal value
 	 */
-	public IVector getGFemEquivalentNodalValues() {
+	public IVector getGFemEquivalentNodalValuesOld() {
 
 		IVector feq;
 		if (((GFemElement) this.element).isStep3()) {
@@ -385,7 +384,7 @@ public abstract class EquivalentNodalValue {
 	 * shape function matrix times the prescribed dual value vector.
 	 * @return A vector with the Equivalente Nodal value
 	 */
-	public IVector getGFemEquivalentNodalValuesRevised() {
+	public IVector getGFemEquivalentNodalValues() {
 
 		IVector feq;
 		if (((GFemElement) this.element).isStep3()) {
@@ -597,7 +596,7 @@ public abstract class EquivalentNodalValue {
 				nodalDisplacement.setElement(b, 1, nodalDisplacementOnDouble[2 * b + 1]);
 			}
 			
-			//multiplica o N do elemento pelo deslocamento nodal, utilizando variável no N o ponto encontrado acima
+			//multiplica o N do elemento pelo deslocamento nodal, utilizando variï¿½vel no N o ponto encontrado acima
             Shape masterShape =  masterElement.getShape();
             IVector natCoordsInGlobCoords = masterElement.getCartesianPointCoords(naturalCoords);
             ArrayList<ElementNode> incidence = masterElement.getIncidence();
