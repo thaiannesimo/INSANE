@@ -237,4 +237,11 @@ public class ElementNode extends Node implements java.io.Serializable {
 	public void setGlobalDOFIndexes(IntPointValues globalDOFIndexes) {
 		this.globalDOFIndexes = globalDOFIndexes;
 	}
+	
+	/**
+	 * @return getOnlyFemDOFs
+	 */
+	public int getNumberOfOnlyFemDOFs() {
+		return this.getDofLables().getSize();
+	}
 }

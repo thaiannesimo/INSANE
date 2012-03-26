@@ -307,11 +307,22 @@ public class Parametric extends SolidMech {
 	public IVector getRpm(Element e) {
 		return null;
 	}
+	
+	@Override
+	public IVector getRpmCauchy(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 	@Override
 	public IMatrix getCpm(Element e) throws Exception {
 		return null;
 	} 
+	
+	@Override
+	public IMatrix getCpmCauchy(Element e) throws Exception {
+		return null;
+	}
 
 	/** {@inheritDoc} */
 	@Override

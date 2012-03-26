@@ -66,6 +66,19 @@ public abstract class NCSTriangular extends NaturalCoordsShape implements Serial
 		}
 		return ipMatrix;
 	}	
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getIntegrationPointsNaturalCoords(int intOrder) {
+
+		IntegrationPoint ip = new AreaGaussPoint();
+		IMatrix ipMatrix = new IMatrix(2, intOrder);
+		for (int m = 0; m < (intOrder); m++) {
+			ipMatrix.setElement(0, m, ip.getCoord(intOrder - 1, 3 * m));
+			ipMatrix.setElement(1, m, ip.getCoord(intOrder - 1, 3 * m + 1));
+		}
+		return ipMatrix;
+	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -74,6 +87,17 @@ public abstract class NCSTriangular extends NaturalCoordsShape implements Serial
 		IVector weight = new IVector(this.getIntegrationOrder());
 		for (int m = 0; m < (this.getIntegrationOrder()); m++) {
 			weight.setElement(m, ip.getWeight(this.getIntegrationOrder() - 1, m));
+		}
+		return weight;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getIntegrationPointsWeights(int intOrder) {
+		IntegrationPoint ip = new AreaGaussPoint();
+		IVector weight = new IVector(intOrder);
+		for (int m = 0; m < (intOrder); m++) {
+			weight.setElement(m, ip.getWeight(intOrder - 1, m));
 		}
 		return weight;
 	}

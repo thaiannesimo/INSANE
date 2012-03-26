@@ -67,12 +67,12 @@ public class Tetra10 extends NCSTetrahedral implements Serializable {
 		double n1 = -(((2 * b) - 1) * b);
 		double n2 = -(((2 * c) - 1) * c);
 		double n3 = -(((2 * d) - 1) * d);
-		double n4 = -4*a*b;
-		double n5 = -4*b*c;
-		double n6 = -4*a*c;
-		double n7 = -4*a*d;
-		double n8 = -4*b*d;
-		double n9 = -4*c*d;
+		double n4 = -4 * a * b;
+		double n5 = -4 * b * c;
+		double n6 = -4 * a * c;
+		double n7 = -4 * a * d;
+		double n8 = -4 * b * d;
+		double n9 = -4 * c * d;
 
 		n.setElement(0, n0);
 		n.setElement(1, n1);

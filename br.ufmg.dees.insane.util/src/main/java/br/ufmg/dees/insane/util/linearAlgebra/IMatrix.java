@@ -723,6 +723,24 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 		return aux;
 	}
+	
+	/**
+	 * Equivalent to multiply two matrix, take just the values on diagonal and put them in a vector. 
+	 * @param m the first matrix to be multiplied.
+	 * @return a vector with just the diagonal values from this multiplication
+	 */
+	public final IVector mulDiagonal(IMatrix m) {
+		if (this.numCol != m.getNumRow()) {
+			throw (new MismatchedSizeException());
+		}
+		IVector answer = new IVector(this.numRow);
+		for (int i = 0; i < this.numRow; i++) {
+			for (int k = 0; k < this.numCol; k++) {
+				answer.setElement(i, answer.getElement(i) + (this.getElement(i, k) * m.getElement(k, i)));
+			}
+		}
+		return answer;
+	}
 
 	/**
 	 * Sets the value of this matrix to the result of multiplying itself with matrix m1 (this = this

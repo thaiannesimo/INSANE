@@ -262,6 +262,18 @@ public class BemProblemDriver extends ProblemDriver {
 		return null;
 	}
 	
+	@Override
+	public IVector getRpmCauchy(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getCpmCauchy(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
 	/**
 	 * @return The problemdriver's fundamental solution
 	 * */
@@ -277,7 +289,5 @@ public class BemProblemDriver extends ProblemDriver {
 	public void setFundamentalSolution(FundamentalSolution fundamentalSolution) {
 		this.fundamentalSolution = fundamentalSolution;
 	}
-
-	
 
 }

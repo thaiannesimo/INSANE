@@ -75,6 +75,27 @@ public abstract class NCSHexahedral extends NaturalCoordsShape implements Serial
 		}
 		return ipMatrix;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getIntegrationPointsNaturalCoords(int intOrder) {
+
+		IntegrationPoint ip = new GaussPoint();
+		IMatrix ipMatrix = new IMatrix(3, intOrder * intOrder * intOrder);
+		int cont = 0;
+		for (int m = 0; m < (intOrder); m++) {
+			for (int q = 0; q < (intOrder); q++) {
+				for (int r = 0; r < (intOrder); r++) {
+					ipMatrix.setElement(0, cont, ip.getCoord(intOrder - 1, m));
+					ipMatrix.setElement(1, cont, ip.getCoord(intOrder - 1, q));
+					ipMatrix.setElement(2, cont, ip.getCoord(intOrder - 1, r));
+					cont++;
+				}
+
+			}
+		}
+		return ipMatrix;
+	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -86,6 +107,23 @@ public abstract class NCSHexahedral extends NaturalCoordsShape implements Serial
 			for (int q = 0; q < (this.getIntegrationOrder()); q++) {
 				for (int r = 0; r < (this.getIntegrationOrder()); r++) {
 					weight.setElement(cont, ip.getWeight(this.getIntegrationOrder() - 1, m) * ip.getWeight(this.getIntegrationOrder() - 1, q) * ip.getWeight(this.getIntegrationOrder() - 1, r));
+					cont++;
+				}
+			}
+		}
+		return weight;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getIntegrationPointsWeights(int intOrder) {
+		IntegrationPoint ip = new GaussPoint();
+		IVector weight = new IVector(intOrder * intOrder * intOrder);
+		int cont = 0;
+		for (int m = 0; m < (intOrder); m++) {
+			for (int q = 0; q < (intOrder); q++) {
+				for (int r = 0; r < (intOrder); r++) {
+					weight.setElement(cont, ip.getWeight(intOrder - 1, m) * ip.getWeight(intOrder - 1, q) * ip.getWeight(intOrder - 1, r));
 					cont++;
 				}
 			}

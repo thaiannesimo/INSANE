@@ -82,8 +82,8 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	public static final String DUAL_VARIABLE = "DUAL_VARIABLE";
 	
 	/** 
-	 * The key for six possible dualVariables on this Node.<br>
-	 * They are stored in this order: <i>Fx, Fy, Fz, Mx, My, Mz</i><p>
+	 * Variables related with Penalty Method.<br>
+	 * They are stored in this order: <i>u, v, w, fi(x), fi(y), fi(z)</i><p>
 	 * <i><b>It must be informed in this node's local axis.</b></i>
 	 */
 	public static final String DUAL_VARIABLE_RESTRAINT = "DUAL_VARIABLE_RESTRAINT";
@@ -138,6 +138,9 @@ public class Node extends IPoint3d implements java.io.Serializable {
 
 	/** The scaling factor "h". */
 	public static final String SCALING_FACTOR = "SCALING_FACTOR";
+	
+	/** localEnricher. */
+	public static final String LOCAL_ENRICHER = "LOCAL_ENRICHER";
 
 	/** 
 	 * The angle between the local X axis and the global X axis.<p>

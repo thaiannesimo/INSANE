@@ -69,6 +69,21 @@ public abstract class NCSTetrahedral extends NaturalCoordsShape implements Seria
 		}
 		return ipMatrix;
 	}	
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getIntegrationPointsNaturalCoords(int intOrder) {
+
+		IntegrationPoint ip = new VolumeGaussPoint();
+		IMatrix ipMatrix = new IMatrix(4, intOrder);
+		for (int m = 0; m < (intOrder); m++) {
+			ipMatrix.setElement(0, m, ip.getCoord(intOrder - 1, 4 * m));
+			ipMatrix.setElement(1, m, ip.getCoord(intOrder - 1, 4 * m + 1));
+			ipMatrix.setElement(2, m, ip.getCoord(intOrder - 1, 4 * m + 2));
+			ipMatrix.setElement(3, m, ip.getCoord(intOrder - 1, 4 * m + 3));
+		}
+		return ipMatrix;
+	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -77,6 +92,17 @@ public abstract class NCSTetrahedral extends NaturalCoordsShape implements Seria
 		IVector weight = new IVector(this.getIntegrationOrder());
 		for (int m = 0; m < (this.getIntegrationOrder()); m++) {
 			weight.setElement(m, ip.getWeight(this.getIntegrationOrder() - 1, m));
+		}
+		return weight;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getIntegrationPointsWeights(int intOrder) {
+		IntegrationPoint ip = new VolumeGaussPoint();
+		IVector weight = new IVector(intOrder);
+		for (int m = 0; m < (intOrder); m++) {
+			weight.setElement(m, ip.getWeight(intOrder - 1, m));
 		}
 		return weight;
 	}

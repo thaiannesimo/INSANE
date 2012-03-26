@@ -25,8 +25,6 @@
  */
 package br.ufmg.dees.insane.analysisModel;
 
-import java.io.Serializable;
-
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -35,7 +33,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Felício Bruzzi, Phillipe Alves, Roque Pitangueira
  * @since 2/2011
  */
-public class GFemLine_1D extends Line_1D implements Serializable {
+public class GFemLine_1D extends Line_1D implements GFemAnalysisModel {
 	
 	private static final long serialVersionUID = 1L;
 	
@@ -71,6 +69,21 @@ public class GFemLine_1D extends Line_1D implements Serializable {
 		IMatrix t = new IMatrix(dl.getNumCol(), dl.getNumCol());
 		t.setIdentity();
 		return t;
+	}
+
+	public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
+		
+		IMatrix b = new IMatrix(1, dG.getNumCol());
+		b.setZero();
+		for (int i = 0; i < b.getNumCol(); i++) {
+			b.setElement(0, i, dG.getElement(0, i));
+		}
+		
+		return b;
+	}
+	
+	public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
+		return n;
 	}
 
 }

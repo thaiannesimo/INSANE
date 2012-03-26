@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
+import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -112,8 +113,15 @@ public abstract class EquivalentNodalGeneralValue {
 	 * @return A vector with the Equivalente Nodal value
 	 */
 	public IVector getGFemEquivalentNodalValues() {
+		
+		IVector feq;
+		if (((GFemElement) this.element).isStep3()) {
+			feq = new IVector(((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT")).getNumberOfDegreesOfFreedom());	
+		} else {
+			feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
+		}
 
-		IVector feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
+		//IVector feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
 		feq.zero();
 		//int problemDimension = element.getNode(0).getDofLables().getSize();
 		int nrowns = 0;
@@ -126,19 +134,19 @@ public abstract class EquivalentNodalGeneralValue {
 			ncol = iO;
 		}
 		
-		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && ((((GFemElement) this.element).getElement()) instanceof Quadrilateral)) || ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Hexahedral)))) {
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && ((((GFemElement) this.element).getElm()) instanceof Quadrilateral)) || ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)))) {
 			nrowns = 2;
 			ncol = iO * iO;
 		}
-		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Triangular)) {
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
 		 	nrowns = 2;
 		 	ncol = iO;
 		}
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement()instanceof Hexahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm()instanceof Hexahedral)) {
 			nrowns = 3;
 			ncol = iO * iO * iO;
 		}
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Tetrahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
 			nrowns = 3;
 			ncol = iO;
 		}
@@ -158,7 +166,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 
-		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Quadrilateral)) || (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Hexahedral))) {
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Quadrilateral)) || (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral))) {
 			IntegrationPoint ip = new GaussPoint();
 			int cont = 0;
 			for (int m = 0; m < (iO); m++) {
@@ -178,7 +186,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 
-		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Triangular)) {
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
 		 	IntegrationPoint ip = new AreaGaussPoint();
 		 	for (int m = 0; m < (iO); m++) {
 		 		ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 3 * m));
@@ -190,7 +198,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 		
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Hexahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)) {
 			IntegrationPoint ip = new GaussPoint();
 			int cont = 0;
 			for (int m = 0; m < (iO); m++) {
@@ -216,7 +224,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}			
 		}
 		
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Tetrahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
 			IntegrationPoint ip = new VolumeGaussPoint();
 			for (int m = 0; m < (iO); m++) {
 				ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 4 * m));
@@ -243,7 +251,12 @@ public abstract class EquivalentNodalGeneralValue {
 			IVector value = this.getValueVector(naturalCoords); //Value vector as an interpolation of the value function 
 			
 			double j = this.getTransformationFactor(naturalCoords); //The transformation factor between global and value natural system
-
+			
+			//teste
+//			IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
+//			double teste = this.element.getAnalysisModel().getJacobianTransformation(this.element.getShape().getDerivedShapeFunction(rst, cN), cN);
+			//teste
+			
 			if (element.getAnalysisModel() instanceof Axisymmetric) {
 				j *= this.getAxisymmetricFactor(naturalCoords);
 			}
@@ -274,6 +287,7 @@ public abstract class EquivalentNodalGeneralValue {
 			feqi.scale(integrationPointsWeights.getElement(i) * (j));
 			feq.add(feqi); //adds the contribution of each Gauss point
 		}
+		//System.out.println(feq);
 		return feq;
 	}
 	
@@ -283,10 +297,9 @@ public abstract class EquivalentNodalGeneralValue {
 	 * @return A vector with the Equivalente Nodal value
 	 */
 	public IVector getGFemEquivalentNodalValuesFromElement() {
-
+		
 		IVector feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
 		feq.zero();
-		//int problemDimension = element.getNode(0).getDofLables().getSize();
 		int nrowns = 0;
 		int ncol = 0;
 		int[] integrationOrder = ((GFemElement) this.element).getIntegrationOrder();
@@ -297,23 +310,22 @@ public abstract class EquivalentNodalGeneralValue {
 			ncol = iO;
 		}
 		
-		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && ((((GFemElement) this.element).getElement()) instanceof Quadrilateral)) || ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElement() instanceof Hexahedral)))) {
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && ((((GFemElement) this.element).getElm()) instanceof Quadrilateral)) || ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Hexahedral)))) {
 			nrowns = 2;
 			ncol = iO * iO;
 		}
-		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElement() instanceof Triangular)) {
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
 		 	nrowns = 2;
 		 	ncol = iO;
 		}
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElement() instanceof Hexahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Hexahedral)) {
 			nrowns = 3;
 			ncol = iO * iO * iO;
 		}
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElement() instanceof Tetrahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
 			nrowns = 3;
 			ncol = iO;
 		}
-		
 		
 		IMatrix ipMatrix = new IMatrix(nrowns, ncol);
 		IVector weight = new IVector(ncol);
@@ -329,7 +341,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 
-		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElement() instanceof Quadrilateral)) || (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElement() instanceof Hexahedral))) {
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Quadrilateral)) || (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Hexahedral))) {
 			IntegrationPoint ip = new GaussPoint();
 			int cont = 0;
 			for (int m = 0; m < (iO); m++) {
@@ -349,7 +361,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 
-		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElement() instanceof Triangular)) {
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
 		 	IntegrationPoint ip = new AreaGaussPoint();
 		 	for (int m = 0; m < (iO); m++) {
 		 		ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 3 * m));
@@ -361,7 +373,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 		
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElement() instanceof Hexahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Hexahedral)) {
 			IntegrationPoint ip = new GaussPoint();
 			int cont = 0;
 			for (int m = 0; m < (iO); m++) {
@@ -387,7 +399,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}			
 		}
 		
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElement() instanceof Tetrahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
 			IntegrationPoint ip = new VolumeGaussPoint();
 			for (int m = 0; m < (iO); m++) {
 				ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 4 * m));
@@ -404,260 +416,274 @@ public abstract class EquivalentNodalGeneralValue {
 		IMatrix integrationPointsNaturalCoords = ipMatrix;
 		IVector integrationPointsWeights = weight;
 		
-		//first edge
-		for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
-			double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
-
-			double [] rst = new double[2];
-			rst[0] = naturalCoords[0];
-			rst[1] = -1;
-			
-			IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
-						
-			//A-transforma coordenadas locais do elemento local em coordenadas globais
-			
-			//1-pega o shape original
-			Shape localShape = this.element.getShape().getOriginalShape();
-			
-			//2-paga coordenadas nodais 
-			IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
-			
-			//3-calcula o valor em coordenadas globais as coordenadas do ponto de gauss
-			IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
-			glCoordFromLocalElemOld.mult(localShape.getShapeFunction(rst, cN), cN);
-			
-			IVector glCoordFromLocalElem = new IVector(3);
-			for (int a = 0; a < 2; a++) {
-				glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
-			}
-			glCoordFromLocalElem.setElement(2, 0);
-			
-			//B-pega essas coordenadas globais e transforma em coordenadas locais do elemento global
-			IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));	
-			GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
-			double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-			
-            //pega deslocamentos nodais do elemento mestre
-			double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-			IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-			for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-				nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-				nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-			}
-			
-			//multiplica o N do elemento pelo deslocamento nodal, utilizando variável no N o ponto encontrado acima
-            Shape masterShape =  masterElement.getShape();
-            //IVector natCoordsInGlobCoords = masterElement.getCartesianPointCoords(nodalDisplacementOnDouble);
-            ArrayList<ElementNode> incidence = masterElement.getIncidence();
-            IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
-			IVector shapeFunction = masterShape.getShapeFunction(natCoordFromMasterElem, glCoordFromLocalElem, cartesianNodalCoordsMatrix, incidence);
-			IVector displacementOnPoint = new IVector(nodalDisplacement.getNumCol());
-			
-			displacementOnPoint.mult(shapeFunction, nodalDisplacement);
-						
-			IVector value = displacementOnPoint;
-						
-//			double j = this.getTransformationFactor(naturalCoords); //The transformation factor between global and load natural system
-//
-//			if (element.getAnalysisModel() instanceof Axisymmetric) {
-//				j *= this.getAxisymmetricFactor(naturalCoords);
-//			}
-//					
-//			if (((GFemElement) this.element).getElement() instanceof Tetrahedral) {
-//				j = j / 6;
-//			}	
-			
-			double j = this.element.getAnalysisModel().getJacobianTransformation(localShape.getDerivedShapeFunction(rst, cN), cartesianNodalCoordsMatrix);
-			
-			n.transpose();
-			IVector feqi =  n.mul(value);
-			feqi.scale(integrationPointsWeights.getElement(i) * (j));
-			feq.add(feqi); //adds the contribution of each Gauss point for this edge	
-		}	
+		ArrayList<Integer> boundaryInfo = ((ArrayList<Integer>) ((GFemElement)this.element).getElementValues("BOUNDARY_INFORMATION"));
 		
-		//second edge
-		for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
-			double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+		if (boundaryInfo.get(0) == 3) {
+			//first edge
+			IVector feq1 = new IVector(this.element.getNumberOfDegreesOfFreedom());
+			feq1.zero();
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
-			double [] rst = new double[2];
-			rst[0] = 1;
-			rst[1] = naturalCoords[0];
-			
-			IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
-						
-			//A-transforma coordenadas locais do elemento local em coordenadas globais
-			
-			//1-pega o shape original
-			Shape localShape = this.element.getShape().getOriginalShape();
-			
-			//2-paga coordenadas nodais 
-			IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
-			
-			//3-calcula o valor em coordenadas globais as coordenadas do ponto de gauss
-			IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
-			glCoordFromLocalElemOld.mult(localShape.getShapeFunction(rst, cN), cN);
-			
-			IVector glCoordFromLocalElem = new IVector(3);
-			for (int a = 0; a < 2; a++) {
-				glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
-			}
-			glCoordFromLocalElem.setElement(2, 0);
-			
-			//B-pega essas coordenadas globais e transforma em coordenadas locais do elemento global
-			IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));	
-			GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
-			double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-			
-            //pega deslocamentos nodais do elemento mestre
-			double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-			IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-			for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-				nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-				nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-			}
-			
-			//multiplica o N do elemento pelo deslocamento nodal, utilizando variável no N o ponto encontrado acima
-            Shape masterShape =  masterElement.getShape();
-            //IVector natCoordsInGlobCoords = masterElement.getCartesianPointCoords(nodalDisplacementOnDouble);
-            ArrayList<ElementNode> incidence = masterElement.getIncidence();
-            IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
-			IVector shapeFunction = masterShape.getShapeFunction(natCoordFromMasterElem, glCoordFromLocalElem, cartesianNodalCoordsMatrix, incidence);
-			IVector displacementOnPoint = new IVector(nodalDisplacement.getNumCol());
-			
-			displacementOnPoint.mult(shapeFunction, nodalDisplacement);
-						
-			IVector value = displacementOnPoint;
-									
-			double j = this.element.getAnalysisModel().getJacobianTransformation(localShape.getDerivedShapeFunction(rst, cN), cartesianNodalCoordsMatrix);
-			
-			n.transpose();
-			IVector feqi =  n.mul(value);
-			feqi.scale(integrationPointsWeights.getElement(i) * (j));
-			feq.add(feqi); //adds the contribution of each Gauss point for this edge	
+				double [] rst = new double[2];
+				rst[0] = naturalCoords[0];
+				rst[1] = -1;
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+							
+				//A-transforma coordenadas locais do elemento local em coordenadas globais
+				
+				//1-pega o shape original(vai ser util para o calculo da transferencia de informacoes entre coordenadas globais e locais)
+				Shape localShape = this.element.getShape().getOriginalShape();
+				
+				//2-paga coordenadas nodais 
+				IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
+				
+				//3-calcula o valor em coordenadas globais as coordenadas do ponto de gauss
+				IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
+				IVector femShapeFunction = localShape.getShapeFunction(rst, cN);
+				glCoordFromLocalElemOld.mult(femShapeFunction, cN);
+				
+				IVector glCoordFromLocalElem = new IVector(3);
+				for (int a = 0; a < 2; a++) {
+					glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
+				}
+				glCoordFromLocalElem.setElement(2, 0);
+				
+				//B-pega essas coordenadas globais e transforma em coordenadas locais do elemento global
+				IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));	
+				GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+				double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
+				
+	            //pega deslocamentos nodais do elemento mestre
+				double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+				}
+				
+				//multiplica o N do elemento pelo deslocamento nodal, utilizando variável no N o ponto encontrado acima
+	            Shape masterShape =  masterElement.getShape();
+	            IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+				
+				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);	
+				
+				//double j = this.element.getAnalysisModel().getJacobianTransformation(localShape.getDerivedShapeFunction(rst, cN), cN);
+				//double j = this.getTransformationFactor(naturalCoords); 
+				IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
+				IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
+				double j = p0.distance(p1)/2;
+				
+				n.transpose();
+				IVector feqi =  n.mul(displacementOnPoint);
+				feqi.scale(integrationPointsWeights.getElement(i) * (j));
+				feq.add(feqi); //adds the contribution of each Gauss point for this edge
+				feq1.add(feqi);
+			}	
+//			System.out.println("face1");
+//			System.out.println(feq1);
 		}
 		
-		//third edge
-		for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
-			double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+		if (boundaryInfo.get(1) == 3) {
+			//second edge
+			IVector feq2 = new IVector(this.element.getNumberOfDegreesOfFreedom());
+			feq2.zero();
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
-			double [] rst = new double[2];
-			rst[0] = naturalCoords[0];
-			rst[1] = 1;
-			
-			IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
-						
-			//A-transforma coordenadas locais do elemento local em coordenadas globais
-			
-			//1-pega o shape original
-			Shape localShape = this.element.getShape().getOriginalShape();
-			
-			//2-paga coordenadas nodais 
-			IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
-			
-			//3-calcula o valor em coordenadas globais as coordenadas do ponto de gauss
-			IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
-			glCoordFromLocalElemOld.mult(localShape.getShapeFunction(rst, cN), cN);
-			
-			IVector glCoordFromLocalElem = new IVector(3);
-			for (int a = 0; a < 2; a++) {
-				glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
-			}
-			glCoordFromLocalElem.setElement(2, 0);
-			
-			//B-pega essas coordenadas globais e transforma em coordenadas locais do elemento global
-			IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));	
-			GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
-			double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-			
-            //pega deslocamentos nodais do elemento mestre
-			double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-			IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-			for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-				nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-				nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-			}
-			
-			//multiplica o N do elemento pelo deslocamento nodal, utilizando variável no N o ponto encontrado acima
-            Shape masterShape =  masterElement.getShape();
-            //IVector natCoordsInGlobCoords = masterElement.getCartesianPointCoords(nodalDisplacementOnDouble);
-            ArrayList<ElementNode> incidence = masterElement.getIncidence();
-            IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
-			IVector shapeFunction = masterShape.getShapeFunction(natCoordFromMasterElem, glCoordFromLocalElem, cartesianNodalCoordsMatrix, incidence);
-			IVector displacementOnPoint = new IVector(nodalDisplacement.getNumCol());
-			
-			displacementOnPoint.mult(shapeFunction, nodalDisplacement);
-						
-			IVector value = displacementOnPoint;
-			
-			double j = this.element.getAnalysisModel().getJacobianTransformation(localShape.getDerivedShapeFunction(rst, cN), cartesianNodalCoordsMatrix);
-			
-			n.transpose();
-			IVector feqi =  n.mul(value);
-			feqi.scale(integrationPointsWeights.getElement(i) * (j));
-			feq.add(feqi); //adds the contribution of each Gauss point for this edge	
+				double [] rst = new double[2];
+				rst[0] = 1;
+				rst[1] = naturalCoords[0];
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+							
+				//A-transforma coordenadas locais do elemento local em coordenadas globais
+				
+				//1-pega o shape original
+				Shape localShape = this.element.getShape().getOriginalShape();
+				
+				//2-paga coordenadas nodais 
+				IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
+				
+				//3-calcula o valor em coordenadas globais as coordenadas do ponto de gauss
+				IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
+				glCoordFromLocalElemOld.mult(localShape.getShapeFunction(rst, cN), cN);
+				
+				IVector glCoordFromLocalElem = new IVector(3);
+				for (int a = 0; a < 2; a++) {
+					glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
+				}
+				glCoordFromLocalElem.setElement(2, 0);
+				
+				//B-pega essas coordenadas globais e transforma em coordenadas locais do elemento global
+				IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));	
+				GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+				double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
+				
+	            //pega deslocamentos nodais do elemento mestre
+				double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+				}
+				
+				//multiplica o N do elemento pelo deslocamento nodal, utilizando variável no N o ponto encontrado acima
+	            Shape masterShape =  masterElement.getShape();
+	            IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);	
+				
+				//IMatrix localCartesianNodalCoordsMatrix = this.element.getLocalCartesianNodalCoordsMatrix();
+				//double j = this.element.getAnalysisModel().getJacobianTransformation(localShape.getDerivedShapeFunction(rst, cN), localCartesianNodalCoordsMatrix);
+				IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
+				IPoint3d p2 = this.element.getIncidence().get(2).getPoint();
+				double j = p1.distance(p2)/2;
+				
+				n.transpose();
+				IVector feqi =  n.mul(displacementOnPoint);
+				feqi.scale(integrationPointsWeights.getElement(i) * (j));
+				feq.add(feqi); //adds the contribution of each Gauss point for this edge
+				feq2.add(feqi);
+			}	
+//			System.out.println("face2");
+//			System.out.println(feq2);
 		}
+		
+		if (boundaryInfo.get(2) == 3) {
+			//third edge
+			IVector feq3 = new IVector(this.element.getNumberOfDegreesOfFreedom());
+			feq3.zero();
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
 
-		//forth edge
-		for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
-			double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
-
-			double [] rst = new double[2];
-			rst[0] = -1;
-			rst[1] = naturalCoords[0];
-			
-			IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
-						
-			//A-transforma coordenadas locais do elemento local em coordenadas globais
-			
-			//1-pega o shape original
-			Shape localShape = this.element.getShape().getOriginalShape();
-			
-			//2-paga coordenadas nodais 
-			IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
-			
-			//3-calcula o valor em coordenadas globais as coordenadas do ponto de gauss
-			IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
-			glCoordFromLocalElemOld.mult(localShape.getShapeFunction(rst, cN), cN);
-			
-			IVector glCoordFromLocalElem = new IVector(3);
-			for (int a = 0; a < 2; a++) {
-				glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
-			}
-			glCoordFromLocalElem.setElement(2, 0);
-			
-			//B-pega essas coordenadas globais e transforma em coordenadas locais do elemento global
-			IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));	
-			GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
-			double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
-			
-            //pega deslocamentos nodais do elemento mestre
-			double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
-			IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
-			for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
-				nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
-				nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
-			}
-			
-			//multiplica o N do elemento pelo deslocamento nodal, utilizando variável no N o ponto encontrado acima
-            Shape masterShape =  masterElement.getShape();
-            //IVector natCoordsInGlobCoords = masterElement.getCartesianPointCoords(nodalDisplacementOnDouble);
-            ArrayList<ElementNode> incidence = masterElement.getIncidence();
-            IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
-			IVector shapeFunction = masterShape.getShapeFunction(natCoordFromMasterElem, glCoordFromLocalElem, cartesianNodalCoordsMatrix, incidence);
-			IVector displacementOnPoint = new IVector(nodalDisplacement.getNumCol());
-			
-			displacementOnPoint.mult(shapeFunction, nodalDisplacement);
-						
-			IVector value = displacementOnPoint;
-									
-			double j = this.element.getAnalysisModel().getJacobianTransformation(localShape.getDerivedShapeFunction(rst, cN), cartesianNodalCoordsMatrix);
-			
-			n.transpose();
-			IVector feqi =  n.mul(value);
-			feqi.scale(integrationPointsWeights.getElement(i) * (j));
-			feq.add(feqi); //adds the contribution of each Gauss point for this edge	
+				double [] rst = new double[2];
+				rst[0] = naturalCoords[0];
+				rst[1] = 1;
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+							
+				//A-transforma coordenadas locais do elemento local em coordenadas globais
+				
+				//1-pega o shape original
+				Shape localShape = this.element.getShape().getOriginalShape();
+				
+				//2-paga coordenadas nodais 
+				IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
+				
+				//3-calcula o valor em coordenadas globais as coordenadas do ponto de gauss
+				IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
+				glCoordFromLocalElemOld.mult(localShape.getShapeFunction(rst, cN), cN);
+				
+				IVector glCoordFromLocalElem = new IVector(3);
+				for (int a = 0; a < 2; a++) {
+					glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
+				}
+				glCoordFromLocalElem.setElement(2, 0);
+				
+				//B-pega essas coordenadas globais e transforma em coordenadas locais do elemento global
+				IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));	
+				GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+				double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
+				
+	            //pega deslocamentos nodais do elemento mestre
+				double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+				}
+				
+				//multiplica o N do elemento pelo deslocamento nodal, utilizando variável no N o ponto encontrado acima
+	            Shape masterShape =  masterElement.getShape();
+	            IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);	
+				
+				//IMatrix localCartesianNodalCoordsMatrix = this.element.getLocalCartesianNodalCoordsMatrix();
+				//double j = this.element.getAnalysisModel().getJacobianTransformation(localShape.getDerivedShapeFunction(rst, cN), localCartesianNodalCoordsMatrix);
+				IPoint3d p2 = this.element.getIncidence().get(2).getPoint();
+				IPoint3d p3 = this.element.getIncidence().get(3).getPoint();
+				double j = p2.distance(p3)/2;
+				
+				n.transpose();
+				IVector feqi =  n.mul(displacementOnPoint);
+				feqi.scale(integrationPointsWeights.getElement(i) * (j));
+				feq.add(feqi); //adds the contribution of each Gauss point for this edge
+				feq3.add(feqi);
+			}	
+//			System.out.println("face3");
+//			System.out.println(feq3);
 		}
-//		
+		
+		if (boundaryInfo.get(3) == 3) {
+//			forth edge
+			IVector feq4 = new IVector(this.element.getNumberOfDegreesOfFreedom());
+			feq4.zero();
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = -1;
+				rst[1] = naturalCoords[0];
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+							
+				//A-transforma coordenadas locais do elemento local em coordenadas globais
+				
+				//1-pega o shape original
+				Shape localShape = this.element.getShape().getOriginalShape();
+				
+				//2-paga coordenadas nodais 
+				IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
+				
+				//3-calcula o valor em coordenadas globais as coordenadas do ponto de gauss
+				IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
+				glCoordFromLocalElemOld.mult(localShape.getShapeFunction(rst, cN), cN);
+				
+				IVector glCoordFromLocalElem = new IVector(3);
+				for (int a = 0; a < 2; a++) {
+					glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
+				}
+				glCoordFromLocalElem.setElement(2, 0);
+				
+				//B-pega essas coordenadas globais e transforma em coordenadas locais do elemento global
+				IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));	
+				GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+				double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
+				
+	            //pega deslocamentos nodais do elemento mestre
+				double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+				}
+				
+				//multiplica o N do elemento pelo deslocamento nodal, utilizando variável no N o ponto encontrado acima
+	            Shape masterShape =  masterElement.getShape();
+	            IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);	
+				
+				//IMatrix localCartesianNodalCoordsMatrix = this.element.getLocalCartesianNodalCoordsMatrix();
+				//double j = this.element.getAnalysisModel().getJacobianTransformation(localShape.getDerivedShapeFunction(rst, cN), localCartesianNodalCoordsMatrix);
+				IPoint3d p3 = this.element.getIncidence().get(3).getPoint();
+				IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
+				double j = Math.abs(p3.distance(p0)/2);
+				
+				n.transpose();
+				IVector feqi =  n.mul(displacementOnPoint);
+				feqi.scale(integrationPointsWeights.getElement(i) * (j));
+				feq.add(feqi); //adds the contribution of each Gauss point for this edge
+				feq4.add(feqi);
+			}	
+//			System.out.println("face4");
+//			System.out.println(feq4);
+		}
+	
 		return feq;
 	}
 	
@@ -666,42 +692,43 @@ public abstract class EquivalentNodalGeneralValue {
 	 * shape function matrix times the prescribed dual value vector.
 	 * @return A vector with the Equivalente Nodal value
 	 */
-	public IMatrix getStiffnessMatrixPM() {
-		IMatrix finalStiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
-		finalStiffnessMatrixPM.setZero();
-		//int problemDimension = element.getNode(0).getDofLables().getSize();
+	public IVector getGFemEquivalentNodalValuesFromElement3() {
+		
+		GFemElement fatherElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+		
+		IVector feq = new IVector(fatherElement.getNumberOfDegreesOfFreedom());
+		feq.zero();
 		int nrowns = 0;
 		int ncol = 0;
 		int[] integrationOrder = ((GFemElement) this.element).getIntegrationOrder();
 		int iO = integrationOrder[0];
 		
-		if (this.element.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
+		if (this.element.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
 			nrowns = 1;
 			ncol = iO;
 		}
 		
-		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && ((((GFemElement) this.element).getElement()) instanceof Quadrilateral)) || ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Hexahedral)))) {
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && ((((GFemElement) this.element).getElm()) instanceof Quadrilateral)) || ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Hexahedral)))) {
 			nrowns = 2;
 			ncol = iO * iO;
 		}
-		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Triangular)) {
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
 		 	nrowns = 2;
 		 	ncol = iO;
 		}
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Hexahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Hexahedral)) {
 			nrowns = 3;
 			ncol = iO * iO * iO;
 		}
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Tetrahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
 			nrowns = 3;
 			ncol = iO;
 		}
 		
-		
 		IMatrix ipMatrix = new IMatrix(nrowns, ncol);
 		IVector weight = new IVector(ncol);
 		
-		if (this.element.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
+		if (this.element.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
 			IntegrationPoint ip = new GaussPoint();
 			for (int m = 0; m < (iO); m++) {
 				ipMatrix.setElement(0, m, ip.getCoord(iO - 1, m));
@@ -712,7 +739,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 
-		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Quadrilateral)) || (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Hexahedral))) {
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Quadrilateral)) || (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Hexahedral))) {
 			IntegrationPoint ip = new GaussPoint();
 			int cont = 0;
 			for (int m = 0; m < (iO); m++) {
@@ -732,7 +759,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 
-		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Triangular)) {
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
 		 	IntegrationPoint ip = new AreaGaussPoint();
 		 	for (int m = 0; m < (iO); m++) {
 		 		ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 3 * m));
@@ -744,7 +771,7 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 		
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Hexahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Hexahedral)) {
 			IntegrationPoint ip = new GaussPoint();
 			int cont = 0;
 			for (int m = 0; m < (iO); m++) {
@@ -770,7 +797,674 @@ public abstract class EquivalentNodalGeneralValue {
 			}			
 		}
 		
-		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElement() instanceof Tetrahedral)) {
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
+			IntegrationPoint ip = new VolumeGaussPoint();
+			for (int m = 0; m < (iO); m++) {
+				ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 4 * m));
+				ipMatrix.setElement(1, m, ip.getCoord(iO - 1, 4 * m + 1));
+				ipMatrix.setElement(2, m, ip.getCoord(iO - 1, 4 * m + 2));
+			}
+			
+			ip = new VolumeGaussPoint();
+			for (int m = 0; m < (iO); m++) {
+				weight.setElement(m, ip.getWeight(iO - 1, m));
+			}
+		}
+				
+		IMatrix integrationPointsNaturalCoords = ipMatrix;
+		IVector integrationPointsWeights = weight;
+		
+//		ArrayList<Integer> boundaryInfo = ((ArrayList<Integer>) ((GFemElement)this.element).getElementValues("BOUNDARY_INFORMATION"));
+		
+		
+		ArrayList<Integer> boundaryInfo3 = new ArrayList<Integer>();
+		if(this.element.getLabel().equalsIgnoreCase("E5")){
+			boundaryInfo3.add(3);
+			boundaryInfo3.add(3);
+			boundaryInfo3.add(3);
+			boundaryInfo3.add(3);
+		} else {
+			boundaryInfo3 = ((ArrayList<Integer>) ((GFemElement)this.element).getElementValues("BOUNDARY_INFORMATION"));
+		}
+			
+		if (boundaryInfo3.get(0) == 3) {
+			//first edge
+			IVector feq1 = new IVector(fatherElement.getNumberOfDegreesOfFreedom());
+			feq1.zero();
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = naturalCoords[0];
+				rst[1] = -1;
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+				
+	            //deslocamentos nodais do elemento filho
+				double[] nodalDisplacementOnDouble = this.element.getStateVariables();
+				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+				}
+				
+				//multiplica o N do elemento filho pelo deslocamento nodal, utilizando variável no N o ponto encontrado acima
+//	            Shape sonShape =  this.element.getShape();
+//				IMatrix shapeFunction = ((EnrichedShape) sonShape).getShapeFunction(rst, this.element);
+				
+				
+				//dissimulation for take shape with localElementPU
+				fatherElement.setElementValues(fatherElement.STEP_GL , 2);
+				IMatrix shapeFunction = ((EnrichedShape) this.element.getShape()).getShapeFunction(rst, this.element);
+				fatherElement.setElementValues(fatherElement.STEP_GL , 3);
+				//end dissimulation
+				
+				
+				//encontra o deslocamento no ponto de gauss
+				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);	
+				
+				IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
+				IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
+				double j = p0.distance(p1)/2;
+				
+				n.transpose();
+				IVector feqi =  n.mul(displacementOnPoint);
+				feqi.scale(integrationPointsWeights.getElement(i) * (j));
+				feq.add(feqi); //adds the contribution of each Gauss point for this edge
+				feq1.add(feqi);
+			}	
+		}
+		if (boundaryInfo3.get(1) == 3) {
+			//first edge
+			IVector feq1 = new IVector(fatherElement.getNumberOfDegreesOfFreedom());
+			feq1.zero();
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = 1; 
+				rst[1] = naturalCoords[0];
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+				
+	            //deslocamentos nodais do elemento filho
+				double[] nodalDisplacementOnDouble = this.element.getStateVariables();
+				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+				}
+				
+				//multiplica o N do elemento filho pelo deslocamento nodal, utilizando variável no N o ponto encontrado acima
+//	            Shape sonShape =  this.element.getShape();
+//				IMatrix shapeFunction = ((EnrichedShape) sonShape).getShapeFunction(rst, this.element);
+				
+				//dissimulation for take shape with localElementPU
+				fatherElement.setElementValues(fatherElement.STEP_GL , 2);
+				IMatrix shapeFunction = ((EnrichedShape) this.element.getShape()).getShapeFunction(rst, this.element);
+				fatherElement.setElementValues(fatherElement.STEP_GL , 3);
+				//end dissimulation
+				
+				//encontra o deslocamento no ponto de gauss
+				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);	
+				
+				IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
+				IPoint3d p2 = this.element.getIncidence().get(2).getPoint();
+				double j = p1.distance(p2)/2;
+				
+				n.transpose();
+				IVector feqi =  n.mul(displacementOnPoint);
+				feqi.scale(integrationPointsWeights.getElement(i) * (j));
+				feq.add(feqi); //adds the contribution of each Gauss point for this edge
+				feq1.add(feqi);
+			}	
+		}
+		if (boundaryInfo3.get(2) == 3) {
+			//first edge
+			IVector feq1 = new IVector(fatherElement.getNumberOfDegreesOfFreedom());
+			feq1.zero();
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = naturalCoords[0];
+				rst[1] = 1;
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+				
+	            //deslocamentos nodais do elemento filho
+				double[] nodalDisplacementOnDouble = this.element.getStateVariables();
+				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+				}
+				
+				//multiplica o N do elemento filho pelo deslocamento nodal, utilizando variável no N o ponto encontrado acima
+//	            Shape sonShape =  this.element.getShape();
+//				IMatrix shapeFunction = ((EnrichedShape) sonShape).getShapeFunction(rst, this.element);
+				
+				//dissimulation for take shape with localElementPU
+				fatherElement.setElementValues(fatherElement.STEP_GL , 2);
+				IMatrix shapeFunction = ((EnrichedShape) this.element.getShape()).getShapeFunction(rst, this.element);
+				fatherElement.setElementValues(fatherElement.STEP_GL , 3);
+				//end dissimulation
+				
+				//encontra o deslocamento no ponto de gauss
+				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);	
+				
+				IPoint3d p2 = this.element.getIncidence().get(2).getPoint();
+				IPoint3d p3 = this.element.getIncidence().get(3).getPoint();
+				double j = p2.distance(p3)/2;
+				
+				n.transpose();
+				IVector feqi =  n.mul(displacementOnPoint);
+				feqi.scale(integrationPointsWeights.getElement(i) * (j));
+				feq.add(feqi); //adds the contribution of each Gauss point for this edge
+				feq1.add(feqi);
+			}	
+		}
+		if (boundaryInfo3.get(3) == 3) {
+			//first edge
+			IVector feq1 = new IVector(fatherElement.getNumberOfDegreesOfFreedom());
+			feq1.zero();
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = -1;
+				rst[1] = naturalCoords[0];
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+				
+	            //deslocamentos nodais do elemento filho
+				double[] nodalDisplacementOnDouble = this.element.getStateVariables();
+				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+				}
+				
+				//multiplica o N do elemento filho pelo deslocamento nodal, utilizando variável no N o ponto encontrado acima
+//	            Shape sonShape =  this.element.getShape();
+//				IMatrix shapeFunction = ((EnrichedShape) sonShape).getShapeFunction(rst, this.element);
+				
+				//dissimulation for take shape with localElementPU
+				fatherElement.setElementValues(fatherElement.STEP_GL , 2);
+				IMatrix shapeFunction = ((EnrichedShape) this.element.getShape()).getShapeFunction(rst, this.element);
+				fatherElement.setElementValues(fatherElement.STEP_GL , 3);
+				//end dissimulation
+				
+				//encontra o deslocamento no ponto de gauss
+				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);	
+				
+				IPoint3d p3 = this.element.getIncidence().get(3).getPoint();
+				IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
+				double j = p3.distance(p0)/2;
+				
+				n.transpose();
+				IVector feqi =  n.mul(displacementOnPoint);
+				feqi.scale(integrationPointsWeights.getElement(i) * (j));
+				feq.add(feqi); //adds the contribution of each Gauss point for this edge
+				feq1.add(feqi);
+			}	
+		}
+		
+		return feq;
+	}
+	
+	/**
+	 * Obtains the equivalente nodal values based on the integration of the state variable
+	 * shape function matrix times the prescribed dual value vector.
+	 * @return A vector with the Equivalente Nodal value
+	 */
+	public IVector getCauchyIntegral() {
+		
+		IVector feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
+		feq.zero();
+		int nrowns = 0;
+		int ncol = 0;
+		int[] integrationOrder = ((GFemElement) this.element).getIntegrationOrder();
+		int iO = integrationOrder[0];
+		
+		if (this.element.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+			nrowns = 1;
+			ncol = iO;
+		}
+		
+		IMatrix ipMatrix = new IMatrix(nrowns, ncol);
+		IVector weight = new IVector(ncol);
+		
+		if (this.element.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+			IntegrationPoint ip = new GaussPoint();
+			for (int m = 0; m < (iO); m++) {
+				ipMatrix.setElement(0, m, ip.getCoord(iO - 1, m));
+			}
+			
+			for (int m = 0; m < (iO); m++) {
+				weight.setElement(m, ip.getWeight(iO - 1, m));
+			}
+		}
+		
+		IMatrix integrationPointsNaturalCoords = ipMatrix;
+		IVector integrationPointsWeights = weight;
+		
+		ArrayList<Integer> boundaryInfo = ((ArrayList<Integer>) ((GFemElement)this.element).getElementValues("BOUNDARY_INFORMATION"));
+		double kappa = 1E15;
+		
+		IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
+		IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
+		IPoint3d p2 = this.element.getIncidence().get(2).getPoint();
+		IPoint3d p3 = this.element.getIncidence().get(3).getPoint();
+		
+		if (boundaryInfo.get(0) == 5) {
+
+			//first edge
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = naturalCoords[0];
+				rst[1] = -1;
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+							
+				//A-transforma coordenadas locais do elemento local em coordenadas globais
+				
+				//1-pega o shape original(vai ser util para o calculo da transferencia de informacoes entre coordenadas globais e locais)
+				Shape localShape = this.element.getShape().getOriginalShape();
+				
+				//2-paga coordenadas nodais 
+				IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
+				
+				//3-calcula o valor em coordenadas globais as coordenadas do ponto de gauss
+				IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
+				IVector femShapeFunction = localShape.getShapeFunction(rst, cN);
+				glCoordFromLocalElemOld.mult(femShapeFunction, cN);
+				
+				IVector glCoordFromLocalElem = new IVector(3);
+				for (int a = 0; a < 2; a++) {
+					glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
+				}
+				glCoordFromLocalElem.setElement(2, 0);
+				
+				//B-pega essas coordenadas globais e transforma em coordenadas locais do elemento global
+				IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));	
+				GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+				double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
+				
+				//pega deslocamentos nodais do elemento mestre
+				double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+				}
+				
+				//multiplica o N do elemento pelo deslocamento nodal, utilizando variável no N o ponto encontrado acima
+	            Shape masterShape =  masterElement.getShape();
+	            IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);	
+				displacementOnPoint.scale(kappa);
+				
+				//C-calculing traction
+//				IVector directionVector = new IVector(2);
+//				directionVector.setElement(0, p1.getX() - p0.getX());
+//				directionVector.setElement(1, p1.getY() - p0.getY());
+//				//normalizing the vector
+//				directionVector.normalize();
+//				double ctrlC = directionVector.getElement(0);
+//				directionVector.setElement(0, directionVector.getElement(1));
+//				directionVector.setElement(1, -ctrlC);
+				
+				IVector directionVector = new IVector(2);
+				directionVector.setElement(0, 0);
+				directionVector.setElement(1, -1);
+				
+				IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
+
+				double j = p0.distance(p1) / 2;
+				
+				n.transpose();
+				IVector feqi =  n.mul(traction.add2(displacementOnPoint));
+				feqi.scale(integrationPointsWeights.getElement(i) * (j));
+				feq.add(feqi); //adds the contribution of each Gauss point for this edge
+			}	
+		}
+		
+		if (boundaryInfo.get(1) == 5) {
+
+			//second edge
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = 1;
+				rst[1] = naturalCoords[0];
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+							
+				//A-transforma coordenadas locais do elemento local em coordenadas globais
+				
+				//1-pega o shape original(vai ser util para o calculo da transferencia de informacoes entre coordenadas globais e locais)
+				Shape localShape = this.element.getShape().getOriginalShape();
+				
+				//2-paga coordenadas nodais 
+				IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
+				
+				//3-calcula o valor em coordenadas globais as coordenadas do ponto de gauss
+				IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
+				IVector femShapeFunction = localShape.getShapeFunction(rst, cN);
+				glCoordFromLocalElemOld.mult(femShapeFunction, cN);
+				
+				IVector glCoordFromLocalElem = new IVector(3);
+				for (int a = 0; a < 2; a++) {
+					glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
+				}
+				glCoordFromLocalElem.setElement(2, 0);
+				
+				//B-pega essas coordenadas globais e transforma em coordenadas locais do elemento global
+				IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));	
+				GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+				double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
+				
+				//pega deslocamentos nodais do elemento mestre
+				double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+				}
+				
+				//multiplica o N do elemento pelo deslocamento nodal, utilizando variável no N o ponto encontrado acima
+	            Shape masterShape =  masterElement.getShape();
+	            IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);	
+				displacementOnPoint.scale(kappa);
+				
+				//C-calculing traction
+//				IVector directionVector = new IVector(2);
+//				directionVector.setElement(0, p1.getX() - p2.getX());
+//				directionVector.setElement(1, p1.getY() - p2.getY());
+				IVector directionVector = new IVector(2);
+				directionVector.setElement(0, 1);
+				directionVector.setElement(1, 0);
+				IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
+
+				double j = p1.distance(p2) / 2;
+				
+				n.transpose();
+				IVector feqi =  n.mul(traction.add2(displacementOnPoint));
+				feqi.scale(integrationPointsWeights.getElement(i) * (j));
+				feq.add(feqi); //adds the contribution of each Gauss point for this edge
+			}	
+		}
+		
+		if (boundaryInfo.get(2) == 5) {
+
+			//first edge
+			IVector feq1 = new IVector(this.element.getNumberOfDegreesOfFreedom());
+			feq1.zero();
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = naturalCoords[0];
+				rst[1] = 1;
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+							
+				//A-transforma coordenadas locais do elemento local em coordenadas globais
+				
+				//1-pega o shape original(vai ser util para o calculo da transferencia de informacoes entre coordenadas globais e locais)
+				Shape localShape = this.element.getShape().getOriginalShape();
+				
+				//2-paga coordenadas nodais 
+				IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
+				
+				//3-calcula o valor em coordenadas globais as coordenadas do ponto de gauss
+				IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
+				IVector femShapeFunction = localShape.getShapeFunction(rst, cN);
+				glCoordFromLocalElemOld.mult(femShapeFunction, cN);
+				
+				IVector glCoordFromLocalElem = new IVector(3);
+				for (int a = 0; a < 2; a++) {
+					glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
+				}
+				glCoordFromLocalElem.setElement(2, 0);
+				
+				//B-pega essas coordenadas globais e transforma em coordenadas locais do elemento global
+				IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));	
+				GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+				double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
+				
+				//pega deslocamentos nodais do elemento mestre
+				double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+				}
+				
+				//multiplica o N do elemento pelo deslocamento nodal, utilizando variável no N o ponto encontrado acima
+	            Shape masterShape =  masterElement.getShape();
+	            IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);	
+				displacementOnPoint.scale(kappa);
+				
+				//C-calculing traction
+//				IVector directionVector = new IVector(2);
+//				directionVector.setElement(0, p2.getX() - p3.getX());
+//				directionVector.setElement(1, p2.getY() - p3.getY());
+				IVector directionVector = new IVector(2);
+				directionVector.setElement(0, 0);
+				directionVector.setElement(1, 1);
+				IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
+
+				double j = p2.distance(p3) / 2;
+				
+				n.transpose();
+				IVector feqi =  n.mul(traction.add2(displacementOnPoint));
+				feqi.scale(integrationPointsWeights.getElement(i) * (j));
+				feq.add(feqi); //adds the contribution of each Gauss point for this edge
+			}	
+		}
+		
+		if (boundaryInfo.get(3) == 5) {
+
+			//first edge
+			IVector feq1 = new IVector(this.element.getNumberOfDegreesOfFreedom());
+			feq1.zero();
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = -1;
+				rst[1] = naturalCoords[0];
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+							
+				//A-transforma coordenadas locais do elemento local em coordenadas globais
+				
+				//1-pega o shape original(vai ser util para o calculo da transferencia de informacoes entre coordenadas globais e locais)
+				Shape localShape = this.element.getShape().getOriginalShape();
+				
+				//2-paga coordenadas nodais 
+				IMatrix cN = this.element.getCartesianNodalCoordsMatrix();
+				
+				//3-calcula o valor em coordenadas globais as coordenadas do ponto de gauss
+				IVector glCoordFromLocalElemOld = new IVector(cN.getNumCol());
+				IVector femShapeFunction = localShape.getShapeFunction(rst, cN);
+				glCoordFromLocalElemOld.mult(femShapeFunction, cN);
+				
+				IVector glCoordFromLocalElem = new IVector(3);
+				for (int a = 0; a < 2; a++) {
+					glCoordFromLocalElem.setElement(a, glCoordFromLocalElemOld.getElement(a));
+				}
+				glCoordFromLocalElem.setElement(2, 0);
+				
+				//B-pega essas coordenadas globais e transforma em coordenadas locais do elemento global
+				IPoint3d point = new IPoint3d(glCoordFromLocalElem.getElement(0), glCoordFromLocalElem.getElement(1));	
+				GFemElement masterElement = ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT"));
+				double[] natCoordFromMasterElem = masterElement.getNaturalCoords(point).getCoords();
+				
+				//pega deslocamentos nodais do elemento mestre
+				double[] nodalDisplacementOnDouble = masterElement.getStateVariables();
+				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
+				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
+					nodalDisplacement.setElement(a, 0, nodalDisplacementOnDouble[2 * a]);
+					nodalDisplacement.setElement(a, 1, nodalDisplacementOnDouble[2 * a + 1]);
+				}
+				
+				//multiplica o N do elemento pelo deslocamento nodal, utilizando variável no N o ponto encontrado acima
+	            Shape masterShape =  masterElement.getShape();
+	            IMatrix cartesianNodalCoordsMatrix = masterElement.getLocalCartesianNodalCoordsMatrix();
+				IMatrix shapeFunction = ((EnrichedShape) masterShape).getShapeFunction(natCoordFromMasterElem, masterElement);
+				IVector displacementOnPoint = shapeFunction.mulDiagonal(nodalDisplacement);	
+				displacementOnPoint.scale(kappa);
+				
+				//C-calculing traction
+//				IVector directionVector = new IVector(2);
+//				directionVector.setElement(0, p0.getX() - p3.getX());
+//				directionVector.setElement(1, p0.getY() - p3.getY());
+				IVector directionVector = new IVector(2);
+				directionVector.setElement(0, -1);
+				directionVector.setElement(1, 0);
+				IVector traction = masterElement.getPointTraction(natCoordFromMasterElem, directionVector);
+
+				double j = p3.distance(p0) / 2;
+				
+				n.transpose();
+				IVector feqi =  n.mul(traction.add2(displacementOnPoint));
+				feqi.scale(integrationPointsWeights.getElement(i) * (j));
+				feq.add(feqi); //adds the contribution of each Gauss point for this edge
+			}	
+		}
+		
+		return feq;
+	}
+	
+	/**
+	 * Obtains the equivalente nodal values based on the integration of the state variable
+	 * shape function matrix times the prescribed dual value vector.
+	 * @return A vector with the Equivalente Nodal value
+	 */
+	public IMatrix getStiffnessMatrixPM() {
+		
+		IMatrix finalStiffnessMatrixPM;
+		if (((GFemElement) this.element).isStep3()) {	
+			finalStiffnessMatrixPM = new IMatrix(((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT")).getNumberOfDegreesOfFreedom(), ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT")).getNumberOfDegreesOfFreedom());
+		} else {
+			finalStiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+		}
+		
+		//IMatrix finalStiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+		finalStiffnessMatrixPM.setZero();
+		//int problemDimension = element.getNode(0).getDofLables().getSize();
+		int nrowns = 0;
+		int ncol = 0;
+		int[] integrationOrder = ((GFemElement) this.element).getIntegrationOrder();
+		int iO = integrationOrder[0];
+		
+		if (this.element.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
+			nrowns = 1;
+			ncol = iO;
+		}
+		
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && ((((GFemElement) this.element).getElm()) instanceof Quadrilateral)) || ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)))) {
+			nrowns = 2;
+			ncol = iO * iO;
+		}
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
+		 	nrowns = 2;
+		 	ncol = iO;
+		}
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)) {
+			nrowns = 3;
+			ncol = iO * iO * iO;
+		}
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
+			nrowns = 3;
+			ncol = iO;
+		}
+		
+		
+		IMatrix ipMatrix = new IMatrix(nrowns, ncol);
+		IVector weight = new IVector(ncol);
+		
+		if (this.element.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE_RESTRAINT)) {
+			IntegrationPoint ip = new GaussPoint();
+			for (int m = 0; m < (iO); m++) {
+				ipMatrix.setElement(0, m, ip.getCoord(iO - 1, m));
+			}
+			
+			for (int m = 0; m < (iO); m++) {
+				weight.setElement(m, ip.getWeight(iO - 1, m));
+			}
+		}
+
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Quadrilateral)) || (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral))) {
+			IntegrationPoint ip = new GaussPoint();
+			int cont = 0;
+			for (int m = 0; m < (iO); m++) {
+				for (int q = 0; q < (iO); q++) {
+					ipMatrix.setElement(0, cont, ip.getCoord(iO - 1, m));
+					ipMatrix.setElement(1, cont, ip.getCoord(iO - 1, q));
+					cont++;
+				}
+			}
+			ip = new GaussPoint();
+			cont = 0;
+			for (int m = 0; m < (iO); m++) {
+				for (int q = 0; q < (iO); q++) {
+					weight.setElement(cont, ip.getWeight(iO - 1, m) * ip.getWeight(iO - 1, q));
+					cont++;
+				}
+			}
+		}
+
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
+		 	IntegrationPoint ip = new AreaGaussPoint();
+		 	for (int m = 0; m < (iO); m++) {
+		 		ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 3 * m));
+		 		ipMatrix.setElement(1, m, ip.getCoord(iO - 1, 3 * m + 1));
+		 	}
+		 	ip = new AreaGaussPoint();
+			for (int m = 0; m < (iO); m++) {
+				weight.setElement(m, ip.getWeight(iO - 1, m));
+			}
+		}
+		
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)) {
+			IntegrationPoint ip = new GaussPoint();
+			int cont = 0;
+			for (int m = 0; m < (iO); m++) {
+				for (int q = 0; q < (iO); q++) {
+					for (int r = 0; r < (iO); r++) {
+						ipMatrix.setElement(0, cont, ip.getCoord(iO - 1, m));
+						ipMatrix.setElement(1, cont, ip.getCoord(iO - 1, q));
+						ipMatrix.setElement(2, cont, ip.getCoord(iO - 1, r));
+						cont++;
+					}
+						}
+			}
+			
+			ip = new GaussPoint();
+			cont = 0;
+			for (int m = 0; m < (iO); m++) {
+				for (int q = 0; q < (iO); q++) {
+					for (int r = 0; r < (iO); r++) {
+						weight.setElement(cont, ip.getWeight(iO - 1, m) * ip.getWeight(iO - 1, q) * ip.getWeight(iO - 1, r));
+						cont++;
+					}
+				}
+			}			
+		}
+		
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
 			IntegrationPoint ip = new VolumeGaussPoint();
 			for (int m = 0; m < (iO); m++) {
 				ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 4 * m));
@@ -804,11 +1498,645 @@ public abstract class EquivalentNodalGeneralValue {
 				j = j / 6;
 			}	
 			
-			IMatrix stiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+			//IMatrix stiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+			
+			IMatrix stiffnessMatrixPM;
+			if (((GFemElement) this.element).isStep3()) {	
+				stiffnessMatrixPM = new IMatrix(((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT")).getNumberOfDegreesOfFreedom(), ((GFemElement) this.element.getElementValues("GLOBAL_ELEMENT")).getNumberOfDegreesOfFreedom());
+			} else {
+				stiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+			}
+			
 			stiffnessMatrixPM.mulTransposeLeft(n, n);	
 			stiffnessMatrixPM.scale(integrationPointsWeights.getElement(i) * (j));
 			finalStiffnessMatrixPM.add(stiffnessMatrixPM); //adds the contribution of each Gauss point
 		}
+		return finalStiffnessMatrixPM;
+	}
+	
+	/**
+	 * Obtains the equivalente nodal values based on the integration of the state variable
+	 * shape function matrix times the prescribed dual value vector.
+	 * @return A vector with the Equivalente Nodal value
+	 */
+	public IMatrix getStiffnessMatrixPMFromElement() {
+		IMatrix finalStiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+		finalStiffnessMatrixPM.setZero();
+		//int problemDimension = element.getNode(0).getDofLables().getSize();
+		int nrowns = 0;
+		int ncol = 0;
+		int[] integrationOrder = ((GFemElement) this.element).getIntegrationOrder();
+		int iO = integrationOrder[0];
+		
+		if (this.element.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+			nrowns = 1;
+			ncol = iO;
+		}
+		
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && ((((GFemElement) this.element).getElm()) instanceof Quadrilateral)) || ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)))) {
+			nrowns = 2;
+			ncol = iO * iO;
+		}
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
+		 	nrowns = 2;
+		 	ncol = iO;
+		}
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)) {
+			nrowns = 3;
+			ncol = iO * iO * iO;
+		}
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
+			nrowns = 3;
+			ncol = iO;
+		}
+		
+		
+		IMatrix ipMatrix = new IMatrix(nrowns, ncol);
+		IVector weight = new IVector(ncol);
+		
+		if (this.element.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+			IntegrationPoint ip = new GaussPoint();
+			for (int m = 0; m < (iO); m++) {
+				ipMatrix.setElement(0, m, ip.getCoord(iO - 1, m));
+			}
+			
+			for (int m = 0; m < (iO); m++) {
+				weight.setElement(m, ip.getWeight(iO - 1, m));
+			}
+		}
+		
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Quadrilateral)) || (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral))) {
+			IntegrationPoint ip = new GaussPoint();
+			int cont = 0;
+			for (int m = 0; m < (iO); m++) {
+				for (int q = 0; q < (iO); q++) {
+					ipMatrix.setElement(0, cont, ip.getCoord(iO - 1, m));
+					ipMatrix.setElement(1, cont, ip.getCoord(iO - 1, q));
+					cont++;
+				}
+			}
+			ip = new GaussPoint();
+			cont = 0;
+			for (int m = 0; m < (iO); m++) {
+				for (int q = 0; q < (iO); q++) {
+					weight.setElement(cont, ip.getWeight(iO - 1, m) * ip.getWeight(iO - 1, q));
+					cont++;
+				}
+			}
+		}
+
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
+		 	IntegrationPoint ip = new AreaGaussPoint();
+		 	for (int m = 0; m < (iO); m++) {
+		 		ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 3 * m));
+		 		ipMatrix.setElement(1, m, ip.getCoord(iO - 1, 3 * m + 1));
+		 	}
+		 	ip = new AreaGaussPoint();
+			for (int m = 0; m < (iO); m++) {
+				weight.setElement(m, ip.getWeight(iO - 1, m));
+			}
+		}
+		
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)) {
+			IntegrationPoint ip = new GaussPoint();
+			int cont = 0;
+			for (int m = 0; m < (iO); m++) {
+				for (int q = 0; q < (iO); q++) {
+					for (int r = 0; r < (iO); r++) {
+						ipMatrix.setElement(0, cont, ip.getCoord(iO - 1, m));
+						ipMatrix.setElement(1, cont, ip.getCoord(iO - 1, q));
+						ipMatrix.setElement(2, cont, ip.getCoord(iO - 1, r));
+						cont++;
+					}
+						}
+			}
+			
+			ip = new GaussPoint();
+			cont = 0;
+			for (int m = 0; m < (iO); m++) {
+				for (int q = 0; q < (iO); q++) {
+					for (int r = 0; r < (iO); r++) {
+						weight.setElement(cont, ip.getWeight(iO - 1, m) * ip.getWeight(iO - 1, q) * ip.getWeight(iO - 1, r));
+						cont++;
+					}
+				}
+			}			
+		}
+		
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
+			IntegrationPoint ip = new VolumeGaussPoint();
+			for (int m = 0; m < (iO); m++) {
+				ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 4 * m));
+				ipMatrix.setElement(1, m, ip.getCoord(iO - 1, 4 * m + 1));
+				ipMatrix.setElement(2, m, ip.getCoord(iO - 1, 4 * m + 2));
+			}
+			
+			ip = new VolumeGaussPoint();
+			for (int m = 0; m < (iO); m++) {
+				weight.setElement(m, ip.getWeight(iO - 1, m));
+			}
+		}
+				
+		IMatrix integrationPointsNaturalCoords = ipMatrix;
+		IVector integrationPointsWeights = weight;
+		
+        ArrayList<Integer> boundaryInfo = ((ArrayList<Integer>) ((GFemElement)this.element).getElementValues("BOUNDARY_INFORMATION"));
+		
+		if (boundaryInfo.get(0) == 3) {
+			//first edge
+			IMatrix stf1 = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+			stf1.setZero();
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = naturalCoords[0];
+				rst[1] = -1;
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+				
+				IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
+				IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
+				double j = p0.distance(p1)/2;
+				
+				IMatrix stiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+				stiffnessMatrixPM.mulTransposeLeft(n, n);	
+				stiffnessMatrixPM.scale(integrationPointsWeights.getElement(i) * (j));
+				finalStiffnessMatrixPM.add(stiffnessMatrixPM); //adds the contribution of each Gauss point
+				stf1.add(stiffnessMatrixPM);
+			}	
+//			System.out.println("Ai vai a primeira face pm");
+//			System.out.println(stf1);
+		}
+		
+		if (boundaryInfo.get(1) == 3) {
+			//second edge
+			IMatrix stf2 = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+			stf2.setZero();
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = 1;
+				rst[1] = naturalCoords[0];
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+				
+				IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
+				IPoint3d p2 = this.element.getIncidence().get(2).getPoint();
+				double j = p1.distance(p2)/2;
+				
+				IMatrix stiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+				stiffnessMatrixPM.mulTransposeLeft(n, n);	
+				stiffnessMatrixPM.scale(integrationPointsWeights.getElement(i) * (j));
+				finalStiffnessMatrixPM.add(stiffnessMatrixPM); //adds the contribution of each Gauss point
+				stf2.add(stiffnessMatrixPM);
+			}	
+//			System.out.println("Ai vai a segudna face pm");
+//			System.out.println(stf2);
+		}
+		
+		if (boundaryInfo.get(2) == 3) {
+			//third edge
+			IMatrix stf3 = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+			stf3.setZero();
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = naturalCoords[0];
+				rst[1] = 1;
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+				
+				IPoint3d p2 = this.element.getIncidence().get(2).getPoint();
+				IPoint3d p3 = this.element.getIncidence().get(3).getPoint();
+				double j = p2.distance(p3) / 2;
+				
+				IMatrix stiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+				stiffnessMatrixPM.mulTransposeLeft(n, n);	
+				stiffnessMatrixPM.scale(integrationPointsWeights.getElement(i) * (j));
+				finalStiffnessMatrixPM.add(stiffnessMatrixPM); //adds the contribution of each Gauss point
+				stf3.add(stiffnessMatrixPM);
+			}	
+//			System.out.println("Ai vai a tesrceira face pm");
+//			System.out.println(stf3);
+		}
+		
+		if (boundaryInfo.get(3) == 3) {
+			//forth edge
+			IMatrix stf4 = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+			stf4.setZero();
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = -1;
+				rst[1] = naturalCoords[0];
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+				
+				IPoint3d p3 = this.element.getIncidence().get(3).getPoint();
+				IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
+				double j = Math.abs(p3.distance(p0) / 2);
+				
+				IMatrix stiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+				stiffnessMatrixPM.mulTransposeLeft(n, n);	
+				stiffnessMatrixPM.scale(integrationPointsWeights.getElement(i) * (j));
+				finalStiffnessMatrixPM.add(stiffnessMatrixPM); //adds the contribution of each Gauss point
+				stf4.add(stiffnessMatrixPM);
+			}	
+//			System.out.println("Ai vai a quarta face pm");
+//			System.out.println(stf4);
+		}
+		
+//		System.out.println("Ai vai o do elemento");
+//		System.out.println(finalStiffnessMatrixPM);
+		
+		return finalStiffnessMatrixPM;
+	}
+	
+	/**
+	 * Obtains the equivalente nodal values based on the integration of the state variable
+	 * shape function matrix times the prescribed dual value vector.
+	 * @return A vector with the Equivalente Nodal value
+	 */
+	public IMatrix getStiffnessMatrixPMFromElementStep3() {
+		
+		Element fatherElement = (Element) this.element.getElementValues("GLOBAL_ELEMENT");
+		
+		IMatrix finalStiffnessMatrixPM = new IMatrix(fatherElement.getNumberOfDegreesOfFreedom(), fatherElement.getNumberOfDegreesOfFreedom());
+		finalStiffnessMatrixPM.setZero();
+		//int problemDimension = element.getNode(0).getDofLables().getSize();
+		int nrowns = 0;
+		int ncol = 0;
+		int[] integrationOrder = ((GFemElement) this.element).getIntegrationOrder();
+		int iO = integrationOrder[0];
+		
+		if (this.element.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+			nrowns = 1;
+			ncol = iO;
+		}
+		
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && ((((GFemElement) this.element).getElm()) instanceof Quadrilateral)) || ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)))) {
+			nrowns = 2;
+			ncol = iO * iO;
+		}
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
+		 	nrowns = 2;
+		 	ncol = iO;
+		}
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)) {
+			nrowns = 3;
+			ncol = iO * iO * iO;
+		}
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
+			nrowns = 3;
+			ncol = iO;
+		}
+		
+		
+		IMatrix ipMatrix = new IMatrix(nrowns, ncol);
+		IVector weight = new IVector(ncol);
+		
+		if (this.element.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+			IntegrationPoint ip = new GaussPoint();
+			for (int m = 0; m < (iO); m++) {
+				ipMatrix.setElement(0, m, ip.getCoord(iO - 1, m));
+			}
+			
+			for (int m = 0; m < (iO); m++) {
+				weight.setElement(m, ip.getWeight(iO - 1, m));
+			}
+		}
+		
+		if ((this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Quadrilateral)) || (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral))) {
+			IntegrationPoint ip = new GaussPoint();
+			int cont = 0;
+			for (int m = 0; m < (iO); m++) {
+				for (int q = 0; q < (iO); q++) {
+					ipMatrix.setElement(0, cont, ip.getCoord(iO - 1, m));
+					ipMatrix.setElement(1, cont, ip.getCoord(iO - 1, q));
+					cont++;
+				}
+			}
+			ip = new GaussPoint();
+			cont = 0;
+			for (int m = 0; m < (iO); m++) {
+				for (int q = 0; q < (iO); q++) {
+					weight.setElement(cont, ip.getWeight(iO - 1, m) * ip.getWeight(iO - 1, q));
+					cont++;
+				}
+			}
+		}
+
+		if (this.element.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Triangular)) {
+		 	IntegrationPoint ip = new AreaGaussPoint();
+		 	for (int m = 0; m < (iO); m++) {
+		 		ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 3 * m));
+		 		ipMatrix.setElement(1, m, ip.getCoord(iO - 1, 3 * m + 1));
+		 	}
+		 	ip = new AreaGaussPoint();
+			for (int m = 0; m < (iO); m++) {
+				weight.setElement(m, ip.getWeight(iO - 1, m));
+			}
+		}
+		
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Hexahedral)) {
+			IntegrationPoint ip = new GaussPoint();
+			int cont = 0;
+			for (int m = 0; m < (iO); m++) {
+				for (int q = 0; q < (iO); q++) {
+					for (int r = 0; r < (iO); r++) {
+						ipMatrix.setElement(0, cont, ip.getCoord(iO - 1, m));
+						ipMatrix.setElement(1, cont, ip.getCoord(iO - 1, q));
+						ipMatrix.setElement(2, cont, ip.getCoord(iO - 1, r));
+						cont++;
+					}
+						}
+			}
+			
+			ip = new GaussPoint();
+			cont = 0;
+			for (int m = 0; m < (iO); m++) {
+				for (int q = 0; q < (iO); q++) {
+					for (int r = 0; r < (iO); r++) {
+						weight.setElement(cont, ip.getWeight(iO - 1, m) * ip.getWeight(iO - 1, q) * ip.getWeight(iO - 1, r));
+						cont++;
+					}
+				}
+			}			
+		}
+		
+		if (this.element.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE_RESTRAINT) && (((GFemElement) this.element).getElm() instanceof Tetrahedral)) {
+			IntegrationPoint ip = new VolumeGaussPoint();
+			for (int m = 0; m < (iO); m++) {
+				ipMatrix.setElement(0, m, ip.getCoord(iO - 1, 4 * m));
+				ipMatrix.setElement(1, m, ip.getCoord(iO - 1, 4 * m + 1));
+				ipMatrix.setElement(2, m, ip.getCoord(iO - 1, 4 * m + 2));
+			}
+			
+			ip = new VolumeGaussPoint();
+			for (int m = 0; m < (iO); m++) {
+				weight.setElement(m, ip.getWeight(iO - 1, m));
+			}
+		}
+				
+		IMatrix integrationPointsNaturalCoords = ipMatrix;
+		IVector integrationPointsWeights = weight;
+		
+//        ArrayList<Integer> boundaryInfo = ((ArrayList<Integer>) ((GFemElement)this.element).getElementValues("BOUNDARY_INFORMATION"));
+		
+		ArrayList<Integer> boundaryInfo3 = new ArrayList<Integer>();
+		if(this.element.getLabel().equalsIgnoreCase("E5")){
+			boundaryInfo3.add(3);
+			boundaryInfo3.add(3);
+			boundaryInfo3.add(3);
+			boundaryInfo3.add(3);
+		} else {
+			boundaryInfo3 = ((ArrayList<Integer>) ((GFemElement)this.element).getElementValues("BOUNDARY_INFORMATION"));
+		}
+		
+		if (boundaryInfo3.get(0) == 3) {
+			//first edge
+			IMatrix stf1 = new IMatrix(fatherElement.getNumberOfDegreesOfFreedom(), fatherElement.getNumberOfDegreesOfFreedom());
+			stf1.setZero();
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = naturalCoords[0];
+				rst[1] = -1;
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence()); //espero q identifique q esta na fase 3
+				
+				IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
+				IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
+				double j = p0.distance(p1)/2;
+				
+				IMatrix stiffnessMatrixPM = new IMatrix(fatherElement.getNumberOfDegreesOfFreedom(), fatherElement.getNumberOfDegreesOfFreedom());
+				stiffnessMatrixPM.mulTransposeLeft(n, n);	
+				stiffnessMatrixPM.scale(integrationPointsWeights.getElement(i) * (j));
+				finalStiffnessMatrixPM.add(stiffnessMatrixPM); //adds the contribution of each Gauss point
+				stf1.add(stiffnessMatrixPM);
+			}	
+//			System.out.println("Ai vai a primeira face pm");
+//			System.out.println(stf1);
+		}
+		
+		if (boundaryInfo3.get(1) == 3) {
+			//second edge
+			IMatrix stf2 = new IMatrix(fatherElement.getNumberOfDegreesOfFreedom(), fatherElement.getNumberOfDegreesOfFreedom());
+			stf2.setZero();
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = 1;
+				rst[1] = naturalCoords[0];
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+				
+				IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
+				IPoint3d p2 = this.element.getIncidence().get(2).getPoint();
+				double j = p1.distance(p2)/2;
+				
+				IMatrix stiffnessMatrixPM = new IMatrix(fatherElement.getNumberOfDegreesOfFreedom(), fatherElement.getNumberOfDegreesOfFreedom());
+				stiffnessMatrixPM.mulTransposeLeft(n, n);	
+				stiffnessMatrixPM.scale(integrationPointsWeights.getElement(i) * (j));
+				finalStiffnessMatrixPM.add(stiffnessMatrixPM); //adds the contribution of each Gauss point
+				stf2.add(stiffnessMatrixPM);
+			}	
+//			System.out.println("Ai vai a segudna face pm");
+//			System.out.println(stf2);
+		}
+		
+		if (boundaryInfo3.get(2) == 3) {
+			//third edge
+			IMatrix stf3 = new IMatrix(fatherElement.getNumberOfDegreesOfFreedom(), fatherElement.getNumberOfDegreesOfFreedom());
+			stf3.setZero();
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = naturalCoords[0];
+				rst[1] = 1;
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+				
+				IPoint3d p2 = this.element.getIncidence().get(2).getPoint();
+				IPoint3d p3 = this.element.getIncidence().get(3).getPoint();
+				double j = p2.distance(p3) / 2;
+				
+				IMatrix stiffnessMatrixPM = new IMatrix(fatherElement.getNumberOfDegreesOfFreedom(), fatherElement.getNumberOfDegreesOfFreedom());
+				stiffnessMatrixPM.mulTransposeLeft(n, n);	
+				stiffnessMatrixPM.scale(integrationPointsWeights.getElement(i) * (j));
+				finalStiffnessMatrixPM.add(stiffnessMatrixPM); //adds the contribution of each Gauss point
+				stf3.add(stiffnessMatrixPM);
+			}	
+//			System.out.println("Ai vai a tesrceira face pm");
+//			System.out.println(stf3);
+		}
+		
+		if (boundaryInfo3.get(3) == 3) {
+			//forth edge
+			IMatrix stf4 = new IMatrix(fatherElement.getNumberOfDegreesOfFreedom(), fatherElement.getNumberOfDegreesOfFreedom());
+			stf4.setZero();
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = -1;
+				rst[1] = naturalCoords[0];
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+				
+				IPoint3d p3 = this.element.getIncidence().get(3).getPoint();
+				IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
+				double j = Math.abs(p3.distance(p0) / 2);
+				
+				IMatrix stiffnessMatrixPM = new IMatrix(fatherElement.getNumberOfDegreesOfFreedom(), fatherElement.getNumberOfDegreesOfFreedom());
+				stiffnessMatrixPM.mulTransposeLeft(n, n);	
+				stiffnessMatrixPM.scale(integrationPointsWeights.getElement(i) * (j));
+				finalStiffnessMatrixPM.add(stiffnessMatrixPM); //adds the contribution of each Gauss point
+				stf4.add(stiffnessMatrixPM);
+			}	
+//			System.out.println("Ai vai a quarta face pm");
+//			System.out.println(stf4);
+		}
+		
+//		System.out.println("Ai vai o do elemento");
+//		System.out.println(finalStiffnessMatrixPM);
+		
+		return finalStiffnessMatrixPM;
+	}
+	
+	/**
+	 * Obtains the equivalente nodal values based on the integration of the state variable
+	 * shape function matrix times the prescribed dual value vector.
+	 * @return A vector with the Equivalente Nodal value
+	 */
+	public IMatrix getStiffnessMatrixCauchy() {
+		IMatrix finalStiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+		finalStiffnessMatrixPM.setZero();
+		//int problemDimension = element.getNode(0).getDofLables().getSize();
+		int nrowns = 0;
+		int ncol = 0;
+		int[] integrationOrder = ((GFemElement) this.element).getIntegrationOrder();
+		int iO = integrationOrder[0];
+		
+		if (this.element.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+			nrowns = 1;
+			ncol = iO;
+		}
+
+		IMatrix ipMatrix = new IMatrix(nrowns, ncol);
+		IVector weight = new IVector(ncol);
+		
+		if (this.element.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT)) {
+			IntegrationPoint ip = new GaussPoint();
+			for (int m = 0; m < (iO); m++) {
+				ipMatrix.setElement(0, m, ip.getCoord(iO - 1, m));
+			}
+			
+			for (int m = 0; m < (iO); m++) {
+				weight.setElement(m, ip.getWeight(iO - 1, m));
+			}
+		}
+				
+		IMatrix integrationPointsNaturalCoords = ipMatrix;
+		IVector integrationPointsWeights = weight;
+		
+        ArrayList<Integer> boundaryInfo = ((ArrayList<Integer>) ((GFemElement) this.element).getElementValues("BOUNDARY_INFORMATION"));
+		
+		if (boundaryInfo.get(0) == 5) {
+			//first edge
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = naturalCoords[0];
+				rst[1] = -1;
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+				
+				IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
+				IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
+				double j = p0.distance(p1) / 2;
+				
+				IMatrix stiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+				stiffnessMatrixPM.mulTransposeLeft(n, n);	
+				stiffnessMatrixPM.scale(integrationPointsWeights.getElement(i) * (j));
+				finalStiffnessMatrixPM.add(stiffnessMatrixPM); //adds the contribution of each Gauss point
+			}	
+		}
+		
+		if (boundaryInfo.get(1) == 5) {
+			//second edge
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = 1;
+				rst[1] = naturalCoords[0];
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+				
+				IPoint3d p1 = this.element.getIncidence().get(1).getPoint();
+				IPoint3d p2 = this.element.getIncidence().get(2).getPoint();
+				double j = p1.distance(p2) / 2;
+				
+				IMatrix stiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+				stiffnessMatrixPM.mulTransposeLeft(n, n);	
+				stiffnessMatrixPM.scale(integrationPointsWeights.getElement(i) * (j));
+				finalStiffnessMatrixPM.add(stiffnessMatrixPM); //adds the contribution of each Gauss point
+			}	
+		}
+		
+		if (boundaryInfo.get(2) == 5) {
+			//third edge
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = naturalCoords[0];
+				rst[1] = 1;
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+				
+				IPoint3d p2 = this.element.getIncidence().get(2).getPoint();
+				IPoint3d p3 = this.element.getIncidence().get(3).getPoint();
+				double j = p2.distance(p3) / 2;
+				
+				IMatrix stiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+				stiffnessMatrixPM.mulTransposeLeft(n, n);	
+				stiffnessMatrixPM.scale(integrationPointsWeights.getElement(i) * (j));
+				finalStiffnessMatrixPM.add(stiffnessMatrixPM); //adds the contribution of each Gauss point
+			}	
+		}
+		
+		if (boundaryInfo.get(3) == 5) {
+			//forth edge
+			for (int i = 0; i < integrationPointsNaturalCoords.getNumCol(); i++) {
+				double[] naturalCoords = integrationPointsNaturalCoords.getColumn(i).toDoubleArray();
+
+				double [] rst = new double[2];
+				rst[0] = -1;
+				rst[1] = naturalCoords[0];
+				
+				IMatrix n = this.getStateVariableFunctionMatrix(rst, element.getIncidence());
+				
+				IPoint3d p3 = this.element.getIncidence().get(3).getPoint();
+				IPoint3d p0 = this.element.getIncidence().get(0).getPoint();
+				double j = Math.abs(p3.distance(p0) / 2);
+				
+				IMatrix stiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
+				stiffnessMatrixPM.mulTransposeLeft(n, n);	
+				stiffnessMatrixPM.scale(integrationPointsWeights.getElement(i) * (j));
+				finalStiffnessMatrixPM.add(stiffnessMatrixPM); //adds the contribution of each Gauss point
+			}	
+		}
+		
 		return finalStiffnessMatrixPM;
 	}
 	
@@ -835,10 +2163,7 @@ public abstract class EquivalentNodalGeneralValue {
 	}
 	
 	/**
-	 * Mounts the state variable function matrix.
-	 * @param naturalCoords The natural coordinates of the a point
-	 * @param incidence The natural coordinates of the a point
-	 * @return the state variable function matrix
+	 * MODIFICADO APRA GLOBAL LOCAL
 	 */
 	public IMatrix getStateVariableFunctionMatrix(double[] naturalCoords, ArrayList<ElementNode> incidence) {
 		int numberOfNodes = incidence.size();
@@ -857,12 +2182,42 @@ public abstract class EquivalentNodalGeneralValue {
 			}
 		}
 		
-		IVector naturalCoordsInGlobalCoords = this.element.getCartesianPointCoords(naturalCoords);
-		IMatrix localDerivates = this.element.getShape().getDerivedShapeFunction(naturalCoords, naturalCoordsInGlobalCoords, cN, incidence);
-		IVector shape = this.element.getShape().getShapeFunction(naturalCoords, naturalCoordsInGlobalCoords, cN, incidence);
+		//IVector naturalCoordsInGlobalCoords = this.element.getCartesianPointCoords(naturalCoords);
+		IMatrix localDerivates = ((EnrichedShape) this.element.getShape()).getDerivedShapeFunction(naturalCoords, this.element);
+		IMatrix shape = ((EnrichedShape) this.element.getShape()).getShapeFunction(naturalCoords, this.element);
 		IMatrix n = this.element.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
 		return n;	
 	}
+	
+//	/**
+//	 * Mounts the state variable function matrix.
+//	 * @param naturalCoords The natural coordinates of the a point
+//	 * @param incidence The natural coordinates of the a point
+//	 * @return the state variable function matrix
+//	 */
+//	public IMatrix getStateVariableFunctionMatrix(double[] naturalCoords, ArrayList<ElementNode> incidence) {
+//		int numberOfNodes = incidence.size();
+//		int problemDimension = element.getNode(0).getDofLables().getSize(); //Attention!! Taking problem dimension from number of dof lables in the first node from element!!
+//		IMatrix cN = new IMatrix(numberOfNodes, problemDimension);
+//		for (int i = 0; i < numberOfNodes; i++) {
+//			if (problemDimension == 1) {
+//				cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+//			} else if (problemDimension == 2) {
+//				cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+//				cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
+//			} else if (problemDimension == 3) {
+//				cN.setElement(i, 0, incidence.get(i).getNode().getPoint().getX());
+//				cN.setElement(i, 1, incidence.get(i).getNode().getPoint().getY());
+//				cN.setElement(i, 2, incidence.get(i).getNode().getPoint().getZ());
+//			}
+//		}
+//		
+//		//IVector naturalCoordsInGlobalCoords = this.element.getCartesianPointCoords(naturalCoords);
+//		IMatrix localDerivates = ((EnrichedShape) this.element.getShape()).getDerivedShapeFunction(naturalCoords, this.element);
+//		IVector shape = ((EnrichedShape) this.element.getShape()).getShapeFunction(naturalCoords, this.element);
+//		IMatrix n = this.element.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
+//		return n;	
+//	}
 	
 	/**
 	 * 

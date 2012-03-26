@@ -26,15 +26,18 @@
 package br.ufmg.dees.insane.analysisModel;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
  * A class representing GfemPlaneStress.
- * @author Felï¿½cio Bruzzi, Phillipe Alves, Roque Pitangueira
+ * @author Felício Bruzzi, Phillipe Alves, Roque Pitangueira
  * @since 12/2010
  */
-public class GFemPlaneStress extends PlaneStress implements Serializable {
+public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
 
 	private static final long serialVersionUID = 1L;
 
@@ -51,6 +54,30 @@ public class GFemPlaneStress extends PlaneStress implements Serializable {
 		return "GFemPlaneStress";
 	}
 
+	/** MODIFICADO PARA GL */
+	public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
+		int nGL = dG.getNumCol();
+		IMatrix b = new IMatrix(3, nGL * 2);
+		b.setZero();
+		int problemDimension = c.getNumCol();
+		if (problemDimension == 2) {
+			for (int i = 0; i < nGL; i++) {
+				b.setElement(0, (2 * i), dG.getElement(0, i)); // du/dx
+				b.setElement(1, ((2 * i) + 1), dG.getElement(3, i));
+				b.setElement(2, (2 * i), dG.getElement(2, i));
+				b.setElement(2, ((2 * i) + 1), dG.getElement(1, i));
+			}
+		} else {
+			for (int i = 0; i < nGL; i++) {
+				b.setElement(0, (2 * i), dG.getElement(0, i));
+				b.setElement(1, ((2 * i) + 1), dG.getElement(1, i));
+				b.setElement(2, (2 * i), dG.getElement(1, i));
+				b.setElement(2, ((2 * i) + 1), dG.getElement(0, i));
+			}
+		}
+		return b;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c) {
@@ -66,9 +93,21 @@ public class GFemPlaneStress extends PlaneStress implements Serializable {
 		return b;
 	}
 	
+	/** {@inheritDoc}*/
+	@Override
+	public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
+		IMatrix matrixN = new IMatrix(2, 2 * (n.getNumCol()));
+		matrixN.setZero();
+		for (int i = 0; i < (n.getNumCol()); i++) {
+			matrixN.setElement(0, 2 * i, n.getElement(0, i));
+			matrixN.setElement(1, 2 * i + 1, n.getElement(1, i));
+		}
+		return matrixN;
+	}
+	
 	/** {@inheritDoc} */
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-		IMatrix matrixT = new IMatrix(dl.getNumCol()*2, dl.getNumCol()*2);
+		IMatrix matrixT = new IMatrix(dl.getNumCol() * 2, dl.getNumCol() * 2);
 		matrixT.setIdentity();
 		return matrixT;
 	}

@@ -183,12 +183,24 @@ public class FluidFlow extends ProblemDriver {
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
+	@Override
+	public IVector getRpmCauchy(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 	@Override
 	public IMatrix getCpm(Element e) throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	} 
+	
+	@Override
+	public IMatrix getCpmCauchy(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 	/** {@inheritDoc} */
 	@Override

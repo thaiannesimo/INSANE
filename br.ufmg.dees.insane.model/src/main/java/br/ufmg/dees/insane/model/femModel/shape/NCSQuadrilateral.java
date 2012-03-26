@@ -71,6 +71,24 @@ public abstract class NCSQuadrilateral extends NaturalCoordsShape implements Ser
 
 		return ipMatrix;
 	}	
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getIntegrationPointsNaturalCoords(int intOrder) {
+
+		IntegrationPoint ip = new GaussPoint();
+		IMatrix ipMatrix = new IMatrix(2, intOrder * intOrder);
+		int cont = 0;
+		for (int m = 0; m < (intOrder); m++) {
+			for (int q = 0; q < (intOrder); q++) {
+				ipMatrix.setElement(0, cont, ip.getCoord(intOrder - 1, m));
+				ipMatrix.setElement(1, cont, ip.getCoord(intOrder - 1, q));
+				cont++;
+			}
+		}
+
+		return ipMatrix;
+	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -81,6 +99,21 @@ public abstract class NCSQuadrilateral extends NaturalCoordsShape implements Ser
 		for (int m = 0; m < (this.getIntegrationOrder()); m++) {
 			for (int q = 0; q < (this.getIntegrationOrder()); q++) {
 				weight.setElement(cont, ip.getWeight(this.getIntegrationOrder() - 1, m) * ip.getWeight(this.getIntegrationOrder() - 1, q));
+				cont++;
+			}
+		}
+		return weight;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getIntegrationPointsWeights(int intOrder) {
+		IntegrationPoint ip = new GaussPoint();
+		IVector weight = new IVector(intOrder * intOrder);
+		int cont = 0;
+		for (int m = 0; m < (intOrder); m++) {
+			for (int q = 0; q < (intOrder); q++) {
+				weight.setElement(cont, ip.getWeight(intOrder - 1, m) * ip.getWeight(intOrder - 1, q));
 				cont++;
 			}
 		}

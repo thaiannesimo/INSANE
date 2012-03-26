@@ -544,7 +544,7 @@ public class LinearEquationSystems implements Serializable {
 		k1.set(k);
 
 		// 4
-		babuskaPerturb = 1e-10;
+		babuskaPerturb = 1e-12;
 		k.addPerturbDiag(babuskaPerturb);
 
 		// 5
@@ -565,7 +565,7 @@ public class LinearEquationSystems implements Serializable {
 		err.add(e0);
 		IVector ri = (IVector) r0.clone();
 		IVector ui = (IVector) u0.clone();
-		babuskaTol = 2e-20;
+		babuskaTol = 1e-10;
 		double tol = babuskaTol;
 		IMatrix k2 = (IMatrix) k1.clone(); // -----------------------
 		// double TOL = (k1.mul(err.get(i - 1)).dot(err.get(i - 1)) / k2.mul(ui).dot(ui));

@@ -51,7 +51,9 @@
                 	<xs:element minOccurs="0" ref="IterationControl"/>
                 	<xs:element minOccurs="0" ref="ToleranceLimit"/>
                 	<xs:element minOccurs="0" ref="SolverType"/>
-                	<xs:element minOccurs="0" ref="GlobalEnrichedNodes"/>	
+                	<xs:element minOccurs="0" ref="GlobalEnrichedNodes"/>
+                	<xs:element minOccurs="0" ref="LocalEnricherList"/>	
+                	<xs:element minOccurs="0" ref="LocalPath"/>
 	            </xs:all>
 	            <xs:attribute name="class" type="xs:NCName" use="required"/>
 	        </xs:complexType>
@@ -169,6 +171,8 @@
 	    
 	    <xs:element name="SolverType" type="xs:string"/>
 		<xs:element name="GlobalEnrichedNodes" type="xs:string"/>
+		<xs:element name="LocalEnricherList" type="xs:string"/>
+		<xs:element name="LocalPath" type="xs:string"/>
 	            	
 <!-- XML Schema for MODEL -->
 
@@ -182,6 +186,7 @@
                 <xs:element ref="DegenerationList"/>
                 <xs:element minOccurs="0" ref="EnrichmentList"/>
                 <xs:element minOccurs="0" ref="PenaltyParameter"/>
+                <xs:element minOccurs="0" ref="KappaParameter"/>
                 <xs:element ref="NodeList"/>
                 <xs:element ref="ElementList"/>
                 <xs:element minOccurs="0" ref="GeometryDescription"/>
@@ -233,6 +238,10 @@
 <!-- XML Schema for PENALTY_PARAMETER -->
 
 	<xs:element name="PenaltyParameter" type="xs:string"/>
+	
+<!-- XML Schema for KAPPA_PARAMETER -->
+
+	<xs:element name="KappaParameter" type="xs:string"/>
 
 <!-- XML Schema for GLOBAL_ANALYSIS_MODEL -->
 
@@ -750,6 +759,10 @@
                 <xs:element minOccurs="0" ref="X"/>
                 <xs:element minOccurs="0" ref="Y"/>
                 <xs:element minOccurs="0" ref="Z"/>
+                <xs:element minOccurs="0" ref="InitialPoint"/>
+                <xs:element minOccurs="0" ref="Lambda"/>
+                <xs:element minOccurs="0" ref="Q"/>
+                <xs:element minOccurs="0" ref="Theta"/>
             </xs:all>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:string" use="required"/>
@@ -758,6 +771,10 @@
     <xs:element name="X" type="xs:string"/>
     <xs:element name="Y" type="xs:string"/>
     <xs:element name="Z" type="xs:string"/>
+    <xs:element name="InitialPoint" type="xs:string"/>
+    <xs:element name="Lambda" type="xs:string"/>
+    <xs:element name="Q" type="xs:string"/>
+    <xs:element name="Theta" type="xs:string"/>
     
 <!-- XML Schema for NODE_LIST -->
 	

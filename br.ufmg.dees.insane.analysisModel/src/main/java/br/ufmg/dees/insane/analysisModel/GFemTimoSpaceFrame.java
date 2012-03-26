@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Felício Bruzzi, Phillipe Alves, Roque Pitangueira
  * @since 2/05/2011, last modified May 2011
  */
-public class GFemTimoSpaceFrame extends TimoSpaceFrame implements Serializable {
+public class GFemTimoSpaceFrame extends TimoSpaceFrame implements GFemAnalysisModel {
 	
 	private static final long serialVersionUID = 1L; 
 	
@@ -64,6 +64,23 @@ public class GFemTimoSpaceFrame extends TimoSpaceFrame implements Serializable {
 			b.setElement(1, 6 * i + 5, -n.getElement(i));
 			b.setElement(2, 6 * i + 2, d.getElement(0, i));
 			b.setElement(2, 6 * i + 4, n.getElement(i));
+			b.setElement(3, 6 * i + 3, d.getElement(0, i));
+			b.setElement(4, 6 * i + 4, d.getElement(0, i));
+			b.setElement(5, 6 * i + 5, d.getElement(0, i));
+		}
+		return b;
+	}
+	
+	
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IMatrix n, IMatrix c) {
+		IMatrix b = new IMatrix(6, 6 * d.getNumCol());
+		b.setZero();
+		for (int i = 0; i < d.getNumCol(); i++) {
+			b.setElement(0, 6 * i, d.getElement(0, i));
+			b.setElement(1, 6 * i + 1, d.getElement(0, i));
+			b.setElement(1, 6 * i + 5, -n.getElement(0, i));
+			b.setElement(2, 6 * i + 2, d.getElement(0, i));
+			b.setElement(2, 6 * i + 4, n.getElement(0, i));
 			b.setElement(3, 6 * i + 3, d.getElement(0, i));
 			b.setElement(4, 6 * i + 4, d.getElement(0, i));
 			b.setElement(5, 6 * i + 5, d.getElement(0, i));

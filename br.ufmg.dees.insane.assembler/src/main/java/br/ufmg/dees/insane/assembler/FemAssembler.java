@@ -923,7 +923,7 @@ public class FemAssembler implements Assembler, Serializable {
 	 * @return The element's equations
 	 */
 	protected int[] getElementEquations(Element e) {
-//		private int[] getElementEquations(Element e) {
+	    //private int[] getElementEquations(Element e) {
 		int[] equations = new int[e.getNumberOfDegreesOfFreedom()];
 		ElementNode node;
 		ListIterator<ElementNode> nodes = e.getIncidence().listIterator();

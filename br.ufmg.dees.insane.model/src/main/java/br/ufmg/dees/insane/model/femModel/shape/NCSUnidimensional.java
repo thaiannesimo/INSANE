@@ -68,6 +68,19 @@ public abstract class NCSUnidimensional extends NaturalCoordsShape implements Se
 
 		return ipMatrix;
 	}	
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getIntegrationPointsNaturalCoords(int intOrder) {
+
+		IntegrationPoint ip = new GaussPoint();
+		IMatrix ipMatrix = new IMatrix(1, intOrder);
+		for (int m = 0; m < (intOrder); m++) {
+			ipMatrix.setElement(0, m, ip.getCoord(intOrder - 1, m));
+		}
+
+		return ipMatrix;
+	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -76,6 +89,17 @@ public abstract class NCSUnidimensional extends NaturalCoordsShape implements Se
 		IVector weight = new IVector(this.getIntegrationOrder());
 		for (int m = 0; m < (this.getIntegrationOrder()); m++) {
 			weight.setElement(m, ip.getWeight(this.getIntegrationOrder() - 1, m));
+		}
+		return weight;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getIntegrationPointsWeights(int intOrder) {
+		IntegrationPoint ip = new GaussPoint();
+		IVector weight = new IVector(intOrder);
+		for (int m = 0; m < (intOrder); m++) {
+			weight.setElement(m, ip.getWeight(intOrder - 1, m));
 		}
 		return weight;
 	}

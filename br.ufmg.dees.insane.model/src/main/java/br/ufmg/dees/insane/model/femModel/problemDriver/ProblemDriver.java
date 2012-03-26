@@ -119,12 +119,27 @@ public abstract class ProblemDriver implements Serializable {
 	public abstract IVector getRpm(Element e); 
 	
 	/** 
+	 * Mounts the problem equation's matrix R (restraits'matrix for penalty method implemented in GFemParametric).
+	 * @param e The element for which the matrix will be mounted
+	 * @return a matrix with the R values
+	 */
+	public abstract IVector getRpmCauchy(Element e); 
+	
+	/** 
 	 * Mounts the problem equation's matrix C (restraits'matrix for penalty method implemented in GFemParametric).
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the R values
 	 * @throws Exception exception for this method
 	 */
 	public abstract IMatrix getCpm(Element e) throws Exception;
+	
+	/** 
+	 * Mounts the problem equation's matrix C (restraits'matrix for penalty method - cauchy implemented in GFemParametric).
+	 * @param e The element for which the matrix will be mounted
+	 * @return a matrix with the R values
+	 * @throws Exception exception for this method
+	 */
+	public abstract IMatrix getCpmCauchy(Element e) throws Exception;
 	
 	/** 
 	 * Mounts the problem equation's incremental matrix A.
@@ -373,5 +388,4 @@ public abstract class ProblemDriver implements Serializable {
 		}
 		return null;
 	}
-	
 }

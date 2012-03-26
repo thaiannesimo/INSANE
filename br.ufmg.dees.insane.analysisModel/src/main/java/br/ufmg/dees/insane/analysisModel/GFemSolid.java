@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Felício Bruzzi, Phillipe Alves, Roque Pitangueira
  * @since 2/2011
  */
-public class GFemSolid extends Solid implements Serializable {
+public class GFemSolid extends Solid implements GFemAnalysisModel {
 	
 	private static final long serialVersionUID = 1L;
 	
@@ -62,16 +62,47 @@ public class GFemSolid extends Solid implements Serializable {
 
 		for (int i = 0; i < nGL; i++) {
 			b.setElement(0, (3 * i), dG.getElement(0, i)); 		 // du/dx
-			b.setElement(1, ((3 * i) + 1), dG.getElement(1, i)); // dv/dy
-			b.setElement(2, ((3 * i) + 2), dG.getElement(2, i)); // dw/dz
-			b.setElement(3, (3 * i), dG.getElement(1, i)); 		 // du/dy
-			b.setElement(3, ((3 * i) + 1), dG.getElement(0, i)); // dv/dx
-			b.setElement(4, (3 * i), dG.getElement(2, i));		 // du/dz
-			b.setElement(4, ((3 * i) + 2), dG.getElement(0, i)); // dw/dx
-			b.setElement(5, ((3 * i) + 1), dG.getElement(2, i)); // dv/dz
-			b.setElement(5, ((3 * i) + 2), dG.getElement(1, i)); // dw/dy
+			b.setElement(1, ((3 * i) + 1), dG.getElement(4, i)); // dv/dy
+			b.setElement(2, ((3 * i) + 2), dG.getElement(8, i)); // dw/dz
+			b.setElement(3, (3 * i), dG.getElement(3, i)); 		 // du/dy
+			b.setElement(3, ((3 * i) + 1), dG.getElement(1, i)); // dv/dx
+			b.setElement(4, (3 * i), dG.getElement(6, i));		 // du/dz
+			b.setElement(4, ((3 * i) + 2), dG.getElement(2, i)); // dw/dx
+			b.setElement(5, ((3 * i) + 1), dG.getElement(7, i)); // dv/dz
+			b.setElement(5, ((3 * i) + 2), dG.getElement(5, i)); // dw/dy
 		}
 		return b;
 	}
+	
+	/** {@inheritDoc}*/
+	@Override
+	public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
+		IMatrix matrixN = new IMatrix(3, 3 * (n.getNumCol()));
+		matrixN.setZero();
+		for (int i = 0; i < (n.getNumCol()); i++) {
+			matrixN.setElement(0, 3 * i, n.getElement(0, i));
+			matrixN.setElement(1, 3 * i + 1, n.getElement(1, i));
+			matrixN.setElement(2, 3 * i + 2, n.getElement(2, i));
+		}
+		return matrixN;
+	}
 
+	public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
+		int nGL = dG.getNumCol();
+		IMatrix b = new IMatrix(6, (3 * nGL));
+		b.setZero();
+
+		for (int i = 0; i < nGL; i++) {
+			b.setElement(0, (3 * i), dG.getElement(0, i)); 		 // du/dx
+			b.setElement(1, ((3 * i) + 1), dG.getElement(4, i)); // dv/dy
+			b.setElement(2, ((3 * i) + 2), dG.getElement(8, i)); // dw/dz
+			b.setElement(3, (3 * i), dG.getElement(3, i)); 		 // du/dy
+			b.setElement(3, ((3 * i) + 1), dG.getElement(1, i)); // dv/dx
+			b.setElement(4, (3 * i), dG.getElement(6, i));		 // du/dz
+			b.setElement(4, ((3 * i) + 2), dG.getElement(2, i)); // dw/dx
+			b.setElement(5, ((3 * i) + 1), dG.getElement(7, i)); // dv/dz
+			b.setElement(5, ((3 * i) + 2), dG.getElement(5, i)); // dw/dy
+		}
+		return b;
+	}
 }

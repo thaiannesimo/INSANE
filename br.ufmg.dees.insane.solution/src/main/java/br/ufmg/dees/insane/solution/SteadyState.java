@@ -25,6 +25,11 @@
  */
 package br.ufmg.dees.insane.solution;
 
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.PrintStream;
 import java.io.Serializable;
 import java.util.Iterator;
 import java.util.Observable;
@@ -58,6 +63,7 @@ import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -126,12 +132,12 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			}
 			IVector v = assembler.getNp();
 			sel.addToBVector(v);
-			sel.addToBVector(assembler.getEp());
+			sel.addToBVector(assembler.getEp());		
 			sel.addToBVector(this.getCupXp());
 			IMatrix cuu = assembler.getCuu();
 			sel.setAMatrix(cuu);
-			//solverType = 4;
-			//System.out.println(cuu);
+			
+			
 			// Choice of the solver:
 			if (solverType == 1) { // Cholesky method
 				sel.choleskySolver(cuu, sel.getBVector());
@@ -143,6 +149,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 				sel.preconditionedConjugateGradientsSolver(cuu, sel.getBVector());
 
 			} else if (solverType == 4) { // Babuska Method
+				
 				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
 
 			} else if (solverType == 5) { // Teste de Desemepenho
@@ -160,7 +167,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			}
 
 			assembler.setXu(sel.getXVector());
-
+			
 			sel.setAMatrix(assembler.getCpu());
 			sel.setXVector(assembler.getXu());
 			sel.solverB();

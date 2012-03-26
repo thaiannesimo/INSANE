@@ -807,6 +807,17 @@ public abstract class AnalysisModel implements Serializable {
 	public IMatrix getLocalCartesianNodalCoordsMatrix(IMatrix cn) {
 		return cn;
 	}
+
+	public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+//	public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2,
+//			IMatrix n, IMatrix c) {
+//		// TODO Auto-generated method stub
+//		return null;
+//	}
 	
 	
 }

@@ -44,9 +44,23 @@ public abstract class NaturalCoordsShape extends Shape {
 	public abstract IMatrix getIntegrationPointsNaturalCoords();
 	
 	/** 
+	 * Returns the natural coordinates of the points to exact integration of this shape function times itself (allowing a different number of integration order).
+	 * @param integrationOrder order of integration
+	 * @return The matrix with the natural coordinates per column.
+	 */
+	public abstract IMatrix getIntegrationPointsNaturalCoords(int integrationOrder);
+	
+	/** 
 	 * Returns the weights of the points to exact integration of this shape function times itself.
 	 * @return The vector with the weights per column.
 	 */
 	public abstract IVector getIntegrationPointsWeights();
+	
+	/** 
+	 * Returns the weights of the points to exact integration of this shape function times itself (allowing a different number of integration order).
+	 * @param integrationOrder order of integration
+	 * @return The vector with the weights per column.
+	 */
+	public abstract IVector getIntegrationPointsWeights(int integrationOrder);
 	
 }

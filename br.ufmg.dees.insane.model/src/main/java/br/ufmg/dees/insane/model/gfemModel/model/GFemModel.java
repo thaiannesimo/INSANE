@@ -27,6 +27,9 @@ package br.ufmg.dees.insane.model.gfemModel.model;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
+
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.GFemAnalysisModel;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.generalValue.FEMValues;
@@ -43,6 +46,8 @@ public class GFemModel extends FemModel {
 	private static final long serialVersionUID = 1L;
 	
 	private double penaltyParameter;
+	
+	private double kappaParameter;
 	
 	private final ArrayList<EnrichmentType> enrich = new ArrayList<EnrichmentType>();
 	
@@ -244,6 +249,22 @@ public class GFemModel extends FemModel {
 	public double getPenaltyParameter() {
 		return penaltyParameter;
 	}
+	
+	/**
+	 * Gets the kappa.
+	 * @return kappa
+	 */
+	public double getKappaParameter() {
+		return this.kappaParameter;
+	}
+	
+	/**
+	 * Sets the kappa.
+	 * @param kappa kappa
+	 */
+	public void setKappaParameter(double kappa) {
+		this.kappaParameter = kappa;
+	}
 
 	/**
 	 * Sets the penalty parameter.
@@ -252,5 +273,19 @@ public class GFemModel extends FemModel {
 	public void setPenaltyParameter(double penaltyParameter) {
 		this.penaltyParameter = penaltyParameter;
 	}
+	
+
+//	public AnalysisModel getAnalysisModel(String a) {
+//		AnalysisModel am;
+//		ListIterator<AnalysisModel> ams = super.getAnalysisModelsList().listIterator();
+//		while (ams.hasNext()) {
+//			am = ams.next();
+//			if (am.getLabel().equals(a)) {
+//				return (am);
+//			}
+//		}
+//		return (null);
+//	}
+	
 }
 
