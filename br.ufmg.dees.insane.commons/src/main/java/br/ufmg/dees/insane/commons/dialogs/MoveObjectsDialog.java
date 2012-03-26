@@ -1369,8 +1369,26 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 								moveEdge(edgesList.get(i));
 							}
 							for (int i = 0; i < verticesList.size(); i++) {
-								moveVertex(verticesList.get(i));
+								moveVertex(verticesList.get(i));		
 							}
+
+							selectedVerticesLabelList = new String[1];
+							selectedVerticesLabelList[0] = bundle.getString("dlgNull");
+							selectedVerticesList = new JList(selectedVerticesLabelList);
+							selectedVerticesList.setBackground(new Color(0, 0, 0));
+							selectedVerticesList.setForeground(new Color(0, 255, 0));
+							selectedVerticesList.setFont(new Font("Arial", Font.PLAIN, 11));
+							selectedVerticesScrollPane.setViewportView(selectedVerticesList);
+							selectedVerticesScrollPane.repaint();
+
+							selectedEdgesLabelList = new String[1];
+							selectedEdgesLabelList[0] = bundle.getString("dlgNull");
+							selectedEdgesList = new JList(selectedEdgesLabelList);
+							selectedEdgesList.setBackground(new Color(0, 0, 0));
+							selectedEdgesList.setForeground(new Color(0, 255, 0));
+							selectedEdgesList.setFont(new Font("Arial", Font.PLAIN, 11));
+							selectedEdgesScrollPane.setViewportView(selectedEdgesList);
+							selectedEdgesScrollPane.repaint();
 
 							da.recompose();
 							da.display();
@@ -1467,14 +1485,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 
 		IPoint3d coords = new IPoint3d(x, y, z);
 
-		if (dataStructure.getVertex(coords) == null) {
-			v.setCoords(coords);
-		} else {
-			dataStructure.removeVertexList(prov);
-			v = dataStructure.getVertex(coords);
-		}
-
-		//	v.setCoords(coords);
+		v.setCoords(coords);
 
 		return v;
 	}

@@ -1334,40 +1334,65 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 						}
 
 						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						if (newVEndRadioButton.isSelected()) {
-							opMV.addVertex(vEndCoords);
-							vEnd = dataStructure.getVerticesList().getLast();
-						}
-
 						if (newVStartRadioButton.isSelected()) {
 							opMV.addVertex(vStartCoords);
 							vStart = dataStructure.getVerticesList().getLast();
+						} else {
+							vStart = dataStructure.getVertex(vStartCoords);
+						}
+
+						if (newVEndRadioButton.isSelected()) {
+							opMV.addVertex(vEndCoords);
+							vEnd = dataStructure.getVerticesList().getLast();
+						} else {
+							vEnd = dataStructure.getVertex(vEndCoords);
 						}
 
 						if (newVControl1RadioButton.isSelected()) {
 							opMV.addVertex(vControl1Coords);
 							vControl1 = dataStructure.getVerticesList().getLast();
+						} else {
+							vControl1 = dataStructure.getVertex(vControl1Coords);
 						}
 
 						if (newVControl2RadioButton.isSelected()) {
 							opMV.addVertex(vControl2Coords);
 							vControl2 = dataStructure.getVerticesList().getLast();
+						} else {
+							vControl2 = dataStructure.getVertex(vControl2Coords);
 						}
 					} else {
 						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(
 								dataStructure);
-						opMVFS.addVertex(vStartCoords);
-						vStart = dataStructure.getVerticesList().getLast();
+
+						if (newVStartRadioButton.isSelected()) {
+							opMVFS.addVertex(vStartCoords);
+							vStart = dataStructure.getVerticesList().getLast();
+						} else {
+							vStart = dataStructure.getVertex(vStartCoords);
+						}
 
 						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(vEndCoords);
-						vEnd = dataStructure.getVerticesList().getLast();
+						if (newVEndRadioButton.isSelected()) {
+							opMV.addVertex(vEndCoords);
+							vEnd = dataStructure.getVerticesList().getLast();
+						} else {
+							vEnd = dataStructure.getVertex(vEndCoords);
+						}
 
-						opMV.addVertex(vControl1Coords);
-						vControl1 = dataStructure.getVerticesList().getLast();
+						if (newVControl1RadioButton.isSelected()) {
+							opMV.addVertex(vControl1Coords);
+							vControl1 = dataStructure.getVerticesList().getLast();
+						} else {
+							vControl1 = dataStructure.getVertex(vControl1Coords);
+						}
 
-						opMV.addVertex(vControl2Coords);
-						vControl2 = dataStructure.getVerticesList().getLast();
+						if (newVControl2RadioButton.isSelected()) {
+							opMV.addVertex(vControl2Coords);
+							vControl2 = dataStructure.getVerticesList().getLast();
+						} else {
+							vControl2 = dataStructure.getVertex(vControl2Coords);
+						}
 					}
 
 					create();

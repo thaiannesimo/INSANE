@@ -334,10 +334,18 @@ public class DrawGridDialog extends JDialog implements ActionListener {
 
 				if ((vCoords != null) & (dx > 0) & (dz > 0) & (subX > 0)
 						& (subZ > 0)) {
-					dataStructure.getPlanarSubdivision().getEdgeList()
-					.clear();
+					
+					// erases the geometry
 					dataStructure.getPlanarSubdivision().getVertexList()
 					.clear();
+					dataStructure.getPlanarSubdivision().getEdgeList()
+					.clear();
+					dataStructure.getPlanarSubdivision().getFaceList()
+					.clear();
+					
+					controller.getSelectedVerticesList().clear();
+					controller.getSelectedEdgesList().clear();
+					controller.getSelectedFacesList().clear();
 
 					if (dataStructure.getPlanarSubdivision().getFaceList()
 							.size() != 0) {
@@ -448,9 +456,7 @@ public class DrawGridDialog extends JDialog implements ActionListener {
 					P4 = new IPoint3d(P1.getX(), y, P2.getZ());
 
 					if ((j == 1) & (i == 1)) {
-						opMV.addVertex(P1);
-						A1 = dataStructure.getVerticesList().getLast();
-						vList.add(A1);
+						vList.add(dataStructure.getVertex(P1));
 
 						opMV.addVertex(P3);
 						A3 = dataStructure.getVerticesList().getLast();

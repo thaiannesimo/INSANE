@@ -98,12 +98,12 @@ public class Insane {
 		frame.getItemOpenMesh().setCommand(new OpenMeshCommand(frame));
 		frame.getItemOpenSolution().setCommand(new OpenSolutionCommand(frame));
 		frame.getItemOpenCrossSection().setCommand(new OpenCrossSectionCommand(frame));
-		frame.getItemOpenResults().setCommand(new ImportPostpXMLCommandJOGL(frame));
 		frame.getItemOpenJOGLResults().setVisible(false);
 		frame.getItemSave().setVisible(false);
 		frame.getItemSaveAs().setVisible(false);
 		frame.getItemPostpXMLFiles().setCommand(new ImportPostpXMLCommandJOGL(frame));
 		frame.getItemGfemXMLFiles().setCommand(new ImportGfemXMLCommand(frame));
+		frame.getItemOpenAttributes().setCommand(new ImportGfemXMLCommand(frame));
 		frame.getItemAnsysToInsaneFiles().setCommand(new ImportAnsysFilesCommand(frame));
 		frame.getItemLoadPostpXMLFile().setCommand(new LoadPostpXMLCommand(frame));
 		frame.getStatusBar().getMeshBtn().setCommand(new NewMeshJOGLModelCommand(frame));

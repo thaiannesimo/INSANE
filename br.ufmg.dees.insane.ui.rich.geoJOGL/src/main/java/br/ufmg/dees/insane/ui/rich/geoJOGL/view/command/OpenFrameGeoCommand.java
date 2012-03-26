@@ -65,7 +65,6 @@ public class OpenFrameGeoCommand implements Command {
 	public OpenFrameGeoCommand(FramedStaticLinearInternalInterfaceGeoJOGL parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
 	}
 
 	/**
@@ -73,6 +72,7 @@ public class OpenFrameGeoCommand implements Command {
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
 		validFile = false;
 		while (!validFile) {
 			int retVal = fileChooser.showOpenDialog(parent);
@@ -82,7 +82,7 @@ public class OpenFrameGeoCommand implements Command {
 				if (file.exists() && file.isFile() && file.canRead()) {
 					validFile = true;
 				} else {
-					JOptionPane.showMessageDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(parent, bundle.getString("cmdOpenFrameWarning1") + fileChooser.getSelectedFile().getPath() + bundle.getString("cmdOpenFrameWarning2"), bundle.getString("cmdOpenFrameWarning"), 2);
 				}
 			} else {
 				return;
@@ -94,7 +94,7 @@ public class OpenFrameGeoCommand implements Command {
 			objAux = stream.readObject();
 		} catch (Exception exc) {
 			Toolkit.getDefaultToolkit().beep();
-			JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(parent, bundle.getString("cmdOpenFrameWarning3"), bundle.getString("cmdOpenFrameWarning"), 2);
 		}
 
 		if (objAux instanceof GeoJOGLFile) {
@@ -107,12 +107,17 @@ public class OpenFrameGeoCommand implements Command {
 
 				if (ModelList.getModelList().containsKey(dataStructure.getId())) {
 
-					JOptionPane.showMessageDialog(parent.getOwner(), bundle.getString("dlgExistModel"), "Warning", JOptionPane.INFORMATION_MESSAGE);
+					JOptionPane.showMessageDialog(parent.getOwner(), bundle.getString("dlgExistModel"), bundle.getString("cmdOpenFrameWarning"), 2);
 
 				} else {
 					dataStructure.setId(fileChooser.getSelectedFile().getName().replaceAll(".igeo", ""));
 					ModelList.getModelList().put(dataStructure.getId(), dataStructure);
+					String modelName = fileChooser.getSelectedFile().getName();
+					String path = fileChooser.getSelectedFile().getPath();
+					parent.setPath(path);
 					FramedStaticLinearInternalInterfaceGeoJOGL intFrame = new FramedStaticLinearInternalInterfaceGeoJOGL();
+					intFrame.setPath(path);
+					intFrame.setModelName(modelName);
 					intFrame.validate();
 					((IViewJOGL) intFrame.getView()).getControllerJOGL().setDataStructure(dataStructure);
 					//((IViewJOGL) intFrame.getView()).setViewStateJOGL(file.getViewState());
@@ -124,8 +129,8 @@ public class OpenFrameGeoCommand implements Command {
 			} else {
 				JOptionPane.showMessageDialog(parent,
 						bundle.getString("dlgModelName_msg6"), 
-						bundle.getString("dlgErrorMsg"),
-						JOptionPane.ERROR_MESSAGE);
+						bundle.getString("cmdOpenFrameWarning"),
+						2);
 			}
 
 		}

@@ -93,14 +93,19 @@ public class InsaneInterface extends Interface {
 	// Menus
 	private final JMenu menuFile = new JMenu("File");
 	private final JMenu menuOpen = new JMenu("Open");
+	private final JMenu menuResults = new JMenu("Open Results");
 	private final CmdMenu itemNew = new CmdMenu("New", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/New16.gif")));
 	private final CmdMenu itemOpen = new CmdMenu("Open...");
 	private final CmdMenu itemOpenGeometry = new CmdMenu("Geometry");
 	private final CmdMenu itemOpenMesh = new CmdMenu("Mesh");
 	private final CmdMenu itemOpenSolution = new CmdMenu("Solution");
-	private final CmdMenu itemOpenResults = new CmdMenu("Results");
+	private final CmdMenu itemOpenAttributes = new CmdMenu("Attributes");
 	private final CmdMenu itemOpenCrossSection = new CmdMenu("Cross Section");
 	private final CmdMenu itemOpenJOGLResults = new CmdMenu("JOGL Results");
+	private final CmdMenu itemOpenLinearAnalysisResults = new CmdMenu("Linear Analysis");
+	private final CmdMenu itemOpenNonLinearAnalysisResults = new CmdMenu("Non-Linear Analysis");
+	private final CmdMenu itemOpenInfluenceLine = new CmdMenu("Influence Line");
+	private final CmdMenu itemOpenModalAnalysisResults = new CmdMenu("Modal Analysis");
 	private final CmdMenu itemSave = new CmdMenu("Save", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 	private final CmdMenu itemSaveAs = new CmdMenu("Save as", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 	private final JMenu menuImport = new JMenu("Import");
@@ -112,7 +117,7 @@ public class InsaneInterface extends Interface {
 	private static CmdMenu itemImportSettings = new CmdMenu("Import Settings", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ImportSettings.gif")));
 	private final JMenu menuLoad = new JMenu("Load Data");
 	private static CmdMenu itemLoadFemBinFiles = new CmdMenu("...  Fem Model Binary Files", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
-	private static CmdMenu itemLoadPostpXMLFile = new CmdMenu("...  Postp Model XML Files", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
+	private static CmdMenu itemLoadPostpXMLFile = new CmdMenu("...  Postp Model XML Files");
 	private CmdMenu itemPostpModelList = new CmdMenu("Postp Models");
 	private final CmdMenu itemClose = new CmdMenu("Close");
 	private final CmdMenu itemExit = new CmdMenu("Exit");
@@ -966,6 +971,7 @@ public class InsaneInterface extends Interface {
 
 		menuFile.setText(bundle.getString("mFile"));
 		menuOpen.setText(bundle.getString("mOpen"));
+		menuResults.setText(bundle.getString("itmResults"));
 		menuImport.setText(bundle.getString("mImport"));
 		menuLoad.setText(bundle.getString("mLoad"));
 		itemNew.setText(bundle.getString("itmNew"));
@@ -973,7 +979,7 @@ public class InsaneInterface extends Interface {
 		itemOpenGeometry.setText(bundle.getString("itmOpenGeometry"));
 		itemOpenMesh.setText(bundle.getString("itmOpenMesh"));
 		itemOpenSolution.setText(bundle.getString("itmOpenSolution"));
-		itemOpenResults.setText(bundle.getString("itmOpenResults"));
+		itemOpenAttributes.setText(bundle.getString("itmOpenAttributes"));
 		itemSave.setText(bundle.getString("itmSave"));
 		itemSaveAs.setText(bundle.getString("itmSaveAs"));
 		itemLearnSolutionXMLFiles.setText(bundle.getString("itmLearnSolutionXMLFiles"));
@@ -984,6 +990,10 @@ public class InsaneInterface extends Interface {
 		itemImportSettings.setText(bundle.getString("itmImportSettings"));
 		itemLoadFemBinFiles.setText(bundle.getString("itmLoadFemBinFiles"));
 		itemLoadPostpXMLFile.setText(bundle.getString("itmLoadPostpXMLFiles"));
+		itemOpenLinearAnalysisResults.setText(bundle.getString("itmOpenLinearAnalysisResults"));
+		itemOpenNonLinearAnalysisResults.setText(bundle.getString("itmOpenNonLinearAnalysisResults"));
+		itemOpenModalAnalysisResults.setText(bundle.getString("itmOpenModalAnalysisResults"));
+		itemOpenInfluenceLine.setText(bundle.getString("itmOpenInfluenceLine"));
 		itemPostpModelList.setText(bundle.getString("itmPostpModelList"));
 		itemClose.setText(bundle.getString("itmClose"));
 		itemExit.setText(bundle.getString("itmExits"));
@@ -1018,6 +1028,7 @@ public class InsaneInterface extends Interface {
 		menuOpen.add(itemOpen);
 		itemOpen.removeListeners();
 		itemOpen.addActionListener(this);
+		itemOpen.setMnemonic(KeyEvent.VK_O);
 
 		menuOpen.add(itemOpenGeometry);
 		itemOpenGeometry.removeListeners();
@@ -1033,11 +1044,11 @@ public class InsaneInterface extends Interface {
 		itemOpenSolution.removeListeners();
 		itemOpenSolution.addActionListener(this);
 		itemOpenSolution.setMnemonic(KeyEvent.VK_T);
-
-		menuOpen.add(itemOpenResults);
-		itemOpenResults.removeListeners();
-		itemOpenResults.addActionListener(this);
-		itemOpenResults.setMnemonic(KeyEvent.VK_R);
+		
+		menuOpen.add(itemOpenAttributes);
+		itemOpenAttributes.removeListeners();
+		itemOpenAttributes.addActionListener(this);
+		itemOpenAttributes.setMnemonic(KeyEvent.VK_A);
 
 		menuOpen.add(itemOpenJOGLResults);
 		itemOpenJOGLResults.removeListeners();
@@ -1064,7 +1075,8 @@ public class InsaneInterface extends Interface {
 		itemSaveAs.setMnemonic(KeyEvent.VK_A);
 
 		menuFile.addSeparator();
-
+		
+		menuImport.removeAll();
 		menuImport.add(itemLearnSolutionXMLFiles);
 		itemLearnSolutionXMLFiles.removeListeners();
 		itemLearnSolutionXMLFiles.addActionListener(this);
@@ -1090,32 +1102,52 @@ public class InsaneInterface extends Interface {
 		itemAnsysToInsaneFiles.addActionListener(this);
 		itemAnsysToInsaneFiles.setMnemonic(KeyEvent.VK_A);
 
-		menuImport.addSeparator();
-
 		menuImport.add(itemImportSettings);
 		itemImportSettings.removeListeners();
 		itemImportSettings.addActionListener(this);
 		itemImportSettings.setMnemonic(KeyEvent.VK_I);
+		
+		menuOpen.add(menuLoad);
+		menuLoad.addActionListener(this);
+		menuLoad.setMnemonic(KeyEvent.VK_L);
 
-		menuLoad.add(itemLoadFemBinFiles);
+		menuResults.add(itemLoadFemBinFiles);
 		itemLoadFemBinFiles.removeListeners();
 		itemLoadFemBinFiles.addActionListener(this);
 		itemLoadFemBinFiles.setMnemonic(KeyEvent.VK_T);
 
-		menuLoad.add(itemLoadPostpXMLFile);
+		menuResults.add(itemLoadPostpXMLFile);
 		itemLoadPostpXMLFile.removeListeners();
 		itemLoadPostpXMLFile.addActionListener(this);
-		itemLoadPostpXMLFile.setMnemonic(KeyEvent.VK_U);
+		itemLoadPostpXMLFile.setMnemonic(KeyEvent.VK_X);
+		
+		menuResults.add(itemOpenLinearAnalysisResults);
+		itemOpenLinearAnalysisResults.removeListeners();
+		itemOpenLinearAnalysisResults.addActionListener(this);
+		itemOpenLinearAnalysisResults.setMnemonic(KeyEvent.VK_L);
+		
+		menuResults.add(itemOpenNonLinearAnalysisResults);
+		itemOpenNonLinearAnalysisResults.removeListeners();
+		itemOpenNonLinearAnalysisResults.addActionListener(this);
+		itemOpenNonLinearAnalysisResults.setMnemonic(KeyEvent.VK_N);
+		
+		menuResults.add(itemOpenInfluenceLine);
+		itemOpenInfluenceLine.removeListeners();
+		itemOpenInfluenceLine.addActionListener(this);
+		itemOpenInfluenceLine.setMnemonic(KeyEvent.VK_I);
+		
+		menuResults.add(itemOpenModalAnalysisResults);
+		itemOpenModalAnalysisResults.removeListeners();
+		itemOpenModalAnalysisResults.addActionListener(this);
+		itemOpenModalAnalysisResults.setMnemonic(KeyEvent.VK_O);
+		
+		menuOpen.add(menuResults);
+		menuResults.addActionListener(this);
+		menuResults.setMnemonic(KeyEvent.VK_R);
 
 		menuFile.add(menuImport);
-		menuFile.addActionListener(this);
-		menuFile.setMnemonic(KeyEvent.VK_I);
-
-		menuFile.add(menuLoad);
-		menuFile.addActionListener(this);
-		menuFile.setMnemonic(KeyEvent.VK_L);
-
-		menuFile.addSeparator();
+		menuImport.addActionListener(this);
+		menuImport.setMnemonic(KeyEvent.VK_I);
 
 		menuFile.add(itemPostpModelList);
 		itemPostpModelList.removeListeners();
@@ -1127,14 +1159,14 @@ public class InsaneInterface extends Interface {
 		menuFile.add(itemClose);
 		itemClose.removeListeners();
 		itemClose.addActionListener(this);
-		itemClose.setMnemonic(KeyEvent.VK_W);
+		itemClose.setMnemonic(KeyEvent.VK_C);
 
 		menuFile.addSeparator();
 
 		menuFile.add(itemExit);
 		itemExit.removeListeners();
 		itemExit.addActionListener(this);
-		itemExit.setMnemonic(KeyEvent.VK_X);
+		itemExit.setMnemonic(KeyEvent.VK_E);
 
 		return menuFile;
 	}
@@ -1159,6 +1191,8 @@ public class InsaneInterface extends Interface {
 	 */
 	private JMenu initMenuHelp() {
 
+		menuHelp.removeAll();
+		
 		menuHelp.add(itemHelpTopics);
 		itemHelpTopics.setCommand(helpTopicsCmd);
 		itemHelpTopics.addActionListener(this);
@@ -1222,6 +1256,14 @@ public class InsaneInterface extends Interface {
 	public JMenu getMenuOpen() {
 		return menuOpen;
 	}
+	
+	/**
+	 * Returns the Load menu.
+	 * @return the Load menu
+	 */
+	public JMenu getMenuLoad() {
+		return menuLoad;
+	}
 
 	/**
 	 * Returns the itemClose CmdMenu.
@@ -1264,11 +1306,11 @@ public class InsaneInterface extends Interface {
 	}
 
 	/**
-	 * Returns the itemOpenResults CmdMenu.
-	 * @return the itemOpenResults CmdMenu
+	 * Returns the itemOpenAttributes CmdMenu.
+	 * @return the itemOpenAttributes CmdMenu
 	 */
-	public CmdMenu getItemOpenResults() {
-		return itemOpenResults;
+	public CmdMenu getItemOpenAttributes() {
+		return itemOpenAttributes;
 	}
 
 	/**
@@ -1527,6 +1569,38 @@ public class InsaneInterface extends Interface {
 	 */
 	public CmdMenu getItemOpenJOGLResults() {
 		return itemOpenJOGLResults;
+	}
+	
+	/**
+	 * The method return the item OpenLinearAnalysisResults.
+	 * @return the OpenLinearAnalysisResults
+	 */
+	public CmdMenu getItemOpenLinearAnalysisResults() {
+		return itemOpenLinearAnalysisResults;
+	}
+	
+	/**
+	 * The method return the item OpenNonLinearAnalysisResults.
+	 * @return the OpenNonLinearAnalysisResults
+	 */
+	public CmdMenu getItemOpenNonLinearAnalysisResults() {
+		return itemOpenNonLinearAnalysisResults;
+	}
+	
+	/**
+	 * The method return the item OpenModalAnalysisResults.
+	 * @return the OpenModalAnalysisResults
+	 */
+	public CmdMenu getItemOpenModalAnalysisResults() {
+		return itemOpenModalAnalysisResults;
+	}
+
+	/**
+	 * The method return the item OpenInfluenceLine.
+	 * @return the OpenInfluenceLine
+	 */
+	public CmdMenu getItemOpenInfluenceLine() {
+		return itemOpenInfluenceLine;
 	}
 
 	/**

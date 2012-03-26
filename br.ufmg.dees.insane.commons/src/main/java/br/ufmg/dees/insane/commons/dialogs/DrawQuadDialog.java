@@ -1042,32 +1042,52 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 						}
 
 						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						if (newVEndRadioButton.isSelected()) {
-							opMV.addVertex(vEndCoords);
-							vEnd = dataStructure.getVerticesList().getLast();
-						}
-
 						if (newVStartRadioButton.isSelected()) {
 							opMV.addVertex(vStartCoords);
 							vStart = dataStructure.getVerticesList().getLast();
+						} else {
+							vStart = dataStructure.getVertex(vStartCoords);
+						}
+
+						if (newVEndRadioButton.isSelected()) {
+							opMV.addVertex(vEndCoords);
+							vEnd = dataStructure.getVerticesList().getLast();
+						} else {
+							vEnd = dataStructure.getVertex(vEndCoords);
 						}
 
 						if (newVControlRadioButton.isSelected()) {
 							opMV.addVertex(vControlCoords);
 							vControl = dataStructure.getVerticesList().getLast();
+						} else {
+							vControl = dataStructure.getVertex(vControlCoords);
 						}
+
 					} else {
 						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(
 								dataStructure);
-						opMVFS.addVertex(vStartCoords);
-						vStart = dataStructure.getVerticesList().getLast();
+
+						if (newVStartRadioButton.isSelected()) {
+							opMVFS.addVertex(vStartCoords);
+							vStart = dataStructure.getVerticesList().getLast();
+						} else {
+							vStart = dataStructure.getVertex(vStartCoords);
+						}
 
 						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(vEndCoords);
-						vEnd = dataStructure.getVerticesList().getLast();
+						if (newVEndRadioButton.isSelected()) {
+							opMV.addVertex(vEndCoords);
+							vEnd = dataStructure.getVerticesList().getLast();
+						} else {
+							vEnd = dataStructure.getVertex(vEndCoords);
+						}
 
-						opMV.addVertex(vControlCoords);
-						vControl = dataStructure.getVerticesList().getLast();
+						if (newVControlRadioButton.isSelected()) {
+							opMV.addVertex(vControlCoords);
+							vControl = dataStructure.getVerticesList().getLast();
+						} else {
+							vControl = dataStructure.getVertex(vControlCoords);
+						}
 					}
 
 					create();

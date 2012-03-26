@@ -136,6 +136,8 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.controller.GeoJOGLPrepController;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.CloseFrameGeoCommand;
+import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.ExitGeoFrameCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenFrameGeoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SaveFileAsGeoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SaveFileGeoCommand;
@@ -158,9 +160,9 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private Command				cmdOpen					=  new OpenFrameGeoCommand(this);
 	private Command				cmdSaveFile				=  new SaveFileGeoCommand(this);
 	private Command				cmdSaveFileAs			=  new SaveFileAsGeoCommand(this);
-	private Command				cmdClose;				//= new CloseCommand(this);
-	private Command				cmdExit;				//= new ExitCommand(this);
-	private Command				cmdNewModel; 			//= new NewJOGLFrameModelCommand((InsaneInterface) this.getOwner());
+	private Command				cmdClose				=  new CloseFrameGeoCommand(this);
+	private Command				cmdExit  				=  new ExitGeoFrameCommand(this);
+	//private Command				cmdNewModel 		= new NewJOGLFrameModelCommand((InsaneInterface) this.getOwner());
 
 	// View Commands
 	private Command				cmdPan					= new SetMoveMouseCommandJOGL(this);
@@ -310,16 +312,16 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private static CmdMenu		itemDrawCircle			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Circle.gif")));
 	private static CmdMenu		itemDrawArc				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArcCSE.gif")));
 
-	private static CmdMenu      itemDrawPFrame          = new CmdMenu();
-	private static CmdMenu      itemDrawSpaceFrame      = new CmdMenu();
-	private static CmdMenu      itemDrawGrid            = new CmdMenu();
-	private static CmdMenu      itemDrawBeam            = new CmdMenu();
-	private static CmdMenu      itemDrawPrattTruss      = new CmdMenu();
-	private static CmdMenu      itemDrawRPrattTruss     = new CmdMenu();
-	private static CmdMenu      itemDrawHoweTruss       = new CmdMenu();
-	private static CmdMenu      itemDrawRHoweTruss     = new CmdMenu();
-	private static CmdMenu      itemDrawFSphericalDome  = new CmdMenu();
-	private static CmdMenu      itemDrawFCyShell        = new CmdMenu();
+	private static CmdMenu      itemDrawPFrame          = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame.gif")));
+	private static CmdMenu      itemDrawSpaceFrame      = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpaceFrame.gif")));
+	private static CmdMenu      itemDrawGrid            = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
+	private static CmdMenu      itemDrawBeam            = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VigaCont16.gif")));
+	private static CmdMenu      itemDrawPrattTruss      = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PrattTruss.png")));
+	private static CmdMenu      itemDrawRPrattTruss     = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RectangularPrattTruss1.png")));
+	private static CmdMenu      itemDrawHoweTruss       = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HoweTruss.png")));
+	private static CmdMenu      itemDrawRHoweTruss      = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RectangularHoweTruss1.png")));
+	private static CmdMenu      itemDrawFSphericalDome  = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SphericalDome.gif")));
+	private static CmdMenu      itemDrawFCyShell        = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FrameCylindricalShell.gif")));
 	
 	// Menu Edit
 	private static JMenu		menuEdit				= new JMenu();
@@ -469,16 +471,16 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	
 	//ToolBar BuildedUp Structures
 	private static JToolBar     buildUpStructures       = new JToolBar();
-	private static CmdButton    btnPlaneFrame           = new CmdButton(); 
-	private static CmdButton    btnSpaceFrame           = new CmdButton(); 
-	private static CmdButton    btnGrid                 = new CmdButton();
-	private static CmdButton    btnBeam                 = new CmdButton();
-	private static CmdButton    btnPrattTruss           = new CmdButton();
-	private static CmdButton    btnRPrattTruss          = new CmdButton();
-	private static CmdButton    btnHoweTruss            = new CmdButton();
-	private static CmdButton    btnRHoweTruss           = new CmdButton();
-	private static CmdButton    btnFSphericalDome       = new CmdButton();
-	private static CmdButton    btnFCylindricalShell    = new CmdButton();
+	private static CmdButton    btnPlaneFrame           = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame.gif"))); 
+	private static CmdButton    btnSpaceFrame           = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpaceFrame.gif"))); 
+	private static CmdButton    btnGrid                 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
+	private static CmdButton    btnBeam                 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VigaCont16.gif")));
+	private static CmdButton    btnPrattTruss           = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PrattTruss.png")));
+	private static CmdButton    btnRPrattTruss          = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RectangularPrattTruss1.png")));
+	private static CmdButton    btnHoweTruss            = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HoweTruss.png")));
+	private static CmdButton    btnRHoweTruss           = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RectangularHoweTruss1.png")));
+	private static CmdButton    btnFSphericalDome       = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SphericalDome.gif")));
+	private static CmdButton    btnFCylindricalShell    = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FrameCylindricalShell.gif")));
 	
 //	private static CmdButton cut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
 //	private static CmdButton copy = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
@@ -506,7 +508,45 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		this.setFonts();
 		this.setMaximizable(true);
 		this.setClosable(true);
-		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+		this.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+		this.addInternalFrameListener(new InternalFrameListener() {
+
+			public void internalFrameOpened(InternalFrameEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+
+			public void internalFrameClosing(InternalFrameEvent e) {
+				cmdClose.execute();			
+				
+			}
+
+			public void internalFrameClosed(InternalFrameEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+
+			public void internalFrameIconified(InternalFrameEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+
+			public void internalFrameDeiconified(InternalFrameEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+
+			public void internalFrameActivated(InternalFrameEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+
+			public void internalFrameDeactivated(InternalFrameEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+					 
+		});
 		this.getContentPane().setLayout(new BorderLayout());
 
 		this.drawArea.setLayout(new GridLayout());
@@ -619,12 +659,29 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 
 	/** Makes the File menu with its components. */
 	private void setMenuFile() {
+		
 		InsaneInterface frame = (InsaneInterface) this.getOwner();
+		
+		//Menu file
 		frame.getItemSave().setCommand(cmdSaveFile);
 		frame.getItemSaveAs().setCommand(cmdSaveFileAs);
 		frame.getItemClose().setCommand(cmdClose);
 		frame.getItemExit().setCommand(cmdExit);
+		frame.getItemLoadFemBinFiles().setVisible(false);
+		frame.getitemLearnSolutionXMLFiles().setVisible(false);
+		frame.getItemFemBinaryFiles().setVisible(false);
+		frame.getItemPostpXMLFiles().setVisible(false);
+		frame.getItemGfemXMLFiles().setVisible(false);
+		frame.getItemImportSettings().setVisible(false);
+		frame.getItemPostpModelList().setVisible(false);
+		frame.getMenuLoad().setVisible(false);
+		
+		//Menu File-Open
+		frame.getItemOpen().setCommand(null);
 		frame.getItemOpenGeometry().setCommand(cmdOpen);
+		frame.getItemOpenMesh().setCommand(null);
+		frame.getItemOpenSolution().setVisible(false);
+		frame.getItemOpenCrossSection().setVisible(false);
 	}
 
 	/** {@inheritDoc} */
@@ -891,7 +948,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		itemDrawRHoweTruss.setText(bundle.getString("uiRHTruss"));
 		btnRHoweTruss.setToolTipText(bundle.getString("uiRHTruss"));
 		
-		itemGrid.setText(bundle.getString("uiGrid"));
+		itemDrawGrid.setText(bundle.getString("uiGrid"));
 		btnGrid.setToolTipText(bundle.getString("uiGrid"));
 		
 		itemDrawFSphericalDome.setText(bundle.getString("uiFSphericalD"));
@@ -1389,7 +1446,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 			fileToolBar.add(btnNewMdl);
 			setDimensionButtons(btnNewMdl);
 			btnNewMdl.removeListeners();
-			btnNewMdl.setCommand(cmdNewModel);
+			btnNewMdl.setCommand(((InsaneInterface) this.getOwner()).getItemNew().getCommand());
 			btnNewMdl.addActionListener(this);
 			btnNewMdl.setEnabled(true);
 
@@ -1857,17 +1914,17 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 			btnPrattTruss.setCommand(cmdDrawPrattTruss);
 			btnPrattTruss.addActionListener(this);
 			
-			buildUpStructures.add(btnRPrattTruss);
-			setDimensionButtons(btnRPrattTruss);
-			btnRPrattTruss.removeListeners();
-			btnRPrattTruss.setCommand(cmdDrawRPrattTruss);
-			btnRPrattTruss.addActionListener(this);
-			
 			buildUpStructures.add(btnHoweTruss);
 			setDimensionButtons(btnHoweTruss);
 			btnHoweTruss.removeListeners();
 			btnHoweTruss.setCommand(cmdDrawHoweTruss);
 			btnHoweTruss.addActionListener(this);
+			
+			buildUpStructures.add(btnRPrattTruss);
+			setDimensionButtons(btnRPrattTruss);
+			btnRPrattTruss.removeListeners();
+			btnRPrattTruss.setCommand(cmdDrawRPrattTruss);
+			btnRPrattTruss.addActionListener(this);
 			
 			buildUpStructures.add(btnRHoweTruss);
 			setDimensionButtons(btnRHoweTruss);

@@ -258,7 +258,7 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(292, 140);
+		Dimension dim = new Dimension(312, 140);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -275,7 +275,7 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 		panel = new JPanel();
 		panel.setLayout(null);
 		panel.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panel.setBounds(5, 5, 280, 100);
+		panel.setBounds(5, 5, 300, 100);
 		getContentPane().add(panel);
 
 		// number of vertices label
@@ -283,21 +283,21 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 		labelVertices.setText(bundle.getString("dlgOINumberV") + dataStructure.getPlanarSubdivision().getVertexList().size());
 		labelVertices.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelVertices);
-		labelVertices.setBounds(10, 5, 140, 25);
+		labelVertices.setBounds(10, 5, 165, 25);
 
 		// number of edges label
 		labelEdges = new JLabel();
 		labelEdges.setText(bundle.getString("dlgOINumberE") + dataStructure.getPlanarSubdivision().getEdgeList().size());
 		labelEdges.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(labelEdges);
-		labelEdges.setBounds(10, 35, 140, 25);
+		labelEdges.setBounds(10, 35, 165, 25);
 
 		// vertex info button
 		vertexInfoButton = new JButton();
 		vertexInfoButton.setText(bundle.getString("dlgVITitle"));
 		vertexInfoButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(vertexInfoButton);
-		vertexInfoButton.setBounds(160, 5, 110, 25);
+		vertexInfoButton.setBounds(180, 5, 110, 25);
 		vertexInfoButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -311,7 +311,7 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 		edgeInfoButton.setText(bundle.getString("dlgEITitle"));
 		edgeInfoButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(edgeInfoButton);
-		edgeInfoButton.setBounds(160, 35, 110, 25);
+		edgeInfoButton.setBounds(180, 35, 110, 25);
 		edgeInfoButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -326,7 +326,7 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 		refreshButton.setToolTipText(bundle.getString("dlgOIRefreshPanel"));
 		refreshButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(refreshButton);
-		refreshButton.setBounds(30, 70, 25, 25);
+		refreshButton.setBounds(40, 70, 25, 25);
 		refreshButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -344,7 +344,7 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(closeButton);
-		closeButton.setBounds(97, 70, 80, 25);
+		closeButton.setBounds(107, 70, 80, 25);
 		closeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -358,7 +358,7 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 		renumberObjectsButton.setToolTipText(bundle.getString("dlgOIRenumber"));
 		renumberObjectsButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(renumberObjectsButton);
-		renumberObjectsButton.setBounds(225, 70, 25, 25);
+		renumberObjectsButton.setBounds(235, 70, 25, 25);
 		renumberObjectsButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {

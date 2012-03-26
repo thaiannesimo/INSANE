@@ -335,9 +335,17 @@ public class DrawPlaneFrameDialog extends JDialog implements ActionListener {
 
 				if ((vCoords != null) & (dx > 0) & (dy > 0)
 						& (subHorizontal > 0) & (subVertical > 0)) {
-					dataStructure.getPlanarSubdivision().getEdgeList().clear();
+					//Clear all the geometry
 					dataStructure.getPlanarSubdivision().getVertexList()
-							.clear();
+					.clear();
+					dataStructure.getPlanarSubdivision().getEdgeList()
+					.clear();
+					dataStructure.getPlanarSubdivision().getFaceList()
+					.clear();
+					
+					controller.getSelectedVerticesList().clear();
+					controller.getSelectedEdgesList().clear();
+					controller.getSelectedFacesList().clear();
 
 					if (dataStructure.getPlanarSubdivision().getFaceList()
 							.size() != 0) {

@@ -373,10 +373,16 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
 
 				if ((vCoords != null) & (dx > 0) & (dy > 0) & (dz > 0)
 						& (subZ > 0) & (subHorizontal > 0) & (subVertical > 0)) {
-					dataStructure.getPlanarSubdivision().getEdgeList()
-					.clear();
 					dataStructure.getPlanarSubdivision().getVertexList()
 					.clear();
+					dataStructure.getPlanarSubdivision().getEdgeList()
+					.clear();
+					dataStructure.getPlanarSubdivision().getFaceList()
+					.clear();
+					
+					controller.getSelectedVerticesList().clear();
+					controller.getSelectedEdgesList().clear();
+					controller.getSelectedFacesList().clear();
 
 					if (dataStructure.getPlanarSubdivision().getFaceList()
 							.size() != 0) {

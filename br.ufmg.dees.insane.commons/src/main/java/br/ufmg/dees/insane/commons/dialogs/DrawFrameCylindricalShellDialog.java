@@ -388,44 +388,23 @@ ActionListener {
 	 * This method creates the shell.
 	 */
 	private void create() {
-		// Creates the shell
-		IPoint3d aux = new IPoint3d();
+		// erases the geometry
+		dataStructure.getPlanarSubdivision().getVertexList()
+		.clear();
+		dataStructure.getPlanarSubdivision().getEdgeList()
+		.clear();
+		dataStructure.getPlanarSubdivision().getFaceList()
+		.clear();
+
+		controller.getSelectedVerticesList().clear();
+		controller.getSelectedEdgesList().clear();
+		controller.getSelectedFacesList().clear();
+
+		// Creates the cylinder
 		double dangle = (Math.toRadians(angle)) / subVer;
 		double dy = 0;
 
 		dy = size / subHor;
-		aux = new IPoint3d(x, y, z + ray);
-		
-		dataStructure.getPlanarSubdivision().getEdgeList()
-		.clear();
-		dataStructure.getPlanarSubdivision().getVertexList()
-		.clear();
-
-		// creates the planar subdivision before the loop
-		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-			opMVFS.addVertex(aux);
-		} else {
-			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-				if ((dataStructure.getPlanarSubdivision().getFaceList()
-						.getFirst().getId()) == null) {
-					dataStructure.getPlanarSubdivision().getFaceList()
-					.removeFirst();
-				}
-			}
-		}
-		if (dataStructure.verifyVertex(aux)) {
-			opMV.addVertex(aux);
-		}
-
-		if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-			if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst()
-					.getId()) == null) {
-				dataStructure.getPlanarSubdivision().getFaceList()
-				.removeFirst();
-			}
-		}
 
 		EulerOperatorME opME = new EulerOperatorME(dataStructure);
 		for (int i = 1; i <= subHor; i++) {
@@ -435,7 +414,6 @@ ActionListener {
 				IPoint3d P2 = new IPoint3d();
 				IPoint3d P3 = new IPoint3d();
 				IPoint3d P4 = new IPoint3d();
-				Vertex A1, A2, A3, A4;
 
 				// create the vertices
 				P1 = new IPoint3d(x + dy * (i - 1), y + ray
@@ -452,61 +430,96 @@ ActionListener {
 					P3 = new IPoint3d(x + dy * (i), y, z + ray);
 				}
 
-				if (dataStructure.verifyVertex(P1)) {
-					opMV.addVertex(P1);
-					A1 = dataStructure.getVerticesList().getLast();
-					vList.add(A1);
-				} else {
-					vList.add(dataStructure.getVertex(P1));
-				}
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 
-				if (dataStructure.verifyVertex(P2)) {
-					opMV.addVertex(P2);
-					A2 = dataStructure.getVerticesList().getLast();
-					vList.add(A2);
-				} else {
-					vList.add(dataStructure.getVertex(P2));
-				}
-
-				if ((j == subVer) & ((angle == 360) || (angle == -360))) {
-					if (dataStructure.verifyVertex(P3)) {
-						opMV.addVertex(P3);
-						A3 = dataStructure.getVerticesList().getLast();
-						vList.add(A3);
+				if ((j == 1) & (i == 1)) {
+					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+						opMVFS.addVertex(P1);
+						vList.add(dataStructure.getVerticesList().getLast());
 					} else {
-						vList.add(dataStructure.getVertex(P3));
+						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+							if ((dataStructure.getPlanarSubdivision().getFaceList()
+									.getFirst().getId()) == null) {
+								dataStructure.getPlanarSubdivision().getFaceList()
+								.removeFirst();
+							}
+						}
 					}
-				} else {
+					if (dataStructure.verifyVertex(P1)) {
+						opMV.addVertex(P1);
+						vList.add(dataStructure.getVerticesList().getLast());
+					}
+
+					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst()
+								.getId()) == null) {
+							dataStructure.getPlanarSubdivision().getFaceList()
+							.removeFirst();
+						}
+					}
+
+					opMV.addVertex(P2);
+					vList.add(dataStructure.getVerticesList().getLast());
+
 					opMV.addVertex(P3);
-					A3 = dataStructure.getVerticesList().getLast();
-					vList.add(A3);
-				}
+					vList.add(dataStructure.getVerticesList().getLast());
 
-				if (dataStructure.verifyVertex(P4)) {
 					opMV.addVertex(P4);
-					A4 = dataStructure.getVerticesList().getLast();
-					vList.add(A4);
-				} else {
-					vList.add(dataStructure.getVertex(P4));
-				}
+					vList.add(dataStructure.getVerticesList().getLast());
 
-				// Create the edges of the rectangles
-				if (dataStructure.verifyEdge(vList.get(0), vList.get(1))) {
 					opME.addEdge(vList.get(0), vList.get(1));
-				}
-
-				if (dataStructure.verifyEdge(vList.get(1), vList.get(2))) {
 					opME.addEdge(vList.get(1), vList.get(2));
+					opME.addEdge(vList.get(2), vList.get(3));
+					opME.addEdge(vList.get(3), vList.get(0));				
+
 				}
 
-				opME.addEdge(vList.get(2), vList.get(3));
+				if ((i == 1) & (j > 1)) {
+					vList.add(dataStructure.getVertex(P1));
 
-				if ((j == subVer) & ((angle == 360) || (angle == -360))) {
-					if (dataStructure.verifyEdge(vList.get(3), vList.get(0))) {
-						opME.addEdge(vList.get(3), vList.get(0));
+					if ((j == subVer) & ((angle == 360) || (angle == -360))){
+						vList.add(dataStructure.getVertex(P2));
+						vList.add(dataStructure.getVertex(P3));
+						opME.addEdge(vList.get(0), vList.get(1));
+					} else {
+						opMV.addVertex(P2);
+						vList.add(dataStructure.getVerticesList().getLast());
+						opMV.addVertex(P3);
+						vList.add(dataStructure.getVerticesList().getLast());
+						opME.addEdge(vList.get(0), vList.get(1));
+						opME.addEdge(vList.get(1), vList.get(2));
 					}
-				} else {
-					opME.addEdge(vList.get(3), vList.get(0));
+
+					vList.add(dataStructure.getVertex(P4));
+					opME.addEdge(vList.get(2), vList.get(3));
+				}
+
+				if ((i > 1) & (j == 1)) {
+					vList.add(dataStructure.getVertex(P1));
+					vList.add(dataStructure.getVertex(P2));
+					opMV.addVertex(P3);
+					vList.add(dataStructure.getVerticesList().getLast());
+					opMV.addVertex(P4);
+					vList.add(dataStructure.getVerticesList().getLast());
+
+					opME.addEdge(vList.get(1), vList.get(2));
+					opME.addEdge(vList.get(2), vList.get(3));
+					opME.addEdge(vList.get(3), vList.get(0));	
+				}
+
+				if ((i > 1) & (j > 1)) {
+					vList.add(dataStructure.getVertex(P1));
+					vList.add(dataStructure.getVertex(P2));
+					if ((j == subVer) & ((angle == 360) || (angle == -360))){
+						vList.add(dataStructure.getVertex(P3));
+					} else {
+						opMV.addVertex(P3);
+						vList.add(dataStructure.getVerticesList().getLast());
+						opME.addEdge(vList.get(1), vList.get(2));
+					}
+					vList.add(dataStructure.getVertex(P4));
+					opME.addEdge(vList.get(2), vList.get(3));
 				}
 
 			}

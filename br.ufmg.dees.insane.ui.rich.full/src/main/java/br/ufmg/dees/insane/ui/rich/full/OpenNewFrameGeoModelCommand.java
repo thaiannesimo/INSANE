@@ -26,6 +26,8 @@
 package br.ufmg.dees.insane.ui.rich.full;
 
 import java.awt.Toolkit;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -35,6 +37,9 @@ import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
+import javax.swing.WindowConstants;
+import javax.swing.event.InternalFrameEvent;
+import javax.swing.event.InternalFrameListener;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.InsaneProperties;
@@ -47,10 +52,9 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.FramedStaticLinearInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
-import br.ufmg.dees.insane.ui.rich.full.NewJOGLFrameModelCommand;
 
 /**
- * @author jale
+ * @author Jale
  * 
  */
 public class OpenNewFrameGeoModelCommand implements Command {
@@ -187,6 +191,44 @@ public class OpenNewFrameGeoModelCommand implements Command {
 						frame.addInternalFrame(intFrame);
 						frame.getItemSave().setVisible(true);
 						frame.getItemSaveAs().setVisible(true);
+						frame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+						frame.addWindowListener(new WindowListener() {
+							
+							public void windowOpened(WindowEvent e) {
+								// TODO Auto-generated method stub
+								
+							}
+							
+							public void windowIconified(WindowEvent e) {
+								// TODO Auto-generated method stub
+								
+							}
+							
+							public void windowDeiconified(WindowEvent e) {
+								// TODO Auto-generated method stub
+								
+							}
+							
+							public void windowDeactivated(WindowEvent e) {
+								// TODO Auto-generated method stub
+								
+							}
+							
+							public void windowClosing(WindowEvent e) {
+								// TODO Auto-generated method stub
+								
+							}
+							
+							public void windowClosed(WindowEvent e) {
+								// TODO Auto-generated method stub
+								
+							}
+							
+							public void windowActivated(WindowEvent e) {
+								// TODO Auto-generated method stub
+								
+							}
+						});
 						intFrame.setPath(path);
 						//frame.getItemNew().setCommand(new NewJOGLFrameModelCommand(frame));
 						intFrame.toFront();

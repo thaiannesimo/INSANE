@@ -748,7 +748,6 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
 						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexID.trim())) {
 							center = dataStructure.getPlanarSubdivision().getVertexList().get(i).getCoords();
-							dataStructure.getPlanarSubdivision().getVertexList().get(i).setCtrlVertex(true);
 							dataStructure.getPlanarSubdivision().getVertexList().get(i).setNotMovable(true);
 						}
 					}

@@ -331,11 +331,18 @@ public class DrawRectangularHoweTrussDialog extends JDialog implements ActionLis
 	 * This method creates the shell.
 	 */
 	private void create() {
-		
-		dataStructure.getPlanarSubdivision().getEdgeList()
-		.clear();
+
+		// erases the geometry
 		dataStructure.getPlanarSubdivision().getVertexList()
 		.clear();
+		dataStructure.getPlanarSubdivision().getEdgeList()
+		.clear();
+		dataStructure.getPlanarSubdivision().getFaceList()
+		.clear();
+
+		controller.getSelectedVerticesList().clear();
+		controller.getSelectedEdgesList().clear();
+		controller.getSelectedFacesList().clear();
 
 		// creates the planar subdivision before the loop
 		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
@@ -380,6 +387,10 @@ public class DrawRectangularHoweTrussDialog extends JDialog implements ActionLis
 				opMV.addVertex(P3);
 				A3 = dataStructure.getVerticesList().getLast();
 				vList.add(A3);
+				
+				opMV.addVertex(P4);
+				A4 = dataStructure.getVerticesList().getLast();
+				vList.add(A4);
 			}
 			if((j != 1) & (j != sub)){
 				A1 = dataStructure.getVertex(P1);
@@ -403,6 +414,10 @@ public class DrawRectangularHoweTrussDialog extends JDialog implements ActionLis
 				opMV.addVertex(P2);
 				A2 = dataStructure.getVerticesList().getLast();
 				vList.add(A2);
+				
+				opMV.addVertex(P3);
+				A3 = dataStructure.getVerticesList().getLast();
+				vList.add(A3);
 
 				A4 = dataStructure.getVertex(P4);
 				vList.add(A4);
@@ -414,7 +429,11 @@ public class DrawRectangularHoweTrussDialog extends JDialog implements ActionLis
 
 				opME.addEdge(vList.get(1), vList.get(2));
 
-				opME.addEdge(vList.get(2), vList.get(0));
+				opME.addEdge(vList.get(2), vList.get(3));
+				
+				opME.addEdge(vList.get(3), vList.get(0));
+				
+				opME.addEdge(vList.get(0), vList.get(2));
 			}
 			if((j <= (sub/2)) & (j != 1)){
 				opME.addEdge(vList.get(0), vList.get(1));
@@ -438,6 +457,10 @@ public class DrawRectangularHoweTrussDialog extends JDialog implements ActionLis
 				opME.addEdge(vList.get(0), vList.get(1));
 
 				opME.addEdge(vList.get(1), vList.get(2));
+				
+				opME.addEdge(vList.get(2), vList.get(3));
+
+				opME.addEdge(vList.get(3), vList.get(1));
 			}
 		}
 

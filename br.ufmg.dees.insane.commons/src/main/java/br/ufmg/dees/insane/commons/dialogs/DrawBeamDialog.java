@@ -280,10 +280,16 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 				}
 
 				if ((vCoords != null) & (l > 0) & (sub > 0)) {
-					dataStructure.getPlanarSubdivision().getEdgeList()
-					.clear();
 					dataStructure.getPlanarSubdivision().getVertexList()
 					.clear();
+					dataStructure.getPlanarSubdivision().getEdgeList()
+					.clear();
+					dataStructure.getPlanarSubdivision().getFaceList()
+					.clear();
+
+					controller.getSelectedVerticesList().clear();
+					controller.getSelectedEdgesList().clear();
+					controller.getSelectedFacesList().clear();
 
 					if (dataStructure.getPlanarSubdivision().getFaceList()
 							.size() != 0) {
@@ -392,24 +398,12 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 				P1 = new IPoint3d(x + (dx) * (j - 1), y, z);
 				P2 = new IPoint3d(P1.getX() + dx, y, z);
 
-				if ((j == 1)) {
-					opMV.addVertex(P1);
-					A1 = dataStructure.getVerticesList().getLast();
-					vList.add(A1);
+				A1 = dataStructure.getVertex(P1);
+				vList.add(A1);
 
-					opMV.addVertex(P2);
-					A2 = dataStructure.getVerticesList().getLast();
-					vList.add(A2);
-				}
-
-				if ((j > 1)) {
-					A1 = dataStructure.getVertex(P1);
-					vList.add(A1);
-
-					opMV.addVertex(P2);
-					A2 = dataStructure.getVerticesList().getLast();
-					vList.add(A2);
-				}
+				opMV.addVertex(P2);
+				A2 = dataStructure.getVerticesList().getLast();
+				vList.add(A2);
 
 				// Create the edges of the rectangles
 				opME.addEdge(vList.get(0), vList.get(1));

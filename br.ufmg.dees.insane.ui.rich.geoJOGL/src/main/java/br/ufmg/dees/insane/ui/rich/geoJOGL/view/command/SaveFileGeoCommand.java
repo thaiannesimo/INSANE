@@ -29,6 +29,7 @@ import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
+import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
 import javax.swing.JInternalFrame;
@@ -55,6 +56,7 @@ public class SaveFileGeoCommand implements Command {
 	private final InsaneInternalInterface parent;
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("igeo", "INSANE-GEO Files");
+	private ResourceBundle bundle;
 	private boolean validFile;
 
 	/**
@@ -72,6 +74,7 @@ public class SaveFileGeoCommand implements Command {
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
 		if (this.parent instanceof GeneralInternalInterfaceGeoJOGL) {
 			if (((IViewJOGL) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
 				if (((GeneralInternalInterfaceGeoJOGL) this.parent).getPath().equals("")) {
@@ -164,7 +167,6 @@ public class SaveFileGeoCommand implements Command {
 				} else {
 					String path = this.parent.getPath();
 					fileChooser.setSelectedFile(new File(path));
-					System.out.println(this.parent.getPath());
 					save();
 				}
 				((IViewJOGL) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getDrawingAreaJOGL().display();
@@ -188,6 +190,7 @@ public class SaveFileGeoCommand implements Command {
 				stream.writeObject(file);
 				serialStream.flush();
 				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + dataStructure.getId());
+				JOptionPane.showMessageDialog(parent, bundle.getString("cmdSaveSavedFile"), "Info", 2);
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
@@ -204,6 +207,7 @@ public class SaveFileGeoCommand implements Command {
 				stream.writeObject(file);
 				serialStream.flush();
 				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + dataStructure.getId());
+				JOptionPane.showMessageDialog(parent, bundle.getString("cmdSaveSavedFile"), "Info", 2);
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);

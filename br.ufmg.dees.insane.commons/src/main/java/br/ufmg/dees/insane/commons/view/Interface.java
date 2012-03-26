@@ -414,29 +414,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 		f.updateOwner();
 	}
 
-	/** {@inheritDoc} */
-	public void internalFrameClosed(InternalFrameEvent e) {
-	}
 
-	/** {@inheritDoc} */
-	public void internalFrameClosing(InternalFrameEvent e) {
-	}
-
-	/** {@inheritDoc} */
-	public void internalFrameDeactivated(InternalFrameEvent e) {
-	}
-
-	/** {@inheritDoc} */
-	public void internalFrameDeiconified(InternalFrameEvent e) {
-	}
-
-	/** {@inheritDoc} */
-	public void internalFrameIconified(InternalFrameEvent e) {
-	}
-
-	/** {@inheritDoc} */
-    public void internalFrameOpened(InternalFrameEvent e) {
-	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -594,5 +572,36 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 		
 		return visIntFrames;
 	}
+	
+	public void internalFrameOpened(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void internalFrameClosing(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void internalFrameClosed(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void internalFrameIconified(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void internalFrameDeiconified(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void internalFrameDeactivated(InternalFrameEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+	
 	
 }

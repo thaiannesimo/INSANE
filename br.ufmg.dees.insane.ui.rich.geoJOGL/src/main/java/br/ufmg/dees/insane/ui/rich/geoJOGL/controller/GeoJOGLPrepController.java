@@ -33,6 +33,7 @@ import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Locale;
@@ -54,6 +55,7 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLView;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * The geometric controller for the Data Structure.
@@ -332,6 +334,44 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 		}
 	}
 	
+	/** {@inheritDoc} */
+	public synchronized Rectangle2D.Double findMinMax() {
+		IMatrix pt = new IMatrix(1, 4);
+		
+		LinkedList<Vertex> vertices = dataStructure.getVerticesList();
+		
+		double xMin = ((vertices.get(0)).getCoords()).getX();
+		double yMin = ((vertices.get(0)).getCoords()).getY();
+		double xMax = ((vertices.get(0)).getCoords()).getX();
+		double yMax = ((vertices.get(0)).getCoords()).getY();
+
+		for (int i = 0; i < vertices.size(); i++) {
+			pt.setElement(0, 0, ((vertices.get(i)).getCoords()).getX());
+			pt.setElement(0, 1, ((vertices.get(i)).getCoords()).getY());
+			pt.setElement(0, 2, ((vertices.get(i)).getCoords()).getZ());
+			pt.setElement(0, 3, 1);
+
+			if (pt.getElement(0, 0) <= xMin) {
+				xMin = pt.getElement(0, 0);
+			}
+			if (pt.getElement(0, 1) <= yMin) {
+				yMin = pt.getElement(0, 1);
+			}
+			if (pt.getElement(0, 0) >= xMax) {
+				xMax = pt.getElement(0, 0);
+			}
+			if (pt.getElement(0, 1) >= yMax) {
+				yMax = pt.getElement(0, 1);
+			}
+		}
+		yMin -= 0.000005;
+		yMax += 0.000005;
+		xMin -= 0.000005;
+		xMax += 0.000005;
+
+		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
+		return limits;
+	}
 
 	/**
 	 * This method gets the cross section points of the first loop of each face.
@@ -546,12 +586,12 @@ public class GeoJOGLPrepController extends ControllerJOGL {
 	/** {@inheritDoc} */
 	@Override
 	public Vertex computeBarycenter() {
-		ArrayList<Vertex> vList = new ArrayList<Vertex>();
-		for (int i = 0; i < this.getAllPointsList().size(); i++) {
-			vList.add(new Vertex("", this.getAllPointsList().get(i)));
-		}
+//		ArrayList<Vertex> vList = new ArrayList<Vertex>();
+//		for (int i = 0; i < this.getAllPointsList().size(); i++) {
+//			vList.add(new Vertex("", this.getAllPointsList().get(i)));
+//		}
 
-		this.setBarycenter(ComputationalGeometry.barycentre(vList));
+		this.setBarycenter(ComputationalGeometry.barycentre2(getAllPointsList()));
 		return this.getBarycenter();
 	}
 	

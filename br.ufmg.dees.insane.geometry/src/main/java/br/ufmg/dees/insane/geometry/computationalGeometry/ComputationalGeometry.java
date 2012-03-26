@@ -309,11 +309,7 @@ public final class ComputationalGeometry {
 		double z = 0.0;
 		for (int i = 0; i < vertices.size(); i++) {
 			x += (vertices.get(i)).getCoords().getX();
-		}
-		for (int i = 0; i < vertices.size(); i++) {
 			y += (vertices.get(i)).getCoords().getY();
-		}
-		for (int i = 0; i < vertices.size(); i++) {
 			z += (vertices.get(i)).getCoords().getZ();
 		}
 		double dem = 1.0;
@@ -325,6 +321,29 @@ public final class ComputationalGeometry {
 		return o;
 	}
 
+	/**
+	 * The method return the Barycentre of a set of vertices.
+	 * @param vertices The set of vertices
+	 * @return vertex The vertex of Barycentre .
+	 */
+	public static Vertex barycentre2(ArrayList<IPoint3d> points) {
+		double x = 0.0;
+		double y = 0.0;
+		double z = 0.0;
+		for (int i = 0; i < points.size(); i++) {
+			x += (points.get(i)).getX();
+			y += (points.get(i)).getY();
+			z += (points.get(i)).getZ();
+		}
+		double dem = 1.0;
+		if (points.size() > 0) {
+			dem = points.size();
+		}
+
+		Vertex o = new Vertex("o", new IPoint3d(x / dem, y / dem, z / dem));
+		return o;
+	}
+	
 	/**
 	 * The method return the barycenter of a set of vertices.
 	 * @param vertices The set of vertices

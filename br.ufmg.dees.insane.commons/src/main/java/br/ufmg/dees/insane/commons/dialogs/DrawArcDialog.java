@@ -1161,15 +1161,22 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 							} else {
 								EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(
 										dataStructure);
-								opMVFS.addVertex(vStartCoords);
-								vStart = dataStructure.getVerticesList().getLast();
+								if (dataStructure.verifyVertex(vStartCoords)) {
+									opMVFS.addVertex(vStartCoords);
+									vStart = dataStructure.getVerticesList().getLast();
+								}
 
 								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-								opMV.addVertex(vEndCoords);
-								vEnd = dataStructure.getVerticesList().getLast();
+								if (dataStructure.verifyVertex(vEndCoords)) {
+									opMV.addVertex(vEndCoords);
+									vEnd = dataStructure.getVerticesList().getLast();
+								}
 
-								opMV.addVertex(vCenterCoords);
-								vCenter = dataStructure.getVerticesList().getLast();
+								if (dataStructure.verifyVertex(vCenterCoords)) {
+									opMV.addVertex(vCenterCoords);
+									vCenter = dataStructure.getVerticesList().getLast();
+									vCenter.setCtrlVertex(true);
+								}
 							}
 							create();
 							clearAll();

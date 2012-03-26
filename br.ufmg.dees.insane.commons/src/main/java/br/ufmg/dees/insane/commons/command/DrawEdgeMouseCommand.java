@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import java.awt.Cursor;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
@@ -74,6 +75,11 @@ public class DrawEdgeMouseCommand implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
+		try {
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+		} catch (IndexOutOfBoundsException obe) {
+			System.out.println(obe.toString());
+		}
 		clicks++;
 
 		countClicks();

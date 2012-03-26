@@ -29,6 +29,7 @@ import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.ObjectOutputStream;
+import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
@@ -56,6 +57,7 @@ public class SaveFileAsGeoCommand implements Command {
 	private InternalInterface parent;
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("igeo", "INSANE-GEO Files");
+	private ResourceBundle bundle;
 	private boolean validFile;
 
 	/**
@@ -73,6 +75,7 @@ public class SaveFileAsGeoCommand implements Command {
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
 		this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
 		if (this.parent instanceof GeneralInternalInterfaceGeoJOGL) {
 			if (((IViewJOGL) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
@@ -80,7 +83,7 @@ public class SaveFileAsGeoCommand implements Command {
 				while (!validFile) {
 					// fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
 					// this.parent).getView().getViewState().getPath()));
-					fileChooser.setDialogTitle("Save as");
+					fileChooser.setDialogTitle(bundle.getString("cmdSaveAsTitle"));
 					int retVal = fileChooser.showSaveDialog(parent);
 					if (retVal == JFileChooser.APPROVE_OPTION) {
 						// Getting the file name
@@ -128,7 +131,7 @@ public class SaveFileAsGeoCommand implements Command {
 				while (!validFile) {
 					// fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
 					// this.parent).getView().getViewState().getPath()));
-					fileChooser.setDialogTitle("Save as");
+					fileChooser.setDialogTitle(bundle.getString("cmdSaveAsTitle"));
 					int retVal = fileChooser.showSaveDialog(parent);
 					if (retVal == JFileChooser.APPROVE_OPTION) {
 						// Getting the file name
@@ -152,7 +155,7 @@ public class SaveFileAsGeoCommand implements Command {
 								validFile = true;
 							} else {
 								int value = 10;
-								value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+								value = JOptionPane.showConfirmDialog(parent, bundle.getString("cmdSaveAsWarning1") + fileChooser.getSelectedFile().getPath() + bundle.getString("cmdSaveAsWarning2") + bundle.getString("cmdSaveAsWarning3"), bundle.getString("cmdSaveAsWarning"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 								if (value == JOptionPane.YES_OPTION) {
 									validFile = true;
 								}
@@ -188,6 +191,7 @@ public class SaveFileAsGeoCommand implements Command {
 				
 				stream.writeObject(file);
 				serialStream.flush();
+				JOptionPane.showMessageDialog(parent, bundle.getString("cmdSaveAsSavedFile"), "Info", 2);
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
@@ -203,6 +207,8 @@ public class SaveFileAsGeoCommand implements Command {
 				
 				stream.writeObject(file);
 				serialStream.flush();
+
+				JOptionPane.showMessageDialog(parent, bundle.getString("cmdSaveAsSavedFile"), "Info", 2);
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);

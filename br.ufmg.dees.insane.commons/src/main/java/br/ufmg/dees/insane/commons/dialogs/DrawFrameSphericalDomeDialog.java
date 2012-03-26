@@ -72,6 +72,8 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 	private JLabel labelVCoordY;
 	private JLabel labelVCoordZ;
 	private JLabel labelRaySize;
+	private JLabel labelAngleHor;
+	private JLabel labelAngleVer;
 	private JLabel labelSubTropic;
 	private JLabel labelSubMeridian;
 	private JLabel warning;
@@ -81,6 +83,8 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 	private DecimalField fieldVCoordY;
 	private DecimalField fieldVCoordZ;
 	private DecimalField fieldRaySize;
+	private DecimalField fieldAngleHor;
+	private DecimalField fieldAngleVer;
 	private DecimalField fieldSubTropic;
 	private DecimalField fieldSubMeridian;
 
@@ -95,6 +99,7 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 	// panels 
 	private JPanel panelVertex;
 	private JPanel panelZOrientation;
+	private JPanel panelAngles;
 	private JPanel panelSubdivisions;
 	private JPanel panelRay;
 
@@ -108,6 +113,8 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 	private IPoint3d vCoords;
 	private int subTropic;
 	private int subMeridian;
+	private double angleHor;
+	private double angleVer;
 	private double x,y,z;
 	private double ray;
 
@@ -137,7 +144,7 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(305, 255);
+		Dimension dim = new Dimension(300, 305);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -272,11 +279,46 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 		ZPositive.setSelected(true);
 		ZNegative.setSelected(false);
 
+		// panel angles
+		panelAngles = new JPanel();
+		panelAngles.setLayout(null);
+		panelAngles.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFSDDim"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelAngles.setBounds(5, 115, 285, 50);
+		getContentPane().add(panelAngles);
+
+		// label horizontal angle
+		labelAngleHor = new JLabel();
+		labelAngleHor.setText(bundle.getString("dlgDFSDHor"));
+		labelAngleHor.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelAngles.add(labelAngleHor);
+		labelAngleHor.setBounds(10, 17, 65, 25);
+
+		// field horizontal angle
+		fieldAngleHor = new DecimalField();
+		fieldAngleHor.setText("0.0");
+		fieldAngleHor.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelAngles.add(fieldAngleHor);
+		fieldAngleHor.setBounds(80, 17, 50, 25);		
+
+		// label vertical angle
+		labelAngleVer = new JLabel();
+		labelAngleVer.setText(bundle.getString("dlgDFSDVer"));
+		labelAngleVer.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelAngles.add(labelAngleVer);
+		labelAngleVer.setBounds(155, 17, 65, 25);
+
+		// field vertical angle
+		fieldAngleVer = new DecimalField();
+		fieldAngleVer.setText("0.0");
+		fieldAngleVer.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelAngles.add(fieldAngleVer);
+		fieldAngleVer.setBounds(225, 17, 50, 25);
+
 		// panel subdivisions
 		panelSubdivisions = new JPanel();
 		panelSubdivisions.setLayout(null);
 		panelSubdivisions.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFSDSub"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelSubdivisions.setBounds(5, 115, 285, 50);
+		panelSubdivisions.setBounds(5, 170, 285, 50);
 		getContentPane().add(panelSubdivisions);
 
 		// label subdivisions (tropics)
@@ -288,7 +330,7 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 
 		// field subdivisions (tropics)
 		fieldSubTropic = new DecimalField();
-		fieldSubTropic.setText("0");
+		fieldSubTropic.setText("1");
 		fieldSubTropic.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelSubdivisions.add(fieldSubTropic);
 		fieldSubTropic.setBounds(80, 17, 50, 25);		
@@ -312,7 +354,7 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 		okButton.setText("OK");
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
-		okButton.setBounds(35, 180, 80, 25);
+		okButton.setBounds(35, 230, 80, 25);
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -323,6 +365,8 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 					y = Double.parseDouble(fieldVCoordY.getText());
 					z = Double.parseDouble(fieldVCoordZ.getText());	
 					ray = Double.parseDouble(fieldRaySize.getText());
+					angleHor = Double.parseDouble(fieldAngleHor.getText());
+					angleVer = Double.parseDouble(fieldAngleVer.getText());
 					subTropic = Integer.parseInt(fieldSubTropic.getText());
 					subMeridian = Integer.parseInt(fieldSubMeridian.getText());
 
@@ -332,14 +376,15 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 					ac = false;
 				}
 
-				if((ac) & (subTropic >= 0) & (subMeridian >= 4) & (ray > 0)){
+				if((ac) & (subTropic >= 1) & (subMeridian >= 3) & (ray > 0) & (angleHor > 0) 
+						& (angleHor <= 360) & (angleVer >0) & (angleVer <= 90)){
 					create();
 					clearAll();
 					repaintAll();				
 				}else{	
-					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDFSDError1") +
-							bundle.getString("dlgDFSDError2") + bundle.getString("dlgDFSDError3") +
-							bundle.getString("dlgDFSDError4"), "Ooops...", 2);	
+					JOptionPane.showMessageDialog(intFrame,	bundle.getString("dlgDFSDError2") + 
+							bundle.getString("dlgDFSDError3") + bundle.getString("dlgDFSDError4") + 
+							bundle.getString("dlgDFSDError5"), bundle.getString("dlgDFSDError1"), 2);	
 				}				
 			}
 		});
@@ -350,7 +395,7 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
-		closeButton.setBounds(180, 180, 80, 25);
+		closeButton.setBounds(180, 230, 80, 25);
 		closeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -364,7 +409,7 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 		warning.setText(bundle.getString("dlgDSDWMsg"));
 		warning.setFont(new Font("Arial", Font.ITALIC, 9));
 		getContentPane().add(warning);
-		warning.setBounds(5, 205, 300, 25);
+		warning.setBounds(5, 255, 300, 25);
 
 	} //end of initComponents
 
@@ -373,6 +418,20 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 	 * This method creates the dome.
 	 */
 	private void create(){	
+
+		// erases the geometry
+		dataStructure.getPlanarSubdivision().getVertexList()
+		.clear();
+		dataStructure.getPlanarSubdivision().getEdgeList()
+		.clear();
+		dataStructure.getPlanarSubdivision().getFaceList()
+		.clear();
+
+		controller.getSelectedVerticesList().clear();
+		controller.getSelectedEdgesList().clear();
+		controller.getSelectedFacesList().clear();
+
+
 		int coefZ;
 
 		if (ZPositive.isSelected()){
@@ -380,208 +439,183 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 		}else{
 			coefZ = -1;
 		}
-		
-		dataStructure.getPlanarSubdivision().getEdgeList()
-		.clear();
-		dataStructure.getPlanarSubdivision().getVertexList()
-		.clear();
 
-		//Create the top vertex(in order to make the planar subdivision before the loop)
-		IPoint3d topCoords = new IPoint3d(vCoords.getX(), vCoords.getY(), vCoords.getZ() + ray*coefZ);
 		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
-			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-			opMVFS.addVertex(topCoords);
-		} else {
-			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-				if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-					dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
-				}
-			}
-		}
-		if (dataStructure.verifyVertex(topCoords)) {
-			opMV.addVertex(topCoords);
-
-		}  
-
-		if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-			if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
-				dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
-			}
-		}
-
 
 		//Creates the dome
-		double dangV = ((Math.PI)/(2))/(subTropic+1);
-		double dangH = ((Math.PI)*(2))/subMeridian;
+		double dangV = (Math.toRadians(angleVer))/(subTropic);
+		double auxDangV = dangV;
+		double dangH = (Math.toRadians(angleHor))/subMeridian;
+		double auxDangH = dangH;
 		double x = vCoords.getX();
 		double y = vCoords.getY();
 		double z = vCoords.getZ();
 
-		for (int i = 1; i <= subTropic+1; i++){
+		dangV = dangV*subTropic;
+		dangH = dangH*subMeridian;
+		dangV = 0;
+		dangH = 0;
+
+		for (int i = 1; i <= subTropic; i++){
 			for (int j = 1; j <= subMeridian; j++){
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				IPoint3d p1 = new IPoint3d(x + ray*Math.sin(dangV*(i-1))*Math.cos(dangH*(j-1)),
-						y + ray*Math.sin(dangV*(i-1))*Math.sin(dangH*(j-1)), z + coefZ*ray*Math.cos(dangV*(i-1)));
-				IPoint3d p2 = new IPoint3d(x + ray*Math.sin(dangV*i)*Math.cos(dangH*(j-1)),
-						y + ray*Math.sin(dangV*i)*Math.sin(dangH*(j-1)), z + coefZ*ray*Math.cos(dangV*i));
-				IPoint3d p3 = new IPoint3d(x + ray*Math.sin(dangV*i)*Math.cos(dangH*j),
-						y + ray*Math.sin(dangV*i)*Math.sin(dangH*j), z + coefZ*ray*Math.cos(dangV*i));
+				IPoint3d p1 = new IPoint3d(x + ray*Math.cos(dangV + auxDangV)*Math.cos(dangH),
+						y + ray*Math.cos(dangV + auxDangV)*Math.sin(dangH), z + coefZ*ray*Math.sin(dangV + auxDangV));
+				IPoint3d p2 = new IPoint3d(x + ray*Math.cos(dangV)*Math.cos(dangH),
+						y + ray*Math.cos(dangV)*Math.sin(dangH), z + coefZ*ray*Math.sin(dangV));
+				IPoint3d p3 = new IPoint3d(x + ray*Math.cos(dangV)*Math.cos(dangH + auxDangH),
+						y + ray*Math.cos(dangV)*Math.sin(dangH + auxDangH), z + coefZ*ray*Math.sin(dangV));
+				IPoint3d p4 = new IPoint3d(x + ray*Math.cos(dangV + auxDangV)*Math.cos(dangH + auxDangH),
+						y + ray*Math.cos(dangV + auxDangV)*Math.sin(dangH + auxDangH), z + coefZ*ray*Math.sin(dangV + auxDangV));
 
-				if(j == subMeridian){
-					p3 = new IPoint3d(x + ray*Math.sin(dangV*i),y , 
-							z + coefZ*ray*Math.cos(dangV*i));
+				if ((angleVer == 90) & (i == subTropic)) {
+					p1 = new IPoint3d(x, y, coefZ*ray);
+					p4 = p1;
 				}
 				//Create the vertices
 				LinkedList<Vertex> vList = new LinkedList<Vertex>();
-				IPoint3d p4;
-				if ((i == 1)&(j == 1)){
-					//if (dataStructure.verifyVertex(p1)){
-					//opMV.addVertex(p1);
-					//vList.add(dataStructure.getVerticesList().getLast());
-					//}else{
-					vList.add(dataStructure.getVertex(p1));
-					//}
 
-					//if (dataStructure.verifyVertex(p2)){
-					opMV.addVertex(p2);
-					vList.add(dataStructure.getVerticesList().getLast());
-					//}else{
-					//vList.add(dataStructure.getVertex(p2));
-					//}
-
-					//if (dataStructure.verifyVertex(p3)){
-					opMV.addVertex(p3);
-					vList.add(dataStructure.getVerticesList().getLast());
-					//}else{
-					//vList.add(dataStructure.getVertex(p3));
-					//}
+				if (angleHor == 360) {
+					if(j == subMeridian){
+						p3 = new IPoint3d(x + ray*Math.cos(dangV),y , 
+								z + coefZ*ray*Math.sin(dangV));
+						p4 = new IPoint3d(x + ray*Math.cos(dangV + auxDangV),y , 
+								z + coefZ*ray*Math.sin(dangV + auxDangV));
+					}
 				}
 
-				if((i == 1)&(j > 1)){
-					//if (dataStructure.verifyVertex(p1)){
-					//opMV.addVertex(p1);
-					//vList.add(dataStructure.getVerticesList().getLast());
-					//}else{
+				if ((i == 1) & (j == 1)){
+
+					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
+						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
+						opMVFS.addVertex(p1);
+					} else {
+						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+							}
+						}
+					}
+					if (dataStructure.verifyVertex(p1)) {
+						opMV.addVertex(p1);
+					}  
 					vList.add(dataStructure.getVertex(p1));
-					//}
 
-					//if (dataStructure.verifyVertex(p2)){
-					//opMV.addVertex(p2);
-					//vList.add(dataStructure.getVerticesList().getLast());
-					//}else{
+					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+							dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
+						}
+					}
+
+					opMV.addVertex(p2);
+					vList.add(dataStructure.getVerticesList().getLast());
+
+					opMV.addVertex(p3);
+					vList.add(dataStructure.getVerticesList().getLast());
+
+					opMV.addVertex(p4);
+					vList.add(dataStructure.getVerticesList().getLast());
+				}
+
+				if((i == 1) & (j > 1)){
+
+					vList.add(dataStructure.getVertex(p1));
+
 					vList.add(dataStructure.getVertex(p2));
-					//}
 
-					if (dataStructure.verifyVertex(p3)){
+					if ((j == subMeridian) & (angleHor == 360)) {
+						vList.add(dataStructure.getVertex(p3));
+					} else {
 						opMV.addVertex(p3);
 						vList.add(dataStructure.getVerticesList().getLast());
-					}else{
-						vList.add(dataStructure.getVertex(p3));
+					}
+
+					if ((j == subMeridian) & (angleHor == 360)) {
+						vList.add(dataStructure.getVertex(p4));
+					} else {
+						opMV.addVertex(p4);
+						vList.add(dataStructure.getVerticesList().getLast());
 					}
 				}
 
 				if ((i > 1)&(j == 1)){
-					//if (dataStructure.verifyVertex(p1)){
-					//opMV.addVertex(p1);
-					//vList.add(dataStructure.getVerticesList().getLast());
-					//}else{
-					vList.add(dataStructure.getVertex(p1));
-					//}
 
-					//if (dataStructure.verifyVertex(p2)){
-					opMV.addVertex(p2);
+					opMV.addVertex(p1);
 					vList.add(dataStructure.getVerticesList().getLast());
-					//}else{
-					//vList.add(dataStructure.getVertex(p2));
-					//}
 
-					//if (dataStructure.verifyVertex(p3)){
-					opMV.addVertex(p3);
-					vList.add(dataStructure.getVerticesList().getLast());
-					//}else{
-					//vList.add(dataStructure.getVertex(p3));
-					//}
-					p4 = new IPoint3d(x + ray*Math.sin(dangV*(i-1))*Math.cos(dangH*j),
-							y + ray*Math.sin(dangV*(i-1))*Math.sin(dangH*j), z + coefZ*ray*Math.cos(dangV*(i-1)));
-					//if (dataStructure.verifyVertex(p4)){
-					//opMV.addVertex(p4);
-					//.add(dataStructure.getVerticesList().getLast());
-					//}else{
-					vList.add(dataStructure.getVertex(p4));
-					//}
-				}
-
-				if((i > 1)&(j > 1)){
-					//if (dataStructure.verifyVertex(p1)){
-					//opMV.addVertex(p1);
-					//vList.add(dataStructure.getVerticesList().getLast());
-					//}else{
-					vList.add(dataStructure.getVertex(p1));
-					//}
-
-					//if (dataStructure.verifyVertex(p2)){
-					//opMV.addVertex(p2);
-					//vList.add(dataStructure.getVerticesList().getLast());
-					//}else{
 					vList.add(dataStructure.getVertex(p2));
-					//}
 
-					if (dataStructure.verifyVertex(p3)){
-						opMV.addVertex(p3);
+					vList.add(dataStructure.getVertex(p3));
+
+					if (!((angleVer == 90) & (i == subTropic))) {
+						opMV.addVertex(p4);
 						vList.add(dataStructure.getVerticesList().getLast());
-					}else{
-						vList.add(dataStructure.getVertex(p3));
+					} else {
+						vList.add(dataStructure.getVertex(p4));
 					}
-
-					p4 = new IPoint3d(x + ray*Math.sin(dangV*(i-1))*Math.cos(dangH*j),
-							y + ray*Math.sin(dangV*(i-1))*Math.sin(dangH*j), z + coefZ*ray*Math.cos(dangV*(i-1)));
-
-					if(j == subMeridian){
-						p4 = new IPoint3d(x + ray*Math.sin(dangV*(i-1)),y ,
-								z + coefZ*ray*Math.cos(dangV*(i-1)));
-					}
-					//if (dataStructure.verifyVertex(p4)){
-					//opMV.addVertex(p4);
-					//.add(dataStructure.getVerticesList().getLast());
-					//}else{
-					vList.add(dataStructure.getVertex(p4));
-					//}
 				}
 
+				if((i > 1) & (j > 1)){
 
+					vList.add(dataStructure.getVertex(p1));
 
+					vList.add(dataStructure.getVertex(p2));
+
+					vList.add(dataStructure.getVertex(p3));
+
+					if (((angleVer == 90) & (i == subTropic)) || ((angleHor == 360) & (j == subMeridian))) {
+						vList.add(dataStructure.getVertex(p4));
+					} else {
+						opMV.addVertex(p4);
+						vList.add(dataStructure.getVerticesList().getLast());
+					}
+				}
 
 				//Create the edges
-				if((i == 1)&(j == 1)){
-					opME.addEdge(vList.get(0), vList.get(1));
-
-					opME.addEdge(vList.get(1), vList.get(2));
-
-					opME.addEdge(vList.get(2), vList.get(0));
-				}
-
-				if((i == 1)&(j > 1)){					
-					opME.addEdge(vList.get(1), vList.get(2));
-
-					opME.addEdge(vList.get(2), vList.get(0));					
-				}
-
-				if((i > 1)&(j == 1)){
+				if((i == 1) & (j == 1)){
 					opME.addEdge(vList.get(0), vList.get(1));
 
 					opME.addEdge(vList.get(1), vList.get(2));
 
 					opME.addEdge(vList.get(2), vList.get(3));
+
+					opME.addEdge(vList.get(3), vList.get(0));
 				}
 
-				if((i > 1)&(j > 1)){
+				if((i == 1) & (j > 1)){			
 					opME.addEdge(vList.get(1), vList.get(2));
 
-					opME.addEdge(vList.get(2), vList.get(3));
+					if (!((angleHor == 360) & (j == subMeridian))) {
+						opME.addEdge(vList.get(2), vList.get(3));
+					}
+
+					opME.addEdge(vList.get(3), vList.get(0));
 				}
 
+				if((i > 1) & (j == 1)){
+					opME.addEdge(vList.get(0), vList.get(1));
+
+					opME.addEdge(vList.get(2), vList.get(3));
+
+					if (!((angleVer == 90) & (i == subTropic))) {
+						opME.addEdge(vList.get(3), vList.get(0));
+					}
+				}
+
+				if((i > 1) & (j > 1)){
+
+					if (!((angleHor == 360) & (j == subMeridian))) {
+						opME.addEdge(vList.get(2), vList.get(3));
+					}
+
+					if (!((angleVer == 90) & (i == subTropic))) {
+						opME.addEdge(vList.get(3), vList.get(0));
+					}
+				}
+				dangH = dangH + auxDangH;
 			}
+			dangH = 0;
+			dangV = dangV + auxDangV;
 		}
 
 
@@ -627,17 +661,19 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 		fieldVCoordZ.repaint();
 		fieldRaySize.repaint();
 
-		fieldSubTropic.setText("0");
+		fieldAngleHor.setText("0.0");
+		fieldAngleVer.setText("0.0");
+		fieldSubTropic.setText("1");
 		fieldSubMeridian.setText("4");
 
+		fieldAngleHor.repaint();
+		fieldAngleVer.repaint();
 		fieldSubTropic.repaint();
 		fieldSubMeridian.repaint();
 
 		ZPositive.setSelected(true);
 		ZNegative.setSelected(false);
 
-		//da.recompose();
-		//da.display();
 	}
 
 

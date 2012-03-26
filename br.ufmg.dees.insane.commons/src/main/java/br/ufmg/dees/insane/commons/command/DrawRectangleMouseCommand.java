@@ -83,7 +83,7 @@ public class DrawRectangleMouseCommand implements Command {
 		if ((v1 != null) && (v2 != null)) {
 			makeRectangle();
 		}
-		
+
 		controller.deSelectAll();
 	}
 
@@ -94,28 +94,30 @@ public class DrawRectangleMouseCommand implements Command {
 	private void getVertex() {
 		point = da.getWorldPoint();
 		controller.select(point);
-		
+
 		if (!controller.getSelectedVerticesList().isEmpty()) {
-			
+
 			point = controller.getSelectedVerticesList().get(0).getCoords();
-			
+
 			//if Z is locked, get its value;
 			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 				point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 			}
-			
+
 		} else {
-			
+
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-				opMVFS.addVertex(point);
-				Vertex v = dataStructure.getVertex(point);
-				
-				//if Z is locked, get its value;
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				if (dataStructure.verifyVertex(point)) {
+					opMVFS.addVertex(point);
+					Vertex v = dataStructure.getVertex(point);
+
+					//if Z is locked, get its value;
+					if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+						v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+					}
 				}
-				
+
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
@@ -125,23 +127,25 @@ public class DrawRectangleMouseCommand implements Command {
 						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 					}	
 				}
-			
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				opMV.addVertex(point);
-				Vertex v = dataStructure.getVertex(point);
 
-				//if Z is locked, get its value;
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				if (dataStructure.verifyVertex(point)) {
+					EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+					opMV.addVertex(point);
+					Vertex v = dataStructure.getVertex(point);
+
+					//if Z is locked, get its value;
+					if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+						v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+					}
 				}
-				
+
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
 			}
 		}
 	}
-	
+
 	/**
 	 * Decides what to do, depending on the number of clicks.
 	 */
@@ -159,7 +163,7 @@ public class DrawRectangleMouseCommand implements Command {
 			da.setMovedCommand(pr);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDRMsg2"));
 		}
-		
+
 		if (clicks == 2) {
 			da.recompose();
 			da.display();
@@ -173,9 +177,9 @@ public class DrawRectangleMouseCommand implements Command {
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDRMsg1") + bundle.getString("cmdOR"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
 		}
-		
+
 	}
-	
+
 	/**
 	 * Makes a rectangle using the two selected vertices.
 	 */
@@ -183,47 +187,55 @@ public class DrawRectangleMouseCommand implements Command {
 		// creates the vertices of the rectangle
 		LinkedList<Vertex> vList = new LinkedList<Vertex>();
 		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-		
+
 		vList.add(dataStructure.getVertex(v1.getCoords()));
-		
+
 		IPoint3d p1 = new IPoint3d(v2.getCoords().getX(), v1.getCoords().getY(), v1.getCoords().getZ()); 
-		opMV.addVertex(p1);
-		vList.add(dataStructure.getVerticesList().getLast());
-		
+		if (dataStructure.verifyVertex(p1)) {
+			opMV.addVertex(p1);
+			vList.add(dataStructure.getVerticesList().getLast());
+		} else {
+			vList.add(dataStructure.getVertex(p1));
+		}
+
 		vList.add(dataStructure.getVertex(v2.getCoords()));
-		
+
 		IPoint3d p2 = new IPoint3d(v1.getCoords().getX(), v2.getCoords().getY(), v1.getCoords().getZ()); 
-		opMV.addVertex(p2);
-		vList.add(dataStructure.getVerticesList().getLast());
-		
+		if (dataStructure.verifyVertex(p2)) {
+			opMV.addVertex(p2);
+			vList.add(dataStructure.getVerticesList().getLast());
+		} else {
+			vList.add(dataStructure.getVertex(p2));
+		}
+
 		if (dataStructure.verifyFaceV(vList)) {
 			// creates the edges and the rectangular face
 			EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
 			opMF.addFaceByVertices(vList);
-			
+
 			// removes the face (in order to create only the edges and vertices)
 			EulerOperatorKF opKF = new EulerOperatorKF(dataStructure);
 			opKF.removeFace(dataStructure.getPlanarSubdivision(), dataStructure.getFacesList().getLast().getId());
 			dataStructure.getPlanarSubdivision().setMaxNumOfFaces(dataStructure.getPlanarSubdivision().getMaxNumOfFaces() - 1);
-			
+
 			controller.setDataStructure(dataStructure);
 			da.recompose();
 			da.display();
 		} else {
 			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
 		}
-		
+
 		clicks = 0;
 	}
 
 	/** The undo method. */
 	public void undo() {
-		
+
 	}
 
 	/** The redo method. */
 	public void redo() {
-		
+
 	}
 
 }

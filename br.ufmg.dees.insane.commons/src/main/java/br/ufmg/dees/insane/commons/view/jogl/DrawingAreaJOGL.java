@@ -324,7 +324,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	 * Sets cursor.
 	 */
 	public void setCursor() {
-		this.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
+		this.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 	}
 
 	/**
