@@ -1408,6 +1408,19 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdMakeRegion_msg9", "The mesh has been generated!" 
 								+ "\nThe selected object isn't a region."},
 		
+		//SaveAs
+		{"cmdSaveAsTitle", "Save as"},
+		{"cmdSaveAsWarning", "Warning"},
+		{"cmdSaveAsWarning1", "The file \""},
+		{"cmdSaveAsWarning2", "\" already exists."},
+		{"cmdSaveAsWarning3", "\nDo you want to replace it?"},
+		{"cmdSaveAsSavedFile", "Saved file"},
+		
+		//OpenFrameGeoCommand
+		{"cmdOpenFrameWarning", "Error"},
+		{"cmdOpenFrameWarning1", "The file \""},
+		{"cmdOpenFrameWarning2", "\" doesn't exist."},
+		{"cmdOpenFrameWarning3", "Could not open file."},
 		
 		// Check Model
 		{"cmdCheckModel_msg1", "\nVerifying the model data:"},
@@ -1415,6 +1428,14 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdCheckModel_msg3", " ]. \nVerify the error report through the history."},
 		{"cmdCheckModel_msg4", "The model's data are correct!"},
 		{"cmdCheckModel_msg5", "MeshModel ok.  Generating the FemModel..."},
+		
+		// CloseFrameGeoCommand
+		{"cmdCloseFrameGeoTitle", "Close"},
+		{"cmdCloseFrameGeoMessage", "Do you want to save the model before closing?"},
+		
+		//ExitGeoFrameCommand
+		{"cmdExitGeoFrameTitle", "Exit"},
+		{"cmdExitGeoFrameMessage", "Do you want to save the model before exiting?"},
 		
 //------------------------------------------------------------------------------
 //	Commands to FEM Model

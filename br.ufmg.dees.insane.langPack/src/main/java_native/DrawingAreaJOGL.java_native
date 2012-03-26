@@ -49,11 +49,11 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		// Commons
 		{"dlgVertexID", "Vertex ID"},
 		{"dlgCoordX", "Coordinate X"},
-		{"dlgCoordX2", "Coord X"},
+		{"dlgCoordX2", "X Coord."},
 		{"dlgCoordY", "Coordinate Y"},
-		{"dlgCoordY2", "Coord Y"},
+		{"dlgCoordY2", "Y Coord."},
 		{"dlgCoordZ", "Coordinate Z"},
-		{"dlgCoordZ2", "Coord Z"},
+		{"dlgCoordZ2", "Z Coord."},
 		{"dlgEdgeID", "Edge ID"},
 		{"dlgFaceID", "Face ID"},
 
@@ -63,6 +63,7 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 
 		{"dlgFill", "Fill polygon (make face)"},
 		{"dlgExisting", "Use existing vertex"},
+		{"dlgExisting2", "Existing vertex"},
 		{"dlgCreateNew", "Create new vertex"},
 		{"dlgFit", "Fit the drawing automatically."},
 
@@ -76,7 +77,7 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgVertexExists", "This vertex already exists!"},
 		{"dlgEdgeExists", "This edge already exists!"},
 		{"dlgFaceExists", "This face already exists!"},
-		
+
 		// Lock Z Dialog
 		{"dlgLockZTitle", "Lock Z Coordinate"},
 		{"dlgLockZPR", "Pick Reference"},
@@ -154,6 +155,11 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgCOExistingVertex", "Existing vertex"},
 		{"dlgCONonExistingVertex", "Non-existing vertex"},
 		{"dlgCOGetPointFromView", "Get point from view"},
+		{"dlgCOError", "Error in data input"},
+		{"dlgCOError1", "1- The coordinates of the vertices must be real numbers;"},
+		{"dlgCOError2", "\n2- The ID of the vertices must be valids."},
+		{"dlgCOError3", "The vertices must be differents."},
+		{"dlgCOError4", "There is no object selected."},
 
 		// Divide Edges Dialog
 		{"dlgDETitle", "Divide Edges"},
@@ -165,20 +171,27 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgDEMsg1", "ATTENTION: When breaking the original"},
 		{"dlgDEMsg2", "edge this command creates straight edges"},
 		{"dlgDEMsg3", "connecting its vertices."},
-		
+		{"dlgDEError", "Error in data input"},
+		{"dlgDEError1", "The number of segments must be a positive integer number"},
+
 		// Draw Arc Dialog
 		{"dlgDATitle", "Draw Arc"},
 		{"dlgDAMakeCircularRegion", "Make circular region (closed polygon)"},
-		{"dlgDAMsg1", "ATTENTION: The distances between the center and the start and end vertices must be equal!"},
-		{"dlgDAMsg2", "                    Otherwise, use either the commands 'Draw Cubic Curve' or 'Draw Quadratic Curve'."},
-		{"dlgDAMsgDist1", "Distance CENTER-START = "},
+		{"dlgDAMsg1", "ATTENTION: The distances between the center and the start and end vertices must be"},
+		{"dlgDAMsg2", "equals. If not, use either the commands 'Draw Cubic Curve' or 'Draw Quadratic Curve'."},
+		{"dlgDAError", "Error in data input"},
+		{"dlgDAError1", "1- The coordinates of the vertices must be real numbers;"},
+		{"dlgDAError2", "\n2- The vertex ID must be valid."},
+		{"dlgDAError3", "The vertices must be differents."},
+		{"dlgDAMsgDist1", "\nDistance CENTER-START = "},
 		{"dlgDAMsgDist2", "\nDistance CENTER-END = "},
-		{"dlgDAMsgDist3", "\n\nThe distances between the pairs [center-start]\nand [center-end] are different!"},
-		
+		{"dlgDAMsgDist3", "The distances between the pairs [center-start] and [center-end] are differents:"},
+
 		// Draw Circle Dialog
 		{"dlgDCTitle", "Draw Circle"},
-		{"dlgDCUseExisting", "Use an existing vertex as center."},
-		{"dlgDCCreateNew", "Create a new vertex to use as center."},
+		{"dlgDCUseExisting", "Use an existing vertex"},
+		{"dlgDCVertexID", "Vertex ID"},
+		{"dlgDCCreateNew", "Create a new vertex"},
 		{"dlgDCPanelExisting", "Existing Vertex"},
 		{"dlgDCPanelNew", "New Vertex"},
 		{"dlgDCRay", "Ray size"},
@@ -187,17 +200,29 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgDCLeft", "Left"},
 		{"dlgDCUp", "Up"},
 		{"dlgDCDown", "Down"},
-		
+		{"dlgDCError", "Error in data input"},
+		{"dlgDCError2", "\n2- The coordinates of the vertices must be real numbers."},
+		{"dlgDCError1", "1- The ray must be a positive real number;"},
+		{"dlgDCError3", "\n2- The vertex ID must be valid."},
+
 		// Draw Cubic Curve Dialog
 		{"dlgDCCTitle", "Draw Cubic Curve"},
 		{"dlgDCCControl1", "Control 1"},
 		{"dlgDCCControl2", "Control 2"},
 		{"dlgDCCClosePoly", "Make circular region (closed polygon), using Control 1."},
+		{"dlgDCCError", "Error in data input"},
+		{"dlgDCCError1", "1- The coordinates of the vertices must be real numbers;"},
+		{"dlgDCCError2", "\n2- The ID of the vertices must be valids;"},
+		{"dlgDCCError3", "\n3- The vertices must be differents."},
 
 		// Draw Edge Dialog
 		{"dlgDEdTitle", "Draw Edge"},
 		{"dlgDEPanelV1", "Vertex 1"},
 		{"dlgDEPanelV2", "Vertex 2"},
+		{"dlgDEdError", "Error in data input"},
+		{"dlgDEdError1", "1- The coordinates of the vertices must be real numbers;"},
+		{"dlgDEdError2", "\n2- The ID of the vertices must be valids."},
+		{"dlgDEdError3", "The vertices are equals"},
 
 		// Draw Circular Face Dialog (DrawFaceCirDialog)
 		{"dlgDCFTitle", "Draw Circular Face"},
@@ -207,7 +232,264 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgDRFPanelV1", "Vertex 1 (center)"},
 		{"dlgDRFPanelV2", "Vertex 2 (border)"},
 		{"dlgDRFMsg", "ATTENTION: The vertices form the rectangle's diagonal."},
-				
+
+
+		// Draw Wall (DrawWallDialog)
+		{"dlgDWTitle", "Draw Wall"},
+		{"dlgDWMsg", "ATTENTION: The vertices form the diagonal of the wall."},
+		{"dlgDWSub", "Subdivisions"},
+		{"dlgDWHor", "Horizontal"},
+		{"dlgDWVer", "Vertical"},
+		{"dlgDWPanelV1", "Vertex 1"},
+		{"dlgDWPanelV2", "Vertex 2"},
+
+		// Draw Frame Wall (DrawFrameWallDialog)
+		{"dlgDFWTitle", "Draw Frame Wall"},
+		{"dlgDFWMsg", "ATTENTION: The vertices form the diagonal of the wall."},
+		{"dlgDFWSub", "Subdivisions"},
+		{"dlgDFWHor", "Horizontal"},
+		{"dlgDFWVer", "Vertical"},
+		{"dlgDFWPanelV1", "Vertex 1"},
+		{"dlgDFWPanelV2", "Vertex 2"},
+
+		//Draw Slab (DrawSlabDialog)
+		{"dlgDSTitle", "Draw Slab"},
+		{"dlgDSMsg", "ATTENTION: The vertices form the diagonal of the slab."},
+		{"dlgDSSub", "Subdivisions"},
+		{"dlgDSAxisX", "Axis X"},
+		{"dlgDSAxisY", "Axis Y"},
+
+		//Draw Frame Slab (DrawFrameSlabDialog)
+		{"dlgDFSTitle", "Draw Frame Slab"},
+		{"dlgDFSMsg", "ATTENTION: The vertices form the diagonal of the slab."},
+		{"dlgDFSSub", "Subdivisions"},
+		{"dlgDFSAxisX", "Axis X"},
+		{"dlgDFSAxisY", "Axis Y"},
+
+		//Draw Spherical Dome (DrawSphericalDomeDialog)
+		{"dlgDSDTitle", "Draw Spherical Dome"},
+		{"dlgDSDVertexCenter", "Vertex (center)"},
+		{"dlgDSDRay", "Ray"},
+		{"dlgDSDRaySize", "Size"},
+		{"dlgDSDOrientation", "Orientation (axis Z)"},
+		{"dlgDSDZPositive", "Z Positive"},
+		{"dlgDSDZNegative", "Z Negative"},
+		{"dlgDSDSub", "Subdivisions"},
+		{"dlgDSDTrop", "Tropics"},
+		{"dlgDSDMeridian", "Meridians"},
+		{"dlgDSDError1", "ERROR: number format!"},
+		{"dlgDSDError2", "1- The coordinates of the vertex and the ray must be real numbers."},
+		{"dlgDSDError3", "\n2- The ray must be a positive real number."},
+		{"dlgDSDError4", "\n3- The subdivisions (tropics and meridians) must be" +
+		" integers: tropics >= 0 and meridians >= 4."},
+
+		//Draw Frame Spherical Dome (DrawFrameSphericalDomeDialog)
+		{"dlgDFSDTitle", "Draw Frame Spherical Dome"},
+		{"dlgDFSDVertexCenter", "Vertex (center)"},
+		{"dlgDFSDRay", "Ray"},
+		{"dlgDFSDRaySize", "Size"},
+		{"dlgDFSDOrientation", "Orientation (axis Z)"},
+		{"dlgDFSDZPositive", "Z Positive"},
+		{"dlgDFSDZNegative", "Z Negative"},
+		{"dlgDFSDDim", "Angular dimensions"},
+		{"dlgDFSDHor", "Horizontal"},
+		{"dlgDFSDVer", "Vertical"},
+		{"dlgDFSDSub", "Subdivisions"},
+		{"dlgDFSDTrop", "Tropics"},
+		{"dlgDFSDMeridian", "Meridians"},
+		{"dlgDFSDError1", "ERROR: number format!"},
+		{"dlgDFSDError2", "1- The coordinates of the vertex and the ray must be real numbers;"},
+		{"dlgDFSDError3", "\n2- The ray must be positive;"},
+		{"dlgDFSDError4", "\n3- The angular dimensions (horizontal and vertical) " +
+		"must be real numbers (0 < horizontal <= 360) \n    and (0 < vertical <= 90);"},
+		{"dlgDFSDError5", "\n4- The subdivisions (tropics and meridians) must be" +
+		" integers (tropics >= 1 and meridians >= 3)."},
+		{"dlgDSDWMsg", "ATTENTION: this shortcut will erase all the current geometry"},
+
+		//Draw Plane Shell (DrawPlaneShellDialog)
+		{"dlgDPSTitle", "Draw Plane Shell"},
+		{"dlgDPSVertex1", "Vertex 1"},
+		{"dlgDPSVertex2", "Vertex 2"},
+		{"dlgDPSSubdivisions", "Subdivisions"},
+		{"dlgDPSSubHor", "Horizontal"},
+		{"dlgDPSSubVer", "Vertical"},
+		{"dlgDPSSpace", "Space"},
+		{"dlgDPSXY", "XY Plane"},
+		{"dlgDPSYZ", "YZ Plane"},
+		{"dlgDPSXZ", "XZ Plane"},
+		{"dlgDPSError", "ERROR: number format!"},
+		{"dlgDPSError1", "\n\n1- The coordinates of the vertices 1 and 2 must be real numbers."},
+		{"dlgDPSError2", "\n2- The subdivisions (horizontal and vertical) must be " +
+		"integers positives."},
+		{"dlgDPSError3", "ERRO: is impossible to create, in this plane, a rectangle" +
+		" whith the given vertexs."},
+
+		//Draw Frame Plane Shell (DrawFramePlaneShellDialog)
+		{"dlgDFPSTitle", "Draw Frame Plane Shell"},
+		{"dlgDFPSVertex1", "Vertex 1"},
+		{"dlgDFPSVertex2", "Vertex 2"},
+		{"dlgDFPSSubdivisions", "Subdivisions"},
+		{"dlgDFPSSubHor", "Horizontal"},
+		{"dlgDFPSSubVer", "Vertical"},
+		{"dlgDFPSSpace", "Space"},
+		{"dlgDFPSXY", "XY Plane"},
+		{"dlgDFPSYZ", "YZ Plane"},
+		{"dlgDFPSXZ", "XZ Plane"},
+		{"dlgDFPSError", "ERROR: number format!"},
+		{"dlgDFPSError1", "\n\n1- The coordinates of the vertices 1 and 2 must be real numbers."},
+		{"dlgDFPSError2", "\n2- The subdivisions (horizontal and vertical) must be " +
+		"integers positives."},
+		{"dlgDFPSError3", "ERRO: is impossible to create, in this plane, a rectangle" +
+		" whith the given vertexs."},
+
+		//Draw Cylindrical Shell (DrawCylindricalShell)
+		{"dlgDCYSTitle", "Draw Cylindrical Shell"},
+		{"dlgDCYSVertex", "Vertex (rotation axis)"},
+		{"dlgDCYSSubdivisions", "Subdivisions"},
+		{"dlgDCYSSubHor", "Horizontal"},
+		{"dlgDCYSSubVer", "Vertical"},
+		{"dlgDCYSDim", "Dimensions"},
+		{"dlgDCYSAngle", "Angle (deg.)"},
+		{"dlgDCYSAngleD", ""},
+		{"dlgDCYSSize", "Size"}, 
+		{"dlgDCYSRay", "Ray"},
+		{"dlgDCYSError", "ERROR: number format!"},
+		{"dlgDCYSError1", "\n\n1- The coordinates of the vertex and the ray must be real " +
+		"numbers (ray > 0)."},
+		{"dlgDCYSError2", "\n2- The subdivisions (horizontal and vertical) must be " +
+		"integers positives."},
+		{"dlgDCYSError3", "\n3- The angle and the size of the cylinder must be real" +
+		" numbers (angle != 0  and  size > 0)."},
+
+		//Draw Frame Cylindrical Shell (DrawFrameCylindricalShell)
+		{"dlgDFCYSTitle", "Draw Frame Cylinder"},
+		{"dlgDFCYSVertex", "Vertex (rotation axis)"},
+		{"dlgDFCYSSubdivisions", "Subdivisions"},
+		{"dlgDFCYSSubHor", "Horizontal"},
+		{"dlgDFCYSSubVer", "Vertical"},
+		{"dlgDFCYSDim", "Dimensions"},
+		{"dlgDFCYSAngle", "Angle (deg.)"},
+		{"dlgDFCYSAngleD", ""},
+		{"dlgDFCYSSize", "Size"}, 
+		{"dlgDFCYSRay", "Ray"},
+		{"dlgDFCYSError", "Error in data input"},
+		{"dlgDFCYSError1", "1- The coordinates of the vertex and the ray must be real " +
+		"numbers (ray > 0);"},
+		{"dlgDFCYSError2", "\n2- The subdivisions (horizontal and vertical) must be " +
+		"integers positives (vertical >= 3);"},
+		{"dlgDFCYSError3", "\n3- The angle and the size of the cylinder must be real" +
+		" numbers (angle != 0  and  size > 0)."},
+		{"dlgDCYSWMsg", "ATTENTION: this shortcut will erase all the current geometry"},
+
+		//Draw Section (DrawSectionDialog) 
+		{"dlgDSectionTitle", "Draw Section"},
+		{"dlgDSectionVertex", "Vertex"},
+		{"dlgDSectionDim", "Dimensions"},
+		{"dlgDSectionLength", "Length"},
+		{"dlgDSectionHeight", "Height"},
+		{"dlgDSectionBreadth", "Breadth"},
+		{"dlgDSectionModels", "Model"},
+		{"dlgDSectionModelT", "T"},
+		{"dlgDSectionModelI", "I"},
+		{"dlgDSectionModelC", "C"},
+		{"dlgDSectionModelL", "L"},
+		{"dlgDSectionSub", "Subdivisions"},
+		{"dlgDSectionError", "Error: data input."},
+		{"dlgDSectionError2", "Error: the number of subdivisions on the field Breadth must be a" +
+		" even integer."},
+
+		//Draw Frame Section (DrawFrameSectionDialog) 
+		{"dlgDFSectionTitle", "Draw Frame Section"},
+		{"dlgDFSectionVertex", "Vertex"},
+		{"dlgDFSectionDim", "Dimensions"},
+		{"dlgDFSectionLength", "Length"},
+		{"dlgDFSectionHeight", "Height"},
+		{"dlgDFSectionBreadth", "Breadth"},
+		{"dlgDFSectionModels", "Model"},
+		{"dlgDFSectionModelT", "T"},
+		{"dlgDFSectionModelI", "I"},
+		{"dlgDFSectionModelC", "C"},
+		{"dlgDFSectionModelL", "L"},
+		{"dlgDFSectionSub", "Subdivisions"},
+		{"dlgDFSectionError", "Error: data input."},
+		{"dlgDFSectionError2", "Error: the number of subdivisions on the field Breadth must be a" +
+		" even integer."},
+
+		//Draw Plane Frame Dialog (DrawPlaneFrameDialog)
+		{"dlgDPFrameTitle", "Draw Plane Frame"},
+		{"dlgDPFVertex", "Vertex"},
+		{"dlgPFPanelDist", "Distances"},
+		{"dlgDPFHor", "Horizontal"},
+		{"dlgDPFVer", "Vertical"},
+		{"dlgPFSub", "Subdivisions"},
+		{"dlgPFError", "Error in data input"},
+		{"dlgPFError1", "1- The coordinates of the vertex must be real numbers;"},
+		{"dlgPFError2", "\n2- The distances (horizontal and vertical) must be" +
+		" positive real numbers;"},
+		{"dlgPFError3", "\n3- The subdivisions (horizontal and vertical) must be" +
+		"positive integers."},
+		{"dlgDPFWMsg", "ATTENTION: this shortcut will erase all the current geometry"},
+
+		//Draw Space Frame Dialog (DrawSpaceFrameDialog)
+		{"dlgDSFrameTitle", "Draw Space Frame"},
+		{"dlgDSFVertex", "Vertex"},
+		{"dlgPSPanelDist", "Distances"},
+		{"dlgDSFX", "dx"},
+		{"dlgDSFY", "dy"},
+		{"dlgDSFZ", "dz"},
+		{"dlgSFSub", "Subdivisions according to the axes"},
+		{"dlgDSFAX", "X"},
+		{"dlgDSFAY", "Y"},
+		{"dlgDSFAZ", "Z"},
+		{"dlgSFError", "Error in data input"},
+		{"dlgSFError1", "1- The coordinates of the vertex must be real numbers;"},
+		{"dlgSFError2", "\n2- The distances (dx, dx and dz) must be positive real numbers;"},
+		{"dlgSFError3", "\n3- The subdivisions (axes X, Y and Z) must be positive integers."},
+		{"dlgSPFWMsg", "ATTENTION: this shortcut will erase all the current geometry"},
+
+		//Draw Grid Dialog (DrawGridDialog)
+		{"dlgDGridTitle", "Draw Grid"},
+		{"dlgDGVertex", "Vertex"},
+		{"dlgDGPanelDist", "Distances"},
+		{"dlgDGDistHor", "dx"},
+		{"dlgDGDistVer", "dz"},
+		{"dlgDGSub", "Subdivisions"},
+		{"dlgDGHor", "X"},
+		{"dlgDGVer", "Z"},
+		{"dlgDGError", "Error in data input"},
+		{"dlgDGError1", "1- The coordinates of the vertex must be real numbers;"},
+		{"dlgDGError2", "\n2- The distances (dx and dz) must be positive real numbers;"},
+		{"dlgDGError3", "\n3- The subdivisions (axes X and Z) must be positive integers."},
+		{"dlgDGWMsg", "ATTENTION: this shortcut will erase all the current geometry"},
+
+		//Draw Beam Dialog (DrawBeamDialog)
+		{"dlgDBeamTitle", "Draw Beam"},
+		{"dlgDBVertex", "Vertex"},
+		{"dlgDBPanelDetails", "Details"},
+		{"dlgDBLength", "Length"},
+		{"dlgDBSub", "Subdivisions"},
+		{"dlgDBError", "Error in data input"},
+		{"dlgDBError1", "1- The coordinates of the vertex must be real numbers;"},
+		{"dlgDBError2", "\n2- The length must be a real positive number;"},
+		{"dlgDBError3", "\n3- The number of subdivisions must be a positive integer."},
+		{"dlgDBWMsg", "ATTENTION: this shortcut will erase all the current geometry"},
+
+		//Draw Truss
+		{"dlgDPTTitle", "Draw Pratt Truss"},
+		{"dlgDRPTTitle", "Draw Rectangular Pratt Truss"},
+		{"dlgDHTTitle", "Draw Howe Truss"},
+		{"dlgDRHTTitle", "Draw Rectangular Howe Truss"},
+		{"dlgDPTVertex", "Vertex"},
+		{"dlgDPTPanelDetails", "Details"},
+		{"dlgDPTLength", "Length"},
+		{"dlgDPTSub", "Subdivisions"},
+		{"dlgDPTHeight", "Height"},
+		{"dlgDPTError", "Error in data input"},
+		{"dlgDPTError1", "1- The coordinates of the vertex must be real numbers;"},
+		{"dlgDPTError2", "\n2- The length and the height must be real positive numbers;"},
+		{"dlgDPTError3", "\n3- The number of subdivisions must be a positive even integer."},
+		{"dlgDPTWMsg", "ATTENTION: this shortcut will erase all the current geometry"},
+
 		// Draw Multiline Dialog
 		{"dlgDMTitle", "Draw Multiline"},
 		{"dlgDMPanelVCoords", "Vertex Coords"},
@@ -215,14 +497,32 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgDMClosePoly", "Close Poly"},
 		{"dlgDMMakeFace", "Make Face"},
 		{"dlgDMMsg", "There must be at least 3 edges to compose a face!"},
+		{"dlgDMError", "Error in data input"},
+		{"dlgDMError1", "The coordinates of the vertex must be real numbers"},
 
 		// Draw Quad Dialog
 		{"dlgDQCTitle", "Draw Quadratic Curve"},
 		{"dlgDQCControl", "Control"},
-		{"dlgDQCClosePoly", "Close polygon (using a straight edge)."},
+		{"dlgDQCID", "Vertex ID"},
+		{"dlgDQCX", "X Coord."},
+		{"dlgDQCY", "Y Coord."},
+		{"dlgDQCZ", "Z Coord."},
+		{"dlgDQCClosePoly", "Close polygon (using a straight edge)"},
+		{"dlgDQDExisting", "Existing vertex"},
+		{"dlgDQError", "Error in data input"},
+		{"dlgDQError1", "1- The coordinates of the vertices must be real numbers;"},
+		{"dlgDQError2", "\n2- The ID of the vertices must be valids;"},
+		{"dlgDQError3", "\n3- The vertices must be differents."},
 		
+
 		// Draw Rectangle Dialog
 		{"dlgDRTitle", "Draw Rectangle"},
+		{"dlgDRError", "Error in data input"},
+		{"dlgDRError1", "1- The coordinates of the vertices must be real numbers;"},
+		{"dlgDRError2", "\n2- The ID of the vertices must be valids."},
+		{"dlgDRError3", "It's impossible to creat a rectangle in the fundamentals planes with" +
+				" these vertices."},
+		
 
 		// Draw Region Dialog
 		{"dlgDReTitle", "Draw Region"},
@@ -243,43 +543,47 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgDReMsg3", "order (clockwise or counter-clockwise)."},
 		{"dlgDReMsg4", "You must select a closed polygon to create a face!"},
 		{"dlgDReMsg5", "You must select at least 3 vertices to compose a face!"},
-		
+
 		// Draw Vertex Dialog
 		{"dlgDVTitle", "Draw Vertex"},
 		{"dlgDVCoords", "Coordinates"},
+		{"dlgDVError", "Error in data input"},
+		{"dlgDVError1", "The coordinates of the vertex must be real numbers"},
 
 		// Edge Info Dialog
 		{"dlgEITitle", "Edge Info"},
 		{"dlgEIPanelIFV", "Initial/Final Vertices"},
-		{"dlgEIGetV", "get vertices"},
-		{"dlgEIIniV", "Initial Vertex ID: "},
-		{"dlgEIFinV", "Final Vertex ID: "},
-		{"dlgEISwap", "swap vertices"},
+		{"dlgEIGetV", "Get vertices"},
+		{"dlgEIIniV", "Initial Vert. ID: "},
+		{"dlgEIFinV", "Final Vert. ID: "},
+		{"dlgEISwap", "Swap vertices"},
 		{"dlgEIFirstVID", "1st Vertex ID"},
 		{"dlgEISecVID", "2nd Vertex ID"},
-		{"dlgEIGetEID", "get edge ID"},
-		
+		{"dlgEIGetEID", "Get edge ID"},
+		{"dlgEIError", "Error in data input"},
+		{"dlgEIError1", "Invalid ID."},
+
 		// Face Info Dialog
 		{"dlgFITitle", "Face Info"},
 		{"dlgFIGetInfo", "Get Info"},
 		{"dlgFIVertices", "Vertices"},
 		{"dlgFIEdges", "Edges"},
-		
+
 		// Make Circular Hole Dialog
 		{"dlgMCHTitle", "Draw Circular Hole"},
 		{"dlgMCHFaceSelection", "Face Selection"},
 		{"dlgMCHMsg", "You must select an existing face!"},
-		
+
 		// Make Polygonal Hole Dialog
 		{"dlgMPHTitle", "Make Polygonal Hole"},
 		{"dlgMPHOFace", "Original Face"},
 		{"dlgMPHPolyVCoords", "Polygon Vertex Coordinates"},
 		{"dlgMPHMakeHole", "Make Hole"},
 		{"dlgMPHMsg", "There must be at least 3 edges to make the hole!"},
-		
+
 		// Make Rectangular Hole Dialog
 		{"dlgMRHTitle", "Draw Rectangular Hole"},
-		
+
 		// Mirror Object Dialog
 		{"dlgMOTitle", "Mirror Objects"},
 		{"dlgMOPanelPlane", "Plane of the mirror"},
@@ -288,20 +592,31 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgMOPositionX", "Position of the mirror at axis X ="},
 		{"dlgMOPanelDetails", "Details"},
 		{"dlgMODelete", "Delete the original objects."},
-		
+
 		// Move Edge Dialog
 		{"dlgMETitle", "Move Edges"},
 		{"dlgMEMove", "Move"},
-		
+		{"dlgMEError", "Error in data input"},
+		{"dlgMEError1", "The deltas must be real numbers."},
+		{"dlgMEError2", "At least one of the deltas must be different from zero."},
+
 		// Move Object Dialog
 		{"dlgMoObTitle", "Move Objects"},
 		{"dlgMoObPanelV", "Vertices to Move"},
 		{"dlgMoObPanelE", "Edges to Move"},
 		{"dlgMoObPanelF", "Faces to Move"},
-		
+		{"dlgMoObError", "Error in data input"},
+		{"dlgMoObError1", "1- The coordinates of the vertices must be real numbers;"},
+		{"dlgMoObError2", "\n2- The ID of the vertices must be valids."},
+		{"dlgMoObError3", "The vertices must be differents."},
+		{"dlgMoObError4", "There is no object selected."},
+
 		// Move Vertex Dialog
 		{"dlgMVTitle", "Move Vert."},
-		
+		{"dlgMVError", "Error in data input"},
+		{"dlgMVError1", "The deltas must be real numbers."},
+		{"dlgMVError2", "At least one of the deltas must be different from zero."},
+
 		// Objects Info Dialog
 		{"dlgOITitle", "Objects Info"},
 		{"dlgOINumberV", "Number of Vertices: "},
@@ -309,13 +624,13 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgOINumberF", "Number of Faces: "},
 		{"dlgOIRefreshPanel", "Refresh Panel"},
 		{"dlgOIRenumber", "Renumber Objects"},
-		
+
 		// Offset Object Dialog
 		{"dlgOfOTitle", "Offset Objects"},
 		{"dlgOfOPanelAxis", "Axis"},
 		{"dlgOfONumberOfCopies", "Number of copies:"},
 		{"dlgOfODistance", "Distance (+/-):"},
-		
+
 		// Remove Hole Dialog
 		{"dlgRHTitle", "Remove Hole"},
 		{"dlgRHHoles", "Holes"},
@@ -330,19 +645,27 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgRORemove", "Remove"},
 		{"dlgROEdge", "Edge"},
 		{"dlgROFace", "Face"},
-		{"dlgRORemoveAll", "Remove all objects"},
-		
+		{"dlgRORemoveAll", "Remove all"},
+		{"dlgROError", "Error in data input"},
+		{"dlgROError1", "Invalid ID"},
+
 		// Rotate Object Dialog
 		{"dlgRotOTitle", "Rotate Objects"},
 		{"dlgRotORotAxis", "Rotation Axis"},
 		{"dlgRotOAxisPosition", "Axis Positions"},
-		{"dlgRotORotAngle", "Rotation angle =                  degrees."},
+		{"dlgRotORotAngle", "Rotation angle (degrees)"},
 		{"dlgRotOMakeCopies", "Make copies"},
-		
+		{"dlgRotOError", "Error in data input"},
+		{"dlgRotOError1", "1- The coordinates must be real numbers;"},
+		{"dlgRotOError2", "\n2- The angle must be different from zero."},
+
 		// Scale Objects Dialog
 		{"dlgSOTitle", "Scale Objects"},
 		{"dlgSOScaleFactor", "Scale Factor"},
 		{"dlgSOUniform", "Uniform scale"},
+		{"dlgSOError", "Error in data input"},
+		{"dlgSOError1", "1- The scales must be positive real numbers;"},
+		{"dlgSOError2", "\n2- The coordinates of the base point must be real numbers."},
 
 		// Select By Name Dialog
 		{"dlgSBNTitle", "Select by Name"},
@@ -359,7 +682,7 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgSBNCheckE_Cu", "Cubic curves"},
 		{"dlgSBNCheckF_C", "Completes"},
 		{"dlgSBNCheckF_W", "With hole"},
-			
+
 		// Settings Dialog
 		{"dlgSTitle", "Settings"},
 		{"dlgSApply", "Apply changes to all views"},
@@ -385,12 +708,15 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgSShowCtrl", "Show control points"},
 		{"dlgSOpaqueColors", "Opaque colors"},
 		{"dlgSTransparency", "Transparency:"},
-		
+
 		// Vertex Info Dialog
 		{"dlgVITitle", "Vertex Info"},
-		{"dlgVIGetCoords", "get coordinates"},
-		{"dlgVIGetVID", "get vertex ID"},
-		
+		{"dlgVIGetCoords", "Get coord."},
+		{"dlgVIGetVID", "Get ID"},
+		{"dlgVIError", "Error in data input"},
+		{"dlgVIError1", "Invalid ID."},
+		{"dlgVIError2", "Invalid coordinates."},
+
 		// Mouse Commands
 
 		// Commons
@@ -406,6 +732,9 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"cmdBERMsg1", "It's not possible to break curve edges."},
 		{"cmdBERMsg2", "Select one edge."},
 		{"cmdBERMsg3", "Select only one edge."},
+		{"cmdBERError", "Error in data input"},
+		{"cmdBERError1", "The distance must be a real number between zero " 
+				+ "and the length of the bar."},
 
 		// Break Edge Using Vertex Command
 		{"cmdBEUVMsg", "Select only one edge and one vertex."},
@@ -413,12 +742,12 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		// Copy Objects Mouse Command
 		{"cmdCOMsg1", "Select the base point to copy."},
 		{"cmdCOMsg2", "Select the final point to finish."},
-		
+
 		// Draw Arc Mouse Command
 		{"cmdDAMsg1", "Select the arc's center point."},
 		{"cmdDAMsg2", "Select the arc's initial point."},
 		{"cmdDAMsg3", "Select the arc's final point to finish."},
-		
+
 		// Draw Circle Mouse Command
 		{"cmdDCMsg1", "Select the circle's center point."},
 		{"cmdDCMsg2", "Determine the circle's ray to finish."},
@@ -492,7 +821,7 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 
 		// Move Edge Command
 		{"cmdMEMsg", "Select at least one edge."},
-		
+
 		// Move Vertex Command
 		{"cmdMVMsg", "Select at least one vertex."},
 
@@ -502,10 +831,10 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"cmdOIS3", " selected objects.\n\n"},
 		{"cmdOIS4", "1 selected vertex, "},
 		{"cmdOIS5", " selected vertices, "},
-		{"cmdOIS6", "1 selected edge, and "},
-		{"cmdOIS7", " selected edges, and "},
-		{"cmdOIS8", "1 selected face.\n\n"},
-		{"cmdOIS9", " selected faces.\n\n"},
+		{"cmdOIS6", "1 selected edge"},
+		{"cmdOIS7", " selected edges"},
+		{"cmdOIS8", ", and 1 selected face.\n\n"},
+		{"cmdOIS9", ", and  selected faces.\n\n"},
 		{"cmdOIS10", "Vertex "},
 		{"cmdOIS11", " >> coords ( "},
 		{"cmdOIS12", "Edge "},
@@ -519,7 +848,8 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"cmdROSMsg", "Objects removed."},
 
 		// Scale Objects None Selected Command
-		{"cmdSOMsg", "Select some edges/faces."},
+		{"cmdSOMsg", "Select some edges."},
+		{"cmdSOMsg2", "It's not possible to divide curve edges."},
 
 		// Show Distance Between Vertices Command
 		{"cmdSDMsg1", "Select two vertices."},
