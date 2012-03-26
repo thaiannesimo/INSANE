@@ -157,10 +157,10 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 		lblZ0 = new JLabel(bundle.getString("dlgLimDialog_msg4"));
 		this.setDimensionComponent(lblZ0, new Dimension(55, 25));
 
-		lblW = new JLabel(bundle.getString("dlgLimDialog_msg52"));
+		lblW = new JLabel(bundle.getString("dlgLimDialog_msg5"));
 		this.setDimensionComponent(lblW, new Dimension(85, 25));
 
-		lblH = new JLabel(bundle.getString("dlgLimDialog_msg62"));
+		lblH = new JLabel(bundle.getString("dlgLimDialog_msg6"));
 		this.setDimensionComponent(lblH, new Dimension(85, 25));
 
 		lblD = new JLabel(bundle.getString("dlgLimDialog_msg7"));
