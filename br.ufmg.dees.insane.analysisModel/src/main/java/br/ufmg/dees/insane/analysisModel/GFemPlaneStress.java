@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
  * A class representing GfemPlaneStress.
- * @author Felício Bruzzi, Phillipe Alves, Roque Pitangueira
+ * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira
  * @since 12/2010
  */
 public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
@@ -53,7 +53,7 @@ public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
 	public String getLabel() {
 		return "GFemPlaneStress";
 	}
-
+	
 	/** MODIFICADO PARA GL */
 	public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
 		int nGL = dG.getNumCol();

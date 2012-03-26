@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.gfemModel.problemDriver;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
+
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.GFemAnalysisModel;
@@ -765,23 +766,21 @@ public class GFemParametric extends SolidMech {
 		IVector internalForce = new IVector(numberOfDegreesOfFreedom);
 		internalForce.zero();
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
-		AnalysisModel analysisModel = e.getAnalysisModel();
-		ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
-		incidence = e.getIncidence();
+		GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
 		Shape shape = e.getShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 		while (gns.hasNext()) {
 			Degeneration degeneration = gns.next();
 			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-			IVector natCoordsInGlobCoords = e.getCartesianPointCoords(naturalCoords);
 			
-			IVector shapeFunction = shape.getShapeFunction(naturalCoords, natCoordsInGlobCoords, cartesianNodalCoordsMatrix, incidence); //pouco otimizado nao preciso passar cartesianNodalCoordsMatrix pq os n�s j� tem isso
-			IMatrix originalDerivedShapeFunction = shape.getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			IMatrix shapeFunction = ((EnrichedShape)shape).getShapeFunction(naturalCoords, e); 
+			IMatrix originalDerivedShapeFunction = ((EnrichedShape)shape).getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 								
-			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, natCoordsInGlobCoords, cartesianNodalCoordsMatrix, incidence);
+			IMatrix derivedShapeFunction = ((EnrichedShape)shape).getDerivedShapeFunction(naturalCoords, e);
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+			
 			IVector f = new IVector(numberOfDegreesOfFreedom);
-			double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+			double intFactor = analysisModel.getIntegrationFactor(null, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
 			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 			matrixB.transpose();
