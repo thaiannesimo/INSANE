@@ -107,5 +107,11 @@ public class BemPlaneAnalysisModel extends BemAnalysisModel {
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 		return s;
 	}
+	
+	/** {@inheritDoc}*/
+	@Override
+	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
+		return e;
+	}
 
 }

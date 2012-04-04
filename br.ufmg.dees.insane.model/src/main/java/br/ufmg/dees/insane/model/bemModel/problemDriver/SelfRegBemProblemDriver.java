@@ -79,28 +79,28 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/**
 	 * The method responsible to integrate the ENF (equivalent nodal forces) matrix of the given element.
 	 * @param e The given element.
 	 * @return The element's ENF matrix.
 	 */
-	
+
 	public IMatrix getENFMatrix(BemElement e) {		
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 		int iIntegrationOrder = 6;
-		
+
 		Shape shape = e.getShape();
 		double[] lb = e.getShiftLambda();
 		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
 		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
-		
+
 		int iNodesPerElem = shape.getNumberOfNodes();
 		int iDoF = analysisModel.getNumberOfDOF(1);
-		
+
 		IMatrix mENFij = new IMatrix(iDoF * iNodesPerElem, iDoF * iNodesPerElem);
 		mENFij.setZero();		
-		
+
 		for (int k = 0; k < iIntegrationOrder; k++) {
 			double[] naturalGaussCoords = new double[1];
 			naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(iIntegrationOrder - 1, k);			
@@ -117,33 +117,33 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				}
 			}			
 		}
-		
+
 		return mENFij;
 	}
-	
+
 	/**
 	 * The method responsible to integrate the ENF (equivalent nodal forces) matrix of the given cell.
 	 * @param c The given cell.
 	 * @return The cell's ENF matrix.
 	 */
-	
+
 	public IMatrix getENFMatrix(BemCell c) {		
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 		int xsiIntegrationOrder = 6;
 		int etaIntegrationOrder = 6;
-		
+
 		Shape shape = c.getShape();
 		double[] lb = c.getShiftLambda();
 		IMatrix cartesianNodalCoordsMatrix = c.getLocalCartesianNodalCoordsMatrix();
 		BemAnalysisModel analysisModel = (BemAnalysisModel) c.getAnalysisModel();
-		
+
 		int iNodesPerElem = shape.getNumberOfNodes();
 		int iDoF = analysisModel.getNumberOfDOF(1);
 		int iDIV = analysisModel.getNumberOfDualInternalVariables();
-		
+
 		IMatrix mENFij = new IMatrix(iDoF * iNodesPerElem, iDIV * iNodesPerElem);
 		mENFij.setZero();
-		
+
 		for (int i = 0; i < xsiIntegrationOrder; i++) {			
 
 			for (int j = 0; j < etaIntegrationOrder; j++) {
@@ -162,22 +162,22 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 
 				for (int s = 0; s < iNodesPerElem; s++) {
 					for (int r = 0; r < iNodesPerElem; r++) {
-						
-						        //specific for 2D elasticity!
-								mENFij.addElement(iDoF * s + 0, iDIV * r + 0, shapeFunction.getElement(r) * derivedShapeFunction.getElement(0, s)  * jac * xsiWeight * etaWeight);
-								mENFij.addElement(iDoF * s + 1, iDIV * r + 1, shapeFunction.getElement(r) * derivedShapeFunction.getElement(1, s)  * jac * xsiWeight * etaWeight);
-								mENFij.addElement(iDoF * s + 0, iDIV * r + 2, 0.5 * shapeFunction.getElement(r) * derivedShapeFunction.getElement(1, s)  * jac * xsiWeight * etaWeight);
-								mENFij.addElement(iDoF * s + 1, iDIV * r + 2, 0.5 * shapeFunction.getElement(r) * derivedShapeFunction.getElement(0, s)  * jac * xsiWeight * etaWeight);
-													
-						}
-						
+
+						//specific for 2D elasticity!
+						mENFij.addElement(iDoF * s + 0, iDIV * r + 0, shapeFunction.getElement(r) * derivedShapeFunction.getElement(0, s)  * jac * xsiWeight * etaWeight);
+						mENFij.addElement(iDoF * s + 1, iDIV * r + 1, shapeFunction.getElement(r) * derivedShapeFunction.getElement(1, s)  * jac * xsiWeight * etaWeight);
+						mENFij.addElement(iDoF * s + 0, iDIV * r + 2, 0.5 * shapeFunction.getElement(r) * derivedShapeFunction.getElement(1, s)  * jac * xsiWeight * etaWeight);
+						mENFij.addElement(iDoF * s + 1, iDIV * r + 2, 0.5 * shapeFunction.getElement(r) * derivedShapeFunction.getElement(0, s)  * jac * xsiWeight * etaWeight);
+
 					}
-				}	
 
-			}
+				}
+			}	
 
-		
-		
+		}
+
+
+
 		return mENFij;
 	}
 
@@ -232,6 +232,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 		// OBS. Considering that all nodes in the element has the same number of DoF and DIV (dual internal variables)
 		int iNodesPerElem = shape.getNumberOfNodes();
 		int iDoF = cp.getNumberOfDegreesOfFreedom();
+		int dominion = e.getAnalysisModel().getDominion();
 		int iDIV = e.getAnalysisModel().getNumberOfDualInternalVariables();
 
 		// displacement BIE coefficients (SR = SELF-REG)
@@ -242,17 +243,17 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 		// stress BIE coefficients (SR = SELF-REG)
 		coefficients.put("mSij", new IMatrix(iDIV, iDoF * iNodesPerElem));  coefficients.get("mSij").setZero();
 		coefficients.put("mDij", new IMatrix(iDIV, iDoF * iNodesPerElem));  coefficients.get("mDij").setZero();
-		coefficients.put("mxSijSR", new IMatrix(iDIV, iDoF * iDoF));        coefficients.get("mxSijSR").setZero();
+		coefficients.put("mxSijSR", new IMatrix(iDIV, dominion * iDoF));    coefficients.get("mxSijSR").setZero();
+		coefficients.put("mnDijSR", new IMatrix(iDIV, dominion * iDoF));    coefficients.get("mnDijSR").setZero();
 		coefficients.put("mSijSR", new IMatrix(iDIV, iDoF));                coefficients.get("mSijSR").setZero();
-		coefficients.put("mDijSR", new IMatrix(iDIV, iDoF));                coefficients.get("mDijSR").setZero();
 
 		// strain BIE coefficients (SR = SELF-REG)
 		coefficients.put("mSeij", new IMatrix(iDIV, iDoF * iNodesPerElem));  coefficients.get("mSeij").setZero();
 		coefficients.put("mDeij", new IMatrix(iDIV, iDoF * iNodesPerElem));  coefficients.get("mDeij").setZero();
-		coefficients.put("mxSeijSR", new IMatrix(iDIV, iDoF * iDoF));        coefficients.get("mxSeijSR").setZero();
+		coefficients.put("mxSeijSR", new IMatrix(iDIV, dominion * iDoF));    coefficients.get("mxSeijSR").setZero();
+		coefficients.put("mnDeijSR", new IMatrix(iDIV, dominion * iDoF));    coefficients.get("mnDeijSR").setZero();
 		coefficients.put("mSeijSR", new IMatrix(iDIV, iDoF));                coefficients.get("mSeijSR").setZero();
-		coefficients.put("mDeijSR", new IMatrix(iDIV, iDoF));                coefficients.get("mDeijSR").setZero();
-		
+
 		for (int k = 0; k < iIntegrationOrder; k++) {
 
 			double[] naturalGaussCoords = new double[1];
@@ -293,7 +294,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 				coefficients.get("mSeij").addMatrix(scaledmQSeij, 0, i * iDoF);
 				IMatrix scaledmQDeij = fundDeij.scaleMatrix(shapeFunction.getElement(i) * jac * weight);						
 				coefficients.get("mDeij").addMatrix(scaledmQDeij, 0, i * iDoF);
-				
+
 			}
 
 			// displacement BIE self-regular term
@@ -303,23 +304,22 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 			// stress BIE self-regular terms
 			IMatrix scaledmPSij = fundSij.scaleMatrix(jac * weight);
 			coefficients.get("mSijSR").addMatrix(scaledmPSij, 0, 0);
-			IMatrix scaledmPDij = fundDij.scaleMatrix(jac * weight);
-			coefficients.get("mDijSR").addMatrix(scaledmPDij, 0, 0);
-			for (int i = 0; i < iDoF; i++) {				
+			for (int i = 0; i < dominion; i++) {				
 				IMatrix scaledmxSmij = fundSij.scaleMatrix(cartesianGaussPoint.getCoords()[i] * jac * weight);
 				coefficients.get("mxSijSR").addMatrix(scaledmxSmij, 0, i * iDoF);				
+				IMatrix scaledmnDmij = fundDij.scaleMatrix(vNormal.getElement(i) * jac * weight);
+				coefficients.get("mnDijSR").addMatrix(scaledmnDmij, 0, i * iDoF);
 			}
 
-			// stress BIE self-regular terms
+			// strain BIE self-regular terms
 			IMatrix scaledmPSeij = fundSeij.scaleMatrix(jac * weight);
 			coefficients.get("mSeijSR").addMatrix(scaledmPSeij, 0, 0);
-			IMatrix scaledmPDeij = fundDeij.scaleMatrix(jac * weight);
-			coefficients.get("mDeijSR").addMatrix(scaledmPDeij, 0, 0);
-			for (int i = 0; i < iDoF; i++) {				
+			for (int i = 0; i < dominion; i++) {				
 				IMatrix scaledmxSemij = fundSeij.scaleMatrix(cartesianGaussPoint.getCoords()[i] * jac * weight);
-				coefficients.get("mxSeijSR").addMatrix(scaledmxSemij, 0, i * iDoF);				
+				coefficients.get("mxSeijSR").addMatrix(scaledmxSemij, 0, i * iDoF);
+				IMatrix scaledmnDemij = fundDeij.scaleMatrix(vNormal.getElement(i) * jac * weight);
+				coefficients.get("mnDeijSR").addMatrix(scaledmnDemij, 0, i * iDoF);	
 			}
-
 
 		}
 
@@ -351,8 +351,9 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 		// OBS. Considering that all nodes in the element has the same number of DoF and DIV (dual internal variables)
 		int iNodesPerElem = shape.getNumberOfNodes();
 		int iDoF = cp.getNumberOfDegreesOfFreedom();
+		int dominion = e.getAnalysisModel().getDominion();
 		int iDIV = e.getAnalysisModel().getNumberOfDualInternalVariables();
-		
+
 		// displacement BIE coefficients (SR = SELF-REG)
 		coefficients.put("mTij", new IMatrix(iDoF, iDoF * iNodesPerElem));  coefficients.get("mTij").setZero();
 		coefficients.put("mUij", new IMatrix(iDoF, iDoF * iNodesPerElem));  coefficients.get("mUij").setZero();
@@ -361,16 +362,16 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 		// stress BIE coefficients (SR = SELF-REG)
 		coefficients.put("mSij", new IMatrix(iDIV, iDoF * iNodesPerElem));  coefficients.get("mSij").setZero();
 		coefficients.put("mDij", new IMatrix(iDIV, iDoF * iNodesPerElem));  coefficients.get("mDij").setZero();
-		coefficients.put("mxSijSR", new IMatrix(iDIV, iDoF * iDoF));        coefficients.get("mxSijSR").setZero();
+		coefficients.put("mxSijSR", new IMatrix(iDIV, dominion * iDoF));    coefficients.get("mxSijSR").setZero();
+		coefficients.put("mnDijSR", new IMatrix(iDIV, dominion * iDoF));    coefficients.get("mnDijSR").setZero();
 		coefficients.put("mSijSR", new IMatrix(iDIV, iDoF));                coefficients.get("mSijSR").setZero();
-		coefficients.put("mDijSR", new IMatrix(iDIV, iDoF));                coefficients.get("mDijSR").setZero();
 
 		// strain BIE coefficients (SR = SELF-REG)
 		coefficients.put("mSeij", new IMatrix(iDIV, iDoF * iNodesPerElem));  coefficients.get("mSeij").setZero();
 		coefficients.put("mDeij", new IMatrix(iDIV, iDoF * iNodesPerElem));  coefficients.get("mDeij").setZero();
-		coefficients.put("mxSeijSR", new IMatrix(iDIV, iDoF * iDoF));        coefficients.get("mxSeijSR").setZero();
+		coefficients.put("mxSeijSR", new IMatrix(iDIV, dominion * iDoF));    coefficients.get("mxSeijSR").setZero();
+		coefficients.put("mnDeijSR", new IMatrix(iDIV, dominion * iDoF));    coefficients.get("mnDeijSR").setZero();
 		coefficients.put("mSeijSR", new IMatrix(iDIV, iDoF));                coefficients.get("mSeijSR").setZero();
-		coefficients.put("mDeijSR", new IMatrix(iDIV, iDoF));                coefficients.get("mDeijSR").setZero();
 
 		// -------------------------------------------------------------------------------
 		// -------------------------------------------------------------------------------
@@ -425,21 +426,21 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 			// stress BIE self-regular terms
 			IMatrix scaledmPSij = fundSij.scaleMatrix(jac * weight);
 			coefficients.get("mSijSR").addMatrix(scaledmPSij, 0, 0);
-			IMatrix scaledmPDij = fundDij.scaleMatrix(jac * weight);
-			coefficients.get("mDijSR").addMatrix(scaledmPDij, 0, 0);
-			for (int i = 0; i < iDoF; i++) {				
+			for (int i = 0; i < dominion; i++) {				
 				IMatrix scaledmxSmij = fundSij.scaleMatrix(cartesianGaussPoint.getCoords()[i] * jac * weight);
 				coefficients.get("mxSijSR").addMatrix(scaledmxSmij, 0, i * iDoF);				
+				IMatrix scaledmnDmij = fundDij.scaleMatrix(vNormal.getElement(i) * jac * weight);
+				coefficients.get("mnDijSR").addMatrix(scaledmnDmij, 0, i * iDoF);
 			}
 
-			// stress BIE self-regular terms
+			// strain BIE self-regular terms
 			IMatrix scaledmPSeij = fundSeij.scaleMatrix(jac * weight);
 			coefficients.get("mSeijSR").addMatrix(scaledmPSeij, 0, 0);
-			IMatrix scaledmPDeij = fundDeij.scaleMatrix(jac * weight);
-			coefficients.get("mDeijSR").addMatrix(scaledmPDeij, 0, 0);
-			for (int i = 0; i < iDoF; i++) {				
+			for (int i = 0; i < dominion; i++) {				
 				IMatrix scaledmxSemij = fundSeij.scaleMatrix(cartesianGaussPoint.getCoords()[i] * jac * weight);
-				coefficients.get("mxSeijSR").addMatrix(scaledmxSemij, 0, i * iDoF);				
+				coefficients.get("mxSeijSR").addMatrix(scaledmxSemij, 0, i * iDoF);
+				IMatrix scaledmnDemij = fundDeij.scaleMatrix(vNormal.getElement(i) * jac * weight);
+				coefficients.get("mnDeijSR").addMatrix(scaledmnDemij, 0, i * iDoF);	
 			}
 
 		}
@@ -902,7 +903,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 		int iNodesPerElem = shape.getNumberOfNodes();
 		int iDoF = cp.getNumberOfDegreesOfFreedom();
 		int iDIV = c.getAnalysisModel().getNumberOfDualInternalVariables();
-		
+
 		// Displacement, Stress and Strain BIEs cells coefficients
 		coefficients.put("mEijk", new IMatrix(iDoF, iDIV * iNodesPerElem));  coefficients.get("mEijk").setZero();
 		coefficients.put("mWijkl", new IMatrix(iDIV, iDIV * iNodesPerElem)); coefficients.get("mWijkl").setZero();

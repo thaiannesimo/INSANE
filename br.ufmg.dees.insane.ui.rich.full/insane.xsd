@@ -20,11 +20,11 @@
 	<xs:element name="Solution">
 	        <xs:complexType>
 	            <xs:all>
-			        <xs:element minOccurs="0" ref="Increment"/>
-					<xs:element minOccurs="0" ref="LoadingPath"/>
-					<xs:element minOccurs="0" ref="ElementSectionsList"/>
-					<xs:element minOccurs="0" ref="ElementSections"/>
-					<xs:element minOccurs="0" ref="PositionSections"/>
+			<xs:element minOccurs="0" ref="Increment"/>
+			<xs:element minOccurs="0" ref="LoadingPath"/>
+			<xs:element minOccurs="0" ref="ElementSectionsList"/>
+			<xs:element minOccurs="0" ref="ElementSections"/>
+			<xs:element minOccurs="0" ref="PositionSections"/>
 	                <xs:element minOccurs="0" ref="NumMaxSteps"/>
 	                <xs:element minOccurs="0" ref="PrintSteps"/>
 	                <xs:element minOccurs="0" ref="Step"/>
@@ -45,7 +45,7 @@
                 	<xs:element minOccurs="0" ref="IterationMethod"/>
                 	<xs:element minOccurs="0" ref="NumMaxIterations"/>
                 	<xs:element minOccurs="0" ref="ConvergenceType"/>
-					<xs:element minOccurs="0" ref="EquilibriumType"/>
+			<xs:element minOccurs="0" ref="EquilibriumType"/>
                 	<xs:element minOccurs="0" ref="Tolerance"/>
                 	<xs:element minOccurs="0" ref="IncrementalFactor"/>
                 	<xs:element minOccurs="0" ref="IterationControl"/>
@@ -187,8 +187,8 @@
                 <xs:element minOccurs="0" ref="EnrichmentList"/>
                 <xs:element minOccurs="0" ref="PenaltyParameter"/>
                 <xs:element minOccurs="0" ref="KappaParameter"/>
-                <xs:element ref="NodeList"/>
-                <xs:element ref="ElementList"/>
+                <xs:element minOccurs="0" ref="NodeList"/>
+                <xs:element minOccurs="0" ref="ElementList"/>
                 <xs:element minOccurs="0" ref="GeometryDescription"/>
                 <xs:element minOccurs="0" ref="GeometryEntityList"/>
                 <xs:element minOccurs="0" ref="EnrichmentFunctionList"/>
@@ -203,6 +203,9 @@
                 <xs:element minOccurs="0" ref="InfluenceDomainList"/>
                 <xs:element minOccurs="0" ref="MeshFree"/>
 <!-- Meshfree end -->
+<!-- BEM begin -->
+                <xs:element minOccurs="0" ref="BemNodeList"/>
+<!-- BEM end -->
             </xs:all>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
         </xs:complexType>

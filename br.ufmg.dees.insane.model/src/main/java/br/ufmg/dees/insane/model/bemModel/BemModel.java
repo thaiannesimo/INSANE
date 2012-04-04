@@ -32,10 +32,6 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
-import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.element.BemCell;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
@@ -74,42 +70,32 @@ public class BemModel extends FemModel {
 
 		ListIterator<Node> i = this.getNodesList().listIterator();
 		while (i.hasNext()) {
+			
 			BemNode node = (BemNode) i.next();
+			
+			AnalysisModel am = this.getGlobalAnalysisModel();
+			
 			node.clearDOFLables();
-
 			ArrayList<StringPointValues> nodalDOFlabels = this.getGlobalAnalysisModel().getDOFLabels(1);
 			StringPointValues newDOFs = new StringPointValues();
 			newDOFs = nodalDOFlabels.get(0);
-			node.init(newDOFs);			
-			
-			// Yet to see a nice place to put this initialization.
-			PrescribedDegeneration dgn = new PrescribedDegeneration();
-			
-			Material mat = this.getMaterialsList().get(0);			
-			ConstitutiveModel cm = this.getConstitutiveModelsList().get(0);
-			AnalysisModel am = this.getGlobalAnalysisModel();
-			
-			Representation rep = new Representation(cm, am);
-			rep.init();
-						
-			dgn.setRepresentation(rep);	
-			dgn.setMaterial(mat);
-			node.setDgn(dgn);
+			node.init(newDOFs);	
 
 			// Preparing the maps to save elements coefficients on the degeneration of
 			// the collocation point for future use.
-			// MAP1, KEY: "COEFFICIENTS" // MAP2, KEY: "ELEMENT LABEL" // MAP3, KEY: "MATRIX LABEL"  
+			// MAP1, KEY: "COEFFICIENTS" // MAP2, KEY: "ELEMENT LABEL" // MAP3, KEY: "MATRIX LABEL"
+			// OBS. WITH IMPLICIT BEM FORMULATION, IT IS NOT USEFUL TO SAVE THIS COEFFICIENTS. 
 			HashMap<String, HashMap<String, IMatrix>> nodalMapOfCofficients = new HashMap<String, HashMap<String, IMatrix>>();
-			
+
 			int iDoF = node.getNumberOfDegreesOfFreedom();
 			int iIV = am.getNumberOfInternalVariables();
 			int iDIV = am.getNumberOfDualInternalVariables();
-			
+
 			IVector nodalInternalVariables = new IVector(iIV);
 			IVector nodalDualInternalVariables = new IVector(iDIV);
 			IVector nodalResidualDualInternalVariables = new IVector(iDIV);
 			IVector nodalEquivalentForces = new IVector(iDoF);
-			
+
 			node.getDgn().getRepresentation().setPreviousVariables("COEFFICIENTS", nodalMapOfCofficients);
 			node.getDgn().getRepresentation().setPreviousVariables("STRAINS", nodalInternalVariables);
 			node.getDgn().getRepresentation().setPreviousVariables("STRESSES", nodalDualInternalVariables);			
@@ -121,7 +107,7 @@ public class BemModel extends FemModel {
 		ListIterator<Element> j = this.getElementsList().listIterator();
 		while (j.hasNext()) {
 			Element elem = j.next();
-			
+
 			// Yet to see a nice place to put this initialization.
 			int sizes = 0;
 			if (elem instanceof BemElement) {

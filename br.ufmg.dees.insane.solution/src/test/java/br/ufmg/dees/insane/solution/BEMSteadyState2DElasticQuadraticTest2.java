@@ -70,9 +70,9 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
  * @since October 2011
  */
 
-public class SteadyStateBem2DElasticQuadraticPreStressTest2 extends TestCase {
+public class BEMSteadyState2DElasticQuadraticTest2 extends TestCase {
 
-	private BemModel quadraticModel = new BemModel();
+	private BemModel model = new BemModel();
 
 	private BemAssembler assembler = new BemAssembler();
 
@@ -152,12 +152,12 @@ public class SteadyStateBem2DElasticQuadraticPreStressTest2 extends TestCase {
 		m.setMaterialValues(Material.ELASTICITY, 200000.0);
 		m.setMaterialValues(Material.POISSON, 0.3);				
 
-		quadraticModel.add(m);
-		quadraticModel.add(cm);
-		quadraticModel.add(shapeL3);
-		quadraticModel.add(shapeQ8);
-		quadraticModel.setGlobalAnalysisModel(am);
-		quadraticModel.setProblemDriver(problemDriver);
+		model.add(m);
+		model.add(cm);
+		model.add(shapeL3);
+		model.add(shapeQ8);
+		model.setGlobalAnalysisModel(am);
+		model.setProblemDriver(problemDriver);
 
 		// ------------------------------------
 
@@ -230,47 +230,54 @@ public class SteadyStateBem2DElasticQuadraticPreStressTest2 extends TestCase {
 
 		// ------------------------------------
 
-		quadraticModel.add(n1);
-		quadraticModel.add(n2);
-		quadraticModel.add(n3);
-		quadraticModel.add(n4);
-		quadraticModel.add(n5);
-		quadraticModel.add(n6);
-		quadraticModel.add(n7);
-		quadraticModel.add(n8);
-		quadraticModel.add(n9);
-		quadraticModel.add(n10);
-		quadraticModel.add(n11);
-		quadraticModel.add(n12);	
+		model.add(n1);
+		model.add(n2);
+		model.add(n3);
+		model.add(n4);
+		model.add(n5);
+		model.add(n6);
+		model.add(n7);
+		model.add(n8);
+		model.add(n9);
+		model.add(n10);
+		model.add(n11);
+		model.add(n12);	
 
-		quadraticModel.add(el1);
-		quadraticModel.add(el2);
-		quadraticModel.add(el3);
-		quadraticModel.add(el4);
-		quadraticModel.add(el5);
-		quadraticModel.add(el6);
+		model.add(el1);
+		model.add(el2);
+		model.add(el3);
+		model.add(el4);
+		model.add(el5);
+		model.add(el6);
 
-		quadraticModel.add(n13);
+		model.add(n13);
 
-		quadraticModel.add(cell1);
-		quadraticModel.add(cell2);
+		model.add(cell1);
+		model.add(cell2);
 
 		// ------------------------------------
 
-		for (int i = 0; i < 8; i++) {			
-
+		for (int i = 0; i < model.getElementsList().size(); i++) {
 			PrescribedDegeneration dgn = new PrescribedDegeneration();
 			dgn.setThickness(1.0);
 			dgn.setMaterial(m);
-
 			Representation rep = new Representation(cm, am);		
 			rep.init();
-
 			dgn.setRepresentation(rep);				
 
-			quadraticModel.getElementsList().get(i).addDegeneration(dgn);
-			quadraticModel.getElementsList().get(i).setAnalysisModel(am);
-
+			model.getElementsList().get(i).addDegeneration(dgn);
+			model.getElementsList().get(i).setAnalysisModel(am);
+		}
+		
+		for (int i = 0; i < model.getNodesList().size(); i++) {
+			PrescribedDegeneration dgn = new PrescribedDegeneration();
+			dgn.setThickness(1.0);
+			dgn.setMaterial(m);
+			Representation rep = new Representation(cm, am);		
+			rep.init();
+			dgn.setRepresentation(rep);
+			
+			((BemNode) model.getNodesList().get(i)).setDgn(dgn);
 		}
 
 		// ------------------------------------
@@ -340,7 +347,7 @@ public class SteadyStateBem2DElasticQuadraticPreStressTest2 extends TestCase {
 
 		// ------------------------------------
 
-		quadraticModel.add(load);
+		model.add(load);
 
 		ScalarFunction scalarFunction = new ConstantFunction();
 		scalarFunction.setAmplitude(1.0);
@@ -353,7 +360,7 @@ public class SteadyStateBem2DElasticQuadraticPreStressTest2 extends TestCase {
 		LoadCombination loadComb = new LoadCombination();
 		loadComb.setLabel("LComb1");
 		loadComb.add(loadCas);
-		quadraticModel.add(loadComb);
+		model.add(loadComb);
 
 		// ------------------------------------
 
@@ -367,26 +374,26 @@ public class SteadyStateBem2DElasticQuadraticPreStressTest2 extends TestCase {
 				if (i == 0) {
 					HashMap<String, Object> hashtruefalse = new HashMap<String, Object>();
 					hashtruefalse.put(ElementNode.LIBERATIONS, bpvtruefalse);	
-					quadraticModel.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashtruefalse);					
+					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashtruefalse);					
 				}
 
 				if (i == 1 || i == 2 || i == 4 || i == 5) {
 					HashMap<String, Object> hashtruetrue = new HashMap<String, Object>();
 					hashtruetrue.put(ElementNode.LIBERATIONS, bpvtruetrue);	
-					quadraticModel.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashtruetrue);					
+					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashtruetrue);					
 				}
 
 				if (i == 3) {
 					HashMap<String, Object> hashfalsetrue = new HashMap<String, Object>();
 					hashfalsetrue.put(ElementNode.LIBERATIONS, bpvfalsetrue);	
-					quadraticModel.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashfalsetrue);					
+					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashfalsetrue);					
 				}						
 			}
 		}
 
 		// ------------------------------------
 
-		assembler.setModel(quadraticModel);
+		assembler.setModel(model);
 
 		solution.setAssembler(assembler);
 
@@ -437,30 +444,10 @@ public class SteadyStateBem2DElasticQuadraticPreStressTest2 extends TestCase {
 
 		assertEquals("error", 1, v.getElement(0) / 0.0498835, 1e-3);
 		assertEquals("error", 1, v.getElement(1) / 0.0498835, 1e-3);
-		
-		v = (IVector) ((BemNode) quadraticModel.getNode("N3")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
-		assertEquals("error", 1, v.getElement(0) / 78.6172, 1e-3);
-		assertEquals("error", 1, v.getElement(1) / 664.317, 1e-3);
-		assertEquals("error", 1, v.getElement(2) / -4.70627, 1e-3);
-		
-		v = (IVector) ((BemNode) quadraticModel.getNode("N8")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
-		assertEquals("error", 1, v.getElement(0) / 937.236, 1e-3);
-		assertEquals("error", 1, v.getElement(1) / -358.453, 1e-3);
-		assertEquals("error", 0.0, v.getElement(2), 1e-8);
-		
-		v = (IVector) ((BemNode) quadraticModel.getNode("N11")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
-		assertEquals("error", 1, v.getElement(0) / 340.421, 1e-3);
-		assertEquals("error", 1, v.getElement(1) / 340.421, 1e-3);
-		assertEquals("error", 1, v.getElement(2) / -1340.19, 1e-3);	
-		
-		v = (IVector) ((BemNode) quadraticModel.getNode("N13")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
-		assertEquals("error", 1, v.getElement(0) / 333.37, 5e-3);
-		assertEquals("error", 1, v.getElement(1) / 333.37, 5e-3);
-		assertEquals("error", 1, v.getElement(2) / -589.244, 5e-3);
 
-		testCheckStressStrainElasticRelation(quadraticModel);
+		testCheckStressStrainElasticRelation(model);
 		
-		testPlotStressesAndENF(quadraticModel);
+		testPlotStressesAndENF(model);
 
 	}
 
@@ -471,14 +458,14 @@ public class SteadyStateBem2DElasticQuadraticPreStressTest2 extends TestCase {
 		//-------------------------------
 		//setting initial stresses
 
-		int iDIV = quadraticModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables();		
+		int iDIV = model.getGlobalAnalysisModel().getNumberOfDualInternalVariables();		
 		IVector vResidualDualInternalVariables = new IVector(iDIV);
 
 		vResidualDualInternalVariables.setElement(0, 0.0);
 		vResidualDualInternalVariables.setElement(1, 0.0);
 		vResidualDualInternalVariables.setElement(2, 10000.0);
 
-		((BemNode) quadraticModel.getNode("N13")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N13")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
 
 		//-------------------------------
 
@@ -521,30 +508,10 @@ public class SteadyStateBem2DElasticQuadraticPreStressTest2 extends TestCase {
 
 		assertEquals("error", 1, v.getElement(0) / 0.0103378, 1e-3);
 		assertEquals("error", 1, v.getElement(1) / 0.0103378, 1e-3);
-		
-		v = (IVector) ((BemNode) quadraticModel.getNode("N3")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
-		assertEquals("error", 1, v.getElement(0) / -418.896, 1e-3);
-		assertEquals("error", 1, v.getElement(1) / 887.84, 1e-3);
-		assertEquals("error", 1, v.getElement(2) / -7.1615, 1e-3);
-		
-		v = (IVector) ((BemNode) quadraticModel.getNode("N8")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
-		assertEquals("error", 1, v.getElement(0) / 1646.02, 1e-3);
-		assertEquals("error", 1, v.getElement(1) / -400.171, 1e-3);
-		assertEquals("error", 0.0, v.getElement(2), 1e-8);
-		
-		v = (IVector) ((BemNode) quadraticModel.getNode("N11")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
-		assertEquals("error", 1, v.getElement(0) / -2006.29, 1e-3);
-		assertEquals("error", 1, v.getElement(1) / -2006.29, 1e-3);
-		assertEquals("error", 1, v.getElement(2) / 1005.6, 1e-3);	
-		
-		v = (IVector) ((BemNode) quadraticModel.getNode("N13")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
-		assertEquals("error", 1, v.getElement(0) / 622.798, 1e-3);
-		assertEquals("error", 1, v.getElement(1) / 622.798, 1e-3);
-		assertEquals("error", 1, v.getElement(2) / -1639.56, 1e-3);
 
-		testCheckStressStrainElasticRelation(quadraticModel);
+		testCheckStressStrainElasticRelation(model);
 		
-		testPlotStressesAndENF(quadraticModel);
+		testPlotStressesAndENF(model);
 
 	}
 
@@ -555,29 +522,29 @@ public class SteadyStateBem2DElasticQuadraticPreStressTest2 extends TestCase {
 		//-------------------------------
 		//setting initial stresses
 
-		int iDIV = quadraticModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables();		
+		int iDIV = model.getGlobalAnalysisModel().getNumberOfDualInternalVariables();		
 
 		IVector vResidualDualInternalVariables1 = new IVector(iDIV);		
 		vResidualDualInternalVariables1.setElement(0, 5000.0);
 		vResidualDualInternalVariables1.setElement(1, 0.0);
 		vResidualDualInternalVariables1.setElement(2, 0.0);
 
-		((BemNode) quadraticModel.getNode("N1")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
-		((BemNode) quadraticModel.getNode("N2")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
-		((BemNode) quadraticModel.getNode("N3")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
-		((BemNode) quadraticModel.getNode("N4")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
-		((BemNode) quadraticModel.getNode("N12")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
+		((BemNode) model.getNode("N1")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
+		((BemNode) model.getNode("N2")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
+		((BemNode) model.getNode("N3")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
+		((BemNode) model.getNode("N4")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
+		((BemNode) model.getNode("N12")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
 
 		IVector vResidualDualInternalVariables2 = new IVector(iDIV);		
 		vResidualDualInternalVariables2.setElement(0, 0.0);
 		vResidualDualInternalVariables2.setElement(1, 5000.0);
 		vResidualDualInternalVariables2.setElement(2, 0.0);		
 
-		((BemNode) quadraticModel.getNode("N6")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
-		((BemNode) quadraticModel.getNode("N7")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
-		((BemNode) quadraticModel.getNode("N8")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
-		((BemNode) quadraticModel.getNode("N9")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
-		((BemNode) quadraticModel.getNode("N10")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
+		((BemNode) model.getNode("N6")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
+		((BemNode) model.getNode("N7")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
+		((BemNode) model.getNode("N8")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
+		((BemNode) model.getNode("N9")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
+		((BemNode) model.getNode("N10")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
 
 		//-------------------------------
 
@@ -620,30 +587,10 @@ public class SteadyStateBem2DElasticQuadraticPreStressTest2 extends TestCase {
 
 		assertEquals("error", 1, v.getElement(0) / -0.039614, 1e-3);
 		assertEquals("error", 1, v.getElement(1) / -0.039614, 1e-3);
-		
-		v = (IVector) ((BemNode) quadraticModel.getNode("N3")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
-		assertEquals("error", 1, v.getElement(0) / 323.323, 1e-3);
-		assertEquals("error", 1, v.getElement(1) / 1617.46, 1e-3);
-		assertEquals("error", 1, v.getElement(2) / -9.33078, 1e-3);
-		
-		v = (IVector) ((BemNode) quadraticModel.getNode("N8")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
-		assertEquals("error", 1, v.getElement(0) / 904.49, 1e-3);
-		assertEquals("error", 1, v.getElement(1) / -118.948, 1e-3);
-		assertEquals("error", 0.0, v.getElement(2), 1e-8);
-		
-		v = (IVector) ((BemNode) quadraticModel.getNode("N11")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
-		assertEquals("error", 1, v.getElement(0) / -1299.97, 1e-3);
-		assertEquals("error", 1, v.getElement(1) / -1299.97, 1e-3);
-		assertEquals("error", 1, v.getElement(2) / 299.55, 1e-3);	
-		
-		v = (IVector) ((BemNode) quadraticModel.getNode("N13")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
-		assertEquals("error", 1, v.getElement(0) / 938.921, 1e-3);
-		assertEquals("error", 1, v.getElement(1) / 938.921, 1e-3);
-		assertEquals("error", 1, v.getElement(2) / -544.133, 1e-3);
 
-		testCheckStressStrainElasticRelation(quadraticModel);
+		testCheckStressStrainElasticRelation(model);
 		
-		testPlotStressesAndENF(quadraticModel);
+		testPlotStressesAndENF(model);
 
 	}
 	
@@ -672,10 +619,10 @@ public class SteadyStateBem2DElasticQuadraticPreStressTest2 extends TestCase {
 		double c3 = (1 + dNu) / dE;	
 		double d11 = 0.0; double d22 = 0.0; double d12 = 0.0;
 
-		v = (IVector) ((BemNode) quadraticModel.getNode(node)).getDgn().getRepresentation().getPreviousVariables("STRESSES");		
+		v = (IVector) ((BemNode) model.getNode(node)).getDgn().getRepresentation().getPreviousVariables("STRESSES");		
 		d11 = c1 * (v.getElement(0) - c2 * v.getElement(1)); d22 = c1 * (v.getElement(1) - c2 * v.getElement(0)); d12 = c3 * v.getElement(2);
 
-		v = (IVector) ((BemNode) quadraticModel.getNode(node)).getDgn().getRepresentation().getPreviousVariables("STRAINS");	
+		v = (IVector) ((BemNode) model.getNode(node)).getDgn().getRepresentation().getPreviousVariables("STRAINS");	
 
 		if (Math.abs(d11) > 1e-10) { assertEquals("error", 1, v.getElement(0) / d11, 1e-3); } else { assertEquals("error", 0.0, v.getElement(0), 1e-10); }
 		if (Math.abs(d22) > 1e-10) { assertEquals("error", 1, v.getElement(1) / d22, 1e-3); } else { assertEquals("error", 0.0, v.getElement(1), 1e-10); }

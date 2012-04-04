@@ -238,7 +238,7 @@ public class BemElement extends ParametricElement {
 	 * @param n A BemNode
 	 * @return A IMatrix containing the values of the displacement gradient Aklr matrix. 
 	 */ 
-	public IMatrix getDisplacementGradientAklrMatrix(BemNode n) {
+	public IMatrix getDisplacementGradientAkmrMatrix(BemNode n) {
 		
 		BemAnalysisModel analysisModel = (BemAnalysisModel) this.getAnalysisModel();
 		HashMap<String, Double> matValues = this.getDegenerations().listIterator().next().getMaterial().getMaterialValues();
@@ -267,7 +267,7 @@ public class BemElement extends ParametricElement {
 	 * @param n A BemNode
 	 * @return A IMatrix containing the values of the displacement gradient Bklr matrices. 
 	 */ 
-	public IMatrix getDisplacementGradientBklrMatrices(BemNode n) {
+	public IMatrix getDisplacementGradientBkmriMatrices(BemNode n) {
 		
 		BemAnalysisModel analysisModel = (BemAnalysisModel) this.getAnalysisModel();
 		HashMap<String, Double> matValues = this.getDegenerations().listIterator().next().getMaterial().getMaterialValues();

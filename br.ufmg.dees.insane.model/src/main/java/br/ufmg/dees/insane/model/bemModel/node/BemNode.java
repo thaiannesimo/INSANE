@@ -107,12 +107,20 @@ public class BemNode extends Node {
 
 		DoublePointValues stateVar = new DoublePointValues();			
 		IntPointValues  equations = new IntPointValues();
+		IntPointValues  divequations = new IntPointValues();
+		
 		for (int i = 0; i < dofLabels.getSize(); i++) {
 			stateVar.addPointValue(0.0);
 			equations.addPointValue(0);
 		}
+		
+		for (int i = 0; i < dgn.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(); i++) {
+			divequations.addPointValue(0);
+		}
+		
 		this.setNodeValues(Node.STATE_VARIABLE, stateVar);
 		this.setNodeValues(Node.EQUATIONS, equations);
+		this.setNodeValues(Node.DIVEQUATIONS, divequations);
 		
 	}
 	

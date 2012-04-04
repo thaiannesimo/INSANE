@@ -29,6 +29,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -46,17 +47,17 @@ public class BemPlaneStrain extends BemPlaneAnalysisModel {
 	public String getLabel() {
 		return "BemPlaneStrain";
 	}
-	
+
 	/** {@inheritDoc}*/
 	@Override
 	public StringPointValues getDOFLabels() {
 		StringPointValues spv = new StringPointValues();
-	    spv.addPointValue("Dx");
-	    spv.addPointValue("Dy");
+		spv.addPointValue("Dx");
+		spv.addPointValue("Dy");
 
 		return spv;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public boolean containsDOFlabel(String s) {
@@ -67,7 +68,7 @@ public class BemPlaneStrain extends BemPlaneAnalysisModel {
 		}
 		return b;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public int getDOFindex(String s) {
@@ -79,13 +80,13 @@ public class BemPlaneStrain extends BemPlaneAnalysisModel {
 			return -1;
 		}
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfDOF(int n) {
 		return 2 * n;
 	}
-	
+
 	@Override
 	public int getNumberOfInternalVariables() {
 		return 3;
@@ -111,70 +112,135 @@ public class BemPlaneStrain extends BemPlaneAnalysisModel {
 		String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c4xy"};
 		return dLabels;
 	}
-	
+
 	/** {@inheritDoc}*/
 	@Override
 	public IMatrix getDisplacementGradientMatrixAklr(IVector vNormal, HashMap<String, Double> matValues) {
-		
+
 		double n1 = vNormal.getElement(0);
 		double n2 = vNormal.getElement(1);
 		double n1n1 = Math.pow(n1, 2);
 		double n2n2 = Math.pow(n2, 2);
-		
+
 		double dE = matValues.get("ELASTICITY");
 		double dNu = matValues.get("POISSON");
 		double dG = dE / (2.0 * (1.0 + dNu));	// shear modulus
-		
+
 		double c1 = 2 * dG * (dNu - 1) * Math.pow(n1n1 + n2n2, 2);
-		
+
 		IMatrix mAklr = new IMatrix(4, 2);
-		
+
 		mAklr.setElement(0, 0, n1 * (n1n1 * (2 * dNu - 1) + n2n2 * (2 * dNu - 2)) / c1);
 		mAklr.setElement(1, 0, n1n1 * n2 / c1);
 		mAklr.setElement(2, 0, n2 * (n1n1 * (2 * dNu - 1) + n2n2 * (2 * dNu - 2)) / c1);
 		mAklr.setElement(3, 0, n2n2 * n1 / c1);
-		
+
 		mAklr.setElement(0, 1, n1n1 * n2 / c1);
 		mAklr.setElement(1, 1, n1 * (n1n1 * (2 * dNu - 2) + n2n2 * (2 * dNu - 1)) / c1);
 		mAklr.setElement(2, 1, n2n2 * n1 / c1);
 		mAklr.setElement(3, 1, n2 * (n1n1 * (2 * dNu - 2) + n2n2 * (2 * dNu - 1)) / c1);
-		
+
 		return mAklr;
-		
+
 	}
-	
+
 	/** {@inheritDoc}*/
 	@Override
 	public IMatrix getDisplacementGradientMatrixBklr(double dJacobian, IVector vNormal, HashMap<String, Double> matValues) {
-		
+
 		double n1 = vNormal.getElement(0);
 		double n2 = vNormal.getElement(1);
 		double n1n1 = Math.pow(n1, 2);
 		double n2n2 = Math.pow(n2, 2);
-		
+
 		double dNu = matValues.get("POISSON");
-		
+
 		double c1 = dJacobian * (dNu - 1) * Math.pow(n1n1 + n2n2, 2);
-		
+
 		IMatrix mBklr = new IMatrix(4, 2);
-		
+
 		mBklr.setElement(0, 0, -n2 * (n1n1 * dNu + n2n2 * (dNu - 1)) / c1);
 		mBklr.setElement(1, 0,  n1 * (n1n1 * (1 - dNu) - n2n2 * dNu) / c1);
 		mBklr.setElement(2, 0,  n1 * (n1n1 * (dNu - 1) + n2n2 * (dNu - 2)) / c1);
 		mBklr.setElement(3, 0,  n2 * (n1n1 * (1 - dNu) - n2n2 * dNu) / c1);
-		
+
 		mBklr.setElement(0, 1,  n1 * (n1n1 * dNu + n2n2 * (dNu - 1)) / c1);
 		mBklr.setElement(1, 1,  n2 * (n1n1 * (2 - dNu) + n2n2 * (1 - dNu)) / c1);
 		mBklr.setElement(2, 1,  n2 * (n1n1 * dNu + n2n2 * (dNu - 1)) / c1);
 		mBklr.setElement(3, 1,  n1 * (n1n1 * (dNu - 1) + n2n2 * dNu) / c1);
-		
+
 		return mBklr;		
 	}
 	
 	/** {@inheritDoc} */
 	@Override
+	public IMatrix reduceToMatrix(Tensor tensor) {
+		IMatrix s = new IMatrix(3, 3);
+		s.setZero();
+
+		s.setElement(0, 0, tensor.getElement(0, 0));
+		s.setElement(0, 1, tensor.getElement(1, 1));
+		s.setElement(0, 2, tensor.getElement(0, 1));
+
+		s.setElement(1, 0, tensor.getElement(3, 3));
+		s.setElement(1, 1, tensor.getElement(4, 4));
+		s.setElement(1, 2, tensor.getElement(3, 4));
+
+		s.setElement(2, 0, tensor.getElement(0, 3));
+		s.setElement(2, 1, tensor.getElement(1, 4));
+		s.setElement(2, 2, 2 * tensor.getElement(0, 4));
+
+		return s;
+	}
+
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
-		IMatrix d = new IMatrix(4, 4);
+		IMatrix d = new IMatrix(3, 3);
+
+		double ex = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+		double vxz = e.getElement(0, 2);
+
+		double vyx = e.getElement(1, 0);
+		double ey = e.getElement(1, 1);
+		double vyz = e.getElement(1, 2);
+
+		double vzx = e.getElement(2, 0);
+		double vzy = e.getElement(2, 1);
+
+		double gxy = e.getElement(3, 3);
+
+		double ax = 1.0 - vyz * vzy;
+		double ay = vxy + vxz * vzy;
+
+		double bx = vyx + vyz * vzx;
+		double by = 1.0 - vxz * vzx;
+
+
+		double k = 1.0 / (ax * by - ay * bx);
+
+		d.setElement(0, 0, ax * ex);
+		d.setElement(0, 1, ay * ex);
+		d.setElement(0, 2, 0.0);
+
+		d.setElement(1, 0, bx * ey);
+		d.setElement(1, 1, by * ey);
+		d.setElement(1, 2, 0.0);
+
+		d.setElement(2, 0, 0.0);
+		d.setElement(2, 1, 0.0);
+		d.setElement(2, 2, 2 * gxy / k);
+
+		d.setScale(k);
+
+		return (d);
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
+		Tensor s = new Tensor(4);
 
 		double ex = e.getElement(0, 0);
 		double vxy = e.getElement(0, 1);
@@ -204,29 +270,200 @@ public class BemPlaneStrain extends BemPlaneAnalysisModel {
 
 		double k = 1.0 / (ax * by - ay * bx);
 
-		d.setElement(0, 0, ax * ex);
-		d.setElement(0, 1, ay * ex);
-		d.setElement(0, 2, 0.0);
-		d.setElement(0, 3, az * ex);
+		s.setElement(0, 0, k * ax * ex);
+		s.setElement(1, 1, k * ay * ex);
+		s.setElement(2, 2, k * az * ex);
 
-		d.setElement(1, 0, bx * ey);
-		d.setElement(1, 1, by * ey);
-		d.setElement(1, 2, 0.0);
-		d.setElement(1, 3, bz * ey);
+		s.setElement(3, 3, k * bx * ey);
+		s.setElement(4, 4, k * by * ey);
+		s.setElement(5, 5, k * bz * ey);
 
-		d.setElement(2, 0, 0.0);
-		d.setElement(2, 1, 0.0);
-		d.setElement(2, 2, gxy / k);
-		d.setElement(2, 3, 0.0);
+		s.setElement(6, 6, k * cx * ez);
+		s.setElement(7, 7, k * cy * ez);
+		s.setElement(8, 8, k * cz * ez);
 
-		d.setElement(3, 0, cx * ez);
-		d.setElement(3, 1, cy * ez);
-		d.setElement(3, 2, 0.0);
-		d.setElement(3, 3, cz * ez);
+		s.setElement(0, 4, gxy);
+		s.setElement(1, 3, gxy);
+		s.setElement(4, 0, gxy);
+		s.setElement(3, 1, gxy);
 
-		d.setScale(k);
-
-		return (d);
+		return s;
 	}
 	
+	/** {@inheritDoc} */
+	public IMatrix getDisplacementGradientReducedStressRelationMatrix(HashMap<String, Double> matValues) {
+		
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double dG	= dE / (2.0 * (1.0 + dNu));	
+		double dmc = (2.0 * dG * dNu) / (1.0 - 2.0 * dNu);
+
+		IMatrix coefficients = new IMatrix(6, 2);
+
+		coefficients.setElement(0, 0, 2.0 * dG + dmc);
+		coefficients.setElement(0, 1, 0.0);
+		coefficients.setElement(1, 0, 0.0);
+		coefficients.setElement(1, 1, dmc);
+		
+		coefficients.setElement(2, 0, dmc);
+		coefficients.setElement(2, 1, 0.0);
+		coefficients.setElement(3, 0, 0.0);
+		coefficients.setElement(3, 1, 2.0 * dG + dmc);
+		
+		coefficients.setElement(4, 0, 0.0);
+		coefficients.setElement(4, 1, dG);
+		coefficients.setElement(5, 0, dG);
+		coefficients.setElement(5, 1, 0.0);
+		
+		return coefficients;		
+
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getDisplacementGradientExpandedStressRelationMatrix(HashMap<String, Double> matValues) {
+		
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double dG	= dE / (2.0 * (1.0 + dNu));	
+		double dmc = (2.0 * dG * dNu) / (1.0 - 2.0 * dNu);
+
+		IMatrix coefficients = new IMatrix(4, 4);
+
+		coefficients.setElement(0, 0, 2.0 * dG + dmc);
+		coefficients.setElement(0, 1, 0.0);
+		coefficients.setElement(1, 0, 0.0);
+		coefficients.setElement(1, 1, dmc);
+		
+		coefficients.setElement(0, 2, 0.0);
+		coefficients.setElement(0, 3, dG);
+		coefficients.setElement(1, 2, dG);
+		coefficients.setElement(1, 3, 0.0);
+		
+		coefficients.setElement(2, 0, 0.0);
+		coefficients.setElement(2, 1, dG);
+		coefficients.setElement(3, 0, dG);
+		coefficients.setElement(3, 1, 0.0);
+		
+		coefficients.setElement(2, 2, dmc);
+		coefficients.setElement(2, 3, 0.0);
+		coefficients.setElement(3, 2, 0.0);
+		coefficients.setElement(3, 3, 2.0 * dG + dmc);
+		
+		return coefficients;		
+
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getDisplacementGradientReducedStrainRelationMatrix() {
+		
+		IMatrix coefficients = new IMatrix(6, 2);
+
+		coefficients.setElement(0, 0, 1.0);
+		coefficients.setElement(0, 1, 0.0);
+		coefficients.setElement(1, 0, 0.0);
+		coefficients.setElement(1, 1, 0.0);
+		
+		coefficients.setElement(2, 0, 0.0);
+		coefficients.setElement(2, 1, 0.0);
+		coefficients.setElement(3, 0, 0.0);
+		coefficients.setElement(3, 1, 1.0);
+		
+		coefficients.setElement(4, 0, 0.0);
+		coefficients.setElement(4, 1, 0.5);
+		coefficients.setElement(5, 0, 0.5);
+		coefficients.setElement(5, 1, 0.0);
+		
+		return coefficients;	
+
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getDisplacementGradientExpandedStrainRelationMatrix() {
+		
+		IMatrix coefficients = new IMatrix(4, 4);
+
+		coefficients.setElement(0, 0, 1.0);
+		coefficients.setElement(0, 1, 0.0);
+		coefficients.setElement(1, 0, 0.0);
+		coefficients.setElement(1, 1, 0.0);
+		
+		coefficients.setElement(0, 2, 0.0);
+		coefficients.setElement(0, 3, 0.5);
+		coefficients.setElement(1, 2, 0.5);
+		coefficients.setElement(1, 3, 0.0);
+		
+		coefficients.setElement(2, 0, 0.0);
+		coefficients.setElement(2, 1, 0.5);
+		coefficients.setElement(3, 0, 0.5);
+		coefficients.setElement(3, 1, 0.0);
+		
+		coefficients.setElement(2, 2, 0.0);
+		coefficients.setElement(2, 3, 0.0);
+		coefficients.setElement(3, 2, 0.0);
+		coefficients.setElement(3, 3, 1.0);
+		
+		return coefficients;	
+
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getStressRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
+
+		double dNu = matValues.get("POISSON");
+		double dc1 = 1 / (1 - dNu);
+		
+		double n0 = vNormal.getElement(0);
+		double n1 = vNormal.getElement(1);
+
+		IMatrix coefficients = new IMatrix(3, 3);
+
+		coefficients.setElement(0, 0, -n1 * n1 * (1 - dc1 * n0 * n0));
+		coefficients.setElement(0, 1, -n1 * n1 * (1 - dc1 * n1 * n1));
+		coefficients.setElement(0, 2, -2.0 * n1 * n1 * (-dc1 * n0 * n1));		
+		
+		coefficients.setElement(1, 0, -n0 * n0 * (1 - dc1 * n0 * n0));
+		coefficients.setElement(1, 1, -n0 * n0 * (1 - dc1 * n1 * n1));
+		coefficients.setElement(1, 2, -2.0 * n0 * n0 * (-dc1 * n0 * n1));
+		
+		coefficients.setElement(2, 0, n0 * n1 * (1 - dc1 * n0 * n0));
+		coefficients.setElement(2, 1, n0 * n1 * (1 - dc1 * n1 * n1));
+		coefficients.setElement(2, 2, 2.0 * n0 * n1 * (-dc1 * n0 * n1));
+
+		return coefficients;
+
+	}
+
+
+	/** {@inheritDoc} */
+	public IMatrix getStrainRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
+
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double c1 = (1.0 + dNu) / dE;
+		double c2 = 1.0 / (1.0 - dNu);
+		
+		double n0 = vNormal.getElement(0);
+		double n1 = vNormal.getElement(1);
+
+		IMatrix coefficients = new IMatrix(3, 3);
+
+		coefficients.setElement(0, 0, c1 * (dNu - n1 * n1) * (1 - c2 * n0 * n0));
+		coefficients.setElement(0, 1, c1 * (dNu - n1 * n1) * (1 - c2 * n1 * n1));
+		coefficients.setElement(0, 2, 2.0 * c1 * (dNu - n1 * n1) * (-c2 * n0 * n1));		
+		
+		coefficients.setElement(1, 0, c1 * (dNu - n0 * n0) * (1 - c2 * n0 * n0));
+		coefficients.setElement(1, 1, c1 * (dNu - n0 * n0) * (1 - c2 * n1 * n1));
+		coefficients.setElement(1, 2, 2.0 * c1 * (dNu - n0 * n0) * (-c2 * n0 * n1));
+		
+		coefficients.setElement(2, 0, c1 * n0 * n1 * (1 - c2 * n0 * n0));
+		coefficients.setElement(2, 1, c1 * n0 * n1 * (1 - c2 * n1 * n1));
+		coefficients.setElement(2, 2, -2.0 * c1 * n0 * n1 * c2 * n0 * n1);
+
+		return coefficients;
+
+	}
+
+
 }
+
+

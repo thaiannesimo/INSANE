@@ -141,6 +141,9 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	
 	/** localEnricher. */
 	public static final String LOCAL_ENRICHER = "LOCAL_ENRICHER";
+	
+
+	public static final String DIVEQUATIONS = "DIVEQUATIONS";
 
 	/** 
 	 * The angle between the local X axis and the global X axis.<p>

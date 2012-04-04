@@ -182,11 +182,18 @@ public class IVector implements Serializable, Cloneable {
 		}
 	}	
 	
-	
-	
-	
-	
-	
+	/**
+	 * Adds to this vector at the specified row the given vector.
+	 * @param v the vector to be added.
+	 * @param row the starting row where the vector will be added.
+	 */
+	public final void add2(IVector v, int row) {
+		int a = 0;
+		for (int i = row; i < row + v.getSize(); i++) {
+			this.vector[i] = this.vector[i] + v.getElement(a);
+			a++;
+		}
+	}
 	
 	/** {@inheritDoc} */
 	@Override

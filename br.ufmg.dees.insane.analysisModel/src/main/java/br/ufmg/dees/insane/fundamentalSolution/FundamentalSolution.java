@@ -165,5 +165,4 @@ public interface FundamentalSolution {
 
 	public IMatrix getNonLinearFreeTermFe(HashMap<String, Double> matValues);
 
-
 }
