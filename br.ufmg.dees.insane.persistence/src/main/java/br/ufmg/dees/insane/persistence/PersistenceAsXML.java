@@ -218,6 +218,7 @@ import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
@@ -512,7 +513,13 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		}
 		fillProblemDriverFromFile(fileName);
 		fillGlobalAnalysisModelFromFile(fileName);
-		fillNodesListFromFile(fileName);
+		
+		if (model instanceof BemModel) {
+			fillBemNodesListFromFile(fileName);
+		} else {
+			fillNodesListFromFile(fileName);
+		}
+		
 		if (model instanceof MfreeModel) {
 			fillInfluenceDomainListFromFile(fileName);
 			fillMfreeNodesListFromFile(fileName);
@@ -1853,6 +1860,190 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		}
 
 	}
+	
+	/**
+	 * This method fill the nodes list.
+	 * 
+	 * @param fileName
+	 *            the with data.
+	 * @throws Exception
+	 *             The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillBemNodesListFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		BemNode bemNode;
+		IPoint3d coord;
+
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			this.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+			OMElement xmlElement;
+
+			// ***TAGS FOR NODES DATA INPUT***
+			// Read "<NodeList ...>"
+			OMElement bemNodeListElement = modelElement.getFirstChildWithName(new QName(ns, "BemNodeList"));
+			if (!(bemNodeListElement == null)) {
+				Iterator<BemNode> nodeListIter = bemNodeListElement.getChildElements();
+				while (nodeListIter.hasNext()) {
+					OMElement isNode = (OMElement) nodeListIter.next();
+					// read each node
+					if (!(isNode == null) && (isNode.getLocalName().trim().equals("BemNode"))) {
+						bemNode = new BemNode();
+						bemNode.setLabel((isNode.getAttributeValue(new QName(null, "label"))).trim());
+						// Each node has "Coord" and "NodeValues" elements
+						// Read "<Coord ...>"
+						xmlElement = isNode.getFirstChildWithName(new QName(ns, "Coord"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							coord = new IPoint3d();
+							StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+							coord.setX(Double.parseDouble(stk.nextToken()));
+							coord.setY(Double.parseDouble(stk.nextToken()));
+							if (stk.hasMoreTokens()) {
+								coord.setZ(Double.parseDouble(stk.nextToken()));
+							}
+							bemNode.setPoint(coord);
+						} // end of Read "<Coord ...>"
+							// Read all the Node children
+						Iterator nodeValuesIter = isNode.getChildElements();
+						while (nodeValuesIter.hasNext()) {
+							OMElement bemNodeValuesElement = (OMElement) nodeValuesIter.next();
+							// read each NodeValues
+							if (!(bemNodeValuesElement == null) && (bemNodeValuesElement.getLocalName().trim().equals("BemNodeValues"))) {
+								// read the nodevalues: DOFLabels Restraints
+								// PreDisplacements Coefficients
+
+								// Read "<Internal ...>"
+								xmlElement = bemNodeValuesElement.getFirstChildWithName(new QName(ns, "Internal"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									bemNode.setInternal(Boolean.parseBoolean(text));
+								} // end of Read "<Internal ...>"
+								
+								// Read "<Angle ...>"
+								xmlElement = bemNodeValuesElement.getFirstChildWithName(new QName(ns, "Angle"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									bemNode.setAngle(Double.parseDouble(text));
+								} // end of Read "<Angle ...>"
+
+								// Read "<DOFLabels ...>"
+								xmlElement = bemNodeValuesElement.getFirstChildWithName(new QName(ns, "DOFLabels"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									StringPointValues spv = new StringPointValues();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										String s = stk.nextToken();
+										spv.addPointValue(s);
+									}
+									bemNode.setNodeValues(Node.DOF_LABELS, spv);
+								} // end of Read "<DOFLabels ...>"
+
+								// Read "<Restraints ...>"
+								xmlElement = bemNodeValuesElement.getFirstChildWithName(new QName(ns, "Restraints"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									BooleanPointValues bpv = new BooleanPointValues();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										if (stk.nextToken().toLowerCase().equals("true")) {
+											bpv.addPointValue(true);
+										} else {
+											bpv.addPointValue(false);
+										}
+									}
+									bemNode.setNodeValues(Node.RESTRAINTS, bpv);
+								} // end of Read "<Restraints ...>"
+
+								// Read "<Stiffness ...>"
+								xmlElement = bemNodeValuesElement.getFirstChildWithName(new QName(ns, this.getModel().getProblemDriver().getCoefficientCLabel()));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									DoublePointValues dpv = new DoublePointValues();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+									}
+									bemNode.setNodeValues(Node.COEFFICIENTS_C, dpv);
+								} // end of Read "<Stiffness ...>"
+
+								// Read "<Mass ...>"
+								xmlElement = bemNodeValuesElement.getFirstChildWithName(new QName(ns, this.getModel().getProblemDriver().getCoefficientALabel()));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									DoublePointValues dpv = new DoublePointValues();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+									}
+									bemNode.setNodeValues(Node.COEFFICIENTS_A, dpv);
+								} // end of Read "<Mass ...>"
+
+								// Read "<Damping ...>"
+								xmlElement = bemNodeValuesElement.getFirstChildWithName(new QName(ns, this.getModel().getProblemDriver().getCoefficientBLabel()));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									DoublePointValues dpv = new DoublePointValues();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+									}
+									bemNode.setNodeValues(Node.COEFFICIENTS_B, dpv);
+								} // end of Read "<Damping ...>"
+
+								// Read "<PreDisplacements ...>"
+								xmlElement = bemNodeValuesElement.getFirstChildWithName(new QName(ns, "Pre" + this.getModel().getProblemDriver().getStateVariableLabel()));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									DoublePointValues dpv = new DoublePointValues();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+									}
+									bemNode.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
+								} // end of Read "<PreDisplacements ...>"
+
+								// Read "<PreVelocities ...>"
+								xmlElement = bemNodeValuesElement.getFirstChildWithName(new QName(ns, "Pre" + this.getModel().getProblemDriver().getDerivedStateVariableLabel()));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									DoublePointValues dpv = new DoublePointValues();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+									}
+									bemNode.setNodeValues(Node.PRE_DERIVED_STATE_VARIABLE, dpv);
+								} // end of Read "<PreVelocities ...>"
+
+							} // end of Read "<NodeValues ...>
+						} // end of while (nodeValuesIter.hasNext())
+						
+						model.add(bemNode);
+					} // end of each node
+				} // end of node list
+			}
+		} catch (Exception e) {
+			System.out.println("Error fill BEM node list");
+		}
+
+	}
+	
 
 	/**
 	 * This method fill the nodes list.
@@ -5119,6 +5310,19 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									elmNode.getElementNodeValues().put(ElementNode.LIBERATIONS, bpv);
 								} // End of <Liberations>
 
+								// Read <TractionPrescribed>
+								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("TractionPrescribed"))) {
+									ElementNode elmNode = elm.getNode(elmNodeVal.getAttributeValue(new QName(null, "BemNode")).trim());
+									text = elmNodeVal.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									BooleanPointValues bpv = new BooleanPointValues();
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										bpv.addPointValue(Boolean.parseBoolean(stk.nextToken()));
+									}
+									elmNode.getElementNodeValues().put(ElementNode.TRACTION_PRESCRIBED, bpv);
+								} // End of <TractionPrescribed>
+								
 								// Read <ElmPreDisplacements>
 								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("ElmPreDisplacements"))) {
 									ElementNode elmNode = elm.getNode(elmNodeVal.getAttributeValue(new QName(null, "node")).trim());
@@ -6769,6 +6973,11 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		fillFileFromMaterial();
 		fillFileFromCrossSections();
 		fillFileFromNodesInputData();
+		if (model instanceof BemModel) {
+			fillFileFromBemNodesInputData();
+		} else {
+			fillFileFromNodesInputData();
+		}
 		fillFileFromElementsInputData();
 		fillFileFromLoadings();
 	}
@@ -6788,6 +6997,12 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		fillFileFromMaterial();
 		fillFileFromCrossSections();
 		fillFileFromNodesOutputData();
+		if (model instanceof BemModel) {
+			fillFileFromBemNodesOutputData();
+		} else {
+			fillFileFromNodesOutputData();
+		}
+		
 		fillFileFromElementsOutputData();
 		fillFileFromLoadings();
 	}
@@ -8583,6 +8798,140 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	/**
 	 * This Method fill a xml file with nodes output data.
 	 */
+	public void fillFileFromBemNodesInputData() {
+
+		try {
+			// Creating formator
+			DecimalFormat fmt = new DecimalFormat();
+			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+			fsym.setDecimalSeparator('.');
+			fmt.setDecimalFormatSymbols(fsym);
+
+			// All the objects which will be serializes are referenced here
+			BemNode bemNode;
+
+			// ***NODES TREE***
+
+			// Creating element "NodeList"
+			OMElement elmBemNodeList = fac.createOMElement("BemNodeList", "http://www.dees.ufmg.br", null);
+			elmModel.addChild(elmBemNodeList);
+
+			// Creating elements "Node"
+			ListIterator<Node> nodes = model.getNodesList().listIterator();
+			while (nodes.hasNext()) {
+				bemNode = (BemNode) nodes.next();
+				OMElement elmBemNode = fac.createOMElement("BemNode", "http://www.dees.ufmg.br", null);
+				elmBemNode.addAttribute("label", "" + bemNode.getLabel(), null);
+				elmBemNodeList.addChild(elmBemNode);
+
+				// Creating elements "Coord"
+				OMElement elmCoord = fac.createOMElement("Coord", "http://www.dees.ufmg.br", null);
+				fmt.applyPattern("###0.000");
+				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getPoint().getX()))));
+				elmCoord.addChild(fac.createOMText(" "));
+				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getPoint().getY()))));
+				elmCoord.addChild(fac.createOMText(" "));
+				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getPoint().getZ()))));
+				elmBemNode.addChild(elmCoord);
+
+				// Creating element "NodeValues"
+				OMElement elmBemNodeValues = fac.createOMElement("BemNodeValues", "http://www.dees.ufmg.br", null);
+				elmBemNode.addChild(elmBemNodeValues);
+				
+				// Creating elements "Internal"
+				OMElement elmInternal = fac.createOMElement("Internal", "http://www.dees.ufmg.br", null);
+				elmInternal.addChild(fac.createOMText(String.valueOf(bemNode.isInternal())));
+				elmBemNodeValues.addChild(elmInternal);
+				
+				// Creating elements "Restraints"
+				if (bemNode.nodeValuesContainsKey(Node.RESTRAINTS)) {
+					OMElement elmRestraints = fac.createOMElement("Restraints", "http://www.dees.ufmg.br", null);
+					for (int i = 0; i < bemNode.getNumberOfDegreesOfFreedom(); i++) {
+						elmRestraints.addChild(fac.createOMText(String.valueOf(bemNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i))));
+						if (i != bemNode.getNumberOfDegreesOfFreedom() - 1) {
+							elmRestraints.addChild(fac.createOMText(" "));
+						}
+					}
+					elmBemNodeValues.addChild(elmRestraints);
+				}
+
+				// Creating element "Stiffness"
+				if (bemNode.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+					OMElement elmMySpring = fac.createOMElement(this.getModel().getProblemDriver().getCoefficientCLabel(), "http://www.dees.ufmg.br", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < bemNode.getNumberOfDegreesOfFreedom(); i++) {
+						elmMySpring.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i)))));
+						if (i != bemNode.getNumberOfDegreesOfFreedom() - 1) {
+							elmMySpring.addChild(fac.createOMText(" "));
+						}
+					}
+					elmBemNodeValues.addChild(elmMySpring);
+				}
+
+				// Creating element "Mass"
+				if (bemNode.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+					OMElement elmMyMass = fac.createOMElement(this.getModel().getProblemDriver().getCoefficientALabel(), "http://www.dees.ufmg.br", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < bemNode.getNumberOfDegreesOfFreedom(); i++) {
+						elmMyMass.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getNodeValues(Node.COEFFICIENTS_A).getDoublePointValue(i)))));
+						if (i != bemNode.getNumberOfDegreesOfFreedom() - 1) {
+							elmMyMass.addChild(fac.createOMText(" "));
+						}
+					}
+					elmBemNodeValues.addChild(elmMyMass);
+				}
+
+				// Creating element "Damping"
+				if (bemNode.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+					OMElement elmMyDamping = fac.createOMElement(this.getModel().getProblemDriver().getCoefficientBLabel(), "http://www.dees.ufmg.br", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < bemNode.getNumberOfDegreesOfFreedom(); i++) {
+						elmMyDamping.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getNodeValues(Node.COEFFICIENTS_B).getDoublePointValue(i)))));
+						if (i != bemNode.getNumberOfDegreesOfFreedom() - 1) {
+							elmMyDamping.addChild(fac.createOMText(" "));
+						}
+					}
+					elmBemNodeValues.addChild(elmMyDamping);
+				}
+
+				// Creating elements "PreDisplacement"
+				if (bemNode.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+					OMElement elmPreDisplacements = fac.createOMElement("Pre" + this.getModel().getProblemDriver().getStateVariableLabel(), "http://www.dees.ufmg.br", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < bemNode.getNumberOfDegreesOfFreedom(); i++) {
+						elmPreDisplacements.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i)))));
+						if (i != bemNode.getNumberOfDegreesOfFreedom() - 1) {
+							elmPreDisplacements.addChild(fac.createOMText(" "));
+						}
+					}
+					elmBemNodeValues.addChild(elmPreDisplacements);
+				}
+
+				// Creating elements "PreVelocities"
+				if (bemNode.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
+					OMElement elmPreVelocities = fac.createOMElement("Pre" + this.getModel().getProblemDriver().getDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < bemNode.getNumberOfDegreesOfFreedom(); i++) {
+						elmPreVelocities.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getNodeValues(Node.PRE_DERIVED_STATE_VARIABLE).getDoublePointValue(i)))));
+						if (i != bemNode.getNumberOfDegreesOfFreedom() - 1) {
+							elmPreVelocities.addChild(fac.createOMText(" "));
+						}
+					}
+					elmBemNodeValues.addChild(elmPreVelocities);
+				}
+
+			} // End of creating element "Node"
+
+			docOutput = root;
+
+		} catch (Exception e) {
+			System.out.println("Error fill file from nodes input data!");
+		}
+	}
+	
+	/**
+	 * This Method fill a xml file with nodes output data.
+	 */
 	public void fillFileFromNodesOutputData() {
 
 		try {
@@ -8782,6 +9131,214 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		}
 
 	}
+	
+	/**
+	 * This Method fill a xml file with nodes output data.
+	 */
+	public void fillFileFromBemNodesOutputData() {
+
+		try {
+			// Creating formator
+			DecimalFormat fmt = new DecimalFormat();
+			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+			fsym.setDecimalSeparator('.');
+			fmt.setDecimalFormatSymbols(fsym);
+
+			// All the objects which will be serializes are referenced here
+			BemNode bemNode;
+
+			// ***NODES TREE***
+
+			// Creating element "NodeList"
+			OMElement elmNodeList = fac.createOMElement("BemNodeList", "http://www.dees.ufmg.br", null);
+			elmModel.addChild(elmNodeList);
+
+			// Creating elements "Node"
+			ListIterator<Node> nodes = model.getNodesList().listIterator();
+			while (nodes.hasNext()) {
+				bemNode = (BemNode)nodes.next();
+				OMElement elmBemNode = fac.createOMElement("BemNode", "http://www.dees.ufmg.br", null);
+				elmBemNode.addAttribute("label", "" + bemNode.getLabel(), null);
+				elmNodeList.addChild(elmBemNode);
+
+				// Creating elements "Coord"
+				OMElement elmCoord = fac.createOMElement("Coord", "http://www.dees.ufmg.br", null);
+				fmt.applyPattern("###0.000");
+				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getPoint().getX()))));
+				elmCoord.addChild(fac.createOMText(" "));
+				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getPoint().getY()))));
+				elmCoord.addChild(fac.createOMText(" "));
+				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getPoint().getZ()))));
+				elmBemNode.addChild(elmCoord);
+
+				// Creating element "NodeValues"
+				OMElement elmBemNodeValues = fac.createOMElement("BemNodeValues", "http://www.dees.ufmg.br", null);
+				elmBemNode.addChild(elmBemNodeValues);
+
+				// Creating elements "Internal"
+				OMElement elmInternal = fac.createOMElement("Internal", "http://www.dees.ufmg.br", null);
+				elmInternal.addChild(fac.createOMText(String.valueOf(bemNode.isInternal())));
+				elmBemNodeValues.addChild(elmInternal);
+				
+				// Creating elements "Angle"
+				if (bemNode.getAngle() != 0) {
+					OMElement elmAngle = fac.createOMElement("Angle", "http://www.dees.ufmg.br", null);
+					elmAngle.addChild(fac.createOMText(String.valueOf(bemNode.getAngle())));
+					elmBemNodeValues.addChild(elmAngle);
+				}
+
+				// Creating elements "Labels"
+				if (bemNode.nodeValuesContainsKey(Node.DOF_LABELS)) {
+					OMElement elmLabels = fac.createOMElement("DOFLabels", "http://www.dees.ufmg.br", null);
+					for (int i = 0; i < bemNode.getNumberOfDegreesOfFreedom(); i++) {
+						elmLabels.addChild(fac.createOMText(String.valueOf(bemNode.getNodeValues(Node.DOF_LABELS).getStringPointValue(i))));
+						if (i != bemNode.getNumberOfDegreesOfFreedom() - 1) {
+							elmLabels.addChild(fac.createOMText(" "));
+						}
+					}
+					elmBemNodeValues.addChild(elmLabels);
+				}
+
+				// Creating elements "Restraints"
+				if (bemNode.nodeValuesContainsKey(Node.RESTRAINTS)) {
+					OMElement elmRestraints = fac.createOMElement("Restraints", "http://www.dees.ufmg.br", null);
+					for (int i = 0; i < bemNode.getNumberOfDegreesOfFreedom(); i++) {
+						elmRestraints.addChild(fac.createOMText(String.valueOf(bemNode.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i))));
+						if (i != bemNode.getNumberOfDegreesOfFreedom() - 1) {
+							elmRestraints.addChild(fac.createOMText(" "));
+						}
+					}
+					elmBemNodeValues.addChild(elmRestraints);
+				}
+
+				// Creating element "Stiffness"
+				if (bemNode.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+					OMElement elmMySpring = fac.createOMElement(this.getModel().getProblemDriver().getCoefficientCLabel(), "http://www.dees.ufmg.br", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < bemNode.getNumberOfDegreesOfFreedom(); i++) {
+						elmMySpring.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i)))));
+						if (i != bemNode.getNumberOfDegreesOfFreedom() - 1) {
+							elmMySpring.addChild(fac.createOMText(" "));
+						}
+					}
+					elmBemNodeValues.addChild(elmMySpring);
+				}
+
+				// Creating element "Mass"
+				if (bemNode.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+					OMElement elmMyMass = fac.createOMElement(this.getModel().getProblemDriver().getCoefficientALabel(), "http://www.dees.ufmg.br", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < bemNode.getNumberOfDegreesOfFreedom(); i++) {
+						elmMyMass.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getNodeValues(Node.COEFFICIENTS_A).getDoublePointValue(i)))));
+						if (i != bemNode.getNumberOfDegreesOfFreedom() - 1) {
+							elmMyMass.addChild(fac.createOMText(" "));
+						}
+					}
+					elmBemNodeValues.addChild(elmMyMass);
+				}
+
+				// Creating element "Damping"
+				if (bemNode.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+					OMElement elmMyDamping = fac.createOMElement(this.getModel().getProblemDriver().getCoefficientBLabel(), "http://www.dees.ufmg.br", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < bemNode.getNumberOfDegreesOfFreedom(); i++) {
+						elmMyDamping.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getNodeValues(Node.COEFFICIENTS_B).getDoublePointValue(i)))));
+						if (i != bemNode.getNumberOfDegreesOfFreedom() - 1) {
+							elmMyDamping.addChild(fac.createOMText(" "));
+						}
+					}
+					elmBemNodeValues.addChild(elmMyDamping);
+				}
+
+				// Creating elements "PreDisplacement"
+				if (bemNode.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+					OMElement elmPreDisplacements = fac.createOMElement("Pre" + this.getModel().getProblemDriver().getStateVariableLabel(), "http://www.dees.ufmg.br", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < bemNode.getNumberOfDegreesOfFreedom(); i++) {
+						elmPreDisplacements.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i)))));
+						if (i != bemNode.getNumberOfDegreesOfFreedom() - 1) {
+							elmPreDisplacements.addChild(fac.createOMText(" "));
+						}
+					}
+					elmBemNodeValues.addChild(elmPreDisplacements);
+				}
+
+				// Creating elements "PreVelocities"
+				if (bemNode.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
+					OMElement elmPreVelocities = fac.createOMElement("Pre" + this.getModel().getProblemDriver().getDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < bemNode.getNumberOfDegreesOfFreedom(); i++) {
+						elmPreVelocities.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getNodeValues(Node.PRE_DERIVED_STATE_VARIABLE).getDoublePointValue(i)))));
+						if (i != bemNode.getNumberOfDegreesOfFreedom() - 1) {
+							elmPreVelocities.addChild(fac.createOMText(" "));
+						}
+					}
+					elmBemNodeValues.addChild(elmPreVelocities);
+				}
+
+				// Creating elements "Displacements"
+				if (bemNode.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
+					OMElement elmDisplacements = fac.createOMElement(this.getModel().getProblemDriver().getStateVariableLabel(), "http://www.dees.ufmg.br", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < bemNode.getNumberOfDegreesOfFreedom(); i++) {
+						elmDisplacements.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i)))));
+						if (i != bemNode.getNumberOfDegreesOfFreedom() - 1) {
+							elmDisplacements.addChild(fac.createOMText(" "));
+						}
+					}
+					elmBemNodeValues.addChild(elmDisplacements);
+				}
+
+				// Creating elements "Velocities"
+				if (bemNode.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+					OMElement elmVelocities = fac.createOMElement(this.getModel().getProblemDriver().getDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < bemNode.getNumberOfDegreesOfFreedom(); i++) {
+						elmVelocities.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getNodeValues(Node.DERIVED_STATE_VARIABLE).getDoublePointValue(i)))));
+						if (i != bemNode.getNumberOfDegreesOfFreedom() - 1) {
+							elmVelocities.addChild(fac.createOMText(" "));
+						}
+					}
+					elmBemNodeValues.addChild(elmVelocities);
+				}
+
+				// Creating elements "Accelerations"
+				if (bemNode.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+					OMElement elmAccelerations = fac.createOMElement(this.getModel().getProblemDriver().getSecondDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < bemNode.getNumberOfDegreesOfFreedom(); i++) {
+						DoublePointValues dpv = (DoublePointValues) bemNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE);
+						elmAccelerations.addChild(fac.createOMText(String.valueOf(fmt.format(dpv.getDoublePointValue(i)))));
+						if (i != bemNode.getNumberOfDegreesOfFreedom() - 1) {
+							elmAccelerations.addChild(fac.createOMText(" "));
+						}
+					}
+					elmBemNodeValues.addChild(elmAccelerations);
+				}
+
+				if (!(solution instanceof ModalVibration)) {
+					// Creating elements "Reactions"
+					if (bemNode.nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
+						OMElement elmReactions = fac.createOMElement(this.getModel().getProblemDriver().getUnknownDualVariableLabel(), "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("0.000E00");
+						for (int i = 0; i < bemNode.getNumberOfDegreesOfFreedom(); i++) {
+							elmReactions.addChild(fac.createOMText(String.valueOf(fmt.format(bemNode.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).getDoublePointValue(i)))));
+							if (i != bemNode.getNumberOfDegreesOfFreedom() - 1) {
+								elmReactions.addChild(fac.createOMText(" "));
+							}
+						}
+						elmBemNodeValues.addChild(elmReactions);
+					}
+				}
+			} // End of creating element "Node"
+
+			docOutput = root;
+
+		} catch (Exception e) {
+			System.out.println("Error fill file from nodes output data!");
+		}
+
+	}
 
 	/**
 	 * This Method fill a xml file with nodes output data.
@@ -8878,6 +9435,21 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmNodeValues.addChild(elmLiberations);
 					}
 
+					// Creating element "TractionPrescribed"
+					if (en.elementNodeValuesContainsKey(ElementNode.TRACTION_PRESCRIBED)) {
+						existsElementNodeValues = true;
+						OMElement elmTractionPrescribed = fac.createOMElement("TractionPrescribed", null);
+						elmTractionPrescribed.addAttribute("BemNode", "" + en.getLabel(), null);
+						PointValues pv = en.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED);
+						for (int i = 0; i < pv.getSize(); i++) {
+							elmTractionPrescribed.addChild(fac.createOMText(String.valueOf(pv.getBooleanPointValue(i))));
+							if (i != pv.getSize() - 1) {
+								elmTractionPrescribed.addChild(fac.createOMText(" "));
+							}
+						}
+						elmNodeValues.addChild(elmTractionPrescribed);
+					}
+					
 					// Creating element "ElmPreDisplacements"
 					if (en.elementNodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
 						existsElementNodeValues = true;
@@ -9151,6 +9723,21 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							}
 						}
 						elmNodeValues.addChild(elmLiberations);
+					}
+					
+					// Creating element "TractionPrescribed"
+					if (en.elementNodeValuesContainsKey(ElementNode.TRACTION_PRESCRIBED)) {
+						existsElementNodeValues = true;
+						OMElement elmTractionPrescribed = fac.createOMElement("TractionPrescribed", "http://www.dees.ufmg.br", null);
+						elmTractionPrescribed.addAttribute("BemNode", "" + en.getLabel(), null);
+						PointValues pv = en.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED);
+						for (int i = 0; i < pv.getSize(); i++) {
+							elmTractionPrescribed.addChild(fac.createOMText(String.valueOf(pv.getBooleanPointValue(i))));
+							if (i != pv.getSize() - 1) {
+								elmTractionPrescribed.addChild(fac.createOMText(" "));
+							}
+						}
+						elmNodeValues.addChild(elmTractionPrescribed);
 					}
 
 					// Creating element "ElmPreDisplacements"
