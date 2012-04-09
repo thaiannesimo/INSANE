@@ -37,6 +37,11 @@ import br.ufmg.dees.insane.model.femModel.generalValue.ElementLineValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementVolumeValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.InitialEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementVolumeLoad;
+import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
@@ -45,6 +50,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.loads.LoadCase;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
+import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.values.PointValue;
@@ -632,6 +638,130 @@ public class GFemAssembler extends FemAssembler {
 				}
 				node.getNodeValues(Node.UNKNOWN_DUAL_VARIABLE).setPointValueAsDouble(tempStateVariable);
 			}
+		}
+	}
+	
+	/** {@inheritDoc} */
+	public void addLoading(LoadCombination lc) {
+		this.addLoading(lc, 0.0);
+	}
+
+	/** {@inheritDoc} */
+	public void addLoading(LoadCombination lc, double time) {
+		this.initLoading();
+
+		Iterator<LoadCase> iterator = lc.getLoadCasesList().iterator();
+		while (iterator.hasNext()) {
+			LoadCase lcase = iterator.next();
+
+			//Setting nodal loads
+			HashMap<Node, PointValues> lmap = this.getModel().getLoading(lcase.getLabel()).getNodalValues();
+			Set<Node> keys = lmap.keySet();
+			Iterator<Node> iter = keys.iterator();
+			while (iter.hasNext()) {
+				Node node = iter.next();
+				int dof = node.getNumberOfDegreesOfFreedom();
+				DoublePointValues dpv = new DoublePointValues((DoublePointValues) lmap.get(node));
+				dpv.scale(lcase.getValue(time));
+				DoublePointValues dpvEnrich = new DoublePointValues();
+				for (int j = 0; j < dpv.getSize(); j++) {
+					dpvEnrich.setPointValueAsDouble(j, dpv.getDoublePointValue(j));
+				}
+				for (int i = dpv.getSize(); i < dof; i++) {
+					dpvEnrich.setPointValueAsDouble(i, 0.0);
+				}
+				node.addNodeValues(Node.DUAL_VARIABLE, dpvEnrich);
+			}
+
+			//Setting initial equivalent nodal loads
+			ArrayList<InitialEquivalentNodalLoad> iniEqList = this.getModel().getLoading(lcase.getLabel()).getIniEqNodalLoad();
+			Iterator<InitialEquivalentNodalLoad> iniEqIter = iniEqList.iterator();
+			while (iniEqIter.hasNext()) {
+				InitialEquivalentNodalLoad ienl = iniEqIter.next();
+				Element elm = ienl.getElement();
+				ElementNode elmNode = elm.getNode(ienl.getNodeLabel());
+				DoublePointValues dpv = new DoublePointValues(ienl.getLoads());
+				dpv.scale(lcase.getValue(time));
+				elmNode.getElementNodeValues().put(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE, dpv);
+			}
+
+			//Setting element point loads
+			HashMap<Element, ArrayList<PointLoad>> plmap = this.getModel().getLoading(lcase.getLabel()).getElmPointLoads();
+			Set<Element> elmKeys = plmap.keySet();
+			Iterator<Element> elmIter = elmKeys.iterator();
+			while (elmIter.hasNext()) {
+				Element elm = elmIter.next();
+				ArrayList<PointLoad> plList = plmap.get(elm);
+				ListIterator<PointLoad> plIter = plList.listIterator();
+				while (plIter.hasNext()) {
+					PointLoad pl = new PointLoad(plIter.next());
+					pl.scale(lcase.getValue(time));
+				}
+				elm.getElementValues().put(Element.POINT_DUAL_VARIABLE, plList);
+			}
+
+			//Setting element line loads
+			HashMap<Element, ArrayList<ElementLoad>> elmap = this.getModel().getLoading(lcase.getLabel()).getElmLineLoads();
+			Set<Element> elmLineKeys = elmap.keySet();
+			Iterator<Element> elmLineIter = elmLineKeys.iterator();
+			while (elmLineIter.hasNext()) {
+				Element elm = elmLineIter.next();
+				ArrayList<ElementLoad> elList = elmap.get(elm);
+				ListIterator<ElementLoad> elIter = elList.listIterator();
+				ArrayList<ElementLoad> elLineList = new ArrayList<ElementLoad>();
+				while (elIter.hasNext()) {
+					ElementLineLoad el = new ElementLineLoad(elIter.next());
+					el.scale(lcase.getValue(time));
+					elLineList.add(el);
+				}
+				elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elLineList);
+			}
+
+			//Setting element area loads
+			HashMap<Element, ArrayList<ElementLoad>> eamap = this.getModel().getLoading(lcase.getLabel()).getElmAreaLoads();
+			Set<Element> elmAreaKeys = eamap.keySet();
+			Iterator<Element> elmAreaIter = elmAreaKeys.iterator();
+			while (elmAreaIter.hasNext()) {
+				Element elm = elmAreaIter.next();
+				ArrayList<ElementLoad> elList = eamap.get(elm);
+				ListIterator<ElementLoad> elIter = elList.listIterator();
+				ArrayList<ElementLoad> elAreaList = new ArrayList<ElementLoad>();
+				while (elIter.hasNext()) {
+					ElementAreaLoad el = new ElementAreaLoad(elIter.next());
+					el.scale(lcase.getValue(time));
+					elAreaList.add(el);
+				}
+				elm.getElementValues().put(Element.AREA_DUAL_VARIABLE, elAreaList);
+			}
+
+			//Setting element volume loads
+			HashMap<Element, ArrayList<ElementLoad>> evmap = this.getModel().getLoading(lcase.getLabel()).getElmVolumeLoads();
+			Set<Element> elmVolumeKeys = evmap.keySet();
+			Iterator<Element> elmVolumeIter = elmVolumeKeys.iterator();
+			while (elmVolumeIter.hasNext()) {
+				Element elm = elmVolumeIter.next();
+				ArrayList<ElementLoad> elList = evmap.get(elm);
+				ListIterator<ElementLoad> elIter = elList.listIterator();
+				ArrayList<ElementLoad> elVolumeList = new ArrayList<ElementLoad>();
+				while (elIter.hasNext()) {
+					ElementVolumeLoad el = new ElementVolumeLoad(elIter.next());
+					el.scale(lcase.getValue(time));
+					elVolumeList.add(el);
+				}
+				elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE, elVolumeList);
+			}
+
+			//Setting thermal loads
+			HashMap<Element, DoublePointValues> tlmap = this.getModel().getLoading(lcase.getLabel()).getThermalLoads();
+			Set<Element> tlKeys = tlmap.keySet();
+			Iterator<Element> tlIter = tlKeys.iterator();
+			while (tlIter.hasNext()) {
+				Element elm = tlIter.next();
+				DoublePointValues dpv = new DoublePointValues(tlmap.get(elm));
+				dpv.scale(lcase.getValue(time));
+				elm.getElementValues().put(Element.TEMPERATURE_VARIATION, dpv);
+			}
+
 		}
 	}
 	

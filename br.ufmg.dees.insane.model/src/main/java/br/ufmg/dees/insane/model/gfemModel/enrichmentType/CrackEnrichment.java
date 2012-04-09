@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.gfemModel.enrichmentType;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.analysisModel.GFemPlaneStrain;
 import br.ufmg.dees.insane.analysisModel.GFemPlaneStress;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -75,9 +76,9 @@ public class CrackEnrichment extends EnrichmentType {
 		if(localElement.getAnalysisModel() instanceof GFemPlaneStress){
 			k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"))/(1+localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
 		} 
-//		else if(localElement.getAnalysisModel() instanceof GfemPlaneStrain){	
-//			double k = 3 - 4*localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
-//		}
+		else if(localElement.getAnalysisModel() instanceof GFemPlaneStrain){	
+			k = 3 - 4*localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
+		}
 		
 		double cost = Math.cos(this.theta_0);
 		double sent = Math.sin(this.theta_0);
@@ -156,10 +157,10 @@ public class CrackEnrichment extends EnrichmentType {
 		if(localElement.getAnalysisModel() instanceof GFemPlaneStress){
 			k = (3 - localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"))/(1+localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON"));
 		} 
-//		else if(localElement.getAnalysisModel() instanceof GfemPlaneStrain){	
-//			double k = 3 - 4*localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
-//		}
-
+		else if(localElement.getAnalysisModel() instanceof GFemPlaneStrain){	
+			k = 3 - 4*localElement.getDegenerations().get(0).getMaterial().getMaterialValues("POISSON");
+		}
+		
 		double sent = Math.sin(this.theta_0);
 		double cost = Math.cos(this.theta_0);
 		
@@ -312,7 +313,7 @@ public class CrackEnrichment extends EnrichmentType {
 			
 		// em Y 
 			ArrayList<Double> yDerivedMult2 = new ArrayList<Double>();
-			dPHIdy = dPHIeps_deps*Math.pow(sent, 2)+dPHIeta_deta*Math.pow(cost, 2)+dPHIeps_deta+dPHIeta_deps*sent*cost;
+			dPHIdy = dPHIeps_deps*Math.pow(sent, 2)+dPHIeta_deta*Math.pow(cost, 2)+(dPHIeps_deta+dPHIeta_deps)*sent*cost;
 			PHI_i = PHI_i_eps*sent   + PHI_i_eta * cost;
 			if (PHI_i != 0) {
 				dPHIdy = dPHIdy / PHI_i; // ! Normalizando e zerando no ponto x_i,y_i

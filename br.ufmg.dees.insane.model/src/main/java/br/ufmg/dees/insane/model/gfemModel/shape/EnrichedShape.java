@@ -177,7 +177,11 @@ public class EnrichedShape extends Shape implements Serializable {
 				ArrayList<ArrayList<Double>> nodalParcialMultipliers = new ArrayList<ArrayList<Double>>();
 				if (enrichmentArray.get(contEnrich) instanceof PolynomialEnrichment) {
 					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
-				} else {
+				} 
+				else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment) {
+					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+				}
+				else {
 //					nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 					
 					// Getting the local enricher from current node 
@@ -701,18 +705,18 @@ public class EnrichedShape extends Shape implements Serializable {
 		IMatrix cN = e.getLocalCartesianNodalCoordsMatrix();
 		IVector originalShapeFunction = originalShape.getShapeFunction(g, cN);
 		IVector nCgC = e.getCartesianPointCoords(g);
+		IMatrix puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(g, cN);
 		
 		if (((GFemElement) elementSon).isStep3()) {
 			nCgC = elementSon.getCartesianPointCoords(g);
 			//find global coordinate in local coordinate from father element --> to get the pu
 			double[] natCoordInGlobalElement = e.getNaturalCoords(new IPoint3d(nCgC.getElement(0), nCgC.getElement(1), nCgC.getElement(2))).getCoords();
 			originalShapeFunction = originalShape.getShapeFunction(natCoordInGlobalElement, cN);
+			puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(natCoordInGlobalElement, cN);
 		}
 		
 		int problemDimension = cN.getNumCol();
-		
 		ArrayList<ElementNode> incidence = e.getIncidence(); 
-		IMatrix puLocalDerivedShapeFunction = originalShape.getDerivedShapeFunction(g, cN); 
 		
 		//calculing jacobian
 		int jacobianNumRows = puLocalDerivedShapeFunction.getNumRow();
@@ -822,6 +826,11 @@ public class EnrichedShape extends Shape implements Serializable {
 					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
 					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
 					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode));
+				} else if (enrichmentArray.get(contEnrich) instanceof CrackEnrichment) {
+					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+					yDevMultipliers = enrichmentArray.get(contEnrich).getYDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
+					zDevMultipliers = enrichmentArray.get(contEnrich).getZDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);	
 				} else {
 //					multipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
 //					xDevMultipliers = enrichmentArray.get(contEnrich).getXDerivedEnrichmentMultipliers(nCgC, incidence.get(contNode), elementSon);
@@ -945,38 +954,40 @@ public class EnrichedShape extends Shape implements Serializable {
 			if (problemDimension == 2 && nodalTotalXDevMultipliers.size() > 0 && nodalTotalYDevMultipliers.size() > 0) {
 				for (int countMultiplier = 0; countMultiplier < nodalTotalXDevMultipliers.get(0).size(); countMultiplier++) {
 					//test
-					//double a = originalShapeFunction.getElement(contNode);
-					//double b = nodalTotalXDevMultipliers.get(0).get(countMultiplier);
-					//double c = puGlobalDerivedShapeFunction.getElement(0, contNode);
-					//double d = nodalTotalMultipliers.get(0).get(countMultiplier);
-					//
-					double nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(0).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
+					double a = originalShapeFunction.getElement(contNode);     			//Nu
+					double b = nodalTotalXDevMultipliers.get(0).get(countMultiplier);	//u,x
+					double c = puGlobalDerivedShapeFunction.getElement(0, contNode);	//Nu,x
+					double d = nodalTotalMultipliers.get(0).get(countMultiplier);		//u
+					//double nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(0).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
+					double nextXDevShapeValue = (a * b) + (c * d);
 					
 					//test
-					//a = originalShapeFunction.getElement(contNode);
-					//b = nodalTotalYDevMultipliers.get(0).get(countMultiplier);
-					//c = puGlobalDerivedShapeFunction.getElement(1, contNode);
-					//d = nodalTotalMultipliers.get(1).get(countMultiplier);
-					//
-					double nextYDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalYDevMultipliers.get(0).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(1, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
+					a = originalShapeFunction.getElement(contNode);						//Nu
+					b = nodalTotalYDevMultipliers.get(0).get(countMultiplier);			//u,y
+					c = puGlobalDerivedShapeFunction.getElement(1, contNode);			//Nu,y
+					d = nodalTotalMultipliers.get(0).get(countMultiplier);				//u
+					//double nextYDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalYDevMultipliers.get(0).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(1, contNode) * nodalTotalMultipliers.get(0).get(countMultiplier));
+					double nextYDevShapeValue = (a * b) + (c * d);
+					
 					newXDerivedShapeFunction0.add(nextXDevShapeValue);
 					newYDerivedShapeFunction0.add(nextYDevShapeValue);
 					
 					//test
-					//a = originalShapeFunction.getElement(contNode);
-					//b = nodalTotalXDevMultipliers.get(1).get(countMultiplier);
-					//c = puGlobalDerivedShapeFunction.getElement(0, contNode);
-					//d = nodalTotalMultipliers.get(0).get(countMultiplier);
-					//
-					nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(1).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(1).get(countMultiplier));
+					a = originalShapeFunction.getElement(contNode);						//Nv
+					b = nodalTotalXDevMultipliers.get(1).get(countMultiplier);			//v,x
+					c = puGlobalDerivedShapeFunction.getElement(0, contNode);			//Nv,x
+					d = nodalTotalMultipliers.get(1).get(countMultiplier);				//v
+					//nextXDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalXDevMultipliers.get(1).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(0, contNode) * nodalTotalMultipliers.get(1).get(countMultiplier));
+					nextXDevShapeValue = (a * b) + (c * d);
 					
 					//test
-					//a = originalShapeFunction.getElement(contNode);
-					//b = nodalTotalYDevMultipliers.get(1).get(countMultiplier);
-					//c = puGlobalDerivedShapeFunction.getElement(1, contNode);
-					//d = nodalTotalMultipliers.get(1).get(countMultiplier);
-					//
-					nextYDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalYDevMultipliers.get(1).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(1, contNode) * nodalTotalMultipliers.get(1).get(countMultiplier));
+					a = originalShapeFunction.getElement(contNode);						//Nv
+					b = nodalTotalYDevMultipliers.get(1).get(countMultiplier);			//v,y
+					c = puGlobalDerivedShapeFunction.getElement(1, contNode);			//Nv,y
+					d = nodalTotalMultipliers.get(1).get(countMultiplier);				//v
+					//nextYDevShapeValue = (originalShapeFunction.getElement(contNode) * nodalTotalYDevMultipliers.get(1).get(countMultiplier)) + (puGlobalDerivedShapeFunction.getElement(1, contNode) * nodalTotalMultipliers.get(1).get(countMultiplier));
+					nextYDevShapeValue = (a * b) + (c * d);
+					
 					newXDerivedShapeFunction1.add(nextXDevShapeValue);
 					newYDerivedShapeFunction1.add(nextYDevShapeValue);
 				}

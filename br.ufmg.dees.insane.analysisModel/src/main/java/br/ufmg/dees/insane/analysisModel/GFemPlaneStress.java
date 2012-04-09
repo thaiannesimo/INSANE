@@ -62,10 +62,10 @@ public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
 		int problemDimension = c.getNumCol();
 		if (problemDimension == 2) {
 			for (int i = 0; i < nGL; i++) {
-				b.setElement(0, (2 * i), dG.getElement(0, i)); // du/dx
-				b.setElement(1, ((2 * i) + 1), dG.getElement(3, i));
-				b.setElement(2, (2 * i), dG.getElement(2, i));
-				b.setElement(2, ((2 * i) + 1), dG.getElement(1, i));
+				b.setElement(0, (2 * i), dG.getElement(0, i));          // du/dx
+				b.setElement(1, ((2 * i) + 1), dG.getElement(3, i));	// dv/dy
+				b.setElement(2, (2 * i), dG.getElement(2, i));			// du/dy	
+				b.setElement(2, ((2 * i) + 1), dG.getElement(1, i));	// dv/dx
 			}
 		} else {
 			for (int i = 0; i < nGL; i++) {

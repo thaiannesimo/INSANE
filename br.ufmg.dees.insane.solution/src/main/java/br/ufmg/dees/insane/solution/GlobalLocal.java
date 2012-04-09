@@ -64,12 +64,15 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.L2;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.GlobalLocalEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
@@ -355,7 +358,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 				//test
 //				if(j==0){
 //				double[] g = {0, 0};
-//				Element abc = localAssembler.getModel().getElement("E5");
+//				Element abc = localAssembler.getModel().getElement("E3");
 //				double[] nodalDisplacementOnDouble = abc.getStateVariables();
 //				IMatrix nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
 //				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
@@ -586,10 +589,18 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			
 			//test
 			//setando em coordenadas globais
-			double[] a = {-0.339981, -0.339981, 0};
+			//double[] a = {-0.339981, -0.339981, 0};
+			//double[] a = {0.3333333, 0.3333333, 0};
+			//double[] a = {0.09157621351, 0.09157621351, 0.81684757};
+			double[] a = {0, 0, 1};
 			
-			GFemElement e1 = ((GFemElement) globalAssembler.getModel().getElement("E1"));
+			GFemElement e1 = ((GFemElement) globalAssembler.getModel().getElement("E5"));
 			Element e2 = ((ArrayList<Element>) e1.getElementValues("LOCAL_ELEMENTS")).get(0); //elemento local em que a coordenada está inserida
+			
+			//aqui eu forneco coordenadas globais e recebo local 
+			//double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1))).getCoords();
+			//aqui eu recebo local
+			
 			IVector abc = e1.getPointInternalVariables(a, e2);
 			System.out.println(abc);
 			
@@ -1133,34 +1144,34 @@ public void eraseGFemGlobalDofs(){
 		newDofLabel1.addPointValue("dy");
 		this.getAssembler().getModel().getNodesList().get(1).setNodeValues(Node.DOF_LABELS, newDofLabel1);
 		BooleanPointValues newRestraints1 = new BooleanPointValues();
-		newRestraints1.addPointValue(true);
+		newRestraints1.addPointValue(false);
 		newRestraints1.addPointValue(false);
 		this.getAssembler().getModel().getNodesList().get(1).setNodeValues(Node.RESTRAINTS, newRestraints1);
 		ArrayList<EnrichmentType> newEnrichmentArray1 = new ArrayList<EnrichmentType>();
 		this.getAssembler().getModel().getNodesList().get(1).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray1);
 		
-//		StringPointValues newDofLabel2 = new StringPointValues();
-//		newDofLabel2.addPointValue("dx");
-//		newDofLabel2.addPointValue("dy");
-//		this.getAssembler().getModel().getNodesList().get(2).setNodeValues(Node.DOF_LABELS, newDofLabel2);
-//		BooleanPointValues newRestraints2 = new BooleanPointValues();
-//		newRestraints2.addPointValue(true);
-//		newRestraints2.addPointValue(false);
-//		this.getAssembler().getModel().getNodesList().get(2).setNodeValues(Node.RESTRAINTS, newRestraints2);
-//		ArrayList<EnrichmentType> newEnrichmentArray2 = new ArrayList<EnrichmentType>();
-//		this.getAssembler().getModel().getNodesList().get(2).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray2);
-//		
-//		StringPointValues newDofLabel3 = new StringPointValues();
-//		newDofLabel3.addPointValue("dx");
-//		newDofLabel3.addPointValue("dy");
-//		this.getAssembler().getModel().getNodesList().get(3).setNodeValues(Node.DOF_LABELS, newDofLabel3);
-//		BooleanPointValues newRestraints3 = new BooleanPointValues();
-//		newRestraints3.addPointValue(false);
-//		newRestraints3.addPointValue(false);
-//		this.getAssembler().getModel().getNodesList().get(3).setNodeValues(Node.RESTRAINTS, newRestraints3);
-//		ArrayList<EnrichmentType> newEnrichmentArray3 = new ArrayList<EnrichmentType>();
-//		this.getAssembler().getModel().getNodesList().get(3).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray3);
-//		
+		StringPointValues newDofLabel2 = new StringPointValues();
+		newDofLabel2.addPointValue("dx");
+		newDofLabel2.addPointValue("dy");
+		this.getAssembler().getModel().getNodesList().get(2).setNodeValues(Node.DOF_LABELS, newDofLabel2);
+		BooleanPointValues newRestraints2 = new BooleanPointValues();
+		newRestraints2.addPointValue(true);
+		newRestraints2.addPointValue(false);
+		this.getAssembler().getModel().getNodesList().get(2).setNodeValues(Node.RESTRAINTS, newRestraints2);
+		ArrayList<EnrichmentType> newEnrichmentArray2 = new ArrayList<EnrichmentType>();
+		this.getAssembler().getModel().getNodesList().get(2).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray2);
+		
+		StringPointValues newDofLabel3 = new StringPointValues();
+		newDofLabel3.addPointValue("dx");
+		newDofLabel3.addPointValue("dy");
+		this.getAssembler().getModel().getNodesList().get(3).setNodeValues(Node.DOF_LABELS, newDofLabel3);
+		BooleanPointValues newRestraints3 = new BooleanPointValues();
+		newRestraints3.addPointValue(false);
+		newRestraints3.addPointValue(false);
+		this.getAssembler().getModel().getNodesList().get(3).setNodeValues(Node.RESTRAINTS, newRestraints3);
+		ArrayList<EnrichmentType> newEnrichmentArray3 = new ArrayList<EnrichmentType>();
+		this.getAssembler().getModel().getNodesList().get(3).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray3);
+		
 //		StringPointValues newDofLabel4 = new StringPointValues();
 //		newDofLabel4.addPointValue("dx");
 //		newDofLabel4.addPointValue("dy");
@@ -1215,7 +1226,7 @@ public void eraseGFemGlobalDofs(){
 //		this.getAssembler().getModel().getNodesList().get(8).setNodeValues(Node.RESTRAINTS, newRestraints8);
 //		ArrayList<EnrichmentType> newEnrichmentArray8 = new ArrayList<EnrichmentType>();
 //		this.getAssembler().getModel().getNodesList().get(8).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray8);
-//		
+		
 	}
 	
 	public void setLocalInGlobal (ArrayList<ArrayList<String>> fatherInfo){
