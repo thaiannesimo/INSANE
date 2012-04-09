@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
@@ -112,9 +111,9 @@ public class BEM2DElasticPCQ012Test2 extends TestCase {
 		BemNode n12 = new BemNode(new IPoint3d(9.23879532511287, 3.8268343236509)); n12.setLabel("N12"); n12.setNodeValues(Node.RESTRAINTS, bpvfalsefalse); model.add(n12);
 
 		// INTERNAL NODES
-		
+
 		BemNode ni1 = new BemNode(new IPoint3d(10.6066, 10.6066)); ni1.setLabel("Ni1"); ni1.setInternal(true); model.add(ni1);
-		
+
 		BemNode nisr1 = new BemNode(new IPoint3d(16.6298315852032, 6.88830178257162)); nisr1.setLabel("Nisr1"); nisr1.setInternal(true); model.add(nisr1);
 		BemNode nisr2 = new BemNode(new IPoint3d(17.5537111177144, 7.27098521493671)); nisr2.setLabel("Nisr2"); nisr2.setInternal(true); model.add(nisr2);
 		BemNode nisr3 = new BemNode(new IPoint3d(18.3852026969746, 7.61540030406529)); nisr3.setLabel("Nisr3"); nisr3.setInternal(true); model.add(nisr3);
@@ -124,151 +123,138 @@ public class BEM2DElasticPCQ012Test2 extends TestCase {
 
 		// ------------------------------------
 
-				BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
-				((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2D());
+		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
+		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2D());
 
-				AnalysisModel am = new BemPlaneStrain();
+		AnalysisModel am = new BemPlaneStrain();
 
-				Shape shapeL3 = new L3type2();
-				Shape shapeQ8 = new Q8type2();
+		Shape shapeL3 = new L3type2();
+		Shape shapeQ8 = new Q8type2();
 
-				ConstitutiveModel cm = new LinearElasticConstModel();
+		ConstitutiveModel cm = new LinearElasticConstModel();
 
-				Material m = new LinearElasticIsotropic();
+		Material m = new LinearElasticIsotropic();
 
-				m.setMaterialValues(Material.ELASTICITY, 200000.0);
-				m.setMaterialValues(Material.POISSON, 0.3);					
+		m.setMaterialValues(Material.ELASTICITY, 200000.0);
+		m.setMaterialValues(Material.POISSON, 0.3);					
 
-				model.add(m);
-				model.add(cm);
-				model.add(shapeL3);
-				model.add(shapeQ8);
-				model.setGlobalAnalysisModel(am);
-				model.setProblemDriver(problemDriver);
+		model.add(m);
+		model.add(cm);
+		model.add(shapeL3);
+		model.add(shapeQ8);
+		model.setGlobalAnalysisModel(am);
+		model.setProblemDriver(problemDriver);
 
-				// ------------------------------------
+		// ------------------------------------
 
-				Element el1 = new BemElement(); el1.setLabel("E1"); el1.addNode(n1); el1.addNode(n3); el1.addNode(n2); model.add(el1);
-				Element el2 = new BemElement(); el2.setLabel("E2"); el2.addNode(n3); el2.addNode(n5); el2.addNode(n4); model.add(el2);
-				Element el3 = new BemElement(); el3.setLabel("E3"); el3.addNode(n5); el3.addNode(n7); el3.addNode(n6); model.add(el3);
-				Element el4 = new BemElement(); el4.setLabel("E4"); el4.addNode(n7); el4.addNode(n9); el4.addNode(n8); model.add(el4);
-				Element el5 = new BemElement(); el5.setLabel("E5"); el5.addNode(n9); el5.addNode(n11); el5.addNode(n10); model.add(el5);
-				Element el6 = new BemElement(); el6.setLabel("E6"); el6.addNode(n11); el6.addNode(n1); el6.addNode(n12); model.add(el6);
+		Element el1 = new BemElement(); el1.setLabel("E1"); el1.addNode(n1); el1.addNode(n3); el1.addNode(n2); model.add(el1);
+		Element el2 = new BemElement(); el2.setLabel("E2"); el2.addNode(n3); el2.addNode(n5); el2.addNode(n4); model.add(el2);
+		Element el3 = new BemElement(); el3.setLabel("E3"); el3.addNode(n5); el3.addNode(n7); el3.addNode(n6); model.add(el3);
+		Element el4 = new BemElement(); el4.setLabel("E4"); el4.addNode(n7); el4.addNode(n9); el4.addNode(n8); model.add(el4);
+		Element el5 = new BemElement(); el5.setLabel("E5"); el5.addNode(n9); el5.addNode(n11); el5.addNode(n10); model.add(el5);
+		Element el6 = new BemElement(); el6.setLabel("E6"); el6.addNode(n11); el6.addNode(n1); el6.addNode(n12); model.add(el6);
 
-				// ------------------------------------
+		// ------------------------------------
 
-				Element cell1 = new BemCell2D8Nodes(); cell1.setLabel("C1"); cell1.addNode(n9); cell1.addNode(n11); cell1.addNode(n5); cell1.addNode(n7); cell1.addNode(n10); cell1.addNode(ni1); cell1.addNode(n6); cell1.addNode(n8); model.add(cell1);
-				Element cell2 = new BemCell2D8Nodes(); cell2.setLabel("C2"); cell2.addNode(n11); cell2.addNode(n1); cell2.addNode(n3); cell2.addNode(n5); cell2.addNode(n12); cell2.addNode(n2); cell2.addNode(n4); cell2.addNode(ni1); model.add(cell2);
+		Element cell1 = new BemCell2D8Nodes(); cell1.setLabel("C1"); cell1.addNode(n9); cell1.addNode(n11); cell1.addNode(n5); cell1.addNode(n7); cell1.addNode(n10); cell1.addNode(ni1); cell1.addNode(n6); cell1.addNode(n8); model.add(cell1);
+		Element cell2 = new BemCell2D8Nodes(); cell2.setLabel("C2"); cell2.addNode(n11); cell2.addNode(n1); cell2.addNode(n3); cell2.addNode(n5); cell2.addNode(n12); cell2.addNode(n2); cell2.addNode(n4); cell2.addNode(ni1); model.add(cell2);
 
-				// ------------------------------------
+		// ------------------------------------
 
-				for (int i = 0; i < model.getNodesList().size(); i++) {
-					PrescribedDegeneration dgn = new PrescribedDegeneration();
-					Representation rep = new Representation(cm, am);
-					rep.init();
-					dgn.setThickness(1.0);
-					dgn.setMaterial(m);					
-					dgn.setRepresentation(rep);
-					((BemNode) model.getNodesList().get(i)).setDgn(dgn);			
+		for (int i = 0; i < model.getElementsList().size(); i++) {
+			String e = model.getElementsList().get(i).getLabel();
+			PrescribedDegeneration dgn = new PrescribedDegeneration();
+			dgn.setThickness(1.0);
+			dgn.setMaterial(m);
+			model.getElementsList().get(i).addDegeneration(dgn);
+			model.getElementsList().get(i).setAnalysisModel(am);
+			model.getElementsList().get(i).setConstitutiveModel(cm);
 
-				}
+			if (model.getElementsList().get(i) instanceof BemElement) { model.getElementsList().get(i).setShape(shapeL3); }
+			if (model.getElementsList().get(i) instanceof BemCell2D8Nodes) { model.getElementsList().get(i).setShape(shapeQ8); }
 
-				for (int i = 0; i < model.getElementsList().size(); i++) {
-					String e = model.getElementsList().get(i).getLabel();
-					PrescribedDegeneration dgn = new PrescribedDegeneration();
-					Representation rep = new Representation(cm, am);
-					rep.init();
-					dgn.setThickness(1.0);
-					dgn.setMaterial(m);					
-					dgn.setRepresentation(rep);
-					model.getElementsList().get(i).addDegeneration(dgn);
-					model.getElementsList().get(i).setAnalysisModel(am);
+			for (int j = 0; j < model.getElementsList().get(i).getIncidence().size(); j++) {				
+				if (e == "E1") {
+					HashMap<String, Object> hashtruefalse = new HashMap<String, Object>(); hashtruefalse.put(ElementNode.TRACTION_PRESCRIBED, bpvtruefalse);	
+					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashtruefalse);
+				} else if (e == "E4") {
+					HashMap<String, Object> hashfalsetrue = new HashMap<String, Object>(); hashfalsetrue.put(ElementNode.TRACTION_PRESCRIBED, bpvfalsetrue);	
+					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashfalsetrue);					
+				} else {
+					HashMap<String, Object> hashtruetrue = new HashMap<String, Object>(); hashtruetrue.put(ElementNode.TRACTION_PRESCRIBED, bpvtruetrue);	
+					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashtruetrue);					
+				}				
+			}			
+		}
 
-					if (model.getElementsList().get(i) instanceof BemElement) { model.getElementsList().get(i).setShape(shapeL3); }
-					if (model.getElementsList().get(i) instanceof BemCell2D8Nodes) { model.getElementsList().get(i).setShape(shapeQ8); }
+		// ------------------------------------
 
-					for (int j = 0; j < model.getElementsList().get(i).getIncidence().size(); j++) {				
-						if (e == "E1") {
-							HashMap<String, Object> hashtruefalse = new HashMap<String, Object>(); hashtruefalse.put(ElementNode.LIBERATIONS, bpvtruefalse);	
-							model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashtruefalse);
-						} else if (e == "E4") {
-							HashMap<String, Object> hashfalsetrue = new HashMap<String, Object>(); hashfalsetrue.put(ElementNode.LIBERATIONS, bpvfalsetrue);	
-							model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashfalsetrue);					
-						} else {
-							HashMap<String, Object> hashtruetrue = new HashMap<String, Object>(); hashtruetrue.put(ElementNode.LIBERATIONS, bpvtruetrue);	
-							model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashtruetrue);					
-						}				
-					}			
-				}
+		FEMLoading load = new FEMLoading();
+		load.setLabel("L1");
 
-				// ------------------------------------
+		// ------------------------------------	
 
-				FEMLoading load = new FEMLoading();
-				load.setLabel("L1");
+		DoublePointValues dpvn9 = new DoublePointValues(); dpvn9.addPointValue(0); dpvn9.addPointValue(1000);
+		DoublePointValues dpvn10 = new DoublePointValues(); dpvn10.addPointValue(382.68343236509); dpvn10.addPointValue(923.879532511287);
+		DoublePointValues dpvn11 = new DoublePointValues(); dpvn11.addPointValue(707.106781186547); dpvn11.addPointValue(707.106781186548);
+		DoublePointValues dpvn12 = new DoublePointValues(); dpvn12.addPointValue(923.879532511287); dpvn12.addPointValue(382.68343236509);
+		DoublePointValues dpvn1 = new DoublePointValues(); dpvn1.addPointValue(1000); dpvn1.addPointValue(6.1257422745431E-14);
 
-				// ------------------------------------	
+		// ------------------------------------	
 
-				DoublePointValues dpvn9 = new DoublePointValues(); dpvn9.addPointValue(0); dpvn9.addPointValue(1000);
-				DoublePointValues dpvn10 = new DoublePointValues(); dpvn10.addPointValue(382.68343236509); dpvn10.addPointValue(923.879532511287);
-				DoublePointValues dpvn11 = new DoublePointValues(); dpvn11.addPointValue(707.106781186547); dpvn11.addPointValue(707.106781186548);
-				DoublePointValues dpvn12 = new DoublePointValues(); dpvn12.addPointValue(923.879532511287); dpvn12.addPointValue(382.68343236509);
-				DoublePointValues dpvn1 = new DoublePointValues(); dpvn1.addPointValue(1000); dpvn1.addPointValue(6.1257422745431E-14);
+		ElementLoad elmLoad5 = new ElementLineLoad();
+		PointLoad ptLoade5n9 = new PointLoad(); ptLoade5n9.setLoad(dpvn9); elmLoad5.add(ptLoade5n9);
+		PointLoad ptLoade5n11 = new PointLoad(); ptLoade5n11.setLoad(dpvn11); elmLoad5.add(ptLoade5n11);
+		PointLoad ptLoade5n10 = new PointLoad(); ptLoade5n10.setLoad(dpvn10); elmLoad5.add(ptLoade5n10);
+		elmLoad5.initShape();
+		load.addLineLoad(el5, elmLoad5);
 
-				// ------------------------------------	
+		ElementLoad elmLoad6 = new ElementLineLoad();
+		PointLoad ptLoade6n11 = new PointLoad(); ptLoade6n11.setLoad(dpvn11); elmLoad6.add(ptLoade6n11);
+		PointLoad ptLoade6n1 = new PointLoad(); ptLoade6n1.setLoad(dpvn1); elmLoad6.add(ptLoade6n1);
+		PointLoad ptLoade6n12 = new PointLoad(); ptLoade6n12.setLoad(dpvn12); elmLoad6.add(ptLoade6n12);
+		elmLoad6.initShape();
+		load.addLineLoad(el6, elmLoad6);
 
-				ElementLoad elmLoad5 = new ElementLineLoad();
-				PointLoad ptLoade5n9 = new PointLoad(); ptLoade5n9.setLoad(dpvn9); elmLoad5.add(ptLoade5n9);
-				PointLoad ptLoade5n11 = new PointLoad(); ptLoade5n11.setLoad(dpvn11); elmLoad5.add(ptLoade5n11);
-				PointLoad ptLoade5n10 = new PointLoad(); ptLoade5n10.setLoad(dpvn10); elmLoad5.add(ptLoade5n10);
-				elmLoad5.initShape();
-				load.addLineLoad(el5, elmLoad5);
+		// ------------------------------------
 
-				ElementLoad elmLoad6 = new ElementLineLoad();
-				PointLoad ptLoade6n11 = new PointLoad(); ptLoade6n11.setLoad(dpvn11); elmLoad6.add(ptLoade6n11);
-				PointLoad ptLoade6n1 = new PointLoad(); ptLoade6n1.setLoad(dpvn1); elmLoad6.add(ptLoade6n1);
-				PointLoad ptLoade6n12 = new PointLoad(); ptLoade6n12.setLoad(dpvn12); elmLoad6.add(ptLoade6n12);
-				elmLoad6.initShape();
-				load.addLineLoad(el6, elmLoad6);
-				
-				// ------------------------------------
+		model.add(load);
 
-				model.add(load);
+		ScalarFunction scalarFunction = new ConstantFunction();
+		scalarFunction.setAmplitude(1.0);
 
-				ScalarFunction scalarFunction = new ConstantFunction();
-				scalarFunction.setAmplitude(1.0);
+		LoadCase loadCas = new LoadCase();
+		loadCas.setLabel("L1");
+		loadCas.setIsIncremental(false);
+		loadCas.setScalarFunction(scalarFunction);
 
-				LoadCase loadCas = new LoadCase();
-				loadCas.setLabel("L1");
-				loadCas.setIsIncremental(false);
-				loadCas.setScalarFunction(scalarFunction);
+		LoadCombination loadComb = new LoadCombination();
+		loadComb.setLabel("LComb1");
+		loadComb.add(loadCas);
+		model.add(loadComb);
 
-				LoadCombination loadComb = new LoadCombination();
-				loadComb.setLabel("LComb1");
-				loadComb.add(loadCas);
-				model.add(loadComb);
+		// ------------------------------------
 
-				// ------------------------------------
+		assembler.setModel(model);
 
-				assembler.setModel(model);
+		assembler.init();
 
-				assembler.init();
-
-				assembler.setLoading(loadCas, 0.0);				
+		assembler.setLoading(loadCas, 0.0);				
 
 	}
 
 	/** Assembler Test - Quadratic Elements - Solution.
 	 * @throws Exception */
 	public void testAssembleQuadraticSol() throws Exception {
-		
+
 		System.out.println("------------------");
 		System.out.println("TESTE 1:");
 		System.out.println("------------------");
 
 		solveAssembler(assembler);
-		
+
 		BEMTestsAuxiliaryClass.plotDTSSENF(model);
-		
+
 		BEMTestsAuxiliaryClass.checkElasticStressStrainRelation(model);
 
 		IVector v = assembler.getXu();
@@ -312,7 +298,7 @@ public class BEM2DElasticPCQ012Test2 extends TestCase {
 	/** Assembler Test - Quadratic Elements - Solution with PreStress Case1.
 	 * @throws Exception */
 	public void testAssembleQuadraticSolPreStress1() throws Exception {
-		
+
 		System.out.println("------------------");
 		System.out.println("TESTE 2:");
 		System.out.println("------------------");
@@ -332,9 +318,9 @@ public class BEM2DElasticPCQ012Test2 extends TestCase {
 		//-------------------------------
 
 		solveAssembler(assembler);
-		
+
 		BEMTestsAuxiliaryClass.plotDTSSENF(model);
-		
+
 		BEMTestsAuxiliaryClass.checkElasticStressStrainRelation(model);
 
 		IVector v = assembler.getXu();
@@ -378,7 +364,7 @@ public class BEM2DElasticPCQ012Test2 extends TestCase {
 	/** Assembler Test - Quadratic Elements - Solution with PreStress Case2.
 	 * @throws Exception */
 	public void testAssembleQuadraticSolPreStress2() throws Exception {
-		
+
 		System.out.println("------------------");
 		System.out.println("TESTE 3:");
 		System.out.println("------------------");
@@ -413,9 +399,9 @@ public class BEM2DElasticPCQ012Test2 extends TestCase {
 		//-------------------------------
 
 		solveAssembler(assembler);
-		
+
 		BEMTestsAuxiliaryClass.plotDTSSENF(model);
-		
+
 		BEMTestsAuxiliaryClass.checkElasticStressStrainRelation(model);
 
 		IVector v = assembler.getXu();

@@ -562,7 +562,7 @@ public class BemImplicitAssembler extends BemAssembler {
 					Node node = elmnode.getNode();
 					for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
 						if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
-							if (!elmnode.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(j)) {
+							if (!elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
 								int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
 								double dt = vX.getElement(tempRow);
 								elmnode.getElementNodeValues(ElementNode.DUAL_VARIABLE).setPointValueAsDouble(j, dt);
@@ -599,7 +599,7 @@ public class BemImplicitAssembler extends BemAssembler {
 				for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
 					int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
 					double du = vIDisp.getElement(tempRow);
-					node.getNodeValues(ElementNode.STATE_VARIABLE).setPointValueAsDouble(j, du);
+					node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, du);
 				}
 			}
 		}	
@@ -1108,7 +1108,7 @@ public class BemImplicitAssembler extends BemAssembler {
 
 					for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
 
-						if (elmnode.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(j)) {
+						if (elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
 							double dt = 0;
 							if (bemElement.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE))	{
 
@@ -1253,7 +1253,7 @@ public class BemImplicitAssembler extends BemAssembler {
 									if (cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
 										mBdisp.addElement(ccpEquations[k] - 1, cenExpEquations[r] - 1, -mTij.getElement(k, iDoFPerElemNode * alpha + r));
 									} else { mAdisp.addElement(ccpEquations[k] - 1, cenEquations[r] - 1, mTij.getElement(k, iDoFPerElemNode * alpha + r)); }
-									if (cen.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(r)) {
+									if (cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
 										mBdisp.addElement(ccpEquations[k] - 1, cenExpEquations[r] - 1, mUij.getElement(k, iDoFPerElemNode * alpha + r));
 									} else { mAdisp.addElement(ccpEquations[k] - 1, cenEquations[r] - 1, -mUij.getElement(k, iDoFPerElemNode * alpha + r)); }
 								}
@@ -1264,7 +1264,7 @@ public class BemImplicitAssembler extends BemAssembler {
 									if (cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
 										mBidisp.addElement(ccpEquations[k] - 1, cenExpEquations[r] - 1, -mTij.getElement(k, iDoFPerElemNode * alpha + r));
 									} else { mAidisp.addElement(ccpEquations[k] - 1, cenEquations[r] - 1, -mTij.getElement(k, iDoFPerElemNode * alpha + r)); }
-									if (cen.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(r)) {
+									if (cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
 										mBidisp.addElement(ccpEquations[k] - 1, cenExpEquations[r] - 1, mUij.getElement(k, iDoFPerElemNode * alpha + r));
 									} else { mAidisp.addElement(ccpEquations[k] - 1, cenEquations[r] - 1, mUij.getElement(k, iDoFPerElemNode * alpha + r)); }
 								}
@@ -1278,7 +1278,7 @@ public class BemImplicitAssembler extends BemAssembler {
 									mBstress.addElement(ccpDIVEquations[i] - 1, cenExpEquations[r] - 1, -mSij.getElement(i, iDoFPerElemNode * alpha + r));
 								} else { mAstress.addElement(ccpDIVEquations[i] - 1, cenEquations[r] - 1, -mSij.getElement(i, iDoFPerElemNode * alpha + r)); }
 
-								if (cen.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(r)) {
+								if (cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
 									mBstress.addElement(ccpDIVEquations[i] - 1, cenExpEquations[r] - 1, mDij.getElement(i, iDoFPerElemNode * alpha + r));								
 								} else { mAstress.addElement(ccpDIVEquations[i] - 1, cenEquations[r] - 1, mDij.getElement(i, iDoFPerElemNode * alpha + r)); }
 							}
@@ -1395,13 +1395,13 @@ public class BemImplicitAssembler extends BemAssembler {
 
 									for (int r = 0; r < ccpDoF; r++) {
 										double dAkmr = mAkmr.getElement(ccpDoF * m + k, r);
-										if (nearestBoundaryElementNode.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(r)) {
+										if (nearestBoundaryElementNode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
 											mBstress.addElement(ccpDIVEquations[i] - 1, nbeExpEqs[r] - 1, coefficient * dAkmr);
 										} else { mAstress.addElement(ccpDIVEquations[i] - 1, nbeEqs[r] - 1, coefficient * dAkmr); }
 
 										// allocating stress recovery coefficients
 										if (sharenbn) {
-											if (nearestBoundaryElementNode.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(r)) {
+											if (nearestBoundaryElementNode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
 												mBstress.addElement(ccpDIVEquations[i] - 1, nbeExpEqs[r] - 1, (dAkmr  * dTikm) / nbnElements.size()); 
 											} else { mAstress.addElement(ccpDIVEquations[i] - 1, nbeEqs[r] - 1, (dAkmr  * dTikm) / nbnElements.size()); }
 										}

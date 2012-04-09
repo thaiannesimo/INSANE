@@ -200,7 +200,7 @@ public class BEMTestsAuxiliaryClass {
 					Node node = elmnode.getNode();
 					for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
 						if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
-							if (!elmnode.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(j)) {
+							if (!elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
 								int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
 								double dt = (Double) elmnode.getElementNodeValues(ElementNode.DUAL_VARIABLE).getPointValue(j);
 								vX.setElement(tempRow, dt);

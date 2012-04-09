@@ -412,25 +412,6 @@ public class BemAssembler implements Assembler {
 	 */
 
 	public void setNu(IVector vNu) {
-
-		BemNode node;
-
-		ListIterator<Node> nodes = bemModel.getNodesList().listIterator();
-		while (nodes.hasNext()) {
-			node = (BemNode) nodes.next();
-
-			if (node.isInternal()) {
-
-				for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
-
-					int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
-					double du = vNu.getElement(tempRow);
-					node.getNodeValues(ElementNode.STATE_VARIABLE).setPointValueAsDouble(j, du);
-
-				}
-			}
-		}
-
 		this.vNu = vNu;
 	}
 
@@ -495,7 +476,7 @@ public class BemAssembler implements Assembler {
 
 						if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
 
-							if (!elmnode.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(j)) {
+							if (!elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
 
 								int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
 								double dt = vXu.getElement(tempRow);
@@ -507,7 +488,7 @@ public class BemAssembler implements Assembler {
 
 							int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
 							double du = vXu.getElement(tempRow);
-							node.getNodeValues(ElementNode.STATE_VARIABLE).setPointValueAsDouble(j, du);
+							node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, du);
 
 						}
 					}
@@ -636,7 +617,7 @@ public class BemAssembler implements Assembler {
 				@SuppressWarnings("unchecked")
 				HashMap<String, HashMap<String, IMatrix>> nodalMapOfCofficients = (HashMap<String, HashMap<String, IMatrix>>) ccp.getDgn().getRepresentation().getPreviousVariables("COEFFICIENTS");
 
-				ArrayList<Double> vInternalDisplacements = ccp.getNodeValues(ElementNode.STATE_VARIABLE).getDoublePointValue();
+				ArrayList<Double> vInternalDisplacements = ccp.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();
 
 				BemNode nearestBoundaryNode = getNearestBoundaryNode(ccp);			
 
@@ -1300,7 +1281,7 @@ public class BemAssembler implements Assembler {
 
 					for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
 
-						if (elmnode.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(j)) {
+						if (elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
 							double dt = 0;
 							if (bemElement.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE))	{
 
@@ -1796,7 +1777,7 @@ public class BemAssembler implements Assembler {
 							// -------------------------------------------------------------------------------
 
 
-							if (cen.getElementNodeValues(ElementNode.LIBERATIONS).getBooleanPointValue(j)) {
+							if (cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
 
 								// >> TRACTION PRESCRIBED
 

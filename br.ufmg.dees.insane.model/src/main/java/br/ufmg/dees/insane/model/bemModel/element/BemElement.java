@@ -148,10 +148,27 @@ public class BemElement extends ParametricElement {
 	/** {@inheritDoc} */
 
 	public IMatrix getNodalPointInternalVariables() {
-		IMatrix natCoords = this.getShape().getNaturalNodalCoords();
-		IMatrix nodalInternalVar = new IMatrix(this.getAnalysisModel().getNumberOfInternalVariables(), natCoords.getNumCol());
-		nodalInternalVar.setZero();
+		
+		int iNoDIV = this.getAnalysisModel().getNumberOfDualInternalVariables();
+		int iNoInc = this.getIncidence().size();		
+
+		IMatrix nodalInternalVar = new IMatrix(iNoDIV, iNoInc);
+
+		for (int i = 0; i < iNoInc; i++) {
+			
+			ElementNode elementNode = this.getIncidence().get(i);
+			BemNode node = (BemNode) elementNode.getNode();
+	
+			IVector nodalInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables("STRAINS");
+			
+			for (int j = 0; j < iNoDIV; j++) {
+				double value = nodalInternalVariables.getElement(j);
+				nodalInternalVar.setElement(j, i, value);				
+			}
+		}
+
 		return nodalInternalVar;
+		
 	}
 
 	/** {@inheritDoc} */
@@ -159,9 +176,7 @@ public class BemElement extends ParametricElement {
 	public IMatrix getNodalPointDualInternalVariables() throws Exception {
 
 		int iNoDIV = this.getAnalysisModel().getNumberOfDualInternalVariables();
-		int iNoInc = this.getIncidence().size();
-		
-		
+		int iNoInc = this.getIncidence().size();		
 
 		IMatrix nodalDualInternalVar = new IMatrix(iNoDIV, iNoInc);
 
@@ -170,9 +185,7 @@ public class BemElement extends ParametricElement {
 			ElementNode elementNode = this.getIncidence().get(i);
 			BemNode node = (BemNode) elementNode.getNode();
 			
-			@SuppressWarnings("unchecked")
-			ArrayList<IVector> nodalMapofDualInternalVariables = (ArrayList<IVector>) node.getDgn().getRepresentation().getPreviousVariables("STRESSES");			
-			IVector nodalDualInternalVariables = nodalMapofDualInternalVariables.get(nodalMapofDualInternalVariables.size() - 1);
+			IVector nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables("STRESSES");
 			
 			for (int j = 0; j < iNoDIV; j++) {
 				double value = nodalDualInternalVariables.getElement(j);

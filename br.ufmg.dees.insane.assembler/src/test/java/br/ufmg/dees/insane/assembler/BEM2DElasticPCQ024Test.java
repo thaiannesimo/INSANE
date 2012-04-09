@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
@@ -119,9 +118,9 @@ public class BEM2DElasticPCQ024Test extends TestCase {
 		BemNode n22 = new BemNode(new IPoint3d(8.31469612302545, 5.55570233019602)); n22.setLabel("N22"); model.add(n22); n22.setNodeValues(Node.RESTRAINTS, bpvfalsefalse);
 		BemNode n23 = new BemNode(new IPoint3d(9.23879532511287, 3.8268343236509)); n23.setLabel("N23"); model.add(n23); n23.setNodeValues(Node.RESTRAINTS, bpvfalsefalse);
 		BemNode n24 = new BemNode(new IPoint3d(9.8078528040323, 1.95090322016128)); n24.setLabel("N24"); model.add(n24); n24.setNodeValues(Node.RESTRAINTS, bpvfalsefalse);
-		
+
 		// INTERNAL NODES		
-		
+
 		BemNode ni1 = new BemNode(new IPoint3d(14.7117792060485, 2.92635483024192)); ni1.setLabel("Ni1"); ni1.setInternal(true); model.add(ni1);
 		BemNode ni2 = new BemNode(new IPoint3d(11.5484941563911, 4.78354290456362)); ni2.setLabel("Ni2"); ni2.setInternal(true); model.add(ni2);
 		BemNode ni3 = new BemNode(new IPoint3d(13.8581929876693, 5.74025148547635)); ni3.setLabel("Ni3"); ni3.setInternal(true); model.add(ni3);
@@ -176,7 +175,7 @@ public class BEM2DElasticPCQ024Test extends TestCase {
 		Element el12 = new BemElement(); el12.setLabel("E12"); el12.addNode(n23); el12.addNode(n1); el12.addNode(n24); model.add(el12);
 
 		// ------------------------------------
-		
+
 		Element cell1 = new BemCell2D8Nodes(); cell1.setLabel("C1"); cell1.addNode(n1); cell1.addNode(n3); cell1.addNode(ni3); cell1.addNode(n23); cell1.addNode(n2); cell1.addNode(ni1); cell1.addNode(ni2); cell1.addNode(n24); model.add(cell1);
 		Element cell2 = new BemCell2D8Nodes(); cell2.setLabel("C2"); cell2.addNode(n3); cell2.addNode(n5); cell2.addNode(n7); cell2.addNode(ni3); cell2.addNode(n4); cell2.addNode(n6); cell2.addNode(ni4); cell2.addNode(ni1); model.add(cell2);
 		Element cell3 = new BemCell2D8Nodes(); cell3.setLabel("C3"); cell3.addNode(n23); cell3.addNode(ni3); cell3.addNode(ni7); cell3.addNode(n21); cell3.addNode(ni2); cell3.addNode(ni5); cell3.addNode(ni6); cell3.addNode(n22); model.add(cell3);
@@ -188,40 +187,27 @@ public class BEM2DElasticPCQ024Test extends TestCase {
 
 		// ------------------------------------
 
-		for (int i = 0; i < model.getNodesList().size(); i++) {
-			PrescribedDegeneration dgn = new PrescribedDegeneration();
-			Representation rep = new Representation(cm, am);
-			rep.init();
-			dgn.setThickness(1.0);
-			dgn.setMaterial(m);					
-			dgn.setRepresentation(rep);
-			((BemNode) model.getNodesList().get(i)).setDgn(dgn);			
-
-		}
-
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			String e = model.getElementsList().get(i).getLabel();
 			PrescribedDegeneration dgn = new PrescribedDegeneration();
-			Representation rep = new Representation(cm, am);
-			rep.init();
 			dgn.setThickness(1.0);
-			dgn.setMaterial(m);					
-			dgn.setRepresentation(rep);
+			dgn.setMaterial(m);
 			model.getElementsList().get(i).addDegeneration(dgn);
 			model.getElementsList().get(i).setAnalysisModel(am);
+			model.getElementsList().get(i).setConstitutiveModel(cm);
 
 			if (model.getElementsList().get(i) instanceof BemElement) { model.getElementsList().get(i).setShape(shapeL3); }
 			if (model.getElementsList().get(i) instanceof BemCell2D8Nodes) { model.getElementsList().get(i).setShape(shapeQ8); }			
 
 			for (int j = 0; j < model.getElementsList().get(i).getIncidence().size(); j++) {				
 				if (e == "E1" || e == "E2") {
-					HashMap<String, Object> hashtruefalse = new HashMap<String, Object>(); hashtruefalse.put(ElementNode.LIBERATIONS, bpvtruefalse);	
+					HashMap<String, Object> hashtruefalse = new HashMap<String, Object>(); hashtruefalse.put(ElementNode.TRACTION_PRESCRIBED, bpvtruefalse);	
 					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashtruefalse);
 				} else if (e == "E7" || e == "E8") {
-					HashMap<String, Object> hashfalsetrue = new HashMap<String, Object>(); hashfalsetrue.put(ElementNode.LIBERATIONS, bpvfalsetrue);	
+					HashMap<String, Object> hashfalsetrue = new HashMap<String, Object>(); hashfalsetrue.put(ElementNode.TRACTION_PRESCRIBED, bpvfalsetrue);	
 					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashfalsetrue);					
 				} else {
-					HashMap<String, Object> hashtruetrue = new HashMap<String, Object>(); hashtruetrue.put(ElementNode.LIBERATIONS, bpvtruetrue);	
+					HashMap<String, Object> hashtruetrue = new HashMap<String, Object>(); hashtruetrue.put(ElementNode.TRACTION_PRESCRIBED, bpvtruetrue);	
 					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashtruetrue);					
 				}				
 			}			
@@ -252,21 +238,21 @@ public class BEM2DElasticPCQ024Test extends TestCase {
 		PointLoad ptLoade9n18 = new PointLoad(); ptLoade9n18.setLoad(dpvn18); elmLoad9.add(ptLoade9n18);
 		elmLoad9.initShape();
 		load.addLineLoad(el9, elmLoad9);
-		
+
 		ElementLoad elmLoad10 = new ElementLineLoad();
 		PointLoad ptLoade10n19 = new PointLoad(); ptLoade10n19.setLoad(dpvn19); elmLoad10.add(ptLoade10n19);
 		PointLoad ptLoade10n21 = new PointLoad(); ptLoade10n21.setLoad(dpvn21); elmLoad10.add(ptLoade10n21);
 		PointLoad ptLoade10n20 = new PointLoad(); ptLoade10n20.setLoad(dpvn20); elmLoad10.add(ptLoade10n20);
 		elmLoad10.initShape();
 		load.addLineLoad(el10, elmLoad10);
-		
+
 		ElementLoad elmLoad11 = new ElementLineLoad();
 		PointLoad ptLoade11n21 = new PointLoad(); ptLoade11n21.setLoad(dpvn21); elmLoad11.add(ptLoade11n21);
 		PointLoad ptLoade11n23 = new PointLoad(); ptLoade11n23.setLoad(dpvn23); elmLoad11.add(ptLoade11n23);
 		PointLoad ptLoade11n22 = new PointLoad(); ptLoade11n22.setLoad(dpvn22); elmLoad11.add(ptLoade11n22);
 		elmLoad11.initShape();
 		load.addLineLoad(el11, elmLoad11);
-		
+
 		ElementLoad elmLoad12 = new ElementLineLoad();
 		PointLoad ptLoade12n23 = new PointLoad(); ptLoade12n23.setLoad(dpvn23); elmLoad12.add(ptLoade12n23);
 		PointLoad ptLoade12n1 = new PointLoad(); ptLoade12n1.setLoad(dpvn1); elmLoad12.add(ptLoade12n1);

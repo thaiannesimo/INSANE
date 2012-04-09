@@ -32,6 +32,8 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
+import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.bemModel.element.BemCell;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
@@ -70,11 +72,26 @@ public class BemModel extends FemModel {
 
 		ListIterator<Node> i = this.getNodesList().listIterator();
 		while (i.hasNext()) {
-			
+
 			BemNode node = (BemNode) i.next();
-			
+
 			AnalysisModel am = this.getGlobalAnalysisModel();
-			
+
+			// node first initialization setting the same material,
+			// constitutive and analysis model on all model nodes.
+			// yet to check alternative ways.
+
+			PrescribedDegeneration dgn = new PrescribedDegeneration();
+			dgn.setThickness(1.0);
+			dgn.setMaterial(this.getMaterialsList().get(0));
+			Representation rep = new Representation(this.getConstitutiveModelsList().get(0), am);		
+			rep.init();
+			dgn.setRepresentation(rep);
+
+			node.setDgn(dgn);
+
+			// ----------------------------------------
+
 			node.clearDOFLables();
 			ArrayList<StringPointValues> nodalDOFlabels = this.getGlobalAnalysisModel().getDOFLabels(1);
 			StringPointValues newDOFs = new StringPointValues();
@@ -104,9 +121,12 @@ public class BemModel extends FemModel {
 
 		}
 
-		ListIterator<Element> j = this.getElementsList().listIterator();
-		while (j.hasNext()) {
-			Element elem = j.next();
+		ListIterator<Element> elemList = this.getElementsList().listIterator();
+		while (elemList.hasNext()) {
+			
+			Element elem = elemList.next();			
+			AnalysisModel am = this.getGlobalAnalysisModel();
+			
 
 			// Yet to see a nice place to put this initialization.
 			int sizes = 0;
@@ -116,9 +136,13 @@ public class BemModel extends FemModel {
 				sizes = elem.getAnalysisModel().getNumberOfDualInternalVariables();
 			}
 
-			elem.setGlobalAnalysisModel(this.getGlobalAnalysisModel());
+			// representation needed only for output data. Change there, no need here.
+			Representation rep = new Representation(elem.getConstitutiveModel(), am);
+			rep.init();
+			elem.getDegenerations().get(0).setRepresentation(rep);			
+			
+			elem.setGlobalAnalysisModel(am);
 			elem.setMyProblemDriver(this.getProblemDriver());
-
 
 			// initiating the two ELEMENTNODE needed keys for BEM analysis.
 			for (int n = 0; n < elem.getIncidence().size(); n++) {				

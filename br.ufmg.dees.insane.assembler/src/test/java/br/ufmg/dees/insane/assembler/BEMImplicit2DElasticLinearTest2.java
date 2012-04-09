@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
@@ -151,37 +150,24 @@ public class BEMImplicit2DElasticLinearTest2 extends TestCase {
 
 		// ------------------------------------
 
-		for (int i = 0; i < model.getNodesList().size(); i++) {
-			PrescribedDegeneration dgn = new PrescribedDegeneration();
-			Representation rep = new Representation(cm, am);
-			rep.init();
-			dgn.setThickness(1.0);
-			dgn.setMaterial(m);					
-			dgn.setRepresentation(rep);
-			((BemNode) model.getNodesList().get(i)).setDgn(dgn);			
-
-		}
-
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			String e = model.getElementsList().get(i).getLabel();
 			PrescribedDegeneration dgn = new PrescribedDegeneration();
-			Representation rep = new Representation(cm, am);
-			rep.init();
 			dgn.setThickness(1.0);
-			dgn.setMaterial(m);					
-			dgn.setRepresentation(rep);
+			dgn.setMaterial(m);
 			model.getElementsList().get(i).addDegeneration(dgn);
 			model.getElementsList().get(i).setAnalysisModel(am);
+			model.getElementsList().get(i).setConstitutiveModel(cm);
 
 			if (model.getElementsList().get(i) instanceof BemElement) { model.getElementsList().get(i).setShape(shapeL2); }
 			if (model.getElementsList().get(i) instanceof BemCell2D4Nodes) { model.getElementsList().get(i).setShape(shapeQ4); }
 
 			for (int j = 0; j < model.getElementsList().get(i).getIncidence().size(); j++) {				
 				if (e == "E8" || e == "E9") {
-					HashMap<String, Object> hashfalsefalse = new HashMap<String, Object>(); hashfalsefalse.put(ElementNode.LIBERATIONS, bpvfalsefalse);	
+					HashMap<String, Object> hashfalsefalse = new HashMap<String, Object>(); hashfalsefalse.put(ElementNode.TRACTION_PRESCRIBED, bpvfalsefalse);	
 					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashfalsefalse);
 				} else {
-					HashMap<String, Object> hashtruetrue = new HashMap<String, Object>(); hashtruetrue.put(ElementNode.LIBERATIONS, bpvtruetrue);	
+					HashMap<String, Object> hashtruetrue = new HashMap<String, Object>(); hashtruetrue.put(ElementNode.TRACTION_PRESCRIBED, bpvtruetrue);	
 					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashtruetrue);					
 				}				
 			}			

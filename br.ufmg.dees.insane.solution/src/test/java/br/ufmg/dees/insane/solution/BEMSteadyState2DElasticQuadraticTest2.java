@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
@@ -261,23 +260,10 @@ public class BEMSteadyState2DElasticQuadraticTest2 extends TestCase {
 			PrescribedDegeneration dgn = new PrescribedDegeneration();
 			dgn.setThickness(1.0);
 			dgn.setMaterial(m);
-			Representation rep = new Representation(cm, am);		
-			rep.init();
-			dgn.setRepresentation(rep);				
-
+			
 			model.getElementsList().get(i).addDegeneration(dgn);
 			model.getElementsList().get(i).setAnalysisModel(am);
-		}
-		
-		for (int i = 0; i < model.getNodesList().size(); i++) {
-			PrescribedDegeneration dgn = new PrescribedDegeneration();
-			dgn.setThickness(1.0);
-			dgn.setMaterial(m);
-			Representation rep = new Representation(cm, am);		
-			rep.init();
-			dgn.setRepresentation(rep);
-			
-			((BemNode) model.getNodesList().get(i)).setDgn(dgn);
+			model.getElementsList().get(i).setConstitutiveModel(cm);
 		}
 
 		// ------------------------------------
@@ -373,19 +359,19 @@ public class BEMSteadyState2DElasticQuadraticTest2 extends TestCase {
 
 				if (i == 0) {
 					HashMap<String, Object> hashtruefalse = new HashMap<String, Object>();
-					hashtruefalse.put(ElementNode.LIBERATIONS, bpvtruefalse);	
+					hashtruefalse.put(ElementNode.TRACTION_PRESCRIBED, bpvtruefalse);	
 					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashtruefalse);					
 				}
 
 				if (i == 1 || i == 2 || i == 4 || i == 5) {
 					HashMap<String, Object> hashtruetrue = new HashMap<String, Object>();
-					hashtruetrue.put(ElementNode.LIBERATIONS, bpvtruetrue);	
+					hashtruetrue.put(ElementNode.TRACTION_PRESCRIBED, bpvtruetrue);	
 					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashtruetrue);					
 				}
 
 				if (i == 3) {
 					HashMap<String, Object> hashfalsetrue = new HashMap<String, Object>();
-					hashfalsetrue.put(ElementNode.LIBERATIONS, bpvfalsetrue);	
+					hashfalsetrue.put(ElementNode.TRACTION_PRESCRIBED, bpvfalsetrue);	
 					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashfalsetrue);					
 				}						
 			}

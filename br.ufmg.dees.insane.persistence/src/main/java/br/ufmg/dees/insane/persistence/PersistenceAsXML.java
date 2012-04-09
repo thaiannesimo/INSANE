@@ -9768,6 +9768,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				elmElement.addChild(elmElmDegenerations);
 
 				if (!(solution instanceof ModalVibration)) {
+					if (!(model instanceof BemModel)) {
 					if (elm.getDegenerations().size() != 0) {
 
 						// Creating element "ElmDegenerationList"
@@ -9981,6 +9982,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						} // End of creating elements "Degeneration"
 					}
 					// End of creating elements "DegenerationList"
+				}
 				}
 			}
 			// End of creating elements "Element"
