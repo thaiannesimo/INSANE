@@ -6972,7 +6972,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		fillFileFromGlobalAnalysisModel();
 		fillFileFromMaterial();
 		fillFileFromCrossSections();
-		fillFileFromNodesInputData();
 		if (model instanceof BemModel) {
 			fillFileFromBemNodesInputData();
 		} else {
@@ -6996,7 +6995,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		fillFileFromGlobalAnalysisModel();
 		fillFileFromMaterial();
 		fillFileFromCrossSections();
-		fillFileFromNodesOutputData();
 		if (model instanceof BemModel) {
 			fillFileFromBemNodesOutputData();
 		} else {
