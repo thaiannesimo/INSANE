@@ -48,7 +48,7 @@ public class CrackEnrichment extends EnrichmentType {
 	private String label;
 	private ArrayList<Double> initialPoint = new ArrayList<Double>(); 
 	private double Q;
-	private double theta_0;
+	private double theta_0; //distance between direction of the crack (in the way of crack growing) and cartesian coordinate x --> more information see pag 170 Finite Element Analysis B. Szabo and I. Babuska 1991
 	private double lambda;
 
 	public String getLabel() {
@@ -103,7 +103,7 @@ public class CrackEnrichment extends EnrichmentType {
 		theta_i = theta_i - this.theta_0;
 		if (theta_i > Math.PI) {
 			theta_i = theta_i - 2 * Math.PI;
-		} else if (theta < (-Math.PI)) {
+		} else if (theta_i < (-Math.PI)) {
 			theta_i = theta_i + 2 * Math.PI;
 		}		
 		
@@ -184,7 +184,7 @@ public class CrackEnrichment extends EnrichmentType {
 		theta_i = theta_i - this.theta_0;
 		if (theta_i > Math.PI) {
 			theta_i = theta_i - 2 * Math.PI;
-		} else if (theta < -Math.PI) {
+		} else if (theta_i < -Math.PI) {
 			theta_i = theta_i + 2 * Math.PI;
 		}
 
@@ -279,7 +279,7 @@ public class CrackEnrichment extends EnrichmentType {
 		theta_i = theta_i - this.theta_0;
 		if (theta_i > Math.PI) {
 			theta_i = theta_i - 2 * Math.PI;
-		} else if (theta < -Math.PI) {
+		} else if (theta_i < -Math.PI) {
 			theta_i = theta_i + 2 * Math.PI;
 		}
 
@@ -533,14 +533,14 @@ public class CrackEnrichment extends EnrichmentType {
 		l_x = a - x_0;
 		l_y = b - y_0;
 
-		if (Math.abs(Math.abs(l_x) - Math.abs(l_y)) < 1E-10) {
-			if (l_y >= 0) {
-				l_x = Math.abs(l_x);
-			} else {
-				l_x = -Math.abs(l_x);
-			}
-			l_y = l_x;
-		}
+//		if (Math.abs(Math.abs(l_x) - Math.abs(l_y)) < 1E-10) {
+//			if (l_y >= 0) {
+//				l_x = Math.abs(l_x);
+//			} else {
+//				l_x = -Math.abs(l_x);
+//			}
+//			//l_y = l_x;
+//		}
 
 		double temp = Math.pow(l_x, 2) + Math.pow(l_y, 2);
 		r = Math.sqrt(temp);
