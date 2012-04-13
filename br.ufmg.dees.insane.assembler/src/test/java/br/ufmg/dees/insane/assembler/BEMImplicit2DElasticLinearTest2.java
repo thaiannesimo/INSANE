@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemCell2D4Nodes;
-import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
+import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
@@ -133,20 +133,20 @@ public class BEMImplicit2DElasticLinearTest2 extends TestCase {
 
 		// ------------------------------------
 
-		Element el1 = new BemElement(); el1.setLabel("E1"); el1.addNode(n1); el1.addNode(n2); model.add(el1);
-		Element el2 = new BemElement(); el2.setLabel("E2"); el2.addNode(n2); el2.addNode(n3); model.add(el2);
-		Element el3 = new BemElement(); el3.setLabel("E3"); el3.addNode(n3); el3.addNode(n4); model.add(el3);
-		Element el4 = new BemElement(); el4.setLabel("E4"); el4.addNode(n4); el4.addNode(n5); model.add(el4);
-		Element el5 = new BemElement(); el5.setLabel("E5"); el5.addNode(n5); el5.addNode(n6); model.add(el5);
-		Element el6 = new BemElement(); el6.setLabel("E6"); el6.addNode(n6); el6.addNode(n7); model.add(el6);
-		Element el7 = new BemElement(); el7.setLabel("E7"); el7.addNode(n7); el7.addNode(n8); model.add(el7);
-		Element el8 = new BemElement(); el8.setLabel("E8"); el8.addNode(n8); el8.addNode(n9); model.add(el8);
-		Element el9 = new BemElement(); el9.setLabel("E9"); el9.addNode(n9); el9.addNode(n1); model.add(el9);
+		Element el1 = new BemBoundaryElement(); el1.setLabel("E1"); el1.addNode(n1); el1.addNode(n2); model.add(el1);
+		Element el2 = new BemBoundaryElement(); el2.setLabel("E2"); el2.addNode(n2); el2.addNode(n3); model.add(el2);
+		Element el3 = new BemBoundaryElement(); el3.setLabel("E3"); el3.addNode(n3); el3.addNode(n4); model.add(el3);
+		Element el4 = new BemBoundaryElement(); el4.setLabel("E4"); el4.addNode(n4); el4.addNode(n5); model.add(el4);
+		Element el5 = new BemBoundaryElement(); el5.setLabel("E5"); el5.addNode(n5); el5.addNode(n6); model.add(el5);
+		Element el6 = new BemBoundaryElement(); el6.setLabel("E6"); el6.addNode(n6); el6.addNode(n7); model.add(el6);
+		Element el7 = new BemBoundaryElement(); el7.setLabel("E7"); el7.addNode(n7); el7.addNode(n8); model.add(el7);
+		Element el8 = new BemBoundaryElement(); el8.setLabel("E8"); el8.addNode(n8); el8.addNode(n9); model.add(el8);
+		Element el9 = new BemBoundaryElement(); el9.setLabel("E9"); el9.addNode(n9); el9.addNode(n1); model.add(el9);
 
 		// ------------------------------------
 
-		Element cell1 = new BemCell2D4Nodes(); cell1.setLabel("C1"); cell1.addNode(n9); cell1.addNode(ni1); cell1.addNode(n7); cell1.addNode(n8); model.add(cell1);
-		Element cell2 = new BemCell2D4Nodes(); cell2.setLabel("C2"); cell2.addNode(n1); cell2.addNode(n2); cell2.addNode(ni1); cell2.addNode(n9); model.add(cell2);
+		Element cell1 = new BemDomainCell(); cell1.setLabel("C1"); cell1.addNode(n9); cell1.addNode(ni1); cell1.addNode(n7); cell1.addNode(n8); model.add(cell1);
+		Element cell2 = new BemDomainCell(); cell2.setLabel("C2"); cell2.addNode(n1); cell2.addNode(n2); cell2.addNode(ni1); cell2.addNode(n9); model.add(cell2);
 
 		// ------------------------------------
 
@@ -159,8 +159,8 @@ public class BEMImplicit2DElasticLinearTest2 extends TestCase {
 			model.getElementsList().get(i).setAnalysisModel(am);
 			model.getElementsList().get(i).setConstitutiveModel(cm);
 
-			if (model.getElementsList().get(i) instanceof BemElement) { model.getElementsList().get(i).setShape(shapeL2); }
-			if (model.getElementsList().get(i) instanceof BemCell2D4Nodes) { model.getElementsList().get(i).setShape(shapeQ4); }
+			if (model.getElementsList().get(i) instanceof BemBoundaryElement) { model.getElementsList().get(i).setShape(shapeL2); }
+			if (model.getElementsList().get(i) instanceof BemDomainCell) { model.getElementsList().get(i).setShape(shapeQ4); }
 
 			for (int j = 0; j < model.getElementsList().get(i).getIncidence().size(); j++) {				
 				if (e == "E8" || e == "E9") {

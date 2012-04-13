@@ -35,8 +35,8 @@ import java.util.Set;
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemCell;
-import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
+import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
@@ -490,7 +490,6 @@ public class BemImplicitAssembler extends BemAssembler {
 	}
 	
 	/** This method evaluated the unbalanced tangential stress states given a strain state vector.
-	 * @param ve The current strain state vector.
 	 * @return The unbalanced stress vector. 
 	 * @throws Exception */
 	public IVector getUnbalancedTangentialStress() throws Exception {
@@ -556,7 +555,7 @@ public class BemImplicitAssembler extends BemAssembler {
 		ListIterator<Element> elements = bemModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
-			if (element instanceof BemElement) {
+			if (element instanceof BemBoundaryElement) {
 				for (int i = 0; i < element.getIncidence().size(); i++) {
 					ElementNode elmnode = element.getIncidence().get(i);
 					Node node = elmnode.getNode();
@@ -681,8 +680,8 @@ public class BemImplicitAssembler extends BemAssembler {
 			int iNodesPerElem = element.getIncidence().size();
 
 			//boundary (traction) contribution:
-			if (element instanceof BemElement) {
-				BemElement bemElement = (BemElement) element;
+			if (element instanceof BemBoundaryElement) {
+				BemBoundaryElement bemElement = (BemBoundaryElement) element;
 
 				IMatrix mENFij = bemElement.evaluateENFMatrix();
 
@@ -704,8 +703,8 @@ public class BemImplicitAssembler extends BemAssembler {
 			}			
 
 			//domain (stress) contribution:
-			if (element instanceof BemCell) {
-				BemCell bemCell = (BemCell) element;
+			if (element instanceof BemDomainCell) {
+				BemDomainCell bemCell = (BemDomainCell) element;
 				BemAnalysisModel analysisModel = (BemAnalysisModel) bemCell.getAnalysisModel();
 
 				IMatrix mENFij = bemCell.evaluateENFMatrix();
@@ -1097,9 +1096,9 @@ public class BemImplicitAssembler extends BemAssembler {
 
 			element = elements.next();
 
-			if (element instanceof BemElement) {
+			if (element instanceof BemBoundaryElement) {
 
-				BemElement bemElement = (BemElement) element;
+				BemBoundaryElement bemElement = (BemBoundaryElement) element;
 
 				for (int i = 0; i < bemElement.getIncidence().size(); i++) {
 
@@ -1199,7 +1198,7 @@ public class BemImplicitAssembler extends BemAssembler {
 			int [] ccpDIVEquations = getNodeDIVEquations(ccp);			
 			int [] nbnEquations = getNodeEquations(nbn);
 			int [] nbnDIVEquations = getNodeDIVEquations(nbn);
-			ArrayList<BemElement> nbnElements = getBoundaryNodeElements(nbn);
+			ArrayList<BemBoundaryElement> nbnElements = getBoundaryNodeElements(nbn);
 
 			IMatrix mTikm = am.getDisplacementGradientReducedStressRelationMatrix(ccp.getDgn().getMaterial().getMaterialValues());
 			IMatrix mTpokm = am.getDisplacementGradientExpandedStressRelationMatrix(ccp.getDgn().getMaterial().getMaterialValues());
@@ -1217,9 +1216,9 @@ public class BemImplicitAssembler extends BemAssembler {
 
 				Element element = elementslist.next();
 
-				if (element instanceof BemElement) {
+				if (element instanceof BemBoundaryElement) {
 
-					BemElement bemElement = (BemElement) element;
+					BemBoundaryElement bemElement = (BemBoundaryElement) element;
 					int elementNodes = bemElement.getIncidence().size();
 					int iDoFPerElemNode = bemElement.getNode(0).getNumberOfDegreesOfFreedom();
 					boolean sharenbn = bemElement.containNode(nbn);
@@ -1340,13 +1339,13 @@ public class BemImplicitAssembler extends BemAssembler {
 					}
 
 					// Auxiliary list of elements which share the nearest boundary for the displacement gradient evaluation. 
-					ArrayList<BemElement> auxUkmNbnElements = new ArrayList<BemElement>();
+					ArrayList<BemBoundaryElement> auxUkmNbnElements = new ArrayList<BemBoundaryElement>();
 					if (sharenbn) { auxUkmNbnElements.add(bemElement);
 					} else { auxUkmNbnElements = nbnElements; }
 
 					// allocating stress SR BIE coefficients
 					for (int nbes = 0; nbes < auxUkmNbnElements.size(); nbes++) {
-						BemElement be = auxUkmNbnElements.get(nbes);										
+						BemBoundaryElement be = auxUkmNbnElements.get(nbes);										
 						ElementNode nearestBoundaryElementNode = be.getIncidence().get(auxUkmNbnElements.get(nbes).whichNode(nbn));
 						int [] nbeEqs = getNodeEquations(nearestBoundaryElementNode);
 						int [] nbeExpEqs = getElementNodeExpEquations(nearestBoundaryElementNode);
@@ -1427,8 +1426,8 @@ public class BemImplicitAssembler extends BemAssembler {
 
 
 
-				if (element instanceof BemCell) {
-					BemCell bemCell = (BemCell) element;
+				if (element instanceof BemDomainCell) {
+					BemDomainCell bemCell = (BemDomainCell) element;
 					int cellNodes = bemCell.getIncidence().size();
 					int iDIV = bemCell.getAnalysisModel().getNumberOfDualInternalVariables();
 
@@ -1517,7 +1516,7 @@ public class BemImplicitAssembler extends BemAssembler {
 		ListIterator<Element> elements = bemModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			element = elements.next();
-			if (element instanceof BemElement) {
+			if (element instanceof BemBoundaryElement) {
 
 				for (int i = 0; i < element.getIncidence().size(); i++) {
 					elmnode = element.getIncidence().get(i);
@@ -1605,14 +1604,14 @@ public class BemImplicitAssembler extends BemAssembler {
 
 	/** @param boundaryNode A BemNode
 	 * @return The boundary node's boundary elements  */
-	private ArrayList<BemElement> getBoundaryNodeElements(BemNode boundaryNode) {
+	private ArrayList<BemBoundaryElement> getBoundaryNodeElements(BemNode boundaryNode) {
 
-		ArrayList<BemElement> bes = new ArrayList<BemElement>();
+		ArrayList<BemBoundaryElement> bes = new ArrayList<BemBoundaryElement>();
 		ListIterator<Element> elementslist = bemModel.getElementsList().listIterator();
 		while (elementslist.hasNext()) {
 			Element element = elementslist.next();
-			if (element instanceof BemElement) {
-				BemElement bemElement = (BemElement) element;
+			if (element instanceof BemBoundaryElement) {
+				BemBoundaryElement bemElement = (BemBoundaryElement) element;
 				if (bemElement.containNode(boundaryNode)) {
 					bes.add(bemElement);
 				}

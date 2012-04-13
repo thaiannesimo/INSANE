@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
@@ -120,25 +120,25 @@ public class BEM2DPotentialLinearTest extends TestCase {
 
 		// ------------------------------------
 
-		Element el1 = new BemElement();
+		Element el1 = new BemBoundaryElement();
 		el1.setLabel("E1");
 		el1.setShape(shape);
 		el1.addNode(n1);
 		el1.addNode(n2);
 
-		Element el2 = new BemElement();
+		Element el2 = new BemBoundaryElement();
 		el2.setLabel("E2");
 		el2.setShape(shape);
 		el2.addNode(n2);
 		el2.addNode(n3);
 
-		Element el3 = new BemElement();
+		Element el3 = new BemBoundaryElement();
 		el3.setLabel("E3");
 		el3.setShape(shape);
 		el3.addNode(n3);
 		el3.addNode(n4);
 
-		Element el4 = new BemElement();	
+		Element el4 = new BemBoundaryElement();	
 		el4.setLabel("E4");
 		el4.setShape(shape);
 		el4.addNode(n4);

@@ -151,12 +151,12 @@ public class BemAnalysisModel extends AnalysisModel {
 	}
 	
 	/** {@inheritDoc} */
-	public double getElementJacobianTransformation(IMatrix dl, IMatrix cN) {
+	public double getBoundaryElementJacobianTransformation(IMatrix dl, IMatrix cN) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
 	/** {@inheritDoc} */
-	public double getCellJacobianTransformation(IMatrix dl, IMatrix cN) {
+	public double getDomainCellJacobianTransformation(IMatrix dl, IMatrix cN) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	

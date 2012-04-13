@@ -30,7 +30,8 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
-import br.ufmg.dees.insane.model.bemModel.element.BemCell;
+import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -82,7 +83,7 @@ public class BemProblemDriver extends ProblemDriver {
 	 * @return The element's ENF matrix.
 	 */
 	
-	public IMatrix getENFMatrix(BemElement e) {
+	public IMatrix getENFMatrix(BemBoundaryElement e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -93,37 +94,23 @@ public class BemProblemDriver extends ProblemDriver {
 	 * @return The cells's ENF matrix.
 	 */
 	
-	public IMatrix getENFMatrix(BemCell c) {
+	public IMatrix getENFMatrix(BemDomainCell c) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 	
 	/**
 	 * The method responsible to manage the different types of integration needed
-	 * and return a map of matrices with the element coefficients with the collocation point at cp.
+	 * and return a map of matrices with the element/cell coefficients with the collocation point at cp.
 	 * @param cp The current collocation node.
-	 * @param e The element to be integrated.
-	 * @return The element e coefficients with the collocation point at cp.
-	 */
-	
+	 * @param e The element/cell to be integrated.
+	 * @return The element/cell coefficients with the collocation point at cp.
+	 */	
 	public HashMap<String, IMatrix> getCoefficients(BemElement e, BemNode cp) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 	
-	/**
-	 * The method responsible to manage the different types of integration needed
-	 * and return a map of matrices with the cell coefficients with the collocation point at cp.
-	 * @param cp The current collocation node.
-	 * @param c The cell to be integrated.
-	 * @return The cell c coefficients with the collocation point at cp.
-	 */
-	
-	public HashMap<String, IMatrix> getCoefficients(BemCell c, BemNode cp) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
 	@Override
 	public IVector getE(Element e) {
 		// TODO Auto-generated method stub

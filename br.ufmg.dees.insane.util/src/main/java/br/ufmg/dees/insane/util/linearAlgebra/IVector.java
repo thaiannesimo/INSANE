@@ -584,6 +584,24 @@ public class IVector implements Serializable, Cloneable {
 	}
 	
 	/**
+	 * This method evaluates the cross product of two given vectors and store in the current vector.
+	 * ONLY	FOR VECTORS WITH 3 ELEMENTS. 
+	 * @param v1 the first given vector
+	 * @param v2 the second given vector
+	 */
+	public void cross(IVector v1, IVector v2) {
+
+		assert (v1.getSize() == 3);
+		assert (v2.getSize() == 3);
+		this.setSize(3);
+
+		this.setElement(0,  v1.getElement(1) * v2.getElement(2) - v1.getElement(2) * v2.getElement(1));
+		this.setElement(1, -v1.getElement(0) * v2.getElement(2) + v1.getElement(2) * v2.getElement(0));
+		this.setElement(2,  v1.getElement(0) * v2.getElement(1) - v1.getElement(1) * v2.getElement(0));
+		
+	}
+	
+	/**
 	 * This method divides the terms of the current vector by terms of the diagonal of the matrix given as parameter,
 	 * term by term.
 	 * 

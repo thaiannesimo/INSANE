@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
-import br.ufmg.dees.insane.model.bemModel.element.BemCell;
-import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
+import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.FemModel;
@@ -130,9 +130,9 @@ public class BemModel extends FemModel {
 
 			// Yet to see a nice place to put this initialization.
 			int sizes = 0;
-			if (elem instanceof BemElement) {
+			if (elem instanceof BemBoundaryElement) {
 				sizes = elem.getAnalysisModel().getNumberOfDOF(1);
-			} else if (elem instanceof BemCell) {
+			} else if (elem instanceof BemDomainCell) {
 				sizes = elem.getAnalysisModel().getNumberOfDualInternalVariables();
 			}
 
@@ -183,7 +183,7 @@ public class BemModel extends FemModel {
 		ListIterator<Element> elements = this.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
-			if (element instanceof BemElement) {
+			if (element instanceof BemBoundaryElement) {
 				size++;
 			}
 		}
@@ -200,7 +200,7 @@ public class BemModel extends FemModel {
 		ListIterator<Element> elements = this.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
-			if (element instanceof BemCell) {
+			if (element instanceof BemDomainCell) {
 				size++;
 			}
 		}

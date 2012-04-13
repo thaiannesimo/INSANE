@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
@@ -136,42 +136,42 @@ public class BEM2DPotentialQuadraticTest extends TestCase {
 
 		// ------------------------------------
 
-		Element el1 = new BemElement();
+		Element el1 = new BemBoundaryElement();
 		el1.setLabel("E1");
 		el1.setShape(shape);
 		el1.addNode(n1);
 		el1.addNode(n3);
 		el1.addNode(n2);
 
-		Element el2 = new BemElement();
+		Element el2 = new BemBoundaryElement();
 		el2.setLabel("E2");
 		el2.setShape(shape);
 		el2.addNode(n3);
 		el2.addNode(n5);
 		el2.addNode(n4);
 
-		Element el3 = new BemElement();
+		Element el3 = new BemBoundaryElement();
 		el3.setLabel("E3");
 		el3.setShape(shape);
 		el3.addNode(n5);
 		el3.addNode(n7);
 		el3.addNode(n6);
 
-		Element el4 = new BemElement();	
+		Element el4 = new BemBoundaryElement();	
 		el4.setLabel("E4");
 		el4.setShape(shape);
 		el4.addNode(n7);
 		el4.addNode(n9);
 		el4.addNode(n8);
 
-		Element el5 = new BemElement();	
+		Element el5 = new BemBoundaryElement();	
 		el5.setLabel("E5");
 		el5.setShape(shape);
 		el5.addNode(n9);
 		el5.addNode(n11);
 		el5.addNode(n10);
 
-		Element el6 = new BemElement();
+		Element el6 = new BemBoundaryElement();
 		el6.setLabel("E6");
 		el6.setShape(shape);
 		el6.addNode(n11);

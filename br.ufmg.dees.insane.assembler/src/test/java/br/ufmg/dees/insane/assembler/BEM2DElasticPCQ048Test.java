@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemCell2D8Nodes;
-import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
+import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
@@ -182,37 +182,37 @@ public class BEM2DElasticPCQ048Test extends TestCase {
 
 		// ------------------------------------
 
-		Element el1 = new BemElement(); el1.setLabel("E1"); el1.addNode(n1); el1.addNode(n3); el1.addNode(n2); model.add(el1);
-		Element el2 = new BemElement(); el2.setLabel("E2"); el2.addNode(n3); el2.addNode(n5); el2.addNode(n4); model.add(el2);
-		Element el3 = new BemElement(); el3.setLabel("E3"); el3.addNode(n5); el3.addNode(n7); el3.addNode(n6); model.add(el3);
-		Element el4 = new BemElement(); el4.setLabel("E4"); el4.addNode(n7); el4.addNode(n9); el4.addNode(n8); model.add(el4);
-		Element el5 = new BemElement(); el5.setLabel("E5"); el5.addNode(n9); el5.addNode(n11); el5.addNode(n10); model.add(el5);
-		Element el6 = new BemElement(); el6.setLabel("E6"); el6.addNode(n11); el6.addNode(n13); el6.addNode(n12); model.add(el6);
-		Element el7 = new BemElement(); el7.setLabel("E7"); el7.addNode(n13); el7.addNode(n15); el7.addNode(n14); model.add(el7);
-		Element el8 = new BemElement(); el8.setLabel("E8"); el8.addNode(n15); el8.addNode(n17); el8.addNode(n16); model.add(el8);
-		Element el9 = new BemElement(); el9.setLabel("E9"); el9.addNode(n17); el9.addNode(n19); el9.addNode(n18); model.add(el9);
-		Element el10 = new BemElement(); el10.setLabel("E10"); el10.addNode(n19); el10.addNode(n21); el10.addNode(n20); model.add(el10);
-		Element el11 = new BemElement(); el11.setLabel("E11"); el11.addNode(n21); el11.addNode(n23); el11.addNode(n22); model.add(el11);
-		Element el12 = new BemElement(); el12.setLabel("E12"); el12.addNode(n23); el12.addNode(n25); el12.addNode(n24); model.add(el12);
-		Element el13 = new BemElement(); el13.setLabel("E13"); el13.addNode(n25); el13.addNode(n27); el13.addNode(n26); model.add(el13);
-		Element el14 = new BemElement(); el14.setLabel("E14"); el14.addNode(n27); el14.addNode(n29); el14.addNode(n28); model.add(el14);
-		Element el15 = new BemElement(); el15.setLabel("E15"); el15.addNode(n29); el15.addNode(n31); el15.addNode(n30); model.add(el15);
-		Element el16 = new BemElement(); el16.setLabel("E16"); el16.addNode(n31); el16.addNode(n33); el16.addNode(n32); model.add(el16);
-		Element el17 = new BemElement(); el17.setLabel("E17"); el17.addNode(n33); el17.addNode(n35); el17.addNode(n34); model.add(el17);
-		Element el18 = new BemElement(); el18.setLabel("E18"); el18.addNode(n35); el18.addNode(n37); el18.addNode(n36); model.add(el18);
-		Element el19 = new BemElement(); el19.setLabel("E19"); el19.addNode(n37); el19.addNode(n39); el19.addNode(n38); model.add(el19);
-		Element el20 = new BemElement(); el20.setLabel("E20"); el20.addNode(n39); el20.addNode(n41); el20.addNode(n40); model.add(el20);
-		Element el21 = new BemElement(); el21.setLabel("E21"); el21.addNode(n41); el21.addNode(n43); el21.addNode(n42); model.add(el21);
-		Element el22 = new BemElement(); el22.setLabel("E22"); el22.addNode(n43); el22.addNode(n45); el22.addNode(n44); model.add(el22);
-		Element el23 = new BemElement(); el23.setLabel("E23"); el23.addNode(n45); el23.addNode(n47); el23.addNode(n46); model.add(el23);
-		Element el24 = new BemElement(); el24.setLabel("E24"); el24.addNode(n47); el24.addNode(n1); el24.addNode(n48); model.add(el24);
+		Element el1 = new BemBoundaryElement(); el1.setLabel("E1"); el1.addNode(n1); el1.addNode(n3); el1.addNode(n2); model.add(el1);
+		Element el2 = new BemBoundaryElement(); el2.setLabel("E2"); el2.addNode(n3); el2.addNode(n5); el2.addNode(n4); model.add(el2);
+		Element el3 = new BemBoundaryElement(); el3.setLabel("E3"); el3.addNode(n5); el3.addNode(n7); el3.addNode(n6); model.add(el3);
+		Element el4 = new BemBoundaryElement(); el4.setLabel("E4"); el4.addNode(n7); el4.addNode(n9); el4.addNode(n8); model.add(el4);
+		Element el5 = new BemBoundaryElement(); el5.setLabel("E5"); el5.addNode(n9); el5.addNode(n11); el5.addNode(n10); model.add(el5);
+		Element el6 = new BemBoundaryElement(); el6.setLabel("E6"); el6.addNode(n11); el6.addNode(n13); el6.addNode(n12); model.add(el6);
+		Element el7 = new BemBoundaryElement(); el7.setLabel("E7"); el7.addNode(n13); el7.addNode(n15); el7.addNode(n14); model.add(el7);
+		Element el8 = new BemBoundaryElement(); el8.setLabel("E8"); el8.addNode(n15); el8.addNode(n17); el8.addNode(n16); model.add(el8);
+		Element el9 = new BemBoundaryElement(); el9.setLabel("E9"); el9.addNode(n17); el9.addNode(n19); el9.addNode(n18); model.add(el9);
+		Element el10 = new BemBoundaryElement(); el10.setLabel("E10"); el10.addNode(n19); el10.addNode(n21); el10.addNode(n20); model.add(el10);
+		Element el11 = new BemBoundaryElement(); el11.setLabel("E11"); el11.addNode(n21); el11.addNode(n23); el11.addNode(n22); model.add(el11);
+		Element el12 = new BemBoundaryElement(); el12.setLabel("E12"); el12.addNode(n23); el12.addNode(n25); el12.addNode(n24); model.add(el12);
+		Element el13 = new BemBoundaryElement(); el13.setLabel("E13"); el13.addNode(n25); el13.addNode(n27); el13.addNode(n26); model.add(el13);
+		Element el14 = new BemBoundaryElement(); el14.setLabel("E14"); el14.addNode(n27); el14.addNode(n29); el14.addNode(n28); model.add(el14);
+		Element el15 = new BemBoundaryElement(); el15.setLabel("E15"); el15.addNode(n29); el15.addNode(n31); el15.addNode(n30); model.add(el15);
+		Element el16 = new BemBoundaryElement(); el16.setLabel("E16"); el16.addNode(n31); el16.addNode(n33); el16.addNode(n32); model.add(el16);
+		Element el17 = new BemBoundaryElement(); el17.setLabel("E17"); el17.addNode(n33); el17.addNode(n35); el17.addNode(n34); model.add(el17);
+		Element el18 = new BemBoundaryElement(); el18.setLabel("E18"); el18.addNode(n35); el18.addNode(n37); el18.addNode(n36); model.add(el18);
+		Element el19 = new BemBoundaryElement(); el19.setLabel("E19"); el19.addNode(n37); el19.addNode(n39); el19.addNode(n38); model.add(el19);
+		Element el20 = new BemBoundaryElement(); el20.setLabel("E20"); el20.addNode(n39); el20.addNode(n41); el20.addNode(n40); model.add(el20);
+		Element el21 = new BemBoundaryElement(); el21.setLabel("E21"); el21.addNode(n41); el21.addNode(n43); el21.addNode(n42); model.add(el21);
+		Element el22 = new BemBoundaryElement(); el22.setLabel("E22"); el22.addNode(n43); el22.addNode(n45); el22.addNode(n44); model.add(el22);
+		Element el23 = new BemBoundaryElement(); el23.setLabel("E23"); el23.addNode(n45); el23.addNode(n47); el23.addNode(n46); model.add(el23);
+		Element el24 = new BemBoundaryElement(); el24.setLabel("E24"); el24.addNode(n47); el24.addNode(n1); el24.addNode(n48); model.add(el24);
 
 		// ------------------------------------
 
-		Element cell1 = new BemCell2D8Nodes(); cell1.setLabel("C1"); cell1.addNode(n1); cell1.addNode(n3); cell1.addNode(ni5); cell1.addNode(n47); cell1.addNode(n2); cell1.addNode(ni1); cell1.addNode(ni4); cell1.addNode(n48); model.add(cell1);
-		Element cell2 = new BemCell2D8Nodes(); cell2.setLabel("C2"); cell2.addNode(n3); cell2.addNode(n5); cell2.addNode(ni7); cell2.addNode(ni5); cell2.addNode(n4); cell2.addNode(ni2); cell2.addNode(ni6); cell2.addNode(ni1); model.add(cell2);
-		Element cell3 = new BemCell2D8Nodes(); cell3.setLabel("C3"); cell3.addNode(n5); cell3.addNode(n7); cell3.addNode(ni9); cell3.addNode(ni7); cell3.addNode(n6); cell3.addNode(ni3); cell3.addNode(ni8); cell3.addNode(ni2); model.add(cell3);
-		Element cell4 = new BemCell2D8Nodes(); cell4.setLabel("C4"); cell4.addNode(n7); cell4.addNode(n9); cell4.addNode(n11); cell4.addNode(ni9); cell4.addNode(n8); cell4.addNode(n10); cell4.addNode(ni10); cell4.addNode(ni3); model.add(cell4);
+		Element cell1 = new BemDomainCell(); cell1.setLabel("C1"); cell1.addNode(n1); cell1.addNode(n3); cell1.addNode(ni5); cell1.addNode(n47); cell1.addNode(n2); cell1.addNode(ni1); cell1.addNode(ni4); cell1.addNode(n48); model.add(cell1);
+		Element cell2 = new BemDomainCell(); cell2.setLabel("C2"); cell2.addNode(n3); cell2.addNode(n5); cell2.addNode(ni7); cell2.addNode(ni5); cell2.addNode(n4); cell2.addNode(ni2); cell2.addNode(ni6); cell2.addNode(ni1); model.add(cell2);
+		Element cell3 = new BemDomainCell(); cell3.setLabel("C3"); cell3.addNode(n5); cell3.addNode(n7); cell3.addNode(ni9); cell3.addNode(ni7); cell3.addNode(n6); cell3.addNode(ni3); cell3.addNode(ni8); cell3.addNode(ni2); model.add(cell3);
+		Element cell4 = new BemDomainCell(); cell4.setLabel("C4"); cell4.addNode(n7); cell4.addNode(n9); cell4.addNode(n11); cell4.addNode(ni9); cell4.addNode(n8); cell4.addNode(n10); cell4.addNode(ni10); cell4.addNode(ni3); model.add(cell4);
 
 		// ------------------------------------
 
@@ -225,8 +225,8 @@ public class BEM2DElasticPCQ048Test extends TestCase {
 			model.getElementsList().get(i).setAnalysisModel(am);
 			model.getElementsList().get(i).setConstitutiveModel(cm);
 
-			if (model.getElementsList().get(i) instanceof BemElement) { model.getElementsList().get(i).setShape(shapeL3); }
-			if (model.getElementsList().get(i) instanceof BemCell2D8Nodes) { model.getElementsList().get(i).setShape(shapeQ8); }	
+			if (model.getElementsList().get(i) instanceof BemBoundaryElement) { model.getElementsList().get(i).setShape(shapeL3); }
+			if (model.getElementsList().get(i) instanceof BemDomainCell) { model.getElementsList().get(i).setShape(shapeQ8); }	
 
 			for (int j = 0; j < model.getElementsList().get(i).getIncidence().size(); j++) {				
 				if (e == "E1" || e == "E2" || e == "E3" || e == "E4") {

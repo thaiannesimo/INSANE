@@ -32,7 +32,7 @@ import java.util.ListIterator;
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -194,7 +194,7 @@ public class BEMTestsAuxiliaryClass {
 		ListIterator<Element> elements = assembler.getModel().getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
-			if (element instanceof BemElement) {
+			if (element instanceof BemBoundaryElement) {
 				for (int i = 0; i < element.getIncidence().size(); i++) {
 					ElementNode elmnode = element.getIncidence().get(i);
 					Node node = elmnode.getNode();
