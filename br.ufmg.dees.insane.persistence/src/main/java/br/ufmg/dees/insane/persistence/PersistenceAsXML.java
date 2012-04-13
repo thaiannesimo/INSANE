@@ -217,7 +217,8 @@ import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
+import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.FemModel;
@@ -265,6 +266,7 @@ import br.ufmg.dees.insane.model.femModel.shape.Q8;
 import br.ufmg.dees.insane.model.femModel.shape.Q8QP1;
 import br.ufmg.dees.insane.model.femModel.shape.Q8QP2;
 import br.ufmg.dees.insane.model.femModel.shape.Q8QPC;
+import br.ufmg.dees.insane.model.femModel.shape.Q8type2;
 import br.ufmg.dees.insane.model.femModel.shape.Q9;
 import br.ufmg.dees.insane.model.femModel.shape.Q9H;
 import br.ufmg.dees.insane.model.femModel.shape.RMCIQ4;
@@ -4668,21 +4670,37 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							elm = new XFEMElementT6();
 							elm.setShape(model.getShape("T6"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemElement.L2")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemBoundaryElement.L2")) {
 							if (model.getShape("L2") == null) {
 								shp = new L2();
 								model.add(shp);
 							}
-							elm = new BemElement();
+							elm = new BemBoundaryElement();
 							elm.setShape(model.getShape("L2"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemElement.L3type2")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemBoundaryElement.L3type2")) {
 							if (model.getShape("L3type2") == null) {
 								shp = new L3type2();
 								model.add(shp);
 							}
-							elm = new BemElement();
+							elm = new BemBoundaryElement();
 							elm.setShape(model.getShape("L3type2"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemDomainCell.Q8type2")) {
+							if (model.getShape("Q8type2") == null) {
+								shp = new Q8type2();
+								model.add(shp);
+							}
+							elm = new BemDomainCell();
+							elm.setShape(model.getShape("Q8type2"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemDomainCell.Q4")) {
+							if (model.getShape("Q4") == null) {
+								shp = new Q4();
+								model.add(shp);
+							}
+							elm = new BemDomainCell();
+							elm.setShape(model.getShape("Q4"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 						} else {
 							throw new Exception("Invalid Element Class");
