@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @author Filipe Emanuel
  * @since August 2011
  */
-public class BemPlaneStrain extends BemPlaneAnalysisModel {
+public class BemPlaneStrain extends BemPlane {
 
 	private static final long serialVersionUID = 1L;
 

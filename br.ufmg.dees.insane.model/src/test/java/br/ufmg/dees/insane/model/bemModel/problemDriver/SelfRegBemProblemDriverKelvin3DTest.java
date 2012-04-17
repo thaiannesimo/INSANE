@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.model.bemModel.problemDriver;
 
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.BemSolidAnalysisModel;
+import br.ufmg.dees.insane.analysisModel.BemSolid;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin3D;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
@@ -73,7 +73,7 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
 		problemDriver.setFundamentalSolution(new Kelvin3D());
 
-		AnalysisModel am = new BemSolidAnalysisModel();
+		AnalysisModel am = new BemSolid();
 
 		Shape shapeQ4 = new Q4();
 		Shape shapeQ8 = new Q8type2();

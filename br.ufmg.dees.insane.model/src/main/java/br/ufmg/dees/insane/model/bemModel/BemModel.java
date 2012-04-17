@@ -157,6 +157,7 @@ public class BemModel extends FemModel {
 				elmnode.getElementNodeValues().put(ElementNode.EQUATIONS, equations);
 				elmnode.getElementNodeValues().put(ElementNode.DUAL_VARIABLE, dualVar);			
 
+			
 			}
 		}
 

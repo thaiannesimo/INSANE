@@ -192,7 +192,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 			BemBoundaryElement be = (BemBoundaryElement) e;
 			if (singular) {				
 				if (d == 2) { integrateSingular2D(coefficients, be, cp);
-				} else { integrateSingular3D(coefficients, e, cp);
+				} else { integrateSingular3D(coefficients, be, cp);
 				}
 			} else {
 				if (d == 2) { integrateRegular2D(coefficients, be, cp, 10);
@@ -205,7 +205,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 			BemDomainCell dc = (BemDomainCell) e;
 			if (singular) {				
 				if (d == 2) { integrateSingular2D(coefficients, dc, cp);
-				} else { //integrateSingular3D(coefficients, e, cp);
+				} else { //integrateSingular3D(coefficients, dc, cp);
 				}
 			} else {
 				if (d == 2) { integrateRegular2D(coefficients, dc, cp, 10, 10);
@@ -924,7 +924,7 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 	 * @param e The element to be integrated.
 	 * @param cp The current collocation node.
 	 */	
-	private void integrateSingular3D(HashMap<String, IMatrix> coefficients, BemElement e, BemNode cp) {
+	private void integrateSingular3D(HashMap<String, IMatrix> coefficients, BemBoundaryElement e, BemNode cp) {
 		
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 		int xsiIntegrationOrder = 8;

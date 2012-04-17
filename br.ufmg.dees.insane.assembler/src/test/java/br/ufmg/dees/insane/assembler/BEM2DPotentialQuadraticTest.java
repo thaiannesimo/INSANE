@@ -30,7 +30,7 @@ import java.util.HashMap;
 
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.BemPlaneHeatTransfer;
+import br.ufmg.dees.insane.analysisModel.BemHeatTransfer2D;
 import br.ufmg.dees.insane.fundamentalSolution.Potential2D;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
@@ -119,7 +119,7 @@ public class BEM2DPotentialQuadraticTest extends TestCase {
 		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
 		((BemProblemDriver) problemDriver).setFundamentalSolution(new Potential2D());
 
-		AnalysisModel am = new BemPlaneHeatTransfer();
+		AnalysisModel am = new BemHeatTransfer2D();
 
 		Shape shape = new L3type2();
 
