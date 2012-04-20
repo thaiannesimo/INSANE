@@ -217,6 +217,7 @@ public class BEM3DElasticLinearTest1 extends TestCase {
 	public void testAssembleLinearSol() throws Exception {
 		
 		IVector v = assembler.getXu();	 
+		
 
 		//c++ -10.3886
 		//    -20.988
@@ -224,13 +225,15 @@ public class BEM3DElasticLinearTest1 extends TestCase {
 		assertEquals("error", -10.3341 / v.getElement(0), 1, 1e-3);
 		assertEquals("error", -20.9502 / v.getElement(1), 1, 1e-3);
 		assertEquals("error", -8.37778 / v.getElement(2), 1, 1e-3);
+		
 
+		//node 8
 		//c++ 0.00165777
 		//    0.0498
-		//    0.00311006
-		assertEquals("error", 0.0015307 / v.getElement(12), 1, 1e-3);
-		assertEquals("error", 0.0498086 / v.getElement(13), 1, 1e-3);
-		assertEquals("error", 0.0031796 / v.getElement(14), 1, 1e-3);
+		//    -0.00311006
+		assertEquals("error", 0.0015307 / v.getElement(21), 1, 1e-3);
+		assertEquals("error", 0.0498086 / v.getElement(22), 1, 1e-3);
+		assertEquals("error", -0.0031796 / v.getElement(23), 1, 1e-3);
 		
 	}
 

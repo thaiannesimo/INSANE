@@ -872,6 +872,9 @@
                 <xs:element minOccurs="0" ref="ValuesInterpolationFrom"/>
                 <xs:element minOccurs="0" ref="GlobalElement"/>
                 <xs:element minOccurs="0" ref="BoundaryInformation"/>
+                <!-- BEM begin -->
+                <xs:element minOccurs="0" ref="TractionPrescribed"/>
+				<!-- BEM end -->
             </xs:all>
             <xs:attribute name="class" use="required"/>
             <xs:attribute name="label" type="xs:string" use="required"/>
@@ -951,12 +954,19 @@
                 <xs:element minOccurs="0" maxOccurs="unbounded" ref="Liberations"/>
                 <xs:element minOccurs="0" maxOccurs="unbounded" ref="ElmPreDisplacements"/>
                 <xs:element minOccurs="0" maxOccurs="unbounded" ref="ElmPreTemperature"/>
-		<!--Bem Model begin-->
-		<xs:element minOccurs="0" maxOccurs="unbounded" ref="TractionPrescribed"/>
-		<!--Bem Model end-->
             </xs:sequence>
         </xs:complexType>
     </xs:element>
+    
+   <!--Bem Model begin-->
+    <xs:element name="TractionPrescribed">
+        <xs:complexType>
+        	<xs:sequence>
+				<xs:element minOccurs="0" maxOccurs="unbounded" ref="ElmBemNode"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <!--Bem Model end-->
     
     <xs:element name="ElmNode">
         <xs:complexType>
@@ -986,13 +996,12 @@
     </xs:element>
     
    <!-- BEM Model begin-->
-    <xs:element name="TractionPrescribed">
+    <xs:element name="ElmBemNode">
         <xs:complexType mixed="true">
             <xs:attribute name="BemNode" type="xs:string" use="required"/>
         </xs:complexType>
     </xs:element>
    <!-- BEM Model end-->
-
 
     <xs:element name="ElmPreDisplacements">
         <xs:complexType mixed="true">

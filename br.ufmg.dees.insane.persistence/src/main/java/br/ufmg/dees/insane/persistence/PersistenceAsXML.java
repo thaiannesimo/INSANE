@@ -5328,19 +5328,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									elmNode.getElementNodeValues().put(ElementNode.LIBERATIONS, bpv);
 								} // End of <Liberations>
 
-								// Read <TractionPrescribed>
-								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("TractionPrescribed"))) {
-									ElementNode elmNode = elm.getNode(elmNodeVal.getAttributeValue(new QName(null, "BemNode")).trim());
-									text = elmNodeVal.getText().trim();
-									StringTokenizer stk = new StringTokenizer(text, " ");
-									BooleanPointValues bpv = new BooleanPointValues();
-									int cont = stk.countTokens();
-									for (int i = 0; i < cont; i++) {
-										bpv.addPointValue(Boolean.parseBoolean(stk.nextToken()));
-									}
-									elmNode.getElementNodeValues().put(ElementNode.TRACTION_PRESCRIBED, bpv);
-								} // End of <TractionPrescribed>
-								
 								// Read <ElmPreDisplacements>
 								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("ElmPreDisplacements"))) {
 									ElementNode elmNode = elm.getNode(elmNodeVal.getAttributeValue(new QName(null, "node")).trim());
@@ -5356,6 +5343,31 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 							}
 						} // end of Read "<ElementNodeValues>"
+						
+						// Read <TractionPrescribed>
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "TractionPrescribed"));
+						if (!(xmlElement == null)) {
+							Iterator elmNodeValIter = xmlElement.getChildElements();
+							while (elmNodeValIter.hasNext()) {
+								OMElement elmNodeVal = (OMElement) elmNodeValIter.next();
+
+								// Read <ElmBemNode>
+								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("ElmBemNode"))) {
+									ElementNode elmNode = elm.getNode(elmNodeVal.getAttributeValue(new QName(null, "BemNode")).trim());
+									text = elmNodeVal.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									BooleanPointValues bpv = new BooleanPointValues();
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										bpv.addPointValue(Boolean.parseBoolean(stk.nextToken()));
+									}
+									elmNode.getElementNodeValues().put(ElementNode.TRACTION_PRESCRIBED, bpv);
+								} // End of <ElmBemNode>
+
+							}
+						} // end of Read "<TractionPrescribed>"
+						
+						
 						if ((model instanceof MfreeModel) && (elm instanceof QuadrilateralCell)) {
 							((MfreeModel) model).addMfreeElement(elm);
 						} else {
@@ -9450,21 +9462,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						}
 						elmNodeValues.addChild(elmLiberations);
 					}
-
-					// Creating element "TractionPrescribed"
-					if (en.elementNodeValuesContainsKey(ElementNode.TRACTION_PRESCRIBED)) {
-						existsElementNodeValues = true;
-						OMElement elmTractionPrescribed = fac.createOMElement("TractionPrescribed", null);
-						elmTractionPrescribed.addAttribute("BemNode", "" + en.getLabel(), null);
-						PointValues pv = en.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED);
-						for (int i = 0; i < pv.getSize(); i++) {
-							elmTractionPrescribed.addChild(fac.createOMText(String.valueOf(pv.getBooleanPointValue(i))));
-							if (i != pv.getSize() - 1) {
-								elmTractionPrescribed.addChild(fac.createOMText(" "));
-							}
-						}
-						elmNodeValues.addChild(elmTractionPrescribed);
-					}
 					
 					// Creating element "ElmPreDisplacements"
 					if (en.elementNodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
@@ -9484,6 +9481,32 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				}
 				if (existsElementNodeValues) {
 					elmElement.addChild(elmNodeValues);
+				}
+				
+				// Creating element "TractionPrescribed"
+				OMElement elmTractionPrescribed = fac.createOMElement("TractionPrescribed", "http://www.dees.ufmg.br", null);
+				boolean existsTractionPrescribed = false;
+				Iterator<ElementNode> enTPIter = elm.getIncidence().iterator();
+				while (enTPIter.hasNext()) {
+					ElementNode en = enTPIter.next();
+
+					// Creating element "ElmBemNode"
+					if (en.elementNodeValuesContainsKey(ElementNode.TRACTION_PRESCRIBED)) {
+						existsTractionPrescribed = true;
+						OMElement elmBemNodeTractionPrescribed = fac.createOMElement("ElmBemNode", null);
+						elmBemNodeTractionPrescribed.addAttribute("BemNode", "" + en.getLabel(), null);
+						PointValues pv = en.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED);
+						for (int i = 0; i < pv.getSize(); i++) {
+							elmBemNodeTractionPrescribed.addChild(fac.createOMText(String.valueOf(pv.getBooleanPointValue(i))));
+							if (i != pv.getSize() - 1) {
+								elmBemNodeTractionPrescribed.addChild(fac.createOMText(" "));
+							}
+						}
+						elmTractionPrescribed.addChild(elmBemNodeTractionPrescribed);
+					}
+				}
+				if (existsTractionPrescribed) {
+					elmElement.addChild(elmTractionPrescribed);
 				}
 
 				// Creating element "ElmDegenerations"
@@ -9739,21 +9762,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							}
 						}
 						elmNodeValues.addChild(elmLiberations);
-					}
-					
-					// Creating element "TractionPrescribed"
-					if (en.elementNodeValuesContainsKey(ElementNode.TRACTION_PRESCRIBED)) {
-						existsElementNodeValues = true;
-						OMElement elmTractionPrescribed = fac.createOMElement("TractionPrescribed", "http://www.dees.ufmg.br", null);
-						elmTractionPrescribed.addAttribute("BemNode", "" + en.getLabel(), null);
-						PointValues pv = en.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED);
-						for (int i = 0; i < pv.getSize(); i++) {
-							elmTractionPrescribed.addChild(fac.createOMText(String.valueOf(pv.getBooleanPointValue(i))));
-							if (i != pv.getSize() - 1) {
-								elmTractionPrescribed.addChild(fac.createOMText(" "));
-							}
-						}
-						elmNodeValues.addChild(elmTractionPrescribed);
 					}
 
 					// Creating element "ElmPreDisplacements"
