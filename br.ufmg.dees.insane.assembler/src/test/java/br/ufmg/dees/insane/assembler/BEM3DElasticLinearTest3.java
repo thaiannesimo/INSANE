@@ -398,9 +398,9 @@ public class BEM3DElasticLinearTest3 extends TestCase {
 		//    0.00165777
 		//    0.0498
 		//    -0.00311006
-		assertEquals("error", 0.00150453 / v.getElement(102), 1, 1e-3);
-		assertEquals("error", 0.04902363 / v.getElement(103), 1, 1e-3);
-		assertEquals("error", -0.00298767 / v.getElement(104), 1, 1e-3);
+		assertEquals("error", 0.00150453 / v.getElement(261), 1, 1e-3);
+		assertEquals("error", 0.04902363 / v.getElement(262), 1, 1e-3);
+		assertEquals("error", -0.00298767 / v.getElement(263), 1, 1e-3);
 		
 	}
 
