@@ -54,6 +54,7 @@ import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.BFSKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.Beam;
+import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
 import br.ufmg.dees.insane.analysisModel.CKZKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.CKZPlaneShell;
 import br.ufmg.dees.insane.analysisModel.CowperKirchhoffPlate;
@@ -217,7 +218,11 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 		fillSolutionFromFile(fileName, root, ns);
 		fillProblemDriverFromFile(fileName, root, ns);
 		fillGlobalAnalysisModelFromFile(fileName, root, ns);
-		fillNodesListFromFile(fileName, root, ns);
+		if (!heModel.getId().equals("BemModel")) {
+			fillNodesListFromFile(fileName, root, ns);
+		} else {
+			fillBemNodesListFromFile(fileName, root, ns);
+		}
 		fillMaterialsListFromFile(fileName, root, ns);
 		fillCrossSetionsListFromFile(fileName, root, ns);
 		fillElementsListFromFile(fileName, root, ns);
@@ -248,6 +253,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 					heModel.setId("XFemModel");
 				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("GFemModel")) {
 					heModel.setId("GFemModel");
+				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("BemModel")) {
+					heModel.setId("BemModel");
 				} else {
 					throw new Exception("Invalid Model Class");
 				}
@@ -835,9 +842,14 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 					heModel.setValue("GlobalAnalysisModel", "HeatTransfer3D");
 					HeatTransfer_3D anl = new HeatTransfer_3D();
 					this.dofLabels = anl.getDOFLabels();
-				} else {
-					throw new Exception("Invalid GlobalAnalysisModel");
+				} else if (text.equals("BemPlaneStrain")){
+					heModel.setValue("GlobalAnalysisModel", "BemPlaneStrain");
+					BemPlaneStrain anl = new BemPlaneStrain();
+					this.dofLabels = anl.getDOFLabels();
 				}
+//				else {
+//					throw new Exception("Invalid GlobalAnalysisModel");
+//				}
 			} // end of if (!(xmlElement==null))
 
 		} catch (Exception e) {
@@ -1049,6 +1061,216 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 	}
 
+	/**
+	 * This method fill the nodes list.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	public void fillBemNodesListFromFile(String fileName, OMElement root, String ns) throws Exception {
+		Vertex vertex;
+		IPoint3d coord;
+
+		ProblemDriver prbDriver = ProblemDriver.createInstance((String) this.heModel.getValue("ProblemDriver"));
+
+		try {
+			String text;
+
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+			OMElement xmlElement;
+
+			// Read "<NodeList ...>"
+			OMElement nodeListElement = modelElement.getFirstChildWithName(new QName(ns, "BemNodeList"));
+			if (!(nodeListElement == null)) {
+				Iterator nodeListIter = nodeListElement.getChildElements();
+				while (nodeListIter.hasNext()) {
+					OMElement isNode = (OMElement) nodeListIter.next();
+					// read each node
+					if (!(isNode == null) && (isNode.getLocalName().trim().equals("BemNode"))) {
+						vertex = new Vertex();
+						vertex.setId((isNode.getAttributeValue(new QName(null, "label"))).trim());
+						// Each node has "Coord" and "NodeValues" elements
+						// Read "<Coord ...>"
+						xmlElement = isNode.getFirstChildWithName(new QName(ns, "Coord"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							coord = new IPoint3d();
+							StringTokenizer stk = new StringTokenizer(text, " \t\n\r");
+							coord.setX(Double.parseDouble(stk.nextToken()));
+							coord.setY(Double.parseDouble(stk.nextToken()));
+							if (stk.hasMoreTokens()) {
+								coord.setZ(Double.parseDouble(stk.nextToken()));
+							}
+							vertex.setCoords(coord);
+						} // end of Read "<Coord ...>"
+
+						// Read all the Node children
+						Iterator nodeValuesIter = isNode.getChildElements();
+						while (nodeValuesIter.hasNext()) {
+							OMElement nodeValuesElement = (OMElement) nodeValuesIter.next();
+							// read each NodeValues
+							if (!(nodeValuesElement == null) && (nodeValuesElement.getLocalName().trim().equals("BemNodeValues"))) {
+								// read the nodevalues: DOFLabels Restraints
+								// PreDisplacements Coefficients
+
+								// Read "<Internal ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Internal"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									vertex.setValue("Internal", Boolean.parseBoolean(text));
+								} // end of Read "<Internal ...>"
+								
+								// Read "<Angle ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Angle"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									vertex.setValue("Angle", Double.parseDouble(text));
+								} // end of Read "<Angle ...>"
+
+								// Read "<DOFLabels ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "DOFLabels"));
+								StringPointValues dof = new StringPointValues();
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										String s = stk.nextToken();
+										dof.addPointValue(s);
+									}
+									this.dofLabels = dof;
+									vertex.setValue(Node.DOF_LABELS, dof);
+								} // end of Read "<DOFLabels ...>"
+
+								// Read "<Restraints ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Restraints"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										if (stk.nextToken().toLowerCase().equals("true")) {
+											vertex.setValue(Node.RESTRAINTS + "-" + this.dofLabels.getStringPointValue(i), true);
+										} else {
+											vertex.setValue(Node.RESTRAINTS + "-" + this.dofLabels.getStringPointValue(i), false);
+										}
+									}
+								} // end of Read "<Restraints ...>"
+
+								// Read "<Stiffness ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getCoefficientCLabel()));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										vertex.setValue(prbDriver.getCoefficientCLabel() + "-" + this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+									}
+								} // end of Read "<Stiffness ...>"
+
+								// Read "<Mass ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getCoefficientALabel()));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										vertex.setValue(prbDriver.getCoefficientALabel() + "-" + this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+									}
+								} // end of Read "<Mass ...>"
+
+								// Read "<Damping ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getCoefficientBLabel()));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										vertex.setValue(prbDriver.getCoefficientBLabel() + "-" + this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+									}
+								} // end of Read "<Damping ...>"
+
+								// Read "<PreDisplacements ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre" + prbDriver.getStateVariableLabel()));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										vertex.setValue("Pre" + prbDriver.getStateVariableLabel() + "-" + this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+									}
+								} // end of Read "<PreDisplacements ...>"
+
+								// Read "<PreVelocities ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Pre" + prbDriver.getDerivedStateVariableLabel()));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										vertex.setValue("Pre" + prbDriver.getDerivedStateVariableLabel() + "-" + this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+									}
+								} // end of Read "<PreVelocities ...>"
+
+								// Read "<Displacements ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getStateVariableLabel()));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										String key = prbDriver.getStateVariableLabel() + "-" + this.dofLabels.getStringPointValue(i);
+										vertex.setValue(key, Double.parseDouble(stk.nextToken()));
+									}
+								} // end of Read "<Displacements ...>"
+
+								// Read "<Velocities ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getDerivedStateVariableLabel()));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										vertex.setValue(prbDriver.getDerivedStateVariableLabel() + "-" + this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+									}
+								} // end of Read "<Velocities ...>"
+
+								// Read "<Accelerations ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getSecondDerivedStateVariableLabel()));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										vertex.setValue(prbDriver.getSecondDerivedStateVariableLabel() + "-" + this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+									}
+								} // end of Read "<Accelerations ...>"
+
+								// Read "<Reactions ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, prbDriver.getUnknownDualVariableLabel()));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									StringTokenizer stk = new StringTokenizer(text, " ");
+									int cont = stk.countTokens();
+									for (int i = 0; i < cont; i++) {
+										vertex.setValue(prbDriver.getUnknownDualVariableLabel() + "-" + this.dofLabels.getStringPointValue(i), Double.parseDouble(stk.nextToken()));
+									}
+								} // end of Read "<Reactions ...>"
+
+							} // end of Read "<NodeValues ...>
+						} // end of while (nodeValuesIter.hasNext())
+
+						verticesMap.put(vertex.getId(), vertex);
+						this.vertices.add(vertex);
+					} // end of each node
+				} // end of node list
+			}
+		} catch (Exception e) {
+			System.out.println("Error fill node list");
+		}
+
+	}
+	
+	
 	/**
 	 * This method fill the material list.
 	 * @param fileName the with data.
@@ -2837,6 +3059,35 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								vList.add(v);
 							}
 							createFace(vList, label, solid);
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.BemDomainCell.Q8type2")) {
+							solid.setValue("Shape", "Q8type2");
+							
+							for (int i = 0; i < incidence.size(); i++) {
+								Vertex v = verticesMap.get(incidence.get(i));
+								v.getFacesID().add(label);
+								
+							}
+							
+							LinkedList<Vertex> vList = new LinkedList<Vertex>();
+							vList.add( verticesMap.get(incidence.get(0)));
+							vList.add( verticesMap.get(incidence.get(4)));
+							vList.add( verticesMap.get(incidence.get(1)));
+							vList.add( verticesMap.get(incidence.get(5)));
+							vList.add( verticesMap.get(incidence.get(2)));
+							vList.add( verticesMap.get(incidence.get(6)));
+							vList.add( verticesMap.get(incidence.get(3)));
+							vList.add( verticesMap.get(incidence.get(7)));
+							
+							createFace(vList, label, solid);
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.BemBoundaryElement.L3type2")) {
+//							solid.setValue("Shape", "L3type2");
+//							LinkedList<Vertex> vList = new LinkedList<Vertex>();
+//							for (int i = 0; i < incidence.size(); i++) {
+//								Vertex v = verticesMap.get(incidence.get(i));
+//								v.getFacesID().add(label);
+//								vList.add(v);
+//							}
+//							createFace(vList, label, solid);
 						} else {
 							throw new Exception("Invalid Element Class");
 						}
