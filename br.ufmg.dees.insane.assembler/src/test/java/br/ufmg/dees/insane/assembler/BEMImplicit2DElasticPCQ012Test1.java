@@ -261,8 +261,7 @@ public class BEMImplicit2DElasticPCQ012Test1 extends TestCase {
 		assembler.assembleMatrices();
 		assembler.evaluateBoundaryUnknowns(assembler.getvY(), assembler.getvSo());
 		assembler.evaluateDisplacementsAtInternalPoints(assembler.getvY(), assembler.getvSo());
-		assembler.evaluateStressStates(assembler.getvY(), assembler.getvSo());	
-		assembler.evaluateEquivalentNodalForces();
+		assembler.evaluateStressStates(assembler.getvY(), assembler.getvSo());			
 
 		BEMTestsAuxiliaryClass.plotDTSSENF(model);
 
@@ -363,8 +362,8 @@ public class BEMImplicit2DElasticPCQ012Test1 extends TestCase {
 		assembler.assembleMatrices();
 		assembler.evaluateBoundaryUnknowns(assembler.getvY(), assembler.getvSo());
 		assembler.evaluateDisplacementsAtInternalPoints(assembler.getvY(), assembler.getvSo());
-		assembler.evaluateStressStates(assembler.getvY(), assembler.getvSo());		
-		assembler.evaluateEquivalentNodalForces();
+		assembler.evaluateStressStates(assembler.getvY(), assembler.getvSo());	
+		
 
 		BEMTestsAuxiliaryClass.plotDTSSENF(model);
 
@@ -481,8 +480,7 @@ public class BEMImplicit2DElasticPCQ012Test1 extends TestCase {
 		assembler.assembleMatrices();
 		assembler.evaluateBoundaryUnknowns(assembler.getvY(), assembler.getvSo());
 		assembler.evaluateDisplacementsAtInternalPoints(assembler.getvY(), assembler.getvSo());
-		assembler.evaluateStressStates(assembler.getvY(), assembler.getvSo());		
-		assembler.evaluateEquivalentNodalForces();
+		assembler.evaluateStressStates(assembler.getvY(), assembler.getvSo());				
 
 		BEMTestsAuxiliaryClass.plotDTSSENF(model);
 

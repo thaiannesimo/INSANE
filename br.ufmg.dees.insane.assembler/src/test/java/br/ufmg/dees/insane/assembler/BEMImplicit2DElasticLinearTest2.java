@@ -229,7 +229,6 @@ public class BEMImplicit2DElasticLinearTest2 extends TestCase {
 		assembler.evaluateBoundaryUnknowns(assembler.getvY(), assembler.getvSo());
 		assembler.evaluateDisplacementsAtInternalPoints(assembler.getvY(), assembler.getvSo());
 		assembler.evaluateStressStates(assembler.getvY(), assembler.getvSo());		
-		assembler.evaluateEquivalentNodalForces();
 
 		BEMTestsAuxiliaryClass.plotDTSSENF(model);
 
@@ -287,8 +286,7 @@ public class BEMImplicit2DElasticLinearTest2 extends TestCase {
 		assembler.assembleMatrices();
 		assembler.evaluateBoundaryUnknowns(assembler.getvY(), assembler.getvSo());
 		assembler.evaluateDisplacementsAtInternalPoints(assembler.getvY(), assembler.getvSo());
-		assembler.evaluateStressStates(assembler.getvY(), assembler.getvSo());		
-		assembler.evaluateEquivalentNodalForces();
+		assembler.evaluateStressStates(assembler.getvY(), assembler.getvSo());			
 
 		BEMTestsAuxiliaryClass.plotDTSSENF(model);
 
@@ -348,8 +346,7 @@ public class BEMImplicit2DElasticLinearTest2 extends TestCase {
 		assembler.assembleMatrices();
 		assembler.evaluateBoundaryUnknowns(assembler.getvY(), assembler.getvSo());
 		assembler.evaluateDisplacementsAtInternalPoints(assembler.getvY(), assembler.getvSo());
-		assembler.evaluateStressStates(assembler.getvY(), assembler.getvSo());		
-		assembler.evaluateEquivalentNodalForces();
+		assembler.evaluateStressStates(assembler.getvY(), assembler.getvSo());			
 
 		BEMTestsAuxiliaryClass.plotDTSSENF(model);
 
@@ -413,8 +410,7 @@ public class BEMImplicit2DElasticLinearTest2 extends TestCase {
 		assembler.evaluateBoundaryUnknowns(assembler.getvY(), assembler.getvSo());
 		assembler.evaluateDisplacementsAtInternalPoints(assembler.getvY(), assembler.getvSo());
 		assembler.evaluateStressStates(assembler.getvY(), assembler.getvSo());		
-		assembler.evaluateEquivalentNodalForces();
-
+		
 		BEMTestsAuxiliaryClass.plotDTSSENF(model);
 
 		IVector v = BEMTestsAuxiliaryClass.getBoundaryUnknownsSolutionVector(assembler);
@@ -479,8 +475,8 @@ public class BEMImplicit2DElasticLinearTest2 extends TestCase {
 		assembler.assembleMatrices();
 		assembler.evaluateBoundaryUnknowns(assembler.getvY(), assembler.getvSo());
 		assembler.evaluateDisplacementsAtInternalPoints(assembler.getvY(), assembler.getvSo());
-		assembler.evaluateStressStates(assembler.getvY(), assembler.getvSo());		
-		assembler.evaluateEquivalentNodalForces();
+		assembler.evaluateStressStates(assembler.getvY(), assembler.getvSo());	
+		
 
 		BEMTestsAuxiliaryClass.plotDTSSENF(model);
 

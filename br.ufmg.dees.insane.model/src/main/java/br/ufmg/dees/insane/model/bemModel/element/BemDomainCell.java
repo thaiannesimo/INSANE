@@ -26,8 +26,6 @@
 
 package br.ufmg.dees.insane.model.bemModel.element;
 
-import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * A class representing a quadrilateral parametric BEM Cell.
@@ -38,13 +36,5 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 public class BemDomainCell extends BemElement {
 
 	private static final long serialVersionUID = 1L;
-
-	/**
-	 * Evaluate the ENF (equivalent nodal forces) matrix of the corresponding cell.
-	 * @return The ENF matrix of the corresponding cell. 
-	 */ 
-	public IMatrix evaluateENFMatrix() {				
-		return ((BemProblemDriver) this.getProblemDriver()).getENFMatrix(this);
-	}
 
 }

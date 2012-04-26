@@ -30,8 +30,6 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
-import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
-import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -73,28 +71,6 @@ public class BemProblemDriver extends ProblemDriver {
 
 	@Override
 	public IMatrix getC(Element e) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/**
-	 * The method responsible to integrate the ENF (equivalent nodal forces) matrix of the given element.
-	 * @param e The given element.
-	 * @return The element's ENF matrix.
-	 */
-	
-	public IMatrix getENFMatrix(BemBoundaryElement e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/**
-	 * The method responsible to integrate the ENF (equivalent nodal forces) matrix of the given cell.
-	 * @param c The given cell.
-	 * @return The cells's ENF matrix.
-	 */
-	
-	public IMatrix getENFMatrix(BemDomainCell c) {
 		// TODO Auto-generated method stub
 		return null;
 	}

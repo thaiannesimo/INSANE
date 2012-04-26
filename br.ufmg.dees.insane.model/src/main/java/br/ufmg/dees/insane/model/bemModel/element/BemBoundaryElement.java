@@ -30,7 +30,6 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -52,16 +51,6 @@ public class BemBoundaryElement extends BemElement {
 		IVector pointCoords = new IVector(matrixN.getNumRow());
 		pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
 		return pointCoords;
-	}
-	
-	/**
-	 * Evaluate the ENF (equivalent nodal forces) matrix of the corresponding element.
-	 * @return The ENF matrix of the corresponding element. 
-	 */ 
-	public IMatrix evaluateENFMatrix() {		
-		// Exclusive ProblemDriver: Cast BemProblemDriver		
-		return ((BemProblemDriver) this.getProblemDriver()).getENFMatrix(this);
-	
 	}
 	
 	/**

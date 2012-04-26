@@ -122,20 +122,7 @@ public class BEMTestsAuxiliaryClass {
 			System.out.print(node.getLabel() + ": ");
 			System.out.println(nodalDualInternalVariables);
 		}
-
-//		System.out.println("\nEQUIVALENTNODALFORCES: ");
-//		IVector rF = new IVector(2);		
-//		ListIterator<Node> list5 = model.getNodesList().listIterator();
-//		while (list5.hasNext()) {
-//			BemNode node = (BemNode) list5.next();			
-//			IVector nodalEquivalentForces = (IVector) node.getDgn().getRepresentation().getPreviousVariables("EQUIVALENTNODALFORCES");
-//			System.out.print(node.getLabel() + ": ");
-//			System.out.println(nodalEquivalentForces);
-//			rF.add(nodalEquivalentForces);
-//		}
-//		System.out.print("ResultantForce: ");
-//		System.out.println(rF);
-
+		
 	}	
 
 	/** Check Stress-Strain elastic relation on all nodes a given model.

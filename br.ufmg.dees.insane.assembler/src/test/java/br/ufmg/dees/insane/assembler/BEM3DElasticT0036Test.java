@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
@@ -48,6 +49,7 @@ import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.H8;
 import br.ufmg.dees.insane.model.femModel.shape.Q4;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -67,7 +69,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
  * @since April 2012
  */
 
-public class BEM3DElasticLinearTest2 extends TestCase {
+public class BEM3DElasticT0036Test extends TestCase {
 
 	private BemModel model = new BemModel();
 
@@ -134,6 +136,7 @@ public class BEM3DElasticLinearTest2 extends TestCase {
 		AnalysisModel am = new BemSolid();
 
 		Shape shapeQ4 = new Q4();
+		Shape shapeH8 = new H8();
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
 
@@ -145,6 +148,7 @@ public class BEM3DElasticLinearTest2 extends TestCase {
 		model.add(m);
 		model.add(cm);
 		model.add(shapeQ4);
+		
 		model.setGlobalAnalysisModel(am);
 		model.setProblemDriver(problemDriver);
 
@@ -186,6 +190,8 @@ public class BEM3DElasticLinearTest2 extends TestCase {
 		Element el34 = new BemBoundaryElement(); el34.setLabel("E34"); el34.addNode(n33); el34.addNode(n36); el34.addNode(n35); el34.addNode(n34); model.add(el34);
 
 		// ------------------------------------
+		
+		Element c1 = new BemDomainCell(); c1.setLabel("C1"); c1.addNode(n6); c1.addNode(n3); c1.addNode(n9); c1.addNode(n12); c1.addNode(n5); c1.addNode(n4); c1.addNode(n10); c1.addNode(n11); model.add(c1);
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			String e = model.getElementsList().get(i).getLabel();
@@ -194,7 +200,9 @@ public class BEM3DElasticLinearTest2 extends TestCase {
 			model.getElementsList().get(i).addDegeneration(dgn);
 			model.getElementsList().get(i).setAnalysisModel(am);
 			model.getElementsList().get(i).setConstitutiveModel(cm);
-			model.getElementsList().get(i).setShape(shapeQ4);		
+			
+			if (model.getElementsList().get(i) instanceof BemBoundaryElement) { model.getElementsList().get(i).setShape(shapeQ4); }
+			if (model.getElementsList().get(i) instanceof BemDomainCell) { model.getElementsList().get(i).setShape(shapeH8); }
 
 			for (int j = 0; j < model.getElementsList().get(i).getIncidence().size(); j++) {
 				if (e == "E1" || e == "E2") {
@@ -225,8 +233,8 @@ public class BEM3DElasticLinearTest2 extends TestCase {
 		PointLoad ptLoadL14 = new PointLoad(); ptLoadL14.setLoad(dpvL1); elmLoadL1.add(ptLoadL14);
 		elmLoadL1.initShape();		
 			
-		load.addLineLoad(el33, elmLoadL1);
-		load.addLineLoad(el34, elmLoadL1);
+		load.addAreaLoad(el33, elmLoadL1);
+		load.addAreaLoad(el34, elmLoadL1);
 
 		// ------------------------------------
 
@@ -275,19 +283,10 @@ public class BEM3DElasticLinearTest2 extends TestCase {
 		
 		IVector v = assembler.getXu();	 
 
-		//c++ (S3D0)
-		//    -10.3886
-		//    -20.988
-		//    -8.39684
 		assertEquals("error", -8.420552 / v.getElement(0), 1, 1e-3);
 		assertEquals("error", -23.12201 / v.getElement(1), 1, 1e-3);
 		assertEquals("error", -7.026078 / v.getElement(2), 1, 1e-3);
 
-		//c++ (S3D0 node 8)
-		//node 35
-		//    0.00165777
-		//    0.0498
-		//    -0.00311006
 		assertEquals("error", 0.00149659 / v.getElement(102), 1, 1e-3);
 		assertEquals("error", 0.04895423 / v.getElement(103), 1, 1e-3);
 		assertEquals("error", -0.0029898 / v.getElement(104), 1, 1e-3);

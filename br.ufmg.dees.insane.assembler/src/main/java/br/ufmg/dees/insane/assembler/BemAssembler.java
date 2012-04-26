@@ -32,14 +32,14 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Set;
 
-import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -503,95 +503,9 @@ public class BemAssembler implements Assembler {
 			this.evaluateDisplacementsInternalPoints();
 			this.evaluateStressStates();
 			this.evaluateStrainStates();
-			this.evaluateEquivalentNodalForces();
 		}
 
 
-	}
-
-	/** Evaluate the equivalent nodal forces at all nodes. */
-	public void evaluateEquivalentNodalForces() {
-		
-		System.out.println("\n\n---------------");
-		System.out.println("Evaluating ENF.");
-		System.out.println("---------------\n");
-
-		ListIterator<Element> elementslist = bemModel.getElementsList().listIterator();
-		while (elementslist.hasNext()) {
-			Element element = elementslist.next();
-			int iNodesPerElem = element.getIncidence().size();
-			
-			System.out.print(element.getLabel() + " ");
-
-			//boundary (traction) contribution:
-			if (element instanceof BemBoundaryElement) {
-				BemBoundaryElement bemElement = (BemBoundaryElement) element;	
-				
-				IMatrix mENFij = bemElement.evaluateENFMatrix();
-
-				for (int i = 0; i < iNodesPerElem; i++) {
-					BemNode node = (BemNode) bemElement.getIncidence().get(i).getNode();
-					int iDoF = node.getNumberOfDegreesOfFreedom();
-					IVector vEquivalentNodalForces = (IVector) node.getDgn().getRepresentation().getPreviousVariables("EQUIVALENTNODALFORCES");
-
-					for (int j = 0; j < iNodesPerElem; j++) {						
-						for (int h = 0; h < iDoF; h++) {
-
-							int tempRow = iDoF * i + h;
-							int tempCol = iDoF * j + h;							
-							double dENF = mENFij.getElement(tempRow, tempCol);
-							double dt = bemElement.getIncidence().get(j).getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue(h);						
-
-							vEquivalentNodalForces.addElement(h, dENF * dt);
-
-						}
-					}
-				}
-			}			
-
-			//domain (stress) contribution:
-			if (element instanceof BemDomainCell) {
-				BemDomainCell bemCell = (BemDomainCell) element;
-				
-				IMatrix mENFij = bemCell.evaluateENFMatrix();
-				
-				BemAnalysisModel analysisModel = (BemAnalysisModel) bemCell.getAnalysisModel();
-				
-				for (int i = 0; i < iNodesPerElem; i++) {
-					BemNode node = (BemNode) bemCell.getIncidence().get(i).getNode();
-					int iDoF = node.getNumberOfDegreesOfFreedom();
-					int iDIV = analysisModel.getNumberOfDualInternalVariables();
-					IVector vEquivalentNodalForces = (IVector) node.getDgn().getRepresentation().getPreviousVariables("EQUIVALENTNODALFORCES");
-
-					for (int j = 0; j < iNodesPerElem; j++) {
-
-						IVector residualDualInternalVariables = (IVector) ((BemNode) bemCell.getIncidence().get(j).getNode()).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES");
-
-						double dENF = 0.0;
-						double dS = 0.0;
-
-						//specific for 2D elasticity!
-						dENF = mENFij.getElement(iDoF * i + 0, iDIV * j + 0);
-						dS = residualDualInternalVariables.getElement(0);						
-						vEquivalentNodalForces.addElement(0, dENF * dS);
-
-						dENF = mENFij.getElement(iDoF * i + 0, iDIV * j + 2);
-						dS = residualDualInternalVariables.getElement(2);						
-						vEquivalentNodalForces.addElement(0, dENF * dS);
-
-						dENF = mENFij.getElement(iDoF * i + 1, iDIV * j + 1);
-						dS = residualDualInternalVariables.getElement(1);						
-						vEquivalentNodalForces.addElement(1, dENF * dS);
-
-						dENF = mENFij.getElement(iDoF * i + 1, iDIV * j + 2);
-						dS = residualDualInternalVariables.getElement(2);						
-						vEquivalentNodalForces.addElement(1, dENF * dS);						
-					}
-				}
-
-			}			
-
-		}	
 	}
 
 	/** Evaluate the stresses at all nodes. */
@@ -1284,9 +1198,14 @@ public class BemAssembler implements Assembler {
 						if (elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
 							double dt = 0;
 							if (bemElement.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE))	{
-
 								@SuppressWarnings("unchecked")
 								ElementLoad eload = ((ArrayList<ElementLoad>) bemElement.getElementValues().get(Element.LINE_DUAL_VARIABLE)).get(0);
+								PointLoad pload = eload.getPointLoadsList().get(i);
+								dt = pload.getLoad(j);
+							}
+							if (bemElement.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE))	{
+								@SuppressWarnings("unchecked")
+								ElementLoad eload = ((ArrayList<ElementLoad>) bemElement.getElementValues().get(Element.AREA_DUAL_VARIABLE)).get(0);
 								PointLoad pload = eload.getPointLoadsList().get(i);
 								dt = pload.getLoad(j);
 							}
@@ -1676,6 +1595,8 @@ public class BemAssembler implements Assembler {
 			int [] ccpEquations = getNodeEquations(ccp);
 
 			System.out.print("\nCP: " + ccp.getLabel() + " > ");
+			int p10 = 0;
+			int elsize = bemModel.getElementsList().size();
 
 			BemNode nearestBoundaryNode = getNearestBoundaryNode(ccp);
 			int [] nbnEquations = getNodeEquations(nearestBoundaryNode);
@@ -1697,8 +1618,9 @@ public class BemAssembler implements Assembler {
 					BemBoundaryElement bemElement = (BemBoundaryElement) element;
 					String eLabel = bemElement.getLabel();
 
-					System.out.print(".");
-
+					p10++;
+					if (p10 >= elsize / 10) { System.out.print("."); p10 = 0; }
+					
 					int elementNodes = bemElement.getIncidence().size();
 					int iDoFPerElemNode = bemElement.getNode(0).getNumberOfDegreesOfFreedom();
 
@@ -1962,8 +1884,6 @@ public class BemAssembler implements Assembler {
 					nodeMapOfCofficients.put(bemCell.getLabel(), bemCell.getCoefficients(ccp));
 
 					IMatrix mEijk = nodeMapOfCofficients.get(cLabel).get("mEijk");
-
-					bemCell.getDegenerations().get(0).getRepresentation().setPreviousVariables("mENFij", bemCell.evaluateENFMatrix());
 
 					for (int i = 0; i < cellNodes; i++) {
 
@@ -2337,6 +2257,23 @@ public class BemAssembler implements Assembler {
 				}
 				elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elLineList);
 			}
+			
+			//Setting element area loads
+			HashMap<Element, ArrayList<ElementLoad>> eamap = this.getModel().getLoading(lcase.getLabel()).getElmAreaLoads();
+			Set<Element> elmAreaKeys = eamap.keySet();
+			Iterator<Element> elmAreaIter = elmAreaKeys.iterator();
+			while (elmAreaIter.hasNext()) {
+				Element elm = elmAreaIter.next();
+				ArrayList<ElementLoad> elList = eamap.get(elm);
+				ListIterator<ElementLoad> elIter = elList.listIterator();
+				ArrayList<ElementLoad> elAreaList = new ArrayList<ElementLoad>();
+				while (elIter.hasNext()) {
+					ElementAreaLoad el = new ElementAreaLoad(elIter.next());
+					el.scale(lcase.getValue(time));
+					elAreaList.add(el);
+				}
+				elm.getElementValues().put(Element.AREA_DUAL_VARIABLE, elAreaList);
+			}
 
 
 		}
@@ -2373,6 +2310,24 @@ public class BemAssembler implements Assembler {
 			}
 			elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elLineList);
 		}
+		
+		//Setting element area loads
+				HashMap<Element, ArrayList<ElementLoad>> eamap = this.getModel().getLoading(lcase.getLabel()).getElmAreaLoads();
+				Set<Element> elmAreaKeys = eamap.keySet();
+				Iterator<Element> elmAreaIter = elmAreaKeys.iterator();
+				while (elmAreaIter.hasNext()) {
+					Element elm = elmAreaIter.next();
+					ArrayList<ElementLoad> elList = eamap.get(elm);
+					ListIterator<ElementLoad> elIter = elList.listIterator();
+					ArrayList<ElementLoad> elAreaList = new ArrayList<ElementLoad>();
+					while (elIter.hasNext()) {
+						ElementAreaLoad el = new ElementAreaLoad(elIter.next());
+						//el.setShape(this.getAreaLoadFunction(el.getNumberOfLoads()));
+						el.scale(lcase.getValue(time));
+						elAreaList.add(el);
+					}
+					elm.getElementValues().put(Element.AREA_DUAL_VARIABLE, elAreaList);
+				}
 
 	}
 
@@ -2392,16 +2347,8 @@ public class BemAssembler implements Assembler {
 		Iterator<Element> iteratorElm = this.getModel().getElementsList().iterator();
 		while (iteratorElm.hasNext()) {
 			Element elm = iteratorElm.next();
-			elm.getElementValues().remove(Element.POINT_DUAL_VARIABLE);
 			elm.getElementValues().remove(Element.LINE_DUAL_VARIABLE);
 			elm.getElementValues().remove(Element.AREA_DUAL_VARIABLE);
-			elm.getElementValues().remove(Element.VOLUME_DUAL_VARIABLE);
-			elm.getElementValues().remove(Element.TEMPERATURE_VARIATION);
-			Iterator<ElementNode> iteratorElmNode = elm.getIncidence().iterator();
-			while (iteratorElmNode.hasNext()) {
-				ElementNode elmNode = iteratorElmNode.next();
-				elmNode.getElementNodeValues().remove(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE);
-			}
 		}
 	}
 

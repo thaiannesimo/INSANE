@@ -47,17 +47,34 @@ public class BemSolid extends BemAnalysisModel {
 	 */
 	private static final long serialVersionUID = 1L;
 	
+	/** {@inheritDoc}*/
+	@Override
+	public String getLabel() {
+		return "BemSolid";
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public String[] getDualInternalVariablesLabels() {
+		// "sigmaXX", "sigmaYY", "sigmaZZ", "tauXY", "tauXZ", "tauYZ"
+		String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c3zz", "\u03c3xy", "\u03c3xz", "\u03c3yz"};
+		return dLabels;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public String[] getInternalVariablesLabels() {
+		// "epsilonXX", "epsilonYY", "epsilonZZ", "gammaXY", "gammaXZ", "gammaYZ"
+		String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b5zz", "2\u03b5xy", "2\u03b5xz", "2\u03b5yz"};
+		return dLabels;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public int getDominion() {
 		return 3;
 	}
 	
-	/** {@inheritDoc}*/
-	@Override
-	public String getLabel() {
-		return "BemSolid";
-	}
 
 	/** {@inheritDoc}*/
 	@Override

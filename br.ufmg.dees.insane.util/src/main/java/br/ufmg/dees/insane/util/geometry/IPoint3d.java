@@ -284,7 +284,7 @@ public class IPoint3d implements Serializable, Cloneable {
 				rDirectionCos.setElement(i, (1 / dR) * (p1.getCoords()[i] - this.getCoords()[i]));			
 			}
 		} else {
-			System.out.print("Nodes too close or the same coordinates\n");
+			throw new Error("Integration point extremely close to Node or at the same coordinates - This should never happen!");
 		}		
 
 		return dR;

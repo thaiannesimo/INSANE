@@ -30,11 +30,10 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-
 /**
- * A class representing a shape function for quadrilateral element Q8.
- * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
- * @since May 2004,  last modified September 2007
+ * A class representing a shape function for quadrilateral element Q8type2.
+ * @author Filipe Emanuel, Roque Pitangueira
+ * @since August 2011
  */
 public class Q8type2 extends NCSQuadrilateral implements Serializable {
 	
@@ -44,8 +43,7 @@ public class Q8type2 extends NCSQuadrilateral implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getShapeFunction(double[] g, IMatrix cN) {
-		
+	public IVector getShapeFunction(double[] g, IMatrix cN) {		
 		
 		IVector temp = q8.getShapeFunction(g, cN);
 		
@@ -61,6 +59,7 @@ public class Q8type2 extends NCSQuadrilateral implements Serializable {
 		s.setElement(7, temp.getElement(7));
 
 		return (s);
+		
 	}
 
 	/** {@inheritDoc} */

@@ -61,6 +61,7 @@ import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.BFSKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.Beam;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
+import br.ufmg.dees.insane.analysisModel.BemSolid;
 import br.ufmg.dees.insane.analysisModel.CKZKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.CKZPlaneShell;
 import br.ufmg.dees.insane.analysisModel.CowperKirchhoffPlate;
@@ -116,6 +117,7 @@ import br.ufmg.dees.insane.continuousPointModel.MicroplanePointOzbolt;
 import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
+import br.ufmg.dees.insane.fundamentalSolution.Kelvin3D;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.CohesiveCrackConstModel;
@@ -217,8 +219,8 @@ import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.FemModel;
@@ -253,6 +255,7 @@ import br.ufmg.dees.insane.model.femModel.shape.BFS;
 import br.ufmg.dees.insane.model.femModel.shape.CKZ;
 import br.ufmg.dees.insane.model.femModel.shape.Cowper;
 import br.ufmg.dees.insane.model.femModel.shape.H20;
+import br.ufmg.dees.insane.model.femModel.shape.H20type2;
 import br.ufmg.dees.insane.model.femModel.shape.H8;
 import br.ufmg.dees.insane.model.femModel.shape.HermiteL2;
 import br.ufmg.dees.insane.model.femModel.shape.L2;
@@ -1618,6 +1621,12 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						globAnl = new BemPlaneStrain();
 						model.add(globAnl);
 						((BemProblemDriver) model.getProblemDriver()).setFundamentalSolution(new Kelvin2D());
+					}
+				} else if (text.equals("BemSolid")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new BemSolid();
+						model.add(globAnl);
+						((BemProblemDriver) model.getProblemDriver()).setFundamentalSolution(new Kelvin3D());
 					}
 				} else {
 					throw new Exception("Invalid GlobalAnalysisModel");
@@ -4686,12 +4695,20 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							elm = new BemBoundaryElement();
 							elm.setShape(model.getShape("L3type2"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemDomainCell.Q8type2")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemBoundaryElement.Q4")) {
+							if (model.getShape("Q4") == null) {
+								shp = new Q4();
+								model.add(shp);
+							}
+							elm = new BemBoundaryElement();
+							elm.setShape(model.getShape("Q4"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemBoundaryElement.Q8type2")) {
 							if (model.getShape("Q8type2") == null) {
 								shp = new Q8type2();
 								model.add(shp);
 							}
-							elm = new BemDomainCell();
+							elm = new BemBoundaryElement();
 							elm.setShape(model.getShape("Q8type2"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemDomainCell.Q4")) {
@@ -4701,6 +4718,30 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							}
 							elm = new BemDomainCell();
 							elm.setShape(model.getShape("Q4"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemDomainCell.Q8type2")) {
+							if (model.getShape("Q8type2") == null) {
+								shp = new Q8type2();
+								model.add(shp);
+							}
+							elm = new BemDomainCell();
+							elm.setShape(model.getShape("Q8type2"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemDomainCell.H8")) {
+							if (model.getShape("H8") == null) {
+								shp = new H8();
+								model.add(shp);
+							}
+							elm = new BemDomainCell();
+							elm.setShape(model.getShape("H8"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemDomainCell.H20type2")) {
+							if (model.getShape("H20type2") == null) {
+								shp = new H20type2();
+								model.add(shp);
+							}
+							elm = new BemDomainCell();
+							elm.setShape(model.getShape("H20type2"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 						} else {
 							throw new Exception("Invalid Element Class");
@@ -5263,6 +5304,12 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							} else if (text.equals("BemPlaneStrain")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new BemPlaneStrain();
+									model.add(anl);
+								}
+
+							} else if (text.equals("BemSolid")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new BemSolid();
 									model.add(anl);
 								}
 
