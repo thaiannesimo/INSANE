@@ -186,11 +186,12 @@ public class ContoursNodalResultsComposer implements Composable {
 				isLine = true;
 			} else if (aux1.trim().equals("L2")&& aux.trim().equals("BemPlaneStress")) {
 				isLine = true;
-			} else if (aux1.trim().equals("Q4")&& aux.trim().equals("BemSolid")) {
-				isLine = true;
-			} else if (aux1.trim().equals("Q8type2")&& aux.trim().equals("BemSolid")) {
-				isLine = true;
 			} 
+//			else if (aux1.trim().equals("Q4")&& aux.trim().equals("BemSolid")) {
+//				isLine = true;
+//			} else if (aux1.trim().equals("Q8type2")&& aux.trim().equals("BemSolid")) {
+//				isLine = true;
+//			} 
 
 			if (!postpViewState.getFaceVisualizable().getInvisibleList().contains(t)) {
 				Loop loop = t.getLoopList().get(0);
