@@ -3140,14 +3140,16 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.BemBoundaryElement.L3type2")) {
 							solid.setValue("Shape", "L3type2");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
+							vList.add( verticesMap.get(incidence.get(0)));
+							vList.add( verticesMap.get(incidence.get(2)));
+							createFace(vList, label, solid);
+							
+							vList = new LinkedList<Vertex>();
+							vList.add( verticesMap.get(incidence.get(2)));
+							vList.add( verticesMap.get(incidence.get(1)));
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.BemBoundaryElement.L2")) {
-							solid.setValue("Shape", "L3type2");
+							solid.setValue("Shape", "L2");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
