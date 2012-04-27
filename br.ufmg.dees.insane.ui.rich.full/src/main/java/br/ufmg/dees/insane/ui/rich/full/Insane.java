@@ -159,6 +159,7 @@ public class Insane {
 	 */
 	// public static void exec(Locale currentLocale) {
 	public static void main(String[] args) {
+//		settingLibraryPath();
 //		System.setProperty("java.library.path", System.getProperty("java.library.path") + ";" + new File("").getAbsolutePath() + File.separator + "lib");
 //	    System.setProperty("java.class.path", new File("").getAbsolutePath() + File.separator + "jre6" + File.separator + "bin");
 		Locale currentLocale = getLocale();

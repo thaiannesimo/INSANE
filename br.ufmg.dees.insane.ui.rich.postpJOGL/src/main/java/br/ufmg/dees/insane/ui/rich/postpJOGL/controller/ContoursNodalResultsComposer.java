@@ -151,6 +151,7 @@ public class ContoursNodalResultsComposer implements Composable {
 
 			boolean isLine = false;
 			String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
+			String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
 			if (aux.trim().equals("TimoshenkoSpaceFrame")) {
 				isLine = true;
 			} else if (aux.trim().equals("EulerSpaceFrame")) {
@@ -177,7 +178,19 @@ public class ContoursNodalResultsComposer implements Composable {
 				isLine = true;
 			} else if (aux.trim().equals("HeatTransfer_1D")) {
 				isLine = true;
-			}
+			} else if (aux1.trim().equals("L3type2")&& aux.trim().equals("BemPlaneStrain")) {
+				isLine = true;
+			} else if (aux1.trim().equals("L2")&& aux.trim().equals("BemPlaneStrain")) {
+				isLine = true;
+			} else if (aux1.trim().equals("L3type2")&& aux.trim().equals("BemPlaneStress")) {
+				isLine = true;
+			} else if (aux1.trim().equals("L2")&& aux.trim().equals("BemPlaneStress")) {
+				isLine = true;
+			} else if (aux1.trim().equals("Q4")&& aux.trim().equals("BemSolid")) {
+				isLine = true;
+			} else if (aux1.trim().equals("Q8type2")&& aux.trim().equals("BemSolid")) {
+				isLine = true;
+			} 
 
 			if (!postpViewState.getFaceVisualizable().getInvisibleList().contains(t)) {
 				Loop loop = t.getLoopList().get(0);
@@ -270,7 +283,7 @@ public class ContoursNodalResultsComposer implements Composable {
 				isLine = true;
 			} else if (aux.trim().equals("HeatTransfer_1D")) {
 				isLine = true;
-			}
+			} 
 
 			Loop loop = t.getLoopList().get(0);
 			ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
