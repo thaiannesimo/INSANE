@@ -124,7 +124,7 @@ public interface FundamentalSolution {
 	 * @return The matrix containing the F term coefficients.
 	 */
 
-	public IMatrix getNonLinearFreeTermFs(HashMap<String, Double> matValues);
+	public IMatrix getNonLinearFreeTermF(HashMap<String, Double> matValues);
 	
 	/** 
 	 * Returns the Low Kernel of the State Internal Variable Boundary Integral Equation.

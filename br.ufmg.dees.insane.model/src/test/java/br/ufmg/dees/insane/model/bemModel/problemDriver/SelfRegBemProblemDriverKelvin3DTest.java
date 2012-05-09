@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.model.bemModel.problemDriver;
 
+import java.util.HashMap;
+
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemSolid;
@@ -37,8 +39,11 @@ import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.shape.H20type2;
+import br.ufmg.dees.insane.model.femModel.shape.H8;
 import br.ufmg.dees.insane.model.femModel.shape.Q4;
 import br.ufmg.dees.insane.model.femModel.shape.Q8type2;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
@@ -69,6 +74,29 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 		BemNode n8 = new BemNode(new IPoint3d(0.98, 8.71, 2.85)); n8.setLabel("N8"); model.add(n8);
 		BemNode n9 = new BemNode(new IPoint3d(-1.01, 14.31, -3.01)); n9.setLabel("N9"); model.add(n9);
 		BemNode n10 = new BemNode(new IPoint3d(3.04, 13.07, -3.51)); n10.setLabel("N10"); model.add(n10);
+				
+		BemNode nc1 = new BemNode(new IPoint3d(0, 2, 1)); nc1.setLabel("NC1"); model.add(nc1);
+		BemNode nc2 = new BemNode(new IPoint3d(8, 1, 0)); nc2.setLabel("NC2"); model.add(nc2);
+		BemNode nc3 = new BemNode(new IPoint3d(6, 8, -1)); nc3.setLabel("NC3"); model.add(nc3);
+		BemNode nc4 = new BemNode(new IPoint3d(-1, 7, -1)); nc4.setLabel("NC4"); model.add(nc4);
+		BemNode nc5 = new BemNode(new IPoint3d(1, 1, 9)); nc5.setLabel("NC5"); model.add(nc5);
+		BemNode nc6 = new BemNode(new IPoint3d(8, 2, 8)); nc6.setLabel("NC6"); model.add(nc6);
+		BemNode nc7 = new BemNode(new IPoint3d(7, 7, 8)); nc7.setLabel("NC7"); model.add(nc7);
+		BemNode nc8 = new BemNode(new IPoint3d(0, 8, 9)); nc8.setLabel("NC8"); model.add(nc8);
+		
+		BemNode nc9 = new BemNode(new IPoint3d(4, 1, 1)); nc9.setLabel("NC9"); model.add(nc9);
+		BemNode nc10 = new BemNode(new IPoint3d(6, 4, -1)); nc10.setLabel("NC10"); model.add(nc10);	
+		BemNode nc11 = new BemNode(new IPoint3d(3, 7, -1)); nc11.setLabel("NC11"); model.add(nc11);
+		BemNode nc12 = new BemNode(new IPoint3d(-1, 4, 0)); nc12.setLabel("NC12"); model.add(nc12);
+		BemNode nc13 = new BemNode(new IPoint3d(5, 1, 8)); nc13.setLabel("NC13"); model.add(nc13);
+		BemNode nc14 = new BemNode(new IPoint3d(8, 4, 8)); nc14.setLabel("NC14"); model.add(nc14);
+		BemNode nc15 = new BemNode(new IPoint3d(4, 8, 8)); nc15.setLabel("NC15"); model.add(nc15);		
+		BemNode nc16 = new BemNode(new IPoint3d(0, 4, 9)); nc16.setLabel("NC16"); model.add(nc16);
+		
+		BemNode nc17 = new BemNode(new IPoint3d(0, 1, 5)); nc17.setLabel("NC17"); model.add(nc17);
+		BemNode nc18 = new BemNode(new IPoint3d(7, 2, 4)); nc18.setLabel("NC18"); model.add(nc18);
+		BemNode nc19 = new BemNode(new IPoint3d(6, 7, 4)); nc19.setLabel("NC19"); model.add(nc19);		
+		BemNode nc20 = new BemNode(new IPoint3d(0, 7, 4)); nc20.setLabel("NC20"); model.add(nc20);		
 		
 		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
 		problemDriver.setFundamentalSolution(new Kelvin3D());
@@ -77,6 +105,8 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 
 		Shape shapeQ4 = new Q4();
 		Shape shapeQ8 = new Q8type2();
+		Shape shapeH8 = new H8();
+		Shape shapeH20 = new H20type2();
 		
 		ConstitutiveModel cm = new LinearElasticConstModel();
 
@@ -89,19 +119,21 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 		model.add(cm);
 		model.add(shapeQ4);
 		model.add(shapeQ8);
+		model.add(shapeH8);
+		model.add(shapeH20);
 		model.setGlobalAnalysisModel(am);
 		model.setProblemDriver(problemDriver);		
 		
 		Element el1 = new BemBoundaryElement(); el1.setLabel("E1"); el1.addNode(n10); el1.addNode(n9); el1.addNode(n7); el1.addNode(n8); model.add(el1);
 		Element el2 = new BemBoundaryElement(); el2.setLabel("E2"); el2.addNode(n1); el2.addNode(n3); el2.addNode(n8); el2.addNode(n6); el2.addNode(n2); el2.addNode(n5); el2.addNode(n7); el2.addNode(n4); model.add(el2);		
 		
-		//Element c1 = new BemCell2D4Nodes(); c1.setLabel("C1"); c1.addNode(n2); c1.addNode(n1); c1.addNode(n4); c1.addNode(n5); model.add(c1);
-		//Element c2 = new BemCell2D8Nodes(); c2.setLabel("C2"); c2.addNode(n2); c2.addNode(n1); c2.addNode(n4); c2.addNode(n5); c2.addNode(n6); c2.addNode(n7); c2.addNode(n8); c2.addNode(n9); model.add(c2);
+		Element c1 = new BemDomainCell(); c1.setLabel("C1"); c1.addNode(nc1); c1.addNode(nc2); c1.addNode(nc3); c1.addNode(nc4); c1.addNode(nc5); c1.addNode(nc6); c1.addNode(nc7); c1.addNode(nc8); model.add(c1);
+		Element c2 = new BemDomainCell(); c2.setLabel("C2"); c2.addNode(nc1); c2.addNode(nc2); c2.addNode(nc3); c2.addNode(nc4); c2.addNode(nc5); c2.addNode(nc6); c2.addNode(nc7); c2.addNode(nc8); c2.addNode(nc9); c2.addNode(nc10); c2.addNode(nc11); c2.addNode(nc12); c2.addNode(nc13); c2.addNode(nc14); c2.addNode(nc15); c2.addNode(nc16); c2.addNode(nc17); c2.addNode(nc18); c2.addNode(nc19); c2.addNode(nc20); model.add(c2);
 
 		el1.setShape(shapeQ4);
 		el2.setShape(shapeQ8);		
-		//c1.setShape(shapeQ4);
-		//c2.setShape(shapeQ8);
+		c1.setShape(shapeH8);
+		c2.setShape(shapeH20);
 		
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			PrescribedDegeneration dgn = new PrescribedDegeneration();
@@ -124,8 +156,10 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E1");
 		BemNode n = (BemNode) model.getNode("N1");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);
 
-		coefficients = pd.getCoefficients(e, n).get("mTij");
+		coefficients = coefficientsArray.get("mTij");
 
 		assertEquals("error", -0.00198542  / coefficients.getElement(0, 0), 1, 1e-3);
 		assertEquals("error", -0.00117832  / coefficients.getElement(0, 1), 1, 1e-3);
@@ -141,7 +175,7 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 		assertEquals("error", -0.00028098  / coefficients.getElement(2, 4), 1, 1e-3);
 		assertEquals("error", -0.000677495 / coefficients.getElement(2, 5), 1, 1e-3);
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");
+		coefficients = coefficientsArray.get("mUij");
 
 		assertEquals("error",  3.3691e-006  / coefficients.getElement(0, 0), 1, 1e-3);
 		assertEquals("error",  6.53142e-007 / coefficients.getElement(0, 1), 1, 1e-3);
@@ -167,8 +201,10 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E1");
 		BemNode n = (BemNode) model.getNode("N6");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);
 
-		coefficients = pd.getCoefficients(e, n).get("mTij");
+		coefficients = coefficientsArray.get("mTij");
 
 		assertEquals("error", -0.00385288  / coefficients.getElement(0, 6), 1, 1e-3);
 		assertEquals("error",  0.00286407  / coefficients.getElement(0, 7), 1, 1e-3);
@@ -184,7 +220,7 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 		assertEquals("error", -0.000442783 / coefficients.getElement(1, 10), 1, 1e-3);
 		assertEquals("error",  0.000860319 / coefficients.getElement(1, 11), 1, 1e-3);
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");
+		coefficients = coefficientsArray.get("mUij");
 
 		assertEquals("error",  5.58257e-007 / coefficients.getElement(1, 6), 1, 1e-3);
 		assertEquals("error",  6.83188e-006 / coefficients.getElement(1, 7), 1, 1e-3);
@@ -210,8 +246,10 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E1");
 		BemNode n = (BemNode) model.getNode("N10");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);		
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");
+		coefficients = coefficientsArray.get("mUij");
 
 		assertEquals("error",  2.55598e-005 / coefficients.getElement(0, 0), 1, 1e-3);
 		assertEquals("error",  1.00168e-006 / coefficients.getElement(0, 1), 1, 1e-3);
@@ -244,8 +282,10 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E1");
 		BemNode n = (BemNode) model.getNode("N9");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");
+		coefficients = coefficientsArray.get("mUij");
 
 		assertEquals("error",  2.67387e-005 / coefficients.getElement(0, 3), 1, 1e-3);
 		assertEquals("error", -1.94375e-006 / coefficients.getElement(0, 4), 1, 1e-3);
@@ -264,8 +304,10 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E1");
 		BemNode n = (BemNode) model.getNode("N7");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");
+		coefficients = coefficientsArray.get("mUij");
 
 		assertEquals("error",  1.01416e-005 / coefficients.getElement(0, 3), 1, 1e-3);
 		assertEquals("error",  1.08312e-006 / coefficients.getElement(0, 4), 1, 1e-3);
@@ -284,8 +326,10 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E1");
 		BemNode n = (BemNode) model.getNode("N8");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");
+		coefficients = coefficientsArray.get("mUij");
 
 		assertEquals("error",  9.62945e-006 / coefficients.getElement(0, 3), 1, 1e-3);
 		assertEquals("error", -8.25187e-007 / coefficients.getElement(0, 4), 1, 1e-3);
@@ -304,8 +348,10 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E2");
 		BemNode n = (BemNode) model.getNode("N9");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);
 
-		coefficients = pd.getCoefficients(e, n).get("mTij");
+		coefficients = coefficientsArray.get("mTij");
 
 		assertEquals("error",  0.00154827  / coefficients.getElement(0, 0), 1, 1e-3);
 		assertEquals("error",  0.000996077 / coefficients.getElement(0, 1), 1, 1e-3);
@@ -321,7 +367,7 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 		assertEquals("error",  0.0047789   / coefficients.getElement(1, 10), 1, 1e-3);
 		assertEquals("error", -0.00111826  / coefficients.getElement(1, 11), 1, 1e-3);
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");
+		coefficients = coefficientsArray.get("mUij");
 
 		assertEquals("error",  1.41495e-006 / coefficients.getElement(1, 12), 1, 1e-3);
 		assertEquals("error",  1.62597e-005 / coefficients.getElement(1, 13), 1, 1e-3);
@@ -347,8 +393,10 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E2");
 		BemNode n = (BemNode) model.getNode("N1");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");
+		coefficients = coefficientsArray.get("mUij");
 
 		assertEquals("error",  5.93742e-006 / coefficients.getElement(0, 0), 1, 1e-3);
 		assertEquals("error",  3.22524e-007 / coefficients.getElement(0, 1), 1, 1e-3);
@@ -381,8 +429,10 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E2");
 		BemNode n = (BemNode) model.getNode("N7");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");
+		coefficients = coefficientsArray.get("mUij");
 
 		assertEquals("error", -1.17504e-005 / coefficients.getElement(0, 0), 1, 1e-3);
 		assertEquals("error", -1.67104e-007 / coefficients.getElement(0, 1), 1, 1e-3);
@@ -406,6 +456,255 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 		assertEquals("error",  2.89676e-005 / coefficients.getElement(2, 23), 1, 1e-3);
 
 	}
+	
+	/** LinearCell(nc1 ,nc2, nc3, nc4, nc5 ,nc6, nc7, nc8) Regular Integral (n1).
+	 * @throws Exception   */
+	public void testGetCLinearCell1() throws Exception {
+		
+		IMatrix coefficients = new IMatrix(0, 0);
+		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
+		BemDomainCell c = (BemDomainCell) model.getElement("C1");
+		BemNode n = (BemNode) model.getNode("N1");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(c, n);
 
+		coefficients = coefficientsArray.get("mEijk");
+
+		assertEquals("error", -1.60958e-006 / coefficients.getElement(0, 0), 1, 1e-3);
+		assertEquals("error", 4.6012e-007   / coefficients.getElement(0, 1), 1, 1e-3);
+		assertEquals("error", 5.40258e-007  / coefficients.getElement(0, 2), 1, 1e-3);
+		
+		assertEquals("error", -2.63463e-007 / coefficients.getElement(1, 0), 1, 1e-3);
+		assertEquals("error", -5.4053e-008  / coefficients.getElement(1, 1), 1, 1e-3);
+		assertEquals("error",  1.49585e-007 / coefficients.getElement(1, 2), 1, 1e-3);
+		
+		assertEquals("error", -1.0685e-007  / coefficients.getElement(2, 0), 1, 1e-3);
+		assertEquals("error",  5.61455e-008 / coefficients.getElement(2, 1), 1, 1e-3);
+		assertEquals("error", -1.9634e-008  / coefficients.getElement(2, 2), 1, 1e-3);
+
+		coefficients = coefficientsArray.get("mWijkl");
+
+		assertEquals("error", -0.00252524   / coefficients.getElement(0, 3), 1, 1e-3);
+		assertEquals("error",  0.000371365  / coefficients.getElement(1, 3), 1, 1e-3);
+		assertEquals("error",  0.000276446  / coefficients.getElement(2, 3), 1, 1e-3);
+		assertEquals("error",  0.000215727  / coefficients.getElement(3, 3), 1, 1e-3);
+		assertEquals("error", -1.73943e-005 / coefficients.getElement(5, 3), 1, 1e-3);
+		assertEquals("error", -0.000296903  / coefficients.getElement(4, 3), 1, 1e-3);
+		
+		assertEquals("error", -0.000992374  / coefficients.getElement(0, 4), 1, 1e-3);
+		assertEquals("error",  6.3012e-005  / coefficients.getElement(1, 4), 1, 1e-3);
+		assertEquals("error",  0.000173846  / coefficients.getElement(2, 4), 1, 1e-3);
+		assertEquals("error", -0.000296903  / coefficients.getElement(3, 4), 1, 1e-3);
+		assertEquals("error",  0.000809178  / coefficients.getElement(4, 4), 1, 1e-3);
+		assertEquals("error",  7.66388e-005 / coefficients.getElement(5, 4), 1, 1e-3);
+		
+		assertEquals("error", -0.000276764  / coefficients.getElement(0, 5), 1, 1e-3);
+		assertEquals("error",  4.4835e-005  / coefficients.getElement(1, 5), 1, 1e-3);
+		assertEquals("error",  4.26983e-005 / coefficients.getElement(2, 5), 1, 1e-3);
+		assertEquals("error", -1.73943e-005 / coefficients.getElement(3, 5), 1, 1e-3);		
+		assertEquals("error",  7.66388e-005 / coefficients.getElement(4, 5), 1, 1e-3);
+		assertEquals("error",  0.000576101  / coefficients.getElement(5, 5), 1, 1e-3);		
+
+	}
+	
+	/** LinearCell(nc1 ,nc2, nc3, nc4, nc5 ,nc6, nc7, nc8) Singular Integral (nc1).
+	 * @throws Exception   */
+	public void testGetCLinearCell2() throws Exception {
+		
+		IMatrix coefficients = new IMatrix(0, 0);
+		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
+		BemDomainCell c = (BemDomainCell) model.getElement("C1");
+		BemNode n = (BemNode) model.getNode("NC1");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(c, n);
+
+		coefficients = coefficientsArray.get("mEijk");
+
+		assertEquals("error", -7.46474e-007 / coefficients.getElement(0, 0), 1, 1e-3);
+		assertEquals("error",  1.19153e-007 / coefficients.getElement(0, 1), 1, 1e-3);
+		assertEquals("error",  1.28323e-007 / coefficients.getElement(0, 2), 1, 1e-3);
+		
+		assertEquals("error",  3.04943e-008 / coefficients.getElement(1, 0), 1, 1e-3);
+		assertEquals("error", -6.10988e-007 / coefficients.getElement(1, 1), 1, 1e-3);
+		assertEquals("error",  1.45935e-007 / coefficients.getElement(1, 2), 1, 1e-3);
+		
+		assertEquals("error",  3.13779e-009 / coefficients.getElement(2, 0), 1, 1e-3);
+		assertEquals("error",  1.16482e-007 / coefficients.getElement(2, 1), 1, 1e-3);
+		assertEquals("error", -5.12539e-007 / coefficients.getElement(2, 2), 1, 1e-3);
+
+		coefficients = coefficientsArray.get("mWijkl");
+
+		assertEquals("error", -0.0616185 / coefficients.getElement(0, 0), 1, 1e-3);
+		assertEquals("error",  0.0298933 / coefficients.getElement(1, 0), 1, 1e-3);
+		assertEquals("error",  0.0048731 / coefficients.getElement(2, 0), 1, 1e-3);
+		assertEquals("error", -0.0732519 / coefficients.getElement(3, 0), 1, 1e-3);		
+		assertEquals("error", -0.0412652 / coefficients.getElement(4, 0), 1, 1e-3);
+		assertEquals("error", 0.00657988 / coefficients.getElement(5, 0), 1, 1e-3);
+		
+		assertEquals("error",  -0.128164 / coefficients.getElement(0, 3), 1, 1e-3);
+		assertEquals("error",  -0.121618 / coefficients.getElement(1, 3), 1, 1e-3);
+		assertEquals("error", -0.0292618 / coefficients.getElement(2, 3), 1, 1e-3);
+		assertEquals("error", 0.00794175 / coefficients.getElement(3, 3), 1, 1e-3);		
+		assertEquals("error", -0.0496312 / coefficients.getElement(4, 3), 1, 1e-3);
+		assertEquals("error", -0.0427612 / coefficients.getElement(5, 3), 1, 1e-3);
+
+		assertEquals("error", -0.0299015 / coefficients.getElement(0, 5), 1, 1e-3);
+		assertEquals("error", -0.0574353 / coefficients.getElement(1, 5), 1, 1e-3);
+		assertEquals("error", -0.0980481 / coefficients.getElement(2, 5), 1, 1e-3);
+		assertEquals("error", -0.0427612 / coefficients.getElement(3, 5), 1, 1e-3);		
+		assertEquals("error", -0.0589593 / coefficients.getElement(4, 5), 1, 1e-3);
+		assertEquals("error",  0.0320325 / coefficients.getElement(5, 5), 1, 1e-3);
+
+	}
+	
+	/** QuadraticCell(nc1 ,nc2, nc3, nc4, nc5 ,nc6, nc7, nc8, nc9, nc10, nc11 ,nc12, nc13, nc14, nc15 ,nc16, nc17, nc18, nc19, nc20) Regular Integral (n9).
+	 * @throws Exception   */
+	public void testGetCQuadraticCell1() throws Exception {
+		
+		IMatrix coefficients = new IMatrix(0, 0);
+		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
+		BemDomainCell c = (BemDomainCell) model.getElement("C2");
+		BemNode n = (BemNode) model.getNode("N9");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(c, n);
+
+		coefficients = coefficientsArray.get("mEijk");
+
+		assertEquals("error", -4.01783e-007 / coefficients.getElement(0, 9), 1, 1e-3);
+		assertEquals("error", -1.97353e-007 / coefficients.getElement(0, 10), 1, 1e-3);
+		assertEquals("error",  2.26762e-007 / coefficients.getElement(0, 11), 1, 1e-3);
+		
+		assertEquals("error",  4.56348e-007 / coefficients.getElement(1, 9), 1, 1e-3);
+		assertEquals("error",  6.18926e-007 / coefficients.getElement(1, 10), 1, 1e-3);
+		assertEquals("error", -1.97353e-007 / coefficients.getElement(1, 11), 1, 1e-3);
+		
+		assertEquals("error", -1.97353e-007 / coefficients.getElement(2, 9), 1, 1e-3);
+		assertEquals("error", -5.24431e-007 / coefficients.getElement(2, 10), 1, 1e-3);
+		assertEquals("error",  2.19045e-007 / coefficients.getElement(2, 11), 1, 1e-3);
+
+		coefficients = coefficientsArray.get("mWijkl");
+
+		assertEquals("error", -0.00132293   / coefficients.getElement(0, 12), 1, 1e-3);
+		assertEquals("error", -0.000755226  / coefficients.getElement(1, 12), 1, 1e-3);
+		assertEquals("error",  2.06893e-005 / coefficients.getElement(2, 12), 1, 1e-3);
+		assertEquals("error",  0.000797782  / coefficients.getElement(3, 12), 1, 1e-3);
+		assertEquals("error",  0.000635159  / coefficients.getElement(5, 12), 1, 1e-3);
+		assertEquals("error", -0.00046665   / coefficients.getElement(4, 12), 1, 1e-3);
+		
+		assertEquals("error",  0.00019857 / coefficients.getElement(0, 13), 1, 1e-3);
+		assertEquals("error",  0.0014859  / coefficients.getElement(1, 13), 1, 1e-3);
+		assertEquals("error",  0.00110491 / coefficients.getElement(2, 13), 1, 1e-3);
+		assertEquals("error", -0.00150045 / coefficients.getElement(3, 13), 1, 1e-3);
+		assertEquals("error", -0.00219518 / coefficients.getElement(5, 13), 1, 1e-3);
+		assertEquals("error",  0.00104978 / coefficients.getElement(4, 13), 1, 1e-3);
+		
+		assertEquals("error",  0.00028154   / coefficients.getElement(0, 14), 1, 1e-3);
+		assertEquals("error",  0.000411962  / coefficients.getElement(1, 14), 1, 1e-3);
+		assertEquals("error", -0.00142542   / coefficients.getElement(2, 14), 1, 1e-3);
+		assertEquals("error", -0.000182444  / coefficients.getElement(3, 14), 1, 1e-3);
+		assertEquals("error",  0.00018934   / coefficients.getElement(5, 14), 1, 1e-3);
+		assertEquals("error", -2.68699e-005 / coefficients.getElement(4, 14), 1, 1e-3);
+
+	}
+	
+	/** QuadraticCell(nc1 ,nc2, nc3, nc4, nc5 ,nc6, nc7, nc8, nc9, nc10, nc11 ,nc12, nc13, nc14, nc15 ,nc16, nc17, nc18, nc19, nc20)  Singular Integral (nc2).
+	 * @throws Exception   */
+	public void testGetCQuadraticCell2() throws Exception {
+		
+		IMatrix coefficients = new IMatrix(0, 0);
+		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
+		BemDomainCell c = (BemDomainCell) model.getElement("C2");
+		BemNode n = (BemNode) model.getNode("NC2");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(c, n);
+
+		coefficients = coefficientsArray.get("mEijk");
+
+		assertEquals("error", -1.36277e-006 / coefficients.getElement(0, 0), 1, 1e-3);
+		assertEquals("error",  3.99595e-007 / coefficients.getElement(0, 1), 1, 1e-3);
+		assertEquals("error",  1.45922e-007 / coefficients.getElement(0, 2), 1, 1e-3);
+		
+		assertEquals("error",  1.27993e-007 / coefficients.getElement(1, 24), 1, 1e-3);
+		assertEquals("error",  2.93341e-007 / coefficients.getElement(1, 25), 1, 1e-3);
+		assertEquals("error",  5.57835e-008 / coefficients.getElement(1, 26), 1, 1e-3);
+		
+		assertEquals("error", -1.87994e-007 / coefficients.getElement(2, 48), 1, 1e-3);
+		assertEquals("error",  2.66738e-007 / coefficients.getElement(2, 49), 1, 1e-3);
+		assertEquals("error", -5.58906e-007 / coefficients.getElement(2, 50), 1, 1e-3);
+
+		coefficients = coefficientsArray.get("mWijkl");
+
+		assertEquals("error", -0.0288225 / coefficients.getElement(0, 7), 1, 1e-3);
+		assertEquals("error",  0.0596347 / coefficients.getElement(1, 7), 1, 1e-3);
+		assertEquals("error",  0.0183843 / coefficients.getElement(2, 7), 1, 1e-3);
+		assertEquals("error",  0.0454486 / coefficients.getElement(3, 7), 1, 1e-3);		
+		assertEquals("error", -0.0114412 / coefficients.getElement(4, 7), 1, 1e-3);
+		assertEquals("error", -0.0016319 / coefficients.getElement(5, 7), 1, 1e-3);
+
+		assertEquals("error", -0.000401944 / coefficients.getElement(0, 18), 1, 1e-3);
+		assertEquals("error",  0.00210132  / coefficients.getElement(1, 18), 1, 1e-3);
+		assertEquals("error",  0.00237996  / coefficients.getElement(2, 18), 1, 1e-3);
+		assertEquals("error", -0.00298119  / coefficients.getElement(3, 18), 1, 1e-3);		
+		assertEquals("error", -0.00343535  / coefficients.getElement(4, 18), 1, 1e-3);
+		assertEquals("error",  0.00250983  / coefficients.getElement(5, 18), 1, 1e-3);
+
+		assertEquals("error",  0.000162481 / coefficients.getElement(0, 31), 1, 1e-3);
+		assertEquals("error", -0.00327494  / coefficients.getElement(1, 31), 1, 1e-3);
+		assertEquals("error", -0.000297617 / coefficients.getElement(2, 31), 1, 1e-3);
+		assertEquals("error",  0.000566903 / coefficients.getElement(3, 31), 1, 1e-3);		
+		assertEquals("error",  0.00073487  / coefficients.getElement(4, 31), 1, 1e-3);
+		assertEquals("error", -0.000854536 / coefficients.getElement(5, 31), 1, 1e-3);
+
+	}
+
+	/** QuadraticCell(nc1 ,nc2, nc3, nc4, nc5 ,nc6, nc7, nc8, nc9, nc10, nc11 ,nc12, nc13, nc14, nc15 ,nc16, nc17, nc18, nc19, nc20)  Singular Integral (nc15).
+	 * @throws Exception   */
+	public void testGetCQuadraticCell3() throws Exception {
+		
+		IMatrix coefficients = new IMatrix(0, 0);
+		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
+		BemDomainCell c = (BemDomainCell) model.getElement("C2");
+		BemNode n = (BemNode) model.getNode("NC15");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(c, n);
+
+		coefficients = coefficientsArray.get("mEijk");
+
+		assertEquals("error", -4.60118e-007 / coefficients.getElement(0, 0), 1, 1e-3);
+		assertEquals("error", -1.10733e-007 / coefficients.getElement(0, 1), 1, 1e-3);
+		assertEquals("error",  6.26075e-008 / coefficients.getElement(0, 2), 1, 1e-3);
+		
+		assertEquals("error",  7.1737e-007  / coefficients.getElement(1, 24), 1, 1e-3);
+		assertEquals("error", -2.38043e-006 / coefficients.getElement(1, 25), 1, 1e-3);
+		assertEquals("error",  2.25801e-007 / coefficients.getElement(1, 26), 1, 1e-3);
+		
+		assertEquals("error", -1.07409e-006 / coefficients.getElement(2, 48), 1, 1e-3);
+		assertEquals("error",  3.9807e-007  / coefficients.getElement(2, 49), 1, 1e-3);
+		assertEquals("error",  2.00841e-006 / coefficients.getElement(2, 50), 1, 1e-3);
+
+		coefficients = coefficientsArray.get("mWijkl");
+
+		assertEquals("error",  0.00154613   / coefficients.getElement(0, 37), 1, 1e-3);
+		assertEquals("error",  0.00066723   / coefficients.getElement(1, 37), 1, 1e-3);
+		assertEquals("error",  0.0056989    / coefficients.getElement(2, 37), 1, 1e-3);
+		assertEquals("error", -3.62832e-006 / coefficients.getElement(3, 37), 1, 1e-3);		
+		assertEquals("error",  0.000163526  / coefficients.getElement(4, 37), 1, 1e-3);
+		assertEquals("error",  0.00705312   / coefficients.getElement(5, 37), 1, 1e-3);
+
+		assertEquals("error", -0.0109363   / coefficients.getElement(0, 42), 1, 1e-3);
+		assertEquals("error", -0.000829793 / coefficients.getElement(1, 42), 1, 1e-3);
+		assertEquals("error", -0.000256833 / coefficients.getElement(2, 42), 1, 1e-3);
+		assertEquals("error", -0.00224616  / coefficients.getElement(3, 42), 1, 1e-3);		
+		assertEquals("error", -0.000624547 / coefficients.getElement(4, 42), 1, 1e-3);
+		assertEquals("error", -0.00240304  / coefficients.getElement(5, 42), 1, 1e-3);
+
+		assertEquals("error", -0.0015654   / coefficients.getElement(0, 61), 1, 1e-3);
+		assertEquals("error",  0.00474697  / coefficients.getElement(1, 61), 1, 1e-3);
+		assertEquals("error", -0.00404061  / coefficients.getElement(2, 61), 1, 1e-3);
+		assertEquals("error", -0.000446585 / coefficients.getElement(3, 61), 1, 1e-3);		
+		assertEquals("error", -0.000573453 / coefficients.getElement(4, 61), 1, 1e-3);
+		assertEquals("error", -0.00295392  / coefficients.getElement(5, 61), 1, 1e-3);
+
+	}
 
 }

@@ -26,6 +26,8 @@
 
 package br.ufmg.dees.insane.model.bemModel.problemDriver;
 
+import java.util.HashMap;
+
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
@@ -132,8 +134,10 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E1");
 		BemNode n = (BemNode) model.getNode("CP1");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);
 
-		coefficients = pd.getCoefficients(e, n).get("mTij");
+		coefficients = coefficientsArray.get("mTij");
 
 		assertEquals("error", 0.0205428    , coefficients.getElement(0, 0), 1e-6);
 		assertEquals("error", -0.00762699  , coefficients.getElement(0, 1), 1e-7);
@@ -145,7 +149,7 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		assertEquals("error", -0.0168764   , coefficients.getElement(1, 2), 1e-6);
 		assertEquals("error", 0.0194162    , coefficients.getElement(1, 3), 1e-6);
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");
+		coefficients = coefficientsArray.get("mUij");
 
 		assertEquals("error", -9.06238e-005, coefficients.getElement(0, 0), 1e-9);
 		assertEquals("error", -7.64236e-006, coefficients.getElement(0, 1), 1e-10);
@@ -167,8 +171,10 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E1");
 		BemNode n = (BemNode) model.getNode("CP2");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);
 
-		coefficients = pd.getCoefficients(e, n).get("mTij");
+		coefficients = coefficientsArray.get("mTij");
 
 		assertEquals("error", 0.010504     , coefficients.getElement(0, 0), 1e-6);
 		assertEquals("error", 0.0377002    , coefficients.getElement(0, 1), 1e-6);
@@ -180,7 +186,7 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		assertEquals("error", -0.0609388   , coefficients.getElement(1, 2), 1e-6);
 		assertEquals("error", 0.00886045   , coefficients.getElement(1, 3), 1e-6);
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");
+		coefficients = coefficientsArray.get("mUij");
 
 		assertEquals("error", -3.71207e-005, coefficients.getElement(0, 0), 1e-9);
 		assertEquals("error", 3.77324e-006 , coefficients.getElement(0, 1), 1e-10);
@@ -202,8 +208,10 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E1");
 		BemNode n = (BemNode) model.getNode("N2");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);
 
-		coefficients = pd.getCoefficients(e, n).get("mTij");
+		coefficients = coefficientsArray.get("mTij");
 
 		assertEquals("error", 0.128376     , coefficients.getElement(0, 0), 1e-5);
 		assertEquals("error", -0.0251956   , coefficients.getElement(0, 1), 1e-4);
@@ -215,7 +223,7 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		assertEquals("error", -0.0237854   , coefficients.getElement(1, 2), 1e-4);
 		assertEquals("error", 0.238608     , coefficients.getElement(1, 3), 1e-4);
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");
+		coefficients = coefficientsArray.get("mUij");
 
 		assertEquals("error", -2.61758e-005, coefficients.getElement(0, 0), 1e-9);
 		assertEquals("error", -4.77839e-006, coefficients.getElement(0, 1), 1e-9);
@@ -237,8 +245,10 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E1");
 		BemNode n = (BemNode) model.getNode("N1");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");
+		coefficients = coefficientsArray.get("mUij");
 
 		assertEquals("error", 2.99969e-006 , coefficients.getElement(0, 0), 1e-10);
 		assertEquals("error", 4.47807e-006 , coefficients.getElement(0, 1), 1e-10);
@@ -260,8 +270,10 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E1");
 		BemNode n = (BemNode) model.getNode("N3");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");
+		coefficients = coefficientsArray.get("mUij");
 
 		assertEquals("error", -2.87648e-005, coefficients.getElement(0, 0), 1e-9);
 		assertEquals("error", 4.47807e-006 , coefficients.getElement(0, 1), 1e-10);
@@ -283,8 +295,10 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E2");
 		BemNode n = (BemNode) model.getNode("CP1");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);
 
-		coefficients = pd.getCoefficients(e, n).get("mTij");
+		coefficients = coefficientsArray.get("mTij");
 
 		assertEquals("error", 0.00475289   , coefficients.getElement(0, 0), 1e-7);
 		assertEquals("error", 0.00298089   , coefficients.getElement(0, 1), 1e-7);
@@ -300,7 +314,7 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		assertEquals("error", -0.0227704   , coefficients.getElement(1, 4), 1e-6);
 		assertEquals("error", 0.024126     , coefficients.getElement(1, 5), 1e-6);
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");
+		coefficients = coefficientsArray.get("mUij");
 
 		assertEquals("error", -5.78363e-005, coefficients.getElement(0, 0), 1e-9);
 		assertEquals("error", -4.78393e-006, coefficients.getElement(0, 1), 1e-10);
@@ -326,8 +340,10 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E2");
 		BemNode n = (BemNode) model.getNode("CP2");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);
 
-		coefficients = pd.getCoefficients(e, n).get("mTij");
+		coefficients = coefficientsArray.get("mTij");
 
 		assertEquals("error", -0.0627813   , coefficients.getElement(0, 0), 1e-4);
 		assertEquals("error", -0.0136886   , coefficients.getElement(0, 1), 1e-4);
@@ -343,7 +359,7 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		assertEquals("error", -0.0879521   , coefficients.getElement(1, 4), 1e-4);
 		assertEquals("error", -0.0318269   , coefficients.getElement(1, 5), 1e-3);
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");
+		coefficients = coefficientsArray.get("mUij");
 
 		assertEquals("error", -3.14929e-005, coefficients.getElement(0, 0), 1e-9);
 		assertEquals("error", 3.53549e-006 , coefficients.getElement(0, 1), 1e-9);
@@ -369,8 +385,10 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E2");
 		BemNode n = (BemNode) model.getNode("N1");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");
+		coefficients = coefficientsArray.get("mUij");
 
 		assertEquals("error", 1.24932e-005 , coefficients.getElement(0, 0), 1e-9);
 		assertEquals("error", -3.6432e-006 , coefficients.getElement(0, 1), 1e-10);
@@ -396,8 +414,10 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E2");
 		BemNode n = (BemNode) model.getNode("N3");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");	
+		coefficients = coefficientsArray.get("mUij");	
 
 		assertEquals("error", -2.84798e-005, coefficients.getElement(0, 0), 1e-9);
 		assertEquals("error", 4.36558e-006 , coefficients.getElement(0, 1), 1e-10);
@@ -423,8 +443,10 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemBoundaryElement e = (BemBoundaryElement) model.getElement("E2");
 		BemNode n = (BemNode) model.getNode("N2");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(e, n);
 
-		coefficients = pd.getCoefficients(e, n).get("mUij");		
+		coefficients = coefficientsArray.get("mUij");		
 
 		assertEquals("error", -1.38177e-005, coefficients.getElement(0, 0), 1e-9);
 		assertEquals("error", -1.43613e-006, coefficients.getElement(0, 1), 1e-10);
@@ -450,8 +472,10 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemDomainCell c = (BemDomainCell) model.getElement("C1");
 		BemNode n = (BemNode) model.getNode("CP1");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(c, n);
 
-		coefficients = pd.getCoefficients(c, n).get("mEijk");
+		coefficients = coefficientsArray.get("mEijk");
 
 		assertEquals("error", -9.66805e-007, coefficients.getElement(0, 0), 1e-10);
 		assertEquals("error", 2.29213e-007 , coefficients.getElement(0, 1), 1e-10);
@@ -489,7 +513,7 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		assertEquals("error", -7.90565e-007, coefficients.getElement(1, 11), 1e-10);		
 
 
-		coefficients = pd.getCoefficients(c, n).get("mWijkl");
+		coefficients = coefficientsArray.get("mWijkl");
 
 		assertEquals("error", 0.000287408 , coefficients.getElement(0, 0), 1e-7);
 		assertEquals("error", -0.000578426, coefficients.getElement(0, 1), 1e-7);
@@ -552,8 +576,10 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemDomainCell c = (BemDomainCell) model.getElement("C1");
 		BemNode n = (BemNode) model.getNode("CP2");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(c, n);
 
-		coefficients = pd.getCoefficients(c, n).get("mEijk");
+		coefficients = coefficientsArray.get("mEijk");
 
 		assertEquals("error", -3.67071e-006, coefficients.getElement(0, 3), 1e-9);
 		assertEquals("error", 1.11556e-006 , coefficients.getElement(0, 4), 1e-9);
@@ -563,7 +589,7 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		assertEquals("error", -1.04731e-006, coefficients.getElement(1, 4), 1e-9);
 		assertEquals("error", -2.66706e-006, coefficients.getElement(1, 5), 1e-9);
 
-		coefficients = pd.getCoefficients(c, n).get("mWijkl");
+		coefficients = coefficientsArray.get("mWijkl");
 
 		assertEquals("error", 0.00963517 , coefficients.getElement(0, 9), 1e-6);
 		assertEquals("error", -0.00833179, coefficients.getElement(0, 10), 1e-6);
@@ -587,8 +613,10 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemDomainCell c = (BemDomainCell) model.getElement("C1");
 		BemNode n = (BemNode) model.getNode("N2");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(c, n);
 
-		coefficients = pd.getCoefficients(c, n).get("mEijk");
+		coefficients = coefficientsArray.get("mEijk");
 
 		assertEquals("error", -1.63559e-005, coefficients.getElement(0, 0), 1e-8);
 		assertEquals("error", 5.35797e-006 , coefficients.getElement(0, 1), 1e-9);
@@ -626,7 +654,7 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		assertEquals("error", -6.20378e-006, coefficients.getElement(1, 11), 1e-9);
 
 
-		coefficients = pd.getCoefficients(c, n).get("mWijkl");
+		coefficients = coefficientsArray.get("mWijkl");
 
 		assertEquals("error", -0.0394732, coefficients.getElement(0, 0), 1e-5);
 		assertEquals("error", 0.0205651 , coefficients.getElement(0, 1), 1e-5);
@@ -663,8 +691,10 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemDomainCell c = (BemDomainCell) model.getElement("C1");
 		BemNode n = (BemNode) model.getNode("N4");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(c, n);
 
-		coefficients = pd.getCoefficients(c, n).get("mEijk");
+		coefficients = coefficientsArray.get("mEijk");
 
 		assertEquals("error", 5.213e-006   , coefficients.getElement(0, 0), 1e-9);
 		assertEquals("error", -1.11121e-006, coefficients.getElement(0, 1), 1e-9);
@@ -702,7 +732,7 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		assertEquals("error", 5.14422e-006 , coefficients.getElement(1, 11), 1e-9);
 
 
-		coefficients = pd.getCoefficients(c, n).get("mWijkl");
+		coefficients = coefficientsArray.get("mWijkl");
 
 		assertEquals("error", -0.0118054, coefficients.getElement(0, 6), 1e-5);
 		assertEquals("error", 0.0117847 , coefficients.getElement(0, 7), 1e-5);
@@ -739,8 +769,10 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemDomainCell c = (BemDomainCell) model.getElement("C2");
 		BemNode n = (BemNode) model.getNode("CP1");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(c, n);
 
-		coefficients = pd.getCoefficients(c, n).get("mEijk");
+		coefficients = coefficientsArray.get("mEijk");
 
 		assertEquals("error", 3.33682e-007 , coefficients.getElement(0, 0), 1e-10);
 		assertEquals("error", -1.12897e-007, coefficients.getElement(0, 1), 1e-10);
@@ -814,7 +846,7 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		assertEquals("error", -1.1934e-006 , coefficients.getElement(1, 23), 1e-9);	
 
 
-		coefficients = pd.getCoefficients(c, n).get("mWijkl");
+		coefficients = coefficientsArray.get("mWijkl");
 
 		assertEquals("error", 7.95276e-005, coefficients.getElement(0, 0), 1e-8);
 		assertEquals("error", 5.34141e-005, coefficients.getElement(0, 1), 1e-8);
@@ -930,8 +962,10 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemDomainCell c = (BemDomainCell) model.getElement("C2");
 		BemNode n = (BemNode) model.getNode("CP2");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(c, n);
 
-		coefficients = pd.getCoefficients(c, n).get("mEijk");
+		coefficients = coefficientsArray.get("mEijk");
 
 		assertEquals("error", 2.98695e-007, coefficients.getElement(0, 3), 1e-10);
 		assertEquals("error", 2.28264e-007, coefficients.getElement(0, 4), 1e-10);
@@ -941,7 +975,7 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		assertEquals("error", 8.38379e-007, coefficients.getElement(1, 4), 1e-10);
 		assertEquals("error", 1.00837e-006, coefficients.getElement(1, 5), 1e-9);		
 
-		coefficients = pd.getCoefficients(c, n).get("mWijkl");
+		coefficients = coefficientsArray.get("mWijkl");
 
 		assertEquals("error", 0.000979646 , coefficients.getElement(0, 0), 1e-7);
 		assertEquals("error", -0.000374166, coefficients.getElement(0, 1), 1e-7);
@@ -966,7 +1000,9 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemDomainCell c = (BemDomainCell) model.getElement("C2");
 		BemNode n = (BemNode) model.getNode("N2");
 
-		coefficients = pd.getCoefficients(c, n).get("mEijk");
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(c, n);
+		
+		coefficients = coefficientsArray.get("mEijk");
 
 		assertEquals("error", -2.05836e-006, coefficients.getElement(0, 0), 1e-9);
 		assertEquals("error", 6.31185e-007 , coefficients.getElement(0, 1), 1e-10);
@@ -984,7 +1020,7 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		assertEquals("error", 1.33252e-006, coefficients.getElement(1, 10), 1e-9);
 		assertEquals("error", 2.6307e-006 , coefficients.getElement(1, 11), 1e-9);	
 
-		coefficients = pd.getCoefficients(c, n).get("mWijkl");
+		coefficients = coefficientsArray.get("mWijkl");
 
 		assertEquals("error", -0.119994, coefficients.getElement(0, 0), 1e-4);
 		assertEquals("error", 0.0400806, coefficients.getElement(0, 1), 1e-5);
@@ -1020,8 +1056,10 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemProblemDriver pd = (BemProblemDriver) model.getProblemDriver();
 		BemDomainCell c = (BemDomainCell) model.getElement("C2");
 		BemNode n = (BemNode) model.getNode("N9");
+		
+		HashMap<String, IMatrix> coefficientsArray = pd.getCoefficients(c, n);
 
-		coefficients = pd.getCoefficients(c, n).get("mEijk");
+		coefficients = coefficientsArray.get("mEijk");
 
 		assertEquals("error", 5.61223e-006 , coefficients.getElement(0, 0), 1e-9);
 		assertEquals("error", -2.95471e-006, coefficients.getElement(0, 1), 1e-9);
@@ -1039,7 +1077,7 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		assertEquals("error", 3.15678e-006 , coefficients.getElement(1, 22), 1e-9);
 		assertEquals("error", -1.74876e-005, coefficients.getElement(1, 23), 1e-8);	
 
-		coefficients = pd.getCoefficients(c, n).get("mWijkl");
+		coefficients = coefficientsArray.get("mWijkl");
 
 		assertEquals("error", 0.0528082 , coefficients.getElement(0, 3), 1e-5);
 		assertEquals("error", -0.0200274, coefficients.getElement(0, 4), 1e-5);

@@ -129,7 +129,7 @@ public class BEMTestsAuxiliaryClass {
 	 * @param model A BemModel. */
 	public static void checkElasticStressStrainRelation(BemModel model) {
 
-		//System.out.println("Stress Strain Elastic relation:");
+		System.out.println("\n Stress Strain Elastic relation:");
 		ListIterator<Node> nodeslist = model.getNodesList().listIterator();
 		while (nodeslist.hasNext()) {
 			checkElasticStressStrainRelation(nodeslist.next().getLabel(), model);
@@ -142,8 +142,11 @@ public class BEMTestsAuxiliaryClass {
 	 * @param node Node label.
 	 * @param model A BemModel.*/
 	public static void checkElasticStressStrainRelation(String node, BemModel model) {
-
-		IVector v = new IVector(3);
+		
+		
+		
+		int iDIV = model.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
+		IVector v = new IVector(6);
 		BemNode n = (BemNode) model.getNode(node);
 		Material m = n.getDgn().getMaterial();
 		double dE = m.getMaterialValues(Material.ELASTICITY);
@@ -151,24 +154,61 @@ public class BEMTestsAuxiliaryClass {
 		double c1 = (1 - dNu * dNu) / dE;
 		double c2 = dNu / (1 - dNu);
 		double c3 = (1 + dNu) / dE;	
-		double d11 = 0.0; double d22 = 0.0; double d12 = 0.0;
+		double c4 = dNu / dE;
+		
+		if (iDIV == 3) {
+			
+			double d11 = 0.0; double d22 = 0.0; double d12 = 0.0;
 
-		v = (IVector) n.getDgn().getRepresentation().getPreviousVariables("STRESSES");		
-		d11 = c1 * (v.getElement(0) - c2 * v.getElement(1));
-		d22 = c1 * (v.getElement(1) - c2 * v.getElement(0));
-		d12 = c3 * v.getElement(2);		
-		v = (IVector) n.getDgn().getRepresentation().getPreviousVariables("STRAINS");
+			v = (IVector) n.getDgn().getRepresentation().getPreviousVariables("STRESSES");		
+			d11 = c1 * (v.getElement(0) - c2 * v.getElement(1));
+			d22 = c1 * (v.getElement(1) - c2 * v.getElement(0));
+			d12 = c3 * v.getElement(2);		
+			v = (IVector) n.getDgn().getRepresentation().getPreviousVariables("STRAINS");
 
-		//System.out.print(node + ": ");
-		//DecimalFormat exp = new DecimalFormat("0.0000E00");
-		//DecimalFormat exp0 = new DecimalFormat("0.0E00");
-		//if (Math.abs(d11) > 1e-10) { double d =  v.getElement(0) / d11; System.out.print(exp.format(d) + " "); } else { System.out.print("0(" + exp0.format(v.getElement(0)) + ") "); }
-		//if (Math.abs(d22) > 1e-10) { double d =  v.getElement(1) / d22; System.out.print(exp.format(d) + " "); } else { System.out.print("0(" + exp0.format(v.getElement(1)) + ") "); }
-		//if (Math.abs(d12) > 1e-10) { double d =  v.getElement(2) / d12; System.out.println(exp.format(d)); } else { System.out.println("0(" + exp0.format(v.getElement(2)) + ")"); }
+//			System.out.print(node + ": ");
+//			DecimalFormat exp = new DecimalFormat("0.000000E00");
+//			DecimalFormat exp0 = new DecimalFormat("0.0E00");
+//			if (Math.abs(d11) > 1e-10) { double d =  v.getElement(0) / d11; System.out.print(exp.format(d) + " "); } else { System.out.print("0(" + exp0.format(v.getElement(0)) + ") "); }
+//			if (Math.abs(d22) > 1e-10) { double d =  v.getElement(1) / d22; System.out.print(exp.format(d) + " "); } else { System.out.print("0(" + exp0.format(v.getElement(1)) + ") "); }
+//			if (Math.abs(d12) > 1e-10) { double d =  v.getElement(2) / d12; System.out.println(exp.format(d)); } else { System.out.println("0(" + exp0.format(v.getElement(2)) + ")"); }
 
-		if (Math.abs(d11) > 1e-10) { TestCase.assertEquals("error", 1, v.getElement(0) / d11, 1e-3); } else { TestCase.assertEquals("error", 0.0, v.getElement(0), 1e-10); }
-		if (Math.abs(d22) > 1e-10) { TestCase.assertEquals("error", 1, v.getElement(1) / d22, 1e-3); } else { TestCase.assertEquals("error", 0.0, v.getElement(1), 1e-10); }
-		if (Math.abs(d12) > 1e-10) { TestCase.assertEquals("error", 1, v.getElement(2) / d12, 1e-3); } else { TestCase.assertEquals("error", 0.0, v.getElement(2), 1e-10); }
+			if (Math.abs(d11) > 1e-10) { TestCase.assertEquals("error", 1, v.getElement(0) / d11, 1e-5); } else { TestCase.assertEquals("error", 0.0, v.getElement(0), 1e-10); }
+			if (Math.abs(d22) > 1e-10) { TestCase.assertEquals("error", 1, v.getElement(1) / d22, 1e-5); } else { TestCase.assertEquals("error", 0.0, v.getElement(1), 1e-10); }
+			if (Math.abs(d12) > 1e-10) { TestCase.assertEquals("error", 1, v.getElement(2) / d12, 1e-5); } else { TestCase.assertEquals("error", 0.0, v.getElement(2), 1e-10); }
+			
+		} else if (iDIV == 6) {			
+			
+			double d11 = 0.0; double d22 = 0.0; double d33 = 0.0;
+			double d12 = 0.0; double d13 = 0.0; double d23 = 0.0;
+
+			v = (IVector) n.getDgn().getRepresentation().getPreviousVariables("STRESSES");		
+			d11 = c3 * v.getElement(0) - c4 * (v.getElement(0) + v.getElement(1) + v.getElement(2));
+			d22 = c3 * v.getElement(1) - c4 * (v.getElement(0) + v.getElement(1) + v.getElement(2));
+			d33 = c3 * v.getElement(2) - c4 * (v.getElement(0) + v.getElement(1) + v.getElement(2));
+			d12 = c3 * v.getElement(3);
+			d13 = c3 * v.getElement(4);
+			d23 = c3 * v.getElement(5);
+			v = (IVector) n.getDgn().getRepresentation().getPreviousVariables("STRAINS");
+
+//			System.out.print(node + ": ");
+//			DecimalFormat exp = new DecimalFormat("0.000000E00");
+//			DecimalFormat exp0 = new DecimalFormat("0.0E00");
+//			if (Math.abs(d11) > 1e-10) { double d =  v.getElement(0) / d11; System.out.print(exp.format(d) + " "); } else { System.out.print("0(" + exp0.format(v.getElement(0)) + ") "); }
+//			if (Math.abs(d22) > 1e-10) { double d =  v.getElement(1) / d22; System.out.print(exp.format(d) + " "); } else { System.out.print("0(" + exp0.format(v.getElement(1)) + ") "); }
+//			if (Math.abs(d33) > 1e-10) { double d =  v.getElement(2) / d33; System.out.print(exp.format(d) + " "); } else { System.out.print("0(" + exp0.format(v.getElement(2)) + ") "); }
+//			if (Math.abs(d12) > 1e-10) { double d =  v.getElement(3) / d12; System.out.print(exp.format(d) + " "); } else { System.out.print("0(" + exp0.format(v.getElement(3)) + ") "); }
+//			if (Math.abs(d13) > 1e-10) { double d =  v.getElement(4) / d13; System.out.print(exp.format(d) + " "); } else { System.out.print("0(" + exp0.format(v.getElement(4)) + ") "); }
+//			if (Math.abs(d23) > 1e-10) { double d =  v.getElement(5) / d23; System.out.println(exp.format(d)); } else { System.out.println("0(" + exp0.format(v.getElement(5)) + ")"); }
+
+			if (Math.abs(d11) > 1e-10) { TestCase.assertEquals("error", 1, v.getElement(0) / d11, 1e-5); } else { TestCase.assertEquals("error", 0.0, v.getElement(0), 1e-10); }
+			if (Math.abs(d22) > 1e-10) { TestCase.assertEquals("error", 1, v.getElement(1) / d22, 1e-5); } else { TestCase.assertEquals("error", 0.0, v.getElement(1), 1e-10); }
+			if (Math.abs(d33) > 1e-10) { TestCase.assertEquals("error", 1, v.getElement(2) / d33, 1e-5); } else { TestCase.assertEquals("error", 0.0, v.getElement(2), 1e-10); }
+			if (Math.abs(d12) > 1e-10) { TestCase.assertEquals("error", 1, v.getElement(3) / d12, 1e-5); } else { TestCase.assertEquals("error", 0.0, v.getElement(3), 1e-10); }
+			if (Math.abs(d13) > 1e-10) { TestCase.assertEquals("error", 1, v.getElement(4) / d13, 1e-5); } else { TestCase.assertEquals("error", 0.0, v.getElement(4), 1e-10); }
+			if (Math.abs(d23) > 1e-10) { TestCase.assertEquals("error", 1, v.getElement(5) / d23, 1e-5); } else { TestCase.assertEquals("error", 0.0, v.getElement(5), 1e-10); }
+			
+		}
 
 	}
 

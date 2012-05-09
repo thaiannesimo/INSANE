@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.fundamentalSolution;
 
+import java.text.DecimalFormat;
 import java.util.HashMap;
 
 import junit.framework.TestCase;
@@ -152,7 +153,7 @@ public class Kelvin2DTest extends TestCase {
 	/**  */
 	public void testGetPlasticityFreeTermMatrix() {
 
-		IMatrix m = new IMatrix(fundSol.getNonLinearFreeTermFs(matValues));
+		IMatrix m = new IMatrix(fundSol.getNonLinearFreeTermF(matValues));
 
 		assertEquals("error", -0.334437, m.getElement(0, 0), 1E-4);	 
 		assertEquals("error", -0.00331126	, m.getElement(0, 1), 1E-6);
@@ -174,7 +175,7 @@ public class Kelvin2DTest extends TestCase {
 		residualStress.setElement(1, 19.0);
 		residualStress.setElement(2, -27.0);
 		
-		IMatrix mFSijkl = new IMatrix(fundSol.getNonLinearFreeTermFs(matValues));		
+		IMatrix mFSijkl = new IMatrix(fundSol.getNonLinearFreeTermF(matValues));		
 		IMatrix mFEijkl = new IMatrix(fundSol.getNonLinearFreeTermFe(matValues));
 		
 		IVector actualStress = new IVector(3);
@@ -206,6 +207,123 @@ public class Kelvin2DTest extends TestCase {
 		assertEquals("error", 1, d22 / (c1 * s22 - c1 * c2 * s11), 1e-4);
 		assertEquals("error", 1, d12 / (c3 * s12), 1e-4);
 
+
+	}
+	
+	/**  */
+	public void testDijkSijkWijklStressStrainRelation() {
+		
+		int iDIV = 3;
+		int iDoF = 2;		
+		IVector stress = new IVector(iDIV);
+		IVector strain = new IVector(iDIV);
+		
+		//--------------------------------
+
+		IVector arbitraryDisplacement = new IVector(iDoF);
+		arbitraryDisplacement.setElement(0, 31.9);
+		arbitraryDisplacement.setElement(1, 19.1);
+		
+		IMatrix mDijk = new IMatrix(fundSol.getDKernel(p1, p2, matValues));
+		IMatrix mDeijk = new IMatrix(fundSol.getDeKernel(p1, p2, matValues));	
+
+		for (int i = 0; i < iDIV; i++) {
+			for (int j = 0; j < iDoF; j++) {
+				stress.addElement(i, arbitraryDisplacement.getElement(j) * mDijk.getElement(i, j));				
+				strain.addElement(i, arbitraryDisplacement.getElement(j) * mDeijk.getElement(i, j));
+			}			
+		}
+
+		System.out.print("2D-Dijk:");
+		checkElasticStressStrainRelation(stress, strain);
+		
+		//--------------------------------
+
+		IVector arbitraryTraction = new IVector(iDoF);
+		arbitraryTraction.setElement(0, -4531.0);
+		arbitraryTraction.setElement(1, 119.9);
+
+		IMatrix mSijk = new IMatrix(fundSol.getSKernel(p1, p2, vnormal, matValues));		
+		IMatrix mSeijk = new IMatrix(fundSol.getSeKernel(p1, p2, vnormal, matValues));
+
+		for (int i = 0; i < iDIV; i++) {
+			for (int j = 0; j < iDoF; j++) {
+				stress.addElement(i, arbitraryTraction.getElement(j) * mSijk.getElement(i, j));
+				strain.addElement(i, arbitraryTraction.getElement(j) * mSeijk.getElement(i, j));	
+			}			
+		}
+
+		System.out.print("2D-Sijk:");
+		checkElasticStressStrainRelation(stress, strain);
+		
+		//--------------------------------
+
+		IVector arbitraryResidualStress = new IVector(iDIV);
+		arbitraryResidualStress.setElement(0, 301.0);
+		arbitraryResidualStress.setElement(1, 19.7);
+		arbitraryResidualStress.setElement(2, -27.2);
+
+		IMatrix mFijkl = new IMatrix(fundSol.getNonLinearFreeTermF(matValues));		
+		IMatrix mFeijkl = new IMatrix(fundSol.getNonLinearFreeTermFe(matValues));
+
+		for (int i = 0; i < iDIV; i++) {
+			for (int j = 0; j < iDIV; j++) {
+				stress.addElement(i, arbitraryResidualStress.getElement(j) * mFijkl.getElement(i, j));
+				strain.addElement(i, arbitraryResidualStress.getElement(j) * mFeijkl.getElement(i, j));				
+			}			
+		}
+
+		System.out.print("2D-Fijkl:");
+		checkElasticStressStrainRelation(stress, strain);
+		
+		//--------------------------------
+		
+		arbitraryResidualStress.setElement(0, 301.0);
+		arbitraryResidualStress.setElement(1, 277.33);
+		arbitraryResidualStress.setElement(2, 0.058889);	
+		
+		IMatrix mWijk = new IMatrix(fundSol.getWKernel(p1, p2, matValues));		
+		IMatrix mWeijk = new IMatrix(fundSol.getWeKernel(p1, p2, matValues));
+		
+		for (int i = 0; i < iDIV; i++) {
+			for (int j = 0; j < iDIV; j++) {
+				stress.addElement(i, arbitraryResidualStress.getElement(j) * mWijk.getElement(i, j));
+				strain.addElement(i, arbitraryResidualStress.getElement(j) * mWeijk.getElement(i, j));				
+			}			
+		}
+		
+		System.out.print("2D-Wijkl:");
+		checkElasticStressStrainRelation(stress, strain);
+
+	}
+
+	/** @param stress A vector containing the (3) stress components.
+	 * @param strain A vector containing the (3) strain components.*/
+	private void checkElasticStressStrainRelation(IVector stress, IVector strain) {
+
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double c1 = (1 + dNu) / dE;
+
+		double s11 = stress.getElement(0);
+		double s22 = stress.getElement(1);
+		double s12 = stress.getElement(2);
+		double dI1 = s11 + s22;
+
+		double d11 = strain.getElement(0);
+		double d22 = strain.getElement(1);
+		double d12 = strain.getElement(2);
+
+		DecimalFormat exp = new DecimalFormat("0.000000E00");
+		System.out.print(exp.format(d11 / (c1 * (s11 - dNu * dI1))) + " ");
+		System.out.print(exp.format(d22 / (c1 * (s22 - dNu * dI1))) + " ");
+		System.out.print(exp.format(d12 / (c1 * s12)) + " ");
+
+		assertEquals("error", 1, d11 / (c1 * (s11 - dNu * dI1)), 1e-10);
+		assertEquals("error", 1, d22 / (c1 * (s22 - dNu * dI1)), 1e-10);
+		assertEquals("error", 1, d12 / (c1 * s12), 1e-10);
+		
+		System.out.println("Ok!");
 
 	}
 }

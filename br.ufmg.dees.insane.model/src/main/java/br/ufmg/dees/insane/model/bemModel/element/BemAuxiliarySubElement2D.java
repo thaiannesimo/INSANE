@@ -37,12 +37,12 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since October 2011
  */
 
-public class BemSubCell2D extends BemSubCell  {
+public class BemAuxiliarySubElement2D extends BemAuxiliarySubElement  {
 
 	/** Constructor.
 	 * @param vSubCellNodes An array of Integers[] with the subcell's nodes information.
 	 * */
-	public BemSubCell2D(ArrayList<int[]> vSubCellNodes) {
+	public BemAuxiliarySubElement2D(ArrayList<int[]> vSubCellNodes) {
 		
 		int nNodes = this.getNumberOfSubCellNodes();
 		int nDim = this.getSpaceDimension();

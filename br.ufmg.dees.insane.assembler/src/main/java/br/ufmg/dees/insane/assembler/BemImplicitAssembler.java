@@ -1132,7 +1132,7 @@ public class BemImplicitAssembler extends BemAssembler {
 			IMatrix mTpokm = am.getDisplacementGradientExpandedStressRelationMatrix(ccp.getDgn().getMaterial().getMaterialValues());
 
 			// allocating stress BIE coefficients. Initial stress geometric contribution.
-			IMatrix mFijkl = bemModel.getFundamentalSolution().getNonLinearFreeTermFs(ccp.getDgn().getMaterial().getMaterialValues());
+			IMatrix mFijkl = bemModel.getFundamentalSolution().getNonLinearFreeTermF(ccp.getDgn().getMaterial().getMaterialValues());
 			for (int i = 0; i < ccpDIV; i++) {
 				for (int k = 0; k < ccpDIV; k++) {
 					mQstress.addElement(ccpDIVEquations[i] - 1, ccpDIVEquations[k] - 1, mFijkl.getElement(i, k));

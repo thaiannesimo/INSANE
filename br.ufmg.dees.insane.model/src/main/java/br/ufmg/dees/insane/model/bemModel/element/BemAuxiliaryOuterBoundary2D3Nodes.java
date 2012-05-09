@@ -32,37 +32,33 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * An abstract class representing a 4 nodes 2D cell's outer boundary with 2 nodes, for strong singularity integration technique.
- * @author Filipe Emanuel, Tatiana Ribeiro
+ * A class representing an outer boundary of an element with shape Q8type2 (for strong singular integration).
+ * @author Filipe Emanuel
  * @since October 2011
  */
 
-public class BemCellOuterBoundary2D2Nodes extends BemCellOuterBoundary {
+public class BemAuxiliaryOuterBoundary2D3Nodes extends BemAuxiliaryOuterBoundary {
 
 	/** Constructor.
-	 * @param vCellNodesNumbers An array of Integers with the outer boundary cell's nodes numbers.
 	 * @param mOuterBoundaryNodesCoords An array of double[] with the outer boundary cell's nodes coords.
 	 * */
-
-	public BemCellOuterBoundary2D2Nodes(ArrayList<Integer> vCellNodesNumbers, ArrayList<double[]> mOuterBoundaryNodesCoords) {
-
-		this.setvCellNodesNumbers(vCellNodesNumbers);
-		this.setmOuterBoundaryNodesCoords(mOuterBoundaryNodesCoords);	
-
+	public BemAuxiliaryOuterBoundary2D3Nodes(ArrayList<double[]> mOuterBoundaryNodesCoords) {
+		this.setmOuterBoundaryNodesCoords(mOuterBoundaryNodesCoords);
 	}
 
 	/** {@inheritDoc} */
 	public IVector getMappingFunctionValues(double [] rIntrCoords) {
 
-		IVector vMappingFunctionValues = new IVector(2);		
+		IVector vMappingFunctionValues = new IVector(3);
 
 		double dXsi = rIntrCoords[0];
 
 		double dPxs = 1. + dXsi;
 		double dMxs = 1. - dXsi;
 
-		vMappingFunctionValues.setElement(0, 0.5 * dMxs);
-		vMappingFunctionValues.setElement(1, 0.5 * dPxs);
+		vMappingFunctionValues.setElement(0, -0.5 * dMxs * dXsi);
+		vMappingFunctionValues.setElement(1, 0.5 * dPxs * dXsi);
+		vMappingFunctionValues.setElement(2, dPxs * dMxs);
 
 		return vMappingFunctionValues;
 
@@ -71,16 +67,19 @@ public class BemCellOuterBoundary2D2Nodes extends BemCellOuterBoundary {
 	/** {@inheritDoc} */
 	public IMatrix getMappingFunctionDeriv(double [] rIntrCoords) {
 
-		IMatrix mMappingFunctionDeriv = new IMatrix(2, 1);
+		IMatrix mMappingFunctionDeriv = new IMatrix(3, 1);
 		mMappingFunctionDeriv.setZero();
+		
+		double dXsi = rIntrCoords[0];
 
-		mMappingFunctionDeriv.setElement(0, 0, -0.5);
-		mMappingFunctionDeriv.setElement(1, 0, 0.5); 
+		mMappingFunctionDeriv.setElement(0, 0, dXsi - 0.5);
+		mMappingFunctionDeriv.setElement(1, 0, dXsi + 0.5);
+		mMappingFunctionDeriv.setElement(2, 0, -2.0 * dXsi); 
 
 		return mMappingFunctionDeriv;
 
 	}
-
+	
 	/** {@inheritDoc} */
 	public double getJacobian(double [] rIntrCoords) {
 
@@ -122,7 +121,7 @@ public class BemCellOuterBoundary2D2Nodes extends BemCellOuterBoundary {
 
 	/** {@inheritDoc} */
 	public int getNumberOfOuterBoundaryNodes() {
-		return 2;
+		return 3;
 	}
 
 

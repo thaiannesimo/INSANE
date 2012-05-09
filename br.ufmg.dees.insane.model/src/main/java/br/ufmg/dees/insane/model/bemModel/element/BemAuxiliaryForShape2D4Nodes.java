@@ -27,13 +27,14 @@
 package br.ufmg.dees.insane.model.bemModel.element;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * A class representing a bidimensional quadrilateral parametric BEM Cell with 4 nodes.
- * @author Filipe Emanuel, Roque Pitangueira, Tatiana Ribeiro
+ * A class representing a BEM SubCell and OuterBoundary creator for elements with Q4 shape.
+ * @author Filipe Emanuel
  * @since October 2011
  */
 
@@ -43,9 +44,9 @@ public class BemAuxiliaryForShape2D4Nodes {
 	 * @param cp The collocation point.
 	 * @param be The original element/cell.
 	 * @return An array with the subelements. */	
-	public static ArrayList<BemSubCell> getSubCells(BemNode cp, BemElement be) {
+	public static ArrayList<BemAuxiliarySubElement> getSubCells(BemNode cp, BemElement be) {
 
-		ArrayList<BemSubCell> rSubCells = new ArrayList<BemSubCell>(2);
+		ArrayList<BemAuxiliarySubElement> rSubCells = new ArrayList<BemAuxiliarySubElement>();
 		
 		ArrayList<int[]> vSubCellNodes1 = new ArrayList<int[]>(3);
 		ArrayList<int[]> vSubCellNodes2 = new ArrayList<int[]>(3);
@@ -64,14 +65,14 @@ public class BemAuxiliaryForShape2D4Nodes {
 			vSubCellNodes1.add(1, n2);
 			vSubCellNodes1.add(2, n0);
 			
-			rSubCells.add(new BemSubCell2D(vSubCellNodes1));
+			rSubCells.add(new BemAuxiliarySubElement2D(vSubCellNodes1));
 			
 			
 			vSubCellNodes2.add(0, n2);
 			vSubCellNodes2.add(1, n3);
 			vSubCellNodes2.add(2, n0);
 			
-			rSubCells.add(new BemSubCell2D(vSubCellNodes2));			
+			rSubCells.add(new BemAuxiliarySubElement2D(vSubCellNodes2));			
 
 			break;
 		case 1:
@@ -80,13 +81,13 @@ public class BemAuxiliaryForShape2D4Nodes {
 			vSubCellNodes1.add(1, n3);
 			vSubCellNodes1.add(2, n1);
 			
-			rSubCells.add(new BemSubCell2D(vSubCellNodes1));
+			rSubCells.add(new BemAuxiliarySubElement2D(vSubCellNodes1));
 			
 			vSubCellNodes2.add(0, n3);
 			vSubCellNodes2.add(1, n0);
 			vSubCellNodes2.add(2, n1);
 			
-			rSubCells.add(new BemSubCell2D(vSubCellNodes2));
+			rSubCells.add(new BemAuxiliarySubElement2D(vSubCellNodes2));
 
 			break;
 		case 2:
@@ -95,13 +96,13 @@ public class BemAuxiliaryForShape2D4Nodes {
 			vSubCellNodes1.add(1, n1);
 			vSubCellNodes1.add(2, n2);
 			
-			rSubCells.add(new BemSubCell2D(vSubCellNodes1));
+			rSubCells.add(new BemAuxiliarySubElement2D(vSubCellNodes1));
 			
 			vSubCellNodes2.add(0, n3);
 			vSubCellNodes2.add(1, n0);
 			vSubCellNodes2.add(2, n2);
 			
-			rSubCells.add(new BemSubCell2D(vSubCellNodes2));
+			rSubCells.add(new BemAuxiliarySubElement2D(vSubCellNodes2));
 
 			break;
 		case 3:
@@ -110,13 +111,13 @@ public class BemAuxiliaryForShape2D4Nodes {
 			vSubCellNodes1.add(1, n1);
 			vSubCellNodes1.add(2, n3);
 			
-			rSubCells.add(new BemSubCell2D(vSubCellNodes1));
+			rSubCells.add(new BemAuxiliarySubElement2D(vSubCellNodes1));
 			
 			vSubCellNodes2.add(0, n1);
 			vSubCellNodes2.add(1, n2);
 			vSubCellNodes2.add(2, n3);
 			
-			rSubCells.add(new BemSubCell2D(vSubCellNodes2));
+			rSubCells.add(new BemAuxiliarySubElement2D(vSubCellNodes2));
 
 			break;
 		default:
@@ -155,86 +156,43 @@ public class BemAuxiliaryForShape2D4Nodes {
 	 * @param cp The collocation point.
 	 * @param be The original element/cell.
 	 * @return An array with the element/cell's outer boundaries. */
-	public static ArrayList<BemCellOuterBoundary> getOuterBoundaries(BemNode cp, BemElement be) {
+	public static ArrayList<BemAuxiliaryOuterBoundary> getOuterBoundaries(BemNode cp, BemElement be) {
 
-		ArrayList<BemCellOuterBoundary> rOuterBoundary = new ArrayList<BemCellOuterBoundary>(2);
-		
-		ArrayList<Integer> vCellNodesNumbers1 = new ArrayList<Integer>(2);
-		ArrayList<Integer> vCellNodesNumbers2 = new ArrayList<Integer>(2);
-		
-		ArrayList<double[]> mOuterBoundaryNodesCoords1 = new ArrayList<double[]>(2);
-		ArrayList<double[]> mOuterBoundaryNodesCoords2 = new ArrayList<double[]>(2);
+		ArrayList<BemAuxiliaryOuterBoundary> rOuterBoundary = new ArrayList<BemAuxiliaryOuterBoundary>();
 		
 		int iNodeLocId = be.whichNode(cp);
-
 		switch (iNodeLocId) {
 		case 0:
-			
-			vCellNodesNumbers1.add(0, 1);
-			vCellNodesNumbers1.add(1, 2);
-			mOuterBoundaryNodesCoords1.add(0, be.getNode(1).getCoords());
-			mOuterBoundaryNodesCoords1.add(1, be.getNode(2).getCoords());
-			
-			rOuterBoundary.add(new BemCellOuterBoundary2D2Nodes(vCellNodesNumbers1, mOuterBoundaryNodesCoords1));
-			
-			vCellNodesNumbers2.add(0, 2);
-			vCellNodesNumbers2.add(1, 3);
-			mOuterBoundaryNodesCoords2.add(0, be.getNode(2).getCoords());
-			mOuterBoundaryNodesCoords2.add(1, be.getNode(3).getCoords());
-			
-			rOuterBoundary.add(new BemCellOuterBoundary2D2Nodes(vCellNodesNumbers2, mOuterBoundaryNodesCoords2));		
-
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundary2D2Nodes(new ArrayList<double[]>(Arrays.asList(
+					be.getNode(1).getCoords(),
+					be.getNode(2).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundary2D2Nodes(new ArrayList<double[]>(Arrays.asList(
+					be.getNode(2).getCoords(),
+					be.getNode(3).getCoords()))));
 			break;
-		case 1:
-			
-			vCellNodesNumbers1.add(0, 2);
-			vCellNodesNumbers1.add(1, 3);
-			mOuterBoundaryNodesCoords1.add(0, be.getNode(2).getCoords());
-			mOuterBoundaryNodesCoords1.add(1, be.getNode(3).getCoords());
-			
-			rOuterBoundary.add(new BemCellOuterBoundary2D2Nodes(vCellNodesNumbers1, mOuterBoundaryNodesCoords1));
-			
-			vCellNodesNumbers2.add(0, 3);
-			vCellNodesNumbers2.add(1, 0);
-			mOuterBoundaryNodesCoords2.add(0, be.getNode(3).getCoords());
-			mOuterBoundaryNodesCoords2.add(1, be.getNode(0).getCoords());
-			
-			rOuterBoundary.add(new BemCellOuterBoundary2D2Nodes(vCellNodesNumbers2, mOuterBoundaryNodesCoords2));	
-
+		case 1:			
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundary2D2Nodes(new ArrayList<double[]>(Arrays.asList(
+					be.getNode(2).getCoords(),
+					be.getNode(3).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundary2D2Nodes(new ArrayList<double[]>(Arrays.asList(
+					be.getNode(3).getCoords(),
+					be.getNode(0).getCoords()))));
 			break;
-		case 2:
-			
-			vCellNodesNumbers1.add(0, 3);
-			vCellNodesNumbers1.add(1, 0);
-			mOuterBoundaryNodesCoords1.add(0, be.getNode(3).getCoords());
-			mOuterBoundaryNodesCoords1.add(1, be.getNode(0).getCoords());
-			
-			rOuterBoundary.add(new BemCellOuterBoundary2D2Nodes(vCellNodesNumbers1, mOuterBoundaryNodesCoords1));
-			
-			vCellNodesNumbers2.add(0, 0);
-			vCellNodesNumbers2.add(1, 1);
-			mOuterBoundaryNodesCoords2.add(0, be.getNode(0).getCoords());
-			mOuterBoundaryNodesCoords2.add(1, be.getNode(1).getCoords());
-			
-			rOuterBoundary.add(new BemCellOuterBoundary2D2Nodes(vCellNodesNumbers2, mOuterBoundaryNodesCoords2));	
-
+		case 2:			
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundary2D2Nodes(new ArrayList<double[]>(Arrays.asList(
+					be.getNode(3).getCoords(),
+					be.getNode(0).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundary2D2Nodes(new ArrayList<double[]>(Arrays.asList(
+					be.getNode(0).getCoords(),
+					be.getNode(1).getCoords()))));
 			break;
-		case 3:
-			
-			vCellNodesNumbers1.add(0, 0);
-			vCellNodesNumbers1.add(1, 1);
-			mOuterBoundaryNodesCoords1.add(0, be.getNode(0).getCoords());
-			mOuterBoundaryNodesCoords1.add(1, be.getNode(1).getCoords());
-			
-			rOuterBoundary.add(new BemCellOuterBoundary2D2Nodes(vCellNodesNumbers1, mOuterBoundaryNodesCoords1));
-			
-			vCellNodesNumbers2.add(0, 1);
-			vCellNodesNumbers2.add(1, 2);
-			mOuterBoundaryNodesCoords2.add(0, be.getNode(1).getCoords());
-			mOuterBoundaryNodesCoords2.add(1, be.getNode(2).getCoords());
-			
-			rOuterBoundary.add(new BemCellOuterBoundary2D2Nodes(vCellNodesNumbers2, mOuterBoundaryNodesCoords2));	
-
+		case 3:			
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundary2D2Nodes(new ArrayList<double[]>(Arrays.asList(
+					be.getNode(0).getCoords(),
+					be.getNode(1).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundary2D2Nodes(new ArrayList<double[]>(Arrays.asList(
+					be.getNode(1).getCoords(),
+					be.getNode(2).getCoords()))));
 			break;
 		default:
 			break;

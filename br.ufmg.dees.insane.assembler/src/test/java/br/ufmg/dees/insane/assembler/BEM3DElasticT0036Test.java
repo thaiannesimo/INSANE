@@ -273,7 +273,9 @@ public class BEM3DElasticT0036Test extends TestCase {
 
 		assembler.setXu(sel.getXVector());
 
-		BEMTestsAuxiliaryClass.plotDTSSENF(model);		
+		BEMTestsAuxiliaryClass.plotDTSSENF(model);
+		
+		BEMTestsAuxiliaryClass.checkElasticStressStrainRelation(model);
 
 	}
 

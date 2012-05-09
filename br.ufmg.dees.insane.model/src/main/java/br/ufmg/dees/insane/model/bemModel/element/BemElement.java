@@ -37,6 +37,8 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.H20type2;
+import br.ufmg.dees.insane.model.femModel.shape.H8;
 import br.ufmg.dees.insane.model.femModel.shape.Q4;
 import br.ufmg.dees.insane.model.femModel.shape.Q8type2;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -152,12 +154,16 @@ public class BemElement  extends ParametricElement {
 	 * @param cp The current collocation point.
 	 * @return An array of subcells.
 	 */
-	public ArrayList<BemSubCell> getSubCells(BemNode cp) {
+	public ArrayList<BemAuxiliarySubElement> getSubCells(BemNode cp) {
 
 		if (this.getShape() instanceof Q4) {			
 			return BemAuxiliaryForShape2D4Nodes.getSubCells(cp, this);			
 		} else if (this.getShape() instanceof Q8type2) {			
 			return BemAuxiliaryForShape2D8Nodes.getSubCells(cp, this);			
+		} else if (this.getShape() instanceof H8) {			
+			return BemAuxiliaryForShape3D8Nodes.getSubCells(cp, this);			
+		} else if (this.getShape() instanceof H20type2) {			
+			return BemAuxiliaryForShape3D20Nodes.getSubCells(cp, this);			
 		} else {			
 			return null;
 		}		
@@ -173,6 +179,10 @@ public class BemElement  extends ParametricElement {
 			return BemAuxiliaryForShape2D4Nodes.getSInterpolation(rIntrCoords);			
 		} else if (this.getShape() instanceof Q8type2) {			
 			return BemAuxiliaryForShape2D8Nodes.getSInterpolation(rIntrCoords);			
+		} else if (this.getShape() instanceof H8) {			
+			return BemAuxiliaryForShape3D8Nodes.getSInterpolation(rIntrCoords);			
+		} else if (this.getShape() instanceof H20type2) {			
+			return BemAuxiliaryForShape3D20Nodes.getSInterpolation(rIntrCoords);			
 		} else {			
 			return null;
 		}
@@ -182,12 +192,16 @@ public class BemElement  extends ParametricElement {
 	 * @param cp The current collocation point.
 	 * @return An array of outer boundaries.
 	 */
-	public ArrayList<BemCellOuterBoundary> getOuterBoundaries(BemNode cp) {
+	public ArrayList<BemAuxiliaryOuterBoundary> getOuterBoundaries(BemNode cp) {
 
 		if (this.getShape() instanceof Q4) {			
 			return BemAuxiliaryForShape2D4Nodes.getOuterBoundaries(cp, this);			
 		} else if (this.getShape() instanceof Q8type2) {			
 			return BemAuxiliaryForShape2D8Nodes.getOuterBoundaries(cp, this);			
+		} else if (this.getShape() instanceof H8) {			
+			return BemAuxiliaryForShape3D8Nodes.getOuterBoundaries(cp, this);			
+		} else if (this.getShape() instanceof H20type2) {			
+			return BemAuxiliaryForShape3D20Nodes.getOuterBoundaries(cp, this);			
 		} else {			
 			return null;
 		}
@@ -200,8 +214,7 @@ public class BemElement  extends ParametricElement {
 
 	@Override
 	public void initDegenerations() {
-		// TODO Auto-generated method stub
-		
+		// TODO Auto-generated method stub		
 	}
 
 	@Override

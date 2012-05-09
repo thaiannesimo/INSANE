@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since October 2011
  */
 
-public abstract class BemSubCell  {
+public abstract class BemAuxiliarySubElement  {
 	
 	/** An arraylist with the subcell's nodes relative numbers. */	
 	private ArrayList<Integer> vSubCellNodesNumbers;

@@ -32,20 +32,16 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * An abstract class representing a cell's outer boundary, for strong singularity integration technique.
- * @author Filipe Emanuel, Tatiana Ribeiro
+ * An abstract class representing an outer boundary of an element (for strong singular integration).
+ * @author Filipe Emanuel
  * @since October 2011
  */
 
-public abstract class BemCellOuterBoundary {
-
-	/** An arraylist with the cell nodes numbers in this outer boundary. */
-	private ArrayList<Integer> vCellNodesNumbers;
+public abstract class BemAuxiliaryOuterBoundary {
 
 	/** An arraylist with the outer boundary's nodes Cartesian coordinates, where each elementData
 	 * corresponds to a node. Each double corresponds to a global axis direction.  */
 	private ArrayList<double[]> mOuterBoundaryNodesCoords;
-
 
 	/** @return The space dimension. */	
 	public abstract int getSpaceDimension();
@@ -135,16 +131,6 @@ public abstract class BemCellOuterBoundary {
 
 		return mTangentVectors;
 	}	
-
-	/** @return An arraylist with the cell nodes numbers in this outer boundary.*/
-	public ArrayList<Integer> getvCellNodesNumbers() {
-		return vCellNodesNumbers;
-	}
-
-	/** @param vCellNodesNumbers An arraylist with the cell nodes numbers in this outer boundary. */
-	public void setvCellNodesNumbers(ArrayList<Integer> vCellNodesNumbers) {
-		this.vCellNodesNumbers = vCellNodesNumbers;
-	}
 
 	/** @return An arraylist with the outer boundary's nodes Cartesian coordinates.*/
 	public ArrayList<double[]> getmOuterBoundaryNodesCoords() {

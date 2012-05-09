@@ -110,6 +110,6 @@ public interface Elasticity extends FundamentalSolution {
 	 * @return The matrix representing the Plasticity Free Term F_ijkl.
 	 */
 	
-	public IMatrix getNonLinearFreeTermFs(HashMap<String, Double> matValues);
+	public IMatrix getNonLinearFreeTermF(HashMap<String, Double> matValues);
 
 }

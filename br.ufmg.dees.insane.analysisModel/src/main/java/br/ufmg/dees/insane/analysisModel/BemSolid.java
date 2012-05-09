@@ -131,9 +131,11 @@ public class BemSolid extends BemAnalysisModel {
 	@Override
 	public double getDomainCellJacobianTransformation(IMatrix dl, IMatrix cN) {
 		
-		// TODO
+		IMatrix tangentVectors = dl.multMatrixByMatrix(cN);
 		
-		return 0.0;
+		double jac = tangentVectors.determinantLU();
+		
+		return jac;
 		
 	}
 	
