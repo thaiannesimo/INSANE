@@ -113,6 +113,7 @@ public class MlsShape2DTest extends TestCase {
 		IPoint3d coord;							// node Cartesian coordinates
 		InfluenceDomain id;						// influence domain
 		WeightFunction wf = new CubicSpline();	// weight function
+		wf.setAlpha(1);
 		double dx;								// aux to length of inf. dom. x-axis
 		double dy;								// aux to length of inf. dom. y-axis
 		
@@ -241,6 +242,7 @@ public class MlsShape2DTest extends TestCase {
 		IPoint3d coord;								// node Cartesian coordinates
 		InfluenceDomain id;							// influence domain
 		WeightFunction wf = new QuarticSpline();	// weight function
+		wf.setAlpha(1);
 		double dx;									// aux to length of inf. dom. x-axis
 		double dy;									// aux to length of inf. dom. y-axis
 		
@@ -368,6 +370,7 @@ public class MlsShape2DTest extends TestCase {
 		IPoint3d coord;								// node Cartesian coordinates
 		InfluenceDomain id;							// influence domain
 		WeightFunction wf = new Gauss();	// weight function
+		wf.setAlpha(1);
 		double dx;									// aux to length of inf. dom. x-axis
 		double dy;									// aux to length of inf. dom. y-axis
 		

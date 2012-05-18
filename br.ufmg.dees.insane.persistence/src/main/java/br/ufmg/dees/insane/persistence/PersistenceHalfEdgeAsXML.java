@@ -347,6 +347,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 					heModel.setValue("Step", "ModifiedNewtonRaphson");
 				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("OrthogonalResidueStandardNewtonRaphson")) {
 					heModel.setValue("Step", "OrthogonalResidueStandardNewtonRaphson");
+				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeStandardNewtonRaphson")) {
+					heModel.setValue("Step", "MfreeStandardNewtonRaphson");
 				} else {
 					throw new Exception("Invalid Step Class");
 				}
@@ -2458,6 +2460,24 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								vList.add(v);
 							}
 							createFace(vList, label, solid);
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Quadrilateral.QuadrilateralCell.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CELLQ8")) {
+							solid.setValue("Shape", "Q8");
+							LinkedList<Vertex> vList = new LinkedList<Vertex>();
+							for (int i = 0; i < incidence.size(); i++) {
+								Vertex v = verticesMap.get(incidence.get(i));
+								v.getFacesID().add(label);
+								vList.add(v);
+							}
+							createFace(vList, label, solid);
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Quadrilateral.QuadrilateralCell.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CELLQ9")) {
+							solid.setValue("Shape", "Q9");
+							LinkedList<Vertex> vList = new LinkedList<Vertex>();
+							for (int i = 0; i < incidence.size() - 1; i++) {
+								Vertex v = verticesMap.get(incidence.get(i));
+								v.getFacesID().add(label);
+								vList.add(v);
+							}
+							createFace(vList, label, solid);						
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8")) {
 							solid.setValue("Shape", "Q8");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();

@@ -352,6 +352,7 @@ import br.ufmg.dees.insane.solution.iterativeStrategy.LoadControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.OrthogonalResidueControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.UpdateOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.WorkControl;
+import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
@@ -384,8 +385,12 @@ import br.ufmg.dees.insane.util.statistics.distributionFunction.StepDistribution
 import br.ufmg.dees.insane.util.values.PointValue;
 import br.ufmg.dees.insane.util.values.ValueCase;
 import br.ufmg.dees.insane.util.values.ValueCombination;
+import br.ufmg.dees.insane.util.weightFunction.Bell;
 import br.ufmg.dees.insane.util.weightFunction.CubicSpline;
+import br.ufmg.dees.insane.util.weightFunction.CubicSplineUnity;
+import br.ufmg.dees.insane.util.weightFunction.Gauss;
 import br.ufmg.dees.insane.util.weightFunction.QuarticSpline;
+import br.ufmg.dees.insane.util.weightFunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 
 /**
@@ -717,6 +722,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					step = new ModifiedNewtonRaphson();
 				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("OrthogonalResidueStandardNewtonRaphson")) {
 					step = new OrthogonalResidueStandardNewtonRaphson();
+				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeStandardNewtonRaphson")) {
+					step = new MfreeStandardNewtonRaphson();
 				} else {
 					throw new Exception("Invalid Step Class");
 				}
@@ -2213,12 +2220,20 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							}
 						}
 						// Read "<Radius ...>"
-						xmlElement = influenceDomainNode.getFirstChildWithName(new QName(ns, "Radius"));
+						xmlElement = influenceDomainNode.getFirstChildWithName(new QName(ns, "Raio"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							StringTokenizer stk = new StringTokenizer(text, " ");
 							((Radial) id).setRadius(Double.parseDouble(stk.nextToken()));
 						}
+						// Read Alpha_R
+						double alphaR = 2.0;	// default value
+						xmlElement = influenceDomainNode.getFirstChildWithName(new QName(ns, "AlphaR"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							alphaR = Double.parseDouble(text);
+						}
+
 						// Read "<Weight Function ...>"
 						// if (!(influenceDomainNode == null) &&
 						// (influenceDomainNode.getLocalName().trim().equals("WeightFunction")))
@@ -2230,11 +2245,20 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								wf = new CubicSpline();
 							} else if (text.equalsIgnoreCase("QuarticSpline")) {
 								wf = new QuarticSpline();
+							} else if (text.equalsIgnoreCase("Gauss")) {
+								wf = new Gauss();
+							} else if (text.equalsIgnoreCase("Bell")) {
+								wf = new Bell();			
+							} else if (text.equalsIgnoreCase("CubicSplineUnity")) {
+									wf = new CubicSplineUnity();
+							} else if (text.equalsIgnoreCase("TruncatedGauss")) {
+								wf = new TruncatedGauss();
 							} else {
 								throw new Exception("Invalid Weight Function");
 							}
+							wf.setAlpha(alphaR);
 							id.setWeightFunction(wf);
-						}
+						}					
 						((MfreeModel) model).add(id);
 					}
 				}
@@ -9718,7 +9742,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 				if (!(this.getModel() instanceof GFemModel)) {
 					if (this.getSolution() instanceof StaticEquilibriumPath && !(elm.getAnalysisModel() instanceof FrameElmAnalysis) && !(elm.getAnalysisModel() instanceof EulerSpaceFrame) && !(elm.getAnalysisModel() instanceof TimoSpaceFrame)) {
-						if (model instanceof MfreeModel || model instanceof GFemModel) {
+//						if (model instanceof MfreeModel || model instanceof GFemModel) {
+						if (model instanceof GFemModel) {
 							intVar = elm.getNodalPointInternalVariables();
 							intDualVar = elm.getNodalPointDualInternalVariables();
 						} else {
