@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.femModel.element;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.ListIterator;
 import java.util.TreeSet;
 
@@ -51,6 +52,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
  * A class representing an element.
@@ -131,6 +133,74 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		return dn;
 	}
 
+	/**
+	 * Finds this cell's support domain given an ArrayList of mesh free nodes.
+	 * @param domainNodes The ArrayList of MfreeNode of the problem domain.
+	 * @param listOfSegments A list of segments defining an inner boundary. 
+	 * @return An ArrayList containing this cell's support domain.
+	 */
+	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
+		ArrayList<ElementNode> incidence = getIncidence();				// this cell's incidence
+		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();				// the set of nodes making the cell's support domain 
+		ListIterator<MfreeNode> nodes = domainNodes.listIterator();		// a node iterator
+		
+		// Asks each domain node whether it is inside the influence domain of cell's incidence nodes 
+		System.out.println("Element # " + this.getLabel());
+		while (nodes.hasNext()) {
+			MfreeNode node = nodes.next();
+			for (int i = 0; i < incidence.size(); i++) {
+				if (node.isInside(incidence.get(i).getPoint())) {
+//				if (node.isInside(incidence.get(i).getPoint()) && !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0))) {
+					Segment sAB = new Segment(node.getPoint(), incidence.get(i).getPoint());
+					ListIterator<Segment> segments = listOfSegments.listIterator();
+					boolean intersects = false;
+					while (segments.hasNext()) {// && !intersects) {
+						Segment seg = segments.next();
+						if (sAB.intersects(seg)) {
+							intersects = intersects || true;
+							System.out.println("Segment (" + node.getLabel() + "," + incidence.get(i).getLabel() + ") intercepts segment ([" +
+						seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() + "],["+
+						seg.getSecondPoint().getX() + "," + seg.getSecondPoint().getY() + "])");							
+						} else {
+//							System.out.println("Segment (" + node.getLabel() + "," + incidence.get(i).getLabel() + ") does not intercept segment ([" +
+//						seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() + "],["+
+//						seg.getSecondPoint().getX() + "," + seg.getSecondPoint().getY() + "])");
+						}
+					}
+					if (!intersects) {
+						sn.add(node);
+					}
+//					sn.add(node);
+				}
+			}
+		}
+//		// Asks each incidence node whether it is inside the influence domain of cell's incidence nodes   
+//		for (int i = 0; i < incidence.size(); i++) {
+//			Iterator<MfreeNode> in = (((MfreeNode) incidence.get(i)).getSupportDomain()).iterator();
+//			while (nodes.hasNext()) {
+//				sn.add(nodes.next());
+//			}
+//		}
+
+		// Eventually, I should convert the TreeSet to an ArrayList since some methods
+		// expect such an object
+		// TODO Think about changing this decision by replacing these methods' signatures
+		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
+		Iterator<MfreeNode> nodeIterator = sn.iterator();
+//		int eqn = 0;
+		while (nodeIterator.hasNext()) {
+			MfreeNode node = nodeIterator.next();
+			// Number the equations of this node
+//			int nDOF = node.getNumberOfDegreesOfFreedom();
+//			for (int j = 0; j < nDOF; j++) {
+//					node.getNodeValues(MfreeNode.EQUATIONS).setPointValueAsInt(j, eqn);
+//					eqn++;
+//			}
+			dn.add(node);
+		}
+		return dn;
+	}
+	
 	/**
 	 * Finds this cell's support domain given a TreeSet of mesh free nodes.
 	 * @param domainNodes The TreeSet of MfreeNode of the problem domain.
@@ -1037,6 +1107,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 * @return iv The IVector containing the internal variables in a provided point
 	 */
 	public IVector getPointInternalVariables(double[] a) {
+		System.out.println("getPointInternalVariables(double[" + a[0] + "," + a[1] + "]) called for element # " + this.getLabel());
 		IMatrix c = this.getCartesianNodalCoordsMatrix();
 		IVector displ = new IVector(this.getStateVariables());
 		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, c), c);
@@ -1336,8 +1407,13 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 			IMatrix tangent = shape.getDerivedShapeFunction(stepRST.toDoubleArray(), cn);
 			tangent.mul(cn);
 			double detOfTangent = tangent.determinantLU();
+			if (Math.abs(detOfTangent) < 1.0e-8) {
+				System.out.println("*** Warning @ getNaturalCoords(@Element # " + this.getLabel() + "): determinant of this matrix (" +
+			tangent.getNumRow() + "x" + tangent.getNumCol() + ") = " + detOfTangent + " < 10^-8 at (" + aPoint.getX() + "," + aPoint.getY() + ")");
+			}
 			IMatrix inverseOfTangent = tangent.pseudoInverse();
-			if (detOfTangent == 0.0) {
+//			
+			if (Math.abs(detOfTangent) <= tol) {
 				rstInc.zero();
 			} else {
 				IVector iterationXYZ = this.getCartesianPointCoords(stepRST.toDoubleArray());

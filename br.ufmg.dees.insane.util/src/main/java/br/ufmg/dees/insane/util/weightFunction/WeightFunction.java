@@ -57,16 +57,37 @@ public abstract class WeightFunction implements Serializable {
 		label = aux;
 	}
 	
+	/** The scaling parameter of this weight function. */
+	private double alpha = 2.0;
+	
+	/**
+	 * Gets alpha, the scaling parameter.
+	 * @return alpha the scaling parameter.
+	 */
+	
+	public double getAlpha() {
+		return alpha;
+	}
+
+	/**
+	 * Sets alpha, the scaling parameter.
+	 * @param alpha the scaling parameter.
+	 */
+
+	public void setAlpha(double alpha) {
+		this.alpha = alpha;
+	}
+
 	/** 
 	 * Calculates the weight function value at the given point r.
-	 * @param r r=abs(x-xI)/ds
+	 * @param r r=abs(x-xI)/ds, where ds = alpha * dmax.
 	 * @return the value w(r) 
 	 */	
 	public abstract double getValue(double r);
 
 	/** 
 	 * Calculates the first derivative at the given point r.
-	 * @param r r=abs(x-xI)/ds
+	 * @param r r=abs(x-xI)/ds, where ds = alpha * dmax.
 	 * @return the value of dwdr(r) 
 	 */	
 	public abstract double getFirstDerivativeValue(double r);

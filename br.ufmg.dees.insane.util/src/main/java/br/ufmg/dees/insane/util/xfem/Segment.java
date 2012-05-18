@@ -185,7 +185,13 @@ public class Segment implements java.io.Serializable {
 			v.setElement(0, s.getFirstPoint().getX() - this.getFirstPoint().getX());
 			v.setElement(1, s.getFirstPoint().getY() - this.getFirstPoint().getY());
 
-			IVector fac = m.inverse().mul(v);
+			IMatrix cho = new IMatrix(2, 2);
+			cho.setZero();
+			IVector perm = new IVector(2);
+			m.lud(cho, perm);
+			IVector fac = new IVector(2);
+			fac.ludBackSolve(cho, v, perm);
+//			IVector fac = m.inverse().mul(v);
 			
 			boolean res = false;
 			if (((fac.getElement(0) < 1 && fac.getElement(0) > 0) && (fac.getElement(1) < 1 && fac.getElement(1) > 0))) {
@@ -239,7 +245,13 @@ public class Segment implements java.io.Serializable {
 		v.setElement(0, l.getOrigin().getX() - this.getFirstPoint().getX());
 		v.setElement(1, l.getOrigin().getY() - this.getFirstPoint().getY());
 
-		IVector fac = (m.inverse()).mul(v);
+		IMatrix cho = new IMatrix(2, 2);
+		cho.setZero();
+		IVector perm = new IVector(2);
+		m.lud(cho, perm);
+		IVector fac = new IVector(2);
+		fac.ludBackSolve(cho, v, perm);
+//		IVector fac = (m.inverse()).mul(v);
 
 		double x = this.getFirstPoint().getX() + this.getVector().getX() * fac.getElement(0);
 		double y = this.getFirstPoint().getY() + this.getVector().getY() * fac.getElement(0);
@@ -267,7 +279,13 @@ public class Segment implements java.io.Serializable {
 			v.setElement(0, s.getFirstPoint().getX() - this.getFirstPoint().getX());
 			v.setElement(1, s.getFirstPoint().getY() - this.getFirstPoint().getY());
 
-			IVector fac = m.inverse().mul(v);
+			IMatrix cho = new IMatrix(2, 2);
+			cho.setZero();
+			IVector perm = new IVector(2);
+			m.lud(cho, perm);
+			IVector fac = new IVector(2);
+			fac.ludBackSolve(cho, v, perm);
+//			IVector fac = m.inverse().mul(v);
 
 			double x = this.getFirstPoint().getX() + fac.getElement(0) * this.getVector().getX();
 			double y = this.getFirstPoint().getY() + fac.getElement(0) * this.getVector().getY();
@@ -298,6 +316,18 @@ public class Segment implements java.io.Serializable {
 		return res;
 	}
 
+	/**
+	 * Returns True if the input segment in on this segment, false otherwise.
+	 * @param s The segment to be tested.
+	 * @return Whether the input segment is on this segment. 
+	 */
+	public boolean isOn(Segment s) {
+		boolean result;
+		result = isAligned(s.getFirstPoint(), this.getFirstPoint(), this.getSecondPoint());
+		result = result && isAligned(s.getSecondPoint(), this.getFirstPoint(), this.getSecondPoint());
+		return result;
+	}
+	
 	/**
 	 * Returns true if this Segment is coincidental with provided Segment s and false if it isn't.
 	 * @param s The provided Segment for coincidence test with this Segment.
@@ -332,6 +362,299 @@ public class Segment implements java.io.Serializable {
 		IPoint3d uVector = new IPoint3d(this.vector.getX() / norm, this.vector.getY() / norm, this.vector.getZ() / norm);
 		IVector unitaryVector = uVector.toVector();
 		return unitaryVector;
+	}
+
+	/**
+	 * Boolean test whether three points a, b, c form a counter-clockwise (CCW) circuit.
+	 * Alternatively, check whether point c is to left of the line defined by (a,b).
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 31)
+	 * @param a, b, c the points to be tested.
+	 * @return true if strictly ccw.
+	 */
+	public boolean left(IPoint3d a, IPoint3d b, IPoint3d c) {
+		return (this.area2(a, b, c) > 0);
+	}
+
+	/**
+	 * Boolean test whether segment ab and point c form a counter-clockwise (CCW) circuit.
+	 * Alternatively, check whether point c is to left of the line defined by (a,b).
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 31)
+	 * @param ab a segment 
+	 * @param c the point to be tested.
+	 * @return true if strictly ccw.
+	 */
+	public boolean left(Segment ab, IPoint3d c) {
+		return this.left(ab.getFirstPoint(), ab.getSecondPoint(), c);
+	}
+
+	/**
+	 * Boolean test whether this segment and point c form a counter-clockwise (CCW) circuit.
+	 * Alternatively, check whether point c is to left of the line defined by (a,b).
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 31)
+	 * @param c the point to be tested.
+	 * @return true if strictly ccw.
+	 */
+	public boolean left(IPoint3d c) {
+		return this.left(this, c);
+	}
+
+	/**
+	 * Boolean test whether three points a, b, c form a counter-clockwise (CCW) circuit.
+	 * Alternatively, check whether point c is to left of the line defined by (a,b).
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 31)
+	 * WARNING: floating-point arithmetic could be a headache here.
+	 * @param a, b, c the points to be tested.
+	 * @return true if ccw or c is on ab.
+	 */
+	public boolean leftOn(IPoint3d a, IPoint3d b, IPoint3d c) {
+		return this.area2(a, b, c) >= 0;
+	}
+
+	/**
+	 * Boolean test whether segment ab and point c form a counter-clockwise (CCW) circuit.
+	 * Alternatively, check whether point c is to left of the line defined by (a,b).
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 31)
+	 * WARNING: floating-point arithmetic could be a headache here.
+	 * @param ab a segment
+	 * @param c the point to be tested.
+	 * @return true if ccw or c is on ab.
+	 */
+	public boolean leftOn(Segment ab, IPoint3d c) {
+		return this.leftOn(ab.getFirstPoint(), ab.getSecondPoint(), c);
+	}
+	
+	/**
+	 * Boolean test whether this segment and point c form a counter-clockwise (CCW) circuit.
+	 * Alternatively, check whether point c is to left of the line defined by (a,b).
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 31)
+	 * WARNING: floating-point arithmetic could be a headache here.
+	 * @param c the point to be tested.
+	 * @return true if ccw or c is on ab.
+	 */
+	public boolean leftOn(IPoint3d c) {
+		return this.leftOn(this, c);
+	}
+	
+	/**
+	 * Boolean test whether three points a, b, c are collinear.
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 31)
+	 * WARNING: floating-point arithmetic could be a headache here.
+	 * @param a, b, c the points to be tested.
+	 * @return true if c is on ab.
+	 */
+	public boolean collinear(IPoint3d a, IPoint3d b, IPoint3d c) {
+		return this.area2(a, b, c) == 0;
+	}
+
+	/**
+	 * Boolean test whether the points of segment ab and point c are collinear.
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 31)
+	 * WARNING: floating-point arithmetic could be a headache here.
+	 * @param ab a segment
+	 * @param c the point to be tested.
+	 * @return true if c is on ab.
+	 */
+	public boolean collinear(Segment ab, IPoint3d c) {
+		return this.collinear(ab.getFirstPoint(), ab.getSecondPoint(), c);
+	}
+
+	/**
+	 * Boolean test whether the points of this segment ab and point c are collinear.
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 31)
+	 * WARNING: floating-point arithmetic could be a headache here.
+	 * @param c the point to be tested.
+	 * @return true if c is on this segment.
+	 */
+	public boolean collinear(IPoint3d c) {
+		return this.collinear(this, c);
+	}
+
+	/**
+	 * Returns twice the signed area of the triangle (a,b,c).
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 26)
+	 * WARNING: floating-point arithmetic could be a headache here.
+	 * @param a, b, c the points forming a triangle.
+	 * @return Twice the area of triangle (a,b,c). Positive if (a,b,c) is ccw oriented;
+	 * Negative if (a,b,c) is cw oriented.
+	 */
+	public double area2(IPoint3d a, IPoint3d b, IPoint3d c) {
+		double det = a.getX() * b.getY() - a.getY() * b.getX();
+		det += a.getY() * c.getX() - a.getX() * c.getY();
+		det += b.getX() * c.getY() - c.getX() * b.getY();
+		return det;
+	}
+
+	/**
+	 * Returns twice the signed area of the triangle (ab,c).
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 26)
+	 * WARNING: floating-point arithmetic could be a headache here.
+	 * @param ab a segment
+	 * @param c the third point 
+	 * @return Twice the area of triangle (a,b,c). Positive if (a,b,c) is ccw oriented;
+	 * Negative if (a,b,c) is cw oriented.
+	 */
+	public double area2(Segment ab, IPoint3d c) {
+		return this.area2(ab.getFirstPoint(), ab.getSecondPoint(), c);
+	}
+
+	/**
+	 * Returns twice the signed area of the triangle (ab,c).
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 26)
+	 * WARNING: floating-point arithmetic could be a headache here.
+	 * @param c the third point 
+	 * @return Twice the area of triangle (a,b,c). Positive if (a,b,c) is ccw oriented;
+	 * Negative if (a,b,c) is cw oriented.
+	 */
+	public double area2(IPoint3d c) {
+		return this.area2(this, c);
+	}
+
+	/**
+	 * Returns true iff ab properly intesects cd: they share a point interior 
+	 * to both segments. The so called properness of the intersection is
+	 * ensured by using strict leftness.
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 32)
+	 * @param ab segment
+	 * @param cd segment
+	 * @return  true iff ab properly intesects cd
+	 */
+	public boolean properIntersection(IPoint3d a, IPoint3d b, IPoint3d c, IPoint3d d) {
+		// Eliminate improper cases
+		if (collinear(a, b, c) || collinear(a, b, d) || collinear(c, d, a) || collinear(c, d, b)) {
+			return false;
+		} else {
+			return (Xor(left(a, b, c), left(a, b, d)) && Xor(left(c, d, a), left(c, d, b)));
+		}
+	}
+	
+	/**
+	 * Returns true iff ab properly intesects cd: they share a point interior 
+	 * to both segments. The so called properness of the intersection is
+	 * ensured by using strict leftness.
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 32)
+	 * @param ab segment
+	 * @param cd segment
+	 * @return  true iff ab properly intesects cd
+	 */
+	public boolean properIntersection(Segment ab, Segment cd) {
+		return properIntersection(ab.getFirstPoint(), ab.getSecondPoint(), cd.getFirstPoint(), cd.getSecondPoint());
+	}
+
+	/**
+	 * Returns true iff this segment properly intesects segment cd: they share a point interior 
+	 * to both segments. The so called properness of the intersection is
+	 * ensured by using strict leftness.
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 32)
+	 * @param cd segment
+	 * @return true iff this segment properly intesects segment cd.
+	 */
+	public boolean properIntersection(Segment cd) {
+		return properIntersection(this.getFirstPoint(), this.getSecondPoint(), cd.getFirstPoint(), cd.getSecondPoint());
+	}
+
+	/**
+	 * Exclusive or: true iff exactly one argument is true.
+	 * The arguments are negated to ensure that they are 0/1 values.
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 49)
+	 * @param x first boolean argument
+	 * @param y second boolean argument
+	 * @return true iff exactly one argument is true
+	 */
+	public boolean Xor(boolean x, boolean y) {
+		return (!x ^ !y);
+	}
+	
+	/**
+	 * Returns true iff (a,b,c) are collinear and point c lies on
+	 * the closed segment (ab).
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 34)
+	 * @param points a, b, c
+	 * @return true iff (a,b,c) are collinear and point c lies on the closed segment (ab).
+	 */
+	public boolean between(IPoint3d a, IPoint3d b, IPoint3d c) {
+		if (!collinear(a, b, c)) {
+			return false;
+		}
+		
+		if (a.getX() != b.getX()) {
+			return ((a.getX() <= c.getX()) && (c.getX() <= b.getX()) || (a.getX() >= c.getX()) && (c.getX() >= b.getX()));
+		} else {
+			return ((a.getY() <= c.getY()) && (c.getY() <= b.getY()) || (a.getY() >= c.getY()) && (c.getY() >= b.getY()));
+		}
+		// if ab is not vrtical, check betweenness
+	}
+	
+	/**
+	 * Returns true iff (ab,c) are collinear and point c lies on
+	 * the closed segment (ab).
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 34)
+	 * @param segment ab
+	 * @param point a
+	 * @return true iff (a,b,c) are collinear and point c lies on the closed segment (ab).
+	 */
+	public boolean between(Segment ab, IPoint3d c) {
+		return between(ab.getFirstPoint(), ab.getSecondPoint(), c);
+	}
+	
+	/**
+	 * Returns true iff (ab,c) are collinear and point c lies on
+	 * this closed segment (ab).
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 34)
+	 * @param point a
+	 * @return true iff (a,b,c) are collinear and point c lies on the closed segment (ab).
+	 */
+	public boolean between(IPoint3d c) {
+		return between(this, c);
+	}
+	
+	/**
+	 * Returns true iff segments ab and cd intersect, properly or improperly.
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 35)
+	 * @param points a, b, c, d
+	 * @return true iff segments ab and cd intersect, properly or improperly
+	 */
+	public boolean intersect(IPoint3d a, IPoint3d b, IPoint3d c, IPoint3d d) {
+		if (properIntersection(a, b, c, d)) {
+			return true;
+		} 
+		
+		if (between(a, b, c) || between(a, b, d) || between(c, d, a) || between(c, d, b)) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+	
+	/**
+	 * Returns true iff segments ab and cd intersect, properly or improperly.
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 35)
+	 * @param segment ab
+	 * @param points c, d
+	 * @return true iff segments ab and cd intersect, properly or improperly
+	 */
+	public boolean intersect(Segment ab, IPoint3d c, IPoint3d d) {
+		return	intersect(ab.getFirstPoint(), ab.getSecondPoint(), c, d);
+	}
+	
+	/**
+	 * Returns true iff segments ab and cd intersect, properly or improperly.
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 35)
+	 * @param segment ab
+	 * @param segment cd
+	 * @return true iff segments ab and cd intersect, properly or improperly
+	 */
+	public boolean intersect(Segment ab, Segment cd) {
+		return	intersect(ab.getFirstPoint(), ab.getSecondPoint(), cd.getFirstPoint(), cd.getSecondPoint());
+	}
+	
+	/**
+	 * Returns true iff this segment and segment cd intersect, properly or improperly.
+	 * Reference: Computational Geometry in C by J. O'Rourke 1993 (pp. 35)
+	 * @param segment cd
+	 * @return true iff segments ab and cd intersect, properly or improperly
+	 */
+	public boolean intersect(Segment cd) {
+		return	intersect(this, cd);
 	}
 
 }

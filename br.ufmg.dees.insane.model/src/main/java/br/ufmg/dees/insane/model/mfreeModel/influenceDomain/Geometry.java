@@ -95,6 +95,27 @@ public abstract class Geometry {
 		return this.wf;
 	}
 	
+//	/** The scaling parameter of this weight function. */
+//	private double alpha = 2.0;
+	
+	/**
+	 * Gets alpha, the scaling parameter.
+	 * @return alpha the scaling parameter.
+	 */
+	
+	public double getAlpha() {
+		return this.wf.getAlpha();
+	}
+
+//	/**
+//	 * Gets alpha, the scaling parameter.
+//	 * @return alpha the scaling parameter.
+//	 */
+//
+//	public void setAlpha(double alpha) {
+//		this.alpha = alpha;
+//	}
+	
 //	
 //	/**
 //	 * Asks whether point xq is inside the influence domain of

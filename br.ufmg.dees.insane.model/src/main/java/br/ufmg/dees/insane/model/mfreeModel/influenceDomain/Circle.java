@@ -63,6 +63,6 @@ public class Circle extends Radial {
 //		double b = ((ax * ax) + (ay * ay) - (getRadius() * getRadius()));
 //		return (b <= ZERO);
 		return (((ax * ax) + (ay * ay) - (getRadius() * getRadius())) <= ZERO);
+//		return ((x.distanceSquared(center) - (getRadius() * getRadius())) <= ZERO);
 	}
-
 }

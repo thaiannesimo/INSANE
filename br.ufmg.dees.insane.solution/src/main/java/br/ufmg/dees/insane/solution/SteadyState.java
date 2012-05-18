@@ -25,6 +25,11 @@
  */
 package br.ufmg.dees.insane.solution;
 
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.PrintStream;
 import java.io.Serializable;
 import java.util.Iterator;
 import java.util.Observable;
@@ -58,7 +63,9 @@ import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
+import br.ufmg.dees.insane.model.gfemModel.gfemElement.GFemElement;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
+import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
@@ -174,13 +181,14 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			assembler.update();
 			
 //			if (solverType == 4 || this.assembler.getModel() instanceof MfreeModel) {  // by rps
-//				IVector desl = assembler.getX();
-//				IVector forc = assembler.getE();
-//				double strainEnergy = (desl.dot(forc)) / 2;
-//				for (int i = 0; i < desl.getSize(); i++) {
-//					System.out.format("%4d  %20.10E  %20.10f%n", i, desl.getElement(i), forc.getElement(i));
-//				}
-//				System.out.println(" Strain Energy = " + strainEnergy);
+				IVector desl = assembler.getX();
+				IVector forc = assembler.getE();
+				forc.add(assembler.getN());
+				double strainEnergy = (desl.dot(forc)) / 2;
+				for (int i = 0; i < desl.getSize(); i++) {
+					System.out.format("%4d  %20.10E  %20.10f%n", i, desl.getElement(i), forc.getElement(i));
+				}
+				System.out.println(" Strain Energy = " + strainEnergy);
 //			}
 			
 		} else {

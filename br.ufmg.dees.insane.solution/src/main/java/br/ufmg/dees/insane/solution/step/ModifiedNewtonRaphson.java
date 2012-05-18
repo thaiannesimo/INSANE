@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.Observable;
 
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -109,6 +110,18 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 	public IVector getXQ() throws Exception {
 		dxq = sel.croutSolver(this.cuu, q);
 		return dxq;
+	}
+
+	/**
+	 * Evaluates vectors dxp and dxq using Crout. 
+	 * @throws Exception
+	 */
+	private void setXPXQ() throws Exception {
+		IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
+		IVector permutation = new IVector(this.cuu.getNumRow());
+		this.cuu.lud(lu, permutation);
+		dxp = sel.croutSolver(this.cuu, p, lu, permutation);
+		dxq = sel.croutSolver(this.cuu, q, lu, permutation);
 	}
 
 	/** {@inheritDoc} */
@@ -421,7 +434,11 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 		this.r = new IVector(numEq);
 		this.f = new IVector(numEq);
 		this.q = new IVector(numEq);
-		this.x = this.assembler.getXu();
+		if (assembler instanceof MfreeAssembler) {
+			this.x = ((MfreeAssembler) this.assembler).getMfreeXu();
+		} else {
+			this.x = this.assembler.getXu();
+		}
 		this.initialX = this.x;
 
 		this.r.scale(this.loadFactorTotal, this.getProportionalLoad());
@@ -441,8 +458,9 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 			if (toleranceControl.isControled()) {
 				tolerance = toleranceControl.getTolerance(tolerance, j);
 			}
-			this.getXP();
-			this.getXQ();
+//			this.getXP();
+//			this.getXQ();
+			this.setXPXQ();
 			double lf;
 			if (currentIteration == 1) {
 				lf = is.getPredictor();

@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 
 public abstract class Radial extends Geometry implements InfluenceDomain {
 	
-	private static final double ZERO = 1.0e-16;
+//	private static final double ZERO = 1.0e-15;
 
 	/**
 	 * The radial-type label.
@@ -82,16 +82,20 @@ public abstract class Radial extends Geometry implements InfluenceDomain {
 	
 	/** {@inheritDoc} */
 	public double getPointWeight(IPoint3d x, MfreeNode center) {
-		double radius = getRadius();
-		double[] b = x.getCoords();
-		double[] c = center.getCoords();
-		double r = 0.0;
-
-		for (int i = 0; i < getDomain(); i++) {
-			r += (b[i] - c[i]) * (b[i] - c[i]);
-		}
+//		double radius = getRadius();
+//		double[] b = x.getCoords();
+//		double[] c = center.getCoords();
+//		double r = x.distance(center) / getRadius();
 		
-		return center.getInfluenceDomain().getWeightFunction().getValue(Math.sqrt(r) / radius);
+//		double alpha = center.getInfluenceDomain().getWeightFunction().getAlpha();
+//		double r = Math.sqrt(Math.pow(x.getX() - center.getX(), 2) + Math.pow(x.getY() - center.getY(), 2)) / (getRadius() * alpha);
+		double r = Math.sqrt(Math.pow(x.getX() - center.getX(), 2) + Math.pow(x.getY() - center.getY(), 2)) / getRho();
+//		for (int i = 0; i < getDomain(); i++) {
+//			r += (b[i] - c[i]) * (b[i] - c[i]);
+//		}
+		
+//		return center.getInfluenceDomain().getWeightFunction().getValue(Math.sqrt(r) / radius);
+		return center.getInfluenceDomain().getWeightFunction().getValue(r);
 	}
 	
 	/** {@inheritDoc} */
@@ -100,37 +104,27 @@ public abstract class Radial extends Geometry implements InfluenceDomain {
 		double[] c = center.getCoords();
 		int n = getDomain();
 		double d;
-		double ad;
 		double jac;
-		double r = 0.0;
+		
 		WeightFunction wf = center.getInfluenceDomain().getWeightFunction();
-		IVector tw = new IVector(n);
+//		double alpha = wf.getAlpha();
+//		double r = x.distance(center) / getRadius();
+		double r = Math.sqrt(Math.pow(x.getX() - center.getX(), 2) + Math.pow(x.getY() - center.getY(), 2)) / getRho();
+//		double r = Math.sqrt(Math.pow(x.getX() - center.getX(), 2) + Math.pow(x.getY() - center.getY(), 2)) / (getRadius() * alpha);
+//		double r = Math.sqrt(Math.pow(x.getX() - center.getX(), 2) + Math.pow(x.getY() - center.getY(), 2));
+		double dwdr = wf.getFirstDerivativeValue(r);
 		IVector dw = new IVector(n);
 		
 		for (int i = 0; i < n; i++) {
-			r = Math.abs(b[i] - c[i]) / getRadius();
-			//w.setElement(i, wf.getValue(r));
-			tw.setElement(i, 1.0);
-		}
-		
-		for (int i = 0; i < n; i++) {
-			for (int j = 0; j < n; j++) {
-				if (i != j) {
-					//tw.setElement(i, tw.getElement(i) * w.getElement(j));
-				}
-			}
-		}
-		
-		for (int i = 0; i < n; i++) {
 			d = b[i] - c[i];
-			ad = Math.abs(d);
-			if (ad <= ZERO) {
+//			if (r <= ZERO) {
+			if (r == 0.0) {
 				jac = 0.0;
 			} else {
-				jac = (d / ad) / getRadius();
+//				jac = d / (r * Math.pow(getRadius() * alpha, 2) );
+				jac = d / (r * Math.pow(getRho(), 2) );
 			}
-			r = ad / getRadius();
-			dw.setElement(i, tw.getElement(i) * wf.getFirstDerivativeValue(r) * jac);
+			dw.setElement(i, jac * dwdr);
 		}
 		return (dw);
 	}
@@ -142,14 +136,30 @@ public abstract class Radial extends Geometry implements InfluenceDomain {
 		double[] s = {0, 0, 0};
 		for (int i = 0; i < getDomain(); i++) {
 //			s.setElement(i, (b[i] - c[i]) / getSide(i));
-			s[i] = (b[i] - c[i]) / getRadius();
+//			s[i] = (b[i] - c[i]) / getRadius();
+			s[i] = (b[i] - c[i]) / getRho();
 		}
 		return new IPoint3d(s);
 	}
 	
 	/** {@inheritDoc} */
 	public double getRho() {
-		return getRadius();
+		return getRadius() * this.getAlpha();
 	}
 
+	public double getRho(int i) {
+		return this.getRadius() * this.getAlpha();
+	}
+	
+	public double getRhoX() {
+		return this.getRadius() * this.getAlpha();
+	}
+
+	public double getRhoY() {
+		return this.getRadius() * this.getAlpha();
+	}
+	
+	public double getRhoZ() {
+		return this.getRadius() * this.getAlpha();
+	}
 }

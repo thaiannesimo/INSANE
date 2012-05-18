@@ -312,6 +312,23 @@ public class LinearEquationSystems implements Serializable {
 	}
 
 	/**
+	 * Solves the system for the variable X.<br>
+	 * Solves the linear equations system <i>M*X=V</i>
+	 * 
+	 * @param m matrix
+	 * @param v vector
+	 * @param lu returns the LU matrix
+	 * @param permutation returns the permutation vector
+	 * @return unknown vector
+	 */
+	public IVector croutSolver2(IMatrix m, IVector v, IMatrix lu, IVector permutation) {
+		x = new IVector(m.getNumRow());
+		m.lud(lu, permutation);
+		x.ludBackSolve(lu, v, permutation);
+		return x;
+	}
+	
+	/**
 	 * * This method solves a linear system by the Pre-Conditioned Conjugate Gradients. The
 	 * preconditioner used is the Jacobi (or diagonal) preconditioner Ax = b The A matrix must be
 	 * symmetric

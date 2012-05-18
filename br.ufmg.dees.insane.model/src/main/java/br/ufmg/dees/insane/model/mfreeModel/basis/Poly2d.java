@@ -48,6 +48,7 @@ public class Poly2d extends Polynomial {
 		setDegree(order);
 		setNumberOfMonomials();
 		setNumberOfBasisFunctions(getNumberOfMonomials() * (getNumberOfMonomials() + 1) / 2);
+		System.out.println(" *** Polynomial basis: Polynomial 2D degree = " + order + " # of basis functions = " + getNumberOfBasisFunctions());
 	}
 
 	/** {@inheritDoc} */	
@@ -68,6 +69,20 @@ public class Poly2d extends Polynomial {
 				}
 			}
 		}
+		
+//		if (getDegree() == 1) {
+//			p.setElement(0, 1);
+//			p.setElement(1, x);
+//			p.setElement(2, y);
+//		} else if (getDegree() == 2) {
+//			p.setElement(0, 1);
+//			p.setElement(1, x);
+//			p.setElement(2, x * x);
+//			p.setElement(3, y);
+//			p.setElement(4, x * y);
+//			p.setElement(5, y * y);
+//		}
+
 		return p;
 	}
 
@@ -85,11 +100,11 @@ public class Poly2d extends Polynomial {
 		for (int i = 0; i < nm; i++) {
 			for (int j = 0; j < nm; j++) {
 				if ((i + j) <= n) {
-					if ((x == 0) && (j == 0)) {
+//					if ((x == 0) && (j == 0)) {
+					if (j == 0) {
 						dp.setElement(k, 0, 0.0);
 					} else {
-						dp.setElement(k, 0, (j * Math.pow(x, (j - 1)))
-								* Math.pow(y, i));
+						dp.setElement(k, 0, (j * Math.pow(x, (j - 1))) * Math.pow(y, i));
 					}
 					k++;
 				}
@@ -101,16 +116,45 @@ public class Poly2d extends Polynomial {
 		for (int i = 0; i < nm; i++) {
 			for (int j = 0; j < nm; j++) {
 				if ((i + j) <= n) {
-					if ((y == 0) && (i == 0)) {
+//					if ((y == 0) && (i == 0)) {
+					if (i == 0) {
 						dp.setElement(k, 1, 0.0);
 					} else {
-						dp.setElement(k, 1, Math.pow(x, j)
-								* (i * Math.pow(y, (i - 1))));
+						dp.setElement(k, 1, Math.pow(x, j) * (i * Math.pow(y, (i - 1))));
 					}
 					k++;
 				}
 			}
 		}
+		
+//		// dp/dx
+//		if (getDegree() == 1) {
+//			dp.setElement(0, 0, 0);
+//			dp.setElement(1, 0, 1);
+//			dp.setElement(2, 0, 0);
+//		} else if (getDegree() == 2) {
+//			dp.setElement(0, 0, 0);
+//			dp.setElement(1, 0, 1);
+//			dp.setElement(2, 0, 2 * x);
+//			dp.setElement(3, 0, 0);
+//			dp.setElement(4, 0, y);
+//			dp.setElement(5, 0, 0);
+//		}
+//
+//		// dp/dy
+//		if (getDegree() == 1) {
+//			dp.setElement(0, 1, 0);
+//			dp.setElement(1, 1, 0);
+//			dp.setElement(2, 1, 1);
+//		} else if (getDegree() == 2) {
+//			dp.setElement(0, 1, 0);
+//			dp.setElement(1, 1, 0);
+//			dp.setElement(2, 1, 0);
+//			dp.setElement(3, 1, 1);
+//			dp.setElement(4, 1, x);
+//			dp.setElement(5, 1, 2 * y);
+//		}
+
 		return dp;
 	}
 	

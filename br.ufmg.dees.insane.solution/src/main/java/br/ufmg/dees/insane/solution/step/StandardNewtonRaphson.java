@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.Observable;
 
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -53,6 +54,11 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	private IVector initialX;
 	private IVector dxp;
 	private IVector dxq;
+//	private IVector dxMfree;
+//	private IVector xMfree;
+//	private IVector initialXMfree;
+//	private IVector dxpMfree;
+//	private IVector dxqMfree;
 	private IVector p;
 	private IVector r;
 	private IVector constantLoad;
@@ -110,6 +116,26 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		return dxq;
 	}
 
+	/**
+	 * Evaluates vectors dxp and dxq using Crout. 
+	 * @throws Exception
+	 */
+	private void setXPXQ() throws Exception {
+		IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
+		IVector permutation = new IVector(this.cuu.getNumRow());
+		this.cuu.lud(lu, permutation);
+		
+//		if (assembler instanceof MfreeAssembler) {
+//			dxpMfree = sel.croutSolver(this.cuu, p, lu, permutation);
+//			dxp = ((MfreeAssembler) assembler).getXuFromMLS(dxpMfree);
+//			dxqMfree = sel.croutSolver(this.cuu, q, lu, permutation);
+//			dxq = ((MfreeAssembler) assembler).getXuFromMLS(dxqMfree);
+//		} else {
+			dxp = sel.croutSolver(this.cuu, p, lu, permutation);
+			dxq = sel.croutSolver(this.cuu, q, lu, permutation);
+//		}
+	}
+	
 	/** {@inheritDoc} */
 	public void assignStepState(double lambda) {
 		loadFactorTotal += lambda;
@@ -120,7 +146,15 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		aux2.scale(lambda, dxp);
 		dx.add(aux2, dxq);
 		x.add(x, dx);
-		assembler.setXu(x);
+//		if (assembler instanceof MfreeAssembler) {
+//			IVector aux3 = new IVector(numEq);
+//			aux3.scale(lambda, dxpMfree);
+//			dxMfree.add(aux3, dxqMfree);
+//			xMfree.add(xMfree, dxMfree);
+//			assembler.setXu(xMfree);
+//		} else {
+			assembler.setXu(x);
+//		}
 	}
 
 	/** {@inheritDoc} */
@@ -227,6 +261,62 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	public void setDxq(IVector dxq) {
 		this.dxq = dxq;
 	}
+
+//	/**
+//	 * @return the initialXMfree
+//	 */
+//	public IVector getInitialXMfree() {
+//		return initialXMfree;
+//	}
+//
+//	/**
+//	 * @param initialXMfree the initialXMfree to set
+//	 */
+//	public void setInitialXMfree(IVector initialXMfree) {
+//		this.initialXMfree = initialXMfree;
+//	}
+//	
+//	/**
+//	 * @return the xMfree
+//	 */
+//	public IVector getXMfree() {
+//		return xMfree;
+//	}
+//
+//	/**
+//	 * @param xMfree the xMfree to set
+//	 */
+//	public void setXMfree(IVector xMfree) {
+//		this.xMfree = xMfree;
+//	}
+//
+//	/**
+//	 * @return the dxpMfree
+//	 */
+//	public IVector getDxpMfree() {
+//		return dxpMfree;
+//	}
+//
+//	/**
+//	 * @param dxp the dxpMfree to set
+//	 */
+//	public void setDxpMfree(IVector dxp) {
+//		this.dxpMfree = dxp;
+//	}
+//	
+//	/**
+//	 * @return the dxqMfree
+//	 */
+//	public IVector getDxqMfree() {
+//		return dxqMfree;
+//	}
+//
+//	/**
+//	 * @param dxq the dxqMfree to set
+//	 */
+//	public void setDxqMfree(IVector dxq) {
+//		this.dxqMfree = dxq;
+//	}
 
 	/**
 	 * @return the p
@@ -407,14 +497,25 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.r = new IVector(numEq);
 		this.f = new IVector(numEq);
 		this.q = new IVector(numEq);
-		this.x = this.assembler.getXu();
+		if (assembler instanceof MfreeAssembler) {
+//			this.dxqMfree = new IVector(numEq);
+//			this.dxpMfree = new IVector(numEq);
+//			this.dxMfree = new IVector(numEq);
+//			this.xMfree = ((MfreeAssembler) this.assembler).getMfreeXu();
+//			this.initialXMfree = this.xMfree;
+			this.x = ((MfreeAssembler) this.assembler).getMfreeXu();
+		} else {
+			this.x = this.assembler.getXu();
+		}
 		this.initialX = this.x;
 
 		this.r.scale(this.loadFactorTotal, this.getProportionalLoad());
 		this.r.add(this.getConstantLoad());
 
 		dxq.zero();
+//		dxqMfree.zero();
 		currentIteration = 1;
+		
 		for (int j = 0; j < numMaxIterations; j++) {
 			if (toleranceControl.isControled()) {
 				tolerance = toleranceControl.getTolerance(tolerance, j);
@@ -427,8 +528,9 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 				this.cuu = assembler.getIncrementalCuu();
 			}
 			
-			this.getXP();
-			this.getXQ();
+//			this.getXP();
+//			this.getXQ();
+			this.setXPXQ();
 			double lf;
 			if (currentIteration == 1) {
 				lf = is.getPredictor();
@@ -447,6 +549,9 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			} else {
 				this.initialLoadFactor = this.loadFactorTotal;
 				this.initialX = this.x;
+//				if (assembler instanceof MfreeAssembler) {
+//					this.initialXMfree = this.xMfree;
+//				}
 				return;
 			}
 		}

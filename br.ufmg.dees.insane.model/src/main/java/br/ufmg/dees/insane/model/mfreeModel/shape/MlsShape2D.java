@@ -464,7 +464,7 @@ public class MlsShape2D extends MfreeShape {
 //						ph  = ((Polynomial) getBf()).computeBasis(xq);
 //						dph = ((Polynomial) getBf()).computeBasisFirstDerivative(xq);
 						phnh.add(ph.scale2(femShapeFunction.getElement(i)));
-						dphnh.add(dph.scale2(femShapeFunction.getElement(i)));
+//						dphnh.add(dph.scale2(femShapeFunction.getElement(i)));
 						phdnx.add(ph.scale2(femDerivedShapeFunction.getElement(0, i)));
 						phdny.add(ph.scale2(femDerivedShapeFunction.getElement(1, i)));
 
@@ -586,8 +586,12 @@ public class MlsShape2D extends MfreeShape {
 //		if (mfNode.getLabel().equals("22")) {
 //			
 //		}
-		aux = a.inverse();				// Here I should have used a LU decomposition	
 //		aux = a.pseudoInverse();		// Here I should have used a LU decomposition
+//		aux = a.inverse();
+		IVector perm = new IVector(a.getNumRow());
+		aux.setZero();
+		a.lud(aux, perm);				// aux stores the LU decomposition of A
+
 		// begin debug
 //		if (xq.getX() == 0) {
 //			System.out.format("xQ [%8.3f, %8.3f]%n", xq.getX(), xq.getY());
@@ -620,7 +624,8 @@ public class MlsShape2D extends MfreeShape {
 //			System.out.println("]");
 //		}
 		// end debug
-		gamma.mul(p, aux);				// [gamma] = [A]^-1 . [p_aux]^T 
+//		gamma.mul(p, aux);				// [gamma] = [A]^-1 . [p_aux]^T 
+		gamma.ludBackSolve(aux, p, perm);	// [gamma] = [A]^-1 . [p_aux]^T		
 		bt.transpose(b);
 		phi.mul(bt, gamma);				// [phi]^T = [B]^T . [gamma] 
 		dphi.setColumn(0, phi);
@@ -632,7 +637,8 @@ public class MlsShape2D extends MfreeShape {
 		paux.negate();					// [paux] = -(dnhdx . [ph] + nh . [dphdx])
 		paux.add(dp.getColumn(0));		// [paux] = dpdx - (dnhdx . [ph] + nh . [dphdx])
 		p.add(paux);					// [p] = [dpdx] - [dAdx] . [gamma]
-		dGamma.mul(p, aux);				// [dGammaDx]
+//		dGamma.mul(p, aux);				// [dGammaDx]
+		dGamma.ludBackSolve(aux, p, perm);
 		// bt.transpose(b);
 		phi.mul(bt, dGamma);			// [B]^T . [dGammaDx]
 		dphi.setColumn(1, phi);
@@ -648,7 +654,8 @@ public class MlsShape2D extends MfreeShape {
 		paux.negate();					// [paux] = -(dnhdy . [ph] + nh . [dphdy])
 		paux.add(dp.getColumn(1));		// [paux] = dpdy - (dnhdy . [ph] + nh . [dphdy])
 		p.add(paux);					// [p] = [dpdy] - [dAdy] . [gamma]
-		dGamma.mul(p, aux);				// [dGammaDy]
+//		dGamma.mul(p, aux);				// [dGammaDy]
+		dGamma.ludBackSolve(aux, p, perm);
 		bt.transpose(b);
 		phi.mul(bt, dGamma);			// [B]^T . [dGammaDy] 
 		dphi.setColumn(2, phi);

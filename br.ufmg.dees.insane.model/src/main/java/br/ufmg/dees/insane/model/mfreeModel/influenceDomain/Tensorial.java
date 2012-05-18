@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.Geometry;
 
 public abstract class Tensorial extends Geometry implements InfluenceDomain {
 
-	private static final double ZERO = 1.0e-15;
+//	private static final double ZERO = 1.0e-15;
 	
 	/**
 	 * The tensorial-type influence domain's half length sides.
@@ -177,13 +177,33 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 	 * Gets the influence domain side along Z-axis.
 	 * @return the half length of the side Z of the geometry of this influence domain.
 	 */
-	public abstract double getSideZ();
+	public double getSideZ() {
+		return this.side.getElement(2);
+	}
 
 	/**
 	 * Sets the length of the z-axis of this influence domain.
 	 * @param sideZ The half length of side z of this influence domain.
 	 */
-	public abstract void setSideZ(double sideZ);
+	public void setSideZ(double sideZ) {
+		this.side.setElement(2, sideZ);
+	}
+
+	public double getRho(int i) {
+		return this.getSide(i) * getAlpha();
+	}
+	
+	public double getRhoX() {
+		return this.getSide(0) * getAlpha();
+	}
+
+	public double getRhoY() {
+		return this.getSide(1) * getAlpha();
+	}
+
+	public double getRhoZ() {
+		return this.getSide(2) * getAlpha();
+	}
 
 	/** {@inheritDoc} */
 	public boolean isInside(IPoint3d x, IPoint3d center) {
@@ -194,7 +214,7 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 		// TODO Which criteria should be used? Border cases
 		// loops over each side
 		for (int i = 0; i < getDomain(); i++) {
-//			inside = inside && ((getSide(i) - Math.abs(b[i] - c[i])) >= 1.0e-16);
+//			inside = inside && ((getSide(i) - Math.abs(b[i] - c[i])) >= 1.0e-5);
 			inside = (inside && (Math.abs(b[i] - c[i]) <= getSide(i)));
 		}
 		return inside;
@@ -210,7 +230,8 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 		
 		for (int i = 0; i < getDomain(); i++) {
 			if (getSide(i) > 0) {
-				r = Math.abs(b[i] - c[i]) / getSide(i);
+//				r = Math.abs(b[i] - c[i]) / getSide(i);
+				r = Math.abs(b[i] - c[i]) / getRho(i);
 				w *= wf.getValue(r); 
 			} else {
 				w = 0;
@@ -234,7 +255,8 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 		double[] c = center.getCoords();
 
 		for (int i = 0; i < n; i++) {
-			r = Math.abs(b[i] - c[i]) / getSide(i);
+//			r = Math.abs(b[i] - c[i]) / getSide(i);
+			r = Math.abs(b[i] - c[i]) / getRho(i);
 			w.setElement(i, wf.getValue(r));
 			tw.setElement(i, 1.0);
 		}
@@ -250,12 +272,15 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 		for (int i = 0; i < n; i++) {
 			d = b[i] - c[i];
 			ad = Math.abs(d);
-			if (ad <= ZERO) {
+//			if (ad <= ZERO) {
+			if (ad == 0.0) {
 				jac = 0.0;
 			} else {
-				jac = (d / ad) / getSide(i);
+//				jac = (d / ad) / getSide(i);
+				jac = (d / ad) / getRho(i);
 			}
-			r = ad / getSide(i);
+//			r = ad / getSide(i);
+			r = ad / getRho(i);
 			dw.setElement(i, tw.getElement(i) * wf.getFirstDerivativeValue(r) * jac);
 		}
 		return (dw);
@@ -268,7 +293,8 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 		double[] s = {0, 0, 0};
 		for (int i = 0; i < getDomain(); i++) {
 //			s.setElement(i, (b[i] - c[i]) / getSide(i));
-			s[i] = (b[i] - c[i]) / getSide(i);
+//			s[i] = (b[i] - c[i]) / getSide(i);
+			s[i] = (b[i] - c[i]) / getRho(i);
 		}
 		return new IPoint3d(s);
 	}

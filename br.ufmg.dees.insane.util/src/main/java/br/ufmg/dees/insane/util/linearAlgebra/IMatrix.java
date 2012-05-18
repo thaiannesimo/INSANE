@@ -590,6 +590,12 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 		det = det * lu.getElement(n, n);
+//		if (Math.abs(det) <= 2.22045e-16) {
+//			System.out.println(" *** Det(" + det + ") <= 2.22045e-16 em lud A(" + this.numRow + "x" + this.numCol + ")");
+//		}
+		if (Math.abs(det) <= 1.0e-8) {
+			System.out.println(" *** Det(" + det + ") < 1e-8 em lud A(" + this.numRow + "x" + this.numCol + ")");
+		}
 	}
 
 	/**
@@ -1436,9 +1442,16 @@ public class IMatrix implements Serializable, Cloneable {
 		IMatrix matU1 = matU.inverseTriangleUpper();
 		IMatrix matL1 = matL.inverseTriangleLower();
 		inverse.mul(matU1, matL1);
-
+		
+//		double det = this.determinantLU();
+//		if (Math.abs(det) < 1.0e-3) {
+//			System.out.println("*** Warning: determinant of this matrix (" + this.getNumRow() + "x" + this.getNumCol() + ") = " + det);
+//			if (this.getNumRow() > 2) {
+//				throw (new RuntimeException("IMatrix.inverse() has poor determinant."));
+//			}
+//		}
+		
 		// inverse = format(inverse);
-
 		return inverse;
 	}
 

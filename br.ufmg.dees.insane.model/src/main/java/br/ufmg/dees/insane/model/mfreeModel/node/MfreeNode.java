@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.mfreeModel.node;
 
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 import java.util.ListIterator;
 import java.util.TreeSet;
 
@@ -43,6 +44,7 @@ import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
+import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
  * A class representing a Mesh Free node (or field node).
@@ -239,6 +241,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 		// Asks whether point x is inside the influence domain of each node given in domainNodes
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
+//			if (this.isInside(node)) {
 			if (node.isInside(this)) {
 //			if (node.isInside(this) && !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0))) {
 				sn.add(node);
@@ -257,7 +260,59 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 		return dn;
 	}
 
-	/** Elements connect to this node. */
+	/**
+	 * Finds this node's support domain given an ArrayList of mesh free nodes. 
+	 * @param domainNodes The ArrayList of all domain mesh free nodes.
+	 * @param listOfSegments A list of segments defining an inner boundary.
+	 * @return An ArrayList of mesh free nodes forming this node's support domain.
+	 */
+	public ArrayList<MfreeNode> findNodeSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
+		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();				// the set of nodes making the cell's support domain 
+		ListIterator<MfreeNode> nodes = domainNodes.listIterator();		// a node iterator
+		
+		// Asks whether point x is inside the influence domain of each node given in domainNodes
+//		System.out.println("MfreeNode # " + this.getLabel());
+		while (nodes.hasNext()) {
+			MfreeNode node = nodes.next();
+			if (node.isInside(this)) {
+//			if (this.isInside(node)) {
+				Segment sAB = new Segment(node.getPoint(), this.getPoint());
+				ListIterator<Segment> segments = listOfSegments.listIterator();
+				boolean intersects = false;
+				while (segments.hasNext() && !intersects) {
+					Segment seg = segments.next();
+					if (sAB.properIntersection(seg)) {
+						intersects = intersects || true;
+////						System.out.println("Segment (" + node.getLabel() + "," + this.getLabel() + ") intercepts segment ([" +
+//						System.out.println("   Node " + node.getLabel() + " is inside the domain of influence of node " + this.getLabel() +
+//								" their segment intercepts segment ([" +
+//								seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() + "],["+
+//								seg.getSecondPoint().getX() + "," + seg.getSecondPoint().getY() + "]) ==> node " + node.getLabel() + " not added");
+					}
+				}
+				if (!intersects) {
+					sn.add(node);
+				}
+			}
+		}
+		
+//		//	Debug
+//		System.out.print("Support for node # " + this.getLabel() + " [");
+		// Eventually, I should convert the TreeSet to an ArrayList since some methods
+		// expect such an object
+		// TODO Think about changing this decision by replacing these methods' signatures
+		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
+		Iterator<MfreeNode> nodeIterator = sn.iterator(); 
+		while (nodeIterator.hasNext()) {
+			MfreeNode node = nodeIterator.next();
+			dn.add(node);
+//			System.out.print(" " + node.getLabel());
+		}
+//		System.out.println("]");
+		return dn;
+	}
+	
+	/** Elements connected to this node. */
 //	private ArrayList<Element> elemList;
 	private TreeSet<Element> elemList;
 	
@@ -279,6 +334,18 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 		this.elemList = el;
 	}
 
+	/**
+	 * Gets this node's connected element. 
+	 * @return The the first element connected to this node, if one exists. Return null otherwise.
+	 */
+	public Element getConnectedElement() {
+		if (this.elemList != null) {
+			return this.elemList.first();
+		} else {
+			return null;
+		}
+	}
+	
 	/**
 	 * Adds an element at this node's connected elements.
 	 * @param elem An element to be added.
@@ -346,6 +413,37 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 		return this.id.getRho();
 	}
 
+	/**
+	 * Gets rho in "dir" direction. 
+	 * @return rho_dir.
+	 */
+	public double getRho(int dir) {
+		return this.id.getRho(dir);
+	}
+	
+	/**
+	 * Gets rho in "x" direction. 
+	 * @return rho_x.
+	 */
+	public double getRhoX() {
+		return this.id.getRhoX();
+	}
+
+	/**
+	 * Gets rho in "y" direction. 
+	 * @return rho_y.
+	 */
+	public double getRhoY() {
+		return this.id.getRhoY();
+	}
+	
+	/**
+	 * Gets rho in "z" direction. 
+	 * @return rho_z.
+	 */
+	public double getRhoZ() {
+		return this.id.getRhoZ();
+	}
 	/**
 	 * Asks whether this node is restrained, i.e., if it has at least one restraint.
 	 * @return true or false.

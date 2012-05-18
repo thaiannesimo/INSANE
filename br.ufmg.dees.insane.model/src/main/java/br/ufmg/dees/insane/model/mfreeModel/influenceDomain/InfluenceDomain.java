@@ -162,4 +162,27 @@ public interface InfluenceDomain {
 	 */
 	public abstract double getRho();
 	
+	/**
+	 * Gets rho in x direction.
+	 * @return rho_x.
+	 */
+	public abstract double getRhoX();
+	
+	/**
+	 * Gets rho in y direction.
+	 * @return rho_y.
+	 */
+	public abstract double getRhoY();
+	
+	/**
+	 * Gets rho in z direction.
+	 * @return rho_z.
+	 */
+	public abstract double getRhoZ();
+	
+	/**
+	 * Gets rho in "dir" direction.
+	 * @return rho_dir.
+	 */
+	public abstract double getRho(int dir);
 }

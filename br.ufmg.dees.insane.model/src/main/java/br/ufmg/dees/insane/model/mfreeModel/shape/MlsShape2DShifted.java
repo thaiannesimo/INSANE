@@ -31,7 +31,10 @@ import java.util.ListIterator;
 import java.util.Map;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Lagrange2d;
+import br.ufmg.dees.insane.model.mfreeModel.basis.LegendreSerendipity2d;
+import br.ufmg.dees.insane.model.mfreeModel.basis.LegendreTensorial2d;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Poly2d;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Polynomial;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
@@ -69,6 +72,28 @@ public class MlsShape2DShifted extends MfreeShape {
 		}
 	}
 	
+	/**
+	 *  Constructor for moving least square shape function in 2D space.
+	 *  @param order The order of the polynomial approximation (1=linear, 2=quadratic, ...)
+	 *  @param Lagrange If true, the polynomial basis function will be of Lagrange type. If not, Pascal type.
+	 *  @param ortho flag to use orthogonal basis (test)
+	 */
+	public MlsShape2DShifted(int order, boolean Lagrange, boolean ortho) {
+		if (Lagrange) {
+			if (ortho) {
+				setBf(new LegendreTensorial2d(order));
+			} else {
+				setBf(new Lagrange2d(order));
+			}
+		} else {
+			if (ortho) {
+				setBf(new LegendreSerendipity2d(order));
+			} else {
+				setBf(new Poly2d(order));
+			}
+		}
+	}
+
 	/** {@inheritDoc} */	
 	public IMatrix getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes, Element el) {	
 		// get the system environment variables    
@@ -90,7 +115,7 @@ public class MlsShape2DShifted extends MfreeShape {
 		dphnh.setZero();
 		dph.setZero();
 		IPoint3d xqShift = new IPoint3d();
-		double rho;
+//		double rho;
 		
 		MfreeNode mfNode;
 		if (el != null) {
@@ -113,6 +138,10 @@ public class MlsShape2DShifted extends MfreeShape {
 				IMatrix jacobian = new IMatrix(femDerivedShapeFunction.getNumRow(), femDerivedShapeFunction.getNumRow());
 				jacobian.setZero();
 				jacobian.mul(femDerivedShapeFunction, cartesianNodalCoordsMatrix);
+//				double det = jacobian.determinantLU();
+//				if (Math.abs(det) < 1.0e-3) {
+//					System.out.println("inside element " + el.getLabel() + " with det(jacobian) = " + det);
+//				}
 				aux.mul(jacobian.inverse(), femDerivedShapeFunction);
 				femDerivedShapeFunction.set(aux);
 				femDerivedShapeFunction.write("*** Element (" + el.getLabel() + ") global derived shape function");
@@ -140,11 +169,13 @@ public class MlsShape2DShifted extends MfreeShape {
 				for (int i = 0; i < el.getIncidence().size(); i++) {
 					mfNode = (MfreeNode) el.getIncidence().get(i).getNode();
 					xqShift = mfNode.getShift(xq);
-					rho = mfNode.getRho();
+//					rho = mfNode.getRho();
 					if (mfNode.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)) {
 						ph  = ((Polynomial) getBf()).computeBasis(xqShift);
 						dph = ((Polynomial) getBf()).computeBasisFirstDerivative(xqShift);
-						dph.scale(1.0 / rho);
+//						dph.scale(1.0 / rho);
+						dph.setColumn(0, dph.getColumn(0).scaleVector(1.0 / mfNode.getRhoX()));
+						dph.setColumn(1, dph.getColumn(1).scaleVector(1.0 / mfNode.getRhoY()));
 //						ph  = ((Polynomial) getBf()).computeBasis(xq);
 //						dph = ((Polynomial) getBf()).computeBasisFirstDerivative(xq);
 						phnh.add(ph.scale2(femShapeFunction.getElement(i)));
@@ -223,12 +254,14 @@ public class MlsShape2DShifted extends MfreeShape {
 		int i = -1;
 		while (nodeIter.hasNext()) {
 			mfNode = nodeIter.next();
-			rho = mfNode.getRho();
+//			rho = mfNode.getRho();
 			i++;
 			xqShift = mfNode.getShift(xq);
 			p  = ((Polynomial) getBf()).computeBasis(xqShift);
 			dp  = ((Polynomial) getBf()).computeBasisFirstDerivative(xqShift);
-			dp.scale(1.0 / rho);
+//			dp.scale(1.0 / rho);
+			dp.setColumn(0, dp.getColumn(0).scaleVector(1.0 / mfNode.getRhoX()));
+			dp.setColumn(1, dp.getColumn(1).scaleVector(1.0 / mfNode.getRhoY()));
 //			p  = ((Polynomial) getBf()).computeBasis(mfNode.getPoint());
 			w  = mfNode.getNodeWeight(xq);
 			dw = mfNode.getNodeWeightFirstDerivative(xq);
@@ -295,15 +328,86 @@ public class MlsShape2DShifted extends MfreeShape {
 //			System.out.println();
 //		}
 //		aux = a.pseudoInverse();		// Here I should have used a LU decomposition
-		aux = a.inverse();
+//		aux = a.inverse();
+		
+		// Just issues a warning message
+		if (nNodes < m) {
+			String label;
+			if (el != null) {
+				label = el.getLabel();
+			} else {
+				label = "null";
+			}
+			System.out.format(" *** WARNING at MlsShape2DShifted xq(%10.6f, %10.6f) within cell (%s): # of support nodes (%d) is less than expected (%d)\n", xq.getX(), xq.getY(), label, nNodes, m);
+		}
 
+//		// Check whether xq is an element's node
+//		boolean activeNode = false; 
+//		debug = false;
+//		if (el != null) {
+//			ArrayList<ElementNode> inc = el.getIncidence();
+//			for (int in = 0; in < inc.size() && !activeNode; in++) {
+//				mfNode = (MfreeNode) el.getIncidence().get(in).getNode();
+//				if (mfNode.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0) && xq.getX() == mfNode.getX() && xq.getY() == mfNode.getY()) {
+//					activeNode = true; 
+////					if (mfNode.getLabel().equalsIgnoreCase("1")) {
+////						debug = true;
+////					}
+//				}
+//			}
+//		}
+		
+//		activeNode = false;
+//		if (!activeNode) {
+		IVector perm = new IVector(a.getNumRow());
+		aux.setZero();
+		a.lud(aux, perm);				// aux stores the LU decomposition of A
+		
+		// debug
+		double det = 1;
+//		double det = a.determinantLU();
+//		if (Math.abs(det) <= 1.0e-15) {
+////		if (debug) {
+//			System.out.format("A(%10.5f, %10.5f) det = %16.9e\n", xq.getX(), xq.getY(), det);
+////			for (int nr = 0; nr < a.getNumRow(); nr++) {
+////				for (int nc = 0; nc < a.getNumCol(); nc++) {
+////					System.out.format("%16.9e ", a.getElement(nr, nc));
+////				}
+////				System.out.println();
+////			}
+////			System.out.println("LU of A");
+////			for (int nr = 0; nr < a.getNumRow(); nr++) {
+////				for (int nc = 0; nc < a.getNumCol(); nc++) {
+////					System.out.format("%16.9e ", aux.getElement(nr, nc));
+////				}
+////				System.out.format(" %d\n", (int) perm.getElement(nr));
+////			}
+////			System.exit(0);
+////			gamma.zero();
+//		}
+//		det = 1;
+		
 		phnh.negate();					// -sum([ph.nh]) (ph here stands for the fem contribution)
 		p.add(phnh);					// [p_aux] = [p] - sum([ph . nh])
-		gamma.mul(p, aux);				// [gamma] = [A]^-1 . [p_aux]^T 
+//		gamma.mul(p, aux);				// [gamma] = [A]^-1 . [p_aux]^T 
+		gamma.ludBackSolve(aux, p, perm);	// [gamma] = [A]^-1 . [p_aux]^T
 		bt.transpose(b);
+		
+		if (Math.abs(det) <= 1.0e-15) {
+			gamma.zero();
+		}
 		phi.mul(bt, gamma);				// [phi]^T = [B]^T . [gamma] 
+		
+		// END Test round off
+//		for (int ip = 0; ip < phi.getSize(); ip++) {
+//			if (Math.abs(phi.getElement(ip)) <= 1.0e-10) {
+//				phi.setElement(ip, 0);
+//			}
+//		}
+		// END Test round off
+		
 		dphi.setColumn(0, phi);
-
+		
 		// dphidx
 
 		p.mul(dAdx, gamma);				// [p] =  [dAdx] . [gamma]
@@ -314,13 +418,35 @@ public class MlsShape2DShifted extends MfreeShape {
 //		p.add(paux);					// [p_x] = [paux] - [dAdx] . [gamma]
 		p.add(dphnh.getColumn(0));		// [p] = [dAdx] . [gamma] + sum(dnhdx . [ph] + nh . [dphdx])
 		p.negate();						// [p] = -[p]
-		dGamma.mul(p, aux);				// [dGammaDx] = [A]^(-1) . [p_x] 
+//		dGamma.mul(p, aux);				// [dGammaDx] = [A]^(-1) . [p_x]
+		dGamma.ludBackSolve(aux, p, perm);	// [dGammaDx] = [A]^(-1) . [p_x]
+		
+		if (Math.abs(det) <= 1.0e-15) {
+			dGamma.zero();
+		}
+		// Test round off
+//		for (int ip = 0; ip < dGamma.getSize(); ip++) {
+//			if (Math.abs(dGamma.getElement(ip)) <= 1.0e-10) {
+//				dGamma.setElement(ip, 0);
+//			}
+//		}
+		// END Test round off
+		
 		// no need bt.transpose(b);
 		phi.mul(bt, dGamma);			// [B]^T . [dGammaDx]
 		dphi.setColumn(1, phi);			// temporary result
 		bt.transpose(dBdx);				// [bt] = [dBdx]^T
 		phi.mul(bt, gamma);				// [dBdx]^T . [gamma]
 		phi.add(dphi.getColumn(1));		// [B]^T . [dGammaDx] + [dBdx]^T . [gamma]
+
+		// Test round off
+//		for (int ip = 0; ip < phi.getSize(); ip++) {
+//			if (Math.abs(phi.getElement(ip)) <= 1.0e-10) {
+//				phi.setElement(ip, 0);
+//			}
+//		}
+		// END Test round off
+		
 		dphi.setColumn(1, phi);			// dphidx
 
 		// dphidy
@@ -332,15 +458,39 @@ public class MlsShape2DShifted extends MfreeShape {
 //		p.add(paux);					// [p_y] = [paux] - [dAdy] . [gamma]
 		p.add(dphnh.getColumn(1));		// [p] = [dAdy] . [gamma] + sum(dnhdy . [ph] + nh . [dphdy])
 		p.negate();						// [p] = -[p]
-		dGamma.mul(p, aux);				// [dGammaDy] = [A]^(-1) . [p_y]
+//		dGamma.mul(p, aux);				// [dGammaDy] = [A]^(-1) . [p_y]
+		dGamma.ludBackSolve(aux, p, perm);	// [dGammaDy] = [A]^(-1) . [p_y]
+
+		if (Math.abs(det) <= 1.0e-15) {
+			dGamma.zero();
+		}
+		// Test round off
+//		for (int ip = 0; ip < dGamma.getSize(); ip++) {
+//			if (Math.abs(dGamma.getElement(ip)) <= 1.0e-10) {
+//				dGamma.setElement(ip, 0);
+//			}
+//		}
+		// END Test round off
+		
 		bt.transpose(b);				// [bt] = [B]^T
 		phi.mul(bt, dGamma);			// [B]^T . [dGammaDy] 
 		dphi.setColumn(2, phi);			// temporary result
 		bt.transpose(dBdy);				// [bt] = [dBdy]^T
 		phi.mul(bt, gamma);				// [dBdy]^T . [gamma]
 		phi.add(dphi.getColumn(2));		// [B]^T . [dGammaDy] + [dBdy]^T . [gamma]
-		dphi.setColumn(2, phi);			// dphidy
 
+		// Test round off
+//		for (int ip = 0; ip < phi.getSize(); ip++) {
+//			if (Math.abs(phi.getElement(ip)) <= 1.0e-10) {
+//				phi.setElement(ip, 0);
+//			}
+//		}
+		// END Test round off
+		
+		dphi.setColumn(2, phi);			// dphidy
+//		} else {
+//		dphi.setZero();	
+//		}
 		// TODO Should have stored the transposed matrix
 		// A quick fix, although not efficient, follows
 		IMatrix dphiT = new IMatrix(dphi.getNumCol(), dphi.getNumRow());

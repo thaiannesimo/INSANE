@@ -34,7 +34,7 @@ package br.ufmg.dees.insane.util.weightFunction;
 public class CubicSpline extends WeightFunction implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public double getValue(double r) {

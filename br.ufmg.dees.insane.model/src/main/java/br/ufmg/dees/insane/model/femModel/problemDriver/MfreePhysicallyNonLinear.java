@@ -42,7 +42,6 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
@@ -108,7 +107,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 //			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			// Find degeneration's Cartesian coordinates 
-			IPoint3d xq = new IPoint3d(e.getCartesianPointCoords(naturalCoords).toDoubleArray());
+//			IPoint3d xq = new IPoint3d(e.getCartesianPointCoords(naturalCoords).toDoubleArray());
 			// Find degeneration's support domain
 //			ArrayList<MfreeNode> degsd = e.findPointSupportDomain(xq, sd);
 			ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
@@ -149,16 +148,23 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 			
 			// Loop over this cell's coupling elements							
 			if (couplingElement != null) {
-				double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
+				// Since couplingElement coincides with the integration cell, there is no
+				// need to map global to natural space. Use the
+				// double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
+				double[] elemNaturalCoords = naturalCoords;
 
 				// Check whether xq is inside element
-				boolean insideElement = true;
-				for (int i = 0; i < elemNaturalCoords.length; i++) {
-					insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
-				}
+				// No need anymore, since if it is a coupled element and coincides with the integration cell,
+				// then xq is already inside it.
+//				boolean insideElement = true;
+//				for (int i = 0; i < elemNaturalCoords.length; i++) {
+//					insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
+//			//	insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= 1.0);
+//			//	insideElement = insideElement && (Math.abs(Math.abs(elemNaturalCoords[i]) - 1.0) <= 1.0e-16);
+//				}
 			
 				// If xq is inside coupling element, then evaluate its contribution
-				if (insideElement) {
+//				if (insideElement) {
 					Shape femShape = couplingElement.getShape();
 					IMatrix elemCartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
 					IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
@@ -189,7 +195,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 						}
 					}
 					
-					matrixC = degeneration.mountCt();
+//					matrixC = degeneration.mountCt();
 					IMatrix femK1 = new IMatrix(femMatrixB.getNumCol(), matrixC.getNumCol());
 					femK1.mulTransposeLeft(femMatrixB, matrixC);
 					femStiffnessMatrix.mul(femK1, femMatrixB);
@@ -224,7 +230,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 					stiffnessMatrix.add(cplStiffnessMatrix);
 //					cplStiffnessMatrix.transpose();
 					stiffnessMatrix.add(cplStiffnessMatrix.transpose3());
-				}
+//				} // end if inside
 			} // end while 
 			
 			// Each degeneration has a different number of mesh free nodes in its supporting domain.
@@ -331,7 +337,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 //			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			// Find degeneration's Cartesian coordinates 
-			IPoint3d xq = new IPoint3d(e.getCartesianPointCoords(naturalCoords).toDoubleArray());
+//			IPoint3d xq = new IPoint3d(e.getCartesianPointCoords(naturalCoords).toDoubleArray());
 			// Find degeneration's support domain
 //			ArrayList<MfreeNode> degsd = e.findPointSupportDomain(xq, sd);
 			ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) degeneration.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
@@ -372,16 +378,23 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 			
 			// Loop over this cell's coupling elements							
 			if (couplingElement != null) {
-				double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
+				// Since couplingElement coincides with the integration cell, there is no
+				// need to map global to natural space. Use the
+				// double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
+				double[] elemNaturalCoords = naturalCoords;
 
 				// Check whether xq is inside element
-				boolean insideElement = true;
-				for (int i = 0; i < elemNaturalCoords.length; i++) {
-					insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
-				}
+				// No need anymore, since if it is a coupled element and coincides with the integration cell,
+				// then xq is already inside it.
+//				boolean insideElement = true;
+//				for (int i = 0; i < elemNaturalCoords.length; i++) {
+//					insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
+//			//	insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= 1.0);
+//			//	insideElement = insideElement && (Math.abs(Math.abs(elemNaturalCoords[i]) - 1.0) <= 1.0e-16);
+//				}
 			
 				// If xq is inside coupling element, then evaluate its contribution
-				if (insideElement) {
+//				if (insideElement) {
 					Shape femShape = couplingElement.getShape();
 					IMatrix elemCartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
 					IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
@@ -447,7 +460,7 @@ public class MfreePhysicallyNonLinear extends MfreeParametric {
 					stiffnessMatrix.add(cplStiffnessMatrix);
 //					cplStiffnessMatrix.transpose();
 					stiffnessMatrix.add(cplStiffnessMatrix.transpose3());
-				}
+//				} // end if inside
 			} // end while 
 			
 			// Each degeneration has a different number of mesh free nodes in its supporting domain.

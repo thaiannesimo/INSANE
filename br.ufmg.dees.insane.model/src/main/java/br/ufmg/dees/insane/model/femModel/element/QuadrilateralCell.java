@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.femModel.element;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.ListIterator;
 import java.util.TreeSet;
 
@@ -48,6 +49,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import br.ufmg.dees.insane.util.xfem.Segment;
 
 
 /**
@@ -60,6 +62,25 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 
 	private static final long serialVersionUID = 1L;
+
+	/** A list of protected inner boundaries. */
+	private List<Segment> listOfSegments = new ArrayList<Segment>();
+	
+	/**
+	 * 
+	 * @return A list of inner boundaries.
+	 */
+	public List<Segment> getListOfSegments() {
+		return listOfSegments;
+	}
+
+	/**
+	 * Sets the list of inner boundaries.
+	 * @param listOfSegments
+	 */
+	public void setListOfSegments(List<Segment> listOfSegments) {
+		this.listOfSegments = listOfSegments;
+	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -107,6 +128,59 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 
 	/** {@inheritDoc} */
 	@Override
+	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
+		ArrayList<ElementNode> incidence = getIncidence();				// this cell's incidence
+		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();				// the set of nodes making the cell's support domain 
+		ListIterator<MfreeNode> nodes = domainNodes.listIterator();		// a node iterator
+		
+		// Asks each domain node whether it is inside the influence domain of cell's incidence nodes
+//		System.out.println("Checking intersection for Cell # " + this.getLabel());
+		while (nodes.hasNext()) {
+			MfreeNode node = nodes.next();
+			for (int i = 0; i < incidence.size(); i++) {
+				MfreeNode mfNode = (MfreeNode) incidence.get(i).getNode();
+//				if (node.isInside(incidence.get(i).getPoint())) {
+//				if (mfNode.isInside(node)) {
+				if (node.isInside(mfNode)) {
+					Segment sAB = new Segment(node.getPoint(), mfNode.getPoint());
+					ListIterator<Segment> segments = listOfSegments.listIterator();
+					boolean intersects = false;
+					while (segments.hasNext() && !intersects) {
+						Segment seg = segments.next();
+						if (sAB.properIntersection(seg)) {
+							intersects = intersects || true;
+////							System.out.println("Segment (" + node.getLabel() + "," + incidence.get(i).getLabel() + ") intercepts segment ([" +
+//							System.out.println("   Node " + node.getLabel() + " is inside the domain of influence of node " + incidence.get(i).getLabel() +
+//									" their segment intercepts segment ([" +
+//									seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() + "],["+
+//									seg.getSecondPoint().getX() + "," + seg.getSecondPoint().getY() + "]) ==> node " + node.getLabel() + " not added (Q)");
+						}
+					}
+					if (!intersects) {
+						sn.add(node);
+					}
+				}
+			}
+		}
+
+//		//	Debug
+//		System.out.print("Support for cell # " + this.getLabel() + " [");
+		// Eventually, I should convert the TreeSet to an ArrayList since some methods
+		// expect such an object
+		// TODO Think about changing this decision by replacing these methods' signatures
+		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
+		Iterator<MfreeNode> nodeIterator = sn.iterator();
+		while (nodeIterator.hasNext()) {
+			MfreeNode node = nodeIterator.next();
+			dn.add(node);
+//			System.out.print(" " + node.getLabel());
+		}
+//		System.out.println("]");
+		return dn;
+	}
+
+	/** {@inheritDoc} */
+	@Override
 	public TreeSet<MfreeNode> findCellSupportDomain(TreeSet<MfreeNode> domainNodes) {
 		ArrayList<ElementNode> incidence = getIncidence();				// this cell's incidence
 		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();				// the set of nodes making the cell's support domain 
@@ -116,7 +190,9 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
 			for (int i = 0; i < incidence.size(); i++) {
-					if (node.isInside(incidence.get(i).getPoint())) {
+				MfreeNode mfNode = (MfreeNode) incidence.get(i).getNode();
+//				if (node.isInside(incidence.get(i).getPoint())) {
+				if (mfNode.isInside(node)) {
 						sn.add(node);
 				}
 			}
@@ -176,6 +252,48 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 		return dn;
 	}
 
+	public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> cellSupportNodes, List<Segment> listOfSegments) {
+		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();					// the set of nodes making the cell's support domain 
+		ListIterator<MfreeNode> nodes = cellSupportNodes.listIterator();		// a node iterator
+		
+		// Asks whether point x is inside the influence domain of each node given in domainNodes
+		while (nodes.hasNext()) {
+			MfreeNode node = nodes.next();
+			if (node.isInside(x)) {
+//				if (node.isInside(x) && !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0))) {
+				Segment sAB = new Segment(node.getPoint(), x);
+				ListIterator<Segment> segments = listOfSegments.listIterator();
+				boolean intersects = false;
+				while (segments.hasNext() && !intersects) {
+					Segment seg = segments.next();
+					if (sAB.properIntersection(seg)) {
+						intersects = intersects || true;
+////						System.out.println("Segment (" + node.getLabel() + "," + incidence.get(i).getLabel() + ") intercepts segment ([" +
+//						System.out.println("   Point ([" + x.getX() + "," + x.getY() + ")]"
+//								+ " is inside the domain of influence of node " + node.getLabel() +
+//								" their segment intercepts segment ([" +						
+//					seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() + "],["+
+//					seg.getSecondPoint().getX() + "," + seg.getSecondPoint().getY() + "]) ==> node " + node.getLabel() + " not added (P)");
+					}
+				}
+				if (!intersects) {
+					sn.add(node);
+				}
+			}
+		}
+		
+		// Eventually, I should convert the TreeSet to an ArrayList since some methods
+		// expect such an object
+		// TODO Think about changing this decision by replacing these methods' signatures
+		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
+		Iterator<MfreeNode> nodeIterator = sn.iterator(); 
+		while (nodeIterator.hasNext()) {
+			MfreeNode node = nodeIterator.next();
+			dn.add(node);
+		}
+		return dn;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public TreeSet<MfreeNode> findPointSupportDomain(IPoint3d x, TreeSet<MfreeNode> cellSupportNodes) {
@@ -384,6 +502,10 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 	/** {@inheritDoc} */
 	@Override
 	public void initDegenerations() {
+//		if (this.getLabel().equalsIgnoreCase("C44")) {
+//			System.exit(0);
+//		}
+//		System.out.print("Cell " + this.getLabel() + " has " + this.getSupportDomain().size() + " nodes inside its support domain: ");
 		MfreeShape mfShape = this.getMfreeShape();
 		int k = 1;
 		IntegrationPoint ip = new GaussPoint();
@@ -403,13 +525,31 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 				HashMap<String, Object> meshFreeValues = new HashMap<String, Object>(4);
 				meshFreeValues.put(Degeneration.COUPLING_ELEMENT, this.getCouplingElement());
 				IPoint3d xq = new IPoint3d(this.getCartesianPointCoords(nc.toDouble()).toDoubleArray());
-				ArrayList<MfreeNode> degsd = this.findPointSupportDomain(xq, this.getSupportDomain());
+//				System.out.print("*");
+				// TODO Pesquisa segmento (ponto gauss + nó) interceptando lista de segmentos determinante próximo de zero. verificar
+				ArrayList<MfreeNode> degsd = findPointSupportDomain(xq, getSupportDomain(), getListOfSegments());
+//				System.out.print("%");
+//				ArrayList<MfreeNode> degsd = this.findPointSupportDomain(xq, this.getSupportDomain());
+//				ArrayList<MfreeNode> degsd = this.getSupportDomain();
+
+//				// Begin debug
+//				System.out.format("IP%d(%d) ", k, degsd.size());
+//				System.out.println((this.getDegenerations().get(k - 1)).getLabel() + " (" + nc.getCsi1() + "," + nc.getCsi2() + "): i = " + i + " j = " + j + " has => " + degsd.size() + " nodes");
+//				System.out.println((this.getDegenerations().get(k - 1)).getLabel() + " (" + nc.getCsi1() + "," + nc.getCsi2() + ") / (" + xq.getX() + "," + xq.getY() + ") => has " + degsd.size() + " nodes inside its support domain");
+//				Iterator <MfreeNode> itNodes = degsd.iterator();		
+//				while (itNodes.hasNext()) {
+//					MfreeNode node = itNodes.next();
+//					System.out.print(node.getLabel() + " ");
+//				}
+//				System.out.println();
+				// End debug
+				
 				meshFreeValues.put(Degeneration.SUPPORT_DOMAIN, degsd);
 				meshFreeValues.put(Degeneration.SHAPE_FUNCTIONS, mfShape.getShapeFunction(xq, degsd, couplingElement));
 				if ( (i == 0 || i == (this.getIntegrationOrder()[0] - 1)) && (j == 0 || j == (this.getIntegrationOrder()[1] - 1)) ) {
-					meshFreeValues.put(Degeneration.SHOULD_PERSIST, true);
+					meshFreeValues.put(Degeneration.SHOULD_PERSIST, true); // persists only corners values
 				} else {
-					meshFreeValues.put(Degeneration.SHOULD_PERSIST, true);
+					meshFreeValues.put(Degeneration.SHOULD_PERSIST, true); 
 				}
 //				System.out.println((this.getDegenerations().get(k - 1)).getLabel() + " (" + nc.getCsi1() + "," + nc.getCsi2() + "): i = " + i + " j = " + j + " => " + meshFreeValues.get(Degeneration.SHOULD_PERSIST));
 				(this.getDegenerations().get(k - 1)).setMeshFreeValues(meshFreeValues);
@@ -417,6 +557,7 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 				k++;
 			}
 		}
+//		System.out.println();
 	}
 	
 	/**
@@ -430,12 +571,14 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 		IMatrix nodalInternalVar = new IMatrix(getAnalysisModel().getNumberOfInternalVariables(), natCoords.getNumCol());
 		double[] aNodeNatCoord = new double[natCoords.getNumRow()];
 		// to nodal points
+//		for (int i = 0; i < this.getIncidence().size(); i++) {
 		for (int i = 0; i < natCoords.getNumCol(); i++) {
 			// to natural coords. (xi, eta, zeta)
 			for (int j = 0; j < natCoords.getNumRow(); j++) {
 //				aNodeNatCoord[j] = natCoords.getElement(j, i);
 				aNodeNatCoord[j] = c.getElement(i, j);
 			}
+//			nodalInternalVar.setColumn(i, this.getPointInternalVariables((MfreeNode) this.getIncidence().get(i).getNode()));
 			nodalInternalVar.setColumn(i, this.getPointInternalVariables(aNodeNatCoord));
 		}
 		return nodalInternalVar;
@@ -482,6 +625,7 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 	 * @return state variables array (e.g. displacements).
 	 */
 	public double[] getStateVariables() {
+//		System.out.println("getStateVariables() called for cell # " + this.getLabel());		
 		double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
 		ListIterator<MfreeNode> nodes = getSupportDomain().listIterator();
 //		ListIterator<ElementNode> nodes = getIncidence().listIterator();
@@ -547,15 +691,17 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 	 * @return iv The IVector containing the internal variables in a provided point
 	 */
 	public IVector getPointInternalVariables(double[] a) {
+		System.out.println("getPointInternalVariables(double[" + a[0] + "," + a[1] + "]) called for cell # " + this.getLabel());
 		IMatrix c = this.getCartesianNodalCoordsMatrix();
-		IVector displ = new IVector(this.getStateVariables());
+		IPoint3d xq = new IPoint3d(a[0], a[1]);
+		ArrayList<MfreeNode> sd = this.findPointSupportDomain(xq, getSupportDomain());
+		IVector displ = new IVector(this.getStateVariables(sd));
+//		IVector displ = new IVector(this.getStateVariables());
 		AnalysisModel am = getAnalysisModel();
-		IPoint3d xq = new IPoint3d();
-		xq.setX(a[0]);
-		xq.setY(a[1]);
 //		Element couplingElement = ((QuadrilateralCell) this).getCouplingElement();
 		Element couplingElement = this.getElementContainingPoint(xq, this.getCouplingElementsList());
-		IMatrix aux = getMfreeShape().getShapeFunction(xq, getSupportDomain(), couplingElement);	// aux to phi, dphi		
+		IMatrix aux = getMfreeShape().getShapeFunction(xq, sd, couplingElement);	// aux to phi, dphi
+//		IMatrix aux = getMfreeShape().getShapeFunction(xq, getSupportDomain(), couplingElement);	// aux to phi, dphi		
 //		IMatrix aux = getMfreeShape().getShapeFunction(xq, getSupportDomain(), this.getCouplingElementsList());		// aux to phi, dphi
 		IVector phi = new IVector(aux.getNumCol());									// shape function in global coordinates
 		aux.getRow(0, phi);
@@ -579,12 +725,21 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 		
 		// Gathers element's contribution
 		if (couplingElement != null) {
-			double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
+			// Since couplingElement coincides with the integration cell, there is no
+			// need to map global to natural space. Use the
+			 double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
+//			double[] elemNaturalCoords = a;
+
 			// Check whether node is inside this element
-			boolean insideElement = true;			
+			// No need anymore, since if it is a coupled element and coincides with the integration cell,
+			// then xq is already inside it.
+			boolean insideElement = true;
 			for (int i = 0; i < elemNaturalCoords.length; i++) {
 				insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
+		//	insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= 1.0);
+		//	insideElement = insideElement && (Math.abs(Math.abs(elemNaturalCoords[i]) - 1.0) <= 1.0e-16);
 			}
+			
 			if (insideElement) {
 				Shape femShape = couplingElement.getShape();
 				IMatrix elemCartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
@@ -630,6 +785,7 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 	 * @return iv The IVector containing the internal variables in a provided point
 	 */
 	public IVector getPointInternalVariables(MfreeNode node) {
+		System.out.println("getPointInternalVariables(MfreeNode node) called for cell # " + this.getLabel());
 		IMatrix c = this.getCartesianNodalCoordsMatrix();
 		IVector displ = new IVector(this.getStateVariables());
 		AnalysisModel am = getAnalysisModel();
@@ -665,13 +821,22 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 		
 		// Gathers element's contribution
 		if (couplingElement != null) {
-			double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
+			// Since couplingElement coincides with the integration cell, there is no
+			// need to map global to natural space. Use the
+			// double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
+			double[] elemNaturalCoords = a;
+
 			// Check whether node is inside this element
-			boolean insideElement = true;			
-			for (int i = 0; i < elemNaturalCoords.length; i++) {
-				insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
-			}
-			if (insideElement) {
+			// No need anymore, since if it is a coupled element and coincides with the integration cell,
+			// then xq is already inside it.
+//			boolean insideElement = true;
+//			for (int i = 0; i < elemNaturalCoords.length; i++) {
+//				insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
+//		//	insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= 1.0);
+//		//	insideElement = insideElement && (Math.abs(Math.abs(elemNaturalCoords[i]) - 1.0) <= 1.0e-16);
+//			}
+			
+//			if (insideElement) {
 				Shape femShape = couplingElement.getShape();
 				IMatrix elemCartesianNodalCoordsMatrix = couplingElement.getLocalCartesianNodalCoordsMatrix();
 				IVector femShapeFunction = femShape.getShapeFunction(elemNaturalCoords, elemCartesianNodalCoordsMatrix);
@@ -700,7 +865,7 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 					}
 				}
 				intVarFem = femMatrixB.mul(femDispl);
-			} // end inside
+//			} // end inside
 		} // end while
 
 		intVarMls.add(intVarFem);
@@ -717,12 +882,14 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 	 */
 	@SuppressWarnings("unchecked")
 	public IVector getPointInternalVariables(Degeneration dg) {
+//		System.out.println("getPointInternalVariables(Degeneration dg) called for cell # " + this.getLabel());
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
 		IMatrix c = this.getCartesianNodalCoordsMatrix();
 		ArrayList<MfreeNode> degsd = (ArrayList<MfreeNode>) dg.getMeshFreeValues().get(Degeneration.SUPPORT_DOMAIN);
 		IVector displ = new IVector(this.getStateVariables(degsd));
 		AnalysisModel am = getAnalysisModel();
 		IPoint3d xq = new IPoint3d(getCartesianPointCoords(a).toDoubleArray());
+
 //		Element couplingElement = ((QuadrilateralCell) this).getCouplingElement();
 //		Element couplingElement = this.getElementContainingPoint(xq, this.getCouplingElementsList());
 
@@ -751,12 +918,21 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 		
 		// Gathers element's contribution
 		if (couplingElement != null) {
-			double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
+			// Since couplingElement coincides with the integration cell, there is no
+			// need to map global to natural space. Use the
+			 double[] elemNaturalCoords = couplingElement.getNaturalCoords(xq).getCoords();
+//			double[] elemNaturalCoords = a;
+
 			// Check whether node is inside this element
-			boolean insideElement = true;			
+			// No need anymore, since if it is a coupled element and coincides with the integration cell,
+			// then xq is already inside it.
+			boolean insideElement = true;
 			for (int i = 0; i < elemNaturalCoords.length; i++) {
 				insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= (1.0 + 1.0e-8));
+		//	insideElement = insideElement && (Math.abs(elemNaturalCoords[i]) <= 1.0);
+		//	insideElement = insideElement && (Math.abs(Math.abs(elemNaturalCoords[i]) - 1.0) <= 1.0e-16);
 			}
+
 			if (insideElement) {
 				// foundElement = true;
 				Shape femShape = couplingElement.getShape();
