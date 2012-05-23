@@ -34,7 +34,25 @@ package br.ufmg.dees.insane.util.weightFunction;
 public class Gauss extends WeightFunction implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
-	private static final double ALPHA = 0.6;
+	private static final double ALPHA = 0.3;
+
+	/**
+	 * Constructor.
+	 */
+	public Gauss() {
+		setBeta(ALPHA);
+	}
+	
+	/**
+	 * Constructor.
+	 */
+	public Gauss(double betaR) {
+		if (betaR != 0) {
+			this.setBeta(betaR);
+		} else {
+			this.setBeta(ALPHA);
+		}
+	}
 	
 	/** {@inheritDoc} */
 	@Override
@@ -42,7 +60,7 @@ public class Gauss extends WeightFunction implements java.io.Serializable {
 		if (r > 1.0) {
 			return 0;
 		} else {
-			return Math.exp(-r * r / (ALPHA * ALPHA));
+			return Math.exp(-r * r / (getBeta() * getBeta()));
 		}
 	}
 	
@@ -52,7 +70,7 @@ public class Gauss extends WeightFunction implements java.io.Serializable {
 		if (r > 1.0) {
 			return 0;
 		} else  {
-			return (-2.0 * r / (ALPHA * ALPHA) * getValue(r));
+			return (-2.0 * r / (getBeta() * getBeta()) * getValue(r));
 		}
 	}	
 }

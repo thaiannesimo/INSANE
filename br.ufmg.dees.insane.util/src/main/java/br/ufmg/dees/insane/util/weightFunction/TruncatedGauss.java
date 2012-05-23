@@ -34,16 +34,34 @@ package br.ufmg.dees.insane.util.weightFunction;
 public class TruncatedGauss extends WeightFunction implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
-	private static final double ALPHA = 0.9;
+	private static final double ALPHA = 1.0/3.0;
 	
+	/**
+	 * Constructor.
+	 */
+	public TruncatedGauss() {
+		setBeta(ALPHA);
+	}
+	
+	/**
+	 * Constructor.
+	 */
+	public TruncatedGauss(double betaR) {
+		if (betaR != 0) {
+			this.setBeta(betaR);
+		} else {
+			this.setBeta(ALPHA);
+		}
+	}
+
 	/** {@inheritDoc} */
 	@Override
 	public double getValue(double r) {
 		if (r > 1.0) {
 			return 0;
 		} else {
-			double a = Math.exp(-Math.pow(r / ALPHA, 2));
-			double b = Math.exp(-Math.pow(1.0 / ALPHA, 2));
+			double a = Math.exp(-Math.pow(r / getBeta(), 2));
+			double b = Math.exp(-Math.pow(1.0 / getBeta(), 2));
 			return ((a - b) / (1.0 - b));
 		}
 	}
@@ -54,9 +72,9 @@ public class TruncatedGauss extends WeightFunction implements java.io.Serializab
 		if (r > 1.0) {
 			return 0;
 		} else  {
-			double a = Math.exp(-Math.pow(r / ALPHA, 2));
-			double b = Math.exp(-Math.pow(1.0 / ALPHA, 2));
-			return (-2.0 * r * a / (ALPHA * ALPHA * (1.0 - b)));
+			double a = Math.exp(-Math.pow(r / getBeta(), 2));
+			double b = Math.exp(-Math.pow(1.0 / getBeta(), 2));
+			return (-2.0 * r * a / (getBeta() * getBeta() * (1.0 - b)));
 		}
 	}	
 }

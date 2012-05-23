@@ -37,13 +37,31 @@ public class Bell extends WeightFunction implements java.io.Serializable {
 	private static final double ALPHA = 1.1;
 //	private static final double ALPHA = Math.cbrt(3.0 / 4.0);
 	
+	/**
+	 * Constructor.
+	 */
+	public Bell() {
+		setBeta(ALPHA);
+	}
+	
+	/**
+	 * Constructor.
+	 */
+	public Bell(double betaR) {
+		if (betaR != 0) {
+			this.setBeta(betaR);
+		} else {
+			this.setBeta(ALPHA);
+		}
+	}
+
 	/** {@inheritDoc} */
 	@Override
 	public double getValue(double r) {
 		if (r > 1.0) {
 			return 0;
 		} else {
-			return Math.pow(1.0 - Math.pow(r / ALPHA, 2), 2);
+			return Math.pow(1.0 - Math.pow(r / getBeta(), 2), 2);
 		}
 	}
 	
@@ -53,7 +71,7 @@ public class Bell extends WeightFunction implements java.io.Serializable {
 		if (r > 1.0) {
 			return 0;
 		} else  {
-			return (-4.0 * r / Math.pow(ALPHA, 2) * (1.0 - Math.pow(r / ALPHA, 2)));
+			return (-4.0 * r / Math.pow(getBeta(), 2) * (1.0 - Math.pow(r / getBeta(), 2)));
 		}
 	}	
 }

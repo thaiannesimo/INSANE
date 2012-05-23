@@ -1444,18 +1444,20 @@
         <xs:complexType>
         <xs:sequence>                
         		<xs:element ref="AlphaR"/>
-                <xs:element maxOccurs="unbounded" minOccurs="0" ref="Raio"/>
-                <xs:element maxOccurs="unbounded" minOccurs="0" ref="Sides"/>
-                <xs:element maxOccurs="unbounded" minOccurs="0" ref="WeightFunction"/>
-            </xs:sequence>
+        		<xs:element ref="BetaR"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="Raio"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="Sides"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="WeightFunction"/>
+        </xs:sequence>
             <xs:attribute name="class" type="xs:string" use="required"/>
             <xs:attribute name="label" type="xs:string" use="required"/>
         </xs:complexType>
         </xs:element>
-	<xs:element name="Raio" type="xs:string"/>
-        <xs:element name="Sides" type="xs:string"/>
-        <xs:element name="WeightFunction" type="xs:string"/>
+		<xs:element name="Raio" type="xs:string"/>
+    <xs:element name="Sides" type="xs:string"/>
+    <xs:element name="WeightFunction" type="xs:string"/>
 		<xs:element name="AlphaR" type="xs:double"/>
+  	<xs:element name="BetaR" type="xs:double"/>
 	
 <!-- XML Schema for Mesh Free -->
 

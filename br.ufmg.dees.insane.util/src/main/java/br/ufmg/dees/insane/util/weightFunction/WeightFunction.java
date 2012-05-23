@@ -58,7 +58,7 @@ public abstract class WeightFunction implements Serializable {
 	}
 	
 	/** The scaling parameter of this weight function. */
-	private double alpha = 2.0;
+	private double alpha = 1.0;
 	
 	/**
 	 * Gets alpha, the scaling parameter.
@@ -76,6 +76,27 @@ public abstract class WeightFunction implements Serializable {
 
 	public void setAlpha(double alpha) {
 		this.alpha = alpha;
+	}
+
+	/** The scaling parameter of this weight function. */
+	private double beta = 1.0;
+	
+	/**
+	 * Gets alpha, the shape parameter.
+	 * @return alpha the shape parameter.
+	 */
+	
+	public double getBeta() {
+		return beta;
+	}
+
+	/**
+	 * Sets beta, the shape parameter.
+	 * @param alpha the shape parameter.
+	 */
+
+	public void setBeta(double betaR) {
+		this.beta = betaR;
 	}
 
 	/** 
