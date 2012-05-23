@@ -1443,8 +1443,8 @@
     <xs:element name="Geometry">
         <xs:complexType>
         <xs:sequence>                
-        		<xs:element ref="AlphaR"/>
-        		<xs:element ref="BetaR"/>
+        		<xs:element maxOccurs="unbounded" minOccurs="0" ref="AlphaR"/>
+        		<xs:element maxOccurs="unbounded" minOccurs="0" ref="BetaR"/>
             <xs:element maxOccurs="unbounded" minOccurs="0" ref="Raio"/>
             <xs:element maxOccurs="unbounded" minOccurs="0" ref="Sides"/>
             <xs:element maxOccurs="unbounded" minOccurs="0" ref="WeightFunction"/>
@@ -1467,7 +1467,7 @@
                 <xs:element ref="Method"/>
                 <xs:element ref="Domain"/>
                 <xs:element ref="Degree"/>
-                <xs:element ref="AlphaS"/>
+                <xs:element minOccurs="0" ref="AlphaS"/>
                 <xs:element minOccurs="0" ref="Lagrange"/>
                 <xs:element minOccurs="0" ref="Shifted"/>
             </xs:all>
