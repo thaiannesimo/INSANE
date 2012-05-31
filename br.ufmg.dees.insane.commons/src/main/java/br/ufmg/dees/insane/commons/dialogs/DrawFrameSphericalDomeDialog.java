@@ -430,6 +430,10 @@ public class DrawFrameSphericalDomeDialog extends JDialog implements ActionListe
 		controller.getSelectedVerticesList().clear();
 		controller.getSelectedEdgesList().clear();
 		controller.getSelectedFacesList().clear();
+		
+		dataStructure.getPlanarSubdivision().setMaxNumOfVertices(0);
+		dataStructure.getPlanarSubdivision().setMaxNumOfEdges(0);
+		dataStructure.getPlanarSubdivision().setMaxNumOfFaces(0);
 
 
 		int coefZ;

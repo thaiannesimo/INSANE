@@ -342,6 +342,10 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
 		controller.getSelectedVerticesList().clear();
 		controller.getSelectedEdgesList().clear();
 		controller.getSelectedFacesList().clear();
+		
+		dataStructure.getPlanarSubdivision().setMaxNumOfVertices(0);
+		dataStructure.getPlanarSubdivision().setMaxNumOfEdges(0);
+		dataStructure.getPlanarSubdivision().setMaxNumOfFaces(0);
 
 		// creates the planar subdivision before the loop
 		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);

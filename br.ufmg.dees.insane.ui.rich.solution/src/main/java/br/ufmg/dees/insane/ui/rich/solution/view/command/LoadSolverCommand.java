@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.ui.rich.solution.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.solution.InternalInterfaceSolution;
 import br.ufmg.dees.insane.ui.rich.solution.view.SolverInterface;
 
 /**

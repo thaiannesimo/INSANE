@@ -188,6 +188,13 @@ public class PreviewArcCommand implements Command {
         this.start = s;
     }
     
+    /** Gets the arc end point.
+     * @return the end point
+     */
+    public IPoint3d getEndPoint() {
+    	return end;
+    }
+    
 
 	
     /** Sets the arc start point.

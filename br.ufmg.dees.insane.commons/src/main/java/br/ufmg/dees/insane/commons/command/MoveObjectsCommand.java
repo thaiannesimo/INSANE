@@ -53,18 +53,10 @@ public class MoveObjectsCommand implements Command {
 	 * The execute method.
 	 */
 	public void execute() {
-		boolean v = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelectedVerticesList().size() == 0;
-		boolean e = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelectedEdgesList().size() == 0;
-		boolean f = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelectedFacesList().size() == 0;
-		
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().removeAllCommands();
 
-		if (v && e && f) {
-			MoveObjectsDialog dlg = new MoveObjectsDialog(intFrame, false, hasFaces);
-			dlg.setVisible(true);
-		} else {
-			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(new MoveObjectsSelectedCommand(intFrame));
-		}
+		MoveObjectsDialog dlg = new MoveObjectsDialog(intFrame, false, hasFaces);
+		dlg.setVisible(true);
 
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setRightClickedCommand(new CancelCommandJOGL(intFrame));
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setCursor();

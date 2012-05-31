@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.FramedStaticLinearInternalInterfaceGeoJOGL;
@@ -165,9 +166,11 @@ public class SaveFileGeoCommand implements Command {
 					this.parent.setPath(path);
 					save();
 				} else {
-					String path = this.parent.getPath();
-					fileChooser.setSelectedFile(new File(path));
-					save();
+					if (ModelList.getModelList().containsKey(this.parent.getView().getControllerJOGL().getDataStructure().getId())) {
+						String path = this.parent.getPath();
+						fileChooser.setSelectedFile(new File(path));
+						save();
+					}
 				}
 				((IViewJOGL) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getDrawingAreaJOGL().display();
 			}
@@ -212,7 +215,7 @@ public class SaveFileGeoCommand implements Command {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 			}
-			
+
 		}
 	}
 

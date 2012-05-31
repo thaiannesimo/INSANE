@@ -36,6 +36,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -147,6 +148,12 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
 	private ArrayList<Face> facesList = new ArrayList<Face>();
 
+	private ArrayList<String> verticesIdList = new ArrayList<String>();
+	private ArrayList<String> edgesIdList = new ArrayList<String>();
+
+	private ArrayList<String> alreadyMovedsVerticesIdList = new ArrayList<String>();
+	private ArrayList<String> alreadyMovedsEdgesIdList = new ArrayList<String>();
+
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
 	private ControllerJOGL controller;
@@ -165,7 +172,6 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 	private double deltaX;
 	private double deltaY;
 	private double deltaZ;
-	private boolean hasFaces;
 
 	// ***************************************************************************************************************************************** //		
 
@@ -182,7 +188,6 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		this.hasFaces = hasFaces;
 		if (hasFaces) {
 			initComponents1();
 		} else {
@@ -895,6 +900,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 
 	/**
 	 * Initializes the components of the dialog if the model has not faces.
+	 * @author Nassrrlh, Jale Peterson.
+     * @since 26/12/2011
 	 * 
 	 */
 	public void initComponents2() {
@@ -948,6 +955,12 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 		verticesList = controller.getSelectedVerticesList();
 		edgesList = controller.getSelectedEdgesList();
 
+		verticesIdList = new ArrayList<String>();
+		edgesIdList = new ArrayList<String>();
+
+		alreadyMovedsVerticesIdList = new ArrayList<String>();
+		alreadyMovedsEdgesIdList = new ArrayList<String>();
+
 		// ***************************************************************************************************************************************** //				
 
 		// panel vertices to move
@@ -962,6 +975,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 			selectedVerticesLabelList = new String[sizeV];
 			for (int i = 0; i < sizeV; i++) {
 				selectedVerticesLabelList[i] = verticesList.get(i).getId();
+				verticesIdList.add(verticesList.get(i).getId());
 			}	
 		} else {
 			selectedVerticesLabelList = new String[1];
@@ -985,11 +999,13 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent e) {
 				new SetSelectVertexCommand(intFrame).execute();
 
+				verticesIdList = new ArrayList<String>();
 				verticesList = controller.getSelectedVerticesList();
 				int size = verticesList.size();
 				selectedVerticesLabelList = new String[size];
 				for (int i = 0; i < size; i++) {
 					selectedVerticesLabelList[i] = verticesList.get(i).getId();
+					verticesIdList.add(verticesList.get(i).getId());
 				}
 				selectedVerticesList = new JList(selectedVerticesLabelList);
 				selectedVerticesList.setBackground(new Color(0, 0, 0));
@@ -1012,6 +1028,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 			selectedEdgesLabelList = new String[sizeE];
 			for (int i = 0; i < sizeE; i++) {
 				selectedEdgesLabelList[i] = edgesList.get(i).getId();
+				edgesIdList.add(edgesList.get(i).getId());
 			}	
 		} else {
 			selectedEdgesLabelList = new String[1];
@@ -1043,6 +1060,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 					selectedEdgesLabelList[i] = edgesList.get(i).getId();
 					if(!verticesList.contains(edgesList.get(i).getVStart())){
 						verticesList.add(edgesList.get(i).getVStart());
+						edgesIdList.add(edgesList.get(i).getId());
 					}
 
 					if (!verticesList.contains(edgesList.get(i).getVEnd())){
@@ -1360,16 +1378,34 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 
 				if (aux1 & aux2) {
 					if (!((x1 == x2) & (y1 == y2) & (z1 == z2))) {
-						if ((edgesList.size() != 0) || (verticesList.size() != 0)) {
+						if ((edgesIdList.size() != 0) || (verticesIdList.size() != 0)) {
 							deltaX = x2 - x1;
 							deltaY = y2 - y1;
 							deltaZ = z2 - z1;
 
-							for (int i = 0; i < edgesList.size(); i++) {
-								moveEdge(edgesList.get(i));
+							for (int i = 0; i < verticesIdList.size(); i++) {
+								if (dataStructure.verifyEdge(verticesIdList.get(i))) {
+									ArrayList<String> aux = dataStructure.getEdgesByVertexId(verticesIdList.get(i));
+									for (int j = 0; j < aux.size(); j++) {
+										Edge edgeAux = dataStructure.getEdge(aux.get(j));
+										if (edgeAux.getShapeCurve() instanceof Arc) {
+											if (!edgesIdList.contains(edgeAux.getId())) {
+												edgesIdList.add(edgeAux.getId());
+											}
+										} else if (edgeAux.getShapeCurve() instanceof Circle) {
+											if (!edgesIdList.contains(edgeAux.getId())) {
+												edgesIdList.add(edgeAux.getId());
+											}
+										} else {
+											moveVertexId(verticesIdList.get(i));
+										}
+									}
+								} else {
+									moveVertexId(verticesIdList.get(i));
+								}		
 							}
-							for (int i = 0; i < verticesList.size(); i++) {
-								moveVertex(verticesList.get(i));		
+							for (int i = 0; i < edgesIdList.size(); i++) {
+								moveEdgeId(edgesIdList.get(i));
 							}
 
 							selectedVerticesLabelList = new String[1];
@@ -1491,6 +1527,75 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 	}
 
 	/**
+	 * This method moves the vertex by the ID.
+	 * @author Nassrrlh, Jale Peterson.
+     * @since 26/12/2011
+	 * @param ID the ID of the vertex to move
+	 * @return the vertex moved
+	 */
+	private Vertex moveVertexId(String id) {
+		Vertex v = dataStructure.getVertex(id);
+		if (!alreadyMovedsVerticesIdList.contains(id)) {
+			alreadyMovedsVerticesIdList.add(id);
+
+			IPoint3d coord = v.getCoords();
+
+			double x = coord.getX() + deltaX;
+			double y = coord.getY() + deltaY;
+			double z = coord.getZ() + deltaZ;
+
+			IPoint3d coords = new IPoint3d(x, y, z);
+
+			v.setCoords(coords);
+
+			if (dataStructure.verifyEdge(id)) {
+				ArrayList<String> aux = dataStructure.getEdgesByVertexId(dataStructure.getVertex(id).getId());
+				for (int i = 0; i < aux.size(); i++) {
+					Edge edgeAux = dataStructure.getEdge(aux.get(i));
+					if (edgeAux.getShapeCurve() instanceof Arc) {
+						if (!edgesIdList.contains(edgeAux.getId())) {
+							moveEdgeId(edgeAux.getId());
+							edgesIdList.add(edgeAux.getId());
+						}
+					} else if (edgeAux.getShapeCurve() instanceof Circle) {
+						if (!edgesIdList.contains(edgeAux.getId())) {
+							moveEdgeId(edgeAux.getId());
+							edgesIdList.add(edgeAux.getId());
+						}
+					}else if (edgeAux.getShapeCurve() instanceof QuadraticCurve) {
+						if (edgeAux.getVStart().getId() == v.getId()) {
+							((QuadraticCurve) edgeAux.getShapeCurve()).setPIni(coords);
+						}
+						if (edgeAux.getVEnd().getId() == v.getId()) {
+							((QuadraticCurve) edgeAux.getShapeCurve()).setPEnd(coords);
+						}
+						if (edgeAux.getControl1().getId() == v.getId()) {
+							((QuadraticCurve) edgeAux.getShapeCurve()).setControlPoint(coords);
+						}
+						((QuadraticCurve) edgeAux.getShapeCurve()).discrete();
+					} else if (edgeAux.getShapeCurve() instanceof CubicCurve) {
+						if (edgeAux.getVStart().getId() == v.getId()) {
+							((CubicCurve) edgeAux.getShapeCurve()).setPIni(coords);
+						}
+						if (edgeAux.getVEnd().getId() == v.getId()) {
+							((CubicCurve) edgeAux.getShapeCurve()).setPEnd(coords);
+						}
+						if (edgeAux.getControl1().getId() == v.getId()) {
+							((CubicCurve) edgeAux.getShapeCurve()).setCtrl1(coords);
+						}
+						if (edgeAux.getControl2().getId() == v.getId()) {
+							((CubicCurve) edgeAux.getShapeCurve()).setCtrl2(coords);
+						}
+						((CubicCurve) edgeAux.getShapeCurve()).discrete();
+					}
+				}
+			}
+		}
+
+		return v;
+	}
+
+	/**
 	 * This method moves the selected edge.
 	 * @param e the edge to move
 	 */
@@ -1575,6 +1680,80 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 	}
 
 	/**
+	 * This method moves the selected edge by the id.
+	 * @author Nassrrlh, Jale Peterson.
+     * @since 26/12/2011
+	 * @param id the id of the edge
+	 */
+	private void moveEdgeId(String id) {
+		if (!alreadyMovedsEdgesIdList.contains(id)) {
+			alreadyMovedsEdgesIdList.add(id);
+
+			Edge e = dataStructure.getEdge(id);
+			Curve curve = e.getShapeCurve();
+
+			if (curve instanceof Circle) {
+				// move the center point
+				Vertex center = this.moveVertexId(e.getCenter().getId());
+				((Circle) e.getShapeCurve()).setCenter(center.getCoords());
+				// move the start point
+				Vertex start = this.moveVertexId(e.getVStart().getId());
+				((Circle) e.getShapeCurve()).setPStart(start.getCoords());
+				// redo the circle
+				((Circle) e.getShapeCurve()).makeAuxiliarPoints();
+			} else if (curve instanceof Arc) {
+				// move the center point
+				Vertex center = this.moveVertexId(e.getCenter().getId());
+				((Arc) e.getShapeCurve()).setCenter(center.getCoords());
+				// move the start point
+				Vertex start = this.moveVertexId(e.getVStart().getId());
+				((Arc) e.getShapeCurve()).setStart(start.getCoords());
+				// move the end point
+				Vertex end = this.moveVertexId(e.getVEnd().getId());
+				((Arc) e.getShapeCurve()).setEnd(end.getCoords());
+				// redo the arc
+				IPoint3d aux = new IPoint3d(center.getCoords().getX() + 15.0, center.getCoords().getY(), center.getCoords().getZ());
+				((Arc) e.getShapeCurve()).setAuxiliarPoint(aux);
+				((Arc) e.getShapeCurve()).makeAuxiliarPoints();
+			} else if (curve instanceof QuadraticCurve) {
+				// move the control point
+				Vertex control = this.moveVertexId(e.getControl1().getId());
+				((QuadraticCurve) e.getShapeCurve()).setControlPoint((control.getCoords()));
+				// move the start point
+				Vertex start = this.moveVertexId(e.getVStart().getId());
+				((QuadraticCurve) e.getShapeCurve()).setPIni(start.getCoords());
+				// move the end point
+				Vertex end = this.moveVertexId(e.getVEnd().getId());
+				((QuadraticCurve) e.getShapeCurve()).setPEnd(end.getCoords());
+				// redo the quadratic curve
+				((QuadraticCurve) e.getShapeCurve()).discrete();
+			} else if (curve instanceof CubicCurve) {
+				// move the control point 1
+				Vertex control = this.moveVertexId(e.getControl1().getId());
+				((CubicCurve) e.getShapeCurve()).setCtrl1(control.getCoords());
+				// move the control point 2
+				Vertex control2 = this.moveVertexId(e.getControl2().getId());
+				((CubicCurve) e.getShapeCurve()).setCtrl2(control2.getCoords());
+				// move the start point
+				Vertex start = this.moveVertexId(e.getVStart().getId());
+				((CubicCurve) e.getShapeCurve()).setPIni(start.getCoords());
+				// move the end point
+				Vertex end = this.moveVertexId(e.getVEnd().getId());
+				((CubicCurve) e.getShapeCurve()).setPEnd(end.getCoords());
+				// redo the cubic curve
+				((CubicCurve) e.getShapeCurve()).discrete();
+			} else if (curve == null) {
+				// move the start point
+				Vertex start = this.moveVertexId(e.getVStart().getId());
+				e.setVStart(start);
+				// move the end point
+				Vertex end = this.moveVertexId(e.getVEnd().getId());
+				e.setVEnd(end);
+			}
+		}
+	}
+
+	/**
 	 * Clears and repaints all fields.
 	 */
 	private void repaintAll() {
@@ -1608,6 +1787,11 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 		verticesList = new ArrayList<Vertex>();
 		edgesList = new ArrayList<Edge>();
 		facesList = new ArrayList<Face>();
+
+		alreadyMovedsEdgesIdList = new ArrayList<String>();
+		alreadyMovedsVerticesIdList = new ArrayList<String>();
+		verticesIdList = new ArrayList<String>();
+		edgesIdList = new ArrayList<String>();
 	}
 
 } // end

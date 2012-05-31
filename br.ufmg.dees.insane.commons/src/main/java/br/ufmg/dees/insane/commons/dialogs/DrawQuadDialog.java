@@ -976,18 +976,14 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 					if (existingVStartRadioButton.isSelected()) {
 						vStartID = fieldVStartID.getText().trim();
 						vStartCoords = dataStructure.getVertex(vStartID).getCoords();
-						vStart = dataStructure.getVertex(vStartID);
 					}
 					if (existingVEndRadioButton.isSelected()) {
 						vEndID = fieldVEndID.getText().trim();
 						vEndCoords = dataStructure.getVertex(vEndID).getCoords();
-						vEnd = dataStructure.getVertex(vEndID);
 					}
 					if (existingVControlRadioButton.isSelected()) {
 						vControlID = fieldVControlID.getText().trim();
 						vControlCoords = dataStructure.getVertex(vControlID).getCoords();
-						vControl = dataStructure.getVertex(vControlID);
-						dataStructure.getVertex(vControlCoords).setCtrlVertex(true);
 					}
 					aux1 = true;
 				} catch (NullPointerException npe) {
@@ -1046,21 +1042,39 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 							opMV.addVertex(vStartCoords);
 							vStart = dataStructure.getVerticesList().getLast();
 						} else {
-							vStart = dataStructure.getVertex(vStartCoords);
+							if (!dataStructure.getVertex(vStartID).isCtrlVertex()) {
+								vStart = dataStructure.getVertex(vStartID);
+							} else {
+								opMV.addVertex(vStartCoords);
+								vStart = dataStructure.getVerticesList().getLast();
+							}
 						}
 
 						if (newVEndRadioButton.isSelected()) {
 							opMV.addVertex(vEndCoords);
 							vEnd = dataStructure.getVerticesList().getLast();
 						} else {
-							vEnd = dataStructure.getVertex(vEndCoords);
+							if (!dataStructure.getVertex(vEndID).isCtrlVertex()) {
+								vEnd = dataStructure.getVertex(vEndID);
+							} else {
+								opMV.addVertex(vEndCoords);
+								vEnd = dataStructure.getVerticesList().getLast();
+							}
 						}
 
 						if (newVControlRadioButton.isSelected()) {
 							opMV.addVertex(vControlCoords);
 							vControl = dataStructure.getVerticesList().getLast();
+							vControl.setCtrlVertex(true);
 						} else {
-							vControl = dataStructure.getVertex(vControlCoords);
+							if (dataStructure.verifyEdge(vControlID)) {
+								opMV.addVertex(vControlCoords);
+								vControl = dataStructure.getVerticesList().getLast();
+								vControl.setCtrlVertex(true);
+							} else {
+								vControl = dataStructure.getVertex(vControlID);
+								vControl.setCtrlVertex(true);
+							}
 						}
 
 					} else {
@@ -1071,7 +1085,12 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 							opMVFS.addVertex(vStartCoords);
 							vStart = dataStructure.getVerticesList().getLast();
 						} else {
-							vStart = dataStructure.getVertex(vStartCoords);
+							if (!dataStructure.getVertex(vStartID).isCtrlVertex()) {
+								vStart = dataStructure.getVertex(vStartID);
+							} else {
+								opMVFS.addVertex(vStartCoords);
+								vStart = dataStructure.getVerticesList().getLast();
+							}
 						}
 
 						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
@@ -1079,14 +1098,27 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 							opMV.addVertex(vEndCoords);
 							vEnd = dataStructure.getVerticesList().getLast();
 						} else {
-							vEnd = dataStructure.getVertex(vEndCoords);
+							if (!dataStructure.getVertex(vEndID).isCtrlVertex()) {
+								vEnd = dataStructure.getVertex(vEndID);
+							} else {
+								opMV.addVertex(vEndCoords);
+								vEnd = dataStructure.getVerticesList().getLast();
+							}
 						}
 
 						if (newVControlRadioButton.isSelected()) {
 							opMV.addVertex(vControlCoords);
 							vControl = dataStructure.getVerticesList().getLast();
+							vControl.setCtrlVertex(true);
 						} else {
-							vControl = dataStructure.getVertex(vControlCoords);
+							if (dataStructure.verifyEdge(vControlID)) {
+								opMV.addVertex(vControlCoords);
+								vControl = dataStructure.getVerticesList().getLast();
+								vControl.setCtrlVertex(true);
+							} else {
+								vControl = dataStructure.getVertex(vControlID);
+								vControl.setCtrlVertex(true);
+							}
 						}
 					}
 
@@ -1338,7 +1370,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 			QuadraticCurve curve = new QuadraticCurve(vStart.getCoords(), vControl.getCoords(), vEnd.getCoords());
 
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(vStart, vEnd, curve);
+			opME.addEdge(vStart, vEnd, vControl, null, curve);
 			controller.setDataStructure(dataStructure);
 			if (dataStructure.getPlanarSubdivision().getFaceList()
 					.size() != 0) {
@@ -1425,16 +1457,14 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 	private void closePoly() {
 		dataStructure.getVertex(vControlCoords).setCtrlVertex(false);
 
-		if (dataStructure.verifyEdge(vStart, vControl) && dataStructure.verifyEdge(vEnd, vControl)) {
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(vStart, vControl);
-			opME.addEdge(vEnd, vControl);
-			controller.setDataStructure(dataStructure);
-			da.recompose();
-			da.display();
-		} else {
-			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
-		}
+		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+		opMV.addVertex(vControl.getCoords());
+		opME.addEdge(vStart, dataStructure.getVerticesList().getLast());
+		opME.addEdge(vEnd, dataStructure.getVerticesList().getLast());
+		controller.setDataStructure(dataStructure);
+		da.recompose();
+		da.display();
 	}
 
 	/**

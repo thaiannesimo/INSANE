@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.rich.full;
 
-import java.awt.Dialog;
 import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -33,6 +32,7 @@ import java.io.ObjectOutputStream;
 import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
@@ -41,7 +41,6 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.dialogs.DrawingAreaSettingsDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.FramedStaticLinearInternalInterfaceGeoJOGL;
@@ -53,7 +52,7 @@ public class NewJOGLFrameModelCommand implements Command {
 	private InsaneInterface frame;
 	private JFileChooser fileChooser;
 	private ResourceBundle bundle;
-	private Dialog dialog;
+	private JFrame JFrame;
 	private boolean hasDialog = false;
 
 	/**
@@ -66,11 +65,11 @@ public class NewJOGLFrameModelCommand implements Command {
 	
 	/**
 	 * @param parent The InternalInterface
-	 * @param dlg The dialog that calls this command and will be closed
+	 * @param frame The frame that calls this command and will be closed
 	 */
-	public NewJOGLFrameModelCommand(InsaneInterface parent, Dialog dlg) {
+	public NewJOGLFrameModelCommand(InsaneInterface parent, JFrame frame) {
 		this.frame = parent;
-		this.dialog = dlg;
+		this.JFrame = frame;
 		this.hasDialog = true;
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 	}
@@ -119,7 +118,7 @@ public class NewJOGLFrameModelCommand implements Command {
 					dlg.setVisible(true);
 					
 					if (hasDialog) {
-						this.dialog.dispose();
+						this.JFrame.dispose();
 					}
 				}
 			} 

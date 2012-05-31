@@ -35,15 +35,19 @@ import java.awt.Toolkit;
 import java.util.ResourceBundle;
 
 import javax.swing.ImageIcon;
-import javax.swing.JDialog;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCommand;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportPostpXMLCommandJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.LoadPostpXMLCommand;
+import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
 
-public class NewStartMenuDialog extends JDialog {
+public class NewStartMenuDialog extends JFrame {
 	private static final long serialVersionUID = 1L;
 	// INSANE tools
 	private final CmdMenu toolCrossSection = new CmdMenu("Cross Section");
@@ -86,8 +90,8 @@ public class NewStartMenuDialog extends JDialog {
 	 * @param frame the InsaneInterface.
 	 */
 	public NewStartMenuDialog(InsaneInterface frame) {
-		super(frame, false);
 		this.frame = frame;
+		this.setResizable(true);
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 		initComponents();
 	}
@@ -144,6 +148,10 @@ public class NewStartMenuDialog extends JDialog {
 		this.getToolLinearFrameModels().removeListeners();
 		this.getToolLinearFrameModels().addActionListener(this.frame);
 		this.getToolLinearFrameModels().setCommand(new NewJOGLFrameModelCommand(frame, this));
+		this.getToolSolverFromFile().setCommand(new LoadSolverCommand(frame));
+		this.getToolCrossSection().setCommand(new OpenCrossSectionCommand(frame));
+		this.getToolPosFromFile().setCommand(new ImportPostpXMLCommandJOGL(frame));
+		this.getToolPosFromFile().setCommand(new LoadPostpXMLCommand(frame));
 		this.getPanel().add(this.getToolLinearFrameModels());
 
 		// Planes

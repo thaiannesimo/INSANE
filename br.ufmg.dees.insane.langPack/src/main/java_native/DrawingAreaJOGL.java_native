@@ -94,6 +94,11 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgBERDist", "Distance"},
 		{"dlgBERHalf", "Half"},
 
+        //Select Vertex
+        {"dlgSVDTitle", "Select Vertex"},
+        {"dlgSVDMessage1", "These vertices were selected: "},
+        {"dlgSVDMessage2", " Choose one to continue "},                
+
 		// Color Settings Dialog
 		{"dlgCSTitle", "Color Settings"},
 		{"dlgCSElements", "Elements"},
@@ -468,10 +473,15 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgDBPanelDetails", "Details"},
 		{"dlgDBLength", "Length"},
 		{"dlgDBSub", "Subdivisions"},
+                {"dlgDBSpan", "Span"},
+                {"dlgDBSameSpans", "Same Spans"},
+                {"dlgDBDifferentSpans", "Different Spans"},
+                {"dlgDBAdd", "Add Span"},
 		{"dlgDBError", "Error in data input"},
 		{"dlgDBError1", "1- The coordinates of the vertex must be real numbers;"},
 		{"dlgDBError2", "\n2- The length must be a real positive number;"},
 		{"dlgDBError3", "\n3- The number of subdivisions must be a positive integer."},
+                {"dlgDBError4", "\n2- The span must be a positive real number."},
 		{"dlgDBWMsg", "ATTENTION: this shortcut will erase all the current geometry"},
 
 		//Draw Truss

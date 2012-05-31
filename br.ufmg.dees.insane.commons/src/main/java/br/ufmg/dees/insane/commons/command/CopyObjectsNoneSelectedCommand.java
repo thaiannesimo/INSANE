@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import java.util.LinkedList;
+
 import br.ufmg.dees.insane.commons.dialogs.CopyObjectsDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 

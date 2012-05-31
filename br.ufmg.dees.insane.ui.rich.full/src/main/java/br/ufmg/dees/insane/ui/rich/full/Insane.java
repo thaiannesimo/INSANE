@@ -96,16 +96,16 @@ public class Insane {
 		frame.getItemOpen().setCommand(new OpenCommand(frame));
 		frame.getItemOpenGeometry().setCommand(new OpenGeoCommand(frame));
 		frame.getItemOpenMesh().setCommand(new OpenMeshCommand(frame));
-		frame.getItemOpenSolution().setCommand(new OpenSolutionCommand(frame));
-		frame.getItemOpenCrossSection().setCommand(new OpenCrossSectionCommand(frame));
 		frame.getItemOpenJOGLResults().setVisible(false);
 		frame.getItemSave().setVisible(false);
 		frame.getItemSaveAs().setVisible(false);
-		frame.getItemPostpXMLFiles().setCommand(new ImportPostpXMLCommandJOGL(frame));
-		frame.getItemGfemXMLFiles().setCommand(new ImportGfemXMLCommand(frame));
 		frame.getItemOpenAttributes().setCommand(new ImportGfemXMLCommand(frame));
 		frame.getItemAnsysToInsaneFiles().setCommand(new ImportAnsysFilesCommand(frame));
 		frame.getItemLoadPostpXMLFile().setCommand(new LoadPostpXMLCommand(frame));
+		frame.getItemOpenLinearAnalysisResults().setCommand(new ImportPostpXMLCommandJOGL(frame));
+		frame.getItemOpenInfluenceLine().setCommand(new LoadPostpXMLCommand(frame));
+		frame.getItemOpenModalAnalysisResults().setCommand(new LoadPostpXMLCommand(frame));
+		frame.getItemOpenNonLinearAnalysisResults().setCommand(new LoadPostpXMLCommand(frame));
 		frame.getStatusBar().getMeshBtn().setCommand(new NewMeshJOGLModelCommand(frame));
 		frame.getStatusBar().getAttributesBtn().setCommand(new AttributesCommand(frame));
 		frame.getStatusBar().getProcessorBtn().setCommand(new NewProcessorCommandJOGL(frame));
@@ -159,7 +159,6 @@ public class Insane {
 	 */
 	// public static void exec(Locale currentLocale) {
 	public static void main(String[] args) {
-//		settingLibraryPath();
 //		System.setProperty("java.library.path", System.getProperty("java.library.path") + ";" + new File("").getAbsolutePath() + File.separator + "lib");
 //	    System.setProperty("java.class.path", new File("").getAbsolutePath() + File.separator + "jre6" + File.separator + "bin");
 		Locale currentLocale = getLocale();

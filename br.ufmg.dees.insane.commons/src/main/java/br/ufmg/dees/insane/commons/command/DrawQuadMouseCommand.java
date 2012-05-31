@@ -83,7 +83,7 @@ public class DrawQuadMouseCommand implements Command {
 		if ((start != null) && (control != null) && (end != null)) {
 			makeQuadEdge();
 		}
-		
+
 		controller.deSelectAll();
 	}
 
@@ -93,28 +93,61 @@ public class DrawQuadMouseCommand implements Command {
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
+		//if Z is locked, get its value;
+		if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+			point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+		}
 		controller.select(point);
-		
+
 		if (!controller.getSelectedVerticesList().isEmpty()) {
+
+			boolean aux = false;
+			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
+				if(!controller.getSelectedVerticesList().get(i).isCtrlVertex()){
+					if(clicks == 1) {
+						start = controller.getSelectedVerticesList().get(i);
+						aux = true;
+					} else if (clicks == 2){
+						if (!dataStructure.isStartEndEdgePoint((controller.getSelectedVerticesList().get(i).getId()))) {
+							control = controller.getSelectedVerticesList().get(i);
+							control.setCtrlVertex(true);
+							aux = true;
+						}
+					} else if (clicks == 3){
+						end = controller.getSelectedVerticesList().get(i);
+						aux = true;
+					}
+				}
+			} 
 			
-			point = controller.getSelectedVerticesList().get(0).getCoords();
-			//if Z is locked, get its value;
-			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-				point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+			if (!aux) {
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(point);
+
+				if(clicks == 1) {
+					start = dataStructure.getVerticesList().getLast();
+				} else if (clicks == 2){
+					control = dataStructure.getVerticesList().getLast();
+					control.setCtrlVertex(true);
+				} else if (clicks == 3){
+					end = dataStructure.getVerticesList().getLast();
+				}
 			}
-			
+
 		} else {
-			
+
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 				opMVFS.addVertex(point);
-				Vertex v = dataStructure.getVertex(point);
-				
-				//if Z is locked, get its value;
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				if (clicks == 1) {
+					start = dataStructure.getVerticesList().getLast();
+				} else if (clicks == 2) {
+					control = dataStructure.getVerticesList().getLast();
+					control.setCtrlVertex(true);
+				} else if (clicks == 3) {
+					end = dataStructure.getVerticesList().getLast();
 				}
-				
+
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
@@ -124,23 +157,24 @@ public class DrawQuadMouseCommand implements Command {
 						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 					}	
 				}
-			
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
-				Vertex v = dataStructure.getVertex(point);
-
-				//if Z is locked, get its value;
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				if (clicks == 1) {
+					start = dataStructure.getVerticesList().getLast();
+				} else if (clicks == 2) {
+					control = dataStructure.getVerticesList().getLast();
+					control.setCtrlVertex(true);
+				} else if (clicks == 3) {
+					end = dataStructure.getVerticesList().getLast();
 				}
-				
+
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
 			}
 		}
 	}
-	
+
 	/**
 	 * Decides what to do, depending on the number of clicks.
 	 */
@@ -150,22 +184,16 @@ public class DrawQuadMouseCommand implements Command {
 			da.recompose();
 			da.display();
 			getVertex();
-			dataStructure.getVertex(point).setCtrlVertex(false);
-			dataStructure.getVertex(point).setNotMovable(false);
-			start = dataStructure.getVertex(point);
-    		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
+			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(start.getCoords());
 			da.setMovedCommand(pl);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDQMsg2"));
 		}
-		
+
 		if (clicks == 2) {
 			da.recompose();
 			da.display();
 			getVertex();
-			dataStructure.getVertex(point).setCtrlVertex(true);
-			dataStructure.getVertex(point).setNotMovable(false);
-			control = dataStructure.getVertex(point);
 			PreviewQuadCommand pq = new PreviewQuadCommand(intFrame);
 			pq.setStartPoint(start.getCoords());
 			pq.setControlPoint(control.getCoords());
@@ -173,52 +201,45 @@ public class DrawQuadMouseCommand implements Command {
 			da.setMovedCommand(pq);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDQMsg3"));
 		} 
-		
+
 		if (clicks == 3) {
 			da.recompose();
 			da.display();
 			getVertex();
-			dataStructure.getVertex(point).setCtrlVertex(false);
-			dataStructure.getVertex(point).setNotMovable(false);
-			end = dataStructure.getVertex(point);
 			da.setMovedCommand(null);
 			da.setShape(null);
 			da.setClickedCommand(new DrawQuadMouseCommand(intFrame));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDQMsg1") + bundle.getString("cmdOR"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
 		}
-		
+
 	}
-	
+
 	/**
 	 * Makes a quadratic edge.
 	 */
 	private void makeQuadEdge() {
-		
+
 		QuadraticCurve curve = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
-		
-		if (dataStructure.verifyEdge(start, end, curve)) {
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(start, end, curve);
-			controller.setDataStructure(dataStructure);
-			da.recompose();
-			da.display();
-		} else {
-			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
-		}
-		
+
+		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		opME.addEdge(start, end, control, null, curve);
+		controller.setDataStructure(dataStructure);
+		da.recompose();
+		da.display();
+
 		clicks = 0;
-		
+
 	}
 
 	/** The undo method. */
 	public void undo() {
-		
+
 	}
 
 	/** The redo method. */
 	public void redo() {
-		
+
 	}
-	
+
 }

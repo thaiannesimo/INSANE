@@ -122,6 +122,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 	private double coordX;
 	private double coordY;
 	private double coordZ;
+	private Vertex vCenter;
 	private int pos;
 	private Edge edge;
 
@@ -745,15 +746,18 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 				}
 
 				if ((aux) & (ray > 0)) {
-					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
-						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getId().trim()).equals(vertexID.trim())) {
-							center = dataStructure.getPlanarSubdivision().getVertexList().get(i).getCoords();
-							dataStructure.getPlanarSubdivision().getVertexList().get(i).setNotMovable(true);
-						}
+					if (dataStructure.verifyEdge(vertexID)) {
+						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+						opMV.addVertex(dataStructure.getVertex(vertexID).getCoords());	
+						vCenter = dataStructure.getVerticesList().getLast();
+						vCenter.setCtrlVertex(true);
+					} else {
+						vCenter = dataStructure.getVertex(vertexID);
+						vCenter.setCtrlVertex(true);
 					}
+					center = vCenter.getCoords();
 
 					if ((center != null) & (vertexID != null) & (ray != 0)) {
-
 						create();
 
 						fieldForCenterV.setText("0");
@@ -871,8 +875,9 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 						EulerOperatorMV opMVc = new EulerOperatorMV(dataStructure);
 						opMVc.addVertex(center);
 
-						dataStructure.getVertex(center).setCtrlVertex(true);
-						dataStructure.getVertex(center).setNotMovable(true);
+						dataStructure.getVerticesList().getLast().setCtrlVertex(true);
+						dataStructure.getVerticesList().getLast().setNotMovable(true);
+						vCenter = dataStructure.getVerticesList().getLast();
 
 						create();
 
@@ -886,6 +891,14 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 						fieldForRay2.repaint();
 					}
 
+					if (dataStructure.getPlanarSubdivision().getFaceList()
+							.size() != 0) {
+						if ((dataStructure.getPlanarSubdivision().getFaceList()
+								.getFirst().getId()) == null) {
+							dataStructure.getPlanarSubdivision().getFaceList()
+							.removeFirst();
+						}
+					}
 					da.recompose();
 					da.display();
 				} else {
@@ -1086,13 +1099,11 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		Vertex vertex = dataStructure.getVerticesList().getLast();
 
 		EulerOperatorME opME = new EulerOperatorME(dataStructure);
-		opME.addEdge(vertex, vertex, curve);
-
-		this.edge = dataStructure.getEdgesList().getLast();
-
+		opME.addEdge(vertex, vertex, vCenter, curve);
 		controller.setDataStructure(dataStructure);
+		da.recompose();
+		da.display();	
 		ray = 0;
-
 	}
 
 	// ************************************************************************************************************************************

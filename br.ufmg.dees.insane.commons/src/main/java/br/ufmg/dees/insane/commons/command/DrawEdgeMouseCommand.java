@@ -98,15 +98,36 @@ public class DrawEdgeMouseCommand implements Command {
 	 */
 	private void getVertex() {
 		point = new IPoint3d(da.getWorldPoint());
+		//if Z is locked, get its value;
+		if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+			point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+		}
 		controller.select(point);
 
 		if (!controller.getSelectedVerticesList().isEmpty()) {
 
-			point = controller.getSelectedVerticesList().get(0).getCoords();
+			boolean aux = false;
+			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
+				if(!controller.getSelectedVerticesList().get(i).isCtrlVertex()){
+					if(clicks == 1) {
+						v1 = controller.getSelectedVerticesList().get(i);
+						aux = true;
+					} else {
+						v2 = controller.getSelectedVerticesList().get(i);
+						aux = true;
+					}
+				}
+			}
 
-			//if Z is locked, get its value;
-			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-				point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+			if (!aux) {
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(point);
+
+				if(clicks == 1) {
+					v1 = dataStructure.getVerticesList().getLast();
+				} else {
+					v2 = dataStructure.getVerticesList().getLast();
+				}
 			}
 
 		} else {
@@ -114,11 +135,11 @@ public class DrawEdgeMouseCommand implements Command {
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 				opMVFS.addVertex(point);
-				Vertex v = dataStructure.getVertex(point);
 
-				//if Z is locked, get its value;
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				if(clicks == 1) {
+					v1 = dataStructure.getVerticesList().getLast();
+				} else {
+					v2 = dataStructure.getVerticesList().getLast();
 				}
 
 				controller.setDataStructure(dataStructure);
@@ -133,11 +154,10 @@ public class DrawEdgeMouseCommand implements Command {
 
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
-				Vertex v = dataStructure.getVertex(point);
-
-				//if Z is locked, get its value;
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				if(clicks == 1) {
+					v1 = dataStructure.getVerticesList().getLast();
+				} else {
+					v2 = dataStructure.getVerticesList().getLast();
 				}
 
 				controller.setDataStructure(dataStructure);
@@ -155,9 +175,6 @@ public class DrawEdgeMouseCommand implements Command {
 		if (clicks == 1) {
 			controller.deSelectAll();
 			getVertex();
-			dataStructure.getVertex(point).setCtrlVertex(false);
-			dataStructure.getVertex(point).setNotMovable(false);
-			v1 = dataStructure.getVertex(point);
 			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(v1.getCoords());
 			da.setMovedCommand(pl);
@@ -166,9 +183,6 @@ public class DrawEdgeMouseCommand implements Command {
 
 		if (clicks == 2) {
 			getVertex();
-			dataStructure.getVertex(point).setCtrlVertex(false);
-			dataStructure.getVertex(point).setNotMovable(false);
-			v2 = dataStructure.getVertex(point);
 			da.setMovedCommand(null);
 			da.setShape(null);
 			da.setClickedCommand(new DrawEdgeMouseCommand(intFrame));

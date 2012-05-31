@@ -71,16 +71,16 @@ public class EulerOperatorKE {
 					// deleting the control points associated with this edge
 					Curve curve = edge.getShapeCurve();
 					if (curve instanceof Circle) {
-						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((Circle) curve).getCenter()).getId());
+						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), edge.getCenter().getId());
 					} else if (curve instanceof Arc) {
 						
 					//CONSERTAR	 DELETAR 2 CURVA
-						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((Arc) curve).getCenter()).getId());
+						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), edge.getCenter().getId());
 					} else if (curve instanceof QuadraticCurve) {
-						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((QuadraticCurve) curve).getControlPoint()).getId());
+						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), edge.getControl1().getId());
 					} else if (curve instanceof CubicCurve) {
-						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((CubicCurve) curve).getControlPoint1()).getId());
-						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((CubicCurve) curve).getControlPoint2()).getId());
+						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), edge.getControl1().getId());
+						opKV.removeVertexOnly(dataStructure.getPlanarSubdivision(), edge.getControl2().getId());
 					}
 					
 					// deleting the faces that contain this edge
@@ -92,7 +92,9 @@ public class EulerOperatorKE {
 					}
 					
 					// deleting this edge
-					dataStructure.getEdgesList().remove(edge);
+					if (edge != null) {
+						dataStructure.getPlanarSubdivision().getEdgeList().remove(edge);
+					}
 				}
 			}
 		}

@@ -56,8 +56,9 @@ public class DrawArcMouseCommand implements Command {
 	private Vertex						start;
 	private Vertex						center;
 	private Vertex						end;
+	private PreviewArcCommand           par;
 	private int							clicks = 0;
-	
+
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterface
@@ -83,7 +84,7 @@ public class DrawArcMouseCommand implements Command {
 		if ((start != null) && (center != null) && (end != null)) {
 			makeArcEdge();
 		}
-		
+
 		controller.deSelectAll();
 	}
 
@@ -93,29 +94,71 @@ public class DrawArcMouseCommand implements Command {
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
+		//if Z is locked, get its value;
+		if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+			point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+		}
 		controller.select(point);
-		
+
 		if (!controller.getSelectedVerticesList().isEmpty()) {
-			
-			point = controller.getSelectedVerticesList().get(0).getCoords();
-			
-			//if Z is locked, get its value;
-			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-				point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+
+			boolean aux = false;
+			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
+				if(!controller.getSelectedVerticesList().get(i).isCtrlVertex()){
+					if(clicks == 1) {
+						if (!dataStructure.isStartEndEdgePoint((controller.getSelectedVerticesList().get(i).getId()))) {
+							center = controller.getSelectedVerticesList().get(i);
+							center.setCtrlVertex(true);
+							aux = true;
+						}
+					} else if (clicks == 2){
+						start = controller.getSelectedVerticesList().get(i);
+						aux = true;
+					} else if (clicks == 3){
+						double tol = 1;
+						if (((Math.abs(controller.getSelectedVerticesList().get(i).getCoords().getX()
+								- par.getEndPoint().getX())) < tol) & ((Math.abs(controller.getSelectedVerticesList().get(i).getCoords().getY()
+										- par.getEndPoint().getY())) < tol) & ((Math.abs(controller.getSelectedVerticesList().get(i).getCoords().getZ()
+												- par.getEndPoint().getZ())) < tol)) {
+							end = controller.getSelectedVerticesList().get(i);
+							aux = true;
+						}
+					}
+				}
+			} 
+
+			if (!aux) {
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+
+				if(clicks == 2) {
+					opMV.addVertex(point);
+					start = dataStructure.getVerticesList().getLast();
+				} else if (clicks == 1){
+					opMV.addVertex(point);
+					center = dataStructure.getVerticesList().getLast();
+					center.setCtrlVertex(true);
+				} else if (clicks == 3){
+					opMV.addVertex(par.getEndPoint());
+					end = dataStructure.getVerticesList().getLast();
+				}
 			}
-			
+
 		} else {
-			
+
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-				opMVFS.addVertex(point);
-				Vertex v = dataStructure.getVertex(point);
-				
-				//if Z is locked, get its value;
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				if (clicks == 2) {
+					opMVFS.addVertex(point);
+					start = dataStructure.getVerticesList().getLast();
+				} else if (clicks == 1) {
+					opMVFS.addVertex(point);
+					center = dataStructure.getVerticesList().getLast();
+					center.setCtrlVertex(true);
+				} else if (clicks == 3) {
+					opMVFS.addVertex(par.getEndPoint());
+					end = dataStructure.getVerticesList().getLast();
 				}
-				
+
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
@@ -125,50 +168,43 @@ public class DrawArcMouseCommand implements Command {
 						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 					}	
 				}
-			
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				opMV.addVertex(point);
-				Vertex v = dataStructure.getVertex(point);
-
-				//if Z is locked, get its value;
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				if (clicks == 2) {
+					opMV.addVertex(point);
+					start = dataStructure.getVerticesList().getLast();
+				} else if (clicks == 1) {
+					opMV.addVertex(point);
+					center = dataStructure.getVerticesList().getLast();
+					center.setCtrlVertex(true);
+				} else if (clicks == 3) {
+					opMV.addVertex(par.getEndPoint());
+					end = dataStructure.getVerticesList().getLast();
 				}
-				
+
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
 			}
 		}
 	}
-	
+
 	/**
 	 * Decides what to do, depending on the number of clicks.
 	 */
 	private void countClicks() {
 
 		if (clicks == 1) {
-			da.recompose();
-			da.display();
 			getVertex();
-			dataStructure.getVertex(point).setCtrlVertex(true);
-			dataStructure.getVertex(point).setNotMovable(true);
-			center = dataStructure.getVertex(point);
-    		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
+			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(center.getCoords());
 			da.setMovedCommand(pl);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDAMsg2"));
 		}
-		
+
 		if (clicks == 2) {
-			da.recompose();
-			da.display();
 			getVertex();
-			dataStructure.getVertex(point).setCtrlVertex(false);
-			dataStructure.getVertex(point).setNotMovable(false);
-			start = dataStructure.getVertex(point);
 			da.setMovedCommand(null);
-			PreviewArcCommand par = new PreviewArcCommand(intFrame);
+			par = new PreviewArcCommand(intFrame);
 			par.setStartPoint(start.getCoords());
 			par.setCenterPoint(center.getCoords());
 			IPoint3d pAxis = new IPoint3d(center.getCoords().getX() + 15.0, center.getCoords().getY(), center.getCoords().getZ());
@@ -176,57 +212,50 @@ public class DrawArcMouseCommand implements Command {
 			da.setMovedCommand(par);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDAMsg3"));
 		} 
-		
+
 		if (clicks == 3) {
 			da.recompose();
 			da.display();
 			getVertex();
-			dataStructure.getVertex(point).setCtrlVertex(false);
-			dataStructure.getVertex(point).setNotMovable(false);
-			end = dataStructure.getVertex(point);
 			da.setMovedCommand(null);
 			da.setShape(null);
 			da.setClickedCommand(new DrawArcMouseCommand(intFrame));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDAMsg1") + bundle.getString("cmdOR"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
 		}
-		
+
 	}
-	
+
 	/**
 	 * Makes an arc edge.
 	 */
 	private void makeArcEdge() {
-		
+
 		// this is an auxiliar point to help the mapping process while creating the arc
 		IPoint3d aux = new IPoint3d(center.getCoords().getX() + 15.0, center.getCoords().getY(), center.getCoords().getZ());	
-		
+
 		Arc curve = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
-		
+
 		end.setCoords(curve.getEnd().getCoords());
-		
-		if (dataStructure.verifyEdge(start, end, curve)) {
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(start, end, curve);
-			controller.setDataStructure(dataStructure);
-			da.recompose();
-			da.display();
-		} else {
-			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
-		}			
-				
+
+		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		opME.addEdge(start, end, center, curve);
+		controller.setDataStructure(dataStructure);
+		da.recompose();
+		da.display();			
+
 		clicks = 0;
-		
+
 	}
-	
+
 	/** The undo method. */
 	public void undo() {
-		
+
 	}
 
 	/** The redo method. */
 	public void redo() {
-		
+
 	}
 
 }

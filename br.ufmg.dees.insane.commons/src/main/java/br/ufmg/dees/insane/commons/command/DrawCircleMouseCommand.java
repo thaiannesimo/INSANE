@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
@@ -56,10 +55,8 @@ public class DrawCircleMouseCommand implements Command {
 	private IPoint3d 					point;
 	private Vertex						vertex;
 	private Vertex						center;
-	private double 						ray;
 	private int							clicks = 0;
-	private LinkedList<IPoint3d> 		pList = new LinkedList<IPoint3d>();
-	
+
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterface
@@ -85,7 +82,7 @@ public class DrawCircleMouseCommand implements Command {
 		if ((center != null) && (vertex != null)) {
 			makeCircularEdge();
 		}
-		
+
 		controller.deSelectAll();
 	}
 
@@ -95,29 +92,54 @@ public class DrawCircleMouseCommand implements Command {
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
+		//if Z is locked, get its value;
+		if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+			point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+		}
 		controller.select(point);
-		
+
 		if (!controller.getSelectedVerticesList().isEmpty()) {
-			
-			point = controller.getSelectedVerticesList().get(0).getCoords();
-			
-			//if Z is locked, get its value;
-			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-				point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+
+			boolean aux = false;
+			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
+				if(!controller.getSelectedVerticesList().get(i).isCtrlVertex()){
+					if(clicks == 1) {
+						if (!dataStructure.isStartEndEdgePoint((controller.getSelectedVerticesList().get(i).getId()))) {
+							center = controller.getSelectedVerticesList().get(i);
+							center.setCtrlVertex(true);
+							aux = true;
+						}
+					} else if (clicks == 2){
+						vertex = controller.getSelectedVerticesList().get(i);
+						aux = true;
+					}
+				}
+			} 
+
+			if (!aux) {
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(point);
+
+				if(clicks == 1) {
+					center = dataStructure.getVerticesList().getLast();
+					center.setCtrlVertex(true);
+				} else if (clicks == 2){
+					vertex = dataStructure.getVerticesList().getLast();
+				} 
 			}
-			
+
 		} else {
-			
+
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 				opMVFS.addVertex(point);
-				Vertex v = dataStructure.getVertex(point);
-				
-				//if Z is locked, get its value;
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				if (clicks == 1) {
+					center = dataStructure.getVerticesList().getLast();
+					center.setCtrlVertex(true);
+				} else if (clicks == 2) {
+					vertex = dataStructure.getVerticesList().getLast();
 				}
-				
+
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
@@ -127,23 +149,23 @@ public class DrawCircleMouseCommand implements Command {
 						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 					}	
 				}
-			
+
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
-				Vertex v = dataStructure.getVertex(point);
-
-				//if Z is locked, get its value;
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				if (clicks == 1) {
+					center = dataStructure.getVerticesList().getLast();
+					center.setCtrlVertex(true);
+				} else if (clicks == 2) {
+					vertex = dataStructure.getVerticesList().getLast();
 				}
-				
+
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
 			}
 		}
 	}
-	
+
 	/**
 	 * Decides what to do, depending on the number of clicks.
 	 */
@@ -151,72 +173,48 @@ public class DrawCircleMouseCommand implements Command {
 
 		if (clicks == 1) {
 			getVertex();
-			dataStructure.getVertex(point).setCtrlVertex(true);
-			dataStructure.getVertex(point).setNotMovable(true);
-			center = dataStructure.getVertex(point);
 			PreviewCircleCommand pc = new PreviewCircleCommand(intFrame);
 			pc.setCenterPoint(center.getCoords());
 			da.setMovedCommand(pc);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCMsg2"));
 		}
-		
+
 		if (clicks == 2) {
 			getVertex();
-			dataStructure.getVertex(point).setCtrlVertex(false);
-			dataStructure.getVertex(point).setNotMovable(false);
-			vertex = dataStructure.getVertex(point);
 			da.setMovedCommand(null);
 			da.setShape(null);
 			da.setClickedCommand(new DrawCircleMouseCommand(intFrame));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCMsg1") + bundle.getString("cmdOR"));
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
 		}
-		
+
 	}
-	
+
 	/**
 	 * Makes a circular edge.
 	 */
 	private void makeCircularEdge() {
-		for (double a = 0; a < 2 * Math.PI; a += 2 * Math.PI / 100) {
-			ray = (center.getCoords()).distance(vertex.getCoords());
-			
-			double x = ray * Math.cos(a) + center.getCoords().getX();
-			double y = ray * Math.sin(a) + center.getCoords().getY();
-			
-			IPoint3d point = new IPoint3d();
-			point.setX(x);
-			point.setY(y);
-			point.setZ(center.getCoords().getZ());
-			
-			pList.add(point);	
-		}
-		
+
 		Circle curve = new Circle(center.getCoords(), vertex.getCoords());
-		Vertex v = dataStructure.getVertex(vertex.getCoords()); 
-	
-		if (dataStructure.verifyEdge(v, v, curve)) {
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(v, v, curve);
-			controller.setDataStructure(dataStructure);
-			da.recompose();
-			da.display();	
-		} else {
-			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
-		}			
-		
+
+		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		opME.addEdge(vertex, vertex, center, curve);
+		controller.setDataStructure(dataStructure);
+		da.recompose();
+		da.display();			
+
 		clicks = 0;
-		
+
 	}
-	
+
 	/** The undo method. */
 	public void undo() {
-		
+
 	}
 
 	/** The redo method. */
 	public void redo() {
-		
+
 	}
 
 }

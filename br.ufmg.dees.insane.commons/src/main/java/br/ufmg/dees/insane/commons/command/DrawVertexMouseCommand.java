@@ -70,18 +70,17 @@ public class DrawVertexMouseCommand implements Command {
 	 */
 	public void execute() {
 		IPoint3d vertex = da.getWorldPoint();
-		
+		//if Z is locked, get its value;
+		if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+			vertex.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+		}
+
 		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 			opMVFS.addVertex(vertex);
 			dataStructure.getVertex(vertex).setCtrlVertex(false);
 			dataStructure.getVertex(vertex).setNotMovable(false);
-			
-			//if Z is locked, get its value;
-			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-				dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
-			}
-			
+
 			controller.setDataStructure(dataStructure);
 			da.recompose();
 			da.display();
@@ -91,17 +90,12 @@ public class DrawVertexMouseCommand implements Command {
 					dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 				}	
 			}
-			
+
 			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 			opMV.addVertex(vertex);
 			dataStructure.getVertex(vertex).setCtrlVertex(false);
 			dataStructure.getVertex(vertex).setNotMovable(false);
-			
-			//if Z is locked, get its value;
-			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-				dataStructure.getVerticesList().getLast().getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
-			}
-			
+
 			controller.setDataStructure(dataStructure);
 			da.recompose();
 			da.display();
@@ -110,12 +104,12 @@ public class DrawVertexMouseCommand implements Command {
 
 	/** The undo method. */
 	public void undo() {
-		
+
 	}
 
 	/** The redo method. */
 	public void redo() {
-		
+
 	}
 
 }

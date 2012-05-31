@@ -86,8 +86,6 @@ public class InsanePostp {
 	 * @param frame The new frame.
 	 */
 	private void initMenuFileCommands(InsaneInterface frame) {
-//		frame.getItemFemBinaryFiles().setCommand(new ImportFemBinCommand(frame));
-		frame.getItemLoadFemBinFiles().setCommand(new LoadFemModelBinCommand(frame));
 		frame.getItemLoadPostpXMLFile().setCommand(new LoadPostpXMLCommand(frame));
 	}
 

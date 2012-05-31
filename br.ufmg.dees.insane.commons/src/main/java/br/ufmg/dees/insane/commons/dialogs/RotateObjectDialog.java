@@ -34,7 +34,6 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -54,12 +53,8 @@ import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMV;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -110,16 +105,15 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 	private ResourceBundle bundle;
 
 	// array lists
-	private ArrayList<Vertex> verticesList = new ArrayList<Vertex>();
-	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
-	private ArrayList<Face> facesList = new ArrayList<Face>();
-	private ArrayList<String> alreadyMoveds = new ArrayList<String>();
+	private ArrayList<String> verticesIdList = new ArrayList<String>();
+	private ArrayList<String> edgesIdList = new ArrayList<String>();
+	private ArrayList<String> alreadyMovedsVerticesIdList = new ArrayList<String>();
+	private ArrayList<String> alreadyMovedsEdgesIdList = new ArrayList<String>();
 
 	private int axis = 3; // (1)X / (2)Y / (3)Z
 	private double angle;
 	private double position1;
 	private double position2;
-	private Face face;
 
 	// *****************************************************************************************************************************************
 
@@ -178,22 +172,6 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 		panelRotateAxis = new JPanel();
 		panelAxisPosition = new JPanel();
 		panelDetails = new JPanel();
-
-		verticesList = controller.getSelectedVerticesList();
-		edgesList = controller.getSelectedEdgesList();
-		facesList = controller.getSelectedFacesList();
-
-		/*if (edgesList.size()!=0 && verticesList.size()<(edgesList.size()*2)){
-			verticesList.clear();
-			for (int i = 0; i < edgesList.size(); i++) {
-				if(verticesList.contains(edgesList.get(i).getVStart())==false){
-				verticesList.add(edgesList.get(i).getVStart());
-				}
-				if(verticesList.contains(edgesList.get(i).getVEnd())==false){
-				verticesList.add(edgesList.get(i).getVEnd());
-				}
-			}
-		}*/
 
 		// *****************************************************************************************************************************************
 
@@ -359,27 +337,46 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 					aux = false;
 				}
 
+				for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
+					verticesIdList.add(controller.getSelectedVerticesList().get(i).getId());
+				}
+				for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
+					edgesIdList.add(controller.getSelectedEdgesList().get(i).getId());
+				}
 
 				if (aux & (angle != 0)) {
 					if (!checkBoxCopy.isSelected()) {
-						for (int i = 0; i < edgesList.size(); i++) {
-							rotateEdge(edgesList.get(i));
+						for (int i = 0; i < verticesIdList.size(); i++) {
+							if (dataStructure.verifyEdge(verticesIdList.get(i))) {
+								ArrayList<String> aux2 = dataStructure.getEdgesByVertexId(verticesIdList.get(i));
+								for (int j = 0; j < aux2.size(); j++) {
+									Edge edgeAux = dataStructure.getEdge(aux2.get(j));
+									if (edgeAux.getShapeCurve() instanceof Arc) {
+										if (!edgesIdList.contains(edgeAux.getId())) {
+											edgesIdList.add(edgeAux.getId());
+										}
+									} else if (edgeAux.getShapeCurve() instanceof Circle) {
+										if (!edgesIdList.contains(edgeAux.getId())) {
+											edgesIdList.add(edgeAux.getId());
+										}
+									} else {
+										rotateVertexId(verticesIdList.get(i));
+									}
+								}
+							} else {
+								rotateVertexId(verticesIdList.get(i));
+							}		
+						}
+						for (int i = 0; i < edgesIdList.size(); i++) {
+							rotateEdgeId(edgesIdList.get(i));
 						}
 					} else {
-						for (int i = 0; i < facesList.size(); i++) {
-							rotateAndCopyFace(facesList.get(i));
+						for (int i = 0; i < verticesIdList.size(); i++) {
+							rotateVertexId(verticesIdList.get(i));
 						}
-						for (int i = 0; i < edgesList.size(); i++) {
-							rotateAndCopyEdge(edgesList.get(i));
+						for (int i = 0; i < edgesIdList.size(); i++) {
+							rotateAndCopyEdge(edgesIdList.get(i));
 						}
-					}
-
-					for (int i = 0; i < verticesList.size(); i++) {
-						rotateVertex(verticesList.get(i));
-					}
-
-					for (int i = 0; i < alreadyMoveds.size(); i++) {
-						alreadyMoveds.remove(i);
 					}
 
 					da.recompose();
@@ -432,18 +429,19 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This command is to rotate the selected vertex.
-	 * @param v the vertex to rotate
+	 * Rotates the vertex by the id.
+	 * @param id the id of the vertex
 	 * @return the rotated vertex
 	 */
-	private Vertex rotateVertex(Vertex v) {
-		if (!checkBoxCopy.isSelected()) {
-			if (!alreadyMoveds.contains(v.getId())) {
+	private Vertex rotateVertexId(String id) {
+		Vertex v = dataStructure.getVertex(id);
+		if (!alreadyMovedsVerticesIdList.contains(id)) {
+			alreadyMovedsVerticesIdList.add(id);
+			if (!checkBoxCopy.isSelected()) {
 				double deltaX, deltaY, deltaZ;
 				double x = 0.0;
 				double y = 0.0;
 				double z = 0.0;
-				alreadyMoveds.add(v.getId());
 
 				switch (axis) {
 				case (1): // axis X
@@ -476,387 +474,250 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				}
 
 				IPoint3d coords = new IPoint3d(x, y, z);
+				v.setCoords(coords);
 
-				if (checkBoxCopy.isSelected()) {
-					if (dataStructure.verifyVertex(coords)) {
-						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(coords);
-						v = opMV.getVertex();
-					} else {
-						v = dataStructure.getVertex(coords);
+				if (dataStructure.verifyEdge(id)) {
+					ArrayList<String> aux = dataStructure.getEdgesByVertexId(dataStructure.getVertex(id).getId());
+					for (int i = 0; i < aux.size(); i++) {
+						Edge edgeAux = dataStructure.getEdge(aux.get(i));
+						if (edgeAux.getShapeCurve() instanceof Arc) {
+							if (!edgesIdList.contains(edgeAux.getId())) {
+								rotateEdgeId(edgeAux.getId());
+								edgesIdList.add(edgeAux.getId());
+							}
+						} else if (edgeAux.getShapeCurve() instanceof Circle) {
+							if (!edgesIdList.contains(edgeAux.getId())) {
+								rotateEdgeId(edgeAux.getId());
+								edgesIdList.add(edgeAux.getId());
+							}
+						}else if (edgeAux.getShapeCurve() instanceof QuadraticCurve) {
+							if (edgeAux.getVStart().getId() == v.getId()) {
+								((QuadraticCurve) edgeAux.getShapeCurve()).setPIni(coords);
+							}
+							if (edgeAux.getVEnd().getId() == v.getId()) {
+								((QuadraticCurve) edgeAux.getShapeCurve()).setPEnd(coords);
+							}
+							if (edgeAux.getControl1().getId() == v.getId()) {
+								((QuadraticCurve) edgeAux.getShapeCurve()).setControlPoint(coords);
+							}
+							((QuadraticCurve) edgeAux.getShapeCurve()).discrete();
+						} else if (edgeAux.getShapeCurve() instanceof CubicCurve) {
+							if (edgeAux.getVStart().getId() == v.getId()) {
+								((CubicCurve) edgeAux.getShapeCurve()).setPIni(coords);
+							}
+							if (edgeAux.getVEnd().getId() == v.getId()) {
+								((CubicCurve) edgeAux.getShapeCurve()).setPEnd(coords);
+							}
+							if (edgeAux.getControl1().getId() == v.getId()) {
+								((CubicCurve) edgeAux.getShapeCurve()).setCtrl1(coords);
+							}
+							if (edgeAux.getControl2().getId() == v.getId()) {
+								((CubicCurve) edgeAux.getShapeCurve()).setCtrl2(coords);
+							}
+							((CubicCurve) edgeAux.getShapeCurve()).discrete();
+						}
 					}
-				} else {
-					v.setCoords(coords);
-				}
-			} 
-		} else {
-			double deltaX, deltaY, deltaZ;
-			double x = 0.0;
-			double y = 0.0;
-			double z = 0.0;
-
-			switch (axis) {
-			case (1): // axis X
-				deltaY = v.getCoords().getY() - position1;
-			deltaZ = v.getCoords().getZ() - position2;
-
-			x = v.getCoords().getX();
-			y = -Math.sin(angle) * deltaZ + Math.cos(angle) * deltaY;
-			z = -Math.cos(angle) * deltaZ - Math.sin(angle) * deltaY;
-			break;
-			case (2): // axis Y
-				deltaX = v.getCoords().getX() - position1;
-			deltaZ = v.getCoords().getZ() - position2;
-
-			x = Math.sin(angle) * deltaZ + Math.cos(angle) * deltaX;
-			y = v.getCoords().getY();
-			z = Math.cos(angle) * deltaZ - Math.sin(angle) * deltaX;
-			break;
-			case (3): // axis Z
-				deltaX = v.getCoords().getX() - position1;
-			deltaY = v.getCoords().getY() - position2;
-
-
-			x = Math.cos(angle) * deltaX - Math.sin(angle) * deltaY;
-			y = Math.sin(angle) * deltaX + Math.cos(angle) * deltaY;
-			z = v.getCoords().getZ();
-			break;
-			default:
-				break;
-			}
-
-			IPoint3d coords = new IPoint3d(x, y, z);
-
-			if (checkBoxCopy.isSelected()) {
-				if (dataStructure.verifyVertex(coords)) {
-					EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-					opMV.addVertex(coords);
-					v = opMV.getVertex();
-				} else {
-					v = dataStructure.getVertex(coords);
 				}
 			} else {
-				v.setCoords(coords);
-			}
-		}
+				double deltaX, deltaY, deltaZ;
+				double x = 0.0;
+				double y = 0.0;
+				double z = 0.0;
 
-		return v;
-	}
+				switch (axis) {
+				case (1): // axis X
+					deltaY = v.getCoords().getY() - position1;
+				deltaZ = v.getCoords().getZ() - position2;
 
-	private Vertex rotateVertex(Vertex v, Vertex c) {
-		double deltaX, deltaY, deltaZ;
-		double x = 0.0;
-		double y = 0.0;
-		double z = 0.0;
+				x = v.getCoords().getX();
+				y = -Math.sin(angle) * deltaZ + Math.cos(angle) * deltaY;
+				z = -Math.cos(angle) * deltaZ - Math.sin(angle) * deltaY;
+				break;
+				case (2): // axis Y
+					deltaX = v.getCoords().getX() - position1;
+				deltaZ = v.getCoords().getZ() - position2;
 
-		switch (axis) {
-		case (1): // axis X
-			deltaY = v.getCoords().getY() - position1;
-		deltaZ = v.getCoords().getZ() - position2;
-
-		x = v.getCoords().getX();
-		y = -Math.sin(angle) * deltaZ + Math.cos(angle) * deltaY;
-		z = -Math.cos(angle) * deltaZ - Math.sin(angle) * deltaY;
-		break;
-		case (2): // axis Y
-			deltaX = v.getCoords().getX() - position1;
-		deltaZ = v.getCoords().getZ() - position2;
-
-		x = Math.sin(angle) * deltaZ + Math.cos(angle) * deltaX;
-		y = v.getCoords().getY();
-		z = Math.cos(angle) * deltaZ - Math.sin(angle) * deltaX;
-		break;
-		case (3): // axis Z
-			deltaX = (v.getCoords().getX()-c.getCoords().getX()) - position1;
-		deltaY = (v.getCoords().getY()-c.getCoords().getY()) - position2;
+				x = Math.sin(angle) * deltaZ + Math.cos(angle) * deltaX;
+				y = v.getCoords().getY();
+				z = Math.cos(angle) * deltaZ - Math.sin(angle) * deltaX;
+				break;
+				case (3): // axis Z
+					deltaX = v.getCoords().getX() - position1;
+				deltaY = v.getCoords().getY() - position2;
 
 
-		x = c.getCoords().getX()+(Math.cos(angle) * deltaX - Math.sin(angle) * deltaY);
-		y = c.getCoords().getY()+(Math.sin(angle) * deltaX + Math.cos(angle) * deltaY);//Math.sin(angle) * deltaX + Math.cos(angle) * deltaY;
-		z = v.getCoords().getZ();
-		break;
-		default:
-			break;
-		}
+				x = Math.cos(angle) * deltaX - Math.sin(angle) * deltaY;
+				y = Math.sin(angle) * deltaX + Math.cos(angle) * deltaY;
+				z = v.getCoords().getZ();
+				break;
+				default:
+					break;
+				}
 
-		IPoint3d coords = new IPoint3d(x, y, z);
-
-		if (checkBoxCopy.isSelected()) {
-			if (dataStructure.verifyVertex(coords)) {
+				IPoint3d coords = new IPoint3d(x, y, z);
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(coords);
-				v = opMV.getVertex();
-			} else {
-				v = dataStructure.getVertex(coords);
+				v = dataStructure.getVerticesList().getLast();
+
 			}
-		} else {
-			v.setCoords(coords);
 		}
 
 		return v;
 	}
 
 	/**
-	 * This method rotates the selected edge.
-	 * @param e the edge to rotate
+	 * This method rotates the edge by the id.
+	 * @param id the id of the edge
 	 */
-	private void rotateEdge(Edge e) {
+	private void rotateEdgeId(String id) {
+		Edge e = dataStructure.getEdge(id);
 		Curve curve = e.getShapeCurve();
-
-		if (curve instanceof Circle) {
-			// move the center point
-			Vertex center = this.rotateVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
-			verticesList.remove((Vertex) center);
-			((Circle) e.getShapeCurve()).setCenter(center.getCoords());
-			// move the start point
-			Vertex start = this.rotateVertex(e.getVStart());
-			verticesList.remove((Vertex) start);
-			((Circle) e.getShapeCurve()).setPStart(start.getCoords());
-			// redo the circle
-			((Circle) e.getShapeCurve()).makeAuxiliarPoints();
-		} else if (curve instanceof Arc) {
-			// move the center point
-			Vertex center = this.rotateVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
-			verticesList.remove((Vertex) center);
-			((Arc) e.getShapeCurve()).setCenter(center.getCoords());	 
-
-			// move the control point
-			IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
-			((Arc) e.getShapeCurve()).setAuxiliarPoint(aux);
-
-			// move the end point
-			Vertex end = this.rotateVertex(e.getVEnd());
-			verticesList.remove((Vertex) end);
-			((Arc) e.getShapeCurve()).setEnd(end.getCoords());
-
-			// move the start point
-			Vertex start = this.rotateVertex(e.getVStart());
-			verticesList.remove((Vertex) start);
-			((Arc) e.getShapeCurve()).setStart(start.getCoords());
-
-			// redo the arc
-			((Arc) e.getShapeCurve()).setEnd(e.getVEnd().getCoords());
-			((Arc) e.getShapeCurve()).setStart(e.getVStart().getCoords());	
-			((Arc) e.getShapeCurve()).makeAuxiliarPoints();
-		} else if (curve instanceof QuadraticCurve) {
-			// move the control point
-			Vertex control = this.rotateVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
-			verticesList.remove((Vertex) control);
-			((QuadraticCurve) e.getShapeCurve()).setControlPoint((control.getCoords()));
-			// move the start point
-			Vertex start = this.rotateVertex(e.getVStart());
-			verticesList.remove((Vertex) start);
-			((QuadraticCurve) e.getShapeCurve()).setPIni(start.getCoords());
-			// move the end point
-			Vertex end = this.rotateVertex(e.getVEnd());
-			verticesList.remove((Vertex) end);
-			((QuadraticCurve) e.getShapeCurve()).setPEnd(end.getCoords());
-			// redo the quadratic curve
-			((QuadraticCurve) e.getShapeCurve()).discrete();
-		} else if (curve instanceof CubicCurve) {
-			// move the control point 1
-			Vertex control = this.rotateVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
-			verticesList.remove((Vertex) control);
-			((CubicCurve) e.getShapeCurve()).setCtrl1(control.getCoords());
-			// move the control point 2
-			Vertex control2 = this.rotateVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
-			verticesList.remove((Vertex) control2);
-			((CubicCurve) e.getShapeCurve()).setCtrl2(control2.getCoords());
-			// move the start point
-			Vertex start = this.rotateVertex(e.getVStart());
-			verticesList.remove((Vertex) start);
-			((CubicCurve) e.getShapeCurve()).setPIni(start.getCoords());
-			// move the end point
-			Vertex end = this.rotateVertex(e.getVEnd());
-			verticesList.remove((Vertex) end);
-			((CubicCurve) e.getShapeCurve()).setPEnd(end.getCoords());
-			// redo the cubic curve
-			((CubicCurve) e.getShapeCurve()).discrete();
-		} else if (curve == null) {
-			// move the start point
-			Vertex start = this.rotateVertex(e.getVStart());
-			verticesList.remove((Vertex) start);
-			e.setVStart(start);
-
-			// move the end point
-			Vertex end = this.rotateVertex(e.getVEnd());
-			verticesList.remove((Vertex) end);
-			e.setVEnd(end);
+		if (!alreadyMovedsEdgesIdList.contains(id)) {
+			alreadyMovedsEdgesIdList.add(id);
+			if (curve instanceof Circle) {				
+				// move the center point
+				Vertex center = this.rotateVertexId(e.getCenter().getId());
+				((Circle) e.getShapeCurve()).setCenter(center.getCoords());				
+				// move the start point
+				Vertex start = this.rotateVertexId(e.getVStart().getId());
+				((Circle) e.getShapeCurve()).setPStart(start.getCoords());				
+				// redo the circle
+				((Circle) e.getShapeCurve()).makeAuxiliarPoints();				
+			} else if (curve instanceof Arc) {
+				// move the center point
+				Vertex center = this.rotateVertexId(e.getCenter().getId());
+				((Arc) e.getShapeCurve()).setCenter(center.getCoords());	 
+				// move the control point (for the mapping of the arc)
+				IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
+				((Arc) e.getShapeCurve()).setAuxiliarPoint(aux);
+				// move the end point
+				Vertex end = this.rotateVertexId(e.getVEnd().getId());
+				((Arc) e.getShapeCurve()).setEnd(end.getCoords());
+				// move the start point
+				Vertex start = this.rotateVertexId(e.getVStart().getId());
+				((Arc) e.getShapeCurve()).setStart(start.getCoords());
+				// redo the arc
+				((Arc) e.getShapeCurve()).setEnd(e.getVEnd().getCoords());
+				((Arc) e.getShapeCurve()).setStart(e.getVStart().getCoords());	
+				((Arc) e.getShapeCurve()).makeAuxiliarPoints();
+			} else if (curve instanceof QuadraticCurve) {
+				// move the control point
+				Vertex control = this.rotateVertexId(e.getControl1().getId());
+				((QuadraticCurve) e.getShapeCurve()).setControlPoint((control.getCoords()));
+				// move the start point
+				Vertex start = this.rotateVertexId(e.getVStart().getId());
+				((QuadraticCurve) e.getShapeCurve()).setPIni(start.getCoords());
+				// move the end point
+				Vertex end = this.rotateVertexId(e.getVEnd().getId());
+				((QuadraticCurve) e.getShapeCurve()).setPEnd(end.getCoords());
+				// redo the quadratic curve
+				((QuadraticCurve) e.getShapeCurve()).discrete();
+			} else if (curve instanceof CubicCurve) {
+				// move the control point 1
+				Vertex control = this.rotateVertexId(e.getControl1().getId());
+				((CubicCurve) e.getShapeCurve()).setCtrl1(control.getCoords());
+				// move the control point 2
+				Vertex control2 = this.rotateVertexId(e.getControl2().getId());
+				((CubicCurve) e.getShapeCurve()).setCtrl2(control2.getCoords());
+				// move the start point
+				Vertex start = this.rotateVertexId(e.getVStart().getId());
+				((CubicCurve) e.getShapeCurve()).setPIni(start.getCoords());
+				// move the end point
+				Vertex end = this.rotateVertexId(e.getVEnd().getId());
+				((CubicCurve) e.getShapeCurve()).setPEnd(end.getCoords());
+				// redo the cubic curve
+				((CubicCurve) e.getShapeCurve()).discrete();
+			} else if (curve == null) {
+				// move the start point
+				Vertex start = this.rotateVertexId(e.getVStart().getId());
+				e.setVStart(start);
+				// move the end point
+				Vertex end = this.rotateVertexId(e.getVEnd().getId());
+				e.setVEnd(end);
+			}
 		}
 	}
 
 	/**
-	 * This method rotates and copies the selected edge.
-	 * @param e the edge to rotate and copy
+	 * This method rotates and copies the selected edge by the id.
+	 * @param id the id of the edge
 	 * @return the rotated and copied edge
 	 */
-	private Edge rotateAndCopyEdge(Edge e) {
+	private Edge rotateAndCopyEdge(String id) {
+		Edge e = dataStructure.getEdge(id);
 		Curve curve = e.getShapeCurve();
 		Edge edge = new Edge();
 
-		if (curve == null) {
-			// copy the start point
-			Vertex start = this.rotateVertex(e.getVStart());
-			this.verticesList.remove((Vertex) e.getVStart());
-			// copy the end point
-			Vertex end = this.rotateVertex(e.getVEnd());
-			this.verticesList.remove((Vertex) e.getVEnd());
-			// make a new straight edge
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(start, end);
-			edge = opME.getEdge();
-		} else if (curve instanceof Circle) {
-			// copy the center point
-			Vertex center = this.rotateVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
-			if (dataStructure.getEdges(center).isEmpty()) {
+		if(!alreadyMovedsEdgesIdList.contains(id)) {
+			alreadyMovedsEdgesIdList.add(id);
+			if (curve == null) {
+				// copy the start point
+				Vertex start = rotateVertexId(e.getVStart().getId());
+				// copy the end point
+				Vertex end = rotateVertexId(e.getVEnd().getId());
+				// make a new straight edge
+				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				opME.addEdge(start, end);
+				edge = opME.getEdge();
+			} else if (curve instanceof Circle) {
+				// copy the center point
+				Vertex center = rotateVertexId(e.getCenter().getId());
 				center.setCtrlVertex(true);
-			}
-			this.verticesList.remove(dataStructure.getVertex(((Circle) e.getShapeCurve()).getCenter()));
-			// copy the start point
-			Vertex start = this.rotateVertex(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
-			this.verticesList.remove(dataStructure.getVertex(((Circle) e.getShapeCurve()).getPStart()));
-			// make a new circle
-			Circle circle = new Circle(center.getCoords(), start.getCoords());
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(start, start, circle);
-			edge = opME.getEdge();
-		} else if (curve instanceof Arc) {
-			// copy the center point
-			Vertex center = this.rotateVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
-			if (dataStructure.getEdges(center).isEmpty()) {
+				// copy the start point
+				Vertex start = rotateVertexId(e.getVStart().getId());
+				// make a new circle
+				Circle circle = new Circle(center.getCoords(), start.getCoords());
+				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				opME.addEdge(start, start, circle);
+				edge = opME.getEdge();
+			} else if (curve instanceof Arc) {
+				// copy the center point
+				Vertex center = rotateVertexId(e.getCenter().getId());
 				center.setCtrlVertex(true);
-			}
-			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getCenter()));
-			// copy the start point
-			Vertex start = this.rotateVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
-			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getStart()));
-			// copy the end point
-			Vertex end = this.rotateVertex(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
-			this.verticesList.remove(dataStructure.getVertex(((Arc) e.getShapeCurve()).getEnd()));
-			// make a new arc
-			IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
-			Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(start, end, arc);
-			edge = opME.getEdge();
-
-
-		} else if (curve instanceof QuadraticCurve) {
-			// copy the control point
-			Vertex control = this.rotateVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
-			if (dataStructure.getEdges(control).isEmpty()) {
+				// copy the start point
+				Vertex start = rotateVertexId(e.getVStart().getId());
+				// copy the end point
+				Vertex end = rotateVertexId(e.getVEnd().getId());
+				// make a new arc
+				IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
+				Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
+				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				opME.addEdge(start, end, arc);
+				edge = opME.getEdge();
+			} else if (curve instanceof QuadraticCurve) {
+				// copy the control point
+				Vertex control = rotateVertexId(e.getControl1().getId());
 				control.setCtrlVertex(true);
-			}
-			this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getControlPoint()));
-			// copy the start point
-			Vertex start = this.rotateVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
-			this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPIni()));
-			// copy the end point
-			Vertex end = this.rotateVertex(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
-			this.verticesList.remove(dataStructure.getVertex(((QuadraticCurve) e.getShapeCurve()).getPEnd()));
-			// make a new quadratic curve
-			QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(start, end, quad);
-			edge = opME.getEdge();
-		} else if (curve instanceof CubicCurve) {
-			// copy the control point 1
-			Vertex control1 = this.rotateVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
-			if (dataStructure.getEdges(control1).isEmpty()) {
+				// copy the start point
+				Vertex start = rotateVertexId(e.getVStart().getId());
+				// copy the end point
+				Vertex end = rotateVertexId(e.getVEnd().getId());
+				// make a new quadratic curve
+				QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
+				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				opME.addEdge(start, end, quad);
+				edge = opME.getEdge();
+			} else if (curve instanceof CubicCurve) {
+				// copy the control point 1
+				Vertex control1 = rotateVertexId(e.getControl1().getId());
 				control1.setCtrlVertex(true);
-			}
-			this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint1()));
-			// copy the control point 2
-			Vertex control2 = this.rotateVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
-			if (dataStructure.getEdges(control2).isEmpty()) {
+				// copy the control point 2
+				Vertex control2 = rotateVertexId(e.getControl2().getId());
 				control2.setCtrlVertex(true);
+				// copy the start point
+				Vertex start = rotateVertexId(e.getVStart().getId());
+				// copy the end point
+				Vertex end = rotateVertexId(e.getVEnd().getId());
+				// make a new quadratic curve
+				CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
+				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				opME.addEdge(start, end, cubic);
+				edge = opME.getEdge();
 			}
-			this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getControlPoint2()));
-			// copy the start point
-			Vertex start = this.rotateVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
-			this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPIni()));
-			// copy the end point
-			Vertex end = this.rotateVertex(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
-			this.verticesList.remove(dataStructure.getVertex(((CubicCurve) e.getShapeCurve()).getPEnd()));
-			// make a new quadratic curve
-			CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(start, end, cubic);
-			edge = opME.getEdge();
 		}
 
 		return edge;
 
-	}
-
-	/**
-	 * This method rotates and copies the face.
-	 * @param f the face to rotate and copy
-	 */
-	private void rotateAndCopyFace(Face f) {
-		for (int i = 0; i < f.getLoopList().size(); i++) {
-			boolean isCircle = false;
-			Edge e = new Edge();
-			ArrayList<Edge> copiedEdgesForFaceList = new ArrayList<Edge>();
-			// coping the edges (and vertices) of the face
-			if (f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) { // if it's a circle
-				isCircle = true;
-				e = this.rotateAndCopyEdge(f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
-				this.edgesList.remove((Edge) f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
-
-				Circle auxCurve = (Circle) e.getShapeCurve();
-				int np = auxCurve.getAuxiliarPoints().length;
-				for (int a = 0; a < (np - 1); a++) {
-					IPoint3d coord1 = auxCurve.getAuxiliarPoints()[a];
-					IPoint3d coord2 = auxCurve.getAuxiliarPoints()[a + 1];
-					Vertex v1 = new Vertex("", coord1);
-					Vertex v2 = new Vertex("", coord2);
-					Edge aux = new Edge(v1, v2);
-					copiedEdgesForFaceList.add(aux);
-				}
-				IPoint3d coord1 = auxCurve.getAuxiliarPoints()[0];
-				IPoint3d coord2 = auxCurve.getAuxiliarPoints()[np - 1];
-				Vertex v1 = new Vertex("", coord1);
-				Vertex v2 = new Vertex("", coord2);
-				Edge aux = new Edge(v1, v2);
-				copiedEdgesForFaceList.add(aux);
-			} else { // if it isn't a circle
-				isCircle = false;
-				LinkedList<Edge> edgesOfFaceList = new LinkedList<Edge>();
-				for (int j = 0; j < f.getLoopList().get(i).getHalfEdgeList().size(); j++) {
-					if (!edgesOfFaceList.contains((Edge) f.getLoopList().get(i).getHalfEdgeList().get(j).getEdge())) {
-						edgesOfFaceList.add(f.getLoopList().get(i).getHalfEdgeList().get(j).getEdge());
-					}
-				}
-				for (int j = 0; j < edgesOfFaceList.size(); j++) {
-					e = this.rotateAndCopyEdge(edgesOfFaceList.get(j));
-					copiedEdgesForFaceList.add(e);
-					this.edgesList.remove((Edge) edgesOfFaceList.get(j));
-				}
-			}
-
-			// composing the face
-			LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesToFace(copiedEdgesForFaceList);
-			if (i == 0) { // if external loop, create new face
-				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-				opMF.addFace(heList);
-				if (isCircle) {
-					dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
-					dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
-					dataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
-				}
-				face = dataStructure.getFacesList().getLast();
-			} else { // if internal loop, add hole to the face
-				Loop loop = new Loop();
-				loop.setHalfEdgeList(heList);
-				face.getLoopList().add(loop);
-				if (isCircle) {
-					dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
-					dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
-					dataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
-				}
-			}
-		}
 	}
 
 } // end

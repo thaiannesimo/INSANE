@@ -76,6 +76,42 @@ public class EulerOperatorME {
 	}
 	
 	/**
+	 * Adds an edge into the planar subdivision.
+	 * @param v1 the first vertex
+	 * @param v2 the second vertex
+	 * @param center the central vertex
+	 * @param curve the shape curve
+	 */
+	public void addEdge(Vertex v1, Vertex v2, Vertex center, Curve curve) {
+		this.edge = new Edge(v1, v2);
+		int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
+		this.edge.setId((max + 1) + "");
+		this.edge.setCenter(center);
+		this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
+		this.dataStructure.getPlanarSubdivision().getEdgeList().getLast().setShapeCurve(curve);
+		this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
+	}
+	
+	/**
+	 * Adds an edge into the planar subdivision.
+	 * @param v1 the first vertex
+	 * @param v2 the second vertex
+	 * @param control1 the first control vertex
+	 * @param control2 the second control vertex
+	 * @param curve the shape curve
+	 */
+	public void addEdge(Vertex v1, Vertex v2, Vertex control1, Vertex control2, Curve curve) {
+		this.edge = new Edge(v1, v2);
+		int max = dataStructure.getPlanarSubdivision().getMaxNumOfEdges();
+		this.edge.setId((max + 1) + "");
+		this.edge.setControl1(control1);
+		this.edge.setControl2(control2);
+		this.dataStructure.getPlanarSubdivision().getEdgeList().add(edge);
+		this.dataStructure.getPlanarSubdivision().getEdgeList().getLast().setShapeCurve(curve);
+		this.dataStructure.getPlanarSubdivision().setMaxNumOfEdges(max + 1);
+	}
+	
+	/**
 	 * @return the edge
 	 */
 	public Edge getEdge() {

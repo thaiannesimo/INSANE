@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.commons.dialogs;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
+import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -41,6 +42,7 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JRadioButton;
 import javax.swing.WindowConstants;
 import javax.swing.border.TitledBorder;
 
@@ -72,6 +74,7 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 	private JLabel labelVCoordZ;
 	private JLabel labelLength;
 	private JLabel labelSubdivisions;
+	private JLabel labelSpan;
 	private JLabel warning;
 
 	// fields
@@ -80,10 +83,15 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 	private DecimalField fieldVCoordZ;
 	private DecimalField fieldLength;
 	private DecimalField fieldSubdivisions;
+	private DecimalField fieldSpan;
 
 	// buttons
-	private JButton okButton;
+	private JButton addButton;
 	private JButton closeButton;
+
+	// radio buttons
+	private JRadioButton sameSpansRadioButton;
+	private JRadioButton differentSpansRadioButton;
 
 	// panels
 	private JPanel panelVertex;
@@ -96,12 +104,16 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 	private ViewStateJOGL state;
 	private ResourceBundle bundle;
 
+
+
 	private IPoint3d vCoords;
 	private Vertex v;
+	private LinkedList<String> idList = new LinkedList<String>();
 	private double x;
 	private double y;
 	private double z;
 	private double l;
+	private double span;
 	private int sub;
 
 	/**
@@ -139,7 +151,7 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 						.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
-		Dimension dim = new Dimension(465, 137);
+		Dimension dim = new Dimension(465, 200);
 		this.setSize(dim);
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
@@ -159,7 +171,7 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 				bundle.getString("dlgDBVertex"),
 				TitledBorder.DEFAULT_JUSTIFICATION,
 				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelVertex.setBounds(5, 5, 150, 100);
+		panelVertex.setBounds(5, 5, 150, 98);
 		getContentPane().add(panelVertex);
 
 		// label vertex 1 coordinate X
@@ -214,7 +226,7 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 				bundle.getString("dlgDBPanelDetails"),
 				TitledBorder.DEFAULT_JUSTIFICATION,
 				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
-		panelDetails.setBounds(160, 5, 300, 50);
+		panelDetails.setBounds(160, 5, 300, 115);
 		getContentPane().add(panelDetails);
 
 		// label length
@@ -222,136 +234,300 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 		labelLength.setText(bundle.getString("dlgDBLength"));
 		labelLength.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelDetails.add(labelLength);
-		labelLength.setBounds(10, 15, 80, 25);
+		labelLength.setBounds(10, 35, 80, 25);
 
 		// field length
 		fieldLength = new DecimalField();
 		fieldLength.setText("0.0");
 		fieldLength.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelDetails.add(fieldLength);
-		fieldLength.setBounds(95, 15, 50, 25);
+		fieldLength.setBounds(95, 35, 50, 25);
 
 		// label sub
 		labelSubdivisions = new JLabel();
 		labelSubdivisions.setText(bundle.getString("dlgDBSub"));
 		labelSubdivisions.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelDetails.add(labelSubdivisions);
-		labelSubdivisions.setBounds(155, 15, 80, 25);
+		labelSubdivisions.setBounds(155, 35, 80, 25);
 
 		// field sub
 		fieldSubdivisions = new DecimalField();
 		fieldSubdivisions.setText("1");
 		fieldSubdivisions.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelDetails.add(fieldSubdivisions);
-		fieldSubdivisions.setBounds(235, 15, 50, 25);
+		fieldSubdivisions.setBounds(235, 35, 50, 25);
 
-		// ok button
-		okButton = new JButton();
-		okButton.setText("OK");
-		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		getContentPane().add(okButton);
-		okButton.setBounds(200, 60, 80, 25);
-		okButton.addActionListener(new ActionListener() {
+		// label span
+		labelSpan = new JLabel();
+		labelSpan.setText(bundle.getString("dlgDBSpan"));
+		labelSpan.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelDetails.add(labelSpan);
+		labelSpan.setBounds(10, 80, 80, 25);
+
+		// field span
+		fieldSpan = new DecimalField();
+		fieldSpan.setText("0.0");
+		fieldSpan.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelDetails.add(fieldSpan);
+		fieldSpan.setBounds(95, 80, 50, 25);
+
+		//sameSpans radio button
+		sameSpansRadioButton = new JRadioButton();
+		sameSpansRadioButton.setText(bundle.getString("dlgDBSameSpans"));
+		sameSpansRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		sameSpansRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		sameSpansRadioButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {				
+				if (!differentSpansRadioButton.isSelected()) {
+					labelSubdivisions.setEnabled(false);
+					labelLength.setEnabled(false);
+					labelSpan.setEnabled(true);
+					fieldSubdivisions.setEnabled(false);
+					fieldLength.setEnabled(false);
+					fieldSpan.setEnabled(true);
+					differentSpansRadioButton.setSelected(true);
+					sameSpansRadioButton.setSelected(false);
+				} else if (differentSpansRadioButton.isSelected()) {
+					labelSubdivisions.setEnabled(true);
+					labelLength.setEnabled(true);
+					labelSpan.setEnabled(false);
+					fieldSubdivisions.setEnabled(true);
+					fieldLength.setEnabled(true);
+					fieldSpan.setEnabled(false);
+					differentSpansRadioButton.setSelected(false);
+					sameSpansRadioButton.setSelected(true);
+				}
+			}
+		});
+		sameSpansRadioButton.setMargin(new Insets(0, 0, 0, 0));
+		panelDetails.add(sameSpansRadioButton);
+		sameSpansRadioButton.setBounds(5, 15, 200, 20);
+
+		//differentSpans radio button
+		differentSpansRadioButton = new JRadioButton();
+		differentSpansRadioButton.setText(bundle.getString("dlgDBDifferentSpans"));
+		differentSpansRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		differentSpansRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		differentSpansRadioButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (!sameSpansRadioButton.isSelected()) {
+					labelSubdivisions.setEnabled(true);
+					labelLength.setEnabled(true);
+					labelSpan.setEnabled(false);
+					fieldSubdivisions.setEnabled(true);
+					fieldLength.setEnabled(true);
+					fieldSpan.setEnabled(false);
+					differentSpansRadioButton.setSelected(false);
+					sameSpansRadioButton.setSelected(true);
+				} else if (sameSpansRadioButton.isSelected()) {
+					labelSubdivisions.setEnabled(false);
+					labelLength.setEnabled(false);
+					labelSpan.setEnabled(true);
+					fieldSubdivisions.setEnabled(false);
+					fieldLength.setEnabled(false);
+					fieldSpan.setEnabled(true);
+					differentSpansRadioButton.setSelected(true);
+					sameSpansRadioButton.setSelected(false);
+				}
+			}
+		});
+		differentSpansRadioButton.setMargin(new Insets(0, 0, 0, 0));
+		panelDetails.add(differentSpansRadioButton);
+		differentSpansRadioButton.setBounds(5, 60, 200, 20);
+
+		// add button
+		addButton = new JButton();
+		addButton.setText(bundle.getString("dlgDBAdd"));
+		addButton.setFont(new Font("Arial", Font.PLAIN, 11));
+		panelDetails.add(addButton);
+		addButton.setBounds(170, 80, 110, 25);
+		addButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
 
-				if (state.isZLocked()) {
-					z = state.getZ();
-				}
-
-				try {
-					x = Double.parseDouble(fieldVCoordX.getText());
-					y = Double.parseDouble(fieldVCoordY.getText());
-					z = Double.parseDouble(fieldVCoordZ.getText());
-					vCoords = new IPoint3d(x, y, z);
-				} catch (NumberFormatException nfe) {
-					x = 0;
-					y = 0;
-					z = 0;
-					vCoords = null;
-				}
-
-				try {
-					l = Double.parseDouble(fieldLength.getText());
-					sub = Integer.parseInt(fieldSubdivisions.getText());
-				} catch (NumberFormatException nfe) {
-					l = 0;
-					sub = 0;
-				}
-
-				if ((vCoords != null) & (l > 0) & (sub > 0)) {
-					dataStructure.getPlanarSubdivision().getVertexList()
-					.clear();
-					dataStructure.getPlanarSubdivision().getEdgeList()
-					.clear();
-					dataStructure.getPlanarSubdivision().getFaceList()
-					.clear();
-
-					controller.getSelectedVerticesList().clear();
-					controller.getSelectedEdgesList().clear();
-					controller.getSelectedFacesList().clear();
-
-					if (dataStructure.getPlanarSubdivision().getFaceList()
-							.size() != 0) {
-						if ((dataStructure.getPlanarSubdivision().getFaceList()
-								.getFirst().getId()) == null) {
-							dataStructure.getPlanarSubdivision().getFaceList()
-							.removeFirst();
-						}
-						dataStructure.getPlanarSubdivision().getEdgeList()
-						.clear();
-						dataStructure.getPlanarSubdivision().getVertexList()
-						.clear();
-					} else {
-						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(
-								dataStructure);
-						opMVFS.addVertex(vCoords);
+				// Add the span
+				if (sameSpansRadioButton.isSelected()) {
+					if (state.isZLocked()) {
+						z = state.getZ();
 					}
 
-					if (dataStructure.verifyVertex(vCoords)) {
-						EulerOperatorMV opMV = new EulerOperatorMV(
-								dataStructure);
-						opMV.addVertex(vCoords);
-						v = dataStructure.getVerticesList().getLast();
-					} else {
-						v = dataStructure.getVertex(vCoords);
-					}
-
-					if (dataStructure.getPlanarSubdivision().getFaceList()
-							.size() != 0) {
-						if ((dataStructure.getPlanarSubdivision().getFaceList()
-								.getFirst().getId()) == null) {
-							dataStructure.getPlanarSubdivision().getFaceList()
-							.removeFirst();
+					if (idList.size() == 0) {
+						try {
+							x = Double.parseDouble(fieldVCoordX.getText());
+							y = Double.parseDouble(fieldVCoordY.getText());
+							z = Double.parseDouble(fieldVCoordZ.getText());
+							vCoords = new IPoint3d(x, y, z);
+						} catch (NumberFormatException nfe) {
+							x = 0;
+							y = 0;
+							z = 0;
+							vCoords = null;
 						}
 					}
 
-					create();
-					clearAll();
-					repaintAll();
+					try {
+						l = Double.parseDouble(fieldLength.getText());
+						sub = Integer.parseInt(fieldSubdivisions.getText());
+					} catch (NumberFormatException nfe) {
+						l = 0;
+						sub = 0;
+					}
+
+					if ((vCoords != null) & (l > 0) & (sub > 0)) {
+						if (idList.size() == 0) {
+							dataStructure.getPlanarSubdivision().getVertexList()
+							.clear();
+							dataStructure.getPlanarSubdivision().getEdgeList()
+							.clear();
+							dataStructure.getPlanarSubdivision().getFaceList()
+							.clear();
+
+							controller.getSelectedVerticesList().clear();
+							controller.getSelectedEdgesList().clear();
+							controller.getSelectedFacesList().clear();
+
+							dataStructure.getPlanarSubdivision().setMaxNumOfVertices(0);
+							dataStructure.getPlanarSubdivision().setMaxNumOfEdges(0);
+							dataStructure.getPlanarSubdivision().setMaxNumOfFaces(0);
+
+							if (dataStructure.getPlanarSubdivision().getFaceList()
+									.size() != 0) {
+								if ((dataStructure.getPlanarSubdivision().getFaceList()
+										.getFirst().getId()) == null) {
+									dataStructure.getPlanarSubdivision().getFaceList()
+									.removeFirst();
+								}
+								dataStructure.getPlanarSubdivision().getEdgeList()
+								.clear();
+								dataStructure.getPlanarSubdivision().getVertexList()
+								.clear();
+							} else {
+								EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(
+										dataStructure);
+								opMVFS.addVertex(vCoords);
+							}
+
+							if (dataStructure.verifyVertex(vCoords)) {
+								EulerOperatorMV opMV = new EulerOperatorMV(
+										dataStructure);
+								opMV.addVertex(vCoords);
+								v = dataStructure.getVerticesList().getLast();
+							} else {
+								v = dataStructure.getVertex(vCoords);
+							}
+
+							if (dataStructure.getPlanarSubdivision().getFaceList()
+									.size() != 0) {
+								if ((dataStructure.getPlanarSubdivision().getFaceList()
+										.getFirst().getId()) == null) {
+									dataStructure.getPlanarSubdivision().getFaceList()
+									.removeFirst();
+								}
+							}
+						} 
+
+						create();
+					} else {
+						JOptionPane.showMessageDialog(
+								intFrame,
+								bundle.getString("dlgDBError1")
+								+ bundle.getString("dlgDBError2")
+								+ bundle.getString("dlgDBError3"),
+								bundle.getString("dlgDBError"), 2);
+					}
+
 				} else {
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgDBError1")
-							+ bundle.getString("dlgDBError2")
-							+ bundle.getString("dlgDBError3"),
-							bundle.getString("dlgDBError"), 2);
-				}
+					try {
+						if (idList.size() == 0) {
+							x = Double.parseDouble(fieldVCoordX.getText());
+							y = Double.parseDouble(fieldVCoordY.getText());
+							z = Double.parseDouble(fieldVCoordZ.getText());
+							vCoords = new IPoint3d(x, y, z);
+						}
+						span = Double.parseDouble(fieldSpan.getText());
+					} catch (NumberFormatException nfe) {
+						span = 0;
+					} catch (NullPointerException npe) {
+						span = 0;
+					}
 
+					if ((vCoords == null) || (span <= 0)) {
+						JOptionPane.showMessageDialog(
+								intFrame,
+								bundle.getString("dlgDBError1")
+								+ bundle.getString("dlgDBError4"),
+								bundle.getString("dlgDBError"), 2);
+					} else {
+						if (idList.size() == 0) {
+							dataStructure.getPlanarSubdivision().getVertexList()
+							.clear();
+							dataStructure.getPlanarSubdivision().getEdgeList()
+							.clear();
+							dataStructure.getPlanarSubdivision().getFaceList()
+							.clear();
+
+							controller.getSelectedVerticesList().clear();
+							controller.getSelectedEdgesList().clear();
+							controller.getSelectedFacesList().clear();
+
+							dataStructure.getPlanarSubdivision().setMaxNumOfVertices(0);
+							dataStructure.getPlanarSubdivision().setMaxNumOfEdges(0);
+							dataStructure.getPlanarSubdivision().setMaxNumOfFaces(0);
+
+							if (dataStructure.getPlanarSubdivision().getFaceList()
+									.size() != 0) {
+								if ((dataStructure.getPlanarSubdivision().getFaceList()
+										.getFirst().getId()) == null) {
+									dataStructure.getPlanarSubdivision().getFaceList()
+									.removeFirst();
+								}
+								dataStructure.getPlanarSubdivision().getEdgeList()
+								.clear();
+								dataStructure.getPlanarSubdivision().getVertexList()
+								.clear();
+							} else {
+								EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(
+										dataStructure);
+								opMVFS.addVertex(vCoords);
+							}
+
+							if (dataStructure.verifyVertex(vCoords)) {
+								EulerOperatorMV opMV = new EulerOperatorMV(
+										dataStructure);
+								opMV.addVertex(vCoords);
+								v = dataStructure.getVerticesList().getLast();
+							} else {
+								v = dataStructure.getVertex(vCoords);
+							}
+
+							if (dataStructure.getPlanarSubdivision().getFaceList()
+									.size() != 0) {
+								if ((dataStructure.getPlanarSubdivision().getFaceList()
+										.getFirst().getId()) == null) {
+									dataStructure.getPlanarSubdivision().getFaceList()
+									.removeFirst();
+								}
+							}
+						} else {
+							v = dataStructure.getVertex(idList.getLast());
+						}
+
+						addSpan();
+					}
+				}
 			}
 		});
-		getRootPane().setDefaultButton(okButton);
 
 		// close button
 		closeButton = new JButton();
 		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
-		closeButton.setBounds(315, 60, 80, 25);
+		closeButton.setBounds(180, 125, 100, 25);
 		closeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				clearAll();
+				idList = new LinkedList<String>();
 				close();
 			}
 		});
@@ -361,7 +537,18 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 		warning.setText(bundle.getString("dlgDBWMsg"));
 		warning.setFont(new Font("Arial", Font.ITALIC, 9));
 		getContentPane().add(warning);
-		warning.setBounds(165, 85, 300, 25);
+		warning.setBounds(5, 150, 300, 25);
+
+		//default
+		labelSubdivisions.setEnabled(true);
+		labelLength.setEnabled(true);
+		labelSpan.setEnabled(false);
+		fieldSubdivisions.setEnabled(true);
+		fieldLength.setEnabled(true);
+		fieldSpan.setEnabled(false);
+		addButton.setEnabled(true);
+		differentSpansRadioButton.setSelected(false);
+		sameSpansRadioButton.setSelected(true);
 
 	} // end of initComponents
 
@@ -379,71 +566,92 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * This method creates the new frame wall.
+	 * This method creates a new span.
 	 */
-	private void create() {
-		if ((v != null) & (l > 0) & (sub > 0)) {
+	private void addSpan () {
+		if ((v != null) & (span > 0)) {
+			if (idList.size() == 0) {
+				labelVCoordX.setEnabled(false);
+				labelVCoordY.setEnabled(false);
+				labelVCoordZ.setEnabled(false);
+				fieldVCoordX.setEnabled(false);
+				fieldVCoordY.setEnabled(false);
+				fieldVCoordZ.setEnabled(false);
 
-			double dx = (l/sub);
+				idList.add(v.getId());
 
-			for (int j = 1; j <= sub; j++) {
-
-				// Creates the vertices of the rectangles
-				LinkedList<Vertex> vList = new LinkedList<Vertex>();
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				IPoint3d P1, P2;
-				Vertex A1, A2;
-
-				P1 = new IPoint3d(x + (dx) * (j - 1), y, z);
-				P2 = new IPoint3d(P1.getX() + dx, y, z);
-
-				A1 = dataStructure.getVertex(P1);
-				vList.add(A1);
-
+				IPoint3d P2 = new IPoint3d(v.getCoords().getX() + span, v.getCoords().getY(), 
+						v.getCoords().getZ());
 				opMV.addVertex(P2);
-				A2 = dataStructure.getVerticesList().getLast();
-				vList.add(A2);
+				opME.addEdge(v, dataStructure.getVerticesList().getLast());
 
-				// Create the edges of the rectangles
-				opME.addEdge(vList.get(0), vList.get(1));
+				idList.add(dataStructure.getVerticesList().getLast().getId());
+
+			} else {
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				EulerOperatorME opME = new EulerOperatorME(dataStructure);
+				Vertex v1 = dataStructure.getVertex(idList.getLast());
+				IPoint3d P2 = new IPoint3d(v1.getCoords().getX() + span, v1.getCoords().getY(), 
+						v1.getCoords().getZ());
+				opMV.addVertex(P2);
+				opME.addEdge(v, dataStructure.getVerticesList().getLast());
+
+				idList.add(dataStructure.getVerticesList().getLast().getId());
 			}
+
 			controller.setDataStructure(dataStructure);
 			da.recompose();
 			da.display();
+
+
 		}
 	}
 
 	/**
-	 * Clears and repaints all fields.
+	 * This method creates the new beam.
 	 */
-	private void repaintAll() {
-		fieldVCoordX.setText("0.0");
-		fieldVCoordY.setText("0.0");
-		fieldVCoordZ.setText("0.0");
+	private void create() {
+		if (idList.size() > 0) {
+			v = dataStructure.getVertex(idList.getLast());
+		} else {
+			labelVCoordX.setEnabled(false);
+			labelVCoordY.setEnabled(false);
+			labelVCoordZ.setEnabled(false);
+			fieldVCoordX.setEnabled(false);
+			fieldVCoordY.setEnabled(false);
+			fieldVCoordZ.setEnabled(false);
 
-		fieldVCoordX.repaint();
-		fieldVCoordY.repaint();
-		fieldVCoordZ.repaint();
+			idList.add(v.getId());
+		}
 
-		fieldSubdivisions.setText("1");
+		double dx = (l/sub);
 
-		fieldSubdivisions.repaint();
+		for (int j = 1; j <= sub; j++) {
 
-		fieldLength.setText("0.0");
+			// Creates the vertices of the rectangles
+			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+			EulerOperatorME opME = new EulerOperatorME(dataStructure);
+			IPoint3d P1, P2;
+			Vertex A1, A2;
 
-		fieldLength.repaint();
+			P1 = new IPoint3d(v.getCoords().getX() + (dx) * (j - 1), v.getCoords().getY()
+					, v.getCoords().getZ());
+			P2 = new IPoint3d(P1.getX() + dx, y, z);
 
+			A1 = dataStructure.getVertex(P1);
+
+			opMV.addVertex(P2);
+			A2 = dataStructure.getVerticesList().getLast();
+			idList.add(A2.getId());
+
+			// Create the edges of the rectangles
+			opME.addEdge(A1, A2);
+		}
+		controller.setDataStructure(dataStructure);
 		da.recompose();
 		da.display();
-	}
-
-	/**
-	 * Clears the initial variables.
-	 */
-	private void clearAll() {
-		vCoords = null;
-		v = null;
 	}
 
 } // end of this class

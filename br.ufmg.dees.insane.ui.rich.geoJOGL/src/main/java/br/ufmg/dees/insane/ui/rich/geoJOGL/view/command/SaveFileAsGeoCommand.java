@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.FramedStaticLinearInternalInterfaceGeoJOGL;
@@ -75,103 +76,105 @@ public class SaveFileAsGeoCommand implements Command {
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
-		this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
-		if (this.parent instanceof GeneralInternalInterfaceGeoJOGL) {
-			if (((IViewJOGL) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
-				validFile = false;
-				while (!validFile) {
-					// fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
-					// this.parent).getView().getViewState().getPath()));
-					fileChooser.setDialogTitle(bundle.getString("cmdSaveAsTitle"));
-					int retVal = fileChooser.showSaveDialog(parent);
-					if (retVal == JFileChooser.APPROVE_OPTION) {
-						// Getting the file name
-						String s = fileChooser.getSelectedFile().getName();
-						// Getting the file extension
-						String ext = new String();
-						int i = s.lastIndexOf('.');
-						if (i > 0 && i < s.length() - 1) {
-							ext = s.substring(i + 1).toLowerCase();
-						}
-						// Comparing the extension
-						if (!ext.equals("igeo")) {
-							s = s + ".igeo";
-							File file = fileChooser.getSelectedFile();
-							// Changing the file in case of no good extensions
-							fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
-						}
-						// Checks if the file exists
-						if (fileChooser.getSelectedFile().exists()) {
-							if (((GeneralInternalInterfaceGeoJOGL) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
-								validFile = true;
-							} else {
-								int value = 10;
-								value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-								if (value == JOptionPane.YES_OPTION) {
+		if (ModelList.getModelList().containsKey(this.parent.getView().getControllerJOGL().getDataStructure().getId())) {
+			bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
+			this.parent = ((InternalInterface) (((InsaneInterface) parent.getOwner()).getDesktop()).getSelectedFrame());
+			if (this.parent instanceof GeneralInternalInterfaceGeoJOGL) {
+				if (((IViewJOGL) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
+					validFile = false;
+					while (!validFile) {
+						// fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
+						// this.parent).getView().getViewState().getPath()));
+						fileChooser.setDialogTitle(bundle.getString("cmdSaveAsTitle"));
+						int retVal = fileChooser.showSaveDialog(parent);
+						if (retVal == JFileChooser.APPROVE_OPTION) {
+							// Getting the file name
+							String s = fileChooser.getSelectedFile().getName();
+							// Getting the file extension
+							String ext = new String();
+							int i = s.lastIndexOf('.');
+							if (i > 0 && i < s.length() - 1) {
+								ext = s.substring(i + 1).toLowerCase();
+							}
+							// Comparing the extension
+							if (!ext.equals("igeo")) {
+								s = s + ".igeo";
+								File file = fileChooser.getSelectedFile();
+								// Changing the file in case of no good extensions
+								fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+							}
+							// Checks if the file exists
+							if (fileChooser.getSelectedFile().exists()) {
+								if (((GeneralInternalInterfaceGeoJOGL) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
 									validFile = true;
+								} else {
+									int value = 10;
+									value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+									if (value == JOptionPane.YES_OPTION) {
+										validFile = true;
+									}
 								}
+							} else {
+								validFile = true;
 							}
 						} else {
-							validFile = true;
+							return;
 						}
-					} else {
-						return;
 					}
+					String modelName = fileChooser.getSelectedFile().getName();
+					String path = fileChooser.getSelectedFile().getPath();
+					((GeneralInternalInterfaceGeoJOGL) this.parent).setModelName(modelName);
+					((GeneralInternalInterfaceGeoJOGL) this.parent).setPath(path);
+					save();
 				}
-				String modelName = fileChooser.getSelectedFile().getName();
-				String path = fileChooser.getSelectedFile().getPath();
-				((GeneralInternalInterfaceGeoJOGL) this.parent).setModelName(modelName);
-				((GeneralInternalInterfaceGeoJOGL) this.parent).setPath(path);
-				save();
-			}
-		} if (this.parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
-			if (((IViewJOGL) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
-				validFile = false;
-				while (!validFile) {
-					// fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
-					// this.parent).getView().getViewState().getPath()));
-					fileChooser.setDialogTitle(bundle.getString("cmdSaveAsTitle"));
-					int retVal = fileChooser.showSaveDialog(parent);
-					if (retVal == JFileChooser.APPROVE_OPTION) {
-						// Getting the file name
-						String s = fileChooser.getSelectedFile().getName();
-						// Getting the file extension
-						String ext = new String();
-						int i = s.lastIndexOf('.');
-						if (i > 0 && i < s.length() - 1) {
-							ext = s.substring(i + 1).toLowerCase();
-						}
-						// Comparing the extension
-						if (!ext.equals("igeo")) {
-							s = s + ".igeo";
-							File file = fileChooser.getSelectedFile();
-							// Changing the file in case of no good extensions
-							fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
-						}
-						// Checks if the file exists
-						if (fileChooser.getSelectedFile().exists()) {
-							if (((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
-								validFile = true;
-							} else {
-								int value = 10;
-								value = JOptionPane.showConfirmDialog(parent, bundle.getString("cmdSaveAsWarning1") + fileChooser.getSelectedFile().getPath() + bundle.getString("cmdSaveAsWarning2") + bundle.getString("cmdSaveAsWarning3"), bundle.getString("cmdSaveAsWarning"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-								if (value == JOptionPane.YES_OPTION) {
+			} if (this.parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
+				if (((IViewJOGL) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
+					validFile = false;
+					while (!validFile) {
+						// fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
+						// this.parent).getView().getViewState().getPath()));
+						fileChooser.setDialogTitle(bundle.getString("cmdSaveAsTitle"));
+						int retVal = fileChooser.showSaveDialog(parent);
+						if (retVal == JFileChooser.APPROVE_OPTION) {
+							// Getting the file name
+							String s = fileChooser.getSelectedFile().getName();
+							// Getting the file extension
+							String ext = new String();
+							int i = s.lastIndexOf('.');
+							if (i > 0 && i < s.length() - 1) {
+								ext = s.substring(i + 1).toLowerCase();
+							}
+							// Comparing the extension
+							if (!ext.equals("igeo")) {
+								s = s + ".igeo";
+								File file = fileChooser.getSelectedFile();
+								// Changing the file in case of no good extensions
+								fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+							}
+							// Checks if the file exists
+							if (fileChooser.getSelectedFile().exists()) {
+								if (((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
 									validFile = true;
+								} else {
+									int value = 10;
+									value = JOptionPane.showConfirmDialog(parent, bundle.getString("cmdSaveAsWarning1") + fileChooser.getSelectedFile().getPath() + bundle.getString("cmdSaveAsWarning2") + bundle.getString("cmdSaveAsWarning3"), bundle.getString("cmdSaveAsWarning"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+									if (value == JOptionPane.YES_OPTION) {
+										validFile = true;
+									}
 								}
+							} else {
+								validFile = true;
 							}
 						} else {
-							validFile = true;
+							return;
 						}
-					} else {
-						return;
 					}
+					String modelName = fileChooser.getSelectedFile().getName();
+					String path = fileChooser.getSelectedFile().getPath();
+					((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).setModelName(modelName);
+					((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).setPath(path);
+					save();
 				}
-				String modelName = fileChooser.getSelectedFile().getName();
-				String path = fileChooser.getSelectedFile().getPath();
-				((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).setModelName(modelName);
-				((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).setPath(path);
-				save();
 			}
 		}
 	}
@@ -188,7 +191,7 @@ public class SaveFileAsGeoCommand implements Command {
 				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure();
 				GeoJOGLViewState viewState = (GeoJOGLViewState) ((IViewJOGL) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getViewStateJOGL();
 				GeoJOGLFile file = new GeoJOGLFile(dataStructure, viewState);
-				
+
 				stream.writeObject(file);
 				serialStream.flush();
 				JOptionPane.showMessageDialog(parent, bundle.getString("cmdSaveAsSavedFile"), "Info", 2);
@@ -204,7 +207,7 @@ public class SaveFileAsGeoCommand implements Command {
 				HalfEdgeDataStructure dataStructure = ((IViewJOGL) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure();
 				GeoJOGLViewState viewState = (GeoJOGLViewState) ((IViewJOGL) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getViewStateJOGL();
 				GeoJOGLFile file = new GeoJOGLFile(dataStructure, viewState);
-				
+
 				stream.writeObject(file);
 				serialStream.flush();
 

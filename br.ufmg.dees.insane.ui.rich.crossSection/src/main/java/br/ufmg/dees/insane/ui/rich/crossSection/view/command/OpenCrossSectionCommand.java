@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.crossSection.view.command;
 
+import java.awt.Dialog;
+
 import javax.swing.JFileChooser;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
@@ -44,6 +46,7 @@ public class OpenCrossSectionCommand implements Command {
 	private final InsaneInterface owner;
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("ipp", "INSANE-POSTP Files");
+	private Dialog dlg;
 	
 
 	/**
@@ -53,6 +56,17 @@ public class OpenCrossSectionCommand implements Command {
 	public OpenCrossSectionCommand(InsaneInterface parent) {
 		this.owner = parent;
 		fileChooser.setFileFilter(filter);
+		dlg = null;
+	}
+	
+	/**
+	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
+	 * @param parent The JFrame parent.
+	 */
+	public OpenCrossSectionCommand(InsaneInterface parent, Dialog dlg) {
+		this.owner = parent;
+		fileChooser.setFileFilter(filter);
+		this.dlg = dlg;
 	}
 
 	/**
@@ -63,6 +77,9 @@ public class OpenCrossSectionCommand implements Command {
 		owner.addInternalFrame(new InternalInterfaceCrossSection());
 		owner.getItemSave().setVisible(true);
 		owner.getItemSaveAs().setVisible(true);
+		if (dlg != null) {
+			dlg.dispose();
+		}
 	}
 
 	/**

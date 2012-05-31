@@ -28,9 +28,13 @@ package br.ufmg.dees.insane.ui.rich.geoJOGL;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.FocusEvent;
+import java.awt.event.FocusListener;
 import java.awt.event.KeyEvent;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
@@ -86,9 +90,7 @@ import br.ufmg.dees.insane.commons.command.JoinEdgesCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.ListElementsCommand;
 import br.ufmg.dees.insane.commons.command.MirrorObjectCommand;
-import br.ufmg.dees.insane.commons.command.MoveEdgeCommand;
 import br.ufmg.dees.insane.commons.command.MoveObjectsCommand;
-import br.ufmg.dees.insane.commons.command.MoveVertexCommand;
 import br.ufmg.dees.insane.commons.command.ObjectsInfoCommand;
 import br.ufmg.dees.insane.commons.command.OffsetObjectCommand;
 import br.ufmg.dees.insane.commons.command.RedrawCommandJOGL;
@@ -151,10 +153,11 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private InsaneProperties 	properties				= new InsaneProperties();
 	private JPanel 				drawArea				= new JPanel();
 	private ArrayList<Command> 	undoList				= new ArrayList<Command>();
-	
+
 	private NumberFormat 		numberFormat;
-	
+
 	private static DecimalField	dcfAngIncr				= new DecimalField();
+	private DecimalField        zLockField              = new DecimalField(); 
 
 	// File Commands
 	private Command				cmdOpen					=  new OpenFrameGeoCommand(this);
@@ -162,7 +165,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private Command				cmdSaveFileAs			=  new SaveFileAsGeoCommand(this);
 	private Command				cmdClose				=  new CloseFrameGeoCommand(this);
 	private Command				cmdExit  				=  new ExitGeoFrameCommand(this);
-	//private Command				cmdNewModel 		= new NewJOGLFrameModelCommand((InsaneInterface) this.getOwner());
 
 	// View Commands
 	private Command				cmdPan					= new SetMoveMouseCommandJOGL(this);
@@ -195,8 +197,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private Command 			cmdDelete 				= new RemoveObjectsCommand(this, false);
 	private Command				cmdDistance				= new ShowDistanceBetweenVerticesCommand(this);
 	private Command				cmdOffset				= new OffsetObjectCommand(this);
-	private Command				cmdMoveEdge				= new MoveEdgeCommand(this);
-	private Command				cmdMoveVertex			= new MoveVertexCommand(this);
 	private Command				cmdBreakAt				= new BreakEdgeUsingVertexCommand(this);
 	private Command				cmdBreakRelative		= new BreakEdgeRelativeCommand(this);
 	private Command				cmdBreakAtLineInters	= new BreakEdgeAtIntersectionCommand(this);
@@ -212,7 +212,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private Command				cmdDrawCubicCurve		= new DrawCubicCommand(this, false);
 	private Command				cmdDrawCircle			= new DrawCircleCommand(this, false);
 	private Command				cmdDrawArc				= new DrawArcCommand(this, false);
-	
+
 	// Settings Commands
 	private Command				cmdSettings				= new SettingsCommand(this, false);
 	private Command				cmdDrawingAreaSettings	= new DrawingAreaSetttingsCommand(this);
@@ -247,16 +247,16 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private Command             cmdDrawFSphericalDome   = new DrawFrameSphericalDomeCommand(this);
 	private Command             cmdDrawFCyShell         = new DrawFrameCylindricalShellCommand(this);
 
-	
+
 	// WorkPlane Command
-//	private Command 			cmdWorkPlane; 			//= new SetWorkPlaneCommand(this);
+	//	private Command 			cmdWorkPlane; 			//= new SetWorkPlaneCommand(this);
 
 	// Help Command
-//	private Command 			cmdOpenHelp; 			//= new OpenHelpCommand();
+	//	private Command 			cmdOpenHelp; 			//= new OpenHelpCommand();
 
-// ****************************************************************************
-// Menu Itens
-// ****************************************************************************
+	// ****************************************************************************
+	// Menu Itens
+	// ****************************************************************************
 
 	// Menu Modify
 	private static JMenu		menuModify				= new JMenu();
@@ -322,7 +322,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private static CmdMenu      itemDrawRHoweTruss      = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RectangularHoweTruss1.png")));
 	private static CmdMenu      itemDrawFSphericalDome  = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SphericalDome.gif")));
 	private static CmdMenu      itemDrawFCyShell        = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FrameCylindricalShell.gif")));
-	
+
 	// Menu Edit
 	private static JMenu		menuEdit				= new JMenu();
 	private static CmdMenu		itemUndo				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
@@ -371,9 +371,9 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private static CmdMenu		itemRotationY			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
 	private static CmdMenu		itemRotationZ			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
 
-// ****************************************************************************
-// ToolBars
-// ****************************************************************************
+	// ****************************************************************************
+	// ToolBars
+	// ****************************************************************************
 
 	// ToolBar File
 	private static JToolBar		fileToolBar				= new JToolBar();
@@ -461,14 +461,14 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 
 	// ToolBar WorkPlane
 	private static JToolBar		workPlaneToolBar		= new JToolBar();
-//	private static CmdButton	btnWorkPlane			= new CmdButton("Plano XY - Z = 0.00");
+	//	private static CmdButton	btnWorkPlane			= new CmdButton("Plano XY - Z = 0.00");
 
 	// ToolBar Show
 	private static JToolBar		showElemToolBar			= new JToolBar();
 	private static CmdButton 	btnShowSelected 	    = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
 	private static CmdButton 	btnShowAll         		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
 	private static CmdButton 	btnHideSelected    		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
-	
+
 	//ToolBar BuildedUp Structures
 	private static JToolBar     buildUpStructures       = new JToolBar();
 	private static CmdButton    btnPlaneFrame           = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame.gif"))); 
@@ -481,11 +481,11 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private static CmdButton    btnRHoweTruss           = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RectangularHoweTruss1.png")));
 	private static CmdButton    btnFSphericalDome       = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SphericalDome.gif")));
 	private static CmdButton    btnFCylindricalShell    = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FrameCylindricalShell.gif")));
-	
-//	private static CmdButton cut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
-//	private static CmdButton copy = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
-//	private static CmdButton paste = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
-	
+
+	//	private static CmdButton cut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
+	//	private static CmdButton copy = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
+	//	private static CmdButton paste = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
+
 	/**
 	 * The constructor.
 	 */
@@ -513,39 +513,39 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 
 			public void internalFrameOpened(InternalFrameEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
 
 			public void internalFrameClosing(InternalFrameEvent e) {
 				cmdClose.execute();			
-				
+
 			}
 
 			public void internalFrameClosed(InternalFrameEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
 
 			public void internalFrameIconified(InternalFrameEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
 
 			public void internalFrameDeiconified(InternalFrameEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
 
 			public void internalFrameActivated(InternalFrameEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
 
 			public void internalFrameDeactivated(InternalFrameEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-					 
+
 		});
 		this.getContentPane().setLayout(new BorderLayout());
 
@@ -555,41 +555,41 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		this.getContentPane().add(drawArea, BorderLayout.CENTER);
 		this.addInternalFrameListener(this);
 		this.setInitialInterface();
-		
+
 		((GeoJOGLPrepController) ((GeoJOGLView) this.view).getControllerJOGL()).init();
 		((GeoJOGLView) this.view).getViewStateJOGL().setLimits(((GeoJOGLView) this.view).getViewStateJOGL().getWidth(), ((GeoJOGLView) this.view).getViewStateJOGL().getHeight(), ((GeoJOGLView) this.view).getViewStateJOGL().getWidth() * 9);
-		
+
 		double[] initialLimits = new double[6];
-		
+
 		initialLimits[0] =  (((GeoJOGLView) this.view).getViewStateJOGL().getLimits())[0];
 		initialLimits[1] =  (((GeoJOGLView) this.view).getViewStateJOGL().getLimits())[1];
 		initialLimits[2] =  (((GeoJOGLView) this.view).getViewStateJOGL().getLimits())[2];
 		initialLimits[3] =  (((GeoJOGLView) this.view).getViewStateJOGL().getLimits())[3];
 		initialLimits[4] =  (((GeoJOGLView) this.view).getViewStateJOGL().getLimits())[4];
 		initialLimits[5] =  (((GeoJOGLView) this.view).getViewStateJOGL().getLimits())[5];
-		
+
 		((GeoJOGLView) this.view).getViewStateJOGL().setFirstLimits(initialLimits);		
-				
+
 		((GeoJOGLView) this.view).getViewStateJOGL().getPreviousLimits().add(initialLimits); 
-		
+
 		((GeoJOGLView) this.view).getDrawingAreaJOGL().setView((GeoJOGLView) view);
 		((GeoJOGLView) this.view).getDrawingAreaJOGL().setLimits(((GeoJOGLView) this.view).getViewStateJOGL().getWidth(), ((GeoJOGLView) this.view).getViewStateJOGL().getHeight(), ((GeoJOGLView) this.view).getViewStateJOGL().getWidth() * 2);
-		
+
 		((GeoJOGLView) this.view).getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
 		((GeoJOGLView) this.view).getDrawingAreaJOGL().setWheelMousePressedCommand(new SetMoveWheelCommandJOGL(this));
 		//((GeoJOGLView) this.view).getDrawingAreaJOGL().setGridOn(true);
 		//((GeoJOGLView) this.view).getDrawingAreaJOGL().setSnapOn(true);
 		((GeoJOGLView) this.view).getControllerJOGL().setVertices(this.view.getControllerJOGL().getDataStructure().getVerticesList());
-		
+
 	}
 
 	public HalfEdgeDataStructure getModel() {	
-		
+
 		HalfEdgeDataStructure dataStructure;
 		dataStructure = ((ControllerJOGL) ((IViewJOGL) this.getView()).getControllerJOGL()).getDataStructure();
 		return dataStructure;
 	}
-	
+
 	/**
 	 * Sets the Geometry Model to this Internal Interface.
 	 * @param dataStructure the half-edge data structure
@@ -600,7 +600,7 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		((GeoJOGLView) this.view).getControllerJOGL().init();
 		((GeoJOGLView) this.view).getControllerJOGL().compose();
 	}
-	
+
 	/** {@inheritDoc} */
 	public int getModule() {
 		return InsaneConstants.MODULE_GEOMETRY;
@@ -659,29 +659,19 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 
 	/** Makes the File menu with its components. */
 	private void setMenuFile() {
-		
+
 		InsaneInterface frame = (InsaneInterface) this.getOwner();
-		
+
 		//Menu file
 		frame.getItemSave().setCommand(cmdSaveFile);
 		frame.getItemSaveAs().setCommand(cmdSaveFileAs);
 		frame.getItemClose().setCommand(cmdClose);
 		frame.getItemExit().setCommand(cmdExit);
-		frame.getItemLoadFemBinFiles().setVisible(false);
-		frame.getitemLearnSolutionXMLFiles().setVisible(false);
-		frame.getItemFemBinaryFiles().setVisible(false);
-		frame.getItemPostpXMLFiles().setVisible(false);
-		frame.getItemGfemXMLFiles().setVisible(false);
-		frame.getItemImportSettings().setVisible(false);
-		frame.getItemPostpModelList().setVisible(false);
-		frame.getMenuLoad().setVisible(false);
-		
+
 		//Menu File-Open
 		frame.getItemOpen().setCommand(null);
 		frame.getItemOpenGeometry().setCommand(cmdOpen);
 		frame.getItemOpenMesh().setCommand(null);
-		frame.getItemOpenSolution().setVisible(false);
-		frame.getItemOpenCrossSection().setVisible(false);
 	}
 
 	/** {@inheritDoc} */
@@ -774,14 +764,14 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 
 		itemColors.setText(bundle.getString("uiColors"));
 		btnColors.setToolTipText(bundle.getString("uiColors"));
-		
+
 		itemLockZ.setText("Lock Z");
 		btnLockZ.setToolTipText("Lock Z");
 
 		// Menu Draw
 		menuDraw.setText(bundle.getString("uiMnuDraw"));
 		drawToolBar.setName(bundle.getString("uiDrawToolBar"));
-		
+
 		buildUpStructures.setName(bundle.getString("uiBuildUpStructures"));
 
 		itemDrawVertex.setText(bundle.getString("uiVertex"));
@@ -873,13 +863,13 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 
 		itemPan.setText(bundle.getString("uiPan"));
 		btnPan.setToolTipText(bundle.getString("uiPan"));
-		
+
 		itemViewScale.setText(bundle.getString("uiViewScale"));
 		btnScale.setToolTipText(bundle.getString("uiViewScale"));
-		
+
 		itemSpin.setText(bundle.getString("uiViewSpin"));
 		btnSpin.setToolTipText(bundle.getString("uiViewSpin"));
-		
+
 		itemRotation.setText(bundle.getString("uiViewRotation"));
 		btnRotation.setToolTipText(bundle.getString("uiViewRotation"));
 
@@ -916,1044 +906,1085 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 
 		itemShowSelected.setText(bundle.getString("uiShowSelected"));
 		btnShowSelected.setToolTipText(bundle.getString("uiShowSelected"));
-		
+
 		itemHideSelected.setText(bundle.getString("uiHideSelected"));
 		btnHideSelected.setToolTipText(bundle.getString("uiHideSelected"));
-		
+
 		itemShowAll.setText(bundle.getString("uiShowAll"));
 		btnShowAll.setToolTipText(bundle.getString("uiShowAll"));
 
 		// Work Plane ToolBar
 		workPlaneToolBar.setName(bundle.getString("uiWorkPlaneToolBar"));
-		
+
 		// Builded-Up Structures ToolBar	
 		itemDrawBeam.setText(bundle.getString("uiBeam"));
 		btnBeam.setToolTipText(bundle.getString("uiBeam"));
-		
+
 		itemDrawPFrame.setText(bundle.getString("uiPFrame"));
 		btnPlaneFrame.setToolTipText(bundle.getString("uiPFrame"));
-		
+
 		itemDrawSpaceFrame.setText(bundle.getString("uiSFrame"));
 		btnSpaceFrame.setToolTipText(bundle.getString("uiSFrame"));
-		
+
 		itemDrawPrattTruss.setText(bundle.getString("uiPTruss"));
 		btnPrattTruss.setToolTipText(bundle.getString("uiPTruss"));
-		
+
 		itemDrawRPrattTruss.setText(bundle.getString("uiRPTruss"));
 		btnRPrattTruss.setToolTipText(bundle.getString("uiRPTruss"));
-		
+
 		itemDrawHoweTruss.setText(bundle.getString("uiHTruss"));
 		btnHoweTruss.setToolTipText(bundle.getString("uiHTruss"));
-		
+
 		itemDrawRHoweTruss.setText(bundle.getString("uiRHTruss"));
 		btnRHoweTruss.setToolTipText(bundle.getString("uiRHTruss"));
-		
+
 		itemDrawGrid.setText(bundle.getString("uiGrid"));
 		btnGrid.setToolTipText(bundle.getString("uiGrid"));
-		
+
 		itemDrawFSphericalDome.setText(bundle.getString("uiFSphericalD"));
 		btnFSphericalDome.setToolTipText(bundle.getString("uiFSphericalD"));
-		
+
 		itemDrawFCyShell.setText(bundle.getString("uiFCylindricalShell"));
 		btnFCylindricalShell.setToolTipText(bundle.getString("uiFCylindricalShell"));
-				
+
 	}
-	
+
 	// ****************************************************************************
 	// Menus
 	// ****************************************************************************
 
-		/** 
-		 * Makes the Models menu with its components. 
-		 * @return menuInquiry
-		 */
-		private JMenu getMenuInquiry() {
-			menuInquiry.removeAll();
-			menuInquiry.setMnemonic(KeyEvent.VK_T);
-
-			menuInquiry.add(itemDist);
-			itemDist.removeListeners();
-			itemDist.setCommand(cmdDistance);
-			itemDist.addActionListener(this);
-			itemDist.setMnemonic(KeyEvent.VK_D);
-			
-			menuInquiry.add(itemObjectInfo);
-			itemObjectInfo.removeListeners();
-			itemObjectInfo.setCommand(cmdObjectsInfo);
-			itemObjectInfo.addActionListener(this);
-			itemObjectInfo.setMnemonic(KeyEvent.VK_I);
-
-			menuInquiry.add(itemListElements);
-			itemListElements.removeListeners();
-			itemListElements.setCommand(cmdListElements);
-			itemListElements.addActionListener(this);
-			itemListElements.setMnemonic(KeyEvent.VK_L);
-
-			return menuInquiry;
-		}
-
-		/** 
-		 * Makes the Break menu with its components. 
-		 * @return menuBreak
-		 */
-		private JMenu getMenuBreak() {
-			menuBreak.removeAll();
-			menuBreak.setMnemonic(KeyEvent.VK_T);
-
-			menuBreak.add(itemBreakAt);
-			itemBreakAt.removeListeners();
-			itemBreakAt.setCommand(cmdBreakAt);
-			itemBreakAt.addActionListener(this);
-
-			menuBreak.add(itemBreakRelative);
-			itemBreakRelative.removeListeners();
-			itemBreakRelative.setCommand(cmdBreakRelative);
-			itemBreakRelative.addActionListener(this);
-
-			menuBreak.add(itemBreakAtLineInters);
-			itemBreakAtLineInters.removeListeners();
-			itemBreakAtLineInters.setCommand(cmdBreakAtLineInters);
-			itemBreakAtLineInters.addActionListener(this);
-
-			return menuBreak;
-		}
-
-		/** 
-		 * Makes the Models menu with its components. 
-		 * @return menuModify
-		 */
-		private JMenu getMenuModify() {
-
-			menuModify.removeAll();
-			menuModify.setMnemonic(KeyEvent.VK_V);
-
-			menuModify.add(itemDelete);
-			itemDelete.removeListeners();
-			itemDelete.setCommand(cmdDelete);
-			itemDelete.addActionListener(this);
-			itemDelete.setAccelerator(KeyStroke.getKeyStroke("DELETE"));
-
-			menuModify.addSeparator();
-
-			menuModify.add(itemCopyObj);
-			itemCopyObj.removeListeners();
-			itemCopyObj.setCommand(cmdCopyObj);
-			itemCopyObj.addActionListener(this);
-
-			menuModify.add(itemOffset);
-			itemOffset.removeListeners();
-			itemOffset.setCommand(cmdOffset);
-			itemOffset.addActionListener(this);
-
-			menuModify.addSeparator();
-
-			menuModify.add(itemMoveObj);
-			itemMoveObj.removeListeners();
-			itemMoveObj.setCommand(cmdMoveObj);
-			itemMoveObj.addActionListener(this);
-			
-			menuModify.add(itemMoveVertex);
-			itemMoveVertex.removeListeners();
-			itemMoveVertex.setCommand(cmdMoveVertex);
-			itemMoveVertex.addActionListener(this);
-
-			menuModify.add(itemMoveEdge);
-			itemMoveEdge.removeListeners();
-			itemMoveEdge.setCommand(cmdMoveEdge);
-			itemMoveEdge.addActionListener(this);
-
-			menuModify.addSeparator();
-
-			menuModify.add(getMenuBreak());
-
-			menuModify.addSeparator();
-
-			menuModify.add(itemDivide);
-			itemDivide.removeListeners();
-			itemDivide.setCommand(cmdDivideFrames);
-			itemDivide.addActionListener(this);
-
-			menuModify.add(itemJoinFrames);
-			itemJoinFrames.removeListeners();
-			itemJoinFrames.setCommand(cmdJoinFrames);
-			itemJoinFrames.addActionListener(this);
-
-			menuModify.addSeparator();
-
-			menuModify.add(itemScale);
-			itemScale.removeListeners();
-			itemScale.setCommand(cmdScale);
-			itemScale.addActionListener(this);
-
-			menuModify.add(itemMirror);
-			itemMirror.removeListeners();
-			itemMirror.setCommand(cmdMirror);
-			itemMirror.addActionListener(this);
-
-			menuModify.add(itemRotate);
-			itemRotate.removeListeners();
-			itemRotate.setCommand(cmdRotate);
-			itemRotate.addActionListener(this);
-
-			menuModify.addSeparator();
-
-			menuModify.add(getMenuInquiry());
-
-			return menuModify;
-		}
-
-		/** 
-		 * Makes the Settings menu with its components. 
-		 * @return menuSettings
-		 */
-		private JMenu getMenuSettings() {
-			menuSettings.removeAll();
-			menuSettings.setMnemonic(KeyEvent.VK_S);
-
-			menuSettings.add(itemShowAxis);
-			itemShowAxis.removeListeners();
-			itemShowAxis.setCommand(cmdAxisSettings);
-			itemShowAxis.addActionListener(this);
-			itemShowAxis.setEnabled(true);
-
-			menuSettings.add(itemVEF);
-			itemVEF.removeListeners();
-			itemVEF.setCommand(cmdSettings);
-			itemVEF.addActionListener(this);
-
-			menuSettings.add(itemColors);
-			itemColors.removeListeners();
-			itemColors.setCommand(cmdColorsSettings);
-			itemColors.addActionListener(this);
-			
-			menuSettings.addSeparator();
-
-			menuSettings.add(itemLimits);
-			itemLimits.removeListeners();
-			itemLimits.setCommand(cmdDrawingAreaSettings);
-			itemLimits.addActionListener(this);
-
-			return menuSettings;
-		}
-
-		/** 
-		 * Makes the View menu with its components. 
-		 * @return menuView
-		 */
-		private JMenu getMenuView() {
-			menuView.removeAll();
-			menuView.setMnemonic(KeyEvent.VK_V);
-
-			menuView.add(itemRedraw);
-			itemRedraw.removeListeners();
-			itemRedraw.setCommand(cmdRedraw);
-			itemRedraw.addActionListener(this);
-			
-			menuView.add(itemWindow);
-			itemWindow.removeListeners();
-			itemWindow.setCommand(cmdZoom);
-			itemWindow.addActionListener(this);
-			
-			menuView.add(itemZoomIn);
-			itemZoomIn.removeListeners();
-			itemZoomIn.setCommand(cmdZoomIn);
-			itemZoomIn.addActionListener(this);
-			
-			menuView.add(itemZoomOut);
-			itemZoomOut.removeListeners();
-			itemZoomOut.setCommand(cmdZoomOut);
-			itemZoomOut.addActionListener(this);
-			
-			menuView.add(itemAll);
-			itemAll.removeListeners();
-			itemAll.setCommand(cmdZoomAll);
-			itemAll.addActionListener(this);
-
-			menuView.add(itemExtents);
-			itemExtents.removeListeners();
-			itemExtents.setCommand(cmdZoomFit);
-			itemExtents.addActionListener(this);
-
-			menuView.add(itemLastZoom);
-			itemLastZoom.removeListeners();
-			itemLastZoom.setCommand(cmdLastZoom);
-			itemLastZoom.addActionListener(this);
-			
-			menuView.addSeparator();
-
-			menuView.add(itemShowSelected);
-			itemShowSelected.removeListeners();
-			itemShowSelected.setCommand(cmdShowSelected);
-			itemShowSelected.addActionListener(this);
-
-			menuView.add(itemHideSelected);
-			itemHideSelected.removeListeners();
-			itemHideSelected.setCommand(cmdHideSelected);
-			itemHideSelected.addActionListener(this);
-
-			menuView.add(itemShowAll);
-			itemShowAll.removeListeners();
-			itemShowAll.setCommand(cmdShowAll);
-			itemShowAll.addActionListener(this);
-			
-			menuView.addSeparator();
-
-			menuView.add(itemXYPlan);
-			itemXYPlan.removeListeners();
-			itemXYPlan.setCommand(cmdSetPlanXY);
-			itemXYPlan.addActionListener(this);
-
-			menuView.add(itemXZPlan);
-			itemXZPlan.removeListeners();
-			itemXZPlan.setCommand(cmdSetPlanXZ);		
-			itemXZPlan.addActionListener(this);
-
-			menuView.add(itemYZPlan);
-			itemYZPlan.removeListeners();
-			itemYZPlan.setCommand(cmdSetPlanYZ);
-			itemYZPlan.addActionListener(this);
-
-			menuView.add(itemPerspectSE);
-			itemPerspectSE.removeListeners();
-			itemPerspectSE.setCommand(cmdPerspectiveSE);
-			itemPerspectSE.addActionListener(this);
-
-			menuView.add(itemPerspectSW);
-			itemPerspectSW.removeListeners();
-			itemPerspectSW.setCommand(cmdPerspectiveSW);
-			itemPerspectSW.addActionListener(this);
-
-			menuView.addSeparator();
-
-			menuView.add(itemRotationX);
-			itemRotationX.removeListeners();
-			itemRotationX.setCommand(cmdRotationX);
-			itemRotationX.addActionListener(this);
-
-			menuView.add(itemRotationY);
-			itemRotationY.removeListeners();
-			itemRotationY.setCommand(cmdRotationY);
-			itemRotationY.addActionListener(this);
-
-			menuView.add(itemRotationZ);
-			itemRotationZ.removeListeners();
-			itemRotationZ.setCommand(cmdRotationZ);
-			itemRotationZ.addActionListener(this);
-			
-			menuView.add(itemPan);
-			itemPan.removeListeners();
-			itemPan.setCommand(cmdPan);
-			itemPan.addActionListener(this);
-			itemPan.setEnabled(true);
-
-			menuView.add(itemRotation);
-			itemRotation.removeListeners();
-			itemRotation.setCommand(setRotationMouseCmd);
-			itemRotation.addActionListener(this);
-			
-			return menuView;
-		}
-
-		/** 
-		 * Makes the Draw menu with its components. 
-		 * @return menuDraw
-		 */
-		private JMenu getMenuDraw() {
-			menuDraw.removeAll();
-			menuDraw.setMnemonic(KeyEvent.VK_D);
-
-			menuDraw.add(itemDrawVertex);
-			itemDrawVertex.removeListeners();
-			itemDrawVertex.setCommand(cmdDrawVertex);
-			itemDrawVertex.addActionListener(this);
-			itemDrawVertex.setAccelerator(KeyStroke.getKeyStroke("V"));
-
-			menuDraw.add(itemDrawEdge);
-			itemDrawEdge.removeListeners();
-			itemDrawEdge.setCommand(cmdDrawEdge);
-			itemDrawEdge.addActionListener(this);
-			itemDrawEdge.setAccelerator(KeyStroke.getKeyStroke("E"));
-
-			menuDraw.add(itemMultiline);
-			itemMultiline.removeListeners();
-			itemMultiline.setCommand(cmdDrawMultiline);
-			itemMultiline.addActionListener(this);
-			itemMultiline.setAccelerator(KeyStroke.getKeyStroke("M"));
-			
-			menuDraw.addSeparator();
-
-			menuDraw.add(itemDrawArc);
-			itemDrawArc.removeListeners();
-			itemDrawArc.setCommand(cmdDrawArc);
-			itemDrawArc.addActionListener(this);
-			itemDrawArc.setAccelerator(KeyStroke.getKeyStroke("A"));
-			
-			menuDraw.add(itemQuad);
-			itemQuad.removeListeners();
-			itemQuad.setCommand(cmdDrawQuadCurve);
-			itemQuad.addActionListener(this);
-			itemQuad.setAccelerator(KeyStroke.getKeyStroke("Q"));
-
-			menuDraw.add(itemCubic);
-			itemCubic.removeListeners();
-			itemCubic.setCommand(cmdDrawCubicCurve);
-			itemCubic.addActionListener(this);
-			itemCubic.setAccelerator(KeyStroke.getKeyStroke("B"));
-			
-			menuDraw.add(itemDrawCircle);
-			itemDrawCircle.removeListeners();
-			itemDrawCircle.setCommand(cmdDrawCircle);
-			itemDrawCircle.addActionListener(this);
-			itemDrawCircle.setAccelerator(KeyStroke.getKeyStroke("C"));
-
-			menuDraw.add(itemRectangle);
-			itemRectangle.removeListeners();
-			itemRectangle.setCommand(cmdDrawRectangle);
-			itemRectangle.addActionListener(this);
-			itemRectangle.setAccelerator(KeyStroke.getKeyStroke("T"));
-			
-			menuDraw.addSeparator();
-			
-			menuDraw.add(itemDrawBeam);
-			itemDrawBeam.removeListeners();
-			itemDrawBeam.setCommand(cmdDrawBeam);
-			itemDrawBeam.addActionListener(this);
-			
-			menuDraw.add(itemDrawPFrame);
-			itemDrawPFrame.removeListeners();
-			itemDrawPFrame.setCommand(cmdDrawSpaceFrame);
-			itemDrawPFrame.addActionListener(this);
-			
-			menuDraw.add(itemDrawSpaceFrame);
-			itemDrawSpaceFrame.removeListeners();
-			itemDrawSpaceFrame.setCommand(cmdDrawSpaceFrame);
-			itemDrawSpaceFrame.addActionListener(this);
-			
-			menuDraw.add(itemDrawPrattTruss);
-			itemDrawPrattTruss.removeListeners();
-			itemDrawPrattTruss.setCommand(cmdDrawPrattTruss);
-			itemDrawPrattTruss.addActionListener(this);
-			
-			menuDraw.add(itemDrawRPrattTruss);
-			itemDrawRPrattTruss.removeListeners();
-			itemDrawRPrattTruss.setCommand(cmdDrawRPrattTruss);
-			itemDrawRPrattTruss.addActionListener(this);
-			
-			menuDraw.add(itemDrawHoweTruss);
-			itemDrawHoweTruss.removeListeners();
-			itemDrawHoweTruss.setCommand(cmdDrawHoweTruss);
-			itemDrawHoweTruss.addActionListener(this);
-			
-			menuDraw.add(itemDrawRHoweTruss);
-			itemDrawRHoweTruss.removeListeners();
-			itemDrawRHoweTruss.setCommand(cmdDrawRHoweTruss);
-			itemDrawRHoweTruss.addActionListener(this);
-			
-			menuDraw.add(itemDrawGrid);
-			itemDrawGrid.removeListeners();
-			itemDrawGrid.setCommand(cmdDrawGrid);
-			itemDrawGrid.addActionListener(this);
-			
-			menuDraw.add(itemDrawFSphericalDome);
-			itemDrawFSphericalDome.removeListeners();
-			itemDrawFSphericalDome.setCommand(cmdDrawFSphericalDome);
-			itemDrawFSphericalDome.addActionListener(this);
-			
-			menuDraw.add(itemDrawFCyShell);
-			itemDrawFCyShell.removeListeners();
-			itemDrawFCyShell.setCommand(cmdDrawFCyShell);
-			itemDrawFCyShell.addActionListener(this);		
-			
-			return menuDraw;
-		}
-
-		/** 
-		 * Makes the Select menu. 
-		 * @return menuSelect
-		 */
-		private JMenu getMenuSelect() {
-			menuSelect.removeAll();
-			menuSelect.setMnemonic(KeyEvent.VK_S);
-
-			menuSelect.add(itemSelect);
-			itemSelect.removeListeners();
-			itemSelect.setCommand(cmdSelectObj);
-			itemSelect.addActionListener(this);
-			itemSelect.setAccelerator(KeyStroke.getKeyStroke("F2"));
-						
-			menuSelect.add(itemSelectByLine);
-			itemSelectByLine.removeListeners();
-			itemSelectByLine.setCommand(cmdSelectByLine);
-			itemSelectByLine.addActionListener(this);
-			itemSelectByLine.setAccelerator(KeyStroke.getKeyStroke("F3"));
-
-			menuSelect.add(itemSelectByWindow);
-			itemSelectByWindow.removeListeners();
-			itemSelectByWindow.setCommand(cmdSelectByWindow);
-			itemSelectByWindow.addActionListener(this);
-			itemSelectByWindow.setAccelerator(KeyStroke.getKeyStroke("F4"));
-			
-			menuSelect.add(itemSelectByName);
-			itemSelectByName.removeListeners();
-			itemSelectByName.setCommand(cmdSelectByName);
-			itemSelectByName.addActionListener(this);
-						
-			menuSelect.addSeparator();
-
-			menuSelect.add(itemSelAllVertex);
-			itemSelAllVertex.removeListeners();
-			itemSelAllVertex.setCommand(cmdSelectAllVertex);
-			itemSelAllVertex.addActionListener(this);
-			itemSelAllVertex.setAccelerator(KeyStroke.getKeyStroke("F5"));
-			
-			menuSelect.add(itemSelAllEdges);
-			itemSelAllEdges.removeListeners();
-			itemSelAllEdges.setCommand(cmdSelectAllEdges);
-			itemSelAllEdges.addActionListener(this);
-			itemSelAllEdges.setAccelerator(KeyStroke.getKeyStroke("F6"));
-			
-			menuSelect.addSeparator();
-
-			menuSelect.add(itemSelectAll);
-			itemSelectAll.removeListeners();
-			itemSelectAll.setCommand(cmdSelectAll);
-			itemSelectAll.addActionListener(this);
-			itemSelectAll.setAccelerator(KeyStroke.getKeyStroke("F8"));
-
-			menuSelect.addSeparator();
-
-			menuSelect.add(itemDeSelectAll);
-			itemDeSelectAll.removeListeners();
-			itemDeSelectAll.setCommand(cmdSelectClear);
-			itemDeSelectAll.addActionListener(this);
-			itemDeSelectAll.setAccelerator(KeyStroke.getKeyStroke("F9"));
-			
-			return menuSelect;
-		}
+	/** 
+	 * Makes the Models menu with its components. 
+	 * @return menuInquiry
+	 */
+	private JMenu getMenuInquiry() {
+		menuInquiry.removeAll();
+		menuInquiry.setMnemonic(KeyEvent.VK_T);
+
+		menuInquiry.add(itemDist);
+		itemDist.removeListeners();
+		itemDist.setCommand(cmdDistance);
+		itemDist.addActionListener(this);
+		itemDist.setMnemonic(KeyEvent.VK_D);
+
+		menuInquiry.add(itemObjectInfo);
+		itemObjectInfo.removeListeners();
+		itemObjectInfo.setCommand(cmdObjectsInfo);
+		itemObjectInfo.addActionListener(this);
+		itemObjectInfo.setMnemonic(KeyEvent.VK_I);
+
+		menuInquiry.add(itemListElements);
+		itemListElements.removeListeners();
+		itemListElements.setCommand(cmdListElements);
+		itemListElements.addActionListener(this);
+		itemListElements.setMnemonic(KeyEvent.VK_L);
+
+		return menuInquiry;
+	}
+
+	/** 
+	 * Makes the Break menu with its components. 
+	 * @return menuBreak
+	 */
+	private JMenu getMenuBreak() {
+		menuBreak.removeAll();
+		menuBreak.setMnemonic(KeyEvent.VK_T);
+
+		menuBreak.add(itemBreakAt);
+		itemBreakAt.removeListeners();
+		itemBreakAt.setCommand(cmdBreakAt);
+		itemBreakAt.addActionListener(this);
+
+		menuBreak.add(itemBreakRelative);
+		itemBreakRelative.removeListeners();
+		itemBreakRelative.setCommand(cmdBreakRelative);
+		itemBreakRelative.addActionListener(this);
+
+		menuBreak.add(itemBreakAtLineInters);
+		itemBreakAtLineInters.removeListeners();
+		itemBreakAtLineInters.setCommand(cmdBreakAtLineInters);
+		itemBreakAtLineInters.addActionListener(this);
+
+		return menuBreak;
+	}
+
+	/** 
+	 * Makes the Models menu with its components. 
+	 * @return menuModify
+	 */
+	private JMenu getMenuModify() {
+
+		menuModify.removeAll();
+		menuModify.setMnemonic(KeyEvent.VK_V);
+
+		menuModify.add(itemDelete);
+		itemDelete.removeListeners();
+		itemDelete.setCommand(cmdDelete);
+		itemDelete.addActionListener(this);
+		itemDelete.setAccelerator(KeyStroke.getKeyStroke("DELETE"));
+
+		menuModify.addSeparator();
+
+		menuModify.add(itemCopyObj);
+		itemCopyObj.removeListeners();
+		itemCopyObj.setCommand(cmdCopyObj);
+		itemCopyObj.addActionListener(this);
+
+		menuModify.add(itemOffset);
+		itemOffset.removeListeners();
+		itemOffset.setCommand(cmdOffset);
+		itemOffset.addActionListener(this);
+
+		menuModify.addSeparator();
+
+		menuModify.add(itemMoveObj);
+		itemMoveObj.removeListeners();
+		itemMoveObj.setCommand(cmdMoveObj);
+		itemMoveObj.addActionListener(this);
+
+		menuModify.addSeparator();
+
+		menuModify.add(getMenuBreak());
+
+		menuModify.addSeparator();
+
+		menuModify.add(itemDivide);
+		itemDivide.removeListeners();
+		itemDivide.setCommand(cmdDivideFrames);
+		itemDivide.addActionListener(this);
+
+		menuModify.add(itemJoinFrames);
+		itemJoinFrames.removeListeners();
+		itemJoinFrames.setCommand(cmdJoinFrames);
+		itemJoinFrames.addActionListener(this);
+
+		menuModify.addSeparator();
+
+		menuModify.add(itemScale);
+		itemScale.removeListeners();
+		itemScale.setCommand(cmdScale);
+		itemScale.addActionListener(this);
+
+		menuModify.add(itemMirror);
+		itemMirror.removeListeners();
+		itemMirror.setCommand(cmdMirror);
+		itemMirror.addActionListener(this);
+
+		menuModify.add(itemRotate);
+		itemRotate.removeListeners();
+		itemRotate.setCommand(cmdRotate);
+		itemRotate.addActionListener(this);
+
+		menuModify.addSeparator();
+
+		menuModify.add(getMenuInquiry());
+
+		return menuModify;
+	}
+
+	/** 
+	 * Makes the Settings menu with its components. 
+	 * @return menuSettings
+	 */
+	private JMenu getMenuSettings() {
+		menuSettings.removeAll();
+		menuSettings.setMnemonic(KeyEvent.VK_S);
+
+		menuSettings.add(itemShowAxis);
+		itemShowAxis.removeListeners();
+		itemShowAxis.setCommand(cmdAxisSettings);
+		itemShowAxis.addActionListener(this);
+		itemShowAxis.setEnabled(true);
+
+		menuSettings.add(itemVEF);
+		itemVEF.removeListeners();
+		itemVEF.setCommand(cmdSettings);
+		itemVEF.addActionListener(this);
+
+		menuSettings.add(itemColors);
+		itemColors.removeListeners();
+		itemColors.setCommand(cmdColorsSettings);
+		itemColors.addActionListener(this);
+
+		menuSettings.addSeparator();
+
+		menuSettings.add(itemLimits);
+		itemLimits.removeListeners();
+		itemLimits.setCommand(cmdDrawingAreaSettings);
+		itemLimits.addActionListener(this);
+
+		return menuSettings;
+	}
+
+	/** 
+	 * Makes the View menu with its components. 
+	 * @return menuView
+	 */
+	private JMenu getMenuView() {
+		menuView.removeAll();
+		menuView.setMnemonic(KeyEvent.VK_V);
+
+		menuView.add(itemRedraw);
+		itemRedraw.removeListeners();
+		itemRedraw.setCommand(cmdRedraw);
+		itemRedraw.addActionListener(this);
+
+		menuView.add(itemWindow);
+		itemWindow.removeListeners();
+		itemWindow.setCommand(cmdZoom);
+		itemWindow.addActionListener(this);
+
+		menuView.add(itemZoomIn);
+		itemZoomIn.removeListeners();
+		itemZoomIn.setCommand(cmdZoomIn);
+		itemZoomIn.addActionListener(this);
+
+		menuView.add(itemZoomOut);
+		itemZoomOut.removeListeners();
+		itemZoomOut.setCommand(cmdZoomOut);
+		itemZoomOut.addActionListener(this);
+
+		menuView.add(itemAll);
+		itemAll.removeListeners();
+		itemAll.setCommand(cmdZoomAll);
+		itemAll.addActionListener(this);
+
+		menuView.add(itemExtents);
+		itemExtents.removeListeners();
+		itemExtents.setCommand(cmdZoomFit);
+		itemExtents.addActionListener(this);
+
+		menuView.add(itemLastZoom);
+		itemLastZoom.removeListeners();
+		itemLastZoom.setCommand(cmdLastZoom);
+		itemLastZoom.addActionListener(this);
+
+		menuView.addSeparator();
+
+		menuView.add(itemShowSelected);
+		itemShowSelected.removeListeners();
+		itemShowSelected.setCommand(cmdShowSelected);
+		itemShowSelected.addActionListener(this);
+
+		menuView.add(itemHideSelected);
+		itemHideSelected.removeListeners();
+		itemHideSelected.setCommand(cmdHideSelected);
+		itemHideSelected.addActionListener(this);
+
+		menuView.add(itemShowAll);
+		itemShowAll.removeListeners();
+		itemShowAll.setCommand(cmdShowAll);
+		itemShowAll.addActionListener(this);
+
+		menuView.addSeparator();
+
+		menuView.add(itemXYPlan);
+		itemXYPlan.removeListeners();
+		itemXYPlan.setCommand(cmdSetPlanXY);
+		itemXYPlan.addActionListener(this);
+
+		menuView.add(itemXZPlan);
+		itemXZPlan.removeListeners();
+		itemXZPlan.setCommand(cmdSetPlanXZ);		
+		itemXZPlan.addActionListener(this);
+
+		menuView.add(itemYZPlan);
+		itemYZPlan.removeListeners();
+		itemYZPlan.setCommand(cmdSetPlanYZ);
+		itemYZPlan.addActionListener(this);
+
+		menuView.add(itemPerspectSE);
+		itemPerspectSE.removeListeners();
+		itemPerspectSE.setCommand(cmdPerspectiveSE);
+		itemPerspectSE.addActionListener(this);
+
+		menuView.add(itemPerspectSW);
+		itemPerspectSW.removeListeners();
+		itemPerspectSW.setCommand(cmdPerspectiveSW);
+		itemPerspectSW.addActionListener(this);
+
+		menuView.addSeparator();
+
+		menuView.add(itemRotationX);
+		itemRotationX.removeListeners();
+		itemRotationX.setCommand(cmdRotationX);
+		itemRotationX.addActionListener(this);
+
+		menuView.add(itemRotationY);
+		itemRotationY.removeListeners();
+		itemRotationY.setCommand(cmdRotationY);
+		itemRotationY.addActionListener(this);
+
+		menuView.add(itemRotationZ);
+		itemRotationZ.removeListeners();
+		itemRotationZ.setCommand(cmdRotationZ);
+		itemRotationZ.addActionListener(this);
+
+		menuView.add(itemPan);
+		itemPan.removeListeners();
+		itemPan.setCommand(cmdPan);
+		itemPan.addActionListener(this);
+		itemPan.setEnabled(true);
+
+		menuView.add(itemRotation);
+		itemRotation.removeListeners();
+		itemRotation.setCommand(setRotationMouseCmd);
+		itemRotation.addActionListener(this);
+
+		return menuView;
+	}
+
+	/** 
+	 * Makes the Draw menu with its components. 
+	 * @return menuDraw
+	 */
+	private JMenu getMenuDraw() {
+		menuDraw.removeAll();
+		menuDraw.setMnemonic(KeyEvent.VK_D);
+
+		menuDraw.add(itemDrawVertex);
+		itemDrawVertex.removeListeners();
+		itemDrawVertex.setCommand(cmdDrawVertex);
+		itemDrawVertex.addActionListener(this);
+		itemDrawVertex.setAccelerator(KeyStroke.getKeyStroke("V"));
+
+		menuDraw.add(itemDrawEdge);
+		itemDrawEdge.removeListeners();
+		itemDrawEdge.setCommand(cmdDrawEdge);
+		itemDrawEdge.addActionListener(this);
+		itemDrawEdge.setAccelerator(KeyStroke.getKeyStroke("E"));
+
+		menuDraw.add(itemMultiline);
+		itemMultiline.removeListeners();
+		itemMultiline.setCommand(cmdDrawMultiline);
+		itemMultiline.addActionListener(this);
+		itemMultiline.setAccelerator(KeyStroke.getKeyStroke("M"));
+
+		menuDraw.addSeparator();
+
+		menuDraw.add(itemDrawArc);
+		itemDrawArc.removeListeners();
+		itemDrawArc.setCommand(cmdDrawArc);
+		itemDrawArc.addActionListener(this);
+		itemDrawArc.setAccelerator(KeyStroke.getKeyStroke("A"));
+
+		menuDraw.add(itemQuad);
+		itemQuad.removeListeners();
+		itemQuad.setCommand(cmdDrawQuadCurve);
+		itemQuad.addActionListener(this);
+		itemQuad.setAccelerator(KeyStroke.getKeyStroke("Q"));
+
+		menuDraw.add(itemCubic);
+		itemCubic.removeListeners();
+		itemCubic.setCommand(cmdDrawCubicCurve);
+		itemCubic.addActionListener(this);
+		itemCubic.setAccelerator(KeyStroke.getKeyStroke("B"));
+
+		menuDraw.add(itemDrawCircle);
+		itemDrawCircle.removeListeners();
+		itemDrawCircle.setCommand(cmdDrawCircle);
+		itemDrawCircle.addActionListener(this);
+		itemDrawCircle.setAccelerator(KeyStroke.getKeyStroke("C"));
+
+		menuDraw.add(itemRectangle);
+		itemRectangle.removeListeners();
+		itemRectangle.setCommand(cmdDrawRectangle);
+		itemRectangle.addActionListener(this);
+		itemRectangle.setAccelerator(KeyStroke.getKeyStroke("T"));
+
+		menuDraw.addSeparator();
+
+		menuDraw.add(itemDrawBeam);
+		itemDrawBeam.removeListeners();
+		itemDrawBeam.setCommand(cmdDrawBeam);
+		itemDrawBeam.addActionListener(this);
+
+		menuDraw.add(itemDrawPFrame);
+		itemDrawPFrame.removeListeners();
+		itemDrawPFrame.setCommand(cmdDrawSpaceFrame);
+		itemDrawPFrame.addActionListener(this);
+
+		menuDraw.add(itemDrawSpaceFrame);
+		itemDrawSpaceFrame.removeListeners();
+		itemDrawSpaceFrame.setCommand(cmdDrawSpaceFrame);
+		itemDrawSpaceFrame.addActionListener(this);
+
+		menuDraw.add(itemDrawPrattTruss);
+		itemDrawPrattTruss.removeListeners();
+		itemDrawPrattTruss.setCommand(cmdDrawPrattTruss);
+		itemDrawPrattTruss.addActionListener(this);
+
+		menuDraw.add(itemDrawRPrattTruss);
+		itemDrawRPrattTruss.removeListeners();
+		itemDrawRPrattTruss.setCommand(cmdDrawRPrattTruss);
+		itemDrawRPrattTruss.addActionListener(this);
+
+		menuDraw.add(itemDrawHoweTruss);
+		itemDrawHoweTruss.removeListeners();
+		itemDrawHoweTruss.setCommand(cmdDrawHoweTruss);
+		itemDrawHoweTruss.addActionListener(this);
+
+		menuDraw.add(itemDrawRHoweTruss);
+		itemDrawRHoweTruss.removeListeners();
+		itemDrawRHoweTruss.setCommand(cmdDrawRHoweTruss);
+		itemDrawRHoweTruss.addActionListener(this);
+
+		menuDraw.add(itemDrawGrid);
+		itemDrawGrid.removeListeners();
+		itemDrawGrid.setCommand(cmdDrawGrid);
+		itemDrawGrid.addActionListener(this);
+
+		menuDraw.add(itemDrawFSphericalDome);
+		itemDrawFSphericalDome.removeListeners();
+		itemDrawFSphericalDome.setCommand(cmdDrawFSphericalDome);
+		itemDrawFSphericalDome.addActionListener(this);
+
+		menuDraw.add(itemDrawFCyShell);
+		itemDrawFCyShell.removeListeners();
+		itemDrawFCyShell.setCommand(cmdDrawFCyShell);
+		itemDrawFCyShell.addActionListener(this);		
+
+		return menuDraw;
+	}
+
+	/** 
+	 * Makes the Select menu. 
+	 * @return menuSelect
+	 */
+	private JMenu getMenuSelect() {
+		menuSelect.removeAll();
+		menuSelect.setMnemonic(KeyEvent.VK_S);
+
+		menuSelect.add(itemSelect);
+		itemSelect.removeListeners();
+		itemSelect.setCommand(cmdSelectObj);
+		itemSelect.addActionListener(this);
+		itemSelect.setAccelerator(KeyStroke.getKeyStroke("F2"));
+
+		menuSelect.add(itemSelectByLine);
+		itemSelectByLine.removeListeners();
+		itemSelectByLine.setCommand(cmdSelectByLine);
+		itemSelectByLine.addActionListener(this);
+		itemSelectByLine.setAccelerator(KeyStroke.getKeyStroke("F3"));
+
+		menuSelect.add(itemSelectByWindow);
+		itemSelectByWindow.removeListeners();
+		itemSelectByWindow.setCommand(cmdSelectByWindow);
+		itemSelectByWindow.addActionListener(this);
+		itemSelectByWindow.setAccelerator(KeyStroke.getKeyStroke("F4"));
+
+		menuSelect.add(itemSelectByName);
+		itemSelectByName.removeListeners();
+		itemSelectByName.setCommand(cmdSelectByName);
+		itemSelectByName.addActionListener(this);
+
+		menuSelect.addSeparator();
+
+		menuSelect.add(itemSelAllVertex);
+		itemSelAllVertex.removeListeners();
+		itemSelAllVertex.setCommand(cmdSelectAllVertex);
+		itemSelAllVertex.addActionListener(this);
+		itemSelAllVertex.setAccelerator(KeyStroke.getKeyStroke("F5"));
+
+		menuSelect.add(itemSelAllEdges);
+		itemSelAllEdges.removeListeners();
+		itemSelAllEdges.setCommand(cmdSelectAllEdges);
+		itemSelAllEdges.addActionListener(this);
+		itemSelAllEdges.setAccelerator(KeyStroke.getKeyStroke("F6"));
+
+		menuSelect.addSeparator();
+
+		menuSelect.add(itemSelectAll);
+		itemSelectAll.removeListeners();
+		itemSelectAll.setCommand(cmdSelectAll);
+		itemSelectAll.addActionListener(this);
+		itemSelectAll.setAccelerator(KeyStroke.getKeyStroke("F8"));
+
+		menuSelect.addSeparator();
+
+		menuSelect.add(itemDeSelectAll);
+		itemDeSelectAll.removeListeners();
+		itemDeSelectAll.setCommand(cmdSelectClear);
+		itemDeSelectAll.addActionListener(this);
+		itemDeSelectAll.setAccelerator(KeyStroke.getKeyStroke("F9"));
+
+		return menuSelect;
+	}
 
 	// ****************************************************************************
 	// ToolBars
 	// ****************************************************************************
 
-		/** 
-		 * Makes the ToolBar File with its components. 
-		 * @return fileToolBar
-		 */
-		private JToolBar getToolBarFile() {
-			fileToolBar.removeAll();
-			fileToolBar.setFloatable(true);
+	/** 
+	 * Makes the ToolBar File with its components. 
+	 * @return fileToolBar
+	 */
+	private JToolBar getToolBarFile() {
+		fileToolBar.removeAll();
+		fileToolBar.setFloatable(true);
 
-			fileToolBar.add(btnNewMdl);
-			setDimensionButtons(btnNewMdl);
-			btnNewMdl.removeListeners();
-			btnNewMdl.setCommand(((InsaneInterface) this.getOwner()).getItemNew().getCommand());
-			btnNewMdl.addActionListener(this);
-			btnNewMdl.setEnabled(true);
+		fileToolBar.add(btnNewMdl);
+		setDimensionButtons(btnNewMdl);
+		btnNewMdl.removeListeners();
+		btnNewMdl.setCommand(((InsaneInterface) this.getOwner()).getItemNew().getCommand());
+		btnNewMdl.addActionListener(this);
+		btnNewMdl.setEnabled(true);
 
-			fileToolBar.add(btnOpen);
-			setDimensionButtons(btnOpen);
-			btnOpen.removeListeners();
-			btnOpen.setCommand(cmdOpen);
-			btnOpen.addActionListener(this);
-			
-			fileToolBar.add(btnSave);
-			setDimensionButtons(btnSave);
-			btnSave.removeListeners();
-			btnSave.setCommand(cmdSaveFile);
-			btnSave.addActionListener(this);
+		fileToolBar.add(btnOpen);
+		setDimensionButtons(btnOpen);
+		btnOpen.removeListeners();
+		btnOpen.setCommand(cmdOpen);
+		btnOpen.addActionListener(this);
 
-			fileToolBar.add(btnSaveAs);
-			setDimensionButtons(btnSaveAs);
-			btnSaveAs.removeListeners();
-			btnSaveAs.setCommand(cmdSaveFileAs);
-			btnSaveAs.addActionListener(this);
+		fileToolBar.add(btnSave);
+		setDimensionButtons(btnSave);
+		btnSave.removeListeners();
+		btnSave.setCommand(cmdSaveFile);
+		btnSave.addActionListener(this);
 
-			return fileToolBar;
-		}
+		fileToolBar.add(btnSaveAs);
+		setDimensionButtons(btnSaveAs);
+		btnSaveAs.removeListeners();
+		btnSaveAs.setCommand(cmdSaveFileAs);
+		btnSaveAs.addActionListener(this);
 
-		/** 
-		 * Makes the ToolBar Zoom with its components. 
-		 * @return settingsToolBar
-		 */
-		private JToolBar getToolBarSettings() {
-			settingsToolBar.removeAll();
-			settingsToolBar.setFloatable(true);
+		return fileToolBar;
+	}
 
-			settingsToolBar.add(btnAxis);
-			setDimensionButtons(btnAxis);
-			btnAxis.removeListeners();
-			btnAxis.setCommand(cmdAxisSettings);
-			btnAxis.addActionListener(this);
-			btnAxis.setEnabled(true);
+	/** 
+	 * Makes the ToolBar Zoom with its components. 
+	 * @return settingsToolBar
+	 */
+	private JToolBar getToolBarSettings() {
+		settingsToolBar.removeAll();
+		settingsToolBar.setFloatable(true);
 
-			settingsToolBar.add(btnVEF);
-			setDimensionButtons(btnVEF);
-			btnVEF.removeListeners();
-			btnVEF.setCommand(cmdSettings);
-			btnVEF.addActionListener(this);
+		settingsToolBar.add(btnAxis);
+		setDimensionButtons(btnAxis);
+		btnAxis.removeListeners();
+		btnAxis.setCommand(cmdAxisSettings);
+		btnAxis.addActionListener(this);
+		btnAxis.setEnabled(true);
 
-			settingsToolBar.add(btnColors);
-			setDimensionButtons(btnColors);
-			btnColors.removeListeners();
-			btnColors.setCommand(cmdColorsSettings);
-			btnColors.addActionListener(this);
-			
-			return settingsToolBar;
-		}
+		settingsToolBar.add(btnVEF);
+		setDimensionButtons(btnVEF);
+		btnVEF.removeListeners();
+		btnVEF.setCommand(cmdSettings);
+		btnVEF.addActionListener(this);
 
-		/** 
-		 * Makes the ToolBar Zoom with its components. 
-		 * @return zoomToolBar
-		 */
-		private JToolBar getToolBarZoom() {
-			zoomToolBar.removeAll();
-			zoomToolBar.setFloatable(true);
+		settingsToolBar.add(btnColors);
+		setDimensionButtons(btnColors);
+		btnColors.removeListeners();
+		btnColors.setCommand(cmdColorsSettings);
+		btnColors.addActionListener(this);
 
-			zoomToolBar.add(btnRedraw);
-			setDimensionButtons(btnRedraw);
-			btnRedraw.removeListeners();
-			btnRedraw.setCommand(cmdRedraw);
-			btnRedraw.addActionListener(this);
-			
-			zoomToolBar.add(btnZoom);
-			setDimensionButtons(btnZoom);
-			btnZoom.removeListeners();
-			btnZoom.setCommand(cmdZoom);
-			btnZoom.addActionListener(this);
-			
-			zoomToolBar.add(btnZoomIn);
-			setDimensionButtons(btnZoomIn);
-			btnZoomIn.removeListeners();
-			btnZoomIn.setCommand(cmdZoomIn);
-			btnZoomIn.addActionListener(this);
-			
-			zoomToolBar.add(btnZoomOut);
-			setDimensionButtons(btnZoomOut);
-			btnZoomOut.removeListeners();
-			btnZoomOut.setCommand(cmdZoomOut);
-			btnZoomOut.addActionListener(this);
-			
-			zoomToolBar.add(btnZoomAll);
-			setDimensionButtons(btnZoomAll);
-			btnZoomAll.removeListeners();
-			btnZoomAll.setCommand(cmdZoomAll);
-			btnZoomAll.addActionListener(this);
-
-			zoomToolBar.add(btnZoomExtents);
-			setDimensionButtons(btnZoomExtents);
-			btnZoomExtents.removeListeners();
-			btnZoomExtents.setCommand(cmdZoomFit);
-			btnZoomExtents.addActionListener(this);
-
-			zoomToolBar.add(btnZoomPrevious);
-			setDimensionButtons(btnZoomPrevious);
-			btnZoomPrevious.removeListeners();
-			btnZoomPrevious.setCommand(cmdLastZoom);
-			btnZoomPrevious.addActionListener(this);
-			
-			return zoomToolBar;
-		}
-
-		/** 
-		 * Makes the ToolBar MouseMotion with its components. 
-		 * @return mouseToolBar
-		 */
-		private JToolBar getToolBarMouse() {
-			mouseToolBar.removeAll();
-			mouseToolBar.setFloatable(true);
-
-			mouseToolBar.add(btnPan);
-			setDimensionButtons(btnPan);
-			btnPan.removeListeners();
-			btnPan.setCommand(cmdPan);
-			btnPan.addActionListener(this);
-			btnPan.setEnabled(true);
-
-			mouseToolBar.add(btnRotation);
-			setDimensionButtons(btnRotation);
-			btnRotation.removeListeners();
-			btnRotation.setCommand(setRotationMouseCmd);
-			btnRotation.addActionListener(this);
-
-			return mouseToolBar;
-		}
-
-		/** 
-		 * Makes the ToolBar GeoTransform with its components. 
-		 * @return viewToolBar
-		 */
-		private JToolBar getToolBarView() {
-			viewToolBar.removeAll();
-			viewToolBar.setFloatable(true);
-			viewToolBar.setRollover(true);
-
-			viewToolBar.add(btnXY);
-			setDimensionButtons(btnXY);
-			btnXY.removeListeners();
-			btnXY.setCommand(cmdSetPlanXY);
-			btnXY.addActionListener(this);
-
-			viewToolBar.add(btnYZ);
-			setDimensionButtons(btnYZ);
-			btnYZ.removeListeners();
-			btnYZ.setCommand(cmdSetPlanYZ);
-			btnYZ.addActionListener(this);
-
-			viewToolBar.add(btnXZ);
-			setDimensionButtons(btnXZ);
-			btnXZ.removeListeners();
-			btnXZ.setCommand(cmdSetPlanXZ);
-			btnXZ.addActionListener(this);
-
-			viewToolBar.add(btnIsoSE);
-			setDimensionButtons(btnIsoSE);
-			btnIsoSE.removeListeners();
-			btnIsoSE.setCommand(cmdPerspectiveSE);
-			btnIsoSE.addActionListener(this);
-
-			viewToolBar.add(btnIsoSW);
-			setDimensionButtons(btnIsoSW);
-			btnIsoSW.removeListeners();
-			btnIsoSW.setCommand(cmdPerspectiveSW);
-			btnIsoSW.addActionListener(this);
-
-			NumberFormat numberFormat = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
-			numberFormat.setMaximumFractionDigits(0);
-			Dimension dim = new Dimension(30, 30);
-			dcfAngIncr.setFormat(numberFormat);
-			dcfAngIncr.setColumns(4);
-			dcfAngIncr.setValue(((ViewStateJOGL) ((IViewJOGL) this.view).getViewStateJOGL()).getAngleStep());
-			dcfAngIncr.setSize(dim);
-			dcfAngIncr.setPreferredSize(dim);
-			dcfAngIncr.setMinimumSize(dim);
-			dcfAngIncr.setMaximumSize(dim);
-			dcfAngIncr.setAlignmentX(0.0F);
-			dcfAngIncr.setAlignmentY(0.0F);
-			dcfAngIncr.setHorizontalAlignment(JTextField.CENTER);
-			viewToolBar.add(dcfAngIncr);
-			dcfAngIncr.removeListeners();
-			dcfAngIncr.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					((ViewStateJOGL) ((IViewJOGL) view).getViewStateJOGL()).setAngleStep(dcfAngIncr.getValue());
+		settingsToolBar.add(btnLockZ);
+		setDimensionButtons(btnLockZ);
+		btnLockZ.removeListeners();
+		btnLockZ.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (zLockField.isEnabled()) {
+					((ViewStateJOGL) ((IViewJOGL) view).getViewStateJOGL()).setZLocked(false);
+					zLockField.setEnabled(false);
+				} else {
+					((ViewStateJOGL) ((IViewJOGL) view).getViewStateJOGL()).setZLocked(true);
+					zLockField.setEnabled(true);
+					try {
+						((ViewStateJOGL) ((IViewJOGL) view).getViewStateJOGL()).setZ(zLockField.getValue());
+					} catch (Exception exc) {
+						((ViewStateJOGL) ((IViewJOGL) view).getViewStateJOGL()).setZ(0);
+					}
 				}
-			});
-			dcfAngIncr.setEditable(false);
-			
-			viewToolBar.add(btnRotationX);
-			setDimensionButtons(btnRotationX);
-			btnRotationX.removeListeners();
-			btnRotationX.setCommand(cmdRotationX);
-			btnRotationX.addActionListener(this);
+			}
+		});
 
-			viewToolBar.add(btnRotationY);
-			setDimensionButtons(btnRotationY);
-			btnRotationY.removeListeners();
-			btnRotationY.setCommand(cmdRotationY);
-			btnRotationY.addActionListener(this);
-
-			viewToolBar.add(btnRotationZ);
-			setDimensionButtons(btnRotationZ);
-			btnRotationZ.removeListeners();
-			btnRotationZ.setCommand(cmdRotationZ);
-			btnRotationZ.addActionListener(this);
-
-			return viewToolBar;
+		settingsToolBar.add(zLockField);
+		NumberFormat numberFormat = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat.setMaximumFractionDigits(3);
+		Dimension dim = new Dimension(50, 30);
+		zLockField.setFormat(numberFormat);
+		zLockField.setColumns(4);
+		zLockField.setValue(((ViewStateJOGL) ((IViewJOGL) this.view).getViewStateJOGL()).getZ());
+		zLockField.setSize(dim);
+		zLockField.setPreferredSize(dim);
+		zLockField.setMinimumSize(dim);
+		zLockField.setMaximumSize(dim);
+		zLockField.setHorizontalAlignment(JTextField.CENTER);
+		zLockField.setFormat(numberFormat);
+		if (((ViewStateJOGL) ((IViewJOGL) view).getViewStateJOGL()).isZLocked()) {
+			zLockField.setText(String.valueOf(((ViewStateJOGL) ((IViewJOGL) this.view).getViewStateJOGL()).getZ()));
+		} else {
+			zLockField.setText("0");
 		}
+		zLockField.setFont(new Font("Arial", Font.PLAIN, 11));	
+		zLockField.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				try {
+					((ViewStateJOGL) ((IViewJOGL) view).getViewStateJOGL()).setZ(Double.parseDouble(zLockField.getText()));
+				} catch (NumberFormatException ex) {
+					Toolkit.getDefaultToolkit().beep();
+					zLockField.setText(String.valueOf(((ViewStateJOGL) ((IViewJOGL) view).getViewStateJOGL()).getZ()));
+				}
+			}
+		});
+		zLockField.addFocusListener(new FocusListener() {
 
-		/** 
-		 * Makes the ToolBar Draw with its components. 
-		 * @return drawToolBar
-		 */
-		private JToolBar getToolBarDraw() {
-			drawToolBar.removeAll();
-			drawToolBar.setFloatable(true);
+			public void focusGained(FocusEvent e) {
+				zLockField.setSelectionStart(0);
+				zLockField.setSelectionEnd(zLockField.getText().length());
+			}
 
-			drawToolBar.add(btnVertex);
-			setDimensionButtons(btnVertex);
-			btnVertex.removeListeners();
-			btnVertex.setCommand(cmdDrawVertex);
-			btnVertex.addActionListener(this);
-
-			drawToolBar.add(btnEdge);
-			setDimensionButtons(btnEdge);
-			btnEdge.removeListeners();
-			btnEdge.setCommand(cmdDrawEdge);
-			btnEdge.addActionListener(this);
-
-			drawToolBar.add(btnMultiline);
-			setDimensionButtons(btnMultiline);
-			btnMultiline.removeListeners();
-			btnMultiline.setCommand(cmdDrawMultiline);
-			btnMultiline.addActionListener(this);
-
-			drawToolBar.add(btnQuadCurve);
-			setDimensionButtons(btnQuadCurve);
-			btnQuadCurve.removeListeners();
-			btnQuadCurve.setCommand(cmdDrawQuadCurve);
-			btnQuadCurve.addActionListener(this);
-
-			drawToolBar.add(btnCubicCurve);
-			setDimensionButtons(btnCubicCurve);
-			btnCubicCurve.removeListeners();
-			btnCubicCurve.setCommand(cmdDrawCubicCurve);
-			btnCubicCurve.addActionListener(this);
-
-			drawToolBar.add(btnArc);
-			setDimensionButtons(btnArc);
-			btnArc.removeListeners();
-			btnArc.setCommand(cmdDrawArc);
-			btnArc.addActionListener(this);
-
-			drawToolBar.add(btnCircle);
-			setDimensionButtons(btnCircle);
-			btnCircle.removeListeners();
-			btnCircle.setCommand(cmdDrawCircle);
-			btnCircle.addActionListener(this);
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
 			
-			drawToolBar.add(btnRectangle);
-			setDimensionButtons(btnRectangle);
-			btnRectangle.removeListeners();
-			btnRectangle.setCommand(cmdDrawRectangle);
-			btnRectangle.addActionListener(this);			
-			
-			return drawToolBar;
-		}
+		});
 
-		/** 
-		 * Makes the ToolBar Select with its components. 
-		 * @return selectToolBar
-		 */
-		private JToolBar getToolBarSelect() {
-			selectToolBar.removeAll();
-			selectToolBar.setFloatable(true);
+		return settingsToolBar;
+	}
 
-			selectToolBar.add(btnSelect);
-			setDimensionButtons(btnSelect);
-			btnSelect.removeListeners();
-			btnSelect.setCommand(cmdSelectObj);
-			btnSelect.addActionListener(this);
+	/** 
+	 * Makes the ToolBar Zoom with its components. 
+	 * @return zoomToolBar
+	 */
+	private JToolBar getToolBarZoom() {
+		zoomToolBar.removeAll();
+		zoomToolBar.setFloatable(true);
 
-			selectToolBar.add(btnSelectVertex);
-			setDimensionButtons(btnSelectVertex);
-			btnSelectVertex.removeListeners();
-			btnSelectVertex.setCommand(cmdSelectOnlyVertex);
-			btnSelectVertex.addActionListener(this);
-			
-			selectToolBar.add(btnSelectEdge);
-			setDimensionButtons(btnSelectEdge);
-			btnSelectEdge.removeListeners();
-			btnSelectEdge.setCommand(cmdSelectOnlyEdges);
-			btnSelectEdge.addActionListener(this);
-			
-			selectToolBar.add(btnSelectClear);
-			setDimensionButtons(btnSelectClear);
-			btnSelectClear.removeListeners();
-			btnSelectClear.setCommand(cmdSelectClear);
-			btnSelectClear.addActionListener(this);
-			
-			return selectToolBar;
-		}
+		zoomToolBar.add(btnRedraw);
+		setDimensionButtons(btnRedraw);
+		btnRedraw.removeListeners();
+		btnRedraw.setCommand(cmdRedraw);
+		btnRedraw.addActionListener(this);
 
-		/** 
-		 * Makes the ToolBar Modify with its components.
-		 * @return inquiryToolBar
-		 */
-		private JToolBar getToolBarInquiry() {
-			inquiryToolBar.removeAll();
+		zoomToolBar.add(btnZoom);
+		setDimensionButtons(btnZoom);
+		btnZoom.removeListeners();
+		btnZoom.setCommand(cmdZoom);
+		btnZoom.addActionListener(this);
 
-			inquiryToolBar.add(btnDistance);
-			setDimensionButtons(btnDistance);
-			btnDistance.removeListeners();
-			btnDistance.setCommand(cmdDistance);
-			btnDistance.addActionListener(this);
+		zoomToolBar.add(btnZoomIn);
+		setDimensionButtons(btnZoomIn);
+		btnZoomIn.removeListeners();
+		btnZoomIn.setCommand(cmdZoomIn);
+		btnZoomIn.addActionListener(this);
 
-			inquiryToolBar.add(btnObjectInfo);
-			setDimensionButtons(btnObjectInfo);
-			btnObjectInfo.removeListeners();
-			btnObjectInfo.setCommand(cmdObjectsInfo);
-			btnObjectInfo.addActionListener(this);
+		zoomToolBar.add(btnZoomOut);
+		setDimensionButtons(btnZoomOut);
+		btnZoomOut.removeListeners();
+		btnZoomOut.setCommand(cmdZoomOut);
+		btnZoomOut.addActionListener(this);
 
-			return inquiryToolBar;
-		}
-		
-		/** 
-		 * Makes the Show/Hide Element ToolBar with its components.
-		 * @return showElemToolBar
-		 */
-		private JToolBar getToolBarShowElement() {
-			showElemToolBar.removeAll();
-			showElemToolBar.setFloatable(true);
+		zoomToolBar.add(btnZoomAll);
+		setDimensionButtons(btnZoomAll);
+		btnZoomAll.removeListeners();
+		btnZoomAll.setCommand(cmdZoomAll);
+		btnZoomAll.addActionListener(this);
 
-			showElemToolBar.add(btnShowSelected);
-			setDimensionButtons(btnShowSelected);
-			btnShowSelected.removeListeners();
-			btnShowSelected.setCommand(cmdShowSelected);
-			btnShowSelected.addActionListener(this);
-					
-			showElemToolBar.add(btnHideSelected);
-			setDimensionButtons(btnHideSelected);
-			btnHideSelected.removeListeners();
-			btnHideSelected.setCommand(cmdHideSelected);
-			btnHideSelected.addActionListener(this);
-			
-			showElemToolBar.add(btnShowAll);
-			setDimensionButtons(btnShowAll);
-			btnShowAll.removeListeners();
-			btnShowAll.setCommand(cmdShowAll);
-			btnShowAll.addActionListener(this);
-			
-			return showElemToolBar;
-		}		
+		zoomToolBar.add(btnZoomExtents);
+		setDimensionButtons(btnZoomExtents);
+		btnZoomExtents.removeListeners();
+		btnZoomExtents.setCommand(cmdZoomFit);
+		btnZoomExtents.addActionListener(this);
 
-		/** 
-		 * Makes the ToolBar Modify with its components.
-		 * @return modifyToolBar
-		 */
-		private JToolBar getToolBarModify() {
-			modifyToolBar.removeAll();
-			modifyToolBar.setFloatable(true);
+		zoomToolBar.add(btnZoomPrevious);
+		setDimensionButtons(btnZoomPrevious);
+		btnZoomPrevious.removeListeners();
+		btnZoomPrevious.setCommand(cmdLastZoom);
+		btnZoomPrevious.addActionListener(this);
 
-			modifyToolBar.add(btnDelete);
-			setDimensionButtons(btnDelete);
-			btnDelete.removeListeners();
-			btnDelete.setCommand(cmdDelete);
-			btnDelete.addActionListener(this);
+		return zoomToolBar;
+	}
 
-			modifyToolBar.add(btnCopyObj);
-			setDimensionButtons(btnCopyObj);
-			btnCopyObj.removeListeners();
-			btnCopyObj.setCommand(cmdCopyObj);
-			btnCopyObj.addActionListener(this);
+	/** 
+	 * Makes the ToolBar MouseMotion with its components. 
+	 * @return mouseToolBar
+	 */
+	private JToolBar getToolBarMouse() {
+		mouseToolBar.removeAll();
+		mouseToolBar.setFloatable(true);
 
-			modifyToolBar.add(btnParalela);
-			setDimensionButtons(btnParalela);
-			btnParalela.removeListeners();
-			btnParalela.setCommand(cmdOffset);
-			btnParalela.addActionListener(this);
+		mouseToolBar.add(btnPan);
+		setDimensionButtons(btnPan);
+		btnPan.removeListeners();
+		btnPan.setCommand(cmdPan);
+		btnPan.addActionListener(this);
+		btnPan.setEnabled(true);
 
-			modifyToolBar.add(btnMoveObj);
-			setDimensionButtons(btnMoveObj);
-			btnMoveObj.removeListeners();
-			btnMoveObj.setCommand(cmdMoveObj);
-			btnMoveObj.addActionListener(this);
-			
-			modifyToolBar.add(btnMoveV);
-			setDimensionButtons(btnMoveV);
-			btnMoveV.removeListeners();
-			btnMoveV.setCommand(cmdMoveVertex);
-			btnMoveV.addActionListener(this);
+		mouseToolBar.add(btnRotation);
+		setDimensionButtons(btnRotation);
+		btnRotation.removeListeners();
+		btnRotation.setCommand(setRotationMouseCmd);
+		btnRotation.addActionListener(this);
 
-			modifyToolBar.add(btnMoveE);
-			setDimensionButtons(btnMoveE);
-			btnMoveE.removeListeners();
-			btnMoveE.setCommand(cmdMoveEdge);
-			btnMoveE.addActionListener(this);
+		return mouseToolBar;
+	}
 
-			modifyToolBar.add(btnMirror);
-			setDimensionButtons(btnMirror);
-			btnMirror.removeListeners();
-			btnMirror.setCommand(this.cmdMirror);
-			btnMirror.addActionListener(this);
+	/** 
+	 * Makes the ToolBar GeoTransform with its components. 
+	 * @return viewToolBar
+	 */
+	private JToolBar getToolBarView() {
+		viewToolBar.removeAll();
+		viewToolBar.setFloatable(true);
+		viewToolBar.setRollover(true);
 
-			modifyToolBar.add(btnRotate);
-			setDimensionButtons(btnRotate);
-			btnRotate.removeListeners();
-			btnRotate.setCommand(cmdRotate);
-			btnRotate.addActionListener(this);
+		viewToolBar.add(btnXY);
+		setDimensionButtons(btnXY);
+		btnXY.removeListeners();
+		btnXY.setCommand(cmdSetPlanXY);
+		btnXY.addActionListener(this);
 
-			modifyToolBar.add(btnScale);
-			setDimensionButtons(btnScale);
-			btnScale.removeListeners();
-			btnScale.setCommand(cmdScale);
-			btnScale.addActionListener(this);
-			
-			modifyToolBar.add(btnDivide);
-			setDimensionButtons(btnDivide);
-			btnDivide.removeListeners();
-			btnDivide.setCommand(cmdDivideFrames);
-			btnDivide.addActionListener(this);
+		viewToolBar.add(btnYZ);
+		setDimensionButtons(btnYZ);
+		btnYZ.removeListeners();
+		btnYZ.setCommand(cmdSetPlanYZ);
+		btnYZ.addActionListener(this);
 
-			modifyToolBar.add(btnBreakRelative);
-			setDimensionButtons(btnBreakRelative);
-			btnBreakRelative.removeListeners();
-			btnBreakRelative.setCommand(this.cmdBreakRelative);
-			btnBreakRelative.addActionListener(this);
+		viewToolBar.add(btnXZ);
+		setDimensionButtons(btnXZ);
+		btnXZ.removeListeners();
+		btnXZ.setCommand(cmdSetPlanXZ);
+		btnXZ.addActionListener(this);
 
-			return modifyToolBar;
-		}
+		viewToolBar.add(btnIsoSE);
+		setDimensionButtons(btnIsoSE);
+		btnIsoSE.removeListeners();
+		btnIsoSE.setCommand(cmdPerspectiveSE);
+		btnIsoSE.addActionListener(this);
 
-		/** 
-		 * Makes the ToolBar Builded-Up Structures with its components.
-		 * @return getToolBarBuildedUpStructures
-		 */
-		private JToolBar getToolBarBuildedUpStructures() {
-			buildUpStructures.removeAll();
-			buildUpStructures.setFloatable(true);
-			
-			buildUpStructures.add(btnBeam);
-			setDimensionButtons(btnBeam);
-			btnBeam.removeListeners();
-			btnBeam.setCommand(cmdDrawBeam);
-			btnBeam.addActionListener(this);
-			
-			buildUpStructures.add(btnPlaneFrame);
-			setDimensionButtons(btnPlaneFrame);
-			btnPlaneFrame.removeListeners();
-			btnPlaneFrame.setCommand(cmdDrawPlaneFrame);
-			btnPlaneFrame.addActionListener(this);
-			
-			buildUpStructures.add(btnSpaceFrame);
-			setDimensionButtons(btnSpaceFrame);
-			btnSpaceFrame.removeListeners();
-			btnSpaceFrame.setCommand(cmdDrawSpaceFrame);
-			btnSpaceFrame.addActionListener(this);
-		
-			buildUpStructures.add(btnPrattTruss);
-			setDimensionButtons(btnPrattTruss);
-			btnPrattTruss.removeListeners();
-			btnPrattTruss.setCommand(cmdDrawPrattTruss);
-			btnPrattTruss.addActionListener(this);
-			
-			buildUpStructures.add(btnHoweTruss);
-			setDimensionButtons(btnHoweTruss);
-			btnHoweTruss.removeListeners();
-			btnHoweTruss.setCommand(cmdDrawHoweTruss);
-			btnHoweTruss.addActionListener(this);
-			
-			buildUpStructures.add(btnRPrattTruss);
-			setDimensionButtons(btnRPrattTruss);
-			btnRPrattTruss.removeListeners();
-			btnRPrattTruss.setCommand(cmdDrawRPrattTruss);
-			btnRPrattTruss.addActionListener(this);
-			
-			buildUpStructures.add(btnRHoweTruss);
-			setDimensionButtons(btnRHoweTruss);
-			btnRHoweTruss.removeListeners();
-			btnRHoweTruss.setCommand(cmdDrawRHoweTruss);
-			btnRHoweTruss.addActionListener(this);
-			
-			buildUpStructures.add(btnGrid);
-			setDimensionButtons(btnGrid);
-			btnGrid.removeListeners();
-			btnGrid.setCommand(cmdDrawGrid);
-			btnGrid.addActionListener(this);
-			
-			buildUpStructures.add(btnFSphericalDome);
-			setDimensionButtons(btnFSphericalDome);
-			btnFSphericalDome.removeListeners();
-			btnFSphericalDome.setCommand(cmdDrawFSphericalDome);
-			btnFSphericalDome.addActionListener(this);
-			
-			buildUpStructures.add(btnFCylindricalShell);
-			setDimensionButtons(btnFCylindricalShell);
-			btnFCylindricalShell.removeListeners();
-			btnFCylindricalShell.setCommand(cmdDrawFCyShell);
-			btnFCylindricalShell.addActionListener(this);
-			
-			return buildUpStructures;
-		}
-		
-		
+		viewToolBar.add(btnIsoSW);
+		setDimensionButtons(btnIsoSW);
+		btnIsoSW.removeListeners();
+		btnIsoSW.setCommand(cmdPerspectiveSW);
+		btnIsoSW.addActionListener(this);
+
+		NumberFormat numberFormat = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat.setMaximumFractionDigits(0);
+		Dimension dim = new Dimension(30, 30);
+		dcfAngIncr.setFormat(numberFormat);
+		dcfAngIncr.setColumns(4);
+		dcfAngIncr.setValue(((ViewStateJOGL) ((IViewJOGL) this.view).getViewStateJOGL()).getAngleStep());
+		dcfAngIncr.setSize(dim);
+		dcfAngIncr.setPreferredSize(dim);
+		dcfAngIncr.setMinimumSize(dim);
+		dcfAngIncr.setMaximumSize(dim);
+		dcfAngIncr.setAlignmentX(0.0F);
+		dcfAngIncr.setAlignmentY(0.0F);
+		dcfAngIncr.setHorizontalAlignment(JTextField.CENTER);
+		viewToolBar.add(dcfAngIncr);
+		dcfAngIncr.removeListeners();
+		dcfAngIncr.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				((ViewStateJOGL) ((IViewJOGL) view).getViewStateJOGL()).setAngleStep(dcfAngIncr.getValue());
+			}
+		});
+		dcfAngIncr.setEditable(false);
+
+		viewToolBar.add(btnRotationX);
+		setDimensionButtons(btnRotationX);
+		btnRotationX.removeListeners();
+		btnRotationX.setCommand(cmdRotationX);
+		btnRotationX.addActionListener(this);
+
+		viewToolBar.add(btnRotationY);
+		setDimensionButtons(btnRotationY);
+		btnRotationY.removeListeners();
+		btnRotationY.setCommand(cmdRotationY);
+		btnRotationY.addActionListener(this);
+
+		viewToolBar.add(btnRotationZ);
+		setDimensionButtons(btnRotationZ);
+		btnRotationZ.removeListeners();
+		btnRotationZ.setCommand(cmdRotationZ);
+		btnRotationZ.addActionListener(this);
+
+		return viewToolBar;
+	}
+
+	/** 
+	 * Makes the ToolBar Draw with its components. 
+	 * @return drawToolBar
+	 */
+	private JToolBar getToolBarDraw() {
+		drawToolBar.removeAll();
+		drawToolBar.setFloatable(true);
+
+		drawToolBar.add(btnVertex);
+		setDimensionButtons(btnVertex);
+		btnVertex.removeListeners();
+		btnVertex.setCommand(cmdDrawVertex);
+		btnVertex.addActionListener(this);
+
+		drawToolBar.add(btnEdge);
+		setDimensionButtons(btnEdge);
+		btnEdge.removeListeners();
+		btnEdge.setCommand(cmdDrawEdge);
+		btnEdge.addActionListener(this);
+
+		drawToolBar.add(btnMultiline);
+		setDimensionButtons(btnMultiline);
+		btnMultiline.removeListeners();
+		btnMultiline.setCommand(cmdDrawMultiline);
+		btnMultiline.addActionListener(this);
+
+		drawToolBar.add(btnQuadCurve);
+		setDimensionButtons(btnQuadCurve);
+		btnQuadCurve.removeListeners();
+		btnQuadCurve.setCommand(cmdDrawQuadCurve);
+		btnQuadCurve.addActionListener(this);
+
+		drawToolBar.add(btnCubicCurve);
+		setDimensionButtons(btnCubicCurve);
+		btnCubicCurve.removeListeners();
+		btnCubicCurve.setCommand(cmdDrawCubicCurve);
+		btnCubicCurve.addActionListener(this);
+
+		drawToolBar.add(btnArc);
+		setDimensionButtons(btnArc);
+		btnArc.removeListeners();
+		btnArc.setCommand(cmdDrawArc);
+		btnArc.addActionListener(this);
+
+		drawToolBar.add(btnCircle);
+		setDimensionButtons(btnCircle);
+		btnCircle.removeListeners();
+		btnCircle.setCommand(cmdDrawCircle);
+		btnCircle.addActionListener(this);
+
+		drawToolBar.add(btnRectangle);
+		setDimensionButtons(btnRectangle);
+		btnRectangle.removeListeners();
+		btnRectangle.setCommand(cmdDrawRectangle);
+		btnRectangle.addActionListener(this);			
+
+		return drawToolBar;
+	}
+
+	/** 
+	 * Makes the ToolBar Select with its components. 
+	 * @return selectToolBar
+	 */
+	private JToolBar getToolBarSelect() {
+		selectToolBar.removeAll();
+		selectToolBar.setFloatable(true);
+
+		selectToolBar.add(btnSelect);
+		setDimensionButtons(btnSelect);
+		btnSelect.removeListeners();
+		btnSelect.setCommand(cmdSelectObj);
+		btnSelect.addActionListener(this);
+
+		selectToolBar.add(btnSelectVertex);
+		setDimensionButtons(btnSelectVertex);
+		btnSelectVertex.removeListeners();
+		btnSelectVertex.setCommand(cmdSelectOnlyVertex);
+		btnSelectVertex.addActionListener(this);
+
+		selectToolBar.add(btnSelectEdge);
+		setDimensionButtons(btnSelectEdge);
+		btnSelectEdge.removeListeners();
+		btnSelectEdge.setCommand(cmdSelectOnlyEdges);
+		btnSelectEdge.addActionListener(this);
+
+		selectToolBar.add(btnSelectClear);
+		setDimensionButtons(btnSelectClear);
+		btnSelectClear.removeListeners();
+		btnSelectClear.setCommand(cmdSelectClear);
+		btnSelectClear.addActionListener(this);
+
+		return selectToolBar;
+	}
+
+	/** 
+	 * Makes the ToolBar Modify with its components.
+	 * @return inquiryToolBar
+	 */
+	private JToolBar getToolBarInquiry() {
+		inquiryToolBar.removeAll();
+
+		inquiryToolBar.add(btnDistance);
+		setDimensionButtons(btnDistance);
+		btnDistance.removeListeners();
+		btnDistance.setCommand(cmdDistance);
+		btnDistance.addActionListener(this);
+
+		inquiryToolBar.add(btnObjectInfo);
+		setDimensionButtons(btnObjectInfo);
+		btnObjectInfo.removeListeners();
+		btnObjectInfo.setCommand(cmdObjectsInfo);
+		btnObjectInfo.addActionListener(this);
+
+		return inquiryToolBar;
+	}
+
+	/** 
+	 * Makes the Show/Hide Element ToolBar with its components.
+	 * @return showElemToolBar
+	 */
+	private JToolBar getToolBarShowElement() {
+		showElemToolBar.removeAll();
+		showElemToolBar.setFloatable(true);
+
+		showElemToolBar.add(btnShowSelected);
+		setDimensionButtons(btnShowSelected);
+		btnShowSelected.removeListeners();
+		btnShowSelected.setCommand(cmdShowSelected);
+		btnShowSelected.addActionListener(this);
+
+		showElemToolBar.add(btnHideSelected);
+		setDimensionButtons(btnHideSelected);
+		btnHideSelected.removeListeners();
+		btnHideSelected.setCommand(cmdHideSelected);
+		btnHideSelected.addActionListener(this);
+
+		showElemToolBar.add(btnShowAll);
+		setDimensionButtons(btnShowAll);
+		btnShowAll.removeListeners();
+		btnShowAll.setCommand(cmdShowAll);
+		btnShowAll.addActionListener(this);
+
+		return showElemToolBar;
+	}		
+
+	/** 
+	 * Makes the ToolBar Modify with its components.
+	 * @return modifyToolBar
+	 */
+	private JToolBar getToolBarModify() {
+		modifyToolBar.removeAll();
+		modifyToolBar.setFloatable(true);
+
+		modifyToolBar.add(btnDelete);
+		setDimensionButtons(btnDelete);
+		btnDelete.removeListeners();
+		btnDelete.setCommand(cmdDelete);
+		btnDelete.addActionListener(this);
+
+		modifyToolBar.add(btnCopyObj);
+		setDimensionButtons(btnCopyObj);
+		btnCopyObj.removeListeners();
+		btnCopyObj.setCommand(cmdCopyObj);
+		btnCopyObj.addActionListener(this);
+
+		modifyToolBar.add(btnParalela);
+		setDimensionButtons(btnParalela);
+		btnParalela.removeListeners();
+		btnParalela.setCommand(cmdOffset);
+		btnParalela.addActionListener(this);
+
+		modifyToolBar.add(btnMoveObj);
+		setDimensionButtons(btnMoveObj);
+		btnMoveObj.removeListeners();
+		btnMoveObj.setCommand(cmdMoveObj);
+		btnMoveObj.addActionListener(this);
+
+		modifyToolBar.add(btnMirror);
+		setDimensionButtons(btnMirror);
+		btnMirror.removeListeners();
+		btnMirror.setCommand(this.cmdMirror);
+		btnMirror.addActionListener(this);
+
+		modifyToolBar.add(btnRotate);
+		setDimensionButtons(btnRotate);
+		btnRotate.removeListeners();
+		btnRotate.setCommand(cmdRotate);
+		btnRotate.addActionListener(this);
+
+		modifyToolBar.add(btnScale);
+		setDimensionButtons(btnScale);
+		btnScale.removeListeners();
+		btnScale.setCommand(cmdScale);
+		btnScale.addActionListener(this);
+
+		modifyToolBar.add(btnDivide);
+		setDimensionButtons(btnDivide);
+		btnDivide.removeListeners();
+		btnDivide.setCommand(cmdDivideFrames);
+		btnDivide.addActionListener(this);
+
+		modifyToolBar.add(btnBreakRelative);
+		setDimensionButtons(btnBreakRelative);
+		btnBreakRelative.removeListeners();
+		btnBreakRelative.setCommand(this.cmdBreakRelative);
+		btnBreakRelative.addActionListener(this);
+
+		return modifyToolBar;
+	}
+
+	/** 
+	 * Makes the ToolBar Builded-Up Structures with its components.
+	 * @return getToolBarBuildedUpStructures
+	 */
+	private JToolBar getToolBarBuildedUpStructures() {
+		buildUpStructures.removeAll();
+		buildUpStructures.setFloatable(true);
+
+		buildUpStructures.add(btnBeam);
+		setDimensionButtons(btnBeam);
+		btnBeam.removeListeners();
+		btnBeam.setCommand(cmdDrawBeam);
+		btnBeam.addActionListener(this);
+
+		buildUpStructures.add(btnPlaneFrame);
+		setDimensionButtons(btnPlaneFrame);
+		btnPlaneFrame.removeListeners();
+		btnPlaneFrame.setCommand(cmdDrawPlaneFrame);
+		btnPlaneFrame.addActionListener(this);
+
+		buildUpStructures.add(btnSpaceFrame);
+		setDimensionButtons(btnSpaceFrame);
+		btnSpaceFrame.removeListeners();
+		btnSpaceFrame.setCommand(cmdDrawSpaceFrame);
+		btnSpaceFrame.addActionListener(this);
+
+		buildUpStructures.add(btnPrattTruss);
+		setDimensionButtons(btnPrattTruss);
+		btnPrattTruss.removeListeners();
+		btnPrattTruss.setCommand(cmdDrawPrattTruss);
+		btnPrattTruss.addActionListener(this);
+
+		buildUpStructures.add(btnHoweTruss);
+		setDimensionButtons(btnHoweTruss);
+		btnHoweTruss.removeListeners();
+		btnHoweTruss.setCommand(cmdDrawHoweTruss);
+		btnHoweTruss.addActionListener(this);
+
+		buildUpStructures.add(btnRPrattTruss);
+		setDimensionButtons(btnRPrattTruss);
+		btnRPrattTruss.removeListeners();
+		btnRPrattTruss.setCommand(cmdDrawRPrattTruss);
+		btnRPrattTruss.addActionListener(this);
+
+		buildUpStructures.add(btnRHoweTruss);
+		setDimensionButtons(btnRHoweTruss);
+		btnRHoweTruss.removeListeners();
+		btnRHoweTruss.setCommand(cmdDrawRHoweTruss);
+		btnRHoweTruss.addActionListener(this);
+
+		buildUpStructures.add(btnGrid);
+		setDimensionButtons(btnGrid);
+		btnGrid.removeListeners();
+		btnGrid.setCommand(cmdDrawGrid);
+		btnGrid.addActionListener(this);
+
+		buildUpStructures.add(btnFSphericalDome);
+		setDimensionButtons(btnFSphericalDome);
+		btnFSphericalDome.removeListeners();
+		btnFSphericalDome.setCommand(cmdDrawFSphericalDome);
+		btnFSphericalDome.addActionListener(this);
+
+		buildUpStructures.add(btnFCylindricalShell);
+		setDimensionButtons(btnFCylindricalShell);
+		btnFCylindricalShell.removeListeners();
+		btnFCylindricalShell.setCommand(cmdDrawFCyShell);
+		btnFCylindricalShell.addActionListener(this);
+
+		return buildUpStructures;
+	}
+
+
 	/** {@inheritDoc} */
 	public void setInitialInterface() {
 		((GeoJOGLView) view).getDrawingAreaJOGL().recompose();
@@ -2030,16 +2061,16 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 		InsaneInterface frame = (InsaneInterface) this.getOwner();
 		frame.getStatusBar().enableStateButtons();
 		frame.getStatusBar().setStateButtons();
-		
+
 		frame.getStatusBar().getGridButton().setEnabled(false);
 		frame.getStatusBar().getGridButton().setSelected(false);
-		
+
 		frame.getStatusBar().getSnapButton().setEnabled(false);
 		frame.getStatusBar().getSnapButton().setSelected(false);
-		
+
 		frame.getStatusBar().getKeyBoardButton().setEnabled(true);
 		frame.getStatusBar().getKeyBoardButton().setSelected(false);
-		
+
 		frame.getStatusBar().getMeshBtn().setEnabled(true);
 		frame.getStatusBar().getMeshBtn().setSelected(false);
 	}
@@ -2174,14 +2205,14 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	public static CmdButton getBtnSelectVertex() {
 		return btnSelectVertex;
 
-    }
+	}
 
 	/** {@inheritDoc} */
 	public void internalFrameActivated(InternalFrameEvent e) {
 		getOwner().getDesktop().setSelectedFrame(e.getInternalFrame());
 		setInternalFrame();
 	}
-	
+
 	/**
 	 * Set the internal frame buttons.
 	 */
@@ -2192,38 +2223,38 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	/** {@inheritDoc} */
 	public void internalFrameClosed(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	/** {@inheritDoc} */
 	public void internalFrameClosing(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	/** {@inheritDoc} */
 	public void internalFrameDeactivated(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	/** {@inheritDoc} */
 	public void internalFrameDeiconified(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	/** {@inheritDoc} */
 	public void internalFrameIconified(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 	/** {@inheritDoc} */
 	public void internalFrameOpened(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
-		
+
 	}
-	
-	
+
+
 }

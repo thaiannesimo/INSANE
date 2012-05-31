@@ -75,6 +75,26 @@ public class Translation extends Transformation implements Serializable {
 		t.setElement(3, 1, ty);
 		t.setElement(3, 2, tz);
 		t.setElement(3, 3, 1);
+		
+//		t.setElement(0, 0, 1);
+//		t.setElement(0, 1, 0);
+//		t.setElement(0, 2, 0);
+//		t.setElement(0, 3, tx);
+//		t.setElement(1, 0, 0);
+//		t.setElement(1, 1, 1);
+//		t.setElement(1, 2, 0);
+//		t.setElement(1, 3, ty);
+//		t.setElement(2, 0, 0);
+//		t.setElement(2, 1, 0);
+//		t.setElement(2, 2, 1);
+//		t.setElement(2, 3, tz);
+//		t.setElement(3, 0, 0);
+//		t.setElement(3, 1, 0);
+//		t.setElement(3, 2, 0);
+//		t.setElement(3, 3, 1);
+		
+		
+		
 		return t;
 	}
 

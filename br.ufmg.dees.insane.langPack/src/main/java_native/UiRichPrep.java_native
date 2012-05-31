@@ -1421,6 +1421,9 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdOpenFrameWarning1", "The file \""},
 		{"cmdOpenFrameWarning2", "\" doesn't exist."},
 		{"cmdOpenFrameWarning3", "Could not open file."},
+
+                //NewStartMenuDialog
+                {"dlgNSMDTitle", "New Projet"},
 		
 		// Check Model
 		{"cmdCheckModel_msg1", "\nVerifying the model data:"},

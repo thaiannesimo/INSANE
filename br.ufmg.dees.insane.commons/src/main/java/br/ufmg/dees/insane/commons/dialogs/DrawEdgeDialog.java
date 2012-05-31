@@ -368,38 +368,40 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 						}
 
 						if (aux) {
-							if (dataStructure.verifyVertex(v1Coords)) {
+							if(newV1RadioButton.isSelected()){
 								EulerOperatorMV opMV = new EulerOperatorMV(
 										dataStructure);
 								opMV.addVertex(v1Coords);
 								v1 = dataStructure.getVerticesList().getLast();
-							} else {
-								if(newV1RadioButton.isSelected()){
+							}else{
+								if (dataStructure.getVertex(v1ID).isCtrlVertex()) {
 									EulerOperatorMV opMV = new EulerOperatorMV(
 											dataStructure);
 									opMV.addVertex(v1Coords);
 									v1 = dataStructure.getVerticesList().getLast();
-								}else{
-									v1 = dataStructure.getVertex(v1Coords);
+								} else {
+									v1 = dataStructure.getVertex(v1ID);
 								}
 							}
 						}
 
-						if (dataStructure.verifyVertex(v2Coords)) {
+
+						if(newV2RadioButton.isSelected()){
 							EulerOperatorMV opMV = new EulerOperatorMV(
 									dataStructure);
 							opMV.addVertex(v2Coords);
 							v2 = dataStructure.getVerticesList().getLast();
-						} else {
-							if(newV2RadioButton.isSelected()){
+						}else{
+							if (dataStructure.getVertex(v2ID).isCtrlVertex()) {
 								EulerOperatorMV opMV = new EulerOperatorMV(
 										dataStructure);
 								opMV.addVertex(v2Coords);
 								v2 = dataStructure.getVerticesList().getLast();
-							}else{
-								v2 = dataStructure.getVertex(v2Coords);
+							} else {
+								v2 = dataStructure.getVertex(v2ID);
 							}
 						}
+
 
 						if (dataStructure.getPlanarSubdivision().getFaceList()
 								.size() != 0) {

@@ -45,6 +45,9 @@ public class Edge implements Serializable {
 	private HalfEdge leftHalfEdge;
 	private Vertex vStart;
 	private Vertex vEnd;
+	private Vertex control1;
+	private Vertex control2;
+	private Vertex center;
 	private Curve shapeCurve = null;
 	private HashMap<String, Object> values;
 
@@ -153,6 +156,49 @@ public class Edge implements Serializable {
 	public void setVStart(Vertex start) {
 		vStart = start;
 	}
+	
+	/**
+	 * @return Returns the center of control.
+	 */
+	public Vertex getCenter() {
+		return center;
+	}
+
+	/**
+	 * @param start The center to set.
+	 */
+	public void setCenter(Vertex v) {
+		center = v;
+	}
+	
+	/**
+	 * @return Returns the vertex of control.
+	 */
+	public Vertex getControl1() {
+		return control1;
+	}
+
+	/**
+	 * @param start The control to set.
+	 */
+	public void setControl1(Vertex control) {
+		control1 = control;
+	}
+	
+	/**
+	 * @return Returns the vertex of control 2.
+	 */
+	public Vertex getControl2() {
+		return control2;
+	}
+
+	/**
+	 * @param start The vertex of control 2 to set.
+	 */
+	public void setControl2(Vertex control) {
+		control2 = control;
+	}
+
 
 	/**
 	 * @return Returns the id.

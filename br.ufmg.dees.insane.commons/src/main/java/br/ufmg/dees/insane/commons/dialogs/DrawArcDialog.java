@@ -1074,18 +1074,14 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 					if (existingVStartRadioButton.isSelected()) {
 						vStartID = fieldVStartID.getText().trim();
 						vStartCoords = dataStructure.getVertex(vStartID).getCoords();
-						vStart = dataStructure.getVertex(vStartID);
 					}
 					if (existingVEndRadioButton.isSelected()) {
 						vEndID = fieldVEndID.getText().trim();
 						vEndCoords = dataStructure.getVertex(vEndID).getCoords();
-						vEnd = dataStructure.getVertex(vEndID);
 					}
 					if (existingVCenterRadioButton.isSelected()) {
 						vCenterID = fieldVCenterID.getText().trim();
 						vCenterCoords = dataStructure.getVertex(vCenterID).getCoords();
-						vCenter = dataStructure.getVertex(vCenterID);
-						dataStructure.getVertex(vCenterCoords).setCtrlVertex(true);
 					}
 					aux1 = true;
 				} catch (NullPointerException npe) {
@@ -1144,40 +1140,89 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 								}
 
 								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-								if (newVEndRadioButton.isSelected()) {
-									opMV.addVertex(vEndCoords);
-									vEnd = dataStructure.getVerticesList().getLast();
-								}
-
 								if (newVStartRadioButton.isSelected()) {
 									opMV.addVertex(vStartCoords);
 									vStart = dataStructure.getVerticesList().getLast();
+								} else {
+									if (!dataStructure.getVertex(vStartID).isCtrlVertex()) {
+										vStart = dataStructure.getVertex(vStartID);
+									} else {
+										opMV.addVertex(vStartCoords);
+										vStart = dataStructure.getVerticesList().getLast();
+									}
+								}
+
+								if (newVEndRadioButton.isSelected()) {
+									opMV.addVertex(vEndCoords);
+									vEnd = dataStructure.getVerticesList().getLast();
+								} else {
+									if (!dataStructure.getVertex(vEndID).isCtrlVertex()) {
+										vEnd = dataStructure.getVertex(vEndID);
+									} else {
+										opMV.addVertex(vEndCoords);
+										vEnd = dataStructure.getVerticesList().getLast();
+									}
 								}
 
 								if (newVCenterRadioButton.isSelected()) {
 									opMV.addVertex(vCenterCoords);
 									vCenter = dataStructure.getVerticesList().getLast();
+									vCenter.setCtrlVertex(true);
+								} else {
+									if (dataStructure.verifyEdge(vCenterID)) {
+										opMV.addVertex(vCenterCoords);
+										vCenter = dataStructure.getVerticesList().getLast();
+										vCenter.setCtrlVertex(true);
+									} else {
+										vCenter = dataStructure.getVertex(vCenterID);
+										vCenter.setCtrlVertex(true);
+									}
 								}
 							} else {
 								EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(
 										dataStructure);
-								if (dataStructure.verifyVertex(vStartCoords)) {
+
+								if (newVStartRadioButton.isSelected()) {
 									opMVFS.addVertex(vStartCoords);
 									vStart = dataStructure.getVerticesList().getLast();
+								} else {
+									if (!dataStructure.getVertex(vStartID).isCtrlVertex()) {
+										vStart = dataStructure.getVertex(vStartID);
+									} else {
+										opMVFS.addVertex(vStartCoords);
+										vStart = dataStructure.getVerticesList().getLast();
+									}
 								}
 
 								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-								if (dataStructure.verifyVertex(vEndCoords)) {
+								if (newVEndRadioButton.isSelected()) {
 									opMV.addVertex(vEndCoords);
 									vEnd = dataStructure.getVerticesList().getLast();
+								} else {
+									if (!dataStructure.getVertex(vEndID).isCtrlVertex()) {
+										vEnd = dataStructure.getVertex(vEndID);
+									} else {
+										opMV.addVertex(vEndCoords);
+										vEnd = dataStructure.getVerticesList().getLast();
+									}
 								}
 
-								if (dataStructure.verifyVertex(vCenterCoords)) {
+								if (newVCenterRadioButton.isSelected()) {
 									opMV.addVertex(vCenterCoords);
 									vCenter = dataStructure.getVerticesList().getLast();
 									vCenter.setCtrlVertex(true);
+								} else {
+									if (dataStructure.verifyEdge(vCenterID)) {
+										opMV.addVertex(vCenterCoords);
+										vCenter = dataStructure.getVerticesList().getLast();
+										vCenter.setCtrlVertex(true);
+									} else {
+										vCenter = dataStructure.getVertex(vCenterID);
+										vCenter.setCtrlVertex(true);
+									}
 								}
 							}
+
 							create();
 							clearAll();
 							repaintAll();
@@ -1582,7 +1627,7 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 			vEnd.setCoords(curve.getEnd().getCoords());
 
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(vStart, vEnd, curve);
+			opME.addEdge(vStart, vEnd, vCenter, curve);
 			controller.setDataStructure(dataStructure);
 
 
@@ -1673,18 +1718,15 @@ public class DrawArcDialog extends JDialog implements ActionListener {
 	 * Closes the polygon as a circular region.
 	 */
 	private void closePoly() {
-		dataStructure.getVertex(vCenterCoords).setCtrlVertex(false);
 
-		if (dataStructure.verifyEdge(vStart, vCenter) && dataStructure.verifyEdge(vEnd, vCenter)) {
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(vStart, vCenter);
-			opME.addEdge(vEnd, vCenter);
-			controller.setDataStructure(dataStructure);
-			da.recompose();
-			da.display();
-		} else {
-			//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
-		}
+		EulerOperatorME opME = new EulerOperatorME(dataStructure);
+		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+		opMV.addVertex(vCenter.getCoords());
+		opME.addEdge(vStart, dataStructure.getVerticesList().getLast());
+		opME.addEdge(vEnd, dataStructure.getVerticesList().getLast());
+		controller.setDataStructure(dataStructure);
+		da.recompose();
+		da.display();
 
 	}
 

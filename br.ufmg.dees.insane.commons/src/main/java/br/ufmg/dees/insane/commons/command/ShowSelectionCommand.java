@@ -27,9 +27,7 @@ package br.ufmg.dees.insane.commons.command;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -76,18 +74,30 @@ public class ShowSelectionCommand implements Command {
 		for (int i = 0; i < dataStructure.getVerticesList().size(); i++) {
 			if (!selectedVList.contains(dataStructure.getVerticesList().get(i))) {
 				invisibleVList.add(dataStructure.getVerticesList().get(i));
+			} else {
+				if(invisibleVList.contains(dataStructure.getVerticesList().get(i))){
+					invisibleVList.remove(dataStructure.getVerticesList().get(i));
+				}
 			}
 		}
 		
 		for (int i = 0; i < dataStructure.getEdgesList().size(); i++) {
 			if (!selectedEList.contains(dataStructure.getEdgesList().get(i))) {
 				invisibleEList.add(dataStructure.getEdgesList().get(i));
+			} else {
+				if (invisibleEList.contains(dataStructure.getEdgesList().get(i))) {
+					invisibleEList.remove(dataStructure.getEdgesList().get(i));
+				}
 			}
 		}
 		
 		for (int i = 0; i < dataStructure.getFacesList().size(); i++) {
 			if (!selectedFList.contains(dataStructure.getFacesList().get(i))) {
 				invisibleFList.add(dataStructure.getFacesList().get(i));
+			} else {
+				if (invisibleFList.contains(dataStructure.getFacesList().get(i))) {
+					invisibleFList.remove(dataStructure.getFacesList().get(i));
+				}
 			}
 		}
 		

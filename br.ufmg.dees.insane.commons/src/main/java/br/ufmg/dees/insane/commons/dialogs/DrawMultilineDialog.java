@@ -34,6 +34,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ListIterator;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -426,7 +427,6 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 				boolean ac = false;
 				double x, y, z;
 				size = size + 1;
-				aux = false;
 				x = 0;
 				y = 0;
 				z = 0;
@@ -460,8 +460,15 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 							vList.add(dataStructure.getVerticesList().getLast());
 							controller.setDataStructure(dataStructure);
 						} else {
-							aux = true;
-							vList.add(dataStructure.getVertex(coords));
+							Vertex v = getVertex(coords);
+							if (v == null) {
+								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+								opMV.addVertex(coords);
+								vList.add(dataStructure.getVerticesList().getLast());
+								controller.setDataStructure(dataStructure);
+							} else {
+								vList.add(v);
+							}
 						}
 					}
 
@@ -582,6 +589,31 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 				controller.setDataStructure(dataStructure);
 			}
 		}
+	}
+	
+	/**
+	 * Returns the vertex. If there is only control vertex, null is returned. 
+	 * @param p3dn the vertex coordinates
+	 * @param v2 the vertex 2 
+	 */
+	public Vertex getVertex(IPoint3d p3dn) {
+		double tolerance = 0.0000001;
+		ListIterator<Vertex> itr = dataStructure.getVerticesList().listIterator();
+		while (itr.hasNext()) {
+			Vertex v = itr.next();
+			IPoint3d p3de = v.getCoords();
+			if ((p3de.getX() == p3dn.getX()) && (p3de.getY() == p3dn.getY()) && (p3de.getZ() == p3dn.getZ())) {
+				if (!v.isCtrlVertex()) {
+					return v;
+				}
+			}
+			if (Math.abs(p3de.getX() - p3dn.getX()) <= tolerance && Math.abs(p3de.getY() - p3dn.getY()) <= tolerance && Math.abs(p3de.getZ() - p3dn.getZ()) <= tolerance) {
+				if (!v.isCtrlVertex()) {
+					return v;
+				}
+			}
+		}
+		return null;
 	}
 
 } // end

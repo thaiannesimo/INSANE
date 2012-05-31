@@ -1250,24 +1250,18 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 					if (existingVStartRadioButton.isSelected()) {
 						vStartID = fieldVStartID.getText().trim();
 						vStartCoords = dataStructure.getVertex(vStartID).getCoords();
-						vStart = dataStructure.getVertex(vStartID);
 					}
 					if (existingVEndRadioButton.isSelected()) {
 						vEndID = fieldVEndID.getText().trim();
 						vEndCoords = dataStructure.getVertex(vEndID).getCoords();
-						vEnd = dataStructure.getVertex(vEndID);
 					}
 					if (existingVControl1RadioButton.isSelected()) {
 						vControl1ID = fieldVControl1ID.getText().trim();
 						vControl1Coords = dataStructure.getVertex(vControl1ID).getCoords();
-						vControl1 = dataStructure.getVertex(vControl1ID);
-						dataStructure.getVertex(vControl1Coords).setCtrlVertex(true);
 					}
 					if (existingVControl2RadioButton.isSelected()) {
 						vControl2ID = fieldVControl2ID.getText().trim();
 						vControl2Coords = dataStructure.getVertex(vControl2ID).getCoords();
-						vControl2 = dataStructure.getVertex(vControl2ID);
-						dataStructure.getVertex(vControl2Coords).setCtrlVertex(true);
 					}
 					aux1 = true;
 				} catch (NullPointerException npe) {
@@ -1338,28 +1332,54 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 							opMV.addVertex(vStartCoords);
 							vStart = dataStructure.getVerticesList().getLast();
 						} else {
-							vStart = dataStructure.getVertex(vStartCoords);
+							if (!dataStructure.getVertex(vStartID).isCtrlVertex()) {
+								vStart = dataStructure.getVertex(vStartID);
+							} else {
+								opMV.addVertex(vStartCoords);
+								vStart = dataStructure.getVerticesList().getLast();
+							}
 						}
 
 						if (newVEndRadioButton.isSelected()) {
 							opMV.addVertex(vEndCoords);
 							vEnd = dataStructure.getVerticesList().getLast();
 						} else {
-							vEnd = dataStructure.getVertex(vEndCoords);
+							if (!dataStructure.getVertex(vEndID).isCtrlVertex()) {
+								vEnd = dataStructure.getVertex(vEndID);
+							} else {
+								opMV.addVertex(vEndCoords);
+								vEnd = dataStructure.getVerticesList().getLast();
+							}
 						}
 
 						if (newVControl1RadioButton.isSelected()) {
 							opMV.addVertex(vControl1Coords);
 							vControl1 = dataStructure.getVerticesList().getLast();
+							vControl1.setCtrlVertex(true);
 						} else {
-							vControl1 = dataStructure.getVertex(vControl1Coords);
+							if (dataStructure.verifyEdge(vControl1ID)) {
+								opMV.addVertex(vControl1Coords);
+								vControl1 = dataStructure.getVerticesList().getLast();
+								vControl1.setCtrlVertex(true);
+							} else {
+								vControl1 = dataStructure.getVertex(vControl1ID);
+								vControl1.setCtrlVertex(true);
+							}
 						}
 
 						if (newVControl2RadioButton.isSelected()) {
 							opMV.addVertex(vControl2Coords);
 							vControl2 = dataStructure.getVerticesList().getLast();
+							vControl2.setCtrlVertex(true);
 						} else {
-							vControl2 = dataStructure.getVertex(vControl2Coords);
+							if (dataStructure.verifyEdge(vControl2ID)) {
+								opMV.addVertex(vControl1Coords);
+								vControl2 = dataStructure.getVerticesList().getLast();
+								vControl2.setCtrlVertex(true);
+							} else {
+								vControl2 = dataStructure.getVertex(vControl2ID);
+								vControl2.setCtrlVertex(true);
+							}
 						}
 					} else {
 						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(
@@ -1369,7 +1389,12 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 							opMVFS.addVertex(vStartCoords);
 							vStart = dataStructure.getVerticesList().getLast();
 						} else {
-							vStart = dataStructure.getVertex(vStartCoords);
+							if (!dataStructure.getVertex(vStartID).isCtrlVertex()) {
+								vStart = dataStructure.getVertex(vStartID);
+							} else {
+								opMVFS.addVertex(vStartCoords);
+								vStart = dataStructure.getVerticesList().getLast();
+							}
 						}
 
 						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
@@ -1377,21 +1402,42 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 							opMV.addVertex(vEndCoords);
 							vEnd = dataStructure.getVerticesList().getLast();
 						} else {
-							vEnd = dataStructure.getVertex(vEndCoords);
+							if (!dataStructure.getVertex(vEndID).isCtrlVertex()) {
+								vEnd = dataStructure.getVertex(vEndID);
+							} else {
+								opMV.addVertex(vEndCoords);
+								vEnd = dataStructure.getVerticesList().getLast();
+							}
 						}
 
 						if (newVControl1RadioButton.isSelected()) {
 							opMV.addVertex(vControl1Coords);
 							vControl1 = dataStructure.getVerticesList().getLast();
+							vControl1.setCtrlVertex(true);
 						} else {
-							vControl1 = dataStructure.getVertex(vControl1Coords);
+							if (dataStructure.verifyEdge(vControl1ID)) {
+								opMV.addVertex(vControl1Coords);
+								vControl1 = dataStructure.getVerticesList().getLast();
+								vControl1.setCtrlVertex(true);
+							} else {
+								vControl1 = dataStructure.getVertex(vControl1ID);
+								vControl1.setCtrlVertex(true);
+							}
 						}
 
 						if (newVControl2RadioButton.isSelected()) {
 							opMV.addVertex(vControl2Coords);
 							vControl2 = dataStructure.getVerticesList().getLast();
+							vControl2.setCtrlVertex(true);
 						} else {
-							vControl2 = dataStructure.getVertex(vControl2Coords);
+							if (dataStructure.verifyEdge(vControl2ID)) {
+								opMV.addVertex(vControl2Coords);
+								vControl2 = dataStructure.getVerticesList().getLast();
+								vControl2.setCtrlVertex(true);
+							} else {
+								vControl2 = dataStructure.getVertex(vControl2ID);
+								vControl2.setCtrlVertex(true);
+							}
 						}
 					}
 
@@ -1713,7 +1759,7 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 
 
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(vStart, vEnd, curve);
+			opME.addEdge(vStart, vEnd, vControl1, vControl2, curve);
 			controller.setDataStructure(dataStructure);
 			if (dataStructure.getPlanarSubdivision().getFaceList()
 					.size() != 0) {

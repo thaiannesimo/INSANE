@@ -90,27 +90,48 @@ public class DrawMultilineMouseCommand implements Command {
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
+		//if Z is locked, get its value;
+		if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
+			point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+		}
 		controller.select(point);
 	
 		if (!controller.getSelectedVerticesList().isEmpty()) {
 			
-			point = controller.getSelectedVerticesList().get(0).getCoords();
-			
-			//if Z is locked, get its value;
-			if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-				point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+			boolean aux = false;
+			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
+				if(!controller.getSelectedVerticesList().get(i).isCtrlVertex()){
+					if(clicks == 1) {
+						first = controller.getSelectedVerticesList().get(i);
+						aux = true;
+					} else {
+						newP = controller.getSelectedVerticesList().get(i);
+						aux = true;
+					}
+				}
 			}
-			
+
+			if (!aux) {
+				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+				opMV.addVertex(point);
+
+				if(clicks == 1) {
+					first = dataStructure.getVerticesList().getLast();
+				} else {
+					newP = dataStructure.getVerticesList().getLast();
+				}
+			}
+
 		} else {
 			
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 				opMVFS.addVertex(point);
-				Vertex v = dataStructure.getVertex(point);
 				
-				//if Z is locked, get its value;
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				if(clicks == 1) {
+					first = dataStructure.getVerticesList().getLast();
+				} else {
+					newP = dataStructure.getVerticesList().getLast();
 				}
 				
 				controller.setDataStructure(dataStructure);
@@ -125,11 +146,11 @@ public class DrawMultilineMouseCommand implements Command {
 			
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
-				Vertex v = dataStructure.getVertex(point);
-
-				//if Z is locked, get its value;
-				if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
-					v.getCoords().setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
+				
+				if(clicks == 1) {
+					first = dataStructure.getVerticesList().getLast();
+				} else {
+					newP = dataStructure.getVerticesList().getLast();
 				}
 				
 				controller.setDataStructure(dataStructure);
@@ -146,7 +167,6 @@ public class DrawMultilineMouseCommand implements Command {
 
 		if (clicks == 1) {
 			getVertex();
-			first = dataStructure.getVertex(point);
 			first.setCtrlVertex(false);
 			first.setNotMovable(false);
     		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
@@ -158,7 +178,6 @@ public class DrawMultilineMouseCommand implements Command {
 		
 		if (clicks == 2) {
 			getVertex();
-			newP = dataStructure.getVertex(point);
 			newP.setCtrlVertex(false);
 			newP.setNotMovable(false);
 			makeEdges(first, newP);
@@ -170,9 +189,8 @@ public class DrawMultilineMouseCommand implements Command {
 		}
 		
 		if (clicks > 2) {
-			oldP = dataStructure.getVertex(newP.getCoords());
+			oldP = dataStructure.getVertex(newP.getId());
 			getVertex();
-			newP = dataStructure.getVertex(point);
 			newP.setCtrlVertex(false);
 			newP.setNotMovable(false);
 			makeEdges(oldP, newP);
