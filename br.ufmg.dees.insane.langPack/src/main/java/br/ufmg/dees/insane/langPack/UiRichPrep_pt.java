@@ -1388,6 +1388,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 																								{"cmdOpenFrameWarning2", "\" n\u00e3o existe."},
 																								{"cmdOpenFrameWarning3", "N\u00e3o \u00e9 poss\u00edvel abrir o arquivo."},
 
+
+//NewStartMenuDialog
+{"dlgNSMDTitle", "New Projet"},
+
 																								// Check Model
 																								{"cmdCheckModel_msg1", "\nVerificando os dados do modelo:"},
 																								{"cmdCheckModel_msg2", "Dados do modelo:  erros encontrados = [ "},

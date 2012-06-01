@@ -94,6 +94,12 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgBERDist", "Dist\u00e2ncia"},
 		{"dlgBERHalf", "Meio"},
 
+        //Select Vertex
+        {"dlgSVDTitle", "Selecionar v\u00e9rtice"},
+        {"dlgSVDMessage1", "Esses v\u00e9rtices foram selecionados: "},
+        {"dlgSVDMessage2", " Escolha um entre eles"},                
+
+
 		// Color Settings Dialog
 		{"dlgCSTitle", "Configura\u00e7\u00f5es de Cor"},
 		{"dlgCSElements", "Elementos"},
@@ -460,11 +466,16 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgDBPanelDetails", "Detalhes"},
 		{"dlgDBLength", "Comprimento"},
 		{"dlgDBSub", "Subdivis\u00f5es"},
+                {"dlgDBSpan", "V\u00e3o"},
+                {"dlgDBSameSpans", "V\u00e3os iguais"},
+                {"dlgDBDifferentSpans", "V\u00e3os diferentes"},
+                {"dlgDBAdd", "Adicionar"},
 		{"dlgDBError", "Erro na entrada de dados"},
 		{"dlgDBError1", "1- As coordenadas do v\u00e9rtice devem ser n\u00fameros" +
 		" reais;"},
 		{"dlgDBError2", "\n2- O comprimento deve ser um n\u00famero real positivo;"},
 		{"dlgDBError3", "\n3- O n\u00famero de subdivis\u00f5es deve ser um inteiro positivo."},
+                {"dlgDBError4", "\n2- O comprimento do v\u00e3o deve ser um n\u00famero real positivo."},
 		{"dlgDBWMsg", "ATEN\u00c7\u00c3O: este atalho apagar\u00e1 toda a geometria atual"},
 
 		//Draw Truss
@@ -516,7 +527,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		// Draw Quad Dialog
 		{"dlgDQCTitle", "Desenhar Curva Qu\u00e1drica"},
 		{"dlgDQCControl", "Controle"},
-		{"dlgDQCID", "ID do v\ufffdrtice"},
+		{"dlgDQCID", "ID do vértice"},
 		{"dlgDQCX", "Coord. X"},
 		{"dlgDQCY", "Coord. Y"},
 		{"dlgDQCZ", "Coord. Z"},

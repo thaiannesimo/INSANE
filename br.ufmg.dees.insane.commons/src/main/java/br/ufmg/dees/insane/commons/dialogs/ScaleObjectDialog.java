@@ -344,7 +344,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 			v.getCoords().setY(m.getElement(0,1));
 			v.getCoords().setZ(m.getElement(0,2));
 
-			ArrayList<String> aux = dataStructure.getEdgesByVertexId(dataStructure.getVertex(id).getId());
+			ArrayList<String> aux = dataStructure.getEdgesByVertexId(id);
 			if (aux.size() >= 2) {
 				for (int i = 0; i < aux.size(); i++) {
 					Edge edgeAux = dataStructure.getEdge(aux.get(i));
