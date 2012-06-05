@@ -502,10 +502,18 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 	/** {@inheritDoc} */
 	@Override
 	public void initDegenerations() {
+		// begin debug
 //		if (this.getLabel().equalsIgnoreCase("C44")) {
 //			System.exit(0);
 //		}
 //		System.out.print("Cell " + this.getLabel() + " has " + this.getSupportDomain().size() + " nodes inside its support domain: ");
+//		Iterator <MfreeNode> cellSupp = this.getSupportDomain().iterator();		
+//		while (cellSupp.hasNext()) {
+//			MfreeNode node = cellSupp.next();
+//			System.out.print(node.getLabel() + " ");
+//		}
+//		System.out.println();
+		// end debug
 		MfreeShape mfShape = this.getMfreeShape();
 		int k = 1;
 		IntegrationPoint ip = new GaussPoint();
@@ -533,7 +541,7 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 //				ArrayList<MfreeNode> degsd = this.getSupportDomain();
 
 //				// Begin debug
-//				System.out.format("IP%d(%d) ", k, degsd.size());
+//				System.out.format("IP%d(%d) @(%6.3f, %6.3f) [", k, degsd.size(), xq.getX(), xq.getY());
 //				System.out.println((this.getDegenerations().get(k - 1)).getLabel() + " (" + nc.getCsi1() + "," + nc.getCsi2() + "): i = " + i + " j = " + j + " has => " + degsd.size() + " nodes");
 //				System.out.println((this.getDegenerations().get(k - 1)).getLabel() + " (" + nc.getCsi1() + "," + nc.getCsi2() + ") / (" + xq.getX() + "," + xq.getY() + ") => has " + degsd.size() + " nodes inside its support domain");
 //				Iterator <MfreeNode> itNodes = degsd.iterator();		
@@ -541,7 +549,7 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 //					MfreeNode node = itNodes.next();
 //					System.out.print(node.getLabel() + " ");
 //				}
-//				System.out.println();
+//				System.out.println("]");
 				// End debug
 				
 				meshFreeValues.put(Degeneration.SUPPORT_DOMAIN, degsd);

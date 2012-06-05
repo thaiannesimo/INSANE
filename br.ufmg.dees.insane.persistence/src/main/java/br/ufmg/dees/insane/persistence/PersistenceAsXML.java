@@ -4281,6 +4281,15 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							elm.setShape(model.getShape("Q8"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 							elm.setMfreeShape(((MfreeModel) model).getMfreeShape());
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CELLQ9")) {
+							if (model.getShape("Q9") == null) {
+								shp = new Q9();
+								model.add(shp);
+							}
+							elm = new QuadrilateralCell();
+							elm.setShape(model.getShape("Q9"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+							elm.setMfreeShape(((MfreeModel) model).getMfreeShape());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8")) {
 							if (model.getShape("Q8") == null) {
 								shp = new Q8();

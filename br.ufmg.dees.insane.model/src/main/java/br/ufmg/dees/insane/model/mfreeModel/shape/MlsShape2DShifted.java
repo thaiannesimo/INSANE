@@ -312,24 +312,11 @@ public class MlsShape2DShifted extends MfreeShape {
 		xqShift.setZ(0);
 		p = ((Polynomial) getBf()).computeBasis(xqShift);
 		dp = ((Polynomial) getBf()).computeBasisFirstDerivative(xqShift);
-//		dp.scale(1.0 / 6.4);
 //		p = ((Polynomial) getBf()).computeBasis(xq);
 //		dp = ((Polynomial) getBf()).computeBasisFirstDerivative(xq);
 		IVector phi = new IVector(nodes.size());
 		IMatrix dphi = new IMatrix(nodes.size(), 3);
 
-		// TODO Consider Ted's improvements, i.e., use LU decomposition to speed up
-		// shape function
-//		System.out.println("** For xq = (" + xq.getX() + ", " + xq.getY() + ")");
-//		for (int ii = 0; ii < a.getNumRow(); ii++) {
-//			for (int jj = 0; jj < a.getNumCol(); jj++) {
-//				System.out.print(" " + a.getElement(ii,  jj));
-//			}
-//			System.out.println();
-//		}
-//		aux = a.pseudoInverse();		// Here I should have used a LU decomposition
-//		aux = a.inverse();
-		
 		// Just issues a warning message
 		if (nNodes < m) {
 			String label;
@@ -341,75 +328,21 @@ public class MlsShape2DShifted extends MfreeShape {
 			System.out.format(" *** WARNING at MlsShape2DShifted xq(%10.6f, %10.6f) within cell (%s): # of support nodes (%d) is less than expected (%d)\n", xq.getX(), xq.getY(), label, nNodes, m);
 		}
 
-//		// Check whether xq is an element's node
-//		boolean activeNode = false; 
-//		debug = false;
-//		if (el != null) {
-//			ArrayList<ElementNode> inc = el.getIncidence();
-//			for (int in = 0; in < inc.size() && !activeNode; in++) {
-//				mfNode = (MfreeNode) el.getIncidence().get(in).getNode();
-//				if (mfNode.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0) && xq.getX() == mfNode.getX() && xq.getY() == mfNode.getY()) {
-//					activeNode = true; 
-////					if (mfNode.getLabel().equalsIgnoreCase("1")) {
-////						debug = true;
-////					}
-//				}
-//			}
-//		}
-		
-//		activeNode = false;
-//		if (!activeNode) {
+//		aux = a.pseudoInverse();		// Here I should have used a LU decomposition
+//		aux = a.inverse();
 		IVector perm = new IVector(a.getNumRow());
 		aux.setZero();
 		a.lud(aux, perm);				// aux stores the LU decomposition of A
-		
-		// debug
-		double det = 1;
-//		double det = a.determinantLU();
-//		if (Math.abs(det) <= 1.0e-15) {
-////		if (debug) {
-//			System.out.format("A(%10.5f, %10.5f) det = %16.9e\n", xq.getX(), xq.getY(), det);
-////			for (int nr = 0; nr < a.getNumRow(); nr++) {
-////				for (int nc = 0; nc < a.getNumCol(); nc++) {
-////					System.out.format("%16.9e ", a.getElement(nr, nc));
-////				}
-////				System.out.println();
-////			}
-////			System.out.println("LU of A");
-////			for (int nr = 0; nr < a.getNumRow(); nr++) {
-////				for (int nc = 0; nc < a.getNumCol(); nc++) {
-////					System.out.format("%16.9e ", aux.getElement(nr, nc));
-////				}
-////				System.out.format(" %d\n", (int) perm.getElement(nr));
-////			}
-////			System.exit(0);
-////			gamma.zero();
-//		}
-//		det = 1;
-		
+
 		phnh.negate();					// -sum([ph.nh]) (ph here stands for the fem contribution)
 		p.add(phnh);					// [p_aux] = [p] - sum([ph . nh])
 //		gamma.mul(p, aux);				// [gamma] = [A]^-1 . [p_aux]^T 
 		gamma.ludBackSolve(aux, p, perm);	// [gamma] = [A]^-1 . [p_aux]^T
 		bt.transpose(b);
-		
-		if (Math.abs(det) <= 1.0e-15) {
-			gamma.zero();
-		}
 		phi.mul(bt, gamma);				// [phi]^T = [B]^T . [gamma] 
-		
-		// END Test round off
-//		for (int ip = 0; ip < phi.getSize(); ip++) {
-//			if (Math.abs(phi.getElement(ip)) <= 1.0e-10) {
-//				phi.setElement(ip, 0);
-//			}
-//		}
-		// END Test round off
-		
 		dphi.setColumn(0, phi);
 		
 		// dphidx
-
 		p.mul(dAdx, gamma);				// [p] =  [dAdx] . [gamma]
 //		p.negate();						// [p] = -[dAdx] . [gamma]
 //		paux.set(dphnh.getColumn(0));	// [paux] =  sum(dnhdx . [ph] + nh . [dphdx])
@@ -421,32 +354,12 @@ public class MlsShape2DShifted extends MfreeShape {
 //		dGamma.mul(p, aux);				// [dGammaDx] = [A]^(-1) . [p_x]
 		dGamma.ludBackSolve(aux, p, perm);	// [dGammaDx] = [A]^(-1) . [p_x]
 		
-		if (Math.abs(det) <= 1.0e-15) {
-			dGamma.zero();
-		}
-		// Test round off
-//		for (int ip = 0; ip < dGamma.getSize(); ip++) {
-//			if (Math.abs(dGamma.getElement(ip)) <= 1.0e-10) {
-//				dGamma.setElement(ip, 0);
-//			}
-//		}
-		// END Test round off
-		
 		// no need bt.transpose(b);
 		phi.mul(bt, dGamma);			// [B]^T . [dGammaDx]
 		dphi.setColumn(1, phi);			// temporary result
 		bt.transpose(dBdx);				// [bt] = [dBdx]^T
 		phi.mul(bt, gamma);				// [dBdx]^T . [gamma]
 		phi.add(dphi.getColumn(1));		// [B]^T . [dGammaDx] + [dBdx]^T . [gamma]
-
-		// Test round off
-//		for (int ip = 0; ip < phi.getSize(); ip++) {
-//			if (Math.abs(phi.getElement(ip)) <= 1.0e-10) {
-//				phi.setElement(ip, 0);
-//			}
-//		}
-		// END Test round off
-		
 		dphi.setColumn(1, phi);			// dphidx
 
 		// dphidy
@@ -460,17 +373,6 @@ public class MlsShape2DShifted extends MfreeShape {
 		p.negate();						// [p] = -[p]
 //		dGamma.mul(p, aux);				// [dGammaDy] = [A]^(-1) . [p_y]
 		dGamma.ludBackSolve(aux, p, perm);	// [dGammaDy] = [A]^(-1) . [p_y]
-
-		if (Math.abs(det) <= 1.0e-15) {
-			dGamma.zero();
-		}
-		// Test round off
-//		for (int ip = 0; ip < dGamma.getSize(); ip++) {
-//			if (Math.abs(dGamma.getElement(ip)) <= 1.0e-10) {
-//				dGamma.setElement(ip, 0);
-//			}
-//		}
-		// END Test round off
 		
 		bt.transpose(b);				// [bt] = [B]^T
 		phi.mul(bt, dGamma);			// [B]^T . [dGammaDy] 
@@ -478,19 +380,8 @@ public class MlsShape2DShifted extends MfreeShape {
 		bt.transpose(dBdy);				// [bt] = [dBdy]^T
 		phi.mul(bt, gamma);				// [dBdy]^T . [gamma]
 		phi.add(dphi.getColumn(2));		// [B]^T . [dGammaDy] + [dBdy]^T . [gamma]
-
-		// Test round off
-//		for (int ip = 0; ip < phi.getSize(); ip++) {
-//			if (Math.abs(phi.getElement(ip)) <= 1.0e-10) {
-//				phi.setElement(ip, 0);
-//			}
-//		}
-		// END Test round off
-		
 		dphi.setColumn(2, phi);			// dphidy
-//		} else {
-//		dphi.setZero();	
-//		}
+
 		// TODO Should have stored the transposed matrix
 		// A quick fix, although not efficient, follows
 		IMatrix dphiT = new IMatrix(dphi.getNumCol(), dphi.getNumRow());
