@@ -640,6 +640,10 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgOfOPanelAxis", "Axis"},
 		{"dlgOfONumberOfCopies", "Number of copies:"},
 		{"dlgOfODistance", "Distance (+/-):"},
+        {"dlgOfOError", "Error in the data input"},
+		{"dlgOfOError1", "1- The number of copies must be a positive integer;"},
+		{"dlgOfOError2", "\n2- The distance must be a real number."},
+
 
 		// Remove Hole Dialog
 		{"dlgRHTitle", "Remove Hole"},

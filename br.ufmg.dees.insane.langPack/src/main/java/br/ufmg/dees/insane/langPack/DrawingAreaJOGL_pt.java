@@ -527,7 +527,7 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		// Draw Quad Dialog
 		{"dlgDQCTitle", "Desenhar Curva Qu\u00e1drica"},
 		{"dlgDQCControl", "Controle"},
-		{"dlgDQCID", "ID do vértice"},
+		{"dlgDQCID", "ID do v\ufffdrtice"},
 		{"dlgDQCX", "Coord. X"},
 		{"dlgDQCY", "Coord. Y"},
 		{"dlgDQCZ", "Coord. Z"},
@@ -652,6 +652,9 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgOfOPanelAxis", "Eixo"},
 		{"dlgOfONumberOfCopies", "N\u00famero de c\u00f3pias:"},
 		{"dlgOfODistance", "Dist\u00e2ncia (+/-):"},
+        {"dlgOfOError", "Erro na entrada de dados"},
+		{"dlgOfOError1", "1- O n\u00famero de c\u00f3pias deve ser um inteiro positivo;"},
+		{"dlgOfOError2", "\n2- A dist\u00e2ncia deve ser um n\u00famero real."},
 
 		// Remove Hole Dialog
 		{"dlgRHTitle", "Remover Furo"},
