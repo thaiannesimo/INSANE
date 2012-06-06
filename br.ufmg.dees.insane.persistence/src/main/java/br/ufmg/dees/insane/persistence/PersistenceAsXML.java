@@ -393,6 +393,7 @@ import br.ufmg.dees.insane.util.weightFunction.ModifiedQuarticSpline;
 import br.ufmg.dees.insane.util.weightFunction.QuarticSpline;
 import br.ufmg.dees.insane.util.weightFunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
+import br.ufmg.dees.insane.util.weightFunction.Wendland;
 
 /**
  * A class representing PersistenceAsXML using XML Schema for validation and
@@ -2262,8 +2263,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								wf = new Gauss(betaR);
 							} else if (text.equalsIgnoreCase("Bell")) {
 								wf = new Bell(betaR);			
-							} else if (text.equalsIgnoreCase("CubicSplineUnity")) {
-									wf = new ModifiedCubicSpline();
+							} else if (text.equalsIgnoreCase("Wendland")) {
+									wf = new Wendland();
 							} else if (text.equalsIgnoreCase("TruncatedGauss")) {
 								wf = new TruncatedGauss(betaR);
 							} else {
