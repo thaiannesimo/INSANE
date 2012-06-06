@@ -30,7 +30,8 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
-import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
@@ -42,7 +43,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since June 2011
  */
 
-public class BemProblemDriver extends ProblemDriver {
+public abstract class BemProblemDriver extends ProblemDriver {
 	
 	/**
 	 * 
@@ -70,22 +71,80 @@ public class BemProblemDriver extends ProblemDriver {
 	}
 
 	@Override
-	public IMatrix getC(Element e) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
+	public abstract IMatrix getC(Element e) throws Exception;
+	
 	
 	/**
 	 * The method responsible to manage the different types of integration needed
-	 * and return a map of matrices with the element/cell coefficients with the collocation point at cp.
+	 * and return a map of matrices with the boundary element state variable BIE coefficients with the collocation point at cp.
 	 * @param cp The current collocation node.
-	 * @param e The element/cell to be integrated.
-	 * @return The element/cell coefficients with the collocation point at cp.
+	 * @param e The boundary element to be integrated.
+	 * @return The boundary element coefficients with the collocation point at cp.
 	 */	
-	public HashMap<String, IMatrix> getCoefficients(BemElement e, BemNode cp) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+	public abstract HashMap<String, IMatrix> getC(BemBoundaryElement e, BemNode cp);
+	
+	/**
+	 * The method responsible to manage the different types of integration needed
+	 * and return a map of matrices with the boundary element state variable BIE coefficients with the collocation point at cp.
+	 * @param cp The current collocation node.
+	 * @param e The boundary element to be integrated.
+	 * @return The boundary element coefficients with the collocation point at cp.
+	 */	
+	public abstract HashMap<String, IMatrix> getImplicitC(BemBoundaryElement e, BemNode cp);
+	
+	/**
+	 * The method responsible to manage the different types of integration needed
+	 * and return a map of matrices with the boundary element internal variable BIE coefficients with the collocation point at cp.
+	 * @param cp The current collocation node.
+	 * @param e The boundary element to be integrated.
+	 * @return The boundary element coefficients with the collocation point at cp.
+	 */	
+	public abstract HashMap<String, IMatrix> getInternalVariableBIECoefficients(BemBoundaryElement e, BemNode cp);
+	
+	/**
+	 * The method responsible to manage the different types of integration needed
+	 * and return a map of matrices with the boundary element dual internal variable BIE coefficients with the collocation point at cp.
+	 * @param cp The current collocation node.
+	 * @param e The boundary element to be integrated.
+	 * @return The boundary element coefficients with the collocation point at cp.
+	 */	
+	public abstract HashMap<String, IMatrix> getDualInternalVariableBIECoefficients(BemBoundaryElement e, BemNode cp);
+	
+	/**
+	 * The method responsible to manage the different types of integration needed
+	 * and return a map of matrices with the domain cell state variable BIE coefficients with the collocation point at cp.
+	 * @param cp The current collocation node.
+	 * @param dc The domain cell to be integrated.
+	 * @return The domain cell coefficients with the collocation point at cp.
+	 */	
+	public abstract HashMap<String, IMatrix> getC(BemDomainCell dc, BemNode cp);
+	
+	/**
+	 * The method responsible to manage the different types of integration needed
+	 * and return a map of matrices with the domain cell state variable BIE coefficients with the collocation point at cp.
+	 * @param cp The current collocation node.
+	 * @param dc The domain cell to be integrated.
+	 * @return The domain cell coefficients with the collocation point at cp.
+	 */	
+	public abstract HashMap<String, IMatrix> getImplicitC(BemDomainCell dc, BemNode cp);
+
+	/**
+	 * The method responsible to manage the different types of integration needed
+	 * and return a map of matrices with the domain cell internal variable BIE coefficients with the collocation point at cp.
+	 * @param cp The current collocation node.
+	 * @param dc The domain cell to be integrated.
+	 * @return The domain cell coefficients with the collocation point at cp.
+	 */	
+	public abstract HashMap<String, IMatrix> getInternalVariableBIECoefficients(BemDomainCell dc, BemNode cp);	
+
+	/**
+	 * The method responsible to manage the different types of integration needed
+	 * and return a map of matrices with the domain cell dual internal variable BIE coefficients with the collocation point at cp.
+	 * @param cp The current collocation node.
+	 * @param dc The domain cell to be integrated.
+	 * @return The domain cell coefficients with the collocation point at cp.
+	 */	
+	public abstract HashMap<String, IMatrix> getDualInternalVariableBIECoefficients(BemDomainCell dc, BemNode cp);	
 	
 	@Override
 	public IVector getE(Element e) {

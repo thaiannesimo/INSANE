@@ -31,15 +31,15 @@ import java.util.HashMap;
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
-import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
+import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStrain;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
@@ -110,7 +110,7 @@ public class BEMImplicit2DElasticLinearTest2 extends TestCase {
 		// ------------------------------------
 
 		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
-		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2D());
+		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2DPlaneStrain());
 
 		AnalysisModel am = new BemPlaneStrain();
 

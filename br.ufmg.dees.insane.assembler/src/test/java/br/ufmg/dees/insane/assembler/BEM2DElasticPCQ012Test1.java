@@ -31,15 +31,15 @@ import java.util.HashMap;
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
-import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
+import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStrain;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
@@ -136,7 +136,7 @@ public class BEM2DElasticPCQ012Test1 extends TestCase {
 		// ------------------------------------
 
 		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
-		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2D());
+		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2DPlaneStrain());
 
 		AnalysisModel am = new BemPlaneStrain();
 
@@ -300,7 +300,7 @@ public class BEM2DElasticPCQ012Test1 extends TestCase {
 		assertEquals("error", 1, v.getElement(22) / 0.0880172, 1e-4);
 		assertEquals("error", 1, v.getElement(23) / 0.0362758, 1e-4);
 
-		v = assembler.getNu();
+		v = BEMTestsAuxiliaryClass.getDisplacementsAtInternalPointsVector(assembler);
 
 		assertEquals("error", 1, v.getElement(0) / 0.0200535, 5e-3);
 		assertEquals("error", 1, v.getElement(1) / 0.0752496, 5e-3);
@@ -330,6 +330,11 @@ public class BEM2DElasticPCQ012Test1 extends TestCase {
 		assertEquals("error", 1, v.getElement(23) / 0.0567873, 5e-3);
 		assertEquals("error", 1, v.getElement(24) / 0.0170642, 5e-3);
 		assertEquals("error", 1, v.getElement(25) / 0.0633681, 5e-3);
+		
+		v = (IVector) ((BemNode) model.getNode("N1")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
+		assertEquals("error", 1, -879.622313 / v.getElement(0), 1e-5);
+		assertEquals("error", 1,  1630.42987 / v.getElement(1), 1e-5);
+		assertEquals("error", 1, -87.5082565 / v.getElement(2), 1e-5);
 
 	}
 
@@ -396,7 +401,7 @@ public class BEM2DElasticPCQ012Test1 extends TestCase {
 		assertEquals("error", 1, v.getElement(22) / 0.0870333, 1e-4);
 		assertEquals("error", 1, v.getElement(23) / 0.0361259, 1e-4);
 
-		v = assembler.getNu();
+		v = BEMTestsAuxiliaryClass.getDisplacementsAtInternalPointsVector(assembler);
 
 		assertEquals("error", 1, v.getElement(0) / 0.0204324, 5e-3);
 		assertEquals("error", 1, v.getElement(1) / 0.0743058, 5e-3);
@@ -508,7 +513,7 @@ public class BEM2DElasticPCQ012Test1 extends TestCase {
 		assertEquals("error", 1, v.getElement(22) / 0.0367209, 5e-3);
 		assertEquals("error", 1, v.getElement(23) / 0.0377288, 5e-3);
 
-		v = assembler.getNu();
+		v = BEMTestsAuxiliaryClass.getDisplacementsAtInternalPointsVector(assembler);
 
 		assertEquals("error", 1, v.getElement(0) / 0.027291 , 8e-3);
 		assertEquals("error", 1, v.getElement(1) / 0.135562 , 8e-3);
@@ -556,18 +561,6 @@ public class BEM2DElasticPCQ012Test1 extends TestCase {
 		sel.croutSolver(assembler.getCuu(), fed);
 
 		assembler.setXu(sel.getXVector());
-
-		IMatrix cpu = assembler.getCpu();
-		IVector p1 = new IVector(cpu.getNumRow());
-		p1.mul(cpu, assembler.getXu());
-
-		IMatrix cpp = assembler.getCpp();		
-		IVector p2 = new IVector(cpp.getNumRow());
-		p2.mul(cpp, assembler.getXp());
-
-		p1.add(p2);
-
-		assembler.setNu(p1);
 
 	}
 }

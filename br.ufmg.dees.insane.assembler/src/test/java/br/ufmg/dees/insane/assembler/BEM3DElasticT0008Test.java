@@ -118,6 +118,12 @@ public class BEM3DElasticT0008Test extends TestCase {
 		BemNode ni1 = new BemNode(new IPoint3d(2, 12.5 , 4)); ni1.setLabel("Ni1"); ni1.setInternal(true); model.add(ni1);
 		BemNode ni2 = new BemNode(new IPoint3d(0, 12.5 , 0)); ni2.setLabel("Ni2"); ni2.setInternal(true); model.add(ni2);
 		BemNode ni3 = new BemNode(new IPoint3d(-2, 12.5 , -4)); ni3.setLabel("Ni3"); ni3.setInternal(true); model.add(ni3);
+		
+		BemNode ni4 = new BemNode(new IPoint3d(4.9, 49.9, -9.9)); ni4.setLabel("Ni4"); ni4.setInternal(true); model.add(ni4);
+		BemNode ni5 = new BemNode(new IPoint3d(4.99, 49.99, -9.99)); ni5.setLabel("Ni5"); ni5.setInternal(true); model.add(ni5);
+		BemNode ni6 = new BemNode(new IPoint3d(4.999, 49.999, -9.999)); ni6.setLabel("Ni6"); ni6.setInternal(true); model.add(ni6);
+		BemNode ni7 = new BemNode(new IPoint3d(4.9999, 49.9999, -9.9999)); ni7.setLabel("Ni7"); ni7.setInternal(true); model.add(ni7);
+		BemNode ni8 = new BemNode(new IPoint3d(5, 50, -10)); ni8.setLabel("Ni8"); ni8.setInternal(true); model.add(ni8);
 
 		// ------------------------------------
 
@@ -241,54 +247,14 @@ public class BEM3DElasticT0008Test extends TestCase {
 
 		BEMTestsAuxiliaryClass.plotDTSSENF(model);		
 
-		BEMTestsAuxiliaryClass.checkElasticStressStrainRelation(model);
-
 		IVector v = assembler.getXu();	 
 
 		assertEquals("error", 1, -0.00149213 / v.getElement(33), 1e-2);
 		assertEquals("error", 1,  0.0489712  / v.getElement(34), 1e-2);
 		assertEquals("error", 1, -0.00298454 / v.getElement(35), 1e-2);
-
-
-	}
-	
-	/** Assembler Test - Linear Elements - Solution with PreStress Case1.
-	 * @throws Exception   */
-	public void testAssembleLinearSolPreStress1() throws Exception {
 		
-		System.out.println("------------------");
-		System.out.println("TESTE 2:");
-		System.out.println("------------------");
-
-		//-------------------------------
-		//setting initial stresses
-
-		int iDIV = model.getGlobalAnalysisModel().getNumberOfDualInternalVariables();		
-		IVector vResidualDualInternalVariables = new IVector(iDIV);
-
-		vResidualDualInternalVariables.setElement(0, 1000.0);
-		vResidualDualInternalVariables.setElement(1, 0.0);
-		vResidualDualInternalVariables.setElement(2, 0.0);
-		vResidualDualInternalVariables.setElement(3, 0.0);
-		vResidualDualInternalVariables.setElement(4, 0.0);
-		vResidualDualInternalVariables.setElement(5, 0.0);
-
-		((BemNode) model.getNode("N13")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N14")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N15")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N16")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N17")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N18")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N19")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N20")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-
-		//-------------------------------
-
-		solveAssembler(assembler);
-
-		BEMTestsAuxiliaryClass.plotDTSSENF(model);		
-
 		BEMTestsAuxiliaryClass.checkElasticStressStrainRelation(model);
+
 
 	}
 

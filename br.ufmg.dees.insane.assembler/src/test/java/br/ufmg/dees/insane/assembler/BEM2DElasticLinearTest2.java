@@ -31,15 +31,15 @@ import java.util.HashMap;
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
-import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
+import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStrain;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
@@ -122,7 +122,7 @@ public class BEM2DElasticLinearTest2 extends TestCase {
 		// ------------------------------------
 
 		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
-		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2D());
+		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2DPlaneStrain());
 
 		AnalysisModel am = new BemPlaneStrain();
 
@@ -360,7 +360,7 @@ public class BEM2DElasticLinearTest2 extends TestCase {
 		assertEquals("error", 0.0137349  , v.getElement(12), 1e-5);
 		assertEquals("error", -0.00336256, v.getElement(13), 1e-6);
 
-		v = assembler.getNu();
+		v = BEMTestsAuxiliaryClass.getDisplacementsAtInternalPointsVector(assembler);
 
 		assertEquals("error", 0.0129835, v.getElement(0), 1e-5);
 		assertEquals("error", 0.0, v.getElement(1), 1e-4);
@@ -418,7 +418,7 @@ public class BEM2DElasticLinearTest2 extends TestCase {
 		assertEquals("error", -0.0289029 , v.getElement(12), 1e-5);
 		assertEquals("error", 0.0756454  , v.getElement(13), 1e-5);
 
-		v = assembler.getNu();
+		v = BEMTestsAuxiliaryClass.getDisplacementsAtInternalPointsVector(assembler);
 
 		assertEquals("error", -0.0800019, v.getElement(0), 1e-5);
 		assertEquals("error", 0.0529234 , v.getElement(1), 1e-5);
@@ -478,7 +478,7 @@ public class BEM2DElasticLinearTest2 extends TestCase {
 		assertEquals("error", 0.0179397  , v.getElement(12), 1e-6);
 		assertEquals("error", -0.0410672 , v.getElement(13), 1e-5);
 
-		v = assembler.getNu();
+		v = BEMTestsAuxiliaryClass.getDisplacementsAtInternalPointsVector(assembler);
 
 		assertEquals("error", 0.0184261, v.getElement(0), 1e-5);
 		assertEquals("error", 0.0, v.getElement(1), 1e-4);
@@ -541,7 +541,7 @@ public class BEM2DElasticLinearTest2 extends TestCase {
 		assertEquals("error", 0.210721   , v.getElement(12), 1e-4);
 		assertEquals("error", -0.0285922 , v.getElement(13), 1e-5);
 
-		v = assembler.getNu();
+		v = BEMTestsAuxiliaryClass.getDisplacementsAtInternalPointsVector(assembler);
 
 		assertEquals("error", 0.210335, v.getElement(0), 1e-4);
 		assertEquals("error", 0.0, v.getElement(1), 1e-4);
@@ -607,7 +607,7 @@ public class BEM2DElasticLinearTest2 extends TestCase {
 		assertEquals("error", 0.00683558 , v.getElement(12), 1e-6);
 		assertEquals("error", 0.00052722 , v.getElement(13), 1e-6);
 
-		v = assembler.getNu();
+		v = BEMTestsAuxiliaryClass.getDisplacementsAtInternalPointsVector(assembler);
 
 		assertEquals("error", 0.019253, v.getElement(0), 1e-5);
 		assertEquals("error", 0.0, v.getElement(1), 1e-4);
@@ -629,18 +629,6 @@ public class BEM2DElasticLinearTest2 extends TestCase {
 		sel.croutSolver(assembler.getCuu(), fed);
 
 		assembler.setXu(sel.getXVector());
-
-		IMatrix cpu = assembler.getCpu();
-		IVector p1 = new IVector(cpu.getNumRow());
-		p1.mul(cpu, assembler.getXu());
-
-		IMatrix cpp = assembler.getCpp();		
-		IVector p2 = new IVector(cpp.getNumRow());
-		p2.mul(cpp, assembler.getXp());
-
-		p1.add(p2);
-
-		assembler.setNu(p1);
 
 	}
 }

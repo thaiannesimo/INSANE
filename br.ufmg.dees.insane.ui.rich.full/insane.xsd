@@ -20,11 +20,11 @@
 	<xs:element name="Solution">
 	        <xs:complexType>
 	            <xs:all>
-			        <xs:element minOccurs="0" ref="Increment"/>
-					<xs:element minOccurs="0" ref="LoadingPath"/>
-					<xs:element minOccurs="0" ref="ElementSectionsList"/>
-					<xs:element minOccurs="0" ref="ElementSections"/>
-					<xs:element minOccurs="0" ref="PositionSections"/>
+			<xs:element minOccurs="0" ref="Increment"/>
+			<xs:element minOccurs="0" ref="LoadingPath"/>
+			<xs:element minOccurs="0" ref="ElementSectionsList"/>
+			<xs:element minOccurs="0" ref="ElementSections"/>
+			<xs:element minOccurs="0" ref="PositionSections"/>
 	                <xs:element minOccurs="0" ref="NumMaxSteps"/>
 	                <xs:element minOccurs="0" ref="PrintSteps"/>
 	                <xs:element minOccurs="0" ref="Step"/>
@@ -45,7 +45,7 @@
                 	<xs:element minOccurs="0" ref="IterationMethod"/>
                 	<xs:element minOccurs="0" ref="NumMaxIterations"/>
                 	<xs:element minOccurs="0" ref="ConvergenceType"/>
-					<xs:element minOccurs="0" ref="EquilibriumType"/>
+			<xs:element minOccurs="0" ref="EquilibriumType"/>
                 	<xs:element minOccurs="0" ref="Tolerance"/>
                 	<xs:element minOccurs="0" ref="IncrementalFactor"/>
                 	<xs:element minOccurs="0" ref="IterationControl"/>
@@ -187,8 +187,8 @@
                 <xs:element minOccurs="0" ref="EnrichmentList"/>
                 <xs:element minOccurs="0" ref="PenaltyParameter"/>
                 <xs:element minOccurs="0" ref="KappaParameter"/>
-                <xs:element ref="NodeList"/>
-                <xs:element ref="ElementList"/>
+                <xs:element minOccurs="0" ref="NodeList"/>
+                <xs:element minOccurs="0" ref="ElementList"/>
                 <xs:element minOccurs="0" ref="GeometryDescription"/>
                 <xs:element minOccurs="0" ref="GeometryEntityList"/>
                 <xs:element minOccurs="0" ref="EnrichmentFunctionList"/>
@@ -203,6 +203,9 @@
                 <xs:element minOccurs="0" ref="InfluenceDomainList"/>
                 <xs:element minOccurs="0" ref="MeshFree"/>
 <!-- Meshfree end -->
+<!-- BEM begin -->
+                <xs:element minOccurs="0" ref="BemNodeList"/>
+<!-- BEM end -->
             </xs:all>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
         </xs:complexType>
@@ -869,6 +872,9 @@
                 <xs:element minOccurs="0" ref="ValuesInterpolationFrom"/>
                 <xs:element minOccurs="0" ref="GlobalElement"/>
                 <xs:element minOccurs="0" ref="BoundaryInformation"/>
+                <!-- BEM begin -->
+                <xs:element minOccurs="0" ref="TractionPrescribed"/>
+				<!-- BEM end -->
             </xs:all>
             <xs:attribute name="class" use="required"/>
             <xs:attribute name="label" type="xs:string" use="required"/>
@@ -952,6 +958,16 @@
         </xs:complexType>
     </xs:element>
     
+   <!--Bem Model begin-->
+    <xs:element name="TractionPrescribed">
+        <xs:complexType>
+        	<xs:sequence>
+				<xs:element minOccurs="0" maxOccurs="unbounded" ref="ElmBemNode"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <!--Bem Model end-->
+    
     <xs:element name="ElmNode">
         <xs:complexType>
         	<xs:all>
@@ -978,6 +994,15 @@
             <xs:attribute name="node" type="xs:string" use="required"/>
         </xs:complexType>
     </xs:element>
+    
+   <!-- BEM Model begin-->
+    <xs:element name="ElmBemNode">
+        <xs:complexType mixed="true">
+            <xs:attribute name="BemNode" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+   <!-- BEM Model end-->
+
     <xs:element name="ElmPreDisplacements">
         <xs:complexType mixed="true">
             <xs:attribute name="node" type="xs:string" use="required"/>
@@ -1442,22 +1467,18 @@
     </xs:element>
     <xs:element name="Geometry">
         <xs:complexType>
-        <xs:sequence>                
-        		<xs:element maxOccurs="unbounded" minOccurs="0" ref="AlphaR"/>
-        		<xs:element maxOccurs="unbounded" minOccurs="0" ref="BetaR"/>
-            <xs:element maxOccurs="unbounded" minOccurs="0" ref="Raio"/>
-            <xs:element maxOccurs="unbounded" minOccurs="0" ref="Sides"/>
-            <xs:element maxOccurs="unbounded" minOccurs="0" ref="WeightFunction"/>
-        </xs:sequence>
+        <xs:sequence>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="Sides"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="WeightFunction"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="Radius"/>
+            </xs:sequence>
             <xs:attribute name="class" type="xs:string" use="required"/>
             <xs:attribute name="label" type="xs:string" use="required"/>
         </xs:complexType>
         </xs:element>
-		<xs:element name="Raio" type="xs:string"/>
-    <xs:element name="Sides" type="xs:string"/>
-    <xs:element name="WeightFunction" type="xs:string"/>
-		<xs:element name="AlphaR" type="xs:double"/>
-  	<xs:element name="BetaR" type="xs:double"/>
+        <xs:element name="Sides" type="xs:string"/>
+        <xs:element name="WeightFunction" type="xs:string"/>
+	<xs:element name="Radius" type="xs:double"/>
 	
 <!-- XML Schema for Mesh Free -->
 
@@ -1467,7 +1488,7 @@
                 <xs:element ref="Method"/>
                 <xs:element ref="Domain"/>
                 <xs:element ref="Degree"/>
-                <xs:element minOccurs="0" ref="AlphaS"/>
+                <xs:element ref="AlphaS"/>
                 <xs:element minOccurs="0" ref="Lagrange"/>
                 <xs:element minOccurs="0" ref="Shifted"/>
             </xs:all>
@@ -1481,5 +1502,56 @@
            <xs:element name="Lagrange" type="xs:boolean"/>
            <xs:element name="Shifted" type="xs:boolean"/>
 <!-- Meshfree end -->   
+
+
+<!-- Bem Model begin -->   
+<!-- XML Schema for Bem_Model_NODE_LIST -->
+<xs:element name="BemNodeList">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" ref="BemNode"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+ <xs:element name="BemNode">
+        <xs:complexType>
+            <xs:all>
+                <xs:element ref="Coord"/>
+                <xs:element minOccurs="0" ref="BemNodeValues"/>
+            </xs:all>
+            <xs:attribute name="label" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+ 
+    <xs:element name="BemNodeValues">
+        <xs:complexType>
+            <xs:all>
+            	<xs:element minOccurs="0" ref="Internal"/>
+		<xs:element minOccurs="0" ref="Angle"/>
+                <xs:element minOccurs="0" ref="DOFLabels"/>
+                <xs:element minOccurs="0" ref="Restraints"/>
+                <xs:element minOccurs="0" ref="PreDisplacements"/>
+                <xs:element minOccurs="0" ref="PreVelocities"/>
+		<xs:element minOccurs="0" ref="Mass"/>
+		<xs:element minOccurs="0" ref="Damping"/>
+		<xs:element minOccurs="0" ref="Stiffness"/>
+		<xs:element minOccurs="0" ref="Displacements"/>
+		<xs:element minOccurs="0" ref="Velocities"/>
+		<xs:element minOccurs="0" ref="Accelerations"/>
+                <xs:element minOccurs="0" ref="Reactions"/>
+                <xs:element minOccurs="0" ref="PreTemperature"/>
+                <xs:element minOccurs="0" ref="Temperature"/>
+                <xs:element minOccurs="0" ref="ThermalStiffness"/>
+                <xs:element minOccurs="0" ref="ThermalGradient"/>
+                <xs:element minOccurs="0" ref="TemperatureFirstTimeDerivate"/>
+                <xs:element minOccurs="0" ref="TemperatureSecondTimeDerivate"/>
+                <xs:element minOccurs="0" ref="ThermalFlux"/>
+                <xs:element minOccurs="0" ref="EnrichmentType"/>
+                <xs:element minOccurs="0" ref="ScalingFactor"/>
+            </xs:all>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Internal" type="xs:boolean"/>
+<!-- Bem Model end -->   
 
 </xs:schema>

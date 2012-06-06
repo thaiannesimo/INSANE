@@ -31,15 +31,15 @@ import java.util.HashMap;
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
-import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
+import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStrain;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
@@ -115,7 +115,7 @@ public class BEMImplicit2DElasticLinearTest1 extends TestCase {
 		// ------------------------------------
 
 		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
-		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2D());
+		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2DPlaneStrain());
 
 		AnalysisModel am = new BemPlaneStrain();
 
@@ -275,6 +275,11 @@ public class BEMImplicit2DElasticLinearTest1 extends TestCase {
 		assertEquals("error", -0.0017839 , v.getElement(9), 1e-4);
 		assertEquals("error", 0.0406855  , v.getElement(10), 1e-4);
 		assertEquals("error", -0.00171278, v.getElement(11), 1e-4);
+		
+		v = (IVector) ((BemNode) model.getNode("N1")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
+		assertEquals("error", 1, 19.780 / v.getElement(0), 1e-4);
+		assertEquals("error", 1, 4.4294 / v.getElement(1), 1e-4);
+		assertEquals("error", 1, 2.3139 / v.getElement(2), 1e-4);
 
 	}
 
@@ -288,7 +293,7 @@ public class BEMImplicit2DElasticLinearTest1 extends TestCase {
 		//-------------------------------
 		//setting initial stresses
 
-		int iDIV = model.getGlobalAnalysisModel().getNumberOfDualInternalVariables();		
+		int iDIV = model.getGlobalAnalysisModel().getNumberOfDualInternalVariables();	
 		IVector vResidualDualInternalVariables = new IVector(iDIV);
 
 		vResidualDualInternalVariables.setElement(0, 2.0);

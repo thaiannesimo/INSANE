@@ -26,10 +26,6 @@
 
 package br.ufmg.dees.insane.analysisModel;
 
-import java.util.HashMap;
-
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -67,27 +63,6 @@ public class BemHeatTransfer2D extends BemPlane {
 	@Override
 	public int getNumberOfDualInternalVariables() {
 		return 1;
-	}
-	
-	/** {@inheritDoc}*/
-	@Override
-	public IMatrix getDisplacementGradientMatrixAklr(IVector vNormal, HashMap<String, Double> matValues) {
-		
-		IMatrix mAklr = new IMatrix(1, 1);
-		mAklr.setZero();
-		
-		return mAklr;
-		
-	}
-	
-	/** {@inheritDoc}*/
-	@Override
-	public IMatrix getDisplacementGradientMatrixBklr(double dJacobian, IVector vNormal, HashMap<String, Double> matValues) {
-		
-		IMatrix mBklr = new IMatrix(1, 1);
-		mBklr.setZero();
-		
-		return mBklr;		
 	}
 	
 	/** {@inheritDoc} */

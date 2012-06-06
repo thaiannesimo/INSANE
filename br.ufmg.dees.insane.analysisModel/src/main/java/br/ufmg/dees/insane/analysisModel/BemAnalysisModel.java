@@ -150,12 +150,22 @@ public class BemAnalysisModel extends AnalysisModel {
 		return false;
 	}
 	
-	/** {@inheritDoc} */
+	/** 
+	 * Returns the jacobian transformation according to analysis model type.
+	 * @param dl The matrix containing local derivatives of shape functions.
+	 * @param cN The matrix containing the nodal coordinates in Cartesian system.
+	 * @return The jacobian transformation according to analysis model type.
+	 */
 	public double getBoundaryElementJacobianTransformation(IMatrix dl, IMatrix cN) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
-	/** {@inheritDoc} */
+	/** 
+	 * Returns the jacobian transformation according to analysis model type.
+	 * @param dl The matrix containing local derivatives of shape functions.
+	 * @param cN The matrix containing the nodal coordinates in Cartesian system.
+	 * @return The jacobian transformation according to analysis model type.
+	 */
 	public double getDomainCellJacobianTransformation(IMatrix dl, IMatrix cN) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
@@ -167,27 +177,6 @@ public class BemAnalysisModel extends AnalysisModel {
 	 * @return A IVector containing the values of the outward normal. 
 	 */ 
 	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {
-		return null;		
-	}
-	
-	/**
-	 * Get the self-regular stress BIE Aklr matrix.
-	 * @param vNormal A IVector containing the values of the outward normal.
-	 * @param matValues A map containing the material properties values.
-	 * @return The self-regular stress BIE Aklr matrix. 
-	 */ 
-	public IMatrix getDisplacementGradientMatrixAklr(IVector vNormal, HashMap<String, Double> matValues) {
-		return null;		
-	}
-	
-	/**
-	 * Get the self-regular stress BIE Bklr matrix.
-	 * @param dJacobian The Jacobian of this point.
-	 * @param vNormal A IVector containing the values of the outward normal.
-	 * @param matValues A map containing the material properties values.
-	 * @return The self-regular stress BIE Bklr matrix. 
-	 */ 
-	public IMatrix getDisplacementGradientMatrixBklr(double dJacobian, IVector vNormal, HashMap<String, Double> matValues) {
 		return null;		
 	}
 	
@@ -247,6 +236,28 @@ public class BemAnalysisModel extends AnalysisModel {
 	
 	public IMatrix getStrainRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
 		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/**
+	 * Get the displacement gradient Akmi matrix for special local coordinates.
+	 * @param matValues A map containing the material properties values.
+	 * @return The displacement gradient Akmi matrix. 
+	 */ 
+	public IMatrix getDisplacementGradientMatrixAkmi(HashMap<String, Double> matValues) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/**
+	 * Get the displacement gradient Bkmi matrix for special local coordinates.
+	 * @param matValues A map containing the material properties values.
+	 * @param dl The matrix containing local derivatives of shape functions.
+	 * @param cN The matrix containing the nodal coordinates in Cartesian system.
+	 * @return The displacement gradient Bkmi matrix. 
+	 */ 
+	public IMatrix getDisplacementGradientMatrixBkmia(HashMap<String, Double> matValues, IMatrix dl, IMatrix cN) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }

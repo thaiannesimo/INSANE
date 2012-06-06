@@ -397,7 +397,7 @@ public class BemImplicitAssembler extends BemAssembler {
 		mAux1.sub(this.getmdSde());
 
 		IMatrix mAux2 = new IMatrix(mE.getNumRow(), mE.getNumCol());
-		mAux2.set(mMs);		
+		mAux2.set(mMs);
 		mAux2.add(mI);
 		mAux2.mul(mAux1);
 
@@ -516,7 +516,7 @@ public class BemImplicitAssembler extends BemAssembler {
 		
 	}
 
-	/** Evaluate the result vector for the given system matrices.
+	/** Evaluate the result vector for the given matrix system.
 	 * @param mN Matrix N.
 	 * @param vY Prescribed boundary values.
 	 * @param mM Matrix N.
@@ -1132,7 +1132,7 @@ public class BemImplicitAssembler extends BemAssembler {
 			IMatrix mTpokm = am.getDisplacementGradientExpandedStressRelationMatrix(ccp.getDgn().getMaterial().getMaterialValues());
 
 			// allocating stress BIE coefficients. Initial stress geometric contribution.
-			IMatrix mFijkl = bemModel.getFundamentalSolution().getNonLinearFreeTermF(ccp.getDgn().getMaterial().getMaterialValues());
+			IMatrix mFijkl = bemModel.getFundamentalSolution().getFreeTerm("Fijkl", ccp.getDgn().getMaterial().getMaterialValues());
 			for (int i = 0; i < ccpDIV; i++) {
 				for (int k = 0; k < ccpDIV; k++) {
 					mQstress.addElement(ccpDIVEquations[i] - 1, ccpDIVEquations[k] - 1, mFijkl.getElement(i, k));
@@ -1153,18 +1153,16 @@ public class BemImplicitAssembler extends BemAssembler {
 
 					System.out.print(".");					
 
-					// Evaluating all coefficients of the current element considering the current the collocation point.			
-					HashMap<String, IMatrix> nodeMapOfCofficients = bemElement.getCoefficients(ccp);
-
-					IMatrix mTij = nodeMapOfCofficients.get("mTij");
-					IMatrix mUij = nodeMapOfCofficients.get("mUij");							
-					IMatrix mSij = nodeMapOfCofficients.get("mSij");
-					IMatrix mDij = nodeMapOfCofficients.get("mDij");
-
-					IMatrix mTijSR = nodeMapOfCofficients.get("mTijSR");
-					IMatrix mSijSR = nodeMapOfCofficients.get("mSijSR");
-					IMatrix mxSijSR = nodeMapOfCofficients.get("mxSijSR");
-					IMatrix mnDijSR = nodeMapOfCofficients.get("mnDijSR");
+					// Evaluating all coefficients of the current element considering the current the collocation point.
+					HashMap<String, IMatrix> nodeMapOfCofficients = bemElement.getImplicitC(ccp);
+					IMatrix mTij = nodeMapOfCofficients.get(BemBoundaryElement.mTij);
+					IMatrix mUij = nodeMapOfCofficients.get(BemBoundaryElement.mUij);							
+					IMatrix mSij = nodeMapOfCofficients.get(BemBoundaryElement.mSij);
+					IMatrix mDij = nodeMapOfCofficients.get(BemBoundaryElement.mDij);
+					IMatrix mTijSR = nodeMapOfCofficients.get(BemBoundaryElement.mTijSR);
+					IMatrix mSijSR = nodeMapOfCofficients.get(BemBoundaryElement.mSijSR);
+					IMatrix mxSijSR = nodeMapOfCofficients.get(BemBoundaryElement.mxSijSR);
+					IMatrix mnDijSR = nodeMapOfCofficients.get(BemBoundaryElement.mnDijSR);
 
 					for (int alpha = 0; alpha < elementNodes; alpha++) {
 
@@ -1277,6 +1275,10 @@ public class BemImplicitAssembler extends BemAssembler {
 						ElementNode nearestBoundaryElementNode = be.getIncidence().get(auxUkmNbnElements.get(nbes).whichNode(nbn));
 						int [] nbeEqs = getNodeEquations(nearestBoundaryElementNode);
 						int [] nbeExpEqs = getElementNodeExpEquations(nearestBoundaryElementNode);
+						
+						HashMap<String, IMatrix> displacementGradientMatrices = be.getDisplacementGradientMatrices(nbn);
+						IMatrix mAkmr = displacementGradientMatrices.get(BemBoundaryElement.mArsj);
+						IMatrix mBkmri = displacementGradientMatrices.get(BemBoundaryElement.mBrsja);
 
 						for (int i = 0; i < ccpDIV; i++) {
 							for (int k = 0; k < ccpDoF; k++) {
@@ -1295,10 +1297,8 @@ public class BemImplicitAssembler extends BemAssembler {
 											coefficient = coefficient - dnDipoSR * dTpokm;
 										}
 									}
-
+									
 									coefficient = coefficient / auxUkmNbnElements.size();
-									IMatrix mAkmr = be.getDisplacementGradientAkmrMatrix(nbn);
-									IMatrix mBkmri = be.getDisplacementGradientBkmriMatrices(nbn);
 
 									for (int alpha = 0; alpha < be.getIncidence().size(); alpha++) {											
 										ElementNode nbenalpha = be.getIncidence().get(alpha);
@@ -1306,7 +1306,7 @@ public class BemImplicitAssembler extends BemAssembler {
 										int [] nbenalphaExpEqs = getElementNodeExpEquations(nbenalpha);
 
 										for (int r = 0; r < ccpDoF; r++) {
-											double dBkmri = mBkmri.getElement(ccpDoF * m + k, ccpDoF * alpha + r);
+											double dBkmri = mBkmri.getElement(ccpDoF * k + m, ccpDoF * alpha + r);
 											if (nbenalpha.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
 												mBstress.addElement(ccpDIVEquations[i] - 1, nbenalphaExpEqs[r] - 1, coefficient * dBkmri);												
 											} else { mAstress.addElement(ccpDIVEquations[i] - 1, nbenalphaEqs[r] - 1, coefficient * dBkmri); }
@@ -1321,7 +1321,7 @@ public class BemImplicitAssembler extends BemAssembler {
 									}
 
 									for (int r = 0; r < ccpDoF; r++) {
-										double dAkmr = mAkmr.getElement(ccpDoF * m + k, r);
+										double dAkmr = mAkmr.getElement(ccpDoF * k + m, r);
 										if (nearestBoundaryElementNode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
 											mBstress.addElement(ccpDIVEquations[i] - 1, nbeExpEqs[r] - 1, coefficient * dAkmr);
 										} else { mAstress.addElement(ccpDIVEquations[i] - 1, nbeEqs[r] - 1, coefficient * dAkmr); }
@@ -1362,10 +1362,9 @@ public class BemImplicitAssembler extends BemAssembler {
 					System.out.print(".");	
 
 					// Evaluating all coefficients of the current cell considering the current the collocation point.		
-					HashMap<String, IMatrix> nodeMapOfCofficients = bemCell.getCoefficients(ccp);
-
-					IMatrix mEijk = nodeMapOfCofficients.get("mEijk");
-					IMatrix mWijkl = nodeMapOfCofficients.get("mWijkl");					
+					HashMap<String, IMatrix> nodeMapOfCofficients = bemCell.getImplicitC(ccp);
+					IMatrix mEijk = nodeMapOfCofficients.get(BemDomainCell.mEijk);
+					IMatrix mWijkl = nodeMapOfCofficients.get(BemDomainCell.mWijkl);					
 
 					for (int i = 0; i < cellNodes; i++) {
 						// ccn = current cell node

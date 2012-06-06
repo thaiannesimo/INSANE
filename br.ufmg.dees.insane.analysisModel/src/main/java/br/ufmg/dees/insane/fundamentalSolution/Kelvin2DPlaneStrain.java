@@ -1,0 +1,141 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
+package br.ufmg.dees.insane.fundamentalSolution;
+
+import java.util.HashMap;
+
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+
+/**
+ * A class containing the set of Kelvin's 2D Plane Strain exclusive Fundamental Solutions and methods to access them.
+ * @author Filipe Emanuel, Rodrigo Peixoto 
+ * @since May 2012
+ */
+
+public class Kelvin2DPlaneStrain extends Kelvin2D {
+
+	/** {@inheritDoc} */
+	public double getPoissonCoefficient(HashMap<String, Double> matValues) {		
+		return matValues.get("POISSON");
+	}
+	
+	/** {@inheritDoc} */
+	public double getYoungModulus(HashMap<String, Double> matValues) {
+		return matValues.get("ELASTICITY");	
+	}
+	
+	/** {@inheritDoc} */	
+	public IMatrix getRKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
+
+		double dNu = getPoissonCoefficient(matValues);
+
+		IMatrix statRijk = new IMatrix(2, 3);
+		IVector vDrDx = new IVector(2);   // rDirectionCos vDrDx
+
+		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
+
+		// prepare necessary constants
+		double c3	= 1.0 - 2.0 * dNu;					            		// auxiliary constant
+		double c6	= -1.0 / (4.0 * Math.PI * (1.0 - dNu) * dR);     		// another auxiliary constant
+		
+		double r1 = vDrDx.getVector()[0];
+		double r2 = vDrDx.getVector()[1];
+
+		// computation of the R_ijk
+		statRijk.getMatrix()[0][0]	= c6 * (-r1 + 2 * c3 * r1 + 2 * r1 * r1 * r1);
+		statRijk.getMatrix()[0][1]	= c6 * (-r1 + 2 * r1 * r2 * r2);
+		statRijk.getMatrix()[0][2]	= c6 * (c3 * r2 + 2 * r1 * r1 * r2);
+		statRijk.getMatrix()[1][0]	= c6 * (-r2 + 2 * r1 * r1 * r2);
+		statRijk.getMatrix()[1][1]	= c6 * (-r2 + 2 * c3 * r2 + 2 * r2 * r2 * r2);
+		statRijk.getMatrix()[1][2]	= c6 * (c3 * r1 + 2 * r1 * r2 * r2);
+
+		return statRijk;
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getVeKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
+
+		double dNu = getPoissonCoefficient(matValues);
+
+		IVector vDrDx = new IVector(2); // rDirectionCos vDrDx
+		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
+
+		// auxiliary constants
+		double c13 = 1.0 / (4.0 * Math.PI * (1.0 - dNu) * dR * dR);
+		double c3 = 1.0 - 2.0 * dNu;
+
+		double r1 = vDrDx.getVector()[0];
+		double r2 = vDrDx.getVector()[1];
+		double r1r1 = r1 * r1;
+		double r2r2 = r2 * r2;
+
+		// computation of the Ve_ijkl
+		IMatrix statVeijkl = new IMatrix(3, 3);
+
+		statVeijkl.getMatrix()[0][0] = c13 * (-1.0 + 2.0 * c3 + 4.0 * r1r1 * (1.0 + 2.0 * dNu - 2.0 * r1r1));
+		statVeijkl.getMatrix()[0][1] = c13 * (-1.0 - 8.0 * r1r1 * r2r2 + 2.0 * (r1r1 + r2r2));
+		statVeijkl.getMatrix()[0][2] = c13 * (2 * r1 * r2 + 4 * dNu * r1 * r2 - 8 * r1r1 * r1 * r2);
+
+		statVeijkl.getMatrix()[1][0] = statVeijkl.getElement(0, 1);
+		statVeijkl.getMatrix()[1][1] = c13 * (-1.0 + 2.0 * c3 + 4.0 * r2r2 * (1.0 + 2.0 * dNu - 2.0 * r2r2));	
+		statVeijkl.getMatrix()[1][2] = c13 * (2 * r1 * r2 + 4 * dNu * r1 * r2 - 8 * r2r2 * r1 * r2);
+
+		statVeijkl.getMatrix()[2][0] = statVeijkl.getElement(0, 2);
+		statVeijkl.getMatrix()[2][1] = statVeijkl.getElement(1, 2);
+		statVeijkl.getMatrix()[2][2] = c13 * (c3 - 8 * r1r1 * r2r2 + 2 * dNu * (r1r1 + r2r2));
+
+		return statVeijkl;
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getNonLinearFreeTermHe(HashMap<String, Double> matValues) {
+
+		double dNu = getPoissonCoefficient(matValues);
+		
+		// auxiliary constants
+		double c17 = 1.0 / (8.0 * (1.0 - dNu));
+		double c18 = 0.5 * (3.0 - 4.0 * dNu);
+
+		// computation of the He_ijkl
+		IMatrix statHeijkl = new IMatrix(3, 3);
+
+		statHeijkl.getMatrix()[0][0]  = -c17 * (-1.0 + 2.0 * c18);
+		statHeijkl.getMatrix()[0][1]  = c17;
+		statHeijkl.getMatrix()[0][2]  = 0;	
+		statHeijkl.getMatrix()[1][0]  = statHeijkl.getElement(0, 1);
+		statHeijkl.getMatrix()[1][1]  = statHeijkl.getElement(0, 0);
+		statHeijkl.getMatrix()[1][2]  = 0;	
+		statHeijkl.getMatrix()[2][0]  = 0;	
+		statHeijkl.getMatrix()[2][1]  = 0;
+		statHeijkl.getMatrix()[2][2]  = -c17 * c18;
+
+		return statHeijkl;
+	}
+
+}

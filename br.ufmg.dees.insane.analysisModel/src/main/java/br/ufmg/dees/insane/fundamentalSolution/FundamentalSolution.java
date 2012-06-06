@@ -41,128 +41,65 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public interface FundamentalSolution {
 
 	/** 
-	 * Returns the Low Kernel of the State Variable Boundary Integral Equation.
-	 * @param nodeP The collocation point.
-	 * @param nodeQ The field point.
-	 * @param matValues A map containing the material properties values.
-	 * @return The matrix containing the Low Kernel coefficients.
-	 */
-
-	public IMatrix getUKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
-
-	/** 
-	 * Returns the Low Kernel C1 constant of the State Variable Boundary Integral Equation.
-	 * @param matValues A map containing the material properties values.
-	 * @return The matrix containing the Low Kernel coefficients.
-	 */
-
-	public double getUC1Kernel(HashMap<String, Double> matValues);
-
-	/** 
-	 * Returns the Low Kernel C2 constant of the State Variable Boundary Integral Equation.
-	 * @param matValues A map containing the material properties values.
-	 * @return The matrix containing the Low Kernel coefficients.
-	 */
-
-	public double getUC2Kernel(HashMap<String, Double> matValues);
-
-	/** 
-	 * Returns the High Kernel of the State Variable Boundary Integral Equation.
+	 * Returns the requested kernel.
+	 * @param key The id key tag of the requested kernel.
 	 * @param nodeP The collocation point.
 	 * @param nodeQ The field point.
 	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
 	 * @param matValues A map containing the material properties values.
-	 * @return The matrix containing the High Kernel coefficients.
+	 * @return The matrix containing the requested kernel.
 	 */
-
-	public IMatrix getTKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues);
-
-	/** 
-	 * Returns the E term of the State Variable Boundary Integral Equation.
-	 * @param nodeP The collocation point.
-	 * @param nodeQ The field point.
-	 * @param matValues A map containing the material properties values. 
-	 * @return The matrix containing the E term coefficients.
-	 */
-
-	public IMatrix getEKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
-
-	/** 
-	 * Returns the Low Kernel of the Dual Internal Variable Boundary Integral Equation.
-	 * @param nodeP The collocation point.
-	 * @param nodeQ The field point.
-	 * @param matValues A map containing the material properties values. 
-	 * @return The matrix containing the Low Kernel coefficients.
-	 */
-
-	public IMatrix getDKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
-
-	/** 
-	 * Returns the High Kernel of the Dual Internal Variable Boundary Integral Equation.
-	 * @param nodeP The collocation point.
-	 * @param nodeQ The field point.
-	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
-	 * @param matValues A map containing the material properties values.
-	 * @return The matrix containing the High Kernel coefficients.
-	 */
-
-	public IMatrix getSKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues);
-
-	/** 
-	 * Returns the W term of the Dual Internal Variable Boundary Integral Equation.
-	 * @param nodeP The collocation point.
-	 * @param nodeQ The field point.
-	 * @param matValues A map containing the material properties values. 
-	 * @return The matrix containing the W term coefficients.
-	 */
-
-	public IMatrix getWKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
-
-	/** 
-	 * Returns the a non-linear Free Term F_ijkl of the Dual Internal Variable Boundary Integral Equation).
-	 * @param matValues A map containing the material properties values
-	 * @return The matrix containing the F term coefficients.
-	 */
-
-	public IMatrix getNonLinearFreeTermF(HashMap<String, Double> matValues);
+	public IMatrix getKernel(String key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues);
 	
 	/** 
-	 * Returns the Low Kernel of the State Internal Variable Boundary Integral Equation.
-	 * @param nodeP The collocation point.
-	 * @param nodeQ The field point.
-	 * @param matValues A map containing the material properties values. 
-	 * @return The matrix containing the Low Kernel coefficients.
-	 */
-
-	public IMatrix getDeKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
-
-	/** 
-	 * Returns the High Kernel of the State Internal Variable Boundary Integral Equation.
-	 * @param nodeP The collocation point.
-	 * @param nodeQ The field point.
-	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
+	 * Returns the requested kernel part.
+	 * @param key The id key tag of the requested kernel part.
 	 * @param matValues A map containing the material properties values.
-	 * @return The matrix containing the High Kernel coefficients.
+	 * @return The matrix containing the requested kernel part.
 	 */
-
-	public IMatrix getSeKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues);
-
+	public double getKernelPart(String key, HashMap<String, Double> matValues);
+	
 	/** 
-	 * Returns the W term of the State Internal Variable Boundary Integral Equation.
+	 * Returns the requested free term.
+	 * @param key The id key tag of the requested kernel part.
+	 * @param matValues A map containing the material properties values.
+	 * @return The matrix containing the requested free term.
+	 */
+	public IMatrix getFreeTerm(String key, HashMap<String, Double> matValues);
+	
+	/** 
+	 * Returns the requested kernel size as a zeros matrix.
+	 * @param key The id key tag of the requested kernel size.
+	 * @return The zeros matrix with the size of the requested kernel.
+	 */
+	public IMatrix getKernelSize(String key);
+	
+	/** 
+	 * Returns the R term of the State Variable Boundary Integral Equation.
 	 * @param nodeP The collocation point.
 	 * @param nodeQ The field point.
 	 * @param matValues A map containing the material properties values. 
-	 * @return The matrix containing the W term coefficients.
+	 * @return The matrix containing the R term coefficients.
 	 */
 
-	public IMatrix getWeKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
-
+	public IMatrix getRKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
+	
 	/** 
-	 * Returns the a non-linear Free Term F of the State Internal Variable Boundary Integral Equation).
-	 * @param matValues A map containing the material properties values
-	 * @return The matrix containing the F term coefficients.
+	 * Returns the V term of the State Internal Variable Boundary Integral Equation.
+	 * @param nodeP The collocation point.
+	 * @param nodeQ The field point.
+	 * @param matValues A map containing the material properties values. 
+	 * @return The matrix containing the V term coefficients.
 	 */
 
-	public IMatrix getNonLinearFreeTermFe(HashMap<String, Double> matValues);
+	public IMatrix getVeKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
+	
+	/** 
+	 * Returns the a non-linear Free Term H of the State Internal Variable Boundary Integral Equation).
+	 * @param matValues A map containing the material properties values
+	 * @return The matrix containing the H term coefficients.
+	 */
+
+	public IMatrix getNonLinearFreeTermHe(HashMap<String, Double> matValues);
 
 }

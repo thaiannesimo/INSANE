@@ -31,15 +31,15 @@ import java.util.HashMap;
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
-import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
+import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStrain;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
@@ -145,7 +145,7 @@ public class BEM2DElasticPCQ024Test extends TestCase {
 		// ------------------------------------
 
 		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
-		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2D());
+		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2DPlaneStrain());
 
 		AnalysisModel am = new BemPlaneStrain();
 
@@ -367,6 +367,11 @@ public class BEM2DElasticPCQ024Test extends TestCase {
 		assertEquals("error", 0.0364637, v.getElement(45), 1e-5);
 		assertEquals("error", 0.0935207, v.getElement(46), 1e-5);
 		assertEquals("error", 0.018567, v.getElement(47), 1e-5);
+		
+		v = (IVector) ((BemNode) model.getNode("N1")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
+		assertEquals("error", 1, -955.211899 / v.getElement(0), 1e-5);
+		assertEquals("error", 1,  1655.03619 / v.getElement(1), 1e-5);
+		assertEquals("error", 1, -30.3799252 / v.getElement(2), 1e-5);
 
 	}
 

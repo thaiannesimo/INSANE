@@ -40,123 +40,109 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 public class Potential2D implements FundamentalSolution {
 
+	/** {@inheritDoc} */
+	public IMatrix getKernel(String key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
 
-	/** 
-	 * Returns the PHI Kernel of the Potential Boundary Integral Equation).
-	 * @param nodeP The collocation point.
-	 * @param nodeQ The field point.
-	 * @param matValues A map containing the material properties values
-	 * @return The unit matrix representing PHI.
-	 */
+		IVector vDrDx = new  IVector(2);
+		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
 
-	public IMatrix getUKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
+		switch (key) {
 
+		case "Uij":			
+			double dc = matValues.get("CONDUCTIVITY");
+
+			// Computation of the statU
+			IMatrix statU = new IMatrix(1, 1);
+			statU.setElement(0, 0, -Math.log(dR) / (2.0 * Math.PI * dc));
+
+			return statU;	
+
+		case "Tij":
+
+			// Prepare necessary constants
+			double aux1 = 2.0 * Math.PI * dR;		// auxiliary constant
+			double aux2 = vNormal.dot(vDrDx);		// dot product of outward normal and distance vector
+
+			// Computation of the statT
+			IMatrix statT = new IMatrix(1, 1);
+			statT.setElement(0, 0, -aux2 / aux1);
+
+			return statT;
+
+		default: 
+			// call for specific Fundamental Solutions for EPT or EPD. 
+			return null;
+		}
+
+	}
+	
+	/** {@inheritDoc} */
+	public double getKernelPart(String key, HashMap<String, Double> matValues) {
+		
 		double dc = matValues.get("CONDUCTIVITY");
-		double dR = nodeP.distance(nodeQ); // Radius dR
 
-		// Computation of the statU
-		IMatrix statU = new IMatrix(1, 1);
-		statU.setElement(0, 0, -Math.log(dR) / (2.0 * Math.PI * dc));
+		switch (key) {
 
-		return statU;	
+		case "Uij-P1":
+			return 1;
+
+		case "Uij-P2":			
+			return 1 / (2 * Math.PI * dc);
+
+		default:
+			return 0;
+		}
 
 	}
-
-	/** {@inheritDoc} */	
-	public double getUC1Kernel(HashMap<String, Double> matValues) {
-		return 1;
-	}
-
+	
 	/** {@inheritDoc} */
-	public double getUC2Kernel(HashMap<String, Double> matValues) {
-		double dc = matValues.get("CONDUCTIVITY");
-		return 1 / (2 * Math.PI * dc);
+	public IMatrix getFreeTerm(String key, HashMap<String, Double> matValues) {
+		throw new UnsupportedOperationException("Operation not supported");
 	}
-
-	/** 
-	 * Returns the Q Kernel of the Potential Boundary Integral Equation).
-	 * @param nodeP The collocation point.
-	 * @param nodeQ The field point.
-	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
-	 * @param matValues A map containing the material properties values
-	 * @return The unit matrix representing Q.
-	 */
-
-	public IMatrix getTKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
-
-		IVector vDrDx = new  IVector(2);  // rDirectionCos vDrDx
-		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx); // Radius dR
-
-		// Prepare necessary constants
-		double aux1 = 2.0 * Math.PI * dR;		// auxiliary constant
-		double aux2 = vNormal.dot(vDrDx);		// dot product of outward normal and distance vector
-
-		// Computation of the statT
-		IMatrix statT = new IMatrix(1, 1);
-		statT.setElement(0, 0, -aux2 / aux1);
-
-		return statT;
-
-	}
-
-	/** {@inheritDoc} */	
-	public IMatrix getDKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
-		// TODO Auto-generated method stub
-		return new IMatrix(1, 1);
-	}
-
+	
 	/** {@inheritDoc} */
-	public IMatrix getSKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,
+	public IMatrix getKernelSize(String key) {
+		
+		IMatrix kernel = new IMatrix(0, 0);
+
+		switch (key) {
+
+		case "Uij":			
+			kernel.setSize(1, 1);
+			break;
+
+		case "Tij":	
+			kernel.setSize(1, 1);
+			break;
+			
+		default:
+			break;			
+		}
+		
+		kernel.setZero();
+		
+		return kernel;
+
+	}
+
+	@Override
+	public IMatrix getRKernel(IPoint3d nodeP, IPoint3d nodeQ,
 			HashMap<String, Double> matValues) {
 		// TODO Auto-generated method stub
-		return new IMatrix(1, 1);
+		return null;
 	}
 
-	/** {@inheritDoc} */
-	public IMatrix getEKernel(IPoint3d nodeP, IPoint3d nodeQ,
+	@Override
+	public IMatrix getVeKernel(IPoint3d nodeP, IPoint3d nodeQ,
 			HashMap<String, Double> matValues) {
 		// TODO Auto-generated method stub
-		return new IMatrix(1, 1);
+		return null;
 	}
 
-	/** {@inheritDoc} */
-	public IMatrix getWKernel(IPoint3d nodeP, IPoint3d nodeQ,
-			HashMap<String, Double> matValues) {
+	@Override
+	public IMatrix getNonLinearFreeTermHe(HashMap<String, Double> matValues) {
 		// TODO Auto-generated method stub
-		return new IMatrix(1, 1);
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getNonLinearFreeTermF(HashMap<String, Double> matValues) {
-		// TODO Auto-generated method stub
-		return new IMatrix(1, 1);
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getDeKernel(IPoint3d nodeP, IPoint3d nodeQ,
-			HashMap<String, Double> matValues) {
-		// TODO Auto-generated method stub
-		return new IMatrix(1, 1);
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getSeKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,
-			HashMap<String, Double> matValues) {
-		// TODO Auto-generated method stub
-		return new IMatrix(1, 1);
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getWeKernel(IPoint3d nodeP, IPoint3d nodeQ,
-			HashMap<String, Double> matValues) {
-		// TODO Auto-generated method stub
-		return new IMatrix(1, 1);
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getNonLinearFreeTermFe(HashMap<String, Double> matValues) {
-		// TODO Auto-generated method stub
-		return new IMatrix(1, 1);
+		return null;
 	}
 
 }

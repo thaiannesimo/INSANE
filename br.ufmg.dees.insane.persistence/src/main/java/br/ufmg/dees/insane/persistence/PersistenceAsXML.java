@@ -116,7 +116,7 @@ import br.ufmg.dees.insane.continuousPointModel.MicroplanePointMicrostretch;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointOzbolt;
 import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
-import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
+import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStrain;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin3D;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -1627,7 +1627,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new BemPlaneStrain();
 						model.add(globAnl);
-						((BemProblemDriver) model.getProblemDriver()).setFundamentalSolution(new Kelvin2D());
+						((BemProblemDriver) model.getProblemDriver()).setFundamentalSolution(new Kelvin2DPlaneStrain());
 					}
 				} else if (text.equals("BemSolid")) {
 					if (model.getAnalysisModel(text) == null) {

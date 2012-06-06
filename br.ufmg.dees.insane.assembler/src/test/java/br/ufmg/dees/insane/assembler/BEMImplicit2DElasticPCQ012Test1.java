@@ -31,15 +31,15 @@ import java.util.HashMap;
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
-import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
+import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStrain;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
@@ -132,7 +132,7 @@ public class BEMImplicit2DElasticPCQ012Test1 extends TestCase {
 		// ------------------------------------
 
 		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
-		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2D());
+		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2DPlaneStrain());
 
 		AnalysisModel am = new BemPlaneStrain();
 
@@ -326,11 +326,10 @@ public class BEMImplicit2DElasticPCQ012Test1 extends TestCase {
 		assertEquals("error", 1, v.getElement(24) / 0.0170642, 5e-3);
 		assertEquals("error", 1, v.getElement(25) / 0.0633681, 5e-3);
 
-		v = assembler.evaluateSolutionVector(assembler.getmNs(), assembler.getvY(), assembler.getmMs(), assembler.getvSo());
-
-		assertEquals("error", 1, v.getElement(14) / -339.7306, 1e-3);
-		assertEquals("error", 1, v.getElement(27) / 1278.3244, 1e-3);
-		assertEquals("error", 1, v.getElement(88) / 566.6088, 1e-3);
+		v = (IVector) ((BemNode) model.getNode("N1")).getDgn().getRepresentation().getPreviousVariables("STRESSES");
+		assertEquals("error", 1, -879.622313 / v.getElement(0), 1e-5);
+		assertEquals("error", 1,  1630.42987 / v.getElement(1), 1e-5);
+		assertEquals("error", 1, -87.5082565 / v.getElement(2), 1e-5);
 
 	}
 

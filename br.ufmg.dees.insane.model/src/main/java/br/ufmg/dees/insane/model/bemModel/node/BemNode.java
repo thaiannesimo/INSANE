@@ -42,12 +42,15 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 public class BemNode extends Node {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;	
 	private Degeneration dgn;
 	private boolean internal;
+	
+	/* The possible keys for the boundary element matrix HashMaps. */
+	
+	// Free terms coefficients.
+	public static final String mFijkl = "mFijkl";
+	public static final String mFeijkl = "mFeijkl";
 
 	/**
 	 * Constructs a BemNode settings its point and initializing the map.

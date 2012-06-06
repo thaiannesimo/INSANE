@@ -33,166 +33,37 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * A class containing the set of Kelvin's 2D Fundamental Solutions and methods to access them.
+ * A class containing the set of Kelvin's 2D Fundamental Solutions which are equivalent to plane strain and plane stress.
  * @author Luiza Barroso, Carolina Resende, Filipe Emanuel 
  * @since May 2011
  */
 
-public class Kelvin2D implements Elasticity {
+public abstract class Kelvin2D implements FundamentalSolution {
+
+	/** Gets the Poisson's coefficient from the HashMap altered due to plane stress state or plane strain state analysis.
+	 * @param matValues A map containing the material properties values
+	 * @return The altered Poisson's coefficient as a double. */
+	public abstract double getPoissonCoefficient(HashMap<String, Double> matValues);
+
+	/** Gets the Young's modulus from the HashMap altered due to plane stress state or plane strain state analysis.
+	 * @param matValues A map containing the material properties values
+	 * @return The altered Young's modulus as a double. */
+	public abstract double getYoungModulus(HashMap<String, Double> matValues);
 
 	/** {@inheritDoc} */
-	public IMatrix getUKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
+	public IMatrix getKernel(String key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
 
-		double dE = matValues.get("ELASTICITY");
-		double dNu = matValues.get("POISSON");
+		double dE = getYoungModulus(matValues);
+		double dNu = getPoissonCoefficient(matValues);
+		double dG	= dE / (2.0 * (1.0 + dNu));
 
-		IMatrix statUij = new IMatrix(2, 2);
-		IVector vDrDx = new  IVector(2);  // rDirectionCos vDrDx
-
-		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx); // Radius dR
-
-		// Prepare necessary constants
-
-		double dG	= dE / (2.0 * (1.0 + dNu));						// shear modulus
-		double c1	= 3.0 - 4.0 * dNu;								// auxiliary constant
-		double c2	= 1.0 / (8.0 * Math.PI * dG * (1.0 - dNu));		// another auxiliary constant
-		double clog	= -c1 * Math.log(dR);							// (1/r)-part
-
-		// Computation of the statUij
-
-		statUij.setElement(0, 0, c2 * (clog + vDrDx.getVector()[0] * vDrDx.getVector()[0]));
-		statUij.setElement(0, 1, c2 * vDrDx.getVector()[0] * vDrDx.getVector()[1]);
-		statUij.setElement(1, 0, statUij.getMatrix()[0][1]);
-		statUij.setElement(1, 1, c2 * (clog + vDrDx.getVector()[1] * vDrDx.getVector()[1]));
-
-		return statUij;
-
-	}
-
-	/** {@inheritDoc} */	
-	public double getUC1Kernel(HashMap<String, Double> matValues) {
-
-		double dNu = matValues.get("POISSON");
-		return (3.0 - 4.0 * dNu);
-
-	}
-
-	/** {@inheritDoc} */
-	public double getUC2Kernel(HashMap<String, Double> matValues) {
-
-		double dE = matValues.get("ELASTICITY");
-		double dNu = matValues.get("POISSON");
-		double dG	= dE / (2.0 * (1.0 + dNu));	// shear modulus
-		return 1.0 / (8.0 * Math.PI * dG * (1.0 - dNu));
-
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getTKernel(IPoint3d nodeP, IPoint3d nodeQ,
-			IVector vNormal, HashMap<String, Double> matValues) {
-
-		double dNu = matValues.get("POISSON");
-
-		IMatrix statTij = new IMatrix(2, 2);		
-		IVector vDrDx = new  IVector(2);  // rDirectionCos vDrDx
-
-		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx); // Radius dR
-
-		// Prepare necessary constants
-
-		double c2	= 1.0 / (4.0 * Math.PI * (1.0 - dNu));		// auxiliary constant
-		double c3	= 1.0 - 2.0 * dNu;							// auxiliary constant
-		double costh = vDrDx.dot(vNormal);						// cosine(theta)
-		double conr	= c2 / dR;									// (1/r)-part
-
-		// Computation of the statTij
-
-		statTij.setElement(0, 0, -conr * (c3 + 2.0 * vDrDx.getVector()[0] * vDrDx.getVector()[0]) * costh);
-		statTij.setElement(0, 1, -conr * (2.0 * vDrDx.getVector()[0] * vDrDx.getVector()[1] * costh	- c3 * (vNormal.getVector()[1] * vDrDx.getVector()[0] - vNormal.getVector()[0] * vDrDx.getVector()[1])));
-		statTij.setElement(1, 0, -conr * (2.0 * vDrDx.getVector()[0] * vDrDx.getVector()[1] * costh	- c3 * (vNormal.getVector()[0] * vDrDx.getVector()[1] - vNormal.getVector()[1] * vDrDx.getVector()[0])));
-		statTij.setElement(1, 1, -conr * (c3 + 2.0 * vDrDx.getVector()[1] * vDrDx.getVector()[1]) * costh);
-
-		return statTij;
-
-	}
-
-	/** {@inheritDoc} */	
-	public IMatrix getEKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
-
-		double dE = matValues.get("ELASTICITY");
-		double dNu = matValues.get("POISSON");
-
-		IMatrix statEijk = new IMatrix(2, 3);
-		IVector vDrDx = new IVector(2);   // rDirectionCos vDrDx
-
+		IVector vDrDx = new  IVector(2);
 		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
-
-		// prepare necessary constants
-		double dG	= dE / (2.0 * (1.0 + dNu));								// shear modulus
-		double c1	= 1.0 - 2.0 * dNu;					            		// auxiliary constant
-		double c	= -1.0 / (8.0 * Math.PI * (1.0 - dNu) * dG * dR);		// another auxiliary constant
-
-		// computation of the E_kij
-		statEijk.getMatrix()[0][0]	= c * (c1 * 2 * vDrDx.getVector()[0] - vDrDx.getVector()[0] + 2 * Math.pow(vDrDx.getVector()[0], 3));
-		statEijk.getMatrix()[0][1]	= c * (-vDrDx.getVector()[0] + 2 * Math.pow(vDrDx.getVector()[1], 2) * vDrDx.getVector()[0]);
-		statEijk.getMatrix()[0][2]	= c * (c1 * vDrDx.getVector()[1] + 2 * Math.pow(vDrDx.getVector()[0], 2) * vDrDx.getVector()[1]);
-		statEijk.getMatrix()[1][0]	= c * (-vDrDx.getVector()[1] + 2 * Math.pow(vDrDx.getVector()[0], 2) * vDrDx.getVector()[1]);
-		statEijk.getMatrix()[1][1]	= c * (c1 * 2 * vDrDx.getVector()[1] - vDrDx.getVector()[1] + 2 * Math.pow(vDrDx.getVector()[1], 3));
-		statEijk.getMatrix()[1][2]	= c * (c1 * vDrDx.getVector()[0] + 2 * Math.pow(vDrDx.getVector()[1], 2) * vDrDx.getVector()[0]);
-
-		return statEijk;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getDKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
-
-		double dNu = matValues.get("POISSON");
-
-		IVector vDrDx = new IVector(2); // rDirectionCos vDrDx
-		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
-
-		// auxiliary constants
-		double c1 = 1.0 / (4.0 * Math.PI * (1.0 - dNu) * dR);
-		double c2 = 1.0 - 2.0 * dNu;
-
-		double r1 = vDrDx.getVector()[0];
-		double r2 = vDrDx.getVector()[1];
-		double r1r1 = r1 * r1;
-		double r2r2 = r2 * r2;
-
-		// computation of the D_kij
-		IMatrix statDijk = new IMatrix(3, 2);
-
-		statDijk.getMatrix()[0][0]	 = c1 * r1 * (2 * r1r1 + c2);
-		statDijk.getMatrix()[1][0]	 = c1 * r1 * (2 * r2r2 - c2);
-		statDijk.getMatrix()[2][0]	 = c1 * r2 * (2 * r1r1 + c2);
-
-		statDijk.getMatrix()[0][1]	 = c1 * r2 * (2 * r1r1 - c2);		
-		statDijk.getMatrix()[1][1]	 = c1 * r2 * (2 * r2r2 + c2);		
-		statDijk.getMatrix()[2][1]	 = c1 * r1 * (2 * r2r2 + c2);
-
-		return statDijk;
-
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getSKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
-
-		double dE = matValues.get("ELASTICITY");
-		double dNu = matValues.get("POISSON");
-		double dG = dE / (2.0 * (1.0 + dNu));
-
-		IVector vDrDx = new IVector(2); // rDirectionCos vDrDx
-		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
-
-		// auxiliary constants
-		double c1 = dG / (2.0 * Math.PI * (1.0 - dNu) * dR * dR);
-		double c2 = 1.0 - 2.0 * dNu;
-		double c3 = 1.0 - 4.0 * dNu;
-		double co = vDrDx.dot(vNormal);
 
 		double n1 = vNormal.getVector()[0];
 		double n2 = vNormal.getVector()[1];
+
+		double co = vDrDx.dot(vNormal);
 
 		double r1 = vDrDx.getVector()[0];
 		double r2 = vDrDx.getVector()[1];
@@ -200,212 +71,271 @@ public class Kelvin2D implements Elasticity {
 		double r2r2 = r2 * r2;		
 		double r1r2 = r1 * r2;
 
-		// computation of the S_kij
-		IMatrix statSkij = new IMatrix(3, 2);
+		double c1 = 0.0;
+		double c2 = 0.0;
+		double c3 = 0.0;
 
-		statSkij.getMatrix()[0][0]	= c1 * (-c3 * n1 + 4 * dNu * n1 * r1r1 + c2 * n1 * (2 + 2 * r1r1) + 2 * co * r1 * (c2 + 2 * dNu - 4 * r1r1));
-		statSkij.getMatrix()[1][0]	= c1 * (-c3 * n1 + 4 * dNu * n2 * r1 * r2 + 2 * c2 * n1 * r2r2 + 2 * co * r1 * (c2 - 4 * r2r2));
-		statSkij.getMatrix()[2][0]	= c1 * (2 * dNu * (n2 * r1r1 + n1 * r1r2) + c2 * (n2 + 2 * n1 * r1r2) + 2 * co * r2 * (dNu - 4 * r1r1));
+		switch (key) {
 
-		statSkij.getMatrix()[0][1]	= c1 * (-c3 * n2 + 4 * dNu * n1 * r1 * r2 + 2 * c2 * n2 * r1r1 + 2 * co * r2 * (c2 - 4 * r1r1));
-		statSkij.getMatrix()[1][1]	= c1 * (-c3 * n2 + 4 * dNu * n2 * r2r2 + c2 * n2 * (2 + 2 * r2r2) + 2 * co * r2 * (c2 + 2 * dNu - 4 * r2r2));
-		statSkij.getMatrix()[2][1]	= c1 * (2 * dNu * (n2 * r1r2 + n1 * r2r2) + c2 * (n1 + 2 * n2 * r1r2) + 2 * co * r1 * (dNu - 4 * r2r2));
+		case "Uij":			
+			c1 = -(3.0 - 4.0 * dNu) * Math.log(dR);
+			c2 = 1.0 / (8.0 * Math.PI * dG * (1.0 - dNu));
 
-		return statSkij;
+			IMatrix statUij = new IMatrix(2, 2);
+			statUij.setElement(0, 0, c2 * (c1 + r1 * r1));
+			statUij.setElement(0, 1, c2 * r1 * r2);
+			statUij.setElement(1, 0, statUij.getMatrix()[0][1]);
+			statUij.setElement(1, 1, c2 * (c1 + r2 * r2));
+			return statUij;
+
+		case "Tij":
+			c1 = -1.0 / (4.0 * Math.PI * (1.0 - dNu) * dR);
+			c2 = 1.0 - 2.0 * dNu;
+
+			IMatrix statTij = new IMatrix(2, 2);	
+			statTij.setElement(0, 0, c1 * (c2 + 2.0 * r1r1) * co);
+			statTij.setElement(0, 1, c1 * (2.0 * r1 * r2 * co	- c2 * (n2 * r1 - n1 * r2)));
+			statTij.setElement(1, 0, c1 * (2.0 * r1 * r2 * co	- c2 * (n1 * r2 - n2 * r1)));
+			statTij.setElement(1, 1, c1 * (c2 + 2.0 * r2 * r2) * co);
+			return statTij;
+
+		case "Eijk":
+			c1	= -1.0 / (8.0 * Math.PI * (1.0 - dNu) * dG * dR);
+			c2	= 1.0 - 2.0 * dNu;
+
+			IMatrix statEijk = new IMatrix(2, 3);
+			statEijk.getMatrix()[0][0]	= c1 * (c2 * 2 * r1 - r1 + 2 * Math.pow(r1, 3));
+			statEijk.getMatrix()[0][1]	= c1 * (-r1 + 2 * r2r2 * r1);
+			statEijk.getMatrix()[0][2]	= c1 * (c2 * r2 + 2 * r1r1 * r2);
+			statEijk.getMatrix()[1][0]	= c1 * (-r2 + 2 * r1r1 * r2);
+			statEijk.getMatrix()[1][1]	= c1 * (c2 * 2 * r2 - r2 + 2 * Math.pow(r2, 3));
+			statEijk.getMatrix()[1][2]	= c1 * (c2 * r1 + 2 * r2r2 * r1);
+			return statEijk;
+
+		case "Dkij":
+			c1 = 1.0 / (4.0 * Math.PI * (1.0 - dNu) * dR);
+			c2 = 1.0 - 2.0 * dNu;
+
+			IMatrix statDijk = new IMatrix(3, 2);
+			statDijk.getMatrix()[0][0]	 = c1 * r1 * (2 * r1r1 + c2);
+			statDijk.getMatrix()[1][0]	 = c1 * r1 * (2 * r2r2 - c2);
+			statDijk.getMatrix()[2][0]	 = c1 * r2 * (2 * r1r1 + c2);
+			statDijk.getMatrix()[0][1]	 = c1 * r2 * (2 * r1r1 - c2);		
+			statDijk.getMatrix()[1][1]	 = c1 * r2 * (2 * r2r2 + c2);		
+			statDijk.getMatrix()[2][1]	 = c1 * r1 * (2 * r2r2 + c2);
+			return statDijk;
+
+		case "Skij":
+			c1 = dG / (2.0 * Math.PI * (1.0 - dNu) * dR * dR);
+			c2 = 1.0 - 2.0 * dNu;
+			c3 = 1.0 - 4.0 * dNu;
+
+			IMatrix statSkij = new IMatrix(3, 2);
+			statSkij.getMatrix()[0][0]	= c1 * (-c3 * n1 + 4 * dNu * n1 * r1r1 + c2 * n1 * (2 + 2 * r1r1) + 2 * co * r1 * (c2 + 2 * dNu - 4 * r1r1));
+			statSkij.getMatrix()[1][0]	= c1 * (-c3 * n1 + 4 * dNu * n2 * r1 * r2 + 2 * c2 * n1 * r2r2 + 2 * co * r1 * (c2 - 4 * r2r2));
+			statSkij.getMatrix()[2][0]	= c1 * (2 * dNu * (n2 * r1r1 + n1 * r1r2) + c2 * (n2 + 2 * n1 * r1r2) + 2 * co * r2 * (dNu - 4 * r1r1));
+			statSkij.getMatrix()[0][1]	= c1 * (-c3 * n2 + 4 * dNu * n1 * r1 * r2 + 2 * c2 * n2 * r1r1 + 2 * co * r2 * (c2 - 4 * r1r1));
+			statSkij.getMatrix()[1][1]	= c1 * (-c3 * n2 + 4 * dNu * n2 * r2r2 + c2 * n2 * (2 + 2 * r2r2) + 2 * co * r2 * (c2 + 2 * dNu - 4 * r2r2));
+			statSkij.getMatrix()[2][1]	= c1 * (2 * dNu * (n2 * r1r2 + n1 * r2r2) + c2 * (n1 + 2 * n2 * r1r2) + 2 * co * r1 * (dNu - 4 * r2r2));
+			return statSkij;
+
+		case "Wijkl":
+			c1 = 1.0 / (4.0 * Math.PI * (1.0 - dNu) * dR * dR);
+			c2 = 1.0 - 2.0 * dNu;
+
+			IMatrix statWijkl = new IMatrix(3, 3);
+			statWijkl.getMatrix()[0][0] = c1 * (r1r1 * (2 + 8 * dNu - 8 * r1r1) + c2 * (1 + 2 * r1r1));
+			statWijkl.getMatrix()[1][0] = c1 * (r2r2 * (2 - 8 * r1r1) + c2 * (-1 + 2 * r1r1));
+			statWijkl.getMatrix()[2][0] = c1 * r1 * r2 * (2 + 4 * dNu - 8 * r1r1);
+			statWijkl.getMatrix()[0][1] = c1 * (r1r1 * (2 - 8 * r2r2) + c2 * (-1 + 2 * r2r2));
+			statWijkl.getMatrix()[1][1] = c1 * (r2r2 * (2 + 8 * dNu - 8 * r2r2) + c2 * (1 + 2 * r2r2));
+			statWijkl.getMatrix()[2][1] = c1 * r1 * r2 * (2 + 4 * dNu - 8 * r2r2);
+			statWijkl.getMatrix()[0][2] = c1 * r1 * r2 * (2 * c2 + 4 * dNu - 8 * r1r1);
+			statWijkl.getMatrix()[1][2] = c1 * r1 * r2 * (2 * c2 + 4 * dNu - 8 * r2r2);
+			statWijkl.getMatrix()[2][2] = c1 * (c2 - 8 * r1r1 * r2r2 + 2 * dNu * (r1r1 + r2r2));
+			return statWijkl;
+
+		case "Dekij":
+			c1 = 1.0 / (8.0 * Math.PI * (1.0 - dNu) * dG * dR);
+			c2 = 1.0 - 2.0 * dNu;
+
+			IMatrix statDeijk = new IMatrix(3, 2);
+			statDeijk.getMatrix()[0][0]	 = c1 * r1 * (2 * r1r1 + 2 * c2 - 1);
+			statDeijk.getMatrix()[1][0]	 = c1 * r1 * (2 * r2r2 - 1);
+			statDeijk.getMatrix()[2][0]	 = c1 * r2 * (2 * r1r1 + c2);
+			statDeijk.getMatrix()[0][1]	 = c1 * r2 * (2 * r1r1 - 1);		
+			statDeijk.getMatrix()[1][1]	 = c1 * r2 * (2 * r2r2 + 2 * c2 - 1);		
+			statDeijk.getMatrix()[2][1]	 = c1 * r1 * (2 * r2r2 + c2);
+			return statDeijk;
+
+		case "Sekij":
+			c1 = 1 / (4.0 * Math.PI * (1.0 - dNu) * dR * dR);
+			c2 = 1.0 - 2.0 * dNu;
+
+			IMatrix statSekij = new IMatrix(3, 2);
+			statSekij.getMatrix()[0][0]	= c1 * (4 * dNu * n1 * r1r1 + c2 * n1 * (2 * r1r1 + 1) + 2 * co * r1 * (1 + 2 * dNu - 4 * r1r1));
+			statSekij.getMatrix()[1][0]	= c1 * (4 * dNu * n2 * r1r2 + c2 * n1 * (2 * r2r2 - 1) + 2 * co * r1 * (1 - 4 * r2r2));
+			statSekij.getMatrix()[2][0]	= c1 * (2 * dNu * (n2 * r1r1 + n1 * r1r2) + c2 * (n2 + 2 * n1 * r1r2) + 2 * co * r2 * (dNu - 4 * r1r1));
+			statSekij.getMatrix()[0][1]	= c1 * (4 * dNu * n1 * r1r2 + c2 * n2 * (2 * r1r1 - 1) + 2 * co * r2 * (1 - 4 * r1r1));
+			statSekij.getMatrix()[1][1]	= c1 * (4 * dNu * n2 * r2r2 + c2 * n2 * (2 * r2r2 + 1) + 2 * co * r2 * (1 + 2 * dNu - 4 * r2r2));
+			statSekij.getMatrix()[2][1]	= c1 * (2 * dNu * (n2 * r1r2 + n1 * r2r2) + c2 * (n1 + 2 * n2 * r1r2) + 2 * co * r1 * (dNu - 4 * r2r2));
+			return statSekij;
+
+		case "Weijkl":
+			c1 = 1.0 / (8.0 * Math.PI * dG * (1.0 - dNu) * dR * dR);
+			c2 = 1.0 - 2.0 * dNu;
+
+			IMatrix statWeijkl = new IMatrix(3, 3);
+			statWeijkl.getMatrix()[0][0] = c1 * (-1 + 2 * c2 + r1r1 * (4 + 8 * dNu - 8 * r1r1));
+			statWeijkl.getMatrix()[1][0] = c1 * (-1 - 8 * r1r1 * r2r2 + 2 * (r1r1 + r2r2));
+			statWeijkl.getMatrix()[2][0] = c1 * r1 * r2 * (2 + 4 * dNu - 8 * r1r1);
+			statWeijkl.getMatrix()[0][1] = statWeijkl.getElement(1, 0);
+			statWeijkl.getMatrix()[1][1] = c1 * (-1 + 2 * c2 + r2r2 * (4 + 8 * dNu - 8 * r2r2));	
+			statWeijkl.getMatrix()[2][1] = c1 * r1 * r2 * (2 + 4 * dNu - 8 * r2r2);
+			statWeijkl.getMatrix()[0][2] = statWeijkl.getElement(2, 0);
+			statWeijkl.getMatrix()[1][2] = statWeijkl.getElement(2, 1);
+			statWeijkl.getMatrix()[2][2] = c1 * (c2 - 8 * r1r1 * r2r2 + 2 * dNu * (r1r1 + r2r2));
+			return statWeijkl;
+
+		default: 
+			// call for specific Fundamental Solutions for EPT or EPD. 
+			return null;
+		}
+
 	}
 
 	/** {@inheritDoc} */
-	public IMatrix getWKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
+	public double getKernelPart(String key, HashMap<String, Double> matValues) {
 
-		double dNu = matValues.get("POISSON");
+		double dNu = getPoissonCoefficient(matValues);
+		double dE = getYoungModulus(matValues);
+		double dG	= dE / (2.0 * (1.0 + dNu));
 
-		IVector vDrDx = new IVector(2); // rDirectionCos vDrDx
-		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
+		switch (key) {
 
-		// auxiliary constants
-		double c1 = 1.0 / (4.0 * Math.PI * (1.0 - dNu) * dR * dR);
-		double c2 = 1.0 - 2.0 * dNu;
+		case "Uij-P1":
+			return (3.0 - 4.0 * dNu);
 
-		double r1 = vDrDx.getVector()[0];
-		double r2 = vDrDx.getVector()[1];
-		double r1r1 = r1 * r1;
-		double r2r2 = r2 * r2;
+		case "Uij-P2":			
+			return 1.0 / (8.0 * Math.PI * dG * (1.0 - dNu));
 
-		// computation of the W_kijl
-		IMatrix statWijkl = new IMatrix(3, 3);
-
-		statWijkl.getMatrix()[0][0] = c1 * (r1r1 * (2 + 8 * dNu - 8 * r1r1) + c2 * (1 + 2 * r1r1));
-		statWijkl.getMatrix()[1][0] = c1 * (r2r2 * (2 - 8 * r1r1) + c2 * (-1 + 2 * r1r1));
-		statWijkl.getMatrix()[2][0] = c1 * r1 * r2 * (2 + 4 * dNu - 8 * r1r1);
-
-		statWijkl.getMatrix()[0][1] = c1 * (r1r1 * (2 - 8 * r2r2) + c2 * (-1 + 2 * r2r2));
-		statWijkl.getMatrix()[1][1] = c1 * (r2r2 * (2 + 8 * dNu - 8 * r2r2) + c2 * (1 + 2 * r2r2));
-		statWijkl.getMatrix()[2][1] = c1 * r1 * r2 * (2 + 4 * dNu - 8 * r2r2);
-
-		statWijkl.getMatrix()[0][2] = c1 * r1 * r2 * (2 * c2 + 4 * dNu - 8 * r1r1);
-		statWijkl.getMatrix()[1][2] = c1 * r1 * r2 * (2 * c2 + 4 * dNu - 8 * r2r2);
-		statWijkl.getMatrix()[2][2] = c1 * (c2 - 8 * r1r1 * r2r2 + 2 * dNu * (r1r1 + r2r2));		
-
-		return statWijkl;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getNonLinearFreeTermF(HashMap<String, Double> matValues) {
-
-		double dNu = matValues.get("POISSON");
-
-		// auxiliary constants
-		double c1 = -1.0 / (8.0 * (1.0 - dNu));
-		double c2 = 1.0 - 4.0 * dNu;
-
-		// computation of the F_ijkl
-		IMatrix statFijkl = new IMatrix(3, 3);
-
-		statFijkl.getMatrix()[0][0]  = c1 * (2 + c2);
-		statFijkl.getMatrix()[0][1]  = c1 * c2;
-		statFijkl.getMatrix()[0][2]  = 0;	
-		statFijkl.getMatrix()[1][0]  = statFijkl.getElement(0, 1);
-		statFijkl.getMatrix()[1][1]  = statFijkl.getElement(0, 0);
-		statFijkl.getMatrix()[1][2]  = 0;	
-		statFijkl.getMatrix()[2][0]  = 0;	
-		statFijkl.getMatrix()[2][1]  = 0;
-		statFijkl.getMatrix()[2][2]  = c1;
-
-		return statFijkl;
+		default: 
+			// call for specific Fundamental Solutions for EPT or EPD.
+			return 0.0;
+		}
 
 	}
 
 	/** {@inheritDoc} */
-	public IMatrix getDeKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
+	public IMatrix getFreeTerm(String key, HashMap<String, Double> matValues) {
 
-		double dE = matValues.get("ELASTICITY");
-		double dNu = matValues.get("POISSON");
-		double dG = dE / (2.0 * (1.0 + dNu));
+		double dE = getYoungModulus(matValues);
+		double dNu = getPoissonCoefficient(matValues);
 
-		IVector vDrDx = new IVector(2); // rDirectionCos vDrDx
-		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
+		double c1 = 0.0;
+		double c2 = 0.0;
 
-		// auxiliary constants
-		double c1 = 1.0 / (8.0 * Math.PI * (1.0 - dNu) * dG * dR);
-		double c2 = 1.0 - 2.0 * dNu;
+		switch (key) {
 
-		double r1 = vDrDx.getVector()[0];
-		double r2 = vDrDx.getVector()[1];
-		double r1r1 = r1 * r1;
-		double r2r2 = r2 * r2;
+		case "Fijkl":
+			c1 = -1.0 / (8.0 * (1.0 - dNu));
+			c2 = 1.0 - 4.0 * dNu;
 
-		// computation of the D_kij
-		IMatrix statDeijk = new IMatrix(3, 2);
+			IMatrix statFijkl = new IMatrix(3, 3);
+			statFijkl.getMatrix()[0][0]  = c1 * (2 + c2);
+			statFijkl.getMatrix()[0][1]  = c1 * c2;
+			statFijkl.getMatrix()[0][2]  = 0;
+			statFijkl.getMatrix()[1][0]  = statFijkl.getElement(0, 1);
+			statFijkl.getMatrix()[1][1]  = statFijkl.getElement(0, 0);
+			statFijkl.getMatrix()[1][2]  = 0;
+			statFijkl.getMatrix()[2][0]  = 0;	
+			statFijkl.getMatrix()[2][1]  = 0;
+			statFijkl.getMatrix()[2][2]  = c1;			
+			return statFijkl;
 
-		statDeijk.getMatrix()[0][0]	 = c1 * r1 * (2 * r1r1 + 2 * c2 - 1);
-		statDeijk.getMatrix()[1][0]	 = c1 * r1 * (2 * r2r2 - 1);
-		statDeijk.getMatrix()[2][0]	 = c1 * r2 * (2 * r1r1 + c2);
+		case "Feijkl":
+			c1 = -(1.0 + dNu) / (8.0 * dE * (1.0 - dNu));
+			c2 = 1.0 - 4.0 * dNu - dNu * (4.0 - 8.0 * dNu);
 
-		statDeijk.getMatrix()[0][1]	 = c1 * r2 * (2 * r1r1 - 1);		
-		statDeijk.getMatrix()[1][1]	 = c1 * r2 * (2 * r2r2 + 2 * c2 - 1);		
-		statDeijk.getMatrix()[2][1]	 = c1 * r1 * (2 * r2r2 + c2);
+			IMatrix statFeijkl = new IMatrix(3, 3);
+			statFeijkl.getMatrix()[0][0]  = c1 * (2 + c2);
+			statFeijkl.getMatrix()[0][1]  = c1 * c2;
+			statFeijkl.getMatrix()[0][2]  = 0;	
+			statFeijkl.getMatrix()[1][0]  = statFeijkl.getElement(0, 1);
+			statFeijkl.getMatrix()[1][1]  = statFeijkl.getElement(0, 0);
+			statFeijkl.getMatrix()[1][2]  = 0;	
+			statFeijkl.getMatrix()[2][0]  = 0;	
+			statFeijkl.getMatrix()[2][1]  = 0;
+			statFeijkl.getMatrix()[2][2]  = c1;
+			return statFeijkl;
 
-		return statDeijk;
+		default: 
+			// call for specific Fundamental Solutions for EPT or EPD. 
+			return null;
+		}
+
 	}
 
 	/** {@inheritDoc} */
-	public IMatrix getSeKernel(IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal,	HashMap<String, Double> matValues) {
+	public IMatrix getKernelSize(String key) {
 
-		double dNu = matValues.get("POISSON");
+		IMatrix kernel = new IMatrix(0, 0);
 
-		IVector vDrDx = new IVector(2); // rDirectionCos vDrDx
-		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
+		switch (key) {
 
-		// auxiliary constants
-		double c1 = 1 / (4.0 * Math.PI * (1.0 - dNu) * dR * dR);
-		double c2 = 1.0 - 2.0 * dNu;
-		double co = vDrDx.dot(vNormal);
+		case "Uij":			
+			kernel.setSize(2, 2);
+			break;
 
-		double n1 = vNormal.getVector()[0];
-		double n2 = vNormal.getVector()[1];
+		case "Tij":	
+			kernel.setSize(2, 2);
+			break;
 
-		double r1 = vDrDx.getVector()[0];
-		double r2 = vDrDx.getVector()[1];
-		double r1r1 = r1 * r1;
-		double r2r2 = r2 * r2;		
-		double r1r2 = r1 * r2;
+		case "Eijk":
+			kernel.setSize(2, 3);
+			break;
 
-		// computation of the S_kij
-		IMatrix statSekij = new IMatrix(3, 2);
+		case "Dkij":
+			kernel.setSize(3, 2);
+			break;
 
-		statSekij.getMatrix()[0][0]	= c1 * (4 * dNu * n1 * r1r1 + c2 * n1 * (2 * r1r1 + 1) + 2 * co * r1 * (1 + 2 * dNu - 4 * r1r1));
-		statSekij.getMatrix()[1][0]	= c1 * (4 * dNu * n2 * r1r2 + c2 * n1 * (2 * r2r2 - 1) + 2 * co * r1 * (1 - 4 * r2r2));
-		statSekij.getMatrix()[2][0]	= c1 * (2 * dNu * (n2 * r1r1 + n1 * r1r2) + c2 * (n2 + 2 * n1 * r1r2) + 2 * co * r2 * (dNu - 4 * r1r1));
+		case "Skij":
+			kernel.setSize(3, 2);
+			break;
 
-		statSekij.getMatrix()[0][1]	= c1 * (4 * dNu * n1 * r1r2 + c2 * n2 * (2 * r1r1 - 1) + 2 * co * r2 * (1 - 4 * r1r1));
-		statSekij.getMatrix()[1][1]	= c1 * (4 * dNu * n2 * r2r2 + c2 * n2 * (2 * r2r2 + 1) + 2 * co * r2 * (1 + 2 * dNu - 4 * r2r2));
-		statSekij.getMatrix()[2][1]	= c1 * (2 * dNu * (n2 * r1r2 + n1 * r2r2) + c2 * (n1 + 2 * n2 * r1r2) + 2 * co * r1 * (dNu - 4 * r2r2));
+		case "Wijkl":
+			kernel.setSize(3, 3);
+			break;
 
-		return statSekij;
-	}
+		case "Fijkl":
+			kernel.setSize(3, 3);
+			break;
 
-	/** {@inheritDoc} */
-	public IMatrix getWeKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
+		case "Dekij":
+			kernel.setSize(3, 2);
+			break;
 
-		double dE = matValues.get("ELASTICITY");
-		double dNu = matValues.get("POISSON");
-		double dG = dE / (2.0 * (1.0 + dNu));
+		case "Sekij":
+			kernel.setSize(3, 2);
+			break;
 
-		IVector vDrDx = new IVector(2); // rDirectionCos vDrDx
-		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
+		case "Weijkl":
+			kernel.setSize(3, 3);
+			break;
 
-		// auxiliary constants
-		double c1 = 1.0 / (8.0 * Math.PI * dG * (1.0 - dNu) * dR * dR);
-		double c2 = 1.0 - 2.0 * dNu;
+		case "Feijkl":
+			kernel.setSize(3, 3);
+			break;
 
-		double r1 = vDrDx.getVector()[0];
-		double r2 = vDrDx.getVector()[1];
-		double r1r1 = r1 * r1;
-		double r2r2 = r2 * r2;
+		default:
+			break;			
+		}
 
-		// computation of the W_kijl
-		IMatrix statWeijkl = new IMatrix(3, 3);
+		kernel.setZero();
 
-		statWeijkl.getMatrix()[0][0] = c1 * (-1 + 2 * c2 + r1r1 * (4 + 8 * dNu - 8 * r1r1));
-		statWeijkl.getMatrix()[1][0] = c1 * (-1 - 8 * r1r1 * r2r2 + 2 * (r1r1 + r2r2));
-		statWeijkl.getMatrix()[2][0] = c1 * r1 * r2 * (2 + 4 * dNu - 8 * r1r1);
-
-		statWeijkl.getMatrix()[0][1] = statWeijkl.getElement(1, 0);
-		statWeijkl.getMatrix()[1][1] = c1 * (-1 + 2 * c2 + r2r2 * (4 + 8 * dNu - 8 * r2r2));	
-		statWeijkl.getMatrix()[2][1] = c1 * r1 * r2 * (2 + 4 * dNu - 8 * r2r2);
-
-		statWeijkl.getMatrix()[0][2] = statWeijkl.getElement(2, 0);
-		statWeijkl.getMatrix()[1][2] = statWeijkl.getElement(2, 1);
-		statWeijkl.getMatrix()[2][2] = c1 * (c2 - 8 * r1r1 * r2r2 + 2 * dNu * (r1r1 + r2r2));
-
-		return statWeijkl;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getNonLinearFreeTermFe(HashMap<String, Double> matValues) {
-
-		double dE = matValues.get("ELASTICITY");
-		double dNu = matValues.get("POISSON");
-
-		// auxiliary constants
-		double c1 = -(1.0 + dNu) / (8.0 * dE * (1.0 - dNu));
-		double c2 = 1.0 - 4.0 * dNu - dNu * (4.0 - 8.0 * dNu);
-
-		// computation of the F_ijkl
-		IMatrix statFijkl = new IMatrix(3, 3);
-
-		statFijkl.getMatrix()[0][0]  = c1 * (2 + c2);
-		statFijkl.getMatrix()[0][1]  = c1 * c2;
-		statFijkl.getMatrix()[0][2]  = 0;	
-		statFijkl.getMatrix()[1][0]  = statFijkl.getElement(0, 1);
-		statFijkl.getMatrix()[1][1]  = statFijkl.getElement(0, 0);
-		statFijkl.getMatrix()[1][2]  = 0;	
-		statFijkl.getMatrix()[2][0]  = 0;	
-		statFijkl.getMatrix()[2][1]  = 0;
-		statFijkl.getMatrix()[2][2]  = c1;
-
-		return statFijkl;	
+		return kernel;
 
 	}
+
 
 }

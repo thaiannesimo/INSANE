@@ -27,21 +27,20 @@
 package br.ufmg.dees.insane.solution;
 
 import java.util.HashMap;
-import java.util.ListIterator;
 
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
 import br.ufmg.dees.insane.assembler.BemAssembler;
-import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
+import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStrain;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
@@ -130,7 +129,7 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 		// ------------------------------------
 
 		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
-		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2D());
+		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2DPlaneStrain());
 
 		AnalysisModel am = new BemPlaneStrain();
 
@@ -366,15 +365,6 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 		assertEquals("error", 0.0137349  , v.getElement(12), 1e-5);
 		assertEquals("error", -0.00336256, v.getElement(13), 1e-6);
 
-		v = assembler.getNu();
-
-		assertEquals("error", 0.0129835, v.getElement(0), 1e-5);
-		assertEquals("error", 0.0, v.getElement(1), 1e-4);
-
-		testCheckStressStrainElasticRelation(model);
-		
-		testPlotStressesAndENF(model);
-
 	}
 
 	/** Assembler Test - Linear Elements - Solution with PreStress Case1.
@@ -421,15 +411,6 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 		assertEquals("error", 0.0348889  , v.getElement(11), 1e-5);
 		assertEquals("error", -0.0289029 , v.getElement(12), 1e-5);
 		assertEquals("error", 0.0756454  , v.getElement(13), 1e-5);
-
-		v = assembler.getNu();
-
-		assertEquals("error", -0.0800019, v.getElement(0), 1e-5);
-		assertEquals("error", 0.0529234 , v.getElement(1), 1e-5);
-
-		testCheckStressStrainElasticRelation(model);
-		
-		testPlotStressesAndENF(model);
 
 	}	
 
@@ -479,15 +460,6 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 		assertEquals("error", -0.00440951, v.getElement(11), 1e-5);
 		assertEquals("error", 0.0179397  , v.getElement(12), 1e-6);
 		assertEquals("error", -0.0410672 , v.getElement(13), 1e-5);
-
-		v = assembler.getNu();
-
-		assertEquals("error", 0.0184261, v.getElement(0), 1e-5);
-		assertEquals("error", 0.0, v.getElement(1), 1e-4);	
-		
-		testCheckStressStrainElasticRelation(model);
-		
-		testPlotStressesAndENF(model);
 
 	}
 
@@ -540,16 +512,6 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 		assertEquals("error", -0.00451015, v.getElement(11), 1e-5);
 		assertEquals("error", 0.210721   , v.getElement(12), 1e-4);
 		assertEquals("error", -0.0285922 , v.getElement(13), 1e-5);
-
-		v = assembler.getNu();
-
-		assertEquals("error", 0.210335, v.getElement(0), 1e-4);
-		assertEquals("error", 0.0, v.getElement(1), 1e-4);	
-		
-		testCheckStressStrainElasticRelation(model);
-		
-		testPlotStressesAndENF(model);
-
 	}
 
 	/** Assembler Test - Linear Elements - Solution with PreStress Case4.
@@ -605,86 +567,6 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 		assertEquals("error", 0.00683558 , v.getElement(12), 1e-6);
 		assertEquals("error", 0.00052722 , v.getElement(13), 1e-6);
 
-		v = assembler.getNu();
-
-		assertEquals("error", 0.019253, v.getElement(0), 1e-5);
-		assertEquals("error", 0.0, v.getElement(1), 1e-4);	
-		
-		testCheckStressStrainElasticRelation(model);
-		
-		testPlotStressesAndENF(model);
-
 	}
-
-	/** Check Stress - Strain elastic relation.
-	 * @param model A BemModel. */
-	private void testCheckStressStrainElasticRelation(BemModel model) {
-
-		ListIterator<Node> nodeslist = model.getNodesList().listIterator();
-		while (nodeslist.hasNext()) {
-
-			testCheckStressStrainElasticRelation(nodeslist.next().getLabel());
-
-		}
-	}
-
-	/** Check Stress - Strain elastic relation.
-	 * @param node Node label. */
-	private void testCheckStressStrainElasticRelation(String node) {
-
-		IVector v = new IVector(3);
-
-		double dE = m.getMaterialValues(Material.ELASTICITY);
-		double dNu = m.getMaterialValues(Material.POISSON);		
-		double c1 = (1 - dNu * dNu) / dE;
-		double c2 = dNu / (1 - dNu);
-		double c3 = (1 + dNu) / dE;	
-		double d11 = 0.0; double d22 = 0.0; double d12 = 0.0;
-
-		v = (IVector) ((BemNode) model.getNode(node)).getDgn().getRepresentation().getPreviousVariables("STRESSES");		
-		d11 = c1 * (v.getElement(0) - c2 * v.getElement(1)); d22 = c1 * (v.getElement(1) - c2 * v.getElement(0)); d12 = c3 * v.getElement(2);
-
-		v = (IVector) ((BemNode) model.getNode(node)).getDgn().getRepresentation().getPreviousVariables("STRAINS");	
-
-		if (Math.abs(d11) > 1e-10) { assertEquals("error", 1, v.getElement(0) / d11, 1e-3); } else { assertEquals("error", 0.0, v.getElement(0), 1e-10); }
-		if (Math.abs(d22) > 1e-10) { assertEquals("error", 1, v.getElement(1) / d22, 1e-3); } else { assertEquals("error", 0.0, v.getElement(1), 1e-10); }
-		if (Math.abs(d12) > 1e-10) { assertEquals("error", 1, v.getElement(2) / d12, 1e-3); } else { assertEquals("error", 0.0, v.getElement(2), 1e-10); }
-
-	}
-
-	/** Test - Print stresses and equivalent nodal forces.
-	 * @param model Current BemModel
-	 * @throws Exception */
-	private void testPlotStressesAndENF(BemModel model) throws Exception {
-
-		System.out.println("STRESSES: ");
-		ListIterator<Node> nodeslist1 = model.getNodesList().listIterator();
-		while (nodeslist1.hasNext()) {
-			BemNode node = (BemNode) nodeslist1.next();			
-			IVector nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables("STRESSES");
-
-			System.out.print(node.getLabel() + ": ");
-			System.out.println(nodalDualInternalVariables);			
-
-		}
-
-		System.out.println("EQUIVALENTNODALFORCES: ");
-		IVector rF = new IVector(2);		
-		ListIterator<Node> nodeslist2 = model.getNodesList().listIterator();
-		while (nodeslist2.hasNext()) {
-			BemNode node = (BemNode) nodeslist2.next();			
-			IVector nodalEquivalentForces = (IVector) node.getDgn().getRepresentation().getPreviousVariables("EQUIVALENTNODALFORCES");
-
-			System.out.print(node.getLabel() + ": ");
-			System.out.println(nodalEquivalentForces);
-
-			rF.add(nodalEquivalentForces);
-		}
-
-		System.out.print("ResultantForce: ");
-		System.out.println(rF);
-
-	}
-
 
 }
