@@ -387,8 +387,9 @@ import br.ufmg.dees.insane.util.values.ValueCase;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 import br.ufmg.dees.insane.util.weightFunction.Bell;
 import br.ufmg.dees.insane.util.weightFunction.CubicSpline;
-import br.ufmg.dees.insane.util.weightFunction.CubicSplineUnity;
 import br.ufmg.dees.insane.util.weightFunction.Gauss;
+import br.ufmg.dees.insane.util.weightFunction.ModifiedCubicSpline;
+import br.ufmg.dees.insane.util.weightFunction.ModifiedQuarticSpline;
 import br.ufmg.dees.insane.util.weightFunction.QuarticSpline;
 import br.ufmg.dees.insane.util.weightFunction.TruncatedGauss;
 import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
@@ -2253,12 +2254,16 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								wf = new CubicSpline();
 							} else if (text.equalsIgnoreCase("QuarticSpline")) {
 								wf = new QuarticSpline();
+							} else if (text.equalsIgnoreCase("ModifiedCubicSpline") || text.equalsIgnoreCase("CubicSplineUnity")) {
+								wf = new ModifiedCubicSpline();
+							} else if (text.equalsIgnoreCase("ModifiedQuarticSpline")) {
+								wf = new ModifiedQuarticSpline();
 							} else if (text.equalsIgnoreCase("Gauss")) {
 								wf = new Gauss(betaR);
 							} else if (text.equalsIgnoreCase("Bell")) {
 								wf = new Bell(betaR);			
 							} else if (text.equalsIgnoreCase("CubicSplineUnity")) {
-									wf = new CubicSplineUnity();
+									wf = new ModifiedCubicSpline();
 							} else if (text.equalsIgnoreCase("TruncatedGauss")) {
 								wf = new TruncatedGauss(betaR);
 							} else {

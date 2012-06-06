@@ -39,7 +39,7 @@ public class QuarticSpline extends WeightFunction implements java.io.Serializabl
 	/** {@inheritDoc} */
 	@Override
 	public double getValue(double r) {
-		if (r <= 1.0) {
+		if (r < 1.0) {
 			return (1.0 - 6.0 * r * r + 8.0 * r * r * r - 3.0 * r * r * r * r);
 		} else {
 			return 0.0;
@@ -49,7 +49,7 @@ public class QuarticSpline extends WeightFunction implements java.io.Serializabl
 	/** {@inheritDoc} */
 	@Override	
 	public double getFirstDerivativeValue(double r) {
-		if (r <= 1.0) {
+		if (r < 1.0) {
 			return (-12.0 * r + 24.0 * r * r - 12.0 * r * r * r);
 		} else {
 			return 0.0;

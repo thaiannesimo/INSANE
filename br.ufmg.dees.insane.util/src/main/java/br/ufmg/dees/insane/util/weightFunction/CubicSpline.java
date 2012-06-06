@@ -38,7 +38,7 @@ public class CubicSpline extends WeightFunction implements java.io.Serializable 
 	/** {@inheritDoc} */
 	@Override
 	public double getValue(double r) {
-		if (r > 1.0) {
+		if (r >= 1.0) {
 			return 0;
 		} else if (r > 0.5) {
 			return ((4.0 / 3.0) - 4.0 * r + 4.0 * r * r - (4.0 / 3.0) * r * r * r);
@@ -50,7 +50,7 @@ public class CubicSpline extends WeightFunction implements java.io.Serializable 
 	/** {@inheritDoc} */
 	@Override
 	public double getFirstDerivativeValue(double r) {
-		if (r > 1.0) {
+		if (r >= 1.0) {
 			return 0;
 		} else if (r > 0.5) {
 			return (-4.0 + 8.0 * r - 4.0 * r * r);

@@ -1468,17 +1468,21 @@
     <xs:element name="Geometry">
         <xs:complexType>
         <xs:sequence>
-                <xs:element maxOccurs="unbounded" minOccurs="0" ref="Sides"/>
-                <xs:element maxOccurs="unbounded" minOccurs="0" ref="WeightFunction"/>
-                <xs:element maxOccurs="unbounded" minOccurs="0" ref="Radius"/>
-            </xs:sequence>
+        		<xs:element maxOccurs="unbounded" minOccurs="0" ref="AlphaR"/>
+        		<xs:element maxOccurs="unbounded" minOccurs="0" ref="BetaR"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="Raio"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="Sides"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="WeightFunction"/>
+         </xs:sequence>
             <xs:attribute name="class" type="xs:string" use="required"/>
             <xs:attribute name="label" type="xs:string" use="required"/>
         </xs:complexType>
         </xs:element>
-        <xs:element name="Sides" type="xs:string"/>
-        <xs:element name="WeightFunction" type="xs:string"/>
-	<xs:element name="Radius" type="xs:double"/>
+		<xs:element name="Raio" type="xs:string"/>
+    <xs:element name="Sides" type="xs:string"/>
+    <xs:element name="WeightFunction" type="xs:string"/>
+		<xs:element name="AlphaR" type="xs:double"/>
+  	<xs:element name="BetaR" type="xs:double"/>
 	
 <!-- XML Schema for Mesh Free -->
 
@@ -1488,7 +1492,7 @@
                 <xs:element ref="Method"/>
                 <xs:element ref="Domain"/>
                 <xs:element ref="Degree"/>
-                <xs:element ref="AlphaS"/>
+                <xs:element minOccurs="0" ref="AlphaS"/>
                 <xs:element minOccurs="0" ref="Lagrange"/>
                 <xs:element minOccurs="0" ref="Shifted"/>
             </xs:all>
