@@ -29,7 +29,6 @@ import java.io.Serializable;
 import java.util.Observable;
 
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -116,26 +115,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		return dxq;
 	}
 
-	/**
-	 * Evaluates vectors dxp and dxq using Crout. 
-	 * @throws Exception
-	 */
-	private void setXPXQ() throws Exception {
-		IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
-		IVector permutation = new IVector(this.cuu.getNumRow());
-		this.cuu.lud(lu, permutation);
-		
-//		if (assembler instanceof MfreeAssembler) {
-//			dxpMfree = sel.croutSolver(this.cuu, p, lu, permutation);
-//			dxp = ((MfreeAssembler) assembler).getXuFromMLS(dxpMfree);
-//			dxqMfree = sel.croutSolver(this.cuu, q, lu, permutation);
-//			dxq = ((MfreeAssembler) assembler).getXuFromMLS(dxqMfree);
-//		} else {
-			dxp = sel.croutSolver(this.cuu, p, lu, permutation);
-			dxq = sel.croutSolver(this.cuu, q, lu, permutation);
-//		}
-	}
-	
 	/** {@inheritDoc} */
 	public void assignStepState(double lambda) {
 		loadFactorTotal += lambda;
@@ -497,23 +476,14 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.r = new IVector(numEq);
 		this.f = new IVector(numEq);
 		this.q = new IVector(numEq);
-		if (assembler instanceof MfreeAssembler) {
-//			this.dxqMfree = new IVector(numEq);
-//			this.dxpMfree = new IVector(numEq);
-//			this.dxMfree = new IVector(numEq);
-//			this.xMfree = ((MfreeAssembler) this.assembler).getMfreeXu();
-//			this.initialXMfree = this.xMfree;
-			this.x = ((MfreeAssembler) this.assembler).getMfreeXu();
-		} else {
-			this.x = this.assembler.getXu();
-		}
+		
+		this.x = this.assembler.getXu();
 		this.initialX = this.x;
 
 		this.r.scale(this.loadFactorTotal, this.getProportionalLoad());
 		this.r.add(this.getConstantLoad());
 
 		dxq.zero();
-//		dxqMfree.zero();
 		currentIteration = 1;
 		
 		for (int j = 0; j < numMaxIterations; j++) {
@@ -528,9 +498,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 				this.cuu = assembler.getIncrementalCuu();
 			}
 			
-//			this.getXP();
-//			this.getXQ();
-			this.setXPXQ();
+			this.getXP();
+			this.getXQ();
 			double lf;
 			if (currentIteration == 1) {
 				lf = is.getPredictor();
@@ -549,9 +518,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			} else {
 				this.initialLoadFactor = this.loadFactorTotal;
 				this.initialX = this.x;
-//				if (assembler instanceof MfreeAssembler) {
-//					this.initialXMfree = this.xMfree;
-//				}
 				return;
 			}
 		}
@@ -644,17 +610,21 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.toleranceControl = toleranceControl;
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
+	 * 
 	 * @see br.ufmg.dees.insane.solution.step.Step#getEquilibriumType()
-	 * @return
+	 * @return byte
 	 */
 	public byte getEquilibriumType() {
 		return equilibriumType;
 	}
 
-	/**(non-Javadoc).
+	/**
+	 * (non-Javadoc).
+	 * 
 	 * @see br.ufmg.dees.insane.solution.step.Step#setEquilibriumType(byte)
-	 * @param eqlType
+	 * @param eqlType byte.
 	 */
 	public void setEquilibriumType(byte eqlType) {
 		this.equilibriumType = eqlType;
