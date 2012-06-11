@@ -48,27 +48,27 @@ public class BemBoundaryElement extends BemElement {
 	/* The possible keys for the boundary element matrix HashMaps. */
 
 	// displacement gradient matrices.
-	public static final String mArsj = "mArsj";
-	public static final String mBrsja = "mBrsja";
+	public static final String GRADIENT_A = "GRADIENT_A";
+	public static final String GRADIENT_B = "GRADIENT_B";
 
 	// displacement BIE coefficients (SR = SELF-REG).
-	public static final String mUij = "mUij";
-	public static final String mTij = "mTij";
-	public static final String mTijSR = "mTijSR";
+	public static final String U = "U";
+	public static final String T = "T";
+	public static final String SR_T = "SR_T";
 
 	// stress BIE coefficients (SR = SELF-REG).
-	public static final String mSij = "mSij";
-	public static final String mDij = "mDij";
-	public static final String mxSijSR = "mxSijSR";	
-	public static final String mnDijSR = "mnDijSR";	
-	public static final String mSijSR = "mSijSR";
+	public static final String S = "S";
+	public static final String D = "D";
+	public static final String SR_COORDINATE_S = "SR_COORDINATE_S";	
+	public static final String SR_NORMAL_D = "SR_NORMAL_D";	
+	public static final String SR_S = "SR_S";
 
 	// strain BIE coefficients (SR = SELF-REG).
-	public static final String mSeij = "mSeij";	
-	public static final String mDeij = "mDeij";	
-	public static final String mxSeijSR = "mxSeijSR";
-	public static final String mnDeijSR = "mnDeijSR";
-	public static final String mSeijSR = "mSeijSR";
+	public static final String SE = "SE";	
+	public static final String DE = "DE";	
+	public static final String SR_COORDINATE_SE = "SR_COORDINATE_SE";
+	public static final String SR_NORMAL_DE = "SR_NORMAL_DE";
+	public static final String SR_SE = "SR_SE";
 
 
 	/** {@inheritDoc} */
@@ -140,8 +140,8 @@ public class BemBoundaryElement extends BemElement {
 		int iNodesPerElem = this.getShape().getNumberOfNodes();
 
 		HashMap<String, IMatrix> displacementGradientMatrices = this.getDisplacementGradientMatrices(nbn);
-		IMatrix mArsj = displacementGradientMatrices.get(BemBoundaryElement.mArsj);
-		IMatrix mBrsja = displacementGradientMatrices.get(BemBoundaryElement.mBrsja);
+		IMatrix mArsj = displacementGradientMatrices.get(BemBoundaryElement.GRADIENT_A);
+		IMatrix mBrsja = displacementGradientMatrices.get(BemBoundaryElement.GRADIENT_B);
 
 		IMatrix mdurs = new IMatrix(iDoF, iDoF);
 		mdurs.setZero();
@@ -225,8 +225,8 @@ public class BemBoundaryElement extends BemElement {
 		}
 
 		HashMap<String, IMatrix> displacementGradientMatrices = new HashMap<String, IMatrix>();
-		displacementGradientMatrices.put(BemBoundaryElement.mArsj, mArsj);
-		displacementGradientMatrices.put(BemBoundaryElement.mBrsja, mNsBrsj);
+		displacementGradientMatrices.put(BemBoundaryElement.GRADIENT_A, mArsj);
+		displacementGradientMatrices.put(BemBoundaryElement.GRADIENT_B, mNsBrsj);
 
 		return displacementGradientMatrices;
 

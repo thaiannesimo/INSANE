@@ -51,7 +51,7 @@ public abstract class Kelvin2D implements FundamentalSolution {
 	public abstract double getYoungModulus(HashMap<String, Double> matValues);
 
 	/** {@inheritDoc} */
-	public IMatrix getKernel(String key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
+	public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
 
 		double dE = getYoungModulus(matValues);
 		double dNu = getPoissonCoefficient(matValues);
@@ -77,7 +77,7 @@ public abstract class Kelvin2D implements FundamentalSolution {
 
 		switch (key) {
 
-		case "Uij":			
+		case FundamentalSolution.U:			
 			c1 = -(3.0 - 4.0 * dNu) * Math.log(dR);
 			c2 = 1.0 / (8.0 * Math.PI * dG * (1.0 - dNu));
 
@@ -88,7 +88,7 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			statUij.setElement(1, 1, c2 * (c1 + r2 * r2));
 			return statUij;
 
-		case "Tij":
+		case FundamentalSolution.T:
 			c1 = -1.0 / (4.0 * Math.PI * (1.0 - dNu) * dR);
 			c2 = 1.0 - 2.0 * dNu;
 
@@ -99,7 +99,7 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			statTij.setElement(1, 1, c1 * (c2 + 2.0 * r2 * r2) * co);
 			return statTij;
 
-		case "Eijk":
+		case FundamentalSolution.E:
 			c1	= -1.0 / (8.0 * Math.PI * (1.0 - dNu) * dG * dR);
 			c2	= 1.0 - 2.0 * dNu;
 
@@ -112,7 +112,7 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			statEijk.getMatrix()[1][2]	= c1 * (c2 * r1 + 2 * r2r2 * r1);
 			return statEijk;
 
-		case "Dkij":
+		case FundamentalSolution.D:
 			c1 = 1.0 / (4.0 * Math.PI * (1.0 - dNu) * dR);
 			c2 = 1.0 - 2.0 * dNu;
 
@@ -125,7 +125,7 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			statDijk.getMatrix()[2][1]	 = c1 * r1 * (2 * r2r2 + c2);
 			return statDijk;
 
-		case "Skij":
+		case FundamentalSolution.S:
 			c1 = dG / (2.0 * Math.PI * (1.0 - dNu) * dR * dR);
 			c2 = 1.0 - 2.0 * dNu;
 			c3 = 1.0 - 4.0 * dNu;
@@ -139,7 +139,7 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			statSkij.getMatrix()[2][1]	= c1 * (2 * dNu * (n2 * r1r2 + n1 * r2r2) + c2 * (n1 + 2 * n2 * r1r2) + 2 * co * r1 * (dNu - 4 * r2r2));
 			return statSkij;
 
-		case "Wijkl":
+		case FundamentalSolution.W:
 			c1 = 1.0 / (4.0 * Math.PI * (1.0 - dNu) * dR * dR);
 			c2 = 1.0 - 2.0 * dNu;
 
@@ -155,7 +155,7 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			statWijkl.getMatrix()[2][2] = c1 * (c2 - 8 * r1r1 * r2r2 + 2 * dNu * (r1r1 + r2r2));
 			return statWijkl;
 
-		case "Dekij":
+		case FundamentalSolution.DE:
 			c1 = 1.0 / (8.0 * Math.PI * (1.0 - dNu) * dG * dR);
 			c2 = 1.0 - 2.0 * dNu;
 
@@ -168,7 +168,7 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			statDeijk.getMatrix()[2][1]	 = c1 * r1 * (2 * r2r2 + c2);
 			return statDeijk;
 
-		case "Sekij":
+		case FundamentalSolution.SE:
 			c1 = 1 / (4.0 * Math.PI * (1.0 - dNu) * dR * dR);
 			c2 = 1.0 - 2.0 * dNu;
 
@@ -181,7 +181,7 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			statSekij.getMatrix()[2][1]	= c1 * (2 * dNu * (n2 * r1r2 + n1 * r2r2) + c2 * (n1 + 2 * n2 * r1r2) + 2 * co * r1 * (dNu - 4 * r2r2));
 			return statSekij;
 
-		case "Weijkl":
+		case FundamentalSolution.WE:
 			c1 = 1.0 / (8.0 * Math.PI * dG * (1.0 - dNu) * dR * dR);
 			c2 = 1.0 - 2.0 * dNu;
 
@@ -190,22 +190,27 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			statWeijkl.getMatrix()[1][0] = c1 * (-1 - 8 * r1r1 * r2r2 + 2 * (r1r1 + r2r2));
 			statWeijkl.getMatrix()[2][0] = c1 * r1 * r2 * (2 + 4 * dNu - 8 * r1r1);
 			statWeijkl.getMatrix()[0][1] = statWeijkl.getElement(1, 0);
-			statWeijkl.getMatrix()[1][1] = c1 * (-1 + 2 * c2 + r2r2 * (4 + 8 * dNu - 8 * r2r2));	
+			statWeijkl.getMatrix()[1][1] = c1 * (-1 + 2 * c2 + r2r2 * (4 + 8 * dNu - 8 * r2r2));
 			statWeijkl.getMatrix()[2][1] = c1 * r1 * r2 * (2 + 4 * dNu - 8 * r2r2);
 			statWeijkl.getMatrix()[0][2] = statWeijkl.getElement(2, 0);
 			statWeijkl.getMatrix()[1][2] = statWeijkl.getElement(2, 1);
 			statWeijkl.getMatrix()[2][2] = c1 * (c2 - 8 * r1r1 * r2r2 + 2 * dNu * (r1r1 + r2r2));
 			return statWeijkl;
-
-		default: 
-			// call for specific Fundamental Solutions for EPT or EPD. 
+			
+		case FundamentalSolution.R:
+			return getRKernel(nodeP, nodeQ, matValues);
+			
+		case FundamentalSolution.VE:
+			return getVeKernel(nodeP, nodeQ, matValues);
+			
+		default:
 			return null;
 		}
 
 	}
 
 	/** {@inheritDoc} */
-	public double getKernelPart(String key, HashMap<String, Double> matValues) {
+	public double getKernelPart(int key, HashMap<String, Double> matValues) {
 
 		double dNu = getPoissonCoefficient(matValues);
 		double dE = getYoungModulus(matValues);
@@ -213,21 +218,20 @@ public abstract class Kelvin2D implements FundamentalSolution {
 
 		switch (key) {
 
-		case "Uij-P1":
+		case FundamentalSolution.U + 101:
 			return (3.0 - 4.0 * dNu);
 
-		case "Uij-P2":			
+		case FundamentalSolution.U + 102:			
 			return 1.0 / (8.0 * Math.PI * dG * (1.0 - dNu));
 
-		default: 
-			// call for specific Fundamental Solutions for EPT or EPD.
+		default:
 			return 0.0;
 		}
 
 	}
 
 	/** {@inheritDoc} */
-	public IMatrix getFreeTerm(String key, HashMap<String, Double> matValues) {
+	public IMatrix getFreeTerm(int key, HashMap<String, Double> matValues) {
 
 		double dE = getYoungModulus(matValues);
 		double dNu = getPoissonCoefficient(matValues);
@@ -237,7 +241,7 @@ public abstract class Kelvin2D implements FundamentalSolution {
 
 		switch (key) {
 
-		case "Fijkl":
+		case FundamentalSolution.F:
 			c1 = -1.0 / (8.0 * (1.0 - dNu));
 			c2 = 1.0 - 4.0 * dNu;
 
@@ -253,7 +257,7 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			statFijkl.getMatrix()[2][2]  = c1;			
 			return statFijkl;
 
-		case "Feijkl":
+		case FundamentalSolution.FE:
 			c1 = -(1.0 + dNu) / (8.0 * dE * (1.0 - dNu));
 			c2 = 1.0 - 4.0 * dNu - dNu * (4.0 - 8.0 * dNu);
 
@@ -268,62 +272,72 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			statFeijkl.getMatrix()[2][1]  = 0;
 			statFeijkl.getMatrix()[2][2]  = c1;
 			return statFeijkl;
+			
+		case FundamentalSolution.HE:
+			return getNonLinearFreeTermHe(matValues);
 
-		default: 
-			// call for specific Fundamental Solutions for EPT or EPD. 
+		default:
 			return null;
 		}
 
 	}
 
 	/** {@inheritDoc} */
-	public IMatrix getKernelSize(String key) {
+	public IMatrix getKernelSize(int key) {
 
 		IMatrix kernel = new IMatrix(0, 0);
 
 		switch (key) {
 
-		case "Uij":			
+		case FundamentalSolution.U:			
 			kernel.setSize(2, 2);
 			break;
 
-		case "Tij":	
+		case FundamentalSolution.T:	
 			kernel.setSize(2, 2);
 			break;
 
-		case "Eijk":
+		case FundamentalSolution.E:
 			kernel.setSize(2, 3);
 			break;
 
-		case "Dkij":
+		case FundamentalSolution.D:
 			kernel.setSize(3, 2);
 			break;
 
-		case "Skij":
+		case FundamentalSolution.S:
 			kernel.setSize(3, 2);
 			break;
 
-		case "Wijkl":
+		case FundamentalSolution.W:
 			kernel.setSize(3, 3);
 			break;
 
-		case "Fijkl":
+		case FundamentalSolution.F:
 			kernel.setSize(3, 3);
 			break;
 
-		case "Dekij":
+		case FundamentalSolution.DE:
 			kernel.setSize(3, 2);
 			break;
 
-		case "Sekij":
+		case FundamentalSolution.SE:
 			kernel.setSize(3, 2);
 			break;
 
-		case "Weijkl":
+		case FundamentalSolution.WE:
 			kernel.setSize(3, 3);
 			break;
 
-		case "Feijkl":
+		case FundamentalSolution.FE:
+			kernel.setSize(3, 3);
+			break;
+			
+		case FundamentalSolution.VE:
+			kernel.setSize(3, 3);
+			break;
+
+		case FundamentalSolution.HE:
 			kernel.setSize(3, 3);
 			break;
 
@@ -332,7 +346,6 @@ public abstract class Kelvin2D implements FundamentalSolution {
 		}
 
 		kernel.setZero();
-
 		return kernel;
 
 	}

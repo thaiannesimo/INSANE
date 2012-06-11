@@ -32,6 +32,7 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Set;
 
+import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
@@ -392,7 +393,6 @@ public class BemAssembler implements Assembler {
 
 	/** {@inheritDoc}. */
 	public IVector getNp() {
-		this.assembleMatrices();
 		return vNp;
 	}
 	/** {@inheritDoc}. */
@@ -555,9 +555,9 @@ public class BemAssembler implements Assembler {
 
 							// integration matrices						
 							HashMap<String, IMatrix> coefficients = bemElement.getC(ccp);
-							IMatrix mTij = coefficients.get(BemBoundaryElement.mTij);
-							IMatrix mUij = coefficients.get(BemBoundaryElement.mUij);
-							IMatrix mTijSR = coefficients.get(BemBoundaryElement.mTijSR);
+							IMatrix mTij = coefficients.get(BemBoundaryElement.T);
+							IMatrix mUij = coefficients.get(BemBoundaryElement.U);
+							IMatrix mTijSR = coefficients.get(BemBoundaryElement.SR_T);
 
 							// EVALUATION OF + Uk(P) TikSR(p,Q) INTEGRAL TERM
 							for (int k = 0; k < iDoF; k++) {
@@ -587,7 +587,7 @@ public class BemAssembler implements Assembler {
 
 							// integration matrix
 							HashMap<String, IMatrix> coefficients = bemCell.getC(ccp);
-							IMatrix mEijk = coefficients.get(BemDomainCell.mEijk);					
+							IMatrix mEijk = coefficients.get(BemDomainCell.E);					
 
 							// EVALUATION OF + Sojk(Q) Eijk(p,Q) INTEGRAL TERM
 							for (int j = 0; j < nCellNodes; j++) {
@@ -632,7 +632,7 @@ public class BemAssembler implements Assembler {
 
 			IVector vDualInternalVariables = new IVector(iDIV);
 
-			IMatrix mFijkl = bemModel.getFundamentalSolution().getFreeTerm("Fijkl", ccp.getDgn().getMaterial().getMaterialValues());
+			IMatrix mFijkl = bemModel.getFundamentalSolution().getFreeTerm(FundamentalSolution.F, ccp.getDgn().getMaterial().getMaterialValues());
 
 			// -----------------------------------------
 			// self-regular and stress recovery BIEs needed information
@@ -759,11 +759,11 @@ public class BemAssembler implements Assembler {
 
 						// integration matrices						
 						HashMap<String, IMatrix> coefficients = bemElement.getDualInternalVariableBIECoefficients(ccp);
-						IMatrix mSij = coefficients.get(BemBoundaryElement.mSij);
-						IMatrix mDij = coefficients.get(BemBoundaryElement.mDij);
-						IMatrix mxSijSR = coefficients.get(BemBoundaryElement.mxSijSR);
-						IMatrix mnDijSR = coefficients.get(BemBoundaryElement.mnDijSR);
-						IMatrix mSijSR = coefficients.get(BemBoundaryElement.mSijSR);
+						IMatrix mSij = coefficients.get(BemBoundaryElement.S);
+						IMatrix mDij = coefficients.get(BemBoundaryElement.D);
+						IMatrix mxSijSR = coefficients.get(BemBoundaryElement.SR_COORDINATE_S);
+						IMatrix mnDijSR = coefficients.get(BemBoundaryElement.SR_NORMAL_D);
+						IMatrix mSijSR = coefficients.get(BemBoundaryElement.SR_S);
 
 						//----------------------------------------------------------------------------------
 						//----------------------------------------------------------------------------------
@@ -855,7 +855,7 @@ public class BemAssembler implements Assembler {
 
 						// integration matrix
 						HashMap<String, IMatrix> coefficients = bemCell.getDualInternalVariableBIECoefficients(ccp);
-						IMatrix mWijkl = coefficients.get(BemDomainCell.mWijkl);
+						IMatrix mWijkl = coefficients.get(BemDomainCell.W);
 
 						//----------------------------------------------------------------------------------
 						// CLASSIC FORMULATION TERMS - DOMAIN
@@ -910,7 +910,7 @@ public class BemAssembler implements Assembler {
 
 			IVector vStateInternalVariables = new  IVector(iDIV);			
 
-			IMatrix mFeijkl = bemModel.getFundamentalSolution().getFreeTerm("Feijkl", ccp.getDgn().getMaterial().getMaterialValues());
+			IMatrix mFeijkl = bemModel.getFundamentalSolution().getFreeTerm(FundamentalSolution.FE, ccp.getDgn().getMaterial().getMaterialValues());
 
 			// -----------------------------------------
 			// self-regular and strain recovery BIEs needed information
@@ -1035,11 +1035,11 @@ public class BemAssembler implements Assembler {
 
 						// integration matrices						
 						HashMap<String, IMatrix> coefficients = bemElement.getInternalVariableBIECoefficients(ccp);
-						IMatrix mSeij = coefficients.get(BemBoundaryElement.mSeij);
-						IMatrix mDeij = coefficients.get(BemBoundaryElement.mDeij);
-						IMatrix mxSeijSR = coefficients.get(BemBoundaryElement.mxSeijSR);
-						IMatrix mnDeijSR = coefficients.get(BemBoundaryElement.mnDeijSR);
-						IMatrix mSeijSR = coefficients.get(BemBoundaryElement.mSeijSR);
+						IMatrix mSeij = coefficients.get(BemBoundaryElement.SE);
+						IMatrix mDeij = coefficients.get(BemBoundaryElement.DE);
+						IMatrix mxSeijSR = coefficients.get(BemBoundaryElement.SR_COORDINATE_SE);
+						IMatrix mnDeijSR = coefficients.get(BemBoundaryElement.SR_NORMAL_DE);
+						IMatrix mSeijSR = coefficients.get(BemBoundaryElement.SR_SE);
 
 						//----------------------------------------------------------------------------------
 						//----------------------------------------------------------------------------------
@@ -1131,7 +1131,7 @@ public class BemAssembler implements Assembler {
 
 						// integration matrix
 						HashMap<String, IMatrix> coefficients = bemCell.getInternalVariableBIECoefficients(ccp);
-						IMatrix mWeijkl = coefficients.get(BemDomainCell.mWeijkl);
+						IMatrix mWeijkl = coefficients.get(BemDomainCell.WE);
 
 						//----------------------------------------------------------------------------------
 						//----------------------------------------------------------------------------------
@@ -1176,6 +1176,7 @@ public class BemAssembler implements Assembler {
 
 	/** {@inheritDoc}. */
 	public IVector getXp() {
+		setXp();
 		return vXp;
 	}
 	/** {@inheritDoc}. */
@@ -1598,9 +1599,7 @@ public class BemAssembler implements Assembler {
 
 		System.out.println("--------------------");
 		System.out.println("Started to assemble.");
-		System.out.println("--------------------");
-
-		setXp();
+		System.out.println("--------------------");		
 
 		ListIterator<Node> nodeslist = bemModel.getNodesList().listIterator();
 		while (nodeslist.hasNext()) {
@@ -1635,9 +1634,9 @@ public class BemAssembler implements Assembler {
 					if (!ccp.isInternal()) {
 
 						HashMap<String, IMatrix> coefficients = bemElement.getC(ccp);
-						IMatrix mTij = coefficients.get(BemBoundaryElement.mTij);
-						IMatrix mUij = coefficients.get(BemBoundaryElement.mUij);
-						IMatrix mTijSR = coefficients.get(BemBoundaryElement.mTijSR);
+						IMatrix mTij = coefficients.get(BemBoundaryElement.T);
+						IMatrix mUij = coefficients.get(BemBoundaryElement.U);
+						IMatrix mTijSR = coefficients.get(BemBoundaryElement.SR_T);
 
 						for (int i = 0; i < elementNodes; i++) {
 
@@ -1731,7 +1730,7 @@ public class BemAssembler implements Assembler {
 					if (!ccp.isInternal()) {
 
 						HashMap<String, IMatrix> coefficients = bemCell.getC(ccp);
-						IMatrix mEijk = coefficients.get(BemDomainCell.mEijk);
+						IMatrix mEijk = coefficients.get(BemDomainCell.E);
 
 						for (int i = 0; i < cellNodes; i++) {
 
@@ -1769,6 +1768,7 @@ public class BemAssembler implements Assembler {
 		System.out.println("\n\n---------------------");
 		System.out.println("Assembled. Solving...");
 		System.out.println("---------------------");
+		
 	}
 
 	/** {@inheritDoc}. */
@@ -1776,7 +1776,8 @@ public class BemAssembler implements Assembler {
 	public void init() {
 
 		bemModel.init();
-		numberEquations();		
+		numberEquations();
+		assembleMatrices();
 
 	}
 

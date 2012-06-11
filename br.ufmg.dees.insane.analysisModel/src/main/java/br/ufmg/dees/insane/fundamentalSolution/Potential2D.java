@@ -41,14 +41,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class Potential2D implements FundamentalSolution {
 
 	/** {@inheritDoc} */
-	public IMatrix getKernel(String key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
+	public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
 
 		IVector vDrDx = new  IVector(2);
 		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
 
 		switch (key) {
 
-		case "Uij":			
+		case FundamentalSolution.U:		
 			double dc = matValues.get("CONDUCTIVITY");
 
 			// Computation of the statU
@@ -57,7 +57,7 @@ public class Potential2D implements FundamentalSolution {
 
 			return statU;	
 
-		case "Tij":
+		case FundamentalSolution.T:
 
 			// Prepare necessary constants
 			double aux1 = 2.0 * Math.PI * dR;		// auxiliary constant
@@ -69,24 +69,23 @@ public class Potential2D implements FundamentalSolution {
 
 			return statT;
 
-		default: 
-			// call for specific Fundamental Solutions for EPT or EPD. 
+		default:
 			return null;
 		}
 
 	}
 	
 	/** {@inheritDoc} */
-	public double getKernelPart(String key, HashMap<String, Double> matValues) {
+	public double getKernelPart(int key, HashMap<String, Double> matValues) {
 		
 		double dc = matValues.get("CONDUCTIVITY");
 
 		switch (key) {
 
-		case "Uij-P1":
+		case FundamentalSolution.U + 101:	
 			return 1;
 
-		case "Uij-P2":			
+		case FundamentalSolution.U + 102:			
 			return 1 / (2 * Math.PI * dc);
 
 		default:
@@ -96,22 +95,22 @@ public class Potential2D implements FundamentalSolution {
 	}
 	
 	/** {@inheritDoc} */
-	public IMatrix getFreeTerm(String key, HashMap<String, Double> matValues) {
+	public IMatrix getFreeTerm(int key, HashMap<String, Double> matValues) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
 	/** {@inheritDoc} */
-	public IMatrix getKernelSize(String key) {
+	public IMatrix getKernelSize(int key) {
 		
 		IMatrix kernel = new IMatrix(0, 0);
 
 		switch (key) {
 
-		case "Uij":			
+		case FundamentalSolution.U:			
 			kernel.setSize(1, 1);
 			break;
 
-		case "Tij":	
+		case FundamentalSolution.T:		
 			kernel.setSize(1, 1);
 			break;
 			
@@ -119,8 +118,7 @@ public class Potential2D implements FundamentalSolution {
 			break;			
 		}
 		
-		kernel.setZero();
-		
+		kernel.setZero();		
 		return kernel;
 
 	}

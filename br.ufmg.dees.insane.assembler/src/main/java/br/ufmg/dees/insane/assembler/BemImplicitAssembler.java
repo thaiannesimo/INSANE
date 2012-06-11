@@ -33,6 +33,7 @@ import java.util.ListIterator;
 import java.util.Set;
 
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
+import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
@@ -1132,7 +1133,7 @@ public class BemImplicitAssembler extends BemAssembler {
 			IMatrix mTpokm = am.getDisplacementGradientExpandedStressRelationMatrix(ccp.getDgn().getMaterial().getMaterialValues());
 
 			// allocating stress BIE coefficients. Initial stress geometric contribution.
-			IMatrix mFijkl = bemModel.getFundamentalSolution().getFreeTerm("Fijkl", ccp.getDgn().getMaterial().getMaterialValues());
+			IMatrix mFijkl = bemModel.getFundamentalSolution().getFreeTerm(FundamentalSolution.F, ccp.getDgn().getMaterial().getMaterialValues());
 			for (int i = 0; i < ccpDIV; i++) {
 				for (int k = 0; k < ccpDIV; k++) {
 					mQstress.addElement(ccpDIVEquations[i] - 1, ccpDIVEquations[k] - 1, mFijkl.getElement(i, k));
@@ -1155,14 +1156,14 @@ public class BemImplicitAssembler extends BemAssembler {
 
 					// Evaluating all coefficients of the current element considering the current the collocation point.
 					HashMap<String, IMatrix> nodeMapOfCofficients = bemElement.getImplicitC(ccp);
-					IMatrix mTij = nodeMapOfCofficients.get(BemBoundaryElement.mTij);
-					IMatrix mUij = nodeMapOfCofficients.get(BemBoundaryElement.mUij);							
-					IMatrix mSij = nodeMapOfCofficients.get(BemBoundaryElement.mSij);
-					IMatrix mDij = nodeMapOfCofficients.get(BemBoundaryElement.mDij);
-					IMatrix mTijSR = nodeMapOfCofficients.get(BemBoundaryElement.mTijSR);
-					IMatrix mSijSR = nodeMapOfCofficients.get(BemBoundaryElement.mSijSR);
-					IMatrix mxSijSR = nodeMapOfCofficients.get(BemBoundaryElement.mxSijSR);
-					IMatrix mnDijSR = nodeMapOfCofficients.get(BemBoundaryElement.mnDijSR);
+					IMatrix mTij = nodeMapOfCofficients.get(BemBoundaryElement.T);
+					IMatrix mUij = nodeMapOfCofficients.get(BemBoundaryElement.U);							
+					IMatrix mSij = nodeMapOfCofficients.get(BemBoundaryElement.S);
+					IMatrix mDij = nodeMapOfCofficients.get(BemBoundaryElement.D);
+					IMatrix mTijSR = nodeMapOfCofficients.get(BemBoundaryElement.SR_T);
+					IMatrix mSijSR = nodeMapOfCofficients.get(BemBoundaryElement.SR_S);
+					IMatrix mxSijSR = nodeMapOfCofficients.get(BemBoundaryElement.SR_COORDINATE_S);
+					IMatrix mnDijSR = nodeMapOfCofficients.get(BemBoundaryElement.SR_NORMAL_D);
 
 					for (int alpha = 0; alpha < elementNodes; alpha++) {
 
@@ -1277,8 +1278,8 @@ public class BemImplicitAssembler extends BemAssembler {
 						int [] nbeExpEqs = getElementNodeExpEquations(nearestBoundaryElementNode);
 						
 						HashMap<String, IMatrix> displacementGradientMatrices = be.getDisplacementGradientMatrices(nbn);
-						IMatrix mAkmr = displacementGradientMatrices.get(BemBoundaryElement.mArsj);
-						IMatrix mBkmri = displacementGradientMatrices.get(BemBoundaryElement.mBrsja);
+						IMatrix mAkmr = displacementGradientMatrices.get(BemBoundaryElement.GRADIENT_A);
+						IMatrix mBkmri = displacementGradientMatrices.get(BemBoundaryElement.GRADIENT_B);
 
 						for (int i = 0; i < ccpDIV; i++) {
 							for (int k = 0; k < ccpDoF; k++) {
@@ -1363,8 +1364,8 @@ public class BemImplicitAssembler extends BemAssembler {
 
 					// Evaluating all coefficients of the current cell considering the current the collocation point.		
 					HashMap<String, IMatrix> nodeMapOfCofficients = bemCell.getImplicitC(ccp);
-					IMatrix mEijk = nodeMapOfCofficients.get(BemDomainCell.mEijk);
-					IMatrix mWijkl = nodeMapOfCofficients.get(BemDomainCell.mWijkl);					
+					IMatrix mEijk = nodeMapOfCofficients.get(BemDomainCell.E);
+					IMatrix mWijkl = nodeMapOfCofficients.get(BemDomainCell.W);					
 
 					for (int i = 0; i < cellNodes; i++) {
 						// ccn = current cell node

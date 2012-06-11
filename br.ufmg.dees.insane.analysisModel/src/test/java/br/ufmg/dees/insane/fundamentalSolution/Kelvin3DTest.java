@@ -95,21 +95,21 @@ public class Kelvin3DTest extends TestCase {
 	//-------------------------------------------------------------------------------
 
 	// Displacement BIE Fundamental Solutions.
-	private IMatrix mUij = fundSol.getKernel("Uij", p1, p2, vnormal, matValues);
-	private IMatrix mTij = fundSol.getKernel("Tij", p1, p2, vnormal, matValues);
-	private IMatrix mEijk = fundSol.getKernel("Eijk", p1, p2, vnormal, matValues);	
+	private IMatrix mUij = fundSol.getKernel(FundamentalSolution.U, p1, p2, vnormal, matValues);
+	private IMatrix mTij = fundSol.getKernel(FundamentalSolution.T, p1, p2, vnormal, matValues);
+	private IMatrix mEijk = fundSol.getKernel(FundamentalSolution.E, p1, p2, vnormal, matValues);	
 
 	// Stress BIE Fundamental Solutions.
-	private IMatrix mDkij = fundSol.getKernel("Dkij", p1, p2, vnormal, matValues);
-	private IMatrix mSkij = fundSol.getKernel("Skij", p1, p2, vnormal, matValues);	
-	private IMatrix mWijkl = fundSol.getKernel("Wijkl", p1, p2, vnormal, matValues);
-	private IMatrix mFijkl = fundSol.getFreeTerm("Fijkl", matValues);
+	private IMatrix mDkij = fundSol.getKernel(FundamentalSolution.D, p1, p2, vnormal, matValues);
+	private IMatrix mSkij = fundSol.getKernel(FundamentalSolution.S, p1, p2, vnormal, matValues);	
+	private IMatrix mWijkl = fundSol.getKernel(FundamentalSolution.W, p1, p2, vnormal, matValues);
+	private IMatrix mFijkl = fundSol.getFreeTerm(FundamentalSolution.F, matValues);
 
 	// Strain BIE Fundamental Solutions.
-	private IMatrix mDekij = fundSol.getKernel("Dekij", p1, p2, vnormal, matValues);
-	private IMatrix mSekij = fundSol.getKernel("Sekij", p1, p2, vnormal, matValues);
-	private IMatrix mWeijkl = fundSol.getKernel("Weijkl", p1, p2, vnormal, matValues);
-	private IMatrix mFeijkl = fundSol.getFreeTerm("Feijkl", matValues);
+	private IMatrix mDekij = fundSol.getKernel(FundamentalSolution.DE, p1, p2, vnormal, matValues);
+	private IMatrix mSekij = fundSol.getKernel(FundamentalSolution.SE, p1, p2, vnormal, matValues);
+	private IMatrix mWeijkl = fundSol.getKernel(FundamentalSolution.WE, p1, p2, vnormal, matValues);
+	private IMatrix mFeijkl = fundSol.getFreeTerm(FundamentalSolution.FE, matValues);
 
 	//-------------------------------------------------------------------------------
 

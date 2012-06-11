@@ -40,6 +40,26 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 public interface FundamentalSolution {
 
+	// displacement BIE coefficients.
+	public static final int U = 0;
+	public static final int T = 1;	
+	public static final int E = 2;	
+	public static final int R = 3;
+
+	// stress BIE coefficients.
+	public static final int S = 4;
+	public static final int D = 5;	
+	public static final int W = 6;
+	public static final int F = 7;
+
+	// strain BIE coefficients.
+	public static final int SE = 8;	
+	public static final int DE = 9;	
+	public static final int WE = 10;
+	public static final int FE = 11;	
+	public static final int VE = 12;
+	public static final int HE = 13;
+
 	/** 
 	 * Returns the requested kernel.
 	 * @param key The id key tag of the requested kernel.
@@ -49,7 +69,7 @@ public interface FundamentalSolution {
 	 * @param matValues A map containing the material properties values.
 	 * @return The matrix containing the requested kernel.
 	 */
-	public IMatrix getKernel(String key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues);
+	public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues);
 	
 	/** 
 	 * Returns the requested kernel part.
@@ -57,7 +77,7 @@ public interface FundamentalSolution {
 	 * @param matValues A map containing the material properties values.
 	 * @return The matrix containing the requested kernel part.
 	 */
-	public double getKernelPart(String key, HashMap<String, Double> matValues);
+	public double getKernelPart(int key, HashMap<String, Double> matValues);
 	
 	/** 
 	 * Returns the requested free term.
@@ -65,14 +85,14 @@ public interface FundamentalSolution {
 	 * @param matValues A map containing the material properties values.
 	 * @return The matrix containing the requested free term.
 	 */
-	public IMatrix getFreeTerm(String key, HashMap<String, Double> matValues);
+	public IMatrix getFreeTerm(int key, HashMap<String, Double> matValues);
 	
 	/** 
 	 * Returns the requested kernel size as a zeros matrix.
 	 * @param key The id key tag of the requested kernel size.
 	 * @return The zeros matrix with the size of the requested kernel.
 	 */
-	public IMatrix getKernelSize(String key);
+	public IMatrix getKernelSize(int key);
 	
 	/** 
 	 * Returns the R term of the State Variable Boundary Integral Equation.

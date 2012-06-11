@@ -54,7 +54,7 @@ public class BemRegularIntegrator {
 	 * @param fs The fundamental solution.
 	 * @return A matrix with the integration coefficients for the given e, cp and key.
 	 */
-	public static IMatrix integrateShapeFundSol1D(String key, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
+	public static IMatrix integrateShapeFundSol1D(int key, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
 		// OBS. Considering constant integration order.
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
@@ -109,7 +109,7 @@ public class BemRegularIntegrator {
 	 * @param fs The fundamental solution.
 	 * @return A matrix with the integration coefficients for the given e, cp and key.
 	 */
-	public static IMatrix integrateFundSol1D(String key, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
+	public static IMatrix integrateFundSol1D(int key, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
 		// OBS. Considering constant integration order.
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
@@ -155,7 +155,7 @@ public class BemRegularIntegrator {
 	 * @param fs The fundamental solution.
 	 * @return A matrix with the integration coefficients for the given e, cp and key.
 	 */
-	public static IMatrix integrateCoordinateFundSol1D(String key, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
+	public static IMatrix integrateCoordinateFundSol1D(int key, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
 		// OBS. Considering constant integration order.
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
@@ -207,7 +207,7 @@ public class BemRegularIntegrator {
 	 * @param fs The fundamental solution.
 	 * @return A matrix with the integration coefficients for the given e, cp and key.
 	 */
-	public static IMatrix integrateNormalFundSol1D(String key, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
+	public static IMatrix integrateNormalFundSol1D(int key, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
 		// OBS. Considering constant integration order.
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
@@ -259,7 +259,7 @@ public class BemRegularIntegrator {
 	 * @param fs The fundamental solution.
 	 * @return A matrix with the integration coefficients for the given e, cp and key.
 	 */
-	public static IMatrix integrateShapeFundSol2D(String key, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
+	public static IMatrix integrateShapeFundSol2D(int key, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 
@@ -321,7 +321,7 @@ public class BemRegularIntegrator {
 	 * @param fs The fundamental solution.
 	 * @return A matrix with the integration coefficients for the given e, cp and key.
 	 */
-	public static IMatrix integrateFundSol2D(String key, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
+	public static IMatrix integrateFundSol2D(int key, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 
@@ -375,7 +375,7 @@ public class BemRegularIntegrator {
 	 * @param fs The fundamental solution.
 	 * @return A matrix with the integration coefficients for the given e, cp and key.
 	 */
-	public static IMatrix integrateCoordinateFundSol2D(String key, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
+	public static IMatrix integrateCoordinateFundSol2D(int key, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 
@@ -434,7 +434,7 @@ public class BemRegularIntegrator {
 	 * @param fs The fundamental solution.
 	 * @return A matrix with the integration coefficients for the given e, cp and key.
 	 */
-	public static IMatrix integrateNormalFundSol2D(String key, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
+	public static IMatrix integrateNormalFundSol2D(int key, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 
@@ -493,7 +493,7 @@ public class BemRegularIntegrator {
 	 * @param fs The fundamental solution.
 	 * @return A matrix with the integration coefficients for the given e, cp and key.
 	 */
-	public static IMatrix integrateShapeFundSol3D(String key, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
+	public static IMatrix integrateShapeFundSol3D(int key, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 

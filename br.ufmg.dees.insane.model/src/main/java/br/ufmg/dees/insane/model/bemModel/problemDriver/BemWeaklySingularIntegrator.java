@@ -56,7 +56,7 @@ public class BemWeaklySingularIntegrator {
 	 * @param fs The fundamental solution.
 	 * @return A matrix with the integration coefficients for the given e, cp and key.
 	 */
-	public static IMatrix integrateShapeFundSol1D(String key, BemElement e, BemNode cp, FundamentalSolution fs) {
+	public static IMatrix integrateShapeFundSol1D(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
 		// OBS. Considering constant integration order.
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
@@ -88,8 +88,9 @@ public class BemWeaklySingularIntegrator {
 		// check which node coincides with the collocation point
 		int iNodeLocId = e.whichNode(cp);
 
-		double c1 = fs.getKernelPart(key + "-P1", materialvalues);
-		double c2 = fs.getKernelPart(key + "-P2", materialvalues);
+		//yet to find a better way to identify this kernel parts while calling.
+		double c1 = fs.getKernelPart(key + 101, materialvalues);
+		double c2 = fs.getKernelPart(key + 102, materialvalues);
 
 		IVector vG1x = new IVector(2);
 
@@ -400,7 +401,7 @@ public class BemWeaklySingularIntegrator {
 	 * @param fs The fundamental solution.
 	 * @return A matrix with the integration coefficients for the given e, cp and key.
 	 */
-	public static IMatrix integrateShapeFundSol2D(String key, BemElement e, BemNode cp, FundamentalSolution fs) {
+	public static IMatrix integrateShapeFundSol2D(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 		int xsiIntegrationOrder = 8;
@@ -483,7 +484,7 @@ public class BemWeaklySingularIntegrator {
 	 * @param fs The fundamental solution.
 	 * @return A matrix with the integration coefficients for the given e, cp and key.
 	 */
-	public static IMatrix integrateShapeFundSol3D(String key, BemElement e, BemNode cp, FundamentalSolution fs) {
+	public static IMatrix integrateShapeFundSol3D(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 		int xsiIntegrationOrder = 8;

@@ -62,19 +62,19 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 		FundamentalSolution fs = getFundamentalSolution();
 
 		if (d == 2) {
-			coefficients.put(BemBoundaryElement.mTij, BemRegularIntegrator.integrateShapeFundSol1D("Tij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mTijSR, BemRegularIntegrator.integrateFundSol1D("Tij", be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.T, BemRegularIntegrator.integrateShapeFundSol1D(FundamentalSolution.T, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_T, BemRegularIntegrator.integrateFundSol1D(FundamentalSolution.T, be, cp, 10, fs));
 
-			if (singular) {	coefficients.put(BemBoundaryElement.mUij, BemWeaklySingularIntegrator.integrateShapeFundSol1D("Uij" , be, cp, fs));
-			} else { coefficients.put(BemBoundaryElement.mUij, BemRegularIntegrator.integrateShapeFundSol1D("Uij" , be, cp, 10, fs)); }
+			if (singular) {	coefficients.put(BemBoundaryElement.U, BemWeaklySingularIntegrator.integrateShapeFundSol1D(FundamentalSolution.U , be, cp, fs));
+			} else { coefficients.put(BemBoundaryElement.U, BemRegularIntegrator.integrateShapeFundSol1D(FundamentalSolution.U , be, cp, 10, fs)); }
 
 		}
 		if (d == 3) {
-			coefficients.put(BemBoundaryElement.mTij, BemRegularIntegrator.integrateShapeFundSol2D("Tij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mTijSR, BemRegularIntegrator.integrateFundSol2D("Tij", be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.T, BemRegularIntegrator.integrateShapeFundSol2D(FundamentalSolution.T, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_T, BemRegularIntegrator.integrateFundSol2D(FundamentalSolution.T, be, cp, 10, fs));
 
-			if (singular) {	coefficients.put(BemBoundaryElement.mUij, BemWeaklySingularIntegrator.integrateShapeFundSol2D("Uij" , be, cp, fs));
-			} else { coefficients.put(BemBoundaryElement.mUij, BemRegularIntegrator.integrateShapeFundSol2D("Uij" , be, cp, 10, fs)); }
+			if (singular) {	coefficients.put(BemBoundaryElement.U, BemWeaklySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.U , be, cp, fs));
+			} else { coefficients.put(BemBoundaryElement.U, BemRegularIntegrator.integrateShapeFundSol2D(FundamentalSolution.U , be, cp, 10, fs)); }
 
 		}
 
@@ -92,29 +92,29 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 		FundamentalSolution fs = getFundamentalSolution();
 
 		if (d == 2) {
-			coefficients.put(BemBoundaryElement.mTij, BemRegularIntegrator.integrateShapeFundSol1D("Tij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mTijSR, BemRegularIntegrator.integrateFundSol1D("Tij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mSij, BemRegularIntegrator.integrateShapeFundSol1D("Skij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mSijSR, BemRegularIntegrator.integrateFundSol1D("Skij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mxSijSR, BemRegularIntegrator.integrateCoordinateFundSol1D("Skij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mDij, BemRegularIntegrator.integrateShapeFundSol1D("Dkij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mnDijSR, BemRegularIntegrator.integrateNormalFundSol1D("Dkij" , be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.T, BemRegularIntegrator.integrateShapeFundSol1D(FundamentalSolution.T, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_T, BemRegularIntegrator.integrateFundSol1D(FundamentalSolution.T, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.S, BemRegularIntegrator.integrateShapeFundSol1D(FundamentalSolution.S, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_S, BemRegularIntegrator.integrateFundSol1D(FundamentalSolution.S, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_COORDINATE_S, BemRegularIntegrator.integrateCoordinateFundSol1D(FundamentalSolution.S, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.D, BemRegularIntegrator.integrateShapeFundSol1D(FundamentalSolution.D, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_NORMAL_D, BemRegularIntegrator.integrateNormalFundSol1D(FundamentalSolution.D , be, cp, 10, fs));
 
-			if (singular) {	coefficients.put(BemBoundaryElement.mUij, BemWeaklySingularIntegrator.integrateShapeFundSol1D("Uij" , be, cp, fs));
-			} else { coefficients.put(BemBoundaryElement.mUij, BemRegularIntegrator.integrateShapeFundSol1D("Uij" , be, cp, 10, fs)); }
+			if (singular) {	coefficients.put(BemBoundaryElement.U, BemWeaklySingularIntegrator.integrateShapeFundSol1D(FundamentalSolution.U , be, cp, fs));
+			} else { coefficients.put(BemBoundaryElement.U, BemRegularIntegrator.integrateShapeFundSol1D(FundamentalSolution.U , be, cp, 10, fs)); }
 
 		}
 		if (d == 3) {
-			coefficients.put(BemBoundaryElement.mTij, BemRegularIntegrator.integrateShapeFundSol2D("Tij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mTijSR, BemRegularIntegrator.integrateFundSol2D("Tij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mSij, BemRegularIntegrator.integrateShapeFundSol2D("Skij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mSijSR, BemRegularIntegrator.integrateFundSol2D("Skij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mxSijSR, BemRegularIntegrator.integrateCoordinateFundSol2D("Skij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mDij, BemRegularIntegrator.integrateShapeFundSol2D("Dkij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mnDijSR, BemRegularIntegrator.integrateNormalFundSol2D("Dkij" , be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.T, BemRegularIntegrator.integrateShapeFundSol2D(FundamentalSolution.T, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_T, BemRegularIntegrator.integrateFundSol2D(FundamentalSolution.T, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.S, BemRegularIntegrator.integrateShapeFundSol2D(FundamentalSolution.S, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_S, BemRegularIntegrator.integrateFundSol2D(FundamentalSolution.S, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_COORDINATE_S, BemRegularIntegrator.integrateCoordinateFundSol2D(FundamentalSolution.S, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.D, BemRegularIntegrator.integrateShapeFundSol2D(FundamentalSolution.D, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_NORMAL_D, BemRegularIntegrator.integrateNormalFundSol2D(FundamentalSolution.D , be, cp, 10, fs));
 
-			if (singular) {	coefficients.put(BemBoundaryElement.mUij, BemWeaklySingularIntegrator.integrateShapeFundSol2D("Uij" , be, cp, fs));
-			} else { coefficients.put(BemBoundaryElement.mUij, BemRegularIntegrator.integrateShapeFundSol2D("Uij" , be, cp, 10, fs)); }
+			if (singular) {	coefficients.put(BemBoundaryElement.U, BemWeaklySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.U , be, cp, fs));
+			} else { coefficients.put(BemBoundaryElement.U, BemRegularIntegrator.integrateShapeFundSol2D(FundamentalSolution.U , be, cp, 10, fs)); }
 
 		}
 
@@ -131,18 +131,18 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 		FundamentalSolution fs = getFundamentalSolution();
 
 		if (d == 2) {
-			coefficients.put(BemBoundaryElement.mSeij, BemRegularIntegrator.integrateShapeFundSol1D("Sekij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mSeijSR, BemRegularIntegrator.integrateFundSol1D("Sekij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mxSeijSR, BemRegularIntegrator.integrateCoordinateFundSol1D("Sekij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mDeij, BemRegularIntegrator.integrateShapeFundSol1D("Dekij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mnDeijSR, BemRegularIntegrator.integrateNormalFundSol1D("Dekij" , be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SE, BemRegularIntegrator.integrateShapeFundSol1D(FundamentalSolution.SE, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_SE, BemRegularIntegrator.integrateFundSol1D(FundamentalSolution.SE, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_COORDINATE_SE, BemRegularIntegrator.integrateCoordinateFundSol1D(FundamentalSolution.SE, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.DE, BemRegularIntegrator.integrateShapeFundSol1D(FundamentalSolution.DE, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_NORMAL_DE, BemRegularIntegrator.integrateNormalFundSol1D(FundamentalSolution.DE , be, cp, 10, fs));
 		}
 		if (d == 3) {
-			coefficients.put(BemBoundaryElement.mSeij, BemRegularIntegrator.integrateShapeFundSol2D("Sekij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mSeijSR, BemRegularIntegrator.integrateFundSol2D("Sekij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mxSeijSR, BemRegularIntegrator.integrateCoordinateFundSol2D("Sekij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mDeij, BemRegularIntegrator.integrateShapeFundSol2D("Dekij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mnDeijSR, BemRegularIntegrator.integrateNormalFundSol2D("Dekij" , be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SE, BemRegularIntegrator.integrateShapeFundSol2D(FundamentalSolution.SE, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_SE, BemRegularIntegrator.integrateFundSol2D(FundamentalSolution.SE, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_COORDINATE_SE, BemRegularIntegrator.integrateCoordinateFundSol2D(FundamentalSolution.SE, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.DE, BemRegularIntegrator.integrateShapeFundSol2D(FundamentalSolution.DE, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_NORMAL_DE, BemRegularIntegrator.integrateNormalFundSol2D(FundamentalSolution.DE , be, cp, 10, fs));
 		}	
 
 		return coefficients;
@@ -157,18 +157,18 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 		FundamentalSolution fs = getFundamentalSolution();
 
 		if (d == 2) {
-			coefficients.put(BemBoundaryElement.mSij, BemRegularIntegrator.integrateShapeFundSol1D("Skij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mSijSR, BemRegularIntegrator.integrateFundSol1D("Skij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mxSijSR, BemRegularIntegrator.integrateCoordinateFundSol1D("Skij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mDij, BemRegularIntegrator.integrateShapeFundSol1D("Dkij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mnDijSR, BemRegularIntegrator.integrateNormalFundSol1D("Dkij" , be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.S, BemRegularIntegrator.integrateShapeFundSol1D(FundamentalSolution.S, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_S, BemRegularIntegrator.integrateFundSol1D(FundamentalSolution.S, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_COORDINATE_S, BemRegularIntegrator.integrateCoordinateFundSol1D(FundamentalSolution.S, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.D, BemRegularIntegrator.integrateShapeFundSol1D(FundamentalSolution.D, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_NORMAL_D, BemRegularIntegrator.integrateNormalFundSol1D(FundamentalSolution.D , be, cp, 10, fs));
 		}
 		if (d == 3) {
-			coefficients.put(BemBoundaryElement.mSij, BemRegularIntegrator.integrateShapeFundSol2D("Skij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mSijSR, BemRegularIntegrator.integrateFundSol2D("Skij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mxSijSR, BemRegularIntegrator.integrateCoordinateFundSol2D("Skij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mDij, BemRegularIntegrator.integrateShapeFundSol2D("Dkij", be, cp, 10, fs));
-			coefficients.put(BemBoundaryElement.mnDijSR, BemRegularIntegrator.integrateNormalFundSol2D("Dkij" , be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.S, BemRegularIntegrator.integrateShapeFundSol2D(FundamentalSolution.S, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_S, BemRegularIntegrator.integrateFundSol2D(FundamentalSolution.S, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_COORDINATE_S, BemRegularIntegrator.integrateCoordinateFundSol2D(FundamentalSolution.S, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.D, BemRegularIntegrator.integrateShapeFundSol2D(FundamentalSolution.D, be, cp, 10, fs));
+			coefficients.put(BemBoundaryElement.SR_NORMAL_D, BemRegularIntegrator.integrateNormalFundSol2D(FundamentalSolution.D , be, cp, 10, fs));
 		}
 
 		return coefficients;
@@ -184,12 +184,12 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 		FundamentalSolution fs = getFundamentalSolution();
 
 		if (d == 2) {
-			if (singular) { coefficients.put(BemDomainCell.mEijk, BemWeaklySingularIntegrator.integrateShapeFundSol2D("Eijk" , dc, cp, fs));
-			} else { coefficients.put(BemDomainCell.mEijk, BemRegularIntegrator.integrateShapeFundSol2D("Eijk" , dc, cp, 10, fs));	}			
+			if (singular) { coefficients.put(BemDomainCell.E, BemWeaklySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.E , dc, cp, fs));
+			} else { coefficients.put(BemDomainCell.E, BemRegularIntegrator.integrateShapeFundSol2D(FundamentalSolution.E , dc, cp, 10, fs));	}			
 		}
 		if (d == 3) {
-			if (singular) { coefficients.put(BemDomainCell.mEijk, BemWeaklySingularIntegrator.integrateShapeFundSol3D("Eijk" , dc, cp, fs));
-			} else { coefficients.put(BemDomainCell.mEijk, BemRegularIntegrator.integrateShapeFundSol3D("Eijk" , dc, cp, 10, fs)); }			
+			if (singular) { coefficients.put(BemDomainCell.E, BemWeaklySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.E , dc, cp, fs));
+			} else { coefficients.put(BemDomainCell.E, BemRegularIntegrator.integrateShapeFundSol3D(FundamentalSolution.E , dc, cp, 10, fs)); }			
 		}
 
 		return coefficients;
@@ -207,20 +207,20 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 
 		if (d == 2) {
 			if (singular) {
-				coefficients.put(BemDomainCell.mEijk, BemWeaklySingularIntegrator.integrateShapeFundSol2D("Eijk" , dc, cp, fs));
-				coefficients.put(BemDomainCell.mWijkl, BemStronglySingularIntegrator.integrateShapeFundSol2D("Wijkl", dc, cp, fs));
+				coefficients.put(BemDomainCell.E, BemWeaklySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.E , dc, cp, fs));
+				coefficients.put(BemDomainCell.W, BemStronglySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.W, dc, cp, fs));
 			} else {
-				coefficients.put(BemDomainCell.mEijk, BemRegularIntegrator.integrateShapeFundSol2D("Eijk" , dc, cp, 10, fs));
-				coefficients.put(BemDomainCell.mWijkl, BemRegularIntegrator.integrateShapeFundSol2D("Wijkl" , dc, cp, 10, fs));
+				coefficients.put(BemDomainCell.E, BemRegularIntegrator.integrateShapeFundSol2D(FundamentalSolution.E , dc, cp, 10, fs));
+				coefficients.put(BemDomainCell.W, BemRegularIntegrator.integrateShapeFundSol2D(FundamentalSolution.W , dc, cp, 10, fs));
 			}			
 		}
 		if (d == 3) {
 			if (singular) {
-				coefficients.put(BemDomainCell.mEijk, BemWeaklySingularIntegrator.integrateShapeFundSol3D("Eijk" , dc, cp, fs));
-				coefficients.put(BemDomainCell.mWijkl, BemStronglySingularIntegrator.integrateShapeFundSol3D("Wijkl", dc, cp, fs));
+				coefficients.put(BemDomainCell.E, BemWeaklySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.E , dc, cp, fs));
+				coefficients.put(BemDomainCell.W, BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.W, dc, cp, fs));
 			} else {
-				coefficients.put(BemDomainCell.mEijk, BemRegularIntegrator.integrateShapeFundSol3D("Eijk" , dc, cp, 10, fs));
-				coefficients.put(BemDomainCell.mWijkl, BemRegularIntegrator.integrateShapeFundSol3D("Wijkl" , dc, cp, 10, fs));
+				coefficients.put(BemDomainCell.E, BemRegularIntegrator.integrateShapeFundSol3D(FundamentalSolution.E , dc, cp, 10, fs));
+				coefficients.put(BemDomainCell.W, BemRegularIntegrator.integrateShapeFundSol3D(FundamentalSolution.W , dc, cp, 10, fs));
 			}
 		}
 
@@ -238,12 +238,12 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 		FundamentalSolution fs = getFundamentalSolution();
 
 		if (d == 2) {
-			if (singular) { coefficients.put(BemDomainCell.mWeijkl, BemStronglySingularIntegrator.integrateShapeFundSol2D("Weijkl" , dc, cp, fs));
-			} else { coefficients.put(BemDomainCell.mWeijkl, BemRegularIntegrator.integrateShapeFundSol2D("Weijkl" , dc, cp, 10, fs));	}			
+			if (singular) { coefficients.put(BemDomainCell.WE, BemStronglySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.WE , dc, cp, fs));
+			} else { coefficients.put(BemDomainCell.WE, BemRegularIntegrator.integrateShapeFundSol2D(FundamentalSolution.WE , dc, cp, 10, fs));	}			
 		}
 		if (d == 3) {
-			if (singular) { coefficients.put(BemDomainCell.mWeijkl, BemStronglySingularIntegrator.integrateShapeFundSol3D("Weijkl" , dc, cp, fs));
-			} else { coefficients.put(BemDomainCell.mWeijkl, BemRegularIntegrator.integrateShapeFundSol3D("Weijkl" , dc, cp, 10, fs));	}
+			if (singular) { coefficients.put(BemDomainCell.WE, BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.WE , dc, cp, fs));
+			} else { coefficients.put(BemDomainCell.WE, BemRegularIntegrator.integrateShapeFundSol3D(FundamentalSolution.WE , dc, cp, 10, fs));	}
 		}
 
 		return coefficients;
@@ -260,12 +260,12 @@ public class SelfRegBemProblemDriver extends BemProblemDriver {
 		FundamentalSolution fs = getFundamentalSolution();
 
 		if (d == 2) {
-			if (singular) { coefficients.put(BemDomainCell.mWijkl, BemStronglySingularIntegrator.integrateShapeFundSol2D("Wijkl", dc, cp, fs));
-			} else { coefficients.put(BemDomainCell.mWijkl, BemRegularIntegrator.integrateShapeFundSol2D("Wijkl", dc, cp, 10, fs)); }			
+			if (singular) { coefficients.put(BemDomainCell.W, BemStronglySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.W, dc, cp, fs));
+			} else { coefficients.put(BemDomainCell.W, BemRegularIntegrator.integrateShapeFundSol2D(FundamentalSolution.W, dc, cp, 10, fs)); }			
 		}		
 		if (d == 3) {
-			if (singular) {	coefficients.put(BemDomainCell.mWijkl, BemStronglySingularIntegrator.integrateShapeFundSol3D("Wijkl", dc, cp, fs));
-			} else { coefficients.put(BemDomainCell.mWijkl, BemRegularIntegrator.integrateShapeFundSol3D("Wijkl", dc, cp, 10, fs)); }			
+			if (singular) {	coefficients.put(BemDomainCell.W, BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.W, dc, cp, fs));
+			} else { coefficients.put(BemDomainCell.W, BemRegularIntegrator.integrateShapeFundSol3D(FundamentalSolution.W, dc, cp, 10, fs)); }			
 		}
 
 		return coefficients;

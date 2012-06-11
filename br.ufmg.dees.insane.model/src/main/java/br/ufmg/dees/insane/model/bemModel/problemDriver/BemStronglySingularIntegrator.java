@@ -57,7 +57,7 @@ public class BemStronglySingularIntegrator {
 	 * @param fs The fundamental solution.
 	 * @return A matrix with the integration coefficients for the given e, cp and key.
 	 */
-	public static IMatrix integrateShapeFundSol2D(String key, BemElement e, BemNode cp, FundamentalSolution fs) {
+	public static IMatrix integrateShapeFundSol2D(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 		int xsiIntegrationOrder = 8;
@@ -175,7 +175,7 @@ public class BemStronglySingularIntegrator {
 	 * @param fs The fundamental solution.
 	 * @return A matrix with the integration coefficients for the given e, cp and key.
 	 */
-	public static IMatrix integrateShapeFundSol3D(String key, BemElement e, BemNode cp, FundamentalSolution fs) {
+	public static IMatrix integrateShapeFundSol3D(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 		int xsiIntegrationOrder = 8;

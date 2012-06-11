@@ -213,7 +213,7 @@ public class Kelvin3D implements FundamentalSolution {
 	}
 
 	/** {@inheritDoc} */
-	public IMatrix getKernel(String key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
+	public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
 
 		double dE = matValues.get("ELASTICITY");
 		double dNu = matValues.get("POISSON");
@@ -238,7 +238,7 @@ public class Kelvin3D implements FundamentalSolution {
 
 		switch (key) {
 
-		case "Uij":			
+		case FundamentalSolution.U:			
 			c1	= 1.0 / (16.0 * Math.PI * dG * (1.0 - dNu) * dR);
 			c2	= 3.0 - 4.0 * dNu;
 			
@@ -254,7 +254,7 @@ public class Kelvin3D implements FundamentalSolution {
 			statUij.getMatrix()[2][2]	= c1 * (c2 + r3 * r3);
 			return statUij;
 
-		case "Tij":			
+		case FundamentalSolution.T:			
 			c1	= 1.0 / (8.0 * Math.PI * (1.0 - dNu) * dR * dR);
 			c2	= 1.0 - 2.0 * dNu;
 
@@ -270,7 +270,7 @@ public class Kelvin3D implements FundamentalSolution {
 			statTij.getMatrix()[2][2] = -c1 * (c2 + 3.0 * r3 * r3) * co;
 			return statTij;
 
-		case "Eijk":
+		case FundamentalSolution.E:
 			c1 = -1.0 / (16.0 * Math.PI * (1.0 - dNu) * dG * Math.pow(dR, 2));
 			c2 = 1.0 - 2.0 * dNu;
 
@@ -296,7 +296,7 @@ public class Kelvin3D implements FundamentalSolution {
 			return statEijk;
 
 
-		case "Dkij":			
+		case FundamentalSolution.D:			
 			c1 = 1.0 / (8.0 * Math.PI * (1.0 - dNu) * dR * dR);
 			c2 = 1.0 - 2.0 * dNu;
 
@@ -321,7 +321,7 @@ public class Kelvin3D implements FundamentalSolution {
 			statDijk.getMatrix()[5][2] = c1 * r2 * (3 * r3 * r3 + c2);
 			return statDijk;
 
-		case "Skij":
+		case FundamentalSolution.S:
 
 			 c1 = dG / (4.0 * Math.PI * (1.0 - dNu) * dR * dR * dR);
 			 c2 = 1.0 - 2.0 * dNu;
@@ -371,7 +371,7 @@ public class Kelvin3D implements FundamentalSolution {
 			return statSijk;
 			
 
-		case "Wijkl":
+		case FundamentalSolution.W:
 			c1 = 1.0 / (8.0 * Math.PI * (1.0 - dNu) * dR * dR * dR);
 			c2 = 1.0 - 2.0 * dNu;
 			
@@ -414,7 +414,7 @@ public class Kelvin3D implements FundamentalSolution {
 			statWijkl.getMatrix()[5][5] = c1 * (c2 + 3 * dNu * (r2 * r2 + r3 * r3) - 15 * r2 * r2 * r3 * r3);
 			return statWijkl;
 
-		case "Dekij":
+		case FundamentalSolution.DE:
 			c1 = 1.0 / (16.0 * Math.PI * (1.0 - dNu) * dG * dR * dR);
 			c2 = 1.0 - 2.0 * dNu;
 			
@@ -439,7 +439,7 @@ public class Kelvin3D implements FundamentalSolution {
 			statDeijk.getMatrix()[5][2] = c1 * r2 * (3 * r3 * r3 + c2);
 			return statDeijk;
 
-		case "Sekij":
+		case FundamentalSolution.SE:
 			c1 = 1 / (8.0 * Math.PI * (1.0 - dNu) * dR * dR * dR);
 			c2 = 1.0 - 2.0 * dNu;
 
@@ -464,7 +464,7 @@ public class Kelvin3D implements FundamentalSolution {
 			statSekij.getMatrix()[5][2]	= c1 * (3 * dNu * (n3 * r2 * r3 + n2 * r3 * r3) + c2 * (n2 + 3 * n3 * r2 * r3) + 3 * co * r2 * (dNu - 5 * r3 * r3));
 			return statSekij;
 
-		case "Weijkl":
+		case FundamentalSolution.WE:
 			c1 = 1.0 / (16.0 * Math.PI * dG * (1.0 - dNu) * dR * dR * dR);
 			c2 = 1.0 - 2.0 * dNu;
 
@@ -517,12 +517,12 @@ public class Kelvin3D implements FundamentalSolution {
 	}
 
 	/** {@inheritDoc} */
-	public double getKernelPart(String key, HashMap<String, Double> matValues) {		
+	public double getKernelPart(int key, HashMap<String, Double> matValues) {		
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
 	/** {@inheritDoc} */
-	public IMatrix getFreeTerm(String key, HashMap<String, Double> matValues) {
+	public IMatrix getFreeTerm(int key, HashMap<String, Double> matValues) {
 
 		double dE = matValues.get("ELASTICITY");
 		double dNu = matValues.get("POISSON");
@@ -533,7 +533,7 @@ public class Kelvin3D implements FundamentalSolution {
 
 		switch (key) {
 
-		case "Fijkl":
+		case FundamentalSolution.F:
 			c1 = -1.0 / (30.0 * (1.0 - dNu));
 			c2 = 7.0 - 5.0 * dNu;
 			c3 = 2.0 - 10.0 * dNu;
@@ -577,7 +577,7 @@ public class Kelvin3D implements FundamentalSolution {
 			statFsijkl.getMatrix()[5][5] = statFsijkl.getElement(3, 3);
 			return statFsijkl;
 
-		case "Feijkl":
+		case FundamentalSolution.FE:
 			c1 = -1.0 / (30.0 * dE * (1.0 - dNu));
 			c2 = (1.0 + dNu) * (7.0 - 5.0 * dNu);
 			c3 = (1.0 + dNu) * (2.0 - 10.0 * dNu) - dNu * (20.0 - 40.0 * dNu);
@@ -629,53 +629,61 @@ public class Kelvin3D implements FundamentalSolution {
 	}
 
 	/** {@inheritDoc} */
-	public IMatrix getKernelSize(String key) {
+	public IMatrix getKernelSize(int key) {
 
 		IMatrix kernel = new IMatrix(0, 0);
 
 		switch (key) {
 
-		case "Uij":			
+		case FundamentalSolution.U:			
 			kernel.setSize(3, 3);
 			break;
 
-		case "Tij":	
+		case FundamentalSolution.T:	
 			kernel.setSize(3, 3);
 			break;
 
-		case "Eijk":
+		case FundamentalSolution.E:
 			kernel.setSize(3, 6);
 			break;
 
-		case "Dkij":
+		case FundamentalSolution.D:
 			kernel.setSize(6, 3);
 			break;
 
-		case "Skij":
+		case FundamentalSolution.S:
 			kernel.setSize(6, 3);
 			break;
 
-		case "Wijkl":
+		case FundamentalSolution.W:
 			kernel.setSize(6, 6);
 			break;
 
-		case "Fijkl":
+		case FundamentalSolution.F:
 			kernel.setSize(6, 6);
 			break;
 
-		case "Dekij":
+		case FundamentalSolution.DE:
 			kernel.setSize(6, 3);
 			break;
 
-		case "Sekij":
+		case FundamentalSolution.SE:
 			kernel.setSize(6, 3);
 			break;
 
-		case "Weijkl":
+		case FundamentalSolution.WE:
 			kernel.setSize(6, 6);
 			break;
 
-		case "Feijkl":
+		case FundamentalSolution.FE:
+			kernel.setSize(6, 6);
+			break;
+			
+		case FundamentalSolution.VE:
+			kernel.setSize(6, 6);
+			break;
+
+		case FundamentalSolution.HE:
 			kernel.setSize(6, 6);
 			break;
 

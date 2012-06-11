@@ -47,9 +47,9 @@ public class BemDomainCell extends BemElement {
 	/* The possible keys for the domain cell matrix HashMaps. */
 	
 	// Displacement, Stress and Strain BIEs coefficients.
-	public static final String mEijk = "mEijk";
-	public static final String mWijkl = "mWijkl";
-	public static final String mWeijkl = "mWeijkl";
+	public static final String E = "E";
+	public static final String W = "W";
+	public static final String WE = "WE";
 
 	/** {@inheritDoc} */
 	@Override
