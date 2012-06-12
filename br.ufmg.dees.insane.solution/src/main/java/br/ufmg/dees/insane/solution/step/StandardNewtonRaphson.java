@@ -53,11 +53,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	private IVector initialX;
 	private IVector dxp;
 	private IVector dxq;
-//	private IVector dxMfree;
-//	private IVector xMfree;
-//	private IVector initialXMfree;
-//	private IVector dxpMfree;
-//	private IVector dxqMfree;
 	private IVector p;
 	private IVector r;
 	private IVector constantLoad;
@@ -125,15 +120,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		aux2.scale(lambda, dxp);
 		dx.add(aux2, dxq);
 		x.add(x, dx);
-//		if (assembler instanceof MfreeAssembler) {
-//			IVector aux3 = new IVector(numEq);
-//			aux3.scale(lambda, dxpMfree);
-//			dxMfree.add(aux3, dxqMfree);
-//			xMfree.add(xMfree, dxMfree);
-//			assembler.setXu(xMfree);
-//		} else {
-			assembler.setXu(x);
-//		}
+		assembler.setXu(x);
 	}
 
 	/** {@inheritDoc} */
@@ -240,62 +227,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	public void setDxq(IVector dxq) {
 		this.dxq = dxq;
 	}
-
-//	/**
-//	 * @return the initialXMfree
-//	 */
-//	public IVector getInitialXMfree() {
-//		return initialXMfree;
-//	}
-//
-//	/**
-//	 * @param initialXMfree the initialXMfree to set
-//	 */
-//	public void setInitialXMfree(IVector initialXMfree) {
-//		this.initialXMfree = initialXMfree;
-//	}
-//	
-//	/**
-//	 * @return the xMfree
-//	 */
-//	public IVector getXMfree() {
-//		return xMfree;
-//	}
-//
-//	/**
-//	 * @param xMfree the xMfree to set
-//	 */
-//	public void setXMfree(IVector xMfree) {
-//		this.xMfree = xMfree;
-//	}
-//
-//	/**
-//	 * @return the dxpMfree
-//	 */
-//	public IVector getDxpMfree() {
-//		return dxpMfree;
-//	}
-//
-//	/**
-//	 * @param dxp the dxpMfree to set
-//	 */
-//	public void setDxpMfree(IVector dxp) {
-//		this.dxpMfree = dxp;
-//	}
-//	
-//	/**
-//	 * @return the dxqMfree
-//	 */
-//	public IVector getDxqMfree() {
-//		return dxqMfree;
-//	}
-//
-//	/**
-//	 * @param dxq the dxqMfree to set
-//	 */
-//	public void setDxqMfree(IVector dxq) {
-//		this.dxqMfree = dxq;
-//	}
 
 	/**
 	 * @return the p

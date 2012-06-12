@@ -513,14 +513,11 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		dxq.zero();
 		dxqMfree.zero();
 		currentIteration = 1;
-//		double start = 0;
-//		double end = 0;
-//		double t1 = 0;
+		
 		for (int j = 0; j < numMaxIterations; j++) {
 			if (toleranceControl.isControled()) {
 				tolerance = toleranceControl.getTolerance(tolerance, j);
 			}
-//			start = System.currentTimeMillis();
 			if (equilibriumType == (byte) 1) {
 				this.cuu = assembler.getIncrementalCuu();
 			} else if (equilibriumType == (byte) 2) {
@@ -528,37 +525,17 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 			} else {
 				this.cuu = assembler.getIncrementalCuu();
 			}
-//			end = System.currentTimeMillis();
-//			t1 = end - start;
-//			System.out.println("    Tempo cuu::assembler = " + (t1) + " ms.");
-			
-//			start = System.currentTimeMillis();
 //			this.getXP();
 //			this.getXQ();
 			this.setXPXQ();
-//			end = System.currentTimeMillis();
-//			t1 = end - start;
-//			System.out.println("    Tempo getXP e getXQ = " + (t1) + " ms.");
 			double lf;
-			
-//			start = System.currentTimeMillis();
 			if (currentIteration == 1) {
 				lf = is.getPredictor();
 			} else {
 				lf = is.getCorrector();
-			}
-//			end = System.currentTimeMillis();
-//			t1 = end - start;
-//			System.out.println("    Tempo getPredictor/Corrector = " + (t1) + " ms.");
-			
+			}		
 			this.assignStepState(lf);
-			
-//			start = System.currentTimeMillis();
 			this.f = assembler.getFp();
-//			end = System.currentTimeMillis();
-//			t1 = end - start;
-//			System.out.println("    Tempo getFp() = " + (t1) + " ms.");
-			
 			q.sub(r, this.f);
 			setConvergence();
 			this.hasChanged();
