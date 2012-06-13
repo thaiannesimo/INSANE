@@ -189,7 +189,6 @@ import br.ufmg.dees.insane.materialMedia.material.FMBMCarreiraIngraffea;
 import br.ufmg.dees.insane.materialMedia.material.FMBMStandardTrilinear;
 import br.ufmg.dees.insane.materialMedia.material.FMBMTrilinear;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
-import br.ufmg.dees.insane.materialMedia.material.IFIMaterial;
 import br.ufmg.dees.insane.materialMedia.material.JuMaterial;
 import br.ufmg.dees.insane.materialMedia.material.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Leukart;
@@ -2389,8 +2388,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							mat = new SimoJuMaterial();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("SimoJuMaterial")) {
 							mat = new SimoJuMaterial();
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("IFIMaterial")) {
-							mat = new IFIMaterial();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("JuMaterial")) {
 							mat = new JuMaterial();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("MazarsMaterial")) {
@@ -3176,16 +3173,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							((SimoJuMaterial) mat).setDamageLaw(dl);
 						}
 
-						// Read "<IFIDamageLaw ...>" used in materials
-						// DamageLaw
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "IFIDamageLaw"));
-						if (!(xmlElement == null)) {
-							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
-							fillDamageLaw(ns, xmlElement, mat, dl);
-							((IFIMaterial) mat).setDamageLaw(dl);
-						}
-
-						
+												
 						// Read "<JuDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "JuDamageLaw"));
 						if (!(xmlElement == null)) {
