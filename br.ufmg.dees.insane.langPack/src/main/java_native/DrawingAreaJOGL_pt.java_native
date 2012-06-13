@@ -614,6 +614,9 @@ public class DrawingAreaJOGL_pt extends ListResourceBundle {
 		{"dlgMOPositionX", "Posi\u00e7\u00e3o do plano no eixo X   ="},
 		{"dlgMOPanelDetails", "Detalhes"},
 		{"dlgMODelete", "Deletar os objetos originais."},
+		{"dlgMOError", "Erro na entrada de dados"},
+		{"dlgMOError1", "A posi\u00e7\u00e3o deve ser um n\u00famero real."},
+		{"dlgMOError2", "Voc\u00ea deve discretizar o arco antes de espelhar."},
 
 		// Move Edge Dialog
 		{"dlgMETitle", "Mov. Arestas"},

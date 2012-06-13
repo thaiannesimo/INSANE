@@ -319,6 +319,11 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 
 				da.recompose();
 				da.display();
+				
+				moveds = new HashMap();
+				verticesList = new ArrayList<Vertex>();
+				edgesList = new ArrayList<Edge>();
+				facesList = new ArrayList<Face>();
 
 				controller.deSelectAll();
 				close();
@@ -438,12 +443,6 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 		} else if (curve instanceof Circle) {
 			// copy the center point
 			ArrayList<Vertex> vertexCenter = this.offsetVertex(e.getCenter());
-
-			for(int j = 0; j < vertexCenter.size(); j++){
-				if (dataStructure.getEdges(vertexCenter.get(j)).isEmpty()) {
-					vertexCenter.get(j).setCtrlVertex(true);
-				}
-			}
 			this.verticesList.remove(e.getCenter());
 			// copy the start point
 			ArrayList<Vertex> vertexStart = this.offsetVertex(e.getVStart());
@@ -458,11 +457,6 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 		} else if (curve instanceof Arc) {
 			// copy the center point
 			ArrayList<Vertex> vertexCenter = this.offsetVertex(e.getCenter());
-			for(int j = 0; j < vertexCenter.size(); j++){
-				if (dataStructure.getEdges(vertexCenter.get(j)).isEmpty()) {
-					vertexCenter.get(j).setCtrlVertex(true);
-				}
-			}
 			this.verticesList.remove(e.getCenter());
 			// copy the start point
 			ArrayList<Vertex> vertexStart = this.offsetVertex(e.getVStart());
@@ -481,11 +475,6 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 		} else if (curve instanceof QuadraticCurve) {
 			// copy the control point
 			ArrayList<Vertex> vertexControl = this.offsetVertex(e.getControl1());
-			for(int j = 0; j < vertexControl.size(); j++){
-				if (dataStructure.getEdges(vertexControl.get(j)).isEmpty()) {
-					vertexControl.get(j).setCtrlVertex(true);
-				}
-			}
 			this.verticesList.remove(e.getControl1());
 			// copy the start point
 			ArrayList<Vertex> vertexStart = this.offsetVertex(e.getVStart());
@@ -504,19 +493,9 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 		} else if (curve instanceof CubicCurve) {
 			// copy the control point 1
 			ArrayList<Vertex> vertexControl1 = this.offsetVertex(e.getControl1());
-			for(int j = 0; j < vertexControl1.size(); j++){
-				if (dataStructure.getEdges(vertexControl1.get(j)).isEmpty()) {
-					vertexControl1.get(j).setCtrlVertex(true);
-				}
-			}
 			this.verticesList.remove(e.getControl1());
 			// copy the control point 2
 			ArrayList<Vertex> vertexControl2 = this.offsetVertex(e.getControl2());
-			for(int k = 0; k < vertexControl2.size(); k++){
-				if (dataStructure.getEdges(vertexControl2.get(k)).isEmpty()) {
-					vertexControl2.get(k).setCtrlVertex(true);
-				}
-			}
 			this.verticesList.remove(e.getControl2());
 			// copy the start point
 			ArrayList<Vertex> vertexStart = this.offsetVertex(e.getVStart());

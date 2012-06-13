@@ -602,6 +602,9 @@ public class DrawingAreaJOGL extends ListResourceBundle {
 		{"dlgMOPositionX", "Position of the mirror at axis X ="},
 		{"dlgMOPanelDetails", "Details"},
 		{"dlgMODelete", "Delete the original objects."},
+		{"dlgMOError", "Error in the data input"},
+		{"dlgMOError1", "The position must be a real number."},
+		{"dlgMOError2", "You must discretize the arc to mirror it."},
 
 		// Move Edge Dialog
 		{"dlgMETitle", "Move Edges"},
