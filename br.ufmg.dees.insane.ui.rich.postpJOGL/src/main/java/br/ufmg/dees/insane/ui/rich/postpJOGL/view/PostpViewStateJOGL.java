@@ -42,6 +42,7 @@ public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	private DiagramVisualizable diagramViewState;
+	private InfluenceLineVisualizable influenceLineViewState;
 	private ContoursNodalResultsVisualizable nodalsPlotContoursViewState;
 	private ContoursElementsResultsVisualizable elementsPlotContoursViewState;
 	private ScaleColorsVisualizable scaleColorsViewState;
@@ -73,6 +74,7 @@ public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 	public PostpViewStateJOGL() {
 		currentStep = 0;
 		diagramViewState = new DiagramVisualizable();
+		influenceLineViewState = new InfluenceLineVisualizable();
 		nodalsPlotContoursViewState = new ContoursNodalResultsVisualizable();
 		elementsPlotContoursViewState = new ContoursElementsResultsVisualizable();
 		scaleColorsViewState = new ScaleColorsVisualizable();
@@ -425,6 +427,15 @@ public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 	 */
 	public void setElementsPlotContoursViewState(ContoursElementsResultsVisualizable elementsPlotContoursViewState) {
 		this.elementsPlotContoursViewState = elementsPlotContoursViewState;
+	}
+
+	public InfluenceLineVisualizable getInfluenceLineViewState() {
+		return influenceLineViewState;
+	}
+
+	public void setInfluenceLineViewState(
+			InfluenceLineVisualizable influenceLineViewState) {
+		this.influenceLineViewState = influenceLineViewState;
 	}
 
 }

@@ -6,10 +6,10 @@
             <xs:all>
                 <xs:element minOccurs="1" ref="Solution"/>
                 <xs:element minOccurs="1" ref="Model"/>
-                <xs:element minOccurs="1" ref="LoadingList"/>
+                <xs:element minOccurs="0" ref="LoadingList"/>
                 <xs:element minOccurs="0" ref="RestraintsList"/>
-                <xs:element minOccurs="1" ref="ScalarFunctions"/>
-                <xs:element minOccurs="1" ref="LoadCombinations"/>
+                <xs:element minOccurs="0" ref="ScalarFunctions"/>
+                <xs:element minOccurs="0" ref="LoadCombinations"/>
                 <xs:element minOccurs="0" ref="RestraintCombinations"/>
             </xs:all>
         </xs:complexType>
@@ -20,11 +20,11 @@
 	<xs:element name="Solution">
 	        <xs:complexType>
 	            <xs:all>
-			<xs:element minOccurs="0" ref="Increment"/>
-			<xs:element minOccurs="0" ref="LoadingPath"/>
-			<xs:element minOccurs="0" ref="ElementSectionsList"/>
-			<xs:element minOccurs="0" ref="ElementSections"/>
-			<xs:element minOccurs="0" ref="PositionSections"/>
+					<xs:element minOccurs="0" ref="Increment"/>
+					<xs:element minOccurs="0" ref="LoadingPath"/>
+					<xs:element minOccurs="0" ref="ElementSectionsList"/>
+					<xs:element minOccurs="0" ref="ElementSections"/>
+					<xs:element minOccurs="0" ref="PositionSections"/>
 	                <xs:element minOccurs="0" ref="NumMaxSteps"/>
 	                <xs:element minOccurs="0" ref="PrintSteps"/>
 	                <xs:element minOccurs="0" ref="Step"/>
@@ -866,7 +866,7 @@
                 <xs:element minOccurs="0" ref="IntegrationOrder"/>
                 <xs:element minOccurs="0" ref="ConstitutiveModel"/>
                 <xs:element minOccurs="0" ref="ElementInternalValues"/>
-                <xs:element ref="ElmDegenerations"/>
+                <xs:element  minOccurs="0" ref="ElmDegenerations"/>
                 <xs:element minOccurs="0" ref="ElmDegenerationList"/>
                 <xs:element minOccurs="0" ref="ElementNodeValues"/>
                 <xs:element minOccurs="0" ref="ValuesInterpolationFrom"/>

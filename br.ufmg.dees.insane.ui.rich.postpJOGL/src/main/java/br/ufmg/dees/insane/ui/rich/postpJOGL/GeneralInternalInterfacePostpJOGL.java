@@ -556,6 +556,9 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getDiagramViewState().setIsOn(false);
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getDiagramViewState().setDiagramOnOff(false);
+		
+		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getInfluenceLineViewState().setIsOn(false);
+		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getInfluenceLineViewState().setDiagramOnOff(false);
 
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getNodalsPlotContoursViewState().setIsOn(false);
 		((PostpViewStateJOGL) ((PostpJOGLView) this.view).getViewStateJOGL()).getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
@@ -1925,6 +1928,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 	 * @param postpModel The postpModel to set.
 	 */
 	public void setPostpModel(PostpModel postpModel) {
+		((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setPostpModel(postpModel);
 		this.postpModel = postpModel;
 	}
 

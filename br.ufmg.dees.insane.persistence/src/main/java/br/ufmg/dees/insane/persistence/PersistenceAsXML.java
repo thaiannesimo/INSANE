@@ -189,6 +189,7 @@ import br.ufmg.dees.insane.materialMedia.material.FMBMCarreiraIngraffea;
 import br.ufmg.dees.insane.materialMedia.material.FMBMStandardTrilinear;
 import br.ufmg.dees.insane.materialMedia.material.FMBMTrilinear;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
+import br.ufmg.dees.insane.materialMedia.material.IFIMaterial;
 import br.ufmg.dees.insane.materialMedia.material.JuMaterial;
 import br.ufmg.dees.insane.materialMedia.material.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Leukart;
@@ -418,9 +419,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	private int cont = 0;
 
 	private static int printSteps = 1;
-
-	// /** The Solution of this persistence. */
-	// private static Solution solution;
 
 	/** The Solution of this persistence. */
 	private Solution solution;
@@ -2389,6 +2387,10 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							mat = new MazarsDamage();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("SimoJuMaterial")) {
 							mat = new SimoJuMaterial();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("SimoJuMaterial")) {
+							mat = new SimoJuMaterial();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("IFIMaterial")) {
+							mat = new IFIMaterial();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("JuMaterial")) {
 							mat = new JuMaterial();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("MazarsMaterial")) {
@@ -3174,6 +3176,16 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							((SimoJuMaterial) mat).setDamageLaw(dl);
 						}
 
+						// Read "<IFIDamageLaw ...>" used in materials
+						// DamageLaw
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "IFIDamageLaw"));
+						if (!(xmlElement == null)) {
+							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
+							fillDamageLaw(ns, xmlElement, mat, dl);
+							((IFIMaterial) mat).setDamageLaw(dl);
+						}
+
+						
 						// Read "<JuDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "JuDamageLaw"));
 						if (!(xmlElement == null)) {
@@ -3705,15 +3717,17 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 											((UnifiedConstitutiveModel) cm).setFilter(filter);
 											model.add(cm);
 										}
-									} else if (text.equals("SLFICM_SIDamage_DeVree")) {
-										if (model.getConstitutiveModel(text) == null) {
-											cm = new UCMSingleLoadingFunction();
-											((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_DeVree");
-											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("SLFICM_SIDamage_DeVree");
-											((UnifiedConstitutiveModel) cm).setFilter(filter);
-											model.add(cm);
-										}
-									} else if (text.equals("SLFICM_SIDamage_LemaitreChaboche")) {
+									} 
+//									else if (text.equals("SLFICM_SIDamage_DeVree")) {
+//										if (model.getConstitutiveModel(text) == null) {
+//											cm = new UCMSingleLoadingFunction();
+//											((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_DeVree");
+//											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("SLFICM_SIDamage_DeVree");
+//											((UnifiedConstitutiveModel) cm).setFilter(filter);
+//											model.add(cm);
+//										}
+//									} 
+									else if (text.equals("SLFICM_SIDamage_LemaitreChaboche")) {
 										if (model.getConstitutiveModel(text) == null) {
 											cm = new UCMSingleLoadingFunction();
 											((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_LemaitreChaboche");
@@ -4951,6 +4965,14 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									((UnifiedConstitutiveModel) cm).setFilter(filter);
 									model.add(cm);
 								}
+							} else if (text.equals("SLFICM_IFIDamage")) {
+								if (model.getConstitutiveModel(text) == null) {
+									cm = new UCMSingleLoadingFunction();
+									((UnifiedConstitutiveModel) cm).setLabel("SLFICM_IFIDamage");
+									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("SLFICM_IFIDamage");
+									((UnifiedConstitutiveModel) cm).setFilter(filter);
+									model.add(cm);
+								}
 							} else if (text.equals("SLFICM_Ju")) {
 								if (model.getConstitutiveModel(text) == null) {
 									cm = new UCMSingleLoadingFunction();
@@ -5881,34 +5903,50 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 			double length = e.getLength();
 			int nInc = (int) (length / dx);
-
+			
+			
+			double[] sections = null;
+			if (((InfluenceLine) solution).getSectionsMap().containsKey(barLabel)) {
+				sections = ((InfluenceLine) solution).getSectionsMap().get(barLabel);
+			}
+			
 			int secCont = 0;
 			for (int j = 0; j <= nInc; j++) {
-				load = new FEMLoading();
-				load.setLabel("loading-" + cont);
-
-				double[] sections = new double[1];
-				if (((InfluenceLine) solution).getSectionsMap().containsKey(barLabel)) {
-					sections = ((InfluenceLine) solution).getSectionsMap().get(barLabel);
-				}
-
-				PointLoad pL = new PointLoad();
+				PointLoad pL;
 				double x = (double) ((j) * dx);
 				double y = 0.0;
 				double z = 0.0;
+				
+				if (sections != null) {
+					if (secCont < sections.length) {
+						if (x >= sections[secCont]) {
+							load = new FEMLoading();
+							load.setLabel("loading-" + cont);
 
-				if (x >= sections[secCont]) {
-					pL.setCoord(new IPoint3d(sections[secCont], y, z));
-					if (x != sections[secCont]) {
-						pL.setCoord(new IPoint3d(x, y, z));
+							pL = new PointLoad();
+							pL.setCoord(new IPoint3d(sections[secCont], y, z));
+
+							DoublePointValues dpv = new DoublePointValues();
+							dpv.addPointValue(0.0);
+							dpv.addPointValue(-1.0);
+							dpv.addPointValue(0.0);
+							pL.setLoad(dpv);
+
+							load.addPointLoad(e, pL);
+							model.add(load);
+
+							secCont++;
+							cont++;
+
+						}
 					}
-					secCont++;
-					if (secCont > (sections.length - 1)) {
-						secCont = (sections.length - 1);
-					}
-				} else {
-					pL.setCoord(new IPoint3d(x, y, z));
 				}
+				
+				load = new FEMLoading();
+				load.setLabel("loading-" + cont);
+				
+				pL = new PointLoad();
+				pL.setCoord(new IPoint3d(x, y, z));
 
 				DoublePointValues dpv = new DoublePointValues();
 				dpv.addPointValue(0.0);
@@ -5917,8 +5955,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				pL.setLoad(dpv);
 
 				load.addPointLoad(e, pL);
-
 				model.add(load);
+
 				cont++;
 			}
 
@@ -9765,7 +9803,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 				if (!(this.getModel() instanceof GFemModel)) {
 					if (this.getSolution() instanceof StaticEquilibriumPath && !(elm.getAnalysisModel() instanceof FrameElmAnalysis) && !(elm.getAnalysisModel() instanceof EulerSpaceFrame) && !(elm.getAnalysisModel() instanceof TimoSpaceFrame)) {
-//						if (model instanceof MfreeModel || model instanceof GFemModel) {
 						if (model instanceof GFemModel) {
 							intVar = elm.getNodalPointInternalVariables();
 							intDualVar = elm.getNodalPointDualInternalVariables();

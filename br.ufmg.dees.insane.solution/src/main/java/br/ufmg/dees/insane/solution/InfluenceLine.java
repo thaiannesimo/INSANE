@@ -42,10 +42,12 @@ public class InfluenceLine extends SteadyState implements Observer, Serializable
 
 	private static final long serialVersionUID = 1L;
 
+	/** Barras que serao percorridas pela carga movel */
 	private String[] loadingPath; 
-
+	
 	private double increment; 
 	
+	/** Secoes adicionais para o calculo da carga incrementalem que se deseja obter a linha de influencia*/
 	private HashMap<String,double[]> sectionsMap = new HashMap<String,double[]>();
 
 	public InfluenceLine() {

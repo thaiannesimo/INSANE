@@ -3099,56 +3099,129 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 							vList.add( verticesMap.get(incidence.get(7)));
 							
 							createFace(vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemDomainCell.H8")) {
-//							solid.setValue("Shape", "H8");
-//							for (int i = 0; i < incidence.size(); i++) {
-//								Vertex v = verticesMap.get(incidence.get(i));
-//								v.getFacesID().add(label);
-//							}
-//
-//							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-//							vList.add(verticesMap.get(incidence.get(4)));
-//							vList.add(verticesMap.get(incidence.get(5)));
-//							vList.add(verticesMap.get(incidence.get(6)));
-//							vList.add(verticesMap.get(incidence.get(7)));
-//							createFace(vList, label, solid);
-//
-//							vList = new LinkedList<Vertex>();
-//							vList.add(verticesMap.get(incidence.get(0)));
-//							vList.add(verticesMap.get(incidence.get(3)));
-//							vList.add(verticesMap.get(incidence.get(2)));
-//							vList.add(verticesMap.get(incidence.get(1)));
-//							createFace(vList, label, solid);
-//
-//							vList = new LinkedList<Vertex>();
-//							vList.add(verticesMap.get(incidence.get(5)));
-//							vList.add(verticesMap.get(incidence.get(6)));
-//							vList.add(verticesMap.get(incidence.get(2)));
-//							vList.add(verticesMap.get(incidence.get(1)));
-//							createFace(vList, label, solid);
-//
-//							vList = new LinkedList<Vertex>();
-//							vList.add(verticesMap.get(incidence.get(0)));
-//							vList.add(verticesMap.get(incidence.get(4)));
-//							vList.add(verticesMap.get(incidence.get(7)));
-//							vList.add(verticesMap.get(incidence.get(3)));
-//							createFace(vList, label, solid);
-//
-//							vList = new LinkedList<Vertex>();
-//							vList.add(verticesMap.get(incidence.get(2)));
-//							vList.add(verticesMap.get(incidence.get(3)));
-//							vList.add(verticesMap.get(incidence.get(7)));
-//							vList.add(verticesMap.get(incidence.get(6)));
-//							createFace(vList, label, solid);
-//
-//							vList = new LinkedList<Vertex>();
-//							vList.add(verticesMap.get(incidence.get(0)));
-//							vList.add(verticesMap.get(incidence.get(1)));
-//							vList.add(verticesMap.get(incidence.get(5)));
-//							vList.add(verticesMap.get(incidence.get(4)));
-//							createFace(vList, label, solid);
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.BemDomainCell.H8")) {
+							solid.setValue("Shape", "H8");
+							for (int i = 0; i < incidence.size(); i++) {
+								Vertex v = verticesMap.get(incidence.get(i));
+								v.getFacesID().add(label);
+							}
 
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.BemDomainCell.Q4")) {
+							LinkedList<Vertex> vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(4)));
+							vList.add(verticesMap.get(incidence.get(5)));
+							vList.add(verticesMap.get(incidence.get(6)));
+							vList.add(verticesMap.get(incidence.get(7)));
+							createFace(vList, label, solid);
+
+							vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(0)));
+							vList.add(verticesMap.get(incidence.get(3)));
+							vList.add(verticesMap.get(incidence.get(2)));
+							vList.add(verticesMap.get(incidence.get(1)));
+							createFace(vList, label, solid);
+
+							vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(5)));
+							vList.add(verticesMap.get(incidence.get(6)));
+							vList.add(verticesMap.get(incidence.get(2)));
+							vList.add(verticesMap.get(incidence.get(1)));
+							createFace(vList, label, solid);
+
+							vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(0)));
+							vList.add(verticesMap.get(incidence.get(4)));
+							vList.add(verticesMap.get(incidence.get(7)));
+							vList.add(verticesMap.get(incidence.get(3)));
+							createFace(vList, label, solid);
+
+							vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(2)));
+							vList.add(verticesMap.get(incidence.get(3)));
+							vList.add(verticesMap.get(incidence.get(7)));
+							vList.add(verticesMap.get(incidence.get(6)));
+							createFace(vList, label, solid);
+
+							vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(0)));
+							vList.add(verticesMap.get(incidence.get(1)));
+							vList.add(verticesMap.get(incidence.get(5)));
+							vList.add(verticesMap.get(incidence.get(4)));
+							createFace(vList, label, solid);
+
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemDomainCell.H20type2")) {
+							solid.setValue("Shape", "H20type2");
+							for (int i = 0; i < incidence.size(); i++) {
+								Vertex v = verticesMap.get(incidence.get(i));
+								v.getFacesID().add(label);
+							}
+
+							LinkedList<Vertex> vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(12)));
+							vList.add(verticesMap.get(incidence.get(13)));
+							vList.add(verticesMap.get(incidence.get(14)));
+							vList.add(verticesMap.get(incidence.get(15)));
+							vList.add(verticesMap.get(incidence.get(16)));
+							vList.add(verticesMap.get(incidence.get(17)));
+							vList.add(verticesMap.get(incidence.get(18)));
+							vList.add(verticesMap.get(incidence.get(19)));
+							createFace(vList, label, solid);
+
+							vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(0)));
+							vList.add(verticesMap.get(incidence.get(7)));
+							vList.add(verticesMap.get(incidence.get(6)));
+							vList.add(verticesMap.get(incidence.get(5)));
+							vList.add(verticesMap.get(incidence.get(4)));
+							vList.add(verticesMap.get(incidence.get(3)));
+							vList.add(verticesMap.get(incidence.get(2)));
+							vList.add(verticesMap.get(incidence.get(1)));
+							createFace(vList, label, solid);
+
+							vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(2)));
+							vList.add(verticesMap.get(incidence.get(3)));
+							vList.add(verticesMap.get(incidence.get(4)));
+							vList.add(verticesMap.get(incidence.get(10)));
+							vList.add(verticesMap.get(incidence.get(16)));
+							vList.add(verticesMap.get(incidence.get(15)));
+							vList.add(verticesMap.get(incidence.get(14)));
+							vList.add(verticesMap.get(incidence.get(9)));
+							createFace(vList, label, solid);
+
+							vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(0)));
+							vList.add(verticesMap.get(incidence.get(8)));
+							vList.add(verticesMap.get(incidence.get(12)));
+							vList.add(verticesMap.get(incidence.get(19)));
+							vList.add(verticesMap.get(incidence.get(18)));
+							vList.add(verticesMap.get(incidence.get(11)));
+							vList.add(verticesMap.get(incidence.get(6)));
+							vList.add(verticesMap.get(incidence.get(7)));
+							createFace(vList, label, solid);
+
+							vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(4)));
+							vList.add(verticesMap.get(incidence.get(5)));
+							vList.add(verticesMap.get(incidence.get(6)));
+							vList.add(verticesMap.get(incidence.get(11)));
+							vList.add(verticesMap.get(incidence.get(18)));
+							vList.add(verticesMap.get(incidence.get(17)));
+							vList.add(verticesMap.get(incidence.get(16)));
+							vList.add(verticesMap.get(incidence.get(10)));
+							createFace(vList, label, solid);
+
+							vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(0)));
+							vList.add(verticesMap.get(incidence.get(1)));
+							vList.add(verticesMap.get(incidence.get(2)));
+							vList.add(verticesMap.get(incidence.get(9)));
+							vList.add(verticesMap.get(incidence.get(14)));
+							vList.add(verticesMap.get(incidence.get(13)));
+							vList.add(verticesMap.get(incidence.get(12)));
+							vList.add(verticesMap.get(incidence.get(8)));
+							createFace(vList, label, solid);
+
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.BemDomainCell.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.BemBoundaryElement.Q4")) {
 							solid.setValue("Shape", "Q4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
@@ -3177,16 +3250,18 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								vList.add(v);
 							}
 							createFace(vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.BemBoundaryElement.Q4")) {
-							solid.setValue("Shape", "Q4");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.BemBoundaryElement.Q8type2")) {
+						} 
+//						else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.BemBoundaryElement.Q4")) {
+//							solid.setValue("Shape", "Q4");
+//							LinkedList<Vertex> vList = new LinkedList<Vertex>();
+//							for (int i = 0; i < incidence.size(); i++) {
+//								Vertex v = verticesMap.get(incidence.get(i));
+//								v.getFacesID().add(label);
+//								vList.add(v);
+//							}
+//							createFace(vList, label, solid);
+//						} 
+						else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.BemBoundaryElement.Q8type2")) {
 							solid.setValue("Shape", "Q8type2");
 							
 							for (int i = 0; i < incidence.size(); i++) {
@@ -3747,6 +3822,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 									ptLoad.setLoad(dpv);
 								}
 								DomainPontualLoad domainPontualLoad = new DomainPontualLoad();
+								domainPontualLoad.setId(loading.getId());
 								domainPontualLoad.getList().add(ptLoad);
 								domainLoads.add(domainPontualLoad);
 								loading.getElementLoads().put(elmLabel, domainLoads);

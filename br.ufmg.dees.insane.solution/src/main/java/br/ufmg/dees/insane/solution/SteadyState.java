@@ -59,6 +59,7 @@ import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
+import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
@@ -173,7 +174,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			assembler.setXp();
 			assembler.update();
 			
-//			if (solverType == 4 || this.assembler.getModel() instanceof MfreeModel) {  // by rps
+			if (solverType == 4 || this.assembler.getModel() instanceof MfreeModel) {  // by rps
 				IVector desl = assembler.getX();
 				IVector forc = assembler.getE();
 				forc.add(assembler.getN());
@@ -182,7 +183,7 @@ public class SteadyState extends Solution implements Observer, Serializable {
 //					System.out.format("%4d  %20.10E  %20.10f%n", i, desl.getElement(i), forc.getElement(i));
 //				}
 				System.out.println(" Strain Energy = " + strainEnergy);
-//			}
+			}
 			
 		} else {
 			Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();

@@ -45,6 +45,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpJOGLView;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -61,6 +62,15 @@ public class PostpJOGLController extends ControllerJOGL {
 	private PostpJOGLView view;
 
 	private HalfEdgeDataStructure model;
+	private PostpModel postpModel;
+
+	public PostpModel getPostpModel() {
+		return postpModel;
+	}
+
+	public void setPostpModel(PostpModel postpModel) {
+		this.postpModel = postpModel;
+	}
 
 	private LinkedList<Vertex> vertices;
 	// private LinkedList<Vertex> gaussVertex;
@@ -73,6 +83,7 @@ public class PostpJOGLController extends ControllerJOGL {
 	private ContoursNodalResultsComposer contoursNodalResultsComposer;
 	private ContoursElementResultsComposer contoursElementsResultsComposer;
 	private DiagramsComposer diagramsComposer;
+	private InfluenceLineComposer influenceLineComposer;
 	private NodalLoadsComposer nodalLoadsComposer;
 	private EdgesComposer edgesComposer;
 	private EdgesStateComposer edgesStateComposer;
@@ -138,6 +149,9 @@ public class PostpJOGLController extends ControllerJOGL {
 
 		diagramsComposer = new DiagramsComposer(this.view, this.model);
 		this.addComposer(diagramsComposer);
+		
+		influenceLineComposer = new InfluenceLineComposer(this.view, this.model, this.postpModel);
+		this.addComposer(influenceLineComposer);
 
 		edgesComposer = new EdgesComposer(this.view, this.model);
 		this.addComposer(edgesComposer);

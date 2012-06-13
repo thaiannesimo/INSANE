@@ -57,6 +57,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.DiagramVisualizable;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.InfluenceLineVisualizable;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
@@ -409,7 +410,9 @@ public class DiagramSelectionDialog extends JDialog {
 			intFrame.toFront();
 
 			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
-			DiagramVisualizable visualizable = this.state.getDiagramViewState();
+//			DiagramVisualizable visualizable = this.state.getDiagramViewState();
+			InfluenceLineVisualizable visualizable = this.state.getInfluenceLineViewState();
+			
 			visualizable.setKeyValues(((InnerListModel) selectedValuesList.getModel()).toList(((InnerListModel) selectedValuesList.getModel()).getStrings()));
 			visualizable.setDiagramSize(pixelSize);
 			visualizable.setDiagramOnOff(true);
@@ -418,7 +421,10 @@ public class DiagramSelectionDialog extends JDialog {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 		} else {
 			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
-			DiagramVisualizable visualizable = this.state.getDiagramViewState();
+//			DiagramVisualizable visualizable = this.state.getDiagramViewState();
+			
+			InfluenceLineVisualizable visualizable = this.state.getInfluenceLineViewState();
+			
 			visualizable.setKeyValues(((InnerListModel) selectedValuesList.getModel()).toList(((InnerListModel) selectedValuesList.getModel()).getStrings()));
 			visualizable.setDiagramSize(pixelSize);
 			visualizable.setDiagramOnOff(true);
@@ -438,11 +444,11 @@ public class DiagramSelectionDialog extends JDialog {
 		diagramSizeSlider.setValue(pixelSize);
 		this.lineOnOffJCheckBox.setSelected(visualizable.isLineOn());
 		this.fillOnOffJCheckBox.setSelected(visualizable.isFillOn());
-		 if (visualizable.getKeyValues().size() != 0) {
-		 this.listModel = new InnerListModel();
-		 listModel.setStrings(listModel.toArray(visualizable.getKeyValues()));
-		 this.selectedValuesList.setModel(this.listModel);
-		 }
+		if (visualizable.getKeyValues().size() != 0) {
+			this.listModel = new InnerListModel();
+			listModel.setStrings(listModel.toArray(visualizable.getKeyValues()));
+			this.selectedValuesList.setModel(this.listModel);
+		}
 	}
 
 	/**
