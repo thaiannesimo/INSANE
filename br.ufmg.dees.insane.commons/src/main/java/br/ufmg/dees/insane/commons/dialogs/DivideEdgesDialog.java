@@ -207,17 +207,13 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 								for (int j = 0; j < aux.length; j++) {
 									pts.add(aux[j]);
 								}
-								//edge.getVStart().setCoords(aux[0]);
-								//edge.getVEnd().setCoords(aux[0]);
 								pts.add(edge.getVEnd().getCoords());
-								//int size = aux.length;
 								int size = pts.size();
 								int parts = (int) Math.ceil(size / segments);
-								for (int j = 0; j < segments; j++) {
-									//IPoint3d p = aux[parts * j];
+								for (int j = 1; j < segments; j++) {
 									IPoint3d p = pts.get(parts * j);
 									opMV.addVertex(p);
-									vList.add(dataStructure.getVertex(p));
+									vList.add(dataStructure.getVerticesList().getLast());
 								}
 							} else if (curve instanceof Arc) {
 								Arc arc = (Arc) curve;
@@ -230,30 +226,30 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 								pts.add(edge.getVEnd().getCoords());
 								int size = pts.size() - 1;
 								int parts = (int) Math.ceil(size / segments);
-								for (int j = 0; j < segments; j++) {
+								for (int j = 1; j < segments; j++) {
 									IPoint3d p = pts.get(parts * j);
 									opMV.addVertex(p);
-									vList.add(dataStructure.getVertex(p));
+									vList.add(dataStructure.getVerticesList().getLast());
 								}
 							} else if (curve instanceof QuadraticCurve) {
 								QuadraticCurve quad = (QuadraticCurve) curve;
 								IPoint3d[] aux = quad.getDiscrete();
 								int size = aux.length;
 								int parts = (int) Math.ceil(size / segments);
-								for (int j = 0; j < segments; j++) {
+								for (int j = 1; j < segments; j++) {
 									IPoint3d p = aux[parts * j];
 									opMV.addVertex(p);
-									vList.add(dataStructure.getVertex(p));
+									vList.add(dataStructure.getVerticesList().getLast());
 								}
 							} else if (curve instanceof CubicCurve) {
 								CubicCurve cubic = (CubicCurve) curve;
 								IPoint3d[] aux = cubic.getDiscrete();
 								int size = aux.length;
 								int parts = (int) Math.ceil(size / segments);
-								for (int j = 0; j < segments; j++) {
+								for (int j = 1; j < segments; j++) {
 									IPoint3d p = aux[parts * j];
 									opMV.addVertex(p);
-									vList.add(dataStructure.getVertex(p));
+									vList.add(dataStructure.getVerticesList().getLast());
 								}
 							} else if (curve == null) {
 								// getting the deltas
@@ -286,7 +282,7 @@ public class DivideEdgesDialog extends JDialog implements ActionListener {
 
 									IPoint3d p = new IPoint3d(x, y, z);
 									opMV.addVertex(p);
-									vList.add(dataStructure.getVertex(p));
+									vList.add(dataStructure.getVerticesList().getLast());
 								}
 							}
 

@@ -63,31 +63,21 @@ public class DivideEdgesCommand implements Command {
 	 * The execute method.<br>
 	 */
 	public void execute() {
-	boolean e = controller.getSelectedEdgesList().size() == 0;
+		boolean e = controller.getSelectedEdgesList().size() == 0;
 
-	da.removeAllCommands();
+		da.removeAllCommands();
 
-	if (e) {
-		new DivideEdgesNoneSelectedCommand(intFrame).execute();
-	} else {
-		boolean aux = true;
-		for (int i = 0; i < controller.getSelectedEdgesList().size(); i++) {
-			if (controller.getSelectedEdgesList().get(i).getShapeCurve() != null) {
-				aux = false;
-			}
-		}
-		if (aux) {
+		if (e) {
+			new DivideEdgesNoneSelectedCommand(intFrame).execute();
+		} else {
 			DivideEdgesDialog dlg = new DivideEdgesDialog(intFrame, false);
 			dlg.setVisible(true);
-		} else {
-			new DivideEdgesNoneSelectedCommand(intFrame).execute2();
 		}
-	}
 
-	da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
-	da.setCursor();
-	da.setShape(null);
-	da.setMovedCommand(new DoesNothingCommand());
+		da.setRightClickedCommand(new CancelCommandJOGL(intFrame));
+		da.setCursor();
+		da.setShape(null);
+		da.setMovedCommand(new DoesNothingCommand());
 	}
 
 	/** Impossible to undo - not implemented. */

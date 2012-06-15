@@ -668,7 +668,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				// make a new circle
 				Circle circle = new Circle(center.getCoords(), start.getCoords());
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				opME.addEdge(start, start, circle);
+				opME.addEdge(start, start, center, circle);
 				edge = opME.getEdge();
 			} else if (curve instanceof Arc) {
 				// copy the center point
@@ -682,7 +682,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
 				Arc arc = new Arc(center.getCoords(), start.getCoords(), end.getCoords(), aux);
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				opME.addEdge(start, end, arc);
+				opME.addEdge(start, end, center, arc);
 				edge = opME.getEdge();
 			} else if (curve instanceof QuadraticCurve) {
 				// copy the control point
@@ -695,7 +695,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				// make a new quadratic curve
 				QuadraticCurve quad = new QuadraticCurve(start.getCoords(), control.getCoords(), end.getCoords());
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				opME.addEdge(start, end, quad);
+				opME.addEdge(start, end, control, null, quad);
 				edge = opME.getEdge();
 			} else if (curve instanceof CubicCurve) {
 				// copy the control point 1
@@ -711,7 +711,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				// make a new quadratic curve
 				CubicCurve cubic = new CubicCurve(start.getCoords(), control1.getCoords(), control2.getCoords(), end.getCoords());
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				opME.addEdge(start, end, cubic);
+				opME.addEdge(start, end, control1, control2, cubic);
 				edge = opME.getEdge();
 			}
 		}
