@@ -200,8 +200,11 @@ public abstract class Kelvin2D implements FundamentalSolution {
 		case FundamentalSolution.R:
 			return getRKernel(nodeP, nodeQ, matValues);
 			
+		case FundamentalSolution.V:
+			return getVKernel(nodeP, nodeQ, matValues);
+		
 		case FundamentalSolution.VE:
-			return getVeKernel(nodeP, nodeQ, matValues);
+			return getVeKernel(nodeP, nodeQ, matValues);		
 			
 		default:
 			return null;
@@ -235,6 +238,7 @@ public abstract class Kelvin2D implements FundamentalSolution {
 
 		double dE = getYoungModulus(matValues);
 		double dNu = getPoissonCoefficient(matValues);
+		double dG = dE / (2.0 * (1.0 + dNu));
 
 		double c1 = 0.0;
 		double c2 = 0.0;
@@ -258,21 +262,24 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			return statFijkl;
 
 		case FundamentalSolution.FE:
-			c1 = -(1.0 + dNu) / (8.0 * dE * (1.0 - dNu));
-			c2 = 1.0 - 4.0 * dNu - dNu * (4.0 - 8.0 * dNu);
+			c1 = -1.0 / (16.0 * dG * (1 - dNu));
+			c2 = 3.0 - 4.0 * dNu;
 
 			IMatrix statFeijkl = new IMatrix(3, 3);
-			statFeijkl.getMatrix()[0][0]  = c1 * (2 + c2);
-			statFeijkl.getMatrix()[0][1]  = c1 * c2;
+			statFeijkl.getMatrix()[0][0]  = c1 * (1 - 2 * c2);
+			statFeijkl.getMatrix()[0][1]  = c1;
 			statFeijkl.getMatrix()[0][2]  = 0;	
 			statFeijkl.getMatrix()[1][0]  = statFeijkl.getElement(0, 1);
 			statFeijkl.getMatrix()[1][1]  = statFeijkl.getElement(0, 0);
 			statFeijkl.getMatrix()[1][2]  = 0;	
 			statFeijkl.getMatrix()[2][0]  = 0;	
 			statFeijkl.getMatrix()[2][1]  = 0;
-			statFeijkl.getMatrix()[2][2]  = c1;
+			statFeijkl.getMatrix()[2][2]  = -c1 * c2;
 			return statFeijkl;
 			
+		case FundamentalSolution.H:
+			return getNonLinearFreeTermH(matValues);
+		
 		case FundamentalSolution.HE:
 			return getNonLinearFreeTermHe(matValues);
 

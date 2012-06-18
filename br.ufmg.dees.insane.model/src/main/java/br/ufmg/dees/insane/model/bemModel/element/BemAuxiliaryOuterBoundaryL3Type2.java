@@ -32,65 +32,49 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * A class representing an outer boundary of an element with shape H8 (for strong singular integration).
+ * A class representing an outer boundary of an element with shape Q8type2 (for strong singular integration).
  * @author Filipe Emanuel
- * @since April 2012
+ * @since October 2011
  */
 
-public class BemAuxiliaryOuterBoundary3D4Nodes extends BemAuxiliaryOuterBoundary {
+public class BemAuxiliaryOuterBoundaryL3Type2 extends BemAuxiliaryOuterBoundary {
 
 	/** Constructor.
 	 * @param mOuterBoundaryNodesCoords An array of double[] with the outer boundary cell's nodes coords.
 	 * */
-	public BemAuxiliaryOuterBoundary3D4Nodes(ArrayList<double[]> mOuterBoundaryNodesCoords) {
-		this.setmOuterBoundaryNodesCoords(mOuterBoundaryNodesCoords);	
+	public BemAuxiliaryOuterBoundaryL3Type2(ArrayList<double[]> mOuterBoundaryNodesCoords) {
+		this.setmOuterBoundaryNodesCoords(mOuterBoundaryNodesCoords);
 	}
 
 	/** {@inheritDoc} */
 	public IVector getMappingFunctionValues(double [] rIntrCoords) {
 
-		IVector vMappingFunctionValues = new IVector(4);
+		IVector vMappingFunctionValues = new IVector(3);
 
 		double dXsi = rIntrCoords[0];
-		double dEta = rIntrCoords[1]; 
 
-		double dPet = 1. + dEta;
-		double dMet = 1. - dEta;
 		double dPxs = 1. + dXsi;
 		double dMxs = 1. - dXsi;
 
-		vMappingFunctionValues.setElement(0, 0.25 * dMxs * dMet);
-		vMappingFunctionValues.setElement(1, 0.25 * dPxs * dMet);
-		vMappingFunctionValues.setElement(2, 0.25 * dPxs * dPet);
-		vMappingFunctionValues.setElement(3, 0.25 * dMxs * dPet);
+		vMappingFunctionValues.setElement(0, -0.5 * dMxs * dXsi);
+		vMappingFunctionValues.setElement(1, 0.5 * dPxs * dXsi);
+		vMappingFunctionValues.setElement(2, dPxs * dMxs);
 
 		return vMappingFunctionValues;
-		
+
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix getMappingFunctionDeriv(double [] rIntrCoords) {
 
-		IMatrix mMappingFunctionDeriv = new IMatrix(4, 2);
+		IMatrix mMappingFunctionDeriv = new IMatrix(3, 1);
 		mMappingFunctionDeriv.setZero();
 		
 		double dXsi = rIntrCoords[0];
-		double dEta = rIntrCoords[1]; 
-		
-		double dPet = 1. + dEta;
-		double dMet = 1. - dEta;
-		double dPxs = 1. + dXsi;
-		double dMxs = 1. - dXsi;
 
-		mMappingFunctionDeriv.setElement(0, 0, -0.25 * dMet);
-		mMappingFunctionDeriv.setElement(1, 0,  0.25 * dMet);
-		mMappingFunctionDeriv.setElement(2, 0,  0.25 * dPet);
-		mMappingFunctionDeriv.setElement(3, 0, -0.25 * dPet);
-		
-		mMappingFunctionDeriv.setElement(0, 1, -0.25 * dMxs);
-		mMappingFunctionDeriv.setElement(1, 1, -0.25 * dPxs);
-		mMappingFunctionDeriv.setElement(2, 1,  0.25 * dPxs);
-		mMappingFunctionDeriv.setElement(3, 1,  0.25 * dMxs); 
+		mMappingFunctionDeriv.setElement(0, 0, dXsi - 0.5);
+		mMappingFunctionDeriv.setElement(1, 0, dXsi + 0.5);
+		mMappingFunctionDeriv.setElement(2, 0, -2.0 * dXsi); 
 
 		return mMappingFunctionDeriv;
 
@@ -100,12 +84,12 @@ public class BemAuxiliaryOuterBoundary3D4Nodes extends BemAuxiliaryOuterBoundary
 	public double getJacobian(double [] rIntrCoords) {
 
 		IMatrix tangentVectors = this.getTangentVectors(rIntrCoords);
-		
-		IVector vNormal = new IVector(3);
-		IVector tg1 = new IVector(3); tangentVectors.getColumn(0, tg1);
-		IVector tg2 = new IVector(3); tangentVectors.getColumn(1, tg2);
-		vNormal.cross(tg1, tg2);
-		
+
+		IVector vNormal = new IVector(2);
+
+		vNormal.setElement(0, tangentVectors.getElement(1, 0));
+		vNormal.setElement(1, -tangentVectors.getElement(0, 0));
+
 		return vNormal.norm();
 
 	}
@@ -115,10 +99,10 @@ public class BemAuxiliaryOuterBoundary3D4Nodes extends BemAuxiliaryOuterBoundary
 		
 		IMatrix tangentVectors = this.getTangentVectors(rIntrCoords);
 
-		IVector vNormal = new IVector(3);
-		IVector tg1 = new IVector(3); tangentVectors.getColumn(0, tg1);
-		IVector tg2 = new IVector(3); tangentVectors.getColumn(1, tg2);
-		vNormal.cross(tg1, tg2);
+		IVector vNormal = new IVector(2);
+
+		vNormal.setElement(0, tangentVectors.getElement(1, 0));
+		vNormal.setElement(1, -tangentVectors.getElement(0, 0));
 		
 		vNormal.scale(1 / vNormal.norm());
 		
@@ -127,17 +111,17 @@ public class BemAuxiliaryOuterBoundary3D4Nodes extends BemAuxiliaryOuterBoundary
 
 	/** {@inheritDoc} */
 	public int getSpaceDimension() {
-		return 3;
-	}
-
-	/** {@inheritDoc} */
-	public int getIntrinsicDimension() {
 		return 2;
 	}
 
 	/** {@inheritDoc} */
+	public int getIntrinsicDimension() {
+		return 1;
+	}
+
+	/** {@inheritDoc} */
 	public int getNumberOfOuterBoundaryNodes() {
-		return 4;
+		return 3;
 	}
 
 

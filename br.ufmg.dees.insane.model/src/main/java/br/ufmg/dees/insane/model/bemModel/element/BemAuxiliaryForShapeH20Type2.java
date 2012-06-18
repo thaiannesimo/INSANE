@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since April 2012
  */
 
-public class BemAuxiliaryForShape3D20Nodes {
+public class BemAuxiliaryForShapeH20Type2 {
 
 	/** Get the subelements for singular integration.
 	 * @param cp The collocation point.
@@ -781,7 +781,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 		int iNodeLocId = be.whichNode(cp);
 		switch (iNodeLocId) {
 		case 0:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(1).getCoords(),
 					be.getNode(2).getCoords(),
 					be.getNode(6).getCoords(),
@@ -790,7 +790,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(18).getCoords(),
 					be.getNode(13).getCoords(),
 					be.getNode(17).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(2).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(7).getCoords(),
@@ -799,7 +799,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(19).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(18).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(4).getCoords(),
 					be.getNode(5).getCoords(),
 					be.getNode(6).getCoords(),
@@ -810,7 +810,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(15).getCoords()))));
 			break;
 		case 1:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(2).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(7).getCoords(),
@@ -819,7 +819,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(19).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(18).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(4).getCoords(),
 					be.getNode(5).getCoords(),
 					be.getNode(6).getCoords(),
@@ -828,7 +828,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(13).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(15).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(3).getCoords(),
 					be.getNode(0).getCoords(),
 					be.getNode(4).getCoords(),
@@ -839,7 +839,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(19).getCoords()))));
 			break;
 		case 2:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(4).getCoords(),
 					be.getNode(5).getCoords(),
 					be.getNode(6).getCoords(),
@@ -848,7 +848,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(13).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(15).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(3).getCoords(),
 					be.getNode(0).getCoords(),
 					be.getNode(4).getCoords(),
@@ -857,7 +857,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(16).getCoords(),
 					be.getNode(15).getCoords(),
 					be.getNode(19).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(1).getCoords(),
 					be.getNode(5).getCoords(),
@@ -868,7 +868,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(16).getCoords()))));
 			break;			
 		case 3:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(1).getCoords(),
 					be.getNode(5).getCoords(),
@@ -877,7 +877,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(17).getCoords(),
 					be.getNode(12).getCoords(),
 					be.getNode(16).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(1).getCoords(),
 					be.getNode(2).getCoords(),
 					be.getNode(6).getCoords(),
@@ -886,7 +886,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(18).getCoords(),
 					be.getNode(13).getCoords(),
 					be.getNode(17).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(4).getCoords(),
 					be.getNode(5).getCoords(),
 					be.getNode(6).getCoords(),
@@ -897,7 +897,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(15).getCoords()))));	
 			break;
 		case 4:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(1).getCoords(),
 					be.getNode(2).getCoords(),
 					be.getNode(6).getCoords(),
@@ -906,7 +906,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(18).getCoords(),
 					be.getNode(13).getCoords(),
 					be.getNode(17).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(2).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(7).getCoords(),
@@ -915,7 +915,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(19).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(18).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(2).getCoords(),
@@ -926,7 +926,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(8).getCoords()))));
 			break;
 		case 5:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(2).getCoords(),
@@ -936,7 +936,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(9).getCoords(),
 					be.getNode(8).getCoords()))));
 			//0, 3, 2, 1, 11, 10, 9, 8
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(2).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(7).getCoords(),
@@ -945,7 +945,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(19).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(18).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(3).getCoords(),
 					be.getNode(0).getCoords(),
 					be.getNode(4).getCoords(),
@@ -956,7 +956,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(19).getCoords()))));
 			break;
 		case 6:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(2).getCoords(),
@@ -965,7 +965,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(10).getCoords(),
 					be.getNode(9).getCoords(),
 					be.getNode(8).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(3).getCoords(),
 					be.getNode(0).getCoords(),
 					be.getNode(4).getCoords(),
@@ -974,7 +974,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(16).getCoords(),
 					be.getNode(15).getCoords(),
 					be.getNode(19).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(1).getCoords(),
 					be.getNode(5).getCoords(),
@@ -985,7 +985,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(16).getCoords()))));
 			break;
 		case 7:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(1).getCoords(),
 					be.getNode(5).getCoords(),
@@ -994,7 +994,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(17).getCoords(),
 					be.getNode(12).getCoords(),
 					be.getNode(16).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(1).getCoords(),
 					be.getNode(2).getCoords(),
 					be.getNode(6).getCoords(),
@@ -1003,7 +1003,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(18).getCoords(),
 					be.getNode(13).getCoords(),
 					be.getNode(17).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(2).getCoords(),
@@ -1014,7 +1014,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(8).getCoords()))));	
 			break;
 		case 8:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(1).getCoords(),
 					be.getNode(2).getCoords(),
 					be.getNode(6).getCoords(),
@@ -1023,7 +1023,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(18).getCoords(),
 					be.getNode(13).getCoords(),
 					be.getNode(17).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(2).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(7).getCoords(),
@@ -1032,7 +1032,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(19).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(18).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(3).getCoords(),
 					be.getNode(0).getCoords(),
 					be.getNode(4).getCoords(),
@@ -1041,7 +1041,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(16).getCoords(),
 					be.getNode(15).getCoords(),
 					be.getNode(19).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(4).getCoords(),
 					be.getNode(5).getCoords(),
 					be.getNode(6).getCoords(),
@@ -1052,7 +1052,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(15).getCoords()))));
 			break;
 		case 9:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(2).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(7).getCoords(),
@@ -1061,7 +1061,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(19).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(18).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(3).getCoords(),
 					be.getNode(0).getCoords(),
 					be.getNode(4).getCoords(),
@@ -1070,7 +1070,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(16).getCoords(),
 					be.getNode(15).getCoords(),
 					be.getNode(19).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(4).getCoords(),
 					be.getNode(5).getCoords(),
 					be.getNode(6).getCoords(),
@@ -1079,7 +1079,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(13).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(15).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(1).getCoords(),
 					be.getNode(5).getCoords(),
@@ -1090,7 +1090,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(16).getCoords()))));			
 			break;
 		case 10:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(1).getCoords(),
 					be.getNode(2).getCoords(),
 					be.getNode(6).getCoords(),
@@ -1099,7 +1099,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(18).getCoords(),
 					be.getNode(13).getCoords(),
 					be.getNode(17).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(3).getCoords(),
 					be.getNode(0).getCoords(),
 					be.getNode(4).getCoords(),
@@ -1108,7 +1108,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(16).getCoords(),
 					be.getNode(15).getCoords(),
 					be.getNode(19).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(4).getCoords(),
 					be.getNode(5).getCoords(),
 					be.getNode(6).getCoords(),
@@ -1117,7 +1117,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(13).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(15).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(1).getCoords(),
 					be.getNode(5).getCoords(),
@@ -1128,7 +1128,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(16).getCoords()))));			
 			break;
 		case 11:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(1).getCoords(),
 					be.getNode(2).getCoords(),
 					be.getNode(6).getCoords(),
@@ -1137,7 +1137,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(18).getCoords(),
 					be.getNode(13).getCoords(),
 					be.getNode(17).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(2).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(7).getCoords(),
@@ -1146,7 +1146,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(19).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(18).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(4).getCoords(),
 					be.getNode(5).getCoords(),
 					be.getNode(6).getCoords(),
@@ -1155,7 +1155,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(13).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(15).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(1).getCoords(),
 					be.getNode(5).getCoords(),
@@ -1166,7 +1166,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(16).getCoords()))));			
 			break;
 		case 12:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(1).getCoords(),
 					be.getNode(2).getCoords(),
 					be.getNode(6).getCoords(),
@@ -1175,7 +1175,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(18).getCoords(),
 					be.getNode(13).getCoords(),
 					be.getNode(17).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(2).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(7).getCoords(),
@@ -1184,7 +1184,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(19).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(18).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(3).getCoords(),
 					be.getNode(0).getCoords(),
 					be.getNode(4).getCoords(),
@@ -1193,7 +1193,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(16).getCoords(),
 					be.getNode(15).getCoords(),
 					be.getNode(19).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(2).getCoords(),
@@ -1204,7 +1204,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(8).getCoords()))));			
 			break;
 		case 13:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(2).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(7).getCoords(),
@@ -1213,7 +1213,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(19).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(18).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(3).getCoords(),
 					be.getNode(0).getCoords(),
 					be.getNode(4).getCoords(),
@@ -1222,7 +1222,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(16).getCoords(),
 					be.getNode(15).getCoords(),
 					be.getNode(19).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(1).getCoords(),
 					be.getNode(5).getCoords(),
@@ -1231,7 +1231,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(17).getCoords(),
 					be.getNode(12).getCoords(),
 					be.getNode(16).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(2).getCoords(),
@@ -1242,7 +1242,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(8).getCoords()))));			
 			break;
 		case 14:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(1).getCoords(),
 					be.getNode(2).getCoords(),
 					be.getNode(6).getCoords(),
@@ -1251,7 +1251,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(18).getCoords(),
 					be.getNode(13).getCoords(),
 					be.getNode(17).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(3).getCoords(),
 					be.getNode(0).getCoords(),
 					be.getNode(4).getCoords(),
@@ -1260,7 +1260,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(16).getCoords(),
 					be.getNode(15).getCoords(),
 					be.getNode(19).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(1).getCoords(),
 					be.getNode(5).getCoords(),
@@ -1269,7 +1269,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(17).getCoords(),
 					be.getNode(12).getCoords(),
 					be.getNode(16).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(2).getCoords(),
@@ -1280,7 +1280,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(8).getCoords()))));			
 			break;
 		case 15:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(1).getCoords(),
 					be.getNode(2).getCoords(),
 					be.getNode(6).getCoords(),
@@ -1289,7 +1289,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(18).getCoords(),
 					be.getNode(13).getCoords(),
 					be.getNode(17).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(2).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(7).getCoords(),
@@ -1298,7 +1298,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(19).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(18).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(1).getCoords(),
 					be.getNode(5).getCoords(),
@@ -1307,7 +1307,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(17).getCoords(),
 					be.getNode(12).getCoords(),
 					be.getNode(16).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(2).getCoords(),
@@ -1318,7 +1318,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(8).getCoords()))));			
 			break;
 		case 16:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(1).getCoords(),
 					be.getNode(2).getCoords(),
 					be.getNode(6).getCoords(),
@@ -1327,7 +1327,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(18).getCoords(),
 					be.getNode(13).getCoords(),
 					be.getNode(17).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(2).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(7).getCoords(),
@@ -1336,7 +1336,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(19).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(18).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(4).getCoords(),
 					be.getNode(5).getCoords(),
 					be.getNode(6).getCoords(),
@@ -1345,7 +1345,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(13).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(15).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(2).getCoords(),
@@ -1356,7 +1356,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(8).getCoords()))));			
 			break;
 		case 17:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(2).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(7).getCoords(),
@@ -1365,7 +1365,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(19).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(18).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(3).getCoords(),
 					be.getNode(0).getCoords(),
 					be.getNode(4).getCoords(),
@@ -1374,7 +1374,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(16).getCoords(),
 					be.getNode(15).getCoords(),
 					be.getNode(19).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(4).getCoords(),
 					be.getNode(5).getCoords(),
 					be.getNode(6).getCoords(),
@@ -1383,7 +1383,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(13).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(15).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(2).getCoords(),
@@ -1394,7 +1394,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(8).getCoords()))));			
 			break;
 		case 18:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(3).getCoords(),
 					be.getNode(0).getCoords(),
 					be.getNode(4).getCoords(),
@@ -1403,7 +1403,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(16).getCoords(),
 					be.getNode(15).getCoords(),
 					be.getNode(19).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(4).getCoords(),
 					be.getNode(5).getCoords(),
 					be.getNode(6).getCoords(),
@@ -1412,7 +1412,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(13).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(15).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(1).getCoords(),
 					be.getNode(5).getCoords(),
@@ -1421,7 +1421,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(17).getCoords(),
 					be.getNode(12).getCoords(),
 					be.getNode(16).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(2).getCoords(),
@@ -1432,7 +1432,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(8).getCoords()))));			
 			break;
 		case 19:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(1).getCoords(),
 					be.getNode(2).getCoords(),
 					be.getNode(6).getCoords(),
@@ -1441,7 +1441,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(18).getCoords(),
 					be.getNode(13).getCoords(),
 					be.getNode(17).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(4).getCoords(),
 					be.getNode(5).getCoords(),
 					be.getNode(6).getCoords(),
@@ -1450,7 +1450,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(13).getCoords(),
 					be.getNode(14).getCoords(),
 					be.getNode(15).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(1).getCoords(),
 					be.getNode(5).getCoords(),
@@ -1459,7 +1459,7 @@ public class BemAuxiliaryForShape3D20Nodes {
 					be.getNode(17).getCoords(),
 					be.getNode(12).getCoords(),
 					be.getNode(16).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary3D8Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ8Type2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(3).getCoords(),
 					be.getNode(2).getCoords(),

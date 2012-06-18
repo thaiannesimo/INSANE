@@ -105,7 +105,7 @@ public class Kelvin3D implements FundamentalSolution {
 		double r2r2 = r2 * r2;
 		double r3r3 = r3 * r3;
 
-		// computation of the Ve_kijl
+		// computation of the Ve_ijkl
 		IMatrix statVeijkl = new IMatrix(6, 6);
 
 		statVeijkl.getMatrix()[0][0] = c14 * (c3 + 12 * dNu * r1r1 - 15 * r1r1 * r1r1 + 3 * (r1r1 + c3 * r1r1));
@@ -152,6 +152,76 @@ public class Kelvin3D implements FundamentalSolution {
 
 		return statVeijkl;
 	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getVKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
+
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double dG	= dE / (2.0 * (1.0 + dNu));
+
+		IVector vDrDx = new IVector(3); // rDirectionCos vDrDx
+		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
+
+		// auxiliary constants
+		double c1 = dG / (4.0 * Math.PI * (1.0 - dNu) * dR * dR * dR);
+		double c2 = 1.0 - 2.0 * dNu;
+		double c3 = 1.0 - 4.0 * dNu;
+
+		double r1 = vDrDx.getVector()[0];
+		double r2 = vDrDx.getVector()[1];
+		double r3 = vDrDx.getVector()[2];
+		double r1r1 = r1 * r1;
+		double r2r2 = r2 * r2;
+		double r3r3 = r3 * r3;
+
+		// computation of the V_ijkl
+		IMatrix statVijkl = new IMatrix(6, 6);
+
+		statVijkl.getMatrix()[0][0] = c1 * (2 * c2 - c3 + 6 * c2 * r1r1 + 12 * dNu * r1r1 - 15 * r1r1 * r1r1);
+		statVijkl.getMatrix()[1][0] = c1 * (-c3 - 15 * r1r1 * r2r2 + 3 * c2 * (r1r1 + r2r2));
+		statVijkl.getMatrix()[2][0] = c1 * (-c3 - 15 * r1r1 * r3r3 + 3 * c2 * (r1r1 + r3r3));
+		statVijkl.getMatrix()[3][0] = c1 * (3 * c2 * r1 * r2 + 6 * dNu * r1 * r2 - 15 * r1r1 * r1 * r2);
+		statVijkl.getMatrix()[4][0] = c1 * (3 * c2 * r1 * r3 + 6 * dNu * r1 * r3 - 15 * r1r1 * r1 * r3);
+		statVijkl.getMatrix()[5][0] = c1 * r2 * r3 * (3 * c2 - 15 * r1r1);
+
+		statVijkl.getMatrix()[0][1] = c1 * (-c3 - 15 * r1r1 * r2r2 + 3 * c2 * (r1r1 + r2r2));	
+		statVijkl.getMatrix()[1][1] = c1 * (2 * c2 - c3 + 6 * c2 * r2r2 + 12 * dNu * r2r2 - 15 * r2r2 * r2r2);	
+		statVijkl.getMatrix()[2][1] = c1 * (-c3 - 15 * r2r2 * r3r3 + 3 * c2 * (r2r2 + r3r3));		
+		statVijkl.getMatrix()[3][1] = c1 * r1 * r2 * (3 * c2 + 6 * dNu - 15 * r2r2);
+		statVijkl.getMatrix()[4][1] = c1 * r1 * r3 * (3 * c2 - 15 * r2r2);
+		statVijkl.getMatrix()[5][1] = c1 * r2 * r3 * (3 * c2 + 6 * dNu - 15 * r2r2);		
+
+		statVijkl.getMatrix()[0][2] = c1 * (-c3 - 15 * r1r1 * r3r3 + 3 * c2 * (r1r1 + r3r3));
+		statVijkl.getMatrix()[1][2] = c1 * (-c3 - 15 * r2r2 * r3r3 + 3 * c2 * (r2r2 + r3r3));
+		statVijkl.getMatrix()[2][2] = c1 * (2 * c2 - c3 + 6 * c2 * r3r3 + 12 * dNu * r3r3 - 15 * r3r3 * r3r3);		
+		statVijkl.getMatrix()[3][2] = c1 * r1 * r2 * (3 * c2 - 15 * r3r3);
+		statVijkl.getMatrix()[4][2] = c1 * r1 * r3 * (3 * c2 + 6 * dNu - 15 * r3r3);
+		statVijkl.getMatrix()[5][2] = c1 * r2 * r3 * (3 * c2 + 6 * dNu - 15 * r3r3);
+
+		statVijkl.getMatrix()[0][3] = c1 * r1 * r2 * (3 * c2 + 6 * dNu - 15 * r1r1);
+		statVijkl.getMatrix()[1][3] = c1 * r1 * r2 * (3 * c2 + 6 * dNu - 15 * r2r2);
+		statVijkl.getMatrix()[2][3] = c1 * r1 * r2 * (3 * c2 - 15 * r3r3);
+		statVijkl.getMatrix()[3][3] = c1 * (c2 - 15 * r1r1 * r2r2 + 3 * dNu * (r1r1 + r2r2));
+		statVijkl.getMatrix()[4][3] = c1 * r2 * r3 * (3 * dNu - 15 * r1r1);
+		statVijkl.getMatrix()[5][3] = c1 * r1 * r3 * (3 * dNu - 15 * r2r2);
+
+		statVijkl.getMatrix()[0][4] = c1 * r1 * r3 * (3 * c2 + 6 * dNu - 15 * r1r1);
+		statVijkl.getMatrix()[1][4] = c1 * r1 * r3 * (3 * c2 - 15 * r2r2);
+		statVijkl.getMatrix()[2][4] = c1 * r1 * r3 * (3 * c2 + 6 * dNu - 15 * r3r3);
+		statVijkl.getMatrix()[3][4] = c1 * r2 * r3 * (3 * dNu - 15 * r1r1);
+		statVijkl.getMatrix()[4][4] = c1 * (c2 - 15 * r1r1 * r3r3 + 3 * dNu * (r1r1 + r3r3));
+		statVijkl.getMatrix()[5][4] = c1 * r1 * r2 * (3 * dNu - 15 * r3r3);
+
+		statVijkl.getMatrix()[0][5] = c1 * r2 * r3 * (3 * c2 - 15 * r1r1);
+		statVijkl.getMatrix()[1][5] = c1 * r2 * r3 * (3 * c2 + 6 * dNu - 15 * r2r2);
+		statVijkl.getMatrix()[2][5] = c1 * r2 * r3 * (3 * c2 + 6 * dNu - 15 * r3r3);
+		statVijkl.getMatrix()[3][5] = c1 * r1 * r3 * (3 * dNu - 15 * r2r2);
+		statVijkl.getMatrix()[4][5] = c1 * r1 * r2 * (3 * dNu - 15 * r3r3);
+		statVijkl.getMatrix()[5][5] = c1 * (c2 - 15 * r2r2 * r3r3 + 3 * dNu * (r2r2 + r3r3));
+
+		return statVijkl;
+	}
 
 	/** {@inheritDoc} */
 	public IMatrix getNonLinearFreeTermHe(HashMap<String, Double> matValues) {
@@ -166,8 +236,8 @@ public class Kelvin3D implements FundamentalSolution {
 		// computation of the He_ijkl
 		IMatrix statHeijkl = new IMatrix(6, 6);
 
-		statHeijkl.getMatrix()[0][0] = -c19 * (2 * c20 - c21);
-		statHeijkl.getMatrix()[0][1] = c19 * c21;
+		statHeijkl.getMatrix()[0][0] = c19 * (2 * c20 - c21);
+		statHeijkl.getMatrix()[0][1] = -c19 * c21;
 		statHeijkl.getMatrix()[0][2] = statHeijkl.getElement(0, 1);	
 		statHeijkl.getMatrix()[0][3] = 0;	
 		statHeijkl.getMatrix()[0][4] = 0;	
@@ -190,7 +260,7 @@ public class Kelvin3D implements FundamentalSolution {
 		statHeijkl.getMatrix()[3][0] = 0;
 		statHeijkl.getMatrix()[3][1] = 0;
 		statHeijkl.getMatrix()[3][2] = 0;
-		statHeijkl.getMatrix()[3][3] = -c19 * c20;
+		statHeijkl.getMatrix()[3][3] = c19 * c20;
 		statHeijkl.getMatrix()[3][4] = 0;
 		statHeijkl.getMatrix()[3][5] = 0;
 
@@ -209,6 +279,67 @@ public class Kelvin3D implements FundamentalSolution {
 		statHeijkl.getMatrix()[5][5] = statHeijkl.getElement(3, 3);
 
 		return statHeijkl;
+
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getNonLinearFreeTermH(HashMap<String, Double> matValues) {
+
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double dG	= dE / (2.0 * (1.0 + dNu));
+
+		// auxiliary constants
+		double c1 = dG / (15.0 * (1.0 - dNu));
+		double c2 = 7.0 - 5.0 * dNu;
+		double c3 = 2.0 + 10.0 * dNu;
+
+		// computation of the He_ijkl
+		IMatrix statHijkl = new IMatrix(6, 6);
+
+		statHijkl.getMatrix()[0][0] = -c1 * (2 * c2 + c3);
+		statHijkl.getMatrix()[0][1] = -c1 * c3;
+		statHijkl.getMatrix()[0][2] = statHijkl.getElement(0, 1);	
+		statHijkl.getMatrix()[0][3] = 0;	
+		statHijkl.getMatrix()[0][4] = 0;	
+		statHijkl.getMatrix()[0][5] = 0;
+
+		statHijkl.getMatrix()[1][0] = statHijkl.getElement(0, 1);
+		statHijkl.getMatrix()[1][1] = statHijkl.getElement(0, 0);
+		statHijkl.getMatrix()[1][2] = statHijkl.getElement(0, 1);
+		statHijkl.getMatrix()[1][3] = 0;	
+		statHijkl.getMatrix()[1][4] = 0;	
+		statHijkl.getMatrix()[1][5] = 0;
+
+		statHijkl.getMatrix()[2][0] = statHijkl.getElement(0, 1);	
+		statHijkl.getMatrix()[2][1] = statHijkl.getElement(0, 1);	
+		statHijkl.getMatrix()[2][2] = statHijkl.getElement(0, 0);
+		statHijkl.getMatrix()[2][3] = 0;
+		statHijkl.getMatrix()[2][4] = 0;
+		statHijkl.getMatrix()[2][5] = 0;
+
+		statHijkl.getMatrix()[3][0] = 0;
+		statHijkl.getMatrix()[3][1] = 0;
+		statHijkl.getMatrix()[3][2] = 0;
+		statHijkl.getMatrix()[3][3] = -c1 * c2;
+		statHijkl.getMatrix()[3][4] = 0;
+		statHijkl.getMatrix()[3][5] = 0;
+
+		statHijkl.getMatrix()[4][0] = 0;
+		statHijkl.getMatrix()[4][1] = 0;
+		statHijkl.getMatrix()[4][2] = 0;
+		statHijkl.getMatrix()[4][3] = 0;
+		statHijkl.getMatrix()[4][4] = statHijkl.getElement(3, 3);
+		statHijkl.getMatrix()[4][5] = 0;
+
+		statHijkl.getMatrix()[5][0] = 0;
+		statHijkl.getMatrix()[5][1] = 0;
+		statHijkl.getMatrix()[5][2] = 0;
+		statHijkl.getMatrix()[5][3] = 0;
+		statHijkl.getMatrix()[5][4] = 0;
+		statHijkl.getMatrix()[5][5] = statHijkl.getElement(3, 3);
+
+		return statHijkl;
 
 	}
 
@@ -279,20 +410,20 @@ public class Kelvin3D implements FundamentalSolution {
 			statEijk.getMatrix()[0][1] = c1  *  (-r1 + 3 * r2 * r2 * r1);
 			statEijk.getMatrix()[0][2] = c1  *  (-r1 + 3 * r3 * r3 * r1);
 			statEijk.getMatrix()[0][3] = c1  *  (c2 * r2 + 3 * r1 * r1 * r2);
-			statEijk.getMatrix()[0][4] = c1  *  (3 * r1 * r2 * r3);
-			statEijk.getMatrix()[0][5] = c1  *  (c2 * r3 + 3 * r1 * r1 * r3);
+			statEijk.getMatrix()[0][5] = c1  *  (3 * r1 * r2 * r3);
+			statEijk.getMatrix()[0][4] = c1  *  (c2 * r3 + 3 * r1 * r1 * r3);
 			statEijk.getMatrix()[1][0] = c1  *  (-r2 + 3 * r1 * r1 * r2);
 			statEijk.getMatrix()[1][1] = c1  *  (c2 * 2 * r2 - r2 + 3 * r2 * r2 * r2);
 			statEijk.getMatrix()[1][2] = c1  *  (-r2 + 3 * r3 * r3 * r2);
 			statEijk.getMatrix()[1][3] = c1  *  (c2 * r1 + 3 * r2 * r2 * r1);
-			statEijk.getMatrix()[1][4] = c1  *  (c2 * r3 + 3 * r2 * r2 * r3);
-			statEijk.getMatrix()[1][5] = statEijk.getMatrix()[0][4];
+			statEijk.getMatrix()[1][5] = c1  *  (c2 * r3 + 3 * r2 * r2 * r3);
+			statEijk.getMatrix()[1][4] = statEijk.getMatrix()[0][5];
 			statEijk.getMatrix()[2][0] = c1  *  (-r3 + 3 * r1 * r1 * r3);
 			statEijk.getMatrix()[2][1] = c1  *  (-r3 + 3 * r2 * r2 * r3);
 			statEijk.getMatrix()[2][2] = c1  *  (c2 * 2 * r3 - r3 + 3 * r3 * r3 * r3);
-			statEijk.getMatrix()[2][3] = statEijk.getMatrix()[0][4];
-			statEijk.getMatrix()[2][4] = c1  *  (c2 * r2 + 3 * r3 * r3 * r2);
-			statEijk.getMatrix()[2][5] = c1  *  (c2 * r1 + 3 * r3 * r3 * r1);
+			statEijk.getMatrix()[2][3] = statEijk.getMatrix()[0][5];
+			statEijk.getMatrix()[2][5] = c1  *  (c2 * r2 + 3 * r3 * r3 * r2);
+			statEijk.getMatrix()[2][4] = c1  *  (c2 * r1 + 3 * r3 * r3 * r1);
 			return statEijk;
 
 
@@ -507,6 +638,16 @@ public class Kelvin3D implements FundamentalSolution {
 			statWeijkl.getMatrix()[5][5] = c1 * (c2 - 15 * r2 * r2 * r3 * r3 + 3 * dNu * (r2 * r2 + r3 * r3));
 			return statWeijkl;
 
+			
+		case FundamentalSolution.R:
+			return getRKernel(nodeP, nodeQ, matValues);
+			
+		case FundamentalSolution.VE:
+			return getVeKernel(nodeP, nodeQ, matValues);
+			
+		case FundamentalSolution.V:
+			return getVKernel(nodeP, nodeQ, matValues);
+
 		
 
 		default: 
@@ -526,6 +667,7 @@ public class Kelvin3D implements FundamentalSolution {
 
 		double dE = matValues.get("ELASTICITY");
 		double dNu = matValues.get("POISSON");
+		double dG = dE / (2.0 * (1.0 + dNu));
 
 		double c1 = 0.0;
 		double c2 = 0.0;
@@ -578,13 +720,12 @@ public class Kelvin3D implements FundamentalSolution {
 			return statFsijkl;
 
 		case FundamentalSolution.FE:
-			c1 = -1.0 / (30.0 * dE * (1.0 - dNu));
-			c2 = (1.0 + dNu) * (7.0 - 5.0 * dNu);
-			c3 = (1.0 + dNu) * (2.0 - 10.0 * dNu) - dNu * (20.0 - 40.0 * dNu);
+			c1 = -1.0 / (30.0 * dG * (1.0 - dNu));
+			c2 = 4.0 - 5.0 * dNu;
 
 			IMatrix statFeijkl = new IMatrix(6, 6);
-			statFeijkl.getMatrix()[0][0] = c1 * (2 * c2 + c3);
-			statFeijkl.getMatrix()[0][1] = c1 * c3;
+			statFeijkl.getMatrix()[0][0] = c1 * (1 - 2 * c2);
+			statFeijkl.getMatrix()[0][1] = c1;
 			statFeijkl.getMatrix()[0][2] = statFeijkl.getElement(0, 1);	
 			statFeijkl.getMatrix()[0][3] = 0;	
 			statFeijkl.getMatrix()[0][4] = 0;	
@@ -604,7 +745,7 @@ public class Kelvin3D implements FundamentalSolution {
 			statFeijkl.getMatrix()[3][0] = 0;
 			statFeijkl.getMatrix()[3][1] = 0;
 			statFeijkl.getMatrix()[3][2] = 0;
-			statFeijkl.getMatrix()[3][3] = c1 * c2;
+			statFeijkl.getMatrix()[3][3] = -c1 * c2;
 			statFeijkl.getMatrix()[3][4] = 0;
 			statFeijkl.getMatrix()[3][5] = 0;
 			statFeijkl.getMatrix()[4][0] = 0;
@@ -620,6 +761,13 @@ public class Kelvin3D implements FundamentalSolution {
 			statFeijkl.getMatrix()[5][4] = 0;
 			statFeijkl.getMatrix()[5][5] = statFeijkl.getElement(3, 3);
 			return statFeijkl;
+			
+		case FundamentalSolution.HE:
+			return getNonLinearFreeTermHe(matValues);
+			
+		case FundamentalSolution.H:
+			return getNonLinearFreeTermH(matValues);
+
 
 		default: 
 			// call for specific Fundamental Solutions for EPT or EPD. 

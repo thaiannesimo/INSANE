@@ -37,12 +37,12 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since April 2012
  */
 
-public class BemAuxiliaryOuterBoundary3D8Nodes extends BemAuxiliaryOuterBoundary {
+public class BemAuxiliaryOuterBoundaryQ8Type2 extends BemAuxiliaryOuterBoundary {
 
 	/** Constructor.
 	 * @param mOuterBoundaryNodesCoords An array of double[] with the outer boundary cell's nodes coords.
 	 * */
-	public BemAuxiliaryOuterBoundary3D8Nodes(ArrayList<double[]> mOuterBoundaryNodesCoords) {
+	public BemAuxiliaryOuterBoundaryQ8Type2(ArrayList<double[]> mOuterBoundaryNodesCoords) {
 		this.setmOuterBoundaryNodesCoords(mOuterBoundaryNodesCoords);
 	}
 

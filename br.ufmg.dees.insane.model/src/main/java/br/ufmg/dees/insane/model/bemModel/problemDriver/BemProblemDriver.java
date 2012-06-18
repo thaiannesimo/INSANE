@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
+import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriteria;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
@@ -42,15 +43,13 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Filipe Emanuel, Tatiana Ribeiro, Roque Pitangueira
  * @since June 2011
  */
-
 public abstract class BemProblemDriver extends ProblemDriver {
 	
-	/**
-	 * 
-	 */
+	/** */
 	private static final long serialVersionUID = 1L;
 	
 	private FundamentalSolution fundamentalSolution;
+	private BemIntegrationCriteria integrationCriteria;
 
 	@Override
 	public String getLabel() {
@@ -144,7 +143,27 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	 * @param dc The domain cell to be integrated.
 	 * @return The domain cell coefficients with the collocation point at cp.
 	 */	
-	public abstract HashMap<String, IMatrix> getDualInternalVariableBIECoefficients(BemDomainCell dc, BemNode cp);	
+	public abstract HashMap<String, IMatrix> getDualInternalVariableBIECoefficients(BemDomainCell dc, BemNode cp);
+	
+	/** @return The problemdriver's fundamental solution */	
+	public FundamentalSolution getFundamentalSolution() {
+		return fundamentalSolution;
+	}
+	
+	/** @param fundamentalSolution The FundamentalSolution to be set as the problemdriver's */	
+	public void setFundamentalSolution(FundamentalSolution fundamentalSolution) {
+		this.fundamentalSolution = fundamentalSolution;
+	}
+
+	/** @return The problemdriver's integration criteria */
+	public BemIntegrationCriteria getIntegrationCriteria() {
+		return integrationCriteria;
+	}
+
+	/** @param integrationCriteria The integration criteria to be set as the problemdriver's */
+	public void setIntegrationCriteria(BemIntegrationCriteria integrationCriteria) {
+		this.integrationCriteria = integrationCriteria;
+	}
 	
 	@Override
 	public IVector getE(Element e) {
@@ -294,22 +313,6 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	public IMatrix getCpmCauchy(Element e) throws Exception {
 		// TODO Auto-generated method stub
 		return null;
-	}
-	
-	/**
-	 * @return The problemdriver's fundamental solution
-	 * */
-	
-	public FundamentalSolution getFundamentalSolution() {
-		return fundamentalSolution;
-	}
-	
-	/**
-	 * @param fundamentalSolution The FundamentalSolution to be set as the problemdriver's
-	 * */
-	
-	public void setFundamentalSolution(FundamentalSolution fundamentalSolution) {
-		this.fundamentalSolution = fundamentalSolution;
 	}
 
 }

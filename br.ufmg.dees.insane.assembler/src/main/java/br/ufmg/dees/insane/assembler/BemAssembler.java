@@ -56,7 +56,6 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  * @author Filipe Emanuel, Tatiana Ribeiro, Roque Pitangueira
  * @since June 2011
  */
-
 public class BemAssembler implements Assembler {
 
 	/**The BemModel of this Assembler.*/
@@ -169,13 +168,11 @@ public class BemAssembler implements Assembler {
 	// throw new UnsupportedOperationException("Operation not supported");
 
 	/** {@inheritDoc} */
-
 	public Model getModel() {
 		return this.bemModel;
 	}
 
 	/** {@inheritDoc} */
-
 	public void setModel(Model a) {
 		this.bemModel = (BemModel) a;
 	}
@@ -189,7 +186,6 @@ public class BemAssembler implements Assembler {
 		this.sizeOfX = a;
 	}
 
-
 	/** {@inheritDoc} */
 	public int getSizeOfXu() {
 		return this.sizeOfXu;
@@ -198,7 +194,6 @@ public class BemAssembler implements Assembler {
 	public void setSizeOfXu(int a) {
 		this.sizeOfXu = a;
 	}
-
 
 	/** {@inheritDoc} */
 	public int getSizeOfXp() {
@@ -250,106 +245,91 @@ public class BemAssembler implements Assembler {
 	}
 
 	/** {@inheritDoc} */
-
 	public void setSingular(boolean a) {
 		isSingular = a;
 	}
 
 	/** {@inheritDoc} */
-
 	public boolean isSingular() {
 		return isSingular;
 	}
 
 	/** {@inheritDoc} */
-
 	public IVector getvXuEquations() {
 		return vXuEquations;
 	}
 
 	/** {@inheritDoc} */
-
 	public void setvXuEquations(IVector vXuEquations) {
 		this.vXuEquations = vXuEquations;
 	}
 
 	/** {@inheritDoc} */
-
 	public IMatrix getA() throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc} */
-
 	public IMatrix getApu() throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc} */
-
 	public IMatrix getAup() throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc} */
-
 	public IMatrix getApp() throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc} */
-
 	public IMatrix getAuu() throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc} */
-
 	public IMatrix getB() throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc} */
-
 	public IMatrix getBpu() throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc} */
-
 	public IMatrix getBup() throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc} */
-
 	public IMatrix getBpp() throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc} */
-
 	public IMatrix getBuu() throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc}. */
-
 	public IMatrix getC() throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	
 
 	/** {@inheritDoc}. */
 	public IMatrix getCuu() {
@@ -1768,7 +1748,6 @@ public class BemAssembler implements Assembler {
 		System.out.println("\n\n---------------------");
 		System.out.println("Assembled. Solving...");
 		System.out.println("---------------------");
-		
 	}
 
 	/** {@inheritDoc}. */

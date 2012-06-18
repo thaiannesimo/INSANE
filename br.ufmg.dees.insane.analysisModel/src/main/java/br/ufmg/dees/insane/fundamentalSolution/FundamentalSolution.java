@@ -51,14 +51,16 @@ public interface FundamentalSolution {
 	public static final int D = 5;	
 	public static final int W = 6;
 	public static final int F = 7;
+	public static final int V = 8;
+	public static final int H = 9;
 
 	// strain BIE coefficients.
-	public static final int SE = 8;	
-	public static final int DE = 9;	
-	public static final int WE = 10;
-	public static final int FE = 11;	
-	public static final int VE = 12;
-	public static final int HE = 13;
+	public static final int SE = 10;	
+	public static final int DE = 11;	
+	public static final int WE = 12;
+	public static final int FE = 13;	
+	public static final int VE = 14;
+	public static final int HE = 15;
 
 	/** 
 	 * Returns the requested kernel.
@@ -121,5 +123,23 @@ public interface FundamentalSolution {
 	 */
 
 	public IMatrix getNonLinearFreeTermHe(HashMap<String, Double> matValues);
+	
+	/** 
+	 * Returns the V term of the State Internal Variable Boundary Integral Equation.
+	 * @param nodeP The collocation point.
+	 * @param nodeQ The field point.
+	 * @param matValues A map containing the material properties values. 
+	 * @return The matrix containing the V term coefficients.
+	 */
+
+	public IMatrix getVKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
+	
+	/** 
+	 * Returns the a non-linear Free Term H of the State Internal Variable Boundary Integral Equation).
+	 * @param matValues A map containing the material properties values
+	 * @return The matrix containing the H term coefficients.
+	 */
+
+	public IMatrix getNonLinearFreeTermH(HashMap<String, Double> matValues);
 
 }

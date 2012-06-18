@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since October 2011
  */
 
-public class BemAuxiliaryForShape2D4Nodes {
+public class BemAuxiliaryForShapeQ4 {
 
 	/** Get the subelements for singular integration.
 	 * @param cp The collocation point.
@@ -163,34 +163,34 @@ public class BemAuxiliaryForShape2D4Nodes {
 		int iNodeLocId = be.whichNode(cp);
 		switch (iNodeLocId) {
 		case 0:
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary2D2Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryL2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(1).getCoords(),
 					be.getNode(2).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary2D2Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryL2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(2).getCoords(),
 					be.getNode(3).getCoords()))));
 			break;
 		case 1:			
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary2D2Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryL2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(2).getCoords(),
 					be.getNode(3).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary2D2Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryL2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(3).getCoords(),
 					be.getNode(0).getCoords()))));
 			break;
 		case 2:			
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary2D2Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryL2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(3).getCoords(),
 					be.getNode(0).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary2D2Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryL2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(1).getCoords()))));
 			break;
 		case 3:			
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary2D2Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryL2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(0).getCoords(),
 					be.getNode(1).getCoords()))));
-			rOuterBoundary.add(new BemAuxiliaryOuterBoundary2D2Nodes(new ArrayList<double[]>(Arrays.asList(
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryL2(new ArrayList<double[]>(Arrays.asList(
 					be.getNode(1).getCoords(),
 					be.getNode(2).getCoords()))));
 			break;

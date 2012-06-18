@@ -575,16 +575,16 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 		coefficients = coefficientsArray.get(BemDomainCell.E);
 
 		assertEquals("error", -4.01783e-007 / coefficients.getElement(0, 9), 1, 1e-3);
-		assertEquals("error", -1.97353e-007 / coefficients.getElement(0, 10), 1, 1e-3);
-		assertEquals("error",  2.26762e-007 / coefficients.getElement(0, 11), 1, 1e-3);
+		assertEquals("error", -1.97353e-007 / coefficients.getElement(0, 11), 1, 1e-3);
+		assertEquals("error",  2.26762e-007 / coefficients.getElement(0, 10), 1, 1e-3);
 		
 		assertEquals("error",  4.56348e-007 / coefficients.getElement(1, 9), 1, 1e-3);
-		assertEquals("error",  6.18926e-007 / coefficients.getElement(1, 10), 1, 1e-3);
-		assertEquals("error", -1.97353e-007 / coefficients.getElement(1, 11), 1, 1e-3);
+		assertEquals("error",  6.18926e-007 / coefficients.getElement(1, 11), 1, 1e-3);
+		assertEquals("error", -1.97353e-007 / coefficients.getElement(1, 10), 1, 1e-3);
 		
 		assertEquals("error", -1.97353e-007 / coefficients.getElement(2, 9), 1, 1e-3);
-		assertEquals("error", -5.24431e-007 / coefficients.getElement(2, 10), 1, 1e-3);
-		assertEquals("error",  2.19045e-007 / coefficients.getElement(2, 11), 1, 1e-3);
+		assertEquals("error", -5.24431e-007 / coefficients.getElement(2, 11), 1, 1e-3);
+		assertEquals("error",  2.19045e-007 / coefficients.getElement(2, 10), 1, 1e-3);
 
 		coefficientsArray = pd.getDualInternalVariableBIECoefficients(c, n);
 		

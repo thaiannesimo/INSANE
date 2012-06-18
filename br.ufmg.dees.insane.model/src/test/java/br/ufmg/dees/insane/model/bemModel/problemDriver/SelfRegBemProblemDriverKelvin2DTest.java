@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
+import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriterionBeer;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.shape.L2;
@@ -79,6 +80,7 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		
 		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
 		problemDriver.setFundamentalSolution(new Kelvin2DPlaneStrain());
+		problemDriver.setIntegrationCriteria(new BemIntegrationCriterionBeer());
 
 		AnalysisModel am = new BemPlaneStrain();
 		

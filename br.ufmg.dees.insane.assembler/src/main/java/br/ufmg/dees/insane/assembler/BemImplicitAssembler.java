@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  * @author Filipe Emanuel, Tatiana Ribeiro, Roque Pitangueira
  * @since June 2011
  */
-public class BemImplicitAssembler extends BemAssembler {
+public class BemImplicitAssembler implements Assembler {
 
 	/**The BemModel of this Assembler.*/
 	private BemModel bemModel;
@@ -86,6 +86,18 @@ public class BemImplicitAssembler extends BemAssembler {
 
 	/** Indicates if the equation system is singular or not.*/
 	private boolean isSingular = false;
+	
+	/** The number of EqBoundaryDoF. */
+	private int iSizeEqBoundaryDoF = 0;
+
+	/** The number of EqInternalDoF. */
+	private int iSizeEqInternalDoF = 0;
+
+	/** The number of ExpEqBoundaryElementNodesDoF. */
+	private int iSizeExpEqBoundaryElementNodesDoF = 0;
+
+	/** The number of BoundaryAndInternalDIV. */
+	private int iSizeBoundaryAndInternalDIV = 0;	
 
 	/** {@inheritDoc} */
 	public void setSingular(boolean a) {
@@ -197,9 +209,50 @@ public class BemImplicitAssembler extends BemAssembler {
 		// TODO Auto-generated method stub
 		return 0;
 	}
+	
 	/** {@inheritDoc} */
 	public void setSizeOfX(int a) {
 		// TODO Auto-generated method stub
+	}	
+
+	/** @param iSizeEqBoundaryDoF The number of equations.*/
+	private void setiSizeEqBoundaryDoF(int iSizeEqBoundaryDoF) {
+		this.iSizeEqBoundaryDoF = iSizeEqBoundaryDoF;
+	}	
+
+	/** @param iSizeEqInternalDoF The number of equations.*/
+	private void setiSizeEqInternalDoF(int iSizeEqInternalDoF) {
+		this.iSizeEqInternalDoF = iSizeEqInternalDoF;
+	}
+
+	/** @param iSizeExpEqBoundaryElementNodesDoF The number of equations.*/
+	private void setiSizeExpEqBoundaryElementNodesDoF(int iSizeExpEqBoundaryElementNodesDoF) {
+		this.iSizeExpEqBoundaryElementNodesDoF = iSizeExpEqBoundaryElementNodesDoF;
+	}
+	
+	/** @param iSizeBoundaryAndInternalDIV The number of equations.*/
+	private void setiSizeBoundaryAndInternalDIV(int iSizeBoundaryAndInternalDIV) {
+		this.iSizeBoundaryAndInternalDIV = iSizeBoundaryAndInternalDIV;
+	}
+	
+	/** @return The matrix iSizeEqBoundaryDoF.*/
+	public int getiSizeEqBoundaryDoF() {
+		return iSizeEqBoundaryDoF;
+	}
+	
+	/** @return The matrix iSizeEqInternalDoF.*/
+	public int getiSizeEqInternalDoF() {
+		return iSizeEqInternalDoF;
+	}
+	
+	/** @return The matrix iSizeExpEqBoundaryElementNodesDoF.*/
+	public int getiSizeExpEqBoundaryElementNodesDoF() {
+		return iSizeExpEqBoundaryElementNodesDoF;
+	}
+
+	/** @return The matrix iSizeBoundaryAndInternalDIV.*/
+	public int getiSizeBoundaryAndInternalDIV() {
+		return iSizeBoundaryAndInternalDIV;
 	}
 
 	/** {@inheritDoc} */

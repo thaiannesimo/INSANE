@@ -114,28 +114,93 @@ public class Kelvin2DPlaneStrain extends Kelvin2D {
 	}
 	
 	/** {@inheritDoc} */
+	public IMatrix getVKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
+
+		double dNu = getPoissonCoefficient(matValues);
+		double dE = getYoungModulus(matValues);
+		double dG	= dE / (2.0 * (1.0 + dNu));
+
+		IVector vDrDx = new IVector(2); // rDirectionCos vDrDx
+		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
+
+		// auxiliary constants							
+		double c1 = dG / (2.0 * Math.PI * (1.0 - dNu) * dR * dR);
+		double c2 = 1.0 - 2.0 * dNu;
+		
+		double r1 = vDrDx.getVector()[0];
+		double r2 = vDrDx.getVector()[1];
+		double r1r1 = r1 * r1;
+		double r2r2 = r2 * r2;
+
+		// computation of the V_ijkl
+		IMatrix statVijkl = new IMatrix(3, 3);
+
+		statVijkl.getMatrix()[0][0] = c1 * (c2 + 8 * dNu * r1r1 - 8 * r1r1 * r1r1 + 2 * (r1r1 + c2 * r1r1));
+		statVijkl.getMatrix()[0][1] = c1 * (-8 * r1r1 * r2r2 + 2 * (r1r1 + c2 * r2r2) - c2);
+		statVijkl.getMatrix()[0][2] = c1 * (2 * c2 * r1 * r2 + 4 * dNu * r1 * r2 - 8 * r1r1 * r1 * r2);
+
+		statVijkl.getMatrix()[1][0] = c1 * (-8 * r1r1 * r2r2 + 2 * (c2 * r1r1 + r2r2) - c2);
+		statVijkl.getMatrix()[1][1] = c1 * (c2 + 8 * dNu * r2r2 - 8 * r2r2 * r2r2 + 2 * (r2r2 + c2 * r2r2));	
+		statVijkl.getMatrix()[1][2] = c1 * (2 * c2 * r1 * r2 + 4 * dNu * r1 * r2 - 8 * r2r2 * r1 * r2);
+
+		statVijkl.getMatrix()[2][0] = c1 * (2 * r1 * r2 + 4 * dNu * r1 * r2 - 8 * r1r1 * r1 * r2);
+		statVijkl.getMatrix()[2][1] = c1 * (2 * r1 * r2 + 4 * dNu * r1 * r2 - 8 * r2r2 * r1 * r2);
+		statVijkl.getMatrix()[2][2] = c1 * (c2 - 8 * r1r1 * r2r2 + 2 * dNu * (r1r1 + r2r2));
+
+		return statVijkl;
+	}
+	
+	/** {@inheritDoc} */
 	public IMatrix getNonLinearFreeTermHe(HashMap<String, Double> matValues) {
 
 		double dNu = getPoissonCoefficient(matValues);
 		
 		// auxiliary constants
 		double c17 = 1.0 / (8.0 * (1.0 - dNu));
-		double c18 = 0.5 * (3.0 - 4.0 * dNu);
+		double c18 = 3.0 - 4.0 * dNu;
 
 		// computation of the He_ijkl
 		IMatrix statHeijkl = new IMatrix(3, 3);
 
-		statHeijkl.getMatrix()[0][0]  = -c17 * (-1.0 + 2.0 * c18);
-		statHeijkl.getMatrix()[0][1]  = c17;
+		statHeijkl.getMatrix()[0][0]  = c17 * (-1.0 + 2.0 * c18);
+		statHeijkl.getMatrix()[0][1]  = -c17;
 		statHeijkl.getMatrix()[0][2]  = 0;	
 		statHeijkl.getMatrix()[1][0]  = statHeijkl.getElement(0, 1);
 		statHeijkl.getMatrix()[1][1]  = statHeijkl.getElement(0, 0);
 		statHeijkl.getMatrix()[1][2]  = 0;	
 		statHeijkl.getMatrix()[2][0]  = 0;	
 		statHeijkl.getMatrix()[2][1]  = 0;
-		statHeijkl.getMatrix()[2][2]  = -c17 * c18;
+		statHeijkl.getMatrix()[2][2]  = c17 * c18;
 
 		return statHeijkl;
 	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getNonLinearFreeTermH(HashMap<String, Double> matValues) {
 
+		double dNu = getPoissonCoefficient(matValues);
+		double dE = getYoungModulus(matValues);
+		double dG	= dE / (2.0 * (1.0 + dNu));
+		
+		// auxiliary constants
+		double c1 = -dG / (4.0 * (1.0 - dNu));
+		double c2 = 1.0 - 4.0 * dNu;
+
+		// computation of the H_ijkl
+		IMatrix statHijkl = new IMatrix(3, 3);
+
+		statHijkl.getMatrix()[0][0]  = c1 * (2 + c2);
+		statHijkl.getMatrix()[0][1]  = c1 * c2;
+		statHijkl.getMatrix()[0][2]  = 0;	
+		statHijkl.getMatrix()[1][0]  = statHijkl.getElement(0, 1);
+		statHijkl.getMatrix()[1][1]  = statHijkl.getElement(0, 0);
+		statHijkl.getMatrix()[1][2]  = 0;	
+		statHijkl.getMatrix()[2][0]  = 0;	
+		statHijkl.getMatrix()[2][1]  = 0;
+		statHijkl.getMatrix()[2][2]  = c1;
+
+		return statHijkl;	
+
+	}
+	
 }

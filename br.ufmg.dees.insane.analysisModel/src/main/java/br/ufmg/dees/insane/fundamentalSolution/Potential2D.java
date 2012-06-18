@@ -123,22 +123,35 @@ public class Potential2D implements FundamentalSolution {
 
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public IMatrix getRKernel(IPoint3d nodeP, IPoint3d nodeQ,
 			HashMap<String, Double> matValues) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public IMatrix getVeKernel(IPoint3d nodeP, IPoint3d nodeQ,
 			HashMap<String, Double> matValues) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public IMatrix getNonLinearFreeTermHe(HashMap<String, Double> matValues) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getVKernel(IPoint3d nodeP, IPoint3d nodeQ,
+			HashMap<String, Double> matValues) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getNonLinearFreeTermH(HashMap<String, Double> matValues) {
 		// TODO Auto-generated method stub
 		return null;
 	}
