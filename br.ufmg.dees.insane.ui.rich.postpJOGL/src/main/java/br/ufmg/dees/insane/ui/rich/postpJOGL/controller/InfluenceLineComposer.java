@@ -106,60 +106,85 @@ public class InfluenceLineComposer implements Composable {
 	 */
 	private void influenceLineCompose() {
 		diagramDraw = new ArrayList<Draw>();
-		ISequence influenceLine = new ISequence();
-		
-		double xs = 2.0;
+				
+		String element = "1";
+		double xs = 1.0;
 		double ys = 0.0;
 		
 		String key = influenceLineVisualizable.getKeyValues().get(0);
 		
-		for(int i =0;i<postpModel.getModelList().size();i++){
-			StepPostp step = (StepPostp)postpModel.getModelList().get(i);
-					
+		ISequence[] influenceLine = null;
+		StepPostp stepAux = (StepPostp) postpModel.getModelList().get(0);
+		influenceLine = new ISequence[stepAux.getModel().getSolidList().size()];
+		for(int i=0;i<influenceLine.length;i++){
+			influenceLine[i] = new ISequence();
+		}
+		
+		for (int i = 0; i < postpModel.getModelList().size(); i++) {
+			StepPostp step = (StepPostp) postpModel.getModelList().get(i);
+
+			String elm = (String) step.getModel().getValue("CurrentPath-Element");
+			double x = (Double) step.getModel().getValue("CurrentPath-LoadingCoord");
+			
 			LinkedList<PlanarSubdivision> solids = step.getModel().getSolidList();
-			Iterator<PlanarSubdivision> it = solids.iterator();
-			while (it.hasNext()) {
-				PlanarSubdivision solid = it.next();
-				Vertex vi = solid.getVertexList().getFirst();
-				Vertex vf = solid.getVertexList().getLast();
-				ISequence diagram = ((ISequence) solid.getValue(key));
-				
-				
-				ArrayList<Loading> loadings = ((ArrayList)step.getModel().getValues().get("LoadingList"));
-				Loading loading = loadings.get(0);
-				DomainPontualLoad pL = (DomainPontualLoad)loading.getDomainLoad(solid.getId(), loading.getId());
-				
-				double x = ((PointLoad)pL.getList().get(0)).getCoord().getX();
-				
-				for(int j=0;j<diagram.getPointsList().size();j++){
-					IPoint3d p = diagram.getPointsList().get(j);
-					System.out.println(p.getX());
-					if(Math.abs(p.getX()-xs)<0.0001){
-						ys = p.getY();
-						IPoint3d newP = new IPoint3d(x,ys,0.0);
-						influenceLine.add(newP);
-					}
+			PlanarSubdivision currentSolid = this.getSolid(solids, element);
+			ISequence diagram = ((ISequence) currentSolid.getValue(key));
+			
+			PlanarSubdivision solidAux = this.getSolid(solids, elm);
+			int index = step.getModel().getSolidList().indexOf(solidAux);
+			
+			for (int j = 0; j < diagram.getPointsList().size(); j++) {
+				IPoint3d p = diagram.getPointsList().get(j);
+				if (Math.abs(p.getX() - xs) < 0.0001) {
+					ys = p.getY();
+					IPoint3d newP = new IPoint3d(x, ys, 0.0);
+					
+					influenceLine[index].add(newP);
 				}
-				
-				Color color = influenceLineVisualizable.getColorsMap().get(key);
-				DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) influenceLine.getPointsList(), vi.getCoords(), vf.getCoords(), this.view);
-				draw.setWidth(influenceLineVisualizable.getWidth());
-				draw.setColor(color);
-				draw.setLineOnOff(influenceLineVisualizable.isLineOn());
-				draw.setFillOnOff(influenceLineVisualizable.isFillOn());
-				draw.setPixelSize(influenceLineVisualizable.getDiagramSize());
-				draw.setRepresents(influenceLine);
-				double maxAbsValue = 0.0;
-				if (!key.equals("DeformedShape")) {
-					maxAbsValue = findMaxAbsValue2(key);
-				}
-				draw.setFactor(maxAbsValue);
-				draw.setRotationMatrix((IMatrix) solid.getValue("RotationMatrix"));
-				diagramDraw.add(draw);
 			}
 		}
-	}
 
+		Iterator<PlanarSubdivision> it = stepAux.getModel().getSolidList().iterator();
+		int cont = 0;
+		while (it.hasNext()) {
+			PlanarSubdivision solid = it.next();
+			Vertex vi = solid.getVertexList().getFirst();
+			Vertex vf = solid.getVertexList().getLast();
+			
+			Color color = influenceLineVisualizable.getColorsMap().get(key);
+			DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) influenceLine[cont].getPointsList(), vi.getCoords(), vf.getCoords(), this.view);
+			draw.setWidth(influenceLineVisualizable.getWidth());
+			draw.setColor(color);
+			draw.setLineOnOff(influenceLineVisualizable.isLineOn());
+			draw.setFillOnOff(influenceLineVisualizable.isFillOn());
+			draw.setPixelSize(influenceLineVisualizable.getDiagramSize());
+			draw.setRepresents(influenceLine);
+			double maxAbsValue = 0.0;
+			if (!key.equals("DeformedShape")) {
+				maxAbsValue = findMaxAbsValue2(key);
+			}
+			draw.setFactor(maxAbsValue);
+			draw.setRotationMatrix((IMatrix) solid.getValue("RotationMatrix"));
+			diagramDraw.add(draw);
+			cont++;
+		}
+		
+		
+	}
+			
+	
+	private PlanarSubdivision getSolid(LinkedList<PlanarSubdivision> solids, String label){
+		PlanarSubdivision aux = null;
+		for(int i=0;i<solids.size();i++){
+			PlanarSubdivision s = solids.get(i);
+			if(s.getId().equals(label)){
+				aux = s;
+				break;
+			}
+		}
+		return aux;
+	}
+	
 	/**
 	 * Find min and max of a specified diagram.
 	 * @param key The label of the value of the diagram.

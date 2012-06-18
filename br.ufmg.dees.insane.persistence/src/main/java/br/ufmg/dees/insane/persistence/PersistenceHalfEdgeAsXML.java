@@ -284,9 +284,9 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 			// Read "<Solution ...>"
 			OMElement solElement = root.getFirstChildWithName(new QName(ns, "Solution"));
 			if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("SteadyState")) {
-				heModel.setValue("Solution", "InfluenceLine");
-			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("InfluenceLine")) {
 				heModel.setValue("Solution", "SteadyState");
+			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("InfluenceLine")) {
+				heModel.setValue("Solution", "InfluenceLine");
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("StaticEquilibriumPath")) {
 				heModel.setValue("Solution", "StaticEquilibriumPath");
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModalVibration")) {
@@ -338,6 +338,17 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 				heModel.setValue("FinalLoadFactor", Double.parseDouble(text));
 			}
 
+			
+			// Read "<CurrentPath ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "CurrentPath"));
+			if (!(xmlElement == null)) {
+				String aux = xmlElement.getAttributeValue(new QName(null, "elmLabel"));
+				heModel.setValue("CurrentPath-Element", aux.trim());
+				aux = xmlElement.getAttributeValue(new QName(null, "loadingCoord"));
+				heModel.setValue("CurrentPath-LoadingCoord", Double.parseDouble(aux.trim()));
+			}
+			
+			
 			// Read "<Step ...>"
 			OMElement stepElement = solElement.getFirstChildWithName(new QName(ns, "Step"));
 			if (!(stepElement == null)) {

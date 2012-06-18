@@ -106,6 +106,7 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GeneralSettingsCommand
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GenerateReportCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.GraphicCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.HideSelectionCommand;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.InfluenceLineSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.InformationCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ListDataCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.MeshStateOnCommand;
@@ -175,6 +176,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 //	private final Command vectorsResultsNodalsCmd = new VectorResultsNodalsCommand(this);
 //	private final Command elementsPlotContoursCmd = new ElementsContourSelectionCommand(this);
 	private final Command diagramCmd = new DiagramSelectionCommand(this);
+	private final Command influenceLineCmd = new InfluenceLineSelectionCommand(this);
 	private final Command discontinuosElementsPlotContoursCmd = new DiscontinuosElementsContourSelectionCommand(this);
 //	private final Command eigevaluesElementsCmd = new EigenvaluesElementsCommand(this);
 //	private final Command vectorsResultsElementssCmd = new VectorResultsElementsCommand(this);
@@ -401,6 +403,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 //	private static CmdButton elementsTensorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TensorElement.gif")));
 	private static CmdButton elementsDiscontinuousResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressDicon.gif")));
 	private static CmdButton diagramResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Form.gif")));
+	private static CmdButton influenceLineResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Form.gif")));
 	private static CmdButton meshStateButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MeshState.gif")));
 	private static CmdButton meshStateScaleButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
 	private static CmdButton graphButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/graph.gif")));
@@ -1126,10 +1129,17 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 
 		resultsToolBar.add(diagramResultsButton);
 		setDimensionButtons(diagramResultsButton);
-		diagramResultsButton.setToolTipText("Discontinuous Results");
+		diagramResultsButton.setToolTipText("Diagrams");
 		diagramResultsButton.setCommand(diagramCmd);
 		diagramResultsButton.removeListeners();
 		diagramResultsButton.addActionListener(this);
+		
+		resultsToolBar.add(influenceLineResultsButton);
+		setDimensionButtons(influenceLineResultsButton);
+		influenceLineResultsButton.setToolTipText("Influence Line");
+		influenceLineResultsButton.setCommand(influenceLineCmd);
+		influenceLineResultsButton.removeListeners();
+		influenceLineResultsButton.addActionListener(this);
 
 		resultsToolBar.add(meshStateButton);
 		setDimensionButtons(meshStateButton);

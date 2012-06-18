@@ -410,8 +410,8 @@ public class DiagramSelectionDialog extends JDialog {
 			intFrame.toFront();
 
 			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
-//			DiagramVisualizable visualizable = this.state.getDiagramViewState();
-			InfluenceLineVisualizable visualizable = this.state.getInfluenceLineViewState();
+			DiagramVisualizable visualizable = this.state.getDiagramViewState();
+//			InfluenceLineVisualizable visualizable = this.state.getInfluenceLineViewState();
 			
 			visualizable.setKeyValues(((InnerListModel) selectedValuesList.getModel()).toList(((InnerListModel) selectedValuesList.getModel()).getStrings()));
 			visualizable.setDiagramSize(pixelSize);
@@ -421,9 +421,9 @@ public class DiagramSelectionDialog extends JDialog {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 		} else {
 			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
-//			DiagramVisualizable visualizable = this.state.getDiagramViewState();
+			DiagramVisualizable visualizable = this.state.getDiagramViewState();
 			
-			InfluenceLineVisualizable visualizable = this.state.getInfluenceLineViewState();
+//			InfluenceLineVisualizable visualizable = this.state.getInfluenceLineViewState();
 			
 			visualizable.setKeyValues(((InnerListModel) selectedValuesList.getModel()).toList(((InnerListModel) selectedValuesList.getModel()).getStrings()));
 			visualizable.setDiagramSize(pixelSize);

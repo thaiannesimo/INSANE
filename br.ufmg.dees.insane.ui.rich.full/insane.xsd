@@ -23,6 +23,7 @@
 					<xs:element minOccurs="0" ref="Increment"/>
 					<xs:element minOccurs="0" ref="LoadingPath"/>
 					<xs:element minOccurs="0" ref="ElementSectionsList"/>
+					<xs:element minOccurs="0" ref="CurrentPath"/>
 					<xs:element minOccurs="0" ref="ElementSections"/>
 					<xs:element minOccurs="0" ref="PositionSections"/>
 	                <xs:element minOccurs="0" ref="NumMaxSteps"/>
@@ -76,6 +77,13 @@
 			        <xs:element minOccurs="0" ref="PositionSections"/>	
 	            </xs:all>
 	            <xs:attribute name="elmLabel" type="xs:string" use="required"/>
+	        </xs:complexType>
+	    </xs:element>
+	    
+	    <xs:element name="CurrentPath">
+	    	<xs:complexType>
+	         	<xs:attribute name="elmLabel" type="xs:string" use="required"/>
+	            <xs:attribute name="loadingCoord" type="xs:double" use="required"/>
 	        </xs:complexType>
 	    </xs:element>
 		

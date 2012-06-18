@@ -26,10 +26,9 @@
 package br.ufmg.dees.insane.solution;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Observer;
-
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class representing a Linear Solver.
@@ -48,7 +47,10 @@ public class InfluenceLine extends SteadyState implements Observer, Serializable
 	private double increment; 
 	
 	/** Secoes adicionais para o calculo da carga incrementalem que se deseja obter a linha de influencia*/
-	private HashMap<String,double[]> sectionsMap = new HashMap<String,double[]>();
+	private HashMap<String, double[]> sectionsMap = new HashMap<String, double[]>();
+	
+	private ArrayList<String> elmKeys = new ArrayList<String>();
+	private ArrayList<Double> section = new ArrayList<Double>();
 
 	public InfluenceLine() {
 
@@ -77,5 +79,23 @@ public class InfluenceLine extends SteadyState implements Observer, Serializable
 	public void setSectionsMap(HashMap<String, double[]> sectionsMap) {
 		this.sectionsMap = sectionsMap;
 	}
+
+	public ArrayList<String> getElmKeys() {
+		return elmKeys;
+	}
+
+	public void setKeys(ArrayList<String> keys) {
+		this.elmKeys = keys;
+	}
+
+	public ArrayList<Double> getSection() {
+		return section;
+	}
+
+	public void setSection(ArrayList<Double> section) {
+		this.section = section;
+	}
+
+	
 	
 }

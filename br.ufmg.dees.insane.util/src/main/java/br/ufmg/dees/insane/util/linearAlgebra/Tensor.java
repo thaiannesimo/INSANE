@@ -36,11 +36,11 @@ import java.io.Serializable;
  *       [ t21 t22 t23 ]<P>
  *       [ t31 t32 t33 ]<P>
  *<P>
- * Third order: Tijkl <P>
+ * Third order: Tijk <P>
  *<P>
- *       [ t1111 t1112 t1113 | t1211 t1212 t1213 | t1311 t1312 t1313 ] <P>
- *       [ t1121 t1122 t1123 | t1221 t1222 t1223 | t1321 t1322 t1323 ] <P>
- *       [ t1131 t1132 t1133 | t1231 t1232 t1233 | t1331 t1332 t1333 ] <P>
+ *       [ t111 t112 t113 | t211 t212 t213 | t311 t312 t313 ] <P>
+ *       [ t121 t122 t123 | t221 t222 t223 | t321 t322 t323 ] <P>
+ *       [ t131 t132 t133 | t231 t232 t233 | t331 t332 t333 ] <P>
  *<P>
  * Fourth order: Tijkl <P>
  *<P>
@@ -178,27 +178,6 @@ public class Tensor implements Serializable {
 		}
 		return m;
 	}
-	
-//	/**
-//	 * Returns the scalar product of a fourth order tensor with another one of second order, resulting in a second order tensor.
-//	 * @param m2 The second third order tensor.
-//	 * @return the second order tensor.
-//	 */
-//	public Tensor ijklDOTkl(Tensor m2) {
-//		Tensor m = new Tensor(2);
-//		for (int a = 0; a < 3; a++) {
-//			for (int b = 0; b < 3; b++) {
-//				double aux = 0.0;
-//				for (int c = 0; c < 3; c++) {
-//					for (int d = 0; d < 3; d++) {
-//						aux = aux + this.getElement(3 * a + c, 3 * b + d) * m2.getElement(c, d);
-//					}
-//				}
-//				m.setElement(a, b, aux);
-//			}
-//		}
-//		return m;
-//	}
 	
 	/**
 	 * Returns the scalar product of a fourth order tensor with another one of second order, resulting in a second order tensor.

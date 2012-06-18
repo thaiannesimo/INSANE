@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.Observable;
 import java.util.Observer;
+import java.util.Set;
 import java.util.StringTokenizer;
 
 import javanet.staxutils.StaxUtilsXMLOutputFactory;
@@ -5856,10 +5857,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	/**
 	 * This method fill the loadings.
 	 * 
-	 * @param fileName
-	 *            the with data.
-	 * @throws Exception
-	 *             The exception.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
 	 */
 	@SuppressWarnings("unchecked")
 	public void fillInfluenceLineLoadingsFromFile(String fileName) throws Exception {
@@ -5923,6 +5922,9 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							load.addPointLoad(e, pL);
 							model.add(load);
 
+							((InfluenceLine) solution).getElmKeys().add(e.getLabel());
+							((InfluenceLine) solution).getSection().add( pL.getCoord().getX());
+							
 							secCont++;
 							cont++;
 
@@ -5944,6 +5946,9 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 				load.addPointLoad(e, pL);
 				model.add(load);
+				
+				((InfluenceLine) solution).getElmKeys().add(e.getLabel());
+				((InfluenceLine) solution).getSection().add( pL.getCoord().getX());
 
 				cont++;
 			}
@@ -7155,6 +7160,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		fillFileFromLoadings();
 	}
 
+	
+	static int icont=0;
 	/**
 	 * This Method fill a xml file with solution data.
 	 */
@@ -7174,6 +7181,75 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 			elmSolution.addAttribute("class", "" + solution.getClass().getSimpleName(), null);
 			root.addChild(elmSolution);
 
+			if (solution instanceof InfluenceLine) {
+				
+				// Creating element "Increment"
+				OMElement elmIncrement = fac.createOMElement("Increment", "http://www.dees.ufmg.br", null);
+				elmIncrement.addChild(fac.createOMText(String.valueOf(((InfluenceLine) solution).getIncrement())));
+				elmSolution.addChild(elmIncrement);
+
+				// Creating elements "LoadingPath"
+				OMElement elmLoadingPath = fac.createOMElement("LoadingPath", "http://www.dees.ufmg.br", null);
+				String[] loadingPath = ((InfluenceLine) solution).getLoadingPath();
+				for (int i = 0; i < loadingPath.length; i++) {
+					elmLoadingPath.addChild(fac.createOMText(loadingPath[i]));
+					if (i != loadingPath.length - 1) {
+						elmLoadingPath.addChild(fac.createOMText(" "));
+					}
+				}
+				elmSolution.addChild(elmLoadingPath);
+
+				// Creating elements "ElementSectionsList"
+				OMElement elmSectionsList = fac.createOMElement("ElementSectionsList", "http://www.dees.ufmg.br", null);
+
+				// Creating elements "ElementSections"
+				HashMap<String, double[]> sectionsMap = ((InfluenceLine) solution).getSectionsMap();
+				
+				Set<String> keysSet = sectionsMap.keySet();
+				
+				//String[] keys = (String[])keysSet.toArray();
+				Iterator it = keysSet.iterator();
+				while(it.hasNext()){
+					String key = (String)it.next();
+					double[] sections = sectionsMap.get(key);
+
+					OMElement elmSections = fac.createOMElement("ElementSections", "http://www.dees.ufmg.br", null);
+					elmSections.addAttribute("elmLabel", "" + key, null);
+
+					OMElement elmPositionSections = fac.createOMElement("PositionSections", "http://www.dees.ufmg.br", null);
+					for (int j = 0; j < sections.length; j++) {
+						elmPositionSections.addChild(fac.createOMText(sections[j] + ""));
+						if (j != sections.length - 1) {
+							elmPositionSections.addChild(fac.createOMText(" "));
+						}
+					}
+					elmSections.addChild(elmPositionSections);
+
+					elmSectionsList.addChild(elmSections);
+				}
+				
+				elmSolution.addChild(elmSectionsList);
+
+				// Creating element "Solution"
+				OMElement elmCurrentPath = fac.createOMElement("CurrentPath", "http://www.dees.ufmg.br", null);
+				elmCurrentPath.addAttribute("elmLabel", "" + ((InfluenceLine) solution).getElmKeys().get(icont), null);
+				elmCurrentPath.addAttribute("loadingCoord", "" + ((InfluenceLine) solution).getSection().get(icont), null);
+
+				elmSolution.addChild(elmCurrentPath);
+
+				icont++;
+
+				
+				
+				
+				
+				
+			}
+			
+				
+
+				// Creating element "StepNumber"
+			
 			if (solution instanceof StaticEquilibriumPath) {
 
 				// Creating element "NumMaxSteps"
