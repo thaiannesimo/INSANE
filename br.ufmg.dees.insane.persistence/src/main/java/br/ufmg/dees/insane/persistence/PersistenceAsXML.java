@@ -101,6 +101,7 @@ import br.ufmg.dees.insane.analysisModel.PolarPlaneStressMicroplane;
 import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlaneShell;
 import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysisModel.Solid;
+import br.ufmg.dees.insane.analysisModel.SolidMfree;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStrain;
@@ -230,6 +231,7 @@ import br.ufmg.dees.insane.model.femModel.element.Bar;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.element.Hexahedral;
+import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
@@ -303,6 +305,7 @@ import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MlsShape2D;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MlsShape2DShifted;
+import br.ufmg.dees.insane.model.mfreeModel.shape.MlsShape3DShifted;
 import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.BellShapedFunctionDirection;
 import br.ufmg.dees.insane.model.xfemModel.crackGrowthDirectionLaw.CrackGrowthDirectionLaw;
@@ -350,6 +353,7 @@ import br.ufmg.dees.insane.solution.iterativeStrategy.GeneralizedDisplacementCon
 import br.ufmg.dees.insane.solution.iterativeStrategy.InitialOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativeStrategy.LoadControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.MfreeDisplacementControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.OrthogonalResidueControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.UpdateOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.WorkControl;
@@ -832,6 +836,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							is = new UpdateOrthogonalArcLengthControl();
 						} else if (isClass.equals("DisplacementControl")) {
 							is = new DisplacementControl();
+						} else if (isClass.equals("MfreeDisplacementControl")) {
+							is = new MfreeDisplacementControl();
 						} else if (isClass.equals("GeneralizedDisplacementControl")) {
 							is = new GeneralizedDisplacementControl();
 						} else if (isClass.equals("LoadControl")) {
@@ -1131,8 +1137,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							if (text.equals("EFG")) {
 								int domain = 2;
 								int degree = 1;
-								boolean lagrange = false; // default type is
-															// Pascal
+								boolean lagrange = false; // default type is Pascal
 								boolean shifted = false; // default no shift
 								double alphaS = 2;
 								// Read Domain dimension
@@ -1182,6 +1187,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									} else {
 										mfs = new MlsShape2D(degree, lagrange);
 									}
+								} else if (domain == 3) {
+									mfs = new MlsShape3DShifted(degree, lagrange);
 								}
 								((MfreeModel) model).setMfreeShape(mfs);
 							}
@@ -1586,6 +1593,11 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				} else if (text.equals("Solid")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new Solid();
+						model.add(globAnl);
+					}
+				} else if (text.equals("SolidMfree")) {
+					if (model.getAnalysisModel(text) == null) {
+						globAnl = new SolidMfree();
 						model.add(globAnl);
 					}
 				} else if (text.equals("ReissnerMindlinPlaneShell")) {
@@ -4307,7 +4319,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							elm = new Quadrilateral();
 							elm.setShape(model.getShape("Q8"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8QP1") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8QP1") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8QP1")) {
 							if (model.getShape("Q8QP1") == null) {
 								shp = new Q8QP1();
@@ -4625,6 +4636,15 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							elm = new Hexahedral();
 							elm.setShape(model.getShape("H8"));
 							elm.setMyProblemDriver(model.getProblemDriver());
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.HexahedralCell.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H8")) {
+							if (model.getShape("H8") == null) {
+								shp = new H8();
+								model.add(shp);
+							}
+							elm = new HexahedralCell();
+							elm.setShape(model.getShape("H8"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+							elm.setMfreeShape(((MfreeModel) model).getMfreeShape());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H20") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H20")) {
 							if (model.getShape("H20") == null) {
 								shp = new H20();
@@ -5293,6 +5313,11 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									anl = new Solid();
 									model.add(anl);
 								}
+							} else if (text.equals("SolidMfree")) {
+								if (model.getAnalysisModel(text) == null) {
+									anl = new SolidMfree();
+									model.add(anl);
+								}
 							} else if (text.equals("Line_1D")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new Line_1D();
@@ -5473,7 +5498,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						} // end of Read "<TractionPrescribed>"
 						
 						
-						if ((model instanceof MfreeModel) && (elm instanceof QuadrilateralCell)) {
+						if ((model instanceof MfreeModel) && (elm instanceof QuadrilateralCell || elm instanceof HexahedralCell)) {
 							((MfreeModel) model).addMfreeElement(elm);
 						} else {
 							model.add(elm);

@@ -31,7 +31,6 @@ import java.util.ListIterator;
 import java.util.Map;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Lagrange2d;
 import br.ufmg.dees.insane.model.mfreeModel.basis.LegendreSerendipity2d;
 import br.ufmg.dees.insane.model.mfreeModel.basis.LegendreTensorial2d;

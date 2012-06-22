@@ -30,6 +30,7 @@ import java.util.ListIterator;
 import java.util.Map;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -239,7 +240,7 @@ public class MfreeAssembler extends FemAssembler {
 		int[] equations = new int[e.getNumberOfDegreesOfFreedom()];
 		// If Element is a cell, loop over element's support domain.
 		// Otherwise, loop over element's incidence.
-		if (e instanceof QuadrilateralCell) {
+		if (e instanceof QuadrilateralCell || e instanceof HexahedralCell) {
 			MfreeNode node;
 			Iterator<MfreeNode> nodes = e.getSupportDomain().iterator();
 			int i = 0;

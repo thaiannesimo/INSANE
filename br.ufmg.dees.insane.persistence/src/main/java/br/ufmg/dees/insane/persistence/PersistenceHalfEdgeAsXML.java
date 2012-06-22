@@ -2852,6 +2852,55 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 							vList.add(verticesMap.get(incidence.get(5)));
 							vList.add(verticesMap.get(incidence.get(4)));
 							createFace(vList, label, solid);
+							
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.HexahedralCell.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Hexahedral.HexahedralCell.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H8")) {
+							solid.setValue("Shape", "H8");
+							for (int i = 0; i < incidence.size(); i++) {
+								Vertex v = verticesMap.get(incidence.get(i));
+								v.getFacesID().add(label);
+							}
+
+							LinkedList<Vertex> vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(4)));
+							vList.add(verticesMap.get(incidence.get(5)));
+							vList.add(verticesMap.get(incidence.get(6)));
+							vList.add(verticesMap.get(incidence.get(7)));
+							createFace(vList, label, solid);
+
+							vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(0)));
+							vList.add(verticesMap.get(incidence.get(3)));
+							vList.add(verticesMap.get(incidence.get(2)));
+							vList.add(verticesMap.get(incidence.get(1)));
+							createFace(vList, label, solid);
+
+							vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(5)));
+							vList.add(verticesMap.get(incidence.get(1))); // 6
+							vList.add(verticesMap.get(incidence.get(2))); // 2
+							vList.add(verticesMap.get(incidence.get(6))); // 1
+							createFace(vList, label, solid);
+
+							vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(0)));
+							vList.add(verticesMap.get(incidence.get(4)));
+							vList.add(verticesMap.get(incidence.get(7)));
+							vList.add(verticesMap.get(incidence.get(3)));
+							createFace(vList, label, solid);
+
+							vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(2)));
+							vList.add(verticesMap.get(incidence.get(3)));
+							vList.add(verticesMap.get(incidence.get(7)));
+							vList.add(verticesMap.get(incidence.get(6)));
+							createFace(vList, label, solid);
+
+							vList = new LinkedList<Vertex>();
+							vList.add(verticesMap.get(incidence.get(0)));
+							vList.add(verticesMap.get(incidence.get(1)));
+							vList.add(verticesMap.get(incidence.get(5)));
+							vList.add(verticesMap.get(incidence.get(4)));
+							createFace(vList, label, solid);
 
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H20") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H20")) {
 							solid.setValue("Shape", "H20");

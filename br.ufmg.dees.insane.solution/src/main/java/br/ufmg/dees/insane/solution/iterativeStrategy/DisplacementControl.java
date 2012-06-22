@@ -135,6 +135,12 @@ public class DisplacementControl implements IterativeStrategy, Serializable {
 		return lambda;
 	}
 
+	/** {@inheritDoc} */
+
+	public void setLambda(double lambda) {
+		this.lambda = lambda;
+	}
+	
 	/**
 	 * @return Returns the nodeControl.
 	 */

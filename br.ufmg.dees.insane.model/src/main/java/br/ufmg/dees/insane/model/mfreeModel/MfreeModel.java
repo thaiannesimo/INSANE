@@ -33,13 +33,13 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
 
@@ -417,7 +417,11 @@ public class MfreeModel extends FemModel {
 			Element cell = jm.next();
 			cell.setGlobalAnalysisModel(getGlobalAnalysisModel());
 //			cell.setSupportDomain(cell.findCellSupportDomain(mfNodes));
-			((QuadrilateralCell) cell).setListOfSegments(listOfSegments);
+			if (getGlobalAnalysisModel().getDominion() == 2) {
+				((QuadrilateralCell) cell).setListOfSegments(listOfSegments);
+			} else {
+				((HexahedralCell) cell).setListOfSegments(listOfSegments);
+			}
 			cell.setSupportDomain(cell.findCellSupportDomain(mfNodes, this.listOfSegments));
 			
 //			cell.init();
@@ -428,8 +432,11 @@ public class MfreeModel extends FemModel {
 //			}
 
 			// Sets the list of coupling elements to this cell
-			((QuadrilateralCell) cell).setCouplingElementsList(getElementsList());
-			
+			if (getGlobalAnalysisModel().getDominion() == 2) {
+				((QuadrilateralCell) cell).setCouplingElementsList(getElementsList());
+			} else {
+				((HexahedralCell) cell).setCouplingElementsList(getElementsList());
+			}
 			// Instead, finds which coupling element is associated to this cell
 			j = getElementsList().listIterator();
 			boolean foundElement;
@@ -445,7 +452,11 @@ public class MfreeModel extends FemModel {
 						foundElement = foundElement && (incidence.get(index * ie).getNode().getLabel().equalsIgnoreCase(cell.getIncidence().get(ie).getNode().getLabel()));
 					}
 					if (foundElement) {
-						((QuadrilateralCell) cell).setCouplingElement(couplingElement);
+						if (getGlobalAnalysisModel().getDominion() == 2) {
+							((QuadrilateralCell) cell).setCouplingElement(couplingElement);
+						} else {
+							((HexahedralCell) cell).setCouplingElement(couplingElement);
+						}
 						count++;
 //						System.out.println("Coupling element " + ((QuadrilateralCell) cell).getCouplingElement().getLabel() + " belongs to cell " + cell.getLabel());
 					} // endif
