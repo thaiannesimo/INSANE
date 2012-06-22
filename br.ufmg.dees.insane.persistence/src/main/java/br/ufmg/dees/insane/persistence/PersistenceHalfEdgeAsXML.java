@@ -2444,7 +2444,11 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 					// read each Element
 					solid = new PlanarSubdivision(label);
 					if (!(elementNode == null) && (elementNode.getLocalName().trim().equals("Element"))) {
-						if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
+						if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q4") || 
+							elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ4") ||
+							elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q4") ||
+							elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Quadrilateral.QuadrilateralCell.Q4") ||
+							elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
 							solid.setValue("Shape", "Q4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
@@ -2461,35 +2465,12 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								v.getFacesID().add(label);
 								vList.add(v);
 							}
-							createFace(vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Quadrilateral.QuadrilateralCell.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CELLQ4")) {
-							solid.setValue("Shape", "Q4");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Quadrilateral.QuadrilateralCell.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CELLQ8")) {
-							solid.setValue("Shape", "Q8");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Quadrilateral.QuadrilateralCell.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CELLQ9")) {
-							solid.setValue("Shape", "Q9");
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							for (int i = 0; i < incidence.size() - 1; i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-								vList.add(v);
-							}
-							createFace(vList, label, solid);						
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8")) {
+							createFace(vList, label, solid);			
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8") ||
+								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8") ||
+								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q8") ||
+								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Quadrilateral.QuadrilateralCell.Q8") ||
+								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8")) {
 							solid.setValue("Shape", "Q8");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
@@ -2534,7 +2515,11 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								vList.add(v);
 							}
 							createFace(vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q9") ||
+								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ9") ||
+								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q9") ||
+								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Quadrilateral.QuadrilateralCell.Q9") ||
+								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9")) {
 							solid.setValue("Shape", "Q9");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size() - 1; i++) {
@@ -2804,56 +2789,10 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								vList.add(v);
 							}
 							createFace(vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H8")) {
-							solid.setValue("Shape", "H8");
-							for (int i = 0; i < incidence.size(); i++) {
-								Vertex v = verticesMap.get(incidence.get(i));
-								v.getFacesID().add(label);
-							}
-
-							LinkedList<Vertex> vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(4)));
-							vList.add(verticesMap.get(incidence.get(5)));
-							vList.add(verticesMap.get(incidence.get(6)));
-							vList.add(verticesMap.get(incidence.get(7)));
-							createFace(vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							createFace(vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(5)));
-							vList.add(verticesMap.get(incidence.get(6)));
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							createFace(vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(4)));
-							vList.add(verticesMap.get(incidence.get(7)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							createFace(vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(2)));
-							vList.add(verticesMap.get(incidence.get(3)));
-							vList.add(verticesMap.get(incidence.get(7)));
-							vList.add(verticesMap.get(incidence.get(6)));
-							createFace(vList, label, solid);
-
-							vList = new LinkedList<Vertex>();
-							vList.add(verticesMap.get(incidence.get(0)));
-							vList.add(verticesMap.get(incidence.get(1)));
-							vList.add(verticesMap.get(incidence.get(5)));
-							vList.add(verticesMap.get(incidence.get(4)));
-							createFace(vList, label, solid);
-							
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.HexahedralCell.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Hexahedral.HexahedralCell.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H8")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H8") || 
+								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.HexahedralCell.H8") || 
+								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Hexahedral.HexahedralCell.H8") || 
+								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H8")) {
 							solid.setValue("Shape", "H8");
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
@@ -2901,8 +2840,11 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 							vList.add(verticesMap.get(incidence.get(5)));
 							vList.add(verticesMap.get(incidence.get(4)));
 							createFace(vList, label, solid);
-
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H20") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H20")) {
+							
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H20") ||
+								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.HexahedralCell.H20") ||
+								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Hexahedral.HexahedralCell.H20") ||
+								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H20")) {
 							solid.setValue("Shape", "H20");
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
