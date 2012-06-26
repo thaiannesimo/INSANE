@@ -46,7 +46,7 @@
                 	<xs:element minOccurs="0" ref="IterationMethod"/>
                 	<xs:element minOccurs="0" ref="NumMaxIterations"/>
                 	<xs:element minOccurs="0" ref="ConvergenceType"/>
-			<xs:element minOccurs="0" ref="EquilibriumType"/>
+					<xs:element minOccurs="0" ref="EquilibriumType"/>
                 	<xs:element minOccurs="0" ref="Tolerance"/>
                 	<xs:element minOccurs="0" ref="IncrementalFactor"/>
                 	<xs:element minOccurs="0" ref="IterationControl"/>
@@ -154,7 +154,6 @@
 		<xs:element name="Precision" type="xs:double"/>
 		<xs:element name="NumberOfModes" type="xs:integer"/>
 		<xs:element name="NaturalFrequencies" type="xs:string"/>
-	    
 	    <xs:element name="StepStartTime" type="xs:double"/>
 	    <xs:element name="StepEndTime" type="xs:double"/>
 	    <xs:element name="EndTime" type="xs:double"/>
@@ -207,7 +206,6 @@
                 <xs:element minOccurs="0" ref="NonLinearConstitutiveModel"/>
 <!-- Meshfree begin -->
                 <xs:element minOccurs="0" ref="MfreeNodeList"/>
-                <!-- xs:element minOccurs="0" ref="MfreeElementList"/-->
                 <xs:element minOccurs="0" ref="InfluenceDomainList"/>
                 <xs:element minOccurs="0" ref="MeshFree"/>
 <!-- Meshfree end -->
@@ -364,7 +362,6 @@
 				<xs:element minOccurs="0" ref="FractureEnergy"/>
 				<xs:element minOccurs="0" ref="TensileStrength"/>
 				<xs:element minOccurs="0" ref="InitialCrackShearStiffness"/>
-				
 				<xs:element minOccurs="0" ref="at"/>
 				<xs:element minOccurs="0" ref="bt"/>
 				<xs:element minOccurs="0" ref="kat"/>
@@ -381,9 +378,9 @@
 				<xs:element minOccurs="0" ref="cc"/>
 				<xs:element minOccurs="0" ref="btht"/>
 				<xs:element minOccurs="0" ref="bthc"/>
-				
-				<xs:element minOccurs="0" ref="ThermoForceDamageLaw"/>
 				<xs:element minOccurs="0" ref="Kr"/>
+				<xs:element minOccurs="0" ref="ThermoForceDamageLaw"/>
+				<xs:element minOccurs="0" ref="IFIDamageLaw"/>
 				<xs:element minOccurs="0" ref="SimoJuDamageLaw"/>
 				<xs:element minOccurs="0" ref="JuDamageLaw"/>
 				<xs:element minOccurs="0" ref="MazarsLemaitreDamageLaw"/>
@@ -523,6 +520,15 @@
 	</xs:element>
 	
 	<xs:element name="Kr" type="xs:double"/>
+	
+		<xs:element name="IFIDamageLaw">
+	    <xs:complexType>
+			    <xs:all>
+	                <xs:element minOccurs="0" ref="DamageLawVariables"/>
+	            </xs:all>
+	        <xs:attribute name="class" type="xs:NCName" use="required"/>
+	    </xs:complexType>
+	</xs:element>
 	
 	<xs:element name="SimoJuDamageLaw">
 	    <xs:complexType>

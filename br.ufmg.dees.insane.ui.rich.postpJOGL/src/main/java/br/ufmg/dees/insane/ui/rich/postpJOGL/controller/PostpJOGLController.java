@@ -236,13 +236,6 @@ public class PostpJOGLController extends ControllerJOGL {
 
 	/** {@inheritDoc} */
 	@Override
-	public boolean contains(IPoint3d arg0) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public synchronized void display(GLAutoDrawable drawable) {
 		boolean temp = true; 
 		boolean reset = false;
@@ -330,6 +323,13 @@ public class PostpJOGLController extends ControllerJOGL {
 		return limits;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public boolean contains(IPoint3d arg0) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public Object get(Point2D arg0) {

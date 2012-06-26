@@ -1107,7 +1107,6 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 * @return iv The IVector containing the internal variables in a provided point
 	 */
 	public IVector getPointInternalVariables(double[] a) {
-		System.out.println("getPointInternalVariables(double[" + a[0] + "," + a[1] + "]) called for element # " + this.getLabel());
 		IMatrix c = this.getCartesianNodalCoordsMatrix();
 		IVector displ = new IVector(this.getStateVariables());
 		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, c), c);

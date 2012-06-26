@@ -63,12 +63,12 @@ public class InfluenceLineVisualizable implements Visualizable, Serializable {
 	 * The class constructor.
 	 */
 	public InfluenceLineVisualizable() {
-		colorsMap.put("DIAGRAM_Nx", new Color(102, 255, 255));
-		colorsMap.put("DIAGRAM_Vy", new Color(255, 153, 0));
-		colorsMap.put("DIAGRAM_Vz", new Color(204, 0, 204));
-		colorsMap.put("DIAGRAM_Tx", new Color(255, 255, 0));
-		colorsMap.put("DIAGRAM_My", new Color(0, 204, 0));
-		colorsMap.put("DIAGRAM_Mz", new Color(0, 153, 255));
+		colorsMap.put("DIAGRAM_Nx", new Color(102, 100, 255));
+		colorsMap.put("DIAGRAM_Vy", new Color(100, 153, 0));
+		colorsMap.put("DIAGRAM_Vz", new Color(204, 0, 100));
+		colorsMap.put("DIAGRAM_Tx", new Color(145, 255, 0));
+		colorsMap.put("DIAGRAM_My", new Color(0, 204, 100));
+		colorsMap.put("DIAGRAM_Mz", new Color(0, 50, 255));
 
 		colorsMap.put("DIAGRAM_Dx", new Color(0, 153, 153));
 		colorsMap.put("DIAGRAM_Dy", new Color(255, 51, 0));

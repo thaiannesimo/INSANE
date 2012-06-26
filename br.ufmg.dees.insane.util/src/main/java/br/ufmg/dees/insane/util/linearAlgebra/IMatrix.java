@@ -590,12 +590,6 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 		det = det * lu.getElement(n, n);
-//		if (Math.abs(det) <= 2.22045e-16) {
-//			System.out.println(" *** Det(" + det + ") <= 2.22045e-16 em lud A(" + this.numRow + "x" + this.numCol + ")");
-//		}
-		if (Math.abs(det) <= 1.0e-8) {
-			System.out.println(" *** Det(" + det + ") < 1e-8 em lud A(" + this.numRow + "x" + this.numCol + ")");
-		}
 	}
 
 	/**
@@ -1442,16 +1436,6 @@ public class IMatrix implements Serializable, Cloneable {
 		IMatrix matU1 = matU.inverseTriangleUpper();
 		IMatrix matL1 = matL.inverseTriangleLower();
 		inverse.mul(matU1, matL1);
-		
-//		double det = this.determinantLU();
-//		if (Math.abs(det) < 1.0e-3) {
-//			System.out.println("*** Warning: determinant of this matrix (" + this.getNumRow() + "x" + this.getNumCol() + ") = " + det);
-//			if (this.getNumRow() > 2) {
-//				throw (new RuntimeException("IMatrix.inverse() has poor determinant."));
-//			}
-//		}
-		
-		// inverse = format(inverse);
 		return inverse;
 	}
 
@@ -1810,7 +1794,6 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @param text A header text.
 	 */
 	public void write(String text) {
-		// get the system environment variables    
 		Map<String, String> envMap = System.getenv();
 		boolean debug = false;
 		if (envMap.get("INSANE_DEBUG") != null && envMap.get("INSANE_DEBUG").toLowerCase().equals("true")) {
@@ -1821,7 +1804,6 @@ public class IMatrix implements Serializable, Cloneable {
 			for (int j = 0; j < this.getNumRow(); j++) {
 				for (int k = 0; k < this.getNumCol(); k++) {
 					System.out.format("  %12.9f  ", this.getElement(j, k));
-//					System.out.print(this.getElement(j, k) + ", ");
 				}
 				System.out.println();
 			}

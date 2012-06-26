@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodyn
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodynamicalForceEPTFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMDeVree;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMIFIDamage;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMJu;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMKPlateSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMLemaitreChaboche;
@@ -274,6 +275,9 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			return filter;
 		} else if (constModel.equals("SLFICM_SimoJu")) {
 			filter = new SLFICMSimoJu();
+			return filter;
+		}  else if (constModel.equals("SLFICM_IFIDamage")) {
+			filter = new SLFICMIFIDamage();
 			return filter;
 		} else if (constModel.equals("SLFICM_Ju")) {
 			filter = new SLFICMJu();

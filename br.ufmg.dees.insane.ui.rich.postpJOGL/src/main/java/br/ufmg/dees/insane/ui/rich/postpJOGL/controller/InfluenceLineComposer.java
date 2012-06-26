@@ -47,14 +47,10 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.DiagramVisualizable;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.InfluenceLineVisualizable;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.loads.DomainPontualLoad;
-import br.ufmg.dees.insane.util.loads.Loading;
-import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 
 /**
@@ -107,8 +103,8 @@ public class InfluenceLineComposer implements Composable {
 	private void influenceLineCompose() {
 		diagramDraw = new ArrayList<Draw>();
 				
-		String element = "1";
-		double xs = 1.0;
+		String element = "3";
+		double xs = 0.0;
 		double ys = 0.0;
 		
 		String key = influenceLineVisualizable.getKeyValues().get(0);
@@ -161,7 +157,7 @@ public class InfluenceLineComposer implements Composable {
 			draw.setRepresents(influenceLine);
 			double maxAbsValue = 0.0;
 			if (!key.equals("DeformedShape")) {
-				maxAbsValue = findMaxAbsValue2(key);
+				maxAbsValue = findMaxAbsValue(influenceLine);
 			}
 			draw.setFactor(maxAbsValue);
 			draw.setRotationMatrix((IMatrix) solid.getValue("RotationMatrix"));
@@ -171,8 +167,12 @@ public class InfluenceLineComposer implements Composable {
 		
 		
 	}
-			
 	
+	/**Returns an specified solid from a list passed as parameter
+	 * @param solids passed list
+	 * @param label id of the specified solid
+	 * @return the specified solid
+	 */
 	private PlanarSubdivision getSolid(LinkedList<PlanarSubdivision> solids, String label){
 		PlanarSubdivision aux = null;
 		for(int i=0;i<solids.size();i++){
@@ -190,22 +190,29 @@ public class InfluenceLineComposer implements Composable {
 	 * @param key The label of the value of the diagram.
 	 * @return the max and min values.
 	 */
-	private double findMaxAbsValue(String key) {
+	private double findMaxAbsValue(ISequence[] seqList) {
 		double maxAbsValue = 0.0;
-		double max = Math.abs(((ISequence) this.modelFemMesh.getSolidList().get(0).getValue(key)).getMax());
-		double min = Math.abs(((ISequence) this.modelFemMesh.getSolidList().get(0).getValue(key)).getMin());
-		Iterator<PlanarSubdivision> it = this.modelFemMesh.getSolidList().iterator();
-		while (it.hasNext()) {
-			PlanarSubdivision solid = it.next();
-			double fmax = Math.abs(((ISequence) solid.getValue(key)).getMax());
-			double fmin = Math.abs(((ISequence) solid.getValue(key)).getMin());
-			if (fmax > max) {
-				max = fmax;
-			}
-			if (fmin < min) {
-				min = fmin;
+		double max = Math.abs(((ISequence) seqList[0]).getMax());
+		double min = Math.abs(((ISequence) seqList[0]).getMin());
+		
+		for(int i=0;i<seqList.length;i++){
+			ISequence aux = seqList[i];
+			ArrayList<IPoint3d> pointsList = (ArrayList<IPoint3d>)aux.getPointsList();
+			for(int j=0;j<pointsList.size();j++){
+				IPoint3d p = pointsList.get(j);
+				double fmax = Math.abs(p.getY());
+				double fmin = Math.abs(p.getY());
+				if (fmax > max) {
+					max = fmax;
+				}
+				if (fmin < min) {
+					min = fmin;
+				}
+				
 			}
 		}
+		
+	
 		if (max >= min) {
 			maxAbsValue = max;
 		}
@@ -213,6 +220,32 @@ public class InfluenceLineComposer implements Composable {
 			maxAbsValue = min;
 		}
 
+		return maxAbsValue;
+	}
+	
+	/**
+	 * Find min and max of a specified diagram.
+	 * @param key The label of the value of the diagram.
+	 * @return the max and min values.
+	 */
+	private double findMaxAbsValue4(String key) {
+		double maxAbsValue = 0.0;
+		double max = Math.abs(((ISequence) this.modelFemMesh.getSolidList().get(0).getValue(key)).getMax());
+		
+		Iterator<PlanarSubdivision> it = this.modelFemMesh.getSolidList().iterator();
+		while (it.hasNext()) {
+			PlanarSubdivision solid = it.next();
+			ISequence seq = ((ISequence) solid.getValue(key));
+			for (int j = 0; j < seq.getPointsList().size(); j++) {
+				double y = Math.abs(seq.getPointsList().get(j).getY());
+				if (y > max) {
+					max = y;
+				}
+			}
+
+		}
+
+		maxAbsValue = max;
 		return maxAbsValue;
 	}
 	
