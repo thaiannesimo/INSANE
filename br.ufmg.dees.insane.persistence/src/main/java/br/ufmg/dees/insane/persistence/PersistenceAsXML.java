@@ -355,6 +355,7 @@ import br.ufmg.dees.insane.solution.iterativeStrategy.InitialOrthogonalArcLength
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativeStrategy.LoadControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.MfreeDisplacementControl;
+import br.ufmg.dees.insane.solution.iterativeStrategy.MfreeGeneralizedDisplacementControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.OrthogonalResidueControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.UpdateOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.WorkControl;
@@ -835,6 +836,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							is = new MfreeDisplacementControl();
 						} else if (isClass.equals("GeneralizedDisplacementControl")) {
 							is = new GeneralizedDisplacementControl();
+						} else if (isClass.equals("MfreeGeneralizedDisplacementControl")) {
+							is = new MfreeGeneralizedDisplacementControl();
 						} else if (isClass.equals("LoadControl")) {
 							is = new LoadControl();
 						} else if (isClass.equals("OrthogonalResidueControl")) {
