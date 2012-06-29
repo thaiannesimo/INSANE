@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.model.femModel.shape.L3type2;
 import br.ufmg.dees.insane.model.femModel.shape.Q4;
 import br.ufmg.dees.insane.model.femModel.shape.Q8type2;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -69,7 +70,7 @@ public abstract class BemElement  extends ParametricElement {
 	 * @param n A node.
 	 * @return If this element has it as a ElementNode or no.
 	 */
-	public boolean containNode(Node n) {		
+	public boolean containNode(Node n) {
 		for (int i = 0; i < this.getIncidence().size(); i++) {			
 			if (n.equals(this.getIncidence().get(i).getNode())) {
 				return true;
@@ -97,81 +98,41 @@ public abstract class BemElement  extends ParametricElement {
 	 * @return The smallest distance between this element and the given node.
 	 */
 	public double getMinDistance(Node node) {
-		
-		double dR = 0.0;
-		
-//		int iDim = getIntrinsicDimension();
-//
-//		IMatrix mNCo = this.getCartesianNodalCoordsMatrix();
-//
-//		double[] vdS = node.getCoords();
-//
-//		IVector vXi  = new IVector(iDim); // vector of size intrinsic dimension
-//		CIntrinsic intrPt( vXi );				
-//		IVector vdQ;									
-//		getCartesianCoordinates(vdQ, intrPt);  // cartesian coordinates of point zero
-//
-//		IVector vDiff = vdQ;
-//		
-//		IVector vDiff = vdQ.sub(vdS); // diff vector to source point
-//
-//		IVector dL = getElementLength();
-//
-//		double dR1 = vDiff.norm();
-//
-//		if( ((dR1 - dL.getElement(0) / 2) / dL.getElement(0) > 4.0) && ((dR1 - dL.getElement(1) / 2) / dL.getElement(1) > 4.0) ) {
-//			return (dR1 - dL.getElement(0) / 2);
-//		}
-//
-//		IMatrix mK;
-//		IMatrix mK_T;
-//		IMatrix mKsys;
-//		IVector vDXi = new IVector(iDim);
-//		IVector vXi1 = new IVector(iDim);
-//		double dR = 0.;
-//		int n = 1;
-//
-//		while( n < 10 )
-//		{
-//			if ( n > 1 )	dR1 = dR;
-//			getMappingFunctionDeriv(mK, intrPt);				// mapping function deriv at point zero
-//			mK = mNCo*mK;
-//			mK_T = mK.Transposed();								// transposed of mapping function deriv
-//			mKsys = mK_T *mK;
-//			vDiff = mK_T.multiplyByVector( vDiff );
-//			vDiff = -1.*vDiff;
-//			switch ( iDim )
-//			{
-//			case (1):
-//			{
-//				vDXi(0) = vDiff(0) / mKsys(0,0);
-//				break;
-//			}
-//			case (2):
-//			{
-//				double detKsys = mKsys(0,0) * mKsys(1,1) - mKsys(0,1)*mKsys(1,0);
-//				vDXi(0) = ( vDiff(0)*mKsys(1,1)-vDiff(1)*mKsys(0,1) )/detKsys;
-//				vDXi(1) = ( vDiff(1)*mKsys(0,0)-vDiff(0)*mKsys(1,0) )/detKsys;
-//				break;
-//			}
-//			}
-//			//			CGaussSolver<double> EqSys; EqSys.Solve(mKsys, vDiff, vDXi);	//!!!!!!!!!!!!!!!!
-//			vXi += vDXi;
-//			for( int i=0; i<iDim; i++)
-//			{
-//				if ( fabs( vXi(i) ) > 1. ) 	vXi(i) = vXi(i)/fabs( vXi(i) ); 
-//			}
-//			intrPt.setIntrCoordinate( vXi );
-//			getCartesianCoordinates( vdQ, intrPt );
-//			vDiff = vdQ - vdS;							// diff vector to source point
-//			dR = vDiff.getNorm();						// norm of distance
-//			if( dR > dR1)	return dR1;
-//			if( ((vXi1-vXi).getNorm()) < 0.01 )	return dR;
-//			vXi1 = vXi;
-//			++n;
-//		}
 
-		return dR;
+		// Yet to search for a reasonable way to get the intrinsic dimension iDim directly from the Shape class.
+		int iDim = 0;		
+		if (this.getShape() instanceof L2 || this.getShape() instanceof L3type2) {			
+			iDim = 1;			
+		} else if (this.getShape() instanceof Q4 || this.getShape() instanceof Q8type2) {			
+			iDim = 2;		
+		} else if (this.getShape() instanceof H8 || this.getShape() instanceof H20type2) {			
+			iDim = 3;		
+		} else {			
+			System.out.print("\n Unindentified shape function!");
+		}
+
+		double[] naturalGaussCoords = new double[iDim];		
+		IPoint3d cartesianGaussPoint = new IPoint3d(this.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
+
+		double dR1 = node.getPoint().distance(cartesianGaussPoint);
+		IVector dL = getElementLength();
+
+		int ratio = 0;
+
+		for (int i = 0; i < dL.getSize(); i++) {
+			double aux = (dR1 - dL.getElement(i) / 2) / dL.getElement(i);
+			if (aux > 4.0) {
+				ratio++;
+			}
+		}
+
+		if (ratio == dL.getSize()) {
+			//System.out.print("\n" + node.getLabel() + "-" + this.getLabel() + "It.NOT.needed");
+			return (dR1 - dL.getElement(0) / 2);			
+		} else {
+			//System.out.print("\n" + node.getLabel() + "-" + this.getLabel() + "It.needed");
+			return 0.0;
+		}	
 
 	}
 
@@ -183,14 +144,14 @@ public abstract class BemElement  extends ParametricElement {
 		if (this.getShape() instanceof L2) {
 
 			IVector vLength = new IVector(1);
-			double distance = getIncidence().get(0).distance(getIncidence().get(1));
+			double distance = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
 			vLength.setElement(0, distance);
 			return vLength;
 
 		} else if (this.getShape() instanceof L3type2) {
 
 			IVector vLength = new IVector(1);
-			double distance = getIncidence().get(0).distance(getIncidence().get(2)) + getIncidence().get(2).distance(getIncidence().get(1));
+			double distance = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint()) + getIncidence().get(2).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
 			vLength.setElement(0, distance);
 			return vLength;
 
@@ -201,8 +162,8 @@ public abstract class BemElement  extends ParametricElement {
 
 			IVector vLength = new IVector(2);
 
-			distance1 = getIncidence().get(0).distance(getIncidence().get(1));
-			distance1 = getIncidence().get(3).distance(getIncidence().get(2));
+			distance1 = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
+			distance1 = getIncidence().get(3).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
 
 			if (distance1 > distance2) {
 				vLength.setElement(0, distance1);
@@ -210,8 +171,8 @@ public abstract class BemElement  extends ParametricElement {
 				vLength.setElement(0, distance2);
 			}
 
-			distance1 = getIncidence().get(0).distance(getIncidence().get(3));
-			distance1 = getIncidence().get(1).distance(getIncidence().get(2));
+			distance1 = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(3).getNode().getPoint());
+			distance1 = getIncidence().get(1).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
 
 			if (distance1 > distance2) {
 				vLength.setElement(1, distance1);
@@ -228,8 +189,8 @@ public abstract class BemElement  extends ParametricElement {
 
 			IVector vLength = new IVector(2);
 
-			distance1 = getIncidence().get(0).distance(getIncidence().get(4)) + getIncidence().get(4).distance(getIncidence().get(1));
-			distance1 = getIncidence().get(3).distance(getIncidence().get(6)) + getIncidence().get(6).distance(getIncidence().get(2));
+			distance1 = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(4).getNode().getPoint()) + getIncidence().get(4).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
+			distance1 = getIncidence().get(3).getNode().getPoint().distance(getIncidence().get(6).getNode().getPoint()) + getIncidence().get(6).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
 
 			if (distance1 > distance2) {
 				vLength.setElement(0, distance1);
@@ -237,8 +198,8 @@ public abstract class BemElement  extends ParametricElement {
 				vLength.setElement(0, distance2);
 			}
 
-			distance1 = getIncidence().get(0).distance(getIncidence().get(7)) + getIncidence().get(7).distance(getIncidence().get(3));
-			distance1 = getIncidence().get(1).distance(getIncidence().get(5)) + getIncidence().get(5).distance(getIncidence().get(2));
+			distance1 = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(7).getNode().getPoint()) + getIncidence().get(7).getNode().getPoint().distance(getIncidence().get(3).getNode().getPoint());
+			distance1 = getIncidence().get(1).getNode().getPoint().distance(getIncidence().get(5).getNode().getPoint()) + getIncidence().get(5).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
 
 			if (distance1 > distance2) {
 				vLength.setElement(1, distance1);
@@ -403,12 +364,6 @@ public abstract class BemElement  extends ParametricElement {
 	 * @return The boundary element's coefficients for the state variable BIE with the collocation point at cp.
 	 */
 	public abstract HashMap<String, IMatrix> getC(BemNode cp);
-
-	/** Get the coefficients of this boundary element for the state variable BIE.
-	 * @param cp The current collocation node.
-	 * @return The boundary element's coefficients for the state variable BIE with the collocation point at cp.
-	 */
-	public abstract HashMap<String, IMatrix> getImplicitC(BemNode cp);
 
 	/** Get the coefficients of this boundary element for the dual internal variable BIE.
 	 * @param cp The current collocation node.

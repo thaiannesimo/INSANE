@@ -98,7 +98,7 @@ public class SelfRegBemProblemDriverKelvin3DTest extends TestCase {
 		BemNode nc19 = new BemNode(new IPoint3d(6, 7, 4)); nc19.setLabel("NC19"); model.add(nc19);		
 		BemNode nc20 = new BemNode(new IPoint3d(0, 7, 4)); nc20.setLabel("NC20"); model.add(nc20);		
 		
-		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
+		BemProblemDriver problemDriver = new BemSelfRegElasticity3D();
 		problemDriver.setFundamentalSolution(new Kelvin3D());
 
 		AnalysisModel am = new BemSolid();

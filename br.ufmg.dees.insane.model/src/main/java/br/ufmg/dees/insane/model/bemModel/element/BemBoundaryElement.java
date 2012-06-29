@@ -70,17 +70,21 @@ public class BemBoundaryElement extends BemElement {
 	public static final String SR_NORMAL_DE = "SR_NORMAL_DE";
 	public static final String SR_SE = "SR_SE";
 
+	// Second BIE coefficients (SR = SELF-REG).	
+	public static final String DISP_BIE_FIRST_KERNEL = "DISP_BIE_FIRST_KERNEL";
+	public static final String DISP_BIE_SECOND_KERNEL = "DISP_BIE_SECOND_KERNEL";
+	public static final String SR_DISP_BIE_SECOND_FUNDSOL = "SR_DISP_BIE_SECOND_FUNDSOL";
+	public static final String SECOND_BIE_FIRST_KERNEL = "SECOND_BIE_FIRST_KERNEL";
+	public static final String SECOND_BIE_SECOND_KERNEL = "SECOND_BIE_SECOND_KERNEL";
+	public static final String SR_SECOND_BIE_SECOND_KERNEL = "SR_SECOND_BIE_SECOND_KERNEL";
+	public static final String SR_NORMAL_SECOND_BIE_FIRST_KERNEL = "SR_NORMAL_SECOND_BIE_FIRST_KERNEL";
+	public static final String SR_COORDINATE_SECOND_BIE_SECOND_KERNEL = "SR_COORDINATE_SECOND_BIE_SECOND_KERNEL";
+
 
 	/** {@inheritDoc} */
 	@Override
 	public HashMap<String, IMatrix> getC(BemNode cp) {
 		return ((BemProblemDriver) this.getProblemDriver()).getC(this, cp);
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public HashMap<String, IMatrix> getImplicitC(BemNode cp) {
-		return ((BemProblemDriver) this.getProblemDriver()).getImplicitC(this, cp);
 	}
 
 	/** {@inheritDoc} */

@@ -34,8 +34,9 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
-import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
+import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriterionBeer;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.FemModel;
@@ -116,17 +117,19 @@ public class BemModel extends FemModel {
 			node.getDgn().getRepresentation().setPreviousVariables("COEFFICIENTS", nodalMapOfCofficients);
 			node.getDgn().getRepresentation().setPreviousVariables("STRAINS", nodalInternalVariables);
 			node.getDgn().getRepresentation().setPreviousVariables("STRESSES", nodalDualInternalVariables);			
-			node.getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", nodalResidualDualInternalVariables);
+			node.getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", nodalResidualDualInternalVariables);
 			node.getDgn().getRepresentation().setPreviousVariables("EQUIVALENTNODALFORCES", nodalEquivalentForces);
+
+			((BemProblemDriver) this.getProblemDriver()).setIntegrationCriteria(new BemIntegrationCriterionBeer());
 
 		}
 
 		ListIterator<Element> elemList = this.getElementsList().listIterator();
 		while (elemList.hasNext()) {
-			
+
 			Element elem = elemList.next();			
 			AnalysisModel am = this.getGlobalAnalysisModel();
-			
+
 
 			// Yet to see a nice place to put this initialization.
 			int sizes = 0;
@@ -140,7 +143,7 @@ public class BemModel extends FemModel {
 			Representation rep = new Representation(elem.getConstitutiveModel(), am);
 			rep.init();
 			elem.getDegenerations().get(0).setRepresentation(rep);			
-			
+
 			elem.setGlobalAnalysisModel(am);
 			elem.setMyProblemDriver(this.getProblemDriver());
 
@@ -157,7 +160,7 @@ public class BemModel extends FemModel {
 				elmnode.getElementNodeValues().put(ElementNode.EQUATIONS, equations);
 				elmnode.getElementNodeValues().put(ElementNode.DUAL_VARIABLE, dualVar);			
 
-			
+
 			}
 		}
 

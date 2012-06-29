@@ -78,7 +78,7 @@ public class SelfRegBemProblemDriverKelvin2DTest extends TestCase {
 		BemNode cp1 = new BemNode(new IPoint3d(-15.0, 15.0)); cp1.setLabel("CP1"); model.add(cp1);
 		BemNode cp2 = new BemNode(new IPoint3d(-2.01, -1.02)); cp2.setLabel("CP2"); model.add(cp2);
 		
-		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
+		BemProblemDriver problemDriver = new BemSelfRegElasticity2D();
 		problemDriver.setFundamentalSolution(new Kelvin2DPlaneStrain());
 		problemDriver.setIntegrationCriteria(new BemIntegrationCriterionBeer());
 

@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @since September 2011
  */
 
-public class BemAnalysisModel extends AnalysisModel {
+public abstract class BemAnalysisModel extends AnalysisModel {
 	
 	private static final long serialVersionUID = 1L;
 
@@ -180,38 +180,36 @@ public class BemAnalysisModel extends AnalysisModel {
 		return null;		
 	}
 	
-	/**
-	 * Get the matrix which relates the displacement gradient to the reduced stress vector.
+	/** Get the matrix which relates the displacement gradient to the reduced stress vector.
 	 * @param matValues A map containing the material properties values.
-	 * @return The correspondent matrix. 
-	 */ 
-	public IMatrix getDisplacementGradientReducedStressRelationMatrix(HashMap<String, Double> matValues) {
-		throw new UnsupportedOperationException("Operation not supported");	
-	}
+	 * @return The correspondent matrix. */ 
+	public abstract IMatrix getDisplacementGradientReducedStressRelationMatrix(HashMap<String, Double> matValues);
 	
-	/**
-	 * Get the matrix which relates the displacement gradient to the stress tensor.
+	/** Get the matrix which relates the displacement gradient to the stress tensor.
 	 * @param matValues A map containing the material properties values.
-	 * @return The correspondent matrix. 
-	 */ 
-	public IMatrix getDisplacementGradientExpandedStressRelationMatrix(HashMap<String, Double> matValues) {
-		throw new UnsupportedOperationException("Operation not supported");	
-	}
+	 * @return The correspondent matrix. */ 
+	public abstract IMatrix getDisplacementGradientExpandedStressRelationMatrix(HashMap<String, Double> matValues);
 	
-	/**
-	 * Get the matrix which relates the displacement gradient to the reduced strain vector.
-	 * @return The correspondent matrix. 
-	 */ 
-	public IMatrix getDisplacementGradientReducedStrainRelationMatrix() {
-		throw new UnsupportedOperationException("Operation not supported");	
-	}
+	/** Get the matrix which relates the displacement gradient to the reduced strain vector.
+	 * @return The correspondent matrix. */ 
+	public abstract IMatrix getDisplacementGradientReducedStrainRelationMatrix();
 	
-	/**
-	 * Get the matrix which relates the displacement gradient to the strain tensor.
-	 * @return The correspondent matrix. 
-	 */ 
-	public IMatrix getDisplacementGradientExpandedStrainRelationMatrix() {
-		throw new UnsupportedOperationException("Operation not supported");	
+	/** Get the matrix which relates the displacement gradient to the strain tensor.
+	 * @return The correspondent matrix. */ 
+	public abstract IMatrix getDisplacementGradientExpandedStrainRelationMatrix();
+	
+	/** Get the matrix which relates the displacement gradient to the reduced stress or strain vector.
+	 * @param matValues A map containing the material properties values.
+	 * @param bieChoice An int which defines which matrix to return.
+	 * @return The correspondent matrix. */ 
+	public IMatrix getDisplacementGradientReducedSecondBIEVariableRelationMatrix(HashMap<String, Double> matValues, int bieChoice) {
+		if (bieChoice == 0 || bieChoice == 1) {
+			return getDisplacementGradientReducedStressRelationMatrix(matValues);
+		}		
+		if (bieChoice == 2 || bieChoice == 3) {			
+			return getDisplacementGradientReducedStrainRelationMatrix();
+		}		
+		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
 	/** 
@@ -258,6 +256,6 @@ public class BemAnalysisModel extends AnalysisModel {
 	public IMatrix getDisplacementGradientMatrixBkmia(HashMap<String, Double> matValues, IMatrix dl, IMatrix cN) {
 		// TODO Auto-generated method stub
 		return null;
-	}
+	}	
 
 }

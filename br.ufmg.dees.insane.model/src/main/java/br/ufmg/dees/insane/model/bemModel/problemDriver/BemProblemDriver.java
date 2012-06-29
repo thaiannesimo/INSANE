@@ -32,7 +32,9 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriteria;
+import br.ufmg.dees.insane.model.bemModel.integration.BemRegularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
@@ -47,6 +49,23 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	
 	/** */
 	private static final long serialVersionUID = 1L;
+	
+	// Second BIEs.
+	public static final int STRESS_BIE_INITIAL_STRESS = 0;
+	public static final int STRESS_BIE_INITIAL_STRAIN = 1;
+	public static final int STRAIN_BIE_INITIAL_STRESS = 2;
+	public static final int STRAIN_BIE_INITIAL_STRAIN = 3;
+	
+	public static int BIE_CHOICE;
+	
+	public static int DISP_BIE_FIRST_FUNDSOL;
+	public static int DISP_BIE_SECOND_FUNDSOL;
+	public static int DISP_BIE_THIRD_FUNDSOL;
+	
+	public static int SECOND_BIE_FIRST_FUNDSOL;
+	public static int SECOND_BIE_SECOND_FUNDSOL;
+	public static int SECOND_BIE_THIRD_FUNDSOL;
+	public static int FREETERM;
 	
 	private FundamentalSolution fundamentalSolution;
 	private BemIntegrationCriteria integrationCriteria;
@@ -84,15 +103,6 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	
 	/**
 	 * The method responsible to manage the different types of integration needed
-	 * and return a map of matrices with the boundary element state variable BIE coefficients with the collocation point at cp.
-	 * @param cp The current collocation node.
-	 * @param e The boundary element to be integrated.
-	 * @return The boundary element coefficients with the collocation point at cp.
-	 */	
-	public abstract HashMap<String, IMatrix> getImplicitC(BemBoundaryElement e, BemNode cp);
-	
-	/**
-	 * The method responsible to manage the different types of integration needed
 	 * and return a map of matrices with the boundary element internal variable BIE coefficients with the collocation point at cp.
 	 * @param cp The current collocation node.
 	 * @param e The boundary element to be integrated.
@@ -117,15 +127,6 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	 * @return The domain cell coefficients with the collocation point at cp.
 	 */	
 	public abstract HashMap<String, IMatrix> getC(BemDomainCell dc, BemNode cp);
-	
-	/**
-	 * The method responsible to manage the different types of integration needed
-	 * and return a map of matrices with the domain cell state variable BIE coefficients with the collocation point at cp.
-	 * @param cp The current collocation node.
-	 * @param dc The domain cell to be integrated.
-	 * @return The domain cell coefficients with the collocation point at cp.
-	 */	
-	public abstract HashMap<String, IMatrix> getImplicitC(BemDomainCell dc, BemNode cp);
 
 	/**
 	 * The method responsible to manage the different types of integration needed
@@ -163,6 +164,48 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	/** @param integrationCriteria The integration criteria to be set as the problemdriver's */
 	public void setIntegrationCriteria(BemIntegrationCriteria integrationCriteria) {
 		this.integrationCriteria = integrationCriteria;
+	}
+	/** Initiates the integration matrices setting the size of each one. 
+	 * @param coefficients A hash map which will hold the integration coefficients.
+	 * @param integrations A hash map containing various id key tags to identify what to integrate, which type of regular integration to perform, and where to store.
+	 * @param be The boundary element or cell to be integrated. */
+	public void initMatrices(HashMap<String, IMatrix> coefficients, HashMap<String, int[]> integrations, BemElement be) {
+		
+		for (int r = 0; r < integrations.size(); r++) {			
+			
+			int kernelkey = integrations.get(integrations.keySet().toArray()[r])[0];
+			int typekey = integrations.get(integrations.keySet().toArray()[r])[1];
+			int iDoF = be.getAnalysisModel().getNumberOfDOF(1);
+			int iNodesPerElem = be.getIncidence().size();
+
+			IMatrix aux = fundamentalSolution.getKernelSize(kernelkey);			
+			
+			switch (typekey) {
+
+			case BemRegularIntegrator.KERNEL:	
+				break;
+
+			case BemRegularIntegrator.SHAPE_KERNEL:
+				aux.setSize(aux.getNumRow(), aux.getNumCol() * iNodesPerElem);				
+				break;
+
+			case BemRegularIntegrator.NORMAL_KERNEL:
+				aux.setSize(aux.getNumRow(), aux.getNumCol() * iDoF);			
+				break;
+
+			case BemRegularIntegrator.COORDINATE_KERNEL:
+				aux.setSize(aux.getNumRow(), aux.getNumCol() * iDoF);				
+				break;
+
+			default:
+				System.out.print("Integration type undefined!!");
+				break;
+			}
+			
+			coefficients.put(integrations.keySet().toArray()[r].toString(), aux);
+
+		}		
+		
 	}
 	
 	@Override

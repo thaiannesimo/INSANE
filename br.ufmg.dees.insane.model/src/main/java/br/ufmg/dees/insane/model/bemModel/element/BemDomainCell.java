@@ -50,17 +50,15 @@ public class BemDomainCell extends BemElement {
 	public static final String E = "E";
 	public static final String W = "W";
 	public static final String WE = "WE";
+	
+	// Second BIE coefficients.
+	public static final String DISP_BIE_THIRD_KERNEL = "DISP_BIE_THIRD_KERNEL";
+	public static final String SECOND_BIE_THIRD_KERNEL = "SECOND_BIE_THIRD_KERNEL";
 
 	/** {@inheritDoc} */
 	@Override
 	public HashMap<String, IMatrix> getC(BemNode cp) {
 		return ((BemProblemDriver) this.getProblemDriver()).getC(this, cp);
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public HashMap<String, IMatrix> getImplicitC(BemNode cp) {
-		return ((BemProblemDriver) this.getProblemDriver()).getImplicitC(this, cp);
 	}
 	
 	/** {@inheritDoc} */

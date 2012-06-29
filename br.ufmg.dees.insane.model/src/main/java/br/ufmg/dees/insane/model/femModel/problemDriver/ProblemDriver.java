@@ -29,7 +29,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.BemSelfRegElasticity2D;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.BemSelfRegElasticity3D;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.gfemModel.problemDriver.GFEMPhysicallyNonLinear;
 import br.ufmg.dees.insane.model.gfemModel.problemDriver.GFemParametric;
@@ -383,8 +384,11 @@ public abstract class ProblemDriver implements Serializable {
 		if (s.equals("GFemParametric")) {
 			return new GFemParametric();
 		}
-		if (s.equals("SelfRegBemProblemDriver")) {
-			return new SelfRegBemProblemDriver();
+		if (s.equals("BemSelfRegElasticity2D")) {
+			return new BemSelfRegElasticity2D();
+		}
+		if (s.equals("BemSelfRegElasticity3D")) {
+			return new BemSelfRegElasticity3D();
 		}
 		return null;
 	}

@@ -572,7 +572,7 @@ public class BemAssembler implements Assembler {
 							// EVALUATION OF + Sojk(Q) Eijk(p,Q) INTEGRAL TERM
 							for (int j = 0; j < nCellNodes; j++) {
 								ElementNode ccn = bemCell.getIncidence().get(j);
-								IVector ccnNodalResidualDualInternalVariables = (IVector) ((BemNode) ccn.getNode()).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES");
+								IVector ccnNodalResidualDualInternalVariables = (IVector) ((BemNode) ccn.getNode()).getDgn().getRepresentation().getPreviousVariables("INITIALFIELD");
 								for (int k = 0; k < iDIV; k++) {
 									double ds = ccnNodalResidualDualInternalVariables.getElement(k);
 									double dEijk = mEijk.getElement(i, (iDIV * j) + k);
@@ -671,7 +671,7 @@ public class BemAssembler implements Assembler {
 				recovered.setElement(1, 2.0 * dG * mUkm.getElement(1, 1) + dmc * (mUkm.getElement(0, 0) + mUkm.getElement(1, 1)));
 				recovered.setElement(2, dG * (mUkm.getElement(0, 1) + mUkm.getElement(1, 0)));
 
-				IVector nodalResidualDualInternalVariables = (IVector) nearestBoundaryNode.getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES");
+				IVector nodalResidualDualInternalVariables = (IVector) nearestBoundaryNode.getDgn().getRepresentation().getPreviousVariables("INITIALFIELD");
 
 				// RecoveredStress due to residual stress -- code still specific for 2D -- YET TO FIND BETTER PLACE!
 				for (int i = 0; i < nbnElements.size(); i++) {
@@ -844,7 +844,7 @@ public class BemAssembler implements Assembler {
 						for (int j = 0; j < nCellNodes; j++) {
 							// ccn = current cell node
 							ElementNode ccn = bemCell.getIncidence().get(j);
-							IVector ccnNodalResidualDualInternalVariables = (IVector) ((BemNode) ccn.getNode()).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES");
+							IVector ccnNodalResidualDualInternalVariables = (IVector) ((BemNode) ccn.getNode()).getDgn().getRepresentation().getPreviousVariables("INITIALFIELD");
 							for (int k = 0; k < iDIV; k++) {
 								double ds = ccnNodalResidualDualInternalVariables.getElement(k);
 								double dWijkl = mWijkl.getElement(i, (iDIV * j) + k);
@@ -855,7 +855,7 @@ public class BemAssembler implements Assembler {
 				}
 
 				for (int k = 0; k < iDIV; k++) {
-					double ds = ((IVector) ccp.getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).getElement(k);					
+					double ds = ((IVector) ccp.getDgn().getRepresentation().getPreviousVariables("INITIALFIELD")).getElement(k);					
 					double dFijkl = mFijkl.getElement(i, k);
 					classic.addElement(i, ds * dFijkl);
 				}
@@ -948,7 +948,7 @@ public class BemAssembler implements Assembler {
 				recovered.setElement(1, mUkm.getElement(1, 1));
 				recovered.setElement(2, 0.5 * (mUkm.getElement(0, 1) + mUkm.getElement(1, 0)));
 
-				IVector nodalResidualDualInternalVariables = (IVector) nearestBoundaryNode.getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES");
+				IVector nodalResidualDualInternalVariables = (IVector) nearestBoundaryNode.getDgn().getRepresentation().getPreviousVariables("INITIALFIELD");
 
 				// RecoveredStrain due to residual stress -- code still specific for 2D PLANE STRAIN-- YET TO FIND BETTER PLACE!
 				for (int i = 0; i < nbnElements.size(); i++) {
@@ -1125,7 +1125,7 @@ public class BemAssembler implements Assembler {
 
 							// ccn = current cell node
 							ElementNode ccn = bemCell.getIncidence().get(j);
-							IVector ccnNodalResidualDualInternalVariables = (IVector) ((BemNode) ccn.getNode()).getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES");	
+							IVector ccnNodalResidualDualInternalVariables = (IVector) ((BemNode) ccn.getNode()).getDgn().getRepresentation().getPreviousVariables("INITIALFIELD");	
 
 							for (int k = 0; k < iDIV; k++) {
 
@@ -1139,7 +1139,7 @@ public class BemAssembler implements Assembler {
 				}
 
 				for (int k = 0; k < iDIV; k++) {
-					double ds = ((IVector) ccp.getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES")).getElement(k);
+					double ds = ((IVector) ccp.getDgn().getRepresentation().getPreviousVariables("INITIALFIELD")).getElement(k);
 					double dFeijkl = mFeijkl.getElement(i, k);
 					classic.addElement(i, ds * dFeijkl);
 				}
@@ -1193,7 +1193,9 @@ public class BemAssembler implements Assembler {
 					for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
 
 						if (elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
+							
 							double dt = 0;
+							
 							if (bemElement.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE))	{
 								@SuppressWarnings("unchecked")
 								ElementLoad eload = ((ArrayList<ElementLoad>) bemElement.getElementValues().get(Element.LINE_DUAL_VARIABLE)).get(0);
@@ -1218,8 +1220,6 @@ public class BemAssembler implements Assembler {
 
 								double du = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j);
 
-								node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, du);
-
 								int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
 								vXp.setElement(tempRow - 1, du);
 							}
@@ -1241,7 +1241,7 @@ public class BemAssembler implements Assembler {
 					elmnode = bemCell.getIncidence().get(i);
 					node = (BemNode) elmnode.getNode();
 
-					IVector nodalResidualDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables("RESIDUALSTRESSES");
+					IVector nodalResidualDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables("INITIALFIELD");
 
 					for (int j = 0; j < iDIV; j++) {
 
@@ -1954,60 +1954,77 @@ public class BemAssembler implements Assembler {
 		}
 		return bes;
 	}
+	
+	/** {@inheritDoc}. */
+	public void update() throws Exception {
+		this.bemModel.update();		
+	}
 
 	/** {@inheritDoc}. */
-
 	public void init(Node node) {
 		// TODO Auto-generated method stub
-
 	}
 
 	/** {@inheritDoc}. */
-
 	public void init(ArrayList<Node> nodesList) {
 		// TODO Auto-generated method stub
-
 	}
 
 	/** {@inheritDoc}. */
-
 	public void numberEquations(Node node) {
 		// TODO Auto-generated method stub
-
 	}
 
 	/** {@inheritDoc}. */
-
 	public void numberEquations(ArrayList<Node> nodesList) {
 		// TODO Auto-generated method stub
-
+	}
+	
+	/** {@inheritDoc} */
+	public void assignInitialState() {
+		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc}. */
+	public IVector setProportionalLoad(double time) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
+	/** {@inheritDoc}. */
+	public IVector setConstantLoad(double time) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}	
+
+	/** {@inheritDoc}. */
+	public void clean() {
+		// TODO Auto-generated method stub
+	}
+
+	/** {@inheritDoc}. */
+	public void setIterationEnd() {
+		// TODO Auto-generated method stub
+	}
+	
+	/** {@inheritDoc}. */
 	public IVector setProportionalLoad() throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc}. */
-
 	public IVector setConstantLoad() throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-
 	/** {@inheritDoc}. */
-
 	public void addLoading(LoadCombination lc) {
-
 		addLoading(lc, 0.0);
-
 	}
 
 	/** {@inheritDoc}. */
-
 	public void addLoading(LoadCombination lc, double time) {
 
 		this.initLoading();
@@ -2056,11 +2073,8 @@ public class BemAssembler implements Assembler {
 	}
 
 	/** {@inheritDoc}. */
-
 	public void setLoading(LoadCase lcase) {
-
 		setLoading(lcase, 0.0);
-
 	}
 
 	/** {@inheritDoc} */
@@ -2107,7 +2121,6 @@ public class BemAssembler implements Assembler {
 	}
 
 	/** {@inheritDoc} */
-
 	public void initLoading() {
 		Iterator<Node> iterator = this.getModel().getNodesList().iterator();
 		while (iterator.hasNext()) {
@@ -2122,50 +2135,10 @@ public class BemAssembler implements Assembler {
 		Iterator<Element> iteratorElm = this.getModel().getElementsList().iterator();
 		while (iteratorElm.hasNext()) {
 			Element elm = iteratorElm.next();
+			elm.getElementValues().remove(Element.POINT_DUAL_VARIABLE);
 			elm.getElementValues().remove(Element.LINE_DUAL_VARIABLE);
 			elm.getElementValues().remove(Element.AREA_DUAL_VARIABLE);
 		}
-	}
-
-	/** {@inheritDoc} */
-	public void assignInitialState() {
-
-	}
-
-
-	/** {@inheritDoc}. */
-
-	public IVector setProportionalLoad(double time) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc}. */
-
-	public IVector setConstantLoad(double time) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc}. */
-
-	public void update() throws Exception {
-
-		this.bemModel.update();		
-	}
-
-	/** {@inheritDoc}. */
-
-	public void clean() {
-		// TODO Auto-generated method stub
-
-	}
-
-	/** {@inheritDoc}. */
-
-	public void setIterationEnd() {
-		// TODO Auto-generated method stub
-
 	}
 
 

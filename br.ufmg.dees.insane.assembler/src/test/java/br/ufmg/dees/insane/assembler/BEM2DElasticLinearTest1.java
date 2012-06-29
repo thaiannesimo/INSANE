@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.BemSelfRegElasticity2D;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
@@ -131,7 +131,7 @@ public class BEM2DElasticLinearTest1 extends TestCase {
 
 		// ------------------------------------
 
-		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
+		BemProblemDriver problemDriver = new BemSelfRegElasticity2D();
 		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2DPlaneStrain());
 
 		AnalysisModel am = new BemPlaneStrain();
@@ -416,12 +416,12 @@ public class BEM2DElasticLinearTest1 extends TestCase {
 		vResidualDualInternalVariables.setElement(1, 0.0);
 		vResidualDualInternalVariables.setElement(2, 0.0);
 
-		((BemNode) model.getNode("N10")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N11")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N12")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N13")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N14")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N15")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N10")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N11")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N12")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N13")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N14")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N15")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
 
 		//-------------------------------
 				
@@ -492,12 +492,12 @@ public class BEM2DElasticLinearTest1 extends TestCase {
 		vResidualDualInternalVariables.setElement(1, -75.0);
 		vResidualDualInternalVariables.setElement(2, 0.0);
 
-		((BemNode) model.getNode("N10")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N11")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N12")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N13")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N14")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N15")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N10")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N11")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N12")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N13")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N14")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N15")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
 
 		//-------------------------------
 
@@ -566,12 +566,12 @@ public class BEM2DElasticLinearTest1 extends TestCase {
 		vResidualDualInternalVariables.setElement(1, 42.0);
 		vResidualDualInternalVariables.setElement(2, -9.0);
 
-		((BemNode) model.getNode("N10")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N11")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N12")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N13")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N14")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("N15")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N10")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N11")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N12")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N13")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N14")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("N15")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
 
 		//-------------------------------
 
@@ -640,18 +640,18 @@ public class BEM2DElasticLinearTest1 extends TestCase {
 		vResidualDualInternalVariables1.setElement(1, -100.0);
 		vResidualDualInternalVariables1.setElement(2, 0.0);
 
-		((BemNode) model.getNode("N10")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
-		((BemNode) model.getNode("N11")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
-		((BemNode) model.getNode("N12")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
+		((BemNode) model.getNode("N10")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables1);
+		((BemNode) model.getNode("N11")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables1);
+		((BemNode) model.getNode("N12")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables1);
 
 		IVector vResidualDualInternalVariables2 = new IVector(iDIV);		
 		vResidualDualInternalVariables2.setElement(0, 20.0);
 		vResidualDualInternalVariables2.setElement(1, 100.0);
 		vResidualDualInternalVariables2.setElement(2, 0.0);		
 
-		((BemNode) model.getNode("N13")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
-		((BemNode) model.getNode("N14")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
-		((BemNode) model.getNode("N15")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
+		((BemNode) model.getNode("N13")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables2);
+		((BemNode) model.getNode("N14")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables2);
+		((BemNode) model.getNode("N15")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables2);
 
 		//-------------------------------
 

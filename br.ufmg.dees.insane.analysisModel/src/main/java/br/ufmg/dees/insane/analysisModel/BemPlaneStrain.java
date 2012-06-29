@@ -141,24 +141,24 @@ public class BemPlaneStrain extends BemPlane {
 	/** {@inheritDoc}*/
 	@Override
 	public IMatrix getDisplacementGradientMatrixBkmia(HashMap<String, Double> matValues, IMatrix dl, IMatrix cN) {
-		
+
 		int iNodesPerElem = cN.getNumRow();
 		int iDoF = cN.getNumCol();
-		
+
 		double dE = matValues.get("ELASTICITY");
 		double dNu = matValues.get("POISSON");
 		double dMi	= dE / (2.0 * (1.0 + dNu));
 		double dLambda	= (dNu * dE) / ((1.0 + dNu) * (1.0 - 2.0 * dNu));
 
 		IMatrix mJac = dl.multMatrixByMatrix(cN);
-		
+
 		double jac11 = mJac.getElement(0, 0); // x1/xsi1
 		double jac21 = mJac.getElement(0, 1); // x2/xsi1
-		
+
 		double m1 = Math.pow(jac11 * jac11 + jac21 * jac21, 0.5);
-		
+
 		double xsi1xl1 = 1 / m1;
-		
+
 		IMatrix mBkmia = new IMatrix(iDoF * iDoF, iDoF * iNodesPerElem);
 		mBkmia.setZero();
 
@@ -342,6 +342,31 @@ public class BemPlaneStrain extends BemPlane {
 
 	}
 
+
+	/** {@inheritDoc} */
+	public IMatrix getDisplacementGradientReducedStrainRelationMatrix() {
+
+		IMatrix coefficients = new IMatrix(6, 2);
+
+		coefficients.setElement(0, 0, 1.0);
+		coefficients.setElement(0, 1, 0.0);
+		coefficients.setElement(1, 0, 0.0);
+		coefficients.setElement(1, 1, 0.0);
+
+		coefficients.setElement(2, 0, 0.0);
+		coefficients.setElement(2, 1, 0.0);
+		coefficients.setElement(3, 0, 0.0);
+		coefficients.setElement(3, 1, 1.0);
+
+		coefficients.setElement(4, 0, 0.0);
+		coefficients.setElement(4, 1, 0.5);
+		coefficients.setElement(5, 0, 0.5);
+		coefficients.setElement(5, 1, 0.0);
+
+		return coefficients;	
+
+	}
+
 	/** {@inheritDoc} */
 	public IMatrix getDisplacementGradientExpandedStressRelationMatrix(HashMap<String, Double> matValues) {
 
@@ -377,30 +402,6 @@ public class BemPlaneStrain extends BemPlane {
 	}
 
 	/** {@inheritDoc} */
-	public IMatrix getDisplacementGradientReducedStrainRelationMatrix() {
-
-		IMatrix coefficients = new IMatrix(6, 2);
-
-		coefficients.setElement(0, 0, 1.0);
-		coefficients.setElement(0, 1, 0.0);
-		coefficients.setElement(1, 0, 0.0);
-		coefficients.setElement(1, 1, 0.0);
-
-		coefficients.setElement(2, 0, 0.0);
-		coefficients.setElement(2, 1, 0.0);
-		coefficients.setElement(3, 0, 0.0);
-		coefficients.setElement(3, 1, 1.0);
-
-		coefficients.setElement(4, 0, 0.0);
-		coefficients.setElement(4, 1, 0.5);
-		coefficients.setElement(5, 0, 0.5);
-		coefficients.setElement(5, 1, 0.0);
-
-		return coefficients;	
-
-	}
-
-	/** {@inheritDoc} */
 	public IMatrix getDisplacementGradientExpandedStrainRelationMatrix() {
 
 		IMatrix coefficients = new IMatrix(4, 4);
@@ -428,6 +429,8 @@ public class BemPlaneStrain extends BemPlane {
 		return coefficients;	
 
 	}
+
+
 
 	/** {@inheritDoc} */
 	public IMatrix getStressRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {

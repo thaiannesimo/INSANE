@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.analysisModel;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -103,15 +104,33 @@ public class BemPlane extends BemAnalysisModel {
 	}
 	
 	/** {@inheritDoc} */
-	@Override
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 		return s;
 	}
 	
 	/** {@inheritDoc}*/
-	@Override
 	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		return e;
+	}
+
+	/** {@inheritDoc}*/
+	public IMatrix getDisplacementGradientReducedStressRelationMatrix(HashMap<String, Double> matValues) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/** {@inheritDoc}*/
+	public IMatrix getDisplacementGradientExpandedStressRelationMatrix(HashMap<String, Double> matValues) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/** {@inheritDoc}*/
+	public IMatrix getDisplacementGradientReducedStrainRelationMatrix() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/** {@inheritDoc}*/
+	public IMatrix getDisplacementGradientExpandedStrainRelationMatrix() {
+		throw new UnsupportedOperationException("Operation not supported");
 	}
 
 }

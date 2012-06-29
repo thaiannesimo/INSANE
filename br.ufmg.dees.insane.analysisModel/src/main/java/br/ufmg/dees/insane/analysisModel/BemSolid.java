@@ -32,6 +32,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -299,17 +300,217 @@ public class BemSolid extends BemAnalysisModel {
 
 		return ml;
 	}
-
+	
 	/** {@inheritDoc} */
-	@Override
+	public IMatrix reduceToMatrix(Tensor tensor) {
+		// TODO Auto-generated method stub
+		IMatrix s = new IMatrix(3, 3);
+		return s;
+	}
+	
+	/** {@inheritDoc} */
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
+		// TODO Auto-generated method stub				
 		return s;
 	}
 
 	/** {@inheritDoc}*/
-	@Override
 	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
+		// TODO Auto-generated method stub
 		return e;
 	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getDisplacementGradientReducedStressRelationMatrix(HashMap<String, Double> matValues) {
+
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double dMi = dE / (2.0 * (1.0 + dNu));
+		double dLa = (dNu * dE) / ((1.0 + dNu) * (1.0 - 2.0 * dNu));		
+		double ca1 = dLa + 2 * dMi;
+
+		IMatrix m = new IMatrix(18, 3);
+		
+		m.setElement(0, 0, ca1); m.setElement(0, 1, 0.0); m.setElement(0, 2, 0.0);				
+		m.setElement(1, 0, 0.0); m.setElement(1, 1, dLa); m.setElement(1, 2, 0.0);
+		m.setElement(2, 0, 0.0); m.setElement(2, 1, 0.0); m.setElement(2, 2, dLa);
+		
+		m.setElement(3, 0, dLa); m.setElement(3, 1, 0.0); m.setElement(3, 2, 0.0);
+		m.setElement(4, 0, 0.0); m.setElement(4, 1, ca1); m.setElement(4, 2, 0.0);
+		m.setElement(5, 0, 0.0); m.setElement(5, 1, 0.0); m.setElement(5, 2, dLa);
+		
+		m.setElement(6, 0, dLa); m.setElement(6, 1, 0.0); m.setElement(6, 2, 0.0);
+		m.setElement(7, 0, 0.0); m.setElement(7, 1, dLa); m.setElement(7, 2, 0.0);
+		m.setElement(8, 0, 0.0); m.setElement(8, 1, 0.0); m.setElement(8, 2, ca1);
+		
+		m.setElement(9, 0, 0.0); m.setElement(9, 1, dMi); m.setElement(9, 2, 0.0);
+		m.setElement(10, 0, dMi); m.setElement(10, 1, 0.0); m.setElement(10, 2, 0.0);
+		m.setElement(11, 0, 0.0); m.setElement(11, 1, 0.0); m.setElement(11, 2, 0.0);
+		
+		m.setElement(12, 0, 0.0); m.setElement(12, 1, 0.0); m.setElement(12, 2, dMi);
+		m.setElement(13, 0, 0.0); m.setElement(13, 1, 0.0); m.setElement(13, 2, 0.0);
+		m.setElement(14, 0, dMi); m.setElement(14, 1, 0.0); m.setElement(14, 2, 0.0);
+		
+		m.setElement(15, 0, 0.0); m.setElement(15, 1, 0.0); m.setElement(15, 2, 0.0);
+		m.setElement(16, 0, 0.0); m.setElement(16, 1, 0.0); m.setElement(16, 2, dMi);
+		m.setElement(17, 0, 0.0); m.setElement(17, 1, dMi); m.setElement(17, 2, 0.0);
+
+		return m;		
+
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getDisplacementGradientExpandedStressRelationMatrix(HashMap<String, Double> matValues) {
+
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double dMi = dE / (2.0 * (1.0 + dNu));
+		double dLa = (dNu * dE) / ((1.0 + dNu) * (1.0 - 2.0 * dNu));		
+		double ca1 = dLa + 2 * dMi;
+
+		IMatrix m = new IMatrix(9, 9);
+
+		m.setElement(0, 0, ca1); m.setElement(0, 1, 0.0); m.setElement(0, 2, 0.0);				
+		m.setElement(1, 0, 0.0); m.setElement(1, 1, dLa); m.setElement(1, 2, 0.0);
+		m.setElement(2, 0, 0.0); m.setElement(2, 1, 0.0); m.setElement(2, 2, dLa);
+		
+		m.setElement(3, 0, 0.0); m.setElement(3, 1, dMi); m.setElement(3, 2, 0.0);
+		m.setElement(4, 0, dMi); m.setElement(4, 1, 0.0); m.setElement(4, 2, 0.0);
+		m.setElement(5, 0, 0.0); m.setElement(5, 1, 0.0); m.setElement(5, 2, 0.0);
+		
+		m.setElement(6, 0, 0.0); m.setElement(6, 1, 0.0); m.setElement(6, 2, dMi);
+		m.setElement(7, 0, 0.0); m.setElement(7, 1, 0.0); m.setElement(7, 2, 0.0);
+		m.setElement(8, 0, dMi); m.setElement(8, 1, 0.0); m.setElement(8, 2, 0.0);		
+		
+		//-------------------------------------------------------
+		
+		m.setElement(0, 3, 0.0); m.setElement(0, 4, dMi); m.setElement(0, 5, 0.0);
+		m.setElement(1, 3, dMi); m.setElement(1, 4, 0.0); m.setElement(1, 5, 0.0);
+		m.setElement(2, 3, 0.0); m.setElement(2, 4, 0.0); m.setElement(2, 5, 0.0);
+		
+		m.setElement(3, 3, dLa); m.setElement(3, 4, 0.0); m.setElement(3, 5, 0.0);
+		m.setElement(4, 3, 0.0); m.setElement(4, 4, ca1); m.setElement(4, 5, 0.0);
+		m.setElement(5, 3, 0.0); m.setElement(5, 4, 0.0); m.setElement(5, 5, dLa);		
+
+		m.setElement(6, 3, 0.0); m.setElement(6, 4, 0.0); m.setElement(6, 5, 0.0);
+		m.setElement(7, 3, 0.0); m.setElement(7, 4, 0.0); m.setElement(7, 5, dMi);
+		m.setElement(8, 3, 0.0); m.setElement(8, 4, dMi); m.setElement(8, 5, 0.0);
+		
+		//-------------------------------------------------------
+		
+		m.setElement(0, 6, 0.0); m.setElement(0, 7, 0.0); m.setElement(0, 8, dMi);
+		m.setElement(1, 6, 0.0); m.setElement(1, 7, 0.0); m.setElement(1, 8, 0.0);
+		m.setElement(2, 6, dMi); m.setElement(2, 7, 0.0); m.setElement(2, 8, 0.0);
+		
+		m.setElement(3, 6, 0.0); m.setElement(3, 7, 0.0); m.setElement(3, 8, 0.0);
+		m.setElement(4, 6, 0.0); m.setElement(4, 7, 0.0); m.setElement(4, 8, dMi);
+		m.setElement(5, 6, 0.0); m.setElement(5, 7, dMi); m.setElement(5, 8, 0.0);
+		
+		m.setElement(6, 6, dLa); m.setElement(6, 7, 0.0); m.setElement(6, 8, 0.0);
+		m.setElement(7, 6, 0.0); m.setElement(7, 7, dLa); m.setElement(7, 8, 0.0);
+		m.setElement(8, 6, 0.0); m.setElement(8, 7, 0.0); m.setElement(8, 8, ca1);
+
+		return m;		
+
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getDisplacementGradientReducedStrainRelationMatrix() {
+
+		IMatrix m = new IMatrix(18, 3);
+
+		m.setElement(0, 0, 1.0); m.setElement(0, 1, 0.0); m.setElement(0, 2, 0.0);				
+		m.setElement(1, 0, 0.0); m.setElement(1, 1, 0.0); m.setElement(1, 2, 0.0);
+		m.setElement(2, 0, 0.0); m.setElement(2, 1, 0.0); m.setElement(2, 2, 0.0);
+		
+		m.setElement(3, 0, 0.0); m.setElement(3, 1, 0.0); m.setElement(3, 2, 0.0);
+		m.setElement(4, 0, 0.0); m.setElement(4, 1, 1.0); m.setElement(4, 2, 0.0);
+		m.setElement(5, 0, 0.0); m.setElement(5, 1, 0.0); m.setElement(5, 2, 0.0);
+		
+		m.setElement(6, 0, 0.0); m.setElement(6, 1, 0.0); m.setElement(6, 2, 0.0);
+		m.setElement(7, 0, 0.0); m.setElement(7, 1, 0.0); m.setElement(7, 2, 0.0);
+		m.setElement(8, 0, 0.0); m.setElement(8, 1, 0.0); m.setElement(8, 2, 1.0);
+		
+		m.setElement(9, 0, 0.0); m.setElement(9, 1, 0.5); m.setElement(9, 2, 0.0);
+		m.setElement(10, 0, 0.5); m.setElement(10, 1, 0.0); m.setElement(10, 2, 0.0);
+		m.setElement(11, 0, 0.0); m.setElement(11, 1, 0.0); m.setElement(11, 2, 0.0);
+		
+		m.setElement(12, 0, 0.0); m.setElement(12, 1, 0.0); m.setElement(12, 2, 0.5);
+		m.setElement(13, 0, 0.0); m.setElement(13, 1, 0.0); m.setElement(13, 2, 0.0);
+		m.setElement(14, 0, 0.5); m.setElement(14, 1, 0.0); m.setElement(14, 2, 0.0);
+		
+		m.setElement(15, 0, 0.0); m.setElement(15, 1, 0.0); m.setElement(15, 2, 0.0);
+		m.setElement(16, 0, 0.0); m.setElement(16, 1, 0.0); m.setElement(16, 2, 0.5);
+		m.setElement(17, 0, 0.0); m.setElement(17, 1, 0.5); m.setElement(17, 2, 0.0);
+
+		return m;	
+
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getDisplacementGradientExpandedStrainRelationMatrix() {
+
+		IMatrix m = new IMatrix(9, 9);
+
+		m.setElement(0, 0, 1.0); m.setElement(0, 1, 0.0); m.setElement(0, 2, 0.0);				
+		m.setElement(1, 0, 0.0); m.setElement(1, 1, 0.0); m.setElement(1, 2, 0.0);
+		m.setElement(2, 0, 0.0); m.setElement(2, 1, 0.0); m.setElement(2, 2, 0.0);
+		
+		m.setElement(3, 0, 0.0); m.setElement(3, 1, 0.5); m.setElement(3, 2, 0.0);
+		m.setElement(4, 0, 0.5); m.setElement(4, 1, 0.0); m.setElement(4, 2, 0.0);
+		m.setElement(5, 0, 0.0); m.setElement(5, 1, 0.0); m.setElement(5, 2, 0.0);
+		
+		m.setElement(6, 0, 0.0); m.setElement(6, 1, 0.0); m.setElement(6, 2, 0.5);
+		m.setElement(7, 0, 0.0); m.setElement(7, 1, 0.0); m.setElement(7, 2, 0.0);
+		m.setElement(8, 0, 0.5); m.setElement(8, 1, 0.0); m.setElement(8, 2, 0.0);		
+		
+		//-------------------------------------------------------
+		
+		m.setElement(0, 3, 0.0); m.setElement(0, 4, 0.5); m.setElement(0, 5, 0.0);
+		m.setElement(1, 3, 0.5); m.setElement(1, 4, 0.0); m.setElement(1, 5, 0.0);
+		m.setElement(2, 3, 0.0); m.setElement(2, 4, 0.0); m.setElement(2, 5, 0.0);
+		
+		m.setElement(3, 3, 0.0); m.setElement(3, 4, 0.0); m.setElement(3, 5, 0.0);
+		m.setElement(4, 3, 0.0); m.setElement(4, 4, 1.0); m.setElement(4, 5, 0.0);
+		m.setElement(5, 3, 0.0); m.setElement(5, 4, 0.0); m.setElement(5, 5, 0.0);		
+
+		m.setElement(6, 3, 0.0); m.setElement(6, 4, 0.0); m.setElement(6, 5, 0.0);
+		m.setElement(7, 3, 0.0); m.setElement(7, 4, 0.0); m.setElement(7, 5, 0.5);
+		m.setElement(8, 3, 0.0); m.setElement(8, 4, 0.5); m.setElement(8, 5, 0.0);
+		
+		//-------------------------------------------------------
+		
+		m.setElement(0, 6, 0.0); m.setElement(0, 7, 0.0); m.setElement(0, 8, 0.5);
+		m.setElement(1, 6, 0.0); m.setElement(1, 7, 0.0); m.setElement(1, 8, 0.0);
+		m.setElement(2, 6, 0.5); m.setElement(2, 7, 0.0); m.setElement(2, 8, 0.0);
+		
+		m.setElement(3, 6, 0.0); m.setElement(3, 7, 0.0); m.setElement(3, 8, 0.0);
+		m.setElement(4, 6, 0.0); m.setElement(4, 7, 0.0); m.setElement(4, 8, 0.5);
+		m.setElement(5, 6, 0.0); m.setElement(5, 7, 0.5); m.setElement(5, 8, 0.0);
+		
+		m.setElement(6, 6, 0.0); m.setElement(6, 7, 0.0); m.setElement(6, 8, 0.0);
+		m.setElement(7, 6, 0.0); m.setElement(7, 7, 0.0); m.setElement(7, 8, 0.0);
+		m.setElement(8, 6, 0.0); m.setElement(8, 7, 0.0); m.setElement(8, 8, 1.0);
+
+		return m;	
+
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getStressRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
+		// TODO Auto-generated method stub
+		IMatrix m = new IMatrix(6, 6);
+		return m;
+	}
+
+
+	/** {@inheritDoc} */
+	public IMatrix getStrainRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
+		// TODO Auto-generated method stub		
+		IMatrix m = new IMatrix(6, 6);
+		return m;
+	}
+
+
 
 }

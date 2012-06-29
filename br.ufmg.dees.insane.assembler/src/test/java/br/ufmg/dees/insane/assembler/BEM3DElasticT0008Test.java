@@ -40,11 +40,12 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
+import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriterionBeer;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.BemSelfRegElasticity3D;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -127,8 +128,9 @@ public class BEM3DElasticT0008Test extends TestCase {
 
 		// ------------------------------------
 
-		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
+		BemProblemDriver problemDriver = new BemSelfRegElasticity3D();
 		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin3D());
+		((BemProblemDriver) problemDriver).setIntegrationCriteria(new BemIntegrationCriterionBeer());
 
 		AnalysisModel am = new BemSolid();
 
@@ -199,7 +201,7 @@ public class BEM3DElasticT0008Test extends TestCase {
 
 		// ------------------------------------	
 
-		ElementLoad elmLoadL1 = new ElementLineLoad();
+		ElementLoad elmLoadL1 = new ElementAreaLoad();
 		PointLoad ptLoadL11 = new PointLoad(); ptLoadL11.setLoad(dpvL1); elmLoadL1.add(ptLoadL11);
 		PointLoad ptLoadL12 = new PointLoad(); ptLoadL12.setLoad(dpvL1); elmLoadL1.add(ptLoadL12);
 		PointLoad ptLoadL13 = new PointLoad(); ptLoadL13.setLoad(dpvL1); elmLoadL1.add(ptLoadL13);
@@ -233,37 +235,6 @@ public class BEM3DElasticT0008Test extends TestCase {
 
 		assembler.setLoading(loadCas, 0.0);
 
-	}
-
-	/** Assembler Test - Linear Elements - Solution.
-	 * @throws Exception   */
-	public void testAssembleLinearSol() throws Exception {
-
-		System.out.println("------------------");
-		System.out.println("TESTE 1:");
-		System.out.println("------------------");
-
-		solveAssembler(assembler);
-
-		BEMTestsAuxiliaryClass.plotDTSSENF(model);		
-
-		IVector v = assembler.getXu();	 
-
-		assertEquals("error", 1, -0.00149213 / v.getElement(33), 1e-2);
-		assertEquals("error", 1,  0.0489712  / v.getElement(34), 1e-2);
-		assertEquals("error", 1, -0.00298454 / v.getElement(35), 1e-2);
-		
-		BEMTestsAuxiliaryClass.checkElasticStressStrainRelation(model);
-
-
-	}
-
-	/** Solve current assembler.
-	 * @param assembler Current BemAssembler */
-	private void solveAssembler(BemAssembler assembler) {
-
-		assembler.assembleMatrices();
-
 		IMatrix cup = assembler.getCup();
 		IVector fed = new IVector(cup.getNumRow());
 		fed.mul(cup, assembler.getXp());
@@ -273,6 +244,23 @@ public class BEM3DElasticT0008Test extends TestCase {
 		sel.croutSolver(assembler.getCuu(), fed);
 
 		assembler.setXu(sel.getXVector());
+
+		BEMTestsAuxiliaryClass.plotDTSSENF(model);	
+
+	}
+
+	/** Assembler Test - Linear Elements - Solution.
+	 * @throws Exception   */
+	public void testAssembleLinearSol() throws Exception {
+
+		IVector v = assembler.getXu();	 
+
+		assertEquals("error", 1, -0.00149213 / v.getElement(33), 1e-2);
+		assertEquals("error", 1,  0.0489712  / v.getElement(34), 1e-2);
+		assertEquals("error", 1, -0.00298454 / v.getElement(35), 1e-2);
+		
+		BEMTestsAuxiliaryClass.checkElasticStressStrainRelation(model);
+
 
 	}
 

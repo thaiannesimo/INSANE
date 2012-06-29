@@ -40,9 +40,10 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
+import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriterionBeer;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.BemSelfRegElasticity2D;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
@@ -158,8 +159,9 @@ public class BEM2DElasticPCQ048Test extends TestCase {
 
 		// ------------------------------------
 
-		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
+		BemProblemDriver problemDriver = new BemSelfRegElasticity2D();
 		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2DPlaneStrain());
+		((BemProblemDriver) problemDriver).setIntegrationCriteria(new BemIntegrationCriterionBeer());		
 
 		AnalysisModel am = new BemPlaneStrain();
 

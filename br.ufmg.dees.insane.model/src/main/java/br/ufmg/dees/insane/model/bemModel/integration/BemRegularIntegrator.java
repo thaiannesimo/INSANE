@@ -52,201 +52,6 @@ public class BemRegularIntegrator {
 	public static final int COORDINATE_KERNEL = 3;
 
 	/**
-	 * The method responsible to evaluate the 1D regular integrations.
-	 * @param kernelkey An id key tag for which kernel to integrate.
-	 * @param typekey An id key tag for which type of regular integration to perform (see class defined static int's).
-	 * @param e The element to be integrated.
-	 * @param cp The current collocation node.
-	 * @param io The integration order to be used in the regular integration.
-	 * @param fs The fundamental solution.
-	 * @return A matrix with the integration coefficients for the given keys, e and cp.
-	 */
-	public static IMatrix integrate1D(int kernelkey, int typekey, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
-
-		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
-
-		// OBS. Each boundary element has only one degeneration which holds the element material.
-		Degeneration degeneration = e.getDegenerations().listIterator().next();
-		HashMap<String, Double> materialvalues = degeneration.getMaterial().getMaterialValues();
-
-		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
-		Shape shape = e.getShape();
-		double[] lb = e.getShiftLambda();
-		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
-
-		int iNodesPerElem = shape.getNumberOfNodes();
-
-		IMatrix coefficients = fs.getKernelSize(kernelkey);
-		int numRow = coefficients.getNumRow();
-		int numCol = coefficients.getNumCol();
-		coefficients.setSize(numRow, numCol * iNodesPerElem);
-
-		double[] naturalGaussCoords = new double[1];
-		IVector weight = new IVector(1);
-
-		for (int i = 0; i < io; i++) {
-
-			naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(io - 1, i);
-			weight.setElement(0, iGaussIntegrationPoints.getWeight(io - 1, i));
-
-			IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-			IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());					
-			double jac = e.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-			IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
-
-			// compute fundamental solution
-			IMatrix kernel = fs.getKernel(kernelkey, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
-			
-			IMatrix scaledKernel = kernel.scaleMatrix(jac);
-			for (int t = 0; t < weight.getSize(); t++) {
-				scaledKernel = scaledKernel.scaleMatrix(weight.getElement(t));
-			}	
-
-			integrateRegularType(typekey, coefficients, scaledKernel, shapeFunction, vNormal, cartesianGaussPoint, jac, weight);
-
-		}
-
-		return coefficients;
-
-	}
-
-	/**
-	 * The method responsible to evaluate the 2D regular integrations.
-	 * @param kernelkey An id key tag for which kernel to integrate.
-	 * @param typekey An id key tag for which type of regular integration to perform (see class defined static int's).
-	 * @param e The element to be integrated.
-	 * @param cp The current collocation node.
-	 * @param io The integration order to be used in the regular integration.
-	 * @param fs The fundamental solution.
-	 * @return A matrix with the integration coefficients for the given keys, e and cp.
-	 */
-	public static IMatrix integrate2D(int kernelkey, int typekey, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
-
-		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
-
-		// OBS. Each boundary element has only one degeneration which holds the element material.
-		Degeneration degeneration = e.getDegenerations().listIterator().next();
-		HashMap<String, Double> materialvalues = degeneration.getMaterial().getMaterialValues();
-
-		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
-		Shape shape = e.getShape();
-		double[] lb = e.getShiftLambda();
-		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
-
-		int iNodesPerElem = shape.getNumberOfNodes();
-
-		IMatrix coefficients = fs.getKernelSize(kernelkey);
-		int numRow = coefficients.getNumRow();
-		int numCol = coefficients.getNumCol();
-		coefficients.setSize(numRow, numCol * iNodesPerElem);
-
-		double[] naturalGaussCoords = new double[2];
-		IVector weight = new IVector(2);
-
-		for (int i = 0; i < io; i++) {
-			for (int j = 0; j < io; j++) {
-
-				naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(io - 1, i);
-				naturalGaussCoords [1] = iGaussIntegrationPoints.getCoord(io - 1, j);				
-
-				weight.setElement(0, iGaussIntegrationPoints.getWeight(io - 1, i));
-				weight.setElement(1, iGaussIntegrationPoints.getWeight(io - 1, j));
-
-				IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());				
-				double jac = e.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-				IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
-
-				// compute fundamental solution
-				IMatrix kernel = fs.getKernel(kernelkey, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
-				
-				IMatrix scaledKernel = kernel.scaleMatrix(jac);
-				for (int t = 0; t < weight.getSize(); t++) {
-					scaledKernel = scaledKernel.scaleMatrix(weight.getElement(t));
-				}	
-
-				integrateRegularType(typekey, coefficients, scaledKernel, shapeFunction, vNormal, cartesianGaussPoint, jac, weight);
-
-			}
-		}
-		
-		return coefficients;
-
-	}
-
-	/**
-	 * The method responsible to evaluate the 3D regular integrations.
-	 * @param kernelkey An id key tag for which kernel to integrate.
-	 * @param typekey An id key tag for which type of regular integration to perform (see class defined static int's).
-	 * @param e The element to be integrated.
-	 * @param cp The current collocation node.
-	 * @param io The integration order to be used in the regular integration.
-	 * @param fs The fundamental solution.
-	 * @return A matrix with the integration coefficients for the given keys, e and cp.
-	 */
-	public static IMatrix integrate3D(int kernelkey, int typekey, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
-
-		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
-
-		// OBS. Each boundary element has only one degeneration which holds the element material.
-		Degeneration degeneration = e.getDegenerations().listIterator().next();
-		HashMap<String, Double> materialvalues = degeneration.getMaterial().getMaterialValues();
-
-		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
-		Shape shape = e.getShape();
-		double[] lb = e.getShiftLambda();
-		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
-
-		int iNodesPerElem = shape.getNumberOfNodes();
-
-		IMatrix coefficients = fs.getKernelSize(kernelkey);
-		int numRow = coefficients.getNumRow();
-		int numCol = coefficients.getNumCol();
-		coefficients.setSize(numRow, numCol * iNodesPerElem);
-
-		double[] naturalGaussCoords = new double[3];
-		IVector weight = new IVector(3);
-
-		for (int i = 0; i < io; i++) {
-			for (int j = 0; j < io; j++) {
-				for (int z = 0; z < io; z++) {
-
-					naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(io - 1, i);
-					naturalGaussCoords [1] = iGaussIntegrationPoints.getCoord(io - 1, j);
-					naturalGaussCoords [2] = iGaussIntegrationPoints.getCoord(io - 1, z);					
-
-					weight.setElement(0, iGaussIntegrationPoints.getWeight(io - 1, i));
-					weight.setElement(1, iGaussIntegrationPoints.getWeight(io - 1, j));
-					weight.setElement(2, iGaussIntegrationPoints.getWeight(io - 1, z));
-
-					IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-					IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-					IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());				
-					double jac = e.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-					IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
-
-					// compute fundamental solution
-					IMatrix kernel = fs.getKernel(kernelkey, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
-					
-					IMatrix scaledKernel = kernel.scaleMatrix(jac);
-					for (int t = 0; t < weight.getSize(); t++) {
-						scaledKernel = scaledKernel.scaleMatrix(weight.getElement(t));
-					}	
-
-					integrateRegularType(typekey, coefficients, scaledKernel, shapeFunction, vNormal, cartesianGaussPoint, jac, weight);
-
-				}
-			}
-		}
-
-		return coefficients;
-
-	}
-
-
-	/**
 	 * The method responsible to evaluate the regular integrations.
 	 * @param typekey An id key tag for which type of regular integration to perform (see class defined static int's).
 	 * @param coefficients A IMatrix to hold the integration coefficients.
@@ -259,7 +64,7 @@ public class BemRegularIntegrator {
 	 * @return A matrix with the integration coefficients.
 	 */
 	public static IMatrix integrateRegularType(int typekey, IMatrix coefficients, IMatrix kernel, IVector shapeFunction, IVector vNormal, IPoint3d cartesianGaussPoint, double jac, IVector weight) {
-		
+
 		switch (typekey) {
 
 		case BemRegularIntegrator.KERNEL:			
@@ -291,6 +96,187 @@ public class BemRegularIntegrator {
 
 		return coefficients;
 
+	}
+
+
+	/**
+	 * The method responsible to evaluate the 1D regular integrations.
+	 * @param coefficients A hash map to hold the integration coefficients.
+	 * @param integrations A hash map containing various id key tags to identify what to integrate, which type of regular integration to perform, and where to store.
+	 * @param e The element to be integrated.
+	 * @param cp The current collocation node.
+	 * @param io The integration order to be used in the regular integration.
+	 * @param fs The fundamental solution.
+	 */
+	public static void integrate1D(HashMap<String, IMatrix> coefficients, HashMap<String, int[]> integrations, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
+
+		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
+
+		// OBS. Each boundary element has only one degeneration which holds the element material.
+		Degeneration degeneration = e.getDegenerations().listIterator().next();
+		HashMap<String, Double> materialvalues = degeneration.getMaterial().getMaterialValues();
+
+		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
+		Shape shape = e.getShape();
+		double[] lb = e.getShiftLambda();
+		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+
+		double[] naturalGaussCoords = new double[1];
+		IVector weight = new IVector(1);
+
+		for (int i = 0; i < io; i++) {
+
+			naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(io - 1, i);
+			weight.setElement(0, iGaussIntegrationPoints.getWeight(io - 1, i));
+
+			IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+			IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());					
+			double jac = e.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+			IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+
+
+			for (int r = 0; r < integrations.size(); r++) {
+
+				int kernelkey = integrations.get(integrations.keySet().toArray()[r])[0];
+				int typekey = integrations.get(integrations.keySet().toArray()[r])[1];
+				IMatrix aux = coefficients.get(integrations.keySet().toArray()[r].toString());
+
+				IMatrix kernel = fs.getKernel(kernelkey, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
+
+				IMatrix scaledKernel = kernel.scaleMatrix(jac);
+				for (int t = 0; t < weight.getSize(); t++) {
+					scaledKernel = scaledKernel.scaleMatrix(weight.getElement(t));
+				}	
+
+				integrateRegularType(typekey, aux, scaledKernel, shapeFunction, vNormal, cartesianGaussPoint, jac, weight);
+
+			}
+		}
+	}
+
+	/**
+	 * The method responsible to evaluate the 2D regular integrations.
+	 * @param coefficients A hash map to hold the integration coefficients.
+	 * @param integrations A hash map containing various id key tags to identify what to integrate, which type of regular integration to perform, and where to store.
+	 * @param e The element to be integrated.
+	 * @param cp The current collocation node.
+	 * @param io The integration order to be used in the regular integration.
+	 * @param fs The fundamental solution.
+	 */
+	public static void integrate2D(HashMap<String, IMatrix> coefficients, HashMap<String, int[]> integrations, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
+
+		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
+
+		// OBS. Each boundary element has only one degeneration which holds the element material.
+		Degeneration degeneration = e.getDegenerations().listIterator().next();
+		HashMap<String, Double> materialvalues = degeneration.getMaterial().getMaterialValues();
+
+		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
+		Shape shape = e.getShape();
+		double[] lb = e.getShiftLambda();
+		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+		
+		double[] naturalGaussCoords = new double[2];
+		IVector weight = new IVector(2);
+
+		for (int i = 0; i < io; i++) {
+			for (int j = 0; j < io; j++) {
+
+				naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(io - 1, i);
+				naturalGaussCoords [1] = iGaussIntegrationPoints.getCoord(io - 1, j);				
+
+				weight.setElement(0, iGaussIntegrationPoints.getWeight(io - 1, i));
+				weight.setElement(1, iGaussIntegrationPoints.getWeight(io - 1, j));
+
+				IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());				
+				double jac = e.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+				IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+
+				for (int r = 0; r < integrations.size(); r++) {
+
+					int kernelkey = integrations.get(integrations.keySet().toArray()[r])[0];
+					int typekey = integrations.get(integrations.keySet().toArray()[r])[1];
+					IMatrix aux = coefficients.get(integrations.keySet().toArray()[r].toString());
+
+					IMatrix kernel = fs.getKernel(kernelkey, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
+
+					IMatrix scaledKernel = kernel.scaleMatrix(jac);
+					for (int t = 0; t < weight.getSize(); t++) {
+						scaledKernel = scaledKernel.scaleMatrix(weight.getElement(t));
+					}	
+
+					integrateRegularType(typekey, aux, scaledKernel, shapeFunction, vNormal, cartesianGaussPoint, jac, weight);
+
+				}
+			}
+		}
+	}
+	
+	/**
+	 * The method responsible to evaluate the 3D regular integrations.
+	 * @param coefficients A hash map to hold the integration coefficients.
+	 * @param integrations A hash map containing various id key tags to identify what to integrate, which type of regular integration to perform, and where to store.
+	 * @param e The element to be integrated.
+	 * @param cp The current collocation node.
+	 * @param io The integration order to be used in the regular integration.
+	 * @param fs The fundamental solution.
+	 */
+	public static void integrate3D(HashMap<String, IMatrix> coefficients, HashMap<String, int[]> integrations, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
+
+		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
+
+		// OBS. Each boundary element has only one degeneration which holds the element material.
+		Degeneration degeneration = e.getDegenerations().listIterator().next();
+		HashMap<String, Double> materialvalues = degeneration.getMaterial().getMaterialValues();
+
+		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
+		Shape shape = e.getShape();
+		double[] lb = e.getShiftLambda();
+		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+
+		double[] naturalGaussCoords = new double[3];
+		IVector weight = new IVector(3);
+
+		for (int i = 0; i < io; i++) {
+			for (int j = 0; j < io; j++) {
+				for (int z = 0; z < io; z++) {
+
+					naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(io - 1, i);
+					naturalGaussCoords [1] = iGaussIntegrationPoints.getCoord(io - 1, j);
+					naturalGaussCoords [2] = iGaussIntegrationPoints.getCoord(io - 1, z);					
+
+					weight.setElement(0, iGaussIntegrationPoints.getWeight(io - 1, i));
+					weight.setElement(1, iGaussIntegrationPoints.getWeight(io - 1, j));
+					weight.setElement(2, iGaussIntegrationPoints.getWeight(io - 1, z));
+
+					IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+					IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+					IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());				
+					double jac = e.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+					IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+
+					for (int r = 0; r < integrations.size(); r++) {
+
+						int kernelkey = integrations.get(integrations.keySet().toArray()[r])[0];
+						int typekey = integrations.get(integrations.keySet().toArray()[r])[1];
+						IMatrix aux = coefficients.get(integrations.keySet().toArray()[r].toString());
+
+						IMatrix kernel = fs.getKernel(kernelkey, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
+
+						IMatrix scaledKernel = kernel.scaleMatrix(jac);
+						for (int t = 0; t < weight.getSize(); t++) {
+							scaledKernel = scaledKernel.scaleMatrix(weight.getElement(t));
+						}	
+
+						integrateRegularType(typekey, aux, scaledKernel, shapeFunction, vNormal, cartesianGaussPoint, jac, weight);
+
+					}
+				}
+			}
+		}
 	}
 
 }

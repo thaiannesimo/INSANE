@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegBemProblemDriver;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.BemSelfRegImplicitElasticity2D;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
@@ -131,7 +131,7 @@ public class BEMImplicit2DElasticPCQ012Test1 extends TestCase {
 
 		// ------------------------------------
 
-		BemProblemDriver problemDriver = new SelfRegBemProblemDriver();
+		BemProblemDriver problemDriver = new BemSelfRegImplicitElasticity2D(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
 		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2DPlaneStrain());
 
 		AnalysisModel am = new BemPlaneStrain();
@@ -261,7 +261,7 @@ public class BEMImplicit2DElasticPCQ012Test1 extends TestCase {
 		assembler.assembleMatrices();
 		assembler.evaluateBoundaryUnknowns(assembler.getvY(), assembler.getvSo());
 		assembler.evaluateDisplacementsAtInternalPoints(assembler.getvY(), assembler.getvSo());
-		assembler.evaluateStressStates(assembler.getvY(), assembler.getvSo());			
+		assembler.evaluateSecondBIEVariableStates(assembler.getvY(), assembler.getvSo(), "STRESSES");			
 
 		BEMTestsAuxiliaryClass.plotDTSSENF(model);
 
@@ -350,18 +350,18 @@ public class BEMImplicit2DElasticPCQ012Test1 extends TestCase {
 		vResidualDualInternalVariables.setElement(1, -800.0);
 		vResidualDualInternalVariables.setElement(2, 0.0);
 
-		((BemNode) model.getNode("Ni1")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("Ni3")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("Ni5")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("Ni10")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
-		((BemNode) model.getNode("Ni12")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables);
+		((BemNode) model.getNode("Ni1")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("Ni3")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("Ni5")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("Ni10")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
+		((BemNode) model.getNode("Ni12")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
 
 		//-------------------------------
 
 		assembler.assembleMatrices();
 		assembler.evaluateBoundaryUnknowns(assembler.getvY(), assembler.getvSo());
 		assembler.evaluateDisplacementsAtInternalPoints(assembler.getvY(), assembler.getvSo());
-		assembler.evaluateStressStates(assembler.getvY(), assembler.getvSo());	
+		assembler.evaluateSecondBIEVariableStates(assembler.getvY(), assembler.getvSo(), "STRESSES");	
 		
 
 		BEMTestsAuxiliaryClass.plotDTSSENF(model);
@@ -452,34 +452,34 @@ public class BEMImplicit2DElasticPCQ012Test1 extends TestCase {
 		vResidualDualInternalVariables1.setElement(1, 0.0);
 		vResidualDualInternalVariables1.setElement(2, 0.0);
 
-		((BemNode) model.getNode("Ni1")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
-		((BemNode) model.getNode("Ni8")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
-		((BemNode) model.getNode("Ni12")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables1);
+		((BemNode) model.getNode("Ni1")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables1);
+		((BemNode) model.getNode("Ni8")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables1);
+		((BemNode) model.getNode("Ni12")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables1);
 
 		IVector vResidualDualInternalVariables2 = new IVector(iDIV);		
 		vResidualDualInternalVariables2.setElement(0, 0.0);
 		vResidualDualInternalVariables2.setElement(1, 5000.0);
 		vResidualDualInternalVariables2.setElement(2, 0.0);		
 
-		((BemNode) model.getNode("Ni3")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
-		((BemNode) model.getNode("Ni7")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
-		((BemNode) model.getNode("Ni11")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables2);
+		((BemNode) model.getNode("Ni3")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables2);
+		((BemNode) model.getNode("Ni7")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables2);
+		((BemNode) model.getNode("Ni11")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables2);
 
 		IVector vResidualDualInternalVariables3 = new IVector(iDIV);		
 		vResidualDualInternalVariables3.setElement(0, 0.0);
 		vResidualDualInternalVariables3.setElement(1, 0.0);
 		vResidualDualInternalVariables3.setElement(2, -2000.0);		
 
-		((BemNode) model.getNode("Ni4")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables3);
-		((BemNode) model.getNode("Ni6")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables3);
-		((BemNode) model.getNode("Ni9")).getDgn().getRepresentation().setPreviousVariables("RESIDUALSTRESSES", vResidualDualInternalVariables3);
+		((BemNode) model.getNode("Ni4")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables3);
+		((BemNode) model.getNode("Ni6")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables3);
+		((BemNode) model.getNode("Ni9")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables3);
 
 		//-------------------------------		
 
 		assembler.assembleMatrices();
 		assembler.evaluateBoundaryUnknowns(assembler.getvY(), assembler.getvSo());
 		assembler.evaluateDisplacementsAtInternalPoints(assembler.getvY(), assembler.getvSo());
-		assembler.evaluateStressStates(assembler.getvY(), assembler.getvSo());				
+		assembler.evaluateSecondBIEVariableStates(assembler.getvY(), assembler.getvSo(), "STRESSES");				
 
 		BEMTestsAuxiliaryClass.plotDTSSENF(model);
 

@@ -40,14 +40,28 @@ public abstract class BemIntegrationCriteria {
 	
 	private ArrayList<IMatrix> integCriterion;
 	
+	// Fundamental solutions complexity
+	public static final int ELASTICITY_KERNELS = 0;
+	public static final int POTENTIAL_KERNELS = 1;
+	
+	// Singularity order
+	public static final int SINGULARITY_O1 = 1;
+	public static final int SINGULARITY_O2 = 2;
+	public static final int SINGULARITY_O3 = 3;
+	
+	public static final int TOTAL_ORDERS = 3;
+	
+	
+	
 	/**
 	 * Get the gauss quadrature order for regular integration for given minimum distance and singularity order.
 	 * @param be The boundary element to be integrated.
 	 * @param cp The current collocation node.
+	 * @param kernelType The type of the kernel (for elasticity problems, potential problems).
 	 * @param singularityOrder The kernel to be integrated singularity order.
 	 * @return The Gauss quadrature order.
 	 */	
-	public abstract int getNumberOfGaussPoints(BemElement be, BemNode cp, int singularityOrder);
+	public abstract int getNumberOfGaussPoints(BemElement be, BemNode cp, int kernelType, int singularityOrder);
 	
 	/** @return The integration criterion */	
 	public ArrayList<IMatrix> getIntegCriterion() {
