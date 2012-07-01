@@ -25,12 +25,7 @@
  */
 package br.ufmg.dees.insane.analysisModel;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-
-import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
  * A class representing GfemPlaneStress.

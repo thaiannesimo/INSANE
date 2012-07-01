@@ -808,6 +808,12 @@ public abstract class AnalysisModel implements Serializable {
 		return cn;
 	}
 
+	/**
+	 * @param d
+	 * @param n
+	 * @param c
+	 * @return
+	 */
 	public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
 		// TODO Auto-generated method stub
 		return null;

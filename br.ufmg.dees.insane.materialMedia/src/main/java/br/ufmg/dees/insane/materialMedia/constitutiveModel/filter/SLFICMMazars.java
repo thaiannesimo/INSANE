@@ -98,7 +98,7 @@ public class SLFICMMazars extends IsotropicConstitutiveModelFilter implements Se
 			l.transpose();
 			IVector eg = l.mul(am.getActiveInternalVariablesVector(strainEigenvalues.getTensor()));
 			rot.setTensor(am.getActiveInternalVariablesTensor(eg));
-			n = rot.scale(c * (pEv.getValue(1, 1) + pEv.getValue(3, 3) + pEv.getValue(3, 3)));
+			n = rot.scale(c * (pEv.getValue(1, 1) + pEv.getValue(2, 2) + pEv.getValue(3, 3)));
 		} else {
 			n = new Tensor(2);
 		}

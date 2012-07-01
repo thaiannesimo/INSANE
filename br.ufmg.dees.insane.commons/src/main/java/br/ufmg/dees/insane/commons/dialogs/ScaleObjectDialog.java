@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.ScaleTransform;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
@@ -61,7 +62,6 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 
 /**
  * A dialog to scale an object.

@@ -27,8 +27,6 @@ package br.ufmg.dees.insane.commons.command;
 
 import java.util.ResourceBundle;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.dialogs.MoveEdgeDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;

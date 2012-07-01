@@ -38,9 +38,7 @@ import javax.swing.plaf.FontUIResource;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.LoadFemModelBinCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.LoadPostpXMLCommand;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.OpenResultsCommand;
 
 /**
  * This is the main class of INSANE. Sets Look and Feel, validates and centers

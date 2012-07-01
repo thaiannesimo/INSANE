@@ -33,8 +33,8 @@ import java.util.Map;
 import java.util.TreeSet;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.mfreeModel.basis.Poly2d;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Lagrange2d;
+import br.ufmg.dees.insane.model.mfreeModel.basis.Poly2d;
 import br.ufmg.dees.insane.model.mfreeModel.basis.Polynomial;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;

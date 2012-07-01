@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.model.femModel.generalValue;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
+
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.values.PointValue;
 

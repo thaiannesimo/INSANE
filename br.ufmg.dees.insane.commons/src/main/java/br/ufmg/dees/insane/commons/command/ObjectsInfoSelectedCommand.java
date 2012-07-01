@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.commons.command;
 
 import java.awt.Dimension;
-import java.awt.Rectangle;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;

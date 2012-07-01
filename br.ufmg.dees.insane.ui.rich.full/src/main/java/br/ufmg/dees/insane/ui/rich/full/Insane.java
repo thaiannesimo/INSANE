@@ -43,11 +43,9 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportAnsysFilesComma
 import br.ufmg.dees.insane.ui.rich.attributes.view.command.ImportGfemXMLCommand;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.OpenCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoCommand;
-import br.ufmg.dees.insane.ui.rich.full.OpenMeshCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportPostpXMLCommandJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.LoadPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
-import br.ufmg.dees.insane.ui.rich.solution.view.command.OpenSolutionCommand;
 
 /**
  * This is the main class of INSANE. Sets Look and Feel, validates and centers interface.

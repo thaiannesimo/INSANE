@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.model.femModel.generalValue;
 
 import java.util.ListIterator;
+
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.Triangular;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;

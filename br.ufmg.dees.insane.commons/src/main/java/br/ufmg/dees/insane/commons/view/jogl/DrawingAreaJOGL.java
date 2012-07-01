@@ -41,11 +41,11 @@ import javax.media.opengl.GLCapabilities;
 import javax.media.opengl.glu.GLU;
 import javax.media.opengl.glu.GLUquadric;
 
-import com.sun.opengl.util.BufferUtil;
-
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
+import com.sun.opengl.util.BufferUtil;
 
 /**
  * @author Samuel Penna, Roque Pitangueira.
