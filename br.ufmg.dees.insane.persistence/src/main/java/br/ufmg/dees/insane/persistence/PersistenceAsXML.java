@@ -5885,14 +5885,11 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 		ElementLoad elmLoad;
 
-		// ArrayList<FEMLoading> loadings = new ArrayList<FEMLoading>();
-
 		int cont = 1;
 		double nx = ((InfluenceLine) solution).getIncrement();
 		if(nx>1.0){
 			nx=1.0;
 		}
-		// int nInc = ((InfluenceLine) solution).getIncrement();
 		for (int i = 0; i < ((InfluenceLine) solution).getLoadingPath().length; i++) {
 			String barLabel = ((InfluenceLine) solution).getLoadingPath()[i];
 			FrameElement e = (FrameElement) model.getElement(barLabel);
@@ -5914,34 +5911,30 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				double z = 0.0;
 
 				if (sections != null) {
-					if (secCont < sections.length) {
-						if (x >= sections[secCont]) {
-							
-							
-							pL = new PointLoad();
-							pL.setCoord(new IPoint3d(sections[secCont]-0.001, y, z));
-							model.add(this.addMovingLoading(e, pL, cont));
-							((InfluenceLine) solution).getElmKeys().add(e.getLabel());
-							((InfluenceLine) solution).getSection().add(pL.getCoord().getX());
-							cont++;
-							
-							pL = new PointLoad();
-							pL.setCoord(new IPoint3d(sections[secCont], y, z));
-							model.add(this.addMovingLoading(e, pL, cont));
-							((InfluenceLine) solution).getElmKeys().add(e.getLabel());
-							((InfluenceLine) solution).getSection().add(pL.getCoord().getX());
-							cont++;
-							
-							pL = new PointLoad();
-							pL.setCoord(new IPoint3d(sections[secCont]+0.001, y, z));
-							model.add(this.addMovingLoading(e, pL, cont));
-							((InfluenceLine) solution).getElmKeys().add(e.getLabel());
-							((InfluenceLine) solution).getSection().add(pL.getCoord().getX());
-							cont++;
-							
-							secCont++;
-						
-						}
+					while (secCont < sections.length && x >= sections[secCont]) {
+						pL = new PointLoad();
+						pL.setCoord(new IPoint3d(sections[secCont] - 0.001, y, z));
+						model.add(this.addMovingLoading(e, pL, cont));
+						((InfluenceLine) solution).getElmKeys().add(e.getLabel());
+						((InfluenceLine) solution).getSection().add(pL.getCoord().getX());
+						cont++;
+
+						pL = new PointLoad();
+						pL.setCoord(new IPoint3d(sections[secCont], y, z));
+						model.add(this.addMovingLoading(e, pL, cont));
+						((InfluenceLine) solution).getElmKeys().add(e.getLabel());
+						((InfluenceLine) solution).getSection().add(pL.getCoord().getX());
+						cont++;
+
+						pL = new PointLoad();
+						pL.setCoord(new IPoint3d(sections[secCont] + 0.001, y, z));
+						model.add(this.addMovingLoading(e, pL, cont));
+						((InfluenceLine) solution).getElmKeys().add(e.getLabel());
+						((InfluenceLine) solution).getSection().add(pL.getCoord().getX());
+						cont++;
+
+						secCont++;
+
 					}
 				}
 

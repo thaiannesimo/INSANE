@@ -114,8 +114,8 @@ public class InfluenceLineComposer implements Composable {
 	private void influenceLineCompose() {
 		diagramDraw = new ArrayList<Draw>();
 				
-		String element = "1";
-		double xs = 2.5;
+		String element = "3";
+		double xs = 2.1;
 		double ys = 0.0;
 		
 		
