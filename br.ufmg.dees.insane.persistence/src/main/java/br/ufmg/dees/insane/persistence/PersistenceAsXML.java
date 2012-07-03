@@ -5888,13 +5888,17 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		// ArrayList<FEMLoading> loadings = new ArrayList<FEMLoading>();
 
 		int cont = 1;
-		double dx = ((InfluenceLine) solution).getIncrement();
+		double nx = ((InfluenceLine) solution).getIncrement();
+		if(nx>1.0){
+			nx=1.0;
+		}
 		// int nInc = ((InfluenceLine) solution).getIncrement();
 		for (int i = 0; i < ((InfluenceLine) solution).getLoadingPath().length; i++) {
 			String barLabel = ((InfluenceLine) solution).getLoadingPath()[i];
 			FrameElement e = (FrameElement) model.getElement(barLabel);
 
 			double length = e.getLength();
+			double dx = length*nx;
 			int nInc = (int) (length / dx);
 
 			double[] sections = null;
@@ -5912,45 +5916,39 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				if (sections != null) {
 					if (secCont < sections.length) {
 						if (x >= sections[secCont]) {
-							load = new FEMLoading();
-							load.setLabel("loading-" + cont);
-
+							
+							
 							pL = new PointLoad();
-							pL.setCoord(new IPoint3d(sections[secCont], y, z));
-
-							DoublePointValues dpv = new DoublePointValues();
-							dpv.addDoublePointValue(0,0.0);
-							dpv.addDoublePointValue(0,-1.0);
-							dpv.addDoublePointValue(0,0.0);
-							pL.setLoad(dpv);
-
-							load.addPointLoad(e, pL);
-							model.add(load);
-
+							pL.setCoord(new IPoint3d(sections[secCont]-0.001, y, z));
+							model.add(this.addMovingLoading(e, pL, cont));
 							((InfluenceLine) solution).getElmKeys().add(e.getLabel());
 							((InfluenceLine) solution).getSection().add(pL.getCoord().getX());
-
-							secCont++;
 							cont++;
-
+							
+							pL = new PointLoad();
+							pL.setCoord(new IPoint3d(sections[secCont], y, z));
+							model.add(this.addMovingLoading(e, pL, cont));
+							((InfluenceLine) solution).getElmKeys().add(e.getLabel());
+							((InfluenceLine) solution).getSection().add(pL.getCoord().getX());
+							cont++;
+							
+							pL = new PointLoad();
+							pL.setCoord(new IPoint3d(sections[secCont]+0.001, y, z));
+							model.add(this.addMovingLoading(e, pL, cont));
+							((InfluenceLine) solution).getElmKeys().add(e.getLabel());
+							((InfluenceLine) solution).getSection().add(pL.getCoord().getX());
+							cont++;
+							
+							secCont++;
+						
 						}
 					}
 				}
 
-				load = new FEMLoading();
-				load.setLabel("loading-" + cont);
-
 				pL = new PointLoad();
 				pL.setCoord(new IPoint3d(x, y, z));
 
-				DoublePointValues dpv = new DoublePointValues();
-				dpv.addDoublePointValue(0,0.0);
-				dpv.addDoublePointValue(0,-1.0);
-				dpv.addDoublePointValue(0,0.0);
-				pL.setLoad(dpv);
-
-				load.addPointLoad(e, pL);
-				model.add(load);
+				model.add(this.addMovingLoading(e, pL, cont));
 
 				((InfluenceLine) solution).getElmKeys().add(e.getLabel());
 				((InfluenceLine) solution).getSection().add(pL.getCoord().getX());
@@ -5977,6 +5975,45 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 	}
 
+	private FEMLoading addMovingLoading(Element e, PointLoad pL, int cont){
+		FEMLoading load = new FEMLoading();
+		load.setLabel("loading-" + cont);
+		
+		AnalysisModel anlModel = this.model.getGlobalAnalysisModel();
+		DoublePointValues dpv = new DoublePointValues();
+		if(anlModel instanceof PlaneFrame){
+			dpv.addPointValue(0.0);
+			dpv.addPointValue(-1.0);
+			dpv.addPointValue(0.0);
+		} else if(anlModel instanceof Beam){
+			dpv.addPointValue(-1.0);
+			dpv.addPointValue(0.0);
+		} else if(anlModel instanceof PlaneTruss){
+			dpv.addPointValue(0.0);
+			dpv.addPointValue(-1.0);
+		} else if(anlModel instanceof Grid){
+			dpv.addPointValue(-1.0);
+			dpv.addPointValue(0.0);
+			dpv.addPointValue(0.0);
+		} else if(anlModel instanceof SpaceTruss){
+			dpv.addPointValue(0.0);
+			dpv.addPointValue(-1.0);
+			dpv.addPointValue(0.0);
+		} else if(anlModel instanceof SpaceFrame){
+			dpv.addPointValue(0.0);
+			dpv.addPointValue(-1.0);
+			dpv.addPointValue(0.0);
+			dpv.addPointValue(0.0);
+			dpv.addPointValue(0.0);
+			dpv.addPointValue(0.0);
+		}
+		pL.setLoad(dpv);
+		load.addPointLoad(e, pL);
+		
+		return load;
+	}
+	
+	
 	/**
 	 * This method fill the restraints.
 	 * 
@@ -7141,13 +7178,13 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		fillFileFromLoadings();
 	}
 
-	static int icont = 0;
-
+	int icont = 0;
 	/**
 	 * This Method fill a xml file with solution data.
 	 */
 	public void fillFileFromSolution() {
 		try {
+			
 			// Creating formator
 			DecimalFormat fmt = new DecimalFormat();
 			DecimalFormatSymbols fsym = new DecimalFormatSymbols();

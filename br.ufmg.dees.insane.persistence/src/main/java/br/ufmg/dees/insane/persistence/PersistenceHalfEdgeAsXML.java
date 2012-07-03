@@ -118,6 +118,7 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
+import br.ufmg.dees.insane.solution.InfluenceLine;
 import br.ufmg.dees.insane.solution.iterativeStrategy.DisplacementControl;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -338,16 +339,28 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 				heModel.setValue("FinalLoadFactor", Double.parseDouble(text));
 			}
 
+			// Read "<LoadingPath ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "LoadingPath"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				StringTokenizer stk = new StringTokenizer(text, " ");
+				int cont = stk.countTokens();
+				String[] loadingPath = new String[cont];
+				for (int i = 0; i < cont; i++) {
+					loadingPath[i] = stk.nextToken();
+				}
+				heModel.setValue("LoadingPath", loadingPath);
+			}
 			
 			// Read "<CurrentPath ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "CurrentPath"));
 			if (!(xmlElement == null)) {
+				
 				String aux = xmlElement.getAttributeValue(new QName(null, "elmLabel"));
 				heModel.setValue("CurrentPath-Element", aux.trim());
 				aux = xmlElement.getAttributeValue(new QName(null, "loadingCoord"));
 				heModel.setValue("CurrentPath-LoadingCoord", Double.parseDouble(aux.trim()));
 			}
-			
 			
 			// Read "<Step ...>"
 			OMElement stepElement = solElement.getFirstChildWithName(new QName(ns, "Step"));

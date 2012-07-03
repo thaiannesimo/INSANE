@@ -2071,6 +2071,26 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		}
 	}
 
+	
+	/**
+	 * Return the specified solid
+	 * @param id the id.
+	 * @return the solid.
+	 */
+	public PlanarSubdivision getSolid(String id) {
+		PlanarSubdivision solid = null;
+		Iterator<PlanarSubdivision> it = this.getSolidList().iterator();
+		while (it.hasNext()) {
+			PlanarSubdivision aux = it.next();
+			if (aux.getId().equals(id)) {
+				solid = aux;
+			}
+
+		}
+		return solid;
+	}
+	
+	
 	/**
 	 * Return the LinkedList<PlanarSubdivision>.
 	 * @return the solidList the LinkedList<PlanarSubdivision>.

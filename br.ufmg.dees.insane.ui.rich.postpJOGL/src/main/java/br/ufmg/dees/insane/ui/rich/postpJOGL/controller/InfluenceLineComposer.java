@@ -27,20 +27,29 @@ package br.ufmg.dees.insane.ui.rich.postpJOGL.controller;
 
 import java.awt.Color;
 import java.awt.Point;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
+import java.util.ListIterator;
+import java.util.Locale;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
 import javax.media.opengl.glu.GLU;
 import javax.media.opengl.glu.GLUtessellator;
 
+import com.sun.opengl.util.GLUT;
+import com.sun.xml.internal.bind.v2.runtime.unmarshaller.XsiNilLoader.Array;
+
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.DiagramDraw;
 import br.ufmg.dees.insane.drawJOGL.Draw;
+import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.drawJOGL.TessellatorCallBackFunction;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
@@ -62,6 +71,7 @@ public class InfluenceLineComposer implements Composable {
 
 	private IViewJOGL view;
 	private ArrayList<Draw> diagramDraw = new ArrayList<Draw>();
+	private ArrayList<Draw> lineDraw = new ArrayList<Draw>();
 	private HalfEdgeDataStructure modelFemMesh;
 	private InfluenceLineVisualizable influenceLineVisualizable;
 	private PostpModel postpModel;
@@ -70,6 +80,7 @@ public class InfluenceLineComposer implements Composable {
 	/*Jogl Variables*/
 	private int startList;
 	private GLU glu;
+	private GLUT glut = new GLUT();
 	
 	/**
 	 * The Constructor method for this class.
@@ -103,67 +114,81 @@ public class InfluenceLineComposer implements Composable {
 	private void influenceLineCompose() {
 		diagramDraw = new ArrayList<Draw>();
 				
-		String element = "3";
-		double xs = 0.0;
+		String element = "1";
+		double xs = 2.5;
 		double ys = 0.0;
 		
-		String key = influenceLineVisualizable.getKeyValues().get(0);
 		
-		ISequence[] influenceLine = null;
-		StepPostp stepAux = (StepPostp) postpModel.getModelList().get(0);
-		influenceLine = new ISequence[stepAux.getModel().getSolidList().size()];
-		for(int i=0;i<influenceLine.length;i++){
-			influenceLine[i] = new ISequence();
-		}
-		
-		for (int i = 0; i < postpModel.getModelList().size(); i++) {
-			StepPostp step = (StepPostp) postpModel.getModelList().get(i);
+		for (int k = 0; k < influenceLineVisualizable.getKeyValues().size(); k++) {
+			String key = influenceLineVisualizable.getKeyValues().get(k);
+			
+			ISequence[] influenceLine = null;
+			StepPostp stepAux = (StepPostp) postpModel.getModelList().get(0);
+			
+			String[] loadingPath = (String[])stepAux.getModel().getValue("LoadingPath");
+			
+			influenceLine = new ISequence[loadingPath.length*influenceLineVisualizable.getKeyValues().size()];
+			for(int i=0;i<influenceLine.length;i++){
+				influenceLine[i] = new ISequence();
+			}
+			
+			for (int i = 0; i < postpModel.getModelList().size(); i++) {
+				StepPostp step = (StepPostp) postpModel.getModelList().get(i);
 
-			String elm = (String) step.getModel().getValue("CurrentPath-Element");
-			double x = (Double) step.getModel().getValue("CurrentPath-LoadingCoord");
-			
-			LinkedList<PlanarSubdivision> solids = step.getModel().getSolidList();
-			PlanarSubdivision currentSolid = this.getSolid(solids, element);
-			ISequence diagram = ((ISequence) currentSolid.getValue(key));
-			
-			PlanarSubdivision solidAux = this.getSolid(solids, elm);
-			int index = step.getModel().getSolidList().indexOf(solidAux);
-			
-			for (int j = 0; j < diagram.getPointsList().size(); j++) {
-				IPoint3d p = diagram.getPointsList().get(j);
-				if (Math.abs(p.getX() - xs) < 0.0001) {
-					ys = p.getY();
-					IPoint3d newP = new IPoint3d(x, ys, 0.0);
-					
-					influenceLine[index].add(newP);
+				String elm = (String) step.getModel().getValue("CurrentPath-Element");
+				double x = (Double) step.getModel().getValue("CurrentPath-LoadingCoord");
+				
+				LinkedList<PlanarSubdivision> solids = step.getModel().getSolidList();
+				
+				PlanarSubdivision currentSolid = this.getSolid(solids, element);
+				ISequence diagram = ((ISequence) currentSolid.getValue(key));
+				
+				PlanarSubdivision solidAux = this.getSolid(solids, elm);
+				int index = this.getIndexOf(loadingPath,solidAux.getId());
+				
+				for (int j = 0; j < diagram.getPointsList().size(); j++) {
+					IPoint3d p = diagram.getPointsList().get(j);
+					if (Math.abs(p.getX() - xs) < 0.0001) {
+						ys = p.getY();
+						IPoint3d newP = new IPoint3d(x, ys, 0.0);
+						influenceLine[index].add(newP);
+					}
 				}
+				
+				
+				
 			}
-		}
 
-		Iterator<PlanarSubdivision> it = stepAux.getModel().getSolidList().iterator();
-		int cont = 0;
-		while (it.hasNext()) {
-			PlanarSubdivision solid = it.next();
-			Vertex vi = solid.getVertexList().getFirst();
-			Vertex vf = solid.getVertexList().getLast();
-			
-			Color color = influenceLineVisualizable.getColorsMap().get(key);
-			DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) influenceLine[cont].getPointsList(), vi.getCoords(), vf.getCoords(), this.view);
-			draw.setWidth(influenceLineVisualizable.getWidth());
-			draw.setColor(color);
-			draw.setLineOnOff(influenceLineVisualizable.isLineOn());
-			draw.setFillOnOff(influenceLineVisualizable.isFillOn());
-			draw.setPixelSize(influenceLineVisualizable.getDiagramSize());
-			draw.setRepresents(influenceLine);
-			double maxAbsValue = 0.0;
-			if (!key.equals("DeformedShape")) {
-				maxAbsValue = findMaxAbsValue(influenceLine);
+			for(int i=0;i<loadingPath.length;i++){
+				String solidLabel = loadingPath[i];
+				PlanarSubdivision solid = stepAux.getModel().getSolid(solidLabel);
+				Vertex vi = solid.getVertexList().getFirst();
+				Vertex vf = solid.getVertexList().getLast();
+				
+				LineDraw line = new LineDraw(vi.getCoords(), vf.getCoords(), this.view,solid);
+				lineDraw.add(line);
+				
+				Color color = influenceLineVisualizable.getColorsMap().get(key);
+				DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) influenceLine[i].getPointsList(), vi.getCoords(), vf.getCoords(), this.view);
+				draw.setWidth(influenceLineVisualizable.getWidth());
+				draw.setColor(color);
+				draw.setLineOnOff(influenceLineVisualizable.isLineOn());
+				draw.setFillOnOff(influenceLineVisualizable.isFillOn());
+				draw.setPixelSize(influenceLineVisualizable.getDiagramSize());
+				draw.setRepresents(influenceLine);
+				double maxAbsValue = 0.0;
+				if (!key.equals("DeformedShape")) {
+					maxAbsValue = findMaxAbsValue(influenceLine);
+				}
+				draw.setFactor(maxAbsValue);
+				draw.setRotationMatrix((IMatrix) solid.getValue("RotationMatrix"));
+				diagramDraw.add(draw);
 			}
-			draw.setFactor(maxAbsValue);
-			draw.setRotationMatrix((IMatrix) solid.getValue("RotationMatrix"));
-			diagramDraw.add(draw);
-			cont++;
+			
 		}
+		
+		
+		
 		
 		
 	}
@@ -184,6 +209,24 @@ public class InfluenceLineComposer implements Composable {
 		}
 		return aux;
 	}
+	
+	/**Returns an specified solid from a list passed as parameter
+	 * @param solids passed list
+	 * @param label id of the specified solid
+	 * @return the specified solid
+	 */
+	private int getIndexOf(String[] list, String label){
+		int index = 0;
+		for(int i=0;i<list.length;i++){
+			String s = list[i];
+			if(s.equals(label)){
+				index = i;
+				break;
+			}
+		}
+		return index;
+	}
+	
 	
 	/**
 	 * Find min and max of a specified diagram.
@@ -320,6 +363,19 @@ public class InfluenceLineComposer implements Composable {
 				draw.draw(gl);
 			}
 		}
+		
+		LineDraw draw;
+		ListIterator<Draw> sts = lineDraw.listIterator();
+		while (sts.hasNext()) {
+			draw = (LineDraw)sts.next();
+			EdgeVisualizable edgeVisualizable = this.view.getViewStateJOGL().getEdgeVisualizable();
+			draw.setColor(edgeVisualizable.getColor());
+			((LineDraw) draw).setWidth(edgeVisualizable.getWidth());
+			((LineDraw) draw).setIntensity(edgeVisualizable.getIntensity());
+			((LineDraw) draw).setBlend(edgeVisualizable.isBlend());
+			draw.draw(gl);
+		}
+		
 	}
 	
 	/**
