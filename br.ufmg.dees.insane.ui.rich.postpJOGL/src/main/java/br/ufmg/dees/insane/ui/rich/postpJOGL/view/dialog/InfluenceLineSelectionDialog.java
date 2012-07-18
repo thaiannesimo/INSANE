@@ -279,8 +279,9 @@ public class InfluenceLineSelectionDialog extends JDialog {
 			public void stateChanged(ChangeEvent e) {
 				pixelSize = diagramSizeSlider.getValue();
 
-				state.getDiagramViewState().setDiagramSize(pixelSize);
+				state.getInfluenceLineViewState().setDiagramSize(pixelSize);
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 			}
 		});
 
@@ -412,6 +413,7 @@ public class InfluenceLineSelectionDialog extends JDialog {
 			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 			InfluenceLineVisualizable visualizable = this.state.getInfluenceLineViewState();
 			
+			visualizable.setIsOn(true);
 			visualizable.setKeyValues(((InnerListModel) selectedValuesList.getModel()).toList(((InnerListModel) selectedValuesList.getModel()).getStrings()));
 			visualizable.setDiagramSize(pixelSize);
 			visualizable.setDiagramOnOff(true);
@@ -420,9 +422,9 @@ public class InfluenceLineSelectionDialog extends JDialog {
 			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 		} else {
 			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
-			
 			InfluenceLineVisualizable visualizable = this.state.getInfluenceLineViewState();
-			
+
+			visualizable.setIsOn(true);
 			visualizable.setKeyValues(((InnerListModel) selectedValuesList.getModel()).toList(((InnerListModel) selectedValuesList.getModel()).getStrings()));
 			visualizable.setDiagramSize(pixelSize);
 			visualizable.setDiagramOnOff(true);
