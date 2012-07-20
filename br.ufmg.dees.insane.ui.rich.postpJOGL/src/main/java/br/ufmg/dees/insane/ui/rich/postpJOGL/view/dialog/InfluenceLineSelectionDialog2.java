@@ -51,8 +51,8 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
 	
 	
 	private final JPanel panel = new JPanel();
-	private JList<Object> valuesList;
-	private JList<Object> selectedValuesList; 
+	private JList valuesList;
+	private JList selectedValuesList; 
 	private JCheckBox openNewWindowJCheckBox;
 
 	/**
@@ -163,7 +163,7 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
 		panel_1.setLayout(new BorderLayout(0, 0));
 
 		JScrollPane valueListScrollPane = new JScrollPane();
-		valuesList = new JList<Object>(keysList);
+		valuesList = new JList(keysList);
 		valuesList.setBackground(new Color(0, 0, 0));
 		valuesList.setForeground(new Color(0, 255, 0));
 		valueListScrollPane.setViewportView(valuesList);
@@ -176,7 +176,7 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
 		panel_2.setLayout(new GridLayout(1, 0, 0, 0));
 
 		JScrollPane selectedValuesListScrollPane = new JScrollPane();
-		selectedValuesList = new JList<Object>();
+		selectedValuesList = new JList();
 		selectedValuesList.setModel(listModel);
 		selectedValuesList.setBackground(new Color(0, 0, 0));
 		selectedValuesList.setForeground(new Color(255, 153, 0));
@@ -240,7 +240,8 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
 			}
 		});
-		influenceLineScaleSliderder.setValue(visualizable.getDiagramSize());influenceLineScaleSliderder.setBounds(8, 25, 155, 16);
+		influenceLineScaleSliderder.setValue(visualizable.getDiagramSize());
+		influenceLineScaleSliderder.setBounds(8, 25, 155, 16);
 		panel_5.add(influenceLineScaleSliderder);
 		
 		JButton btnOk = new JButton("Ok");
@@ -415,7 +416,7 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
  * A class to specialize a abstract list.
  * @author Samuel Silva Penna
  */
-class InnerListInfluenceLineModel extends AbstractListModel<Object> {
+class InnerListInfluenceLineModel extends AbstractListModel {
 
 	private static final long serialVersionUID = 0L;
 

@@ -194,6 +194,7 @@ import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterial
 import br.ufmg.dees.insane.materialMedia.material.IFIMaterial;
 import br.ufmg.dees.insane.materialMedia.material.JuMaterial;
 import br.ufmg.dees.insane.materialMedia.material.LemaitreChabocheMaterial;
+import br.ufmg.dees.insane.materialMedia.material.LemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Leukart;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
@@ -2378,6 +2379,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							mat = new MazarsDamage();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("SimoJuMaterial")) {
 							mat = new SimoJuMaterial();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("LemaitreMaterial")) {
+							mat = new LemaitreMaterial();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("IFIMaterial")) {
 							mat = new IFIMaterial();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("JuMaterial")) {
