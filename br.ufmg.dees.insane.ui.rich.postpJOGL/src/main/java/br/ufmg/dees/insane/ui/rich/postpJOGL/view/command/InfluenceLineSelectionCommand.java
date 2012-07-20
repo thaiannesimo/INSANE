@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.InfluenceLineSelectionDialog;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.InfluenceLineSelectionDialog2;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.scalarFunction.Increment;
 /**
@@ -78,7 +79,7 @@ public class InfluenceLineSelectionCommand implements Command {
 			for (int k = 0; k < keys.size(); k++) {
 				keysString[k] = keys.get(k);
 			}
-			InfluenceLineSelectionDialog dlg = new InfluenceLineSelectionDialog(parent, keysString);
+			InfluenceLineSelectionDialog2 dlg = new InfluenceLineSelectionDialog2(parent, keysString);
 			dlg.setPostpModel(this.postpModel);
 		} else {
 			String message = "Select a Frame!";

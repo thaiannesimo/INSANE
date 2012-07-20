@@ -1,90 +1,159 @@
 package br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.EventQueue;
+import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.ResourceBundle;
 
+import javax.swing.AbstractListModel;
 import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.JRadioButton;
-import javax.swing.JSlider;
-import javax.swing.JTextField;
-import javax.swing.JSeparator;
-import javax.swing.JTable;
-import java.awt.GridLayout;
 import javax.swing.JCheckBox;
-import javax.swing.JTextPane;
-import java.awt.FlowLayout;
-import javax.swing.JList;
 import javax.swing.JComboBox;
-import javax.swing.border.TitledBorder;
-import java.awt.Color;
-import javax.swing.border.LineBorder;
-import java.awt.Font;
+import javax.swing.JFrame;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JSlider;
 import javax.swing.UIManager;
+import javax.swing.border.LineBorder;
+import javax.swing.border.TitledBorder;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
+
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.postp.PostpModel;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.DiagramVisualizable;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.InfluenceLineVisualizable;
+import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 public class InfluenceLineSelectionDialog2 extends JFrame {
+	
+	private static final long serialVersionUID = 1L;
+
+	private ResourceBundle bundle;
+	private PostpViewStateJOGL state;
+	private PostpModel postpModel;
+	private HalfEdgeDataStructure model;
+	private DiagramVisualizable visualizable;
+	private GeneralInternalInterfacePostpJOGL intFrame;
+	private String[] keysList;
+	private int pixelSize;
+	private InnerListInfluenceLineModel listModel = new InnerListInfluenceLineModel();
+	
+	
 	private final JPanel panel = new JPanel();
-	private JTable table;
+	private JList<Object> valuesList;
+	private JList<Object> selectedValuesList; 
+	private JCheckBox openNewWindowJCheckBox;
 
 	/**
-	 * Launch the application.
+	 * The constructor of this class.
+	 * @param parent The parent interface.
+	 * @param keys The keys.
 	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
+	public InfluenceLineSelectionDialog2(GeneralInternalInterfacePostpJOGL parent, String[] keys) {
+		this.intFrame = parent;
+		this.postpModel = this.intFrame.getPostpModel();
+		this.model = ((GeneralInternalInterfacePostpJOGL) this.intFrame).getModel();
+		this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+		visualizable = this.state.getDiagramViewState();
+		this.setTitle("Influence Line View Dialog");
+		this.keysList = new String[keys.length + 1];
+		for (int i = 0; i < this.keysList.length - 1; i++) {
+			this.keysList[i] = keys[i];
+		}
+		this.keysList[keysList.length - 1] = "";
+		this.intFrame = parent;
+		this.state = (PostpViewStateJOGL) ((IViewJOGL) parent.getView()).getViewStateJOGL();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getOwner().getLocale());
+		new Thread(new Runnable() {
 			public void run() {
-				try {
-					InfluenceLineSelectionDialog2 frame = new InfluenceLineSelectionDialog2();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
+				initComponents();
+				setUp();
 			}
-		});
+		}).start();
 	}
-
+	
 	/**
 	 * Create the frame.
 	 */
 	public InfluenceLineSelectionDialog2() {
+		initComponents();
+	}
+	
+	/**
+	 * Initializes the dialog.
+	 */
+	private void initComponents() {
+		Dimension dim = new Dimension(519, 356);
+		this.setSize(dim);
+		this.setPreferredSize(dim);
+		this.setMaximumSize(dim);
+		this.setMinimumSize(dim);
+		
 		setResizable(false);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 519, 354);
 		getContentPane().add(panel, BorderLayout.CENTER);
 		panel.setLayout(null);
-
-		JSeparator separator = new JSeparator();
-		separator.setBounds(106, 215, 1, 2);
-		panel.add(separator);
-
-		table = new JTable();
-		table.setBounds(163, 215, 1, 1);
-		panel.add(table);
-
-		JList list = new JList();
-		list.setBounds(339, 237, -83, -78);
-		panel.add(list);
-
+		
 		JButton btnCopy = new JButton("Copy >>");
 		btnCopy.setFont(new Font("Dialog", Font.PLAIN, 12));
 		btnCopy.setBounds(198, 23, 117, 25);
+		btnCopy.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent evt) {
+				copy();
+			}
+		});
 		panel.add(btnCopy);
 
-		JButton button = new JButton("<<");
-		button.setFont(new Font("Dialog", Font.PLAIN, 12));
-		button.setBounds(198, 60, 117, 25);
-		panel.add(button);
+		JButton removeButton = new JButton("<< Remove <<");
+		removeButton.setFont(new Font("Dialog", Font.PLAIN, 12));
+		removeButton.setBounds(198, 60, 117, 25);
+		removeButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent evt) {
+				remove();
+			}
+		});
+		panel.add(removeButton);
 
+		JButton btnReset = new JButton("Reset");
+		btnReset.setFont(new Font("Dialog", Font.PLAIN, 12));
+		btnReset.setBounds(198, 97, 117, 25);
+		btnReset.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent evt) {
+				reset();
+			}
+		});
+		panel.add(btnReset);
+		
 		JButton btnReplace = new JButton("Replace");
 		btnReplace.setFont(new Font("Dialog", Font.PLAIN, 12));
 		btnReplace.setBounds(198, 134, 117, 25);
+		btnReplace.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent evt) {
+				replace();
+			}
+		});
 		panel.add(btnReplace);
 
 		JButton btnView = new JButton("View");
 		btnView.setFont(new Font("Dialog", Font.PLAIN, 12));
 		btnView.setBounds(198, 171, 117, 25);
+		btnView.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent evt) {
+				view();
+			}
+		});
 		panel.add(btnView);
 
 		JPanel panel_1 = new JPanel();
@@ -93,9 +162,12 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
 		panel.add(panel_1);
 		panel_1.setLayout(new BorderLayout(0, 0));
 
-		JList list_1 = new JList();
-		list_1.setBackground(Color.BLACK);
-		panel_1.add(list_1, BorderLayout.CENTER);
+		JScrollPane valueListScrollPane = new JScrollPane();
+		valuesList = new JList<Object>(keysList);
+		valuesList.setBackground(new Color(0, 0, 0));
+		valuesList.setForeground(new Color(0, 255, 0));
+		valueListScrollPane.setViewportView(valuesList);
+		panel_1.add(valueListScrollPane, BorderLayout.CENTER);
 
 		JPanel panel_2 = new JPanel();
 		panel_2.setBorder(new TitledBorder(new LineBorder(new Color(184, 207, 229)), "Selected", TitledBorder.LEADING, TitledBorder.TOP, null, null));
@@ -103,29 +175,18 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
 		panel.add(panel_2);
 		panel_2.setLayout(new GridLayout(1, 0, 0, 0));
 
-		JList list_2 = new JList();
-		list_2.setBackground(Color.BLACK);
-		panel_2.add(list_2);
+		JScrollPane selectedValuesListScrollPane = new JScrollPane();
+		selectedValuesList = new JList<Object>();
+		selectedValuesList.setModel(listModel);
+		selectedValuesList.setBackground(new Color(0, 0, 0));
+		selectedValuesList.setForeground(new Color(255, 153, 0));
+		selectedValuesListScrollPane.setViewportView(selectedValuesList);
+		panel_2.add(selectedValuesListScrollPane);
 
-		JButton btnCancel = new JButton("cancel");
-		btnCancel.setFont(new Font("Dialog", Font.PLAIN, 12));
-		btnCancel.setBounds(382, 285, 117, 25);
-		panel.add(btnCancel);
-
-		JButton btnOk = new JButton("Ok");
-		btnOk.setFont(new Font("Dialog", Font.PLAIN, 12));
-		btnOk.setBounds(259, 285, 117, 25);
-		panel.add(btnOk);
-
-		JCheckBox chckbxOpenInA = new JCheckBox("Open in a New Window");
-		chckbxOpenInA.setFont(new Font("Dialog", Font.PLAIN, 12));
-		chckbxOpenInA.setBounds(40, 286, 194, 23);
-		panel.add(chckbxOpenInA);
-
-		JButton btnReset = new JButton("Reset");
-		btnReset.setFont(new Font("Dialog", Font.PLAIN, 12));
-		btnReset.setBounds(198, 97, 117, 25);
-		panel.add(btnReset);
+		openNewWindowJCheckBox = new JCheckBox("Open in a New Window");
+		openNewWindowJCheckBox.setFont(new Font("Dialog", Font.PLAIN, 12));
+		openNewWindowJCheckBox.setBounds(40, 286, 194, 23);
+		panel.add(openNewWindowJCheckBox);
 
 		JPanel panel_3 = new JPanel();
 		panel_3.setBorder(new LineBorder(UIManager.getColor("Button.select"), 1, true));
@@ -170,9 +231,296 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
 		panel.add(panel_5);
 		panel_5.setLayout(null);
 
-		JSlider slider = new JSlider();
-		slider.setBounds(8, 25, 155, 16);
-		panel_5.add(slider);
+		final JSlider influenceLineScaleSliderder = new JSlider();
+		influenceLineScaleSliderder.addChangeListener(new ChangeListener() {
+			public void stateChanged(ChangeEvent e) {
+				pixelSize = influenceLineScaleSliderder.getValue();
+				state.getInfluenceLineViewState().setDiagramSize(pixelSize);
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().display();
+			}
+		});
+		influenceLineScaleSliderder.setValue(visualizable.getDiagramSize());influenceLineScaleSliderder.setBounds(8, 25, 155, 16);
+		panel_5.add(influenceLineScaleSliderder);
+		
+		JButton btnOk = new JButton("Ok");
+		btnOk.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent evt) {
+				view();
+				close();
+			}
+		});
+		btnOk.setFont(new Font("Dialog", Font.PLAIN, 12));
+		btnOk.setBounds(259, 285, 117, 25);
+		panel.add(btnOk);
+		
+		JButton btnCancel = new JButton("cancel");
+		btnCancel.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent evt) {
+				close();
+			}
+		});
+		btnCancel.setFont(new Font("Dialog", Font.PLAIN, 12));
+		btnCancel.setBounds(382, 285, 117, 25);
+		panel.add(btnCancel);
+		
+		pack();
+		this.setVisible(true);
+		this.repaint();
+	}
+	
+	/**
+	 * Sets the inicial dialog values.
+	 */
+	private void setUp() {
+//		this.lineOnOffJCheckBox.setSelected(visualizable.isLineOn());
+//		this.fillOnOffJCheckBox.setSelected(visualizable.isFillOn());
+//		if (visualizable.getKeyValues().size() != 0) {
+//			this.listModel = new InnerListInfluenceLineModel();
+//			listModel.setStrings(listModel.toArray(visualizable.getKeyValues()));
+//			this.selectedValuesList.setModel(this.listModel);
+//		}
+	}
+	
+	/**
+	 * Close the dialog.
+	 */
+	public void close() {
+		this.dispose();
+	}
+
+	/**
+	 * Copy the selected values of the valuesList to the selectedValuesList.
+	 */
+	private void copy() {
+		Object[] selectedValues = this.valuesList.getSelectedValues();
+		String[] choices = new String[selectedValues.length];
+		for (int i = 0; i < selectedValues.length; i++) {
+			choices[i] = (String) selectedValues[i];
+		}
+		listModel = new InnerListInfluenceLineModel();
+		listModel.add(((InnerListInfluenceLineModel) selectedValuesList.getModel()).getStrings());
+		for (int i = 0; i < selectedValues.length; i++) {
+			listModel.add(choices);
+		}
+		selectedValuesList.setModel(listModel);
+	}
+
+	/**
+	 * Replace the selected values of the valuesList to the selectedValuesList.
+	 */
+	private void replace() {
+		Object[] selectedValues = this.valuesList.getSelectedValues();
+		String[] choices = new String[selectedValues.length];
+		for (int i = 0; i < selectedValues.length; i++) {
+			choices[i] = (String) selectedValues[i];
+		}
+		listModel = new InnerListInfluenceLineModel(choices);
+		selectedValuesList.setModel(listModel);
+		view();
+	}
+
+	/**
+	 * Copy the selected values of the valuesList to the selectedValuesList.
+	 */
+	private void remove() {
+		Object[] selectedValues = this.selectedValuesList.getSelectedValues();
+		String[] choices = new String[selectedValues.length];
+		for (int i = 0; i < selectedValues.length; i++) {
+			choices[i] = (String) selectedValues[i];
+		}
+		InnerListInfluenceLineModel temp = (InnerListInfluenceLineModel) this.selectedValuesList.getModel();
+		temp.remove(choices);
+		listModel = new InnerListInfluenceLineModel(temp.getStrings());
+		selectedValuesList.setModel(listModel);
+	}
+
+	/**
+	 * Reset the valuesList.
+	 */
+	private void reset() {
+		listModel = new InnerListInfluenceLineModel();
+		selectedValuesList.setModel(listModel);
+	}
+
+	/**
+	 * Show the results.
+	 */
+	public void view() {
+		if (this.openNewWindowJCheckBox.isSelected()) {
+			GeneralInternalInterfacePostpJOGL intFrame = new GeneralInternalInterfacePostpJOGL();
+			intFrame.validate();
+			intFrame.setPostpModel(this.postpModel);
+			intFrame.setModel(this.model);
+			//intFrame.setModel(((StepPostp) this.postpModel.getModelList().get(0)).getModel());
+			intFrame.setTitle(postpModel.getLabel());
+			((InsaneInterface) this.intFrame.getOwner()).addInternalFrame(intFrame);
+			intFrame.toFront();
+
+			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+			InfluenceLineVisualizable visualizable = this.state.getInfluenceLineViewState();
+			
+			visualizable.setIsOn(true);
+			visualizable.setKeyValues(((InnerListInfluenceLineModel) selectedValuesList.getModel()).toList(((InnerListInfluenceLineModel) selectedValuesList.getModel()).getStrings()));
+			visualizable.setDiagramSize(pixelSize);
+			visualizable.setDiagramOnOff(true);
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+		} else {
+			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
+			InfluenceLineVisualizable visualizable = this.state.getInfluenceLineViewState();
+
+			visualizable.setIsOn(true);
+			visualizable.setKeyValues(((InnerListInfluenceLineModel) selectedValuesList.getModel()).toList(((InnerListInfluenceLineModel) selectedValuesList.getModel()).getStrings()));
+			visualizable.setDiagramSize(pixelSize);
+			visualizable.setDiagramOnOff(true);
+			((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+		}
+	}
+	
+	/**
+	 * The method return the postpModel.
+	 * @return the postpModel.
+	 */
+	public PostpModel getPostpModel() {
+		return postpModel;
+	}
+
+	/**
+	 * Set the postpModel to postpModel.
+	 * @param postpModel the postpModel to set
+	 */
+	public void setPostpModel(PostpModel postpModel) {
+		this.postpModel = postpModel;
+	}
+	
+	/**
+	 * Launch the application.
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					InfluenceLineSelectionDialog2 frame = new InfluenceLineSelectionDialog2();
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+	
+}
+
+/**
+ * A class to specialize a abstract list.
+ * @author Samuel Silva Penna
+ */
+class InnerListInfluenceLineModel extends AbstractListModel<Object> {
+
+	private static final long serialVersionUID = 0L;
+
+	private String[] strings = {};
+
+	/**
+	 * The constructor of this class.
+	 * @param strings strings.
+	 */
+	public InnerListInfluenceLineModel(String[] strings) {
+		this.strings = strings;
+	}
+
+	/**
+	 * The constructor of this class.
+	 */
+	public InnerListInfluenceLineModel() {
 
 	}
+
+	/**
+	 * @param addList addList.
+	 */
+	public void add(String[] addList) {
+		ArrayList<String> aux = toList(addList);
+		ArrayList<String> temp = toList(strings);
+		for (int i = 0; i < aux.size(); i++) {
+			if (!temp.contains(aux.get(i))) {
+				temp.add(aux.get(i));
+			}
+		}
+		this.strings = toArray(temp);
+	}
+
+	/**
+	 * @param removeList removeList.
+	 */
+	public void remove(String[] removeList) {
+		ArrayList<String> aux = toList(removeList);
+		ArrayList<String> temp = toList(strings);
+		for (int i = 0; i < aux.size(); i++) {
+			String s = aux.get(i);
+			for (int j = 0; j < temp.size(); j++) {
+				if (temp.get(j).equals(s)) {
+					temp.remove(j);
+				}
+			}
+		}
+		this.strings = toArray(temp);
+	}
+
+	/**
+	 * @param temp temp.
+	 * @return a list.
+	 */
+	public ArrayList<String> toList(String[] temp) {
+		ArrayList<String> strings = new ArrayList<String>();
+		for (int i = 0; i < temp.length; i++) {
+			strings.add(temp[i]);
+		}
+		return strings;
+	}
+
+	/**
+	 * @param temp temp.
+	 * @return an array.
+	 */
+	public String[] toArray(ArrayList<String> temp) {
+		String[] strings = new String[temp.size()];
+		for (int i = 0; i < temp.size(); i++) {
+			strings[i] = temp.get(i);
+		}
+		return strings;
+	}
+
+	/**
+	 * @param index index.
+	 * @return length.
+	 */
+	public Object getElementAt(int index) {
+		return strings[index];
+	}
+
+	/**
+	 * @return length.
+	 */
+	public int getSize() {
+		return strings.length;
+	}
+
+	/**
+	 * The method return the strings.
+	 * @return the strings.
+	 */
+	public String[] getStrings() {
+		return strings;
+	}
+
+	/**
+	 * Set the strings to strings.
+	 * @param strings the strings to set
+	 */
+	public void setStrings(String[] strings) {
+		this.strings = strings;
+	}
+
 }
+

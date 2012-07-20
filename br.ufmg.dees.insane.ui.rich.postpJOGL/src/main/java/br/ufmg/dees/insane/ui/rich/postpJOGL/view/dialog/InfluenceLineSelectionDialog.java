@@ -521,7 +521,7 @@ public class InfluenceLineSelectionDialog extends JDialog {
  * A class to specialize a abstract list.
  * @author Samuel Silva Penna
  */
-class InnerListInfluenceLineModel extends AbstractListModel {
+class InnerListInfluenceLineModel2 extends AbstractListModel {
 
 	private static final long serialVersionUID = 0L;
 
@@ -531,14 +531,14 @@ class InnerListInfluenceLineModel extends AbstractListModel {
 	 * The constructor of this class.
 	 * @param strings strings.
 	 */
-	public InnerListInfluenceLineModel(String[] strings) {
+	public InnerListInfluenceLineModel2(String[] strings) {
 		this.strings = strings;
 	}
 
 	/**
 	 * The constructor of this class.
 	 */
-	public InnerListInfluenceLineModel() {
+	public InnerListInfluenceLineModel2() {
 
 	}
 
