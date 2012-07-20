@@ -1,0 +1,125 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.materialMedia.material;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+
+/**
+ * A class representing Bond Material.
+ * 
+ * @author Saulo Silvestre de Castro
+ * @since June 2012
+ */
+public class BondMaterial extends Material implements Serializable {
+
+	private static final long serialVersionUID = 1L;
+
+	/* The keys for the Map. */
+	/**
+	 * law of slip in the x direction
+	 */
+	private BondLaw lawX;
+	
+	/**
+	 * law of slip in the y direction
+	 */
+	private BondLaw lawY;
+	
+	/**
+	 * law of slip in the z direction
+	 */
+	private BondLaw lawZ;
+	
+	/** The zero value of this Material. */
+	private static final double ZERO = 0.000000001;
+
+	public BondMaterial() {
+		this.setLabel("BondMaterial");
+		lawX = new  BondHawkins();
+		lawY = new  BondHawkins();
+		lawZ = new  BondHawkins();
+	}
+
+	/**
+	 * @return the lawX
+	 */
+	public BondLaw getLawX() {
+		return lawX;
+	}
+
+	/**
+	 * @param lawX the lawX to set
+	 */
+	public void setLawX(BondLaw lawX) {
+		this.lawX = lawX;
+	}
+
+	/**
+	 * @return the lawY
+	 */
+	public BondLaw getLawY() {
+		return lawY;
+	}
+
+	/**
+	 * @param lawY the lawY to set
+	 */
+	public void setLawY(BondLaw lawY) {
+		this.lawY = lawY;
+	}
+
+	/**
+	 * @return the lawZ
+	 */
+	public BondLaw getLawZ() {
+		return lawZ;
+	}
+
+	/**
+	 * @param lawZ the lawZ to set
+	 */
+	public void setLawZ(BondLaw lawZ) {
+		this.lawZ = lawZ;
+	}
+
+	@Override
+	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
+		return null;
+	}
+
+	@Override
+	public boolean isCombinable(ConstitutiveModel constModel, AnalysisModel am) {
+		return false;
+	}
+
+	}
+	
