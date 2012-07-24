@@ -229,7 +229,7 @@ public abstract class BemElement  extends ParametricElement {
 			ElementNode elementNode = this.getIncidence().get(i);
 			BemNode node = (BemNode) elementNode.getNode();
 
-			IVector nodalInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables("STRAINS");
+			IVector nodalInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.IVAR);
 
 			for (int j = 0; j < iNoDIV; j++) {
 				double value = nodalInternalVariables.getElement(j);
@@ -254,7 +254,7 @@ public abstract class BemElement  extends ParametricElement {
 			ElementNode elementNode = this.getIncidence().get(i);
 			BemNode node = (BemNode) elementNode.getNode();
 
-			IVector nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables("STRESSES");
+			IVector nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.DIVAR);
 
 			for (int j = 0; j < iNoDIV; j++) {
 				double value = nodalDualInternalVariables.getElement(j);

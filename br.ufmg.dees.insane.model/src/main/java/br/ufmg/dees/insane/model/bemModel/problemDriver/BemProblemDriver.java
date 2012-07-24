@@ -32,9 +32,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
-import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriteria;
-import br.ufmg.dees.insane.model.bemModel.integration.BemRegularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
@@ -42,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A class defining a BEM problem driver.
- * @author Filipe Emanuel, Tatiana Ribeiro, Roque Pitangueira
+ * @author Filipe Emanuel, Rodrigo Peixoto
  * @since June 2011
  */
 public abstract class BemProblemDriver extends ProblemDriver {
@@ -56,16 +54,16 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	public static final int STRAIN_BIE_INITIAL_STRESS = 2;
 	public static final int STRAIN_BIE_INITIAL_STRAIN = 3;
 	
-	public static int BIE_CHOICE;
+	private int bieChoice;
 	
-	public static int DISP_BIE_FIRST_FUNDSOL;
-	public static int DISP_BIE_SECOND_FUNDSOL;
-	public static int DISP_BIE_THIRD_FUNDSOL;
+	private int dispBieFirstFundSol;
+	private int dispBieSecondFundSol;
+	private int dispBieThirdFundSol;
 	
-	public static int SECOND_BIE_FIRST_FUNDSOL;
-	public static int SECOND_BIE_SECOND_FUNDSOL;
-	public static int SECOND_BIE_THIRD_FUNDSOL;
-	public static int FREETERM;
+	private int secondBieFirstFundSol;
+	private int secondBieSecondFundSol;
+	private int secondBieThirdFundSol;
+	private int freeTerm;
 	
 	private FundamentalSolution fundamentalSolution;
 	private BemIntegrationCriteria integrationCriteria;
@@ -164,48 +162,6 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	/** @param integrationCriteria The integration criteria to be set as the problemdriver's */
 	public void setIntegrationCriteria(BemIntegrationCriteria integrationCriteria) {
 		this.integrationCriteria = integrationCriteria;
-	}
-	/** Initiates the integration matrices setting the size of each one. 
-	 * @param coefficients A hash map which will hold the integration coefficients.
-	 * @param integrations A hash map containing various id key tags to identify what to integrate, which type of regular integration to perform, and where to store.
-	 * @param be The boundary element or cell to be integrated. */
-	public void initMatrices(HashMap<String, IMatrix> coefficients, HashMap<String, int[]> integrations, BemElement be) {
-		
-		for (int r = 0; r < integrations.size(); r++) {			
-			
-			int kernelkey = integrations.get(integrations.keySet().toArray()[r])[0];
-			int typekey = integrations.get(integrations.keySet().toArray()[r])[1];
-			int iDoF = be.getAnalysisModel().getNumberOfDOF(1);
-			int iNodesPerElem = be.getIncidence().size();
-
-			IMatrix aux = fundamentalSolution.getKernelSize(kernelkey);			
-			
-			switch (typekey) {
-
-			case BemRegularIntegrator.KERNEL:	
-				break;
-
-			case BemRegularIntegrator.SHAPE_KERNEL:
-				aux.setSize(aux.getNumRow(), aux.getNumCol() * iNodesPerElem);				
-				break;
-
-			case BemRegularIntegrator.NORMAL_KERNEL:
-				aux.setSize(aux.getNumRow(), aux.getNumCol() * iDoF);			
-				break;
-
-			case BemRegularIntegrator.COORDINATE_KERNEL:
-				aux.setSize(aux.getNumRow(), aux.getNumCol() * iDoF);				
-				break;
-
-			default:
-				System.out.print("Integration type undefined!!");
-				break;
-			}
-			
-			coefficients.put(integrations.keySet().toArray()[r].toString(), aux);
-
-		}		
-		
 	}
 	
 	@Override
@@ -358,4 +314,86 @@ public abstract class BemProblemDriver extends ProblemDriver {
 		return null;
 	}
 
+	/** @return The problemdriver's bieChoice*/
+	public int getBieChoice() {
+		return bieChoice;
+	}
+	
+	/** @param bieChoice The key to be set*/
+	public void setBieChoice(int bieChoice) {
+		this.bieChoice = bieChoice;
+	}
+
+	/** @return The problemdriver's dispBieFirstFundSol*/
+	public int getDispBieFirstFundSol() {
+		return dispBieFirstFundSol;
+	}
+
+	/** @param dispBieFirstFundSol The key to be set*/
+	public void setDispBieFirstFundSol(int dispBieFirstFundSol) {
+		this.dispBieFirstFundSol = dispBieFirstFundSol;
+	}
+
+	/** @return The problemdriver's dispBieSecondFundSol*/
+	public int getDispBieSecondFundSol() {
+		return dispBieSecondFundSol;
+	}
+
+	/** @param dispBieSecondFundSol The key to be set*/
+	public void setDispBieSecondFundSol(int dispBieSecondFundSol) {
+		this.dispBieSecondFundSol = dispBieSecondFundSol;
+	}
+
+	/** @return The problemdriver's dispBieThirdFundSol*/
+	public int getDispBieThirdFundSol() {
+		return dispBieThirdFundSol;
+	}
+
+	/** @param dispBieThirdFundSol The key to be set*/
+	public void setDispBieThirdFundSol(int dispBieThirdFundSol) {
+		this.dispBieThirdFundSol = dispBieThirdFundSol;
+	}
+
+	/** @return The problemdriver's secondBieFirstFundSol*/
+	public int getSecondBieFirstFundSol() {
+		return secondBieFirstFundSol;
+	}
+
+	/** @param secondBieFirstFundSol The key to be set*/
+	public void setSecondBieFirstFundSol(int secondBieFirstFundSol) {
+		this.secondBieFirstFundSol = secondBieFirstFundSol;
+	}
+
+	/** @return The problemdriver's secondBieSecondFundSol*/
+	public int getSecondBieSecondFundSol() {
+		return secondBieSecondFundSol;
+	}
+
+	/** @param secondBieSecondFundSol The key to be set*/
+	public void setSecondBieSecondFundSol(int secondBieSecondFundSol) {
+		this.secondBieSecondFundSol = secondBieSecondFundSol;
+	}
+
+	/** @return The problemdriver's secondBieThirdFundSol*/
+	public int getSecondBieThirdFundSol() {
+		return secondBieThirdFundSol;
+	}
+
+	/** @param secondBieThirdFundSol The key to be set*/
+	public void setSecondBieThirdFundSol(int secondBieThirdFundSol) {
+		this.secondBieThirdFundSol = secondBieThirdFundSol;
+	}
+
+	/** @return The problemdriver's freeTerm*/
+	public int getFreeTerm() {
+		return freeTerm;
+	}
+
+	/** @param freeTerm The key to be set*/
+	public void setFreeTerm(int freeTerm) {
+		this.freeTerm = freeTerm;
+	}
+
+
+	
 }

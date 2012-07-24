@@ -31,7 +31,6 @@ import java.util.HashMap;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
@@ -59,7 +58,6 @@ public class BemModel extends FemModel {
 	private static final long serialVersionUID = 1L;
 
 	/** {@inheritDoc} */
-
 	public void update() throws Exception {
 		this.setChanged();
 		this.hasChanged();
@@ -130,7 +128,6 @@ public class BemModel extends FemModel {
 			Element elem = elemList.next();			
 			AnalysisModel am = this.getGlobalAnalysisModel();
 
-
 			// Yet to see a nice place to put this initialization.
 			int sizes = 0;
 			if (elem instanceof BemBoundaryElement) {
@@ -167,23 +164,8 @@ public class BemModel extends FemModel {
 	}
 
 	/** {@inheritDoc} */
-
-	public FundamentalSolution getFundamentalSolution() {
-		return ((BemProblemDriver) this.getProblemDriver()).getFundamentalSolution();
-	}
-
-	/** {@inheritDoc} */
-
-	public void setFundamentalSolution(FundamentalSolution a) {		
-		((BemProblemDriver) this.getProblemDriver()).setFundamentalSolution(a);		
-	}
-
-	/** {@inheritDoc} */
-
 	public int getElementsListSize() {
-
 		int size = 0;
-
 		ListIterator<Element> elements = this.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -191,16 +173,12 @@ public class BemModel extends FemModel {
 				size++;
 			}
 		}
-
 		return size;		
 	}
 
 	/** {@inheritDoc} */
-
 	public int getCellssListSize() {
-
 		int size = 0;
-
 		ListIterator<Element> elements = this.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -208,13 +186,167 @@ public class BemModel extends FemModel {
 				size++;
 			}
 		}
-
 		return size;		
 	}
 
+	/** @return The number of boundary nodes. */
+	public int getNumberOfBoundaryNodes() {
+		int size = 0;
+		ListIterator<Node> nodes = this.getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			BemNode node = (BemNode) nodes.next();
+			if (!node.isInternal()) {
+				size++;
+			}
+		}
+		return size;		
+	}
+
+	/** @return The number of internal nodes. */
+	public int getNumberOfInternalNodes() {
+		int size = 0;
+		ListIterator<Node> nodes = this.getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			BemNode node = (BemNode) nodes.next();
+			if (node.isInternal()) {
+				size++;
+			}
+		}
+		return size;		
+	}
+
+	/** Sets the boundary solution results on the respective nodes. It's stored on:
+		 - the calculated displacements values, in the correspondent NODE'S map with the key "STATE VARIABLE".
+		 - the calculated tractions values, in the correspondent ELEMENTNODE'S map with the key "DUAL VARIABLE".
+		 OBS. The reverse store procedure is done for the model prescribed values in the methods setvY() and setvSo when assembling system's matrices.
+	 * @param vXu The vector containing the solution. */
+	public void setBoundarySolutionOnNodes(IVector vXu) {
+		ListIterator<Element> elements = this.getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+			if (element instanceof BemBoundaryElement) {
+				for (int i = 0; i < element.getIncidence().size(); i++) {
+					ElementNode elmnode = element.getIncidence().get(i);
+					Node node = elmnode.getNode();
+					for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+						if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
+							if (!elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
+								int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
+								double dt = vXu.getElement(tempRow);
+								elmnode.getElementNodeValues(ElementNode.DUAL_VARIABLE).setPointValueAsDouble(j, dt);
+							}
+						} else {
+							int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
+							double du = vXu.getElement(tempRow);
+							node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, du);
+						}
+					}
+				}
+			}
+		}		
+	}
+	
+
+	/** @param vIDisp The vector containing the solution. */
+	public void setInternalDisplacementSolutionOnNodes(IVector vIDisp) {
+		ListIterator<Node> nodes = this.getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			BemNode node = (BemNode) nodes.next();
+			if (node.isInternal()) {
+				for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+					int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
+					double du = vIDisp.getElement(tempRow);
+					node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, du);
+				}
+			}
+		}
+	}
+	
+	/** @param vSecondVariableVector The vector containing the solution.
+	 *  @param variable The key Degeneration.IVAR or Degeneration.DIVAR. */
+	public void setSecondVariableSolutionOnNodes(IVector vSecondVariableVector, String variable) {
+		ListIterator<Node> nodes = this.getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			BemNode node = (BemNode) nodes.next();
+			int iDIV = this.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
+			IVector vDualInternalVariables = new IVector(iDIV);
+			for (int j = 0; j < iDIV; j++) {
+				int tempRow = node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue(j) - 1;
+				double s = vSecondVariableVector.getElement(tempRow);
+				vDualInternalVariables.setElement(j, s);
+			}
+			node.getDgn().getRepresentation().setPreviousVariables(variable, vDualInternalVariables);
+		}	
+	}
+
+
+	/** @return A vector with the boundary unknowns solution. */
+	public IVector getBoundaryUnknownsSolutionFromNodesAsVector() {
+		int nBoundaryNodes = this.getNumberOfBoundaryNodes();
+		int iDoF = this.getGlobalAnalysisModel().getDOFLabels().getSize();
+		IVector vXu = new IVector(nBoundaryNodes * iDoF);
+		ListIterator<Element> elements = this.getElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+			if (element instanceof BemBoundaryElement) {
+				for (int i = 0; i < element.getIncidence().size(); i++) {
+					ElementNode elmnode = element.getIncidence().get(i);
+					Node node = elmnode.getNode();
+					for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+						if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
+							if (!elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
+								int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
+								double dt = (Double) elmnode.getElementNodeValues(ElementNode.DUAL_VARIABLE).getPointValue(j);
+								vXu.setElement(tempRow, dt);
+							}
+						} else {
+							int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
+							double du = (Double) node.getNodeValues(Node.STATE_VARIABLE).getPointValue(j);
+							vXu.setElement(tempRow, du);
+						}
+					}
+				}
+			}
+		}
+		return vXu;
+	}
+
+	/** @return A vector with the displacements of all internal nodes. */
+	public IVector getInternalDisplacementSolutionFromNodesAsVector() {
+		int nInternalNodes = this.getNumberOfInternalNodes();
+		int iDoF = this.getGlobalAnalysisModel().getDOFLabels().getSize();
+		IVector vIDisp = new IVector(nInternalNodes * iDoF);
+		ListIterator<Node> nodes = this.getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			BemNode node = (BemNode) nodes.next();
+			if (node.isInternal()) {
+				for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+					int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
+					double du = (Double) node.getNodeValues(ElementNode.STATE_VARIABLE).getPointValue(j);
+					vIDisp.setElement(tempRow, du);
+				}
+			}
+		}
+		return vIDisp;
+	}
+
+	/** @param variable The key Degeneration.IVAR or Degeneration.DIVAR.
+	 *  @return A vector with the second variables of all nodes. */
+	public IVector getSecondVariableSolutionFromNodesAsVector(String variable) {
+		int nNodes = this.getNodesList().size();
+		int iDIV = this.getGlobalAnalysisModel().getNumberOfDualInternalVariables();		
+		IVector globalVector = new IVector(nNodes * iDIV);
+		ListIterator<Node> nodes = this.getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			BemNode node = (BemNode) nodes.next();			
+			IVector localVector = (IVector) node.getDgn().getRepresentation().getPreviousVariables(variable);
+			for (int j = 0; j < iDIV; j++) {
+				int tempRow = node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue(j) - 1;
+				double ds = localVector.getElement(j);
+				globalVector.setElement(tempRow, ds);				
+			}
+		}
+		return globalVector;
+	}
+
 }
-
-
-
-
-

@@ -53,57 +53,57 @@ public class BemSelfRegImplicitElasticity3D extends BemProblemDriver {
 
 	/** @param secondBIE An int which defines the BIE to be used. */
 	public BemSelfRegImplicitElasticity3D(int secondBIE) {
-		
-		BemProblemDriver.BIE_CHOICE = secondBIE;
-		
-		BemProblemDriver.DISP_BIE_FIRST_FUNDSOL = FundamentalSolution.U;
-		BemProblemDriver.DISP_BIE_SECOND_FUNDSOL = FundamentalSolution.T;		
+
+		this.setBieChoice(secondBIE);
+
+		this.setDispBieFirstFundSol(FundamentalSolution.U);
+		this.setDispBieSecondFundSol(FundamentalSolution.T);		
 
 		switch (secondBIE) {
 
 		case BemProblemDriver.STRESS_BIE_INITIAL_STRESS:			
 
-			BemProblemDriver.DISP_BIE_THIRD_FUNDSOL = FundamentalSolution.E;			
-			BemProblemDriver.SECOND_BIE_FIRST_FUNDSOL = FundamentalSolution.D;
-			BemProblemDriver.SECOND_BIE_SECOND_FUNDSOL = FundamentalSolution.S;			
-			BemProblemDriver.SECOND_BIE_THIRD_FUNDSOL = FundamentalSolution.W;
-			BemProblemDriver.FREETERM = FundamentalSolution.F;
-			
+			this.setDispBieThirdFundSol(FundamentalSolution.E);			
+			this.setSecondBieFirstFundSol(FundamentalSolution.D);
+			this.setSecondBieSecondFundSol(FundamentalSolution.S);			
+			this.setSecondBieThirdFundSol(FundamentalSolution.W);
+			this.setFreeTerm(FundamentalSolution.F);
+
 			break;
 
 		case BemProblemDriver.STRESS_BIE_INITIAL_STRAIN:
-			
-			BemProblemDriver.DISP_BIE_THIRD_FUNDSOL = FundamentalSolution.R;			
-			BemProblemDriver.SECOND_BIE_FIRST_FUNDSOL = FundamentalSolution.D;
-			BemProblemDriver.SECOND_BIE_SECOND_FUNDSOL = FundamentalSolution.S;			
-			BemProblemDriver.SECOND_BIE_THIRD_FUNDSOL = FundamentalSolution.V;
-			BemProblemDriver.FREETERM = FundamentalSolution.H;
+
+			this.setDispBieThirdFundSol(FundamentalSolution.R);			
+			this.setSecondBieFirstFundSol(FundamentalSolution.D);
+			this.setSecondBieSecondFundSol(FundamentalSolution.S);			
+			this.setSecondBieThirdFundSol(FundamentalSolution.V);
+			this.setFreeTerm(FundamentalSolution.H);
 
 			break;
 
 		case BemProblemDriver.STRAIN_BIE_INITIAL_STRESS:
-			
-			BemProblemDriver.DISP_BIE_THIRD_FUNDSOL = FundamentalSolution.E;			
-			BemProblemDriver.SECOND_BIE_FIRST_FUNDSOL = FundamentalSolution.DE;
-			BemProblemDriver.SECOND_BIE_SECOND_FUNDSOL = FundamentalSolution.SE;			
-			BemProblemDriver.SECOND_BIE_THIRD_FUNDSOL = FundamentalSolution.WE;
-			BemProblemDriver.FREETERM = FundamentalSolution.FE;
+
+			this.setDispBieThirdFundSol(FundamentalSolution.E);			
+			this.setSecondBieFirstFundSol(FundamentalSolution.DE);
+			this.setSecondBieSecondFundSol(FundamentalSolution.SE);			
+			this.setSecondBieThirdFundSol(FundamentalSolution.WE);
+			this.setFreeTerm(FundamentalSolution.FE);
 
 			break;
 
 		case BemProblemDriver.STRAIN_BIE_INITIAL_STRAIN:
-			
-			BemProblemDriver.DISP_BIE_THIRD_FUNDSOL = FundamentalSolution.R;			
-			BemProblemDriver.SECOND_BIE_FIRST_FUNDSOL = FundamentalSolution.DE;
-			BemProblemDriver.SECOND_BIE_SECOND_FUNDSOL = FundamentalSolution.SE;			
-			BemProblemDriver.SECOND_BIE_THIRD_FUNDSOL = FundamentalSolution.VE;
-			BemProblemDriver.FREETERM = FundamentalSolution.HE;
+
+			this.setDispBieThirdFundSol(FundamentalSolution.R);			
+			this.setSecondBieFirstFundSol(FundamentalSolution.DE);
+			this.setSecondBieSecondFundSol(FundamentalSolution.SE);			
+			this.setSecondBieThirdFundSol(FundamentalSolution.VE);
+			this.setFreeTerm(FundamentalSolution.HE);
 
 			break;
-			
+
 		default:
 			break;
-			
+
 		}
 
 	}
@@ -126,21 +126,21 @@ public class BemSelfRegImplicitElasticity3D extends BemProblemDriver {
 		}
 
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-		integrations.put(BemBoundaryElement.DISP_BIE_SECOND_KERNEL, new int[] {BemProblemDriver.DISP_BIE_SECOND_FUNDSOL, BemRegularIntegrator.SHAPE_KERNEL});
-		integrations.put(BemBoundaryElement.SR_DISP_BIE_SECOND_FUNDSOL, new int[] {BemProblemDriver.DISP_BIE_SECOND_FUNDSOL, BemRegularIntegrator.KERNEL});
-		integrations.put(BemBoundaryElement.SECOND_BIE_SECOND_KERNEL, new int[] {BemProblemDriver.SECOND_BIE_SECOND_FUNDSOL, BemRegularIntegrator.SHAPE_KERNEL});
-		integrations.put(BemBoundaryElement.SECOND_BIE_FIRST_KERNEL, new int[] {BemProblemDriver.SECOND_BIE_FIRST_FUNDSOL, BemRegularIntegrator.SHAPE_KERNEL});		
-		integrations.put(BemBoundaryElement.SR_SECOND_BIE_SECOND_KERNEL, new int[] {BemProblemDriver.SECOND_BIE_SECOND_FUNDSOL, BemRegularIntegrator.KERNEL});
-		integrations.put(BemBoundaryElement.SR_COORDINATE_SECOND_BIE_SECOND_KERNEL, new int[] {BemProblemDriver.SECOND_BIE_SECOND_FUNDSOL, BemRegularIntegrator.COORDINATE_KERNEL});
-		integrations.put(BemBoundaryElement.SR_NORMAL_SECOND_BIE_FIRST_KERNEL, new int[] {BemProblemDriver.SECOND_BIE_FIRST_FUNDSOL, BemRegularIntegrator.NORMAL_KERNEL});
-		
+		integrations.put(BemBoundaryElement.DISP_BIE_SECOND_KERNEL, new int[] {this.getDispBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+		integrations.put(BemBoundaryElement.SR_DISP_BIE_SECOND_FUNDSOL, new int[] {this.getDispBieSecondFundSol(), BemRegularIntegrator.KERNEL});
+		integrations.put(BemBoundaryElement.SECOND_BIE_SECOND_KERNEL, new int[] {this.getSecondBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+		integrations.put(BemBoundaryElement.SECOND_BIE_FIRST_KERNEL, new int[] {this.getSecondBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});		
+		integrations.put(BemBoundaryElement.SR_SECOND_BIE_SECOND_KERNEL, new int[] {this.getSecondBieSecondFundSol(), BemRegularIntegrator.KERNEL});
+		integrations.put(BemBoundaryElement.SR_COORDINATE_SECOND_BIE_SECOND_KERNEL, new int[] {this.getSecondBieSecondFundSol(), BemRegularIntegrator.COORDINATE_KERNEL});
+		integrations.put(BemBoundaryElement.SR_NORMAL_SECOND_BIE_FIRST_KERNEL, new int[] {this.getSecondBieFirstFundSol(), BemRegularIntegrator.NORMAL_KERNEL});
+
 		if (singular) {
-			coefficients.put(BemBoundaryElement.DISP_BIE_FIRST_KERNEL, BemWeaklySingularIntegrator.integrateShapeFundSol2D(BemProblemDriver.DISP_BIE_FIRST_FUNDSOL, be, cp, fs));
+			coefficients.put(BemBoundaryElement.DISP_BIE_FIRST_KERNEL, BemWeaklySingularIntegrator.integrateShapeFundSol2D(this.getDispBieFirstFundSol(), be, cp, fs));
 		} else {
-			integrations.put(BemBoundaryElement.DISP_BIE_FIRST_KERNEL, new int[] {BemProblemDriver.DISP_BIE_FIRST_FUNDSOL, BemRegularIntegrator.SHAPE_KERNEL});
+			integrations.put(BemBoundaryElement.DISP_BIE_FIRST_KERNEL, new int[] {this.getDispBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
 		}
 
-		initMatrices(coefficients, integrations, be);	
+		BemRegularIntegrator.initMatrices(coefficients, integrations, be, fs);
 		BemRegularIntegrator.integrate2D(coefficients, integrations, be, cp, io0, fs);
 
 
@@ -158,13 +158,13 @@ public class BemSelfRegImplicitElasticity3D extends BemProblemDriver {
 		int io0 = 10;
 
 		if (singular) {
-			coefficients.put(BemDomainCell.DISP_BIE_THIRD_KERNEL, BemWeaklySingularIntegrator.integrateShapeFundSol3D(BemProblemDriver.DISP_BIE_THIRD_FUNDSOL, dc, cp, fs));
-			coefficients.put(BemDomainCell.SECOND_BIE_THIRD_KERNEL, BemStronglySingularIntegrator.integrateShapeFundSol3D(BemProblemDriver.SECOND_BIE_THIRD_FUNDSOL, dc, cp, fs));
+			coefficients.put(BemDomainCell.DISP_BIE_THIRD_KERNEL, BemWeaklySingularIntegrator.integrateShapeFundSol3D(this.getDispBieThirdFundSol(), dc, cp, fs));
+			coefficients.put(BemDomainCell.SECOND_BIE_THIRD_KERNEL, BemStronglySingularIntegrator.integrateShapeFundSol3D(this.getSecondBieThirdFundSol(), dc, cp, fs));
 		} else {
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-			integrations.put(BemDomainCell.DISP_BIE_THIRD_KERNEL, new int[] {BemProblemDriver.DISP_BIE_THIRD_FUNDSOL, BemRegularIntegrator.SHAPE_KERNEL});
-			integrations.put(BemDomainCell.SECOND_BIE_THIRD_KERNEL, new int[] {BemProblemDriver.SECOND_BIE_THIRD_FUNDSOL, BemRegularIntegrator.SHAPE_KERNEL});				
-			initMatrices(coefficients, integrations, dc);
+			integrations.put(BemDomainCell.DISP_BIE_THIRD_KERNEL, new int[] {this.getDispBieThirdFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+			integrations.put(BemDomainCell.SECOND_BIE_THIRD_KERNEL, new int[] {this.getSecondBieThirdFundSol(), BemRegularIntegrator.SHAPE_KERNEL});				
+			BemRegularIntegrator.initMatrices(coefficients, integrations, dc, fs);
 			BemRegularIntegrator.integrate3D(coefficients, integrations, dc, cp, io0, fs);
 		}			
 

@@ -61,8 +61,7 @@ public class BemRegularIntegrator {
 	 * @param cartesianGaussPoint The integration point Cartesian coordinates as a IPoint3d.
 	 * @param jac The integration point jacobian as a double.
 	 * @param weight The Gauss quadrature weights as a IVector.
-	 * @return A matrix with the integration coefficients.
-	 */
+	 * @return A matrix with the integration coefficients. */
 	public static IMatrix integrateRegularType(int typekey, IMatrix coefficients, IMatrix kernel, IVector shapeFunction, IVector vNormal, IPoint3d cartesianGaussPoint, double jac, IVector weight) {
 
 		switch (typekey) {
@@ -106,8 +105,7 @@ public class BemRegularIntegrator {
 	 * @param e The element to be integrated.
 	 * @param cp The current collocation node.
 	 * @param io The integration order to be used in the regular integration.
-	 * @param fs The fundamental solution.
-	 */
+	 * @param fs The fundamental solution. */
 	public static void integrate1D(HashMap<String, IMatrix> coefficients, HashMap<String, int[]> integrations, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
@@ -162,8 +160,7 @@ public class BemRegularIntegrator {
 	 * @param e The element to be integrated.
 	 * @param cp The current collocation node.
 	 * @param io The integration order to be used in the regular integration.
-	 * @param fs The fundamental solution.
-	 */
+	 * @param fs The fundamental solution. */
 	public static void integrate2D(HashMap<String, IMatrix> coefficients, HashMap<String, int[]> integrations, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
@@ -222,8 +219,7 @@ public class BemRegularIntegrator {
 	 * @param e The element to be integrated.
 	 * @param cp The current collocation node.
 	 * @param io The integration order to be used in the regular integration.
-	 * @param fs The fundamental solution.
-	 */
+	 * @param fs The fundamental solution. */
 	public static void integrate3D(HashMap<String, IMatrix> coefficients, HashMap<String, int[]> integrations, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
@@ -277,6 +273,50 @@ public class BemRegularIntegrator {
 				}
 			}
 		}
+	}
+	
+	/** Initiates the integration matrices setting the size of each one. 
+	 * @param coefficients A hash map which will hold the integration coefficients.
+	 * @param integrations A hash map containing various id key tags to identify what to integrate, which type of regular integration to perform, and where to store.
+	 * @param be The boundary element or cell to be integrated.
+	 * @param fs The fundamental solution. */
+	public static void initMatrices(HashMap<String, IMatrix> coefficients, HashMap<String, int[]> integrations, BemElement be, FundamentalSolution fs) {
+		
+		for (int r = 0; r < integrations.size(); r++) {			
+			
+			int kernelkey = integrations.get(integrations.keySet().toArray()[r])[0];
+			int typekey = integrations.get(integrations.keySet().toArray()[r])[1];
+			int iDoF = be.getAnalysisModel().getNumberOfDOF(1);
+			int iNodesPerElem = be.getIncidence().size();
+
+			IMatrix aux = fs.getKernelSize(kernelkey);			
+			
+			switch (typekey) {
+
+			case BemRegularIntegrator.KERNEL:	
+				break;
+
+			case BemRegularIntegrator.SHAPE_KERNEL:
+				aux.setSize(aux.getNumRow(), aux.getNumCol() * iNodesPerElem);				
+				break;
+
+			case BemRegularIntegrator.NORMAL_KERNEL:
+				aux.setSize(aux.getNumRow(), aux.getNumCol() * iDoF);			
+				break;
+
+			case BemRegularIntegrator.COORDINATE_KERNEL:
+				aux.setSize(aux.getNumRow(), aux.getNumCol() * iDoF);				
+				break;
+
+			default:
+				System.out.print("Integration type undefined!!");
+				break;
+			}
+			
+			coefficients.put(integrations.keySet().toArray()[r].toString(), aux);
+
+		}		
+		
 	}
 
 }

@@ -78,7 +78,7 @@ public class BemSelfRegElasticity3D extends BemProblemDriver {
 			integrations.put(BemBoundaryElement.U, new int[] {FundamentalSolution.U, BemRegularIntegrator.SHAPE_KERNEL});
 		}
 		
-		initMatrices(coefficients, integrations, be);
+		BemRegularIntegrator.initMatrices(coefficients, integrations, be, fs);
 		BemRegularIntegrator.integrate2D(coefficients, integrations, be, cp, io0, fs);
 
 		return coefficients;
@@ -104,7 +104,7 @@ public class BemSelfRegElasticity3D extends BemProblemDriver {
 		integrations.put(BemBoundaryElement.SR_COORDINATE_SE, new int[] {FundamentalSolution.SE, BemRegularIntegrator.COORDINATE_KERNEL});
 		integrations.put(BemBoundaryElement.SR_NORMAL_DE, new int[] {FundamentalSolution.DE, BemRegularIntegrator.NORMAL_KERNEL});
 
-		initMatrices(coefficients, integrations, be);
+		BemRegularIntegrator.initMatrices(coefficients, integrations, be, fs);
 		BemRegularIntegrator.integrate2D(coefficients, integrations, be, cp, io0, fs);	
 
 		return coefficients;
@@ -130,7 +130,7 @@ public class BemSelfRegElasticity3D extends BemProblemDriver {
 		integrations.put(BemBoundaryElement.SR_COORDINATE_S, new int[] {FundamentalSolution.S, BemRegularIntegrator.COORDINATE_KERNEL});
 		integrations.put(BemBoundaryElement.SR_NORMAL_D, new int[] {FundamentalSolution.D, BemRegularIntegrator.NORMAL_KERNEL});
 
-		initMatrices(coefficients, integrations, be);
+		BemRegularIntegrator.initMatrices(coefficients, integrations, be, fs);
 		BemRegularIntegrator.integrate2D(coefficients, integrations, be, cp, io0, fs);	
 
 		return coefficients;
@@ -150,7 +150,7 @@ public class BemSelfRegElasticity3D extends BemProblemDriver {
 		} else {
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 			integrations.put(BemDomainCell.E, new int[] {FundamentalSolution.E, BemRegularIntegrator.SHAPE_KERNEL});				
-			initMatrices(coefficients, integrations, dc);	
+			BemRegularIntegrator.initMatrices(coefficients, integrations, dc, fs);
 			BemRegularIntegrator.integrate3D(coefficients, integrations, dc, cp, io0, fs);	
 		}			
 
@@ -172,7 +172,7 @@ public class BemSelfRegElasticity3D extends BemProblemDriver {
 		} else {
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 			integrations.put(BemDomainCell.WE, new int[] {FundamentalSolution.WE, BemRegularIntegrator.SHAPE_KERNEL});				
-			initMatrices(coefficients, integrations, dc);
+			BemRegularIntegrator.initMatrices(coefficients, integrations, dc, fs);
 			BemRegularIntegrator.integrate3D(coefficients, integrations, dc, cp, io0, fs);	
 		}
 
@@ -194,7 +194,7 @@ public class BemSelfRegElasticity3D extends BemProblemDriver {
 		} else {				
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 			integrations.put(BemDomainCell.W, new int[] {FundamentalSolution.W, BemRegularIntegrator.SHAPE_KERNEL});				
-			initMatrices(coefficients, integrations, dc);	
+			BemRegularIntegrator.initMatrices(coefficients, integrations, dc, fs);
 			BemRegularIntegrator.integrate3D(coefficients, integrations, dc, cp, io0, fs);				
 		}
 
