@@ -34,6 +34,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -107,8 +108,9 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 	// array lists
 	private ArrayList<String> verticesIdList = new ArrayList<String>();
 	private ArrayList<String> edgesIdList = new ArrayList<String>();
-	private ArrayList<String> alreadyMovedsVerticesIdList = new ArrayList<String>();
 	private ArrayList<String> alreadyMovedsEdgesIdList = new ArrayList<String>();
+	
+	private HashMap<String, Vertex> moveds = new HashMap<String, Vertex>();
 
 	private int axis = 3; // (1)X / (2)Y / (3)Z
 	private double angle;
@@ -379,6 +381,10 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 						}
 					}
 
+					moveds = new HashMap<String, Vertex>();
+					verticesIdList = new ArrayList<String>();
+					edgesIdList = new ArrayList<String>();
+					
 					da.recompose();
 					da.display();
 					controller.deSelectAll();
@@ -435,8 +441,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 	 */
 	private Vertex rotateVertexId(String id) {
 		Vertex v = dataStructure.getVertex(id);
-		if (!alreadyMovedsVerticesIdList.contains(id)) {
-			alreadyMovedsVerticesIdList.add(id);
+		if (!moveds.containsKey(id)) {
 			if (!checkBoxCopy.isSelected()) {
 				double deltaX, deltaY, deltaZ;
 				double x = 0.0;
@@ -555,11 +560,16 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				}
 
 				IPoint3d coords = new IPoint3d(x, y, z);
-				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				opMV.addVertex(coords);
-				v = dataStructure.getVerticesList().getLast();
+				if (!coords.equals(v.getCoords())) {
+					EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
+					opMV.addVertex(coords);
+					v = dataStructure.getVerticesList().getLast();
+				}
 
 			}
+			moveds.put(id, v);
+		} else {
+			v = (Vertex) moveds.get(id);
 		}
 
 		return v;

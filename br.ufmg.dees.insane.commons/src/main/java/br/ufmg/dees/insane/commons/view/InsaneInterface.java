@@ -112,11 +112,6 @@ public class InsaneInterface extends Interface {
 	private final CmdMenu itemClose = new CmdMenu("Close");
 	private final CmdMenu itemExit = new CmdMenu("Exit");
 
-	// Menu FEM
-	private final JMenu menuFEM = new JMenu("FEM");
-	private final JMenu menuStaticLinearAnalysis = new JMenu("Static Linear Analysis");
-	private final CmdMenu itemPlaneFrame = new CmdMenu("Plane Frame");
-
 	// Menu Help
 	private final JMenu menuHelp = new JMenu();
 	private final JMenu menuLanguages = new JMenu();
@@ -282,7 +277,6 @@ public class InsaneInterface extends Interface {
 		this.getJMenuBar().setForeground(Color.BLACK);
 		this.getJMenuBar().removeAll();
 		this.getJMenuBar().add(initMenuFile());
-		this.getJMenuBar().add(initMenuFEM());
 		this.getJMenuBar().add(initMenuHelp());
 
 		// Makes the North ToolBar
@@ -318,7 +312,6 @@ public class InsaneInterface extends Interface {
 		this.getJMenuBar().setForeground(Color.BLACK);
 		this.getJMenuBar().removeAll();
 		this.getJMenuBar().add(initMenuFile());
-		this.getJMenuBar().add(initMenuFEM());
 		this.getJMenuBar().add(initMenuHelp());
 
 		// Updates the desktop
@@ -863,7 +856,6 @@ public class InsaneInterface extends Interface {
 		for (JMenu menu : menus) {
 			this.getJMenuBar().add(menu);
 		}
-		this.getJMenuBar().add(getMenuFEM());
 		this.getJMenuBar().add(getMenuHelp());
 		this.getJMenuBar().updateUI();
 		this.getJMenuBar().repaint();
@@ -1108,20 +1100,6 @@ public class InsaneInterface extends Interface {
 	 * Makes the Help menu with its components.
 	 * @return The Help menu
 	 */
-	private JMenu initMenuFEM() {	
-		menuStaticLinearAnalysis.add(itemPlaneFrame);
-		itemPlaneFrame.removeListeners();
-		itemPlaneFrame.addActionListener(this);
-
-		menuFEM.add(menuStaticLinearAnalysis);
-
-		return menuFEM;
-	}
-
-	/**
-	 * Makes the Help menu with its components.
-	 * @return The Help menu
-	 */
 	private JMenu initMenuHelp() {
 
 		menuHelp.removeAll();
@@ -1164,14 +1142,6 @@ public class InsaneInterface extends Interface {
 	 */
 	private JMenu getMenuHelp() {
 		return menuHelp;
-	}
-	
-	/**
-	 * Returns the FEM menu.
-	 * @return the FEm menu
-	 */
-	private JMenu getMenuFEM() {
-		return menuFEM;
 	}
 
 	/**
@@ -1589,10 +1559,6 @@ public class InsaneInterface extends Interface {
 	 */
 	public CmdMenu getToolDynamicLinearSolidModels() {
 		return toolDynamicLinearSolidModels;
-	}
-
-	public CmdMenu getItemPlaneFrame() {
-		return itemPlaneFrame;
 	}
 
 	public CmdMenu getItemAnsysToInsaneFiles() {

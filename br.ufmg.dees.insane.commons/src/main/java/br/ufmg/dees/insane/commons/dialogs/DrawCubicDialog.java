@@ -33,6 +33,8 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.FocusEvent;
+import java.awt.event.FocusListener;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
@@ -982,6 +984,19 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		fieldVStartID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(fieldVStartID);
 		fieldVStartID.setBounds(100, 38, 30, 25);
+		fieldVStartID.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVStartID.setSelectionStart(0);
+				fieldVStartID.setSelectionEnd(fieldVStartID.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 1 coordinate X
 		labelVStartCoordX = new JLabel();
@@ -996,6 +1011,19 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		fieldVStartCoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(fieldVStartCoordX);
 		fieldVStartCoordX.setBounds(80, 85, 50, 25);
+		fieldVStartCoordX.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVStartCoordX.setSelectionStart(0);
+				fieldVStartCoordX.setSelectionEnd(fieldVStartCoordX.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 1 coordinate Y
 		labelVStartCoordY = new JLabel();
@@ -1010,6 +1038,19 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		fieldVStartCoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(fieldVStartCoordY);
 		fieldVStartCoordY.setBounds(80, 110, 50, 25);
+		fieldVStartCoordY.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVStartCoordY.setSelectionStart(0);
+				fieldVStartCoordY.setSelectionEnd(fieldVStartCoordY.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 1 coordinate Z
 		labelVStartCoordZ = new JLabel();
@@ -1027,6 +1068,19 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		fieldVStartCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(fieldVStartCoordZ);
 		fieldVStartCoordZ.setBounds(80, 135, 50, 25);
+		fieldVStartCoordZ.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVStartCoordZ.setSelectionStart(0);
+				fieldVStartCoordZ.setSelectionEnd(fieldVStartCoordZ.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// ************************************************************************************************************************************
 
@@ -1050,6 +1104,19 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		fieldVEndID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(fieldVEndID);
 		fieldVEndID.setBounds(100, 38, 30, 25);
+		fieldVEndID.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVEndID.setSelectionStart(0);
+				fieldVEndID.setSelectionEnd(fieldVEndID.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 2 coordinate X
 		labelVEndCoordX = new JLabel();
@@ -1064,6 +1131,19 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		fieldVEndCoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(fieldVEndCoordX);
 		fieldVEndCoordX.setBounds(80, 85, 50, 25);
+		fieldVEndCoordX.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVEndCoordX.setSelectionStart(0);
+				fieldVEndCoordX.setSelectionEnd(fieldVEndCoordX.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 2 coordinate Y
 		labelVEndCoordY = new JLabel();
@@ -1078,6 +1158,19 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		fieldVEndCoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(fieldVEndCoordY);
 		fieldVEndCoordY.setBounds(80, 110, 50, 25);
+		fieldVEndCoordY.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVEndCoordY.setSelectionStart(0);
+				fieldVEndCoordY.setSelectionEnd(fieldVEndCoordY.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 2 coordinate Z
 		labelVEndCoordZ = new JLabel();
@@ -1095,6 +1188,19 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		fieldVEndCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(fieldVEndCoordZ);
 		fieldVEndCoordZ.setBounds(80, 135, 50, 25);
+		fieldVEndCoordZ.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVEndCoordZ.setSelectionStart(0);
+				fieldVEndCoordZ.setSelectionEnd(fieldVEndCoordZ.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// ************************************************************************************************************************************		
 
@@ -1118,6 +1224,19 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		fieldVControl1ID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex3.add(fieldVControl1ID);
 		fieldVControl1ID.setBounds(100, 38, 30, 25);
+		fieldVControl1ID.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVControl1ID.setSelectionStart(0);
+				fieldVControl1ID.setSelectionEnd(fieldVControl1ID.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 3 coordinate X
 		labelVControl1CoordX = new JLabel();
@@ -1132,6 +1251,19 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		fieldVControl1CoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex3.add(fieldVControl1CoordX);
 		fieldVControl1CoordX.setBounds(80, 85, 50, 25);
+		fieldVControl1CoordX.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVControl1CoordX.setSelectionStart(0);
+				fieldVControl1CoordX.setSelectionEnd(fieldVControl1CoordX.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 3 coordinate Y
 		labelVControl1CoordY = new JLabel();
@@ -1146,6 +1278,19 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		fieldVControl1CoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex3.add(fieldVControl1CoordY);
 		fieldVControl1CoordY.setBounds(80, 110, 50, 25);
+		fieldVControl1CoordY.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVControl1CoordY.setSelectionStart(0);
+				fieldVControl1CoordY.setSelectionEnd(fieldVControl1CoordY.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 3 coordinate Z
 		labelVControl1CoordZ = new JLabel();
@@ -1163,6 +1308,19 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		fieldVControl1CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex3.add(fieldVControl1CoordZ);
 		fieldVControl1CoordZ.setBounds(80, 135, 50, 25);
+		fieldVControl1CoordZ.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVControl1CoordZ.setSelectionStart(0);
+				fieldVControl1CoordZ.setSelectionEnd(fieldVControl1CoordZ.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// ************************************************************************************************************************************
 
@@ -1186,6 +1344,19 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		fieldVControl2ID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex4.add(fieldVControl2ID);
 		fieldVControl2ID.setBounds(100, 38, 30, 25);
+		fieldVControl2ID.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVControl2ID.setSelectionStart(0);
+				fieldVControl2ID.setSelectionEnd(fieldVControl2ID.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 4 coordinate X
 		labelVControl2CoordX = new JLabel();
@@ -1200,6 +1371,19 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		fieldVControl2CoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex4.add(fieldVControl2CoordX);
 		fieldVControl2CoordX.setBounds(80, 85, 50, 25);
+		fieldVControl2CoordX.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVControl2CoordX.setSelectionStart(0);
+				fieldVControl2CoordX.setSelectionEnd(fieldVControl2CoordX.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 4 coordinate Y
 		labelVControl2CoordY = new JLabel();
@@ -1214,6 +1398,19 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		fieldVControl2CoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex4.add(fieldVControl2CoordY);
 		fieldVControl2CoordY.setBounds(80, 110, 50, 25);
+		fieldVControl2CoordY.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVControl2CoordY.setSelectionStart(0);
+				fieldVControl2CoordY.setSelectionEnd(fieldVControl2CoordY.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 4 coordinate Z
 		labelVControl2CoordZ = new JLabel();
@@ -1231,6 +1428,19 @@ public class DrawCubicDialog extends JDialog implements ActionListener {
 		fieldVControl2CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex4.add(fieldVControl2CoordZ);
 		fieldVControl2CoordZ.setBounds(80, 135, 50, 25);
+		fieldVControl2CoordZ.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVControl2CoordZ.setSelectionStart(0);
+				fieldVControl2CoordZ.setSelectionEnd(fieldVControl2CoordZ.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// ************************************************************************************************************************************
 

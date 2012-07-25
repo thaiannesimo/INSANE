@@ -109,7 +109,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 	private ArrayList<Edge> edgesList = new ArrayList<Edge>();
 	private ArrayList<Face> facesList = new ArrayList<Face>();
 
-	private HashMap moveds = new HashMap();
+	private HashMap<String, ArrayList<Vertex>> moveds = new HashMap<String, ArrayList<Vertex>>();
 
 	private int axis = 3; // (1)X / (2)Y / (3)Z
 	private int numberOfCopies;
@@ -320,7 +320,7 @@ public class OffsetObjectDialog extends JDialog implements ActionListener {
 				da.recompose();
 				da.display();
 				
-				moveds = new HashMap();
+				moveds = new HashMap<String, ArrayList<Vertex>>();
 				verticesList = new ArrayList<Vertex>();
 				edgesList = new ArrayList<Edge>();
 				facesList = new ArrayList<Face>();

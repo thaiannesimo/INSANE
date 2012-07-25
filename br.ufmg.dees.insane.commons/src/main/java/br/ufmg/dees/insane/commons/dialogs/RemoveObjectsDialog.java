@@ -94,7 +94,6 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 	private HalfEdgeDataStructure dataStructure;
 	private DrawingAreaJOGL da;
 	private ResourceBundle bundle;
-	private boolean hasFaces;
 
 	/**
 	 * The Constructor method for this class.
@@ -108,7 +107,6 @@ public class RemoveObjectsDialog extends JDialog implements ActionListener {
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.da = (DrawingAreaJOGL) ((IViewJOGL) (IViewJOGL) parent.getView()).getDrawingAreaJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		this.hasFaces = hasFaces;
 		if (hasFaces) {
 			initComponents1();
 		} else {

@@ -33,6 +33,8 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.FocusEvent;
+import java.awt.event.FocusListener;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
@@ -771,7 +773,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 		// label vertex 1 ID
 		labelVStartID = new JLabel();
-		labelVStartID.setText(bundle.getString("dlgDQCID"));
+		labelVStartID.setText(bundle.getString("dlgVertexID"));
 		labelVStartID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(labelVStartID);
 		labelVStartID.setBounds(10, 38, 85, 25);
@@ -782,6 +784,19 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		fieldVStartID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(fieldVStartID);
 		fieldVStartID.setBounds(100, 38, 30, 25);
+		fieldVStartID.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVStartID.setSelectionStart(0);
+				fieldVStartID.setSelectionEnd(fieldVStartID.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 1 coordinate X
 		labelVStartCoordX = new JLabel();
@@ -796,6 +811,19 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		fieldVStartCoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(fieldVStartCoordX);
 		fieldVStartCoordX.setBounds(80, 85, 50, 25);
+		fieldVStartCoordX.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVStartCoordX.setSelectionStart(0);
+				fieldVStartCoordX.setSelectionEnd(fieldVStartCoordX.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 1 coordinate Y
 		labelVStartCoordY = new JLabel();
@@ -810,6 +838,19 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		fieldVStartCoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(fieldVStartCoordY);
 		fieldVStartCoordY.setBounds(80, 110, 50, 25);
+		fieldVStartCoordY.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVStartCoordY.setSelectionStart(0);
+				fieldVStartCoordY.setSelectionEnd(fieldVStartCoordY.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 1 coordinate Z
 		labelVStartCoordZ = new JLabel();
@@ -827,6 +868,20 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		fieldVStartCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(fieldVStartCoordZ);
 		fieldVStartCoordZ.setBounds(80, 135, 50, 25);
+		fieldVStartCoordZ.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVStartCoordZ.setSelectionStart(0);
+				fieldVStartCoordZ.setSelectionEnd(fieldVStartCoordZ.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
+
 
 		// panel vertex 2
 		panelVertex2 = new JPanel();
@@ -837,7 +892,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 		// label vertex 2 ID
 		labelVEndID = new JLabel();
-		labelVEndID.setText(bundle.getString("dlgDQCID"));
+		labelVEndID.setText(bundle.getString("dlgVertexID"));
 		labelVEndID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(labelVEndID);
 		labelVEndID.setBounds(10, 38, 85, 25);
@@ -848,6 +903,19 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		fieldVEndID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(fieldVEndID);
 		fieldVEndID.setBounds(100, 38, 30, 25);
+		fieldVEndID.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVEndID.setSelectionStart(0);
+				fieldVEndID.setSelectionEnd(fieldVEndID.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 2 coordinate X
 		labelVEndCoordX = new JLabel();
@@ -862,6 +930,19 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		fieldVEndCoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(fieldVEndCoordX);
 		fieldVEndCoordX.setBounds(80, 85, 50, 25);
+		fieldVEndCoordX.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVEndCoordX.setSelectionStart(0);
+				fieldVEndCoordX.setSelectionEnd(fieldVEndCoordX.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 2 coordinate Y
 		labelVEndCoordY = new JLabel();
@@ -876,6 +957,19 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		fieldVEndCoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(fieldVEndCoordY);
 		fieldVEndCoordY.setBounds(80, 110, 50, 25);
+		fieldVEndCoordY.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVEndCoordY.setSelectionStart(0);
+				fieldVEndCoordY.setSelectionEnd(fieldVEndCoordY.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 2 coordinate Z
 		labelVEndCoordZ = new JLabel();
@@ -893,6 +987,19 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		fieldVEndCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(fieldVEndCoordZ);
 		fieldVEndCoordZ.setBounds(80, 135, 50, 25);
+		fieldVEndCoordZ.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVEndCoordZ.setSelectionStart(0);
+				fieldVEndCoordZ.setSelectionEnd(fieldVEndCoordZ.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// panel vertex 3
 		panelVertex3 = new JPanel();
@@ -903,10 +1010,11 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 
 		// label vertex 3 ID
 		labelVControlID = new JLabel();
-		labelVControlID.setText(bundle.getString("dlgDQCID"));
+		labelVControlID.setText(bundle.getString("dlgVertexID"));
 		labelVControlID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex3.add(labelVControlID);
 		labelVControlID.setBounds(10, 38, 85, 25);
+		
 
 		// field vertex 3 ID
 		fieldVControlID = new DecimalField();
@@ -914,6 +1022,20 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		fieldVControlID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex3.add(fieldVControlID);
 		fieldVControlID.setBounds(100, 38, 30, 25);
+		fieldVControlID.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVControlID.setSelectionStart(0);
+				fieldVControlID.setSelectionEnd(fieldVControlID.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
+		
 
 		// label vertex 3 coordinate X
 		labelVControlCoordX = new JLabel();
@@ -928,6 +1050,19 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		fieldVControlCoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex3.add(fieldVControlCoordX);
 		fieldVControlCoordX.setBounds(80, 85, 50, 25);
+		fieldVControlCoordX.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVControlCoordX.setSelectionStart(0);
+				fieldVControlCoordX.setSelectionEnd(fieldVControlCoordX.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 3 coordinate Y
 		labelVControlCoordY = new JLabel();
@@ -942,6 +1077,19 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		fieldVControlCoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex3.add(fieldVControlCoordY);
 		fieldVControlCoordY.setBounds(80, 110, 50, 25);
+		fieldVControlCoordY.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVControlCoordY.setSelectionStart(0);
+				fieldVControlCoordY.setSelectionEnd(fieldVControlCoordY.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 3 coordinate Z
 		labelVControlCoordZ = new JLabel();
@@ -959,6 +1107,19 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 		fieldVControlCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex3.add(fieldVControlCoordZ);
 		fieldVControlCoordZ.setBounds(80, 135, 50, 25);
+		fieldVControlCoordZ.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldVControlCoordZ.setSelectionStart(0);
+				fieldVControlCoordZ.setSelectionEnd(fieldVControlCoordZ.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// ok button
 		okButton = new JButton();

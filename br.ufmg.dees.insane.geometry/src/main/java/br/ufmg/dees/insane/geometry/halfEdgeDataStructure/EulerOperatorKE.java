@@ -113,14 +113,14 @@ public class EulerOperatorKE {
 					EulerOperatorKV opKV = new EulerOperatorKV(dataStructure);
 					Curve curve = edge.getShapeCurve();
 					if (curve instanceof Circle) {
-						opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((Circle) curve).getCenter()).getId());
+						opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getEdge(edgeId).getCenter().getId());
 					} else if (curve instanceof Arc) {
-						opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((Arc) curve).getCenter()).getId());
+						opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getEdge(edgeId).getCenter().getId());
 					} else if (curve instanceof QuadraticCurve) {
-						opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((QuadraticCurve) curve).getControlPoint()).getId());
+						opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getEdge(edgeId).getControl1().getId());
 					} else if (curve instanceof CubicCurve) {
-						opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((CubicCurve) curve).getControlPoint1()).getId());
-						opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getVertex(((CubicCurve) curve).getControlPoint2()).getId());
+						opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getEdge(edgeId).getControl1().getId());
+						opKV.removeVertex(dataStructure.getPlanarSubdivision(), dataStructure.getEdge(edgeId).getControl2().getId());
 					}
 					dataStructure.getPlanarSubdivision().getEdgeList().remove(edge);
 				}

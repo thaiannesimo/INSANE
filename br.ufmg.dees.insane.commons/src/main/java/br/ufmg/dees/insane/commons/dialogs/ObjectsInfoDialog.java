@@ -75,7 +75,6 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
 	private ResourceBundle bundle;
-	private boolean hasFaces;
 
 	/**
 	 * The Constructor method for this class.
@@ -88,7 +87,6 @@ public class ObjectsInfoDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		this.hasFaces = hasFaces;
 		if (hasFaces) {
 			initComponents1();
 		} else {

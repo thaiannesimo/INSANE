@@ -33,6 +33,8 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.FocusEvent;
+import java.awt.event.FocusListener;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
@@ -711,6 +713,19 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		fieldForCenterV.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByVertex.add(fieldForCenterV);
 		fieldForCenterV.setBounds(110, 15, 40, 25);
+		fieldForCenterV.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldForCenterV.setSelectionStart(0);
+				fieldForCenterV.setSelectionEnd(fieldForCenterV.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 		// ray label
 		labelRay1 = new JLabel();
 		labelRay1.setText(bundle.getString("dlgDCRay"));
@@ -723,6 +738,19 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		fieldForRay1.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByVertex.add(fieldForRay1);
 		fieldForRay1.setBounds(110, 45, 40, 25);
+		fieldForRay1.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldForRay1.setSelectionStart(0);
+				fieldForRay1.setSelectionEnd(fieldForRay1.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// ok [center by vertex] button
 		okCenterByVertexButton = new JButton();
@@ -799,6 +827,19 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		fieldForCenterX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByCoords.add(fieldForCenterX);
 		fieldForCenterX.setBounds(65, 15, 50, 25);
+		fieldForCenterX.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldForCenterX.setSelectionStart(0);
+				fieldForCenterX.setSelectionEnd(fieldForCenterX.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 		// coordinate Y of center label
 		labelCenterY = new JLabel();
 		labelCenterY.setText(bundle.getString("dlgCoordY2"));
@@ -811,6 +852,19 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		fieldForCenterY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByCoords.add(fieldForCenterY);
 		fieldForCenterY.setBounds(65, 45, 50, 25);
+		fieldForCenterY.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldForCenterY.setSelectionStart(0);
+				fieldForCenterY.setSelectionEnd(fieldForCenterY.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 		// coordinate Z of center label
 		labelCenterZ = new JLabel();
 		labelCenterZ.setText(bundle.getString("dlgCoordZ2"));
@@ -826,6 +880,19 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		fieldForCenterZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByCoords.add(fieldForCenterZ);
 		fieldForCenterZ.setBounds(65, 75, 50, 25);
+		fieldForCenterZ.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldForCenterZ.setSelectionStart(0);
+				fieldForCenterZ.setSelectionEnd(fieldForCenterZ.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 		// ray label
 		labelRay2 = new JLabel();
 		labelRay2.setText(bundle.getString("dlgDCRay"));
@@ -838,6 +905,19 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		fieldForRay2.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelCenterByCoords.add(fieldForRay2);
 		fieldForRay2.setBounds(65, 105, 50, 25);
+		fieldForRay2.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldForRay2.setSelectionStart(0);
+				fieldForRay2.setSelectionEnd(fieldForRay2.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// ok [center by coords] button
 		okCenterByCoordsButton = new JButton();

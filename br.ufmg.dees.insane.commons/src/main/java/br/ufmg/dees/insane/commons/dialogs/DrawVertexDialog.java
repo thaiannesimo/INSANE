@@ -32,6 +32,8 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.FocusEvent;
+import java.awt.event.FocusListener;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -158,12 +160,38 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 		fieldForX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForX);
 		fieldForX.setBounds(55, 18, 50, 25);
+		fieldForX.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldForX.setSelectionStart(0);
+				fieldForX.setSelectionEnd(fieldForX.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 		// Y
 		fieldForY = new DecimalField();
 		fieldForY.setText("0.0");
 		fieldForY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForY);
 		fieldForY.setBounds(55, 48, 50, 25);
+		fieldForY.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldForY.setSelectionStart(0);
+				fieldForY.setSelectionEnd(fieldForY.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 		// Z
 		fieldForZ = new DecimalField();
 		fieldForZ.setText("0.0");
@@ -173,14 +201,27 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 		fieldForZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForZ);
 		fieldForZ.setBounds(55, 78, 50, 25);
+		fieldForZ.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldForZ.setSelectionStart(0);
+				fieldForZ.setSelectionEnd(fieldForZ.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// ok button
 		okButton = new JButton();
 
-		okButton.setText("OK");
+		okButton.setText(bundle.getString("dlgDMAddV"));
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(okButton);
-		okButton.setBounds(25, 115, 80, 25);
+		okButton.setBounds(15, 115, 100, 25);
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -246,7 +287,7 @@ public class DrawVertexDialog extends JDialog implements ActionListener {
 		closeButton.setText(bundle.getString("dlgClose"));
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(closeButton);
-		closeButton.setBounds(25, 145, 80, 25);
+		closeButton.setBounds(15, 145, 100, 25);
 		closeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {

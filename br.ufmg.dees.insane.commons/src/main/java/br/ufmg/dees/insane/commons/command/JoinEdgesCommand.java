@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKV;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
@@ -73,7 +74,7 @@ public class JoinEdgesCommand implements Command {
 		int v = controller.getSelectedVerticesList().size();
 		int e = controller.getSelectedEdgesList().size();
 		int f = controller.getSelectedFacesList().size();
-		
+
 		da.removeAllCommands();
 
 		if (v == 0 && f == 0) {
@@ -110,7 +111,7 @@ public class JoinEdgesCommand implements Command {
 	/** Impossible to redo - not implemented. */
 	public void redo() {
 	}
-	
+
 	/**
 	 * A method to check if the two edges have one, and only one, common vertex (on the tip of the edges).
 	 * @param e1 the first edge
@@ -119,7 +120,7 @@ public class JoinEdgesCommand implements Command {
 	 */
 	public int verify(Edge e1, Edge e2) {
 		int control = 0;
-		
+
 		if (e1.getVStart().getId().trim() == e2.getVEnd().getId().trim()) {
 			if (e1.getVStart().getId().trim() != e2.getVStart().getId().trim()) {
 				if (e1.getVEnd().getId().trim() != e2.getVStart().getId().trim()) {
@@ -127,7 +128,7 @@ public class JoinEdgesCommand implements Command {
 				}
 			}
 		}
-		
+
 		if (e1.getVStart().getId().trim() == e2.getVStart().getId().trim()) {
 			if (e1.getVStart().getId().trim() != e2.getVEnd().getId().trim()) {
 				if (e1.getVEnd().getId().trim() != e2.getVEnd().getId().trim()) {
@@ -135,7 +136,7 @@ public class JoinEdgesCommand implements Command {
 				}
 			}
 		}
-		
+
 		if (e2.getVStart().getId().trim() == e1.getVEnd().getId().trim()) {
 			if (e2.getVStart().getId().trim() != e1.getVStart().getId().trim()) {
 				if (e2.getVEnd().getId().trim() != e1.getVStart().getId().trim()) {
@@ -143,7 +144,7 @@ public class JoinEdgesCommand implements Command {
 				}
 			}
 		}
-		
+
 		if (e2.getVEnd().getId().trim() == e1.getVEnd().getId().trim()) {
 			if (e2.getVEnd().getId().trim() != e1.getVStart().getId().trim()) {
 				if (e2.getVStart().getId().trim() != e1.getVStart().getId().trim()) {
@@ -151,10 +152,10 @@ public class JoinEdgesCommand implements Command {
 				}
 			}
 		}
-		
+
 		return control;
 	}
-	
+
 	/**
 	 * A method to join two edges, using its common vertex.
 	 * @param e1 the first edge to join
@@ -165,7 +166,7 @@ public class JoinEdgesCommand implements Command {
 		Vertex v1 = null;
 		Vertex v2 = null;
 		Vertex vDelete = null;
-		
+
 		switch (type) {
 		case 1:
 			v1 = e1.getVEnd();
@@ -190,13 +191,13 @@ public class JoinEdgesCommand implements Command {
 		default:
 			break;
 		}
-		
+
 		if (v1 != null && v2 != null && vDelete != null) {
 			// getting the common faces
 			ArrayList<Face> f1 = controller.getDataStructure().getFacesWithTheEdge(e1);
 			ArrayList<Face> f2 = controller.getDataStructure().getFacesWithTheEdge(e2);
 			ArrayList<Face> commonFacesList = new ArrayList<Face>();
-			
+
 			for (int i = 0; i < f1.size(); i++) { // for each face of the edge 1
 				for (int j = 0; j < f2.size(); j++) { // for each face of the edge 2
 					if (f1.get(i) == f2.get(j)) { // if the faces are common
@@ -206,20 +207,26 @@ public class JoinEdgesCommand implements Command {
 					}
 				}
 			}
-			
+
 			// deleting the common vertex
 			EulerOperatorKV opKV = new EulerOperatorKV(controller.getDataStructure());
-			opKV.removeVertex(controller.getDataStructure().getPlanarSubdivision(), vDelete.getId());
-			
+			if (controller.getDataStructure().getEdgesByVertexId(vDelete.getId()).size() <= 2) {
+				opKV.removeVertex(controller.getDataStructure().getPlanarSubdivision(), vDelete.getId());
+			} else {
+				EulerOperatorKE opKE = new EulerOperatorKE(controller.getDataStructure());
+				opKE.removeEdge(controller.getDataStructure().getPlanarSubdivision(), e1.getId());
+				opKE.removeEdge(controller.getDataStructure().getPlanarSubdivision(), e2.getId());
+			}
+
 			// creating the new joined edge
 			EulerOperatorME opME = new EulerOperatorME(controller.getDataStructure());
 			opME.addEdge(v1, v2);
 			Edge edge = controller.getDataStructure().getEdgesList().getLast();
-			
+
 			// recreating the faces (if they exist)
 			if (commonFacesList.size() != 0) {
 				for (int j = 0; j < commonFacesList.size(); j++) {
-					
+
 					// getting the original edges, without the divided edge
 					ArrayList<Edge> eList = new ArrayList<Edge>();
 					String id = commonFacesList.get(j).getId();
@@ -236,21 +243,21 @@ public class JoinEdgesCommand implements Command {
 
 					// adding the edge
 					eList.add(edge);
-					
+
 					// recreating the old face
 					LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 					heList = controller.getDataStructure().getHalfEdgesToFace(eList);
 					EulerOperatorMF opMF = new EulerOperatorMF(controller.getDataStructure());
 					opMF.addFace(heList);
 					controller.getDataStructure().getFacesList().getLast().setIndex(id);
-					
+
 				} // end of "for j"
 			}
 		} else {
 			System.out.println("ERROR: THIS SHOULD NEVER HAPPEN!");
 			System.exit(0);
 		}
-		
+
 	}
 
 } // end of this class

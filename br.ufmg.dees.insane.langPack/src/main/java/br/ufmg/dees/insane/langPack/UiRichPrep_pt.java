@@ -78,11 +78,11 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		//Menu File
 		{"uiMnuFile", "Arquivo"},
 		{"uiItemNew", "Novo"},
-		{"uiOpen", "Abrir..."},
-		{"uiSave", "Salvar..."},
-		{"uiSave As", "Salvar Como..."},
+		{"uiOpen", "Abrir"},
+		{"uiSave", "Salvar"},
+		{"uiSave As", "Salvar Como"},
 		{"uiClose", "Fechar"},
-		{"uiPrint", "Imprimir..."},
+		{"uiPrint", "Imprimir"},
 		{"uiExit", "Sair"},
 
 		//Menu Modify

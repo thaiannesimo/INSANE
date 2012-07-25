@@ -25,8 +25,6 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -35,14 +33,8 @@ import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.DrawingAreaJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorKE;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorME;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMF;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 /**
  * A command to break edges (at a selected vertex).
@@ -55,7 +47,6 @@ public class BreakEdgeUsingVertexCommand implements Command {
 	private ControllerJOGL			controller;
 	private DrawingAreaJOGL			da;
 	private ResourceBundle			bundle;
-	private HalfEdgeDataStructure	dataStructure;
 
 	/**
 	 * 
@@ -64,10 +55,9 @@ public class BreakEdgeUsingVertexCommand implements Command {
 	 */
 	public BreakEdgeUsingVertexCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
+		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getLocale());
-		this.dataStructure = controller.getDataStructure();
 	}
 
 	/**
@@ -76,58 +66,18 @@ public class BreakEdgeUsingVertexCommand implements Command {
 	public void execute() {
 		boolean v = controller.getSelectedVerticesList().size() == 1;
 		boolean e = controller.getSelectedEdgesList().size() == 1;
-		boolean f = controller.getSelectedFacesList().size() == 0;
 		
 		da.removeAllCommands();
 
-		if (v && e && f) {
-			// getting the original edge and its faces (if they exist)
-			Edge edge = controller.getSelectedEdgesList().get(0);
-			ArrayList<Face> facesList = dataStructure.getFacesWithTheEdge(edge);
-			
-			// getting the vertex
-			Vertex vertex = controller.getSelectedVerticesList().get(0);
-			
-			// removing the original edge
-			EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
-			opKE.removeEdge(dataStructure.getPlanarSubdivision(), edge.getId());
-			
+		if (v && e) {
 			// creating the new edges
-			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			opME.addEdge(edge.getVStart(), vertex);
-			Edge e1 = dataStructure.getEdgesList().getLast();
-			opME.addEdge(vertex, edge.getVEnd());
-			Edge e2 = dataStructure.getEdgesList().getLast();
+			EulerOperatorME opME = new EulerOperatorME(controller.getDataStructure());
+			opME.addEdge(controller.getSelectedEdgesList().get(0).getVStart(), controller.getSelectedVerticesList().get(0));
+			opME.addEdge(controller.getSelectedVerticesList().get(0), controller.getSelectedEdgesList().get(0).getVEnd());
 			
-			// recreating the faces that use the broken edge (if they exist)
-			for (int j = 0; j < facesList.size(); j++) {
-				
-				// getting the original edges, without the divided edge
-				ArrayList<Edge> eList = new ArrayList<Edge>();
-				String id = facesList.get(j).getId();
-				for (int k = 0; k < facesList.get(j).getLoopList().size(); k++) {
-					for (int l = 0; l < facesList.get(j).getLoopList().get(k).getHalfEdgeList().size(); l++) {
-						Edge edgeOld = facesList.get(j).getLoopList().get(k).getHalfEdgeList().get(l).getEdge();
-						double edgeOldID = Double.parseDouble(edgeOld.getId().trim());
-						double edgeID = Double.parseDouble(edge.getId().trim());
-						if (edgeOldID != edgeID) {
-							eList.add(edgeOld);
-						}
-					}
-				}
-
-				// adding the new edges
-				eList.add(e1);
-				eList.add(e2);
-				
-				// recreating the old face
-				LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-				heList = dataStructure.getHalfEdgesToFace(eList);
-				EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
-				opMF.addFace(heList);
-				dataStructure.getFacesList().getLast().setIndex(id);
-				
-			} // end of "for j"
+			//remove the old edge
+			EulerOperatorKE opKE = new EulerOperatorKE(controller.getDataStructure());
+			opKE.removeEdge(controller.getDataStructure().getPlanarSubdivision(), controller.getSelectedEdgesList().get(0).getId());
 			
 			da.recompose();
 			da.display();

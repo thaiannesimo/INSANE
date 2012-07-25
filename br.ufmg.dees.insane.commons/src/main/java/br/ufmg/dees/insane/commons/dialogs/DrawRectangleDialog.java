@@ -33,6 +33,8 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.FocusEvent;
+import java.awt.event.FocusListener;
 import java.util.LinkedList;
 import java.util.ListIterator;
 import java.util.ResourceBundle;
@@ -189,6 +191,19 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		fieldV1ID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(fieldV1ID);
 		fieldV1ID.setBounds(100, 38, 30, 25);
+		fieldV1ID.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldV1ID.setSelectionStart(0);
+				fieldV1ID.setSelectionEnd(fieldV1ID.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 1 coordinate X
 		labelV1CoordX = new JLabel();
@@ -203,6 +218,19 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		fieldV1CoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(fieldV1CoordX);
 		fieldV1CoordX.setBounds(80, 85, 50, 25);
+		fieldV1CoordX.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldV1CoordX.setSelectionStart(0);
+				fieldV1CoordX.setSelectionEnd(fieldV1CoordX.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 1 coordinate Y
 		labelV1CoordY = new JLabel();
@@ -217,6 +245,19 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		fieldV1CoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(fieldV1CoordY);
 		fieldV1CoordY.setBounds(80, 110, 50, 25);
+		fieldV1CoordY.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldV1CoordY.setSelectionStart(0);
+				fieldV1CoordY.setSelectionEnd(fieldV1CoordY.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 1 coordinate Z
 		labelV1CoordZ = new JLabel();
@@ -234,6 +275,19 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		fieldV1CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(fieldV1CoordZ);
 		fieldV1CoordZ.setBounds(80, 135, 50, 25);
+		fieldV1CoordZ.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldV1CoordZ.setSelectionStart(0);
+				fieldV1CoordZ.setSelectionEnd(fieldV1CoordZ.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// panel vertex 2
 		panelVertex2 = new JPanel();
@@ -258,6 +312,19 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		fieldV2ID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(fieldV2ID);
 		fieldV2ID.setBounds(100, 38, 30, 25);
+		fieldV2ID.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldV2ID.setSelectionStart(0);
+				fieldV2ID.setSelectionEnd(fieldV2ID.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 2 coordinate X
 		labelV2CoordX = new JLabel();
@@ -272,6 +339,19 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		fieldV2CoordX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(fieldV2CoordX);
 		fieldV2CoordX.setBounds(80, 85, 50, 25);
+		fieldV2CoordX.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldV2CoordX.setSelectionStart(0);
+				fieldV2CoordX.setSelectionEnd(fieldV2CoordX.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 2 coordinate Y
 		labelV2CoordY = new JLabel();
@@ -286,6 +366,19 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		fieldV2CoordY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(fieldV2CoordY);
 		fieldV2CoordY.setBounds(80, 110, 50, 25);
+		fieldV2CoordY.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldV2CoordY.setSelectionStart(0);
+				fieldV2CoordY.setSelectionEnd(fieldV2CoordY.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// label vertex 2 coordinate Z
 		labelV2CoordZ = new JLabel();
@@ -303,6 +396,19 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		fieldV2CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex2.add(fieldV2CoordZ);
 		fieldV2CoordZ.setBounds(80, 135, 50, 25);
+		fieldV2CoordZ.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldV2CoordZ.setSelectionStart(0);
+				fieldV2CoordZ.setSelectionEnd(fieldV2CoordZ.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+				
+			}
+			
+		});
 
 		// ok button
 		okButton = new JButton();

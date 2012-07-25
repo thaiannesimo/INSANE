@@ -32,6 +32,8 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.FocusEvent;
+import java.awt.event.FocusListener;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ListIterator;
@@ -180,12 +182,38 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		fieldForX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForX);
 		fieldForX.setBounds(65, 18, 50, 25);
+		fieldForX.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldForX.setSelectionStart(0);
+				fieldForX.setSelectionEnd(fieldForX.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+
+			}
+
+		});
 		// Y
 		fieldForY = new DecimalField();
 		fieldForY.setText("0.0");
 		fieldForY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForY);
 		fieldForY.setBounds(65, 48, 50, 25);
+		fieldForY.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldForY.setSelectionStart(0);
+				fieldForY.setSelectionEnd(fieldForY.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+
+			}
+
+		});
 		// Z
 		fieldForZ = new DecimalField();
 		fieldForZ.setText("0.0");
@@ -195,6 +223,19 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		fieldForZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForZ);
 		fieldForZ.setBounds(65, 78, 50, 25);
+		fieldForZ.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldForZ.setSelectionStart(0);
+				fieldForZ.setSelectionEnd(fieldForZ.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+
+			}
+
+		});
 
 		// add vertex button
 		addVertexButton = new JButton();
@@ -398,12 +439,38 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		fieldForX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForX);
 		fieldForX.setBounds(65, 18, 50, 25);
+		fieldForX.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldForX.setSelectionStart(0);
+				fieldForX.setSelectionEnd(fieldForX.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+
+			}
+
+		});
 		// Y
 		fieldForY = new DecimalField();
 		fieldForY.setText("0.0");
 		fieldForY.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForY);
 		fieldForY.setBounds(65, 48, 50, 25);
+		fieldForY.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldForY.setSelectionStart(0);
+				fieldForY.setSelectionEnd(fieldForY.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+
+			}
+
+		});
 		// Z
 		fieldForZ = new DecimalField();
 		fieldForZ.setText("0.0");
@@ -413,6 +480,19 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 		fieldForZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldForZ);
 		fieldForZ.setBounds(65, 78, 50, 25);
+		fieldForZ.addFocusListener(new FocusListener() {
+
+			public void focusGained(FocusEvent e) {
+				fieldForZ.setSelectionStart(0);
+				fieldForZ.setSelectionEnd(fieldForZ.getText().length());
+			}
+
+			public void focusLost(FocusEvent e) {
+				// TODO Auto-generated method stub
+
+			}
+
+		});
 
 		// add vertex button
 		addVertexButton = new JButton();
@@ -590,7 +670,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 			}
 		}
 	}
-	
+
 	/**
 	 * Returns the vertex. If there is only control vertex, null is returned. 
 	 * @param p3dn the vertex coordinates

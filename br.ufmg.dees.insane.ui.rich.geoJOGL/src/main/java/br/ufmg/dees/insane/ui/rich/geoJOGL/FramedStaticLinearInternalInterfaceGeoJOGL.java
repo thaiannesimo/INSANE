@@ -60,7 +60,6 @@ import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.AxisSettingsCommand;
 import br.ufmg.dees.insane.commons.command.BreakEdgeAtIntersectionCommand;
 import br.ufmg.dees.insane.commons.command.BreakEdgeRelativeCommand;
-import br.ufmg.dees.insane.commons.command.BreakEdgeUsingVertexCommand;
 import br.ufmg.dees.insane.commons.command.ColorSettingsCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
@@ -197,7 +196,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private Command 			cmdDelete 				= new RemoveObjectsCommand(this, false);
 	private Command				cmdDistance				= new ShowDistanceBetweenVerticesCommand(this);
 	private Command				cmdOffset				= new OffsetObjectCommand(this);
-	private Command				cmdBreakAt				= new BreakEdgeUsingVertexCommand(this);
 	private Command				cmdBreakRelative		= new BreakEdgeRelativeCommand(this);
 	private Command				cmdBreakAtLineInters	= new BreakEdgeAtIntersectionCommand(this);
 	private Command				cmdJoinFrames			= new JoinEdgesCommand(this);
@@ -281,7 +279,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 
 	// Menu Break
 	private static JMenu		menuBreak				= new JMenu();
-	private static CmdMenu		itemBreakAt				= new CmdMenu();
 	private static CmdMenu		itemBreakRelative		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
 	private static CmdMenu		itemBreakAtLineInters	= new CmdMenu();
 
@@ -725,7 +722,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 
 		// Menu Break
 		menuBreak.setText(bundle.getString("uiMnuBreak"));
-		itemBreakAt.setText(bundle.getString("uiBreakAt"));
 		itemBreakRelative.setText(bundle.getString("uiBreakRelative"));
 		btnBreakRelative.setToolTipText(bundle.getString("uiBreak"));
 		itemBreakAtLineInters.setText(bundle.getString("uiBreakAtLineInters"));
@@ -989,11 +985,6 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 	private JMenu getMenuBreak() {
 		menuBreak.removeAll();
 		menuBreak.setMnemonic(KeyEvent.VK_T);
-
-		menuBreak.add(itemBreakAt);
-		itemBreakAt.removeListeners();
-		itemBreakAt.setCommand(cmdBreakAt);
-		itemBreakAt.addActionListener(this);
 
 		menuBreak.add(itemBreakRelative);
 		itemBreakRelative.removeListeners();

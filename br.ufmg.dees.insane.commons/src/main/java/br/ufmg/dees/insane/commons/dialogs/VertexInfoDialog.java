@@ -157,11 +157,8 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				vertex = null;
-				int vertexIDNum = 0;
-				String vID = "";
 				boolean aux = false;
 				try {
-					vertexIDNum = Integer.parseInt(fieldEnterID.getText());
 					vertex = dataStructure.getVertex(fieldEnterID.getText().trim());
 					labelX.setText("X: " + vertex.getCoords().getX());
 					labelY.setText("Y: " + vertex.getCoords().getY());

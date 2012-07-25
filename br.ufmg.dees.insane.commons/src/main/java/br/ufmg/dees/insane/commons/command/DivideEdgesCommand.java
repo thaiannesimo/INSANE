@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
@@ -43,7 +44,6 @@ public class DivideEdgesCommand implements Command {
 	private InternalInterface	intFrame;
 	private ControllerJOGL		controller;
 	private DrawingAreaJOGL		da;
-	private ResourceBundle	    bundle;
 
 	/**
 	 * 
@@ -54,7 +54,6 @@ public class DivideEdgesCommand implements Command {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getLocale());
 	}
 
 	/**

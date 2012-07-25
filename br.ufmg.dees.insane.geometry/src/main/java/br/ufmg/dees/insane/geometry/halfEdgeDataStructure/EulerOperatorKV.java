@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 
 
@@ -50,7 +51,7 @@ public class EulerOperatorKV {
 	/**
 	 * Removes a vertex of the planar subdivision by its id.
 	 * @param planarSubdivision the planar subdivision
-	 * @param vertexId the id of the edge
+	 * @param vertexId the id of the vertex
 	 */
 	public void removeVertex(PlanarSubdivision planarSubdivision, String vertexId) {
 		if (this.dataStructure.getPlanarSubdivision().equals(planarSubdivision)) {
@@ -60,11 +61,11 @@ public class EulerOperatorKV {
 					vertex = dataStructure.getPlanarSubdivision().getVertexList().get(i);
 					
 					// deleting the edges that contain this vertex
-					LinkedList<Edge> list = dataStructure.getEdges(vertex);
+					ArrayList<String> list = dataStructure.getEdgesByVertexId(vertex.getId());
 					
 					for (int j = 0; j < list.size(); j++) {
 						EulerOperatorKE opKE = new EulerOperatorKE(dataStructure);
-						opKE.removeEdge(planarSubdivision, list.get(j).getId());
+						opKE.removeEdge(planarSubdivision, list.get(j));
 					}
 
 					// deleting this vertex
