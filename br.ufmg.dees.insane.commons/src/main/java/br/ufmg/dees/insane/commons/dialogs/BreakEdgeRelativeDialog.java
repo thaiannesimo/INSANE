@@ -380,7 +380,7 @@ public class BreakEdgeRelativeDialog extends JDialog implements ActionListener {
 						IPoint3d p = new IPoint3d(x, y, z);
 						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 						opMV.addVertex(p);
-						Vertex v = dataStructure.getVertex(p);
+						Vertex v = dataStructure.getVerticesList().getLast();
 
 						// removing the original edge
 						ArrayList<Face> facesList = dataStructure.getFacesWithTheEdge(edge);

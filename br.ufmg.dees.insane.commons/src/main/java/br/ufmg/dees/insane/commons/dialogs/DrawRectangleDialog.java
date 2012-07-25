@@ -513,7 +513,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 										opMV.addVertex(v1Coords);
 										v1 = dataStructure.getVerticesList().getLast();
 									} else {
-										v1 = dataStructure.getVertex(v1Coords);
+										v1 = dataStructure.getVertex(v1ID);
 									}
 								}
 							}
@@ -537,7 +537,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 									opMV.addVertex(v2Coords);
 									v2 = dataStructure.getVerticesList().getLast();
 								} else {
-									v2 = dataStructure.getVertex(v2Coords);
+									v2 = dataStructure.getVertex(v2ID);
 								}
 							}
 						}
@@ -741,12 +741,12 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		// creates the vertices of the rectangle
 		LinkedList<Vertex> vList = new LinkedList<Vertex>();
 		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-		IPoint3d P1, P2, P3, P4;
+		IPoint3d P2, P4;
 
 		if(z1 == z2){
 			P2 = new IPoint3d(x2, y1, z1);
 			P4 = new IPoint3d(x1, y2, z1);
-			vList.add(dataStructure.getVertex(v1Coords));
+			vList.add(v1);
 
 			if(dataStructure.verifyVertex(P2)){
 				opMV.addVertex(P2);
@@ -762,7 +762,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 				}
 			}
 
-			vList.add(dataStructure.getVertex(v2Coords));
+			vList.add(v2);
 
 			if(dataStructure.verifyVertex(P4)){
 				opMV.addVertex(P4);
@@ -782,7 +782,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		if(y1 == y2){
 			P2 = new IPoint3d(x2, y1, z1);
 			P4 = new IPoint3d(x1, y1, z2);
-			vList.add(dataStructure.getVertex(v1Coords));
+			vList.add(v1);
 
 			if(dataStructure.verifyVertex(P2)){
 				opMV.addVertex(P2);
@@ -798,7 +798,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 				}
 			}
 
-			vList.add(dataStructure.getVertex(v2Coords));
+			vList.add(v2);
 
 			if(dataStructure.verifyVertex(P4)){
 				opMV.addVertex(P4);
@@ -818,7 +818,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		if(x1 == x2){
 			P2 = new IPoint3d(x1, y2, z1);
 			P4 = new IPoint3d(x1, y1, z2);
-			vList.add(dataStructure.getVertex(v1Coords));
+			vList.add(v1);
 
 			if(dataStructure.verifyVertex(P2)){
 				opMV.addVertex(P2);
@@ -834,7 +834,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 				}
 			}
 
-			vList.add(dataStructure.getVertex(v2Coords));
+			vList.add(v2);
 
 			if(dataStructure.verifyVertex(P4)){
 				opMV.addVertex(P4);
