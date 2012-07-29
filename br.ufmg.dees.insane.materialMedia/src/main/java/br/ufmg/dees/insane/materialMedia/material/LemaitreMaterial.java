@@ -41,16 +41,19 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @since 03/07/2012
  */
 public class LemaitreMaterial extends ElastoPlasticMaterial {
-	
+
 	private static final long serialVersionUID = 1L;
-	
+
+	//ииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииии 
 	//According to Neto (2008), the damage evolution constants r and s can be identified by integrating 
 	//the damage evolution law for particular cases of (constant) stress triaxiality rate as described
 	//in section 7.4 of Lemaitre and Chaboche (1990) >>> Mechanics of Solid Materials.
+	//ииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииииии
+
 	public static final String CONSTANT_R = "r"; // This parameter belongs to the specific material.
 	public static final String CONSTANT_S = "s"; // This parameter belongs to the specific material.
-  
-	
+
+
 	/**
 	 * It constructs a Lemaitre's material and sets its type to "Lemaitre".
 	 */
@@ -58,14 +61,14 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 		this.setLabel("Lemaitre");
 		this.setMaterialValues(new HashMap<String, Double>(4));
 	}
-	
+
 	/**
 	 * Constructs a Lemaitre's material and sets its type to "LemaitreMaterial";
-	 * Its elasticity modulus to elast and its poisson ratio to ni; 
+	 * Its elasticity modulus to elasticity and its poisson ratio to ni; 
 	 * Its yielding stress to fy and its hardening modulus to hardening;
 	 * Its parameter r;
 	 * Its parameter s.
-	 * @param elast elast
+	 * @param elast elasticity
 	 * @param hardening hardening
 	 * @param ni ni
 	 * @param fy fy
@@ -79,9 +82,9 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 		this.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, hardening); //general parameter
 		this.setMaterialValues(Material.POISSON, ni); //general parameter
 		this.setMaterialValues(ElastoPlasticMaterial.YIELDING, fy); //general parameter
-		this.setMaterialValues(LemaitreMaterial.CONSTANT_R, r); // material parameter
-		this.setMaterialValues(LemaitreMaterial.CONSTANT_S, s); // material parameter
-		
+		this.setMaterialValues(LemaitreMaterial.CONSTANT_R, r); // specific material parameter
+		this.setMaterialValues(LemaitreMaterial.CONSTANT_S, s); // specific material parameter
+
 	}
 
 	/** {@inheritDoc} */
@@ -377,9 +380,9 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 		ArrayList<ConstitutiveModel> al = new ArrayList<ConstitutiveModel>();
 		al.add(new VonMisesConstModel());
 		return al;
-		
+
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
@@ -388,8 +391,8 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 		}
 		return false;
 	}
-	
-	
-	
+
+
+
 
 }
