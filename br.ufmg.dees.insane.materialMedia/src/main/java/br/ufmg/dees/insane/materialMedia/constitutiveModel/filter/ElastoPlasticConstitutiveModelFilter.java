@@ -52,10 +52,12 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 	public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
 	public static final String PLASTIC_MULTIPLIER = "PLASTIC_MULTIPLIER";
 	public static final String PLASTIC_STRAIN = "PLASTIC_STRAIN";
+	public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR"; 
 	public static final String STRESS_TENSOR = "STRESS_TENSOR";
 	public static final String INTERNAL_VARIABLES = "INTERNAL_VARIABLES";
 	public static final String KAPPA = "KAPPA";
-
+	public static final String ALPHA = "ALPHA"; // strain associated with the hardening/softening
+	
 	/** Constructs this Constitutive Model. */
 	public ElastoPlasticConstitutiveModelFilter() {
 
@@ -106,8 +108,8 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 
 		// 1. - Initializing the variables
 		int k = 0;
-		Tensor plasticStrain = new Tensor((Tensor) previous.get(SLFEPCMVonMises.PLASTIC_STRAIN));
-		IVector alpha = new IVector((IVector) previous.get(SLFEPCMVonMises.ALPHA));
+		Tensor plasticStrain = new Tensor((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
+		IVector alpha = new IVector((IVector) previous.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
 		double dGamma = 0.0;
 
 		do {
@@ -122,7 +124,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 			IVector q = this.getInternalVariables(am, mat, cv, previous);
 			cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, q);
 			// computing the yielding condition
-			double f = this.getYieldingFunction(am, mat, cv, previous);
+			double f = this.getLoadingFunction(am, mat, cv, previous);
 			// computing the residual flow rule
 			IVector r = this.getResidualPlasticFlow(am, mat, cv, previous);
 
@@ -168,18 +170,19 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 
 			// 6. Updating the state variables and the consistency parameters
 			plasticStrain = plasticStrain.add2(plasticStrainsINC);
-			cv.put(SLFEPCMVonMises.PLASTIC_STRAIN, plasticStrain);
+			cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 
 			alpha = alpha.add2(internalVariablesINC);
-			cv.put(SLFEPCMVonMises.ALPHA, alpha);
+			cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
 
 			dGamma += d2Gamma;
 			cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, dGamma);
+			
 			k++;
 		} while (!conv);
 
-		cv.put(SLFEPCMVonMises.ALPHA, alpha);
-		cv.put(SLFEPCMVonMises.PLASTIC_STRAIN, plasticStrain);
+		cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, alpha);
+		cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, plasticStrain);
 
 	} // end of "closest point" method
 
@@ -190,7 +193,7 @@ public abstract class ElastoPlasticConstitutiveModelFilter extends UnifiedConsti
 	 * @param previous pr
 	 * @return the value of yielding function.
 	 */
-	protected abstract double getYieldingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
+	protected abstract double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous);
 
 	/** 
 	 * @param am am

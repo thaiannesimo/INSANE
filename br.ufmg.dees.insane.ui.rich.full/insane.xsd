@@ -20,12 +20,12 @@
 	<xs:element name="Solution">
 	        <xs:complexType>
 	            <xs:all>
-					<xs:element minOccurs="0" ref="Increment"/>
-					<xs:element minOccurs="0" ref="LoadingPath"/>
-					<xs:element minOccurs="0" ref="ElementSectionsList"/>
-					<xs:element minOccurs="0" ref="CurrentPath"/>
-					<xs:element minOccurs="0" ref="ElementSections"/>
-					<xs:element minOccurs="0" ref="PositionSections"/>
+			<xs:element minOccurs="0" ref="Increment"/>
+			<xs:element minOccurs="0" ref="LoadingPath"/>
+			<xs:element minOccurs="0" ref="ElementSectionsList"/>
+			<xs:element minOccurs="0" ref="CurrentPath"/>
+			<xs:element minOccurs="0" ref="ElementSections"/>
+			<xs:element minOccurs="0" ref="PositionSections"/>
 	                <xs:element minOccurs="0" ref="NumMaxSteps"/>
 	                <xs:element minOccurs="0" ref="PrintSteps"/>
 	                <xs:element minOccurs="0" ref="Step"/>
@@ -46,7 +46,7 @@
                 	<xs:element minOccurs="0" ref="IterationMethod"/>
                 	<xs:element minOccurs="0" ref="NumMaxIterations"/>
                 	<xs:element minOccurs="0" ref="ConvergenceType"/>
-					<xs:element minOccurs="0" ref="EquilibriumType"/>
+			<xs:element minOccurs="0" ref="EquilibriumType"/>
                 	<xs:element minOccurs="0" ref="Tolerance"/>
                 	<xs:element minOccurs="0" ref="IncrementalFactor"/>
                 	<xs:element minOccurs="0" ref="IterationControl"/>
@@ -271,18 +271,18 @@
                 <xs:element minOccurs="0" ref="Elasticity"/>
                 <xs:element minOccurs="0" ref="Elasticity2"/>
                 <xs:element minOccurs="0" ref="Elasticity11"/>
-				<xs:element minOccurs="0" ref="Elasticity22"/>
-				<xs:element minOccurs="0" ref="Elasticity33"/>
+		<xs:element minOccurs="0" ref="Elasticity22"/>
+		<xs:element minOccurs="0" ref="Elasticity33"/>
                 <xs:element minOccurs="0" ref="Poisson"/>
-				<xs:element minOccurs="0" ref="Poisson12"/>
-				<xs:element minOccurs="0" ref="Poisson13"/>
-				<xs:element minOccurs="0" ref="Poisson23"/>
+		<xs:element minOccurs="0" ref="Poisson12"/>
+		<xs:element minOccurs="0" ref="Poisson13"/>
+		<xs:element minOccurs="0" ref="Poisson23"/>
                 <xs:element minOccurs="0" ref="ShearModulus"/>
                 <xs:element minOccurs="0" ref="ShearFactor"/>
-				<xs:element minOccurs="0" ref="ThermalCoeff"/>
-				<xs:element minOccurs="0" ref="Density"/>
-				<xs:element minOccurs="0" ref="DampingFactor"/>
-				<xs:element minOccurs="0" ref="Yielding"/>
+		<xs:element minOccurs="0" ref="ThermalCoeff"/>
+		<xs:element minOccurs="0" ref="Density"/>
+		<xs:element minOccurs="0" ref="DampingFactor"/>
+		<xs:element minOccurs="0" ref="Yielding"/>
 				<xs:element minOccurs="0" ref="HardeningModulus"/>
 				<xs:element minOccurs="0" ref="Fck"/>
 				<xs:element minOccurs="0" ref="Fc"/>
@@ -306,7 +306,7 @@
 				<xs:element minOccurs="0" ref="Dc1"/>
 				<xs:element minOccurs="0" ref="Dcu"/>
 				<xs:element minOccurs="0" ref="LengthBending"/>
-                <xs:element minOccurs="0" ref="LengthTorsion"/>
+               			<xs:element minOccurs="0" ref="LengthTorsion"/>
 				<xs:element minOccurs="0" ref="Alpha"/>
 				<xs:element minOccurs="0" ref="Eta"/>
 				<xs:element minOccurs="0" ref="a1"/>
@@ -390,6 +390,8 @@
 				<xs:element minOccurs="0" ref="VolumetricTensionEvolution"/>
 				<xs:element minOccurs="0" ref="VolumetricCompressionEvolution"/>
 				<xs:element minOccurs="0" ref="DeviatoricEvolution"/>
+				<xs:element minOccurs="0" ref="CONSTANT_R"/>
+				<xs:element minOccurs="0" ref="CONSTANT_S"/>
 
             </xs:choice>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
@@ -508,7 +510,8 @@
 	<xs:element name="cc" type="xs:double"/>
 	<xs:element name="btht" type="xs:double"/>
 	<xs:element name="bthc" type="xs:double"/>
-	
+	<xs:element name="CONSTANT_R" type="xs:double"/>
+	<xs:element name="CONSTANT_S" type="xs:double"/>
 	
 	<xs:element name="ThermoForceDamageLaw">
 	    <xs:complexType>
@@ -614,18 +617,18 @@
 	                <xs:element minOccurs="0" ref="ALPHA"/>
 	                <xs:element minOccurs="0" ref="BETHA"/>
 	                <xs:element minOccurs="0" ref="KAPPA"/>
-					<xs:element minOccurs="0" ref="TLim"/>
+			<xs:element minOccurs="0" ref="TLim"/>
 	                <xs:element minOccurs="0" ref="DLim"/>
 	                <xs:element minOccurs="0" ref="Eeq"/>
-				    <xs:element minOccurs="0" ref="Kdl0"/>
+			<xs:element minOccurs="0" ref="Kdl0"/>
 	                <xs:element minOccurs="0" ref="KdlF"/>
-					<xs:element minOccurs="0" ref="Kdbl0"/>
+			<xs:element minOccurs="0" ref="Kdbl0"/>
 	                <xs:element minOccurs="0" ref="KdblCR"/>
-					<xs:element minOccurs="0" ref="KdblU"/>
-					<xs:element minOccurs="0" ref="Fdbl0"/>
+			<xs:element minOccurs="0" ref="KdblU"/>
+			<xs:element minOccurs="0" ref="Fdbl0"/>
 	                <xs:element minOccurs="0" ref="FdblCR"/>
-					<xs:element minOccurs="0" ref="FdblU"/>
-					<xs:element minOccurs="0" ref="DamageThreshold"/>
+			<xs:element minOccurs="0" ref="FdblU"/>
+			<xs:element minOccurs="0" ref="DamageThreshold"/>
 	            </xs:all>
 	    </xs:complexType>
 	</xs:element>
@@ -1132,6 +1135,7 @@
                 <xs:element minOccurs="0" ref="ConstModel"/>
             </xs:sequence>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
+
             <xs:attribute name="label" type="xs:string" use="required"/>
         </xs:complexType>
     </xs:element>
@@ -1342,6 +1346,7 @@
     
 <!-- XML Schema for SCALAR_FUNCTION -->
 	
+
 	<xs:element name="ScalarFunctions">
         <xs:complexType>
             <xs:sequence>

@@ -45,7 +45,6 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 
 	private static final long serialVersionUID = 1L;
 
-	public static final String ALPHA = "ALPHA";
 	public static final String TOTAL_STRAIN_VECTOR = "TOTAL_STRAIN_VECTOR";
 	private int numHardeningInternalVar = 1;
 
@@ -137,14 +136,14 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 	}
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getYieldingFunction(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getLoadingFunction(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
 	 * @param am am
 	 * @param mat mat
 	 * @param cv cv
 	 * @param previous pr
 	 * @return yielding function
 	 */
-	protected double getYieldingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+	protected double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double j2 = this.getJ2(cv);
 		double q = ((IVector) cv.get(SLFEPCMVonMises.INTERNAL_VARIABLES)).getElement(0);
 		double sy = mat.getMaterialValues(VonMises.YIELDING);
