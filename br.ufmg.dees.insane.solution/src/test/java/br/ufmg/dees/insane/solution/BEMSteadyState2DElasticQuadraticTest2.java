@@ -32,6 +32,7 @@ import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
 import br.ufmg.dees.insane.assembler.BemAssembler;
+import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStrain;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
@@ -43,7 +44,7 @@ import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.BemSelfRegElasticity2D;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem2D;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
@@ -71,12 +72,11 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 public class BEMSteadyState2DElasticQuadraticTest2 extends TestCase {
 
 	private BemModel model = new BemModel();
-
 	private BemAssembler assembler = new BemAssembler();
-
+	private BemProblemDriver problemDriver = new SelfRegularBem2D();
 	private Solution solution = new SteadyState();
-	
-	private Material m = new LinearElasticIsotropic();
+	private LoadCase loadCase = new LoadCase();
+	private LoadCombination loadComb = new LoadCombination();
 
 	/**  */
 	@Override	
@@ -137,9 +137,6 @@ public class BEMSteadyState2DElasticQuadraticTest2 extends TestCase {
 
 		// ------------------------------------
 
-		BemProblemDriver problemDriver = new BemSelfRegElasticity2D();
-		((BemProblemDriver) problemDriver).setFundamentalSolution(new Kelvin2DPlaneStrain());
-
 		AnalysisModel am = new BemPlaneStrain();
 
 		Shape shapeL3 = new L3type2();
@@ -147,6 +144,7 @@ public class BEMSteadyState2DElasticQuadraticTest2 extends TestCase {
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
 
+		Material m = new LinearElasticIsotropic();
 		m.setMaterialValues(Material.ELASTICITY, 200000.0);
 		m.setMaterialValues(Material.POISSON, 0.3);				
 
@@ -337,14 +335,13 @@ public class BEMSteadyState2DElasticQuadraticTest2 extends TestCase {
 		ScalarFunction scalarFunction = new ConstantFunction();
 		scalarFunction.setAmplitude(1.0);
 
-		LoadCase loadCas = new LoadCase();
-		loadCas.setLabel("L1");
-		loadCas.setIsIncremental(false);
-		loadCas.setScalarFunction(scalarFunction);
+		loadCase.setLabel("L1");
+		loadCase.setIsIncremental(false);
+		loadCase.setScalarFunction(scalarFunction);
 
-		LoadCombination loadComb = new LoadCombination();
+		
 		loadComb.setLabel("LComb1");
-		loadComb.add(loadCas);
+		loadComb.add(loadCase);
 		model.add(loadComb);
 
 		// ------------------------------------
@@ -378,17 +375,25 @@ public class BEMSteadyState2DElasticQuadraticTest2 extends TestCase {
 
 		// ------------------------------------
 
-		assembler.setModel(model);
-
-		solution.setAssembler(assembler);
-
-		solution.setLoadCombination(loadComb);			
+		FundamentalSolution fs = new Kelvin2DPlaneStrain();
+		problemDriver.setFundamentalSolution(fs);
+		assembler.setModel(model);		
 
 	}
 
-	/** Assembler Test - Quadratic Elements - Solution.
-	 * @throws Exception */
-	public void testAssembleQuadraticSol() throws Exception {
+	/**  */
+	public void testSolution1() {
+		
+		//System.out.println("\n------------------");
+		//System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
+		//System.out.println("------------------\n");
+		
+		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
+		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
+		model.setProblemDriver(problemDriver);		
+		solution.setAssembler(assembler);
+		solution.setLoadCombination(loadComb);
+		assembler.setLoading(loadCase);		
 
 		try {						
 			solution.execute();
@@ -427,9 +432,19 @@ public class BEMSteadyState2DElasticQuadraticTest2 extends TestCase {
 
 	}
 
-	/** Assembler Test - Quadratic Elements - Solution with PreStress Case1.
-	 * @throws Exception */
-	public void testAssembleQuadraticSolPreStress1() throws Exception {
+	/**  */
+	public void testSolution2() {		
+		
+		//System.out.println("\n------------------");
+		//System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
+		//System.out.println("------------------\n");
+		
+		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
+		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
+		model.setProblemDriver(problemDriver);		
+		solution.setAssembler(assembler);
+		solution.setLoadCombination(loadComb);
+		assembler.setLoading(loadCase);	
 
 		//-------------------------------
 		//setting initial stresses
@@ -482,9 +497,19 @@ public class BEMSteadyState2DElasticQuadraticTest2 extends TestCase {
 
 	}
 
-	/** Assembler Test - Quadratic Elements - Solution with PreStress Case2.
-	 * @throws Exception */
-	public void testAssembleQuadraticSolPreStress2() throws Exception {
+	/**  */
+	public void testSolution3() {
+		
+		//System.out.println("\n------------------");
+		//System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
+		//System.out.println("------------------\n");
+		
+		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
+		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
+		model.setProblemDriver(problemDriver);		
+		solution.setAssembler(assembler);
+		solution.setLoadCombination(loadComb);
+		assembler.setLoading(loadCase);			
 
 		//-------------------------------
 		//setting initial stresses

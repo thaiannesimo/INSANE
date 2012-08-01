@@ -47,29 +47,26 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-
 /** A class representing a BEM elements (Domain or boundary).
  * @author Filipe Emanuel
- * @since April 2012
- */
-public abstract class BemElement  extends ParametricElement {
+ * @since April 2012 */
+public abstract class BemElement extends ParametricElement {
 
 	private static final long serialVersionUID = 1L;
 
 	/** Get the element's shift lambda.
-	 * @return The element's shift lambda. */	
-	public double[] getShiftLambda() {		
+	 * @return The element's shift lambda. */
+	public double[] getShiftLambda() {
 		double[] lb = new double[0];
 		if (this.getElementValues().containsKey(Element.LAMBDA)) {
 			lb = (double []) this.getElementValues(Element.LAMBDA);
-		}		
-		return lb;		
+		}
+		return lb;
 	}
 
 	/** Check if the sent node is one of this element ElementNodes.
 	 * @param n A node.
-	 * @return If this element has it as a ElementNode or no.
-	 */
+	 * @return If this element has it as a ElementNode or no. */
 	public boolean containNode(Node n) {
 		for (int i = 0; i < this.getIncidence().size(); i++) {			
 			if (n.equals(this.getIncidence().get(i).getNode())) {
@@ -81,8 +78,7 @@ public abstract class BemElement  extends ParametricElement {
 
 	/** Check in which natural location the sent node is on this element ElementNodes.
 	 * @param n A node.
-	 * @return In which the sent node is.
-	 */
+	 * @return In which the sent node is. */
 	public int whichNode(BemNode n) {		
 		int iNodeLocId = 0;		
 		for (int i = 0; i < this.getIncidence().size(); i++) {			
@@ -95,8 +91,7 @@ public abstract class BemElement  extends ParametricElement {
 
 	/** Evaluate the minimum distance between this element and the given node. 
 	 * @param node A node.
-	 * @return The smallest distance between this element and the given node.
-	 */
+	 * @return The smallest distance between this element and the given node. */
 	public double getMinDistance(Node node) {
 
 		// Yet to search for a reasonable way to get the intrinsic dimension iDim directly from the Shape class.
@@ -137,8 +132,7 @@ public abstract class BemElement  extends ParametricElement {
 	}
 
 	/** Evaluate the length of this element.
-	 * @return The length of this element.
-	 */
+	 * @return The length of this element. */
 	public IVector getElementLength() {		
 
 		if (this.getShape() instanceof L2) {
@@ -229,7 +223,10 @@ public abstract class BemElement  extends ParametricElement {
 			ElementNode elementNode = this.getIncidence().get(i);
 			BemNode node = (BemNode) elementNode.getNode();
 
-			IVector nodalInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.IVAR);
+			IVector nodalInternalVariables = new IVector(iNoDIV);
+			if (node.getDgn().getRepresentation().getPreviousVariables().containsKey(Degeneration.IVAR)) {
+				nodalInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.IVAR);
+			}
 
 			for (int j = 0; j < iNoDIV; j++) {
 				double value = nodalInternalVariables.getElement(j);
@@ -254,7 +251,10 @@ public abstract class BemElement  extends ParametricElement {
 			ElementNode elementNode = this.getIncidence().get(i);
 			BemNode node = (BemNode) elementNode.getNode();
 
-			IVector nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.DIVAR);
+			IVector nodalDualInternalVariables = new IVector(iNoDIV);
+			if (node.getDgn().getRepresentation().getPreviousVariables().containsKey(Degeneration.DIVAR)) {
+				nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.DIVAR);
+			}
 
 			for (int j = 0; j < iNoDIV; j++) {
 				double value = nodalDualInternalVariables.getElement(j);
@@ -322,13 +322,21 @@ public abstract class BemElement  extends ParametricElement {
 		}
 	}
 
-	/** 
-	 * Returns the jacobian transformation according to analysis model type.
+	/** Returns the jacobian transformation according to analysis model type.
 	 * @param dl The matrix containing local derivatives of shape functions.
 	 * @param cN The matrix containing the nodal coordinates in Cartesian system.
-	 * @return The jacobian transformation according to analysis model type.
-	 */	
+	 * @return The jacobian transformation according to analysis model type. */	
 	public abstract double getJacobianTransformation(IMatrix dl, IMatrix cN);
+
+	/** Get the coefficients of this element for the first BIE.
+	 * @param cp The current collocation node.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public abstract void getFirstBIECoefficients(BemNode cp, HashMap<String, IMatrix> coefficients);
+
+	/** Get the coefficients of this element for the second BIE.
+	 * @param cp The current collocation node.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public abstract void getSecondBIECoefficients(BemNode cp, HashMap<String, IMatrix> coefficients);
 
 	@Override
 	public void addDegeneration(Degeneration dg) {
@@ -358,23 +366,5 @@ public abstract class BemElement  extends ParametricElement {
 		// TODO Auto-generated method stub
 		return false;
 	}
-
-	/** Get the coefficients of this boundary element for the state variable BIE.
-	 * @param cp The current collocation node.
-	 * @return The boundary element's coefficients for the state variable BIE with the collocation point at cp.
-	 */
-	public abstract HashMap<String, IMatrix> getC(BemNode cp);
-
-	/** Get the coefficients of this boundary element for the dual internal variable BIE.
-	 * @param cp The current collocation node.
-	 * @return The boundary element's coefficients for the dual internal variable BIE with the collocation point at cp.
-	 */
-	public abstract HashMap<String, IMatrix> getDualInternalVariableBIECoefficients(BemNode cp);
-
-	/** Get the coefficients of this boundary element for the internal variable BIE.
-	 * @param cp The current collocation node.
-	 * @return The boundary element's coefficients for the internal variable BIE with the collocation point at cp.
-	 */
-	public abstract HashMap<String, IMatrix> getInternalVariableBIECoefficients(BemNode cp);
 
 }

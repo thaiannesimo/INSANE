@@ -89,8 +89,7 @@ public class BemRegularIntegrator {
 			break;
 
 		default:
-			System.out.print("Regular integration type undefined!!");
-			break;
+			throw new UnsupportedOperationException("Regular integration type undefined!!");
 		}
 
 		return coefficients;
@@ -101,7 +100,7 @@ public class BemRegularIntegrator {
 	/**
 	 * The method responsible to evaluate the 1D regular integrations.
 	 * @param coefficients A hash map to hold the integration coefficients.
-	 * @param integrations A hash map containing various id key tags to identify what to integrate, which type of regular integration to perform, and where to store.
+	 * @param integrations A hash map containing various id key tags to identify: what to integrate, which type of regular integration to perform, and where to store.
 	 * @param e The element to be integrated.
 	 * @param cp The current collocation node.
 	 * @param io The integration order to be used in the regular integration.
@@ -129,10 +128,10 @@ public class BemRegularIntegrator {
 
 			IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-			IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());					
 			double jac = e.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
-
+			
+			IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
 
 			for (int r = 0; r < integrations.size(); r++) {
 
@@ -156,7 +155,7 @@ public class BemRegularIntegrator {
 	/**
 	 * The method responsible to evaluate the 2D regular integrations.
 	 * @param coefficients A hash map to hold the integration coefficients.
-	 * @param integrations A hash map containing various id key tags to identify what to integrate, which type of regular integration to perform, and where to store.
+	 * @param integrations A hash map containing various id key tags to identify: what to integrate, which type of regular integration to perform, and where to store.
 	 * @param e The element to be integrated.
 	 * @param cp The current collocation node.
 	 * @param io The integration order to be used in the regular integration.
@@ -187,10 +186,11 @@ public class BemRegularIntegrator {
 				weight.setElement(1, iGaussIntegrationPoints.getWeight(io - 1, j));
 
 				IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());				
+				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);								
 				double jac = e.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 				IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+				
+				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
 
 				for (int r = 0; r < integrations.size(); r++) {
 
@@ -215,7 +215,7 @@ public class BemRegularIntegrator {
 	/**
 	 * The method responsible to evaluate the 3D regular integrations.
 	 * @param coefficients A hash map to hold the integration coefficients.
-	 * @param integrations A hash map containing various id key tags to identify what to integrate, which type of regular integration to perform, and where to store.
+	 * @param integrations A hash map containing various id key tags to identify: what to integrate, which type of regular integration to perform, and where to store.
 	 * @param e The element to be integrated.
 	 * @param cp The current collocation node.
 	 * @param io The integration order to be used in the regular integration.
@@ -250,9 +250,10 @@ public class BemRegularIntegrator {
 
 					IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 					IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-					IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());				
 					double jac = e.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 					IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+					
+					IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
 
 					for (int r = 0; r < integrations.size(); r++) {
 
@@ -277,7 +278,7 @@ public class BemRegularIntegrator {
 	
 	/** Initiates the integration matrices setting the size of each one. 
 	 * @param coefficients A hash map which will hold the integration coefficients.
-	 * @param integrations A hash map containing various id key tags to identify what to integrate, which type of regular integration to perform, and where to store.
+	 * @param integrations A hash map containing various id key tags to identify: what to integrate, which type of regular integration to perform, and where to store.
 	 * @param be The boundary element or cell to be integrated.
 	 * @param fs The fundamental solution. */
 	public static void initMatrices(HashMap<String, IMatrix> coefficients, HashMap<String, int[]> integrations, BemElement be, FundamentalSolution fs) {
@@ -309,8 +310,7 @@ public class BemRegularIntegrator {
 				break;
 
 			default:
-				System.out.print("Integration type undefined!!");
-				break;
+				throw new UnsupportedOperationException("Integration type undefined!!");
 			}
 			
 			coefficients.put(integrations.keySet().toArray()[r].toString(), aux);

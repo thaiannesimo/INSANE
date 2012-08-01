@@ -646,19 +646,21 @@ public class Kelvin3D implements FundamentalSolution {
 			return getVeKernel(nodeP, nodeQ, matValues);
 			
 		case FundamentalSolution.V:
-			return getVKernel(nodeP, nodeQ, matValues);
-
-		
+			return getVKernel(nodeP, nodeQ, matValues);		
 
 		default: 
-			// call for specific Fundamental Solutions for EPT or EPD. 
-			return null;
+			throw new UnsupportedOperationException("Operation not supported");
 		}
 
 	}
 
 	/** {@inheritDoc} */
-	public double getKernelPart(int key, HashMap<String, Double> matValues) {		
+	public double getKernelConstantFor1DWeaklyIntegration(int key, HashMap<String, Double> matValues) {		
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getKernelPartFor1DWeaklyIntegration(int key,	HashMap<String, Double> matValues) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
@@ -770,8 +772,7 @@ public class Kelvin3D implements FundamentalSolution {
 
 
 		default: 
-			// call for specific Fundamental Solutions for EPT or EPD. 
-			return null;
+			throw new UnsupportedOperationException("Operation not supported");
 		}
 
 	}
@@ -836,7 +837,7 @@ public class Kelvin3D implements FundamentalSolution {
 			break;
 
 		default:
-			break;			
+			throw new UnsupportedOperationException("Operation not supported");	
 		}
 
 		kernel.setZero();

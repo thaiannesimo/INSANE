@@ -79,7 +79,15 @@ public interface FundamentalSolution {
 	 * @param matValues A map containing the material properties values.
 	 * @return The matrix containing the requested kernel part.
 	 */
-	public double getKernelPart(int key, HashMap<String, Double> matValues);
+	public double getKernelConstantFor1DWeaklyIntegration(int key, HashMap<String, Double> matValues);
+	
+	/** 
+	 * Returns the requested kernel part.
+	 * @param key The id key tag of the requested kernel part.
+	 * @param matValues A map containing the material properties values.
+	 * @return The matrix containing the requested kernel part.
+	 */
+	public IMatrix getKernelPartFor1DWeaklyIntegration(int key, HashMap<String, Double> matValues);
 	
 	/** 
 	 * Returns the requested free term.

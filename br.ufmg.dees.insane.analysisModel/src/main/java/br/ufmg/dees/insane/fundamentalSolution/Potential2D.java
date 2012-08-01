@@ -70,13 +70,13 @@ public class Potential2D implements FundamentalSolution {
 			return statT;
 
 		default:
-			return null;
+			throw new UnsupportedOperationException("Operation not supported");
 		}
 
 	}
 	
 	/** {@inheritDoc} */
-	public double getKernelPart(int key, HashMap<String, Double> matValues) {
+	public double getKernelConstantFor1DWeaklyIntegration(int key, HashMap<String, Double> matValues) {
 		
 		double dc = matValues.get("CONDUCTIVITY");
 
@@ -89,9 +89,15 @@ public class Potential2D implements FundamentalSolution {
 			return 1 / (2 * Math.PI * dc);
 
 		default:
-			return 0;
+			throw new UnsupportedOperationException("Operation not supported");
 		}
 
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getKernelPartFor1DWeaklyIntegration(int key,	HashMap<String, Double> matValues) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 	
 	/** {@inheritDoc} */
@@ -115,7 +121,7 @@ public class Potential2D implements FundamentalSolution {
 			break;
 			
 		default:
-			break;			
+			throw new UnsupportedOperationException("Operation not supported");	
 		}
 		
 		kernel.setZero();		

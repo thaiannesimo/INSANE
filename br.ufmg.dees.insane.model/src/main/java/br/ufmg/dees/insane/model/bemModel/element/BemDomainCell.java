@@ -33,48 +33,29 @@ import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
-
 /**
  * A class representing a quadrilateral parametric BEM Cell.
  * @author Filipe Emanuel, Roque Pitangueira, Tatiana Ribeiro
- * @since October 2011
- */
-
+ * @since October 2011 */
 public class BemDomainCell extends BemElement {
 
 	private static final long serialVersionUID = 1L;
 	
-	/* The possible keys for the domain cell matrix HashMaps. */
-	
-	// Displacement, Stress and Strain BIEs coefficients.
-	public static final String E = "E";
-	public static final String W = "W";
-	public static final String WE = "WE";
-	
-	// Second BIE coefficients.
-	public static final String DISP_BIE_THIRD_KERNEL = "DISP_BIE_THIRD_KERNEL";
+	// (* The possible keys for the domain cell matrix HashMaps. *)	
+	public static final String FIRST_BIE_THIRD_KERNEL = "FIRST_BIE_THIRD_KERNEL";	
 	public static final String SECOND_BIE_THIRD_KERNEL = "SECOND_BIE_THIRD_KERNEL";
 
 	/** {@inheritDoc} */
-	@Override
-	public HashMap<String, IMatrix> getC(BemNode cp) {
-		return ((BemProblemDriver) this.getProblemDriver()).getC(this, cp);
+	public void getFirstBIECoefficients(BemNode cp, HashMap<String, IMatrix> coefficients) {
+		((BemProblemDriver) this.getProblemDriver()).getFirstBIECoefficients(this, cp, coefficients);
 	}
 	
 	/** {@inheritDoc} */
-	@Override
-	public HashMap<String, IMatrix> getDualInternalVariableBIECoefficients(BemNode cp) {
-		return ((BemProblemDriver) this.getProblemDriver()).getDualInternalVariableBIECoefficients(this, cp);
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public HashMap<String, IMatrix> getInternalVariableBIECoefficients(BemNode cp) {
-		return ((BemProblemDriver) this.getProblemDriver()).getInternalVariableBIECoefficients(this, cp);
+	public void getSecondBIECoefficients(BemNode cp, HashMap<String, IMatrix> coefficients) {
+		((BemProblemDriver) this.getProblemDriver()).getSecondBIECoefficients(this, cp, coefficients);
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 		return ((BemAnalysisModel) this.getAnalysisModel()).getDomainCellJacobianTransformation(dl, cN);
 	}

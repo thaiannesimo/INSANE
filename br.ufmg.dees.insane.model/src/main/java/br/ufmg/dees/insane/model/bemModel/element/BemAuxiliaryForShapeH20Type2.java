@@ -717,7 +717,9 @@ public class BemAuxiliaryForShapeH20Type2 {
 
 			break;
 		default:
-			break;
+			
+			throw new UnsupportedOperationException("Operation not supported");
+			
 		}
 
 		return rSubCells;
@@ -1470,12 +1472,12 @@ public class BemAuxiliaryForShapeH20Type2 {
 					be.getNode(8).getCoords()))));			
 			break;
 		default:
-			break;
+			
+			throw new UnsupportedOperationException("Operation not supported");
+			
 		}
 
 		return rOuterBoundary;
 	}
-
-
 
 }

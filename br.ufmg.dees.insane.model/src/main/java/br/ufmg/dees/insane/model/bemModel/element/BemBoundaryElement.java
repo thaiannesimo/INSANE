@@ -38,69 +38,46 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A class representing a BEM element.
  * @author Filipe Emanuel, Tatiana Ribeiro, Roque Pitangueira
- * @since June 2011
- */
-
+ * @since June 2011 */
 public class BemBoundaryElement extends BemElement {
 
 	private static final long serialVersionUID = 1L;
 
-	/* The possible keys for the boundary element matrix HashMaps. */
-
-	// displacement gradient matrices.
-	public static final String GRADIENT_A = "GRADIENT_A";
-	public static final String GRADIENT_B = "GRADIENT_B";
-
-	// displacement BIE coefficients (SR = SELF-REG).
-	public static final String U = "U";
-	public static final String T = "T";
-	public static final String SR_T = "SR_T";
-
-	// stress BIE coefficients (SR = SELF-REG).
-	public static final String S = "S";
-	public static final String D = "D";
-	public static final String SR_COORDINATE_S = "SR_COORDINATE_S";	
-	public static final String SR_NORMAL_D = "SR_NORMAL_D";	
-	public static final String SR_S = "SR_S";
-
-	// strain BIE coefficients (SR = SELF-REG).
-	public static final String SE = "SE";	
-	public static final String DE = "DE";	
-	public static final String SR_COORDINATE_SE = "SR_COORDINATE_SE";
-	public static final String SR_NORMAL_DE = "SR_NORMAL_DE";
-	public static final String SR_SE = "SR_SE";
-
-	// Second BIE coefficients (SR = SELF-REG).	
-	public static final String DISP_BIE_FIRST_KERNEL = "DISP_BIE_FIRST_KERNEL";
-	public static final String DISP_BIE_SECOND_KERNEL = "DISP_BIE_SECOND_KERNEL";
-	public static final String SR_DISP_BIE_SECOND_FUNDSOL = "SR_DISP_BIE_SECOND_FUNDSOL";
+	// (* The possible keys for the boundary element matrix HashMaps. *)
+	// (* SR implies terms used for the SELF REGULAR formulation. *)
+	
+	public static final String FIRST_BIE_FIRST_KERNEL = "FIRST_BIE_FIRST_KERNEL";
+	public static final String FIRST_BIE_SECOND_KERNEL = "FIRST_BIE_SECOND_KERNEL";
+	
 	public static final String SECOND_BIE_FIRST_KERNEL = "SECOND_BIE_FIRST_KERNEL";
 	public static final String SECOND_BIE_SECOND_KERNEL = "SECOND_BIE_SECOND_KERNEL";
+	
+	public static final String SR_FIRST_BIE_SECOND_FUNDSOL = "SR_FIRST_BIE_SECOND_FUNDSOL";
 	public static final String SR_SECOND_BIE_SECOND_KERNEL = "SR_SECOND_BIE_SECOND_KERNEL";
 	public static final String SR_NORMAL_SECOND_BIE_FIRST_KERNEL = "SR_NORMAL_SECOND_BIE_FIRST_KERNEL";
 	public static final String SR_COORDINATE_SECOND_BIE_SECOND_KERNEL = "SR_COORDINATE_SECOND_BIE_SECOND_KERNEL";
-
+	
+	// (* Displacement gradient matrices. *)
+	
+	public static final String GRADIENT_A = "GRADIENT_A";
+	public static final String GRADIENT_B = "GRADIENT_B";
 
 	/** {@inheritDoc} */
-	@Override
-	public HashMap<String, IMatrix> getC(BemNode cp) {
-		return ((BemProblemDriver) this.getProblemDriver()).getC(this, cp);
+	public void getFirstBIECoefficients(BemNode cp, HashMap<String, IMatrix> coefficients) {
+		((BemProblemDriver) this.getProblemDriver()).getFirstBIECoefficients(this, cp, coefficients);
 	}
 
 	/** {@inheritDoc} */
-	@Override
-	public HashMap<String, IMatrix> getDualInternalVariableBIECoefficients(BemNode cp) {
-		return ((BemProblemDriver) this.getProblemDriver()).getDualInternalVariableBIECoefficients(this, cp);
+	public void getSecondBIECoefficients(BemNode cp, HashMap<String, IMatrix> coefficients) {
+		((BemProblemDriver) this.getProblemDriver()).getSecondBIECoefficients(this, cp, coefficients);
 	}
 
 	/** {@inheritDoc} */
-	@Override
-	public HashMap<String, IMatrix> getInternalVariableBIECoefficients(BemNode cp) {
-		return ((BemProblemDriver) this.getProblemDriver()).getInternalVariableBIECoefficients(this, cp);
+	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
+		return ((BemAnalysisModel) this.getAnalysisModel()).getBoundaryElementJacobianTransformation(dl, cN);
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public IVector getCartesianPointCoords(double[] point) {		
 		double[] lb = this.getShiftLambda();		
 		IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix(), lb));
@@ -112,8 +89,7 @@ public class BemBoundaryElement extends BemElement {
 	/**
 	 * Get the value of the outward normal of the boundary of the corresponding BemNode considering this element.
 	 * @param n A BemNode
-	 * @return A IVector containing the values of the outward normal. 
-	 */ 
+	 * @return A IVector containing the values of the outward normal. */ 
 	public IVector getNodeNormal(BemNode n) {		
 
 		int loc = whichNode(n);
@@ -252,12 +228,5 @@ public class BemBoundaryElement extends BemElement {
 		return vTractions;
 
 	}
-
-	@Override
-	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
-		return ((BemAnalysisModel) this.getAnalysisModel()).getBoundaryElementJacobianTransformation(dl, cN);
-	}
-
-
 
 }

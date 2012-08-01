@@ -31,12 +31,9 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/**
- * An abstract class representing a parametric BEM SubCell.
+/** An abstract class representing a parametric BEM SubCell.
  * @author Filipe Emanuel, Tatiana Ribeiro
- * @since October 2011
- */
-
+ * @since October 2011 */
 public abstract class BemAuxiliarySubElement  {
 	
 	/** An arraylist with the subcell's nodes relative numbers. */	

@@ -33,12 +33,19 @@ import java.util.ListIterator;
 import java.util.Set;
 
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.ClassicalDiagonalTerms;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DiagonalTerms;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.RigidBodyMotionConsiderationDiagonalTerms;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.SelfRegularDiagonalTerms;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.ClassicalBem;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.RigidBodyMotionConsiderationBem;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
@@ -52,10 +59,9 @@ import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.loads.PointLoad;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
-/** A class representing an assembler BemModel equation Ax" + Bx' + Cx = R - F.
+/** A class representing an implicit assembler for a BemModel.
  * @author Filipe Emanuel, Tatiana Ribeiro, Roque Pitangueira
- * @since June 2011
- */
+ * @since June 2011 */
 public class BemImplicitAssembler implements Assembler {
 
 	/**The BemModel of this Assembler.*/
@@ -85,9 +91,6 @@ public class BemImplicitAssembler implements Assembler {
 	/** Represents the initial field vector So in the equation: [A]{X} = [B]{Y} + [Q]{So}, derived from the state variable boundary integral equation. */
 	private IVector vSo;
 
-	/** Indicates if the equation system is singular or not.*/
-	private boolean isSingular = false;
-
 	/** The number of EqBoundaryDoF. */
 	private int iSizeEqBoundaryDoF = 0;
 
@@ -98,11 +101,27 @@ public class BemImplicitAssembler implements Assembler {
 	private int iSizeExpEqBoundaryElementNodesDoF = 0;
 
 	/** The number of BoundaryAndInternalDIV. */
-	private int iSizeBoundaryAndInternalDIV = 0;	
+	private int iSizeBoundaryAndInternalDIV = 0;
+	
+	/** Indicates if the equation system is singular or not.*/
+	private boolean isSingular = false;
 
+	/**For the diagonal terms evaluation. It is defined and set in init() method.*/
+	private DiagonalTerms diagonalTerms;
+	
 	/** {@inheritDoc} */
 	public void setSingular(boolean a) {
 		isSingular = a;
+	}
+	
+	/** @return The diagonalTerms attribute.*/	
+	public DiagonalTerms getDiagonalTerms() {
+		return diagonalTerms;
+	}
+
+	/** @param diagonalTerms The diagonalTerms to be set as attribute.*/
+	public void setDiagonalTerms(DiagonalTerms diagonalTerms) {
+		this.diagonalTerms = diagonalTerms;
 	}
 
 	/** {@inheritDoc} */
@@ -1103,11 +1122,11 @@ public class BemImplicitAssembler implements Assembler {
 			//           |      G      |     0    |    0    | 2 * G + C  |
 			//
 
-			IMatrix mTikm = am.getDisplacementGradientReducedSecondBIEVariableRelationMatrix(ccp.getDgn().getMaterial().getMaterialValues(), ((BemProblemDriver) bemModel.getProblemDriver()).getBieChoice());
+			IMatrix mTikm = ((BemProblemDriver) bemModel.getProblemDriver()).getDisplacementGradientReducedSecondBIEVariableRelationMatrix(ccp, am);
 			IMatrix mTpokm = am.getDisplacementGradientExpandedStressRelationMatrix(ccp.getDgn().getMaterial().getMaterialValues());
 
 			// allocating strain BIE coefficients. Initial strain Free Term contribution.
-			IMatrix mFreeTerm = ((BemProblemDriver) bemModel.getProblemDriver()).getFundamentalSolution().getFreeTerm(((BemProblemDriver) bemModel.getProblemDriver()).getFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
+			IMatrix mFreeTerm = ((BemProblemDriver) bemModel.getProblemDriver()).getFundamentalSolution().getFreeTerm(((BemProblemDriver) bemModel.getProblemDriver()).getSecondBIEFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
 			for (int i = 0; i < ccpDIV; i++) {
 				for (int k = 0; k < ccpDIV; k++) {
 					if (ccp.isInternal()) {
@@ -1135,16 +1154,17 @@ public class BemImplicitAssembler implements Assembler {
 					// sharenbn = true --> the element being integrated contains the regularizing point P of Self-regular formulation
 					boolean sharenbn = bemElement.containNode(nbn);
 
-					// Evaluating all coefficients of the current element considering the current collocation point.
-					HashMap<String, IMatrix> nodeMapOfCofficients = bemElement.getC(ccp);					
-					IMatrix mUij = nodeMapOfCofficients.get(BemBoundaryElement.DISP_BIE_FIRST_KERNEL);
-					IMatrix mTij = nodeMapOfCofficients.get(BemBoundaryElement.DISP_BIE_SECOND_KERNEL);
-					IMatrix mTijSR = nodeMapOfCofficients.get(BemBoundaryElement.SR_DISP_BIE_SECOND_FUNDSOL);					
-					IMatrix mSeij = nodeMapOfCofficients.get(BemBoundaryElement.SECOND_BIE_SECOND_KERNEL);
-					IMatrix mDeij = nodeMapOfCofficients.get(BemBoundaryElement.SECOND_BIE_FIRST_KERNEL);
-					IMatrix mSeijSR = nodeMapOfCofficients.get(BemBoundaryElement.SR_SECOND_BIE_SECOND_KERNEL);
-					IMatrix mxSeijSR = nodeMapOfCofficients.get(BemBoundaryElement.SR_COORDINATE_SECOND_BIE_SECOND_KERNEL);
-					IMatrix mnDeijSR = nodeMapOfCofficients.get(BemBoundaryElement.SR_NORMAL_SECOND_BIE_FIRST_KERNEL);
+					// (* Evaluating the coefficients of the first and second BIEs for the current element considering the current collocation point. *)
+					HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
+					bemElement.getFirstBIECoefficients(ccp, coefficients);
+					bemElement.getSecondBIECoefficients(ccp, coefficients);
+					IMatrix mUij = coefficients.get(BemBoundaryElement.FIRST_BIE_FIRST_KERNEL);
+					IMatrix mTij = coefficients.get(BemBoundaryElement.FIRST_BIE_SECOND_KERNEL);				
+					IMatrix mSeij = coefficients.get(BemBoundaryElement.SECOND_BIE_SECOND_KERNEL);
+					IMatrix mDeij = coefficients.get(BemBoundaryElement.SECOND_BIE_FIRST_KERNEL);
+					IMatrix mSeijSR = coefficients.get(BemBoundaryElement.SR_SECOND_BIE_SECOND_KERNEL);
+					IMatrix mxSeijSR = coefficients.get(BemBoundaryElement.SR_COORDINATE_SECOND_BIE_SECOND_KERNEL);
+					IMatrix mnDeijSR = coefficients.get(BemBoundaryElement.SR_NORMAL_SECOND_BIE_FIRST_KERNEL);
 
 					for (int alpha = 0; alpha < elementNodes; alpha++) {
 
@@ -1203,7 +1223,7 @@ public class BemImplicitAssembler implements Assembler {
 					}
 
 					// -----------------------------------------
-					// Self regular formulation terms.
+					// Allocating Self regular Stress SR BIE formulation terms.
 					// -----------------------------------------
 
 					for (int r = 0; r < ccpDoF; r++) {
@@ -1214,25 +1234,6 @@ public class BemImplicitAssembler implements Assembler {
 								// nearestBoundaryElementNode = P
 								ElementNode nearestBoundaryElementNode = nbnElements.get(t).getIncidence().get(nbnElements.get(t).whichNode(nbn));
 								int [] nbenExpEquations = getElementNodeExpEquations(nearestBoundaryElementNode);
-
-								// allocating displacement SR BIE coefficients
-								for (int k = 0; k < ccpDoF; k++) {								
-									double coefficient = mTijSR.getElement(k, r);
-									if (ccp.isInternal()) {
-										// in this case, the collocation point is an internal point
-										IMatrix mAux = new IMatrix(ccpDoF, ccpDoF);
-										mAux.scale(1.0 / bemModel.getElementsListSize());
-										// [nAux] = [I] / (Total number of boundary elements)
-										coefficient = coefficient + mAux.getElement(k, r);
-										// coefficient --> u(P) + u(P) * Sum (Tij)e
-										mBidisp.addElement(ccpEquations[k] - 1, nbenExpEquations[r] - 1, coefficient / nbnElements.size());
-									} else {
-										// in this case, the collocation point is a boundary point
-										mBdisp.addElement(ccpEquations[k] - 1, nbenExpEquations[r] - 1, -coefficient / nbnElements.size());												
-									}											
-								}
-
-								// allocating strain SR BIE coefficients
 								for (int k = 0; k < ccpDIV; k++) {
 									double coefficient = mSeijSR.getElement(k, r);
 									mBs.addElement(ccpDIVEquations[k] - 1, nbenExpEquations[r] - 1, coefficient / nbnElements.size());
@@ -1240,29 +1241,13 @@ public class BemImplicitAssembler implements Assembler {
 							}
 						} else {
 							// in this case, traction is prescribed in the current DOF of the regularizing boundary point P of self-regular formulation
-
-							// allocating displacement SR BIE coefficients
-							for (int k = 0; k < ccpDoF; k++) {
-								double coefficient = mTijSR.getElement(k, r);
-								if (ccp.isInternal()) {
-									// in this case, the collocation point is an internal point
-									IMatrix mAux = new IMatrix(ccpDoF, ccpDoF);
-									mAux.scale(1.0 / bemModel.getElementsListSize());
-									coefficient = coefficient + mAux.getElement(k, r);											
-									mAidisp.addElement(ccpEquations[k] - 1, nbnEquations[r] - 1, coefficient);
-								} else {
-									// in this case, the collocation point is a boundary point
-									mAdisp.addElement(ccpEquations[k] - 1, nbnEquations[r] - 1, -coefficient);
-								}
-							}
-
-							// allocating stress SR BIE coefficients
 							for (int i = 0; i < ccpDIV; i++) {
 								mAs.addElement(ccpDIVEquations[i] - 1, nbnEquations[r] - 1, mSeijSR.getElement(i, r));
 							}
 						}
-						// end line of r (DoF) loop.
 					}
+
+					diagonalTerms.contributionForDiagonalTermsImplicit(mAdisp, mBdisp, mAidisp, mBidisp, ccp, nbn, bemElement, coefficients, nbnElements, bemModel.getElementsListSize()); 
 
 					// Auxiliary list of elements which share the nearest boundary for the displacement gradient evaluation. 
 					ArrayList<BemBoundaryElement> auxUkmNbnElements = new ArrayList<BemBoundaryElement>();
@@ -1350,11 +1335,13 @@ public class BemImplicitAssembler implements Assembler {
 					BemDomainCell bemCell = (BemDomainCell) element;
 					int cellNodes = bemCell.getIncidence().size();
 					int iDIV = bemCell.getAnalysisModel().getNumberOfDualInternalVariables();
-
-					// Evaluating all coefficients of the current cell considering the current the collocation point.		
-					HashMap<String, IMatrix> nodeMapOfCofficients = bemCell.getC(ccp);
-					IMatrix mRijk = nodeMapOfCofficients.get(BemDomainCell.DISP_BIE_THIRD_KERNEL);
-					IMatrix mVeijkl = nodeMapOfCofficients.get(BemDomainCell.SECOND_BIE_THIRD_KERNEL);					
+					
+					// (* Evaluating the coefficients of the first and second BIEs for the current cell considering the current collocation point. *)
+					HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
+					bemCell.getFirstBIECoefficients(ccp, coefficients);
+					bemCell.getSecondBIECoefficients(ccp, coefficients);
+					IMatrix mRijk = coefficients.get(BemDomainCell.FIRST_BIE_THIRD_KERNEL);
+					IMatrix mVeijkl = coefficients.get(BemDomainCell.SECOND_BIE_THIRD_KERNEL);					
 
 					for (int i = 0; i < cellNodes; i++) {
 						// ccn = current cell node
@@ -1397,9 +1384,15 @@ public class BemImplicitAssembler implements Assembler {
 
 	/** {@inheritDoc}. */
 	public void init() {
+		
+		if (bemModel.getProblemDriver() instanceof SelfRegularBem) { setDiagonalTerms(new SelfRegularDiagonalTerms()); }
+		if (bemModel.getProblemDriver() instanceof ClassicalBem) { setDiagonalTerms(new ClassicalDiagonalTerms()); }
+		if (bemModel.getProblemDriver() instanceof RigidBodyMotionConsiderationBem) { diagonalTerms = new RigidBodyMotionConsiderationDiagonalTerms(); }
+		
 		bemModel.init();
 		numberEquations();
 		assembleMatrices();
+		
 	}
 
 	/** {@inheritDoc} */

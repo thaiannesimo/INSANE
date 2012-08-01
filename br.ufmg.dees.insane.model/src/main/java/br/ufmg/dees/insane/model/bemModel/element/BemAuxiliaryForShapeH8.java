@@ -281,7 +281,9 @@ public class BemAuxiliaryForShapeH8 {
 
 			break;
 		default:
-			break;
+			
+			throw new UnsupportedOperationException("Operation not supported");
+			
 		}
 
 		return rSubCells;
@@ -465,13 +467,12 @@ public class BemAuxiliaryForShapeH8 {
 					be.getNode(1).getCoords()))));
 			break;
 		default:
-			break;
+			
+			throw new UnsupportedOperationException("Operation not supported");
+			
 		}
 
 		return rOuterBoundary;
 	}
-
-
-
 
 }

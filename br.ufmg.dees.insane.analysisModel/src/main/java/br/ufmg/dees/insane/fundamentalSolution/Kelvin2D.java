@@ -207,13 +207,13 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			return getVeKernel(nodeP, nodeQ, matValues);		
 			
 		default:
-			return null;
+			throw new UnsupportedOperationException("Operation not supported");
 		}
 
 	}
 
 	/** {@inheritDoc} */
-	public double getKernelPart(int key, HashMap<String, Double> matValues) {
+	public double getKernelConstantFor1DWeaklyIntegration(int key, HashMap<String, Double> matValues) {
 
 		double dNu = getPoissonCoefficient(matValues);
 		double dE = getYoungModulus(matValues);
@@ -228,9 +228,14 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			return 1.0 / (8.0 * Math.PI * dG * (1.0 - dNu));
 
 		default:
-			return 0.0;
+			throw new UnsupportedOperationException("Operation not supported");
 		}
-
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getKernelPartFor1DWeaklyIntegration(int key,	HashMap<String, Double> matValues) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 	/** {@inheritDoc} */
@@ -284,7 +289,7 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			return getNonLinearFreeTermHe(matValues);
 
 		default:
-			return null;
+			throw new UnsupportedOperationException("Operation not supported");
 		}
 
 	}
@@ -348,8 +353,8 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			kernel.setSize(3, 3);
 			break;
 
-		default:
-			break;			
+		default:			
+			throw new UnsupportedOperationException("Operation not supported");
 		}
 
 		kernel.setZero();

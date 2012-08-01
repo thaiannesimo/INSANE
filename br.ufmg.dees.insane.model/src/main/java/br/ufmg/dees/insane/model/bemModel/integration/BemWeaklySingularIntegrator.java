@@ -44,21 +44,17 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 /** A class which responsible for the weakly singular integration.
  * @author Filipe Emanuel
- * @since May 2012
- */
+ * @since May 2012 */
 public class BemWeaklySingularIntegrator {
 
-	/**
-	 * The method responsible to evaluate the weakly singular integrations.
+	/** The method responsible to evaluate the weakly singular integrations.
 	 * @param key An id key tag for which kernel to integrate.
 	 * @param e The element to be integrated.
 	 * @param cp The current collocation node.
 	 * @param fs The fundamental solution.
-	 * @return A matrix with the integration coefficients for the given e, cp and key.
-	 */
+	 * @return A matrix with the integration coefficients for the given e, cp and key. */
 	public static IMatrix integrateShapeFundSol1D(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
-		// OBS. Considering constant integration order.
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 		IntegrationPoint iLogarithmicIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.LOGARITHMIC);
 		int iIntegrationOrder = 8;
@@ -89,8 +85,8 @@ public class BemWeaklySingularIntegrator {
 		int iNodeLocId = e.whichNode(cp);
 
 		//yet to find a better way to identify this kernel parts while calling.
-		double c1 = fs.getKernelPart(key + 101, materialvalues);
-		double c2 = fs.getKernelPart(key + 102, materialvalues);
+		double c1 = fs.getKernelConstantFor1DWeaklyIntegration(key + 101, materialvalues);
+		double c2 = fs.getKernelConstantFor1DWeaklyIntegration(key + 102, materialvalues);
 
 		IVector vG1x = new IVector(2);
 
@@ -393,14 +389,12 @@ public class BemWeaklySingularIntegrator {
 
 	}
 
-	/**
-	 * The method responsible to evaluate the weakly singular integrations.
+	/** The method responsible to evaluate the weakly singular integrations.
 	 * @param key An id key tag for which kernel to integrate.
 	 * @param e The element to be integrated.
 	 * @param cp The current collocation node.
 	 * @param fs The fundamental solution.
-	 * @return A matrix with the integration coefficients for the given e, cp and key.
-	 */
+	 * @return A matrix with the integration coefficients for the given e, cp and key. */
 	public static IMatrix integrateShapeFundSol2D(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
@@ -476,14 +470,12 @@ public class BemWeaklySingularIntegrator {
 
 	}
 
-	/**
-	 * The method responsible to evaluate the weakly singular integrations.
+	/** The method responsible to evaluate the weakly singular integrations.
 	 * @param key An id key tag for which kernel to integrate.
 	 * @param e The element to be integrated.
 	 * @param cp The current collocation node.
 	 * @param fs The fundamental solution.
-	 * @return A matrix with the integration coefficients for the given e, cp and key.
-	 */
+	 * @return A matrix with the integration coefficients for the given e, cp and key. */
 	public static IMatrix integrateShapeFundSol3D(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);

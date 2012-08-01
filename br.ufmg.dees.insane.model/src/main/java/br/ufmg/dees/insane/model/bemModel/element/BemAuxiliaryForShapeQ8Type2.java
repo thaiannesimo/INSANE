@@ -210,7 +210,9 @@ public class BemAuxiliaryForShapeQ8Type2 {
 
 			break;
 		default:
-			break;
+			
+			throw new UnsupportedOperationException("Operation not supported");
+			
 		}
 
 		return rSubCells;
@@ -353,12 +355,12 @@ public class BemAuxiliaryForShapeQ8Type2 {
 					be.getNode(6).getCoords()))));
 			break;
 		default:
-			break;
+			
+			throw new UnsupportedOperationException("Operation not supported");
+			
 		}
 
 		return rOuterBoundary;
 	}
-
-
 
 }

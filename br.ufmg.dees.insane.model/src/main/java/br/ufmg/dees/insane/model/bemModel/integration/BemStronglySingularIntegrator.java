@@ -33,8 +33,10 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.element.BemAuxiliaryOuterBoundary;
 import br.ufmg.dees.insane.model.bemModel.element.BemAuxiliarySubElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemAuxiliaryPolarTriangle;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
@@ -48,7 +50,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @since May 2012
  */
 public class BemStronglySingularIntegrator {
-	
+
 	/**
 	 * The method responsible to evaluate the strongly singular 1D integration.
 	 * @param key An id key tag for which kernel to integrate.
@@ -81,9 +83,9 @@ public class BemStronglySingularIntegrator {
 		int iSingularNode = e.whichNode(cp);
 		IVector vKroneckerDelta = new IVector(iNodesPerElem);
 		vKroneckerDelta.setElement(iSingularNode, 1);
-		
+
 		double dNu = materialvalues.get("POISSON");
-		
+
 		int iIntegrationOrder = 10;
 
 		IMatrix mHa = new IMatrix(2, 2);
@@ -176,8 +178,7 @@ public class BemStronglySingularIntegrator {
 						break;
 
 						default:
-							System.out.println("Local node number greater than number of nodes !");
-							break;
+							throw new UnsupportedOperationException("Operation not supported");
 						}						
 
 						double[] naturalGaussCoords = new double[4];
@@ -231,14 +232,15 @@ public class BemStronglySingularIntegrator {
 
 				for (int i = 0; i < iIntegrationOrder; ++i) {
 
-					double[] naturalGaussCoords = new double[4];
+					double[] naturalGaussCoords = new double[2];
 					naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(iIntegrationOrder - 1, i);			
 					IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix);
-					IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-					IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());			
+					IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);								
 					double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, i);
 					double jac = e.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 					IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+
+					IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
 
 					// compute fundamental solutions
 					IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
@@ -250,9 +252,9 @@ public class BemStronglySingularIntegrator {
 			}
 
 		}	
-		
+
 		return coefficients;
-		
+
 	}
 
 	/**
@@ -264,8 +266,6 @@ public class BemStronglySingularIntegrator {
 	 * @return A matrix with the integration coefficients for the given e, cp and key.
 	 */
 	public static IMatrix integrateShapeFundSol2D(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
-		
-
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 		int xsiIntegrationOrder = 8;
@@ -367,208 +367,191 @@ public class BemStronglySingularIntegrator {
 				IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);				
 				IMatrix scaledKernel = kernel.scaleMatrix(jac * xsiWeight * dot * clog);
 				coefficients.addMatrix(scaledKernel, 0, numCol * iSingularNode);
-				
+
 			}
 		}
 
-		
 		return coefficients;
-		
+
 	}
-	
-//	/**
-//	 * The method responsible to evaluate the strongly singular 2D integration.
-//	 * @param key An id key tag for which kernel to integrate.
-//	 * @param e The element to be integrated.
-//	 * @param cp The current collocation node.
-//	 * @param fs The fundamental solution.
-//	 * @return A matrix with the integration coefficients for the given e, cp and key.
-//	 */
-//	public static IMatrix integrateShapeFundSol2DBoundaryElements(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
-//		
-//		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
-//		int xsiIntegrationOrder = 8;
-//		int etaIntegrationOrder = 8;
-//		int rhoIntegrationOrder = 6;
-//		int theIntegrationOrder = 4;
-//
-//		// OBS. Each boundary element has only one degeneration which holds the element material.
-//		Degeneration degeneration = e.getDegenerations().listIterator().next();
-//		HashMap<String, Double> materialvalues = degeneration.getMaterial().getMaterialValues();
-//
-//		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
-//		Shape shape = e.getShape();
-//		double[] lb = e.getShiftLambda();
-//		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
-//
-//		int iNodesPerElem = shape.getNumberOfNodes();
-//
-//		IMatrix coefficients = fs.getKernelSize(key);
-//		int numRow = coefficients.getNumRow();
-//		int numCol = coefficients.getNumCol();
-//		coefficients.setSize(numRow, numCol * iNodesPerElem);
-//
-//		// check which node coincides with the collocation point and defining number of sub-regions; 
-//		int iSingularNode = e.whichNode(cp);
-//		int iNumSubregions = 2;
-//		if (iSingularNode > 3) { iNumSubregions = 3; }
-//
-//		// loop over the element node
-//			for (int k = 0; k < iNodesPerElem; k++) {
-//
-//					if (k == iSingularNode) {
-//						
-//						//-------------------------------------------------------
-//						//-------------------------------------------------------
-//						// nodes coincide - strongly singular integration
-//						//-------------------------------------------------------
-//						//-------------------------------------------------------
-//						{
-//							//-----------------------------------------------------
-//							// compute C.P.V. by the Guiggiani-Gigante procedure
-//							//-----------------------------------------------------
-//
-//							// creation of a dummy triangle for accessing the intr coord at the sing point
-//							CBEDegenTriangle dummy( iLocNodeNum, 1 );
-//
-//							// intrinsic coordinate at singular point
-//							CIntrinsic intrPt = *( dummy.getIntrCoordOfLocNode( 2 ) );
-//
-//							// element outward normal vector at singular point
-//							CdVector vNormSing(3);
-//							( rACalcBoundaryElement.getElement() ).getNormalVector(vNormSing, intrPt, 0);
-//
-//							// mapping function derivatives at singular point
-//							CdMatrix mMapDerivSing;
-//							( rACalcBoundaryElement.getElement() ).getMappingFunctionDeriv( mMapDerivSing, intrPt );
-//
-////							// mapping function values at singular point
-////							CdVector vMapValSing;
-////							( rACalcBoundaryElement.getElement() ).getMappingFunctionValues( vMapValSing, intrPt );
-//
-//							// all global node coordinates
-//							CdMatrix mAllGlobalNodeCoor;
-//							( rACalcBoundaryElement.getElement() ).getAllNodeCoordinates( mAllGlobalNodeCoor );
-//
-//							// basis for A-Matrix
-//							CdMatrix mABar = mAllGlobalNodeCoor * mMapDerivSing;
-//
-//							// Jacobian at singular point
-//							double dJacSing = ( rACalcBoundaryElement.getElement() ).getJacobian( intrPt );
-//
-//							CdMatrix mTmp( 3, 3 );	mTmp = 0.;
-//
-//							CdVector vAngles( 2 );
-//							CdVector vA( 3 );
-//							CdMatrix mfFunc( 3, 3 );
-//
-//							// loop over triangles
-//							for( int m=1; m<=iNumSubregions; ++m )
-//							{
-//								// creation of the integration triangle
-//								CBEDegenTriangle ATriangle( iLocNodeNum, m );
-//								
-//								// calculation of jac_theta
-//								double dJacTheta = 0.5*ATriangle.getIntegrationAngle();
-//								
-//								for( int j = 0; j < iNumGaussPtTheta; ++j )	// loop over theta
-//								{
-//									double dTheta = dJacTheta * ( 1. + vGaussCoordsTheta[j] );
-//									double dGlTheta = ATriangle.getGlobalTheta( dTheta );
-//
-//									vAngles(0) = cos( dGlTheta );	vAngles(1) = sin( dGlTheta );
-//									vA = (mABar * vAngles);
-//									
-//									this->computef(mfFunc, vA, vNormSing, dJacSing);
-//
-//									double dRhoBar = ATriangle.getRhoBar( dTheta );
-//
-//									mTmp += vGaussWeigthsTheta[j] * log( dRhoBar * vA.getNorm() ) * mfFunc * dJacTheta;
-//
-//									double dJacRho = 0.5 * dRhoBar;
-//				//*/	
-//									for( int i = 0; i<iNumGaussPtRho; ++i )	// loop over rho
-//									{
-//										dWeights = vGaussWeigthsRho[i] * vGaussWeigthsTheta[j];
-//
-//										double dRho = dJacRho *( 1. + vGaussCoordsRho[i] );
-//
-//										intrinsicGaussPt = ATriangle.getIntrPtByPolar( dRho, dTheta );
-//
-//										// mapping function values
-//										rACalcBoundaryElement.getUInterpolation( vShapeFunctionsU, intrinsicGaussPt );
-//
-//										// jacobian
-//										dJacobian = rACalcBoundaryElement.getJacobian( intrinsicGaussPt );
-//
-//										// compute the cartesian coordinates of the gauss point
-//										rACalcBoundaryElement.getCartesianCoordinates( cartesianGaussPt, intrinsicGaussPt );
-//
-//										// get the normal vector
-//										rACalcBoundaryElement.getNormalVector( vNormal, intrinsicGaussPt, 0 );
-//
-//										// compute fundamental solution
-//										m_pFundSol->getStaticTKernel( rACalcNode.getNode(), cartesianGaussPt, vNormal, mT_ij );
-//
-//										mTmp += ( mT_ij*dJacobian*vShapeFunctionsU(k)*dRho - (1./dRho) * mfFunc)*dJacRho*dJacTheta*dWeights;
-//
-//									}	// end of rho loop	//*/
-//								}	// end of theta loop
-//							}	// end of loop over triangles
-//							
-//							deltaHiE.AddPartMatrix( mTmp, 0, (k*iDofPerNode) );
-//						}
-//						
-//						
-//					} else {				
-//						
-//						for ( int h = 0 ; h < iNumSubregions; ++h ) 
-//						{
-//							CBEDegenTriangle Triangle(iLocNodeNum,h+1);
-//
-//							for ( int i = 0; i < iNumGaussPtXsi; ++i )
-//							{
-//								intrinsicGaussPt.setIntrCoordinate( 0, vGaussCoordsXsi[i] );
-//
-//								for ( int j = 0; j < iNumGaussPtEta; ++j )
-//								{
-//									intrinsicGaussPt.setIntrCoordinate( 1, vGaussCoordsEta[j] );
-//									dWeights = vGaussWeigthsEta[j]*vGaussWeigthsXsi[i];
-//
-//									// get the modified coordinates
-//									CIntrinsic	modifiedIntrCoord ( 0.0, 0.0 );
-//									modifiedIntrCoord = Triangle.getIntrPtByDegenTriangle(intrinsicGaussPt);
-//									
-//									// mapping function values
-//									rACalcBoundaryElement.getUInterpolation( vShapeFunctionsU, modifiedIntrCoord );
-//
-//									// jacobian
-//									dModifiedJacobian = rACalcBoundaryElement.getJacobian( modifiedIntrCoord );
-//									dJacobian = Triangle.getJacobian(intrinsicGaussPt);
-//									dJacobian *= dModifiedJacobian;
-//
-//									// compute the cartesian coordinates of the gauss point
-//									rACalcBoundaryElement.getCartesianCoordinates( cartesianGaussPt, modifiedIntrCoord );
-//									
-//									// get the normal vector
-//									CdVector vNormal(0);
-//									rACalcBoundaryElement.getNormalVector( vNormal, modifiedIntrCoord, 0 );
-//
-//									// compute fundamental solution
-//									(*m_pFundSol).getStaticTKernel( rACalcNode.getNode(), cartesianGaussPt, vNormal, mT_ij );
-//
-//			    					deltaHiE.AddPartMatrix( (mT_ij*dJacobian*dWeights*vShapeFunctionsU(k)), 0, (k*iDofPerNode) );
-//								}
-//							}
-//						}
-//
-//					}
-//
-//				}			
-//		return coefficients;
-//		
-//	}
-	
+
+	/**
+	 * The method responsible to evaluate the strongly singular 2D (3D problems) integration.
+	 * @param key An id key tag for which kernel to integrate.
+	 * @param e The element to be integrated.
+	 * @param cp The current collocation node.
+	 * @param fs The fundamental solution.
+	 * @return A matrix with the integration coefficients for the given e, cp and key.
+	 */
+	public static IMatrix integrateShapeFundSol2DBoundaryElements(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
+
+		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
+		int xsiIntegrationOrder = 8;
+		int etaIntegrationOrder = 8;
+		int rhoIntegrationOrder = 6;
+		int thetaIntegrationOrder = 4;
+
+		// OBS. Each boundary element has only one degeneration which holds the element material.
+		Degeneration degeneration = e.getDegenerations().listIterator().next();
+		HashMap<String, Double> materialvalues = degeneration.getMaterial().getMaterialValues();
+
+		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
+		Shape shape = e.getShape();
+		double[] lb = e.getShiftLambda();
+		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+
+		int iNodesPerElem = shape.getNumberOfNodes();
+
+		IMatrix coefficients = fs.getKernelSize(key);
+		int numRow = coefficients.getNumRow();
+		int numCol = coefficients.getNumCol();
+		coefficients.setSize(numRow, numCol * iNodesPerElem);
+
+		// check which node coincides with the collocation point and defining number of sub-regions; 
+		int iSingularNode = e.whichNode(cp);
+		int iNumSubregions = 2;
+		if (iSingularNode > 3) { iNumSubregions = 3; }
+
+		// loop over the element node
+		for (int k = 0; k < iNodesPerElem; k++) {
+
+			if (k == iSingularNode) {
+
+				//-------------------------------------------------------
+				//-------------------------------------------------------
+				// nodes coincide - strongly singular integration
+				//-------------------------------------------------------
+				//-------------------------------------------------------
+				//-----------------------------------------------------
+				// compute C.P.V. by the Guiggiani-Gigante procedure
+				//-----------------------------------------------------
+
+				// intrinsic coordinate, mapping function derivatives and normal at singular point
+				double[] intrPt = new double[2];
+				shape.getNaturalNodalCoords().getColumn(iSingularNode, intrPt);
+				IMatrix singDerivedShapeFunction = shape.getDerivedShapeFunction(intrPt, cartesianNodalCoordsMatrix, lb);
+				IVector singNormal = analysisModel.getNormal(singDerivedShapeFunction, cartesianNodalCoordsMatrix);
+				double singJac = e.getJacobianTransformation(singDerivedShapeFunction, cartesianNodalCoordsMatrix);
+
+				IVector vAngles = new IVector(2);
+				IVector vA = new IVector(3);							
+				IMatrix mfFunc = new IMatrix(3, 3);
+				mfFunc.setZero();
+				IMatrix mTmp = new IMatrix(3, 3);
+				mTmp.setZero();
+
+				// basis for A-Matrix
+				IMatrix mABar = new IMatrix(singDerivedShapeFunction.getNumRow(), cartesianNodalCoordsMatrix.getNumCol());
+				mABar.setZero();							
+				mABar.mul(singDerivedShapeFunction, cartesianNodalCoordsMatrix);
+				mABar.transpose();
+
+				// (* Loop over triangles. *)
+				for (int s = 0; s < iNumSubregions; ++s) {
+
+					BemAuxiliaryPolarTriangle triangle = new BemAuxiliaryPolarTriangle(iSingularNode, s + 1);
+					double dJacTheta = 0.5 * triangle.getIntegrationAngle();
+
+					for (int t = 0; t < thetaIntegrationOrder; ++t) {
+
+						double dTheta = dJacTheta * (1.0 +  iGaussIntegrationPoints.getCoord(thetaIntegrationOrder - 1, t));
+						double thetaWeight = iGaussIntegrationPoints.getWeight(thetaIntegrationOrder - 1, t);
+						double dGlobalTheta = triangle.getGlobalTheta(dTheta);
+
+						vAngles.setElement(0, Math.cos(dGlobalTheta));
+						vAngles.setElement(1, Math.sin(dGlobalTheta));
+						vA = mABar.mul(vAngles);
+
+						//----------------------------------------------------
+
+						double dNu = materialvalues.get(Material.POISSON);
+						double dC = (1. - 2. * dNu)	/ (8. * Math.PI * (1. - dNu));						
+
+						for (int i = 0; i < 3; ++i) {
+							for (int j = 0; j < 3; ++j) {
+								mfFunc.setElement(i, j, singNormal.getElement(j) * vA.getElement(i) - singNormal.getElement(i) * vA.getElement(j));
+							}
+						}
+
+						mfFunc.scale(singJac * dC);
+						double div = Math.pow(vA.norm(), 3);
+						mfFunc.scale(1 / div);
+
+						//----------------------------------------------------
+
+						double dRhoBar = triangle.getRhoBar(dTheta);
+						double dJacRho = 0.5 * dRhoBar;
+
+						mTmp.add(mfFunc.scale2(thetaWeight * Math.log(dRhoBar * vA.norm()) * dJacTheta));														
+
+						for (int r = 0; r < rhoIntegrationOrder; ++r) {
+							double dRho = dJacRho * (1.0 +  iGaussIntegrationPoints.getCoord(rhoIntegrationOrder - 1, r));
+							double rhoWeight = iGaussIntegrationPoints.getWeight(rhoIntegrationOrder - 1, r);
+
+							// (* Evaluating for polar natural coordinates: mapping function, derived shape functions, jacobian, normal and respective Cartesian coordinates values. *)
+							intrPt = triangle.getIntrPtByPolar(dRho, dTheta);
+							IVector shapeFunction = shape.getShapeFunction(intrPt, cartesianNodalCoordsMatrix, lb);			
+							IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(intrPt, cartesianNodalCoordsMatrix, lb);
+							double jac = e.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+							IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+
+							IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(intrPt).toDoubleArray());							
+
+							// (* Computing the fundamental solution. *)
+							IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);							
+
+							double aux =  dJacRho * dJacTheta * thetaWeight * rhoWeight;
+							IMatrix auxI = kernel.scale2(aux * shapeFunction.getElement(k) * jac * dRho);
+							IMatrix auxII = mfFunc.scale2(-aux / dRho);
+							auxI.add(auxII);
+							mTmp.add(auxI);							
+
+						}
+					}
+				}
+
+				coefficients.addMatrix(mTmp, 0, k * numCol);	
+
+			} else {
+
+				double[] naturalGaussCoords = new double[2];
+
+				for (int s = 0; s < iNumSubregions; ++s) {
+					BemAuxiliaryPolarTriangle triangle = new BemAuxiliaryPolarTriangle(iSingularNode, s + 1);
+
+					for (int i = 0; i < xsiIntegrationOrder; ++i) {
+						naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(xsiIntegrationOrder - 1, i);
+						double xsiWeight = iGaussIntegrationPoints.getWeight(xsiIntegrationOrder - 1, i);
+
+						for (int j = 0; j < etaIntegrationOrder; ++j) {
+							naturalGaussCoords [1] = iGaussIntegrationPoints.getCoord(etaIntegrationOrder - 1, j);							
+							double etaWeight = iGaussIntegrationPoints.getWeight(etaIntegrationOrder - 1, j);
+
+							// (* Evaluating the modified: natural coordinates, mapping function, derived shape functions, jacobian, normal and respective Cartesian coordinates values. *)
+							double [] modifiedNaturalCoords = triangle.getIntrPtByDegenTriangle(naturalGaussCoords);
+							IVector shapeFunction = shape.getShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix, lb);			
+							IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix, lb);
+							double dModifiedJacobian = e.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+							double dJacobian = triangle.getJacobian(naturalGaussCoords);
+							double jac = dModifiedJacobian * dJacobian;
+							IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+
+							IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(modifiedNaturalCoords).toDoubleArray());
+
+							// (* Computing the fundamental solution. *)
+							IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
+							IMatrix scaledKernel = kernel.scaleMatrix(shapeFunction.getElement(k) * jac * xsiWeight * etaWeight);
+							coefficients.addMatrix(scaledKernel, 0, k * numCol);									
+						}
+					}
+				}
+			}
+		}	
+
+		return coefficients;
+
+	}
+
 	/**
 	 * The method responsible to evaluate the strongly singular 3D integration.
 	 * @param key An id key tag for which kernel to integrate.
@@ -643,7 +626,7 @@ public class BemStronglySingularIntegrator {
 						IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 						IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(modifiedNaturalCoords).toDoubleArray());
-						
+
 						// compute fundamental solution
 						IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
 						for (int k = 0; k < iNodesPerElem; k++) {
@@ -686,7 +669,7 @@ public class BemStronglySingularIntegrator {
 
 					double dot = vDistanceVector.dot(vNormal);
 					double clog = Math.log(dR);
-					
+
 					// compute fundamental solution
 					IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);				
 					IMatrix scaledKernel = kernel.scaleMatrix(jac * xsiWeight * etaWeight * dot * clog);
@@ -695,7 +678,7 @@ public class BemStronglySingularIntegrator {
 				}
 			}
 		}
-		
+
 		return coefficients;
 
 	}

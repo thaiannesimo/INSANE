@@ -198,20 +198,6 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 	 * @return The correspondent matrix. */ 
 	public abstract IMatrix getDisplacementGradientExpandedStrainRelationMatrix();
 	
-	/** Get the matrix which relates the displacement gradient to the reduced stress or strain vector.
-	 * @param matValues A map containing the material properties values.
-	 * @param bieChoice An int which defines which matrix to return.
-	 * @return The correspondent matrix. */ 
-	public IMatrix getDisplacementGradientReducedSecondBIEVariableRelationMatrix(HashMap<String, Double> matValues, int bieChoice) {
-		if (bieChoice == 0 || bieChoice == 1) {
-			return getDisplacementGradientReducedStressRelationMatrix(matValues);
-		}		
-		if (bieChoice == 2 || bieChoice == 3) {			
-			return getDisplacementGradientReducedStrainRelationMatrix();
-		}		
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-	
 	/** 
 	 * Returns the stress recovery terms relative to prescribed initial stresses.
 	 * (YET TO FIND A BETTER WAY)

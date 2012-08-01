@@ -31,6 +31,8 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.ListIterator;
 
 import junit.framework.TestCase;
@@ -38,21 +40,28 @@ import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
 import br.ufmg.dees.insane.analysisModel.BemSolid;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
+import br.ufmg.dees.insane.util.loads.LoadCase;
 
 /** A auxiliary test class for BemAssembler test classes.
  * @author Filipe Emanuel.
- * @since January 2012
- */
+ * @since January 2012 */
 public class BEMTestsAuxiliaryClass {
+
+	public static final String BOUNDARYSOLUTION = "BOUNDARYSOLUTION";
+	public static final String INTERNALSOLUTION = "INTERNALSOLUTION";
+	public static final String SECONDBIE_STRESS = "SECONDBIE_STRESS";
+	public static final String SECONDBIE_STRAIN = "SECONDBIE_STRAIN";
 
 	/** Write and print the solution.
 	 * @param model A BemModel. */
@@ -69,62 +78,62 @@ public class BEMTestsAuxiliaryClass {
 		try {
 			fstream = new FileWriter(file);
 
-		BufferedWriter out = new BufferedWriter(fstream);		
+			BufferedWriter out = new BufferedWriter(fstream);		
 
-		out.write(name + "\n");
-		out.newLine();
-		out.write("STATE_VARIABLE:");
-		out.newLine();
-
-		ListIterator<Node> list1 = model.getNodesList().listIterator();
-		while (list1.hasNext()) {
-			BemNode node = (BemNode) list1.next();
-			ArrayList<Double> array = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();			
-
-			out.write(node.getLabel() + ": \t");
-			for (int i = 0; i < array.size(); i++) {				
-				out.write(array.get(i).toString());
-				out.write("\t");
-			}
+			out.write(name + "\n");
+			out.newLine();
+			out.write("STATE_VARIABLE:");
 			out.newLine();
 
-		}
-		
-		out.write("\n" + Degeneration.DIVAR + ":\n");
-		ListIterator<Node> list4 = model.getNodesList().listIterator();
-		while (list4.hasNext()) {
-			BemNode node = (BemNode) list4.next();			
-			IVector nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.DIVAR);
+			ListIterator<Node> list1 = model.getNodesList().listIterator();
+			while (list1.hasNext()) {
+				BemNode node = (BemNode) list1.next();
+				ArrayList<Double> array = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();			
 
-			out.write(node.getLabel() + ": \t");
-			for (int i = 0; i < nodalDualInternalVariables.getSize(); i++) {
-				Double d = nodalDualInternalVariables.getElement(i);
-				out.write(d.toString());
-				out.write("\t");
+				out.write(node.getLabel() + ": \t");
+				for (int i = 0; i < array.size(); i++) {				
+					out.write(array.get(i).toString());
+					out.write("\t");
+				}
+				out.newLine();
+
 			}
-			out.newLine();
 
-		}
+			out.write("\n" + Degeneration.DIVAR + ":\n");
+			ListIterator<Node> list4 = model.getNodesList().listIterator();
+			while (list4.hasNext()) {
+				BemNode node = (BemNode) list4.next();			
+				IVector nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.DIVAR);
 
-		out.write("\n" + Degeneration.IVAR + ":\n");
-		ListIterator<Node> list5 = model.getNodesList().listIterator();
-		while (list5.hasNext()) {
-			BemNode node = (BemNode) list5.next();			
-			IVector nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.IVAR);
+				out.write(node.getLabel() + ": \t");
+				for (int i = 0; i < nodalDualInternalVariables.getSize(); i++) {
+					Double d = nodalDualInternalVariables.getElement(i);
+					out.write(d.toString());
+					out.write("\t");
+				}
+				out.newLine();
 
-			out.write(node.getLabel() + ": \t");
-			for (int i = 0; i < nodalDualInternalVariables.getSize(); i++) {
-				Double d = nodalDualInternalVariables.getElement(i);
-				out.write(d.toString());
-				out.write("\t");
 			}
-			out.newLine();
 
-		}
+			out.write("\n" + Degeneration.IVAR + ":\n");
+			ListIterator<Node> list5 = model.getNodesList().listIterator();
+			while (list5.hasNext()) {
+				BemNode node = (BemNode) list5.next();			
+				IVector nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.IVAR);
+
+				out.write(node.getLabel() + ": \t");
+				for (int i = 0; i < nodalDualInternalVariables.getSize(); i++) {
+					Double d = nodalDualInternalVariables.getElement(i);
+					out.write(d.toString());
+					out.write("\t");
+				}
+				out.newLine();
+
+			}
 
 
-		out.close();
-		
+			out.close();
+
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -207,12 +216,12 @@ public class BEMTestsAuxiliaryClass {
 	public static void checkElasticStressStrainRelation(BemModel model) {
 
 		//System.out.println("\n Stress Strain Elastic relation:");
-		
+
 		ListIterator<Node> nodeslist = model.getNodesList().listIterator();
 		while (nodeslist.hasNext()) {
 			checkElasticStressStrainRelation(nodeslist.next().getLabel(), model);
 		}		
-		
+
 		//System.out.println("checkElasticStressStrainRelation:OK!");
 
 	}
@@ -255,7 +264,11 @@ public class BEMTestsAuxiliaryClass {
 			if (Math.abs(d12) > 1e-10) { TestCase.assertEquals("error", 1, v.getElement(2) / d12, 1e-5); } else { TestCase.assertEquals("error", 0.0, v.getElement(2), 1e-10); }
 
 		}
-		
+
+		//		if (model.getGlobalAnalysisModel() instanceof BemPlaneStress) {
+		//			throw new UnsupportedOperationException("Operation not supported! - Yet");
+		//		}
+
 		if (model.getGlobalAnalysisModel() instanceof BemSolid) {			
 
 			double d11 = 0.0; double d22 = 0.0; double d33 = 0.0;
@@ -288,34 +301,143 @@ public class BEMTestsAuxiliaryClass {
 		}
 
 	}
+	
+	/** Compares multiple solutions for multiple sets.
+	 * @param solutionKeys temp.
+	 * @param sets temp.
+	 * @param loadCase temp.
+	 * @param e precision [unit]. */
+	public static void compareSolutions(ArrayList<String> solutionKeys, ArrayList<Object[]> sets, LoadCase loadCase, double e) {		
+		HashMap<String, IVector> initialField = new HashMap<String, IVector>();
+		compareSolutions(solutionKeys, sets, loadCase, initialField, e);	
+	}
 
-	/** Verify two vector with an error margin.
-	 * @param v1 reference vector. 
-	 * @param v2 test vector.
-	 * @param e precision [%]. */
-	public static void compareTwoVectors(IVector v1, IVector v2, double e) {
-		TestCase.assertEquals("error", v1.getSize(), v2.getSize());
-		for (int i = 0; i < v1.getSize(); i++) {
-			double d1 = v1.getElement(i);
-			double d2 = v2.getElement(i);
-			if (Math.abs(d1) > 1e-10) { TestCase.assertEquals("error", 0.0, (d2 - d1) / d1, e); } else { TestCase.assertEquals("error", 0.0, d2, 1e-10); }
+	/** Compares multiple solutions for multiple sets.
+	 * @param solutionKeys temp.
+	 * @param sets temp.
+	 * @param loadCase temp.
+	 * @param initialField temp.
+	 * @param e precision [unit]. */
+	public static void compareSolutions(ArrayList<String> solutionKeys, ArrayList<Object[]> sets, LoadCase loadCase, HashMap<String, IVector> initialField, double e) {		
+		IVector[][] solutions = new IVector[solutionKeys.size()][sets.size()];		
+		for (int i = 0; i < sets.size(); i++) {								
+			solveSet(solutions, solutionKeys, sets.get(i), i, loadCase, initialField);			
 		}
+		compareSolutions(solutions, e);		
+	}
+
+	/** Compares multiple solutions.
+	 * @param solutions temp.
+	 * @param solutionKeys temp.
+	 * @param set temp.
+	 * @param setKey temp.
+	 * @param loadCase temp.
+	 * @param initialField temp.  */
+	public static void solveSet(IVector[][] solutions, ArrayList<String> solutionKeys, Object[] set, int setKey, LoadCase loadCase, HashMap<String, IVector> initialField) {		
+
+		if (set[0] instanceof BemAssembler) {
+
+			BemAssembler eAssembler = (BemAssembler) set[0];
+			BemProblemDriver problemDriver = (BemProblemDriver) set[1];
+			int firstBieKey = (Integer) set[2];
+			problemDriver.setFirstBIE(firstBieKey);
+
+			solutions[0][setKey] = evaluateSolutionVector(eAssembler, problemDriver, loadCase, initialField);
+			((BemModel) eAssembler.getModel()).setBoundarySolutionOnNodes(solutions[0][setKey]);
+
+			if (solutionKeys.contains(BEMTestsAuxiliaryClass.INTERNALSOLUTION)) {
+				solutions[1][setKey] = eAssembler.evaluateInternalDisplacements();
+			}
+
+			if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)) {
+				int secondBieKey =  (Integer) set[3];
+				problemDriver.setSecondBIE(secondBieKey);
+				solutions[2][setKey] = eAssembler.evaluateSecondBIE();
+			}
+			
+			if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)) {
+				int secondBieKey =  (Integer) set[4];
+				problemDriver.setSecondBIE(secondBieKey);
+				solutions[3][setKey] = eAssembler.evaluateSecondBIE();
+			}
+
+		}
+		
+		if (set[0] instanceof BemImplicitAssembler) {
+
+			BemImplicitAssembler iAssembler = (BemImplicitAssembler) set[0];
+			BemProblemDriver problemDriver = (BemProblemDriver) set[1];
+			int firstBieKey = (Integer) set[2];
+			int secondBieKey = (Integer) set[3];
+			problemDriver.setFirstBIE(firstBieKey);
+			problemDriver.setSecondBIE(secondBieKey);
+			
+			iAssembler.getModel().setProblemDriver(problemDriver);
+			iAssembler.init();
+			iAssembler.setLoading(loadCase);
+			addInitialField(iAssembler.getModel(), initialField);
+			
+			solutions[0][setKey] = evaluateSolutionVector(iAssembler.getmNx(), iAssembler.getvY(), iAssembler.getmMx(), iAssembler.getvSo());			
+			
+			if (solutionKeys.contains(BEMTestsAuxiliaryClass.INTERNALSOLUTION)) {
+				solutions[1][setKey] = evaluateSolutionVector(iAssembler.getmNui(), iAssembler.getvY(), iAssembler.getmMui(), iAssembler.getvSo());
+			}
+
+			if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)) {				
+				solutions[2][setKey] = evaluateSolutionVector(iAssembler.getmNs(), iAssembler.getvY(), iAssembler.getmMs(), iAssembler.getvSo());
+			}
+
+			if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)) {
+				secondBieKey =  (Integer) set[4];
+				problemDriver.setSecondBIE(secondBieKey);
+				
+				iAssembler.init();
+				iAssembler.setLoading(loadCase);
+				addInitialField(iAssembler.getModel(), initialField);
+				
+				solutions[3][setKey] = evaluateSolutionVector(iAssembler.getmNs(), iAssembler.getvY(), iAssembler.getmMs(), iAssembler.getvSo());
+			}
+
+		}
+
+	}
+	
+	/** Evaluate the result vector for the given set.
+	 * @param eAssembler temp.
+	 * @param problemDriver temp.
+	 * @param loadCase temp.
+	 * @return A vector with the solution. */
+	public static IVector evaluateSolutionVector(BemAssembler eAssembler, BemProblemDriver problemDriver, LoadCase loadCase) {
+		HashMap<String, IVector> initialField = new HashMap<String, IVector>();
+		return evaluateSolutionVector(eAssembler, problemDriver, loadCase, initialField);
+	}
+	
+	/** Evaluate the result vector for the given set.
+	 * @param eAssembler temp.
+	 * @param problemDriver temp.
+	 * @param loadCase temp.
+	 * @param initialField temp.
+	 * @return A vector with the solution. */
+	public static IVector evaluateSolutionVector(BemAssembler eAssembler, BemProblemDriver problemDriver, LoadCase loadCase, HashMap<String, IVector> initialField) {
+		eAssembler.getModel().setProblemDriver(problemDriver);
+		eAssembler.init();
+		eAssembler.setLoading(loadCase);
+		addInitialField(eAssembler.getModel(), initialField);
+		return evaluateSolutionVector(eAssembler);
 	}
 
 	/** Evaluate the result vector for the given matrix system (Used for Explicit Assemblers).
-	 * @param cuu Matrix Cuu.
-	 * @param cup Matrix Cup.
-	 * @param xp Prescribed boundary and domain values.
+	 * @param eAssembler temp.
 	 * @return A vector with the solution. */
-	public static IVector evaluateSolutionVector(IMatrix cuu, IMatrix cup, IVector xp) {
-		IVector fed = new IVector(cup.getNumRow());
-		fed.mul(cup, xp);
+	public static IVector evaluateSolutionVector(BemAssembler eAssembler) {
+		IVector fed = new IVector(eAssembler.getCup().getNumRow());
+		fed.mul(eAssembler.getCup(), eAssembler.getXp());
 		fed.negate();
 		LinearEquationSystems sel = new LinearEquationSystems();
-		sel.croutSolver(cuu, fed);
+		sel.croutSolver(eAssembler.getCuu(), fed);
 		return sel.getXVector();
 	}
-
+	
 	/** Evaluate the result vector for the given matrix system (Used for Implicit Assemblers).
 	 * @param mN Matrix N.
 	 * @param vY Prescribed boundary values.
@@ -332,5 +454,43 @@ public class BEMTestsAuxiliaryClass {
 		vSol.add(p2);
 		return vSol;
 	}
+	
+	/** Sets the initial field.
+	 * @param model temp.
+	 * @param initialField temp. */	
+	public static void addInitialField(Model model, HashMap<String, IVector> initialField) {
+		Iterator<String> iField = initialField.keySet().iterator();
+		while (iField.hasNext()) {
+			String key = iField.next();
+			IVector vInitialField = initialField.get(key);
+			BemNode n = ((BemNode) model.getNode(key));
+			n.getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vInitialField);
+		}
+	}
+	
 
+	/** Compares multiple solutions.
+	 * @param solutionsToCompare temp.
+	 * @param e precision [unit]. */
+	public static void compareSolutions(IVector[][] solutionsToCompare, double e) {		
+		for (int i = 0; i < solutionsToCompare.length; i++) {
+			for (int j = 0; j < solutionsToCompare[i].length; j++) {				
+				compareTwoVectors(solutionsToCompare[i][0], solutionsToCompare[i][j], e);				
+			}
+		}
+	}
+	
+	/** Verify two vector with an error margin.
+	 * @param v1 reference vector. 
+	 * @param v2 test vector.
+	 * @param e precision [unit]. */
+	public static void compareTwoVectors(IVector v1, IVector v2, double e) {
+		TestCase.assertEquals("error", v1.getSize(), v2.getSize());
+		for (int i = 0; i < v1.getSize(); i++) {
+			double d1 = v1.getElement(i);
+			double d2 = v2.getElement(i);
+			if (Math.abs(d1) > 1e-10) { TestCase.assertEquals("error", 0.0, (d2 - d1) / d1, e); } else { TestCase.assertEquals("error", 0.0, d2, 1e-10); }
+		}
+	}
+	
 }

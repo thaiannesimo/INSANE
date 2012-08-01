@@ -29,7 +29,9 @@ package br.ufmg.dees.insane.model.bemModel.problemDriver;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriteria;
@@ -41,37 +43,380 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A class defining a BEM problem driver.
  * @author Filipe Emanuel, Rodrigo Peixoto
- * @since June 2011
- */
+ * @since June 2011 */
 public abstract class BemProblemDriver extends ProblemDriver {
-	
+
 	/** */
 	private static final long serialVersionUID = 1L;
+
+	public static final int DISP_BIE_INITIAL_STRESS = 0;
+	public static final int DISP_BIE_INITIAL_STRAIN = 1;
+
+	public static final int STRESS_BIE_INITIAL_STRESS = 2;
+	public static final int STRESS_BIE_INITIAL_STRAIN = 3;
 	
-	// Second BIEs.
-	public static final int STRESS_BIE_INITIAL_STRESS = 0;
-	public static final int STRESS_BIE_INITIAL_STRAIN = 1;
-	public static final int STRAIN_BIE_INITIAL_STRESS = 2;
-	public static final int STRAIN_BIE_INITIAL_STRAIN = 3;
-	
-	private int bieChoice;
-	
+	public static final int STRAIN_BIE_INITIAL_STRESS = 4;
+	public static final int STRAIN_BIE_INITIAL_STRAIN = 5;
+
+	private int firstBIEKey;
+	private int secondBIEKey;
+
 	private int dispBieFirstFundSol;
 	private int dispBieSecondFundSol;
 	private int dispBieThirdFundSol;
-	
+
 	private int secondBieFirstFundSol;
 	private int secondBieSecondFundSol;
 	private int secondBieThirdFundSol;
-	private int freeTerm;
-	
+	private int secondBieFreeTerm;
+
+	private String secondBIEVariableLabel;
+	private String firstBIEInitialFieldLabel;
+	private String secondBIEInitialFieldLabel;
+
 	private FundamentalSolution fundamentalSolution;
 	private BemIntegrationCriteria integrationCriteria;
 
+	/** Manages the different types of integration needed and returns a map with the matrices
+	 * of the given boundary element for the first BIE coefficients with the collocation point at cp.
+	 * @param cp The current collocation node.
+	 * @param be The boundary element to be integrated.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public abstract void getFirstBIECoefficients(BemBoundaryElement be, BemNode cp, HashMap<String, IMatrix> coefficients);
+	
+	/** Manages the different types of integration needed and returns a map with the matrices
+	 * of the given boundary element for the second BIE coefficients with the collocation point at cp.
+	 * @param cp The current collocation node.
+	 * @param be The boundary element to be integrated.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public void getSecondBIECoefficients(BemBoundaryElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/** Manages the different types of integration needed and returns a map with the matrices
+	 * of the given domain cell for the first BIE coefficients with the collocation point at cp.
+	 * @param cp The current collocation node.
+	 * @param dc The domain cell to be integrated.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public void getFirstBIECoefficients(BemDomainCell dc, BemNode cp, HashMap<String, IMatrix> coefficients) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/** Manages the different types of integration needed and returns a map with the matrices
+	 * of the given domain cell for the second BIE coefficients with the collocation point at cp.
+	 * @param cp The current collocation node.
+	 * @param dc The domain cell to be integrated.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public void getSecondBIECoefficients(BemDomainCell dc, BemNode cp, HashMap<String, IMatrix> coefficients) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** @param firstBIE An int which defines the first BIE to be used. */
+	public void setFirstBIE(int firstBIE) {
+
+		firstBIEKey = firstBIE;		
+
+		switch (firstBIE) {
+
+		case BemProblemDriver.DISP_BIE_INITIAL_STRESS:			
+
+			this.setDispBieFirstFundSol(FundamentalSolution.U);
+			this.setDispBieSecondFundSol(FundamentalSolution.T);		
+			this.setDispBieThirdFundSol(FundamentalSolution.E);
+			this.setFirstBIEInitialFieldLabel(Degeneration.DIVAR);
+
+			break;
+
+		case BemProblemDriver.DISP_BIE_INITIAL_STRAIN:
+
+			this.setDispBieFirstFundSol(FundamentalSolution.U);
+			this.setDispBieSecondFundSol(FundamentalSolution.T);		
+			this.setDispBieThirdFundSol(FundamentalSolution.R);
+			this.setFirstBIEInitialFieldLabel(Degeneration.IVAR);
+
+			break;
+
+		default:
+			
+			throw new UnsupportedOperationException("Operation not supported");
+
+		}
+
+	}
+
+	/** @param secondBIE An int which defines the second BIE to be used. */
+	public void setSecondBIE(int secondBIE) {
+
+		secondBIEKey = secondBIE;		
+
+		switch (secondBIE) {
+
+		case BemProblemDriver.STRESS_BIE_INITIAL_STRESS:
+			
+			this.setSecondBieFirstFundSol(FundamentalSolution.D);
+			this.setSecondBieSecondFundSol(FundamentalSolution.S);			
+			this.setSecondBieThirdFundSol(FundamentalSolution.W);
+			this.setSecondBIEFreeTerm(FundamentalSolution.F);
+			this.setSecondBIEVariableLabel(Degeneration.DIVAR);
+			this.setSecondBIEInitialFieldLabel(Degeneration.DIVAR);
+
+			break;
+
+		case BemProblemDriver.STRESS_BIE_INITIAL_STRAIN:
+			
+			this.setSecondBieFirstFundSol(FundamentalSolution.D);
+			this.setSecondBieSecondFundSol(FundamentalSolution.S);			
+			this.setSecondBieThirdFundSol(FundamentalSolution.V);
+			this.setSecondBIEFreeTerm(FundamentalSolution.H);
+			this.setSecondBIEVariableLabel(Degeneration.DIVAR);
+			this.setSecondBIEInitialFieldLabel(Degeneration.IVAR);
+
+			break;
+
+		case BemProblemDriver.STRAIN_BIE_INITIAL_STRESS:
+			
+			this.setSecondBieFirstFundSol(FundamentalSolution.DE);
+			this.setSecondBieSecondFundSol(FundamentalSolution.SE);			
+			this.setSecondBieThirdFundSol(FundamentalSolution.WE);
+			this.setSecondBIEFreeTerm(FundamentalSolution.FE);
+			this.setSecondBIEVariableLabel(Degeneration.IVAR);
+			this.setSecondBIEInitialFieldLabel(Degeneration.DIVAR);
+
+			break;
+
+		case BemProblemDriver.STRAIN_BIE_INITIAL_STRAIN:
+			
+			this.setSecondBieFirstFundSol(FundamentalSolution.DE);
+			this.setSecondBieSecondFundSol(FundamentalSolution.SE);			
+			this.setSecondBieThirdFundSol(FundamentalSolution.VE);
+			this.setSecondBIEFreeTerm(FundamentalSolution.HE);
+			this.setSecondBIEVariableLabel(Degeneration.IVAR);
+			this.setSecondBIEInitialFieldLabel(Degeneration.IVAR);
+
+			break;
+
+		default:
+			
+			throw new UnsupportedOperationException("Operation not supported");
+
+		}
+
+	}
+
+	/** @return The problemdriver's fundamental solution */	
+	public FundamentalSolution getFundamentalSolution() {
+		return fundamentalSolution;
+	}
+
+	/** @param fundamentalSolution The FundamentalSolution to be set as the problemdriver's */	
+	public void setFundamentalSolution(FundamentalSolution fundamentalSolution) {
+		this.fundamentalSolution = fundamentalSolution;
+	}
+
+	/** @return The problemdriver's integration criteria */
+	public BemIntegrationCriteria getIntegrationCriteria() {
+		return integrationCriteria;
+	}
+
+	/** @param integrationCriteria The integration criteria to be set as the problemdriver's */
+	public void setIntegrationCriteria(BemIntegrationCriteria integrationCriteria) {
+		this.integrationCriteria = integrationCriteria;
+	}
+
+	/** @return The problemdriver's firstBIEChoice*/
+	public int getFirstBieChoice() {
+		return firstBIEKey;
+	}
+	
+	/** @return The problemdriver's secondBIEChoice*/
+	public int getSecondBieChoice() {
+		return secondBIEKey;
+	}
+	
+	/** @return The problemdriver's dispBieFirstFundSol*/
+	public int getFirstBieFirstFundSol() {
+		return dispBieFirstFundSol;
+	}
+
+	/** @param dispBieFirstFundSol The key to be set*/
+	public void setDispBieFirstFundSol(int dispBieFirstFundSol) {
+		this.dispBieFirstFundSol = dispBieFirstFundSol;
+	}
+
+	/** @return The problemdriver's dispBieSecondFundSol*/
+	public int getFirstBieSecondFundSol() {
+		return dispBieSecondFundSol;
+	}
+
+	/** @param dispBieSecondFundSol The key to be set*/
+	public void setDispBieSecondFundSol(int dispBieSecondFundSol) {
+		this.dispBieSecondFundSol = dispBieSecondFundSol;
+	}
+
+	/** @return The problemdriver's dispBieThirdFundSol*/
+	public int getFirstBieThirdFundSol() {
+		return dispBieThirdFundSol;
+	}
+
+	/** @param dispBieThirdFundSol The key to be set*/
+	public void setDispBieThirdFundSol(int dispBieThirdFundSol) {
+		this.dispBieThirdFundSol = dispBieThirdFundSol;
+	}
+
+	/** @return The problemdriver's secondBieFirstFundSol*/
+	public int getSecondBieFirstFundSol() {
+		return secondBieFirstFundSol;
+	}
+
+	/** @param secondBieFirstFundSol The key to be set*/
+	public void setSecondBieFirstFundSol(int secondBieFirstFundSol) {
+		this.secondBieFirstFundSol = secondBieFirstFundSol;
+	}
+
+	/** @return The problemdriver's secondBieSecondFundSol*/
+	public int getSecondBieSecondFundSol() {
+		return secondBieSecondFundSol;
+	}
+
+	/** @param secondBieSecondFundSol The key to be set*/
+	public void setSecondBieSecondFundSol(int secondBieSecondFundSol) {
+		this.secondBieSecondFundSol = secondBieSecondFundSol;
+	}
+
+	/** @return The problemdriver's secondBieThirdFundSol*/
+	public int getSecondBieThirdFundSol() {
+		return secondBieThirdFundSol;
+	}
+
+	/** @param secondBieThirdFundSol The key to be set*/
+	public void setSecondBieThirdFundSol(int secondBieThirdFundSol) {
+		this.secondBieThirdFundSol = secondBieThirdFundSol;
+	}
+
+	/** @return The problemdriver's secondBieFreeTerm*/
+	public int getSecondBIEFreeTerm() {
+		return secondBieFreeTerm;
+	}
+
+	/** @param secondBieFreeTerm The key to be set*/
+	public void setSecondBIEFreeTerm(int secondBieFreeTerm) {
+		this.secondBieFreeTerm = secondBieFreeTerm;
+	}
+
+	/** @return The problemdriver's secondBIEVariableLabel*/
+	public String getSecondBIEVariableLabel() {
+		return this.secondBIEVariableLabel;
+	}
+
+	/** @param secondBIEVariableLabel The label to be set*/
+	public void setSecondBIEVariableLabel(String secondBIEVariableLabel) {
+		this.secondBIEVariableLabel = secondBIEVariableLabel;
+	}
+
+	/** @return The problemdriver's firstBIEInitialFieldLabel*/
+	public String getFirstBIEInitialFieldLabel() {
+		return firstBIEInitialFieldLabel;
+	}
+
+	/** @param firstBIEInitialFieldLabel The label to be set*/
+	public void setFirstBIEInitialFieldLabel(String firstBIEInitialFieldLabel) {
+		this.firstBIEInitialFieldLabel = firstBIEInitialFieldLabel;
+	}
+
+	/** @return The problemdriver's secondBIEInitialFieldLabel*/
+	public String getSecondBIEInitialFieldLabel() {
+		return secondBIEInitialFieldLabel;
+	}
+
+	/** @param secondBIEInitialFieldLabel The label to be set*/
+	public void setSecondBIEInitialFieldLabel(String secondBIEInitialFieldLabel) {
+		this.secondBIEInitialFieldLabel = secondBIEInitialFieldLabel;
+	}
+	
+	/** Get the matrix which relates the displacement gradient to the reduced stress or strain vector for the second BIE.
+	 * @param n A BemNode.
+	 * @param am A BemAnalysisModel.
+	 * @return The correspondent matrix. */ 	
+	public IMatrix getDisplacementGradientReducedSecondBIEVariableRelationMatrix(BemNode n, BemAnalysisModel am) {		
+		if (secondBIEVariableLabel.equals(Degeneration.DIVAR)) {			
+			return am.getDisplacementGradientReducedStressRelationMatrix(n.getDgn().getMaterial().getMaterialValues());			
+		} else if (secondBIEVariableLabel.equals(Degeneration.IVAR)) {			
+			return am.getDisplacementGradientReducedStrainRelationMatrix();			
+		} else {			
+			throw new UnsupportedOperationException("Operation not supported");			
+		}		
+	}
+
+	/** {@inheritDoc} */
 	@Override
-	public String getLabel() {
-		// TODO Auto-generated method stub
-		return null;
+	public String getStateVariableLabel() {
+		return "Displacements";
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public String getDerivedStateVariableLabel() {
+		return "Velocities";
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public String getSecondDerivedStateVariableLabel() {
+		return "Accelerations";
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public String getDualVariableLabel() {
+		return "Force";
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public String getUnknownDualVariableLabel() {
+		return "Reactions";
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public String getInternalVariableLabel() {
+		return "GeneralizedStrains";
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public String getInternalDualVariableLabel() {
+		return "GeneralizedStresses";
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public String getMPInternalVariableLabel() {
+		return "Strain";
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public String getMPInternalDualVariableLabel() {
+		return "Stress";
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public String getCoefficientALabel() {
+		return "Mass";
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public String getCoefficientBLabel() {
+		return "Damping";
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public String getCoefficientCLabel() {
+		return "Stiffness";
 	}
 
 	@Override
@@ -87,83 +432,11 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	}
 
 	@Override
-	public abstract IMatrix getC(Element e) throws Exception;
-	
-	
-	/**
-	 * The method responsible to manage the different types of integration needed
-	 * and return a map of matrices with the boundary element state variable BIE coefficients with the collocation point at cp.
-	 * @param cp The current collocation node.
-	 * @param e The boundary element to be integrated.
-	 * @return The boundary element coefficients with the collocation point at cp.
-	 */	
-	public abstract HashMap<String, IMatrix> getC(BemBoundaryElement e, BemNode cp);
-	
-	/**
-	 * The method responsible to manage the different types of integration needed
-	 * and return a map of matrices with the boundary element internal variable BIE coefficients with the collocation point at cp.
-	 * @param cp The current collocation node.
-	 * @param e The boundary element to be integrated.
-	 * @return The boundary element coefficients with the collocation point at cp.
-	 */	
-	public abstract HashMap<String, IMatrix> getInternalVariableBIECoefficients(BemBoundaryElement e, BemNode cp);
-	
-	/**
-	 * The method responsible to manage the different types of integration needed
-	 * and return a map of matrices with the boundary element dual internal variable BIE coefficients with the collocation point at cp.
-	 * @param cp The current collocation node.
-	 * @param e The boundary element to be integrated.
-	 * @return The boundary element coefficients with the collocation point at cp.
-	 */	
-	public abstract HashMap<String, IMatrix> getDualInternalVariableBIECoefficients(BemBoundaryElement e, BemNode cp);
-	
-	/**
-	 * The method responsible to manage the different types of integration needed
-	 * and return a map of matrices with the domain cell state variable BIE coefficients with the collocation point at cp.
-	 * @param cp The current collocation node.
-	 * @param dc The domain cell to be integrated.
-	 * @return The domain cell coefficients with the collocation point at cp.
-	 */	
-	public abstract HashMap<String, IMatrix> getC(BemDomainCell dc, BemNode cp);
-
-	/**
-	 * The method responsible to manage the different types of integration needed
-	 * and return a map of matrices with the domain cell internal variable BIE coefficients with the collocation point at cp.
-	 * @param cp The current collocation node.
-	 * @param dc The domain cell to be integrated.
-	 * @return The domain cell coefficients with the collocation point at cp.
-	 */	
-	public abstract HashMap<String, IMatrix> getInternalVariableBIECoefficients(BemDomainCell dc, BemNode cp);	
-
-	/**
-	 * The method responsible to manage the different types of integration needed
-	 * and return a map of matrices with the domain cell dual internal variable BIE coefficients with the collocation point at cp.
-	 * @param cp The current collocation node.
-	 * @param dc The domain cell to be integrated.
-	 * @return The domain cell coefficients with the collocation point at cp.
-	 */	
-	public abstract HashMap<String, IMatrix> getDualInternalVariableBIECoefficients(BemDomainCell dc, BemNode cp);
-	
-	/** @return The problemdriver's fundamental solution */	
-	public FundamentalSolution getFundamentalSolution() {
-		return fundamentalSolution;
-	}
-	
-	/** @param fundamentalSolution The FundamentalSolution to be set as the problemdriver's */	
-	public void setFundamentalSolution(FundamentalSolution fundamentalSolution) {
-		this.fundamentalSolution = fundamentalSolution;
+	public IMatrix getC(Element e) throws Exception {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
-	/** @return The problemdriver's integration criteria */
-	public BemIntegrationCriteria getIntegrationCriteria() {
-		return integrationCriteria;
-	}
-
-	/** @param integrationCriteria The integration criteria to be set as the problemdriver's */
-	public void setIntegrationCriteria(BemIntegrationCriteria integrationCriteria) {
-		this.integrationCriteria = integrationCriteria;
-	}
-	
 	@Override
 	public IVector getE(Element e) {
 		// TODO Auto-generated method stub
@@ -172,12 +445,6 @@ public abstract class BemProblemDriver extends ProblemDriver {
 
 	@Override
 	public IVector getF(Element e) throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IVector getRpm(Element e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -219,91 +486,25 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	}
 
 	@Override
-	public String getStateVariableLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public String getDerivedStateVariableLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public String getSecondDerivedStateVariableLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public String getDualVariableLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public String getInternalVariableLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public String getInternalDualVariableLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public String getMPInternalVariableLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public String getMPInternalDualVariableLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public String getUnknownDualVariableLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public String getCoefficientALabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public String getCoefficientBLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public String getCoefficientCLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
 	public boolean isCombinable(AnalysisModel a) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
 	@Override
-	public IMatrix getCpm(Element e) throws Exception {
+	public IVector getRpm(Element e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	@Override
 	public IVector getRpmCauchy(Element e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getCpm(Element e) throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -314,86 +515,4 @@ public abstract class BemProblemDriver extends ProblemDriver {
 		return null;
 	}
 
-	/** @return The problemdriver's bieChoice*/
-	public int getBieChoice() {
-		return bieChoice;
-	}
-	
-	/** @param bieChoice The key to be set*/
-	public void setBieChoice(int bieChoice) {
-		this.bieChoice = bieChoice;
-	}
-
-	/** @return The problemdriver's dispBieFirstFundSol*/
-	public int getDispBieFirstFundSol() {
-		return dispBieFirstFundSol;
-	}
-
-	/** @param dispBieFirstFundSol The key to be set*/
-	public void setDispBieFirstFundSol(int dispBieFirstFundSol) {
-		this.dispBieFirstFundSol = dispBieFirstFundSol;
-	}
-
-	/** @return The problemdriver's dispBieSecondFundSol*/
-	public int getDispBieSecondFundSol() {
-		return dispBieSecondFundSol;
-	}
-
-	/** @param dispBieSecondFundSol The key to be set*/
-	public void setDispBieSecondFundSol(int dispBieSecondFundSol) {
-		this.dispBieSecondFundSol = dispBieSecondFundSol;
-	}
-
-	/** @return The problemdriver's dispBieThirdFundSol*/
-	public int getDispBieThirdFundSol() {
-		return dispBieThirdFundSol;
-	}
-
-	/** @param dispBieThirdFundSol The key to be set*/
-	public void setDispBieThirdFundSol(int dispBieThirdFundSol) {
-		this.dispBieThirdFundSol = dispBieThirdFundSol;
-	}
-
-	/** @return The problemdriver's secondBieFirstFundSol*/
-	public int getSecondBieFirstFundSol() {
-		return secondBieFirstFundSol;
-	}
-
-	/** @param secondBieFirstFundSol The key to be set*/
-	public void setSecondBieFirstFundSol(int secondBieFirstFundSol) {
-		this.secondBieFirstFundSol = secondBieFirstFundSol;
-	}
-
-	/** @return The problemdriver's secondBieSecondFundSol*/
-	public int getSecondBieSecondFundSol() {
-		return secondBieSecondFundSol;
-	}
-
-	/** @param secondBieSecondFundSol The key to be set*/
-	public void setSecondBieSecondFundSol(int secondBieSecondFundSol) {
-		this.secondBieSecondFundSol = secondBieSecondFundSol;
-	}
-
-	/** @return The problemdriver's secondBieThirdFundSol*/
-	public int getSecondBieThirdFundSol() {
-		return secondBieThirdFundSol;
-	}
-
-	/** @param secondBieThirdFundSol The key to be set*/
-	public void setSecondBieThirdFundSol(int secondBieThirdFundSol) {
-		this.secondBieThirdFundSol = secondBieThirdFundSol;
-	}
-
-	/** @return The problemdriver's freeTerm*/
-	public int getFreeTerm() {
-		return freeTerm;
-	}
-
-	/** @param freeTerm The key to be set*/
-	public void setFreeTerm(int freeTerm) {
-		this.freeTerm = freeTerm;
-	}
-
-
-	
 }
