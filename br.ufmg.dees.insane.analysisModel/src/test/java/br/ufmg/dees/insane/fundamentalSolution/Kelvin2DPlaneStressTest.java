@@ -34,11 +34,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/** A test of class Kelvin2D.
- * @author Luiza Barroso, Carolina Resende, Filipe Emanuel
- * @since May 2011
- */
-
+/** A test of class Kelvin2D EPT.
+ * @author Luiza Barroso, Carolina Resende, Filipe Emanuel, Rodrigo Peixoto
+ * @since May 2011 */
 public class Kelvin2DPlaneStressTest extends TestCase {
 
 	private static int iDoF = 2;
@@ -108,16 +106,16 @@ public class Kelvin2DPlaneStressTest extends TestCase {
 	private IMatrix mSkij = fundSol.getKernel(FundamentalSolution.S, p1, p2, vnormal, matValues);	
 	private IMatrix mWijkl = fundSol.getKernel(FundamentalSolution.W, p1, p2, vnormal, matValues);
 	private IMatrix mVijkl = fundSol.getKernel(FundamentalSolution.V, p1, p2, vnormal, matValues);
-	private IMatrix mFijkl = fundSol.getFreeTerm(FundamentalSolution.F, matValues);
-	private IMatrix mHijkl = fundSol.getFreeTerm(FundamentalSolution.H, matValues);
+	private IMatrix mFijkl = fundSol.getSecondBIEFreeTerm(FundamentalSolution.F, matValues);
+	private IMatrix mHijkl = fundSol.getSecondBIEFreeTerm(FundamentalSolution.H, matValues);
 
 	// Strain BIE Fundamental Solutions.
 	private IMatrix mDekij = fundSol.getKernel(FundamentalSolution.DE, p1, p2, vnormal, matValues);
 	private IMatrix mSekij = fundSol.getKernel(FundamentalSolution.SE, p1, p2, vnormal, matValues);
 	private IMatrix mWeijkl = fundSol.getKernel(FundamentalSolution.WE, p1, p2, vnormal, matValues);
-	private IMatrix mFeijkl = fundSol.getFreeTerm(FundamentalSolution.FE, matValues);
+	private IMatrix mFeijkl = fundSol.getSecondBIEFreeTerm(FundamentalSolution.FE, matValues);
 	private IMatrix mVeijkl = fundSol.getKernel(FundamentalSolution.VE, p1, p2, vnormal, matValues);
-	private IMatrix mHeijkl = fundSol.getFreeTerm(FundamentalSolution.HE, matValues);
+	private IMatrix mHeijkl = fundSol.getSecondBIEFreeTerm(FundamentalSolution.HE, matValues);
 
 	//-------------------------------------------------------------------------------
 

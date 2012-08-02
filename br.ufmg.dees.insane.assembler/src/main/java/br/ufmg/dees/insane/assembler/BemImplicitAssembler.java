@@ -1126,7 +1126,7 @@ public class BemImplicitAssembler implements Assembler {
 			IMatrix mTpokm = am.getDisplacementGradientExpandedStressRelationMatrix(ccp.getDgn().getMaterial().getMaterialValues());
 
 			// allocating strain BIE coefficients. Initial strain Free Term contribution.
-			IMatrix mFreeTerm = ((BemProblemDriver) bemModel.getProblemDriver()).getFundamentalSolution().getFreeTerm(((BemProblemDriver) bemModel.getProblemDriver()).getSecondBIEFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
+			IMatrix mFreeTerm = ((BemProblemDriver) bemModel.getProblemDriver()).getFundamentalSolution().getSecondBIEFreeTerm(((BemProblemDriver) bemModel.getProblemDriver()).getSecondBIEFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
 			for (int i = 0; i < ccpDIV; i++) {
 				for (int k = 0; k < ccpDIV; k++) {
 					if (ccp.isInternal()) {

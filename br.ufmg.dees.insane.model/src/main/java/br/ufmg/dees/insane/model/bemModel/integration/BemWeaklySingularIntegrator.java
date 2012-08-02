@@ -55,327 +55,178 @@ public class BemWeaklySingularIntegrator {
 	 * @return A matrix with the integration coefficients for the given e, cp and key. */
 	public static IMatrix integrateShapeFundSol1D(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
+		// (*  Q. Huang and T. A. Cruse. Some notes on singular integral techniques in boundary
+		// element analysis.  International Journal for Numerical Methods in Engineering, 1993. *)
+
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 		IntegrationPoint iLogarithmicIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.LOGARITHMIC);
+
 		int iIntegrationOrder = 8;
 
-		// OBS. Each element has only one degeneration which holds the element material.
 		Degeneration degeneration = e.getDegenerations().listIterator().next();
 		HashMap<String, Double> materialvalues = degeneration.getMaterial().getMaterialValues();
 
 		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
-		Shape shape = e.getShape();
-		double[] lb = e.getShiftLambda();
+		Shape shape = e.getShape();		
 		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
-
 		int iNodesPerElem = shape.getNumberOfNodes();
+		double[] lb = e.getShiftLambda();
 
 		IMatrix coefficients = fs.getKernelSize(key);
 		int numRow = coefficients.getNumRow();
 		int numCol = coefficients.getNumCol();
 		coefficients.setSize(numRow, numCol * iNodesPerElem);
 
-		// -------------------------------------------------------------------------------
-		// -------------------------------------------------------------------------------
-		// INTEGRATION OF THE SINGULAR LOW KERNEL
-		// -------------------------------------------------------------------------------
-		// -------------------------------------------------------------------------------		
+		int iSingularNode = e.whichNode(cp);		
 
-		// check which node coincides with the collocation point
-		int iNodeLocId = e.whichNode(cp);
-
-		//yet to find a better way to identify this kernel parts while calling.
-		double c1 = fs.getKernelConstantFor1DWeaklyIntegration(key + 101, materialvalues);
-		double c2 = fs.getKernelConstantFor1DWeaklyIntegration(key + 102, materialvalues);
-
-		IVector vG1x = new IVector(2);
-
-		switch (iNodeLocId) {
+		switch (iSingularNode) {
 
 		case 0:
-
-			// -------------------------------------------------------------------------------
-			// FIRST NODE SINGULAR
-			// -------------------------------------------------------------------------------		
-
+			// (* First Node Singular. *)
 			for (int k = 0; k < iIntegrationOrder; k++) {
 
-				// evaluation of the regular part of the integrand using GAUSS QUADRATURE
+				// (* Evaluation of the regular part of the integrand using Gauss standard quadrature. *)
+
 				double[] naturalGaussCoords = new double[1];
 				naturalGaussCoords[0] = iGaussIntegrationPoints.getCoord(iIntegrationOrder - 1, k);
+
 				IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
 				double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
 				double jac = e.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
-				// Get the terms g1x (according to Huang 1993)
-				IVector vUnit = new IVector(iNodesPerElem);
-				vUnit.setElement(0, 1);
+				IVector vgx = new IVector(2);
+				vgx.setElement(0, cartesianGaussPoint.getX() - e.getIncidence().get(0).getX());
+				vgx.setElement(1, cartesianGaussPoint.getY() - e.getIncidence().get(0).getY());				
+				vgx.scale(2 / (naturalGaussCoords[0] + 1));				
+				vgx.setElement(0, Math.pow(vgx.getElement(0), 2));
+				vgx.setElement(1, Math.pow(vgx.getElement(1), 2));
 
-				IVector temp1 = new IVector(shapeFunction);
-				temp1.sub(vUnit);
-				IMatrix temp2 = new IMatrix(cartesianNodalCoordsMatrix);
-				temp2.transpose();
-				vG1x = temp2.mul(temp1);
+				double dNonSing = -0.5 * Math.log(vgx.getElement(0) + vgx.getElement(1));				
+				IMatrix regKernel = fs.getKernelRegularPartFor1DWeaklyIntegration(key, cp.getPoint(), cartesianGaussPoint, materialvalues, dNonSing);
 
-				double dAux = naturalGaussCoords[0];
-				dAux = dAux + 1;
-				dAux = 2 / dAux;
-				vG1x.scale(dAux);
+				// (* Evaluation of the singular part of the integrand using Gauss logarithmic quadrature. *)
 
-				vG1x.setElement(0, vG1x.getElement(0) * vG1x.getElement(0));
-				vG1x.setElement(1, vG1x.getElement(1) * vG1x.getElement(1));
+				double[] logNaturalGaussCoords = new double[1];
+				logNaturalGaussCoords[0] = iLogarithmicIntegrationPoints.getCoord(iIntegrationOrder - 1, k);
 
-				double dNonSing = -0.5 * (c1 * Math.log(vG1x.getElement(0) + vG1x.getElement(1)));
+				logNaturalGaussCoords[0] = 2 * logNaturalGaussCoords[0] - 1;
 
-				// computation of the non-singular part
-				IMatrix kernel = new IMatrix(numRow, numCol);
+				IVector logShapeFunction = shape.getShapeFunction(logNaturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+				IMatrix logDerivedShapeFunction = shape.getDerivedShapeFunction(logNaturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+				double logWeight = iLogarithmicIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
+				double logJac = analysisModel.getBoundaryElementJacobianTransformation(logDerivedShapeFunction, cartesianNodalCoordsMatrix);
 
-				if (numRow == 1) {
-					kernel.setElement(0, 0, c2 * dNonSing);
-				}				
-
-				if (numRow == 2) {
-					IVector vDrDx = new IVector(2);
-					cp.getPoint().computeRadiusAndDirectionData(cartesianGaussPoint, vDrDx);
-					kernel.setElement(0, 0, c2 * (dNonSing + vDrDx.getElement(0) * vDrDx.getElement(0)));
-					kernel.setElement(0, 1, c2 * vDrDx.getElement(0) * vDrDx.getElement(1));
-					kernel.setElement(1, 0, kernel.getElement(0, 1));
-					kernel.setElement(1, 1, c2 * (dNonSing + vDrDx.getElement(1) * vDrDx.getElement(1)));					
-				}
-
-				// Loop over the element nodes
+				IMatrix singKernel = fs.getKernelSingularPartFor1DWeaklyIntegration(key, materialvalues);				
+				
 				for (int i = 0; i < iNodesPerElem; i++) {
-					IMatrix scaledKernel = kernel.scaleMatrix(shapeFunction.getElement(i) * jac * weight);						
-					coefficients.addMatrix(scaledKernel, 0, i * numCol);
+					IMatrix scaledRegKernel = regKernel.scaleMatrix(shapeFunction.getElement(i) * jac * weight);					
+					IMatrix scaledSingKernel = singKernel.scaleMatrix(logShapeFunction.getElement(i) * logJac * logWeight);						
+					coefficients.addMatrix(scaledRegKernel, 0, i * numCol);
+					coefficients.addMatrix(scaledSingKernel, 0, i * numCol);
 				}
-
-				// evaluation of the singular part of the integrand using LOGARITHMIC QUADRATURE
-				naturalGaussCoords[0] = iLogarithmicIntegrationPoints.getCoord(iIntegrationOrder - 1, k);
-				weight = iLogarithmicIntegrationPoints.getWeight(iIntegrationOrder - 1, k);				
-
-				// define a new gauss point that is a function of the log intrinsic coordinate
-				double dTemp = naturalGaussCoords[0];
-				dTemp *= 2;
-				dTemp -= 1;
-				naturalGaussCoords[0] = dTemp;
-
-				//evaluate new mapping function values and the Jacobian for the new Gauss point
-				IVector shapeFunctionNew1 = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-				IMatrix derivedShapeFunctionNew1 = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-				double jacNew = analysisModel.getBoundaryElementJacobianTransformation(derivedShapeFunctionNew1, cartesianNodalCoordsMatrix);
-
-				// computation of the singular part		
-
-				for (int i = 0; i < numRow; i++) {					
-					for (int j = 0; j < numCol; j++) {						
-						if (i == j) {							
-							kernel.setElement(i, j, 2 * c1 * c2);						
-						} else {						
-							kernel.setElement(i, j, 0);						
-						}								
-					}					
-				}
-
-				// Loop over the element nodes
-				for (int i = 0; i < iNodesPerElem; i++) {
-					IMatrix scaledKernel = kernel.scaleMatrix(shapeFunctionNew1.getElement(i) * jacNew * weight);						
-					coefficients.addMatrix(scaledKernel, 0, i * numCol);
-				}
-
 			}
-
 			break;
 
 		case 1:        	
-			// -------------------------------------------------------------------------------
-			// SECOND NODE SINGULAR
-			// -------------------------------------------------------------------------------
-
+			// (* Second Node Singular. *)
 			for (int k = 0; k < iIntegrationOrder; k++) {
 
-				// evaluation of the regular part of the integrand using GAUSS QUADRATURE
+				// (* Evaluation of the regular part of the integrand using Gauss standard quadrature. *)
+
 				double[] naturalGaussCoords = new double[1];
 				naturalGaussCoords[0] = iGaussIntegrationPoints.getCoord(iIntegrationOrder - 1, k);
+
 				IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
 				double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
 				double jac = e.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
-				// Get the terms g1x (according to Huang 1993)
-				IVector vUnit = new IVector(iNodesPerElem);
-				vUnit.setElement(1, 1);
+				IVector vgx = new IVector(2);
+				vgx.setElement(0, cartesianGaussPoint.getX() - e.getIncidence().get(1).getX());
+				vgx.setElement(1, cartesianGaussPoint.getY() - e.getIncidence().get(1).getY());				
+				vgx.scale(2 / (-naturalGaussCoords[0] + 1));				
+				vgx.setElement(0, Math.pow(vgx.getElement(0), 2));
+				vgx.setElement(1, Math.pow(vgx.getElement(1), 2));
 
-				IVector temp1 = new IVector(shapeFunction);
-				temp1.sub(vUnit);
-				IMatrix temp2 = new IMatrix(cartesianNodalCoordsMatrix);
-				temp2.transpose();
-				vG1x = temp2.mul(temp1);
+				double dNonSing = -0.5 * Math.log(vgx.getElement(0) + vgx.getElement(1));				
+				IMatrix regKernel = fs.getKernelRegularPartFor1DWeaklyIntegration(key, cp.getPoint(), cartesianGaussPoint, materialvalues, dNonSing);
 
-				double dAux = naturalGaussCoords[0];
-				dAux = -dAux + 1;
-				dAux = 2 / dAux;
-				vG1x.scale(dAux);
-				vG1x.setElement(0, vG1x.getElement(0) * vG1x.getElement(0));
-				vG1x.setElement(1, vG1x.getElement(1) * vG1x.getElement(1));
+				// (* Evaluation of the singular part of the integrand using Gauss logarithmic quadrature. *)
 
-				double dNonSing = -0.5 * (c1 * Math.log(vG1x.getElement(0) + vG1x.getElement(1)));				
+				double[] logNaturalGaussCoords = new double[1];
+				logNaturalGaussCoords[0] = iLogarithmicIntegrationPoints.getCoord(iIntegrationOrder - 1, k);
 
-				// computation of the non-singular part
-				IMatrix kernel = new IMatrix(numRow, numCol);
+				logNaturalGaussCoords[0] = 1 - 2 * logNaturalGaussCoords[0];
 
-				if (numRow == 1) {
-					kernel.setElement(0, 0, c2 * dNonSing);
-				}				
+				IVector logShapeFunction = shape.getShapeFunction(logNaturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+				IMatrix logDerivedShapeFunction = shape.getDerivedShapeFunction(logNaturalGaussCoords, cartesianNodalCoordsMatrix, lb);
+				double logWeight = iLogarithmicIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
+				double logJac = analysisModel.getBoundaryElementJacobianTransformation(logDerivedShapeFunction, cartesianNodalCoordsMatrix);
 
-				if (numRow == 2) {
-					IVector vDrDx = new IVector(2);
-					cp.getPoint().computeRadiusAndDirectionData(cartesianGaussPoint, vDrDx);
-					kernel.setElement(0, 0, c2 * (dNonSing + vDrDx.getElement(0) * vDrDx.getElement(0)));
-					kernel.setElement(0, 1, c2 * vDrDx.getElement(0) * vDrDx.getElement(1));
-					kernel.setElement(1, 0, kernel.getElement(0, 1));
-					kernel.setElement(1, 1, c2 * (dNonSing + vDrDx.getElement(1) * vDrDx.getElement(1)));					
-				}				
-
-				// Loop over the element nodes
+				IMatrix singKernel = fs.getKernelSingularPartFor1DWeaklyIntegration(key, materialvalues);				
+				
 				for (int i = 0; i < iNodesPerElem; i++) {
-					IMatrix scaledKernel = kernel.scaleMatrix(shapeFunction.getElement(i) * jac * weight);						
-					coefficients.addMatrix(scaledKernel, 0, i * numCol);
+					IMatrix scaledRegKernel = regKernel.scaleMatrix(shapeFunction.getElement(i) * jac * weight);					
+					IMatrix scaledSingKernel = singKernel.scaleMatrix(logShapeFunction.getElement(i) * logJac * logWeight);						
+					coefficients.addMatrix(scaledRegKernel, 0, i * numCol);
+					coefficients.addMatrix(scaledSingKernel, 0, i * numCol);
 				}
-
-				// evaluation of the singular part of the integrand using LOGARITHMIC QUADRATURE
-
-				naturalGaussCoords[0] = iLogarithmicIntegrationPoints.getCoord(iIntegrationOrder - 1, k);
-				weight = iLogarithmicIntegrationPoints.getWeight(iIntegrationOrder - 1, k);				
-
-				// define a new gauss point that is a function of the log intrinsic coordinate
-				double dTemp = naturalGaussCoords[0];
-				dTemp *= -2;
-				dTemp += 1;
-				naturalGaussCoords[0] = dTemp;
-
-				//evaluate new mapping function values and the Jacobian for the new gauss point
-				IVector shapeFunctionNew1 = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-				IMatrix derivedShapeFunctionNew1 = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-				double jacNew = analysisModel.getBoundaryElementJacobianTransformation(derivedShapeFunctionNew1, cartesianNodalCoordsMatrix);
-
-				// computation of the singular part
-
-				for (int i = 0; i < numRow; i++) {					
-					for (int j = 0; j < numCol; j++) {						
-						if (i == j) {							
-							kernel.setElement(i, j, 2 * c1 * c2);						
-						} else {						
-							kernel.setElement(i, j, 0);					
-						}								
-					}					
-				}
-
-				// Loop over the element nodes
-				for (int i = 0; i < iNodesPerElem; i++) {
-					IMatrix scaledKernel = kernel.scaleMatrix(shapeFunctionNew1.getElement(i) * jacNew * weight);						
-					coefficients.addMatrix(scaledKernel, 0, i * numCol);
-				}		
-
 			}
-
 			break;
 
 		case 2:
-			// -------------------------------------------------------------------------------
-			// THIRD NODE SINGULAR
-			// -------------------------------------------------------------------------------	
-
+			// (* Third Node Singular. *)
 			for (int k = 0; k < iIntegrationOrder; k++) {
 
-				// evaluation of the regular part of the integrand using GAUSS QUADRATURE
+				// (* Evaluation of the regular part of the integrand using Gauss standard quadrature. *)
+
 				double[] naturalGaussCoords = new double[1];
 				naturalGaussCoords[0] = iGaussIntegrationPoints.getCoord(iIntegrationOrder - 1, k);
+
 				IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
 				double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
 				double jac = e.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
-				// Get the terms g1x (according to Huang 1993)
-				IVector vUnit = new IVector(iNodesPerElem);
-				vUnit.setElement(2, 1);
+				IVector vgx = new IVector(2);
+				vgx.setElement(0, cartesianGaussPoint.getX() - e.getIncidence().get(2).getX());
+				vgx.setElement(1, cartesianGaussPoint.getY() - e.getIncidence().get(2).getY());				
+				vgx.scale(1 / naturalGaussCoords[0]);				
+				vgx.setElement(0, Math.pow(vgx.getElement(0), 2));
+				vgx.setElement(1, Math.pow(vgx.getElement(1), 2));
 
-				IVector temp1 = new IVector(shapeFunction);
-				temp1.sub(vUnit);
-				IMatrix temp2 = new IMatrix(cartesianNodalCoordsMatrix);
-				temp2.transpose();
-				vG1x = temp2.mul(temp1);
+				double dNonSing = -0.5 * Math.log(vgx.getElement(0) + vgx.getElement(1));
+				IMatrix regKernel = fs.getKernelRegularPartFor1DWeaklyIntegration(key, cp.getPoint(), cartesianGaussPoint, materialvalues, dNonSing);
 
-				double dAux = naturalGaussCoords[0];
-				dAux = 1 / dAux;
-				vG1x.scale(dAux);
-				vG1x.setElement(0, vG1x.getElement(0) * vG1x.getElement(0));
-				vG1x.setElement(1, vG1x.getElement(1) * vG1x.getElement(1));
+				// (* Evaluation of the singular part of the integrand using Gauss logarithmic quadrature. *)
+				
+				double[] logNaturalGaussCoords = new double[1];
+				logNaturalGaussCoords[0] = iLogarithmicIntegrationPoints.getCoord(iIntegrationOrder - 1, k);
 
-				double dNonSing = -0.5 * (c1 * Math.log(vG1x.getElement(0) + vG1x.getElement(1)));
+				double[] intrinsicNewGaussCoords1 = new double[1];
+				double[] intrinsicNewGaussCoords2 = new double[1];
+				intrinsicNewGaussCoords1[0] = logNaturalGaussCoords[0];
+				intrinsicNewGaussCoords2[0] = -logNaturalGaussCoords[0];
 
-				// computation of the non-singular part
-				IMatrix kernel = new IMatrix(numRow, numCol);
+				IVector logShapeFunction1 = shape.getShapeFunction(intrinsicNewGaussCoords1, cartesianNodalCoordsMatrix, lb);
+				IVector logShapeFunction2 = shape.getShapeFunction(intrinsicNewGaussCoords2, cartesianNodalCoordsMatrix, lb);
+				IMatrix logDerivedShapeFunction1 = shape.getDerivedShapeFunction(intrinsicNewGaussCoords1, cartesianNodalCoordsMatrix, lb);
+				IMatrix logDerivedShapeFunction2 = shape.getDerivedShapeFunction(intrinsicNewGaussCoords2, cartesianNodalCoordsMatrix, lb);
+				double logWeights = iLogarithmicIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
+				double logJac1 = analysisModel.getBoundaryElementJacobianTransformation(logDerivedShapeFunction1, cartesianNodalCoordsMatrix);
+				double logJac2 = analysisModel.getBoundaryElementJacobianTransformation(logDerivedShapeFunction2, cartesianNodalCoordsMatrix);
 
-				if (numRow == 1) {
-					kernel.setElement(0, 0, c2 * dNonSing);
-				}				
+				IMatrix singKernel = fs.getKernelSingularPartFor1DWeaklyIntegration(key, materialvalues);
 
-				if (numRow == 2) {
-					IVector vDrDx = new IVector(2);
-					cp.getPoint().computeRadiusAndDirectionData(cartesianGaussPoint, vDrDx);
-					kernel.setElement(0, 0, c2 * (dNonSing + vDrDx.getElement(0) * vDrDx.getElement(0)));
-					kernel.setElement(0, 1, c2 * vDrDx.getElement(0) * vDrDx.getElement(1));
-					kernel.setElement(1, 0, kernel.getElement(0, 1));
-					kernel.setElement(1, 1, c2 * (dNonSing + vDrDx.getElement(1) * vDrDx.getElement(1)));					
-				}
-
-				// Loop over the element nodes
 				for (int i = 0; i < iNodesPerElem; i++) {
-					IMatrix scaledKernel = kernel.scaleMatrix(shapeFunction.getElement(i) * jac * weight);						
-					coefficients.addMatrix(scaledKernel, 0, i * numCol);
-				}
-
-				// evaluation of the singular part of the integrand using LOGARITHMIC QUADRATURE
-
-				// OBS. Using the class INaturalCoords only to reorder the the Gauss points in a double array nc.toDouble();.
-				naturalGaussCoords[0] = iLogarithmicIntegrationPoints.getCoord(iIntegrationOrder - 1, k);
-				weight = iLogarithmicIntegrationPoints.getWeight(iIntegrationOrder - 1, k);					
-
-				// define a new gauss point that is a function of the log intrinsic coordinate
-				double[] intrinsicNewGaussCoords1 = new double[4];
-				double[] intrinsicNewGaussCoords2 = new double[4];				
-				double dTemp = naturalGaussCoords[0];
-				intrinsicNewGaussCoords1[0] = dTemp;
-				intrinsicNewGaussCoords2[0] = -dTemp;
-
-				//evaluate new mapping function values and the Jacobian for the new gauss point
-				IVector shapeFunctionNew1 = shape.getShapeFunction(intrinsicNewGaussCoords1, cartesianNodalCoordsMatrix, lb);
-				IVector shapeFunctionNew2 = shape.getShapeFunction(intrinsicNewGaussCoords2, cartesianNodalCoordsMatrix, lb);
-				IMatrix derivedShapeFunctionNew1 = shape.getDerivedShapeFunction(intrinsicNewGaussCoords1, cartesianNodalCoordsMatrix, lb);
-				IMatrix derivedShapeFunctionNew2 = shape.getDerivedShapeFunction(intrinsicNewGaussCoords2, cartesianNodalCoordsMatrix, lb);
-				double jacNew1 = analysisModel.getBoundaryElementJacobianTransformation(derivedShapeFunctionNew1, cartesianNodalCoordsMatrix);
-				double jacNew2 = analysisModel.getBoundaryElementJacobianTransformation(derivedShapeFunctionNew2, cartesianNodalCoordsMatrix);
-
-				// computation of the singular part
-
-				for (int i = 0; i < numRow; i++) {					
-					for (int j = 0; j < numCol; j++) {						
-						if (i == j) {							
-							kernel.setElement(i, j, c1 * c2);						
-						} else {						
-							kernel.setElement(i, j, 0);						
-						}								
-					}					
-				}
-
-				// Loop over the element nodes
-				for (int i = 0; i < iNodesPerElem; i++) {
-					IMatrix scaledKernel = kernel.scaleMatrix((shapeFunctionNew1.getElement(i) * jacNew1 + shapeFunctionNew2.getElement(i) * jacNew2) * weight);						
-					coefficients.addMatrix(scaledKernel, 0, i * numCol);
+					IMatrix scaledRegKernel = regKernel.scaleMatrix(shapeFunction.getElement(i) * jac * weight);
+					IMatrix scaledSingKernel = singKernel.scaleMatrix((logShapeFunction1.getElement(i) * logJac1 + logShapeFunction2.getElement(i) * logJac2) * logWeights * 0.5);						
+					coefficients.addMatrix(scaledRegKernel, 0, i * numCol);
+					coefficients.addMatrix(scaledSingKernel, 0, i * numCol);
 				}
 
 			}
@@ -383,8 +234,9 @@ public class BemWeaklySingularIntegrator {
 			break;
 
 		default:
-			break;
+			throw new UnsupportedOperationException("Operation not supported");
 		}
+		
 		return coefficients;
 
 	}

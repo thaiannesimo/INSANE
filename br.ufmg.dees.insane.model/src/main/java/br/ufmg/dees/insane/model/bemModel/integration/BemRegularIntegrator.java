@@ -109,7 +109,6 @@ public class BemRegularIntegrator {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 
-		// OBS. Each boundary element has only one degeneration which holds the element material.
 		Degeneration degeneration = e.getDegenerations().listIterator().next();
 		HashMap<String, Double> materialvalues = degeneration.getMaterial().getMaterialValues();
 
@@ -164,7 +163,6 @@ public class BemRegularIntegrator {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 
-		// OBS. Each boundary element has only one degeneration which holds the element material.
 		Degeneration degeneration = e.getDegenerations().listIterator().next();
 		HashMap<String, Double> materialvalues = degeneration.getMaterial().getMaterialValues();
 
@@ -224,7 +222,6 @@ public class BemRegularIntegrator {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 
-		// OBS. Each boundary element has only one degeneration which holds the element material.
 		Degeneration degeneration = e.getDegenerations().listIterator().next();
 		HashMap<String, Double> materialvalues = degeneration.getMaterial().getMaterialValues();
 

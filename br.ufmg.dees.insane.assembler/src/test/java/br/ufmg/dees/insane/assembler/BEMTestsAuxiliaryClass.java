@@ -342,23 +342,23 @@ public class BEMTestsAuxiliaryClass {
 			int firstBieKey = (Integer) set[2];
 			problemDriver.setFirstBIE(firstBieKey);
 
-			solutions[0][setKey] = evaluateSolutionVector(eAssembler, problemDriver, loadCase, initialField);
+			solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey] = evaluateSolutionVector(eAssembler, problemDriver, loadCase, initialField);
 			((BemModel) eAssembler.getModel()).setBoundarySolutionOnNodes(solutions[0][setKey]);
 
 			if (solutionKeys.contains(BEMTestsAuxiliaryClass.INTERNALSOLUTION)) {
-				solutions[1][setKey] = eAssembler.evaluateInternalDisplacements();
+				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.INTERNALSOLUTION)][setKey] = eAssembler.evaluateInternalDisplacements();
 			}
 
 			if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)) {
 				int secondBieKey =  (Integer) set[3];
 				problemDriver.setSecondBIE(secondBieKey);
-				solutions[2][setKey] = eAssembler.evaluateSecondBIE();
+				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey] = eAssembler.evaluateSecondBIE();
 			}
 			
 			if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)) {
 				int secondBieKey =  (Integer) set[4];
 				problemDriver.setSecondBIE(secondBieKey);
-				solutions[3][setKey] = eAssembler.evaluateSecondBIE();
+				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)][setKey] = eAssembler.evaluateSecondBIE();
 			}
 
 		}
@@ -377,14 +377,14 @@ public class BEMTestsAuxiliaryClass {
 			iAssembler.setLoading(loadCase);
 			addInitialField(iAssembler.getModel(), initialField);
 			
-			solutions[0][setKey] = evaluateSolutionVector(iAssembler.getmNx(), iAssembler.getvY(), iAssembler.getmMx(), iAssembler.getvSo());			
+			solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION)][setKey] = evaluateSolutionVector(iAssembler.getmNx(), iAssembler.getvY(), iAssembler.getmMx(), iAssembler.getvSo());			
 			
 			if (solutionKeys.contains(BEMTestsAuxiliaryClass.INTERNALSOLUTION)) {
-				solutions[1][setKey] = evaluateSolutionVector(iAssembler.getmNui(), iAssembler.getvY(), iAssembler.getmMui(), iAssembler.getvSo());
+				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.INTERNALSOLUTION)][setKey] = evaluateSolutionVector(iAssembler.getmNui(), iAssembler.getvY(), iAssembler.getmMui(), iAssembler.getvSo());
 			}
 
 			if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)) {				
-				solutions[2][setKey] = evaluateSolutionVector(iAssembler.getmNs(), iAssembler.getvY(), iAssembler.getmMs(), iAssembler.getvSo());
+				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey] = evaluateSolutionVector(iAssembler.getmNs(), iAssembler.getvY(), iAssembler.getmMs(), iAssembler.getvSo());
 			}
 
 			if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)) {
@@ -395,7 +395,7 @@ public class BEMTestsAuxiliaryClass {
 				iAssembler.setLoading(loadCase);
 				addInitialField(iAssembler.getModel(), initialField);
 				
-				solutions[3][setKey] = evaluateSolutionVector(iAssembler.getmNs(), iAssembler.getvY(), iAssembler.getmMs(), iAssembler.getvSo());
+				solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)][setKey] = evaluateSolutionVector(iAssembler.getmNs(), iAssembler.getvY(), iAssembler.getmMs(), iAssembler.getvSo());
 			}
 
 		}

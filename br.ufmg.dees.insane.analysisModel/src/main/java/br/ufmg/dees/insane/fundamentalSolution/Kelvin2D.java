@@ -32,44 +32,27 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/**
- * A class containing the set of Kelvin's 2D Fundamental Solutions which are equivalent to plane strain and plane stress.
+/** A class containing the set of Kelvin's 2D Fundamental Solutions which are equivalent to plane strain and plane stress.
  * @author Luiza Barroso, Carolina Resende, Filipe Emanuel 
- * @since May 2011
- */
-
-public abstract class Kelvin2D implements FundamentalSolution {
-
-	/** Gets the Poisson's coefficient from the HashMap altered due to plane stress state or plane strain state analysis.
-	 * @param matValues A map containing the material properties values
-	 * @return The altered Poisson's coefficient as a double. */
-	public abstract double getPoissonCoefficient(HashMap<String, Double> matValues);
-
-	/** Gets the Young's modulus from the HashMap altered due to plane stress state or plane strain state analysis.
-	 * @param matValues A map containing the material properties values
-	 * @return The altered Young's modulus as a double. */
-	public abstract double getYoungModulus(HashMap<String, Double> matValues);
+ * @since May 2011 */
+public abstract class Kelvin2D extends FundamentalSolution {
 
 	/** {@inheritDoc} */
 	public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
 
 		double dE = getYoungModulus(matValues);
 		double dNu = getPoissonCoefficient(matValues);
-		double dG	= dE / (2.0 * (1.0 + dNu));
+		double dG = dE / (2.0 * (1.0 + dNu));
 
 		IVector vDrDx = new  IVector(2);
 		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
+		double co = vDrDx.dot(vNormal);
 
 		double n1 = vNormal.getVector()[0];
-		double n2 = vNormal.getVector()[1];
-
-		double co = vDrDx.dot(vNormal);
+		double n2 = vNormal.getVector()[1];		
 
 		double r1 = vDrDx.getVector()[0];
 		double r2 = vDrDx.getVector()[1];
-		double r1r1 = r1 * r1;
-		double r2r2 = r2 * r2;		
-		double r1r2 = r1 * r2;
 
 		double c1 = 0.0;
 		double c2 = 0.0;
@@ -77,15 +60,15 @@ public abstract class Kelvin2D implements FundamentalSolution {
 
 		switch (key) {
 
-		case FundamentalSolution.U:			
+		case FundamentalSolution.U:
 			c1 = -(3.0 - 4.0 * dNu) * Math.log(dR);
 			c2 = 1.0 / (8.0 * Math.PI * dG * (1.0 - dNu));
 
 			IMatrix statUij = new IMatrix(2, 2);
-			statUij.setElement(0, 0, c2 * (c1 + r1 * r1));
-			statUij.setElement(0, 1, c2 * r1 * r2);
-			statUij.setElement(1, 0, statUij.getMatrix()[0][1]);
-			statUij.setElement(1, 1, c2 * (c1 + r2 * r2));
+			statUij.getMatrix()[0][0] = c2 * (c1 + r1 * r1);
+			statUij.getMatrix()[0][1] = c2 * r1 * r2;
+			statUij.getMatrix()[1][0] = statUij.getElement(0, 1);
+			statUij.getMatrix()[1][1] = c2 * (c1 + r2 * r2);
 			return statUij;
 
 		case FundamentalSolution.T:
@@ -93,10 +76,10 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			c2 = 1.0 - 2.0 * dNu;
 
 			IMatrix statTij = new IMatrix(2, 2);	
-			statTij.setElement(0, 0, c1 * (c2 + 2.0 * r1r1) * co);
-			statTij.setElement(0, 1, c1 * (2.0 * r1 * r2 * co	- c2 * (n2 * r1 - n1 * r2)));
-			statTij.setElement(1, 0, c1 * (2.0 * r1 * r2 * co	- c2 * (n1 * r2 - n2 * r1)));
-			statTij.setElement(1, 1, c1 * (c2 + 2.0 * r2 * r2) * co);
+			statTij.getMatrix()[0][0] = c1 * (c2 + 2.0 * r1 * r1) * co;
+			statTij.getMatrix()[0][1] = c1 * (2.0 * r1 * r2 * co	- c2 * (n2 * r1 - n1 * r2));
+			statTij.getMatrix()[1][0] = c1 * (2.0 * r1 * r2 * co	- c2 * (n1 * r2 - n2 * r1));
+			statTij.getMatrix()[1][1] = c1 * (c2 + 2.0 * r2 * r2) * co;
 			return statTij;
 
 		case FundamentalSolution.E:
@@ -105,24 +88,72 @@ public abstract class Kelvin2D implements FundamentalSolution {
 
 			IMatrix statEijk = new IMatrix(2, 3);
 			statEijk.getMatrix()[0][0]	= c1 * (c2 * 2 * r1 - r1 + 2 * Math.pow(r1, 3));
-			statEijk.getMatrix()[0][1]	= c1 * (-r1 + 2 * r2r2 * r1);
-			statEijk.getMatrix()[0][2]	= c1 * (c2 * r2 + 2 * r1r1 * r2);
-			statEijk.getMatrix()[1][0]	= c1 * (-r2 + 2 * r1r1 * r2);
+			statEijk.getMatrix()[0][1]	= c1 * (-r1 + 2 * r2 * r2 * r1);
+			statEijk.getMatrix()[0][2]	= c1 * (c2 * r2 + 2 * r1 * r1 * r2);
+			statEijk.getMatrix()[1][0]	= c1 * (-r2 + 2 * r1 * r1 * r2);
 			statEijk.getMatrix()[1][1]	= c1 * (c2 * 2 * r2 - r2 + 2 * Math.pow(r2, 3));
-			statEijk.getMatrix()[1][2]	= c1 * (c2 * r1 + 2 * r2r2 * r1);
+			statEijk.getMatrix()[1][2]	= c1 * (c2 * r1 + 2 * r2 * r2 * r1);
 			return statEijk;
+
+		case FundamentalSolution.R:
+			return getRKernel(nodeP, nodeQ, matValues);
+
+		case FundamentalSolution.DE:
+			c1 = 1.0 / (8.0 * Math.PI * (1.0 - dNu) * dG * dR);
+			c2 = 1.0 - 2.0 * dNu;
+
+			IMatrix statDeijk = new IMatrix(3, 2);
+			statDeijk.getMatrix()[0][0]	 = c1 * r1 * (2 * r1 * r1 + 2 * c2 - 1);
+			statDeijk.getMatrix()[1][0]	 = c1 * r1 * (2 * r2 * r2 - 1);
+			statDeijk.getMatrix()[2][0]	 = c1 * r2 * (2 * r1 * r1 + c2);
+			statDeijk.getMatrix()[0][1]	 = c1 * r2 * (2 * r1 * r1 - 1);		
+			statDeijk.getMatrix()[1][1]	 = c1 * r2 * (2 * r2 * r2 + 2 * c2 - 1);		
+			statDeijk.getMatrix()[2][1]	 = c1 * r1 * (2 * r2 * r2 + c2);
+			return statDeijk;
+
+		case FundamentalSolution.SE:
+			c1 = 1 / (4.0 * Math.PI * (1.0 - dNu) * dR * dR);
+			c2 = 1.0 - 2.0 * dNu;
+
+			IMatrix statSekij = new IMatrix(3, 2);
+			statSekij.getMatrix()[0][0]	= c1 * (4 * dNu * n1 * r1 * r1 + c2 * n1 * (2 * r1 * r1 + 1) + 2 * co * r1 * (1 + 2 * dNu - 4 * r1 * r1));
+			statSekij.getMatrix()[1][0]	= c1 * (4 * dNu * n2 * r1 * r2 + c2 * n1 * (2 * r2 * r2 - 1) + 2 * co * r1 * (1 - 4 * r2 * r2));
+			statSekij.getMatrix()[2][0]	= c1 * (2 * dNu * (n2 * r1 * r1 + n1 * r1 * r2) + c2 * (n2 + 2 * n1 * r1 * r2) + 2 * co * r2 * (dNu - 4 * r1 * r1));
+			statSekij.getMatrix()[0][1]	= c1 * (4 * dNu * n1 * r1 * r2 + c2 * n2 * (2 * r1 * r1 - 1) + 2 * co * r2 * (1 - 4 * r1 * r1));
+			statSekij.getMatrix()[1][1]	= c1 * (4 * dNu * n2 * r2 * r2 + c2 * n2 * (2 * r2 * r2 + 1) + 2 * co * r2 * (1 + 2 * dNu - 4 * r2 * r2));
+			statSekij.getMatrix()[2][1]	= c1 * (2 * dNu * (n2 * r1 * r2 + n1 * r2 * r2) + c2 * (n1 + 2 * n2 * r1 * r2) + 2 * co * r1 * (dNu - 4 * r2 * r2));
+			return statSekij;
+
+		case FundamentalSolution.WE:
+			c1 = 1.0 / (8.0 * Math.PI * dG * (1.0 - dNu) * dR * dR);
+			c2 = 1.0 - 2.0 * dNu;
+
+			IMatrix statWeijkl = new IMatrix(3, 3);
+			statWeijkl.getMatrix()[0][0] = c1 * (-1 + 2 * c2 + r1 * r1 * (4 + 8 * dNu - 8 * r1 * r1));
+			statWeijkl.getMatrix()[1][0] = c1 * (-1 - 8 * r1 * r1 * r2 * r2 + 2 * (r1 * r1 + r2 * r2));
+			statWeijkl.getMatrix()[2][0] = c1 * r1 * r2 * (2 + 4 * dNu - 8 * r1 * r1);
+			statWeijkl.getMatrix()[0][1] = statWeijkl.getElement(1, 0);
+			statWeijkl.getMatrix()[1][1] = c1 * (-1 + 2 * c2 + r2 * r2 * (4 + 8 * dNu - 8 * r2 * r2));
+			statWeijkl.getMatrix()[2][1] = c1 * r1 * r2 * (2 + 4 * dNu - 8 * r2 * r2);
+			statWeijkl.getMatrix()[0][2] = statWeijkl.getElement(2, 0);
+			statWeijkl.getMatrix()[1][2] = statWeijkl.getElement(2, 1);
+			statWeijkl.getMatrix()[2][2] = c1 * (c2 - 8 * r1 * r1 * r2 * r2 + 2 * dNu * (r1 * r1 + r2 * r2));
+			return statWeijkl;
+
+		case FundamentalSolution.VE:
+			return getVeKernel(nodeP, nodeQ, matValues);		
 
 		case FundamentalSolution.D:
 			c1 = 1.0 / (4.0 * Math.PI * (1.0 - dNu) * dR);
 			c2 = 1.0 - 2.0 * dNu;
 
 			IMatrix statDijk = new IMatrix(3, 2);
-			statDijk.getMatrix()[0][0]	 = c1 * r1 * (2 * r1r1 + c2);
-			statDijk.getMatrix()[1][0]	 = c1 * r1 * (2 * r2r2 - c2);
-			statDijk.getMatrix()[2][0]	 = c1 * r2 * (2 * r1r1 + c2);
-			statDijk.getMatrix()[0][1]	 = c1 * r2 * (2 * r1r1 - c2);		
-			statDijk.getMatrix()[1][1]	 = c1 * r2 * (2 * r2r2 + c2);		
-			statDijk.getMatrix()[2][1]	 = c1 * r1 * (2 * r2r2 + c2);
+			statDijk.getMatrix()[0][0]	 = c1 * r1 * (2 * r1 * r1 + c2);
+			statDijk.getMatrix()[1][0]	 = c1 * r1 * (2 * r2 * r2 - c2);
+			statDijk.getMatrix()[2][0]	 = c1 * r2 * (2 * r1 * r1 + c2);
+			statDijk.getMatrix()[0][1]	 = c1 * r2 * (2 * r1 * r1 - c2);		
+			statDijk.getMatrix()[1][1]	 = c1 * r2 * (2 * r2 * r2 + c2);		
+			statDijk.getMatrix()[2][1]	 = c1 * r1 * (2 * r2 * r2 + c2);
 			return statDijk;
 
 		case FundamentalSolution.S:
@@ -131,12 +162,12 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			c3 = 1.0 - 4.0 * dNu;
 
 			IMatrix statSkij = new IMatrix(3, 2);
-			statSkij.getMatrix()[0][0]	= c1 * (-c3 * n1 + 4 * dNu * n1 * r1r1 + c2 * n1 * (2 + 2 * r1r1) + 2 * co * r1 * (c2 + 2 * dNu - 4 * r1r1));
-			statSkij.getMatrix()[1][0]	= c1 * (-c3 * n1 + 4 * dNu * n2 * r1 * r2 + 2 * c2 * n1 * r2r2 + 2 * co * r1 * (c2 - 4 * r2r2));
-			statSkij.getMatrix()[2][0]	= c1 * (2 * dNu * (n2 * r1r1 + n1 * r1r2) + c2 * (n2 + 2 * n1 * r1r2) + 2 * co * r2 * (dNu - 4 * r1r1));
-			statSkij.getMatrix()[0][1]	= c1 * (-c3 * n2 + 4 * dNu * n1 * r1 * r2 + 2 * c2 * n2 * r1r1 + 2 * co * r2 * (c2 - 4 * r1r1));
-			statSkij.getMatrix()[1][1]	= c1 * (-c3 * n2 + 4 * dNu * n2 * r2r2 + c2 * n2 * (2 + 2 * r2r2) + 2 * co * r2 * (c2 + 2 * dNu - 4 * r2r2));
-			statSkij.getMatrix()[2][1]	= c1 * (2 * dNu * (n2 * r1r2 + n1 * r2r2) + c2 * (n1 + 2 * n2 * r1r2) + 2 * co * r1 * (dNu - 4 * r2r2));
+			statSkij.getMatrix()[0][0]	= c1 * (-c3 * n1 + 4 * dNu * n1 * r1 * r1 + c2 * n1 * (2 + 2 * r1 * r1) + 2 * co * r1 * (c2 + 2 * dNu - 4 * r1 * r1));
+			statSkij.getMatrix()[1][0]	= c1 * (-c3 * n1 + 4 * dNu * n2 * r1 * r2 + 2 * c2 * n1 * r2 * r2 + 2 * co * r1 * (c2 - 4 * r2 * r2));
+			statSkij.getMatrix()[2][0]	= c1 * (2 * dNu * (n2 * r1 * r1 + n1 * r1 * r2) + c2 * (n2 + 2 * n1 * r1 * r2) + 2 * co * r2 * (dNu - 4 * r1 * r1));
+			statSkij.getMatrix()[0][1]	= c1 * (-c3 * n2 + 4 * dNu * n1 * r1 * r2 + 2 * c2 * n2 * r1 * r1 + 2 * co * r2 * (c2 - 4 * r1 * r1));
+			statSkij.getMatrix()[1][1]	= c1 * (-c3 * n2 + 4 * dNu * n2 * r2 * r2 + c2 * n2 * (2 + 2 * r2 * r2) + 2 * co * r2 * (c2 + 2 * dNu - 4 * r2 * r2));
+			statSkij.getMatrix()[2][1]	= c1 * (2 * dNu * (n2 * r1 * r2 + n1 * r2 * r2) + c2 * (n1 + 2 * n2 * r1 * r2) + 2 * co * r1 * (dNu - 4 * r2 * r2));
 			return statSkij;
 
 		case FundamentalSolution.W:
@@ -144,68 +175,20 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			c2 = 1.0 - 2.0 * dNu;
 
 			IMatrix statWijkl = new IMatrix(3, 3);
-			statWijkl.getMatrix()[0][0] = c1 * (r1r1 * (2 + 8 * dNu - 8 * r1r1) + c2 * (1 + 2 * r1r1));
-			statWijkl.getMatrix()[1][0] = c1 * (r2r2 * (2 - 8 * r1r1) + c2 * (-1 + 2 * r1r1));
-			statWijkl.getMatrix()[2][0] = c1 * r1 * r2 * (2 + 4 * dNu - 8 * r1r1);
-			statWijkl.getMatrix()[0][1] = c1 * (r1r1 * (2 - 8 * r2r2) + c2 * (-1 + 2 * r2r2));
-			statWijkl.getMatrix()[1][1] = c1 * (r2r2 * (2 + 8 * dNu - 8 * r2r2) + c2 * (1 + 2 * r2r2));
-			statWijkl.getMatrix()[2][1] = c1 * r1 * r2 * (2 + 4 * dNu - 8 * r2r2);
-			statWijkl.getMatrix()[0][2] = c1 * r1 * r2 * (2 * c2 + 4 * dNu - 8 * r1r1);
-			statWijkl.getMatrix()[1][2] = c1 * r1 * r2 * (2 * c2 + 4 * dNu - 8 * r2r2);
-			statWijkl.getMatrix()[2][2] = c1 * (c2 - 8 * r1r1 * r2r2 + 2 * dNu * (r1r1 + r2r2));
+			statWijkl.getMatrix()[0][0] = c1 * (r1 * r1 * (2 + 8 * dNu - 8 * r1 * r1) + c2 * (1 + 2 * r1 * r1));
+			statWijkl.getMatrix()[1][0] = c1 * (r2 * r2 * (2 - 8 * r1 * r1) + c2 * (-1 + 2 * r1 * r1));
+			statWijkl.getMatrix()[2][0] = c1 * r1 * r2 * (2 + 4 * dNu - 8 * r1 * r1);
+			statWijkl.getMatrix()[0][1] = c1 * (r1 * r1 * (2 - 8 * r2 * r2) + c2 * (-1 + 2 * r2 * r2));
+			statWijkl.getMatrix()[1][1] = c1 * (r2 * r2 * (2 + 8 * dNu - 8 * r2 * r2) + c2 * (1 + 2 * r2 * r2));
+			statWijkl.getMatrix()[2][1] = c1 * r1 * r2 * (2 + 4 * dNu - 8 * r2 * r2);
+			statWijkl.getMatrix()[0][2] = c1 * r1 * r2 * (2 * c2 + 4 * dNu - 8 * r1 * r1);
+			statWijkl.getMatrix()[1][2] = c1 * r1 * r2 * (2 * c2 + 4 * dNu - 8 * r2 * r2);
+			statWijkl.getMatrix()[2][2] = c1 * (c2 - 8 * r1 * r1 * r2 * r2 + 2 * dNu * (r1 * r1 + r2 * r2));
 			return statWijkl;
 
-		case FundamentalSolution.DE:
-			c1 = 1.0 / (8.0 * Math.PI * (1.0 - dNu) * dG * dR);
-			c2 = 1.0 - 2.0 * dNu;
-
-			IMatrix statDeijk = new IMatrix(3, 2);
-			statDeijk.getMatrix()[0][0]	 = c1 * r1 * (2 * r1r1 + 2 * c2 - 1);
-			statDeijk.getMatrix()[1][0]	 = c1 * r1 * (2 * r2r2 - 1);
-			statDeijk.getMatrix()[2][0]	 = c1 * r2 * (2 * r1r1 + c2);
-			statDeijk.getMatrix()[0][1]	 = c1 * r2 * (2 * r1r1 - 1);		
-			statDeijk.getMatrix()[1][1]	 = c1 * r2 * (2 * r2r2 + 2 * c2 - 1);		
-			statDeijk.getMatrix()[2][1]	 = c1 * r1 * (2 * r2r2 + c2);
-			return statDeijk;
-
-		case FundamentalSolution.SE:
-			c1 = 1 / (4.0 * Math.PI * (1.0 - dNu) * dR * dR);
-			c2 = 1.0 - 2.0 * dNu;
-
-			IMatrix statSekij = new IMatrix(3, 2);
-			statSekij.getMatrix()[0][0]	= c1 * (4 * dNu * n1 * r1r1 + c2 * n1 * (2 * r1r1 + 1) + 2 * co * r1 * (1 + 2 * dNu - 4 * r1r1));
-			statSekij.getMatrix()[1][0]	= c1 * (4 * dNu * n2 * r1r2 + c2 * n1 * (2 * r2r2 - 1) + 2 * co * r1 * (1 - 4 * r2r2));
-			statSekij.getMatrix()[2][0]	= c1 * (2 * dNu * (n2 * r1r1 + n1 * r1r2) + c2 * (n2 + 2 * n1 * r1r2) + 2 * co * r2 * (dNu - 4 * r1r1));
-			statSekij.getMatrix()[0][1]	= c1 * (4 * dNu * n1 * r1r2 + c2 * n2 * (2 * r1r1 - 1) + 2 * co * r2 * (1 - 4 * r1r1));
-			statSekij.getMatrix()[1][1]	= c1 * (4 * dNu * n2 * r2r2 + c2 * n2 * (2 * r2r2 + 1) + 2 * co * r2 * (1 + 2 * dNu - 4 * r2r2));
-			statSekij.getMatrix()[2][1]	= c1 * (2 * dNu * (n2 * r1r2 + n1 * r2r2) + c2 * (n1 + 2 * n2 * r1r2) + 2 * co * r1 * (dNu - 4 * r2r2));
-			return statSekij;
-
-		case FundamentalSolution.WE:
-			c1 = 1.0 / (8.0 * Math.PI * dG * (1.0 - dNu) * dR * dR);
-			c2 = 1.0 - 2.0 * dNu;
-
-			IMatrix statWeijkl = new IMatrix(3, 3);
-			statWeijkl.getMatrix()[0][0] = c1 * (-1 + 2 * c2 + r1r1 * (4 + 8 * dNu - 8 * r1r1));
-			statWeijkl.getMatrix()[1][0] = c1 * (-1 - 8 * r1r1 * r2r2 + 2 * (r1r1 + r2r2));
-			statWeijkl.getMatrix()[2][0] = c1 * r1 * r2 * (2 + 4 * dNu - 8 * r1r1);
-			statWeijkl.getMatrix()[0][1] = statWeijkl.getElement(1, 0);
-			statWeijkl.getMatrix()[1][1] = c1 * (-1 + 2 * c2 + r2r2 * (4 + 8 * dNu - 8 * r2r2));
-			statWeijkl.getMatrix()[2][1] = c1 * r1 * r2 * (2 + 4 * dNu - 8 * r2r2);
-			statWeijkl.getMatrix()[0][2] = statWeijkl.getElement(2, 0);
-			statWeijkl.getMatrix()[1][2] = statWeijkl.getElement(2, 1);
-			statWeijkl.getMatrix()[2][2] = c1 * (c2 - 8 * r1r1 * r2r2 + 2 * dNu * (r1r1 + r2r2));
-			return statWeijkl;
-			
-		case FundamentalSolution.R:
-			return getRKernel(nodeP, nodeQ, matValues);
-			
 		case FundamentalSolution.V:
 			return getVKernel(nodeP, nodeQ, matValues);
-		
-		case FundamentalSolution.VE:
-			return getVeKernel(nodeP, nodeQ, matValues);		
-			
+
 		default:
 			throw new UnsupportedOperationException("Operation not supported");
 		}
@@ -213,33 +196,35 @@ public abstract class Kelvin2D implements FundamentalSolution {
 	}
 
 	/** {@inheritDoc} */
-	public double getKernelConstantFor1DWeaklyIntegration(int key, HashMap<String, Double> matValues) {
+	public IMatrix getKernelSize(int key) {
 
-		double dNu = getPoissonCoefficient(matValues);
-		double dE = getYoungModulus(matValues);
-		double dG	= dE / (2.0 * (1.0 + dNu));
-
+		IMatrix kernel = new IMatrix(0, 0);
 		switch (key) {
-
-		case FundamentalSolution.U + 101:
-			return (3.0 - 4.0 * dNu);
-
-		case FundamentalSolution.U + 102:			
-			return 1.0 / (8.0 * Math.PI * dG * (1.0 - dNu));
-
-		default:
-			throw new UnsupportedOperationException("Operation not supported");
+		case FundamentalSolution.U:	kernel.setSize(2, 2); break;
+		case FundamentalSolution.T:	kernel.setSize(2, 2); break;
+		case FundamentalSolution.E:	kernel.setSize(2, 3); break;
+		case FundamentalSolution.R:	kernel.setSize(2, 3); break;
+		case FundamentalSolution.DE: kernel.setSize(3, 2); break;
+		case FundamentalSolution.SE: kernel.setSize(3, 2); break;
+		case FundamentalSolution.WE: kernel.setSize(3, 3); break;
+		case FundamentalSolution.VE: kernel.setSize(3, 3); break;
+		case FundamentalSolution.FE: kernel.setSize(3, 3); break;
+		case FundamentalSolution.HE: kernel.setSize(3, 3); break;
+		case FundamentalSolution.D:	kernel.setSize(3, 2); break;
+		case FundamentalSolution.S:	kernel.setSize(3, 2); break;
+		case FundamentalSolution.W:	kernel.setSize(3, 3); break;				
+		case FundamentalSolution.V: kernel.setSize(3, 3); break;
+		case FundamentalSolution.F: kernel.setSize(3, 3); break;
+		case FundamentalSolution.H: kernel.setSize(3, 3); break;
+		default: throw new UnsupportedOperationException("Operation not supported");
 		}
-	}
-	
-	/** {@inheritDoc} */
-	public IMatrix getKernelPartFor1DWeaklyIntegration(int key,	HashMap<String, Double> matValues) {
-		// TODO Auto-generated method stub
-		return null;
+		kernel.setZero();
+		return kernel;
+
 	}
 
 	/** {@inheritDoc} */
-	public IMatrix getFreeTerm(int key, HashMap<String, Double> matValues) {
+	public IMatrix getSecondBIEFreeTerm(int key, HashMap<String, Double> matValues) {
 
 		double dE = getYoungModulus(matValues);
 		double dNu = getPoissonCoefficient(matValues);
@@ -249,6 +234,25 @@ public abstract class Kelvin2D implements FundamentalSolution {
 		double c2 = 0.0;
 
 		switch (key) {
+
+		case FundamentalSolution.FE:
+			c1 = -1.0 / (16.0 * dG * (1 - dNu));
+			c2 = 3.0 - 4.0 * dNu;
+
+			IMatrix statFeijkl = new IMatrix(3, 3);
+			statFeijkl.getMatrix()[0][0]  = c1 * (1 - 2 * c2);
+			statFeijkl.getMatrix()[0][1]  = c1;
+			statFeijkl.getMatrix()[0][2]  = 0;	
+			statFeijkl.getMatrix()[1][0]  = statFeijkl.getElement(0, 1);
+			statFeijkl.getMatrix()[1][1]  = statFeijkl.getElement(0, 0);
+			statFeijkl.getMatrix()[1][2]  = 0;	
+			statFeijkl.getMatrix()[2][0]  = 0;	
+			statFeijkl.getMatrix()[2][1]  = 0;
+			statFeijkl.getMatrix()[2][2]  = -c1 * c2;
+			return statFeijkl;
+
+		case FundamentalSolution.HE:
+			return getNonLinearFreeTermHe(matValues);
 
 		case FundamentalSolution.F:
 			c1 = -1.0 / (8.0 * (1.0 - dNu));
@@ -266,27 +270,8 @@ public abstract class Kelvin2D implements FundamentalSolution {
 			statFijkl.getMatrix()[2][2]  = c1;			
 			return statFijkl;
 
-		case FundamentalSolution.FE:
-			c1 = -1.0 / (16.0 * dG * (1 - dNu));
-			c2 = 3.0 - 4.0 * dNu;
-
-			IMatrix statFeijkl = new IMatrix(3, 3);
-			statFeijkl.getMatrix()[0][0]  = c1 * (1 - 2 * c2);
-			statFeijkl.getMatrix()[0][1]  = c1;
-			statFeijkl.getMatrix()[0][2]  = 0;	
-			statFeijkl.getMatrix()[1][0]  = statFeijkl.getElement(0, 1);
-			statFeijkl.getMatrix()[1][1]  = statFeijkl.getElement(0, 0);
-			statFeijkl.getMatrix()[1][2]  = 0;	
-			statFeijkl.getMatrix()[2][0]  = 0;	
-			statFeijkl.getMatrix()[2][1]  = 0;
-			statFeijkl.getMatrix()[2][2]  = -c1 * c2;
-			return statFeijkl;
-			
 		case FundamentalSolution.H:
 			return getNonLinearFreeTermH(matValues);
-		
-		case FundamentalSolution.HE:
-			return getNonLinearFreeTermHe(matValues);
 
 		default:
 			throw new UnsupportedOperationException("Operation not supported");
@@ -295,72 +280,109 @@ public abstract class Kelvin2D implements FundamentalSolution {
 	}
 
 	/** {@inheritDoc} */
-	public IMatrix getKernelSize(int key) {
+	public IMatrix getKernelRegularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues, double dNonSing) {
 
-		IMatrix kernel = new IMatrix(0, 0);
+		double dNu = getPoissonCoefficient(matValues);
+		double dE = getYoungModulus(matValues);
+		double dG = dE / (2.0 * (1.0 + dNu));
+		
+		IVector vDrDx = new  IVector(2);
+		@SuppressWarnings("unused")
+		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);	
 
 		switch (key) {
-
-		case FundamentalSolution.U:			
-			kernel.setSize(2, 2);
-			break;
-
-		case FundamentalSolution.T:	
-			kernel.setSize(2, 2);
-			break;
-
-		case FundamentalSolution.E:
-			kernel.setSize(2, 3);
-			break;
-
-		case FundamentalSolution.D:
-			kernel.setSize(3, 2);
-			break;
-
-		case FundamentalSolution.S:
-			kernel.setSize(3, 2);
-			break;
-
-		case FundamentalSolution.W:
-			kernel.setSize(3, 3);
-			break;
-
-		case FundamentalSolution.F:
-			kernel.setSize(3, 3);
-			break;
-
-		case FundamentalSolution.DE:
-			kernel.setSize(3, 2);
-			break;
-
-		case FundamentalSolution.SE:
-			kernel.setSize(3, 2);
-			break;
-
-		case FundamentalSolution.WE:
-			kernel.setSize(3, 3);
-			break;
-
-		case FundamentalSolution.FE:
-			kernel.setSize(3, 3);
-			break;
-			
-		case FundamentalSolution.VE:
-			kernel.setSize(3, 3);
-			break;
-
-		case FundamentalSolution.HE:
-			kernel.setSize(3, 3);
-			break;
-
-		default:			
+		case FundamentalSolution.U:
+			IMatrix kernelPart = new IMatrix(2, 2);
+			kernelPart.getMatrix()[0][0] = (1.0 / (8.0 * Math.PI * dG * (1.0 - dNu))) * ((3.0 - 4.0 * dNu) * dNonSing + (vDrDx.getElement(0) * vDrDx.getElement(0)));
+			kernelPart.getMatrix()[0][1] = (1.0 / (8.0 * Math.PI * dG * (1.0 - dNu))) * (vDrDx.getElement(0) * vDrDx.getElement(1));
+			kernelPart.getMatrix()[1][0] = kernelPart.getElement(0, 1);
+			kernelPart.getMatrix()[1][1] = (1.0 / (8.0 * Math.PI * dG * (1.0 - dNu))) * ((3.0 - 4.0 * dNu) * dNonSing + (vDrDx.getElement(1) * vDrDx.getElement(1)));
+			return kernelPart;
+		default:
 			throw new UnsupportedOperationException("Operation not supported");
 		}
-
-		kernel.setZero();
-		return kernel;
-
+		
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getKernelSingularPartFor1DWeaklyIntegration(int key, HashMap<String, Double> matValues) {
+		
+		double dNu = getPoissonCoefficient(matValues);
+		double dE = getYoungModulus(matValues);
+		double dG = dE / (2.0 * (1.0 + dNu));
+		
+		switch (key) {
+		case FundamentalSolution.U:
+			IMatrix kernelPart = new IMatrix(2, 2);
+			kernelPart.getMatrix()[0][0] = (3.0 - 4.0 * dNu) / (4.0 * Math.PI * dG * (1.0 - dNu));
+			kernelPart.getMatrix()[0][1] = 0.0;
+			kernelPart.getMatrix()[1][0] = 0.0;
+			kernelPart.getMatrix()[1][1] = kernelPart.getElement(0, 0);
+			return kernelPart;
+		default:
+			throw new UnsupportedOperationException("Operation not supported");
+		}
+		
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getKernelPartFor1DStronglyIntegration(int key, HashMap<String, Double> matValues) {
+		
+		double dNu = getPoissonCoefficient(matValues);
+		
+		switch (key) {
+		case FundamentalSolution.T:
+			IMatrix kernelPart = new IMatrix(2, 2);
+			kernelPart.getMatrix()[0][0] = 0.0;
+			kernelPart.getMatrix()[0][1] = -(1.0 - 2.0 * dNu) / (4.0 * Math.PI * (1.0 - dNu));
+			kernelPart.getMatrix()[1][0] = -kernelPart.getElement(0, 1);
+			kernelPart.getMatrix()[1][1] = 0.0;
+			return kernelPart;
+		default:
+			throw new UnsupportedOperationException("Operation not supported");
+		}
+		
 	}
 
+	/** Gets the Poisson's coefficient from the HashMap altered due to plane stress state or plane strain state analysis.
+	 * @param matValues A map containing the material properties values
+	 * @return The altered Poisson's coefficient as a double. */
+	public abstract double getPoissonCoefficient(HashMap<String, Double> matValues);
+
+	/** Gets the Young's modulus from the HashMap altered due to plane stress state or plane strain state analysis.
+	 * @param matValues A map containing the material properties values
+	 * @return The altered Young's modulus as a double. */
+	public abstract double getYoungModulus(HashMap<String, Double> matValues);
+
+	/** Returns the R term of the State Variable Boundary Integral Equation.
+	 * @param nodeP The collocation point.
+	 * @param nodeQ The field point.
+	 * @param matValues A map containing the material properties values. 
+	 * @return The matrix containing the R term coefficients. */
+	public abstract IMatrix getRKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
+
+	/** Returns the V term of the State Internal Variable Boundary Integral Equation.
+	 * @param nodeP The collocation point.
+	 * @param nodeQ The field point.
+	 * @param matValues A map containing the material properties values. 
+	 * @return The matrix containing the V term coefficients. */
+	public abstract IMatrix getVKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
+
+	/** Returns the V term of the State Internal Variable Boundary Integral Equation.
+	 * @param nodeP The collocation point.
+	 * @param nodeQ The field point.
+	 * @param matValues A map containing the material properties values. 
+	 * @return The matrix containing the V term coefficients. */
+	public abstract IMatrix getVeKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
+
+	/** Returns the a non-linear Free Term H of the State Internal Variable Boundary Integral Equation).
+	 * @param matValues A map containing the material properties values
+	 * @return The matrix containing the H term coefficients. */
+	public abstract IMatrix getNonLinearFreeTermH(HashMap<String, Double> matValues);
+
+	/**  Returns the a non-linear Free Term H of the State Internal Variable Boundary Integral Equation).
+	 * @param matValues A map containing the material properties values
+	 * @return The matrix containing the H term coefficients. */
+	public abstract IMatrix getNonLinearFreeTermHe(HashMap<String, Double> matValues);
 
 }

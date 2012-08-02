@@ -32,122 +32,80 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/**
- * A interface containing the signatures of methods to access the main Fundamental Solutions.
+/** A interface containing the signatures of methods to access the main Fundamental Solutions.
  * @author Filipe Emanuel, Roque Pitangueira, Tatiana Ribeiro
- * @since May 2011
- */
+ * @since May 2011 */
+public abstract class FundamentalSolution {
 
-public interface FundamentalSolution {
-
-	// displacement BIE coefficients.
+	// (* State Variable BIE coefficients. *)
 	public static final int U = 0;
 	public static final int T = 1;	
 	public static final int E = 2;	
 	public static final int R = 3;
+	
+	// (* Internal Variable BIE coefficients. *)
+	public static final int SE = 4;	
+	public static final int DE = 5;	
+	public static final int WE = 6;	
+	public static final int VE = 7;
+	public static final int FE = 8;	
+	public static final int HE = 9;
 
-	// stress BIE coefficients.
-	public static final int S = 4;
-	public static final int D = 5;	
-	public static final int W = 6;
-	public static final int F = 7;
-	public static final int V = 8;
-	public static final int H = 9;
+	// (* Dual Internal Variable BIE coefficients. *)
+	public static final int S = 10;
+	public static final int D = 11;	
+	public static final int W = 12;	
+	public static final int V = 13;
+	public static final int F = 14;
+	public static final int H = 15;
 
-	// strain BIE coefficients.
-	public static final int SE = 10;	
-	public static final int DE = 11;	
-	public static final int WE = 12;
-	public static final int FE = 13;	
-	public static final int VE = 14;
-	public static final int HE = 15;
-
-	/** 
-	 * Returns the requested kernel.
+	/** Returns the requested kernel.
 	 * @param key The id key tag of the requested kernel.
 	 * @param nodeP The collocation point.
 	 * @param nodeQ The field point.
 	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
 	 * @param matValues A map containing the material properties values.
-	 * @return The matrix containing the requested kernel.
-	 */
-	public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues);
+	 * @return The matrix containing the requested kernel. */
+	public abstract IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues);
 	
-	/** 
-	 * Returns the requested kernel part.
-	 * @param key The id key tag of the requested kernel part.
-	 * @param matValues A map containing the material properties values.
-	 * @return The matrix containing the requested kernel part.
-	 */
-	public double getKernelConstantFor1DWeaklyIntegration(int key, HashMap<String, Double> matValues);
-	
-	/** 
-	 * Returns the requested kernel part.
-	 * @param key The id key tag of the requested kernel part.
-	 * @param matValues A map containing the material properties values.
-	 * @return The matrix containing the requested kernel part.
-	 */
-	public IMatrix getKernelPartFor1DWeaklyIntegration(int key, HashMap<String, Double> matValues);
-	
-	/** 
-	 * Returns the requested free term.
-	 * @param key The id key tag of the requested kernel part.
-	 * @param matValues A map containing the material properties values.
-	 * @return The matrix containing the requested free term.
-	 */
-	public IMatrix getFreeTerm(int key, HashMap<String, Double> matValues);
-	
-	/** 
-	 * Returns the requested kernel size as a zeros matrix.
+	/** Returns the requested kernel size as a zeros matrix.
 	 * @param key The id key tag of the requested kernel size.
-	 * @return The zeros matrix with the size of the requested kernel.
-	 */
-	public IMatrix getKernelSize(int key);
+	 * @return The zeros matrix with the size of the requested kernel. */
+	public abstract IMatrix getKernelSize(int key);
 	
-	/** 
-	 * Returns the R term of the State Variable Boundary Integral Equation.
+	/** Returns the requested free term.
+	 * @param key The id key tag of the requested kernel part.
+	 * @param matValues A map containing the material properties values.
+	 * @return The matrix containing the requested free term. */
+	public IMatrix getSecondBIEFreeTerm(int key, HashMap<String, Double> matValues) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** Returns the requested kernel part.
+	 * @param key The id key tag of the requested kernel part.
 	 * @param nodeP The collocation point.
 	 * @param nodeQ The field point.
-	 * @param matValues A map containing the material properties values. 
-	 * @return The matrix containing the R term coefficients.
-	 */
-
-	public IMatrix getRKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
+	 * @param matValues A map containing the material properties values.
+	 * @param dNonSing A constant to evaluate the part of the kernel.
+	 * @return The matrix containing the requested kernel part. */
+	public IMatrix getKernelRegularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues, double dNonSing) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 	
-	/** 
-	 * Returns the V term of the State Internal Variable Boundary Integral Equation.
-	 * @param nodeP The collocation point.
-	 * @param nodeQ The field point.
-	 * @param matValues A map containing the material properties values. 
-	 * @return The matrix containing the V term coefficients.
-	 */
-
-	public IMatrix getVeKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
+	/** Returns the requested kernel part.
+	 * @param key The id key tag of the requested kernel part.
+	 * @param matValues A map containing the material properties values.
+	 * @return The matrix containing the requested kernel part. */
+	public IMatrix getKernelSingularPartFor1DWeaklyIntegration(int key, HashMap<String, Double> matValues) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 	
-	/** 
-	 * Returns the a non-linear Free Term H of the State Internal Variable Boundary Integral Equation).
-	 * @param matValues A map containing the material properties values
-	 * @return The matrix containing the H term coefficients.
-	 */
-
-	public IMatrix getNonLinearFreeTermHe(HashMap<String, Double> matValues);
+	/** Returns the requested kernel part.
+	 * @param key The id key tag of the requested kernel part.
+	 * @param matValues A map containing the material properties values.
+	 * @return The matrix containing the requested kernel part. */
+	public IMatrix getKernelPartFor1DStronglyIntegration(int key, HashMap<String, Double> matValues) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 	
-	/** 
-	 * Returns the V term of the State Internal Variable Boundary Integral Equation.
-	 * @param nodeP The collocation point.
-	 * @param nodeQ The field point.
-	 * @param matValues A map containing the material properties values. 
-	 * @return The matrix containing the V term coefficients.
-	 */
-
-	public IMatrix getVKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues);
-	
-	/** 
-	 * Returns the a non-linear Free Term H of the State Internal Variable Boundary Integral Equation).
-	 * @param matValues A map containing the material properties values
-	 * @return The matrix containing the H term coefficients.
-	 */
-
-	public IMatrix getNonLinearFreeTermH(HashMap<String, Double> matValues);
-
 }

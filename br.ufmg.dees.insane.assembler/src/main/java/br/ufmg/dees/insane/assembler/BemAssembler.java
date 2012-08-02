@@ -603,7 +603,7 @@ public class BemAssembler implements Assembler {
 
 		IVector nodalValue = new IVector(iDIV);
 
-		IMatrix mFijkl = ((BemProblemDriver) bemModel.getProblemDriver()).getFundamentalSolution().getFreeTerm(((BemProblemDriver) bemModel.getProblemDriver()).getSecondBIEFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
+		IMatrix mFijkl = ((BemProblemDriver) bemModel.getProblemDriver()).getFundamentalSolution().getSecondBIEFreeTerm(((BemProblemDriver) bemModel.getProblemDriver()).getSecondBIEFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
 
 		// -----------------------------------------
 		// self-regular and stress recovery BIEs needed information
