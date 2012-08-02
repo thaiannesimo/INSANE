@@ -1677,6 +1677,24 @@ public class Tensor implements Serializable {
 		return t3;
 	}
 	
+	/**
+	 * Returns the contractions between a first order tensor with another first order tensor, resulting in a zero order tensor.
+	 * Unit testing performed in this method. (Making test!!!!)
+	 * @param t1 The first order tensor.
+	 * @return The zero order tensor.
+	 */
+	public Tensor pDOTp(Tensor t1) {
+		Tensor tensor1 = new Tensor(1);
+		for (int p = 1; p <= 3; p++) {
+			double value = 0.0;
+			for (int l = 1; l <= 3; l++) {
+				value +=  this.getValue(p) * tensor1.getValue(l);
+			}
+			tensor1.setValue(p, value);
+		}
+		return tensor1;
+	}
+	
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	// The Unit Test went to realized all in this methods.
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
