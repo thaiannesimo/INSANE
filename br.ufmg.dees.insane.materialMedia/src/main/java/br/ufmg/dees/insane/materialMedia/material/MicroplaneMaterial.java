@@ -91,7 +91,7 @@ public abstract class MicroplaneMaterial extends Material {
 	public static final String RATIO = "ratio";	
 
 	/** Parameter that represents the Evolution Damage Function.*/
-	private DamageLaw damageLaw; // Adicionado para possibilitar a generalização das Funções de Evolução de Dano.
+	private DamageLaw damageLaw;
 	
 	
 	/** {@inheritDoc} */

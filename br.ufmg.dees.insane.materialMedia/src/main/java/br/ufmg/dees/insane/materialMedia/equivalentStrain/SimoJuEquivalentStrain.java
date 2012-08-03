@@ -27,9 +27,7 @@
 package br.ufmg.dees.insane.materialMedia.equivalentStrain;
 
 import java.io.Serializable;
-import java.util.HashMap;
 
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.material.Leukart;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
@@ -38,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This class represents the Simo's and Ju's Equivalent Strain.
  * @author Anderson Renato Vobornik Wolenski
  * @since 26/07/2012
- * @version 02/08/2012, last modified August 2012
+ * @version 03/08/2012, last modified August 2012
  */
 public class SimoJuEquivalentStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -53,13 +51,19 @@ public class SimoJuEquivalentStrain extends VDSplitEqvStrain implements Serializ
 
 
 	/** {@inheritDoc} */
-	public double getEquivalentStrain(Tensor strainTensor, Tensor eV, Tensor eD, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
-
+	public double getEquivalentStrain(Tensor splitTensor, Material mat) {
 		double kMIC = ((Leukart) mat).getEvo();
 		double gMIC = ((Leukart) mat).getEdo();
 
-		double aux0 = (3 * kMIC * eV.getElement(0, 0) * eV.getElement(0, 0));
+		double eV = splitTensor.getValue(1, 1) +splitTensor.getValue(2, 2) + splitTensor.getValue(3, 3);
+		
+		double aux0 = (3 * kMIC * eV * eV);
 
+		Tensor eD = new Tensor(1);
+		eD.setValue(1, splitTensor.getValue(1, 2) + splitTensor.getValue(2, 1));
+		eD.setValue(2, splitTensor.getValue(1, 3) + splitTensor.getValue(3, 1));
+		eD.setValue(3, splitTensor.getValue(2, 3) + splitTensor.getValue(3, 2));
+		
 		Tensor aux1 = (eD.pDOTp(eD));
 		double aux2 = (6 * gMIC * aux1.getElement(0, 0));
 
@@ -70,13 +74,15 @@ public class SimoJuEquivalentStrain extends VDSplitEqvStrain implements Serializ
 	
 	
 	/** {@inheritDoc} */
-	public double getDerEqvStrainEv(Tensor strainTensor, Tensor eV, Tensor eD, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+	public double getDerEqvStrainEv(Tensor splitTensor, Material mat) {
 
 		double kMIC = ((Leukart) mat).getEvo();
 
-		double aux0 = (3 * kMIC * eV.getElement(0, 0));
+		double eV = splitTensor.getValue(1, 1) +splitTensor.getValue(2, 2) + splitTensor.getValue(3, 3);
 
-		double aux1 = this.getEquivalentStrain(strainTensor, eV, eD, cpm, mat, cv);
+		double aux0 = (3 * kMIC * eV);
+
+		double aux1 = this.getEquivalentStrain(splitTensor, mat);
 
 		double aux2 = aux0 / aux1;
 
@@ -85,13 +91,18 @@ public class SimoJuEquivalentStrain extends VDSplitEqvStrain implements Serializ
 
 
 	/** {@inheritDoc} */
-	public double getDerEqvStrainEd(Tensor strainTensor, Tensor eV, Tensor eD, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+	public double getDerEqvStrainEd(Tensor splitTensor, Material mat) {
 
 		double gMIC = ((Leukart) mat).getEdo();
 
+		Tensor eD = new Tensor(1);
+		eD.setValue(1, splitTensor.getValue(1, 2) + splitTensor.getValue(2, 1));
+		eD.setValue(2, splitTensor.getValue(1, 3) + splitTensor.getValue(3, 1));
+		eD.setValue(3, splitTensor.getValue(2, 3) + splitTensor.getValue(3, 2));
+
 		double aux0 = (6 * gMIC * eD.getElement(0, 0));
 		
-		double aux1 = this.getEquivalentStrain(strainTensor, eV, eD, cpm, mat, cv);
+		double aux1 = this.getEquivalentStrain(splitTensor, mat);
 
 		double aux2 = aux0 / aux1;
 

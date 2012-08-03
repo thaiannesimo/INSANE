@@ -27,9 +27,7 @@
 package br.ufmg.dees.insane.materialMedia.equivalentStrain;
 
 import java.io.Serializable;
-import java.util.HashMap;
 
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
@@ -37,7 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This abstract class represents the Equivalent Strain with a V-D Split.
  * @author Anderson Renato Vobornik Wolenski
  * @since 01/08/2012
- * @version 02/08/2012, last modified August 2012
+ * @version 03/08/2012, last modified August 2012
  */
 public abstract class VDSplitEqvStrain extends EquivalentStrain implements Serializable {
 
@@ -50,24 +48,20 @@ public abstract class VDSplitEqvStrain extends EquivalentStrain implements Seria
 	public VDSplitEqvStrain() {
 	}
 
-	
-	/** {@inheritDoc} */
-	public abstract double getEquivalentStrain(Tensor strainTensor, Tensor eV, Tensor eD, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv);
-
 	/**
 	 * This method return the derived of Equivalent Strain in relation the Ev.
-	 * 
-	 * @param strainEv
+	 * @param splitTensor Strain Tensor.
+	 * @param mat The material.
 	 * @return The derived of Equivalent Strain in relation the Ev.
 	 */
-	public abstract double getDerEqvStrainEv(Tensor strainTensor, Tensor eV, Tensor eD, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv);
+	public abstract double getDerEqvStrainEv(Tensor splitTensor, Material mat);
 
 	/**
 	 * This method return the derived of Equivalent Strain in relation the Ed.
-	 * 
-	 * @param strainEd
+	 * @param splitTensor Strain Tensor.
+	 * @param mat The material.
 	 * @return The derived of Equivalent Strain in relation the Ed.
 	 */
-	public abstract double getDerEqvStrainEd(Tensor strainTensor, Tensor eV, Tensor eD, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv);
+	public abstract double getDerEqvStrainEd(Tensor splitTensor, Material mat);
 
 }

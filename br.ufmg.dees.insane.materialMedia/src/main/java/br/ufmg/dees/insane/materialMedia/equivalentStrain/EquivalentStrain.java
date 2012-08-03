@@ -27,9 +27,7 @@
 package br.ufmg.dees.insane.materialMedia.equivalentStrain;
 
 import java.io.Serializable;
-import java.util.HashMap;
 
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
@@ -51,9 +49,10 @@ public abstract class EquivalentStrain implements Serializable {
 
 	/**
 	 * This method return the value of the Equivalent Strain.
-	 * 
-	 * @return The equivalent strain.
+	 * @param splitTensor Strain Tensor.
+	 * @param mat The material.
+	 * @return The value of the Equivalent Strain.
 	 */
-	public abstract double getEquivalentStrain(Tensor strainTensor, Tensor eV, Tensor eD, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv);
+	public abstract double getEquivalentStrain(Tensor splitTensor, Material mat);
 
 }
