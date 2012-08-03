@@ -106,7 +106,7 @@ public class Potential2D extends FundamentalSolution {
 		switch (key) {
 		case FundamentalSolution.T:
 			IMatrix kernelPart = new IMatrix(1, 1);
-			kernelPart.getMatrix()[0][0] = 0.0; //TODO
+			kernelPart.getMatrix()[0][0] = 0.0;
 			return kernelPart;
 		default:
 			throw new UnsupportedOperationException("Operation not supported");

@@ -259,11 +259,11 @@ public class BEM2DPotentialQuadraticElementsTest extends TestCase {
 		set1[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS;
 		sets.add(set1);
 		
-//		Object[] set2 = new Object[3];
-//		set2[0] = eAssembler;
-//		set2[1] = cProblemDriver;
-//		set2[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS;
-//		sets.add(set2);
+		Object[] set2 = new Object[3];
+		set2[0] = eAssembler;
+		set2[1] = cProblemDriver;
+		set2[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS;
+		sets.add(set2);
 		
 		Object[] set3 = new Object[3];
 		set3[0] = eAssembler;
