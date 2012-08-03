@@ -322,20 +322,6 @@ public class Tensor implements Serializable {
 		return this.toTensor(ab);
 	}
 
-	/**
-	 * Returns the scalar product of a first order tensor (this) with another one of first order, resulting in a zero order tensor.
-	 * @param m2 The first order tensor.
-	 * @return the zero order tensor.
-	 */
-	public Tensor iDOTi(Tensor m2) {
-		IMatrix a = this.toMatrix(this);
-		a.transpose();
-		IMatrix b = this.toMatrix(m2);
-		IMatrix ab = new IMatrix(1, 1);
-		ab.setZero();
-		ab.mul(a, b);	
-		return this.toTensor(ab);
-	}
 
 	/**
 	 * Returns the scalar product of a transpose third order tensor (this) with another one of first order, resulting in a second order tensor.
@@ -790,52 +776,6 @@ public class Tensor implements Serializable {
 		result.setElement(1, 0, aux3.getElement(1, 0));
 		result.setElement(2, 0, aux3.getElement(2, 0));
 		return result;
-	}
-	
-	/**
-	 * This method return the result of a product between two second order tensor resulting in a fourth order tensor: Rijkl = Pij x Qkl.
-	 * @param m2 a second order tensor.
-	 * @return a fourth order tensor.
-	 */
-	public Tensor ijVECkl(Tensor m2) {
-		Tensor r = new Tensor(4);
-		IMatrix p = this.secondOrderToVector();
-		IMatrix q = m2.secondOrderToVector();
-		q.transpose();
-
-		IMatrix aux = new IMatrix(p.getNumRow(), q.getNumCol());
-		aux.setZero();
-		int l = 0;
-		int c = 0;
-		int contC = 0;
-		int contL = 0;
-		for (int i = 0; i < p.getNumRow(); i++) {
-			for (int j = 0; j < q.getNumCol(); j++) {
-				aux.setElement(l + 3 * contL, c + 3 * contC, p.getElement(i, 0) * q.getElement(0, j));
-				if (c == 2) {
-					c = 0;
-					if (l == 2) {
-						l = 0;
-					} else {
-						l += 1;
-					}
-				} else {
-					c += 1;
-				}
-			}
-			if (contC == 2) {
-				contC = 0;
-				if (contL == 2) {
-					contL = 0;
-				} else {
-					contL++;
-				}
-			} else {
-				contC++;
-			}
-		}
-		r.setTensor(aux);
-		return r;
 	}
 
 	/**
@@ -1676,10 +1616,10 @@ public class Tensor implements Serializable {
 		}
 		return t3;
 	}
-	
+
 	/**
 	 * Returns the contractions between a first order tensor with another first order tensor, resulting in a zero order tensor.
-	 * Unit testing performed in this method. (Making test!!!!)
+	 * Unit testing performed in this method. (Making test!!!! Equal the method iDOTi)
 	 * @param t1 The first order tensor.
 	 * @return The zero order tensor.
 	 */
@@ -1694,11 +1634,12 @@ public class Tensor implements Serializable {
 		}
 		return tensor1;
 	}
-	
+
+
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	// The Unit Test went to realized all in this methods.
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-	
+
 	/**
 	 * This method return the result of a product between two second order tensor resulting in a fourth order tensor: Rijkl = Pij x Qkl.
 	 * @param m2 The second order tensor.
@@ -1719,5 +1660,70 @@ public class Tensor implements Serializable {
 		return r;
 	}
 
+
+	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	// The next method are duplicated.
+	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	/**
+	 * Returns the scalar product of a first order tensor (this) with another one of first order, resulting in a zero order tensor.
+	 * @param m2 The first order tensor.
+	 * @return the zero order tensor.
+	 */
+	public Tensor iDOTi(Tensor m2) {
+		IMatrix a = this.toMatrix(this);
+		a.transpose();
+		IMatrix b = this.toMatrix(m2);
+		IMatrix ab = new IMatrix(1, 1);
+		ab.setZero();
+		ab.mul(a, b);	
+		return this.toTensor(ab);
+	}
+
+	/**
+	 * This method return the result of a product between two second order tensor resulting in a fourth order tensor: Rijkl = Pij x Qkl.
+	 * @param m2 a second order tensor.
+	 * @return a fourth order tensor.
+	 */
+	public Tensor ijVECkl(Tensor m2) {
+		Tensor r = new Tensor(4);
+		IMatrix p = this.secondOrderToVector();
+		IMatrix q = m2.secondOrderToVector();
+		q.transpose();
+
+		IMatrix aux = new IMatrix(p.getNumRow(), q.getNumCol());
+		aux.setZero();
+		int l = 0;
+		int c = 0;
+		int contC = 0;
+		int contL = 0;
+		for (int i = 0; i < p.getNumRow(); i++) {
+			for (int j = 0; j < q.getNumCol(); j++) {
+				aux.setElement(l + 3 * contL, c + 3 * contC, p.getElement(i, 0) * q.getElement(0, j));
+				if (c == 2) {
+					c = 0;
+					if (l == 2) {
+						l = 0;
+					} else {
+						l += 1;
+					}
+				} else {
+					c += 1;
+				}
+			}
+			if (contC == 2) {
+				contC = 0;
+				if (contL == 2) {
+					contL = 0;
+				} else {
+					contL++;
+				}
+			} else {
+				contC++;
+			}
+		}
+		r.setTensor(aux);
+		return r;
+	}
 
 }
