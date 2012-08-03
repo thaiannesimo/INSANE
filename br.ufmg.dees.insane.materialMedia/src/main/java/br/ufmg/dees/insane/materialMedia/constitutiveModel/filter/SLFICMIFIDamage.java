@@ -179,15 +179,15 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
 		double curEQVStrain = (Double) cv.get(SLFICMIFIDamage.SCALAR_VALUE);
 		double curSDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.SDAMAGE);
 		double curTDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.TDAMAGE);
-		double prevSDAMAGE = (Double) previous.get(SLFICMIFIDamage.SDAMAGE);
+//		double prevSDAMAGE = (Double) previous.get(SLFICMIFIDamage.SDAMAGE);
 
-		double k0 = ((IFIMaterial) mat).getDamageLaw().getKappa0();
+//		double k0 = ((IFIMaterial) mat).getDamageLaw().getKappa0();
 		double kcur = (Double) cv.get(SLFICMIFIDamage.KAPPA);
-		double kprev = (Double) previous.get(SLFICMIFIDamage.KAPPA);
+//		double kprev = (Double) previous.get(SLFICMIFIDamage.KAPPA);
 
 		double f = curEQVStrain - kcur;
-		double kp = kcur - kprev;
-		double fp = f - ((Double) previous.get(SLFICMIFIDamage.LOADING_FUNCTION));
+//		double kp = kcur - kprev;
+//		double fp = f - ((Double) previous.get(SLFICMIFIDamage.LOADING_FUNCTION));
 
 //		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
 //			// Elastic behavior

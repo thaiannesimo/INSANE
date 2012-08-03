@@ -30,8 +30,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 /**
  * A class representing MicroplaneMaterial.
  *
- * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina
- * @since September 2007, last modified June 2008
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Anderson Renato Vobornik Wolenski
+ * @since September 2007, last modified August 2012
  */
 public abstract class MicroplaneMaterial extends Material {
 	
@@ -90,12 +90,16 @@ public abstract class MicroplaneMaterial extends Material {
 	/** Parameter that represents the ratio between the uniaxial compressive and tensile strength.*/
 	public static final String RATIO = "ratio";	
 
+	/** Parameter that represents the Evolution Damage Function.*/
+	private DamageLaw damageLaw; // Adicionado para possibilitar a generalização das Funções de Evolução de Dano.
+	
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt(IMatrix e) {
 		return this.getPt();        
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPs(IMatrix e) {
@@ -120,6 +124,41 @@ public abstract class MicroplaneMaterial extends Material {
 	 */
 	public double getEto() {
 		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	
+	/**
+	 * Return the DamageLaw.
+	 * @return damageLaw The Evolution Damage Function.
+	 */
+	public DamageLaw getDamageLaw() {
+		return damageLaw;
+	}
+
+	/**
+	 * Set the DamageLaw to damageLaw.
+	 * @param damageLaw The Evolution Damage Function
+	 */
+	public void setDamageLaw(DamageLaw damageLaw) {
+		this.damageLaw = damageLaw;
+	}
+	
+	/**
+	 * Return the Secant Damage.
+	 * @param eps strain.
+	 * @return damage
+	 */
+	public double getSecantDamage(double eps) {
+		return damageLaw.getSecantDamage(eps);
+	}
+	
+	/**
+	 * Return the Tangent Damage.
+	 * @param eps strain.
+	 * @return damage
+	 */
+	public double getTangentDamage(double eps) {
+		return damageLaw.getTangentDamage(eps);
 	}
 	
 }

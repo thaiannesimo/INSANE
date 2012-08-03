@@ -254,8 +254,8 @@ public abstract class ConstitutiveModel {
 	}
 
 	/**
-	 * Returns the number of previous variables of this ConstitutiveModel.
-	 * @return Returns the number of previous variables.
+	 * Returns the number of real variables of this ConstitutiveModel.
+	 * @return Returns the number of real variables.
 	 */
 	public abstract int getNumberOfVariables();
 

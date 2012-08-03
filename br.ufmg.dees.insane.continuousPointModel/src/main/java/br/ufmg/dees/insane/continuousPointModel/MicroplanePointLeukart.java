@@ -33,8 +33,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /** 
  * A class representing MicroplanePointModel.
- * @author Jamile Fuina
- * @since 15/04/2008
+ * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
+ * @since 15/04/2008, last modified August 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -128,6 +128,42 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		return null;
+	}
+	
+	
+	/** 
+	 * Returns the product between two volumetric projection tensors.
+	 * Unit test realized.
+	 * @return The fourth order volumetric tensor.
+	 */
+	public Tensor getVolumetricFourthOrderOperator() {
+		Tensor productVol = new Tensor(4);
+		productVol.setElement(0, 0, 1.0 / 9.0);   	productVol.setElement(3, 3, 1.0 / 9.0);    	productVol.setElement(6, 6, 1.0 / 9.0);
+		productVol.setElement(1, 1, 1.0 / 9.0);   	productVol.setElement(4, 4, 1.0 / 9.0);    	productVol.setElement(7, 7, 1.0 / 9.0);
+		productVol.setElement(2, 2, 1.0 / 9.0);   	productVol.setElement(5, 5, 1.0 / 9.0);    	productVol.setElement(8, 8, 1.0 / 9.0);
+		return productVol;
+	}
+	
+	
+	/** 
+	 * Returns product between two deviatoric projection tensors.
+	 * Unit test realized.
+	 * @param normal A vector representing the normal to microplane.
+	 * @return The fourth order deviatoric tensor.
+	 */
+	public Tensor getDeviatoricFourthOrderOperator(IVector normal) {
+		Tensor dev = new Tensor(3);
+		Tensor devT = new Tensor(3);
+		Tensor productDev = new Tensor(4);
+		Tensor n = new Tensor(1);
+		n.setElement(0, 0, normal.getElement(0));
+		n.setElement(1, 0, normal.getElement(1));
+		n.setElement(2, 0, normal.getElement(2));
+		Tensor iDev = dev.deviatoricIdentity();
+		dev = iDev.ijklDOTl(n);
+		devT = n.iDOTijkl(iDev);
+		productDev = devT.pijDOTpkl(dev);
+		return productDev;
 	}
 	
 }

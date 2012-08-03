@@ -59,6 +59,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLe
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMRMPlateSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFMMLeukartRamm;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankine;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankinePlaneStress;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
@@ -270,6 +271,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	public UnifiedConstitutiveModelFilter createFilter(String constModel) {
 		// SLFICM: Single Loading Function Isotropic Constitutive Model
 		// MLFOCM: Multiple Loading Function Orthotropic Constitutive Model
+		// SLFMM: Single Loading Function Microplane Model
 		UnifiedConstitutiveModelFilter filter = null;
 		if (constModel.equals("SLFICM_MazarsLemaitre")) {
 			filter = new SLFICMMazarsLemaitre();
@@ -373,10 +375,12 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if (constModel.equals("SLFOCM_Plasticity_VonMises")) {
 			filter = new SLFEPCMVonMises();
 			return filter;
+		} else if (constModel.equals("SLFMM_Leukart_Ramm")) {
+			filter = new SLFMMLeukartRamm();
+			return filter;
 		} else {
 			filter = null;
 		}
-
 		return null;
 	}
 
