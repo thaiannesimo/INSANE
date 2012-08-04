@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This abstract class represents the Equivalent Strain with a V-D Split.
- * @author Anderson Renato Vobornik Wolenski
+ * @author Anderson Renato Vobornik Wolenski, Samuel Silva Penna, Roque Pitangueira
  * @since 01/08/2012
  * @version 03/08/2012, last modified August 2012
  */

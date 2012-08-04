@@ -332,55 +332,7 @@ public class Tensor implements Serializable {
 	public Tensor ijkTransposeDOTi(Tensor m2) {
 		return m2.iDOTijk(this);
 	}
-
-	/**
-	 * Returns the scalar product of a second order tensor (this) with another one of second order, resulting in a zero order tensor.
-	 * @param m2 The second order tensor.
-	 * @return the zero order tensor.
-	 */
-	public Tensor ijDOTij(Tensor m2) {
-		double sum = 0.0;
-		for (int i = 0; i < 3; i++) {
-			for (int j = 0; j < 3; j++) {
-				sum = sum + this.getElement(i, j) * m2.getElement(i, j);
-			}
-		}
-		Tensor result = new Tensor(0);
-		result.setElement(0, 0, sum);
-		return result;
-	}
-
-	/**
-	 * Returns the scalar product of a third order tensor (this) with another one of second order, resulting in a first order tensor.
-	 * @param m2 The second order tensor.
-	 * @return the first order tensor.
-	 */
-	public Tensor ijkDOTij(Tensor m2) {
-		Tensor result = new Tensor(1);
-		Tensor aux1 = new Tensor(2);
-		for (int i = 0; i < 3; i++) {
-			for (int j = 0; j < 3; j++) {
-				aux1.setElement(i, j, this.getElement(i, j));
-			}
-		}
-		result.setElement(0, 0, aux1.ijDOTij(m2).getElement(0, 0));
-		aux1 = this.setZero(aux1);
-		for (int i = 0; i < 3; i++) {
-			for (int j = 0; j < 3; j++) {
-				aux1.setElement(i, j, this.getElement(i, j + 3));
-			}
-		}
-		result.setElement(1, 0, aux1.ijDOTij(m2).getElement(0, 0));
-		aux1 = this.setZero(aux1);
-		for (int i = 0; i < 3; i++) {
-			for (int j = 0; j < 3; j++) {
-				aux1.setElement(i, j, this.getElement(i, j + 6));
-			}
-		}
-		result.setElement(2, 0, aux1.ijDOTij(m2).getElement(0, 0));
-		return result;
-	}
-
+	
 	/**
 	 * Return the  order this tensor.
 	 * @return order the order this tensor.
@@ -1624,15 +1576,61 @@ public class Tensor implements Serializable {
 	 * @return The zero order tensor.
 	 */
 	public Tensor pDOTp(Tensor t1) {
-		Tensor tensor1 = new Tensor(1);
+		Tensor t0 = new Tensor(0);
 		for (int p = 1; p <= 3; p++) {
 			double value = 0.0;
 			for (int l = 1; l <= 3; l++) {
-				value +=  this.getValue(p) * tensor1.getValue(l);
+				value +=  this.getValue(p) * t0.getValue(l);
 			}
-			tensor1.setValue(p, value);
+			t0.setValue(value);
 		}
-		return tensor1;
+		return t0; // VERIFIED METHOD.
+	}
+
+	/**
+	 * Returns the contractions between a second order tensor with another second order tensor, resulting in a first order tensor.
+	 * Unit testing performed in this method. (Making test!!!! Equal the method ijDOTij)
+	 * @param t2 The second order tensor.
+	 * @return The first order tensor.
+	 */
+	public Tensor ijDOTji(Tensor t2) {
+		Tensor t0 = new Tensor(0);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double value = 0.0;
+				for (int m = 1; m <= 3; m++) {
+					for (int n = 1; n <= 3; n++) {
+						value +=  this.getValue(i, j) * t2.getValue(m, n);
+					}
+				}
+				t0.setValue(value);
+			}
+		}
+		return t0; // VERIFIED METHOD.
+	}
+	
+	/**
+	 * Returns the contractions between a third order tensor with another second order tensor, resulting in a first order tensor.
+	 * Unit testing performed in this method. (Making test!!!! Equal the method ijkDOTij)
+	 * @param t2 The second order tensor.
+	 * @return The first order tensor.
+	 */
+	public Tensor ijkDOTji(Tensor t2) {
+		Tensor t1 = new Tensor(1);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				for (int k = 1; k <= 3; k++) {
+					double value = 0.0;
+					for (int m = 1; m <= 3; m++) {
+						for (int n = 1; n <= 3; n++) {
+							value +=  this.getValue(i, j, k) * t2.getValue(m, n);
+						}
+					}
+					t1.setValue(k, value);
+				}
+			}
+		}
+		return t1; // VERIFIED METHOD.
 	}
 
 
@@ -1662,7 +1660,7 @@ public class Tensor implements Serializable {
 
 
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-	// The next method are duplicated.
+	// The next methods are duplicated.
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 	/**
@@ -1678,6 +1676,54 @@ public class Tensor implements Serializable {
 		ab.setZero();
 		ab.mul(a, b);	
 		return this.toTensor(ab);
+	}
+	
+	/**
+	 * Returns the scalar product of a second order tensor (this) with another one of second order, resulting in a zero order tensor.
+	 * @param m2 The second order tensor.
+	 * @return the zero order tensor.
+	 */
+	public Tensor ijDOTij(Tensor m2) {
+		double sum = 0.0;
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 3; j++) {
+				sum = sum + this.getElement(i, j) * m2.getElement(i, j);
+			}
+		}
+		Tensor result = new Tensor(0);
+		result.setElement(0, 0, sum);
+		return result;
+	}
+	
+	/**
+	 * Returns the scalar product of a third order tensor (this) with another one of second order, resulting in a first order tensor.
+	 * @param m2 The second order tensor.
+	 * @return the first order tensor.
+	 */
+	public Tensor ijkDOTij(Tensor m2) {
+		Tensor result = new Tensor(1);
+		Tensor aux1 = new Tensor(2);
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 3; j++) {
+				aux1.setElement(i, j, this.getElement(i, j));
+			}
+		}
+		result.setElement(0, 0, aux1.ijDOTij(m2).getElement(0, 0));
+		aux1 = this.setZero(aux1);
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 3; j++) {
+				aux1.setElement(i, j, this.getElement(i, j + 3));
+			}
+		}
+		result.setElement(1, 0, aux1.ijDOTij(m2).getElement(0, 0));
+		aux1 = this.setZero(aux1);
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 3; j++) {
+				aux1.setElement(i, j, this.getElement(i, j + 6));
+			}
+		}
+		result.setElement(2, 0, aux1.ijDOTij(m2).getElement(0, 0));
+		return result;
 	}
 
 	/**

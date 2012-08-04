@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This abstract class represents the Equivalent Strain.
- * @author Anderson Renato Vobornik Wolenski
+ * @author Anderson Renato Vobornik Wolenski, Samuel Silva Penna, Roque Pitangueira
  * @since 26/07/2012
  * @version 02/08/2012, last modified August 2012
  */

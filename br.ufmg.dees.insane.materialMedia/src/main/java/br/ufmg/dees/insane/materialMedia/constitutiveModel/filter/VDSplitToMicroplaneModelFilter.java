@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents a Microplane Constitutive Model Filter for V-D Split.
- * @author Anderson Renato Vobornik Wolenski
+ * @author Anderson Renato Vobornik Wolenski, Samuel Silva Penna, Roque Pitangueira
  * @since 19/07/2012
  * @version 03/08/2012, last modified August 2012
  */
@@ -53,7 +53,7 @@ public abstract class VDSplitToMicroplaneModelFilter extends MicroplaneConstitut
 	/** {@inheritDoc} */
 	public Tensor getVolumetricStrain(Tensor strainTensor, ContinuousPointModel cpm) throws Exception{
 		Tensor vol = ((MicroplanePointLeukart) cpm).getVolInternalVariableOperator();
-		Tensor eV = vol.ijDOTij(strainTensor);
+		Tensor eV = vol.ijDOTji(strainTensor);
 		return eV;
 	}
 	
@@ -62,7 +62,7 @@ public abstract class VDSplitToMicroplaneModelFilter extends MicroplaneConstitut
 	public Tensor getDeviatoricStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv) throws Exception{
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) cv.get(SLFMMLeukartRamm.MICROPLANE);
 		Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator(mp.getNormal());		
-		Tensor eD = dev.ijkDOTij(strainTensor);
+		Tensor eD = dev.ijkDOTji(strainTensor);
 		return eD;
 	}
 

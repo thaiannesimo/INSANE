@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents the Simo's and Ju's Equivalent Strain.
- * @author Anderson Renato Vobornik Wolenski
+ * @author Anderson Renato Vobornik Wolenski, Samuel Silva Penna, Roque Pitangueira
  * @since 26/07/2012
  * @version 03/08/2012, last modified August 2012
  */
@@ -42,7 +42,8 @@ public class SimoJuEquivalentStrain extends VDSplitEqvStrain implements Serializ
 
 	private static final long serialVersionUID = 1L;
 
-	
+	// Alterar todos getElement para getValue.
+
 	/** 
 	 * Constructs one null SimoJuEquivalentStrain for Constitutive Model based in Equivalent Strains.
 	 */
@@ -78,7 +79,7 @@ public class SimoJuEquivalentStrain extends VDSplitEqvStrain implements Serializ
 
 		double kMIC = ((Leukart) mat).getEvo();
 
-		double eV = splitTensor.getValue(1, 1) +splitTensor.getValue(2, 2) + splitTensor.getValue(3, 3);
+		double eV = splitTensor.getValue(1, 1) + splitTensor.getValue(2, 2) + splitTensor.getValue(3, 3);
 
 		double aux0 = (3 * kMIC * eV);
 
@@ -106,7 +107,7 @@ public class SimoJuEquivalentStrain extends VDSplitEqvStrain implements Serializ
 
 		double aux2 = aux0 / aux1;
 
-		return (Double) aux2;  // Implementing Unit Test
+		return (Double) aux2;
 	}
 
 }

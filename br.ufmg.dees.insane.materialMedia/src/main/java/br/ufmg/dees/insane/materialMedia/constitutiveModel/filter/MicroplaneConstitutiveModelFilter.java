@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 
 /**
  * This class represents a Microplane Constitutive Model Filter.
- * @author Anderson Renato Vobornik Wolenski
+ * @author Anderson Renato Vobornik Wolenski, Samuel Silva Penna, Roque Pitangueira
  * @since 19/07/2012
  * @version 03/08/2012, last modified August 2012
  */
@@ -69,24 +69,5 @@ public class MicroplaneConstitutiveModelFilter extends UnifiedConstitutiveModelF
 			throw new Exception("Error MaterialNotValid: " + e.getLocalizedMessage());
 		}
 	}
-	
-//	/** 
-//	 * Checks the AnalysisModel and Material of the constitutiveModel owner, and throws the exception, if necessary.
-//	 * @param am The AnalysisModel to check.
-//	 * @param mat The Material to check.
-//	 * @throws Exception - An exception to the not valid materials
-//	 */
-//	public void check(AnalysisModel am, Material mat) throws Exception {
-//		try {
-//			this.check(am);
-//			this.check(mat);
-//		} catch (AnalysisModelNotValid e) {
-//			e.printStackTrace();
-//			throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
-//		} catch (MaterialNotValid e) {
-//			e.printStackTrace();
-//			throw new Exception("Error MaterialNotValid: " + e.getLocalizedMessage());
-//		}
-//	}
-	
+		
 }
