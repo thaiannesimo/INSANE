@@ -62,7 +62,7 @@ import java.io.Serializable;
  *
  * @author Jamile Fuina, Samuel Penna, Anderson Renato Vobornik Wolenski
  * @since 22/04/2008
- * @version 20/07/2012, last modified August 2012
+ * @version 04/08/2012, last modified August 2012
  */                                                                                                                   
 public class Tensor implements Serializable {
 

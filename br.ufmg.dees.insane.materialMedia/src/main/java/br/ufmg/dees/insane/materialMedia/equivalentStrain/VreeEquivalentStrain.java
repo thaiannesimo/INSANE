@@ -36,13 +36,11 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This class represents the de Vree's Equivalent Strain.
  * @author Anderson Renato Vobornik Wolenski, Samuel Silva Penna, Roque Pitangueira
  * @since 02/08/2012
- * @version 03/08/2012, last modified August 2012
+ * @version 04/08/2012, last modified August 2012
  */
 public class VreeEquivalentStrain extends VDSplitEqvStrain implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-
-	// Alterar todos getElement para getValue.
 	
 	/** 
 	 * Constructs one null VreeEquivalentStrain for Constitutive Model based in Equivalent Strains.
@@ -66,7 +64,7 @@ public class VreeEquivalentStrain extends VDSplitEqvStrain implements Serializab
 		eD.setValue(3, splitTensor.getValue(2, 3) + splitTensor.getValue(3, 2));
 		
 		Tensor aux2 = (eD.pDOTp(eD));
-		double aux3 = (1.5 * k2 * aux2.getElement(0, 0));
+		double aux3 = (1.5 * k2 * aux2.getValue());
 		double aux4 = aux0 * Math.sqrt(aux1 + aux3);
 		return (Double) aux4; // Implementing Unit Test
 	}
@@ -85,16 +83,16 @@ public class VreeEquivalentStrain extends VDSplitEqvStrain implements Serializab
 		eD.setValue(3, splitTensor.getValue(2, 3) + splitTensor.getValue(3, 2));
 		Tensor tEd = (eD.pDOTp(eD));
 		
-		double aux0 = 3.0 * k0k1 * (k2 * tEd.getElement(0, 0) + 12 * k0k1 * k0k1 * eV * eV);
+		double aux0 = 3.0 * k0k1 * (k2 * tEd.getValue() + 12 * k0k1 * k0k1 * eV * eV);
 		double aux1 = (4.0 * k0k1 * k0k1 * eV * eV);
-		double aux2 = (1.5 * k2 * tEd.getElement(0, 0));
+		double aux2 = (1.5 * k2 * tEd.getValue());
 		double aux3 =  aux0 / Math.sqrt(aux1 + aux2);	
 		return (Double) aux3;  // Implementing Unit Test
 	}
 
 
 	/** {@inheritDoc} */
-	public double getDerEqvStrainEd(Tensor splitTensor, Material mat) {
+	public Tensor getDerEqvStrainEd(Tensor splitTensor, Material mat) {
 		double k0k1 = ((Leukart) mat).getK0K1();
 		double k2 = ((Leukart) mat).getK2();
 
@@ -105,10 +103,10 @@ public class VreeEquivalentStrain extends VDSplitEqvStrain implements Serializab
 		eD.setValue(2, splitTensor.getValue(1, 3) + splitTensor.getValue(3, 1));
 		eD.setValue(3, splitTensor.getValue(2, 3) + splitTensor.getValue(3, 2));
 		
-		double aux0 = (9.0 * k2 * k0k1 * eD.getElement(0, 0) * eV);	
+		Tensor aux0 = eD.scale2(9.0 * k2 * k0k1 * eV);
 		double aux1 = (2.0 / (3.0 * k0k1 * eV)) * this.getEquivalentStrain(splitTensor, mat);
-		double aux2 = aux0 / aux1;
-		return (Double) aux2;  // Implementing Unit Test
+		Tensor aux2 = aux0.scale2(1/aux1);
+		return (Tensor) aux2;  // Implementing Unit Test
 	}
 
 }

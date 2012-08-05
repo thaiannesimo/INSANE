@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This abstract class represents the Equivalent Strain with a V-D Split.
  * @author Anderson Renato Vobornik Wolenski, Samuel Silva Penna, Roque Pitangueira
  * @since 01/08/2012
- * @version 03/08/2012, last modified August 2012
+ * @version 04/08/2012, last modified August 2012
  */
 public abstract class VDSplitEqvStrain extends EquivalentStrain implements Serializable {
 
@@ -62,6 +62,6 @@ public abstract class VDSplitEqvStrain extends EquivalentStrain implements Seria
 	 * @param mat The material.
 	 * @return The derived of Equivalent Strain in relation the Ed.
 	 */
-	public abstract double getDerEqvStrainEd(Tensor splitTensor, Material mat);
+	public abstract Tensor getDerEqvStrainEd(Tensor splitTensor, Material mat);
 
 }

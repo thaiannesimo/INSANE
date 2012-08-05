@@ -101,7 +101,7 @@ public class SLFICMDeVree extends IsotropicConstitutiveModelFilter implements Se
 	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor h = new Tensor(0);
 		double dwdk = ((Double) cv.get(SLFICMDeVree.TDAMAGE));
-		h.setElement(0, 0, dwdk);
+		h.setElement(0, 0, dwdk); // USING setValue.
 		return h;
 	}
 
