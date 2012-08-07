@@ -364,6 +364,7 @@ import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
+import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.solution.step.ToleranceControl;
 import br.ufmg.dees.insane.util.eigenvalueSolver.InverseIteration;
@@ -725,6 +726,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					step = new OrthogonalResidueStandardNewtonRaphson();
 				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeStandardNewtonRaphson")) {
 					step = new MfreeStandardNewtonRaphson();
+				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonMls")) {
+					step = new StandardNewtonRaphsonMls();
 				} else {
 					throw new Exception("Invalid Step Class");
 				}

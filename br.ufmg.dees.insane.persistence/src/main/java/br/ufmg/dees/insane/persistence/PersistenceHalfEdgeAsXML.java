@@ -373,6 +373,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 					heModel.setValue("Step", "OrthogonalResidueStandardNewtonRaphson");
 				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeStandardNewtonRaphson")) {
 					heModel.setValue("Step", "MfreeStandardNewtonRaphson");
+				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonMls")) {
+					heModel.setValue("Step", "StandardNewtonRaphsonMls");
 				} else {
 					throw new Exception("Invalid Step Class");
 				}

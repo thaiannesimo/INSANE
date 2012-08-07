@@ -125,15 +125,15 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		IVector permutation = new IVector(this.cuu.getNumRow());
 		this.cuu.lud(lu, permutation);
 		
-		if (assembler instanceof MfreeAssembler) {
+//		if (assembler instanceof MfreeAssembler) {
 			dxpMfree = sel.croutSolver(this.cuu, p, lu, permutation);
 			dxp = ((MfreeAssembler) assembler).getXuFromMLS(dxpMfree);
 			dxqMfree = sel.croutSolver(this.cuu, q, lu, permutation);
 			dxq = ((MfreeAssembler) assembler).getXuFromMLS(dxqMfree);
-		} else {
-			dxp = sel.croutSolver(this.cuu, p, lu, permutation);
-			dxq = sel.croutSolver(this.cuu, q, lu, permutation);
-		}
+//		} else {
+//			dxp = sel.croutSolver(this.cuu, p, lu, permutation);
+//			dxq = sel.croutSolver(this.cuu, q, lu, permutation);
+//		}
 	}
 	
 	/** {@inheritDoc} */
@@ -146,15 +146,16 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		aux2.scale(lambda, dxp);
 		dx.add(aux2, dxq);
 		x.add(x, dx);
-		if (assembler instanceof MfreeAssembler) {
+//		if (assembler instanceof MfreeAssembler) {
 			IVector aux3 = new IVector(numEq);
 			aux3.scale(lambda, dxpMfree);
 			dxMfree.add(aux3, dxqMfree);
 			xMfree.add(xMfree, dxMfree);
 			assembler.setXu(xMfree);
-		} else {
-			assembler.setXu(x);
-		}
+			((MfreeAssembler) assembler).setXu2(x);
+//		} else {
+//			assembler.setXu(x);
+//		}
 	}
 
 	/** {@inheritDoc} */
@@ -169,9 +170,9 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		if (convType == FORCE) {
 			convResult = conv.checkConvergence(q, r);
 		} else if (convType == DISPLACEMENT) {
-			convResult = conv.checkConvergence(dx, x);
+			convResult = conv.checkConvergence(dx, assembler.getXu());
 		} else if (convType == BOTH) {
-			convResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, x);
+			convResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, assembler.getXu());
 		}
 
 		this.currentError = conv.getError();
@@ -497,13 +498,11 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 		this.r = new IVector(numEq);
 		this.f = new IVector(numEq);
 		this.q = new IVector(numEq);
-		if (assembler instanceof MfreeAssembler) {
-			this.dxqMfree = new IVector(numEq);
-			this.dxpMfree = new IVector(numEq);
-			this.dxMfree = new IVector(numEq);
-			this.xMfree = ((MfreeAssembler) this.assembler).getMfreeXu();
-			this.initialXMfree = this.xMfree;
-		}
+		this.dxqMfree = new IVector(numEq);
+		this.dxpMfree = new IVector(numEq);
+		this.dxMfree = new IVector(numEq);
+		this.xMfree = ((MfreeAssembler) this.assembler).getMfreeXu();
+		this.initialXMfree = this.xMfree;
 		this.x = this.assembler.getXu();
 		this.initialX = this.x;
 
@@ -546,9 +545,7 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 			} else {
 				this.initialLoadFactor = this.loadFactorTotal;
 				this.initialX = this.x;
-				if (assembler instanceof MfreeAssembler) {
-					this.initialXMfree = this.xMfree;
-				}
+				this.initialXMfree = this.xMfree;	
 				return;
 			}
 		}

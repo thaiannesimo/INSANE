@@ -459,6 +459,27 @@ public class MfreeAssembler extends FemAssembler {
 		return (pdv);
 	}
 
+	public void setXu2(IVector xu) {
+
+//		IVector u = this.getXuFromMLS(xu);
+		MfreeNode node;
+		Iterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().iterator();
+		while (nodes.hasNext()) {
+			node = nodes.next();
+			for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+				if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
+//					node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i, u.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+//					node.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i, xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+					node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).setPointValueAsDouble(i, xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+				} else {
+//					node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i, 0.0);
+//					node.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i, 0.0);
+					node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).setPointValueAsDouble(i, 0.0);
+				}
+			}
+		}
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public void setXu(IVector xu) {
@@ -472,9 +493,11 @@ public class MfreeAssembler extends FemAssembler {
 				if (node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) > 0) {
 					node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i, u.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
 					node.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i, xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
+					node.getNodeValues(Node.DERIVED_STATE_VARIABLE).setPointValueAsDouble(i, xu.getElement(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i) - 1));
 				} else {
 					node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(i, 0.0);
 					node.getNodeValues(MfreeNode.MLS_PARAMETERS).setPointValueAsDouble(i, 0.0);
+					node.getNodeValues(Node.DERIVED_STATE_VARIABLE).setPointValueAsDouble(i, 0.0);
 				}
 			}
 		}
@@ -1210,5 +1233,21 @@ public class MfreeAssembler extends FemAssembler {
 		}
 		return (kr);
 	}
+
+	/** {@inheritDoc} */
 	
+	public void setIterationEnd() {
+		ListIterator<Element> elements = ((MfreeModel) getModel()).getElementsList().listIterator();
+		((MfreeModel) getModel()).getMfreeElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+			element.setIterationEnd();
+		}
+		
+		elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
+		while (elements.hasNext()) {
+			Element element = elements.next();
+			element.setIterationEnd();
+		}
+	}
 }
