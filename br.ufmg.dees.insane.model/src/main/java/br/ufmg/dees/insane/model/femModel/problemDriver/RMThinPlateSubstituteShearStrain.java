@@ -59,9 +59,7 @@ public class RMThinPlateSubstituteShearStrain extends Parametric {
 	public IMatrix getC(Element e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		stiffnessMatrix.setZero();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalStiffnessMatrix.setZero();
 		ListIterator<Degeneration> gns = ((ParametricElement) e).getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();    
@@ -107,7 +105,6 @@ public class RMThinPlateSubstituteShearStrain extends Parametric {
 	 */
 	private IMatrix c(Shape shp, IMatrix sp, IMatrix cn) {
 		IMatrix c = new IMatrix(2 * sp.getNumRow(), 2 * sp.getNumRow());
-		c.setZero();
 		IMatrix jacobian = new IMatrix(2, 2);
 		double [] samplingPoint = new double[2];
 		int k = 0;
@@ -124,7 +121,6 @@ public class RMThinPlateSubstituteShearStrain extends Parametric {
 			}
 			k = k + 2;
 		}
-
 		return c;
 	}
 
@@ -138,7 +134,6 @@ public class RMThinPlateSubstituteShearStrain extends Parametric {
 	 */
 	private IMatrix bc(AnalysisModel am, Shape shp, IMatrix sp, IMatrix cn) {
 		IMatrix bc = new IMatrix(2 * sp.getNumRow(), cn.getNumRow() * 3);
-		bc.setZero();
 		double [] samplingPoint = new double[2];
 		int k = 0;
 		for (int i = 0; i < sp.getNumRow(); i++) {
@@ -153,7 +148,6 @@ public class RMThinPlateSubstituteShearStrain extends Parametric {
 			}
 			k = k + 2;
 		}
-
 		return bc;
 	}
 
@@ -164,8 +158,6 @@ public class RMThinPlateSubstituteShearStrain extends Parametric {
 	 */
 	private IMatrix getInternalVariableOperatorShear(IMatrix b) {
 		IMatrix bShear = new IMatrix(2, b.getNumCol());
-		bShear.setZero();
-
 		for (int i = 0; i < b.getNumCol(); i++) {
 			bShear.setElement(0, i, b.getElement(3, i));
 			bShear.setElement(1, i, b.getElement(4, i));
@@ -183,19 +175,15 @@ public class RMThinPlateSubstituteShearStrain extends Parametric {
 	 */
 	private IMatrix getSubstituteMatrix(IMatrix j, IMatrix apt, IMatrix c, IMatrix bc) {
 		IMatrix bc1 = new IMatrix(2, bc.getNumCol());
-		bc1.setZero();
 		IMatrix aux1 = new IMatrix(2, apt.getNumCol());
-		aux1.setZero();
 		IMatrix aux2 = new IMatrix(2, c.getNumCol());
-		aux2.setZero();
 		IMatrix invJ = new IMatrix(j.getNumRow(), j.getNumCol());
-		invJ.setZero();
 
 		invJ = j.pseudoInverse();
 		aux1.mul(invJ, apt);
 		aux2.mul(aux1, c);
 		bc1.mul(aux2, bc);
-
+		
 		return bc1;
 	}
 
@@ -207,7 +195,6 @@ public class RMThinPlateSubstituteShearStrain extends Parametric {
 	 */
 	private IMatrix modifyInternalVariableOperator(IMatrix b, IMatrix bs) {
 		IMatrix b1 = new IMatrix(b.getNumRow(), b.getNumCol());
-		b1.setZero();
 		for (int i = 0; i < b.getNumCol(); i++) {
 			b1.setElement(0, i, b.getElement(0, i));
 			b1.setElement(1, i, b.getElement(1, i));

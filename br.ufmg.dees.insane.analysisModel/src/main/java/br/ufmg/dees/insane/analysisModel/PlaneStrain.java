@@ -58,7 +58,6 @@ public class PlaneStrain extends Plane implements Serializable {
 	@Override
 	public IMatrix getCompliance(IMatrix e) {
 		IMatrix c = new IMatrix(4, 4);
-		c.setZero();
 
 		double ex = e.getElement(0, 0);
 		double vxy = e.getElement(0, 1);
@@ -250,10 +249,10 @@ public class PlaneStrain extends Plane implements Serializable {
 	@Override
 	public IMatrix getStrainTransformationMatrix(double angle) {
 
-		// [ c*c s*s s*c 0.0 ]
+		// 				  [ c*c s*s s*c 0.0 ]
 		// eigenvectors = [ s*s c*c -s*c 0.0 ]
-		// [ -2*s*c 2*s*c c*c-s*s 0.0 ]
-		// [ 0.0 0.0 0.0 1.0 ]
+		// 				  [ -2*s*c 2*s*c c*c-s*s 0.0 ]
+		// 				  [ 0.0 0.0 0.0 1.0 ]
 
 		double c = Math.cos(angle);
 		double s = Math.sin(angle);
@@ -266,7 +265,6 @@ public class PlaneStrain extends Plane implements Serializable {
 		}
 
 		IMatrix te = new IMatrix(4, 4);
-		te.setZero();
 		te.setElement(0, 0, c * c);
 		te.setElement(0, 1, s * s);
 		te.setElement(0, 2, s * c);
@@ -297,7 +295,6 @@ public class PlaneStrain extends Plane implements Serializable {
 		// [ l3*l3 m3*m3 l3*m3 n3*n3 ]
 
 		IMatrix te = new IMatrix(4, 4);
-		te.setZero();
 		te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
 		te.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
 		te.setElement(0, 3, eigenVectors.getElement(0, 2) * eigenVectors.getElement(0, 2));
@@ -325,7 +322,6 @@ public class PlaneStrain extends Plane implements Serializable {
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix s = new IMatrix(4, 4);
-		s.setZero();
 
 		s.setElement(0, 0, tensor.getElement(0, 0));
 		s.setElement(0, 1, tensor.getElement(1, 1));
@@ -383,7 +379,6 @@ public class PlaneStrain extends Plane implements Serializable {
 	@Override
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(0, 1, a.getElement(2) / 2.0);
 		tensor.setElement(1, 1, a.getElement(1));
@@ -407,7 +402,6 @@ public class PlaneStrain extends Plane implements Serializable {
 	@Override
 	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(0, 1, a.getElement(2));
 		tensor.setElement(1, 1, a.getElement(1));
@@ -464,7 +458,6 @@ public class PlaneStrain extends Plane implements Serializable {
 	@Override
 	public IMatrix expandMatrix(IMatrix a) {
 		IMatrix tensor = new IMatrix(6, 6);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0, 0));
 		tensor.setElement(0, 1, a.getElement(0, 1));
 		tensor.setElement(0, 3, a.getElement(0, 2));
@@ -488,7 +481,6 @@ public class PlaneStrain extends Plane implements Serializable {
 	@Override
 	public IMatrix reducedMatrix(IMatrix a) {
 		IMatrix tensor = new IMatrix(4, 4);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0, 0));
 		tensor.setElement(0, 1, a.getElement(0, 1));
 		tensor.setElement(1, 0, a.getElement(1, 0));
@@ -512,7 +504,6 @@ public class PlaneStrain extends Plane implements Serializable {
 	@Override
 	public IMatrix expandDualInternalVariablesOperator(IMatrix a) {
 		IMatrix tensor = new IMatrix(6, 6);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0, 0));
 		tensor.setElement(0, 1, a.getElement(0, 1));
 		tensor.setElement(1, 0, a.getElement(1, 0));
@@ -530,7 +521,6 @@ public class PlaneStrain extends Plane implements Serializable {
 	@Override
 	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
 		IMatrix tensor = new IMatrix(4, 4);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0, 0));
 		tensor.setElement(0, 1, a.getElement(0, 1));
 		tensor.setElement(1, 0, a.getElement(1, 0));
@@ -679,8 +669,6 @@ public class PlaneStrain extends Plane implements Serializable {
 		int nNos = d.getNumCol();
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix b = new IMatrix(4, 2 * nNos);
-		dG.setZero();
-		b.setZero();
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(j1, d);
 		for (int i = 0; i < nNos; i++) {
@@ -714,8 +702,6 @@ public class PlaneStrain extends Plane implements Serializable {
 		int nNos = d.getNumCol();
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix b = new IMatrix(4, 2 * nNos);
-		dG.setZero();
-		b.setZero();
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(j1, d);
 

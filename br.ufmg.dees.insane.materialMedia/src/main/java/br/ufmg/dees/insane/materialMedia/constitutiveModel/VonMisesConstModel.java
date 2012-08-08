@@ -77,13 +77,9 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
 		double seq = Math.sqrt(3.0 * j2);
 		double seq3 = seq * seq * seq;
 		IMatrix a = new IMatrix(6, 6);
-		a.setZero();
 		IMatrix b = new IMatrix(am.getNumberOfDualInternalVariables(), am.getNumberOfDualInternalVariables());
-		b.setZero();
 		IMatrix h = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)), ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
-		h.setZero();
 		IMatrix t = new IMatrix(3, 3);
-		t.setZero();
 		t = am.getDualInternalVariablesTensor(s, mat.getPt());
 		a.setElement(0, 0, -Math.pow(2.0 * t.getElement(0, 0) - t.getElement(1, 1) - t.getElement(2, 2), 2.0) / (4.0 * seq3) + 1.0 / seq);
 		a.setElement(1, 0, -(2.0 * t.getElement(0, 0) - t.getElement(1, 1) - t.getElement(2, 2)) * (2.0 * t.getElement(1, 1) - t.getElement(0, 0) - t.getElement(2, 2)) / (4.0 * seq3) - 1.0 / (2.0 * seq));
@@ -208,7 +204,6 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
 	public IMatrix plasticModuli(IVector alpha, Material mat, HashMap<Object, Object> hm) {
 		if (this.getNumInternalVar(mat) == 0) {
 			IMatrix d = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)), ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
-			d.setZero();
 			return d;
 		}
 		double h = mat.getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue();

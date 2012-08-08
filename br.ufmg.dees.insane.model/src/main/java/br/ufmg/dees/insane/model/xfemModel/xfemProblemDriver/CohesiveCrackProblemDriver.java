@@ -132,9 +132,7 @@ public class CohesiveCrackProblemDriver extends
 		if(e.wasUpdated() && !e.isEnriched()){
 			int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 			IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-			stiffnessMatrix.setZero();
 			IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-			finalStiffnessMatrix.setZero();
 			List<Degeneration> dgs = ((ParametricElement)e).getDegenerations();
 			int lastPosition = ((ParametricElement)e).getDegenerations().size() - 1;
 			List<Degeneration> dgns2D = new ArrayList<Degeneration>();
@@ -176,9 +174,7 @@ public class CohesiveCrackProblemDriver extends
 	public IMatrix getEnrichedIncrementalC(XFEMElement e) throws Exception{
 		int numberOfDegreesOfFreedom = e.getNumberOfStandardDOFs() + e.getNumberOfEnrichedDOFs();
 		IMatrix enrStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
-		enrStiffnessMatrix.setZero();
 	    IMatrix enrFinalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
-	    enrFinalStiffnessMatrix.setZero();
 	    List<Degeneration> dgs = ((ParametricElement)e).getDegenerations();
 		int lastPosition = ((ParametricElement)e).getDegenerations().size() - 1;
 		List<Degeneration> dgns2D = new ArrayList<Degeneration>();
@@ -284,7 +280,6 @@ public class CohesiveCrackProblemDriver extends
 			
 			int nbOfEnrDOFs = e.getNumberOfEnrichedDOFs();
 			IMatrix cohesiveCrackGlobalStiffnessMatrix = new IMatrix(nbOfEnrDOFs,nbOfEnrDOFs);
-			cohesiveCrackGlobalStiffnessMatrix.setZero();
 			ListIterator<Degeneration> gns1D = dgns1D.listIterator();
 			while(gns1D.hasNext()){
 				Degeneration degeneration = (Degeneration) gns1D.next();				

@@ -215,7 +215,6 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 		previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
 
 		IMatrix e1 = new IMatrix(3, 3);
-		e1.setZero();
 		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((ExponentialDamage) mat).getDamageS(0.0));
 		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((ExponentialDamage) mat).getDamageT(0.0));
 

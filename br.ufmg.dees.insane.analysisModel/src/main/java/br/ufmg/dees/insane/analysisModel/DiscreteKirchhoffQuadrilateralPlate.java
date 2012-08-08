@@ -210,7 +210,6 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
 	@Override
 	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(3, 12);
-		matrixN.setZero();
 		int cont = 0;
 		for (int i = 0; i < 7; i = i + 2) {
 			matrixN.setElement(0, i + cont, n.getElement(i));
@@ -226,7 +225,6 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 		
 		IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
-		jacobian.setZero();
 		IMatrix cNmod = new IMatrix(8, 2);
 		cNmod.setElement(0, 0, cN.getElement(0, 0));
 		cNmod.setElement(0, 1, cN.getElement(0, 1));
@@ -259,7 +257,6 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
 	private IMatrix getJacobianMatrix(IMatrix dl, IMatrix cN) {
 		
 		IMatrix jac = new IMatrix(this.getDominion(), this.getDominion());
-		jac.setZero();
 		IMatrix cNmod = new IMatrix(8, 2);
 		cNmod.setElement(0, 0, cN.getElement(0, 0));
 		cNmod.setElement(0, 1, cN.getElement(0, 1));
@@ -377,7 +374,6 @@ public class DiscreteKirchhoffQuadrilateralPlate extends KirchhoffPlate implemen
 	@Override
 	public IMatrix getGeometricOperator(IVector n1) {
 		IMatrix n = new IMatrix(3, 12);
-		n.setZero();
 		for (int i = 0; i < 4; i++) {
 			n.setElement(0, i * 3, n1.getElement(i));
 			n.setElement(1, (i * 3) + 1, n1.getElement(i));

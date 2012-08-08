@@ -64,8 +64,6 @@ public class Solid extends AnalysisModel implements Serializable {
 		IMatrix invertJacobian;
 		IMatrix dG = new IMatrix(3, d.getNumCol());
 		IMatrix b = new IMatrix(6, (3 * nNos));
-		dG.setZero();
-		b.setZero();
 
 		invertJacobian = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(invertJacobian, d);
@@ -92,8 +90,6 @@ public class Solid extends AnalysisModel implements Serializable {
 		IMatrix invertJacobian;
 		IMatrix dG = new IMatrix(3, d.getNumCol());
 		IMatrix b = new IMatrix(6, (3 * nNos));
-		dG.setZero();
-		b.setZero();
 
 		invertJacobian = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(invertJacobian, d);
@@ -130,7 +126,6 @@ public class Solid extends AnalysisModel implements Serializable {
 	@Override
 	public IMatrix getCompliance(IMatrix e) {
 		IMatrix c = new IMatrix(6, 6);
-		c.setZero();
 
 		double ex  = e.getElement(0, 0);
 		double vxy = e.getElement(0, 1);
@@ -224,7 +219,6 @@ public class Solid extends AnalysisModel implements Serializable {
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(6, 6);
-		d.setZero();
 
 		double ex  = e.getElement(0, 0);
 		double vxy = e.getElement(0, 1);
@@ -335,7 +329,6 @@ public class Solid extends AnalysisModel implements Serializable {
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix s = new IMatrix(6, 6);
-		s.setZero();
 		
 		s.setElement(0, 0, tensor.getElement(0, 0));
 		s.setElement(0, 1, tensor.getElement(1, 1));
@@ -387,8 +380,6 @@ public class Solid extends AnalysisModel implements Serializable {
 	@Override
 	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(3, (3 * (n.getSize())));
-		matrixN.setZero();
-
 		for (int i = 0; i < (n.getSize()); i++) {
 			for (int j = 0; j < 3; j++) {
 				matrixN.setElement(j, (3 * i) + j, (n.getElement(i)));
@@ -429,9 +420,7 @@ public class Solid extends AnalysisModel implements Serializable {
 	@Override
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN)	{
 		IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
-		jacobian.setZero();
 		jacobian.mul(dl, cN);
-
 		return jacobian.determinantLU();
 	}
 
@@ -443,9 +432,7 @@ public class Solid extends AnalysisModel implements Serializable {
 	 */
 	public IMatrix getJacobian(IMatrix dl, IMatrix cN)	{
 		IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
-		jacobian.setZero();
 		jacobian.mul(dl, cN);
-
 		return jacobian;
 	}
 
@@ -456,7 +443,6 @@ public class Solid extends AnalysisModel implements Serializable {
 	 */
 	protected IMatrix invertJacobian(IMatrix a)	{
 		IMatrix b = new IMatrix(3, 3);
-		b.setZero();
 
 		b.setElement(0, 0, (((a.getElement(1, 1)) * (a.getElement(2, 2))) - ((a.getElement(1, 2)) * (a.getElement(2, 1)))));
 		b.setElement(0, 1, (-1) * (((a.getElement(1, 0)) * (a.getElement(2, 2))) - ((a.getElement(1, 2)) * (a.getElement(2, 0)))));
@@ -496,7 +482,6 @@ public class Solid extends AnalysisModel implements Serializable {
 	@Override
 	public IMatrix getGeometricOperator(IVector n) { 
 		IMatrix matrixN = new IMatrix(3, (3 * (n.getSize())));
-		matrixN.setZero();
 		for (int i = 0; i < (n.getSize()); i++) {
 			for (int j = 0; j < 3; j++) {
 				matrixN.setElement(j, ((3 * i) + j), (n.getElement(i)));
@@ -655,7 +640,6 @@ public class Solid extends AnalysisModel implements Serializable {
 		//				   [ 2*l2*l3	  2*m2*m3	   2*n2*n3		l2*m3+l3*m2		n2*l3+n3*l2		m2*n3+m3*n2 ]
 		
 		IMatrix te = new IMatrix(6, 6);
-		te.setZero();
 		te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
 		te.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
 		te.setElement(0, 2, eigenVectors.getElement(0, 2) * eigenVectors.getElement(0, 2));
@@ -713,7 +697,6 @@ public class Solid extends AnalysisModel implements Serializable {
 	@Override
 	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix r = new IMatrix(3, 3);
-		r.setZero();
 		return r;
 	}
 
@@ -993,9 +976,6 @@ public class Solid extends AnalysisModel implements Serializable {
 		IMatrix dG = new IMatrix(3, d.getNumCol());
 		IMatrix b = new IMatrix(9, (3 * nNos));
 		IMatrix bTilde = new IMatrix(3, 3 * nNos - 2);
-		dG.setZero();
-		b.setZero();
-		bTilde.setZero();
 
 		invertJacobian = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(invertJacobian, d);
@@ -1026,8 +1006,6 @@ public class Solid extends AnalysisModel implements Serializable {
 		
 		IMatrix mat = new IMatrix(9, 9);
 		IMatrix matTilde = new IMatrix(3, 3);
-		mat.setZero();
-		matTilde.setZero();
 		
 		matTilde.setElement(0, 0, a.getElement(0));
 		matTilde.setElement(0, 1, a.getElement(3));
@@ -1116,6 +1094,5 @@ public class Solid extends AnalysisModel implements Serializable {
 		IVector principalStress = sel.cardanMethod(a, b, c);
 		return principalStress;
 	}
-	
 	
 }

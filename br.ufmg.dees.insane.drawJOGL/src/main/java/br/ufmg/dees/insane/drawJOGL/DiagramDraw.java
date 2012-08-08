@@ -29,9 +29,7 @@ import java.awt.Color;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Shape;
-import java.text.NumberFormat;
 import java.util.ArrayList;
-import java.util.Locale;
 
 import javax.media.opengl.GL;
 
@@ -39,8 +37,6 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-
-import com.sun.opengl.util.GLUT;
 
 /**
  * This class makes a load line draw.
@@ -52,7 +48,6 @@ public class DiagramDraw extends Draw {
 	private Color color = Color.red;
 	private ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 	private IPoint3d vi;
-	private GLUT glut = new GLUT();
 	
 	/**
 	 * Return the IPoint3d.
@@ -129,19 +124,7 @@ public class DiagramDraw extends Draw {
 			gl.glEnd();
 			gl.glFlush();
 		}
-		
-//		for (int i = 0; i < points.size(); i=i+4) {
-//			IPoint3d p = toGlobal(points.get(i));
-//			gl.glVertex3d(p.getX(), p.getY(), p.getZ());
-//			NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-//			numberFormat.setMaximumFractionDigits(3);
-//			
-//			gl.glRasterPos3f((float) p.getX(), (float) p.getY(), (float) p.getY());
-//			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_12, "" + "(" + numberFormat.format(p.getX()) + ", " + numberFormat.format(p.getY()) + ")");
-//
-//		}
-		
-		
+			
 		
 //		if (fillOnOff) {
 //			gl.glEnable(GL.GL_BLEND);

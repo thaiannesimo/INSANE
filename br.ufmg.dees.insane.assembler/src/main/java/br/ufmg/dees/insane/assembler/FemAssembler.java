@@ -153,7 +153,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getC() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
-		k.setZero();
 
 		int row = 0;
 		int col = 0;
@@ -208,7 +207,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getCpu() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -232,7 +230,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getCup() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -256,7 +253,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getCpp() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -280,7 +276,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getCuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-		kr.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -573,7 +568,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getIncrementalCpu() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -598,7 +592,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getIncrementalCup() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -623,7 +616,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getIncrementalCpp() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -648,7 +640,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getIncrementalCuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-		kr.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -686,7 +677,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getTotalCpu() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -711,7 +701,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getTotalCup() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -735,7 +724,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getTotalCpp() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -759,7 +747,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getTotalCuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-		kr.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -1289,7 +1276,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getA() throws Exception {
 		IMatrix a = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
-		a.setZero();
 
 		int row = 0;
 		int col = 0;
@@ -1344,7 +1330,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getApp() throws Exception {
 		IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
-		mat.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -1384,7 +1369,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getApu() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -1408,7 +1392,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getAup() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -1432,7 +1415,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getAuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-		kr.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -1470,7 +1452,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getB() throws Exception {
 		IMatrix b = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
-		b.setZero();
 
 		int row = 0;
 		int col = 0;
@@ -1525,7 +1506,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getBpp() throws Exception {
 		IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
-		mat.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -1565,7 +1545,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getBpu() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -1589,7 +1568,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getBup() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -1613,7 +1591,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getBuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-		kr.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -1838,7 +1815,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getIncrementalApp() throws Exception {
 		IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
-		mat.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -1878,7 +1854,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getIncrementalApu() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -1902,7 +1877,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getIncrementalAup() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -1926,7 +1900,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getIncrementalAuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-		kr.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -1964,7 +1937,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getIncrementalBpp() throws Exception {
 		IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
-		mat.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -2005,7 +1977,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getIncrementalBpu() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -2029,7 +2000,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getIncrementalBup() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -2053,7 +2023,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getIncrementalBuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-		kr.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -2092,7 +2061,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getTotalApp() throws Exception {
 		IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
-		mat.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -2132,7 +2100,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getTotalApu() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -2156,7 +2123,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getTotalAup() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -2180,7 +2146,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getTotalAuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-		kr.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -2218,7 +2183,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getTotalBpp() throws Exception {
 		IMatrix mat = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
-		mat.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -2259,7 +2223,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getTotalBpu() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -2283,7 +2246,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getTotalBup() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
-		k.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -2307,7 +2269,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getTotalBuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-		kr.setZero();
 		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -2345,7 +2306,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getIncrementalA() throws Exception {
 		IMatrix a = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
-		a.setZero();
 
 		int row = 0;
 		int col = 0;
@@ -2401,7 +2361,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getIncrementalB() throws Exception {
 		IMatrix b = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
-		b.setZero();
 
 		int row = 0;
 		int col = 0;
@@ -2457,7 +2416,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getIncrementalC() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
-		k.setZero();
 
 		int row = 0;
 		int col = 0;
@@ -2513,7 +2471,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getTotalA() throws Exception {
 		IMatrix a = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
-		a.setZero();
 
 		int row = 0;
 		int col = 0;
@@ -2569,7 +2526,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getTotalB() throws Exception {
 		IMatrix b = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
-		b.setZero();
 
 		int row = 0;
 		int col = 0;
@@ -2625,7 +2581,6 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	public IMatrix getTotalC() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfX(), this.getSizeOfX());
-		k.setZero();
 
 		int row = 0;
 		int col = 0;

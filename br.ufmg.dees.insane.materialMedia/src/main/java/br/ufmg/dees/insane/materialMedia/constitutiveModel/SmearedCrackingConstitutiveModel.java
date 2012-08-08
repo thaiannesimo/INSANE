@@ -474,7 +474,6 @@ public class SmearedCrackingConstitutiveModel extends ConstitutiveModel implemen
 	 */
 	protected IMatrix diagonalize(IVector eigenvalues) {
 		IMatrix diag = new IMatrix(eigenvalues.getSize(), eigenvalues.getSize());
-		diag.setZero();
 		for (int i = 0; i < diag.getNumRow(); i++) {
 			for (int j = 0; j < diag.getNumCol(); j++) {
 				if (i == j) {

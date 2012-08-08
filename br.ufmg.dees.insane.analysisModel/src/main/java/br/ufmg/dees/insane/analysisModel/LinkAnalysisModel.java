@@ -55,11 +55,10 @@ public class LinkAnalysisModel extends BondAnalysisModel {
 		return "LinkAnalysisModel";
 	}
 
-	/**
-	 * Returns the labels of this analysis model degrees of freedom
-	 * 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDOFLabels()
+	 * @return dof
 	 */
-
 	public StringPointValues getDOFLabels() {
 		StringPointValues spv = new StringPointValues();
 		spv.addPointValue("u");
@@ -128,7 +127,6 @@ public class LinkAnalysisModel extends BondAnalysisModel {
 		return t;
 	}
 
-	///////////////////////////////////////////////////////////////////////////////////////////////////////////
 	/**
 	 *  Método responsável por montar a matriz de rigidez do sistema local
 	 * @param properties

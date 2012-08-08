@@ -50,7 +50,6 @@ public class RMCIQ9 extends Q9 implements Colocation, Serializable {
 	
 	public IMatrix getAPT(double[] g, IMatrix cN) {
 		IMatrix apt = new IMatrix(2, 24);
-		apt.setZero();
 
 		double e = g[0];
 		double n = g[1];
@@ -105,7 +104,6 @@ public class RMCIQ9 extends Q9 implements Colocation, Serializable {
 	
 	public IMatrix samplingPoints() {
 		IMatrix sp = new IMatrix(12, 2);
-		sp.setZero();
 
 		double a = 1.0 / Math.sqrt(3);
 

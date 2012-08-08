@@ -120,7 +120,6 @@ public class StretchPolarLinearElasticIsotropic extends PolarLinearElasticIsotro
 	@Override
 	public IMatrix getPt() {
 		IMatrix pt = new IMatrix(6, 6);
-		pt.setZero();
 		pt.setElement(0, 0, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
 		pt.setElement(0, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(0, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));

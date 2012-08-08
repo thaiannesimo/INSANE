@@ -666,7 +666,6 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 */
 	public IMatrix getCartesianNodalDisplacementsMatrix() {
 		IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getDOFLabels().getSize());
-		cN.setZero();
 		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
 		int position = 0;
 		while (nds.hasNext()) {
@@ -1163,7 +1162,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 			tangent.getNumRow() + "x" + tangent.getNumCol() + ") = " + detOfTangent + " < 10^-8 at (" + aPoint.getX() + "," + aPoint.getY() + ")");
 			}
 			IMatrix inverseOfTangent = tangent.pseudoInverse();
-//			
+			
 			if (Math.abs(detOfTangent) <= tol) {
 				rstInc.zero();
 			} else {

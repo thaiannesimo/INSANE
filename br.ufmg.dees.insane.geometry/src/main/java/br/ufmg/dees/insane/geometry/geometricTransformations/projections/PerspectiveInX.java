@@ -53,10 +53,10 @@ public class PerspectiveInX extends Perspective implements Serializable {
 	@Override
 	public IMatrix getMatrix() {
 		IMatrix t = new IMatrix(4, 4);
-		t.setElement(0, 3, -1 / fx);
-		t.setElement(1, 1, 1);
-		t.setElement(2, 2, 1);
-		t.setElement(3, 3, 1);
+		t.setElement(0, 3, -1.0 / fx);
+		t.setElement(1, 1, 1.0);
+		t.setElement(2, 2, 1.0);
+		t.setElement(3, 3, 1.0);
 
 		return t;
 	}

@@ -89,7 +89,6 @@ public class GFemParametric extends SolidMech {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalStiffnessMatrix.setZero();
 		
 		while (le.hasNext()) {
 		
@@ -118,7 +117,6 @@ public class GFemParametric extends SolidMech {
 				IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 				matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 				IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
-				stiffnessMatrix.setZero();
 				IMatrix matrixC = degeneration.mountC();
 				IMatrix k1 = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
 				k1.mulTransposeLeft(matrixB, matrixC);
@@ -210,7 +208,6 @@ public class GFemParametric extends SolidMech {
 		
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrixPM = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalStiffnessMatrixPM.setZero();
 		
 		while (le.hasNext()) {
 			
@@ -288,7 +285,6 @@ public class GFemParametric extends SolidMech {
 		
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrixPM = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalStiffnessMatrixPM.setZero();
 		
 		while (le.hasNext()) {
 			
@@ -800,7 +796,6 @@ public class GFemParametric extends SolidMech {
 	public IMatrix getA(Element e) {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalMassMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalMassMatrix.setZero();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		NaturalCoordsShape shape = (NaturalCoordsShape) e.getShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
@@ -838,7 +833,6 @@ public class GFemParametric extends SolidMech {
 	public IMatrix getB(Element e) {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalDampMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalDampMatrix.setZero();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		NaturalCoordsShape shape = (NaturalCoordsShape) e.getShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();

@@ -742,7 +742,7 @@ public class MLFOCMFixedSCAxisymmetricFilter extends OrthotropicConstitutiveMode
 		previous.put(MLFOCMFixedSCAxisymmetricFilter.DW_3, 0.0);
 
 		previous.put(MLFOCMFixedSCAxisymmetricFilter.STRAIN_EIGENVALUES, new Tensor(2));
-		previous.put(MLFOCMFixedSCAxisymmetricFilter.TRANSFORMATION_MATRIX, new IMatrix(4, 44));
+		previous.put(MLFOCMFixedSCAxisymmetricFilter.TRANSFORMATION_MATRIX, new IMatrix(4, 4));
 
 		previous.put(MLFOCMFixedSCAxisymmetricFilter.IS_DAMAGE, false);
 

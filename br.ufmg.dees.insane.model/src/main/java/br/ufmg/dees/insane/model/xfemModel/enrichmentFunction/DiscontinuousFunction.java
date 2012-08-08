@@ -143,23 +143,18 @@ public class DiscontinuousFunction extends EnrichmentFunction {
         else if(nodePosition == 0)
         	return 1.0;
         else{
-//        	System.out.println("NODE " + node.getLabel() + " POSITION = " + nodePosition + " ==> 0.0 WAS USED");
         	return 0.0;
         }	
 	}
 
 	@Override
 	public IMatrix evaluateYourGradAt(Degeneration gp) {
-		// TODO Auto-generated method stub
 		IMatrix answer = new IMatrix(2,1);
-		answer.setZero();
 		return answer;
 	}
 	
 	public IMatrix evaluateYourGradAt(IPoint3d p) {
-		// TODO Auto-generated method stub
 		IMatrix answer = new IMatrix(2,1);
-		answer.setZero();
 		return answer;
 	}
 

@@ -190,7 +190,6 @@ public class ParserGeoToMesh {
 
 				newLoopList = new LinkedList<Loop>();
 
-				int nLoop = 0;
 				Iterator<Loop> itrLoop = oldFace.getLoopList().iterator();
 				while (itrLoop.hasNext()) {
 					Loop oldLoop = itrLoop.next();
@@ -225,7 +224,6 @@ public class ParserGeoToMesh {
 
 					newLoopList.add(newLoop);
 
-					nLoop++;
 				} // end while
 
 				// Setting the newLoopList to the newFace

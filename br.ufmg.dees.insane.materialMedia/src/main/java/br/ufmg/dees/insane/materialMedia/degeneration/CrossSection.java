@@ -54,7 +54,6 @@ public class CrossSection extends Degeneration implements Serializable {
 	@Override
 	public IMatrix mountC() throws Exception {
 		IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
-		aux.setZero();
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MaterialPoint mpt = mps.next();
@@ -71,7 +70,6 @@ public class CrossSection extends Degeneration implements Serializable {
 	@Override
 	public IMatrix mountCt() throws Exception {
 		IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
-		aux.setZero();
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MaterialPoint mpt = mps.next();
@@ -86,7 +84,6 @@ public class CrossSection extends Degeneration implements Serializable {
 	@Override
 	public IMatrix mountCs() throws Exception {
 		IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
-		aux.setZero();
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MaterialPoint mpt = mps.next();
@@ -167,7 +164,6 @@ public class CrossSection extends Degeneration implements Serializable {
 	@Override
 	public void setDegenerationValues(String key, double d) {
 		// TODO Auto-generated method stub
-		
 	}
 	
 }

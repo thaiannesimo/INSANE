@@ -232,7 +232,6 @@ public class SpaceFrame extends FrameElmAnalysis {
 			n2 = new IMatrix(6, 1);
 		}
 		IMatrix n = new IMatrix(6, 12);
-		n.setZero();
 		n.setElement(0, 0, n1.getElement(0));
 		n.setElement(1, 1, n1.getElement(1));
 		n.setElement(2, 2, n1.getElement(1));
@@ -260,9 +259,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix mat = new IMatrix(12, 12);
-		mat.setZero();
 		IMatrix aux = new IMatrix(3, 3);
-		aux.setZero();
 		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
 		IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
 		double lenght = point1.distance(point2);
@@ -336,7 +333,6 @@ public class SpaceFrame extends FrameElmAnalysis {
 		double d = Math.sqrt(Math.pow(l, 2) + Math.pow(m, 2));
 
 		IMatrix r = new IMatrix(3, 3);
-		r.setZero();
 
 		//Setting the value of the matrix for an element whose local x axis is not parallel to the global z axis
 		if (n != 1 && n != -1) {
@@ -477,128 +473,10 @@ public class SpaceFrame extends FrameElmAnalysis {
 		return angles;
 	}
 	
-	
-//	/** {@inheritDoc} */
-//	@Override
-//	public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
-//		double[] angles = { 0, 0, 0 };
-//		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
-//		IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
-//		double vx = point2.getX() - point1.getX();
-//		double vy = point2.getY() - point1.getY();
-//		double vz = point2.getZ() - point1.getZ();
-//
-//		double tol = 0.0000001;
-//		if (Math.abs(vx) < tol) {
-//			vx = 0.0;
-//		}
-//		if (Math.abs(vy) < tol) {
-//			vy = 0.0;
-//		}
-//		if (Math.abs(vz) < tol) {
-//			vz = 0.0;
-//		}
-//			
-////		// in the space
-////		// In ZY plane
-////		if (vy > 0 && vz < 0) {
-////			angles[0] = 3.0 * (Math.PI / 2.0) + Math.atan(Math.abs(vy / vz));
-////		} else if (vy < 0 && vz < 0) {
-////			angles[0] = Math.PI + Math.atan(Math.abs(vz / vy));
-////		} else if (vy < 0 && vz > 0) {
-////			angles[0] = (Math.PI / 2.0) + Math.atan(Math.abs(vy / vz));
-////		} else if (vy > 0.0 && vz == 0.0) {
-////			angles[0] = 0.0;
-////		} else if (vy < 0.0 && vz == 0.0) {
-////			angles[0] = Math.PI;
-////		} else if (vz > 0.0 && vy == 0.0) {
-////			angles[0] = (Math.PI / 2.0);
-////		} else if (vz < 0.0 && vy == 0.0) {
-////			angles[0] = 3.0 * (Math.PI / 2.0);
-////		} else {
-////			angles[0] = Math.atan(vz / vy);
-////		}
-////
-////		// In XZ plane
-////		if (vz > 0 && vx < 0) {
-////			angles[1] = Math.PI + Math.atan(Math.abs(vz / vx));
-////		} else if (vz < 0 && vx < 0) {
-////			angles[1] = (Math.PI / 2.0) + Math.atan(Math.abs(vx / vz));
-////		} else if (vz < 0 && vx > 0) {
-////			angles[1] = Math.atan(Math.abs(vz / vx));
-////		} else if (vx > 0.0 && vz == 0.0) {
-////			angles[1] = 0.0;
-////		} else if (vx < 0.0 && vz == 0.0) {
-////			angles[1] = Math.PI;
-////		} else if (vz < 0.0 && vx == 0.0) {
-////			angles[1] = Math.PI / 2.0;
-////		} else if (vz > 0.0 && vx == 0.0) {
-////			angles[1] = 3.0 * (Math.PI / 2.0);
-////		} else {
-////			angles[1] = 3.0 * (Math.PI / 2.0) + Math.atan(vx / vz);
-////		}
-////
-////		// In XY plane
-////		if (vy > 0 && vx < 0) {
-////			angles[2] = (Math.PI / 2.0) + Math.atan(Math.abs(vx / vy));
-////		} else if (vy < 0 && vx < 0) {
-////			angles[2] = Math.PI + Math.atan(Math.abs(vy / vx));
-////		} else if (vy < 0 && vx > 0) {
-////			angles[2] = 3.0 * (Math.PI / 2.0) + Math.atan(Math.abs(vx / vy));
-////		} else if (vx > 0 && vy == 0.0) {
-////			angles[2] = 0.0;
-////		} else if (vx < 0 && vy == 0.0) {
-////			angles[2] = Math.PI;
-////		} else if (vy > 0 && vx == 0.0) {
-////			angles[2] = Math.PI / 2.0;
-////		} else if (vy < 0 && vx == 0.0) {
-////			angles[2] = 3.0 * (Math.PI / 2.0);
-////		} else {
-////			angles[2] = Math.atan(vy / vx);
-////		}
-//		
-//		//in the space
-////		//In ZY plane
-//		if (vy > 0 && vz < 0) {
-//			angles[0] = 3.0 * (Math.PI / 2.0) + Math.atan(Math.abs(vy / vz));
-//		} else if (vy < 0 && vz < 0) {
-//			angles[0] = Math.PI + Math.atan(Math.abs(vz / vy));
-//		} else if (vy < 0 && vz > 0) {
-//			angles[0] = (Math.PI / 2.0) + Math.atan(Math.abs(vy / vz));
-//		} else {
-//			angles[0] = Math.atan(vz / vy);
-//		}
-//
-//		// In XZ plane
-//		if (vz > 0 && vx < 0) {
-//			angles[1] = Math.PI + Math.atan(Math.abs(vz / vx));
-//		} else if (vz < 0 && vx < 0) {
-//			angles[1] = (Math.PI / 2.0) + Math.atan(Math.abs(vx / vz));
-//		} else if (vz < 0 && vx > 0) {
-//			angles[1] = Math.atan(Math.abs(vz / vx));
-//		} else {
-//			angles[1] = 3.0 * (Math.PI / 2.0) + Math.atan(vx / vz);
-//		}
-//
-//		// In XY plane
-//		if (vy > 0 && vx < 0) {
-//			angles[2] = (Math.PI / 2.0) + Math.atan(Math.abs(vx / vy));
-//		} else if (vy < 0 && vx < 0) {
-//			angles[2] = Math.PI + Math.atan(Math.abs(vy / vx));
-//		} else if (vy < 0 && vx > 0) {
-//			angles[2] = 3.0 * (Math.PI / 2.0) + Math.atan(Math.abs(vx / vy));
-//		} else {
-//			angles[2] = Math.atan(vy / vx);
-//		}
-//		
-//		return angles;
-//	}
-	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getLocalStiffnessMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(12, 12);
-		mat.setZero();
 
 		double l = properties [0];
 		double e = properties[1];
@@ -672,7 +550,6 @@ public class SpaceFrame extends FrameElmAnalysis {
 	@Override
 	public IMatrix getLocalMassMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(12, 12);
-		mat.setZero();
 
 		double l = properties [0];
 		double ix = properties[4];
@@ -742,7 +619,6 @@ public class SpaceFrame extends FrameElmAnalysis {
 	@Override
 	public IMatrix getLocalDampingMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(12, 12);
-		mat.setZero();
 
 		double l = properties [0];
 		double ix = properties[4];
@@ -813,6 +689,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 	public IMatrix nodalRotationMatrix(double angle1, double angle2) {
 		//A SpaceFrame element do not accept inclined supports (in this program)
 		IMatrix mat = new IMatrix(12, 12);
+		mat.setIdentity();
 		return (mat);
 	}
 

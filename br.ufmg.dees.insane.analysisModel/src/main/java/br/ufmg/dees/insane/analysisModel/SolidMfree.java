@@ -65,7 +65,6 @@ public class SolidMfree extends Solid {
 		int nNos = nG.getSize();
 		IMatrix b = new IMatrix(6, (3 * nNos));
 //		dG.setZero();
-		b.setZero();
 
 //		invertJacobian = this.invertJacobian(this.getJacobian(d, c));
 //		dG.mul(invertJacobian, d);

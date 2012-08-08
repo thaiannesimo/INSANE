@@ -63,7 +63,6 @@ public class Axisymmetric extends Plane implements Serializable {
 	@Override
 	public IMatrix getCompliance(IMatrix e) {
 		IMatrix c = new IMatrix(4, 4);
-		c.setZero();
 
 		double ex  = e.getElement(0, 0);
 		double vxy = e.getElement(0, 1);
@@ -146,8 +145,6 @@ public class Axisymmetric extends Plane implements Serializable {
 		IMatrix dG = new IMatrix(2, nNos);
 		IMatrix b = new IMatrix(4, (2 * nNos));
 		IVector x = new IVector(nNos);
-		dG.setZero();
-		b.setZero();
 		x.zero();
 
 		invertJacobian = this.invertJacobian(this.getJacobian(d, c));
@@ -284,7 +281,6 @@ public class Axisymmetric extends Plane implements Serializable {
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix s = new IMatrix(4, 4);
-		s.setZero();
 		
 		s.setElement(0, 0, tensor.getElement(0, 0));
 		s.setElement(0, 1, tensor.getElement(1, 1));
@@ -309,44 +305,6 @@ public class Axisymmetric extends Plane implements Serializable {
 		return s;
 	}
 	
-//	/** {@inheritDoc} */
-//	@Override
-//	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
-// 
-//        //                [ l1    m1    n1 ] eigenvector 1
-//		// eigenVectors = [ l2    m2    n2 ] eigenvector 2
-//		// 				  [ l3    m3    n3 ] eigenvector 3
-//		
-//		// transfomation = [  l1*l1        m1*m1        0.0          l1*m1   	]
-//		//  			   [  l2*l2        m2*m2        0.0          l2*m2   	]
-//		//   			   [   0.0		    0.0	        1.0   	      0.0   	]
-//		//				   [ 2*l1*l2	  2*m1*m2	   2*n1*n2		l1*m2+l2*m1	]
-//		
-//		IMatrix te = new IMatrix(4, 4);
-//		te.setZero();
-//		te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
-//		te.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
-//		te.setElement(0, 2, 1.0);
-//		te.setElement(0, 3, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
-//
-//		te.setElement(1, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
-//		te.setElement(1, 1, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
-//		te.setElement(1, 2, 1.0);
-//		te.setElement(1, 3, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
-//
-//		te.setElement(2, 0, 0.0);
-//		te.setElement(2, 1, 0.0);
-//		te.setElement(2, 2, 1.0);
-//		te.setElement(2, 3, 0.0);
-//
-//		te.setElement(3, 0, 2.0 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
-//		te.setElement(3, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
-//		te.setElement(3, 2, 0.0);
-//		te.setElement(3, 3, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
-//		
-//		return te;
-//	}
-	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
@@ -361,7 +319,7 @@ public class Axisymmetric extends Plane implements Serializable {
 		//				   [ 2*l1*l2	  2*m1*m2	   2*n1*n2		l1*m2+l2*m1 ]
 
 		IMatrix te = new IMatrix(4, 4);
-		te.setZero();
+
 		te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
 		te.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
 		te.setElement(0, 2, eigenVectors.getElement(0, 2) * eigenVectors.getElement(0, 2));
@@ -485,7 +443,6 @@ public class Axisymmetric extends Plane implements Serializable {
 	@Override
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(1, 1, a.getElement(1));
 		tensor.setElement(2, 2, a.getElement(2));
@@ -509,7 +466,6 @@ public class Axisymmetric extends Plane implements Serializable {
 	@Override
 	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(1, 1, a.getElement(1));
 		tensor.setElement(2, 2, a.getElement(2));
@@ -733,8 +689,6 @@ public class Axisymmetric extends Plane implements Serializable {
 		IMatrix dG = new IMatrix(2, nNos);
 		IMatrix b = new IMatrix(5, (2 * nNos));
 		IVector x = new IVector(nNos);
-		dG.setZero();
-		b.setZero();
 		x.zero();
 
 		invertJacobian = this.invertJacobian(this.getJacobian(d, c));
@@ -766,8 +720,6 @@ public class Axisymmetric extends Plane implements Serializable {
 		int nNos = d.getNumCol();
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix b = new IMatrix(4, (2 * nNos));
-		dG.setZero();
-		b.setZero();
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(j1, d);
 
@@ -808,7 +760,6 @@ public class Axisymmetric extends Plane implements Serializable {
 	@Override
 	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
 		IMatrix mat = new IMatrix(5, 5);
-		mat.setZero();
 		mat.setElement(0, 0, a.getElement(0));
 		mat.setElement(0, 1, a.getElement(3));
 		mat.setElement(1, 1, a.getElement(1));
@@ -818,9 +769,7 @@ public class Axisymmetric extends Plane implements Serializable {
 		mat.setElement(3, 3, a.getElement(3));
 		mat.setElement(4, 3, a.getElement(1));
 		mat.setElement(4, 2, a.getElement(3));
-
 		return mat;
 	}
-	
 	
 }

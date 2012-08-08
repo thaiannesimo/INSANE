@@ -96,7 +96,6 @@ public class FixedSmearedCrackingModelFilter extends ConstitutiveModelFilter imp
 	 */
 	public IMatrix getEPTSecantMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		IMatrix d = new IMatrix(3, 3);
-		d.setZero();
 
 		IMatrix matPs = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.MAT_CS);
 
@@ -144,7 +143,6 @@ public class FixedSmearedCrackingModelFilter extends ConstitutiveModelFilter imp
 		if (am instanceof PlaneStrain) {
 			derivedMatrix = new IMatrix(4, 4);
 		}
-		derivedMatrix.setZero();
 
 		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
 		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
@@ -194,7 +192,6 @@ public class FixedSmearedCrackingModelFilter extends ConstitutiveModelFilter imp
 	 */
 	public IMatrix getEPDSecantMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		IMatrix cpl = new IMatrix(3, 3);
-		cpl.setZero();
 
 		IMatrix matPs = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.MAT_CS);
 

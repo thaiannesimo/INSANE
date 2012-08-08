@@ -85,7 +85,6 @@ public abstract class MicroplaneDegenerationLeukart extends MicroplaneDegenerati
 	public IMatrix mountCt() throws Exception {
 		if (this.iterationFirst != 1) {
 			IMatrix ct = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
-			ct.setZero();
 			Tensor aux1 = new Tensor(4);
 			double factor = 6.0 / this.getRadius();
 			ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
@@ -112,7 +111,6 @@ public abstract class MicroplaneDegenerationLeukart extends MicroplaneDegenerati
 	@Override
 	public IMatrix mountCs() throws Exception {
 			IMatrix cs = new IMatrix(9, 9);
-			cs.setZero();
 			Tensor aux1 = new Tensor(4); 
 			double factor = 6.0 / this.getRadius();
 			ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();

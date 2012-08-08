@@ -63,7 +63,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
 	@Override
 	public IMatrix getGeometricOperator(IVector n1) {
 		IMatrix n = new IMatrix(3, 9);
-		n.setZero();
 		if (n1.getSize() == 18) {
 			n.setElement(0, 0, n1.getElement(0));
 			n.setElement(1, 1, n1.getElement(0));
@@ -166,7 +165,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
 	public IMatrix getStiffnessMatrix(IMatrix cN, double[] properties) {
 		int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize() * cN.getNumRow();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalStiffnessMatrix.setZero();
 
 		double x1 = cN.getElement(0, 0);
 		double x2 = cN.getElement(1, 0);
@@ -210,7 +208,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
 	public IMatrix getMassMatrix(IMatrix cN, double[] properties) {
 		int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize() * cN.getNumRow();
 		IMatrix massMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		massMatrix.setZero();
 
 		double x1 = cN.getElement(0, 0);
 		double x2 = cN.getElement(1, 0);
@@ -233,7 +230,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
 		IMatrix r1 = this.r(x1, x2, y1, y2);
 
 		IMatrix m1 = new IMatrix(20, 20);
-		m1.setZero();
 		int[] m = this.m();
 		int[] n = this.n();
 
@@ -244,7 +240,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
 		}
 
 		IMatrix t2r = new IMatrix(20, 18);
-		t2r.setZero();
 		t2r.mul(this.t2(t1), r1);
 
 		IMatrix m2 = new IMatrix(t2r.getNumCol(), m1.getNumCol());
@@ -261,7 +256,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
 	public IMatrix getDampingMatrix(IMatrix cN, double[] properties) {
 		int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize();
 		IMatrix dampMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		dampMatrix.setZero();
 
 		double x1 = cN.getElement(0, 0);
 		double x2 = cN.getElement(1, 0);
@@ -284,7 +278,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
 		IMatrix r1 = this.r(x1, x2, y1, y2);
 
 		IMatrix m1 = new IMatrix(20, 20);
-		m1.setZero();
 		int[] m = this.m();
 		int[] n = this.n();
 
@@ -295,7 +288,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
 		}
 
 		IMatrix t2r = new IMatrix(20, 18);
-		t2r.setZero();
 		t2r.mul(this.t2(t1), r1);
 
 		IMatrix m2 = new IMatrix(t2r.getNumCol(), m1.getNumCol());
@@ -386,7 +378,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
 	 */
 	private IMatrix k(double v) {
 		IMatrix k = new IMatrix(20, 20);
-		k.setZero();
 		int[] m = this.m();
 		int[] n = this.n();
 
@@ -433,7 +424,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
 	 */
 	private IMatrix t() {
 		IMatrix t = new IMatrix(20, 20);
-		t.setZero();
 
 		t.setElement(0, 0, 1);
 		t.setElement(0, 1, -this.b);
@@ -558,7 +548,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
 	 */
 	private IMatrix r(double x1, double x2, double y1, double y2) {
 		IMatrix r1 = new IMatrix(18, 18);
-		r1.setZero();
 
 		double r = Math.sqrt(Math.pow((x2 - x1), 2) + Math.pow((y2 - y1), 2));
 		double cos = (x2 - x1) / r;
@@ -619,7 +608,6 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
 	 */
 	private IMatrix t2(IMatrix t) {
 		IMatrix t2 = new IMatrix(20, 18);
-		t2.setZero();
 
 		IMatrix invT = t.pseudoInverse();
 

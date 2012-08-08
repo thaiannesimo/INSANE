@@ -57,7 +57,6 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public IMatrix getCompliance(IMatrix e) {
 		IMatrix c = new IMatrix(3, 3);
-		c.setZero();
 
 		double ex  = e.getElement(0, 0);
 		double vxy = e.getElement(0, 1);
@@ -158,7 +157,6 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix s = new IMatrix(3, 3);
-		s.setZero();
 		
 		s.setElement(0, 0, tensor.getElement(0, 0));
 		s.setElement(0, 1, tensor.getElement(1, 1));
@@ -194,7 +192,6 @@ public class PlaneStress extends Plane implements Serializable {
 		}
 		
 		IMatrix te = new IMatrix(3, 3);
-		te.setZero();
 		te.setElement(0, 0, c * c);
 		te.setElement(0, 1, s * s);
 		te.setElement(0, 2, s * c);
@@ -214,7 +211,6 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(0, 1, a.getElement(2) / 2.0);
 		tensor.setElement(1, 1, a.getElement(1));
@@ -227,7 +223,6 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(0, 1, a.getElement(2));
 		tensor.setElement(1, 1, a.getElement(1));
@@ -249,7 +244,6 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(0, 1, a.getElement(2) / 2.0);
 		tensor.setElement(1, 1, a.getElement(1));
@@ -271,7 +265,6 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(0, 1, a.getElement(2));
 		tensor.setElement(1, 1, a.getElement(1));
@@ -324,7 +317,6 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public IMatrix expandMatrix(IMatrix a) {
 		IMatrix tensor = new IMatrix(6, 6);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0, 0));
 		tensor.setElement(0, 1, a.getElement(0, 1));
 		tensor.setElement(0, 3, a.getElement(0, 2));
@@ -341,7 +333,6 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public IMatrix reducedMatrix(IMatrix a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0, 0));
 		tensor.setElement(0, 1, a.getElement(0, 1));
 		tensor.setElement(0, 2, a.getElement(0, 3));
@@ -359,7 +350,6 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public IMatrix expandDualInternalVariablesOperator(IMatrix a) {
 		IMatrix tensor = new IMatrix(6, 6);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0, 0));
 		tensor.setElement(0, 1, a.getElement(0, 1));
 		tensor.setElement(1, 0, a.getElement(1, 0));
@@ -372,7 +362,6 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0, 0));
 		tensor.setElement(0, 1, a.getElement(0, 1));
 		tensor.setElement(1, 0, a.getElement(1, 0));
@@ -505,8 +494,6 @@ public class PlaneStress extends Plane implements Serializable {
 		int nNos = d.getNumCol();
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix b = new IMatrix(3, (2 * nNos));
-		dG.setZero();
-		b.setZero();
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(j1, d);
 		for (int i = 0; i < nNos; i++) {
@@ -540,8 +527,6 @@ public class PlaneStress extends Plane implements Serializable {
 		int nNos = d.getNumCol();
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix b = new IMatrix(3, (2 * nNos));
-		dG.setZero();
-		b.setZero();
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(j1, d);
 		
@@ -564,7 +549,6 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
 		IMatrix mat = new IMatrix(4, 4);
-		mat.setZero();
 		mat.setElement(0, 0, a.getElement(0));
 		mat.setElement(0, 1, a.getElement(2));
 		mat.setElement(1, 1, a.getElement(1));

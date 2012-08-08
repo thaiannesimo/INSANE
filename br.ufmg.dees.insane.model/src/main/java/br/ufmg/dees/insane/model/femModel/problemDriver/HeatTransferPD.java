@@ -35,7 +35,6 @@ public class HeatTransferPD extends Parametric {
 	public IMatrix getC(Element e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalStiffnessMatrix.setZero();
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();    
@@ -46,7 +45,6 @@ public class HeatTransferPD extends Parametric {
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, null, null, cartesianNodalCoordsMatrix);
 			IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
-			stiffnessMatrix.setZero();
 			IMatrix matrixC = degeneration.mountC();
 			IMatrix k1 = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
 			k1.mulTransposeLeft(matrixB, matrixC);
@@ -64,7 +62,6 @@ public class HeatTransferPD extends Parametric {
 		EquivalentNodalValue equivalenteNodalValues = null;
 		if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
 			IMatrix ConvStiff = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
-			ConvStiff.setZero();
 			
 			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
 			Iterator<ElementLoad> it = dualVariables.iterator();
@@ -96,7 +93,6 @@ public class HeatTransferPD extends Parametric {
 		
 		if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)) {
 			IMatrix ConvStiff = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
-			ConvStiff.setZero();	
 			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
 			Iterator<ElementLoad> it = dualVariables.iterator();
 			while (it.hasNext()) {

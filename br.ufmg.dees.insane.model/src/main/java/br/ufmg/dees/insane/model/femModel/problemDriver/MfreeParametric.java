@@ -70,9 +70,7 @@ public class MfreeParametric extends SolidMech {
 	public IMatrix getC(Element e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalStiffnessMatrix.setZero();
 		IMatrix cellStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		cellStiffnessMatrix.setZero();
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();
@@ -135,7 +133,6 @@ public class MfreeParametric extends SolidMech {
 			IMatrix matrixB = analysisModel.getInternalVariablesOperator(dphi, null, phi, cartesianNodalCoordsMatrix);			
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);		
 			IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
-			stiffnessMatrix.setZero();
 			IMatrix matrixC = degeneration.mountC();
 			IMatrix k1 = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
 			k1.mulTransposeLeft(matrixB, matrixC);
@@ -185,9 +182,7 @@ public class MfreeParametric extends SolidMech {
 					femB = degeneration.internalVariableOperatorModifier(femB);
 //					femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
 					IMatrix femStiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
-					femStiffnessMatrix.setZero();
 					IMatrix femMatrixB = new IMatrix(matrixB.getNumRow(), matrixB.getNumCol());
-					femMatrixB.setZero();
 					// Maps matrix B from FEM to EFG
 					int nodeDOF;
 					for (int i = 0; i < couplingElement.getIncidence().size(); i++) {
@@ -225,7 +220,6 @@ public class MfreeParametric extends SolidMech {
 					
 					// Evaluate (B^T)_EFG D B_FEM
 					IMatrix cplStiffnessMatrix = new IMatrix(matrixB.getNumCol(), femMatrixB.getNumCol());
-					cplStiffnessMatrix.setZero();
 					// IMatrix matrixC = degeneration.mountC();
 					IMatrix cplK1 = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
 					cplK1.mulTransposeLeft(matrixB, matrixC);
@@ -448,7 +442,6 @@ public class MfreeParametric extends SolidMech {
 			// Loop over this cell's coupling elements
 //			IVector femForce = new IVector(f.getSize());
 			IMatrix femMatrixB = new IMatrix(matrixB.getNumRow(), matrixB.getNumCol());
-			femMatrixB.setZero();
 
 			if (couplingElement != null) {
 				// Since couplingElement coincides with the integration cell, there is no

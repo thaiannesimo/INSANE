@@ -124,7 +124,7 @@ public class ReleasesComposer implements Composable {
 			edge = itr.next();
 			double[][] m = {{edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ()},
 			{edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ()}};
-			IMatrix matrix = new IMatrix(m, 0);
+			IMatrix matrix = new IMatrix(m);
 			
 			//if (!viewState.getedgeVisualizable().getInvisibleList().contains(edge)) {
 				boolean rdxi = false;

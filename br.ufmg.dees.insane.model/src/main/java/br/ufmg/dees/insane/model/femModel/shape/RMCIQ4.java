@@ -49,7 +49,6 @@ public class RMCIQ4 extends Q4 implements Colocation, Serializable {
 	
 	public IMatrix getAPT(double[] g, IMatrix cN) {
 		IMatrix apt = new IMatrix(2, 8);
-		apt.setZero();
 
 		double e = g[0];
 		double n = g[1];
@@ -68,7 +67,6 @@ public class RMCIQ4 extends Q4 implements Colocation, Serializable {
 	
 	public IMatrix samplingPoints() {
 		IMatrix sp = new IMatrix(4, 2);
-		sp.setZero();
 
 		sp.setElement(0, 1, -1);
 		sp.setElement(1, 0, 1);

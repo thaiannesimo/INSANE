@@ -51,10 +51,10 @@ public class ReflexionPlaneXY extends Transformation implements Serializable {
 	@Override
 	public IMatrix getMatrix() {
 		IMatrix r = new IMatrix(4, 4);
-		r.setElement(0, 0, 1);
-		r.setElement(1, 1, 1);
-		r.setElement(2, 2, -1);
-		r.setElement(3, 3, 1);
+		r.setElement(0, 0, 1.0);
+		r.setElement(1, 1, 1.0);
+		r.setElement(2, 2, -1.0);
+		r.setElement(3, 3, 1.0);
 
 		// Matriz
 		// [ 1  0  0  0 ]

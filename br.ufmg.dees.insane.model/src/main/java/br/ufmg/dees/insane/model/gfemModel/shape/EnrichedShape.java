@@ -722,7 +722,6 @@ public class EnrichedShape extends Shape implements Serializable {
 		int jacobianNumRows = puLocalDerivedShapeFunction.getNumRow();
 		int jacobianNumCol = cN.getNumCol();
 		IMatrix jacobian = new IMatrix(jacobianNumRows, jacobianNumCol);
-		jacobian.setZero();
 		jacobian.mul(puLocalDerivedShapeFunction, cN);
 	
 		IMatrix j1 = new IMatrix(jacobianNumRows, jacobianNumCol);
@@ -732,7 +731,6 @@ public class EnrichedShape extends Shape implements Serializable {
 			if (problemDimension == 1) {
 				j1.setElement(0, 0, (1 / jacobian.getElement(0, 0)));
 			} else if (problemDimension == 2) {
-				j1.setZero();
 				j1.setElement(0, 0, jacobian.getElement(1, 1));
 				j1.setElement(0, 1, -1.0 * jacobian.getElement(1, 0));
 				j1.setElement(1, 0, -1.0 * jacobian.getElement(0, 1));

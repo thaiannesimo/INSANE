@@ -60,7 +60,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 	@Override
 	public IMatrix getGeometricOperator(IVector n1) {
 		IMatrix n = new IMatrix(3, 9);
-		n.setZero();
 		if (n1.getSize() == 9) {
 			n.setElement(0, 0, n1.getElement(0));
 			n.setElement(1, 1, n1.getElement(0));
@@ -89,7 +88,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix transf = new IMatrix(9, 9);
-		transf.setIdentity();
 		return transf;
 	}
 	
@@ -151,7 +149,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 	public IMatrix getStiffnessMatrix(IMatrix cN, double[] properties) {
 		int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize() * cN.getNumRow();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalStiffnessMatrix.setZero();
 		IVector centroid = this.getCentroid(cN);
 
 		double x1 = cN.getElement(0, 0) - centroid.getElement(0);
@@ -174,7 +171,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 		double cte = 1 / (64 * Math.pow(a, 6));
 
 		IMatrix bt = new IMatrix(b.getNumRow(), t1.getNumCol());
-		bt.setZero();
 		bt.mul(b, t1);
 
 		IMatrix k1 = new IMatrix(bt.getNumCol(), ada.getNumCol());
@@ -215,7 +211,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 		double c = d * t * a / 30240.0;
 
 		IMatrix m = new IMatrix(9, 9);
-		m.setZero();
 
 		m.setElement(0, 0, 5808);
 		m.setElement(1, 0, 624 * a3 - 624 * a2);
@@ -302,7 +297,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 		double c = d * t * a / 30240.0;
 
 		IMatrix m = new IMatrix(9, 9);
-		m.setZero();
 
 		m.setElement(0, 0, 5808);
 		m.setElement(1, 0, 624 * a3 - 624 * a2);
@@ -495,7 +489,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 		double by73 = x73 * c2 - y73 * c1 + e7 * g3;
 
 		IMatrix b = new IMatrix(7, 6);
-		b.setZero();
 
 		b.setElement(0, 0, bx11);
 		b.setElement(0, 1, by11);
@@ -564,7 +557,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 		double a = 0.5 * (x2 * y3 + x3 * y1 + x1 * y2 - x2 * y1 - x1 * y3 - x3 * y2);
 
 		IMatrix t = new IMatrix(6, 9);
-		t.setZero();
 
 		t.setElement(0, 0, (c1 / (2 * a)));
 		t.setElement(0, 1, 1);
@@ -611,7 +603,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 	 */
 	private IMatrix getADA(double x1, double x2, double x3, double y1, double y2, double y3, double e, double v, double t) {
 		IMatrix ada = new IMatrix(7, 7);
-		ada.setZero();
 
 		double a = 0.5 * (x2 * y3 + x3 * y1 + x1 * y2 - x2 * y1 - x1 * y3 - x3 * y2);
 		double d0 = (e * t * t * t) / (12 * (1 - v * v));
@@ -687,7 +678,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 	 */
 	private IMatrix adjustMatrix(IMatrix k) {
 		IMatrix k1 = new IMatrix(9, 9);
-		k1.setZero();
 
 		IVector c1 = new IVector(9);
 		IVector c2 = new IVector(9);
@@ -700,7 +690,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 		IVector c9 = new IVector(9);
 
 		IMatrix k2 = new IMatrix(9, 9);
-		k2.setZero();
 
 		IVector l1 = new IVector(9);
 		IVector l2 = new IVector(9);
@@ -770,7 +759,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 	 */
 	private IMatrix signal(IMatrix k) {
 		IMatrix k1 = new IMatrix(9, 9);
-		k1.setZero();
 		IMatrix l = new IMatrix(9, 9);
 		l.setIdentity();
 		l.setElement(2, 2, -1);
@@ -778,7 +766,6 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 		l.setElement(8, 8, -1);
 
 		IMatrix aux = new IMatrix(9, 9);
-		aux.setZero();
 		aux.mulTransposeLeft(k, l);
 		k1.mulTransposeLeft(aux, l);
 

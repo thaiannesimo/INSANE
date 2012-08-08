@@ -138,11 +138,8 @@ public class FrameGeometricallyNonLinear extends Frame {
 		IMatrix mat = anl.getLocalGeoNonLinearStiffnessMatrix(elm.getPropertiesArray(), u, elm.getActionsAtExtremitiesPreviousIteration());
 
 		if (elm.hasLiberations()) {
-
 			int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
-
 			IMatrix mat2 = new IMatrix(ndf, ndf);
-			mat2.setZero();
 
 			//Changing stiffness matrix because of liberations at extremity
 			int l = -1;
@@ -194,7 +191,6 @@ public class FrameGeometricallyNonLinear extends Frame {
 			mat = anl.getLocalGeoNonLinearStiffnessMatrix(prop, u, prevF);
 
 			IMatrix mat2 = new IMatrix(ndf, ndf);
-			mat2.setZero();
 
 			int l = -1;
 			double kmj, klj, kll, kml, fl, fm;

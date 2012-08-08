@@ -17,7 +17,6 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends
 	
 	public IMatrix getIncrementalC(Element e){
 		IMatrix k = new IMatrix(6,6);
-		k.setZero();
 		k.add(this.getKt1FromE2(e),this.getKt2FromE2(e));
 		k.add(this.getKt3FromE2(e));
 		return k;
@@ -102,7 +101,6 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends
 		double c		= Math.cos(alfa);
 		
 		IMatrix t  = new IMatrix(6, 6);
-		t.setZero();
 		
 		t.setElement(0, 0, c);
 		t.setElement(0, 1, s);
@@ -148,7 +146,6 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends
 		double escalar	= (elasticity)/lo; //deduçao Tese		
 			
 		IMatrix kAux1 = new IMatrix(3,3);
-		kAux1.setZero();
 		
 		kAux1.setElement(0, 0, a );
 		kAux1.setElement(0, 1, ((a*lo)/30) * (4*tetaZ1-tetaZ2) );
@@ -165,7 +162,6 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends
 		kAux1.scale(escalar);
 		
 		IMatrix t = new IMatrix(3,6);
-		t.setZero();
 		
 		t.setElement(0, 0, -c);
 		t.setElement(0, 1, -s);
@@ -192,7 +188,6 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends
 		tTranspose.transpose();
 		
 		IMatrix kT1 = new IMatrix(6,3);
-		kT1.setZero();
 		kT1.mul(tTranspose, kAux1);
 		kT1.mul(t);		
 		
@@ -226,7 +221,6 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends
 		double n	= elasticity*a*((u2/lo)+((tetaZ12)/15)+((tetaZ22)/15)-((tetaZ1*tetaZ2)/30)); //deduçao Jonatas
 			
 		IMatrix kAux1 = new IMatrix(3,3);
-		kAux1.setZero();
 		
 		kAux1.setElement(0, 0, 0.0 );
 		kAux1.setElement(0, 1, 0.0 );
@@ -241,7 +235,6 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends
 		kAux1.setElement(2, 2, (2*lo*n)/(15));
 		
 		IMatrix t = new IMatrix(3,6);
-		t.setZero();
 		
 		t.setElement(0, 0, -c);
 		t.setElement(0, 1, -s);
@@ -268,7 +261,6 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends
 		tTranspose.transpose();
 				
 		IMatrix kT2 = new IMatrix(6,3);
-		kT2.setZero();
 		kT2.mul(tTranspose, kAux1);
 		kT2.mul(t);		
 		
@@ -343,7 +335,6 @@ public class GeometricallyNonLinearPlaneFrameModel2 extends
 		aux3.scale((fc2+fc3)/(l*l));
 		
 		IMatrix kT3 = new IMatrix(6,6);
-		kT3.setZero();
 		kT3.add(aux1,aux3);
 		
 		return kT3;

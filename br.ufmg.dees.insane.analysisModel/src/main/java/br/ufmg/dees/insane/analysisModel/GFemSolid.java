@@ -56,8 +56,6 @@ public class GFemSolid extends Solid implements GFemAnalysisModel {
 	public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IVector n, IMatrix c) {
 		int nGL = dG.getNumCol();
 		IMatrix b = new IMatrix(6, (3 * nGL));
-		b.setZero();
-
 		for (int i = 0; i < nGL; i++) {
 			b.setElement(0, (3 * i), dG.getElement(0, i)); 		 // du/dx
 			b.setElement(1, ((3 * i) + 1), dG.getElement(4, i)); // dv/dy
@@ -76,7 +74,6 @@ public class GFemSolid extends Solid implements GFemAnalysisModel {
 	@Override
 	public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(3, 3 * (n.getNumCol()));
-		matrixN.setZero();
 		for (int i = 0; i < (n.getNumCol()); i++) {
 			matrixN.setElement(0, 3 * i, n.getElement(0, i));
 			matrixN.setElement(1, 3 * i + 1, n.getElement(1, i));
@@ -88,8 +85,6 @@ public class GFemSolid extends Solid implements GFemAnalysisModel {
 	public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
 		int nGL = dG.getNumCol();
 		IMatrix b = new IMatrix(6, (3 * nGL));
-		b.setZero();
-
 		for (int i = 0; i < nGL; i++) {
 			b.setElement(0, (3 * i), dG.getElement(0, i)); 		 // du/dx
 			b.setElement(1, ((3 * i) + 1), dG.getElement(4, i)); // dv/dy

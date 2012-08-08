@@ -62,7 +62,7 @@ public class ScaleTransform extends Transformation implements Serializable {
 		p.setElement(0, 0, sx);
 		p.setElement(1, 1, sy);
 		p.setElement(2, 2, sz);
-		p.setElement(3, 3, 1);
+		p.setElement(3, 3, 1.0);
 		return p;
 	}
 

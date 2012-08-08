@@ -106,9 +106,6 @@ public class SCRotationalDirectionConstitutiveModel extends SmearedCrackingConst
 		ev.transpose();
 		IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
 		
-//		IVector eigenvalues = am.getPrincipalValues(e);
-//		IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
-		
 		cv.put(SmearedCrackingConstitutiveModel.STRAIN_EIGENVALUES, eigenvalues);
 		cv.put(SmearedCrackingConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
 		
@@ -128,7 +125,6 @@ public class SCRotationalDirectionConstitutiveModel extends SmearedCrackingConst
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		int nIV = am.getNumberOfInternalVariables();
 		IMatrix e = new IMatrix(3, 3);
-		e.setZero();
 		
 		previous.put(SmearedCrackingConstitutiveModel.MAT_CS, mat.getPs(e));
 		previous.put(SmearedCrackingConstitutiveModel.MAT_CT, mat.getPt(e));

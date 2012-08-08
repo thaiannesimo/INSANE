@@ -407,7 +407,9 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				patch.setValue("Angles", element.getAnalysisModel().getSpaceAngles(null, cn));
 			} else {
 				// the rotation matrix in this case is the identity matrix.
-				patch.setValue("RotationMatrix", new IMatrix(3, 3));
+				IMatrix rotMatrix = new IMatrix(3,3);
+				rotMatrix.setIdentity();
+				patch.setValue("RotationMatrix", rotMatrix);
 				patch.setValue("Angles", element.getAnalysisModel().getSpaceAngles(null, null));
 			}
 
@@ -615,7 +617,6 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 		IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
 		IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
 		IMatrix cn = new IMatrix(2, 3);
-		cn.setZero();
 		cn.setElement(0, 0, point1.getX());
 		cn.setElement(0, 1, point1.getY());
 		cn.setElement(0, 2, point1.getZ());
@@ -638,7 +639,6 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 		IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
 		IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
 		IMatrix cn = new IMatrix(2, 3);
-		cn.setZero();
 		cn.setElement(0, 0, point1.getX());
 		cn.setElement(0, 1, point1.getY());
 		cn.setElement(0, 2, point1.getZ());
@@ -661,7 +661,6 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 		IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
 		IMatrix cn = new IMatrix(2, 3);
 		cn.setZero();
-		cn.setElement(0, 0, point1.getX());
 		cn.setElement(0, 1, point1.getY());
 		cn.setElement(0, 2, point1.getZ());
 		cn.setElement(1, 0, point2.getX());

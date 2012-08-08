@@ -90,7 +90,6 @@ public class HeatTransfer_2D extends HeatTransferAM {
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		int n = this.getDominion();
 		IMatrix d = new IMatrix(n, n);
-		d.setZero();
 
 		double ex = e.getElement(0, 0);
 		double ey = e.getElement(1, 1);

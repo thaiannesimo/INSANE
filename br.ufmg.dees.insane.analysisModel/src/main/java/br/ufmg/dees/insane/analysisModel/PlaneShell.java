@@ -120,7 +120,6 @@ public abstract class PlaneShell extends AnalysisModel {
 
 		
 		IMatrix l = new IMatrix(5, 6);
-		l.setZero();
 		l.setElement(0, 0, lxx);
 		l.setElement(0, 1, lxy);
 		l.setElement(0, 2, lxz);
@@ -139,7 +138,6 @@ public abstract class PlaneShell extends AnalysisModel {
 
 		int nNos = cN.getNumRow();
 		IMatrix transf = new IMatrix(nNos * 5, nNos * 6);
-		transf.setZero();
 		// Inserting the l matrix at the node positions
 		for (int k = 0; k < nNos; k++) {
 			l.copySubMatrix(0, 0, 5, 6, 5 * k, 6 * k, transf);
@@ -182,7 +180,6 @@ public abstract class PlaneShell extends AnalysisModel {
 		IMatrix df = this.getPlateAnalysisModel().getDualInternalVariablesOperator(e);
 
 		IMatrix d = new IMatrix(dm.getNumRow() + df.getNumRow(), dm.getNumCol() + df.getNumCol());
-		d.setZero();
 
 		dm.copySubMatrix(0, 0, dm.getNumRow(), dm.getNumCol(), 0, 0, d);
 		df.copySubMatrix(0, 0, df.getNumRow(), df.getNumCol(), dm.getNumRow(), dm.getNumCol(), d);
@@ -223,7 +220,6 @@ public abstract class PlaneShell extends AnalysisModel {
 		int numberOfPlateDOF = this.getPlateAnalysisModel().getDOFLabels().getSize();
 
 		IMatrix b = new IMatrix(bm.getNumRow() + bf.getNumRow(), bm.getNumCol() + bf.getNumCol());
-		b.setZero();
 
 		int contM = 0;
 		int contF = 0;
@@ -258,7 +254,6 @@ public abstract class PlaneShell extends AnalysisModel {
 		int numberOfPlateDOF = this.getPlateAnalysisModel().getDOFLabels().getSize();
 
 		IMatrix b = new IMatrix(bm.getNumRow() + bf.getNumRow(), bm.getNumCol() + bf.getNumCol());
-		b.setZero();
 
 		int contM = 0;
 		int contF = 0;
@@ -373,7 +368,6 @@ public abstract class PlaneShell extends AnalysisModel {
 		int numberOfPlateDOF = this.getPlateAnalysisModel().getDOFLabels().getSize();
 
 		IMatrix matrixN = new IMatrix(nm.getNumRow() + nf.getNumRow(), nm.getNumCol() + nf.getNumCol());
-		matrixN.setZero();
 
 		int contM = 0;
 		int contF = 0;
@@ -386,25 +380,9 @@ public abstract class PlaneShell extends AnalysisModel {
 		return matrixN;
 	}
 
-//	/** {@inheritDoc} */
-//	@Override
-//	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
-//
-//		double t = gps.getThickness();
-//		//double cf = t;
-//		double cf = t * t * t / 12;
-//		for (int i = 3; i < s.getSize(); i++) {
-//			s.setElement(i, s.getElement(i) * cf);
-//		}
-//		return s;
-//
-//	}
-	
 	/** {@inheritDoc} */
 	@Override
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
-
-		
 		double t = gps.getThickness();
 		s.setElement(0, s.getElement(0) * t);
 		s.setElement(1, s.getElement(1) * t);
@@ -417,9 +395,7 @@ public abstract class PlaneShell extends AnalysisModel {
 		s.setElement(4, s.getElement(4) * cf);
 		s.setElement(5, s.getElement(5) * cf);		
 
-		
 		return s;
-
 	}
 
 
@@ -512,7 +488,6 @@ public abstract class PlaneShell extends AnalysisModel {
 		}
 
 		IMatrix l = new IMatrix(3, 3);
-		l.setZero();
 		l.setElement(0, 0, lxx);
 		l.setElement(0, 1, lxy);
 		l.setElement(0, 2, lxz);

@@ -71,10 +71,8 @@ public class Cowper extends NCSTriangular implements Serializable  {
 		IMatrix fi = this.fi(e, n);
 
 		IMatrix aux = new IMatrix(1, 18);
-		aux.setZero();
 		aux.mul(fi, t2);
 		IMatrix n1 = new IMatrix(1, 18);
-		n1.setZero();
 		n1.mul(aux, r1);
 
 		return (this.reduceTensor(n1));
@@ -134,25 +132,18 @@ public class Cowper extends NCSTriangular implements Serializable  {
 		double n = c * a3;
 
 		IMatrix dll = new IMatrix(3, 18);
-		dll.setZero();
 
 		IMatrix fiee = this.fiee(e, n);
 		IMatrix finn = this.finn(e, n);
 		IMatrix fien = this.fien(e, n);
 
 		IMatrix auxee = new IMatrix(1, 18);
-		auxee.setZero();
 		IMatrix auxnn = new IMatrix(1, 18);
-		auxnn.setZero();
 		IMatrix auxen = new IMatrix(1, 18);
-		auxen.setZero();
 
 		IMatrix wee = new IMatrix(1, 18);
-		wee.setZero();
 		IMatrix wnn = new IMatrix(1, 18);
-		wnn.setZero();
 		IMatrix wen = new IMatrix(1, 18);
-		wen.setZero();
 
 		IMatrix t2 = this.t2(this.t(a, b, c));
 		IMatrix r1 = this.r(x1, x2, y1, y2);
@@ -207,7 +198,6 @@ public class Cowper extends NCSTriangular implements Serializable  {
 	 */
 	private IMatrix t(double a, double b, double c) {
 		IMatrix t = new IMatrix(20, 20);
-		t.setZero();
 
 		t.setElement(0, 0, 1);  t.setElement(0, 1, -b);  t.setElement(0, 3, Math.pow(b, 2));
 		t.setElement(0, 6, -Math.pow(b, 3));  t.setElement(0, 10, Math.pow(b, 4));  t.setElement(0, 15, -Math.pow(b, 5));
@@ -286,7 +276,6 @@ public class Cowper extends NCSTriangular implements Serializable  {
 	 */
 	private IMatrix r(double x1, double x2, double y1, double y2) {
 		IMatrix r1 = new IMatrix(18, 18);
-		r1.setZero();
 
 		double r = Math.sqrt(Math.pow((x2 - x1), 2) + Math.pow((y2 - y1), 2));
 		double cos = (x2 - x1) / r;
@@ -323,7 +312,6 @@ public class Cowper extends NCSTriangular implements Serializable  {
 	 */
 	private IMatrix t2(IMatrix t) {
 		IMatrix t2 = new IMatrix(20, 18);
-		t2.setZero();
 
 		IMatrix invT = t.pseudoInverse();
 
@@ -344,7 +332,6 @@ public class Cowper extends NCSTriangular implements Serializable  {
 	 */
 	private IMatrix fi(double e, double n) {
 		IMatrix fi = new IMatrix(1, 20);
-		fi.setZero();
 
 		fi.setElement(0, 0, 1);		   fi.setElement(0, 1, e);		  fi.setElement(0, 2, n);		     fi.setElement(0, 3, e * e);
 		fi.setElement(0, 4, e * n);		   fi.setElement(0, 5, n * n);	      fi.setElement(0, 6, e * e * e);	     fi.setElement(0, 7, e * e * n);
@@ -363,7 +350,6 @@ public class Cowper extends NCSTriangular implements Serializable  {
 	 */
 	private IMatrix fiee(double e, double n) {
 		IMatrix fi = new IMatrix(1, 20);
-		fi.setZero();
 
 		fi.setElement(0, 3, 2);		   fi.setElement(0, 6, 6 * e);		  fi.setElement(0, 7, 2 * n);
 		fi.setElement(0, 10, 12 * e * e);    fi.setElement(0, 11, 6 * e * n);     fi.setElement(0, 12, 2 * n * n);
@@ -380,7 +366,6 @@ public class Cowper extends NCSTriangular implements Serializable  {
 	 */
 	private IMatrix finn(double e, double n) {
 		IMatrix fi = new IMatrix(1, 20);
-		fi.setZero();
 
 		fi.setElement(0, 5, 2);		   fi.setElement(0, 8, 2 * e);		 fi.setElement(0, 9, 6 * n);
 		fi.setElement(0, 12, 2 * e * e);     fi.setElement(0, 13, 6 * e * n);	 fi.setElement(0, 14, 12 * n * n);
@@ -398,7 +383,6 @@ public class Cowper extends NCSTriangular implements Serializable  {
 	  */
 	private IMatrix fien(double e,  double n) {
 		IMatrix fi = new IMatrix(1, 20);
-		fi.setZero();
 
 		fi.setElement(0, 4, 1);         fi.setElement(0, 7, 2 * e);       fi.setElement(0, 8, 2 * n);
 		fi.setElement(0, 11, 3 * e * e);    fi.setElement(0, 12, 4 * e * n);    fi.setElement(0, 13, 3 * n * n);

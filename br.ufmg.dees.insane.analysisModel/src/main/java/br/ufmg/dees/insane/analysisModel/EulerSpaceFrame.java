@@ -53,7 +53,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		double jac = this.getJacobianTransformation(d, c);
 		IMatrix b = new IMatrix(4, 2 * d.getNumCol());
-		b.setZero();
 		for (int i = 0; i < (d.getNumCol() / 3.0); i++) {
 			b.setElement(0, 6 * i, d.getElement(0, 3 * i) * (1.0 / jac));
 			b.setElement(3, 6 * i + 1, d2.getElement(0, 3 * i + 1) * (Math.pow(1.0 / jac, 2.0)));
@@ -70,7 +69,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		double jac = this.getJacobianTransformation(d, c);
 		IMatrix b = new IMatrix(4, 2 * d.getNumCol());
-		b.setZero();
 		for (int i = 0; i < (d.getNumCol() / 3.0); i++) {
 			b.setElement(0, 6 * i, d.getElement(0, 3 * i) * (1.0 / jac));
 			b.setElement(3, 6 * i + 1, d2.getElement(0, 3 * i + 1) * (Math.pow(1.0 / jac, 2.0)));
@@ -86,7 +84,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(4, 4);
-		d.setZero();
 		d.setElement(0, 0, e.getElement(0, 0));
 		d.setElement(1, 1, e.getElement(5, 5));
 		d.setElement(2, 2, e.getElement(1, 1));
@@ -124,7 +121,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
 	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		double jac = this.getJacobianTransformation(d, c);
 		IMatrix n1 = new IMatrix(6, 2 * n.getSize());
-		n1.setZero();
 		for (int i = 0; i < (n.getSize() / 3.0); i++) {
 			n1.setElement(0, 6 * i, n.getElement(3 * i));
 			n1.setElement(1, 6 * i + 1, n.getElement(3 * i + 1));
@@ -144,7 +140,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
 	@Override
 	public IMatrix getGeometricOperator(IVector n1) {
 		IMatrix g = new IMatrix(3, n1.getSize());
-		g.setZero();
 		for (int i = 0; i < (n1.getSize() / 3.0); i++) {
 			g.setElement(0, 3 * i, n1.getElement(i * 3));
 			g.setElement(1, 3 * i + 1, n1.getElement(i * 3));
@@ -169,7 +164,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
 	@Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 		IMatrix chiTensor = new IMatrix(3, 3);
-		chiTensor.setZero();
 		chiTensor.setElement(0, 0, a.getElement(3));
 		chiTensor.setElement(0, 1, a.getElement(0));
 		chiTensor.setElement(1, 0, a.getElement(0));
@@ -216,7 +210,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
 	@Override
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(1));
 		tensor.setElement(0, 1, a.getElement(0));
 		tensor.setElement(0, 2, 0);
@@ -244,7 +237,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
 	@Override
 	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(1));
 		tensor.setElement(0, 1, a.getElement(0));
 		tensor.setElement(0, 2, 0);
@@ -338,7 +330,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix transf = new IMatrix((dl.getNumCol() / 3) * 6, (dl.getNumCol() / 3) * 6);
-		transf.setZero();
 		IMatrix dl2 = new IMatrix(1, cN.getNumRow());
 		for (int i = 0; i < cN.getNumRow(); i++) {
 			dl2.setElement(0, i, dl.getElement(0, 3 * i));
@@ -348,7 +339,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
 		double moduloR = Math.sqrt(Math.pow(r.getElement(0, 0), 2.0) + Math.pow(r.getElement(0, 1), 2.0) + Math.pow(r.getElement(0, 2), 2.0)); 
 		double n = (r.getElement(0, 2) / moduloR);
 		IMatrix aux = new IMatrix(3, 3);
-		aux.setZero();
 
 		//Setting the value of the matrix for an element whose local x axis is not parallel to the global z axis
 		if (n != 1 && n != -1) {
@@ -403,7 +393,6 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
 	@Override
 	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix r = new IMatrix(3, 3);
-		r.setZero();
 		return r;
 	}
 	

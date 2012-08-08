@@ -122,8 +122,6 @@ public class LineStretch extends Micromorphic {
 		int nNos = d.getNumCol();
 		IMatrix dG = new IMatrix(1, d.getNumCol());
 		IMatrix b = new IMatrix(3, (2 * nNos));
-		dG.setZero();
-		b.setZero();
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(j1, d);
 		for (int i = 0; i < nNos; i++) {
@@ -138,7 +136,6 @@ public class LineStretch extends Micromorphic {
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3, 3);
-		d.setZero();
 		double g = e.getElement(3, 3);
 		double elast = e.getElement(0, 0);
 		double ni = e.getElement(0, 1);
@@ -179,7 +176,6 @@ public class LineStretch extends Micromorphic {
 	@Override
 	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(2, 2 * (n.getSize()));
-		matrixN.setZero();
 		for (int i = 0; i < (n.getSize()); i++) {
 			for (int j = 0; j < 2; j++) {
 				matrixN.setElement(j, (2 * i) + j, n.getElement(i));
@@ -221,13 +217,10 @@ public class LineStretch extends Micromorphic {
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 		IMatrix jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
 		jacobian.mul(dl, cN);
-
 		double j = 0;
-
 		for (int i = 0; i < jacobian.getNumCol(); i++) {
 			j += jacobian.getElement(0, i) * jacobian.getElement(0, i);
 		}
-
 		return Math.sqrt(j);
 	}
 
@@ -240,7 +233,6 @@ public class LineStretch extends Micromorphic {
 	public IMatrix getJacobian(IMatrix dl, IMatrix cN) {
 		IMatrix jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
 		jacobian.mul(dl, cN);
-
 		return jacobian;
 	}
 
@@ -252,9 +244,7 @@ public class LineStretch extends Micromorphic {
 	protected IMatrix invertJacobian(IMatrix a) {
 		double inv = 1.0 / a.getElement(0, 0);
 		IMatrix b = new IMatrix(1, 1);
-		b.setZero();
 		b.setElement(0, 0, inv);
-
 		return (b);
 	}
 

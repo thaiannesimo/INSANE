@@ -205,7 +205,6 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 		previous.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(false));
 
 		IMatrix e1 = new IMatrix(3, 3);
-		e1.setZero();
 		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((ExponentialDamage) mat).getDamageS(0.0));
 		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((ExponentialDamage) mat).getDamageT(0.0));
 

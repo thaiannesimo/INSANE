@@ -117,7 +117,6 @@ public abstract class MicroplaneDegenerationMicropolar extends MicroplaneDegener
 	public IMatrix mountCt() throws Exception {	
 		if (this.iterationFirst != 1) {
 			IMatrix ct = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
-			ct.setZero();
 			ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 			while (mps.hasNext()) {
 				MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();

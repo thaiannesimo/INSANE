@@ -51,7 +51,6 @@ public class KirchhoffPlatePoint extends ContinuousPointModel implements Seriali
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix l = new IMatrix(3, 3);
-		l.setZero();
 		l.setElement(0, 0, c.getElement(2, 0));
 		l.setElement(1, 1, c.getElement(2, 0));
 		l.setElement(2, 2, c.getElement(2, 0));
@@ -68,7 +67,6 @@ public class KirchhoffPlatePoint extends ContinuousPointModel implements Seriali
 	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3, 3);
-		d.setZero();
 		double ex = e.getElement(0, 0);
 		double ey = e.getElement(1, 1);
 		double vxy = e.getElement(0, 1);
@@ -132,7 +130,6 @@ public class KirchhoffPlatePoint extends ContinuousPointModel implements Seriali
 	@Override
 	public IMatrix toTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(0, 1, a.getElement(2));
 		tensor.setElement(1, 0, a.getElement(2));
@@ -170,7 +167,6 @@ public class KirchhoffPlatePoint extends ContinuousPointModel implements Seriali
 	@Override
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(0, 1, a.getElement(2) / 2.0);
 		tensor.setElement(1, 1, a.getElement(1));
@@ -191,7 +187,7 @@ public class KirchhoffPlatePoint extends ContinuousPointModel implements Seriali
 		// 				   [ 2*l1*l2     2*m1*m2   l1*m2+l2*m1 ]
 
 		IMatrix te = new IMatrix(3, 3);
-		te.setZero();
+		
 		te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
 		te.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
 		te.setElement(0, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
@@ -211,7 +207,6 @@ public class KirchhoffPlatePoint extends ContinuousPointModel implements Seriali
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix s = new IMatrix(3, 3);
-		s.setZero();
 
 		s.setElement(0, 0, tensor.getElement(0, 0));
 		s.setElement(0, 1, tensor.getElement(1, 1));

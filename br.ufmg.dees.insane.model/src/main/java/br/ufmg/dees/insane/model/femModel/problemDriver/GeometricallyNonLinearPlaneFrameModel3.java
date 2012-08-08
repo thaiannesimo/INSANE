@@ -17,7 +17,6 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends
 	
 	public IMatrix getIncrementalC(Element e){
 		IMatrix k = new IMatrix(6,6);
-		k.setZero();
 		k.add(this.getKEFromE1(e),this.getKt2FromE2(e));
 		return k;
 	}
@@ -102,7 +101,6 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends
 		double c		= Math.cos(alfa);
 		
 		IMatrix t  = new IMatrix(6, 6);
-		t.setZero();
 		
 		t.setElement(0, 0, c);
 		t.setElement(0, 1, s);
@@ -148,7 +146,6 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends
 		double n	= elasticity*a*((u2/lo)+((tetaZ12)/15)+((tetaZ22)/15)-((tetaZ1*tetaZ2)/30)); //deduçao Jonatas
 			
 		IMatrix kAux1 = new IMatrix(3,3);
-		kAux1.setZero();
 		
 		kAux1.setElement(0, 0, 0.0 );
 		kAux1.setElement(0, 1, 0.0 );
@@ -163,7 +160,6 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends
 		kAux1.setElement(2, 2, (2*lo*n)/(15));
 		
 		IMatrix t = new IMatrix(3,6);
-		t.setZero();
 		
 		t.setElement(0, 0, -c);
 		t.setElement(0, 1, -s);
@@ -190,7 +186,6 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends
 		tTranspose.transpose();
 				
 		IMatrix kT2 = new IMatrix(6,3);
-		kT2.setZero();
 		kT2.mul(tTranspose, kAux1);
 		kT2.mul(t);		
 		
@@ -216,7 +211,6 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends
 		double escalar		= (elasticity*a)/lo; 
 			
 		IMatrix k = new IMatrix(6,6);
-		k.setZero();
 		
 		k.setElement(0, 0,  (c2)		+	((12*i*s2)	/ al2 ) );
 		k.setElement(0, 1,  (c*s)		-	((12*i*c*s)	/ al2 ) );
@@ -295,7 +289,6 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends
 		double escalar		= (elasticity*a)/lo; 
 			
 		IMatrix kEFromE1 = new IMatrix(6,6);
-		kEFromE1.setZero();
 		
 		kEFromE1.setElement(0, 0,  (c2)		+	((12*i*s2)	/ al2 ) );
 		kEFromE1.setElement(0, 1,  (c*s)		-	((12*i*c*s)	/ al2 ) );
@@ -344,7 +337,6 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends
 		double n	= elasticity*a*((u2/lo)+((tetaZ12)/15)+((tetaZ22)/15)-((tetaZ1*tetaZ2)/30)); //deduçao Jonatas
 			
 		IMatrix kAux1 = new IMatrix(3,3);
-		kAux1.setZero();
 		
 		kAux1.setElement(0, 0, 0.0 );
 		kAux1.setElement(0, 1, 0.0 );
@@ -359,7 +351,6 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends
 		kAux1.setElement(2, 2, (2*lo*n)/(15));
 		
 		IMatrix t = new IMatrix(3,6);
-		t.setZero();
 		
 		t.setElement(0, 0, -c);
 		t.setElement(0, 1, -s);
@@ -386,12 +377,10 @@ public class GeometricallyNonLinearPlaneFrameModel3 extends
 		tT.transpose();
 				
 		IMatrix kT2 = new IMatrix(6,3);
-		kT2.setZero();
 		kT2.mul(tT, kAux1);
 		kT2.mul(t);		
 		
 		IMatrix k = new IMatrix(6,6);
-		k.setZero();
 		k.add(kEFromE1, kT2);
 		
 		IVector dC = new IVector(6);

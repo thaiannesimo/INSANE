@@ -1609,10 +1609,7 @@ public abstract class EquivalentNodalGeneralValue {
 		} else {
 			finalStiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
 		}
-		
-		//IMatrix finalStiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
-		finalStiffnessMatrixPM.setZero();
-		//int problemDimension = element.getNode(0).getDofLables().getSize();
+
 		int nrowns = 0;
 		int ncol = 0;
 		int[] integrationOrder = ((GFemElement) this.element).getIntegrationOrder();
@@ -1770,7 +1767,6 @@ public abstract class EquivalentNodalGeneralValue {
 	 */
 	public IMatrix getStiffnessMatrixPMFromElement() {
 		IMatrix finalStiffnessMatrixPM = new IMatrix(this.element.getNumberOfDegreesOfFreedom(), this.element.getNumberOfDegreesOfFreedom());
-		finalStiffnessMatrixPM.setZero();
 		//int problemDimension = element.getNode(0).getDofLables().getSize();
 		int nrowns = 0;
 		int ncol = 0;

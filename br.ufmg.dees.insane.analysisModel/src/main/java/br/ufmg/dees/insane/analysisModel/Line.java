@@ -55,7 +55,6 @@ public abstract class Line extends AnalysisModel {
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(1, 1);
-		d.setZero();
 		d.setElement(0, 0, e.getElement(0, 0));
 		return d;
 	}
@@ -64,7 +63,6 @@ public abstract class Line extends AnalysisModel {
 	@Override
 	public IMatrix getCompliance(IMatrix e) {
 		IMatrix c = new IMatrix(1, 1);
-		c.setZero();
 		double ex  = e.getElement(0, 0);
 		c.setElement(0, 0, 1.0 / ex);
 		return c;
@@ -102,8 +100,6 @@ public abstract class Line extends AnalysisModel {
 	@Override
 	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(this.getNdf(), this.getNdf() * n.getSize());
-		matrixN.setZero();
-
 		for (int i = 0; i < (n.getSize()); i++) {
 			for (int j = 0; j < (this.getNdf()); j++) {
 				matrixN.setElement(j, ((this.getNdf()) * i) + j, n.getElement(i));
@@ -152,7 +148,6 @@ public abstract class Line extends AnalysisModel {
 	@Override
 	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix r = new IMatrix(3, 3);
-		r.setZero();
 		return r;
 	}
 
@@ -168,13 +163,10 @@ public abstract class Line extends AnalysisModel {
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 		IMatrix jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
 		jacobian.mul(dl, cN);
-
 		double j = 0;
-
 		for (int i = 0; i < jacobian.getNumCol(); i++) {
 			j += jacobian.getElement(0, i) * jacobian.getElement(0, i);
 		}
-
 		return Math.sqrt(j);
 	}
 
@@ -187,7 +179,6 @@ public abstract class Line extends AnalysisModel {
 	public IMatrix getJacobian(IMatrix dl, IMatrix cN) {
 		IMatrix jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
 		jacobian.mul(dl, cN);
-
 		return jacobian;
 	}
 
@@ -199,9 +190,7 @@ public abstract class Line extends AnalysisModel {
 	protected IMatrix invertJacobian(IMatrix a) {
 		double inv = 1 / a.getElement(0, 0);
 		IMatrix b = new IMatrix(1, 1);
-		b.setZero();
 		b.setElement(0, 0, inv);
-
 		return (b);
 	}
 
@@ -209,13 +198,11 @@ public abstract class Line extends AnalysisModel {
 	@Override
 	public IMatrix getGeometricOperator(IVector n1) {
 		IMatrix geoOp = new IMatrix(3, 3 * n1.getSize());
-		geoOp.setZero();
 		for (int i = 0; i < (n1.getSize()); i++) {
 			for (int j = 0; j < 3; j++) {
 				geoOp.setElement(j, (3 * i) + j, n1.getElement(i));
 			}
 		}
-
 		return geoOp;
 	}
 
@@ -262,7 +249,6 @@ public abstract class Line extends AnalysisModel {
 	@Override
 	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		return tensor;
 	}
@@ -280,7 +266,6 @@ public abstract class Line extends AnalysisModel {
 	@Override
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		return tensor;
 	}
@@ -305,11 +290,8 @@ public abstract class Line extends AnalysisModel {
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix s = new IMatrix(1, 1);
-		s.setZero();
 		s.setElement(0, 0, tensor.getElement(0, 0));
 		return s;
 	}
-	
-
 	
 }

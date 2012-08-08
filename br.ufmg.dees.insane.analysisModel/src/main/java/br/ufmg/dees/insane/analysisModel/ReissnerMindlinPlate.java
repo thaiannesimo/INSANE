@@ -60,8 +60,6 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 		int nNos = d.getNumCol();
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix b = new IMatrix(5, (3 * nNos));
-		dG.setZero();
-		b.setZero();
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(j1, d);
 		int j = 0;
@@ -88,8 +86,6 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 		int nNos = d.getNumCol();
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix b = new IMatrix(5, (3 * nNos));
-		dG.setZero();
-		b.setZero();
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(j1, d);
 		int j = 0;
@@ -115,7 +111,6 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		int nNos = n.getSize();
 		IMatrix matrixN = new IMatrix(3, (3 * nNos));
-		matrixN.setZero();
 		for (int i = 0; i < nNos; i++) {
 			for (int j = 0; j < 3; j++) {
 				matrixN.setElement(j, (3 * i) + j, (n.getElement(i)));
@@ -146,7 +141,6 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 	@Override
 	public IMatrix getGeometricOperator(IVector n1) {
 		IMatrix n = new IMatrix(3, 3 * n1.getSize());
-		n.setZero();
 		for (int i = 0; i < n1.getSize(); i++) {
 			n.setElement(0, (i * 3), n1.getElement(i));
 			n.setElement(1, ((i * 3) + 1), n1.getElement(i));
@@ -159,7 +153,6 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(5, 5);
-		d.setZero();
 		double ex = e.getElement(0, 0);
 		double ey = e.getElement(1, 1);
 		double vxy = e.getElement(0, 1);
@@ -258,7 +251,6 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 	@Override
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(0, 1, a.getElement(2) / 2.0);
 		tensor.setElement(0, 2, a.getElement(3));
@@ -286,7 +278,6 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 	@Override
 	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(0, 1, a.getElement(2));
 		tensor.setElement(0, 2, a.getElement(3));
@@ -350,7 +341,6 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 	@Override
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN)	{
 		IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
-		jacobian.setZero();
 		jacobian.mul(dl, cN);
 		double detJ = jacobian.determinantLU();
 		return detJ;
@@ -376,7 +366,6 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 	@Override
 	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix r = new IMatrix(3, 3);
-		r.setZero();
 		return r;
 	}
 
@@ -395,7 +384,6 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 	 */
 	private IMatrix getJacobian(IMatrix dl, IMatrix cN)	{
 		IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
-		jacobian.setZero();
 		jacobian.mul(dl, cN);
 		return jacobian;
 	}
@@ -407,7 +395,6 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 	 */
 	public IMatrix invertJacobian(IMatrix a) {
 		IMatrix b = new IMatrix(2, 2);
-		b.setZero();
 		b.setElement(0, 0, a.getElement(1, 1));
 		b.setElement(0, 1, ((-1) * (a.getElement(1, 0))));
 		b.setElement(1, 0, ((-1) * (a.getElement(0, 1))));
@@ -563,7 +550,6 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 		}
 
 		IMatrix l = new IMatrix(3, 3);
-		l.setZero();
 		l.setElement(0, 0, lxx);
 		l.setElement(0, 1, lxy);
 		l.setElement(0, 2, lxz);
@@ -576,7 +562,5 @@ public class ReissnerMindlinPlate extends AnalysisModel implements Serializable 
 
 		return l;
 	} 
-	
-	
 		
 }

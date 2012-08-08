@@ -217,7 +217,6 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 	 */
 	public IMatrix fourthOrderTensorToMatrix6x6(Tensor t) {
 		IMatrix m = new IMatrix(6, 6);
-		m.setZero();
 		int[] omj = new int[6];
 		omj[0] = 0;
 		omj[1] = 3;
@@ -248,7 +247,6 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 	 */
 	public IMatrix fourthOrderTensorToMatrix9x9(Tensor t) {
 		IMatrix m = new IMatrix(9, 9);
-		m.setZero();
 		int aux = 0;
 		for (int a = 0; a < 3; a++) {
 			for (int b = 0; b < 3; b++) {

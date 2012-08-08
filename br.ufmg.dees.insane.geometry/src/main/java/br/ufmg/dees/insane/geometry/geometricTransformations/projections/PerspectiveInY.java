@@ -54,10 +54,10 @@ public class PerspectiveInY extends Perspective implements Serializable {
 	@Override
 	public IMatrix getMatrix() {
 		IMatrix t = new IMatrix(4, 4);
-		t.setElement(0, 0, 1);
-		t.setElement(1, 3, -1 / fy);
-		t.setElement(2, 2, 1);
-		t.setElement(3, 3, 1);
+		t.setElement(0, 0, 1.0);
+		t.setElement(1, 3, -1.0 / fy);
+		t.setElement(2, 2, 1.0);
+		t.setElement(3, 3, 1.0);
 
 		return t;
 	}

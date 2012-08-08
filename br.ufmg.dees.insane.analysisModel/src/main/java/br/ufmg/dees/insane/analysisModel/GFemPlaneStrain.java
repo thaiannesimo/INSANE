@@ -53,7 +53,6 @@ public class GFemPlaneStrain extends PlaneStrain implements GFemAnalysisModel {
 	public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
 		int nGL = dG.getNumCol();
 		IMatrix b = new IMatrix(4, nGL * 2);
-		b.setZero();
 		int problemDimension = c.getNumCol();
 		if (problemDimension == 2) {
 			for (int i = 0; i < nGL; i++) {
@@ -112,7 +111,6 @@ public class GFemPlaneStrain extends PlaneStrain implements GFemAnalysisModel {
 	@Override
 	public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(2, 2 * (n.getNumCol()));
-		matrixN.setZero();
 		for (int i = 0; i < (n.getNumCol()); i++) {
 			matrixN.setElement(0, 2 * i, n.getElement(0, i));
 			matrixN.setElement(1, 2 * i + 1, n.getElement(1, i));
@@ -126,7 +124,5 @@ public class GFemPlaneStrain extends PlaneStrain implements GFemAnalysisModel {
 		matrixT.setIdentity();
 		return matrixT;
 	}
-	
-
 	
 }

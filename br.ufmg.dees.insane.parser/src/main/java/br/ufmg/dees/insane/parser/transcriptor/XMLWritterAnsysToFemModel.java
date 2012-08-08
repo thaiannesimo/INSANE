@@ -124,6 +124,7 @@ public class XMLWritterAnsysToFemModel {
 		text.println();
 		
 		text.println("</Insane>");
+		text.close();
 	}
 
 	public TranscriptionModel getModel() {

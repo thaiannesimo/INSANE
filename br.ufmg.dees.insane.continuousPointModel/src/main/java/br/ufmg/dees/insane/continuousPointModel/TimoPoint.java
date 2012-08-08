@@ -50,7 +50,6 @@ public class TimoPoint extends ContinuousPointModel implements Serializable  {
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix l = new IMatrix(3, 6);
-		l.setZero();
 		l.setElement(0, 0, 1);
 		l.setElement(1, 1, 1);
 		l.setElement(2, 2, 1);
@@ -74,7 +73,6 @@ public class TimoPoint extends ContinuousPointModel implements Serializable  {
 	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3, 3);
-		d.setZero();
 		d.setElement(0, 0, e.getElement(0, 0));
 		d.setElement(1, 1, e.getElement(3, 3));
 		d.setElement(2, 2, e.getElement(4, 4));
@@ -97,7 +95,6 @@ public class TimoPoint extends ContinuousPointModel implements Serializable  {
 	@Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 		IMatrix epsilonTensor = new IMatrix(3, 3);
-		epsilonTensor.setZero();
 		epsilonTensor.setElement(0, 0, a.getElement(0));
 		epsilonTensor.setElement(0, 1, a.getElement(1));
 		epsilonTensor.setElement(0, 2, a.getElement(2));
@@ -137,7 +134,6 @@ public class TimoPoint extends ContinuousPointModel implements Serializable  {
 	@Override
 	public IMatrix toTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(0, 1, a.getElement(1));
 		tensor.setElement(0, 2, a.getElement(2));

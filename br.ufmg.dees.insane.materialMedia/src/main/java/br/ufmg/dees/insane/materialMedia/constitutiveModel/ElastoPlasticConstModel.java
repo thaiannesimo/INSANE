@@ -94,7 +94,6 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 			return (am.getDualInternalVariablesOperator(mat.getPt()));
 		}
 		IMatrix ct = new IMatrix(am.getNumberOfDualInternalVariables(), am.getNumberOfDualInternalVariables());
-		ct.setZero();
 		IVector aux = new IVector(am.getNumberOfDualInternalVariables());
 		IMatrix algor = (IMatrix) hm.get(ElastoPlasticConstModel.ALGORIT_MOD);
 		IVector dfds = (IVector) hm.get(ElastoPlasticConstModel.DFDSIG);
@@ -219,13 +218,11 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 		IVector aux2 = new IVector(((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
 		IVector q = new IVector(((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
 		IMatrix d = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)), ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
-		d.setZero();
 		IMatrix d1 = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)), ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
-		d1.setZero();
 		IMatrix invA = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)), ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
 		ep = ((IVector) ((IVector) previous.get(ElastoPlasticConstModel.PLASTIC_DEFORM)).clone());
 		alpha = ((IVector) this.getInternalVar(mat, previous, hm).clone());
-//		LinearEquationSystems sel = new LinearEquationSystems();
+
 		int k = 0;
 		do {
 			ee.sub(et, ep);
@@ -255,7 +252,6 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 			
 			d = plasticModuli(alpha, mat, hm);
 			d1 = d.inverse();
-			invA.setZero();
 			invA = yieldHessian(stress, q, am, hm, mat);
 			invA.scale(((Double) hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue());
 			for (int i = 0; i < am.getNumberOfDualInternalVariables(); i++) {
@@ -346,7 +342,6 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 		boolean conv = true;
 		double f, ddg;
 		IMatrix d = new IMatrix(((Integer) hm.get(ElastoPlasticConstModel.DIMA)), ((Integer) hm.get(ElastoPlasticConstModel.DIMA)));
-		d.setZero();
 		IVector ee = new IVector(am.getNumberOfDualInternalVariables());
 		IVector dep = new IVector(am.getNumberOfDualInternalVariables());
 		IVector dalpha = new IVector(((Integer) hm.get(ElastoPlasticConstModel.DIMA)));

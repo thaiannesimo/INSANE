@@ -340,7 +340,6 @@ public class GFemElement extends ParametricElement {
 		
 		//mounting stress tensor 
 		IMatrix stressTensor = new IMatrix(2, 2);
-		stressTensor.setZero();
 		stressTensor.setElement(0, 0, dualVariable.getElement(0)); //sigmaxx
 		stressTensor.setElement(0, 1, dualVariable.getElement(2)); //tauxy
 		stressTensor.setElement(1, 0, dualVariable.getElement(2)); //tauxy

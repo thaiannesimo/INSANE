@@ -275,7 +275,6 @@ public class BFS extends NCSQuadrilateral implements Serializable  {
 	 */
 	private IMatrix getJacobian(IMatrix dl, IMatrix cN) {
 		IMatrix jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol());
-		jacobian.setZero();
 		jacobian.mul(dl, cN);
 		return (jacobian);
 	}

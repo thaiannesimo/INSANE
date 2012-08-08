@@ -80,14 +80,12 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
 			return (am.getDualInternalVariablesOperator(mat.getPt()));
 		}
 		IMatrix ct = new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables());
-		ct.setZero();
 		IMatrix c = am.getDualInternalVariablesOperator(mat.getPt());
 		IMatrix c1 = c.inverse();
 		IMatrix h1 = new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables());
 		IMatrix h = new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables());
 		double coeff = 1.5 * ((Double) hm.get(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER)).doubleValue() / (((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.YIELDING).doubleValue() + ((PolarVonMises) mat).getMaterialValues(MicromorphicMaterial.HARDENING_MODULUS).doubleValue() * ((Double) hm.get(PolarVonMisesConstModel.PLASTIC_MULTIPLIER)).doubleValue());
 		IMatrix p = ((Micromorphic) am).getPMatrix();
-		h1.setZero();
 		p.scale(coeff);
 		h1.add(c1, p);
 		h = h1.inverse();

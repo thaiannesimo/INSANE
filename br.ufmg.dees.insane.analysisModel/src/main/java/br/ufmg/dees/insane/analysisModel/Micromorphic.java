@@ -57,7 +57,6 @@ public abstract class Micromorphic extends AnalysisModel {
 	 */
 	protected IMatrix getJacobian(IMatrix dl, IMatrix cN) {
 		IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
-		jacobian.setZero();
 		jacobian.mul(dl, cN);
 		return jacobian;
 	}	
@@ -67,7 +66,6 @@ public abstract class Micromorphic extends AnalysisModel {
 	@Override
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 		IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
-		jacobian.setZero();
 		jacobian.mul(dl, cN);
 		double detJ = jacobian.determinantLU();
 		return detJ;

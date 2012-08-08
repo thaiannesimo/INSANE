@@ -723,7 +723,6 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 	 */
 	protected IMatrix getGeneralizedInelasticModulus(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IMatrix d = new IMatrix(2, 2);
-		d.setZero();
 
 		IVector q = (IVector) cv.get(MLFICMBiDissipativeDamageModelFilter.DUAL_INTERNAL_VARIABLES);
 		double wt = q.getElement(0);
@@ -815,7 +814,6 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 
 		int size = compliance.getNumCol() + generalizedInelasticModulus.getNumCol();
 		IMatrix algorModulus = new IMatrix(size, size);
-		algorModulus.setZero();
 
 		for (int i = 0; i < compliance.getNumRow(); i++) {
 			for (int j = 0; j < compliance.getNumCol(); j++) {
@@ -1054,7 +1052,6 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 
 		int size = compliance.getNumCol() + generalizedInelasticModulus.getNumCol();
 		IMatrix consMod = new IMatrix(size, size);
-		consMod.setZero();
 
 		int i = 0;
 		int j = 0;
@@ -1157,12 +1154,6 @@ public class MLFICMBiDissipativeDamageModelFilter extends MLFBiDissipativeConsti
 		}
 
 		double je = (e.ijDOTij(e)).scale(0.5).getElement(0, 0);
-		// double j1e = 0.0;
-		// for (int i = 1; i <= 3; i++) {
-		// for (int j = 1; j <= 3; j++) {
-		// j1e += 0.5 * e.getValue(i, j) * e.getValue(i, j);
-		// }
-		// }
 
 		double ft = 4.0 * m * m * je - 9.0 * at * (kp * trp + kn * trn) * (kp * trp + kn * trn) + 3.0 * bt * rt * (kp * trp + kn * trn) - kt * rt * rt * (1.0 - alpha * wc);
 

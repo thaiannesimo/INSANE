@@ -67,13 +67,9 @@ public class ReissnerMindlinThinPlate extends Parametric {
 		int kCsi = 1;
 		int kEta = 1;
 		IMatrix stiffnessMatrixBending = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		stiffnessMatrixBending.setZero();
 		IMatrix stiffnessMatrixShear = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		stiffnessMatrixShear.setZero();
 		IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		stiffnessMatrix.setZero();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalStiffnessMatrix.setZero();
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();
@@ -156,8 +152,6 @@ public class ReissnerMindlinThinPlate extends Parametric {
 	 */
 	private IMatrix getInternalVariableOperatorBending(IMatrix b) {
 		IMatrix bBending = new IMatrix(b.getNumRow(), b.getNumCol());
-		bBending.setZero();
-
 		for (int i = 0; i < b.getNumCol(); i++) {
 			bBending.setElement(0, i, b.getElement(0, i));
 			bBending.setElement(1, i, b.getElement(1, i));
@@ -173,8 +167,6 @@ public class ReissnerMindlinThinPlate extends Parametric {
 	 */
 	private IMatrix getInternalVariableOperatorShear(IMatrix b) {
 		IMatrix bShear = new IMatrix(b.getNumRow(), b.getNumCol());
-		bShear.setZero();
-
 		for (int i = 0; i < b.getNumCol(); i++) {
 			bShear.setElement(3, i, b.getElement(3, i));
 			bShear.setElement(4, i, b.getElement(4, i));

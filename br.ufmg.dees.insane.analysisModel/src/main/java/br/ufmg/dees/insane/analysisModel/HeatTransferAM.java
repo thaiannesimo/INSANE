@@ -47,7 +47,6 @@ public abstract class HeatTransferAM extends AnalysisModel {
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		int nNos = d.getNumCol();
 		IMatrix b = new IMatrix(d.getNumRow(), nNos);
-		b.setZero();
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 		b.mul(j1, d);
 		return b;
@@ -61,7 +60,6 @@ public abstract class HeatTransferAM extends AnalysisModel {
 	 */
 	public IMatrix getJacobian(IMatrix dl, IMatrix cN) { 
 		IMatrix jacobian = new IMatrix(dl.getNumRow(), dl.getNumRow());
-		jacobian.setZero();
 		jacobian.mul(dl, cN);
 		return jacobian;
 	}
@@ -81,7 +79,6 @@ public abstract class HeatTransferAM extends AnalysisModel {
 	public IMatrix invertJacobian(IMatrix a) {
 		IMatrix b = new IMatrix(2, 2);
 		double det = a.getElement(0, 0) * a.getElement(1, 1) - a.getElement(0, 1) * a.getElement(1, 0);
-		b.setZero();
 		b.setElement(0, 0, a.getElement(1, 1));
 		b.setElement(0, 1, -1.0 * a.getElement(1, 0));
 		b.setElement(1, 0, -1.0 * a.getElement(0, 1));
@@ -177,7 +174,6 @@ public abstract class HeatTransferAM extends AnalysisModel {
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		int n = this.getDominion();
 		IMatrix d = new IMatrix(n, n);
-		d.setZero();
 
 		double ex = e.getElement(0, 0);
 		double ey = e.getElement(1, 1);
@@ -192,7 +188,6 @@ public abstract class HeatTransferAM extends AnalysisModel {
 	@Override
 	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(1, (n.getSize()));
-		matrixN.setZero();
 		for (int i = 0; i < (n.getSize()); i++) {
 			matrixN.setElement(0, i, n.getElement(i));
 		}
@@ -215,7 +210,6 @@ public abstract class HeatTransferAM extends AnalysisModel {
 	@Override
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 		IMatrix jacobian = new IMatrix(dl.getNumRow(), dl.getNumRow());
-		jacobian.setZero();
 		jacobian.mul(dl, cN);
 		double detJ = jacobian.determinantLU();
 		return detJ;

@@ -50,7 +50,6 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix le = new IMatrix(3, 4);
-		le.setZero();
 		le.setElement(0, 0, 1.0);
 		le.setElement(0, 2, c.getElement(2, 0));
 		le.setElement(0, 3, -c.getElement(1, 0));
@@ -69,7 +68,6 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
 	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3, 3);
-		d.setZero();
 		d.setElement(0, 0, e.getElement(0, 0));
 		d.setElement(1, 1, e.getElement(3, 3));
 		d.setElement(2, 2, e.getElement(4, 4));
@@ -92,7 +90,6 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
 	@Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 		IMatrix epsilonTensor = new IMatrix(3, 3);
-		epsilonTensor.setZero();
 		epsilonTensor.setElement(0, 0, a.getElement(0));
 		epsilonTensor.setElement(0, 1, a.getElement(1));
 		epsilonTensor.setElement(0, 2, a.getElement(2));
@@ -132,7 +129,6 @@ public class EulerPoint extends ContinuousPointModel implements Serializable {
 	@Override
 	public IMatrix toTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(0, 1, a.getElement(1));
 		tensor.setElement(0, 2, a.getElement(2));

@@ -52,8 +52,6 @@ public class StretchPolarPlaneStrain extends StretchPolarPlane implements Serial
 		int nNos = d.getNumCol();
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix b = new IMatrix(10, (4 * nNos));
-		dG.setZero();
-		b.setZero();
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(j1, d);
 		for (int i = 0; i < nNos; i++) {
@@ -91,7 +89,6 @@ public class StretchPolarPlaneStrain extends StretchPolarPlane implements Serial
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(10, 10);
-		d.setZero();
 		double g = e.getElement(3, 3);
 		double elast = e.getElement(0, 0);
 		double ni = e.getElement(0, 1);
@@ -199,7 +196,6 @@ public class StretchPolarPlaneStrain extends StretchPolarPlane implements Serial
 	@Override
 	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
 		IMatrix m = new IMatrix(10, 10);
-		m.setZero();
 		m.setElement(0, 0, a.getElement(0, 0));
 		m.setElement(0, 3, a.getElement(0, 4));
 		m.setElement(0, 4, a.getElement(0, 8));
@@ -226,6 +222,5 @@ public class StretchPolarPlaneStrain extends StretchPolarPlane implements Serial
 		m.setElement(9, 9, a.getElement(14, 14));		
 		return m;
 	}
-
 		
 }

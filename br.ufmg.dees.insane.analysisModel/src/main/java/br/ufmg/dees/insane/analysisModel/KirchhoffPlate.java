@@ -49,7 +49,6 @@ public abstract class KirchhoffPlate extends AnalysisModel {
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(3, n.getSize());
-		b.setZero();
 		for (int i = 0; i < n.getSize(); i++) {
 			b.setElement(0, i, d2.getElement(0, i));
 			b.setElement(1, i, d2.getElement(1, i));
@@ -62,7 +61,6 @@ public abstract class KirchhoffPlate extends AnalysisModel {
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		IMatrix b = new IMatrix(3, n.getSize());
-		b.setZero();
 		for (int i = 0; i < n.getSize(); i++) {
 			b.setElement(0, i, d2.getElement(0, i));
 			b.setElement(1, i, d2.getElement(1, i));
@@ -75,7 +73,6 @@ public abstract class KirchhoffPlate extends AnalysisModel {
 	@Override
 	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(1, n.getSize());
-		matrixN.setZero();
 		for (int i = 0; i < n.getSize(); i++) {
 			matrixN.setElement(0, i, n.getElement(i));
 		}
@@ -112,7 +109,6 @@ public abstract class KirchhoffPlate extends AnalysisModel {
 	@Override
 	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix r = new IMatrix(3, 3);
-		r.setZero();
 		return r;
 	}
 
@@ -127,7 +123,6 @@ public abstract class KirchhoffPlate extends AnalysisModel {
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3, 3);
-		d.setZero();
 		double ex = e.getElement(0, 0);
 		double ey = e.getElement(1, 1);
 		double vxy = e.getElement(0, 1);
@@ -213,7 +208,6 @@ public abstract class KirchhoffPlate extends AnalysisModel {
 	@Override
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(0, 1, a.getElement(2) / 2.0);
 		tensor.setElement(1, 0, a.getElement(2) / 2.0);
@@ -235,7 +229,6 @@ public abstract class KirchhoffPlate extends AnalysisModel {
 	@Override
 	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(0, 1, a.getElement(2));
 		tensor.setElement(1, 0, a.getElement(2));
@@ -287,7 +280,6 @@ public abstract class KirchhoffPlate extends AnalysisModel {
 	@Override
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 		IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
-		jacobian.setZero();
 		jacobian.mul(dl, cN);
 		double detJ = jacobian.determinantLU();
 		return detJ;
@@ -459,7 +451,6 @@ public abstract class KirchhoffPlate extends AnalysisModel {
 		}
 
 		IMatrix l = new IMatrix(3, 3);
-		l.setZero();
 		l.setElement(0, 0, lxx);
 		l.setElement(0, 1, lxy);
 		l.setElement(0, 2, lxz);

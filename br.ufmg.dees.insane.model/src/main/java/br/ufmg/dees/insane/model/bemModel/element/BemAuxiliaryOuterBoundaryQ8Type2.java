@@ -77,7 +77,6 @@ public class BemAuxiliaryOuterBoundaryQ8Type2 extends BemAuxiliaryOuterBoundary 
 	public IMatrix getMappingFunctionDeriv(double [] rIntrCoords) {
 
 		IMatrix mMappingFunctionDeriv = new IMatrix(8, 2);
-		mMappingFunctionDeriv.setZero();
 		
 		double dXsi = rIntrCoords[0];
 		double dEta = rIntrCoords[1]; 

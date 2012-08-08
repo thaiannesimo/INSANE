@@ -107,7 +107,7 @@ public class BemSolid extends BemAnalysisModel {
 	/** {@inheritDoc}*/
 	@Override
 	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {		
-		IMatrix tangentVectors = derivedShapeFunction.multMatrixByMatrix(cartesianNodalCoordsMatrix);
+		IMatrix tangentVectors = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
 		IVector vNormal = new IVector(3);
 		IVector tg1 = new IVector(3); tangentVectors.getRow(0, tg1);
 		IVector tg2 = new IVector(3); tangentVectors.getRow(1, tg2);
@@ -120,7 +120,7 @@ public class BemSolid extends BemAnalysisModel {
 	@Override
 	public double getBoundaryElementJacobianTransformation(IMatrix dl, IMatrix cN) {
 
-		IMatrix tangentVectors = dl.multMatrixByMatrix(cN);
+		IMatrix tangentVectors = dl.mul2(cN);
 		IVector vNormal = new IVector(3);
 		IVector tg1 = new IVector(3); tangentVectors.getRow(0, tg1);
 		IVector tg2 = new IVector(3); tangentVectors.getRow(1, tg2);
@@ -133,7 +133,7 @@ public class BemSolid extends BemAnalysisModel {
 	@Override
 	public double getDomainCellJacobianTransformation(IMatrix dl, IMatrix cN) {
 
-		IMatrix tangentVectors = dl.multMatrixByMatrix(cN);
+		IMatrix tangentVectors = dl.mul2(cN);
 
 		double jac = tangentVectors.determinantLU();
 
@@ -208,7 +208,7 @@ public class BemSolid extends BemAnalysisModel {
 		double dMi	= dE / (2.0 * (1.0 + dNu));
 		double dLambda	= (dNu * dE) / ((1.0 + dNu) * (1.0 - 2.0 * dNu));
 
-		IMatrix mJac = dl.multMatrixByMatrix(cN);
+		IMatrix mJac = dl.mul2(cN);
 
 		double jac11 = mJac.getElement(0, 0); // x1/xsi1
 		double jac21 = mJac.getElement(0, 1); // x2/xsi1
@@ -232,7 +232,6 @@ public class BemSolid extends BemAnalysisModel {
 		double xsi2xl2 = 1 / (m2 * sin);
 
 		IMatrix mBkmia = new IMatrix(iDoF * iDoF, iDoF * iNodesPerElem);
-		mBkmia.setZero();
 
 		for (int alpha = 0; alpha < iNodesPerElem; alpha++) {
 
@@ -279,7 +278,7 @@ public class BemSolid extends BemAnalysisModel {
 		double n2 = vNormal.getElement(1);
 		double n3 = vNormal.getElement(2);
 
-		IMatrix mJac = dl.multMatrixByMatrix(cN);
+		IMatrix mJac = dl.mul2(cN);
 
 		double jac11 = mJac.getElement(0, 0); // x1/xsi1
 		double jac21 = mJac.getElement(0, 1); // x2/xsi1
@@ -510,7 +509,5 @@ public class BemSolid extends BemAnalysisModel {
 		IMatrix m = new IMatrix(6, 6);
 		return m;
 	}
-
-
 
 }

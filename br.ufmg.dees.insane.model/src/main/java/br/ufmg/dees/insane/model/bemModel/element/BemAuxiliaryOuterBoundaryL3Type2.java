@@ -68,7 +68,6 @@ public class BemAuxiliaryOuterBoundaryL3Type2 extends BemAuxiliaryOuterBoundary 
 	public IMatrix getMappingFunctionDeriv(double [] rIntrCoords) {
 
 		IMatrix mMappingFunctionDeriv = new IMatrix(3, 1);
-		mMappingFunctionDeriv.setZero();
 		
 		double dXsi = rIntrCoords[0];
 

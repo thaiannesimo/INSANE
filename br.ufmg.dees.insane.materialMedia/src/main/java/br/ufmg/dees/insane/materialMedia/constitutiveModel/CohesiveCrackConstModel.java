@@ -110,7 +110,6 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/** {@inheritDoc} */
 	public IMatrix mountCt(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		IMatrix t = new IMatrix(2, 2);
-		t.setZero();
 		double gf = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
 		double ft = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
 		double kappa = this.getKapa(cv);
@@ -126,7 +125,6 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/** {@inheritDoc} */
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		IMatrix t = new IMatrix(2, 2);
-		t.setZero();
 		double gf = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY);
 		double ft = ((ConcreteCohesiveCrack) mat).getMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH);
 		double kappa = this.getKapa(cv);
@@ -141,7 +139,6 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	/** {@inheritDoc} */
 	public IMatrix mountCelastic(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		IMatrix t = new IMatrix(2, 2);
-		t.setZero();
 		double a = Double.MAX_VALUE;
 		t.setElement(0, 0, a);
 		t.setElement(1, 1, a);

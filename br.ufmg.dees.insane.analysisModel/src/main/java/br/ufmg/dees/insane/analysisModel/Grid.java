@@ -108,7 +108,6 @@ public class Grid extends FrameElmAnalysis {
 	@Override
 	public IMatrix getStateVariablesOperator(IMatrix n2, IVector n1, IMatrix c) {
 		IMatrix n = new IMatrix(3, 6);
-		n.setZero();
 		n.setElement(0, 0, n1.getElement(1));
 		n.setElement(0, 2, n1.getElement(2));
 		n.setElement(0, 3, n1.getElement(4));
@@ -307,7 +306,6 @@ public class Grid extends FrameElmAnalysis {
 	@Override
 	public IMatrix getLocalStiffnessMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(6, 6);
-		mat.setZero();
 
 		double l = properties [0];
 		double e = properties[1];
@@ -352,7 +350,6 @@ public class Grid extends FrameElmAnalysis {
 	@Override
 	public IMatrix getLocalMassMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(6, 6);
-		mat.setZero();
 
 		double l = properties [0];
 		double ix = properties[4];
@@ -405,7 +402,6 @@ public class Grid extends FrameElmAnalysis {
 	@Override
 	public IMatrix getLocalDampingMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(6, 6);
-		mat.setZero();
 
 		double l = properties [0];
 		double ix = properties[4];

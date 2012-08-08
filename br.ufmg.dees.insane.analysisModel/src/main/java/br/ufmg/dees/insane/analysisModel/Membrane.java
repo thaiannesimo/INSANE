@@ -136,7 +136,6 @@ public class Membrane extends PlaneStress {
 		}
 
 		IMatrix l = new IMatrix(3, 3);
-		l.setZero();
 		l.setElement(0, 0, lxx);
 		l.setElement(0, 1, lxy);
 		l.setElement(0, 2, lxz);

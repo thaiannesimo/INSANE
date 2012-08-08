@@ -150,7 +150,7 @@ public class BemPlaneStrain extends BemPlane {
 		double dMi	= dE / (2.0 * (1.0 + dNu));
 		double dLambda	= (dNu * dE) / ((1.0 + dNu) * (1.0 - 2.0 * dNu));
 
-		IMatrix mJac = dl.multMatrixByMatrix(cN);
+		IMatrix mJac = dl.mul2(cN);
 
 		double jac11 = mJac.getElement(0, 0); // x1/xsi1
 		double jac21 = mJac.getElement(0, 1); // x2/xsi1
@@ -160,7 +160,6 @@ public class BemPlaneStrain extends BemPlane {
 		double xsi1xl1 = 1 / m1;
 
 		IMatrix mBkmia = new IMatrix(iDoF * iDoF, iDoF * iNodesPerElem);
-		mBkmia.setZero();
 
 		for (int alpha = 0; alpha < iNodesPerElem; alpha++) {
 
@@ -199,7 +198,6 @@ public class BemPlaneStrain extends BemPlane {
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix s = new IMatrix(3, 3);
-		s.setZero();
 
 		s.setElement(0, 0, tensor.getElement(0, 0));
 		s.setElement(0, 1, tensor.getElement(1, 1));
@@ -489,7 +487,4 @@ public class BemPlaneStrain extends BemPlane {
 
 	}
 
-
 }
-
-

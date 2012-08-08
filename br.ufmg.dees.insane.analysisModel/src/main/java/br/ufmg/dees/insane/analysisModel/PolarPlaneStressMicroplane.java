@@ -52,8 +52,6 @@ public class PolarPlaneStressMicroplane extends PolarPlane implements Serializab
 		int nNos = d.getNumCol();
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix b = new IMatrix(9, (3 * nNos));
-		dG.setZero();
-		b.setZero();
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(j1, d);
 		for (int i = 0; i < nNos; i++) {
@@ -100,6 +98,5 @@ public class PolarPlaneStressMicroplane extends PolarPlane implements Serializab
 	public String getLabel() {
 		return "PolarPlaneStressMicroplane";
 	}
-	
 	
 }

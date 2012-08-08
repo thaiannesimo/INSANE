@@ -53,9 +53,7 @@ public class GFemLine_1D extends Line_1D implements GFemAnalysisModel {
 	/** {@inheritDoc}*/
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		
 		IMatrix b = new IMatrix(1, d.getNumCol());
-		b.setZero();
 		for (int i = 0; i < b.getNumCol(); i++) {
 			b.setElement(0, i, d.getElement(0, i));
 		}
@@ -72,9 +70,7 @@ public class GFemLine_1D extends Line_1D implements GFemAnalysisModel {
 	}
 
 	public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
-		
 		IMatrix b = new IMatrix(1, dG.getNumCol());
-		b.setZero();
 		for (int i = 0; i < b.getNumCol(); i++) {
 			b.setElement(0, i, dG.getElement(0, i));
 		}

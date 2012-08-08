@@ -73,7 +73,6 @@ public class Parametric extends SolidMech {
 	public IMatrix getC(Element e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalStiffnessMatrix.setZero();
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();    
@@ -87,7 +86,6 @@ public class Parametric extends SolidMech {
 			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 			IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
-			stiffnessMatrix.setZero();
 			IMatrix matrixC = degeneration.mountC();
 			IMatrix k1 = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
 			k1.mulTransposeLeft(matrixB, matrixC);
@@ -196,7 +194,6 @@ public class Parametric extends SolidMech {
 	public IMatrix getA(Element e) {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalMassMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalMassMatrix.setZero();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		NaturalCoordsShape shape = (NaturalCoordsShape) e.getShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
@@ -234,7 +231,6 @@ public class Parametric extends SolidMech {
 	public IMatrix getB(Element e) {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalDampMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalDampMatrix.setZero();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		NaturalCoordsShape shape = (NaturalCoordsShape) e.getShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();

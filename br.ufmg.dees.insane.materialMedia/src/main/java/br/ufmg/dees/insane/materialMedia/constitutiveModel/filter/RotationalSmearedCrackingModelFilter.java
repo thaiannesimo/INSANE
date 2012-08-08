@@ -120,7 +120,6 @@ public class RotationalSmearedCrackingModelFilter extends ConstitutiveModelFilte
 	 */
 	public IMatrix getEPTSecantMatrix(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		IMatrix d = new IMatrix(3, 3);
-		d.setZero();
 
 		IMatrix matPs = (IMatrix) cv.get(SmearedCrackingConstitutiveModel.MAT_CS);
 		
@@ -165,7 +164,6 @@ public class RotationalSmearedCrackingModelFilter extends ConstitutiveModelFilte
 
 		//Local secant matrix differentiation
 		IMatrix derivedMatrix = new IMatrix(3, 3);
-		derivedMatrix.setZero();
 
 		double e0 = mat.getMaterialValues(FractureMechanicsBasedMaterials.E0);
 		double v = mat.getMaterialValues(FractureMechanicsBasedMaterials.POISSON);
@@ -214,7 +212,6 @@ public class RotationalSmearedCrackingModelFilter extends ConstitutiveModelFilte
 	 * @return the rotational matrix
 	 */
 	public IMatrix rotationalParcelEPT(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-
 		IMatrix r = new IMatrix(3, 3);
 		
 		IVector strains = (IVector) cv.get(SmearedCrackingConstitutiveModel.STRAINS);

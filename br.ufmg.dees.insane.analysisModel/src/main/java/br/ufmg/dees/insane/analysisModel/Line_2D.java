@@ -113,7 +113,6 @@ public class Line_2D extends Line {
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
 		IMatrix t = new IMatrix(2 * cn.getNumRow(), 2 * cn.getNumRow());
-		t.setZero();
 		
 		IPoint3d point1 = new IPoint3d(cn.getElement(0, 0), cn.getElement(0, 1));
 		IPoint3d point2 = new IPoint3d(cn.getElement(1, 0), cn.getElement(1, 1));
@@ -138,9 +137,7 @@ public class Line_2D extends Line {
 	/** {@inheritDoc}*/
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		
 		IMatrix b = new IMatrix(1, 2 * d.getNumCol());
-		b.setZero();
 		for (int i = 0; i < d.getNumCol(); i++) {
 			b.setElement(0, 2 * i, d.getElement(0, i));
 		}
@@ -155,7 +152,6 @@ public class Line_2D extends Line {
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		IMatrix b = new IMatrix(1, 2 * d.getNumCol());
-		b.setZero();
 		
 		IPoint3d point1 = new IPoint3d(c.getElement(0, 0), c.getElement(0, 1));
 		IPoint3d point2 = new IPoint3d(c.getElement(1, 0), c.getElement(1, 1));
@@ -186,30 +182,22 @@ public class Line_2D extends Line {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
-
 		IMatrix mat = new IMatrix(2, 2);
-		mat.setZero();
-		
 		mat.setElement(0, 0, a.getElement(0));
 		mat.setElement(1, 1, a.getElement(0));
-		
 		return mat;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-
 		IMatrix b = new IMatrix(2, 2 * d.getNumCol());
-		b.setZero();
 		for (int i = 0; i < d.getNumCol(); i++) {
 			b.setElement(0, 2 * i, d.getElement(0, i));
 			b.setElement(1, 2 * i + 1, d.getElement(0, i));
 		}
-				
 		double jacobian = this.getJacobianTransformation(d, c);
 		b.scale(1 / jacobian);
-		
 		return b;
 		
 	}
@@ -273,7 +261,5 @@ public class Line_2D extends Line {
 		return linearIntVar;
 		
 	}
-	
-	
 	
 }

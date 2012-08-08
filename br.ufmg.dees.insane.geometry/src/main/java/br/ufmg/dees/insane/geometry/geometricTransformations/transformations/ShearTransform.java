@@ -54,11 +54,11 @@ public class ShearTransform extends Transformation implements Serializable {
 	@Override
 	public IMatrix getMatrix() {
 		IMatrix d = new IMatrix(4, 4);
-		d.setElement(0, 0, 1);
+		d.setElement(0, 0, 1.0);
 		d.setElement(1, 0, sy);
-		d.setElement(1, 1, 1);
-		d.setElement(2, 2, 1);
-		d.setElement(3, 3, 1);
+		d.setElement(1, 1, 1.0);
+		d.setElement(2, 2, 1.0);
+		d.setElement(3, 3, 1.0);
 		return d;
 	}
 

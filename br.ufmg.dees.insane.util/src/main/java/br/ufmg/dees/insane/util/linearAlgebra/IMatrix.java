@@ -64,26 +64,9 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @param matrix array.
 	 * @param m initializing.
 	 */
-	public IMatrix(double[][] matrix, double m) {
-		numRow = matrix.length;
-		numCol = matrix[0].length;
-		// Only square matrix
-		this.matrix = new double[numRow][numCol];
-		for (int i = 0; i < numRow; i++) {
-			for (int j = 0; j < numCol; j++) {
-				this.matrix[i][j] = matrix[i][j];
-			}
-		}
-	}
-
-	/**
-	 * Constructs a new IMatrix initialized to the values in the matrix array.
-	 * @param matrix a 2D array that specifies a matrix
-	 */
 	public IMatrix(double[][] matrix) {
 		numRow = matrix.length;
-		numCol = matrix.length;
-		// Only square matrix
+		numCol = matrix[0].length;
 		this.matrix = new double[numRow][numCol];
 		for (int i = 0; i < numRow; i++) {
 			for (int j = 0; j < numCol; j++) {
@@ -101,65 +84,6 @@ public class IMatrix implements Serializable, Cloneable {
 		numRow = nRow;
 		numCol = nCol;
 		matrix = new double[numRow][numCol];
-		this.setIdentity();
-	}
-
-	/**
-	 * Constructs an nRow by nCol matrix initialized to the values in the matrix array.
-	 * @param nRow number of rows in this matrix.
-	 * @param nCol number of columns in this matrix.
-	 * @param matrix a 1D array that specifies a matrix in row major fashion
-	 */
-	public IMatrix(int nRow, int nCol, double[] matrix) {
-		numRow = nRow;
-		numCol = nCol;
-		this.matrix = new double[numRow][numCol];
-		int k = 0;
-		for (int i = 0; i < numRow; i++) {
-			for (int j = 0; j < numCol; j++) {
-				this.matrix[i][j] = matrix[k];
-				k++;
-			}
-		}
-		this.setIdentity();
-	}
-
-	/**
-	 * Sets the value of this matrix to the matrix sum of matrices m1 and m2.
-	 * @param m the matrix to add
-	 * @param row the row where the m2 will be add
-	 * @param col the column where the m2 will be add
-	 */
-	public final void add(IMatrix m, int row, int col) { // gfem
-		int a = 0; // gfem
-		int b = 0; // gfem
-		for (int i = row; i < row + m.getNumRow(); i++) { // gfem
-			b = 0;
-			for (int j = col; j < col + m.getNumCol(); j++) { // gfem
-				this.matrix[i][j] = m.getElement(a, b);
-				b++;
-			}
-			a++;
-		}
-	}
-	
-	/**
-	 * Adds the value of the matrix m to current this matrix starting in the row and column specified.
-	 * @param m the matrix to add
-	 * @param row the row where the m2 will be add
-	 * @param col the column where the m2 will be add
-	 */
-	public final void addMatrix(IMatrix m, int row, int col) {
-		int a = 0;
-		int b = 0;
-		for (int i = row; i < row + m.getNumRow(); i++) {
-			b = 0;
-			for (int j = col; j < col + m.getNumCol(); j++) {
-				this.matrix[i][j] = this.matrix[i][j] + m.getElement(a, b);
-				b++;
-			}
-			a++;
-		}
 	}
 
 	/**
@@ -189,7 +113,7 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 		for (int i = 0; i < this.numRow; i++) {
 			for (int j = 0; j < this.numCol; j++) {
-				res.getMatrix()[i][j] += m1.getElement(i, j);
+				res.getMatrix()[i][j] += this.matrix[i][j] + m1.getElement(i, j);
 			}
 		}
 		return res;
@@ -214,6 +138,25 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 	}
 
+	/**
+	 * Adds the value of the matrix m to current this matrix starting in the row and column specified.
+	 * @param m the matrix to add
+	 * @param row the row where the m2 will be add
+	 * @param col the column where the m2 will be add
+	 */
+	public final void add(IMatrix m, int row, int col) {
+		int a = 0;
+		int b = 0;
+		for (int i = row; i < row + m.getNumRow(); i++) {
+			b = 0;
+			for (int j = col; j < col + m.getNumCol(); j++) {
+				this.matrix[i][j] = this.matrix[i][j] + m.getElement(a, b);
+				b++;
+			}
+			a++;
+		}
+	}
+	
 	/**
 	 * Sets the value of this matrix to sum of itself and the value of the parameter. This value is
 	 * added on the diagonal of the matrix.
@@ -279,7 +222,7 @@ public class IMatrix implements Serializable, Cloneable {
 	public static IMatrix identity(int n) {
 		IMatrix ident = new IMatrix(n, n);
 		for (int i = 0; i < n; i++) {
-			ident.getMatrix()[i][i] = 1;
+			ident.getMatrix()[i][i] = 1.0;
 		}
 		return ident;
 	}
@@ -671,7 +614,8 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 
 		IMatrix l = new IMatrix(this.getNumRow(), this.getNumCol());
-
+		l.setIdentity();
+		
 		double det = 1;
 		int n = l.getNumRow() - 1;
 
@@ -752,7 +696,6 @@ public class IMatrix implements Serializable, Cloneable {
 			throw (new MismatchedSizeException());
 		}
 		IMatrix aux = new IMatrix(this.numRow, m1.getNumCol());
-		aux.setZero();
 		for (int i = 0; i < this.numRow; i++) {
 			for (int j = 0; j < m1.getNumCol(); j++) {
 				for (int k = 0; k < this.numCol; k++) {
@@ -767,7 +710,7 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 	}
-
+	
 	/**
 	 * Sets the value of this matrix to the result of multiplying itself with matrix m1 (this = this
 	 *  m1).
@@ -779,7 +722,6 @@ public class IMatrix implements Serializable, Cloneable {
 			throw (new MismatchedSizeException());
 		}
 		IMatrix aux = new IMatrix(this.numRow, m1.getNumCol());
-		aux.setZero();
 		for (int i = 0; i < this.numRow; i++) {
 			for (int j = 0; j < m1.getNumCol(); j++) {
 				for (int k = 0; k < this.numCol; k++) {
@@ -789,7 +731,7 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 		return aux;
 	}
-
+	
 	/**
 	 * Sets the value of this matrix to the result of multiplying the two argument matrices together
 	 * (this = m1 * m2).
@@ -797,7 +739,6 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @param m2 the second matrix
 	 */
 	public final void mul(IMatrix m1, IMatrix m2) {
-
 		if (m1.getNumCol() != m2.getNumRow() || m1.getNumRow() != this.numRow || m2.getNumCol() != this.numCol) {
 			throw (new MismatchedSizeException());
 		}
@@ -822,7 +763,6 @@ public class IMatrix implements Serializable, Cloneable {
 		if (v1.getSize() != v2.getSize() || v1.getSize() != this.numRow || v2.getSize() != this.numCol) {
 			throw (new MismatchedSizeException());
 		}
-
 		for (int i = 0; i < this.numRow; i++) {
 			for (int j = 0; j < this.numCol; j++) {
 				this.matrix[i][j] = v1.getElement(i) * v2.getElement(j);
@@ -895,33 +835,7 @@ public class IMatrix implements Serializable, Cloneable {
 		IMatrix matT = (IMatrix) mat.clone();
 		matT.transpose2();
 
-		return mat.multMatrixByMatrix(matT);
-	}
-
-	/**
-	 * This method multiplies a matrix by a matrix.
-	 * @param m matrix to be multiplied
-	 * @return the result of the multiplication
-	 */
-	public IMatrix multMatrixByMatrix(IMatrix m) {
-		IMatrix result = new IMatrix(this.getNumRow(), m.getNumCol());
-		double acm = 0;
-
-		if (this.getNumCol() != m.getNumRow()) {
-			System.out.println("The matrices can not be multiplied.");
-			return null;
-		} else {
-			for (int lin = 0; lin < this.getNumRow(); lin++) {
-				for (int col = 0; col < m.getNumCol(); col++) {
-					acm = 0;
-					for (int i = 0; i < this.getNumCol(); i++) {
-						acm += this.getMatrix()[lin][i] * m.getMatrix()[i][col];
-					}
-					result.getMatrix()[lin][col] = acm;
-				}
-			}
-			return result;
-		}
+		return mat.mul2(matT);
 	}
 
 	/**
@@ -949,11 +863,9 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @param m2 The matrix on the right hand side of the multiplication
 	 */
 	public final void mulTransposeLeft(IMatrix m1, IMatrix m2) {
-
 		if (m1.getNumRow() != m2.getNumRow() || m1.getNumCol() != this.numRow || m2.getNumCol() != this.numCol) {
 			throw (new MismatchedSizeException());
 		}
-
 		this.setZero();
 		IMatrix m1a = new IMatrix(m1);
 		m1a.transpose();
@@ -969,7 +881,6 @@ public class IMatrix implements Serializable, Cloneable {
 		if (m1.getNumCol() != m2.getNumCol() || m1.getNumRow() != this.numRow || m2.getNumRow() != this.numCol) {
 			throw (new MismatchedSizeException());
 		}
-
 		this.setZero();
 		IMatrix m2a = new IMatrix(m2);
 		m2a.transpose();
@@ -1292,13 +1203,11 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @param target the matrix into which the sub-matrix will be copied
 	 */
 	public final void copySubMatrix(int rowSource, int colSource, int numRow, int numCol, int rowDest, int colDest, IMatrix target) {
-
 		for (int i = 0; i < numRow; i++) {
 			for (int j = 0; j < numCol; j++) {
 				target.setElement(rowDest + i, colDest + j, this.getElement(rowSource + i, colSource + j));
 			}
 		}
-
 	}
 
 	/**
@@ -1378,32 +1287,13 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @return A Matrix equal to this.scale.
 	 */
 	public final IMatrix scaleMatrix(double s) {
-		
 		IMatrix m = new IMatrix(this.numRow, this.numCol);
-		
 		for (int i = 0; i < this.getNumRow(); i++) {
 			for (int j = 0; j < this.getNumCol(); j++) {
 				m.setElement(i, j, this.matrix[i][j] * s);
 			}
 		}
 		return m;
-	}
-
-	/**
-	 * Sets the value of this matrix to the scalar multiplication of the scale factor with the
-	 * matrix m1.
-	 * @param s the scalar value
-	 * @param m1 the source matrix
-	 */
-	public final void scale(double s, IMatrix m1) {
-		if (this.numRow != m1.getNumRow() || this.numCol != m1.getNumCol()) {
-			throw (new MismatchedSizeException());
-		}
-		for (int i = 0; i < this.getNumRow(); i++) {
-			for (int j = 0; j < this.getNumCol(); j++) {
-				this.matrix[i][j] = m1.getElement(i, j) * s;
-			}
-		}
 	}
 
 	/**
@@ -1419,6 +1309,23 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 		return v;
+	}
+	
+	/**
+	 * Sets the value of this matrix to the scalar multiplication of the scale factor with the
+	 * matrix m1.
+	 * @param s the scalar value
+	 * @param m1 the source matrix
+	 */
+	public final void scale(double s, IMatrix m1) {
+		if (this.numRow != m1.getNumRow() || this.numCol != m1.getNumCol()) {
+			throw (new MismatchedSizeException());
+		}
+		for (int i = 0; i < this.getNumRow(); i++) {
+			for (int j = 0; j < this.getNumCol(); j++) {
+				this.matrix[i][j] = m1.getElement(i, j) * s;
+			}
+		}
 	}
 	
 	/**
@@ -1585,7 +1492,6 @@ public class IMatrix implements Serializable, Cloneable {
 		int m = this.numRow * b.numRow;
 		int n = this.numCol * b.numCol;
 		IMatrix kP = new IMatrix(m, n);
-		kP.setZero();
 		int colB = 0;
 		int rowA = 0;
 		int rowR = 0;
@@ -1657,23 +1563,19 @@ public class IMatrix implements Serializable, Cloneable {
 				answer = (IMatrix) this.clone();
 			} else {
 				assert this.numRow == follower.numRow : "The number of rows don't matches!";
-
 				int rows = follower.getNumRow();
 				int cols = follower.getNumCol();
 				answer = new IMatrix(this.getNumRow(), this.getNumCol() + cols);
-
 				for (int i = 0; i < this.numRow; i++) {
 					for (int j = 0; j < this.numCol; j++) {
 						answer.setElement(i, j, this.getElement(i, j));
 					}
 				}
-
 				for (int i = 0; i < rows; i++) {
 					for (int j = 0; j < cols; j++) {
 						answer.setElement(i, this.numCol + j, follower.getElement(i, j));
 					}
 				}
-
 				this.setSize(this.numRow, this.numCol + cols);
 			}
 		}
@@ -1697,23 +1599,19 @@ public class IMatrix implements Serializable, Cloneable {
 				answer = (IMatrix) this.clone();
 			} else {
 				assert this.numCol == follower.numCol : "The number of columns don't matches!";
-
 				int rows = follower.getNumRow();
 				int cols = follower.getNumCol();
 				answer = new IMatrix(this.getNumRow() + rows, this.getNumCol());
-
 				for (int i = 0; i < this.numRow; i++) {
 					for (int j = 0; j < this.numCol; j++) {
 						answer.setElement(i, j, this.getElement(i, j));
 					}
 				}
-
 				for (int i = 0; i < rows; i++) {
 					for (int j = 0; j < cols; j++) {
 						answer.setElement(this.numRow + i, j, follower.getElement(i, j));
 					}
 				}
-
 				this.setSize(this.numRow + rows, this.numCol);
 			}
 		}
@@ -1734,7 +1632,6 @@ public class IMatrix implements Serializable, Cloneable {
 				k++;
 			}
 		}
-
 		this.matrix = new double[nRow][nCol];
 		this.numRow = nRow;
 		this.numCol = nCol;
@@ -1756,20 +1653,14 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @return The new IMatrix.
 	 */
 	public IMatrix getMatrix(int iRow, int iCol, int fRow, int fCol) {
-		
 		int newRow = fRow - iRow;
 		int newCol = fCol - iCol;
-		
 		IMatrix mSel = new IMatrix(fRow - iRow, fCol - iCol);
-		
 		for (int i = 0; i < newRow; i++) {
 			for (int j = 0; j < newCol; j++) {
-				
 				mSel.setElement(i, j, this.getElement(iRow + i, iCol + j));			
-				
 			}
 		}
-		
 		return mSel;
 	}
 

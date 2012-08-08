@@ -124,7 +124,6 @@ public class BFSKirchhoffPlate extends KirchhoffPlate implements Serializable {
 	@Override
 	public IMatrix getGeometricOperator(IVector n1) {
 		IMatrix n = new IMatrix(3, 12);
-		n.setZero();
 		for (int i = 0; i < 4; i++) {
 			n.setElement(0, (i * 3), n1.getElement(i * 4));
 			n.setElement(1, ((i * 3) + 1), n1.getElement(i * 4));
@@ -138,7 +137,6 @@ public class BFSKirchhoffPlate extends KirchhoffPlate implements Serializable {
 	public IMatrix getStiffnessMatrix(IMatrix cN, double[] properties) {
 		int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize() * cN.getNumRow();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalStiffnessMatrix.setZero();
 		double a1 = (Math.abs(cN.getElement(1, 0) - cN.getElement(0, 0)) + Math.abs(cN.getElement(3, 0) - cN.getElement(2, 0))) / 2;
 		double a2 = (Math.abs(cN.getElement(1, 1) - cN.getElement(0, 1)) + Math.abs(cN.getElement(3, 1) - cN.getElement(2, 1))) / 2;
 		double b1 = (Math.abs(cN.getElement(3, 1) - cN.getElement(0, 1)) + Math.abs(cN.getElement(2, 1) - cN.getElement(1, 1))) / 2;
@@ -175,7 +173,6 @@ public class BFSKirchhoffPlate extends KirchhoffPlate implements Serializable {
 		double c = d * t * a * b / 11025.0;
 
 		IMatrix m = new IMatrix(16, 16);
-		m.setZero();
 
 		m.setElement(0, 0, 6084);
 		m.setElement(1, 0, 1716 * a);
@@ -341,7 +338,6 @@ public class BFSKirchhoffPlate extends KirchhoffPlate implements Serializable {
 		double c = d * t * a * b / 11025.0;
 
 		IMatrix m = new IMatrix(16, 16);
-		m.setZero();
 
 		m.setElement(0, 0, 6084);
 		m.setElement(1, 0, 1716 * a);

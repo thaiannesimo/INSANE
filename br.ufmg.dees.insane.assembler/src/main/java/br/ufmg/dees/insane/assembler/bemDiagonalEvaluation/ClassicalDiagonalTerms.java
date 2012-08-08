@@ -82,7 +82,6 @@ public class ClassicalDiagonalTerms extends DiagonalTerms {
 		if (((BemProblemDriver) nbnElements.get(0).getProblemDriver()).getFundamentalSolution() instanceof Potential2D) {			
 
 			IMatrix mJumpTerm = new IMatrix(1, 1);
-			mJumpTerm.setZero();
 
 			double nElements = nbnElements.size();
 
@@ -122,7 +121,6 @@ public class ClassicalDiagonalTerms extends DiagonalTerms {
 			
 			Kelvin2D fs = ((Kelvin2D) ((BemProblemDriver) nbnElements.get(0).getProblemDriver()).getFundamentalSolution());
 			IMatrix mJumpTerm = new IMatrix(2, 2);
-			mJumpTerm.setZero();
 
 			double nElements = nbnElements.size();
 

@@ -766,7 +766,6 @@ public class HexahedralCell extends Hexahedral { //implements Cell {
 				femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
 //				femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
 				IMatrix femMatrixB = new IMatrix(femB.getNumRow(), femB.getNumCol());
-				femMatrixB.setZero();
 				IVector femDispl = new IVector(couplingElement.getStateVariables());
 
 				// Gather element's ACTIVE nodes displacements 
@@ -862,7 +861,6 @@ public class HexahedralCell extends Hexahedral { //implements Cell {
 				femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
 //				femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
 				IMatrix femMatrixB = new IMatrix(femB.getNumRow(), femB.getNumCol());
-				femMatrixB.setZero();
 				IVector femDispl = new IVector(couplingElement.getStateVariables());
 
 				// Gather element's ACTIVE nodes displacements 
@@ -960,7 +958,6 @@ public class HexahedralCell extends Hexahedral { //implements Cell {
 				femB = dg.internalVariableOperatorModifier(femB);
 //				femB = couplingElement.getDegenerations().get(0).internalVariableOperatorModifier(femB);
 				IMatrix femMatrixB = new IMatrix(femB.getNumRow(), femB.getNumCol());
-				femMatrixB.setZero();
 				IVector femDispl = new IVector(couplingElement.getStateVariables());
 
 				// Gather element's ACTIVE nodes displacements 

@@ -327,7 +327,6 @@ public class BemAuxiliaryPolarTriangle {
 	public IMatrix getMappingFunctionDeriv(double [] rIntrCoords) {
 
 		IMatrix mMappingFunctionDeriv = new IMatrix(3, 2);
-		mMappingFunctionDeriv.setZero();
 
 		double dXsi = rIntrCoords[0];
 		double dEta = rIntrCoords[1];
@@ -352,7 +351,6 @@ public class BemAuxiliaryPolarTriangle {
 	public double getJacobian(double [] rIntrCoords) {
 
 		IMatrix mJacobianMatrix = new IMatrix(2, 2);
-		mJacobianMatrix.setZero();
 
 		IMatrix mMappingFunctionDeriv = getMappingFunctionDeriv(rIntrCoords);
 

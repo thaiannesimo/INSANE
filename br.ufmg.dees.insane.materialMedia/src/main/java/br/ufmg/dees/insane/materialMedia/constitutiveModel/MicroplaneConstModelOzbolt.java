@@ -169,9 +169,7 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.check(am, mat);
 		IMatrix ct = new IMatrix(6, 6);
-		ct.setZero();
 		IMatrix aux1 = new IMatrix(6, 6);
-		aux1.setZero();
 		double volGrad = (Double) cv.get(MicroplaneConstModelOzbolt.EVTAN);
 		double devGrad = (Double) cv.get(MicroplaneConstModelOzbolt.EDTAN);
 		double tanMGrad = (Double) cv.get(MicroplaneConstModelOzbolt.EMTAN);

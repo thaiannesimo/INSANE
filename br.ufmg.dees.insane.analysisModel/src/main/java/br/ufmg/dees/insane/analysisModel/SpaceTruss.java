@@ -107,7 +107,6 @@ public class SpaceTruss extends FrameElmAnalysis {
 			n2 = new IMatrix(2, 1);
 		}
 		IMatrix n = new IMatrix(3, 6);
-		n.setZero();
 		n.setElement(0, 0, n1.getElement(0));
 		n.setElement(1, 1, n1.getElement(0));
 		n.setElement(2, 2, n1.getElement(0));
@@ -375,7 +374,6 @@ public class SpaceTruss extends FrameElmAnalysis {
 	@Override
 	public IMatrix getLocalStiffnessMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(6, 6);
-		mat.setZero();
 
 		double l = properties [0];
 		double e = properties[1];
@@ -397,7 +395,6 @@ public class SpaceTruss extends FrameElmAnalysis {
 	@Override
 	public IMatrix getLocalMassMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(6, 6);
-		mat.setZero();
 
 		double l = properties [0];
 		double a = properties[7];
@@ -428,7 +425,6 @@ public class SpaceTruss extends FrameElmAnalysis {
 	@Override
 	public IMatrix getLocalDampingMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(6, 6);
-		mat.setZero();
 
 		double l = properties [0];
 		double a = properties[7];
@@ -460,23 +456,18 @@ public class SpaceTruss extends FrameElmAnalysis {
 	public IMatrix nodalRotationMatrix(double angle1, double angle2) {
 		//A SpaceTruss element do not accept inclined supports (in this program)
 		IMatrix mat = new IMatrix(6, 6);
-		return (mat);
+		mat.setIdentity();
+		return mat;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u, IVector f) {
-
 		IMatrix ke = new IMatrix(6, 6);
 		IMatrix kg = new IMatrix(6, 6);
 		IMatrix s1 = new IMatrix(6, 6);
 		IMatrix s2 = new IMatrix(6, 6);
 		IMatrix s3 = new IMatrix(6, 6);
-		ke.setZero();
-		kg.setZero();
-		s1.setZero();
-		s2.setZero();
-		s3.setZero();
 		
 		double l = properties [0];
 		double e = properties[1];
@@ -597,7 +588,6 @@ public class SpaceTruss extends FrameElmAnalysis {
 		s3.scale(factor3);
 		
 		IMatrix mat = new IMatrix(6, 6);
-		mat.setZero();
 		mat.add(ke, kg);
 		mat.add(s1);
 		mat.add(s2);
@@ -609,7 +599,6 @@ public class SpaceTruss extends FrameElmAnalysis {
 	/** {@inheritDoc} */
 	@Override
 	public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
-
 		IVector f1 = new IVector(6);
 		double l = properties [0];
 		double e = properties[1];
@@ -629,17 +618,6 @@ public class SpaceTruss extends FrameElmAnalysis {
 		f1.scale(fxb);
 		
 		return f1;
-		
-		/*
-		IVector f1 = new IVector(6);
-		IVector deltaU = new IVector(6);
-		deltaU.sub(u, prevU);
-		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, u, prevF);
-		f1.mul(k, deltaU);
-		f1.add(prevF);
-		
-		return f1;
-		*/
 	}
 
 	/** {@inheritDoc} */

@@ -66,7 +66,6 @@ public class RMCIT6 extends T6 implements Colocation, Serializable {
 	
 	public IMatrix getAPT(double[] g, IMatrix cN) {
 		IMatrix apt = new IMatrix(2, 12);
-		apt.setZero();
 
 		double e = g[0];
 		double n = g[1];
@@ -76,7 +75,6 @@ public class RMCIT6 extends T6 implements Colocation, Serializable {
 		IMatrix t = this.t();
 
 		IMatrix aux = new IMatrix(a.getNumRow(), p.getNumCol());
-		aux.setZero();
 		aux.mul(a, p);
 		apt.mul(aux, t);
 
@@ -87,7 +85,6 @@ public class RMCIT6 extends T6 implements Colocation, Serializable {
 	
 	public IMatrix samplingPoints() {
 		IMatrix sp = new IMatrix(6, 2);
-		sp.setZero();
 
 		sp.setElement(0, 0, e1);
 		sp.setElement(0, 1, n1);
@@ -115,7 +112,6 @@ public class RMCIT6 extends T6 implements Colocation, Serializable {
 	 */
 	private IMatrix a(double e, double n) {
 		IMatrix a = new IMatrix(2, 6);
-		a.setZero();
 
 		a.setElement(0, 0, 1);
 		a.setElement(0, 1, e);
@@ -134,9 +130,7 @@ public class RMCIT6 extends T6 implements Colocation, Serializable {
 	 */
 	private IMatrix p() {
 		IMatrix p = new IMatrix(6, 6);
-		p.setZero();
 		IMatrix invP = new IMatrix(6, 6);
-		invP.setZero();
 		double a = Math.sqrt(2.0) / 2.0;
 
 		p.setElement(0, 0, 1);
@@ -180,7 +174,6 @@ public class RMCIT6 extends T6 implements Colocation, Serializable {
 	 */
 	private IMatrix t() {
 		IMatrix t = new IMatrix(6, 12);
-		t.setZero();
 		double a = Math.sqrt(2.0) / 2.0;
 
 		t.setElement(0, 0, 1);

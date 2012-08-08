@@ -174,8 +174,4 @@ public abstract class MicroplanePoint extends ContinuousPointModel implements Se
 	@Override
 	public abstract String getLabel();
 	
-	
-	
-	
-	
 }

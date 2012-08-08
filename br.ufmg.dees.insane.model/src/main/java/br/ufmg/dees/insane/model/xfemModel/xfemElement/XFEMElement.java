@@ -1321,7 +1321,6 @@ public abstract class XFEMElement extends ParametricElement {
 		double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
 		IVector standShapeFunctions = this.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 		IMatrix shapeFunctions = new IMatrix(2,2*standShapeFunctions.getSize());
-		shapeFunctions.setZero();
 		for(int j=0; j<standShapeFunctions.getSize(); j++){
 			shapeFunctions.setElement(0, (2*j), standShapeFunctions.getElement(j));
 			shapeFunctions.setElement(1, (2*j)+1, standShapeFunctions.getElement(j));
@@ -1331,7 +1330,6 @@ public abstract class XFEMElement extends ParametricElement {
 		shapeFunctions.followedByAtRight(enrichedShapeFunctions);
 		
 		IMatrix displacements = new IMatrix(this.getNumberOfStandardDOFs()+this.getNumberOfEnrichedDOFs(),2);
-		displacements.setZero();
 
 		// Computes [[Dx]] and [[Dy]] at provided point in local system coordinates relative to element.
 		int k=0;
@@ -1382,7 +1380,6 @@ public abstract class XFEMElement extends ParametricElement {
 		double[] naturalCoords = dg.getRepresentation().getNaturalcoords().toDouble();
 		IVector standShapeFunctions = this.getShape().getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 		IMatrix shapeFunctions = new IMatrix(2,2*standShapeFunctions.getSize());
-		shapeFunctions.setZero();
 		for(int j=0; j<standShapeFunctions.getSize(); j++){
 			shapeFunctions.setElement(0, (2*j), standShapeFunctions.getElement(j));
 			shapeFunctions.setElement(1, (2*j)+1, standShapeFunctions.getElement(j));
@@ -1392,7 +1389,6 @@ public abstract class XFEMElement extends ParametricElement {
 		shapeFunctions.followedByAtRight(enrichedShapeFunctions);
 		
 		IMatrix displacements = new IMatrix(this.getNumberOfStandardDOFs()+this.getNumberOfEnrichedDOFs(),2);
-		displacements.setZero();
 
 		// Computes [[Dx]] and [[Dy]] at provided point in local system coordinates relative to element.
 		int k=0;
@@ -1484,7 +1480,6 @@ public abstract class XFEMElement extends ParametricElement {
 		int lastIndex = crackInt.getMyTips().size() - 1;
 		CrackTip cTip = crackInt.getMyTips().get(lastIndex);
 		IMatrix T = new IMatrix(2,2);
-		T.setZero();
 		
 		IVector n = this.getMyCrackNormalVector();
 		if(n == null)

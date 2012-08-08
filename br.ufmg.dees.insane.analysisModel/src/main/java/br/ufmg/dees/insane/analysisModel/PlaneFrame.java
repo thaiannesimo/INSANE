@@ -109,7 +109,6 @@ public class PlaneFrame extends FrameElmAnalysis {
 	@Override
 	public IMatrix getStateVariablesOperator(IMatrix n2, IVector n1, IMatrix c) {
 		IMatrix n = new IMatrix(3, 6);
-		n.setZero();
 		n.setElement(0, 0, n1.getElement(0));
 		n.setElement(0, 3, n1.getElement(3));
 		n.setElement(1, 1, n1.getElement(1));
@@ -304,7 +303,6 @@ public class PlaneFrame extends FrameElmAnalysis {
 	@Override
 	public IMatrix getLocalStiffnessMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(6, 6);
-		mat.setZero();
 
 		double l = properties[0];
 		double e = properties[1];
@@ -348,7 +346,6 @@ public class PlaneFrame extends FrameElmAnalysis {
 	@Override
 	public IMatrix getLocalMassMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(6, 6);
-		mat.setZero();
 
 		double l = properties[0];
 		double a = properties[7];
@@ -393,7 +390,6 @@ public class PlaneFrame extends FrameElmAnalysis {
 	@Override
 	public IMatrix getLocalDampingMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(6, 6);
-		mat.setZero();
 
 		double l = properties[0];
 		double a = properties[7];
@@ -455,7 +451,6 @@ public class PlaneFrame extends FrameElmAnalysis {
 	@Override
 	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u, IVector f) {
 		IMatrix mat = new IMatrix(6, 6);
-		mat.setZero();
 
 		//double l = properties[0];
 		double l = properties[0] + u.getElement(3) - u.getElement(0);
@@ -529,7 +524,6 @@ public class PlaneFrame extends FrameElmAnalysis {
 		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, prevU, prevF);
 
 		IMatrix kge = new IMatrix(6, 6);
-		kge.setZero();
 		kge.setElement(0, 1, (mza + mzb) / l2);
 		kge.setElement(0, 4, -(mza + mzb) / l2);
 		kge.setElement(1, 0, (mza + mzb) / l2);

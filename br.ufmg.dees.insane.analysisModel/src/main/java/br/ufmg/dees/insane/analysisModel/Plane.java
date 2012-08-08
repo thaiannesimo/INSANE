@@ -54,7 +54,6 @@ public abstract class Plane extends AnalysisModel {
 	@Override
 	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(2, 2 * (n.getSize()));
-		matrixN.setZero();
 		for (int i = 0; i < (n.getSize()); i++) {
 			for (int j = 0; j < 2; j++) {
 				matrixN.setElement(j, (2 * i) + j, n.getElement(i));
@@ -107,7 +106,6 @@ public abstract class Plane extends AnalysisModel {
 	@Override
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN)	{
 		IMatrix jacobian = new IMatrix(2, 2);
-		jacobian.setZero();
 		jacobian.mul(dl, cN);
 		double detJ = jacobian.determinantLU();
 		return detJ;
@@ -121,7 +119,6 @@ public abstract class Plane extends AnalysisModel {
 	 */
 	public IMatrix getJacobian(IMatrix dl, IMatrix cN) {
 		IMatrix jacobian = new IMatrix(2, 2);
-		jacobian.setZero();
 		jacobian.mul(dl, cN);
 		return jacobian;
 	}
@@ -133,7 +130,6 @@ public abstract class Plane extends AnalysisModel {
 	 */
 	public IMatrix invertJacobian(IMatrix a)	{
 		IMatrix b = new IMatrix(2, 2);
-		b.setZero();
 		b.setElement(0, 0, a.getElement(1, 1));
 		b.setElement(0, 1, -1.0 * a.getElement(1, 0));
 		b.setElement(1, 0, -1.0 * a.getElement(0, 1));
@@ -209,12 +205,7 @@ public abstract class Plane extends AnalysisModel {
 		} else if (exy < 0.0 && ex < ey) {
 			angle = -0.5 * Math.atan(exy / (ex - ey));
 		}
-//		else if (exy > 0.0 && ex == 0.0 && ey == 0.0) {
-//			angle = 0.25 * Math.PI;
-//		}else if (exy < 0.0 && ex == 0.0 && ey == 0.0) {
-//			angle = -0.25 * Math.PI;
-//		} 
-		
+
 		return angle;
 	}
 	
@@ -231,7 +222,6 @@ public abstract class Plane extends AnalysisModel {
 		// 				   [ 2*l1*l2     2*m1*m2   l1*m2+l2*m1 ]
 
 		IMatrix te = new IMatrix(3, 3);
-		te.setZero();
 		te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
 		te.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
 		te.setElement(0, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
@@ -256,7 +246,6 @@ public abstract class Plane extends AnalysisModel {
 		// 				  [ 2*l1*l2     2*m1*m2   l1*m2+l2*m1 ]
 
 		IMatrix ts = new IMatrix(3, 3);
-		ts.setZero();
 		ts.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
 		ts.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
 		ts.setElement(0, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
@@ -285,7 +274,6 @@ public abstract class Plane extends AnalysisModel {
 	@Override
 	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix r = new IMatrix(3, 3);
-		r.setZero();
 		return r;
 	}
 
@@ -351,8 +339,6 @@ public abstract class Plane extends AnalysisModel {
 		int nNos = d.getNumCol();
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix b = new IMatrix(4, 2 * nNos);
-		dG.setZero();
-		b.setZero();
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(j1, d);
 		for (int i = 0; i < nNos; i++) {

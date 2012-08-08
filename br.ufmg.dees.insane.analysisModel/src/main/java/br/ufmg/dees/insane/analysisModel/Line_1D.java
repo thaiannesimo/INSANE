@@ -115,9 +115,7 @@ public class Line_1D extends Line {
 	/** {@inheritDoc}*/
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		
 		IMatrix b = new IMatrix(1, d.getNumCol());
-		b.setZero();
 		for (int i = 0; i < b.getNumCol(); i++) {
 			b.setElement(0, i, d.getElement(0, i));
 		}

@@ -49,7 +49,6 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
 	@Override
 	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(4, (4 * (n.getSize())));
-		matrixN.setZero();
 		for (int i = 0; i < (n.getSize()); i++) {
 			for (int j = 0; j < 4; j++) {
 				matrixN.setElement(j, (4 * i) + j, (n.getElement(i)));
@@ -119,7 +118,6 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(12, 12);
-		d.setZero();
 		double g = e.getElement(3, 3);
 		double elast = e.getElement(0, 0);
 		double ni = e.getElement(0, 1);
@@ -244,7 +242,6 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
 	/** {@inheritDoc} */
 	public IMatrix reducedMicroStressXGradMicroexpansionOperator(IMatrix a) {
 		IMatrix m = new IMatrix(2, 2);
-		m.setZero();
 		m.setElement(0, 0, a.getElement(0, 0));
 		m.setElement(1, 1, a.getElement(1, 1));
 		return m;
@@ -272,7 +269,6 @@ public abstract class StretchPolarPlane extends MicromorphicPlane {
 	/** {@inheritDoc} */
 	public IMatrix groupIMatrixMicrostretch(IMatrix ctStress, IVector eSigmaPhiTanV, IMatrix ctCouplestress, double eMicrostressTan, IVector eMicrostressGammaTanV, IMatrix eLambdaTanM2) {
 		IMatrix group = new IMatrix(12, 12);
-		group.setZero();
 		ctStress.copySubMatrix(0, 0, 5, 5, 0, 0, group);
 		for (int i = 0; i < eSigmaPhiTanV.getSize(); i++) {
 			group.setElement(i, 5, eSigmaPhiTanV.getElement(i));

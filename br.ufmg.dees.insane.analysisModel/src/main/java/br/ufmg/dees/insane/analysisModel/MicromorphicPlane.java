@@ -54,7 +54,6 @@ public abstract class MicromorphicPlane extends Micromorphic {
 	 */
 	protected IMatrix invertJacobian(IMatrix a)	{
 		IMatrix b = new IMatrix(2, 2);
-		b.setZero();
 		b.setElement(0, 0, a.getElement(1, 1));
 		b.setElement(0, 1, ((-1) * (a.getElement(1, 0))));
 		b.setElement(1, 0, ((-1) * (a.getElement(0, 1))));
@@ -108,7 +107,6 @@ public abstract class MicromorphicPlane extends Micromorphic {
 	/** {@inheritDoc} */
 	public IMatrix reducedStressXStrainOperator(IMatrix a) {
 		IMatrix m = new IMatrix(5, 5);
-		m.setZero();
 		m.setElement(0, 0, a.getElement(0, 0));
 		m.setElement(0, 3, a.getElement(0, 4));
 		m.setElement(0, 4, a.getElement(0, 8));
@@ -148,7 +146,6 @@ public abstract class MicromorphicPlane extends Micromorphic {
 	/** {@inheritDoc} */
 	public IMatrix reducedCoupleStressXCurvaturesOperator(IMatrix a) {
 		IMatrix m = new IMatrix(4, 4);
-		m.setZero();
 		m.setElement(0, 0, a.getElement(2, 2));
 		m.setElement(0, 2, a.getElement(2, 6));
 		m.setElement(1, 1, a.getElement(5, 5));
@@ -159,6 +156,5 @@ public abstract class MicromorphicPlane extends Micromorphic {
 		m.setElement(3, 3, a.getElement(7, 7));			
 		return m;
 	}
-		
 
-	}
+}

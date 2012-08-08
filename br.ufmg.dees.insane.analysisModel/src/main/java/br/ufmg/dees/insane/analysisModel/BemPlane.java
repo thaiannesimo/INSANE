@@ -57,7 +57,7 @@ public class BemPlane extends BemAnalysisModel {
 	/** {@inheritDoc}*/
 	@Override
 	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {		
-		IMatrix tangentVectors = derivedShapeFunction.multMatrixByMatrix(cartesianNodalCoordsMatrix);
+		IMatrix tangentVectors = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
 		IVector vNormal = new IVector(2);
 		vNormal.setElement(0, tangentVectors.getElement(0, 1));
 		vNormal.setElement(1, -tangentVectors.getElement(0, 0));
@@ -85,7 +85,6 @@ public class BemPlane extends BemAnalysisModel {
 	public double getDomainCellJacobianTransformation(IMatrix dl, IMatrix cN) {
 		
 		IMatrix jacobian = new IMatrix(2, 2);
-		jacobian.setZero();
 		jacobian.mul(dl, cN);
 		double detJ = jacobian.determinantLU();
 		return detJ;

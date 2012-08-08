@@ -55,7 +55,6 @@ public class GFemTimoSpaceFrame extends TimoSpaceFrame implements GFemAnalysisMo
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(6, 6 * d.getNumCol());
-		b.setZero();
 		for (int i = 0; i < d.getNumCol(); i++) {
 			b.setElement(0, 6 * i, d.getElement(0, i));
 			b.setElement(1, 6 * i + 1, d.getElement(0, i));
@@ -72,7 +71,6 @@ public class GFemTimoSpaceFrame extends TimoSpaceFrame implements GFemAnalysisMo
 	
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IMatrix n, IMatrix c) {
 		IMatrix b = new IMatrix(6, 6 * d.getNumCol());
-		b.setZero();
 		for (int i = 0; i < d.getNumCol(); i++) {
 			b.setElement(0, 6 * i, d.getElement(0, i));
 			b.setElement(1, 6 * i + 1, d.getElement(0, i));

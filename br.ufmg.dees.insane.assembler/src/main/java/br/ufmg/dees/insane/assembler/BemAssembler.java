@@ -616,8 +616,6 @@ public class BemAssembler implements Assembler {
 		IVector vNormal = new IVector(iDoF);
 		HashMap<String, IMatrix> nodalDisplacementGradient = new HashMap<String, IMatrix>();
 		IMatrix mUkm = new IMatrix(iDoF, iDoF);		
-		mUkm.setZero();
-
 		for (int i = 0; i < nbnElements.size(); i++) {
 
 			BemBoundaryElement be = nbnElements.get(i);
@@ -1448,19 +1446,15 @@ public class BemAssembler implements Assembler {
 		}		
 
 		IMatrix mCuu = new IMatrix(nunEqBoundaryNodes, nunEqBoundaryNodes);		
-		mCuu.setZero();
 		setCuu(mCuu);	
 
 		IMatrix mCup = new IMatrix(nunEqBoundaryNodes, nunExpEqBoundaryElementNodes);		
-		mCup.setZero();
 		setCup(mCup);
 
 		IMatrix mCpu = new IMatrix(nunEqInternalNodes, nunEqBoundaryNodes);		
-		mCpu.setZero();
 		setCpu(mCpu);	
 
 		IMatrix mCpp = new IMatrix(nunEqInternalNodes, nunExpEqBoundaryElementNodes);		
-		mCpp.setZero();
 		setCpp(mCpp);
 
 		IVector vXu = new IVector(nunEqBoundaryNodes);		

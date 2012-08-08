@@ -50,12 +50,10 @@ public class PivotSignControl implements SignControl {
 	/** {@inheritDoc} */
 	
 	public double getSign() {
-
 		IMatrix matL = new IMatrix(cuu.getNumRow(), cuu.getNumCol());
 		IMatrix matU = new IMatrix(cuu.getNumRow(), cuu.getNumCol());
 		cuu.genericL(matL, matU, 1.0);
 		this.sign = this.getPivot(matU);
-		
 		return sign;
 	}
 	

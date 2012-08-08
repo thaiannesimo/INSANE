@@ -42,8 +42,6 @@ public class VolumetricDeviatoricMaterial extends VolumetricMaterial implements 
 
 	private static final long serialVersionUID = 1L;
 	
-//	private DamageLaw volumetricTensionLaw;
-//	private DamageLaw volumetricCompressionLaw;
 	private DamageLaw deviatoricLaw;
 
 	/**

@@ -102,7 +102,6 @@ public class Beam extends FrameElmAnalysis {
 	@Override
 	public IMatrix getStateVariablesOperator(IMatrix n2, IVector n1, IMatrix c) {
 		IMatrix n = new IMatrix(2, 4);
-		n.setZero();
 		n.setElement(0, 0, n1.getElement(1));
 		n.setElement(0, 1, n1.getElement(2));
 		n.setElement(0, 2, n1.getElement(4));
@@ -150,18 +149,14 @@ public class Beam extends FrameElmAnalysis {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-
-		//"Default" transformation matrix
 		IMatrix t = new IMatrix(4, 4);
 		t.setIdentity();
-
 		return t;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
-		//"Default" transformation matrix
 		IMatrix t = new IMatrix(3, 3);
 		t.setIdentity();
 		return t;
@@ -227,7 +222,6 @@ public class Beam extends FrameElmAnalysis {
 	@Override
 	public IMatrix getLocalStiffnessMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(4, 4);
-		mat.setZero();
 
 		double l = properties [0];
 		double e = properties[1];
@@ -271,7 +265,6 @@ public class Beam extends FrameElmAnalysis {
 	@Override
 	public IMatrix getLocalMassMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(4, 4);
-		mat.setZero();
 
 		double l = properties [0];
 		double a = properties[7];
@@ -316,7 +309,6 @@ public class Beam extends FrameElmAnalysis {
 	@Override
 	public IMatrix getLocalDampingMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(4, 4);
-		mat.setZero();
 
 		double l = properties [0];
 		double a = properties[7];
@@ -362,7 +354,8 @@ public class Beam extends FrameElmAnalysis {
 	public IMatrix nodalRotationMatrix(double angle1, double angle2) {
 		//A Beam element does not accept inclined supports
 		IMatrix mat = new IMatrix(4, 4);
-		return (mat);
+		mat.setIdentity();
+		return mat;
 	}
 
 	/** {@inheritDoc} */

@@ -48,7 +48,6 @@ public abstract class PolarPlane extends MicromorphicPlane {
 	@Override
 	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(3, (3 * (n.getSize())));
-		matrixN.setZero();
 		for (int i = 0; i < (n.getSize()); i++) {
 			for (int j = 0; j < 3; j++) {
 				matrixN.setElement(j, (3 * i) + j, (n.getElement(i)));
@@ -77,7 +76,6 @@ public abstract class PolarPlane extends MicromorphicPlane {
 	@Override
 	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix r = new IMatrix(3, 3);
-		r.setZero();
 		return r;
 	}
 	
@@ -130,7 +128,6 @@ public abstract class PolarPlane extends MicromorphicPlane {
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(9, 9);
-		d.setZero();
 		double g = e.getElement(3, 3);
 		double elast = e.getElement(0, 0);
 		double ni = e.getElement(0, 1);
@@ -240,12 +237,9 @@ public abstract class PolarPlane extends MicromorphicPlane {
 	/** {@inheritDoc} */
 	public IMatrix groupIMatrixMicropolar(IMatrix ctStress, IMatrix ctCouplestress) {
 		IMatrix group = new IMatrix(9, 9);
-		group.setZero();
 		ctStress.copySubMatrix(0, 0, 5, 5, 0, 0, group);
 		ctCouplestress.copySubMatrix(0, 0, 4, 4, 5, 5, group);
 		return group;
 	}
-
-
 
 }

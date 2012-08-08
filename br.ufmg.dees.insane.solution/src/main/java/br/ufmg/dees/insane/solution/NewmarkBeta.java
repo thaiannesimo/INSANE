@@ -94,7 +94,6 @@ public class NewmarkBeta extends DirectIntegration {
 				this.setBuu(this.getRayleighDampingMatrix());
 			} else {
 				this.setBuu(new IMatrix(this.getCuu().getNumRow(), this.getCuu().getNumCol()));
-				this.getBuu().setZero();
 			}
 
 			System.out.println("Solving for Load Combination " + this.getLoadCombination().getLabel());

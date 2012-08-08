@@ -64,8 +64,6 @@ public class PlaneStrainMfree extends PlaneStrain {
 //		IMatrix dG = new IMatrix(2, d.getNumCol());
 		int nNos = nG.getSize();
 		IMatrix b = new IMatrix(4, 2 * nNos);
-//		dG.setZero();
-		b.setZero();
 //		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 //		dG.mul(j1, d);
 		for (int i = 0; i < nNos; i++) {

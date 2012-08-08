@@ -683,7 +683,7 @@ public class MLFOCMRotationalSCAxisymmetricFilter extends OrthotropicConstitutiv
 		previous.put(MLFOCMRotationalSCAxisymmetricFilter.DW_3, 0.0);
 
 		previous.put(MLFOCMRotationalSCAxisymmetricFilter.STRAIN_EIGENVALUES, new Tensor(2));
-		previous.put(MLFOCMRotationalSCAxisymmetricFilter.TRANSFORMATION_MATRIX, new IMatrix(4, 44));
+		previous.put(MLFOCMRotationalSCAxisymmetricFilter.TRANSFORMATION_MATRIX, new IMatrix(4, 4));
 
 		previous.put(MLFOCMRotationalSCAxisymmetricFilter.KAPPA_1, 0.0);
 		previous.put(MLFOCMRotationalSCAxisymmetricFilter.KAPPA_2, 0.0);

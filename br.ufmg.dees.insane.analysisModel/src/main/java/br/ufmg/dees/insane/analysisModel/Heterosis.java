@@ -61,8 +61,6 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix auxB = new IMatrix(5, 27);
 
-		dG.setZero();
-		auxB.setZero();
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(j1, d);
 
@@ -83,7 +81,6 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 		}
 
 		IMatrix h = new IMatrix(27, 26);
-		h.setZero();
 		for (int lin = 0; lin < 24; lin++) {
 			for (int col = 0; col < 24; col++) {
 				if (lin == col) {
@@ -113,8 +110,6 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix auxB = new IMatrix(5, 27);
 
-		dG.setZero();
-		auxB.setZero();
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(j1, d);
 
@@ -135,7 +130,6 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 		}
 
 		IMatrix h = new IMatrix(27, 26);
-		h.setZero();
 		for (int lin = 0; lin < 24; lin++) {
 			for (int col = 0; col < 24; col++) {
 				if (lin == col) {
@@ -163,7 +157,6 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 	@Override
 	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(3, 26);
-		matrixN.setZero();
 		for (int i = 0; i < 8; i++) {
 			matrixN.setElement(0, (3 * i), n.getElement(i + 9));
 			matrixN.setElement(1, ((3 * i) + 1), n.getElement(i));
@@ -178,7 +171,6 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 	@Override
 	public IMatrix getGeometricOperator(IVector n1) {
 		IMatrix n = new IMatrix(3, 27);
-		n.setZero();
 		for (int i = 0; i < 8; i++) {
 			n.setElement(0, (i * 3), n1.getElement(i + 9));
 			n.setElement(1, ((i * 3) + 1), n1.getElement(i + 9));
@@ -191,7 +183,6 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 	@Override
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 		IMatrix jacobian = new IMatrix(2, 2);
-		jacobian.setZero();
 		jacobian.mul(this.getDL(dl), this.getCN(cN));
 		double detJ = jacobian.determinantLU();
 		return (detJ);
@@ -213,7 +204,6 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 	 */
 	public IMatrix getJacobian(IMatrix dl, IMatrix cN) {
 		IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
-		jacobian.setZero();
 		jacobian.mul(this.getDL(dl), this.getCN(cN));
 		return (jacobian);
 	}

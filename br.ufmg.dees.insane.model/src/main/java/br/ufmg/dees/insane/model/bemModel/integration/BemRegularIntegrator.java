@@ -67,24 +67,24 @@ public class BemRegularIntegrator {
 		switch (typekey) {
 
 		case BemRegularIntegrator.KERNEL:			
-			coefficients.addMatrix(kernel, 0, 0);
+			coefficients.add(kernel, 0, 0);
 			break;
 
 		case BemRegularIntegrator.SHAPE_KERNEL:
 			for (int k = 0; k < shapeFunction.getSize(); k++) {
-				coefficients.addMatrix(kernel.scaleMatrix(shapeFunction.getElement(k)), 0, kernel.getNumCol() * k);
+				coefficients.add(kernel.scaleMatrix(shapeFunction.getElement(k)), 0, kernel.getNumCol() * k);
 			}
 			break;
 
 		case BemRegularIntegrator.NORMAL_KERNEL:
 			for (int k = 0; k < vNormal.getSize(); k++) {
-				coefficients.addMatrix(kernel.scaleMatrix(vNormal.getElement(k)), 0, kernel.getNumCol() * k);
+				coefficients.add(kernel.scaleMatrix(vNormal.getElement(k)), 0, kernel.getNumCol() * k);
 			}
 			break;
 
 		case BemRegularIntegrator.COORDINATE_KERNEL:
 			for (int k = 0; k < vNormal.getSize(); k++) {
-				coefficients.addMatrix(kernel.scaleMatrix(cartesianGaussPoint.getCoords()[k]), 0, kernel.getNumCol() * k);
+				coefficients.add(kernel.scaleMatrix(cartesianGaussPoint.getCoords()[k]), 0, kernel.getNumCol() * k);
 			}
 			break;
 

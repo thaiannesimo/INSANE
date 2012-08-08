@@ -70,9 +70,7 @@ public class GeometricallyNonLinearUL extends Parametric {
 	private IMatrix getLinearIncrementalC(Element e) throws Exception {
 		int ndf = e.getNumberOfDegreesOfFreedom();
 		IMatrix stiffnessMatrix = new IMatrix(ndf, ndf);
-		stiffnessMatrix.setZero();
 		IMatrix finalStiffnessMatrix = new IMatrix(ndf, ndf);
-		finalStiffnessMatrix.setZero();
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();    
@@ -113,9 +111,7 @@ public class GeometricallyNonLinearUL extends Parametric {
 	private IMatrix getNonLinearIncrementalC(Element e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		stiffnessMatrix.setZero();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalStiffnessMatrix.setZero();
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();    

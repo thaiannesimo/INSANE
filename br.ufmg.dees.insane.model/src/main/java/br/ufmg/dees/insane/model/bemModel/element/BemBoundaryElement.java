@@ -124,7 +124,6 @@ public class BemBoundaryElement extends BemElement {
 		IMatrix mBrsja = displacementGradientMatrices.get(BemBoundaryElement.GRADIENT_B);
 
 		IMatrix mdurs = new IMatrix(iDoF, iDoF);
-		mdurs.setZero();
 
 		for (int r = 0; r < iDoF; r++) {
 			for (int s = 0; s < iDoF; s++) {
@@ -176,8 +175,8 @@ public class BemBoundaryElement extends BemElement {
 
 		IMatrix mLij = analysisModel.getRotationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
-		IMatrix mArsj = new IMatrix(mAkmi.getNumRow(), mAkmi.getNumCol()); mArsj.setZero();
-		IMatrix mNsBrsj = new IMatrix(mBkmia.getNumRow(), mBkmia.getNumCol()); mNsBrsj.setZero();
+		IMatrix mArsj = new IMatrix(mAkmi.getNumRow(), mAkmi.getNumCol());
+		IMatrix mNsBrsj = new IMatrix(mBkmia.getNumRow(), mBkmia.getNumCol());
 
 		for (int r = 0; r < iDoF; r++) {
 			for (int s = 0; s < iDoF; s++) {

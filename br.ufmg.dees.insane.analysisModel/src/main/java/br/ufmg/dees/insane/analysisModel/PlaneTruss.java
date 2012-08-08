@@ -102,7 +102,6 @@ public class PlaneTruss extends FrameElmAnalysis {
 		}
 
 		IMatrix n = new IMatrix(2, 4);
-		n.setZero();
 		n.setElement(0, 0, n1.getElement(0));
 		n.setElement(1, 1, n1.getElement(0));
 		n.setElement(0, 2, n1.getElement(3));
@@ -288,7 +287,6 @@ public class PlaneTruss extends FrameElmAnalysis {
 	@Override
 	public IMatrix getLocalStiffnessMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(4, 4);
-		mat.setZero();
 
 		double l = properties [0];
 		double e = properties[1];
@@ -310,7 +308,6 @@ public class PlaneTruss extends FrameElmAnalysis {
 	@Override
 	public IMatrix getLocalMassMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(4, 4);
-		mat.setZero();
 
 		double l = properties [0];
 		double a = properties[7];
@@ -337,7 +334,6 @@ public class PlaneTruss extends FrameElmAnalysis {
 	@Override
 	public IMatrix getLocalDampingMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(4, 4);
-		mat.setZero();
 
 		double l = properties [0];
 		double a = properties[7];
@@ -386,11 +382,6 @@ public class PlaneTruss extends FrameElmAnalysis {
 		IMatrix s1 = new IMatrix(4, 4);
 		IMatrix s2 = new IMatrix(4, 4);
 		IMatrix s3 = new IMatrix(4, 4);
-		ke.setZero();
-		kg.setZero();
-		s1.setZero();
-		s2.setZero();
-		s3.setZero();
 		
 		double l = properties [0];
 		double e = properties[1];
@@ -473,7 +464,6 @@ public class PlaneTruss extends FrameElmAnalysis {
 		s3.scale(factor3);
 		
 		IMatrix mat = new IMatrix(4, 4);
-		mat.setZero();
 		mat.add(ke, kg);
 		mat.add(s1);
 		mat.add(s2);

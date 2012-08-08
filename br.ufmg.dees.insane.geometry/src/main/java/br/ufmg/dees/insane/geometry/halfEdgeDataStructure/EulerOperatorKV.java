@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 
 import java.util.ArrayList;
-import java.util.LinkedList;
 
 
 /**

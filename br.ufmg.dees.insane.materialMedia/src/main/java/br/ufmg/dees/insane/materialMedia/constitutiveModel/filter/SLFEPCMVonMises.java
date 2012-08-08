@@ -352,7 +352,6 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 	 */
 	protected IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IMatrix d = new IMatrix(this.getNumHardeningInternalVariables(), this.getNumHardeningInternalVariables());
-		d.setZero();
 		if (this.getNumHardeningInternalVariables() != 0) {
 			double h = mat.getMaterialValues(VonMises.HARDENING_MODULUS);
 			d.setElement(0, 0, h);
@@ -377,7 +376,6 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		IMatrix d2fds2 = this.getD2FDS2(am, mat, cv, previous);
 
 		IMatrix heissian = new IMatrix(size, size);
-		heissian.setZero();
 		for (int i = 0; i < compliance.getNumRow(); i++) {
 			for (int j = 0; j < compliance.getNumCol(); j++) {
 				double delta = dGamma * d2fds2.getElement(i, j);
@@ -411,7 +409,6 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		int size = compliance.getNumCol() + d.getNumCol();
 
 		IMatrix heissian = new IMatrix(size, size);
-		heissian.setZero();
 		for (int i = 0; i < compliance.getNumRow(); i++) {
 			for (int j = 0; j < compliance.getNumCol(); j++) {
 				double value = compliance.getElement(i, j);

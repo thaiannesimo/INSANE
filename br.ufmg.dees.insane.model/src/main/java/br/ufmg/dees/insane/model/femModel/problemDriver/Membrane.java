@@ -64,11 +64,8 @@ public class Membrane extends Parametric {
 		int kCsi = 1;
 		int kEta = 1;
 		IMatrix stiffnessMatrixShear = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		stiffnessMatrixShear.setZero();
 		IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		stiffnessMatrix.setZero();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalStiffnessMatrix.setZero();
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();
@@ -131,7 +128,5 @@ public class Membrane extends Parametric {
 		}
 		return finalStiffnessMatrix;
 	}
-	
-
 	
 }

@@ -156,7 +156,7 @@ public class ElementLoadsComposer implements Composable {
 								edge = itr.next();
 								// rotation matrix
 								double[][] m = { { edge.getVStart().getCoords().getX(), edge.getVStart().getCoords().getY(), edge.getVStart().getCoords().getZ() }, { edge.getVEnd().getCoords().getX(), edge.getVEnd().getCoords().getY(), edge.getVEnd().getCoords().getZ() } };
-								IMatrix matrix = new IMatrix(m, 0);
+								IMatrix matrix = new IMatrix(m);
 								IMatrix rot = combinable.getRotationMatrix(matrix);
 
 								// loads of the current edge

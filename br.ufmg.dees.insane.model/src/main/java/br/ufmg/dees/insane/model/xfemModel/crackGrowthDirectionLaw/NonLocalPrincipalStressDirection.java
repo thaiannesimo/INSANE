@@ -220,7 +220,6 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 		}
 		
 		IMatrix sumSigma = new IMatrix(2,2);
-		sumSigma.setZero();
 		elms = elements.listIterator();
 		while(elms.hasNext()){
 			XFEMElement el = (XFEMElement) elms.next();
@@ -295,7 +294,6 @@ public class NonLocalPrincipalStressDirection extends CrackGrowthDirectionLaw{
 		}
 		
 		IMatrix sumSigma = new IMatrix(2,2);
-		sumSigma.setZero();
 		elms = elements.listIterator();
 		while(elms.hasNext()){
 			XFEMElement el = (XFEMElement) elms.next();

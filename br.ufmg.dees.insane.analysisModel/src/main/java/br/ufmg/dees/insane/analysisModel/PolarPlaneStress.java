@@ -52,8 +52,6 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 		int nNos = d.getNumCol();
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix b = new IMatrix(6, (3 * nNos));
-		dG.setZero();
-		b.setZero();
 		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(j1, d);
 		for (int i = 0; i < nNos; i++) {
@@ -85,7 +83,6 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(6, 6);
-		d.setZero();
 		double g = e.getElement(3, 3);
 		double elast = e.getElement(0, 0);
 		double ni = e.getElement(0, 1);
@@ -180,7 +177,6 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 	@Override
 	public IMatrix getPMatrix() {
 		IMatrix p = new IMatrix(6, 6);
-		p.setZero();
 		p.setElement(0, 0, 2.0 / 3.0);
 		p.setElement(3, 3, 2.0 / 3.0);
 		p.setElement(0, 3, -1.0 / 3.0);        
@@ -198,7 +194,6 @@ public class PolarPlaneStress extends PolarPlane implements Serializable {
 	@Override
 	public IMatrix reducedDualInternalVariablesOperator(IMatrix a) {
 		IMatrix m = new IMatrix(6, 6);
-		m.setZero();
 		m.setElement(0, 0, a.getElement(0, 0));
 		m.setElement(0, 3, a.getElement(0, 4));
 		m.setElement(1, 1, a.getElement(1, 1));

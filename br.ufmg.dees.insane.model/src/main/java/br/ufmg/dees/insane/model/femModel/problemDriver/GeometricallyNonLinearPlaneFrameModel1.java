@@ -17,7 +17,6 @@ public class GeometricallyNonLinearPlaneFrameModel1 extends
 	
 	public IMatrix getIncrementalC(Element e){
 		IMatrix k = new IMatrix(6,6);
-		k.setZero();
 		k.add(this.getKEFromE1(e), this.getKGFromE1(e));
 		return k;
 	}
@@ -102,7 +101,6 @@ public class GeometricallyNonLinearPlaneFrameModel1 extends
 		double c		= Math.cos(alfa);
 		
 		IMatrix t  = new IMatrix(6, 6);
-		t.setZero();
 		
 		t.setElement(0, 0, c);
 		t.setElement(0, 1, s);
@@ -140,7 +138,6 @@ public class GeometricallyNonLinearPlaneFrameModel1 extends
 		double escalar		= (elasticity*a)/lo; 
 			
 		IMatrix k = new IMatrix(6,6);
-		k.setZero();
 		
 		k.setElement(0, 0,  (c2)		+	((12*i*s2)	/ al2 ) );
 		k.setElement(0, 1,  (c*s)		-	((12*i*c*s)	/ al2 ) );
@@ -216,7 +213,6 @@ public class GeometricallyNonLinearPlaneFrameModel1 extends
 		double l2			= l*l;
 		
 		IMatrix k = new IMatrix(6,6);
-		k.setZero();
 		
 		k.setElement(0, 0, ( (ea*s2*u2)/(l*lo)                        	) - ( (12*ei*c*s*(teta_z1+teta_z2))/(l2*lo)		) );
 		k.setElement(0, 1, ( (6*ei*(c2-s2)*(teta_z1+teta_z2))/(l2*lo)	) - ( (ea*c*s*u2)/(l*lo)                    	) );

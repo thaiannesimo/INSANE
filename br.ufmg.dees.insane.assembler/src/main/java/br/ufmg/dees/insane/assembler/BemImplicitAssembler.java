@@ -472,7 +472,7 @@ public class BemImplicitAssembler implements Assembler {
 			BemNode node;
 			node = (BemNode) nodes.next();			
 			IMatrix nodaldSde = node.getDgn().mountCt();
-			mdSde.addMatrix(nodaldSde, getNodeDIVEquations(node)[0] - 1, getNodeDIVEquations(node)[0] - 1);
+			mdSde.add(nodaldSde, getNodeDIVEquations(node)[0] - 1, getNodeDIVEquations(node)[0] - 1);
 		}
 		return mdSde;
 	}
@@ -501,7 +501,6 @@ public class BemImplicitAssembler implements Assembler {
 			double mi = dE / (2.0 * (1.0 + dNu));
 
 			IMatrix initialElastic = new IMatrix(3, 3);
-			initialElastic.setZero();
 
 			initialElastic.setElement(0, 0, c + lambda);
 			initialElastic.setElement(0, 1, lambda);
@@ -517,7 +516,7 @@ public class BemImplicitAssembler implements Assembler {
 
 			// ----------------------------------------------------------------------
 
-			mE.addMatrix(initialElastic, getNodeDIVEquations(node)[0] - 1, getNodeDIVEquations(node)[0] - 1);
+			mE.add(initialElastic, getNodeDIVEquations(node)[0] - 1, getNodeDIVEquations(node)[0] - 1);
 
 		}		
 		return mE;
@@ -1052,31 +1051,22 @@ public class BemImplicitAssembler implements Assembler {
 
 		IMatrix mAdisp = new IMatrix(getiSizeEqBoundaryDoF(), getiSizeEqBoundaryDoF());
 		// [A] = (number of boundary nodes)*(DOF per node) x (number of boundary nodes)*(DOF per node)		
-		mAdisp.setZero();
 		IMatrix mBdisp = new IMatrix(getiSizeEqBoundaryDoF(), getiSizeExpEqBoundaryElementNodesDoF());
 		// [B] = (number of boundary nodes)*(DOF per node) x (number of boundary Element-nodes)*(DOF per node)
-		mBdisp.setZero();
 		IMatrix mQdisp = new IMatrix(getiSizeEqBoundaryDoF(), getiSizeBoundaryAndInternalDIV());
 		// [Q] = (number of boundary nodes)*(DOF per node) x (number of boundary and internal nodes)*(NDIV per node)
-		mQdisp.setZero();
 		IMatrix mAidisp = new IMatrix(getiSizeEqInternalDoF(), getiSizeEqBoundaryDoF());
 		// [Ai] = (number of internal nodes)*(DOF per node) x (number of boundary nodes)*(DOF per node)
-		mAidisp.setZero();
 		IMatrix mBidisp = new IMatrix(getiSizeEqInternalDoF(), getiSizeExpEqBoundaryElementNodesDoF());
 		// [Bi] = (number of internal nodes)*(DOF per node) x (number of boundary Element-nodes)*(DOF per node)
-		mBidisp.setZero();
 		IMatrix mQidisp = new IMatrix(getiSizeEqInternalDoF(), getiSizeBoundaryAndInternalDIV());
 		// [Qi] = (number of internal nodes)*(DOF per node) x (number of boundary and internal nodes)*(NDIV per node)
-		mQidisp.setZero();
 		IMatrix mAs = new IMatrix(getiSizeBoundaryAndInternalDIV(), getiSizeEqBoundaryDoF());
 		// [As] = (number of boundary and internal nodes)*(NDIV per node) x (number of boundary nodes)*(DOF per node)
-		mAs.setZero();
 		IMatrix mBs = new IMatrix(getiSizeBoundaryAndInternalDIV(), getiSizeExpEqBoundaryElementNodesDoF());
 		// [Bs] = (number of boundary and internal nodes)*(NDIV per node) x (number of boundary Element-nodes)*(DOF per node)
-		mBs.setZero();
 		IMatrix mQs = new IMatrix(getiSizeBoundaryAndInternalDIV(), getiSizeBoundaryAndInternalDIV());
 		// [Qs] = (number of boundary and internal nodes)*(NDIV per node) x (number of boundary and internal nodes)*(NDIV per node)
-		mQs.setZero();
 
 		ListIterator<Node> nodeslist = bemModel.getNodesList().listIterator();
 		while (nodeslist.hasNext()) {

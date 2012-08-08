@@ -44,7 +44,6 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix l = new IMatrix(5, 5);
-		l.setZero();
 		l.setElement(0, 0, c.getElement(2, 0));
 		l.setElement(1, 1, c.getElement(2, 0));
 		l.setElement(2, 2, c.getElement(2, 0));
@@ -63,7 +62,6 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
 	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		IMatrix d = new IMatrix(5, 5);
-		d.setZero();
 		double ex = e.getElement(0, 0);
 		double ey = e.getElement(1, 1);
 		double vxy = e.getElement(0, 1);
@@ -134,7 +132,6 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
 	@Override
 	public IMatrix toTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(0, 1, a.getElement(2));
 		tensor.setElement(0, 2, a.getElement(3));
@@ -180,7 +177,6 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
 	@Override
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0));
 		tensor.setElement(0, 1, a.getElement(2) / 2.0);
 		tensor.setElement(1, 1, a.getElement(1));
@@ -191,55 +187,6 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
 		tensor.setElement(2, 1, a.getElement(4) / 2.0);
 		return tensor;
 	}
-	
-//	/** {@inheritDoc} */
-//	@Override
-//	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
-// 
-//        //                [ l1    m1    n1 ] eigenvector 1
-//		// eigenVectors = [ l2    m2    n2 ] eigenvector 2
-//		// 				  [ l3    m3    n3 ] eigenvector 3
-//		
-//		// transfomation = [  l1*l1        m1*m1        l1*m1   		   l1*n1		   m1*n1    ] e11
-//		//  			   [  l2*l2        m2*m2        l2*m2   		   l2*n2    	   m2*n2    ] e22
-//		//				   [ 2*l1*l2	  2*m1*m2	   l1*m2+l2*m1		n1*l2+n2*l1		m1*n2+m2*n1 ] e12
-//		//				   [ 2*l3*l1	  2*m3*m1	   l3*m1+l1*m3		n3*l1+n1*l3		m3*n1+m1*n3 ] e13
-//		//				   [ 2*l2*l3	  2*m2*m3	   l2*m3+l3*m2		n2*l3+n3*l2		m2*n3+m3*n2 ] e23
-//		
-//		IMatrix te = new IMatrix(5, 5);
-//		te.setZero();
-//		te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
-//		te.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
-//		te.setElement(0, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
-//		te.setElement(0, 3, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 2));
-//		te.setElement(0, 4, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 2));
-//
-//		te.setElement(1, 0, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 0));
-//		te.setElement(1, 1, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 1));
-//		te.setElement(1, 2, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 1));
-//		te.setElement(1, 3, eigenVectors.getElement(1, 0) * eigenVectors.getElement(1, 2));
-//		te.setElement(1, 4, eigenVectors.getElement(1, 1) * eigenVectors.getElement(1, 2));
-//
-//		te.setElement(2, 0, 2.0 * eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 0));
-//		te.setElement(2, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
-//		te.setElement(2, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
-//		te.setElement(2, 3, eigenVectors.getElement(0, 2) * eigenVectors.getElement(1, 0) + eigenVectors.getElement(1, 2) * eigenVectors.getElement(0, 0));
-//		te.setElement(2, 4, eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 2) + eigenVectors.getElement(1, 1) * eigenVectors.getElement(0, 2));
-//		
-//		te.setElement(3, 0, 2.0 * eigenVectors.getElement(2, 0) * eigenVectors.getElement(0, 0));
-//		te.setElement(3, 1, 2.0 * eigenVectors.getElement(2, 1) * eigenVectors.getElement(0, 1));
-//		te.setElement(3, 2, eigenVectors.getElement(2, 0) * eigenVectors.getElement(0, 1) + eigenVectors.getElement(0, 0) * eigenVectors.getElement(2, 1));
-//		te.setElement(3, 3, eigenVectors.getElement(2, 2) * eigenVectors.getElement(0, 0) + eigenVectors.getElement(0, 2) * eigenVectors.getElement(2, 0));
-//		te.setElement(3, 4, eigenVectors.getElement(2, 1) * eigenVectors.getElement(0, 2) + eigenVectors.getElement(0, 1) * eigenVectors.getElement(2, 2));
-//		
-//		te.setElement(4, 0, 2.0 * eigenVectors.getElement(1, 0) * eigenVectors.getElement(2, 0));
-//		te.setElement(4, 1, 2.0 * eigenVectors.getElement(1, 1) * eigenVectors.getElement(2, 1));
-//		te.setElement(4, 2, eigenVectors.getElement(1, 0) * eigenVectors.getElement(2, 1) + eigenVectors.getElement(2, 0) * eigenVectors.getElement(1, 1));
-//		te.setElement(4, 3, eigenVectors.getElement(1, 2) * eigenVectors.getElement(2, 0) + eigenVectors.getElement(2, 2) * eigenVectors.getElement(1, 0));
-//		te.setElement(4, 4, eigenVectors.getElement(1, 1) * eigenVectors.getElement(2, 2) + eigenVectors.getElement(2, 1) * eigenVectors.getElement(1, 2));
-//		
-//		return te;
-//	}
 	
 	/** {@inheritDoc} */
 	@Override
@@ -256,7 +203,6 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
 		//				   [   0	        0	        0	    0	1 ]
 		
 		IMatrix te = new IMatrix(5, 5);
-		te.setZero();
 		te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
 		te.setElement(0, 1, eigenVectors.getElement(0, 1) * eigenVectors.getElement(0, 1));
 		te.setElement(0, 2, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 1));
@@ -279,7 +225,6 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix s = new IMatrix(5, 5);
-		s.setZero();
 		
 		s.setElement(0, 0, tensor.getElement(0, 0));
 		s.setElement(0, 1, tensor.getElement(1, 1));
@@ -313,8 +258,5 @@ public class ReissnerMindlinPlatePoint extends ContinuousPointModel implements S
 		
 		return s;
 	}
-	
-	
-	
 	
 }

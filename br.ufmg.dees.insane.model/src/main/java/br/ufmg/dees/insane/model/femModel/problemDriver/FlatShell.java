@@ -101,7 +101,6 @@ public class FlatShell extends SolidMech {
 		int nNodes = e.getIncidence().size();
 		int numberOfDegreesOfFreedom = 5 * nNodes;
 		IMatrix globalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		globalStiffnessMatrix.setZero();
 
 		for (int i = 0; i < nNodes; i++) {
 			for (int j = 0; j < nNodes; j++) {

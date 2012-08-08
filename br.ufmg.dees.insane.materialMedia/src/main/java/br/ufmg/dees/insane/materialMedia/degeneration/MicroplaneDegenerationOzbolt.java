@@ -148,7 +148,6 @@ public class MicroplaneDegenerationOzbolt extends MicroplaneDegeneration {
 	public IMatrix mountCt() throws Exception {
 		if (this.iterationFirst != 1) {
 			IMatrix ct = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
-			ct.setZero();
 			double factor = 6.0 / this.getRadius();
 			ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 			while (mps.hasNext()) {

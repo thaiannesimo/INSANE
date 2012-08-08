@@ -110,7 +110,6 @@ public class Insane {
 	}	
 	
 	private void initInitialInterfaceCommands(InsaneInterface frame) {
-		
 		frame.getToolLinearFrameModels().setCommand(new OpenNewFrameGeoModelCommand(frame));
 		frame.getToolLinearPlaneModels().setCommand(null);
 		frame.getToolLinearPlateModels().setCommand(null);
@@ -147,10 +146,8 @@ public class Insane {
 	 * Sets Look And Feel. Starts Application
 	 * @param args The arguments
 	 */
-	// public static void exec(Locale currentLocale) {
 	public static void main(String[] args) {
-//		System.setProperty("java.library.path", System.getProperty("java.library.path") + ";" + new File("").getAbsolutePath() + File.separator + "lib");
-//	    System.setProperty("java.class.path", new File("").getAbsolutePath() + File.separator + "jre6" + File.separator + "bin");
+		//settingLibraryPath();
 		Locale currentLocale = getLocale();
 		try {
 			splash = SplashScreen.getInstance();

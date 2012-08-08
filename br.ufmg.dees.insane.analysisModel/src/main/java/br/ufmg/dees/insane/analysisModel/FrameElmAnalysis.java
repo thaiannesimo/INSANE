@@ -111,7 +111,6 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements Serializ
 	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
 		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
 		IMatrix r = new IMatrix(3, 3);
-		r.setIdentity();
 		r.setElement(0, 0, point1.getX());
 		r.setElement(1, 1, point1.getY());
 		r.setElement(2, 2, point1.getZ());
@@ -143,7 +142,6 @@ public abstract class FrameElmAnalysis extends AnalysisModel implements Serializ
 	@Override
 	public IMatrix getGeometricOperator(IVector n1) {
 		IMatrix geoOp = new IMatrix(3, 6);
-		geoOp.setZero();
 		geoOp.setElement(0, 0, n1.getElement(0));
 		geoOp.setElement(1, 1, n1.getElement(0));
 		geoOp.setElement(2, 2, n1.getElement(0));

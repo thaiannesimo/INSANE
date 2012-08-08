@@ -140,7 +140,6 @@ public class GFemAssembler extends FemAssembler {
 	/** {@inheritDoc} */
 	public IMatrix getCuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-		kr.setZero();
 		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();
@@ -226,7 +225,6 @@ public class GFemAssembler extends FemAssembler {
 	/** {@inheritDoc} */
 	public IMatrix getIncrementalCuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-		kr.setZero();
 		ListIterator<Element> elements = this.getModel().getElementsList().listIterator();
 		while (elements.hasNext()) {
 			Element element = elements.next();

@@ -84,7 +84,6 @@ public class Frame extends SolidMech {
 		aux2.mulTransposeRight(aux1, r);
 
 		return (aux2);
-
 	}
 	
 	/** {@inheritDoc} */
@@ -179,7 +178,6 @@ public class Frame extends SolidMech {
 			int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
 
 			IMatrix mat2 = new IMatrix(ndf, ndf);
-			mat2.setZero();
 
 			//Changing stiffness matrix because of liberations at extremity
 			int l = -1;
@@ -289,7 +287,6 @@ public class Frame extends SolidMech {
 				v1 = shp.getIntegratedShapeFunctionTimesX(a1, a2, cn);
 				v2 = shp.getIntegratedShapeFunction(a1, a2, cn);
 				n0 = new IMatrix(v1.getSize(), 1);
-				n0.setZero();
 
 				n1 = anl.getStateVariablesOperator(n0, v1, null);
 				n2 = anl.getStateVariablesOperator(n0, v2, null);
@@ -386,7 +383,6 @@ public class Frame extends SolidMech {
 			mat = anl.getLocalStiffnessMatrix(prop);
 
 			IMatrix mat2 = new IMatrix(ndf, ndf);
-			mat2.setZero();
 
 			int l = -1;
 			double kmj, klj, kll, kml, fl, fm;

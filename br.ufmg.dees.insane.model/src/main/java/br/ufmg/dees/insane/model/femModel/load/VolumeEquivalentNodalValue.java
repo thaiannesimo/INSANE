@@ -56,8 +56,6 @@ public class VolumeEquivalentNodalValue extends EquivalentNodalValue {
 		IMatrix dL;
 		IMatrix cN = new IMatrix(this.getElmLoad().getPointLoadsList().size(), 3);
 		IMatrix jacob = new IMatrix(3, 3);
-		cN.setZero();
-		jacob.setZero();
 
 		ListIterator<PointLoad> pfs = this.getElmLoad().getPointLoadsList().listIterator();
 		int i = 0;

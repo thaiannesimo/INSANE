@@ -56,10 +56,10 @@ public class OrthographicsXY extends Orthographics implements Serializable {
 	@Override
 	public IMatrix getMatrix() {
 		IMatrix t = new IMatrix(4, 4);
-		t.setElement(0, 0, 1);
-		t.setElement(1, 1, 1);
+		t.setElement(0, 0, 1.0);
+		t.setElement(1, 1, 1.0);
 		t.setElement(3, 2, tz);
-		t.setElement(3, 3, 1);
+		t.setElement(3, 3, 1.0);
 
 		return t;
 	}

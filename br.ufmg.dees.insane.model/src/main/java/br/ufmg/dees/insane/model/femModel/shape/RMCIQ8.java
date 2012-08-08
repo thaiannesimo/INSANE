@@ -50,7 +50,6 @@ public class RMCIQ8 extends Q8 implements Colocation, Serializable {
 	
 	public IMatrix getAPT(double[] g, IMatrix cN) {
 		IMatrix apt = new IMatrix(2, 20);
-		apt.setZero();
 
 		double a = Math.sqrt(3);
 		double e = g[0];
@@ -86,7 +85,6 @@ public class RMCIQ8 extends Q8 implements Colocation, Serializable {
 	
 	public IMatrix samplingPoints() {
 		IMatrix sp = new IMatrix(10, 2);
-		sp.setZero();
 
 		double a = 1.0 / Math.sqrt(3);
 

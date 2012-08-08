@@ -66,7 +66,6 @@ public class GFEMPhysicallyNonLinear extends GFemParametric {
 	public IMatrix getIncrementalC(Element e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalStiffnessMatrix.setZero();
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		GFemAnalysisModel analysisModel = (GFemAnalysisModel) e.getAnalysisModel();
 			
@@ -85,7 +84,6 @@ public class GFEMPhysicallyNonLinear extends GFemParametric {
 			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 			IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
-			stiffnessMatrix.setZero();
 			IMatrix matrixC = degeneration.mountCt();
 			IMatrix k1 = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
 			k1.mulTransposeLeft(matrixB, matrixC);
@@ -112,7 +110,6 @@ public class GFEMPhysicallyNonLinear extends GFemParametric {
 	public IMatrix getTotalC(Element e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
-		finalStiffnessMatrix.setZero();
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
@@ -134,7 +131,6 @@ public class GFEMPhysicallyNonLinear extends GFemParametric {
 			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 			IMatrix stiffnessMatrix = new IMatrix(matrixB.getNumCol(), matrixB.getNumCol());
-			stiffnessMatrix.setZero();
 			IMatrix matrixC = degeneration.mountCs();
 			IMatrix k1 = new IMatrix(matrixB.getNumCol(), matrixC.getNumCol());
 			k1.mulTransposeLeft(matrixB, matrixC);

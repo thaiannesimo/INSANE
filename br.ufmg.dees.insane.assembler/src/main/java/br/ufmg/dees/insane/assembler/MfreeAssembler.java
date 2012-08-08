@@ -86,7 +86,6 @@ public class MfreeAssembler extends FemAssembler {
 //	@Override
 	public IMatrix getCuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-		kr.setZero();
 //		ListIterator<Element> elements = getModel().getElementsList().listIterator();
 		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
 		while (elements.hasNext()) {
@@ -343,7 +342,6 @@ public class MfreeAssembler extends FemAssembler {
 	@Override
 	public IMatrix getCpu() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-		k.setZero();
 		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
 //		ListIterator<Element> elements = ((MfreeModel) getModel()).getElementsList().listIterator();
 		while (elements.hasNext()) {
@@ -370,7 +368,6 @@ public class MfreeAssembler extends FemAssembler {
 	@Override
 	public IMatrix getCup() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXu(), this.getSizeOfXp());
-		k.setZero();
 		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
 //		ListIterator<Element> elements = ((MfreeModel) getModel()).getElementsList().listIterator();
 		while (elements.hasNext()) {
@@ -397,7 +394,6 @@ public class MfreeAssembler extends FemAssembler {
 	@Override
 	public IMatrix getCpp() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
-		k.setZero();
 		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
 //		ListIterator<Element> elements = ((MfreeModel) getModel()).getElementsList().listIterator();
 		while (elements.hasNext()) {
@@ -1004,7 +1000,6 @@ public class MfreeAssembler extends FemAssembler {
 	
 	public IMatrix getIncrementalCpu() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-		k.setZero();
 		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
 //		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
@@ -1030,7 +1025,6 @@ public class MfreeAssembler extends FemAssembler {
 	
 	public IMatrix getIncrementalCup() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-		k.setZero();
 		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
 //		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
@@ -1056,7 +1050,6 @@ public class MfreeAssembler extends FemAssembler {
 	
 	public IMatrix getIncrementalCpp() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
-		k.setZero();
 		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
 //		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
@@ -1082,7 +1075,6 @@ public class MfreeAssembler extends FemAssembler {
 	
 	public IMatrix getIncrementalCuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-		kr.setZero();
 		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
 //		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
@@ -1122,7 +1114,6 @@ public class MfreeAssembler extends FemAssembler {
 	
 	public IMatrix getTotalCpu() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-		k.setZero();
 		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
 //		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
@@ -1148,7 +1139,6 @@ public class MfreeAssembler extends FemAssembler {
 	
 	public IMatrix getTotalCup() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXu());
-		k.setZero();
 		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
 //		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
@@ -1173,7 +1163,6 @@ public class MfreeAssembler extends FemAssembler {
 	
 	public IMatrix getTotalCpp() throws Exception {
 		IMatrix k = new IMatrix(this.getSizeOfXp(), this.getSizeOfXp());
-		k.setZero();
 		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
 //		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
@@ -1198,7 +1187,6 @@ public class MfreeAssembler extends FemAssembler {
 	
 	public IMatrix getTotalCuu() throws Exception {
 		IMatrix kr = new IMatrix(this.getSizeOfXu(), this.getSizeOfXu());
-		kr.setZero();
 		ListIterator<Element> elements = ((MfreeModel) getModel()).getMfreeElementsList().listIterator();
 //		ListIterator<Element> elements = femModel.getElementsList().listIterator();
 		while (elements.hasNext()) {

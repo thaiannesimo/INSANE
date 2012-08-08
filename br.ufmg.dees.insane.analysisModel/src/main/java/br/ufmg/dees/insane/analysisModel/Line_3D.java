@@ -124,13 +124,10 @@ public class Line_3D extends Line {
 	/** {@inheritDoc}*/
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		
 		// B = (1/J)^2 * X^T * N'^T * N'
 		IMatrix b = new IMatrix(1, 3 * d.getNumCol());
-		b.setZero();
 		
 		IMatrix derivedN = new IMatrix(3, 3 * d.getNumCol());
-		derivedN.setZero();
 		for (int i = 0; i < d.getNumCol(); i++) {
 			derivedN.setElement(0, 3 * i, d.getElement(0, i));
 			derivedN.setElement(1, 3 * i + 1, d.getElement(0, i));
@@ -157,11 +154,8 @@ public class Line_3D extends Line {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		
-
 		// B = (1/J)^2 * U^T * N'^T * N'
 		IMatrix b = new IMatrix(1, 3 * d.getNumCol());
-		b.setZero();
 		
 		IMatrix derivedN = new IMatrix(3, 3 * d.getNumCol());
 		derivedN.setZero();
@@ -186,15 +180,12 @@ public class Line_3D extends Line {
 		b.scale(1 / (jacobian * jacobian));
 		
 		return b;
-		
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
-
 		IMatrix mat = new IMatrix(3, 3);
-		mat.setZero();
 		
 		mat.setElement(0, 0, a.getElement(0));
 		mat.setElement(1, 1, a.getElement(0));
@@ -207,7 +198,6 @@ public class Line_3D extends Line {
 	@Override
 	public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(3, 3 * d.getNumCol());
-		b.setZero();
 		for (int i = 0; i < d.getNumCol(); i++) {
 			b.setElement(0, 3 * i, d.getElement(0, i));
 			b.setElement(1, 3 * i + 1, d.getElement(0, i));
@@ -292,7 +282,6 @@ public class Line_3D extends Line {
 		
 		// Non-Linear Fraction
 		IMatrix derivedN = new IMatrix(3, 3 * d.getNumCol());
-		derivedN.setZero();
 		for (int i = 0; i < d.getNumCol(); i++) {
 			derivedN.setElement(0, 3 * i, d.getElement(0, i));
 			derivedN.setElement(1, 3 * i + 1, d.getElement(0, i));
@@ -313,6 +302,5 @@ public class Line_3D extends Line {
 		return nonLinearIntVar;
 		
 	}
-	
 	
 }

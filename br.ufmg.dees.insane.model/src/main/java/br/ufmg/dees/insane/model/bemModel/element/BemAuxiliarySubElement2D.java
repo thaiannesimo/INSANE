@@ -91,7 +91,6 @@ public class BemAuxiliarySubElement2D extends BemAuxiliarySubElement  {
 	public IMatrix getMappingFunctionDeriv(double [] rIntrCoords) {
 
 		IMatrix mMappingFunctionDeriv = new IMatrix(3, 2);
-		mMappingFunctionDeriv.setZero();
 
 		double dXsi = rIntrCoords[0];
 		double dEta = rIntrCoords[1];
@@ -116,7 +115,6 @@ public class BemAuxiliarySubElement2D extends BemAuxiliarySubElement  {
 	public double getJacobian(double [] rIntrCoords) {
 
 		IMatrix mTangentVectors = new IMatrix(getSpaceDimension(), 2);
-		mTangentVectors.setZero();
 
 		mTangentVectors = this.getTangentVectors(rIntrCoords);
 		

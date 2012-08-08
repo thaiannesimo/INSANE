@@ -102,7 +102,6 @@ public abstract class BemAuxiliarySubElement  {
 		int nIntr = this.getIntrinsicDimension();
 		
 		IMatrix mTangentVectors = new IMatrix(nDim, nIntr);
-		mTangentVectors.setZero();
 		
 		IMatrix mMappingFunctionDeriv = this.getMappingFunctionDeriv(rIntrCoords);
 

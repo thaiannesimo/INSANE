@@ -64,7 +64,6 @@ public class PlaneStressMfree extends PlaneStress {
 		int nNos = nG.getSize();
 		IMatrix b = new IMatrix(3, (2 * nNos));
 //		dG.setZero();
-		b.setZero();
 //		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
 //		dG.mul(j1, d);
 		for (int i = 0; i < nNos; i++) {

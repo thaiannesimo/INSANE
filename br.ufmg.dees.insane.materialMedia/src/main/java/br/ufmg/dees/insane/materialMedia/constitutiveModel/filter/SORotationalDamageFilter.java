@@ -105,7 +105,6 @@ public class SORotationalDamageFilter extends ConstitutiveModelFilter implements
 		double w = (Double) cv.get(ScalarDamageConstitutiveModel.SDAMAGE);
 
 		IMatrix d = new IMatrix(3, 3);
-		d.setZero();
 
 		double e0 = material.getElement(0, 0);
 		double v = material.getElement(0, 1);
