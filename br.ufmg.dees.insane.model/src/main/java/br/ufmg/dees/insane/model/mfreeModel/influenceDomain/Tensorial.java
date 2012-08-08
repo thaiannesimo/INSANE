@@ -213,7 +213,7 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 		// TODO Which criteria should be used? Border cases
 		// loops over each side
 		for (int i = 0; i < getDomain(); i++) {
-//			inside = inside && ((getSide(i) - Math.abs(b[i] - c[i])) >= 1.0e-5);
+//			inside = inside && ((getSide(i) - Math.abs(b[i] - c[i])) >= 1.0e-16);
 			inside = (inside && (Math.abs(b[i] - c[i]) <= getSide(i)));
 		}
 		return inside;

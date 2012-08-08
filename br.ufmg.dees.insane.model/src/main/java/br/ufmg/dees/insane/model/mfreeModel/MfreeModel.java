@@ -40,6 +40,9 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.mfreeModel.influenceDomain.InfluenceDomain;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.xfem.Segment;
 
 
@@ -393,6 +396,14 @@ public class MfreeModel extends FemModel {
 //			((MfreeNode) node).init(node.getDofLables());
 //			((MfreeNode) node).setSupportDomain(((MfreeNode) node).findNodeSupportDomain(mfNodes));
 			((MfreeNode) node).setSupportDomain(((MfreeNode) node).findNodeSupportDomain(mfNodes, this.listOfSegments));
+			// begin debug
+//			ArrayList<MfreeNode> nsd = ((MfreeNode) node).getSupportDomain();
+//			System.out.print("Support domain for node " + node.getLabel() + ": [");
+//			for (int is = 0; is < nsd.size(); is++) {
+//				System.out.print(nsd.get(is).getLabel() + " ");
+//			}
+//			System.out.println("]");
+			// end debug
 //			node.setSupportDomain(node.findNodeSupportDomain(mfNodes));
 		}
 
@@ -478,6 +489,30 @@ public class MfreeModel extends FemModel {
 				}
 			}
 		} // end while jm
+
+		// begin debug
+//		int nx = 20;
+//		double lx = 5.0;
+//		double dx = lx / nx;
+//		IPoint3d p = new IPoint3d(0.0, 0.5, 0.0);
+//		MfreeShape mfShape = this.getMfreeShape();
+//		QuadrilateralCell elem = new QuadrilateralCell();
+////		MfreeNode node = this.getMfreeNode("11");
+////		System.out.println("Connected element for node 11: " + node.getConnectedElement().getLabel());
+//		for (int ix = 0; ix <= nx; ix++) {
+//			double x = dx * ix;
+//			p.setX(x);
+////			IMatrix aux = mfShape.getShapeFunction(p, this.getMfreeNodesList(), node.getConnectedElement());
+//			IMatrix aux = mfShape.getShapeFunction(p, this.getMfreeNodesList(), elem.getElementContainingPoint(p, getElementsList()));
+//			IVector phi = new IVector(aux.getNumCol());
+//			aux.getRow(1, phi); 
+//			System.out.format("[ %6.2f, %6.2f] ", x, p.getY());
+//			for (int ip = 0; ip < phi.getSize(); ip++) {
+//				System.out.format("%10e ", phi.getElement(ip));
+//			}
+//			System.out.println();
+//		}
+		// end debug
 		
 	} // end init()
 	
