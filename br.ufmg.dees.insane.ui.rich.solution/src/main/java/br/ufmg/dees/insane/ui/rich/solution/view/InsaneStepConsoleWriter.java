@@ -49,9 +49,13 @@ import javax.swing.JTextArea;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
+import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 
@@ -179,7 +183,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 		fsym.setDecimalSeparator('.');
 		fmt.setDecimalFormatSymbols(fsym);
-		fmt.applyPattern("0.000E00");
+		fmt.applyPattern("0.000000000E00");
 		DecimalFormat fmt2 = new DecimalFormat();
 		fmt2.applyPattern("000");
 
@@ -294,11 +298,20 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 			this.textArea.append(s);
 			cont++;
 
-		} else {
+		}  else if (o instanceof GFemModel) {
 			s = bundle.getString("swSteadyState") + " \n";
-			s += bundle.getString("swSolvingFor") + " " + bundle.getString("swLoadComb") + " " + bundle.getString("swNo") + " " + ((FemModel) o).getLoadCombinationsList().get(cont).getLabel() + "\n";
-			s += bundle.getString("gmFile") + " \"" + "-LoadComb" + ((FemModel) o).getLoadCombinationsList().get(cont).getLabel() + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
-//			s += bundle.getString("gmFile") + " \"" + PersistenceAsXML.getFileName() + "-LoadComb" + ((FemModel) o).getLoadCombinationsList().get(cont).getLabel() + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
+//			s += bundle.getString("swSolvingFor") + " " + bundle.getString("swLoadComb") + " " + bundle.getString("swNo") + " " + ((Model) o).getLoadCombinationsList().get(cont).getLabel() + "\n";
+//			s += bundle.getString("gmFile") + " \"" + "-LoadComb" + ((Model) o).getLoadCombinationsList().get(cont).getLabel() + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
+//			s += bundle.getString("gmFile") + " \"" + PersistenceAsXML.getFileName() + "-LoadComb" + ((Model) o).getLoadCombinationsList().get(cont).getLabel() + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
+
+			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight() + 50);
+			this.textArea.append(s);
+			cont++;
+		}else {
+			s = bundle.getString("swSteadyState") + " \n";
+			s += bundle.getString("swSolvingFor") + " " + bundle.getString("swLoadComb") + " " + bundle.getString("swNo") + " " + ((Model) o).getLoadCombinationsList().get(cont).getLabel() + "\n";
+			s += bundle.getString("gmFile") + " \"" + "LoadComb" + ((Model) o).getLoadCombinationsList().get(cont).getLabel() + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
+//			s += bundle.getString("gmFile") + " \"" + PersistenceAsXML.getFileName() + "-LoadComb" + ((Model) o).getLoadCombinationsList().get(cont).getLabel() + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
 
 			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight() + 50);
 			this.textArea.append(s);

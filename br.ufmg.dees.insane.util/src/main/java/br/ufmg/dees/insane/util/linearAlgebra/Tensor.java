@@ -106,31 +106,24 @@ public class Tensor implements Serializable {
 		switch (order) {
 		case 0:
 			this.tensor = new IMatrix(1, 1);
-			this.tensor.setZero();
 			break;
 		case 1:
 			this.tensor = new IMatrix(3, 1);
-			this.tensor.setZero();
 			break;
 		case 2:
 			this.tensor = new IMatrix(3, 3);
-			this.tensor.setZero();
 			break;
 		case 3:
 			this.tensor = new IMatrix(3, 9);
-			this.tensor.setZero();
 			break;
 		case 4:
 			this.tensor = new IMatrix(9, 9);
-			this.tensor.setZero();
 			break;
 		case 5:
 			this.tensor = new IMatrix(9, 27);
-			this.tensor.setZero();
 			break;
 		case 6:
 			this.tensor = new IMatrix(27, 27);
-			this.tensor.setZero();
 			break;
 		default:
 			break;
@@ -230,7 +223,6 @@ public class Tensor implements Serializable {
 	 */
 	public Tensor iDOTimno(Tensor m1, Tensor m2) {
 		IMatrix a = new IMatrix(3, 9);
-		a.setZero();
 		a.setElement(0, 0, m1.getElement(0, 0));
 		a.setElement(1, 1, m1.getElement(0, 0));
 		a.setElement(2, 2, m1.getElement(0, 0));
@@ -242,7 +234,6 @@ public class Tensor implements Serializable {
 		a.setElement(2, 8, m1.getElement(2, 0));
 		IMatrix b = m2.toMatrix(m2);
 		IMatrix ab = new IMatrix(3, 9);
-		ab.setZero();
 		ab.mul(a, b);	
 		return this.toTensor(ab);
 	}
@@ -255,7 +246,6 @@ public class Tensor implements Serializable {
 	 */
 	public Tensor ijklDOTl(Tensor m1, Tensor m2) {
 		IMatrix b = new IMatrix(9, 3);
-		b.setZero();
 		b.setElement(0, 0, m2.getElement(0, 0));
 		b.setElement(1, 0, m2.getElement(1, 0));
 		b.setElement(2, 0, m2.getElement(2, 0));
@@ -267,7 +257,6 @@ public class Tensor implements Serializable {
 		b.setElement(8, 2, m2.getElement(2, 0));		
 		IMatrix a = m1.toMatrix(m1);
 		IMatrix ab = new IMatrix(9, 3);
-		ab.setZero();
 		ab.mul(a, b);
 		IMatrix result = new IMatrix(3, 9);
 		result.transpose(ab);		
@@ -282,7 +271,6 @@ public class Tensor implements Serializable {
 	public Tensor ijkDOTi(Tensor m2) {
 		IMatrix a = this.toMatrix(this);		
 		IMatrix b = new IMatrix(9, 3);
-		b.setZero();
 		b.setElement(0, 0, m2.getElement(0, 0));
 		b.setElement(1, 1, m2.getElement(0, 0));
 		b.setElement(2, 2, m2.getElement(0, 0));
@@ -293,7 +281,6 @@ public class Tensor implements Serializable {
 		b.setElement(7, 1, m2.getElement(2, 0));
 		b.setElement(8, 2, m2.getElement(2, 0));
 		IMatrix ab = new IMatrix(3, 3);
-		ab.setZero();
 		ab.mul(a, b);	
 		return this.toTensor(ab);
 	}
@@ -306,7 +293,6 @@ public class Tensor implements Serializable {
 	public Tensor iDOTijk(Tensor m2) {
 		IMatrix a = this.toMatrix(m2);
 		IMatrix b = new IMatrix(9, 3);
-		b.setZero();
 		b.setElement(0, 0, this.getElement(0, 0));
 		b.setElement(1, 1, this.getElement(0, 0));
 		b.setElement(2, 2, this.getElement(0, 0));
@@ -317,7 +303,6 @@ public class Tensor implements Serializable {
 		b.setElement(7, 1, this.getElement(2, 0));
 		b.setElement(8, 2, this.getElement(2, 0));
 		IMatrix ab = new IMatrix(3, 3);
-		ab.setZero();
 		ab.mul(a, b);	
 		return this.toTensor(ab);
 	}

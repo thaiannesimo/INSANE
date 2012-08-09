@@ -419,6 +419,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
+	public String id;
+	
 	/** The Model of this persistence. */
 	private Model model;
 
@@ -587,7 +589,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -1105,7 +1107,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -1223,7 +1225,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -1319,7 +1321,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -1364,7 +1366,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -1677,7 +1679,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -1898,7 +1900,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -2084,7 +2086,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -2170,7 +2172,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -2298,7 +2300,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -3494,7 +3496,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -4244,7 +4246,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -5555,7 +5557,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -6067,7 +6069,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -6422,7 +6424,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -6476,7 +6478,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -6572,7 +6574,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -6640,7 +6642,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -6740,7 +6742,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -6774,7 +6776,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -6809,7 +6811,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -6942,7 +6944,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -7000,7 +7002,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -7058,7 +7060,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -7113,7 +7115,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			this.fileName = fileName;
+//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -9911,23 +9913,24 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				IMatrix intVar = null;
 				IMatrix intDualVar = null;
 				IMatrix intDamageVar = null;
-
-				if (!(this.getModel() instanceof GFemModel)) {
-					if (this.getSolution() instanceof StaticEquilibriumPath && !(elm.getAnalysisModel() instanceof FrameElmAnalysis) && !(elm.getAnalysisModel() instanceof EulerSpaceFrame) && !(elm.getAnalysisModel() instanceof TimoSpaceFrame)) {
-						if (model instanceof GFemModel) {
-							intVar = elm.getNodalPointInternalVariables();
-							intDualVar = elm.getNodalPointDualInternalVariables();
-						} else {
-							intVar = elm.getExtrapolatedNodalPointInternalVariables();
-							intDualVar = elm.getExtrapolatedNodalPointDualInternalVariables();
-						}
-						if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
-							intDamageVar = elm.getExtrapolatedNodalPointDamageVariables();
-						}
-					} else {
+				
+				if (this.getSolution() instanceof StaticEquilibriumPath && !(elm.getAnalysisModel() instanceof FrameElmAnalysis) && !(elm.getAnalysisModel() instanceof EulerSpaceFrame) && !(elm.getAnalysisModel() instanceof TimoSpaceFrame)) {
+					if (model instanceof GFemModel) {
 						intVar = elm.getNodalPointInternalVariables();
 						intDualVar = elm.getNodalPointDualInternalVariables();
+					} else {
+						intVar = elm.getExtrapolatedNodalPointInternalVariables();
+						intDualVar = elm.getExtrapolatedNodalPointDualInternalVariables();
 					}
+					if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
+						intDamageVar = elm.getExtrapolatedNodalPointDamageVariables();
+					}
+				} else if (this.getSolution() instanceof GlobalLocal ){
+//					intVar = elm.getNodalPointInternalVariables();
+//					intDualVar = elm.getNodalPointDualInternalVariables();
+				} else {
+					intVar = elm.getNodalPointInternalVariables();
+					intDualVar = elm.getNodalPointDualInternalVariables();
 				}
 				Shape shape = elm.getShape();
 
@@ -9944,7 +9947,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						OMElement elmNode = fac.createOMElement("ElmNode", "http://www.dees.ufmg.br", null);
 						elmNode.addAttribute("label", "" + en.getLabel(), null);
 
-						if (!(this.getModel() instanceof GFemModel)) {
 							// Creating elements "NodalGeneralizedStrains"
 							OMElement elmNodalStrain = fac.createOMElement("Nodal" + this.getModel().getProblemDriver().getInternalVariableLabel(), "http://www.dees.ufmg.br", null);
 							fmt.applyPattern("0.000000E00"); // rps
@@ -9986,8 +9988,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									elmNode.addChild(elmNodalDam);
 								}
 							}
-						}
-
 						elmNodeValues.addChild(elmNode);
 						cont++;
 					}
@@ -10699,6 +10699,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				q++;
 			} else if (solution instanceof ModalVibration) {
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
+			} else if (solution instanceof GlobalLocal) {
+				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
 			}
 		} else {
 
@@ -10744,17 +10746,15 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
 			} else if (solution instanceof SteadyState) {
-				// this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() +
-				// File.separator +
-				// fileName + "-LOAD_COMBINATION-" +
-				// (model.getLoadCombinationsList().get(q)).getLabel() +
-				// ".xml");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
 				q++;
 			} else if (solution instanceof ModalVibration) {
 				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
+			} else if (solution instanceof GlobalLocal) {
+				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LOAD_COMBINATION-" + fmt.format((q + 1)) + ".xml");
+				fileName+="-GlobalEnriched";
 			}
 
 		} // end of else

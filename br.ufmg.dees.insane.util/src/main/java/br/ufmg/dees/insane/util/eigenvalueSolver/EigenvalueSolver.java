@@ -105,6 +105,7 @@ public abstract class EigenvalueSolver implements Serializable, Cloneable {
 	public static IMatrix matrixDeflator(IVector v, IMatrix m) {
 		IMatrix dm = new IMatrix(m);
 		IMatrix s = new IMatrix(m.getNumRow(), m.getNumCol());
+		s.setIdentity();
 		IVector aux = new IVector(v.getSize());
 		aux.mul(v, m);
 		m.mul(v, aux);

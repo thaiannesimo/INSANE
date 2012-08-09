@@ -80,7 +80,6 @@ public class SpatialAverage {
 	public IMatrix getSpatialAverageMatrix() {
 		IMatrix aux = ((IMatrix) values.get(0));
 		IMatrix average = new IMatrix(aux.getNumRow(), aux.getNumCol());
-		average.setZero();
 		double volume = 0.0;
 		for (int i = 0; i < this.points.size(); i++) {
 			IPoint3d s = points.get(i);

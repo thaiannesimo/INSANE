@@ -63,7 +63,6 @@ import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
-import br.ufmg.dees.insane.util.linearAlgebra.TestedeDesempenho;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.values.ValueCombination;
 
@@ -145,16 +144,6 @@ public class SteadyState extends Solution implements Observer, Serializable {
 			} else if (solverType == 4) { // Babuska Method
 				
 				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
-
-			} else if (solverType == 5) { // Teste de Desemepenho
-				TestedeDesempenho teste = new TestedeDesempenho(sel);
-				teste.testeCholeskyXCrout();
-				teste.testeCholeskyXGradientesPC();
-				teste.testeGradientesPCXGradientesMTJ();
-				teste.testeGradientesPCXGradientesMTJPCJacobi();
-				teste.testeGradientesMTJPCJacobiXGradientesMTJPCICP();
-
-				sel.choleskySolver(cuu, sel.getBVector());
 
 			} else {
 				sel.croutSolver();

@@ -70,7 +70,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
-import br.ufmg.dees.insane.util.linearAlgebra.TestedeDesempenho;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -79,7 +78,7 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
 
 /**
  * A class representing a Linear Solver using a Global-Local strategy.
- * @author Felício Bruzzi, Phillipe Alves, Roque Pitangueira 
+ * @author Felï¿½cio Bruzzi, Phillipe Alves, Roque Pitangueira 
  * @since June 2011
  */
 public class GlobalLocal extends Solution implements Observer, Serializable {
@@ -188,16 +187,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			} else if (solverType == 4) { // Babuska Method
 				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
 
-			} else if (solverType == 5) { // Teste de Desemepenho
-				TestedeDesempenho teste = new TestedeDesempenho(sel);
-				teste.testeCholeskyXCrout();
-				teste.testeCholeskyXGradientesPC();
-				teste.testeGradientesPCXGradientesMTJ();
-				teste.testeGradientesPCXGradientesMTJPCJacobi();
-				teste.testeGradientesMTJPCJacobiXGradientesMTJPCICP();
-
-				sel.choleskySolver(cuu, sel.getBVector());
-
 			} else {
 				sel.croutSolver();
 			}
@@ -240,13 +229,13 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			double strainEnergy = (desl.dot(forc)) / 2;
 			System.out.println(" Strain Energy = " + strainEnergy);
 			
-			//teste desloca
-			GFemElement e1 = ((GFemElement) globalAssembler.getModel().getElement("E21"));
-			double[] b0 = {10, 0, 0};
-			System.out.println(this.giveMeDisplacement(b0, e1));
-			e1 = ((GFemElement) globalAssembler.getModel().getElement("E26"));
-			System.out.println(this.giveMeDisplacement(b0, e1));
-			//fim teste desloca
+//			//teste desloca
+//			GFemElement e1 = ((GFemElement) globalAssembler.getModel().getElement("E21"));
+//			double[] b0 = {10, 0, 0};
+//			System.out.println(this.giveMeDisplacement(b0, e1));
+//			e1 = ((GFemElement) globalAssembler.getModel().getElement("E26"));
+//			System.out.println(this.giveMeDisplacement(b0, e1));
+//			//fim teste desloca
 			
 			//teste desloca
 //			GFemElement e1 = ((GFemElement) globalAssembler.getModel().getElement("E5"));
@@ -361,29 +350,19 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 				} else if (solverType == 4) { // Babuska Method
 					sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
 
-				} else if (solverType == 5) { // Teste de Desemepenho
-					TestedeDesempenho teste = new TestedeDesempenho(sel);
-					teste.testeCholeskyXCrout();
-					teste.testeCholeskyXGradientesPC();
-					teste.testeGradientesPCXGradientesMTJ();
-					teste.testeGradientesPCXGradientesMTJPCJacobi();
-					teste.testeGradientesMTJPCJacobiXGradientesMTJPCICP();
-
-					sel.choleskySolver(cuu, sel.getBVector());
-
 				} else {
 					sel.croutSolver();
 				}
 
 				localAssembler.setXu(sel.getXVector());
 				
-				//teste desloca
-				GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E7"));
-				double[] b0 = {10, 0, 0};
-				System.out.println(this.giveMeDisplacement(b0, e1));
-				e1 = ((GFemElement) localAssembler.getModel().getElement("E6"));
-				System.out.println(this.giveMeDisplacement(b0, e1));
-				//fim teste desloca
+//				//teste desloca
+//				GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E7"));
+//				double[] b0 = {10, 0, 0};
+//				System.out.println(this.giveMeDisplacement(b0, e1));
+//				e1 = ((GFemElement) localAssembler.getModel().getElement("E6"));
+//				System.out.println(this.giveMeDisplacement(b0, e1));
+//				//fim teste desloca
 				
 				//test
 //				if(j==0){
@@ -452,7 +431,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 				localAssembler.setXp();
 				localAssembler.update();
 				
-				System.out.println("Strain Energy "+ ((GFemModel)localAssemblerList.get(j).getModel()).getStrainEnergy());
+				//System.out.println("Strain Energy "+ ((GFemModel)localAssemblerList.get(j).getModel()).getStrainEnergy());
 				
 				//test resposta local
 //				double[] b = {0, 2.45, 0};
@@ -634,7 +613,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 //			Element currentFatherElement = globalAssembler.getModel().getElementsList().get(i);
 //			ArrayList<Degeneration> newDegenerationList = new ArrayList<Degeneration>();
 //			if(((ArrayList<Element>) currentFatherElement.getElementValues("LOCAL_ELEMENTS")).size()>1){ //se o elemento pai fizer parte do modelo local
-//				currentFatherElement.getDegenerations().clear();//limpa a degeneração
+//				currentFatherElement.getDegenerations().clear();//limpa a degeneraï¿½ï¿½o
 //				for(int j=0; j<((ArrayList<Element>) currentFatherElement.getElementValues("LOCAL_ELEMENTS")).size(); j++){
 //					Element currentSonElement = ((ArrayList<Element>) currentFatherElement.getElementValues("LOCAL_ELEMENTS")).get(j);
 //					ArrayList<ElementNode> incidence = currentSonElement.getIncidence();
@@ -720,16 +699,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			} else if (solverType == 4) { // Babuska Method
 				sel.babuskaSolverWithPCCGDiag(cuu, sel.getBVector());
 
-			} else if (solverType == 5) { // Teste de Desemepenho
-				TestedeDesempenho teste = new TestedeDesempenho(sel);
-				teste.testeCholeskyXCrout();
-				teste.testeCholeskyXGradientesPC();
-				teste.testeGradientesPCXGradientesMTJ();
-				teste.testeGradientesPCXGradientesMTJPCJacobi();
-				teste.testeGradientesMTJPCJacobiXGradientesMTJPCICP();
-
-				sel.choleskySolver(cuu, sel.getBVector());
-
 			} else {
 				sel.croutSolver();
 			}
@@ -738,11 +707,11 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			
 			GFemElement eGlobal = ((GFemElement) globalAssembler.getModel().getElement("E1"));
 			
-			double[] b = {16.5204, 1.6504, 0};
-			GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E2"));
-			double[] a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			IVector abc = eGlobal.getPointDualInternalVariables(a, e1);
-			System.out.println(abc);
+//			double[] b = {16.5204, 1.6504, 0};
+//			GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E2"));
+//			double[] a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			IVector abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
 			
 			//test
 			//setando em coordenadas globais
@@ -752,7 +721,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 //			double[] b = {0, 2.45, 0};
 //			
 //			GFemElement e1 = ((GFemElement) globalAssembler.getModel().getElement("E5"));
-//			Element e2 = ((ArrayList<Element>) e1.getElementValues("LOCAL_ELEMENTS")).get(0); //elemento local em que a coordenada está inserida
+//			Element e2 = ((ArrayList<Element>) e1.getElementValues("LOCAL_ELEMENTS")).get(0); //elemento local em que a coordenada estï¿½ inserida
 //			
 //			//aqui eu forneco coordenadas globais e recebo local 
 //			double[] a = e2.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
@@ -906,10 +875,10 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 //			abc = eGlobal.getPointDualInternalVariables(a);
 //			System.out.println(abc);
 			
-			IVector desl = globalAssembler.getX();
-			IVector forc = globalAssembler.getE();
-			double strainEnergy = (desl.dot(forc)) / 2;
-			System.out.print(strainEnergy);
+//			IVector desl = globalAssembler.getX();
+//			IVector forc = globalAssembler.getE();
+//			double strainEnergy = (desl.dot(forc)) / 2;
+//			System.out.print(strainEnergy);
 			
 			//System.out.println("Strain Energy global "+ ((GFemModel) globalAssembler.getModel()).getStrainEnergy());
 			
@@ -1208,7 +1177,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 					
 					if (fatherInfo.get(j).get(0) == fatherElementLabel) {
 						
-						//verifica se é um dos elementos locked
+						//verifica se ï¿½ um dos elementos locked
 						boolean locked = false;
 						for(int k=0; k<elementsLocked.size(); k++){
 							if(fatherElementLabel == elementsLocked.get(k)){
@@ -1216,7 +1185,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 							}
 						}	
 							
-						//se não for um dos elementos locked
+						//se nï¿½o for um dos elementos locked
 						if (locked == false) {
 							fatherInfo.get(j).add(localAssembler.getModel().getElementsList().get(i).getLabel());
 						}
@@ -1283,7 +1252,7 @@ public ArrayList<ArrayList<String>>  getFatherInfo() {
 						
 						if (fatherInfo.get(k).get(0) == fatherElementLabel) {
 							
-							//verifica se é um dos elementos locked
+							//verifica se ï¿½ um dos elementos locked
 							boolean locked = false;
 							for(int m=0; m<elementsLocked.size(); m++){
 								if(fatherElementLabel == elementsLocked.get(m)){
@@ -1300,7 +1269,7 @@ public ArrayList<ArrayList<String>>  getFatherInfo() {
 								}
 							}	
 								
-							//se não for um dos elementos locked
+							//se nï¿½o for um dos elementos locked
 							if (locked == false) {
 								fatherInfo.get(k).add(localAssembler.getModel().getElementsList().get(j).getLabel());
 								fatherInfoElm.get(k).add(localAssembler.getModel().getElementsList().get(j));
@@ -1386,9 +1355,14 @@ public ArrayList<ArrayList<String>>  getFatherInfo() {
 					//int numberOfFEMDofs = fatherElement.getIncidence().get(k).getNumberOfDegreesOfFreedom() - fatherElement.getIncidence().get(k).getNumberOfEnrichedDOF();
 					((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl1");
 					((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
+					((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+					((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
 					
 					((PointValues) currentNode.getNodeValues("DOF_LABELS")).addPointValue("gl2");
 					((PointValues) currentNode.getNodeValues("RESTRAINTS")).addPointValue(false);
+					((PointValues) currentNode.getNodeValues(Node.DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+					((PointValues) currentNode.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).addPointValue(0.0);
+					
 					//this.setNodeValues(DOF_LABELS, dofLabels);
 					
 					//informing LocalEnricher
@@ -2190,15 +2164,15 @@ public void eraseGFemGlobalDofs(){
 			
 			//Informing who are the sonElement to the fatherElements
 			
-			//percorre o fatherInfo pra ver se o elemento é enriquecido
+			//percorre o fatherInfo pra ver se o elemento ï¿½ enriquecido
 			for (int j = 0; j < fatherInfo.size(); j++) {
-				//se o elemento deve ser enriquecido eu descubro qual são os filhos
+				//se o elemento deve ser enriquecido eu descubro qual sï¿½o os filhos
 				if (fatherInfo.get(j).get(0) == fatherElement.getLabel()) {
-					//removendo o primeiro elemento da lista - sobra só os elementos filhos
+					//removendo o primeiro elemento da lista - sobra sï¿½ os elementos filhos
 					fatherInfo.get(j).remove(0);
 					((ArrayList<Element>) fatherElement.getElementValues("LOCAL_ELEMENTS")).remove(0);
 					//
-					//depois de descobrir o label dos filhos eu busco os filhos através dos vários modelos locais
+					//depois de descobrir o label dos filhos eu busco os filhos atravï¿½s dos vï¿½rios modelos locais
 					ArrayList<String> sonListString = fatherInfo.get(j);
 					ArrayList<Element> sonListElement = this.stringToElement(sonListString);
 					

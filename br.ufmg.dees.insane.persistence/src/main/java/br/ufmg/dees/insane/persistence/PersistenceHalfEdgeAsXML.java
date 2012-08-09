@@ -286,6 +286,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 			OMElement solElement = root.getFirstChildWithName(new QName(ns, "Solution"));
 			if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("SteadyState")) {
 				heModel.setValue("Solution", "SteadyState");
+			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocal")) {
+				heModel.setValue("Solution", "GlobalLocal");
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("InfluenceLine")) {
 				heModel.setValue("Solution", "InfluenceLine");
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("StaticEquilibriumPath")) {

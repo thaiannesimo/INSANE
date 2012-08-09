@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import java.awt.Toolkit;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ResourceBundle;
@@ -84,7 +85,6 @@ public class SolverClass implements Runnable {
 		try {
 			// Thread.sleep(500);
 			Assembler a;
-			//Assembler al;
 			ArrayList<Assembler> al = new ArrayList<Assembler>();
 			if (p.getModel() instanceof XFemModel) {
 				a = new XFemAssembler();
@@ -100,13 +100,11 @@ public class SolverClass implements Runnable {
 				a = new FemAssembler();
 			}
 	
+			p.id = "Main";
 			p.init();
 			a.setModel(p.getModel());
 			p.getModel().addObserver(p);
-			// p.getModel().addObserver(o);
 			p.getSolution().setAssembler(a);
-			// o.setModel(p.getModel());
-			// o.setSolution(p.getSolution());
 						
 			//Reading Local Models from file (local models files may be located at the same folder where Global Model is located)
 			//Local Models are: Global model name + "local name read at global model file "
@@ -114,16 +112,21 @@ public class SolverClass implements Runnable {
 				
 				// directory where is located the global Model
 				String globalPath = ((GlobalLocal) p.getSolution()).getGlobalPath();
-				
-				String s = new String();
-				for (int i = 0; i < globalPath.length() - 4; i++) { 
-					s = s + globalPath.charAt(i);
-				}
+				String s = globalPath.replace(".xml", "");
 				
 				for (int i = 0; i < ((GlobalLocal) p.getSolution()).getLocalPath().size(); i++) {
 					String currentLocalPath = s + ((GlobalLocal) p.getSolution()).getLocalPath().get(i) + ".xml";			
 					
+					File file = new File(currentLocalPath);
+					
+					String aux = file.getAbsolutePath();
+					
 					PersistenceAsXML pl = new PersistenceAsXML();
+					pl.id = "local";
+					pl.setPath(p.getPath());
+					pl.setSubPath(p.getSubPath());
+					String aux2 = file.getName().replace(".xml", "");
+					pl.setFileName(aux2);
 					pl.fillInsaneFromFile(currentLocalPath);
 				
 					Assembler currentLocalAssembler;
@@ -173,7 +176,6 @@ public class SolverClass implements Runnable {
 			Iterator<LoadCombination> it = p.getModel().getLoadCombinationsList().iterator();
 				
 			while (it.hasNext()) {
-//				a.assignInitialState();
 				LoadCombination loadCombination = it.next();
 				p.getSolution().setLoadCombination(loadCombination);
 				
@@ -187,7 +189,6 @@ public class SolverClass implements Runnable {
 				try {
 					p.getSolution().execute();
 				} catch (Exception e) {
-					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
 			}

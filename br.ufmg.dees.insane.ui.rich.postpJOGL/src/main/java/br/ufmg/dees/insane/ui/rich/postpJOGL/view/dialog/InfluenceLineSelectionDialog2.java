@@ -9,7 +9,7 @@ import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.util.ResourceBundle;
+import java.util.List;
 
 import javax.swing.AbstractListModel;
 import javax.swing.JButton;
@@ -39,7 +39,7 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
 	
 	private static final long serialVersionUID = 1L;
 
-	private ResourceBundle bundle;
+//	private ResourceBundle bundle;
 	private PostpViewStateJOGL state;
 	private PostpModel postpModel;
 	private HalfEdgeDataStructure model;
@@ -51,8 +51,8 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
 	
 	
 	private final JPanel panel = new JPanel();
-	private JList valuesList;
-	private JList selectedValuesList; 
+	private JList<Object> valuesList;
+	private JList<Object> selectedValuesList; 
 	private JCheckBox openNewWindowJCheckBox;
 
 	/**
@@ -74,7 +74,7 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
 		this.keysList[keysList.length - 1] = "";
 		this.intFrame = parent;
 		this.state = (PostpViewStateJOGL) ((IViewJOGL) parent.getView()).getViewStateJOGL();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getOwner().getLocale());
+//		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getOwner().getLocale());
 		new Thread(new Runnable() {
 			public void run() {
 				initComponents();
@@ -163,7 +163,7 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
 		panel_1.setLayout(new BorderLayout(0, 0));
 
 		JScrollPane valueListScrollPane = new JScrollPane();
-		valuesList = new JList(keysList);
+		valuesList = new JList<Object>(keysList);
 		valuesList.setBackground(new Color(0, 0, 0));
 		valuesList.setForeground(new Color(0, 255, 0));
 		valueListScrollPane.setViewportView(valuesList);
@@ -176,7 +176,7 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
 		panel_2.setLayout(new GridLayout(1, 0, 0, 0));
 
 		JScrollPane selectedValuesListScrollPane = new JScrollPane();
-		selectedValuesList = new JList();
+		selectedValuesList = new JList<Object>();
 		selectedValuesList.setModel(listModel);
 		selectedValuesList.setBackground(new Color(0, 0, 0));
 		selectedValuesList.setForeground(new Color(255, 153, 0));
@@ -194,12 +194,12 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
 		panel.add(panel_3);
 		panel_3.setLayout(null);
 
-		JComboBox comboBox_3 = new JComboBox();
+		JComboBox<String> comboBox_3 = new JComboBox<String>();
 		comboBox_3.setFont(new Font("Dialog", Font.PLAIN, 12));
 		comboBox_3.setBounds(101, 34, 73, 24);
 		panel_3.add(comboBox_3);
 
-		JComboBox comboBox_4 = new JComboBox();
+		JComboBox<String> comboBox_4 = new JComboBox<String>();
 		comboBox_4.setFont(new Font("Dialog", Font.PLAIN, 12));
 		comboBox_4.setBounds(8, 34, 73, 24);
 		panel_3.add(comboBox_4);
@@ -215,7 +215,7 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
 		panel_4.setBounds(206, 215, 123, 62);
 		panel.add(panel_4);
 
-		JComboBox comboBox_6 = new JComboBox();
+		JComboBox<String> comboBox_6 = new JComboBox<String>();
 		comboBox_6.setFont(new Font("Dialog", Font.PLAIN, 12));
 		comboBox_6.setBounds(8, 34, 73, 24);
 		panel_4.add(comboBox_6);
@@ -294,14 +294,14 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
 	 * Copy the selected values of the valuesList to the selectedValuesList.
 	 */
 	private void copy() {
-		Object[] selectedValues = this.valuesList.getSelectedValues();
-		String[] choices = new String[selectedValues.length];
-		for (int i = 0; i < selectedValues.length; i++) {
-			choices[i] = (String) selectedValues[i];
+		List<Object> selectedValues = this.valuesList.getSelectedValuesList();
+		String[] choices = new String[selectedValues.size()];
+		for (int i = 0; i < selectedValues.size(); i++) {
+			choices[i] = (String) selectedValues.get(i);
 		}
 		listModel = new InnerListInfluenceLineModel();
 		listModel.add(((InnerListInfluenceLineModel) selectedValuesList.getModel()).getStrings());
-		for (int i = 0; i < selectedValues.length; i++) {
+		for (int i = 0; i < selectedValues.size(); i++) {
 			listModel.add(choices);
 		}
 		selectedValuesList.setModel(listModel);
@@ -311,10 +311,10 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
 	 * Replace the selected values of the valuesList to the selectedValuesList.
 	 */
 	private void replace() {
-		Object[] selectedValues = this.valuesList.getSelectedValues();
-		String[] choices = new String[selectedValues.length];
-		for (int i = 0; i < selectedValues.length; i++) {
-			choices[i] = (String) selectedValues[i];
+		List<Object> selectedValues = this.valuesList.getSelectedValuesList();
+		String[] choices = new String[selectedValues.size()];
+		for (int i = 0; i < selectedValues.size(); i++) {
+			choices[i] = (String) selectedValues.get(i);
 		}
 		listModel = new InnerListInfluenceLineModel(choices);
 		selectedValuesList.setModel(listModel);
@@ -325,10 +325,10 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
 	 * Copy the selected values of the valuesList to the selectedValuesList.
 	 */
 	private void remove() {
-		Object[] selectedValues = this.selectedValuesList.getSelectedValues();
-		String[] choices = new String[selectedValues.length];
-		for (int i = 0; i < selectedValues.length; i++) {
-			choices[i] = (String) selectedValues[i];
+		List<Object> selectedValues = this.selectedValuesList.getSelectedValuesList();
+		String[] choices = new String[selectedValues.size()];
+		for (int i = 0; i < selectedValues.size(); i++) {
+			choices[i] = (String) selectedValues.get(i);
 		}
 		InnerListInfluenceLineModel temp = (InnerListInfluenceLineModel) this.selectedValuesList.getModel();
 		temp.remove(choices);
@@ -416,7 +416,7 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
  * A class to specialize a abstract list.
  * @author Samuel Silva Penna
  */
-class InnerListInfluenceLineModel extends AbstractListModel {
+class InnerListInfluenceLineModel extends AbstractListModel<Object> {
 
 	private static final long serialVersionUID = 0L;
 

@@ -101,12 +101,20 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	
 	public IVector getXP() {
 		dxp = sel.croutSolver(this.cuu, p);
+//		dxp = sel.babuskaSolverWithPCCGDiag(this.cuu, p);
+//		dxp = sel.babuskaSolverWithCholesky(this.cuu, p);
+//		dxp = sel.babuskaSolverWithCrout(this.cuu, p);
+//		dxp = sel.preconditionedConjugateGradientsSolver(this.cuu, p);
 		return dxp;
 	}
 	
 	/** {@inheritDoc} */
 	public IVector getXQ() throws Exception {
 		dxq = sel.croutSolver(this.cuu, q);
+//		dxq = sel.babuskaSolverWithPCCGDiag(this.cuu, q);
+//		dxq = sel.babuskaSolverWithCholesky(this.cuu, q);
+//		dxq = sel.babuskaSolverWithCrout(this.cuu, q);
+//		dxq = sel.preconditionedConjugateGradientsSolver(this.cuu, q);
 		return dxq;
 	}
 

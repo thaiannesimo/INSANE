@@ -208,9 +208,7 @@ public class SpaceFrameDiagrams extends BarDiagrams {
 	@Override
 	protected IVector getLocalDisplacements(IVector globalDisplacements) {
 		IMatrix mat = new IMatrix(12, 12);
-		mat.setZero();
 		IMatrix aux = new IMatrix(3, 3);
-		aux.setZero();
 		IPoint3d point1 = this.getInitialPoint();
 		IPoint3d point2 = this.getFinalPoint();
 		double lenght = point1.distance(point2);
@@ -303,7 +301,6 @@ public class SpaceFrameDiagrams extends BarDiagrams {
 		double d = Math.sqrt(Math.pow(l, 2) + Math.pow(m, 2));
 
 		IMatrix r = new IMatrix(3, 3);
-		r.setZero();
 
 		//Setting the value of the matrix for an element whose local x axis is not parallel to the global z axis
 		if (n != 1 && n != -1) {

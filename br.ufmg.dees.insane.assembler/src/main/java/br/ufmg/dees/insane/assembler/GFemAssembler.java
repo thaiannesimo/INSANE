@@ -79,7 +79,6 @@ public class GFemAssembler extends FemAssembler {
 	 */
 	@Override
 	public void update() throws Exception {
-		// TODO Auto-generated method stub
 		super.update();
 		this.numberEquations();
 	}

@@ -186,7 +186,6 @@ public class Segment implements java.io.Serializable {
 			v.setElement(1, s.getFirstPoint().getY() - this.getFirstPoint().getY());
 
 			IMatrix cho = new IMatrix(2, 2);
-			cho.setZero();
 			IVector perm = new IVector(2);
 			m.lud(cho, perm);
 			IVector fac = new IVector(2);
@@ -246,7 +245,6 @@ public class Segment implements java.io.Serializable {
 		v.setElement(1, l.getOrigin().getY() - this.getFirstPoint().getY());
 
 		IMatrix cho = new IMatrix(2, 2);
-		cho.setZero();
 		IVector perm = new IVector(2);
 		m.lud(cho, perm);
 		IVector fac = new IVector(2);
@@ -280,7 +278,6 @@ public class Segment implements java.io.Serializable {
 			v.setElement(1, s.getFirstPoint().getY() - this.getFirstPoint().getY());
 
 			IMatrix cho = new IMatrix(2, 2);
-			cho.setZero();
 			IVector perm = new IVector(2);
 			m.lud(cho, perm);
 			IVector fac = new IVector(2);
