@@ -241,6 +241,14 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			System.out.println(" Strain Energy = " + strainEnergy);
 			
 			//teste desloca
+			GFemElement e1 = ((GFemElement) globalAssembler.getModel().getElement("E21"));
+			double[] b0 = {10, 0, 0};
+			System.out.println(this.giveMeDisplacement(b0, e1));
+			e1 = ((GFemElement) globalAssembler.getModel().getElement("E26"));
+			System.out.println(this.giveMeDisplacement(b0, e1));
+			//fim teste desloca
+			
+			//teste desloca
 //			GFemElement e1 = ((GFemElement) globalAssembler.getModel().getElement("E5"));
 //			double[] b0 = {0, 2.4, 0};
 //			System.out.println(this.giveMeDisplacement(b0, e1));
@@ -336,19 +344,9 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 				
 				sel.addToBVector(this.getLocalCupXp());
 				
-//				System.out.println("Imprimindo CupXp");
-//				System.out.println(this.getLocalCupXp());
-				
 				IMatrix cuu = localAssembler.getCuu();
 				sel.setAMatrix(cuu);
 				solverType = 4;
-//				System.out.println(cuu);
-				
-//				System.out.println("Imprimindo A");
-//				System.out.println(sel.getAMatrix());
-//				
-//				System.out.println("Imprimindo B");
-//				System.out.println(sel.getBVector());
 				
 				// Choice of the solver:
 				if (solverType == 1) { // Cholesky method
@@ -379,6 +377,14 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 
 				localAssembler.setXu(sel.getXVector());
 				
+				//teste desloca
+				GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E7"));
+				double[] b0 = {10, 0, 0};
+				System.out.println(this.giveMeDisplacement(b0, e1));
+				e1 = ((GFemElement) localAssembler.getModel().getElement("E6"));
+				System.out.println(this.giveMeDisplacement(b0, e1));
+				//fim teste desloca
+				
 				//test
 //				if(j==0){
 //				double[] g = {0, 0};
@@ -407,7 +413,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 //				desloca = shapeF.mulDiagonal(nodalDisplacement);
 //				System.out.println(desloca);
 //				
-//				abc = localAssembler.getModel().getElement("E19");
+//				abc = localAssembler.getModel().getElement("E18");
 //				nodalDisplacementOnDouble = abc.getStateVariables();
 //				nodalDisplacement = new IMatrix(nodalDisplacementOnDouble.length / 2, 2);
 //				for (int a = 0; a < nodalDisplacement.getNumRow(); a++) {
@@ -431,8 +437,8 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 //				}
 				//test
 				
-				System.out.println("imprimindo vetor resposta");
-				System.out.println(sel.getXVector());
+				//System.out.println("imprimindo vetor resposta");
+				//System.out.println(sel.getXVector());
 				
 				sel.setAMatrix(localAssembler.getCpu());
 				sel.setXVector(localAssembler.getXu());
@@ -446,12 +452,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 				localAssembler.setXp();
 				localAssembler.update();
 				
-				if (solverType == 4) {
-					IVector desl = localAssembler.getX();
-					IVector forc = localAssembler.getE();
-					double strainEnergy = (desl.dot(forc)) / 2;
-					System.out.print(strainEnergy);
-				}
+				System.out.println("Strain Energy "+ ((GFemModel)localAssemblerList.get(j).getModel()).getStrainEnergy());
 				
 				//test resposta local
 //				double[] b = {0, 2.45, 0};
@@ -484,58 +485,101 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 //				IVector abcdef = e1111.getPointDualInternalVariables(aaaa);
 //				System.out.println(abcdef);				
 
-				double[] b = {7.95552, 0, 0};
-				GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E249"));
-				double[] a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				IVector abc = e1.getPointDualInternalVariables(a);
-				System.out.println(abc);
-				b[0] = 7.986;
-				e1 = ((GFemElement) localAssembler.getModel().getElement("E249"));
-				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				abc = e1.getPointDualInternalVariables(a);
-				System.out.println(abc);
-				b[0] = 7.992;
-				e1 = ((GFemElement) localAssembler.getModel().getElement("E249"));
-				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				abc = e1.getPointDualInternalVariables(a);
-				System.out.println(abc);
-				b[0] = 7.994;
-				e1 = ((GFemElement) localAssembler.getModel().getElement("E249"));
-				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				abc = e1.getPointDualInternalVariables(a);
-				System.out.println(abc);
-				b[0] = 7.995;
-				e1 = ((GFemElement) localAssembler.getModel().getElement("E249"));
-				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				abc = e1.getPointDualInternalVariables(a);
-				System.out.println(abc);
-				b[0] = 7.996;
-				e1 = ((GFemElement) localAssembler.getModel().getElement("E249"));
-				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				abc = e1.getPointDualInternalVariables(a);
-				System.out.println(abc);
-				b[0] = 7.997;
-				e1 = ((GFemElement) localAssembler.getModel().getElement("E249"));
-				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				abc = e1.getPointDualInternalVariables(a);
-				System.out.println(abc);
-				b[0] = 7.9984;
-				e1 = ((GFemElement) localAssembler.getModel().getElement("E249"));
-				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				abc = e1.getPointDualInternalVariables(a);
-				System.out.println(abc);
-				b[0] = 7.99896;
-				e1 = ((GFemElement) localAssembler.getModel().getElement("E249"));
-				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				abc = e1.getPointDualInternalVariables(a);
-				System.out.println(abc);
-				b[0] = 7.99944;
-				e1 = ((GFemElement) localAssembler.getModel().getElement("E249"));
-				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-				abc = e1.getPointDualInternalVariables(a);
-				System.out.println(abc);
+//				double[] b = {7.95552, 0, 0};
+//				GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E14"));
+//				double[] a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//				IVector abc = e1.getPointDualInternalVariables(a);
+//				System.out.println(abc);
+//				b[0] = 7.986;
+//				e1 = ((GFemElement) localAssembler.getModel().getElement("E18"));
+//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//				abc = e1.getPointDualInternalVariables(a);
+//				System.out.println(abc);
+//				b[0] = 7.992;
+//				e1 = ((GFemElement) localAssembler.getModel().getElement("E18"));
+//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//				abc = e1.getPointDualInternalVariables(a);
+//				System.out.println(abc);
+//				b[0] = 7.994;
+//				e1 = ((GFemElement) localAssembler.getModel().getElement("E18"));
+//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//				abc = e1.getPointDualInternalVariables(a);
+//				System.out.println(abc);
+//				b[0] = 7.995;
+//				e1 = ((GFemElement) localAssembler.getModel().getElement("E18"));
+//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//				abc = e1.getPointDualInternalVariables(a);
+//				System.out.println(abc);
+//				b[0] = 7.996;
+//				e1 = ((GFemElement) localAssembler.getModel().getElement("E18"));
+//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//				abc = e1.getPointDualInternalVariables(a);
+//				System.out.println(abc);
+//				b[0] = 7.997;
+//				e1 = ((GFemElement) localAssembler.getModel().getElement("E18"));
+//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//				abc = e1.getPointDualInternalVariables(a);
+//				System.out.println(abc);
+//				b[0] = 7.9984;
+//				e1 = ((GFemElement) localAssembler.getModel().getElement("E22"));
+//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//				abc = e1.getPointDualInternalVariables(a);
+//				System.out.println(abc);
+//				b[0] = 7.99896;
+//				e1 = ((GFemElement) localAssembler.getModel().getElement("E22"));
+//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//				abc = e1.getPointDualInternalVariables(a);
+//				System.out.println(abc);
+//				b[0] = 7.99944;
+//				e1 = ((GFemElement) localAssembler.getModel().getElement("E22"));
+//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//				abc = e1.getPointDualInternalVariables(a);
+//				System.out.println(abc);
 				
-
+//				double[] b = {0, 2.9, 0};
+//				GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E20"));
+//				double[] a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//				IVector abc = e1.getPointDualInternalVariables(a);
+//				System.out.println(abc);
+//				b[1] = 2.75;
+//				e1 = ((GFemElement) localAssembler.getModel().getElement("E19"));
+//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//				abc = e1.getPointDualInternalVariables(a);
+//				System.out.println(abc);
+//				b[1] = 2.6;
+//				e1 = ((GFemElement) localAssembler.getModel().getElement("E18"));
+//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//				abc = e1.getPointDualInternalVariables(a);
+//				System.out.println(abc);
+//				b[1] = 2.45;
+//				e1 = ((GFemElement) localAssembler.getModel().getElement("E17"));
+//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//				abc = e1.getPointDualInternalVariables(a);
+//				System.out.println(abc);
+//				
+//				if(j==1){
+//				b[1] = 2.3;
+//				e1 = ((GFemElement) localAssembler.getModel().getElement("E16"));
+//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//				abc = e1.getPointDualInternalVariables(a);
+//				System.out.println(abc);
+//				b[1] = 2.15;
+//				e1 = ((GFemElement) localAssembler.getModel().getElement("E15"));
+//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//				abc = e1.getPointDualInternalVariables(a);
+//				System.out.println(abc);
+//				b[1] = 2.0;
+//				e1 = ((GFemElement) localAssembler.getModel().getElement("E14"));
+//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//				abc = e1.getPointDualInternalVariables(a);
+//				System.out.println(abc);
+//				b[1] = 1.85;
+//				e1 = ((GFemElement) localAssembler.getModel().getElement("E13"));
+//				a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//				abc = e1.getPointDualInternalVariables(a);
+//				System.out.println(abc);
+//				}
+				
 			} else {
 				Iterator<LoadCombination> it = this.localAssembler.getModel().getLoadCombinationsList().iterator();
 				while (it.hasNext()) {
@@ -577,7 +621,7 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 		this.setLocalInGlobal(fatherInfo);
 		
 		///!!!!!!!!! retirando graus de liberdade do problema global inicial --> somente para teste!!!
-		this.eraseGFemGlobalDofs();
+//		this.eraseGFemGlobalDofs();
 		///!!!!!!!!!
 		
 		this.createGLDofs();
@@ -662,8 +706,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			IMatrix cuu = globalAssembler.getCuu();
 			sel.setAMatrix(cuu);
 			solverType = 2;
-			System.out.println(sel.getAMatrix());
-			System.out.println(sel.getBVector());
 			
 			// Choice of the solver:
 			if (solverType == 1) { // Cholesky method
@@ -693,6 +735,14 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			}
 
 			globalAssembler.setXu(sel.getXVector());
+			
+			GFemElement eGlobal = ((GFemElement) globalAssembler.getModel().getElement("E1"));
+			
+			double[] b = {16.5204, 1.6504, 0};
+			GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E2"));
+			double[] a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+			IVector abc = eGlobal.getPointDualInternalVariables(a, e1);
+			System.out.println(abc);
 			
 			//test
 			//setando em coordenadas globais
@@ -739,58 +789,129 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 //			abc0 = e1.getPointDualInternalVariables(a0, e2);
 //			System.out.println(abc0);
 			
-			GFemElement eGlobal = ((GFemElement) globalAssembler.getModel().getElement("E22"));
+//			GFemElement eGlobal = ((GFemElement) globalAssembler.getModel().getElement("E20"));
+//			
+//			double[] b = {7.95552, 0, 0};
+//			GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E14"));
+//			double[] a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			IVector abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
+//			b[0] = 7.986;
+//			e1 = ((GFemElement) localAssembler.getModel().getElement("E18"));
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
+//			b[0] = 7.992;
+//			e1 = ((GFemElement) localAssembler.getModel().getElement("E18"));
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
+//			b[0] = 7.994;
+//			e1 = ((GFemElement) localAssembler.getModel().getElement("E18"));
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
+//			b[0] = 7.995;
+//			e1 = ((GFemElement) localAssembler.getModel().getElement("E18"));
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
+//			b[0] = 7.996;
+//			e1 = ((GFemElement) localAssembler.getModel().getElement("E18"));
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
+//			b[0] = 7.997;
+//			e1 = ((GFemElement) localAssembler.getModel().getElement("E18"));
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
+//			b[0] = 7.9984;
+//			e1 = ((GFemElement) localAssembler.getModel().getElement("E22"));
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
+//			b[0] = 7.99896;
+//			e1 = ((GFemElement) localAssembler.getModel().getElement("E22"));
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
+//			b[0] = 7.99944;
+//			e1 = ((GFemElement) localAssembler.getModel().getElement("E22"));
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
 			
-			double[] b = {7.95552, 0, 0};
-			GFemElement e1 = ((GFemElement) localAssembler.getModel().getElement("E15"));
-			double[] a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			IVector abc = eGlobal.getPointDualInternalVariables(a, e1);
-			System.out.println(abc);
-			b[0] = 7.986;
-			e1 = ((GFemElement) localAssembler.getModel().getElement("E15"));
-			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			abc = eGlobal.getPointDualInternalVariables(a, e1);
-			System.out.println(abc);
-			b[0] = 7.992;
-			e1 = ((GFemElement) localAssembler.getModel().getElement("E15"));
-			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			abc = eGlobal.getPointDualInternalVariables(a, e1);
-			System.out.println(abc);
-			b[0] = 7.994;
-			e1 = ((GFemElement) localAssembler.getModel().getElement("E15"));
-			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			abc = eGlobal.getPointDualInternalVariables(a, e1);
-			System.out.println(abc);
-			b[0] = 7.995;
-			e1 = ((GFemElement) localAssembler.getModel().getElement("E15"));
-			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			abc = eGlobal.getPointDualInternalVariables(a, e1);
-			System.out.println(abc);
-			b[0] = 7.996;
-			e1 = ((GFemElement) localAssembler.getModel().getElement("E15"));
-			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			abc = eGlobal.getPointDualInternalVariables(a, e1);
-			System.out.println(abc);
-			b[0] = 7.997;
-			e1 = ((GFemElement) localAssembler.getModel().getElement("E15"));
-			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			abc = eGlobal.getPointDualInternalVariables(a, e1);
-			System.out.println(abc);
-			b[0] = 7.9984;
-			e1 = ((GFemElement) localAssembler.getModel().getElement("E15"));
-			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			abc = eGlobal.getPointDualInternalVariables(a, e1);
-			System.out.println(abc);
-			b[0] = 7.99896;
-			e1 = ((GFemElement) localAssembler.getModel().getElement("E15"));
-			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			abc = eGlobal.getPointDualInternalVariables(a, e1);
-			System.out.println(abc);
-			b[0] = 7.99944;
-			e1 = ((GFemElement) localAssembler.getModel().getElement("E15"));
-			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
-			abc = eGlobal.getPointDualInternalVariables(a, e1);
-			System.out.println(abc);
+//			GFemElement eGlobal = ((GFemElement) globalAssembler.getModel().getElement("E4"));
+//			
+//			double[] b = {0, 1.85, 0};
+//			GFemElement e1 = ((GFemElement) localAssemblerList.get(1).getModel().getElement("E13"));
+//			double[] a = e1.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			IVector abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
+//			b[1] = 2.0;
+//			e1 = ((GFemElement) localAssemblerList.get(1).getModel().getElement("E14"));
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
+//			b[1] = 2.15;
+//			e1 = ((GFemElement) localAssemblerList.get(1).getModel().getElement("E15"));
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
+//			b[1] = 2.3;
+//			e1 = ((GFemElement) localAssemblerList.get(1).getModel().getElement("E16"));
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
+//			
+//			eGlobal = ((GFemElement) globalAssembler.getModel().getElement("E5"));
+//			
+//			b[1] = 2.45;
+//			e1 = ((GFemElement) localAssemblerList.get(0).getModel().getElement("E17"));
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
+//			b[1] = 2.6;
+//			e1 = ((GFemElement) localAssemblerList.get(0).getModel().getElement("E18"));
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
+//			b[1] = 2.75;
+//			e1 = ((GFemElement) localAssemblerList.get(0).getModel().getElement("E19"));
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
+//			b[1] = 2.9;
+//			e1 = ((GFemElement) localAssemblerList.get(0).getModel().getElement("E20"));
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a, e1);
+//			System.out.println(abc);
+//			
+//			eGlobal = ((GFemElement) globalAssembler.getModel().getElement("E1"));
+//			b[1] = 0.3;
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a);
+//			System.out.println(abc);
+//			
+//			eGlobal = ((GFemElement) globalAssembler.getModel().getElement("E2"));
+//			b[1] = 0.9;
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a);
+//			System.out.println(abc);
+//			
+//			eGlobal = ((GFemElement) globalAssembler.getModel().getElement("E3"));
+//			b[1] = 1.5;
+//			a = eGlobal.getNaturalCoords(new IPoint3d(b[0], b[1])).getCoords();
+//			abc = eGlobal.getPointDualInternalVariables(a);
+//			System.out.println(abc);
+			
+			IVector desl = globalAssembler.getX();
+			IVector forc = globalAssembler.getE();
+			double strainEnergy = (desl.dot(forc)) / 2;
+			System.out.print(strainEnergy);
+			
+			//System.out.println("Strain Energy global "+ ((GFemModel) globalAssembler.getModel()).getStrainEnergy());
 			
 			sel.setAMatrix(globalAssembler.getCpu());
 			sel.setXVector(globalAssembler.getXu());
@@ -803,13 +924,6 @@ public class GlobalLocal extends Solution implements Observer, Serializable {
 			globalAssembler.setNu(sel.getBVector());
 			globalAssembler.setXp();
 			globalAssembler.update();
-			
-			if (solverType == 4) {
-				IVector desl = globalAssembler.getX();
-				IVector forc = globalAssembler.getE();
-				double strainEnergy = (desl.dot(forc)) / 2;
-				System.out.print(strainEnergy);
-			}
 			
 		} else {
 			Iterator<LoadCombination> it = this.globalAssembler.getModel().getLoadCombinationsList().iterator();
@@ -1708,7 +1822,7 @@ public void eraseGFemGlobalDofs(){
 		this.getAssembler().getModel().getNodesList().get(34).setNodeValues(Node.DOF_LABELS, newDofLabel34);
 		BooleanPointValues newRestraints34 = new BooleanPointValues();
 		newRestraints34.addPointValue(false);
-		newRestraints34.addPointValue(true);
+		newRestraints34.addPointValue(false);
 		this.getAssembler().getModel().getNodesList().get(34).setNodeValues(Node.RESTRAINTS, newRestraints34);
 		ArrayList<EnrichmentType> newEnrichmentArray34 = new ArrayList<EnrichmentType>();
 		this.getAssembler().getModel().getNodesList().get(34).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray34);
@@ -1878,192 +1992,192 @@ public void eraseGFemGlobalDofs(){
 		ArrayList<EnrichmentType> newEnrichmentArray49 = new ArrayList<EnrichmentType>();
 		this.getAssembler().getModel().getNodesList().get(49).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray49);
 
-		StringPointValues newDofLabel50 = new StringPointValues();
-		newDofLabel50.addPointValue("dx");
-		newDofLabel50.addPointValue("dy");
-		this.getAssembler().getModel().getNodesList().get(50).setNodeValues(Node.DOF_LABELS, newDofLabel50);
-		BooleanPointValues newRestraints50 = new BooleanPointValues();
-		newRestraints50.addPointValue(false);
-		newRestraints50.addPointValue(false);
-		this.getAssembler().getModel().getNodesList().get(50).setNodeValues(Node.RESTRAINTS, newRestraints50);
-		ArrayList<EnrichmentType> newEnrichmentArray50 = new ArrayList<EnrichmentType>();
-		this.getAssembler().getModel().getNodesList().get(50).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray50);
-
-		StringPointValues newDofLabel51 = new StringPointValues();
-		newDofLabel51.addPointValue("dx");
-		newDofLabel51.addPointValue("dy");
-		this.getAssembler().getModel().getNodesList().get(51).setNodeValues(Node.DOF_LABELS, newDofLabel51);
-		BooleanPointValues newRestraints51 = new BooleanPointValues();
-		newRestraints51.addPointValue(false);
-		newRestraints51.addPointValue(false);
-		this.getAssembler().getModel().getNodesList().get(51).setNodeValues(Node.RESTRAINTS, newRestraints51);
-		ArrayList<EnrichmentType> newEnrichmentArray51 = new ArrayList<EnrichmentType>();
-		this.getAssembler().getModel().getNodesList().get(51).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray51);
-
-		StringPointValues newDofLabel52 = new StringPointValues();
-		newDofLabel52.addPointValue("dx");
-		newDofLabel52.addPointValue("dy");
-		this.getAssembler().getModel().getNodesList().get(52).setNodeValues(Node.DOF_LABELS, newDofLabel52);
-		BooleanPointValues newRestraints52 = new BooleanPointValues();
-		newRestraints52.addPointValue(false);
-		newRestraints52.addPointValue(false);
-		this.getAssembler().getModel().getNodesList().get(52).setNodeValues(Node.RESTRAINTS, newRestraints52);
-		ArrayList<EnrichmentType> newEnrichmentArray52 = new ArrayList<EnrichmentType>();
-		this.getAssembler().getModel().getNodesList().get(52).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray52);
-
-		StringPointValues newDofLabel53 = new StringPointValues();
-		newDofLabel53.addPointValue("dx");
-		newDofLabel53.addPointValue("dy");
-		this.getAssembler().getModel().getNodesList().get(53).setNodeValues(Node.DOF_LABELS, newDofLabel53);
-		BooleanPointValues newRestraints53 = new BooleanPointValues();
-		newRestraints53.addPointValue(false);
-		newRestraints53.addPointValue(false);
-		this.getAssembler().getModel().getNodesList().get(53).setNodeValues(Node.RESTRAINTS, newRestraints53);
-		ArrayList<EnrichmentType> newEnrichmentArray53 = new ArrayList<EnrichmentType>();
-		this.getAssembler().getModel().getNodesList().get(53).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray53);
-
-		StringPointValues newDofLabel54 = new StringPointValues();
-		newDofLabel54.addPointValue("dx");
-		newDofLabel54.addPointValue("dy");
-		this.getAssembler().getModel().getNodesList().get(54).setNodeValues(Node.DOF_LABELS, newDofLabel54);
-		BooleanPointValues newRestraints54 = new BooleanPointValues();
-		newRestraints54.addPointValue(false);
-		newRestraints54.addPointValue(false);
-		this.getAssembler().getModel().getNodesList().get(54).setNodeValues(Node.RESTRAINTS, newRestraints54);
-		ArrayList<EnrichmentType> newEnrichmentArray54 = new ArrayList<EnrichmentType>();
-		this.getAssembler().getModel().getNodesList().get(54).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray54);
-
-		StringPointValues newDofLabel55 = new StringPointValues();
-		newDofLabel55.addPointValue("dx");
-		newDofLabel55.addPointValue("dy");
-		this.getAssembler().getModel().getNodesList().get(55).setNodeValues(Node.DOF_LABELS, newDofLabel55);
-		BooleanPointValues newRestraints55 = new BooleanPointValues();
-		newRestraints55.addPointValue(false);
-		newRestraints55.addPointValue(false);
-		this.getAssembler().getModel().getNodesList().get(55).setNodeValues(Node.RESTRAINTS, newRestraints55);
-		ArrayList<EnrichmentType> newEnrichmentArray55 = new ArrayList<EnrichmentType>();
-		this.getAssembler().getModel().getNodesList().get(55).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray55);
-
-		StringPointValues newDofLabel56 = new StringPointValues();
-		newDofLabel56.addPointValue("dx");
-		newDofLabel56.addPointValue("dy");
-		this.getAssembler().getModel().getNodesList().get(56).setNodeValues(Node.DOF_LABELS, newDofLabel56);
-		BooleanPointValues newRestraints56 = new BooleanPointValues();
-		newRestraints56.addPointValue(false);
-		newRestraints56.addPointValue(false);
-		this.getAssembler().getModel().getNodesList().get(56).setNodeValues(Node.RESTRAINTS, newRestraints56);
-		ArrayList<EnrichmentType> newEnrichmentArray56 = new ArrayList<EnrichmentType>();
-		this.getAssembler().getModel().getNodesList().get(56).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray56);
-
-		StringPointValues newDofLabel57 = new StringPointValues();
-		newDofLabel57.addPointValue("dx");
-		newDofLabel57.addPointValue("dy");
-		this.getAssembler().getModel().getNodesList().get(57).setNodeValues(Node.DOF_LABELS, newDofLabel57);
-		BooleanPointValues newRestraints57 = new BooleanPointValues();
-		newRestraints57.addPointValue(false);
-		newRestraints57.addPointValue(false);
-		this.getAssembler().getModel().getNodesList().get(57).setNodeValues(Node.RESTRAINTS, newRestraints57);
-		ArrayList<EnrichmentType> newEnrichmentArray57 = new ArrayList<EnrichmentType>();
-		this.getAssembler().getModel().getNodesList().get(57).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray57);
-
-		StringPointValues newDofLabel58 = new StringPointValues();
-		newDofLabel58.addPointValue("dx");
-		newDofLabel58.addPointValue("dy");
-		this.getAssembler().getModel().getNodesList().get(58).setNodeValues(Node.DOF_LABELS, newDofLabel58);
-		BooleanPointValues newRestraints58 = new BooleanPointValues();
-		newRestraints58.addPointValue(false);
-		newRestraints58.addPointValue(false);
-		this.getAssembler().getModel().getNodesList().get(58).setNodeValues(Node.RESTRAINTS, newRestraints58);
-		ArrayList<EnrichmentType> newEnrichmentArray58 = new ArrayList<EnrichmentType>();
-		this.getAssembler().getModel().getNodesList().get(58).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray58);
-
-		StringPointValues newDofLabel59 = new StringPointValues();
-		newDofLabel59.addPointValue("dx");
-		newDofLabel59.addPointValue("dy");
-		this.getAssembler().getModel().getNodesList().get(59).setNodeValues(Node.DOF_LABELS, newDofLabel59);
-		BooleanPointValues newRestraints59 = new BooleanPointValues();
-		newRestraints59.addPointValue(false);
-		newRestraints59.addPointValue(false);
-		this.getAssembler().getModel().getNodesList().get(59).setNodeValues(Node.RESTRAINTS, newRestraints59);
-		ArrayList<EnrichmentType> newEnrichmentArray59 = new ArrayList<EnrichmentType>();
-		this.getAssembler().getModel().getNodesList().get(59).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray59);
-
-		StringPointValues newDofLabel60 = new StringPointValues();
-		newDofLabel60.addPointValue("dx");
-		newDofLabel60.addPointValue("dy");
-		this.getAssembler().getModel().getNodesList().get(60).setNodeValues(Node.DOF_LABELS, newDofLabel60);
-		BooleanPointValues newRestraints60 = new BooleanPointValues();
-		newRestraints60.addPointValue(false);
-		newRestraints60.addPointValue(false);
-		this.getAssembler().getModel().getNodesList().get(60).setNodeValues(Node.RESTRAINTS, newRestraints60);
-		ArrayList<EnrichmentType> newEnrichmentArray60 = new ArrayList<EnrichmentType>();
-		this.getAssembler().getModel().getNodesList().get(60).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray60);
-
-		StringPointValues newDofLabel61 = new StringPointValues();
-		newDofLabel61.addPointValue("dx");
-		newDofLabel61.addPointValue("dy");
-		this.getAssembler().getModel().getNodesList().get(61).setNodeValues(Node.DOF_LABELS, newDofLabel61);
-		BooleanPointValues newRestraints61 = new BooleanPointValues();
-		newRestraints61.addPointValue(false);
-		newRestraints61.addPointValue(false);
-		this.getAssembler().getModel().getNodesList().get(61).setNodeValues(Node.RESTRAINTS, newRestraints61);
-		ArrayList<EnrichmentType> newEnrichmentArray61 = new ArrayList<EnrichmentType>();
-		this.getAssembler().getModel().getNodesList().get(61).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray61);
-
-		StringPointValues newDofLabel62 = new StringPointValues();
-		newDofLabel62.addPointValue("dx");
-		newDofLabel62.addPointValue("dy");
-		this.getAssembler().getModel().getNodesList().get(62).setNodeValues(Node.DOF_LABELS, newDofLabel62);
-		BooleanPointValues newRestraints62 = new BooleanPointValues();
-		newRestraints62.addPointValue(false);
-		newRestraints62.addPointValue(false);
-		this.getAssembler().getModel().getNodesList().get(62).setNodeValues(Node.RESTRAINTS, newRestraints62);
-		ArrayList<EnrichmentType> newEnrichmentArray62 = new ArrayList<EnrichmentType>();
-		this.getAssembler().getModel().getNodesList().get(62).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray62);
-
-		StringPointValues newDofLabel63 = new StringPointValues();
-		newDofLabel63.addPointValue("dx");
-		newDofLabel63.addPointValue("dy");
-		this.getAssembler().getModel().getNodesList().get(63).setNodeValues(Node.DOF_LABELS, newDofLabel63);
-		BooleanPointValues newRestraints63 = new BooleanPointValues();
-		newRestraints63.addPointValue(false);
-		newRestraints63.addPointValue(false);
-		this.getAssembler().getModel().getNodesList().get(63).setNodeValues(Node.RESTRAINTS, newRestraints63);
-		ArrayList<EnrichmentType> newEnrichmentArray63 = new ArrayList<EnrichmentType>();
-		this.getAssembler().getModel().getNodesList().get(63).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray63);
-
-		StringPointValues newDofLabel64 = new StringPointValues();
-		newDofLabel64.addPointValue("dx");
-		newDofLabel64.addPointValue("dy");
-		this.getAssembler().getModel().getNodesList().get(64).setNodeValues(Node.DOF_LABELS, newDofLabel64);
-		BooleanPointValues newRestraints64 = new BooleanPointValues();
-		newRestraints64.addPointValue(false);
-		newRestraints64.addPointValue(false);
-		this.getAssembler().getModel().getNodesList().get(64).setNodeValues(Node.RESTRAINTS, newRestraints64);
-		ArrayList<EnrichmentType> newEnrichmentArray64 = new ArrayList<EnrichmentType>();
-		this.getAssembler().getModel().getNodesList().get(64).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray64);
-
-		StringPointValues newDofLabel65 = new StringPointValues();
-		newDofLabel65.addPointValue("dx");
-		newDofLabel65.addPointValue("dy");
-		this.getAssembler().getModel().getNodesList().get(65).setNodeValues(Node.DOF_LABELS, newDofLabel65);
-		BooleanPointValues newRestraints65 = new BooleanPointValues();
-		newRestraints65.addPointValue(false);
-		newRestraints65.addPointValue(false);
-		this.getAssembler().getModel().getNodesList().get(65).setNodeValues(Node.RESTRAINTS, newRestraints65);
-		ArrayList<EnrichmentType> newEnrichmentArray65 = new ArrayList<EnrichmentType>();
-		this.getAssembler().getModel().getNodesList().get(65).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray65);
-
-		StringPointValues newDofLabel66 = new StringPointValues();
-		newDofLabel66.addPointValue("dx");
-		newDofLabel66.addPointValue("dy");
-		this.getAssembler().getModel().getNodesList().get(66).setNodeValues(Node.DOF_LABELS, newDofLabel66);
-		BooleanPointValues newRestraints66 = new BooleanPointValues();
-		newRestraints66.addPointValue(false);
-		newRestraints66.addPointValue(false);
-		this.getAssembler().getModel().getNodesList().get(66).setNodeValues(Node.RESTRAINTS, newRestraints66);
-		ArrayList<EnrichmentType> newEnrichmentArray66 = new ArrayList<EnrichmentType>();
-		this.getAssembler().getModel().getNodesList().get(66).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray66);
+//		StringPointValues newDofLabel50 = new StringPointValues();
+//		newDofLabel50.addPointValue("dx");
+//		newDofLabel50.addPointValue("dy");
+//		this.getAssembler().getModel().getNodesList().get(50).setNodeValues(Node.DOF_LABELS, newDofLabel50);
+//		BooleanPointValues newRestraints50 = new BooleanPointValues();
+//		newRestraints50.addPointValue(false);
+//		newRestraints50.addPointValue(false);
+//		this.getAssembler().getModel().getNodesList().get(50).setNodeValues(Node.RESTRAINTS, newRestraints50);
+//		ArrayList<EnrichmentType> newEnrichmentArray50 = new ArrayList<EnrichmentType>();
+//		this.getAssembler().getModel().getNodesList().get(50).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray50);
+//
+//		StringPointValues newDofLabel51 = new StringPointValues();
+//		newDofLabel51.addPointValue("dx");
+//		newDofLabel51.addPointValue("dy");
+//		this.getAssembler().getModel().getNodesList().get(51).setNodeValues(Node.DOF_LABELS, newDofLabel51);
+//		BooleanPointValues newRestraints51 = new BooleanPointValues();
+//		newRestraints51.addPointValue(false);
+//		newRestraints51.addPointValue(false);
+//		this.getAssembler().getModel().getNodesList().get(51).setNodeValues(Node.RESTRAINTS, newRestraints51);
+//		ArrayList<EnrichmentType> newEnrichmentArray51 = new ArrayList<EnrichmentType>();
+//		this.getAssembler().getModel().getNodesList().get(51).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray51);
+//
+//		StringPointValues newDofLabel52 = new StringPointValues();
+//		newDofLabel52.addPointValue("dx");
+//		newDofLabel52.addPointValue("dy");
+//		this.getAssembler().getModel().getNodesList().get(52).setNodeValues(Node.DOF_LABELS, newDofLabel52);
+//		BooleanPointValues newRestraints52 = new BooleanPointValues();
+//		newRestraints52.addPointValue(false);
+//		newRestraints52.addPointValue(false);
+//		this.getAssembler().getModel().getNodesList().get(52).setNodeValues(Node.RESTRAINTS, newRestraints52);
+//		ArrayList<EnrichmentType> newEnrichmentArray52 = new ArrayList<EnrichmentType>();
+//		this.getAssembler().getModel().getNodesList().get(52).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray52);
+//
+//		StringPointValues newDofLabel53 = new StringPointValues();
+//		newDofLabel53.addPointValue("dx");
+//		newDofLabel53.addPointValue("dy");
+//		this.getAssembler().getModel().getNodesList().get(53).setNodeValues(Node.DOF_LABELS, newDofLabel53);
+//		BooleanPointValues newRestraints53 = new BooleanPointValues();
+//		newRestraints53.addPointValue(false);
+//		newRestraints53.addPointValue(false);
+//		this.getAssembler().getModel().getNodesList().get(53).setNodeValues(Node.RESTRAINTS, newRestraints53);
+//		ArrayList<EnrichmentType> newEnrichmentArray53 = new ArrayList<EnrichmentType>();
+//		this.getAssembler().getModel().getNodesList().get(53).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray53);
+//
+//		StringPointValues newDofLabel54 = new StringPointValues();
+//		newDofLabel54.addPointValue("dx");
+//		newDofLabel54.addPointValue("dy");
+//		this.getAssembler().getModel().getNodesList().get(54).setNodeValues(Node.DOF_LABELS, newDofLabel54);
+//		BooleanPointValues newRestraints54 = new BooleanPointValues();
+//		newRestraints54.addPointValue(false);
+//		newRestraints54.addPointValue(false);
+//		this.getAssembler().getModel().getNodesList().get(54).setNodeValues(Node.RESTRAINTS, newRestraints54);
+//		ArrayList<EnrichmentType> newEnrichmentArray54 = new ArrayList<EnrichmentType>();
+//		this.getAssembler().getModel().getNodesList().get(54).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray54);
+//
+//		StringPointValues newDofLabel55 = new StringPointValues();
+//		newDofLabel55.addPointValue("dx");
+//		newDofLabel55.addPointValue("dy");
+//		this.getAssembler().getModel().getNodesList().get(55).setNodeValues(Node.DOF_LABELS, newDofLabel55);
+//		BooleanPointValues newRestraints55 = new BooleanPointValues();
+//		newRestraints55.addPointValue(false);
+//		newRestraints55.addPointValue(false);
+//		this.getAssembler().getModel().getNodesList().get(55).setNodeValues(Node.RESTRAINTS, newRestraints55);
+//		ArrayList<EnrichmentType> newEnrichmentArray55 = new ArrayList<EnrichmentType>();
+//		this.getAssembler().getModel().getNodesList().get(55).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray55);
+//
+//		StringPointValues newDofLabel56 = new StringPointValues();
+//		newDofLabel56.addPointValue("dx");
+//		newDofLabel56.addPointValue("dy");
+//		this.getAssembler().getModel().getNodesList().get(56).setNodeValues(Node.DOF_LABELS, newDofLabel56);
+//		BooleanPointValues newRestraints56 = new BooleanPointValues();
+//		newRestraints56.addPointValue(false);
+//		newRestraints56.addPointValue(false);
+//		this.getAssembler().getModel().getNodesList().get(56).setNodeValues(Node.RESTRAINTS, newRestraints56);
+//		ArrayList<EnrichmentType> newEnrichmentArray56 = new ArrayList<EnrichmentType>();
+//		this.getAssembler().getModel().getNodesList().get(56).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray56);
+//
+//		StringPointValues newDofLabel57 = new StringPointValues();
+//		newDofLabel57.addPointValue("dx");
+//		newDofLabel57.addPointValue("dy");
+//		this.getAssembler().getModel().getNodesList().get(57).setNodeValues(Node.DOF_LABELS, newDofLabel57);
+//		BooleanPointValues newRestraints57 = new BooleanPointValues();
+//		newRestraints57.addPointValue(false);
+//		newRestraints57.addPointValue(false);
+//		this.getAssembler().getModel().getNodesList().get(57).setNodeValues(Node.RESTRAINTS, newRestraints57);
+//		ArrayList<EnrichmentType> newEnrichmentArray57 = new ArrayList<EnrichmentType>();
+//		this.getAssembler().getModel().getNodesList().get(57).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray57);
+//
+//		StringPointValues newDofLabel58 = new StringPointValues();
+//		newDofLabel58.addPointValue("dx");
+//		newDofLabel58.addPointValue("dy");
+//		this.getAssembler().getModel().getNodesList().get(58).setNodeValues(Node.DOF_LABELS, newDofLabel58);
+//		BooleanPointValues newRestraints58 = new BooleanPointValues();
+//		newRestraints58.addPointValue(false);
+//		newRestraints58.addPointValue(false);
+//		this.getAssembler().getModel().getNodesList().get(58).setNodeValues(Node.RESTRAINTS, newRestraints58);
+//		ArrayList<EnrichmentType> newEnrichmentArray58 = new ArrayList<EnrichmentType>();
+//		this.getAssembler().getModel().getNodesList().get(58).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray58);
+//
+//		StringPointValues newDofLabel59 = new StringPointValues();
+//		newDofLabel59.addPointValue("dx");
+//		newDofLabel59.addPointValue("dy");
+//		this.getAssembler().getModel().getNodesList().get(59).setNodeValues(Node.DOF_LABELS, newDofLabel59);
+//		BooleanPointValues newRestraints59 = new BooleanPointValues();
+//		newRestraints59.addPointValue(false);
+//		newRestraints59.addPointValue(false);
+//		this.getAssembler().getModel().getNodesList().get(59).setNodeValues(Node.RESTRAINTS, newRestraints59);
+//		ArrayList<EnrichmentType> newEnrichmentArray59 = new ArrayList<EnrichmentType>();
+//		this.getAssembler().getModel().getNodesList().get(59).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray59);
+//
+//		StringPointValues newDofLabel60 = new StringPointValues();
+//		newDofLabel60.addPointValue("dx");
+//		newDofLabel60.addPointValue("dy");
+//		this.getAssembler().getModel().getNodesList().get(60).setNodeValues(Node.DOF_LABELS, newDofLabel60);
+//		BooleanPointValues newRestraints60 = new BooleanPointValues();
+//		newRestraints60.addPointValue(false);
+//		newRestraints60.addPointValue(false);
+//		this.getAssembler().getModel().getNodesList().get(60).setNodeValues(Node.RESTRAINTS, newRestraints60);
+//		ArrayList<EnrichmentType> newEnrichmentArray60 = new ArrayList<EnrichmentType>();
+//		this.getAssembler().getModel().getNodesList().get(60).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray60);
+//
+//		StringPointValues newDofLabel61 = new StringPointValues();
+//		newDofLabel61.addPointValue("dx");
+//		newDofLabel61.addPointValue("dy");
+//		this.getAssembler().getModel().getNodesList().get(61).setNodeValues(Node.DOF_LABELS, newDofLabel61);
+//		BooleanPointValues newRestraints61 = new BooleanPointValues();
+//		newRestraints61.addPointValue(false);
+//		newRestraints61.addPointValue(false);
+//		this.getAssembler().getModel().getNodesList().get(61).setNodeValues(Node.RESTRAINTS, newRestraints61);
+//		ArrayList<EnrichmentType> newEnrichmentArray61 = new ArrayList<EnrichmentType>();
+//		this.getAssembler().getModel().getNodesList().get(61).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray61);
+//
+//		StringPointValues newDofLabel62 = new StringPointValues();
+//		newDofLabel62.addPointValue("dx");
+//		newDofLabel62.addPointValue("dy");
+//		this.getAssembler().getModel().getNodesList().get(62).setNodeValues(Node.DOF_LABELS, newDofLabel62);
+//		BooleanPointValues newRestraints62 = new BooleanPointValues();
+//		newRestraints62.addPointValue(false);
+//		newRestraints62.addPointValue(false);
+//		this.getAssembler().getModel().getNodesList().get(62).setNodeValues(Node.RESTRAINTS, newRestraints62);
+//		ArrayList<EnrichmentType> newEnrichmentArray62 = new ArrayList<EnrichmentType>();
+//		this.getAssembler().getModel().getNodesList().get(62).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray62);
+//
+//		StringPointValues newDofLabel63 = new StringPointValues();
+//		newDofLabel63.addPointValue("dx");
+//		newDofLabel63.addPointValue("dy");
+//		this.getAssembler().getModel().getNodesList().get(63).setNodeValues(Node.DOF_LABELS, newDofLabel63);
+//		BooleanPointValues newRestraints63 = new BooleanPointValues();
+//		newRestraints63.addPointValue(false);
+//		newRestraints63.addPointValue(false);
+//		this.getAssembler().getModel().getNodesList().get(63).setNodeValues(Node.RESTRAINTS, newRestraints63);
+//		ArrayList<EnrichmentType> newEnrichmentArray63 = new ArrayList<EnrichmentType>();
+//		this.getAssembler().getModel().getNodesList().get(63).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray63);
+//
+//		StringPointValues newDofLabel64 = new StringPointValues();
+//		newDofLabel64.addPointValue("dx");
+//		newDofLabel64.addPointValue("dy");
+//		this.getAssembler().getModel().getNodesList().get(64).setNodeValues(Node.DOF_LABELS, newDofLabel64);
+//		BooleanPointValues newRestraints64 = new BooleanPointValues();
+//		newRestraints64.addPointValue(false);
+//		newRestraints64.addPointValue(false);
+//		this.getAssembler().getModel().getNodesList().get(64).setNodeValues(Node.RESTRAINTS, newRestraints64);
+//		ArrayList<EnrichmentType> newEnrichmentArray64 = new ArrayList<EnrichmentType>();
+//		this.getAssembler().getModel().getNodesList().get(64).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray64);
+//
+//		StringPointValues newDofLabel65 = new StringPointValues();
+//		newDofLabel65.addPointValue("dx");
+//		newDofLabel65.addPointValue("dy");
+//		this.getAssembler().getModel().getNodesList().get(65).setNodeValues(Node.DOF_LABELS, newDofLabel65);
+//		BooleanPointValues newRestraints65 = new BooleanPointValues();
+//		newRestraints65.addPointValue(false);
+//		newRestraints65.addPointValue(false);
+//		this.getAssembler().getModel().getNodesList().get(65).setNodeValues(Node.RESTRAINTS, newRestraints65);
+//		ArrayList<EnrichmentType> newEnrichmentArray65 = new ArrayList<EnrichmentType>();
+//		this.getAssembler().getModel().getNodesList().get(65).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray65);
+//
+//		StringPointValues newDofLabel66 = new StringPointValues();
+//		newDofLabel66.addPointValue("dx");
+//		newDofLabel66.addPointValue("dy");
+//		this.getAssembler().getModel().getNodesList().get(66).setNodeValues(Node.DOF_LABELS, newDofLabel66);
+//		BooleanPointValues newRestraints66 = new BooleanPointValues();
+//		newRestraints66.addPointValue(false);
+//		newRestraints66.addPointValue(false);
+//		this.getAssembler().getModel().getNodesList().get(66).setNodeValues(Node.RESTRAINTS, newRestraints66);
+//		ArrayList<EnrichmentType> newEnrichmentArray66 = new ArrayList<EnrichmentType>();
+//		this.getAssembler().getModel().getNodesList().get(66).setNodeValues(Node.ENRICHMENT_TYPE, newEnrichmentArray66);
 
 	}
 	
