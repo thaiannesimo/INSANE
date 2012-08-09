@@ -32,59 +32,42 @@ import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriteria;
 import br.ufmg.dees.insane.model.bemModel.integration.BemRegularIntegrator;
+import br.ufmg.dees.insane.model.bemModel.integration.BemStronglySingularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.integration.BemWeaklySingularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
-/**  A class defining a BEM problem driver for a 2D problem formulated using the rigid body motion solution approach.
+/**  A class defining a BEM problem driver for a 2D problem formulated using the Classical approach.
  * @author Filipe Emanuel
  * @since July 2012 */
-public class RigidBodyMotionConsiderationBem2D extends BemProblemDriver2D implements RigidBodyMotionConsiderationBem {
+public class DirectCPVBem2D extends BemProblemDriver2D implements DirectCPVBem {
 
 	/** */
 	private static final long serialVersionUID = 1L;
-
+	
 	/** {@inheritDoc} */
 	public String getLabel() {
-		return "RigidBodyMotionConsiderationBem2D";
+		return "ClassicalBem2D";
 	}
 
 	/** {@inheritDoc} */
 	public void getFirstBIECoefficients(BemBoundaryElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
 
 		FundamentalSolution fs = getFundamentalSolution();
-		boolean singular = be.containNode(cp);
-
-		int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);			
-		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-		integrations.put(BemBoundaryElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+		boolean singular = be.containNode(cp);	
 
 		if (singular) {
-			coefficients.put(BemBoundaryElement.FIRST_BIE_FIRST_KERNEL, BemWeaklySingularIntegrator.integrateShapeFundSol1D(this.getFirstBieFirstFundSol(), be, cp, fs));
-			BemRegularIntegrator.initMatrices(coefficients, integrations, be, fs);
-			BemRegularIntegrator.integrate1D(coefficients, integrations, be, cp, io0, fs);
-			cancelStronglySingularContribution(be, cp, coefficients, BemBoundaryElement.FIRST_BIE_SECOND_KERNEL);
+			coefficients.put(BemBoundaryElement.FIRST_BIE_SECOND_KERNEL, BemStronglySingularIntegrator.integrateShapeFundSol1D(this.getFirstBieSecondFundSol(), be, cp, fs));
+			coefficients.put(BemBoundaryElement.FIRST_BIE_FIRST_KERNEL, BemWeaklySingularIntegrator.integrateShapeFundSol1D(this.getFirstBieFirstFundSol(), be, cp, fs));				
 		} else {			
+			int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);			
+			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+			integrations.put(BemBoundaryElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
 			integrations.put(BemBoundaryElement.FIRST_BIE_FIRST_KERNEL, new int[] {this.getFirstBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
 			BemRegularIntegrator.initMatrices(coefficients, integrations, be, fs);
 			BemRegularIntegrator.integrate1D(coefficients, integrations, be, cp, io0, fs);
 		}
-
+		
 	}
-
-	/** Cancels the coefficients regularly integrated for the singular point (used when considering rigid body motion during the matrix system formulation). 
-	 * @param cp The current collocation node.
-	 * @param be The boundary element to be integrated.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp.
-	 * @param key A string to identified which matrix in the map.*/
-	private void cancelStronglySingularContribution(BemBoundaryElement be, BemNode cp, HashMap<String, IMatrix> coefficients, String key) {
-		int iNodeLocId = be.whichNode(cp);
-		for (int j = 0; j < cp.getNumberOfDegreesOfFreedom(); j++) {
-			for (int k = 0; k < cp.getNumberOfDegreesOfFreedom(); k++) {						
-				coefficients.get(key).setElement(j, cp.getNumberOfDegreesOfFreedom() * iNodeLocId + k, 0.0);						
-			}
-		}
-
-	}
-
+	
 }

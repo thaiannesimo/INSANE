@@ -56,7 +56,7 @@ public abstract class DiagonalTerms {
 	 * @param ccp temp
 	 * @param nearestBoundaryNode temp
 	 * @param coefficients temp.*/
-	public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp,
+	public void contributionForInternalDisplacementsSelfRegular(IVector vInternalDisplacements, BemNode ccp,
 			BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {		
 	}
 
@@ -88,7 +88,15 @@ public abstract class DiagonalTerms {
 	 * @param mCup temp
 	 * @param ccp temp
 	 * @param nbnElements temp.*/
-	public void contributionForBoundaryDiagonalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemBoundaryElement> nbnElements) {
+	public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemBoundaryElement> nbnElements) {
+	}
+	
+	/** Adds the contribution for the matrix diagonal.
+	 * @param mAdisp temp
+	 * @param mBdisp temp
+	 * @param ccp temp
+	 * @param nbnElements temp*/
+	public void contributionForBoundaryDiagonalClassicalFreeTermImplicit(IMatrix mAdisp, IMatrix mBdisp, BemNode ccp, ArrayList<BemBoundaryElement> nbnElements) {		
 	}
 	
 	//------------------------------------------------------------------------------------------------

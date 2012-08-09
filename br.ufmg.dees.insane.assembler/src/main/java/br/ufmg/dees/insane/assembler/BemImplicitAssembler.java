@@ -33,9 +33,9 @@ import java.util.ListIterator;
 import java.util.Set;
 
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
-import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.ClassicalDiagonalTerms;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DirectCPVDiagonalTerms;
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DiagonalTerms;
-import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.RigidBodyMotionConsiderationDiagonalTerms;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.IndirectCPVDiagonalTerms;
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.SelfRegularDiagonalTerms;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
@@ -43,8 +43,8 @@ import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.ClassicalBem;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.RigidBodyMotionConsiderationBem;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.DirectCPVBem;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.IndirectCPVBem;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
@@ -1093,6 +1093,8 @@ public class BemImplicitAssembler implements Assembler {
 
 			// nbnElements = a list with the boundary elements that share nbn
 			ArrayList<BemBoundaryElement> nbnElements = getBoundaryNodeElements(nbn);
+			
+			diagonalTerms.contributionForBoundaryDiagonalClassicalFreeTermImplicit(mAdisp, mBdisp, ccp, nbnElements);
 
 			// For 2D PLANE STRAIN:
 			//
@@ -1376,8 +1378,8 @@ public class BemImplicitAssembler implements Assembler {
 	public void init() {
 		
 		if (bemModel.getProblemDriver() instanceof SelfRegularBem) { setDiagonalTerms(new SelfRegularDiagonalTerms()); }
-		if (bemModel.getProblemDriver() instanceof ClassicalBem) { setDiagonalTerms(new ClassicalDiagonalTerms()); }
-		if (bemModel.getProblemDriver() instanceof RigidBodyMotionConsiderationBem) { diagonalTerms = new RigidBodyMotionConsiderationDiagonalTerms(); }
+		if (bemModel.getProblemDriver() instanceof DirectCPVBem) { setDiagonalTerms(new DirectCPVDiagonalTerms()); }
+		if (bemModel.getProblemDriver() instanceof IndirectCPVBem) { setDiagonalTerms(new IndirectCPVDiagonalTerms()); }
 		
 		bemModel.init();
 		numberEquations();

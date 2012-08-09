@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.model.femModel.shape.Q4;
 import br.ufmg.dees.insane.model.femModel.shape.Q8type2;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A test of the regular integrations done for 2D problems.
  * (** All reference values based on a C++ BEM code. Error +/- 1e-5 **)
@@ -59,6 +60,10 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 public class BemIntegratons2DProblemsTest extends TestCase {
 
 	private BemModel model = new BemModel();
+	
+	private FundamentalSolution fs = new Kelvin2DPlaneStrain();
+	
+	private Material mat = new LinearElasticIsotropic();
 
 	/**  */
 	public void setUp() {
@@ -77,13 +82,12 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		BemNode cp2 = new BemNode(new IPoint3d(-2.01, -1.02)); cp2.setLabel("CP2"); model.add(cp2);		
 
 		AnalysisModel am = new BemPlaneStrain();
-		
+
 		ConstitutiveModel cm = new LinearElasticConstModel();
 		
-		Material m = new LinearElasticIsotropic();
-		m.setMaterialValues(Material.ELASTICITY, 26710.3);
-		m.setMaterialValues(Material.POISSON, 0.245);
-		
+		mat.setMaterialValues(Material.ELASTICITY, 26710.3);
+		mat.setMaterialValues(Material.POISSON, 0.245);
+
 		Element e1 = new BemBoundaryElement(); e1.setLabel("E1"); e1.addNode(n1); e1.addNode(n3); model.add(e1);
 		Element e2 = new BemBoundaryElement(); e2.setLabel("E2"); e2.addNode(n1); e2.addNode(n3); e2.addNode(n2); model.add(e2);
 		Element c1 = new BemDomainCell(); c1.setLabel("C1"); c1.addNode(n2); c1.addNode(n1); c1.addNode(n4); c1.addNode(n5); model.add(c1);
@@ -97,12 +101,12 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			PrescribedDegeneration dgn = new PrescribedDegeneration();
 			dgn.setThickness(1.0);
-			dgn.setMaterial(m);
+			dgn.setMaterial(mat);
 			model.getElementsList().get(i).addDegeneration(dgn);
 			model.getElementsList().get(i).setAnalysisModel(am);
 			model.getElementsList().get(i).setConstitutiveModel(cm);
 		}
-		
+
 	}
 
 	/**  */
@@ -112,7 +116,6 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		IMatrix m;
 		BemNode cp;
 		BemBoundaryElement e;
-		FundamentalSolution fs = new Kelvin2DPlaneStrain();
 
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put("T", new int[] {FundamentalSolution.T, BemRegularIntegrator.SHAPE_KERNEL});
@@ -301,7 +304,6 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		IMatrix m;
 		BemNode cp;
 		BemDomainCell c;
-		FundamentalSolution fs = new Kelvin2DPlaneStrain();
 
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put("E", new int[] {FundamentalSolution.E, BemRegularIntegrator.SHAPE_KERNEL});
@@ -589,7 +591,6 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		IMatrix m;
 		BemNode cp;
 		BemBoundaryElement e;
-		FundamentalSolution fs = new Kelvin2DPlaneStrain();
 
 		// --------------------------------------------------------
 
@@ -694,7 +695,6 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		IMatrix m;
 		BemNode cp;
 		BemDomainCell c;
-		FundamentalSolution fs = new Kelvin2DPlaneStrain();
 
 		// --------------------------------------------------------
 
@@ -884,7 +884,6 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		IMatrix m;
 		BemNode cp;
 		BemBoundaryElement e;
-		FundamentalSolution fs = new Kelvin2DPlaneStrain();
 
 		// --------------------------------------------------------
 
@@ -988,8 +987,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 
 		IMatrix m;
 		BemNode cp;
-		BemDomainCell c;
-		FundamentalSolution fs = new Kelvin2DPlaneStrain();
+		BemDomainCell c;		
 
 		// --------------------------------------------------------
 
@@ -1135,6 +1133,120 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		assertEquals("error", 1.0, 0.00332180336939 / m.getElement(2, 22), 1e-5);
 		assertEquals("error", 1.0, 0.0114309698164 / m.getElement(2, 23), 1e-5);
 
+	}
+	
+	/**  */
+	public void testIntegrationsRelations() {
+		
+		BemDomainCell c = (BemDomainCell) model.getElement("C1");
+		BemNode cp = (BemNode) model.getNode("N5");
+		
+		IMatrix mE = c.getAnalysisModel().getDualInternalVariablesOperator(mat.getPs());
+		
+		IVector residualStrain1 = new IVector(3);
+		residualStrain1.setElement(0, 0.0084);
+		residualStrain1.setElement(1, -0.0084);
+		residualStrain1.setElement(2, 0.0031);
+		
+		IVector residualStress1 = mE.mul(residualStrain1);
+		
+		IVector residualStrain2 = new IVector(3);
+		residualStrain2.setElement(0, 0.045);
+		residualStrain2.setElement(1, -0.045);
+		residualStrain2.setElement(2, 0.007);
+		
+		IVector residualStress2 = mE.mul(residualStrain2);
+		
+		IVector residualStrain3 = new IVector(3);
+		residualStrain3.setElement(0, 0.0702);
+		residualStrain3.setElement(1, -0.0702);
+		residualStrain3.setElement(2, -0.015);
+		
+		IVector residualStress3 = mE.mul(residualStrain3);	
+		
+		IVector residualStrain = new IVector(c.getAnalysisModel().getNumberOfDualInternalVariables() * c.getIncidence().size());
+		residualStrain.add(residualStrain1, 0);
+		residualStrain.add(residualStrain2, 1 * c.getIncidence().size());
+		residualStrain.add(residualStrain3, 2 * c.getIncidence().size());
+		
+		IVector residualStress = new IVector(c.getAnalysisModel().getNumberOfDualInternalVariables() * c.getIncidence().size());
+		residualStress.add(residualStress1, 0);
+		residualStress.add(residualStress2, 1 * c.getIncidence().size());
+		residualStress.add(residualStress3, 2 * c.getIncidence().size());
+		
+		//---------------------------------------------------------------------------------------------------
+		
+		IMatrix mEijk = BemWeaklySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.E, c, cp, fs);
+		IMatrix mRijk = BemWeaklySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.R, c, cp, fs);
+		
+		IVector sol1 = mEijk.mul(residualStress);
+		IVector sol2 = mRijk.mul(residualStrain);		
+		compareTwoVectors(sol1, sol2, 1e-8);
+		
+		IMatrix mWijkl = BemStronglySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.W, c, cp, fs);
+		IMatrix mVijkl = BemStronglySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.V, c, cp, fs);
+		
+		IVector sol3 = mWijkl.mul(residualStress);
+		IVector sol4 = mVijkl.mul(residualStrain);		
+		compareTwoVectors(sol3, sol4, 1e-8);
+		
+		IMatrix mWeijkl = BemStronglySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.WE, c, cp, fs);
+		IMatrix mVeijkl = BemStronglySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.VE, c, cp, fs);
+		
+		IVector sol5 = mWeijkl.mul(residualStress);
+		IVector sol6 = mVeijkl.mul(residualStrain);		
+		compareTwoVectors(sol5, sol6, 1e-8);
+		
+		//---------------------------------------------------------------------------------------------------
+		
+		c = (BemDomainCell) model.getElement("C2");
+		cp = (BemNode) model.getNode("N7");
+		
+		residualStrain.setSize(c.getAnalysisModel().getNumberOfDualInternalVariables() * c.getIncidence().size());
+		residualStrain.add(residualStrain3.scale2(-1), 2 * c.getIncidence().size());
+		residualStrain.add(residualStrain1, 5 * c.getIncidence().size());
+		residualStrain.add(residualStrain2, 7 * c.getIncidence().size());
+		
+		residualStress.setSize(c.getAnalysisModel().getNumberOfDualInternalVariables() * c.getIncidence().size());
+		residualStress.add(residualStress3.scale2(-1), 2 * c.getIncidence().size());
+		residualStress.add(residualStress1, 5 * c.getIncidence().size());
+		residualStress.add(residualStress2, 7 * c.getIncidence().size());
+		
+		//---------------------------------------------------------------------------------------------------
+		
+		mEijk = BemWeaklySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.E, c, cp, fs);
+		mRijk = BemWeaklySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.R, c, cp, fs);
+		
+		sol1 = mEijk.mul(residualStress);
+		sol2 = mRijk.mul(residualStrain);		
+		compareTwoVectors(sol1, sol2, 1e-8);
+		
+		mWijkl = BemStronglySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.W, c, cp, fs);
+		mVijkl = BemStronglySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.V, c, cp, fs);
+		
+		sol3 = mWijkl.mul(residualStress);
+		sol4 = mVijkl.mul(residualStrain);		
+		compareTwoVectors(sol3, sol4, 1e-8);
+		
+		mWeijkl = BemStronglySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.WE, c, cp, fs);
+		mVeijkl = BemStronglySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.VE, c, cp, fs);
+		
+		sol5 = mWeijkl.mul(residualStress);
+		sol6 = mVeijkl.mul(residualStrain);		
+		compareTwoVectors(sol5, sol6, 1e-8);
+		
+	}
+	
+	/** @param v1 reference vector. 
+	 * @param v2 test vector.
+	 * @param e tolerance. */
+	public static void compareTwoVectors(IVector v1, IVector v2, double e) {
+		TestCase.assertEquals("error", v1.getSize(), v2.getSize());
+		for (int i = 0; i < v1.getSize(); i++) {
+			double d1 = v1.getElement(i);
+			double d2 = v2.getElement(i);
+			if (Math.abs(d1) > 1e-10) { TestCase.assertEquals("error", 0.0, (d2 - d1) / d1, e); } else { TestCase.assertEquals("error", 0.0, d2, 1e-10); }
+		}
 	}
 
 }

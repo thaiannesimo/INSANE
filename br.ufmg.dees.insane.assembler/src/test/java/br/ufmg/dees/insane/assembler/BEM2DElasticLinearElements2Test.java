@@ -44,8 +44,6 @@ import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.ClassicalBem2D;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.RigidBodyMotionConsiderationBem2D;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem2D;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
@@ -77,9 +75,7 @@ public class BEM2DElasticLinearElements2Test extends TestCase {
 	private BemImplicitAssembler iAssembler = new BemImplicitAssembler();
 
 	private BemProblemDriver srProblemDriver = new SelfRegularBem2D();
-	private BemProblemDriver cProblemDriver = new ClassicalBem2D();
-	private BemProblemDriver rbmProblemDriver = new RigidBodyMotionConsiderationBem2D();	
-
+	
 	private FundamentalSolution fs = new Kelvin2DPlaneStrain();
 
 	private LoadCase loadCase = new LoadCase();
@@ -219,8 +215,6 @@ public class BEM2DElasticLinearElements2Test extends TestCase {
 		// ------------------------------------
 
 		srProblemDriver.setFundamentalSolution(fs);
-		cProblemDriver.setFundamentalSolution(fs);
-		rbmProblemDriver.setFundamentalSolution(fs);
 
 		eAssembler.setModel(model);		
 		iAssembler.setModel(model);				
@@ -316,7 +310,7 @@ public class BEM2DElasticLinearElements2Test extends TestCase {
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRESS);
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN);
 		
-//		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-8);
+		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-8);
 
 	}
 
@@ -415,7 +409,7 @@ public class BEM2DElasticLinearElements2Test extends TestCase {
 		//solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRESS);
 		//solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN);
 		
-//		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-8);
+		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-8);
 
 	}	
 
@@ -514,7 +508,7 @@ public class BEM2DElasticLinearElements2Test extends TestCase {
 		//solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRESS);
 		//solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN);
 		
-//		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-8);
+		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-8);
 
 	}
 

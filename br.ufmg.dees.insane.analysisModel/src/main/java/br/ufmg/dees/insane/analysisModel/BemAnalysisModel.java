@@ -177,7 +177,7 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 	 * @return A IVector containing the values of the outward normal. 
 	 */ 
 	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {
-		return null;		
+		throw new UnsupportedOperationException("Operation not supported");	
 	}
 	
 	/** Get the matrix which relates the displacement gradient to the reduced stress vector.
@@ -228,8 +228,7 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 	 * @return The displacement gradient Akmi matrix. 
 	 */ 
 	public IMatrix getDisplacementGradientMatrixAkmi(HashMap<String, Double> matValues) {
-		// TODO Auto-generated method stub
-		return null;
+		throw new UnsupportedOperationException("Operation not supported");
 	}
 
 	/**
@@ -240,8 +239,7 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 	 * @return The displacement gradient Bkmi matrix. 
 	 */ 
 	public IMatrix getDisplacementGradientMatrixBkmia(HashMap<String, Double> matValues, IMatrix dl, IMatrix cN) {
-		// TODO Auto-generated method stub
-		return null;
+		throw new UnsupportedOperationException("Operation not supported");
 	}	
 
 }

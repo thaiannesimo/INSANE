@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.model.femModel.shape.Q4;
 import br.ufmg.dees.insane.model.femModel.shape.Q8type2;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A test of the regular integrations done for 3D problems.
  * (** All reference values based on a C++ BEM code. Error +/- 1e-5 **) 
@@ -59,6 +60,10 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 public class BemIntegratons3DProblemsTest extends TestCase {
 
 	private BemModel model = new BemModel();
+	
+	private Material m = new LinearElasticIsotropic();
+
+	private FundamentalSolution fs = new Kelvin3D();
 
 	/**  */
 	public void setUp() {
@@ -98,8 +103,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 		AnalysisModel am = new BemSolid();
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
-
-		Material m = new LinearElasticIsotropic();
+		
 		m.setMaterialValues(Material.ELASTICITY, 26710.3);
 		m.setMaterialValues(Material.POISSON, 0.245);
 
@@ -130,7 +134,6 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 		IMatrix m;
 		BemNode cp;
 		BemBoundaryElement e;
-		FundamentalSolution fs = new Kelvin3D();
 
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put("T", new int[] {FundamentalSolution.T, BemRegularIntegrator.SHAPE_KERNEL});
@@ -267,7 +270,6 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 		IMatrix m;
 		BemNode cp;
 		BemDomainCell c;
-		FundamentalSolution fs = new Kelvin3D();
 
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put("E", new int[] {FundamentalSolution.E, BemRegularIntegrator.SHAPE_KERNEL});
@@ -371,7 +373,6 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 		IMatrix m;
 		BemNode cp;
 		BemBoundaryElement e;
-		FundamentalSolution fs = new Kelvin3D();
 
 		// --------------------------------------------------------
 
@@ -539,7 +540,6 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 		IMatrix m;
 		BemNode cp;
 		BemDomainCell c;
-		FundamentalSolution fs = new Kelvin3D();
 
 		// --------------------------------------------------------
 
@@ -1089,7 +1089,6 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 		IMatrix m;
 		BemNode cp;
 		BemBoundaryElement e;
-		FundamentalSolution fs = new Kelvin3D();
 
 		// --------------------------------------------------------
 
@@ -1257,7 +1256,6 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 		IMatrix m;
 		BemNode cp;
 		BemDomainCell c;
-		FundamentalSolution fs = new Kelvin3D();
 
 		// --------------------------------------------------------
 
@@ -1864,6 +1862,129 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 		assertEquals("error", 1.0, -0.00751401421955 / m.getElement(4, 119), 1e-5);
 		assertEquals("error", 1.0, -0.000633578878064 / m.getElement(4, 118), 1e-5);
 
+	}
+	
+	/**  */
+	public void testIntegrationsRelations() {
+		
+		BemDomainCell c = (BemDomainCell) model.getElement("C1");
+		BemNode cp = (BemNode) model.getNode("NC4");
+		
+		IMatrix mE = c.getAnalysisModel().getDualInternalVariablesOperator(m.getPs());
+		
+		IVector residualStrain1 = new IVector(6);
+		residualStrain1.setElement(0, 0.22899);
+		residualStrain1.setElement(1, -0.08187);
+		residualStrain1.setElement(2, -0.07467);
+		residualStrain1.setElement(3, -0.13969);
+		residualStrain1.setElement(4, -0.05038);
+		residualStrain1.setElement(5, 0.01591);
+		
+		IVector residualStress1 = mE.mul(residualStrain1);
+		
+		IVector residualStrain2 = new IVector(6);
+		residualStrain2.setElement(0, -0.0456);
+		residualStrain2.setElement(1, -0.0516);
+		residualStrain2.setElement(2, 0.0722);
+		residualStrain2.setElement(3, 0.0453);
+		residualStrain2.setElement(4, -0.0459);
+		residualStrain2.setElement(5, 0.0071);
+		
+		IVector residualStress2 = mE.mul(residualStrain2);
+		
+		IVector residualStrain3 = new IVector(6);
+		residualStrain3.setElement(0, 0.0702);
+		residualStrain3.setElement(1, -0.0702);
+		residualStrain3.setElement(2, -0.0152);
+		residualStrain3.setElement(3, -0.0513);
+		residualStrain3.setElement(4, 0.0787);
+		residualStrain3.setElement(5, 0.0453);
+		
+		IVector residualStress3 = mE.mul(residualStrain3);	
+		
+		IVector residualStrain = new IVector(c.getAnalysisModel().getNumberOfDualInternalVariables() * c.getIncidence().size());
+		residualStrain.add(residualStrain1, 0);
+		residualStrain.add(residualStrain2, 1 * c.getIncidence().size());
+		residualStrain.add(residualStrain3, 2 * c.getIncidence().size());
+		
+		IVector residualStress = new IVector(c.getAnalysisModel().getNumberOfDualInternalVariables() * c.getIncidence().size());
+		residualStress.add(residualStress1, 0);
+		residualStress.add(residualStress2, 1 * c.getIncidence().size());
+		residualStress.add(residualStress3, 2 * c.getIncidence().size());
+		
+		//---------------------------------------------------------------------------------------------------
+		
+		IMatrix mEijk = BemWeaklySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.E, c, cp, fs);
+		IMatrix mRijk = BemWeaklySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.R, c, cp, fs);
+		
+		IVector sol1 = mEijk.mul(residualStress);
+		IVector sol2 = mRijk.mul(residualStrain);		
+		compareTwoVectors(sol1, sol2, 1e-8);
+		
+		IMatrix mWijkl = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.W, c, cp, fs);
+		IMatrix mVijkl = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.V, c, cp, fs);
+		
+		IVector sol3 = mWijkl.mul(residualStress);
+		IVector sol4 = mVijkl.mul(residualStrain);		
+		compareTwoVectors(sol3, sol4, 1e-8);
+		
+		IMatrix mWeijkl = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.WE, c, cp, fs);
+		IMatrix mVeijkl = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.VE, c, cp, fs);
+		
+		IVector sol5 = mWeijkl.mul(residualStress);
+		IVector sol6 = mVeijkl.mul(residualStrain);		
+		compareTwoVectors(sol5, sol6, 1e-8);
+		
+		//---------------------------------------------------------------------------------------------------
+		
+		c = (BemDomainCell) model.getElement("C2");
+		cp = (BemNode) model.getNode("NC19");
+		
+		residualStrain.setSize(c.getAnalysisModel().getNumberOfDualInternalVariables() * c.getIncidence().size());
+		residualStrain.add(residualStrain3.scale2(-1), 2 * c.getIncidence().size());
+		residualStrain.add(residualStrain1, 5 * c.getIncidence().size());
+		residualStrain.add(residualStrain2, 7 * c.getIncidence().size());
+		
+		residualStress.setSize(c.getAnalysisModel().getNumberOfDualInternalVariables() * c.getIncidence().size());
+		residualStress.add(residualStress3.scale2(-1), 2 * c.getIncidence().size());
+		residualStress.add(residualStress1, 5 * c.getIncidence().size());
+		residualStress.add(residualStress2, 7 * c.getIncidence().size());
+		
+		//---------------------------------------------------------------------------------------------------
+		
+		mEijk = BemWeaklySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.E, c, cp, fs);
+		mRijk = BemWeaklySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.R, c, cp, fs);
+		
+		sol1 = mEijk.mul(residualStress);
+		sol2 = mRijk.mul(residualStrain);		
+		compareTwoVectors(sol1, sol2, 1e-8);
+		
+		mWijkl = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.W, c, cp, fs);
+		mVijkl = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.V, c, cp, fs);
+		
+		sol3 = mWijkl.mul(residualStress);
+		sol4 = mVijkl.mul(residualStrain);		
+		compareTwoVectors(sol3, sol4, 1e-8);
+		
+		mWeijkl = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.WE, c, cp, fs);
+		mVeijkl = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.VE, c, cp, fs);
+		
+		sol5 = mWeijkl.mul(residualStress);
+		sol6 = mVeijkl.mul(residualStrain);		
+		compareTwoVectors(sol5, sol6, 1e-8);
+		
+	}
+	
+	/** @param v1 reference vector. 
+	 * @param v2 test vector.
+	 * @param e tolerance. */
+	public static void compareTwoVectors(IVector v1, IVector v2, double e) {
+		TestCase.assertEquals("error", v1.getSize(), v2.getSize());
+		for (int i = 0; i < v1.getSize(); i++) {
+			double d1 = v1.getElement(i);
+			double d2 = v2.getElement(i);
+			if (Math.abs(d1) > 1e-10) { TestCase.assertEquals("error", 0.0, (d2 - d1) / d1, e); } else { TestCase.assertEquals("error", 0.0, d2, 1e-10); }
+		}
 	}
 
 }

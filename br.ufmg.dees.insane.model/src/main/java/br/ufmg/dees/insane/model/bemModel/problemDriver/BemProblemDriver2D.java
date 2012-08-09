@@ -50,13 +50,9 @@ public abstract class BemProblemDriver2D extends BemProblemDriver {
 	public void getSecondBIECoefficients(BemBoundaryElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
 
 		FundamentalSolution fs = getFundamentalSolution();
-		boolean singular = be.containNode(cp);
 
-		int io0 = 12;
-		if (getIntegrationCriteria() != null && !singular) {
-			io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);
-		}
-
+		int	io = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);
+		
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put(BemBoundaryElement.SECOND_BIE_SECOND_KERNEL, new int[] {this.getSecondBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
 		integrations.put(BemBoundaryElement.SECOND_BIE_FIRST_KERNEL, new int[] {this.getSecondBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
@@ -65,7 +61,7 @@ public abstract class BemProblemDriver2D extends BemProblemDriver {
 		integrations.put(BemBoundaryElement.SR_NORMAL_SECOND_BIE_FIRST_KERNEL, new int[] {this.getSecondBieFirstFundSol(), BemRegularIntegrator.NORMAL_KERNEL});
 
 		BemRegularIntegrator.initMatrices(coefficients, integrations, be, fs);
-		BemRegularIntegrator.integrate1D(coefficients, integrations, be, cp, io0, fs);
+		BemRegularIntegrator.integrate1D(coefficients, integrations, be, cp, io, fs);
 
 	}
 	
@@ -77,11 +73,11 @@ public abstract class BemProblemDriver2D extends BemProblemDriver {
 
 		if (singular) { coefficients.put(BemDomainCell.FIRST_BIE_THIRD_KERNEL, BemWeaklySingularIntegrator.integrateShapeFundSol2D(this.getFirstBieThirdFundSol(), dc, cp, fs));
 		} else {
-			int io0 = 10;
+			int io = 10;
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 			integrations.put(BemDomainCell.FIRST_BIE_THIRD_KERNEL, new int[] {this.getFirstBieThirdFundSol(), BemRegularIntegrator.SHAPE_KERNEL});				
 			BemRegularIntegrator.initMatrices(coefficients, integrations, dc, fs);
-			BemRegularIntegrator.integrate2D(coefficients, integrations, dc, cp, io0, fs);		
+			BemRegularIntegrator.integrate2D(coefficients, integrations, dc, cp, io, fs);		
 		}			
 
 	}
@@ -94,11 +90,11 @@ public abstract class BemProblemDriver2D extends BemProblemDriver {
 
 		if (singular) {	coefficients.put(BemDomainCell.SECOND_BIE_THIRD_KERNEL, BemStronglySingularIntegrator.integrateShapeFundSol2D(this.getSecondBieThirdFundSol(), dc, cp, fs));
 		} else {
-			int io0 = 10;
+			int io = 10;
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 			integrations.put(BemDomainCell.SECOND_BIE_THIRD_KERNEL, new int[] {this.getSecondBieThirdFundSol(), BemRegularIntegrator.SHAPE_KERNEL});				
 			BemRegularIntegrator.initMatrices(coefficients, integrations, dc, fs);
-			BemRegularIntegrator.integrate2D(coefficients, integrations, dc, cp, io0, fs);				
+			BemRegularIntegrator.integrate2D(coefficients, integrations, dc, cp, io, fs);				
 		}
 
 	}

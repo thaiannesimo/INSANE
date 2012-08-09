@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 /**  A class defining a BEM problem driver for a 3D problem formulated using the Self Regular approach.
  * @author Filipe Emanuel
  * @since July 2012 */
-public class SelfRegularBem3D extends BemProblemDriver3D  implements SelfRegularBem {
+public class SelfRegularBem3D extends BemProblemDriver3D implements SelfRegularBem {
 
 	/** */
 	private static final long serialVersionUID = 1L;
@@ -55,14 +55,11 @@ public class SelfRegularBem3D extends BemProblemDriver3D  implements SelfRegular
 		FundamentalSolution fs = getFundamentalSolution();
 		boolean singular = be.containNode(cp);
 
-		int io0 = 12;
-		if (getIntegrationCriteria() != null && !singular) {
-			io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);
-		}
+		int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);
 
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put(BemBoundaryElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
-		integrations.put(BemBoundaryElement.SR_FIRST_BIE_SECOND_FUNDSOL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.KERNEL});
+		integrations.put(BemBoundaryElement.SR_FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.KERNEL});
 
 		if (singular) {			
 			coefficients.put(BemBoundaryElement.FIRST_BIE_FIRST_KERNEL, BemWeaklySingularIntegrator.integrateShapeFundSol2D(this.getFirstBieFirstFundSol(), be, cp, fs));

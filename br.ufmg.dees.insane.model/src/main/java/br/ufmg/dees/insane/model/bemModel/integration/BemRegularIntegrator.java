@@ -284,7 +284,7 @@ public class BemRegularIntegrator {
 			
 			int kernelkey = integrations.get(integrations.keySet().toArray()[r])[0];
 			int typekey = integrations.get(integrations.keySet().toArray()[r])[1];
-			int iDoF = be.getAnalysisModel().getNumberOfDOF(1);
+			int iDoF = be.getAnalysisModel().getDOFLabels().getSize();
 			int iNodesPerElem = be.getIncidence().size();
 
 			IMatrix aux = fs.getKernelSize(kernelkey);			

@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 /**  A class defining a BEM problem driver for a 3D problem formulated using the rigid body motion solution approach.
  * @author Filipe Emanuel
  * @since July 2012 */
-public class RigidBodyMotionConsiderationBem3D extends BemProblemDriver3D implements RigidBodyMotionConsiderationBem {
+public class IndirectCPVBem3D extends BemProblemDriver3D implements IndirectCPVBem {
 
 	/** */
 	private static final long serialVersionUID = 1L;

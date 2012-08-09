@@ -384,7 +384,7 @@ public abstract class ProblemDriver implements Serializable {
 		if (s.equals("GFemParametric")) {
 			return new GFemParametric();
 		}
-		if (s.equals("SelfRegBem2D_ISTRAIN")) {
+		if (s.equals("SelfRegBem2D_ISTRESS")) {
 			BemProblemDriver pd = new SelfRegularBem2D();
 			pd.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
 			pd.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);

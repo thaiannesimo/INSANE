@@ -104,17 +104,12 @@ public class BemModel extends FemModel {
 			HashMap<String, HashMap<String, IMatrix>> nodalMapOfCofficients = new HashMap<String, HashMap<String, IMatrix>>();
 
 			int iDoF = node.getNumberOfDegreesOfFreedom();
-			int iIV = am.getNumberOfInternalVariables();
 			int iDIV = am.getNumberOfDualInternalVariables();
 
-			IVector nodalInternalVariables = new IVector(iIV);
-			IVector nodalDualInternalVariables = new IVector(iDIV);
 			IVector nodalResidualDualInternalVariables = new IVector(iDIV);
 			IVector nodalEquivalentForces = new IVector(iDoF);
 
 			node.getDgn().getRepresentation().setPreviousVariables("COEFFICIENTS", nodalMapOfCofficients);
-			node.getDgn().getRepresentation().setPreviousVariables("STRAINS", nodalInternalVariables);
-			node.getDgn().getRepresentation().setPreviousVariables("STRESSES", nodalDualInternalVariables);			
 			node.getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", nodalResidualDualInternalVariables);
 			node.getDgn().getRepresentation().setPreviousVariables("EQUIVALENTNODALFORCES", nodalEquivalentForces);
 

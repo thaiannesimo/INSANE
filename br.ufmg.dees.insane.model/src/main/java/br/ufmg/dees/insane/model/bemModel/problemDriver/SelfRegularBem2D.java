@@ -55,14 +55,11 @@ public class SelfRegularBem2D extends BemProblemDriver2D implements SelfRegularB
 		FundamentalSolution fs = getFundamentalSolution();
 		boolean singular = be.containNode(cp);
 		
-		int io0 = 12;		
-		if (getIntegrationCriteria() != null && !singular) {
-			io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);
-		}
+		int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);
 
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put(BemBoundaryElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
-		integrations.put(BemBoundaryElement.SR_FIRST_BIE_SECOND_FUNDSOL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.KERNEL});
+		integrations.put(BemBoundaryElement.SR_FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.KERNEL});
 
 		if (singular) {
 			coefficients.put(BemBoundaryElement.FIRST_BIE_FIRST_KERNEL, BemWeaklySingularIntegrator.integrateShapeFundSol1D(this.getFirstBieFirstFundSol(), be, cp, fs));				

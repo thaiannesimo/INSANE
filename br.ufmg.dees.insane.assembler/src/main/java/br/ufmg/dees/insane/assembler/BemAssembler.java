@@ -33,9 +33,9 @@ import java.util.ListIterator;
 import java.util.Set;
 
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
-import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.ClassicalDiagonalTerms;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DirectCPVDiagonalTerms;
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DiagonalTerms;
-import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.RigidBodyMotionConsiderationDiagonalTerms;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.IndirectCPVDiagonalTerms;
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.SelfRegularDiagonalTerms;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
@@ -44,8 +44,8 @@ import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.ClassicalBem;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.RigidBodyMotionConsiderationBem;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.DirectCPVBem;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.IndirectCPVBem;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
@@ -510,7 +510,7 @@ public class BemAssembler implements Assembler {
 					}
 				}
 
-				diagonalTerms.contributionForInternalDisplacements(vInternalDisplacements, ccp, nearestBoundaryNode, coefficients);				
+				diagonalTerms.contributionForInternalDisplacementsSelfRegular(vInternalDisplacements, ccp, nearestBoundaryNode, coefficients);				
 
 			}
 
@@ -1257,7 +1257,7 @@ public class BemAssembler implements Assembler {
 				int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 				ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
 				
-				diagonalTerms.contributionForBoundaryDiagonalFreeTerm(mCuu, mCup, ccp, nbnElements);
+				diagonalTerms.contributionForBoundaryDiagonalClassicalFreeTerm(mCuu, mCup, ccp, nbnElements);
 
 				ListIterator<Element> elementslist = bemModel.getElementsList().listIterator();
 				while (elementslist.hasNext()) {				
@@ -1371,8 +1371,8 @@ public class BemAssembler implements Assembler {
 	public void init() {
 
 		if (bemModel.getProblemDriver() instanceof SelfRegularBem) { diagonalTerms = new SelfRegularDiagonalTerms(); }
-		if (bemModel.getProblemDriver() instanceof ClassicalBem) { diagonalTerms = new ClassicalDiagonalTerms(); }
-		if (bemModel.getProblemDriver() instanceof RigidBodyMotionConsiderationBem) { diagonalTerms = new RigidBodyMotionConsiderationDiagonalTerms(); }
+		if (bemModel.getProblemDriver() instanceof DirectCPVBem) { diagonalTerms = new DirectCPVDiagonalTerms(); }
+		if (bemModel.getProblemDriver() instanceof IndirectCPVBem) { diagonalTerms = new IndirectCPVDiagonalTerms(); }
 
 		bemModel.init();		
 		numberEquations();
@@ -1458,28 +1458,22 @@ public class BemAssembler implements Assembler {
 		setCpp(mCpp);
 
 		IVector vXu = new IVector(nunEqBoundaryNodes);		
-		vXu.zero();
 		//temporary method to avoid unneeded loop.
 		zeroXu(vXu);
 
 		IVector vXp = new IVector(nunExpEqBoundaryElementNodes);		
-		vXp.zero();
 		setXp(vXp);
 
 		IVector vNp = new IVector(nunEqBoundaryNodes);		
-		vNp.zero();
 		setNp(vNp);
 
 		IVector vNu = new IVector(nunEqInternalNodes);		
-		vNu.zero();
 		setNu(vNu);
 
 		IVector vEp = new IVector(nunEqBoundaryNodes);		
-		vEp.zero();
 		setEp(vEp);
 
 		IVector vEu = new IVector(nunEqInternalNodes);		
-		vEu.zero();
 		setEu(vEu);
 
 		this.setSizeOfXu(nunEqBoundaryNodes);

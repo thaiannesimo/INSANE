@@ -29,6 +29,6 @@ package br.ufmg.dees.insane.model.bemModel.problemDriver;
 /** A interface for problem drivers for BEM formulation which consider rigid body motion.
  * @author Filipe Emanuel
  * @since July 2012 */
-public interface RigidBodyMotionConsiderationBem {
+public interface IndirectCPVBem {
 
 }

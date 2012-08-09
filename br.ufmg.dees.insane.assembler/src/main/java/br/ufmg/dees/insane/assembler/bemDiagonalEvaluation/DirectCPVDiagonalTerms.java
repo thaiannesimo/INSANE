@@ -41,10 +41,10 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** A auxiliary class to assemble the diagonal terms of the first BIE using the classical formulation.
  * @author Filipe Emanuel
  * @since July 2012 */
-public class ClassicalDiagonalTerms extends DiagonalTerms {
+public class DirectCPVDiagonalTerms extends DiagonalTerms {
 
 	/** {@inheritDoc} */
-	public void contributionForBoundaryDiagonalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemBoundaryElement> nbnElements) {
+	public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemBoundaryElement> nbnElements) {
 
 		IMatrix mCij = this.getFreeTermCij(ccp, nbnElements);
 		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
@@ -70,6 +70,13 @@ public class ClassicalDiagonalTerms extends DiagonalTerms {
 				}
 			}
 		}		
+	}
+
+	/** {@inheritDoc} */
+	public void contributionForBoundaryDiagonalClassicalFreeTermImplicit(IMatrix mAdisp, IMatrix mBdisp, BemNode ccp, ArrayList<BemBoundaryElement> nbnElements) {
+		if (!ccp.isInternal()) {			
+			contributionForBoundaryDiagonalClassicalFreeTerm(mAdisp, mBdisp, ccp, nbnElements);			
+		}
 	}
 
 
@@ -118,7 +125,7 @@ public class ClassicalDiagonalTerms extends DiagonalTerms {
 		//---------------------------------------------------------------------------------
 
 		if (((BemProblemDriver) nbnElements.get(0).getProblemDriver()).getFundamentalSolution() instanceof Kelvin2D) {
-			
+
 			Kelvin2D fs = ((Kelvin2D) ((BemProblemDriver) nbnElements.get(0).getProblemDriver()).getFundamentalSolution());
 			IMatrix mJumpTerm = new IMatrix(2, 2);
 
@@ -160,9 +167,9 @@ public class ClassicalDiagonalTerms extends DiagonalTerms {
 				mJumpTerm.setElement(1, 1, 1.0 + aux * (4.0 * (1.0 - dNu) * (Math.PI + dTheta) - Math.sin(2.0 * dTheta1) + Math.sin(2.0 * dTheta2)));
 
 			}
-			
+
 			return mJumpTerm;
-			
+
 		}
 
 		//---------------------------------------------------------------------------------
@@ -191,7 +198,7 @@ public class ClassicalDiagonalTerms extends DiagonalTerms {
 				nbnElements.set(0, dummy.get(0));
 				nbnElements.set(1, dummy.get(1));				
 			}
-			
+
 		}
 
 		//---------------------------------------------------------------------------------
@@ -201,8 +208,6 @@ public class ClassicalDiagonalTerms extends DiagonalTerms {
 			throw new UnsupportedOperationException("Operation not supported");
 
 		}
-
-
 
 	}
 

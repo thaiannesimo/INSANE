@@ -44,7 +44,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 	/** {@inheritDoc} */
 	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemBoundaryElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemBoundaryElement> nbnElements) {
 
-		IMatrix mTijSR = coefficients.get(BemBoundaryElement.SR_FIRST_BIE_SECOND_FUNDSOL);
+		IMatrix mTijSR = coefficients.get(BemBoundaryElement.SR_FIRST_BIE_SECOND_KERNEL);
 		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 		ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
 
@@ -71,9 +71,9 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 	}
 
 	/** {@inheritDoc} */
-	public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
+	public void contributionForInternalDisplacementsSelfRegular(IVector vInternalDisplacements, BemNode ccp, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
 
-		IMatrix mTijSR = coefficients.get(BemBoundaryElement.SR_FIRST_BIE_SECOND_FUNDSOL);
+		IMatrix mTijSR = coefficients.get(BemBoundaryElement.SR_FIRST_BIE_SECOND_KERNEL);
 		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 
 		for (int i = 0; i < ccpDoF; i++) {
@@ -99,7 +99,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 			BemNode ccp, BemNode nbn, BemBoundaryElement bemElement, HashMap<String, IMatrix> coefficients,
 			ArrayList<BemBoundaryElement> nbnElements, int nElements) {
 		
-		IMatrix mTijSR = coefficients.get(BemBoundaryElement.SR_FIRST_BIE_SECOND_FUNDSOL);
+		IMatrix mTijSR = coefficients.get(BemBoundaryElement.SR_FIRST_BIE_SECOND_KERNEL);
 		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 		ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
 		ArrayList<Integer> nbnEquations = nbn.getNodeValues(Node.EQUATIONS).getIntPointValue();
@@ -119,6 +119,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 						if (ccp.isInternal()) {
 							// in this case, the collocation point is an internal point
 							IMatrix mAux = new IMatrix(ccpDoF, ccpDoF);
+							mAux.setIdentity();
 							mAux.scale(1.0 / nElements);
 							// [nAux] = [I] / (Total number of boundary elements)
 							coefficient = coefficient + mAux.getElement(k, r);
@@ -138,6 +139,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 					if (ccp.isInternal()) {
 						// in this case, the collocation point is an internal point
 						IMatrix mAux = new IMatrix(ccpDoF, ccpDoF);
+						mAux.setIdentity();
 						mAux.scale(1.0 / nElements);
 						coefficient = coefficient + mAux.getElement(k, r);											
 						mAidisp.addElement(ccpEquations.get(k) - 1, nbnEquations.get(r) - 1, coefficient);

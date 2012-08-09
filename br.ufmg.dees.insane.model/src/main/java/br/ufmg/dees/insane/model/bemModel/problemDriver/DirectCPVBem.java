@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.bemModel.problemDriver;
 /** A interface for classical BEM formulation problem drivers.
  * @author Filipe Emanuel
  * @since July 2012 */
-public interface ClassicalBem {
+public interface DirectCPVBem {
 
 
 }

@@ -43,8 +43,8 @@ import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.ClassicalBem2D;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.RigidBodyMotionConsiderationBem2D;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.DirectCPVBem2D;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.IndirectCPVBem2D;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem2D;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
@@ -74,8 +74,8 @@ public class BEM2DPotentialQuadraticElementsTest extends TestCase {
 	private BemAssembler eAssembler = new BemAssembler();
 
 	private BemProblemDriver srProblemDriver = new SelfRegularBem2D();
-	private BemProblemDriver cProblemDriver = new ClassicalBem2D();
-	private BemProblemDriver rbmProblemDriver = new RigidBodyMotionConsiderationBem2D();	
+	private BemProblemDriver cProblemDriver = new DirectCPVBem2D();
+	private BemProblemDriver rbmProblemDriver = new IndirectCPVBem2D();	
 
 	private FundamentalSolution fs = new Potential2D();
 

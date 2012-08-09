@@ -308,6 +308,116 @@ public class BemSolid extends BemAnalysisModel {
 	}
 	
 	/** {@inheritDoc} */
+	@Override
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
+		IMatrix d = new IMatrix(6, 6);
+
+		double ex  = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+		double vxz = e.getElement(0, 2);
+
+		double vyx = e.getElement(1, 0);
+		double ey  = e.getElement(1, 1);
+		double vyz = e.getElement(1, 2);
+
+		double vzx = e.getElement(2, 0);
+		double vzy = e.getElement(2, 1);
+		double ez  = e.getElement(2, 2);
+
+		double gxy = e.getElement(3, 3);
+		double gxz = e.getElement(4, 4);
+		double gyz = e.getElement(5, 5);
+
+		double ax = 1.0 - vyz * vzy;
+		double ay = vxy + vxz * vzy;
+		double az = vxz + vyz * vxy;
+
+		double bx = vyx + vyz * vzx; 
+		double by = 1.0 - vxz * vzx;
+		double bz = vyz + vxz * vyx;
+
+		double cx = vzx + vyx * vzy;
+		double cy = vzy + vxy * vzx;
+		double cz = 1.0 - vxy * vyx;
+
+		double k = 1.0 / (ax * by - ay * bx);
+
+		// all non-zero elastic constants are set
+		d.setElement(0, 0, ax * ex);
+		d.setElement(0, 1, ay * ex);
+		d.setElement(0, 2, az * ex);
+
+		d.setElement(1, 0, bx * ey);
+		d.setElement(1, 1, by * ey);
+		d.setElement(1, 2, bz * ey);
+
+		d.setElement(2, 0, cx * ez);
+		d.setElement(2, 1, cy * ez);
+		d.setElement(2, 2, cz * ez);
+
+		d.setElement(3, 3, 2 * gxy / k);
+		d.setElement(4, 4, 2 * gxz / k);
+		d.setElement(5, 5, 2 * gyz / k);
+
+		d.setScale(k);
+
+		return (d);
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
+		Tensor s = new Tensor(4);
+
+		double ex = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+		double vxz = e.getElement(0, 2);
+
+		double vyx = e.getElement(1, 0);
+		double ey = e.getElement(1, 1);
+		double vyz = e.getElement(1, 2);
+
+		double vzx = e.getElement(2, 0);
+		double vzy = e.getElement(2, 1);
+		double ez = e.getElement(2, 2);
+
+		double gxy = e.getElement(3, 3);
+		double gxz = e.getElement(4, 4);
+		double gyz = e.getElement(5, 5);
+
+		double delta = (1.0 - vxy * vyx - vyz * vzy - vzx * vxz - 2 * vxy * vyz * vzx) / (ex * ey * ez);
+
+		s.setElement(0, 0, (1 - vyz * vzy) / (ey * ez * delta));
+		s.setElement(1, 1, (vyx + -vzx * vyz) / (ey * ez * delta));
+		s.setElement(2, 2, (vzx + -vyx * vzy) / (ey * ez * delta));
+
+		s.setElement(3, 3, (vxy + vxz * vzy) / (ez * ex * delta));
+		s.setElement(4, 4, (1 - vzx * vxz) / (ez * ex * delta));
+		s.setElement(5, 5, (vzy + vzx * vxy) / (ez * ex * delta));
+
+		s.setElement(6, 6, (vxz + vxy * vyz) / (ex * ey * delta));
+		s.setElement(7, 7, (vyz + vxz * vyx) / (ex * ey * delta));
+		s.setElement(8, 8, (1 - vxy * vyx) / (ex * ey * delta));
+		
+		s.setElement(0, 4, gxy);
+		s.setElement(1, 3, gxy);
+		s.setElement(4, 0, gxy);
+		s.setElement(3, 1, gxy);
+		
+		s.setElement(0, 8, gxz);
+		s.setElement(2, 6, gxz);
+		s.setElement(8, 0, gxz);
+		s.setElement(6, 2, gxz);
+		
+		s.setElement(4, 8, gyz);
+		s.setElement(5, 7, gyz);
+		s.setElement(8, 4, gyz);
+		s.setElement(7, 5, gyz);
+
+		return s;
+	}
+	
+	/** {@inheritDoc} */
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 		// TODO Auto-generated method stub				
 		return s;

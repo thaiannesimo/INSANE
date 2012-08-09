@@ -38,15 +38,15 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 /** A auxiliary class to assemble the diagonal terms of the first BIE using the self-regular formulation.
  * @author Filipe Emanuel
  * @since July 2012 */
-public class RigidBodyMotionConsiderationDiagonalTerms extends DiagonalTerms {
+public class IndirectCPVDiagonalTerms extends DiagonalTerms {
 
 	/** {@inheritDoc} */
 	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemBoundaryElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemBoundaryElement> nbnElements) {
 
 		for (int en = 0; en < bemElement.getIncidence().size(); en++) {
-			
+
 			if (!bemElement.getIncidence().get(en).getNode().equals(ccp)) {
-				
+
 				IMatrix mTij = coefficients.get(BemBoundaryElement.FIRST_BIE_SECOND_KERNEL);
 				ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
 
@@ -73,4 +73,14 @@ public class RigidBodyMotionConsiderationDiagonalTerms extends DiagonalTerms {
 			}
 		}
 	}
+
+	/** {@inheritDoc} */
+	public void contributionForDiagonalTermsImplicit(IMatrix mAdisp, IMatrix mBdisp, IMatrix mAidisp, IMatrix mBidisp,
+			BemNode ccp, BemNode nbn, BemBoundaryElement bemElement, HashMap<String, IMatrix> coefficients,
+			ArrayList<BemBoundaryElement> nbnElements, int nElements) {
+		if (!ccp.isInternal()) {	
+			contributionForBoundaryDiagonalTerms(mAdisp, mBdisp, ccp, bemElement, coefficients, nbnElements);
+		}
+	}
+
 }
