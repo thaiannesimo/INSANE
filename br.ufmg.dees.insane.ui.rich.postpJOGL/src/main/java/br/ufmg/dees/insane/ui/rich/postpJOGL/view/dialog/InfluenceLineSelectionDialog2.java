@@ -101,7 +101,7 @@ public class InfluenceLineSelectionDialog2 extends JFrame {
 		this.setMinimumSize(dim);
 		
 		setResizable(false);
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 519, 354);
 		getContentPane().add(panel, BorderLayout.CENTER);
 		panel.setLayout(null);
