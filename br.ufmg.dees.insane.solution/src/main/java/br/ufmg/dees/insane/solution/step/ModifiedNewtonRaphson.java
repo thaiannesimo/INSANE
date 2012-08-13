@@ -31,6 +31,7 @@ import java.util.Observable;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
@@ -73,6 +74,7 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 	public static final byte DISPLACEMENT = 2;
 	public static final byte BOTH = 3;
 	private ToleranceControl toleranceControl = new ToleranceControl();
+	private SolverAdapter solverAdapter;
 
 	/**
 	 * Constructor method.
@@ -99,16 +101,14 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 	}    
 
 	/** {@inheritDoc} */
-	
 	public IVector getXP() {
-		dxp = sel.croutSolver(this.cuu, p);
+		dxp = this.solverAdapter.getXP(this.cuu, this.p);
 		return dxp;
 	}
 	
 	/** {@inheritDoc} */
-	
 	public IVector getXQ() throws Exception {
-		dxq = sel.croutSolver(this.cuu, q);
+		dxq = this.solverAdapter.getXP(this.cuu, this.q);
 		return dxq;
 	}
 
@@ -598,6 +598,14 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 	 */
 	public void setEquilibriumType(byte eqlType) {
 		this.equilibriumType = eqlType;
+	}
+	
+	public SolverAdapter getSolverAdapter() {
+		return solverAdapter;
+	}
+
+	public void setSolverAdapter(SolverAdapter solverAdapter) {
+		this.solverAdapter = solverAdapter;
 	}
 	
 }

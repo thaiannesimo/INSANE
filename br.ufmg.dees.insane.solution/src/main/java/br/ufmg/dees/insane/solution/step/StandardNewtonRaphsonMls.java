@@ -31,6 +31,7 @@ import java.util.Observable;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
@@ -680,6 +681,16 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 	 */
 	public void setEquilibriumType(byte eqlType) {
 		this.equilibriumType = eqlType;
+	}
+
+	public SolverAdapter getSolverAdapter() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	public void setSolverAdapter(SolverAdapter sA) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

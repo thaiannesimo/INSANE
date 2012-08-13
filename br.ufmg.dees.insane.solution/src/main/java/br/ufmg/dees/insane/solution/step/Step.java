@@ -29,14 +29,15 @@ import java.util.Observer;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 
 /** 
  * A class defining a Step.
- * @author Jamile Fuina, Roque Pitangueira
- * @since March 2005
+ * @author Jamile Fuina, Roque Pitangueira, Samuel Silva Penna
+ * @since March 2005, modified august 2012
  */
 public interface Step {
 
@@ -264,5 +265,15 @@ public interface Step {
 	 * @param tolCtrl ToleranceControl.
 	 */
 	public void setToleranceControl(ToleranceControl tolCtrl);
+	
+	/**
+	 * @return solverAdapter.
+	 */
+	public SolverAdapter getSolverAdapter();
+	
+	/**
+	 * @param sA solver Adapter.
+	 */
+	public void setSolverAdapter(SolverAdapter sA);
 	
 }
