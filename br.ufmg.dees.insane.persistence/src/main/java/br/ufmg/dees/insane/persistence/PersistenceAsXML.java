@@ -360,6 +360,9 @@ import br.ufmg.dees.insane.solution.iterativeStrategy.MfreeGeneralizedDisplaceme
 import br.ufmg.dees.insane.solution.iterativeStrategy.OrthogonalResidueControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.UpdateOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.WorkControl;
+import br.ufmg.dees.insane.solution.solverAdapter.BEMSolverAdapter;
+import br.ufmg.dees.insane.solution.solverAdapter.FEMSolverAdapter;
+import br.ufmg.dees.insane.solution.solverAdapter.GFEMSolverAdapter;
 import br.ufmg.dees.insane.solution.step.MfreeStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
@@ -733,6 +736,16 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				} else {
 					throw new Exception("Invalid Step Class");
 				}
+				
+				//setting the solver adapter
+				if(this.model instanceof FemModel){
+					step.setSolverAdapter(new FEMSolverAdapter());
+				} else if(this.model instanceof GFemModel){
+					step.setSolverAdapter(new GFEMSolverAdapter());
+				} else if(this.model instanceof BemModel){
+					step.setSolverAdapter(new BEMSolverAdapter());
+				}
+				
 				xmlElement = stepElement.getFirstChildWithName(new QName(ns, "NumMaxIterations"));
 				if (!(xmlElement == null)) {
 					text = xmlElement.getText().trim();
