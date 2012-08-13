@@ -30,6 +30,7 @@ import java.util.Observable;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
+import br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
@@ -44,7 +45,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	private static final long serialVersionUID = 1L;
 
 	private Assembler assembler; 
-	private final LinearEquationSystems sel;
 	private int numMaxIterations;
 	private int currentIteration;
 	private double currentError;
@@ -72,13 +72,13 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	public static final byte DISPLACEMENT = 2;
 	public static final byte BOTH = 3;
 	private ToleranceControl toleranceControl = new ToleranceControl();
+	private SolverAdapter solverAdapter;
 	
 	/**
 	 * Constructor method.
 	 */
 	public StandardNewtonRaphson() {
 		this.loadFactorTotal = 0.0;
-		this.sel = new LinearEquationSystems();             
 		this.convResult = false;
 	}    
 
@@ -93,28 +93,18 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.tolerance = tolerance;
 		this.convType = convType;
 		this.loadFactorTotal = 0.0;
-		this.sel = new LinearEquationSystems();				
 		this.convResult = false;
 	}    
 
 	/** {@inheritDoc} */
-	
 	public IVector getXP() {
-		dxp = sel.croutSolver(this.cuu, p);
-//		dxp = sel.babuskaSolverWithPCCGDiag(this.cuu, p);
-//		dxp = sel.babuskaSolverWithCholesky(this.cuu, p);
-//		dxp = sel.babuskaSolverWithCrout(this.cuu, p);
-//		dxp = sel.preconditionedConjugateGradientsSolver(this.cuu, p);
+		dxp = this.solverAdapter.getXP(this.cuu, this.p);
 		return dxp;
 	}
 	
 	/** {@inheritDoc} */
 	public IVector getXQ() throws Exception {
-		dxq = sel.croutSolver(this.cuu, q);
-//		dxq = sel.babuskaSolverWithPCCGDiag(this.cuu, q);
-//		dxq = sel.babuskaSolverWithCholesky(this.cuu, q);
-//		dxq = sel.babuskaSolverWithCrout(this.cuu, q);
-//		dxq = sel.preconditionedConjugateGradientsSolver(this.cuu, q);
+		dxq = this.solverAdapter.getXP(this.cuu, this.q);
 		return dxq;
 	}
 
@@ -347,14 +337,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	public void setConvResult(boolean convResult) {
 		this.convResult = convResult;
 	}
-
-	/**
-	 * @return the sel
-	 */
-	public LinearEquationSystems getSel() {
-		return sel;
-	}
-
+	
 	/**
 	 * @param currentIteration the currentIteration to set
 	 */
@@ -382,7 +365,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
 	/** {@inheritDoc} */
 	public LinearEquationSystems getLES() {
-		return this.sel;
+		return this.solverAdapter.getLinearEquationSystems();
 	}
 
 	/** {@inheritDoc} */
@@ -567,6 +550,14 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	 */
 	public void setEquilibriumType(byte eqlType) {
 		this.equilibriumType = eqlType;
+	}
+
+	public SolverAdapter getSolverAdapter() {
+		return solverAdapter;
+	}
+
+	public void setSolverAdapter(SolverAdapter solverAdapter) {
+		this.solverAdapter = solverAdapter;
 	}
 
 }
