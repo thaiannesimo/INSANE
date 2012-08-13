@@ -434,6 +434,7 @@ public class PlaneFrame extends FrameElmAnalysis {
 	@Override
 	public IMatrix nodalRotationMatrix(double angle1, double angle2) {
 		IMatrix mat = new IMatrix(6, 6);
+		mat.setIdentity();
 		double ia = angle1 * Math.PI / 180;
 		double fa = angle2 * Math.PI / 180;
 		mat.setElement(0, 0, Math.cos(ia));

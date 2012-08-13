@@ -72,19 +72,19 @@ public class BemRegularIntegrator {
 
 		case BemRegularIntegrator.SHAPE_KERNEL:
 			for (int k = 0; k < shapeFunction.getSize(); k++) {
-				coefficients.add(kernel.scaleMatrix(shapeFunction.getElement(k)), 0, kernel.getNumCol() * k);
+				coefficients.add(kernel.scale2(shapeFunction.getElement(k)), 0, kernel.getNumCol() * k);
 			}
 			break;
 
 		case BemRegularIntegrator.NORMAL_KERNEL:
 			for (int k = 0; k < vNormal.getSize(); k++) {
-				coefficients.add(kernel.scaleMatrix(vNormal.getElement(k)), 0, kernel.getNumCol() * k);
+				coefficients.add(kernel.scale2(vNormal.getElement(k)), 0, kernel.getNumCol() * k);
 			}
 			break;
 
 		case BemRegularIntegrator.COORDINATE_KERNEL:
 			for (int k = 0; k < vNormal.getSize(); k++) {
-				coefficients.add(kernel.scaleMatrix(cartesianGaussPoint.getCoords()[k]), 0, kernel.getNumCol() * k);
+				coefficients.add(kernel.scale2(cartesianGaussPoint.getCoords()[k]), 0, kernel.getNumCol() * k);
 			}
 			break;
 
@@ -140,9 +140,9 @@ public class BemRegularIntegrator {
 
 				IMatrix kernel = fs.getKernel(kernelkey, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
 
-				IMatrix scaledKernel = kernel.scaleMatrix(jac);
+				IMatrix scaledKernel = kernel.scale2(jac);
 				for (int t = 0; t < weight.getSize(); t++) {
-					scaledKernel = scaledKernel.scaleMatrix(weight.getElement(t));
+					scaledKernel = scaledKernel.scale2(weight.getElement(t));
 				}	
 
 				integrateRegularType(typekey, aux, scaledKernel, shapeFunction, vNormal, cartesianGaussPoint, jac, weight);
@@ -198,9 +198,9 @@ public class BemRegularIntegrator {
 
 					IMatrix kernel = fs.getKernel(kernelkey, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
 
-					IMatrix scaledKernel = kernel.scaleMatrix(jac);
+					IMatrix scaledKernel = kernel.scale2(jac);
 					for (int t = 0; t < weight.getSize(); t++) {
-						scaledKernel = scaledKernel.scaleMatrix(weight.getElement(t));
+						scaledKernel = scaledKernel.scale2(weight.getElement(t));
 					}	
 
 					integrateRegularType(typekey, aux, scaledKernel, shapeFunction, vNormal, cartesianGaussPoint, jac, weight);
@@ -260,9 +260,9 @@ public class BemRegularIntegrator {
 
 						IMatrix kernel = fs.getKernel(kernelkey, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
 
-						IMatrix scaledKernel = kernel.scaleMatrix(jac);
+						IMatrix scaledKernel = kernel.scale2(jac);
 						for (int t = 0; t < weight.getSize(); t++) {
-							scaledKernel = scaledKernel.scaleMatrix(weight.getElement(t));
+							scaledKernel = scaledKernel.scale2(weight.getElement(t));
 						}	
 
 						integrateRegularType(typekey, aux, scaledKernel, shapeFunction, vNormal, cartesianGaussPoint, jac, weight);

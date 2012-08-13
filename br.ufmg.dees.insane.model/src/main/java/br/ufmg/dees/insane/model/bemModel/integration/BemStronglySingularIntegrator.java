@@ -137,21 +137,21 @@ public class BemStronglySingularIntegrator {
 
 						IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
 
-						IMatrix scaledKernel = kernel.scaleMatrix(shapeFunction.getElement(k) * jac * weight * dXdXb);
+						IMatrix scaledKernel = kernel.scale2(shapeFunction.getElement(k) * jac * weight * dXdXb);
 						coefficients.add(scaledKernel, 0, k * numCol);
 
 						if (iSingularNode == 0) {
-							IMatrix scaledmHb = mH.scaleMatrix(weight * (1 / (-dTransformedGaussCoord + 1.0)));
+							IMatrix scaledmHb = mH.scale2(weight * (1 / (-dTransformedGaussCoord + 1.0)));
 							coefficients.add(scaledmHb, 0, k * numCol);						
 							if (i == 0) {
-								scaledmHb = mH.scaleMatrix(Math.log(jacPtB));
+								scaledmHb = mH.scale2(Math.log(jacPtB));
 								coefficients.add(scaledmHb, 0, k * numCol);
 							}		
 						} else if (iSingularNode == 1) {
-							IMatrix scaledmHa = mH.scaleMatrix(weight * (1 / (-dTransformedGaussCoord - 1.0)));
+							IMatrix scaledmHa = mH.scale2(weight * (1 / (-dTransformedGaussCoord - 1.0)));
 							coefficients.add(scaledmHa, 0, k * numCol);						
 							if (i == 0) {
-								scaledmHa = mH.scaleMatrix(-Math.log(jacPtA));
+								scaledmHa = mH.scale2(-Math.log(jacPtA));
 								coefficients.add(scaledmHa, 0, k * numCol);							
 							}			
 						}						
@@ -174,7 +174,7 @@ public class BemStronglySingularIntegrator {
 					IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 					IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
-					IMatrix scaledKernel = kernel.scaleMatrix(shapeFunction.getElement(k) * jac * weight);
+					IMatrix scaledKernel = kernel.scale2(shapeFunction.getElement(k) * jac * weight);
 					coefficients.add(scaledKernel, 0, k * numCol);
 
 				}
@@ -255,7 +255,7 @@ public class BemStronglySingularIntegrator {
 					// compute fundamental solution
 					IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
 					for (int k = 0; k < iNodesPerElem; k++) {
-						IMatrix scaledKernel = kernel.scaleMatrix((shapeFunctionS.getElement(k) - vKroneckerDelta.getElement(k)) * jac * xsiWeight * etaWeight);
+						IMatrix scaledKernel = kernel.scale2((shapeFunctionS.getElement(k) - vKroneckerDelta.getElement(k)) * jac * xsiWeight * etaWeight);
 						coefficients.add(scaledKernel, 0, numCol * k);
 					}			
 				}
@@ -291,7 +291,7 @@ public class BemStronglySingularIntegrator {
 
 				// compute fundamental solution
 				IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);				
-				IMatrix scaledKernel = kernel.scaleMatrix(jac * xsiWeight * dot * clog);
+				IMatrix scaledKernel = kernel.scale2(jac * xsiWeight * dot * clog);
 				coefficients.add(scaledKernel, 0, numCol * iSingularNode);
 
 			}
@@ -461,7 +461,7 @@ public class BemStronglySingularIntegrator {
 
 							// (* Computing the fundamental solution. *)
 							IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
-							IMatrix scaledKernel = kernel.scaleMatrix(shapeFunction.getElement(k) * jac * xsiWeight * etaWeight);
+							IMatrix scaledKernel = kernel.scale2(shapeFunction.getElement(k) * jac * xsiWeight * etaWeight);
 							coefficients.add(scaledKernel, 0, k * numCol);									
 						}
 					}
@@ -551,7 +551,7 @@ public class BemStronglySingularIntegrator {
 						// compute fundamental solution
 						IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
 						for (int k = 0; k < iNodesPerElem; k++) {
-							IMatrix scaledKernel = kernel.scaleMatrix((shapeFunctionS.getElement(k) - vKroneckerDelta.getElement(k)) * jac * xsiWeight * etaWeight * zetaWeight);
+							IMatrix scaledKernel = kernel.scale2((shapeFunctionS.getElement(k) - vKroneckerDelta.getElement(k)) * jac * xsiWeight * etaWeight * zetaWeight);
 							coefficients.add(scaledKernel, 0, numCol * k);
 						}	
 					}
@@ -593,7 +593,7 @@ public class BemStronglySingularIntegrator {
 
 					// compute fundamental solution
 					IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);				
-					IMatrix scaledKernel = kernel.scaleMatrix(jac * xsiWeight * etaWeight * dot * clog);
+					IMatrix scaledKernel = kernel.scale2(jac * xsiWeight * etaWeight * dot * clog);
 					coefficients.add(scaledKernel, 0, numCol * iSingularNode);
 
 				}

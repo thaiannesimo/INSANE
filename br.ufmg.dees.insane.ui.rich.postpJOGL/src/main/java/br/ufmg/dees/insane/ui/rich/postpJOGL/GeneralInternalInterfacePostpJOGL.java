@@ -387,7 +387,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 
 	private static JToolBar stepModeToolBar = new JToolBar();
 	private static CmdButton nextStepButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowRight.gif")));
-	private static DecimalField currentStepField = new DecimalField();
+	private static JTextField currentStepField = new JTextField();
 	private static CmdButton previousStepButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowLeft.gif")));
 	private static CmdButton goToStepButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GoToStep.gif")));
 	private static JComboBox setStepField = new JComboBox();
@@ -1186,8 +1186,8 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 		previousStepButton.addActionListener(this);
 
 		// currentStepField.setColumns(10);
-		currentStepField.setFormat(numberFormat);
-		currentStepField.setValue(((PostpViewStateJOGL) ((IViewJOGL) this.view).getViewStateJOGL()).getCurrentStep());
+//		currentStepField.setFormat(numberFormat);
+		currentStepField.setText(((PostpViewStateJOGL) ((IViewJOGL) this.view).getViewStateJOGL()).getCurrentStep());
 		currentStepField.setSize(40, 30);
 		currentStepField.setMinimumSize(new Dimension(40, 30));
 		currentStepField.setMaximumSize(new Dimension(40, 30));
@@ -1196,7 +1196,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 		currentStepField.setBackground(Color.WHITE);
 		currentStepField.setHorizontalAlignment(JTextField.CENTER);
 		currentStepField.setToolTipText("Current Step");
-		currentStepField.removeListeners();
+//		currentStepField.removeListeners();
 		currentStepField.addActionListener(this);
 		stepModeToolBar.add(currentStepField);
 
@@ -2155,7 +2155,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 	 * The method returns the current step field.
 	 * @return the step field
 	 */
-	public static DecimalField getCurrentStepField() {
+	public static JTextField getCurrentStepField() {
 		return currentStepField;
 	}
 

@@ -79,6 +79,7 @@ public class Beam extends FrameElmAnalysis {
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(2, 2);
+		d.setIdentity();
 		d.setElement(1, 1, e.getElement(0, 0));
 		return d;
 	}

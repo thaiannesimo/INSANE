@@ -232,7 +232,7 @@ public class Tensor implements Serializable {
 		a.setElement(0, 6, m1.getElement(2, 0));
 		a.setElement(1, 7, m1.getElement(2, 0));
 		a.setElement(2, 8, m1.getElement(2, 0));
-		IMatrix b = m2.toMatrix(m2);
+		IMatrix b = new IMatrix(m2.getTensor());
 		IMatrix ab = new IMatrix(3, 9);
 		ab.mul(a, b);	
 		return this.toTensor(ab);
@@ -255,7 +255,7 @@ public class Tensor implements Serializable {
 		b.setElement(6, 2, m2.getElement(0, 0));
 		b.setElement(7, 2, m2.getElement(1, 0));
 		b.setElement(8, 2, m2.getElement(2, 0));		
-		IMatrix a = m1.toMatrix(m1);
+		IMatrix a = new IMatrix(m1.getTensor());
 		IMatrix ab = new IMatrix(9, 3);
 		ab.mul(a, b);
 		IMatrix result = new IMatrix(3, 9);
@@ -269,7 +269,7 @@ public class Tensor implements Serializable {
 	 * @return the second order tensor.
 	 */
 	public Tensor ijkDOTi(Tensor m2) {
-		IMatrix a = this.toMatrix(this);		
+		IMatrix a = new IMatrix(this.tensor);		
 		IMatrix b = new IMatrix(9, 3);
 		b.setElement(0, 0, m2.getElement(0, 0));
 		b.setElement(1, 1, m2.getElement(0, 0));
@@ -291,7 +291,7 @@ public class Tensor implements Serializable {
 	 * @return the second order tensor.
 	 */
 	public Tensor iDOTijk(Tensor m2) {
-		IMatrix a = this.toMatrix(m2);
+		IMatrix a = new IMatrix(m2.getTensor());
 		IMatrix b = new IMatrix(9, 3);
 		b.setElement(0, 0, this.getElement(0, 0));
 		b.setElement(1, 1, this.getElement(0, 0));
@@ -353,53 +353,15 @@ public class Tensor implements Serializable {
 		this.tensor.setElement(row, column, value);
 	}
 
-	/**
-	 * Places the tensor values into this matrix.
-	 * @param t the tensor.
-	 * @return the matrix.
-	 */
-	private IMatrix toMatrix(Tensor t) {
-		IMatrix matrix = null;
-		switch (t.getOrder()) {
-		case 0:
-			matrix = new IMatrix(1, 1);
-			matrix.setElement(0, 0, t.getElement(0, 0));		
-			break;
-		case 1:
-			matrix = new IMatrix(3, 1);
-			matrix.setElement(0, 0, t.getElement(0, 0));
-			matrix.setElement(1, 0, t.getElement(1, 0));
-			matrix.setElement(2, 0, t.getElement(2, 0));
-			break;
-		case 2:
-			matrix = new IMatrix(3, 3);
-			for (int i = 0; i < 3; i++) {
-				for (int j = 0; j < 3; j++) {
-					matrix.setElement(i, j, t.getElement(i, j));
-				}
-			}
-			break;
-		case 3:
-			matrix = new IMatrix(3, 9);
-			for (int i = 0; i < 3; i++) {
-				for (int j = 0; j < 9; j++) {
-					matrix.setElement(i, j, t.getElement(i, j));
-				}
-			}
-			break;
-		case 4:
-			matrix = new IMatrix(9, 9);
-			for (int i = 0; i < 9; i++) {
-				for (int j = 0; j < 9; j++) {
-					matrix.setElement(i, j, t.getElement(i, j));
-				}
-			}
-			break;
-		default:
-			break;
-		}
-		return matrix;
-	}
+//	/**
+//	 * Places the tensor values into this matrix.
+//	 * @param t the tensor.
+//	 * @return the matrix.
+//	 */
+//	private IMatrix toMatrix(Tensor t) {
+//		IMatrix matrix = new IMatrix(this.tensor);
+//		return matrix;
+//	}
 
 	/**
 	 * Places the matrix values into this tensor.
@@ -537,8 +499,8 @@ public class Tensor implements Serializable {
 	 * @return the sum of this tensor and t2.
 	 */
 	public final Tensor add2(Tensor t2) {
-		IMatrix aux1 = this.toMatrix(this);
-		IMatrix aux2 = this.toMatrix(t2);
+		IMatrix aux1 = new IMatrix(this.tensor);
+		IMatrix aux2 = new IMatrix(t2.getTensor());
 		IMatrix aux3 = new IMatrix(aux1.getNumRow(), aux1.getNumCol());
 		aux3.add(aux1, aux2);
 		return this.toTensor(aux3);
@@ -565,8 +527,8 @@ public class Tensor implements Serializable {
 	 * @param t2 the second tensor
 	 */
 	public final void add(Tensor t2) {
-		IMatrix aux1 = this.toMatrix(this);
-		IMatrix aux2 = this.toMatrix(t2);
+		IMatrix aux1 = new IMatrix(this.getTensor());
+		IMatrix aux2 = new IMatrix(t2.getTensor());
 		this.tensor.add(aux1, aux2);
 	}
 
@@ -575,8 +537,8 @@ public class Tensor implements Serializable {
 	 * @param t2 the second tensor
 	 */
 	public final void sub2(Tensor t2) {
-		IMatrix aux1 = this.toMatrix(this);
-		IMatrix aux2 = this.toMatrix(t2);
+		IMatrix aux1 = new IMatrix(this.tensor);
+		IMatrix aux2 = new IMatrix(t2.getTensor());
 		this.tensor.sub(aux1, aux2);
 	}
 
@@ -593,7 +555,7 @@ public class Tensor implements Serializable {
 	 * @return the negation of the tensor t1.
 	 */
 	public final Tensor negate(Tensor t1) {
-		IMatrix aux1 = this.toMatrix(t1);
+		IMatrix aux1 = new IMatrix(t1.getTensor());
 		aux1.negate();
 		return this.toTensor(aux1);
 	}
@@ -606,8 +568,8 @@ public class Tensor implements Serializable {
 	 * @return the difference of tensors t1 and t2.
 	 */
 	public final Tensor sub(Tensor t1, Tensor t2) {
-		IMatrix aux1 = this.toMatrix(t1);
-		IMatrix aux2 = this.toMatrix(t2);
+		IMatrix aux1 = new IMatrix(t1.getTensor());
+		IMatrix aux2 = new IMatrix(t2.getTensor());
 		IMatrix aux3 = new IMatrix(this.getNumRow(t1), this.getNumCol(t1));
 		aux3.sub(aux1, aux2);
 		return this.toTensor(aux3);
@@ -619,8 +581,8 @@ public class Tensor implements Serializable {
 	 * @return The kronecker product.
 	 */
 	public Tensor kroneckerProduct(Tensor t2) {
-		IMatrix aux1 = this.toMatrix(this);
-		IMatrix aux2 = this.toMatrix(t2);
+		IMatrix aux1 = new IMatrix(this.tensor);
+		IMatrix aux2 = new IMatrix(t2.getTensor());
 		IMatrix aux3 = aux1.kroneckerProduct(aux2);
 		return this.toTensor(aux3);
 	}
@@ -704,8 +666,8 @@ public class Tensor implements Serializable {
 	 * @return the first order tensor.
 	 */
 	public Tensor ijDOTj(Tensor m2) {
-		IMatrix aux1 = this.toMatrix(this);
-		IMatrix aux2 = this.toMatrix(m2);
+		IMatrix aux1 = new IMatrix(this.tensor);
+		IMatrix aux2 = new IMatrix(m2.getTensor());
 		IMatrix aux3 = new IMatrix(3, 1);
 		aux3.mul(aux1, aux2);		
 		Tensor result = new Tensor(1);
@@ -1654,13 +1616,14 @@ public class Tensor implements Serializable {
 	 * @return the zero order tensor.
 	 */
 	public Tensor iDOTi(Tensor m2) {
-		IMatrix a = this.toMatrix(this);
+		IMatrix a = new IMatrix(this.tensor);
 		a.transpose();
-		IMatrix b = this.toMatrix(m2);
+		IMatrix b = new IMatrix(m2.getTensor());
 		IMatrix ab = new IMatrix(1, 1);
-		ab.setZero();
 		ab.mul(a, b);	
-		return this.toTensor(ab);
+		Tensor res = new Tensor(0);
+		res.setTensor(ab);
+		return res;
 	}
 	
 	/**

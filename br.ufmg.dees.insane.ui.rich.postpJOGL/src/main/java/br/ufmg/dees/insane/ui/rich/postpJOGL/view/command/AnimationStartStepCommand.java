@@ -183,8 +183,8 @@ class StartStaticEquilibriumPath extends Thread {
 	/** {@inheritDoc} */
 	public synchronized void run() {
 		while (((PostpViewStateJOGL) ((IViewJOGL) this.parent.getView()).getViewStateJOGL()).isAnimationActiveted()) {
-			int index = (int) GeneralInternalInterfacePostpJOGL.getCurrentStepField().getValue();
-			int cont = (int) GeneralInternalInterfacePostpJOGL.getCurrentStepField().getValue();
+			int index = (int) Integer.parseInt(GeneralInternalInterfacePostpJOGL.getCurrentStepField().getText() );
+			int cont = (int) Integer.parseInt(GeneralInternalInterfacePostpJOGL.getCurrentStepField().getText());
 			if (index == this.parent.getPostpModel().getModelList().size() - 1) {
 				cont = 0;
 				GeneralInternalInterfacePostpJOGL.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
@@ -194,7 +194,7 @@ class StartStaticEquilibriumPath extends Thread {
 				GeneralInternalInterfacePostpJOGL.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
 				this.parent.setStep((this.parent.getPostpModel().getModelList().get(cont)).getModel());
 			}
-			GeneralInternalInterfacePostpJOGL.getCurrentStepField().setValue(cont);
+			GeneralInternalInterfacePostpJOGL.getCurrentStepField().setText(""+cont);
 			((IViewJOGL) this.parent.getView()).getControllerJOGL().compose();
 			((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
 

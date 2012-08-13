@@ -55,7 +55,7 @@ public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 	private String path;
 	private int stepGap = 1;
 	private ArrayList<String> stepLoaded = new ArrayList<String>();
-	private int currentStep;
+	private String currentStep;
 	private boolean isAnimationActiveted = false;
 	private boolean isModelExist = false;
 	private boolean isDeformedOn = false;
@@ -72,7 +72,7 @@ public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 	 * The class constructor.
 	 */
 	public PostpViewStateJOGL() {
-		currentStep = 0;
+		currentStep = "0";
 		diagramViewState = new DiagramVisualizable();
 		influenceLineViewState = new InfluenceLineVisualizable();
 		nodalsPlotContoursViewState = new ContoursNodalResultsVisualizable();
@@ -259,7 +259,7 @@ public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 	 * The method returns the currentStep.
 	 * @return the currentStep
 	 */
-	public int getCurrentStep() {
+	public String getCurrentStep() {
 		return currentStep;
 	}
 
@@ -267,7 +267,7 @@ public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 	 * Set int to currentStep. 
 	 * @param currentStep the currentStep to set
 	 */
-	public void setCurrentStep(int currentStep) {
+	public void setCurrentStep(String currentStep) {
 		this.currentStep = currentStep;
 	}
 

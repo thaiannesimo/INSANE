@@ -121,8 +121,8 @@ public class BemWeaklySingularIntegrator {
 				IMatrix singKernel = fs.getKernelSingularPartFor1DWeaklyIntegration(key, materialvalues);				
 				
 				for (int i = 0; i < iNodesPerElem; i++) {
-					IMatrix scaledRegKernel = regKernel.scaleMatrix(shapeFunction.getElement(i) * jac * weight);					
-					IMatrix scaledSingKernel = singKernel.scaleMatrix(logShapeFunction.getElement(i) * logJac * logWeight);						
+					IMatrix scaledRegKernel = regKernel.scale2(shapeFunction.getElement(i) * jac * weight);					
+					IMatrix scaledSingKernel = singKernel.scale2(logShapeFunction.getElement(i) * logJac * logWeight);						
 					coefficients.add(scaledRegKernel, 0, i * numCol);
 					coefficients.add(scaledSingKernel, 0, i * numCol);
 				}
@@ -169,8 +169,8 @@ public class BemWeaklySingularIntegrator {
 				IMatrix singKernel = fs.getKernelSingularPartFor1DWeaklyIntegration(key, materialvalues);				
 				
 				for (int i = 0; i < iNodesPerElem; i++) {
-					IMatrix scaledRegKernel = regKernel.scaleMatrix(shapeFunction.getElement(i) * jac * weight);					
-					IMatrix scaledSingKernel = singKernel.scaleMatrix(logShapeFunction.getElement(i) * logJac * logWeight);						
+					IMatrix scaledRegKernel = regKernel.scale2(shapeFunction.getElement(i) * jac * weight);					
+					IMatrix scaledSingKernel = singKernel.scale2(logShapeFunction.getElement(i) * logJac * logWeight);						
 					coefficients.add(scaledRegKernel, 0, i * numCol);
 					coefficients.add(scaledSingKernel, 0, i * numCol);
 				}
@@ -223,8 +223,8 @@ public class BemWeaklySingularIntegrator {
 				IMatrix singKernel = fs.getKernelSingularPartFor1DWeaklyIntegration(key, materialvalues);
 
 				for (int i = 0; i < iNodesPerElem; i++) {
-					IMatrix scaledRegKernel = regKernel.scaleMatrix(shapeFunction.getElement(i) * jac * weight);
-					IMatrix scaledSingKernel = singKernel.scaleMatrix((logShapeFunction1.getElement(i) * logJac1 + logShapeFunction2.getElement(i) * logJac2) * logWeights * 0.5);						
+					IMatrix scaledRegKernel = regKernel.scale2(shapeFunction.getElement(i) * jac * weight);
+					IMatrix scaledSingKernel = singKernel.scale2((logShapeFunction1.getElement(i) * logJac1 + logShapeFunction2.getElement(i) * logJac2) * logWeights * 0.5);						
 					coefficients.add(scaledRegKernel, 0, i * numCol);
 					coefficients.add(scaledSingKernel, 0, i * numCol);
 				}
@@ -311,7 +311,7 @@ public class BemWeaklySingularIntegrator {
 					// compute fundamental solution
 					IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
 					for (int k = 0; k < iNodesPerElem; k++) {
-						IMatrix scaledKernel = kernel.scaleMatrix(shapeFunctionS.getElement(k) * jac * xsiWeight * etaWeight);
+						IMatrix scaledKernel = kernel.scale2(shapeFunctionS.getElement(k) * jac * xsiWeight * etaWeight);
 						coefficients.add(scaledKernel, 0, numCol * k);
 					}
 				}
@@ -398,7 +398,7 @@ public class BemWeaklySingularIntegrator {
 						// compute fundamental solution
 						IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
 						for (int k = 0; k < iNodesPerElem; k++) {
-							IMatrix scaledKernel = kernel.scaleMatrix(shapeFunctionS.getElement(k) * jac * xsiWeight * etaWeight * zetaWeight);
+							IMatrix scaledKernel = kernel.scale2(shapeFunctionS.getElement(k) * jac * xsiWeight * etaWeight * zetaWeight);
 							coefficients.add(scaledKernel, 0, numCol * k);
 						}	
 					}

@@ -9926,10 +9926,10 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						intDamageVar = elm.getExtrapolatedNodalPointDamageVariables();
 					}
 				} 
-//				else if (this.getSolution() instanceof GlobalLocal ){
-////					intVar = elm.getNodalPointInternalVariables();
-////					intDualVar = elm.getNodalPointDualInternalVariables();
-//				} 
+				else if (this.getSolution() instanceof GlobalLocal ){
+//					intVar = elm.getNodalPointInternalVariables();
+//					intDualVar = elm.getNodalPointDualInternalVariables();
+				} 
 				else {
 					intVar = elm.getNodalPointInternalVariables();
 					intDualVar = elm.getNodalPointDualInternalVariables();

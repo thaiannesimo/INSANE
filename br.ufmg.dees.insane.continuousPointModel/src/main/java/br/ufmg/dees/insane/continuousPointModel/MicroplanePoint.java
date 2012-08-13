@@ -70,45 +70,7 @@ public abstract class MicroplanePoint extends ContinuousPointModel implements Se
 	 * @return the matrix.
 	 */
 	public IMatrix toMatrix(Tensor t) {
-		IMatrix matrix = null;
-		switch (t.getOrder()) {
-		case 0:
-			matrix = new IMatrix(1, 1);
-			matrix.setElement(0, 0, t.getElement(0, 0));		
-			break;
-		case 1:
-			matrix = new IMatrix(3, 1);
-			matrix.setElement(0, 0, t.getElement(0, 0));
-			matrix.setElement(1, 0, t.getElement(1, 0));
-			matrix.setElement(2, 0, t.getElement(2, 0));
-			break;
-		case 2:
-			matrix = new IMatrix(3, 3);
-			for (int i = 0; i < 3; i++) {
-				for (int j = 0; j < 3; j++) {
-					matrix.setElement(i, j, t.getElement(i, j));
-				}
-			}
-			break;
-		case 3:
-			matrix = new IMatrix(3, 9);
-			for (int i = 0; i < 3; i++) {
-				for (int j = 0; j < 9; j++) {
-					matrix.setElement(i, j, t.getElement(i, j));
-				}
-			}
-			break;
-		case 4:
-			matrix = new IMatrix(9, 9);
-			for (int i = 0; i < 9; i++) {
-				for (int j = 0; j < 9; j++) {
-					matrix.setElement(i, j, t.getElement(i, j));
-				}
-			}
-			break;
-		default:
-			break;
-		}
+		IMatrix matrix = new IMatrix(t.getTensor());
 		return matrix;
 	}
 	

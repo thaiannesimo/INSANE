@@ -65,8 +65,8 @@ public class StepBackwardCommand implements Command {
 	/** {@inheritDoc} */
 
 	public void execute() {
-		int index = (int) GeneralInternalInterfacePostpJOGL.getCurrentStepField().getValue();
-		int cont = (int) GeneralInternalInterfacePostpJOGL.getCurrentStepField().getValue();
+		int index = (int) Integer.parseInt(GeneralInternalInterfacePostpJOGL.getCurrentStepField().getText());
+		int cont = (int) Integer.parseInt(GeneralInternalInterfacePostpJOGL.getCurrentStepField().getText());
 		if (index == 0) {
 			cont = this.parent.getPostpModel().getModelList().size() - 1;
 			GeneralInternalInterfacePostpJOGL.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
@@ -76,7 +76,7 @@ public class StepBackwardCommand implements Command {
 			GeneralInternalInterfacePostpJOGL.getCurrentStepField().setText((this.parent.getPostpModel().getModelList().get(cont)).getLabel());
 			this.parent.setStep((this.parent.getPostpModel().getModelList().get(cont)).getModel());
 		}
-		GeneralInternalInterfacePostpJOGL.getCurrentStepField().setValue(cont);
+		GeneralInternalInterfacePostpJOGL.getCurrentStepField().setText(""+cont);
 		((IViewJOGL) this.parent.getView()).getControllerJOGL().compose();
 		((IViewJOGL) this.parent.getView()).getDrawingAreaJOGL().display();
 	}

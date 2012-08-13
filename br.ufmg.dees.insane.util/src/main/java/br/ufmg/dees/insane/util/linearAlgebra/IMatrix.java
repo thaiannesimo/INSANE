@@ -1280,21 +1280,6 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 	}
-	
-	/**
-	 * Returns a IMatrix equal to this matrix  scaled by the scale factor s.
-	 * @param s the scalar value
-	 * @return A Matrix equal to this.scale.
-	 */
-	public final IMatrix scaleMatrix(double s) {
-		IMatrix m = new IMatrix(this.numRow, this.numCol);
-		for (int i = 0; i < this.getNumRow(); i++) {
-			for (int j = 0; j < this.getNumCol(); j++) {
-				m.setElement(i, j, this.matrix[i][j] * s);
-			}
-		}
-		return m;
-	}
 
 	/**
 	 * Scales this matrix by the scale factor s.
@@ -1302,13 +1287,13 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @return scaled matrix.
 	 */
 	public final IMatrix scale2(double s) {
-		IMatrix v = new IMatrix(this.getNumRow(), this.getNumCol());
+		IMatrix m = new IMatrix(this.getNumRow(), this.getNumCol());
 		for (int i = 0; i < this.getNumRow(); i++) {
 			for (int j = 0; j < this.getNumCol(); j++) {
-				v.setElement(i, j,  this.getElement(i, j) * s);
+				m.setElement(i, j,  this.getElement(i, j) * s);
 			}
 		}
-		return v;
+		return m;
 	}
 	
 	/**
