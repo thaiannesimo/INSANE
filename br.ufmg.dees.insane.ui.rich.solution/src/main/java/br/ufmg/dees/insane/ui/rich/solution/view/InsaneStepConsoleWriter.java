@@ -50,12 +50,9 @@ import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
-import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 
@@ -70,7 +67,6 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 	private JButton closeButton;
 	private JLabel jLabel1;
 	private JPanel jPanel1;
-	private JPanel jPanel2;
 	private JScrollPane textAreaScrollPane;
 	private JTextArea textArea;
 	private int cont;
@@ -112,21 +108,18 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 		this.setTitle(bundle.getString("swConsoleWriter"));
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
-		this.setSize(new Dimension(630, 365));
-		this.setMaximumSize(new Dimension(630, 365));
-		this.setMinimumSize(new Dimension(630, 365));
-		this.setPreferredSize(new Dimension(630, 365));
+		this.setSize(new Dimension(655, 340));
+		this.setMaximumSize(new Dimension(655, 340));
+		this.setMinimumSize(new Dimension(655, 340));
+		this.setPreferredSize(new Dimension(655, 340));
 		this.setResizable(false);
 		this.toFront();
 
-		jPanel2 = new JPanel();
 		jPanel1 = new JPanel();
 		textAreaScrollPane = new JScrollPane();
 		textArea = new JTextArea();
 		closeButton = new JButton();
 		jLabel1 = new JLabel();
-
-		jPanel2.setLayout(null);
 
 		getContentPane().setLayout(null);
 
@@ -146,12 +139,12 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 		jPanel1.add(textAreaScrollPane);
 
 		getContentPane().add(jPanel1);
-		jPanel1.setBounds(10, 30, 610, 250);
+		jPanel1.setBounds(10, 25, 635, 250);
 
 		closeButton.setText(bundle.getString("siClose"));
 		closeButton.setFont(new Font("Arial", 0, 14));
 		getContentPane().add(closeButton);
-		closeButton.setBounds(280, 290, 70, 23);
+		closeButton.setBounds(280, 280, 70, 23);
 		closeButton.addActionListener(new ActionListener() {
 			@SuppressWarnings("deprecation")
 			public void actionPerformed(ActionEvent event) {
@@ -164,7 +157,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 		jLabel1.setForeground(new Color(51, 51, 51));
 		jLabel1.setText(bundle.getString("swStepWriter"));
 		getContentPane().add(jLabel1);
-		jLabel1.setBounds(420, 10, 190, 14);
+		jLabel1.setBounds(420, 5, 190, 14);
 
 	}
 
@@ -204,14 +197,14 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 			}
 
 			s += bundle.getString("swStep") + "-" + nbStep;
-			s += "\t" + bundle.getString("swLoadFactor") + "=" + String.valueOf(fmt.format(((StaticEquilibriumPath) arg).getStep().getLoadFactorTotal()));
-			s += "\t" + bundle.getString("swIteration") + "-" + String.valueOf(fmt2.format(((StaticEquilibriumPath) arg).getStep().getCurrentIteration()));
-			s += "\t" + bundle.getString("swError") + "=" + String.valueOf(fmt.format(((StaticEquilibriumPath) arg).getStep().getCurrentError()));
+			s += "     " + bundle.getString("swLoadFactor") + "=" + String.valueOf(fmt.format(((StaticEquilibriumPath) arg).getStep().getLoadFactorTotal()));
+			s += "     " + bundle.getString("swIteration") + "-" + String.valueOf(fmt2.format(((StaticEquilibriumPath) arg).getStep().getCurrentIteration()));
+			s += "     " + bundle.getString("swError") + "=" + String.valueOf(fmt.format(((StaticEquilibriumPath) arg).getStep().getCurrentError()));
 			s += "\n";
 
 			if (((StaticEquilibriumPath) arg).getStep().getConvergence()) {
 				s += "*** " + bundle.getString("swConvergence") + " ***\n";
-				s += bundle.getString("gmFile") + " \"" + "-STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
+				s += bundle.getString("gmFile") + " \"" + "STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
 				
 				//s += bundle.getString("gmFile") + " \"" + PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
 			}
@@ -236,7 +229,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 			}
 			
 			if (((DynamicEquilibriumPath) arg).getCurrentStep() == 0) {
-				s += bundle.getString("gmFile") + " \"" + "-STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
+				s += bundle.getString("gmFile") + " \"" + "STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
 				
 				//s += bundle.getString("gmFile") + " \"" + PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
 			}
@@ -276,7 +269,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 			s += bundle.getString("swLoadComb") + " " + bundle.getString("swNo") + " " + nbLc;
 			s += "\t" + bundle.getString("swStep") + "-" + nbStep;
 			s += "\n";
-			s += bundle.getString("gmFile") + " \"" +  "-STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
+			s += bundle.getString("gmFile") + " \"" +  "STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
 			//s += bundle.getString("gmFile") + " \"" + PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
 
 			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight() + 50);
@@ -290,7 +283,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 				s += bundle.getString("swSolvingFor") + " " + ((ModalVibration) arg).getNumberOfModes() + " " + bundle.getString("swVibrationModes") + "\n";
 			}
 
-			s += bundle.getString("gmFile") + "\"" +  "-MODE-" + fmt2.format(((ModalVibration) arg).getCurrentMode()) + "\" " + bundle.getString("swSuccessSaved") + "\n";
+			s += bundle.getString("gmFile") + "\"" +  "MODE-" + fmt2.format(((ModalVibration) arg).getCurrentMode()) + "\" " + bundle.getString("swSuccessSaved") + "\n";
 
 			//s += bundle.getString("gmFile") + "\"" + PersistenceAsXML.getFileName() + "-MODE-" + fmt2.format(((ModalVibration) arg).getCurrentMode()) + "\" " + bundle.getString("swSuccessSaved") + "\n";
 

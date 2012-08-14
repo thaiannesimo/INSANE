@@ -133,6 +133,8 @@ public abstract class MicroplaneDegenerationLeukart extends MicroplaneDegenerati
 		this.iterationFirst = 1;
 		this.getRepresentation().setConstitutiveVariables(new HashMap<Object, Object>(2));
 		this.getRepresentation().setPreviousVariables(new HashMap<Object, Object>(2));
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables()));
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MaterialPoint mp = mps.next();

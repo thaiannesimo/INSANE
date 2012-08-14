@@ -216,6 +216,8 @@ public abstract class MicroplaneDegenerationMicropolar extends MicroplaneDegener
 		this.getRepresentation().setPreviousVariables(new HashMap<Object, Object>(2));
 		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationMicropolar.EU_SECANT, new Tensor(4));
 		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationMicropolar.EPHI_SECANT, new Tensor(4));
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
+		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables()));
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MaterialPoint mp = mps.next();

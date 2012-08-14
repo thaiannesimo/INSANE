@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.analysisModel.PolarPlaneStrainMicroplane;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStressMicroplane;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointMicropolar;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.PolarMicroplaneDamage;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -165,6 +166,8 @@ public abstract class MicroplaneConstModelMicropolar extends MicroplaneConstMode
 		cv.put(MicroplaneConstModelMicropolar.DMIC_CURVATURE, new Double(0.0));
 		cv.put(MicroplaneConstModelMicropolar.EU_SECANT, new Tensor(4));
 		cv.put(MicroplaneConstModelMicropolar.EPHI_SECANT, new Tensor(4));
+		cv.put(Degeneration.IVAR, cv.get(MicroplaneConstModelMicropolar.STRESS));
+		cv.put(Degeneration.DIVAR, cv.get(MicroplaneConstModelMicropolar.STRAINS));
 		}
 
 	/** {@inheritDoc} */
