@@ -7366,8 +7366,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 				// Creating element "FinalLoadFactor"
 				OMElement elmFinalLoadFactor = fac.createOMElement("FinalLoadFactor", "http://www.dees.ufmg.br", null);
-				fmt.applyPattern("0.000E00");
-				elmFinalLoadFactor.addChild(fac.createOMText(String.valueOf(fmt.format(((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal()))));
+				elmFinalLoadFactor.addChild(fac.createOMText(String.valueOf((((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal()))));
 				elmSolution.addChild(elmFinalLoadFactor);
 
 			} else if (solution instanceof DynamicEquilibriumPath) {
@@ -8589,7 +8588,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 						// Creating elements "Area"
 						OMElement elmPointArea = fac.createOMElement("Area", "http://www.dees.ufmg.br", null);
-						fmt.applyPattern("0.000E00");
 						elmPointArea.addChild(fac.createOMText(String.valueOf(fmt.format(degenerationPoint.getVolume().getDy())) + " " + String.valueOf(fmt.format(degenerationPoint.getVolume().getDz()))));
 						elmDegenerationPoint.addChild(elmPointArea);
 
@@ -8644,7 +8642,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							elmVertex.addAttribute("label", "" + l, null);
 
 							OMElement elmCoord = fac.createOMElement("Coord", "http://www.dees.ufmg.br", null);
-							fmt.applyPattern("###0.000");
+							fmt.applyPattern("###0.000000000000");
 							elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getX()))));
 							elmCoord.addChild(fac.createOMText(" "));
 							elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(p.getY()))));
@@ -8698,7 +8696,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					// Creating elements "Area"
 					if (((PrescribedDegeneration) dg).getArea() != 0) {
 						OMElement elmArea = fac.createOMElement("Area", "http://www.dees.ufmg.br", null);
-						fmt.applyPattern("##0.000");
+						fmt.applyPattern("##0.0000000000");
 						elmArea.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getArea()))));
 						elmDegeneration.addChild(elmArea);
 					}
@@ -8706,7 +8704,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					// Creating elements "Ix"
 					if (((PrescribedDegeneration) dg).getIx() != 0) {
 						OMElement elmIx = fac.createOMElement("Ix", "http://www.dees.ufmg.br", null);
-						fmt.applyPattern("0.000E00");
+						fmt.applyPattern("0.00000E00");
 						elmIx.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getIx()))));
 						elmDegeneration.addChild(elmIx);
 					}
@@ -8714,7 +8712,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					// Creating elements "Iy"
 					if (((PrescribedDegeneration) dg).getIy() != 0) {
 						OMElement elmIy = fac.createOMElement("Iy", "http://www.dees.ufmg.br", null);
-						fmt.applyPattern("0.000E00");
+						fmt.applyPattern("0.00000E00");
 						elmIy.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getIy()))));
 						elmDegeneration.addChild(elmIy);
 					}
@@ -8722,7 +8720,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					// Creating elements "Iz"
 					if (((PrescribedDegeneration) dg).getIz() != 0) {
 						OMElement elmIz = fac.createOMElement("Iz", "http://www.dees.ufmg.br", null);
-						fmt.applyPattern("0.000E00");
+						fmt.applyPattern("0.00000E00");
 						elmIz.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getIz()))));
 						elmDegeneration.addChild(elmIz);
 					}
@@ -8730,7 +8728,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					// Creating elements "Height"
 					if (((PrescribedDegeneration) dg).getHeight() != 0) {
 						OMElement elmHeight = fac.createOMElement("Height", "http://www.dees.ufmg.br", null);
-						fmt.applyPattern("##0.000");
+						fmt.applyPattern("##0.0000000");
 						elmHeight.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getHeight()))));
 						elmDegeneration.addChild(elmHeight);
 					}
@@ -8743,7 +8741,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					// Creating elements "Thickness"
 					if (((PrescribedDegeneration) dg).getHeight() != 0) {
 						OMElement elmThickness = fac.createOMElement("Thickness", "http://www.dees.ufmg.br", null);
-						fmt.applyPattern("##0.000");
+						fmt.applyPattern("##0.0000000");
 						elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getThickness()))));
 						elmDegeneration.addChild(elmThickness);
 					}
@@ -8983,12 +8981,11 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 				// Creating elements "Coord"
 				OMElement elmCoord = fac.createOMElement("Coord", "http://www.dees.ufmg.br", null);
-				fmt.applyPattern("###0.000");
-				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().getX()))));
+				elmCoord.addChild(fac.createOMText(String.valueOf(node.getPoint().getX())));
 				elmCoord.addChild(fac.createOMText(" "));
-				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().getY()))));
+				elmCoord.addChild(fac.createOMText(String.valueOf(node.getPoint().getY())));
 				elmCoord.addChild(fac.createOMText(" "));
-				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().getZ()))));
+				elmCoord.addChild(fac.createOMText(String.valueOf(node.getPoint().getZ())));
 				elmNode.addChild(elmCoord);
 
 				// Creating element "NodeValues"
@@ -9010,7 +9007,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				// Creating element "Stiffness"
 				if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
 					OMElement elmMySpring = fac.createOMElement(this.getModel().getProblemDriver().getCoefficientCLabel(), "http://www.dees.ufmg.br", null);
-					fmt.applyPattern("0.000E00");
+					fmt.applyPattern("0.00000E00");
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 						elmMySpring.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i)))));
 						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
@@ -9023,7 +9020,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				// Creating element "Mass"
 				if (node.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
 					OMElement elmMyMass = fac.createOMElement(this.getModel().getProblemDriver().getCoefficientALabel(), "http://www.dees.ufmg.br", null);
-					fmt.applyPattern("0.000E00");
+					fmt.applyPattern("0.00000E00");
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 						elmMyMass.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.COEFFICIENTS_A).getDoublePointValue(i)))));
 						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
@@ -9036,7 +9033,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				// Creating element "Damping"
 				if (node.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
 					OMElement elmMyDamping = fac.createOMElement(this.getModel().getProblemDriver().getCoefficientBLabel(), "http://www.dees.ufmg.br", null);
-					fmt.applyPattern("0.000E00");
+					fmt.applyPattern("0.00000E00");
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 						elmMyDamping.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.COEFFICIENTS_B).getDoublePointValue(i)))));
 						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
@@ -9049,7 +9046,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				// Creating elements "PreDisplacement"
 				if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
 					OMElement elmPreDisplacements = fac.createOMElement("Pre" + this.getModel().getProblemDriver().getStateVariableLabel(), "http://www.dees.ufmg.br", null);
-					fmt.applyPattern("0.000E00");
+					fmt.applyPattern("0.00000E00");
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 						elmPreDisplacements.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i)))));
 						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
@@ -9062,7 +9059,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				// Creating elements "PreVelocities"
 				if (node.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
 					OMElement elmPreVelocities = fac.createOMElement("Pre" + this.getModel().getProblemDriver().getDerivedStateVariableLabel(), "http://www.dees.ufmg.br", null);
-					fmt.applyPattern("0.000E00");
+					fmt.applyPattern("0.00000E00");
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 						elmPreVelocities.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.PRE_DERIVED_STATE_VARIABLE).getDoublePointValue(i)))));
 						if (i != node.getNumberOfDegreesOfFreedom() - 1) {

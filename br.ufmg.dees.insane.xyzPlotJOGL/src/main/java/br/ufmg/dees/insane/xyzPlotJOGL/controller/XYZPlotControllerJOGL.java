@@ -29,10 +29,10 @@ import java.awt.Color;
 import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import java.text.NumberFormat;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
@@ -614,10 +614,12 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 	public void drawData(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
 
-		NumberFormat f = NumberFormat.getInstance(Locale.UK);
-		f.setMaximumFractionDigits(4);
-		f.setMinimumFractionDigits(4);
-
+		DecimalFormat fmt = new DecimalFormat();
+		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+		fsym.setDecimalSeparator('.');
+		fmt.setDecimalFormatSymbols(fsym);
+		fmt.applyPattern("0.00000E00");
+		
 		double xGridInc = Math.abs(xMax - xMin) / 20;
 		double yGridInc = Math.abs(yMax - yMin) / 20;
 		// double zGridInc = Math.abs(zMax - zMin) / 20;
@@ -628,24 +630,24 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 		int cont = 0;
 		for (double xmn = this.xMin; (xmn + xGridInc * cont) < (this.xMax + dx / 2.0); xmn = xmn + xGridInc) {
 			double xi = xmn + xGridInc * cont;
-			double yi = this.yMin - 4 * dy;
+			double yi = this.yMin - 5.0 * dy;
 			IPoint3d position = toView(new IPoint3d(xi - 3 * dx, yi, 0.0));
 
 			gl.glLoadIdentity();
 			gl.glRasterPos3d(position.getX(), position.getY(), position.getZ());
-			String o = f.format((xmn + xGridInc * cont));
+			String o = fmt.format((xmn + xGridInc * cont));
 			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, o);
 			cont++;
 		}
 
 		cont = 0;
 		for (double ymn = this.yMin; (ymn + yGridInc * cont) < (this.yMax + dy / 2.0); ymn = ymn + yGridInc) {
-			double xi = this.xMin - 4.5 * dx;
+			double xi = this.xMin - 12.5 * dx;
 			double yi = ymn + yGridInc * cont;
 			IPoint3d position = toView(new IPoint3d(xi - 2 * dx, yi - dy / 1.5, 0.0));
 
 			gl.glRasterPos3d(position.getX(), position.getY(), position.getZ());
-			String o = f.format((ymn + yGridInc * cont));
+			String o = fmt.format((ymn + yGridInc * cont));
 			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, o);
 			cont++;
 		}

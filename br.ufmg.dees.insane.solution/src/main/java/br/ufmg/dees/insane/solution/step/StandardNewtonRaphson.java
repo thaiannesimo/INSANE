@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 /** 
  * A class defining a Standard Newton-Rapson.
  * @author Jamile Fuina, Roque Pitangueira, Samuel Penna
- * @since March 2005, last modified November 2007
+ * @since March 2005, last modified August 2012
  */
 public class StandardNewtonRaphson extends Observable implements Step, Cloneable, Serializable {
 
@@ -129,7 +129,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	/** {@inheritDoc} */
 	public void setConvergence() {
 		Convergence conv = new Convergence(tolerance);
-
 		if (convType == FORCE) {
 			convResult = conv.checkConvergence(q, r);
 		} else if (convType == DISPLACEMENT) {
@@ -137,7 +136,6 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		} else if (convType == BOTH) {
 			convResult = conv.checkConvergence(q, r) && conv.checkConvergence(dx, x);
 		}
-
 		this.currentError = conv.getError();
 	}
 
@@ -552,10 +550,16 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.equilibriumType = eqlType;
 	}
 
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.solution.step.Step#getSolverAdapter()
+	 */
 	public SolverAdapter getSolverAdapter() {
 		return solverAdapter;
 	}
 
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.solution.step.Step#setSolverAdapter(br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter)
+	 */
 	public void setSolverAdapter(SolverAdapter solverAdapter) {
 		this.solverAdapter = solverAdapter;
 	}

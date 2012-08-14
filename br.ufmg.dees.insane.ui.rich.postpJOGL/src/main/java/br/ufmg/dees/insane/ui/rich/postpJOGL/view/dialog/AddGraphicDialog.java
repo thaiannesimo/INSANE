@@ -35,8 +35,6 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.geom.Rectangle2D;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
@@ -111,8 +109,6 @@ public class AddGraphicDialog extends JDialog {
 	private int ini;
 	private int fin;
 	private final String[] stepLabels;
-	private DecimalFormat fmt = new DecimalFormat();
-	private DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 	/**
 	 * The constructor of this class.
 	 * @param parent The parent interface.
@@ -127,9 +123,6 @@ public class AddGraphicDialog extends JDialog {
 		this.fin = this.intFrame.getPostpModel().getModelList().size() - 1;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		this.setTitle(bundle.getString("dlgAddGraphicTitle"));
-		
-		fsym.setDecimalSeparator('.');
-		fmt.setDecimalFormatSymbols(fsym);
 	}
 
 	/**
@@ -453,8 +446,7 @@ public class AddGraphicDialog extends JDialog {
 					// Check if pointModel contains the respective value
 					if (pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
 						if ((pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-							fmt.applyPattern("0.000E00");
-							double n = Double.parseDouble(fmt.format(((Double) pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem()))));
+							double n = (Double)(pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
 							seqPoint.setX(n);
 						} else {
 							seqPoint.setX(0.0);
@@ -462,8 +454,7 @@ public class AddGraphicDialog extends JDialog {
 					}
 					if (pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
 						if ((pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-							fmt.applyPattern("0.000E00");
-							double n = Double.parseDouble(fmt.format(((Double) pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem()))));
+							double n = (Double)(pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem())) ;
 							seqPoint.setY(n);
 						} else {
 							seqPoint.setY(0.0);
@@ -471,21 +462,16 @@ public class AddGraphicDialog extends JDialog {
 					}
 
 					if (step.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
-
 						if ((step.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-							fmt.applyPattern("0.000E00");
-							double n = Double.parseDouble(fmt.format(((Double) step.getValue((String) this.xAxisValuesCombo.getSelectedItem()))));
+							double n = ((Double) step.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
 							seqPoint.setX(n);
 						} else {
 							seqPoint.setX(0.0);
 						}
 					}
 					if (step.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
-
 						if ((step.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-							fmt.applyPattern("0.000E00");
-							double a = ((Double) step.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
-							double n = Double.parseDouble(fmt.format(a));
+							double n = ((Double) step.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
 							seqPoint.setY(n);
 						} else {
 							seqPoint.setY(0.0);
@@ -538,9 +524,6 @@ public class AddGraphicDialog extends JDialog {
 								}
 							}
 							pointList.add(seqPoint);
-							
-							
-							
 							
 						}
 					}
