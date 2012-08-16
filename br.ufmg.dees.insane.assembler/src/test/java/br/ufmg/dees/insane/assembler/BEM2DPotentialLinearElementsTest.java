@@ -206,12 +206,10 @@ public class BEM2DPotentialLinearElementsTest extends TestCase {
 		//System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
 		//System.out.println("------------------\n");
 		
-		srProblemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
-		model.setProblemDriver(srProblemDriver);
-		eAssembler.init();
-		eAssembler.setLoading(loadCase);
+		HashMap<String, IVector> initialFieldStress = new HashMap<String, IVector>();
 
-		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, srProblemDriver, loadCase);
+		srProblemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
+		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, srProblemDriver, loadCase, initialFieldStress);
 		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
 		IVector eSRInternalNodesSolution = eAssembler.evaluateInternalDisplacements();
 

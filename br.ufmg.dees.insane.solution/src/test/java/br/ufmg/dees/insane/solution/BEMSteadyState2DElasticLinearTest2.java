@@ -392,7 +392,7 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 
 		vResidualDualInternalVariables.setElement(0, -400.0);
 		vResidualDualInternalVariables.setElement(1, 190.0);
-		vResidualDualInternalVariables.setElement(2, 230.0);
+		vResidualDualInternalVariables.setElement(2, 230.0 / 2);
 		
 		((BemNode) model.getNode("N10")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
 

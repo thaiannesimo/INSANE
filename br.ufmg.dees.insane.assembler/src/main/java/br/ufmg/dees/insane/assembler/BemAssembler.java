@@ -556,7 +556,7 @@ public class BemAssembler implements Assembler {
 		//long endTime;
 		//float seconds;		
 		//startTime = System.currentTimeMillis();
-		
+
 		int iDIV = bemModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
 		int nNodes = bemModel.getNumberOfNodes();		
 		IVector globalVector = new IVector(iDIV * nNodes);		
@@ -808,6 +808,98 @@ public class BemAssembler implements Assembler {
 		nodalValue.add(recovered);
 		nodalValue.add(classic);			
 		nodalValue.add(selfreg);
+
+		return nodalValue;
+
+	}
+
+	/** Evaluate the requested variable at all nodes.
+	 * @return A vector with the requested variable evaluated.*/
+	public IVector evaluateSecondBIEviaLocalRecovery() {
+
+		//long startTime;
+		//long endTime;
+		//float seconds;		
+		//startTime = System.currentTimeMillis();
+
+		int iDIV = bemModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
+		int nNodes = bemModel.getNumberOfNodes();		
+		IVector globalVector = new IVector(iDIV * nNodes);		
+
+		ListIterator<Node> nodeslist = bemModel.getNodesList().listIterator();
+		while (nodeslist.hasNext()) {
+
+			BemNode ccp = (BemNode) nodeslist.next();
+			
+			//long startTimeCP;
+			//long endTimeCP;
+			//float secondsCP;			
+			//startTimeCP = System.currentTimeMillis();
+
+			IVector localVector = new IVector(iDIV);
+
+			if (!ccp.isInternal()) { localVector = evaluateSecondBIEforBoundaryNodeviaLocalRecovery(ccp); }
+			if (ccp.isInternal()) {	localVector = evaluateSecondBIEForGivenNode(ccp); }
+			for (int j = 0; j < iDIV; j++) {
+				int tempRow = ccp.getNodeValues(Node.DIVEQUATIONS).getIntPointValue(j) - 1;
+				double ds = localVector.getElement(j);
+				globalVector.setElement(tempRow, ds);		
+			}
+
+			//endTimeCP = System.currentTimeMillis();
+			//secondsCP = (endTimeCP - startTimeCP) / 1000F;			
+			//System.out.print("CP: " + ccp.getLabel() + " [" + Float.toString(secondsCP) + " seconds]\n");
+		}
+
+
+		//endTime = System.currentTimeMillis();
+		//seconds = (endTime - startTime) / 1000F;
+		//System.out.println(variable + " evaluated in " + Float.toString(seconds) + " seconds.\n");
+
+		return globalVector;
+
+	}
+
+	/** Evaluate the requested variable at given node.
+	 * @param ccp A node.
+	 * @return A vector with the requested variable evaluated.*/
+	public IVector evaluateSecondBIEforBoundaryNodeviaLocalRecovery(BemNode ccp) {
+
+		BemAnalysisModel am = (BemAnalysisModel) bemModel.getGlobalAnalysisModel();		
+		int iDoF = am.getDOFLabels().getSize();		
+		int iDIV = am.getNumberOfDualInternalVariables();
+
+		IVector nodalValue = new IVector(iDIV);
+
+		ArrayList<BemBoundaryElement> nbnElements = getBoundaryNodeElements(ccp);
+
+		HashMap<String, IMatrix> nodalDisplacementGradient = new HashMap<String, IMatrix>();
+		IMatrix mUkm = new IMatrix(iDoF, iDoF);		
+		for (int i = 0; i < nbnElements.size(); i++) {
+
+			BemBoundaryElement be = nbnElements.get(i);
+			String eLabel = be.getLabel();
+
+			nodalDisplacementGradient.put(eLabel, be.getDisplacementGradient(ccp));
+			mUkm.add(nodalDisplacementGradient.get(eLabel));
+
+		}
+
+		mUkm.scale(1.0 / nbnElements.size());
+		nodalDisplacementGradient.put("AVERAGE", mUkm);
+
+		IVector recovered  = new IVector(iDIV);
+
+		IMatrix mTikm = ((BemProblemDriver) bemModel.getProblemDriver()).getDisplacementGradientReducedSecondBIEVariableRelationMatrix(ccp, am);
+		for (int i = 0; i < iDIV; i++) {
+			for (int k = 0; k < iDoF; k++) {
+				for (int m = 0; m < iDoF; m++) {
+					recovered.addElement(i, mTikm.getElement(iDoF * i + k, m) * mUkm.getElement(k, m));
+				}
+			}
+		}
+
+		nodalValue.add(recovered);
 
 		return nodalValue;
 
@@ -1256,7 +1348,7 @@ public class BemAssembler implements Assembler {
 				ArrayList<BemBoundaryElement> nbnElements = this.getBoundaryNodeElements(ccp);
 				int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 				ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
-				
+
 				diagonalTerms.contributionForBoundaryDiagonalClassicalFreeTerm(mCuu, mCup, ccp, nbnElements);
 
 				ListIterator<Element> elementslist = bemModel.getElementsList().listIterator();

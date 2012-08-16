@@ -183,41 +183,43 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 	/** Get the matrix which relates the displacement gradient to the reduced stress vector.
 	 * @param matValues A map containing the material properties values.
 	 * @return The correspondent matrix. */ 
-	public abstract IMatrix getDisplacementGradientReducedStressRelationMatrix(HashMap<String, Double> matValues);
+	public IMatrix getDisplacementGradientReducedStressRelationMatrix(HashMap<String, Double> matValues) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 	
 	/** Get the matrix which relates the displacement gradient to the stress tensor.
 	 * @param matValues A map containing the material properties values.
 	 * @return The correspondent matrix. */ 
-	public abstract IMatrix getDisplacementGradientExpandedStressRelationMatrix(HashMap<String, Double> matValues);
+	public IMatrix getDisplacementGradientExpandedStressRelationMatrix(HashMap<String, Double> matValues) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 	
 	/** Get the matrix which relates the displacement gradient to the reduced strain vector.
 	 * @return The correspondent matrix. */ 
-	public abstract IMatrix getDisplacementGradientReducedStrainRelationMatrix();
+	public IMatrix getDisplacementGradientReducedStrainRelationMatrix() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 	
 	/** Get the matrix which relates the displacement gradient to the strain tensor.
 	 * @return The correspondent matrix. */ 
-	public abstract IMatrix getDisplacementGradientExpandedStrainRelationMatrix();
+	public IMatrix getDisplacementGradientExpandedStrainRelationMatrix() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 	
-	/** 
-	 * Returns the stress recovery terms relative to prescribed initial stresses.
+	/** Returns the stress recovery terms relative to prescribed initial stresses.
 	 * (YET TO FIND A BETTER WAY)
 	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
 	 * @param matValues A map containing the material properties values.
-	 * @return The matrix containing the stress recovery terms coefficients.
-	 */
-	
+	 * @return The matrix containing the stress recovery terms coefficients. */	
 	public IMatrix getStressRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
-	/** 
-	 * Returns the strain recovery terms relative to prescribed initial stresses.
+	/** Returns the strain recovery terms relative to prescribed initial stresses.
 	 * (YET TO FIND A BETTER WAY)
 	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
 	 * @param matValues A map containing the material properties values.
-	 * @return The matrix containing the stress recovery terms coefficients.
-	 */
-	
+	 * @return The matrix containing the stress recovery terms coefficients. */	
 	public IMatrix getStrainRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}

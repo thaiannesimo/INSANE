@@ -198,11 +198,11 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		
 		double e11 = 0.802056088029510e-006;
 		double e12 = -0.397006106569008e-006;
-		double e13 = -0.011279664439489e-006;
+		double e13 = 2 * (-0.011279664439489e-006);
 		
 		double e21 = -0.004493197649124e-006;
 		double e22 = -0.000091038196023e-006;
-		double e23 = 0.202626709122520e-006;
+		double e23 = 2 * (0.202626709122520e-006);
 		
 		System.out.print("2D - Plane Strain - Eijk Test:");
 		
@@ -236,11 +236,11 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		
 		double r11 = 0.017207356408108;
 		double r12 = -0.008517391331960;
-		double r13 = -0.000241994555083;
+		double r13 = 2 * (-0.000241994555083);
 		
 		double r21 = -0.000096397314994;
 		double r22 = -0.000001953138576;
-		double r23 = 0.004347164810181;
+		double r23 = 2 * (0.004347164810181);
 		
 		System.out.print("2D - Plane Strain - Rijk Test:");
 		
@@ -354,15 +354,15 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		
 		double w11 = -0.001727736988267;
 		double w12 = 0.001025413693312;
-		double w13 = 0.000046754988222;
+		double w13 = 2 * (0.000046754988222);
 		
 		double w21 = 0.000350632488355;		
 		double w22 = 0.000351690806601;
-		double w23 = -0.000015579672410;
+		double w23 = 2 * (-0.000015579672410);
 		
 		double w31 = 0.000039117035848;
 		double w32 = -0.000023217624784;
-		double w33 = 0.000688023090833;
+		double w33 = 2 * (0.000688023090833);
 		
 		System.out.print("2D - Plane Strain - Wijkl Test:");
 		
@@ -411,7 +411,7 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		
 		double f31 = 0.0;
 		double f32 = 0.0;
-		double f33 = -0.165562913907285;
+		double f33 = 2 * (-0.165562913907285);
 		
 		System.out.print("2D - Plane Strain - Fijkl Test:");
 		
@@ -452,15 +452,15 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		
 		double v11 = -37.066966488128742;
 		double v12 = 21.999283030097324;
-		double v13 = 1.003084146109332;
+		double v13 = 2 * (1.003084146109332);
 		
 		double v21 = 7.522489119439689;		
 		double v22 = 7.545194338591723;
-		double v23 = -0.334247167847681;
+		double v23 = 2 * (-0.334247167847681);
 		
 		double v31 = 0.839219086435228;
 		double v32 = -0.498112227521786;
-		double v33 = 14.760886074768504;
+		double v33 = 2 * (14.760886074768504);
 		
 		System.out.print("2D - Plane Strain - Vijkl Test:");
 		
@@ -509,7 +509,7 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		
 		double h31 = 0.0;
 		double h32 = 0.0;
-		double h33 = -3.551996063725099e+003;
+		double h33 = 2 * (-3.551996063725099e+003);
 		
 		System.out.print("2D - Plane Strain - Hijkl Test:");
 		
@@ -630,15 +630,15 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		
 		double we11 = -0.648057584642299e-007;
 		double we12 = 0.320696041634709e-007;
-		double we13 = 0.018232932475789e-007;
+		double we13 = 2 * (0.018232932475789e-007);
 		
 		double we21 = 0.320696041634709e-007;		
 		double we22 = 0.006665501372880e-007;
-		double we23 = -0.010822021039045e-007;
+		double we23 = 2 * (-0.010822021039045e-007);
 		
 		double we31 = 0.018232932475789e-007;
 		double we32 = -0.010822021039045e-007;
-		double we33 = 0.320696041634709e-007;
+		double we33 = 2 * (0.320696041634709e-007);
 		
 		System.out.print("2D - Plane Strain - Weijkl Test:");
 		
@@ -687,7 +687,7 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		
 		double fe31 = 0.0;
 		double fe32 = 0.0;
-		double fe33 = 0.155885247333587e-004;
+		double fe33 = 2 * (0.155885247333587e-004);
 		
 		System.out.print("2D - Plane Strain - Feijkl Test:");
 		
@@ -728,15 +728,15 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		
 		double ve11 = -0.001390346385789;
 		double ve12 = 0.000688023090833;
-		double ve13 = 0.000039117035848;
+		double ve13 = 2 * (0.000039117035848);
 		
 		double ve21 = 0.000688023090833;		
 		double ve22 = 0.000014300204122;
-		double ve23 = -0.000023217624784;
+		double ve23 = 2 * (-0.000023217624784);
 		
 		double ve31 = 0.000039117035848;
 		double ve32 = -0.000023217624784;
-		double ve33 = 0.000688023090833;
+		double ve33 = 2 * (0.000688023090833);
 		
 		System.out.print("2D - Plane Strain - Veijkl Test:");
 		
@@ -785,7 +785,7 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		
 		double he31 = 0.0;
 		double he32 = 0.0;
-		double he33 = 0.334437086092715;
+		double he33 = 2 * (0.334437086092715);
 		
 		System.out.print("2D - Plane Strain - Heijkl Test:");
 		
@@ -852,10 +852,6 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 				stress.addElement(i, residualStress.getElement(j) * mWijkl.getElement(i, j));
 				strain.addElement(i, residualStress.getElement(j) * mWeijkl.getElement(i, j));				
 			}
-			for (int k = 2; k < iDIV; k++) {
-				stress.addElement(i, residualStress.getElement(k) * mWijkl.getElement(i, k));
-				strain.addElement(i, residualStress.getElement(k) * mWeijkl.getElement(i, k));				
-			}
 		}
 		System.out.print("2D Plane Stress - Wijkl-Weijkl:");
 		checkPlaneStrainElasticStressStrainRelation(stress, strain);
@@ -869,11 +865,8 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 				stress.addElement(i, residualStress.getElement(j) * mFijkl.getElement(i, j));
 				strain.addElement(i, residualStress.getElement(j) * mFeijkl.getElement(i, j));				
 			}
-			for (int k = 2; k < iDIV; k++) {
-				stress.addElement(i, residualStress.getElement(k) * mFijkl.getElement(i, k));
-				strain.addElement(i, residualStress.getElement(k) * mFeijkl.getElement(i, k));				
-			}
 			stress.addElement(i, residualStress.getElement(i));
+			//strain.addElement(i, -residualStrain.getElement(i));
 		}
 		System.out.print("2D Plane Stress - Fijkl-Feijkl:");
 		checkPlaneStrainElasticStressStrainRelation(stress, strain);
@@ -886,10 +879,6 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 			for (int j = 0; j < iDIV; j++) {
 				stress.addElement(i, residualStrain.getElement(j) * mVijkl.getElement(i, j));
 				strain.addElement(i, residualStrain.getElement(j) * mVeijkl.getElement(i, j));				
-			}
-			for (int k = 2; k < iDIV; k++) {
-				stress.addElement(i, residualStrain.getElement(k) * mVijkl.getElement(i, k));
-				strain.addElement(i, residualStrain.getElement(k) * mVeijkl.getElement(i, k));				
 			}
 		}
 		System.out.print("2D Plane Stress - Vijkl-Veijkl:");
@@ -904,11 +893,8 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 				stress.addElement(i, residualStrain.getElement(j) * mHijkl.getElement(i, j));
 				strain.addElement(i, residualStrain.getElement(j) * mHeijkl.getElement(i, j));				
 			}
-			for (int k = 2; k < iDIV; k++) {
-				stress.addElement(i, residualStrain.getElement(k) * mHijkl.getElement(i, k));
-				strain.addElement(i, residualStrain.getElement(k) * mHeijkl.getElement(i, k));				
-			}
-			stress.addElement(i, residualStress.getElement(i));
+			//stress.addElement(i, residualStress.getElement(i));
+			strain.addElement(i, -residualStrain.getElement(i));
 		}
 		System.out.print("2D Plane Stress - Hijkl-Heijkl:");
 		checkPlaneStrainElasticStressStrainRelation(stress, strain);
@@ -921,10 +907,6 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 			for (int j = 0; j < iDIV; j++) {
 				strainDueInitialStress.addElement(i, residualStress.getElement(j) * mWeijkl.getElement(i, j));
 				strainDueInitialStrain.addElement(i, residualStrain.getElement(j) * mVeijkl.getElement(i, j));				
-			}
-			for (int k = 2; k < iDIV; k++) {
-				strainDueInitialStress.addElement(i, residualStress.getElement(k) * mWeijkl.getElement(i, k));
-				strainDueInitialStrain.addElement(i, residualStrain.getElement(k) * mVeijkl.getElement(i, k));				
 			}
 		}
 		System.out.print("2D Plane Stress - Weijkl-Veijkl:");
@@ -939,10 +921,6 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 				stressDueInitialStress.addElement(i, residualStress.getElement(j) * mWijkl.getElement(i, j));
 				stressDueInitialStrain.addElement(i, residualStrain.getElement(j) * mVijkl.getElement(i, j));				
 			}
-			for (int k = 2; k < iDIV; k++) {
-				stressDueInitialStress.addElement(i, residualStress.getElement(k) * mWijkl.getElement(i, k));
-				stressDueInitialStrain.addElement(i, residualStrain.getElement(k) * mVijkl.getElement(i, k));				
-			}
 		}
 		System.out.print("2D Plane Stress - Wijkl-Vijkl:");
 		assertVectors(stressDueInitialStress, stressDueInitialStrain);
@@ -955,10 +933,6 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 			for (int j = 0; j < iDIV; j++) {
 				strainDueInitialStress.addElement(i, residualStress.getElement(j) * mFeijkl.getElement(i, j));
 				strainDueInitialStrain.addElement(i, residualStrain.getElement(j) * mHeijkl.getElement(i, j));				
-			}
-			for (int k = 2; k < iDIV; k++) {
-				strainDueInitialStress.addElement(i, residualStress.getElement(k) * mFeijkl.getElement(i, k));
-				strainDueInitialStrain.addElement(i, residualStrain.getElement(k) * mHeijkl.getElement(i, k));				
 			}
 		}
 		System.out.print("2D Plane Stress - Feijkl-Heijkl:");
@@ -973,10 +947,6 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 				stressDueInitialStress.addElement(i, residualStress.getElement(j) * mFijkl.getElement(i, j));
 				stressDueInitialStrain.addElement(i, residualStrain.getElement(j) * mHijkl.getElement(i, j));				
 			}
-			for (int k = 2; k < iDIV; k++) {
-				stressDueInitialStress.addElement(i, residualStress.getElement(k) * mFijkl.getElement(i, k));
-				stressDueInitialStrain.addElement(i, residualStrain.getElement(k) * mHijkl.getElement(i, k));				
-			}
 		}
 		System.out.print("2D Plane Stress - Fijkl-Hijkl:");
 		assertVectors(stressDueInitialStress, stressDueInitialStrain);
@@ -989,10 +959,6 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 			for (int j = 0; j < iDIV; j++) {
 				dispDueInitialStress.addElement(i, residualStress.getElement(j) * mEijk.getElement(i, j));
 				dispDueInitialStrain.addElement(i, residualStrain.getElement(j) * mRijk.getElement(i, j));				
-			}
-			for (int k = 2; k < iDIV; k++) {
-				dispDueInitialStress.addElement(i, residualStress.getElement(k) * mEijk.getElement(i, k));
-				dispDueInitialStrain.addElement(i, residualStrain.getElement(k) * mRijk.getElement(i, k));				
 			}
 		}
 		System.out.print("2D Plane Stress - Eijk-Rijk:");

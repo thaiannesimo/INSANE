@@ -26,49 +26,95 @@
 
 package br.ufmg.dees.insane.analysisModel;
 
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
-/**
- * A class representing an two-dimensional Heat Transfer analysis model for line elements.
- * Temporary.
+/** A class representing an two-dimensional Heat Transfer analysis model for line elements.
  * @author Filipe Emanuel
- * @since August 2011
- */
-
-public class BemHeatTransfer2D extends BemPlane {
+ * @since August 2011 */
+public class BemHeatTransfer2D extends BemAnalysisModel {
 
 	private static final long serialVersionUID = 1L;
 
 	/** {@inheritDoc} */
-	@Override
 	public String getLabel() {
 		return "BemPlaneHeatTransfer";
 	}
-	
+
 	/** {@inheritDoc} */
-	@Override
+	public int getDominion() {
+		return 2;
+	}
+
+	/** {@inheritDoc} */
 	public StringPointValues getDOFLabels() {
 		StringPointValues spv = new StringPointValues();
 		spv.addPointValue("T");
 		return spv;
 	}
-	
+
+	/** {@inheritDoc}*/
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
+		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+		StringPointValues spv = this.getDOFLabels();
+		for (int i = 0; i < n; i++) {
+			al.add(i, spv);
+		}
+		return al;
+	}
+
 	/** {@inheritDoc} */
-	@Override
 	public int getNumberOfInternalVariables() {
 		return 1;
 	}
-	
+
 	/** {@inheritDoc} */
-	@Override
 	public int getNumberOfDualInternalVariables() {
 		return 1;
 	}
-	
+
 	/** {@inheritDoc} */
-	@Override
 	public int getNumberOfDOF(int n) {
 		return 1 * n;
 	}
+
+	/** {@inheritDoc}*/
+	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {		
+		IMatrix tangentVectors = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
+		IVector vNormal = new IVector(2);
+		vNormal.setElement(0, tangentVectors.getElement(0, 1));
+		vNormal.setElement(1, -tangentVectors.getElement(0, 0));
+		vNormal.scale(1 / vNormal.norm());
+		return vNormal;		
+	}
+
+	/** {@inheritDoc}*/
+	public double getBoundaryElementJacobianTransformation(IMatrix dl, IMatrix cN) {
+
+		IMatrix jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
+		jacobian.mul(dl, cN);
+		double j = 0;
+
+		for (int i = 0; i < jacobian.getNumCol(); i++) {
+			j += jacobian.getElement(0, i) * jacobian.getElement(0, i);
+		}
+
+		return Math.sqrt(j);
+	}
+
+	/** {@inheritDoc}*/
+	public double getDomainCellJacobianTransformation(IMatrix dl, IMatrix cN) {
+
+		IMatrix jacobian = new IMatrix(2, 2);
+		jacobian.mul(dl, cN);
+		double detJ = jacobian.determinantLU();
+		return detJ;
+
+	}
+
+
 
 }

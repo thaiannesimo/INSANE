@@ -1359,6 +1359,7 @@ public class Kelvin3DTest extends TestCase {
 				strain.addElement(i, residualStress.getElement(k) * mFeijkl.getElement(i, k));				
 			}
 			stress.addElement(i, residualStress.getElement(i));
+			//strain.addElement(i, -residualStrain.getElement(i));
 		}
 		System.out.print("3D-Fijkl-Feijkl:");
 		check3DElasticStressStrainRelation(stress, strain);
@@ -1375,7 +1376,8 @@ public class Kelvin3DTest extends TestCase {
 				stress.addElement(i, residualStrain.getElement(k) * mHijkl.getElement(i, k));
 				strain.addElement(i, residualStrain.getElement(k) * mHeijkl.getElement(i, k));				
 			}
-			stress.addElement(i, residualStress.getElement(i));
+			//stress.addElement(i, residualStress.getElement(i));
+			strain.addElement(i, -residualStrain.getElement(i));
 		}
 		System.out.print("3D-Hijkl-Heijkl:");
 		check3DElasticStressStrainRelation(stress, strain);

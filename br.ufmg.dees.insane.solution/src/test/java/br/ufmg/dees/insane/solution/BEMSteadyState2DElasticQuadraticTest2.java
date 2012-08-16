@@ -454,7 +454,7 @@ public class BEMSteadyState2DElasticQuadraticTest2 extends TestCase {
 
 		vResidualDualInternalVariables.setElement(0, 0.0);
 		vResidualDualInternalVariables.setElement(1, 0.0);
-		vResidualDualInternalVariables.setElement(2, 10000.0);
+		vResidualDualInternalVariables.setElement(2, 10000.0 / 2);
 
 		((BemNode) model.getNode("N13")).getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vResidualDualInternalVariables);
 
