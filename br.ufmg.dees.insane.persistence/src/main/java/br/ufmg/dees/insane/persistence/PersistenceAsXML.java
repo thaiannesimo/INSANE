@@ -223,8 +223,7 @@ import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
-import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.FemModel;
@@ -4771,7 +4770,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								shp = new L2();
 								model.add(shp);
 							}
-							elm = new BemBoundaryElement();
+							elm = new BemElement();
 							elm.setShape(model.getShape("L2"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemBoundaryElement.L3type2")) {
@@ -4779,7 +4778,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								shp = new L3type2();
 								model.add(shp);
 							}
-							elm = new BemBoundaryElement();
+							elm = new BemElement();
 							elm.setShape(model.getShape("L3type2"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemBoundaryElement.Q4")) {
@@ -4787,7 +4786,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								shp = new Q4();
 								model.add(shp);
 							}
-							elm = new BemBoundaryElement();
+							elm = new BemElement();
 							elm.setShape(model.getShape("Q4"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemBoundaryElement.Q8type2")) {
@@ -4795,7 +4794,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								shp = new Q8type2();
 								model.add(shp);
 							}
-							elm = new BemBoundaryElement();
+							elm = new BemElement();
 							elm.setShape(model.getShape("Q8type2"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemDomainCell.Q4")) {
@@ -4803,7 +4802,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								shp = new Q4();
 								model.add(shp);
 							}
-							elm = new BemDomainCell();
+							elm = new BemElement();
+							((BemElement) elm).setInternal(true);
 							elm.setShape(model.getShape("Q4"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemDomainCell.Q8type2")) {
@@ -4811,7 +4811,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								shp = new Q8type2();
 								model.add(shp);
 							}
-							elm = new BemDomainCell();
+							elm = new BemElement();
+							((BemElement) elm).setInternal(true);
 							elm.setShape(model.getShape("Q8type2"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemDomainCell.H8")) {
@@ -4819,7 +4820,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								shp = new H8();
 								model.add(shp);
 							}
-							elm = new BemDomainCell();
+							elm = new BemElement();
+							((BemElement) elm).setInternal(true);
 							elm.setShape(model.getShape("H8"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemDomainCell.H20type2")) {
@@ -4827,7 +4829,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								shp = new H20type2();
 								model.add(shp);
 							}
-							elm = new BemDomainCell();
+							elm = new BemElement();
+							((BemElement) elm).setInternal(true);
 							elm.setShape(model.getShape("H20type2"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 						} else {

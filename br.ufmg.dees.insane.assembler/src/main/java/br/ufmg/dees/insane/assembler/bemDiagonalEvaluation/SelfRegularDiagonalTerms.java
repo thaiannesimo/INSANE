@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.assembler.bemDiagonalEvaluation;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -42,9 +42,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class SelfRegularDiagonalTerms extends DiagonalTerms {
 
 	/** {@inheritDoc} */
-	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemBoundaryElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemBoundaryElement> nbnElements) {
+	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
-		IMatrix mTijSR = coefficients.get(BemBoundaryElement.SR_FIRST_BIE_SECOND_KERNEL);
+		IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);
 		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 		ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
 
@@ -73,7 +73,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 	/** {@inheritDoc} */
 	public void contributionForInternalDisplacementsSelfRegular(IVector vInternalDisplacements, BemNode ccp, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
 
-		IMatrix mTijSR = coefficients.get(BemBoundaryElement.SR_FIRST_BIE_SECOND_KERNEL);
+		IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);
 		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 
 		for (int i = 0; i < ccpDoF; i++) {
@@ -96,10 +96,10 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 	
 	/** {@inheritDoc} */
 	public void contributionForDiagonalTermsImplicit(IMatrix mAdisp, IMatrix mBdisp, IMatrix mAidisp, IMatrix mBidisp,
-			BemNode ccp, BemNode nbn, BemBoundaryElement bemElement, HashMap<String, IMatrix> coefficients,
-			ArrayList<BemBoundaryElement> nbnElements, int nElements) {
+			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
+			ArrayList<BemElement> nbnElements, int nElements) {
 		
-		IMatrix mTijSR = coefficients.get(BemBoundaryElement.SR_FIRST_BIE_SECOND_KERNEL);
+		IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);
 		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 		ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
 		ArrayList<Integer> nbnEquations = nbn.getNodeValues(Node.EQUATIONS).getIntPointValue();

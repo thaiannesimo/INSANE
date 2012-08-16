@@ -40,12 +40,10 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
-import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem2D;
-import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
@@ -157,42 +155,42 @@ public class BEMSteadyState2DElasticQuadraticTest2 extends TestCase {
 
 		// ------------------------------------
 
-		Element el1 = new BemBoundaryElement();
+		BemElement el1 = new BemElement();
 		el1.setLabel("E1");
 		el1.setShape(shapeL3);
 		el1.addNode(n1);
 		el1.addNode(n3);
 		el1.addNode(n2);
 
-		Element el2 = new BemBoundaryElement();
+		BemElement el2 = new BemElement();
 		el2.setLabel("E2");
 		el2.setShape(shapeL3);
 		el2.addNode(n3);
 		el2.addNode(n5);
 		el2.addNode(n4);
 
-		Element el3 = new BemBoundaryElement();
+		BemElement el3 = new BemElement();
 		el3.setLabel("E3");
 		el3.setShape(shapeL3);
 		el3.addNode(n5);
 		el3.addNode(n7);
 		el3.addNode(n6);
 
-		Element el4 = new BemBoundaryElement();	
+		BemElement el4 = new BemElement();	
 		el4.setLabel("E4");
 		el4.setShape(shapeL3);
 		el4.addNode(n7);
 		el4.addNode(n9);
 		el4.addNode(n8);
 
-		Element el5 = new BemBoundaryElement();	
+		BemElement el5 = new BemElement();	
 		el5.setLabel("E5");
 		el5.setShape(shapeL3);
 		el5.addNode(n9);
 		el5.addNode(n11);
 		el5.addNode(n10);
 
-		Element el6 = new BemBoundaryElement();
+		BemElement el6 = new BemElement();
 		el6.setLabel("E6");
 		el6.setShape(shapeL3);
 		el6.addNode(n11);
@@ -200,7 +198,7 @@ public class BEMSteadyState2DElasticQuadraticTest2 extends TestCase {
 		el6.addNode(n12);
 
 		// DOMAIN CELLS		
-		Element cell1 = new BemDomainCell();
+		BemElement cell1 = new BemElement();
 		cell1.setLabel("C1");
 		cell1.setShape(shapeQ8);
 		cell1.addNode(n9);
@@ -211,8 +209,9 @@ public class BEMSteadyState2DElasticQuadraticTest2 extends TestCase {
 		cell1.addNode(n13);
 		cell1.addNode(n6);
 		cell1.addNode(n8);
+		cell1.setInternal(true);
 
-		Element cell2 = new BemDomainCell();
+		BemElement cell2 = new BemElement();
 		cell2.setLabel("C2");
 		cell2.setShape(shapeQ8);
 		cell2.addNode(n3);
@@ -223,6 +222,7 @@ public class BEMSteadyState2DElasticQuadraticTest2 extends TestCase {
 		cell2.addNode(n13);
 		cell2.addNode(n12);
 		cell2.addNode(n2);
+		cell2.setInternal(true);
 
 		// ------------------------------------
 

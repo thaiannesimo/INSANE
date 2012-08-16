@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.bemModel.problemDriver;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
-import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriteria;
 import br.ufmg.dees.insane.model.bemModel.integration.BemRegularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.integration.BemStronglySingularIntegrator;
@@ -51,19 +51,19 @@ public class DirectCPVBem2D extends BemProblemDriver2D implements DirectCPVBem {
 	}
 
 	/** {@inheritDoc} */
-	public void getFirstBIECoefficients(BemBoundaryElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
+	public void getFirstBIEBoundaryCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
 
 		FundamentalSolution fs = getFundamentalSolution();
 		boolean singular = be.containNode(cp);	
 
 		if (singular) {
-			coefficients.put(BemBoundaryElement.FIRST_BIE_SECOND_KERNEL, BemStronglySingularIntegrator.integrateShapeFundSol1D(this.getFirstBieSecondFundSol(), be, cp, fs));
-			coefficients.put(BemBoundaryElement.FIRST_BIE_FIRST_KERNEL, BemWeaklySingularIntegrator.integrateShapeFundSol1D(this.getFirstBieFirstFundSol(), be, cp, fs));				
+			coefficients.put(BemElement.FIRST_BIE_SECOND_KERNEL, BemStronglySingularIntegrator.integrateShapeFundSol1D(this.getFirstBieSecondFundSol(), be, cp, fs));
+			coefficients.put(BemElement.FIRST_BIE_FIRST_KERNEL, BemWeaklySingularIntegrator.integrateShapeFundSol1D(this.getFirstBieFirstFundSol(), be, cp, fs));				
 		} else {			
 			int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);			
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-			integrations.put(BemBoundaryElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
-			integrations.put(BemBoundaryElement.FIRST_BIE_FIRST_KERNEL, new int[] {this.getFirstBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+			integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+			integrations.put(BemElement.FIRST_BIE_FIRST_KERNEL, new int[] {this.getFirstBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
 			BemRegularIntegrator.initMatrices(coefficients, integrations, be, fs);
 			BemRegularIntegrator.integrate1D(coefficients, integrations, be, cp, io0, fs);
 		}

@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.assembler.bemDiagonalEvaluation;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -47,8 +47,8 @@ public abstract class DiagonalTerms {
 	 * @param coefficients temp
 	 * @param nbnElements temp.*/
 	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp,
-			BemBoundaryElement bemElement, HashMap<String, IMatrix> coefficients,
-			ArrayList<BemBoundaryElement> nbnElements) {		
+			BemElement bemElement, HashMap<String, IMatrix> coefficients,
+			ArrayList<BemElement> nbnElements) {		
 	}
 	
 	/** Adds the contribution of the self-regular terms for the internal displacements evaluation.
@@ -79,8 +79,8 @@ public abstract class DiagonalTerms {
 	 * @param nbnElements temp
 	 * @param nElements temp.*/
 	public void contributionForDiagonalTermsImplicit(IMatrix mAdisp, IMatrix mBdisp, IMatrix mAidisp, IMatrix mBidisp,
-			BemNode ccp, BemNode nbn, BemBoundaryElement bemElement, HashMap<String, IMatrix> coefficients,
-			ArrayList<BemBoundaryElement> nbnElements, int nElements) {		
+			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
+			ArrayList<BemElement> nbnElements, int nElements) {		
 	}
 	
 	/** Adds the contribution of the free term Cij to the matrix diagonal.
@@ -88,7 +88,7 @@ public abstract class DiagonalTerms {
 	 * @param mCup temp
 	 * @param ccp temp
 	 * @param nbnElements temp.*/
-	public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemBoundaryElement> nbnElements) {
+	public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {
 	}
 	
 	/** Adds the contribution for the matrix diagonal.
@@ -96,7 +96,7 @@ public abstract class DiagonalTerms {
 	 * @param mBdisp temp
 	 * @param ccp temp
 	 * @param nbnElements temp*/
-	public void contributionForBoundaryDiagonalClassicalFreeTermImplicit(IMatrix mAdisp, IMatrix mBdisp, BemNode ccp, ArrayList<BemBoundaryElement> nbnElements) {		
+	public void contributionForBoundaryDiagonalClassicalFreeTermImplicit(IMatrix mAdisp, IMatrix mBdisp, BemNode ccp, ArrayList<BemElement> nbnElements) {		
 	}
 	
 	//------------------------------------------------------------------------------------------------

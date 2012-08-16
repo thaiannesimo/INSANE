@@ -30,7 +30,7 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
 import br.ufmg.dees.insane.fundamentalSolution.Potential2D;
-import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class DirectCPVDiagonalTerms extends DiagonalTerms {
 
 	/** {@inheritDoc} */
-	public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemBoundaryElement> nbnElements) {
+	public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {
 
 		IMatrix mCij = this.getFreeTermCij(ccp, nbnElements);
 		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
@@ -73,7 +73,7 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 	}
 
 	/** {@inheritDoc} */
-	public void contributionForBoundaryDiagonalClassicalFreeTermImplicit(IMatrix mAdisp, IMatrix mBdisp, BemNode ccp, ArrayList<BemBoundaryElement> nbnElements) {
+	public void contributionForBoundaryDiagonalClassicalFreeTermImplicit(IMatrix mAdisp, IMatrix mBdisp, BemNode ccp, ArrayList<BemElement> nbnElements) {
 		if (!ccp.isInternal()) {			
 			contributionForBoundaryDiagonalClassicalFreeTerm(mAdisp, mBdisp, ccp, nbnElements);			
 		}
@@ -84,7 +84,7 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 	 * @param ccp temp
 	 * @param nbnElements temp.
 	 * @return The Cij free term. */
-	private IMatrix getFreeTermCij(BemNode ccp, ArrayList<BemBoundaryElement> nbnElements) {
+	private IMatrix getFreeTermCij(BemNode ccp, ArrayList<BemElement> nbnElements) {
 
 		if (((BemProblemDriver) nbnElements.get(0).getProblemDriver()).getFundamentalSolution() instanceof Potential2D) {			
 
@@ -181,7 +181,7 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 	/** Evaluates the free term Cij for the given node considering the elements which share it.
 	 * @param ccp temp
 	 * @param nbnElements temp. */	
-	private void boundaryElementsCounterClockwiseOrdering(BemNode ccp, ArrayList<BemBoundaryElement> nbnElements) {
+	private void boundaryElementsCounterClockwiseOrdering(BemNode ccp, ArrayList<BemElement> nbnElements) {
 
 		if (nbnElements.size() <= 2) {
 
@@ -192,7 +192,7 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 			}
 
 			if (localNumbers[0] != 1) {
-				ArrayList<BemBoundaryElement> dummy = new ArrayList<BemBoundaryElement>(); 
+				ArrayList<BemElement> dummy = new ArrayList<BemElement>(); 
 				dummy.add(0, nbnElements.get(1));
 				dummy.add(1, nbnElements.get(0));
 				nbnElements.set(0, dummy.get(0));

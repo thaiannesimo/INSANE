@@ -40,12 +40,10 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
-import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem2D;
-import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
@@ -147,76 +145,78 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 
 		// ------------------------------------
 
-		Element el1 = new BemBoundaryElement();
+		BemElement el1 = new BemElement();
 		el1.setLabel("E1");
 		el1.setShape(shapeL2);
 		el1.addNode(n1);
 		el1.addNode(n2);
 
-		Element el2 = new BemBoundaryElement();
+		BemElement el2 = new BemElement();
 		el2.setLabel("E2");
 		el2.setShape(shapeL2);
 		el2.addNode(n2);
 		el2.addNode(n3);
 
-		Element el3 = new BemBoundaryElement();
+		BemElement el3 = new BemElement();
 		el3.setLabel("E3");
 		el3.setShape(shapeL2);
 		el3.addNode(n3);
 		el3.addNode(n4);
 
-		Element el4 = new BemBoundaryElement();	
+		BemElement el4 = new BemElement();	
 		el4.setLabel("E4");
 		el4.setShape(shapeL2);
 		el4.addNode(n4);
 		el4.addNode(n5);
 
-		Element el5 = new BemBoundaryElement();	
+		BemElement el5 = new BemElement();	
 		el5.setLabel("E5");
 		el5.setShape(shapeL2);
 		el5.addNode(n5);
 		el5.addNode(n6);
 
-		Element el6 = new BemBoundaryElement();
+		BemElement el6 = new BemElement();
 		el6.setLabel("E6");
 		el6.setShape(shapeL2);
 		el6.addNode(n6);
 		el6.addNode(n7);
 
-		Element el7 = new BemBoundaryElement();	
+		BemElement el7 = new BemElement();	
 		el7.setLabel("E7");
 		el7.setShape(shapeL2);
 		el7.addNode(n7);
 		el7.addNode(n8);
 
-		Element el8 = new BemBoundaryElement();	
+		BemElement el8 = new BemElement();	
 		el8.setLabel("E8");
 		el8.setShape(shapeL2);
 		el8.addNode(n8);
 		el8.addNode(n9);
 
-		Element el9 = new BemBoundaryElement();
+		BemElement el9 = new BemElement();
 		el9.setLabel("E9");
 		el9.setShape(shapeL2);
 		el9.addNode(n9);
 		el9.addNode(n1);
 
 		// DOMAIN CELLS		
-		Element cell1 = new BemDomainCell();
+		BemElement cell1 = new BemElement();
 		cell1.setLabel("C1");
 		cell1.setShape(shapeQ4);
 		cell1.addNode(n9);
 		cell1.addNode(n10);
 		cell1.addNode(n7);
 		cell1.addNode(n8);
+		cell1.setInternal(true);
 
-		Element cell2 = new BemDomainCell();
+		BemElement cell2 = new BemElement();
 		cell2.setLabel("C2");
 		cell2.setShape(shapeQ4);
 		cell2.addNode(n1);
 		cell2.addNode(n2);
 		cell2.addNode(n10);
 		cell2.addNode(n9);
+		cell2.setInternal(true);
 
 		// ------------------------------------
 

@@ -32,8 +32,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
-import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriteria;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -82,23 +81,23 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	 * @param cp The current collocation node.
 	 * @param be The boundary element to be integrated.
 	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public abstract void getFirstBIECoefficients(BemBoundaryElement be, BemNode cp, HashMap<String, IMatrix> coefficients);
+	public abstract void getFirstBIEBoundaryCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients);
+	
+	/** Manages the different types of integration needed and returns a map with the matrices
+	 * of the given domain cell for the first BIE coefficients with the collocation point at cp.
+	 * @param cp The current collocation node.
+	 * @param dc The domain cell to be integrated.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public void getFirstBIEDomainCoefficients(BemElement dc, BemNode cp, HashMap<String, IMatrix> coefficients) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 	
 	/** Manages the different types of integration needed and returns a map with the matrices
 	 * of the given boundary element for the second BIE coefficients with the collocation point at cp.
 	 * @param cp The current collocation node.
 	 * @param be The boundary element to be integrated.
 	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public void getSecondBIECoefficients(BemBoundaryElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-
-	/** Manages the different types of integration needed and returns a map with the matrices
-	 * of the given domain cell for the first BIE coefficients with the collocation point at cp.
-	 * @param cp The current collocation node.
-	 * @param dc The domain cell to be integrated.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public void getFirstBIECoefficients(BemDomainCell dc, BemNode cp, HashMap<String, IMatrix> coefficients) {
+	public void getSecondBIEBoundaryCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 
@@ -107,7 +106,7 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	 * @param cp The current collocation node.
 	 * @param dc The domain cell to be integrated.
 	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public void getSecondBIECoefficients(BemDomainCell dc, BemNode cp, HashMap<String, IMatrix> coefficients) {
+	public void getSecondBIEDomainCoefficients(BemElement dc, BemNode cp, HashMap<String, IMatrix> coefficients) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	

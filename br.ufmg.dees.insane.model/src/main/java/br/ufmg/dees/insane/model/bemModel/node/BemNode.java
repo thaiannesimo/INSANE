@@ -37,67 +37,45 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /** A class representing a BEM node.
  * @author Filipe Emanuel, Roque Pitangueira
- * @since September 2011
- */
-
+ * @since September 2011 */
 public class BemNode extends Node {
 
 	private static final long serialVersionUID = 1L;	
 	private Degeneration dgn;
-	private boolean internal;
+	private boolean internal = false;
 	
-	/* The possible keys for the boundary element matrix HashMaps. */
-	
-	// Free terms coefficients.
-	public static final String mFijkl = "mFijkl";
-	public static final String mFeijkl = "mFeijkl";
-
-	/**
-	 * Constructs a BemNode settings its point and initializing the map.
-	 * @param p The point of this Node.
-	 */	
+	/** Constructs a BemNode settings its point and initializing the map.
+	 * @param p The point of this Node. */	
 	public BemNode(IPoint3d p) {
 		this.setPoint(p);
-		this.setNodeValues(new HashMap<String, Object>(3));
-		internal = false;
+		this.setNodeValues(new HashMap<String, Object>());
 	}
 	
-	/**
-	 * Constructs a Node and and initialize the map.
-	 */
+	/** Constructs a Node and and initialize the map. */
 	public BemNode() {
-		this.setNodeValues(new HashMap<String, Object>(3));
+		this.setNodeValues(new HashMap<String, Object>());
 	}
 
-	/**
-	 *  Get this node Degeneration.
-	 *  @return this node degeneration.
-	 */	
+	/** Get this node degeneration.
+	 *  @return This node degeneration. */	
 	public Degeneration getDgn() {
 		return dgn;
 	}
 
-
-	/**
-	 *  Set this node degeneration.
-	 *  @param dgn the degeneration to be set.
-	 */	
+	/** Set this node degeneration.
+	 *  @param dgn The degeneration to be set. */	
 	public void setDgn(Degeneration dgn) {
 		this.dgn = dgn;
 	}
 
-	/**
-	 *  Get if this node is internal or not.
-	 *  @return this node internal status (true/false).
-	 */	
+	/** Get if this node is internal or not.
+	 *  @return This node internal status (true/false). */	
 	public boolean isInternal() {
 		return internal;
 	}
 
-	/**
-	 *  Set this node internal status (true/false).
-	 *  @param internal the boolean value to be set.
-	 */	
+	/** Set this node internal status (true/false).
+	 *  @param internal The boolean value to be set. */	
 	public void setInternal(boolean internal) {
 		this.internal = internal;
 	}

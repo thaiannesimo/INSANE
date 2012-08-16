@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.model.bemModel.problemDriver;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
-import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriteria;
 import br.ufmg.dees.insane.model.bemModel.integration.BemRegularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.integration.BemWeaklySingularIntegrator;
@@ -50,22 +50,22 @@ public class IndirectCPVBem3D extends BemProblemDriver3D implements IndirectCPVB
 	}
 
 	/** {@inheritDoc} */
-	public void getFirstBIECoefficients(BemBoundaryElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
+	public void getFirstBIEBoundaryCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
 
 		FundamentalSolution fs = getFundamentalSolution();
 		boolean singular = be.containNode(cp);
 
 		int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);			
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-		integrations.put(BemBoundaryElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+		integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
 
 		if (singular) {
-			coefficients.put(BemBoundaryElement.FIRST_BIE_FIRST_KERNEL, BemWeaklySingularIntegrator.integrateShapeFundSol2D(this.getFirstBieFirstFundSol(), be, cp, fs));
+			coefficients.put(BemElement.FIRST_BIE_FIRST_KERNEL, BemWeaklySingularIntegrator.integrateShapeFundSol2D(this.getFirstBieFirstFundSol(), be, cp, fs));
 			BemRegularIntegrator.initMatrices(coefficients, integrations, be, fs);
 			BemRegularIntegrator.integrate2D(coefficients, integrations, be, cp, io0, fs);
-			cancelStronglySingularContribution(be, cp, coefficients, BemBoundaryElement.FIRST_BIE_SECOND_KERNEL);
+			cancelStronglySingularContribution(be, cp, coefficients, BemElement.FIRST_BIE_SECOND_KERNEL);
 		} else {			
-			integrations.put(BemBoundaryElement.FIRST_BIE_FIRST_KERNEL, new int[] {this.getFirstBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+			integrations.put(BemElement.FIRST_BIE_FIRST_KERNEL, new int[] {this.getFirstBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
 			BemRegularIntegrator.initMatrices(coefficients, integrations, be, fs);
 			BemRegularIntegrator.integrate2D(coefficients, integrations, be, cp, io0, fs);
 		}
@@ -77,7 +77,7 @@ public class IndirectCPVBem3D extends BemProblemDriver3D implements IndirectCPVB
 	 * @param be The boundary element to be integrated.
 	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp.
 	 * @param key A string to identified which matrix in the map.*/
-	private void cancelStronglySingularContribution(BemBoundaryElement be, BemNode cp, HashMap<String, IMatrix> coefficients, String key) {
+	private void cancelStronglySingularContribution(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients, String key) {
 		int iNodeLocId = be.whichNode(cp);
 		for (int j = 0; j < cp.getNumberOfDegreesOfFreedom(); j++) {
 			for (int k = 0; k < cp.getNumberOfDegreesOfFreedom(); k++) {						

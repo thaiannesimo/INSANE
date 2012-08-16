@@ -39,10 +39,8 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
-import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
-import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.shape.L2;
 import br.ufmg.dees.insane.model.femModel.shape.L3type2;
 import br.ufmg.dees.insane.model.femModel.shape.Q4;
@@ -88,16 +86,16 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		mat.setMaterialValues(Material.ELASTICITY, 26710.3);
 		mat.setMaterialValues(Material.POISSON, 0.245);
 
-		Element e1 = new BemBoundaryElement(); e1.setLabel("E1"); e1.addNode(n1); e1.addNode(n3); model.add(e1);
-		Element e2 = new BemBoundaryElement(); e2.setLabel("E2"); e2.addNode(n1); e2.addNode(n3); e2.addNode(n2); model.add(e2);
-		Element c1 = new BemDomainCell(); c1.setLabel("C1"); c1.addNode(n2); c1.addNode(n1); c1.addNode(n4); c1.addNode(n5); model.add(c1);
-		Element c2 = new BemDomainCell(); c2.setLabel("C2"); c2.addNode(n2); c2.addNode(n1); c2.addNode(n4); c2.addNode(n5); c2.addNode(n6); c2.addNode(n7); c2.addNode(n8); c2.addNode(n9); model.add(c2);			
-
+		BemElement e1 = new BemElement(); e1.setLabel("E1"); e1.addNode(n1); e1.addNode(n3); model.add(e1);
+		BemElement e2 = new BemElement(); e2.setLabel("E2"); e2.addNode(n1); e2.addNode(n3); e2.addNode(n2); model.add(e2);
+		BemElement c1 = new BemElement(); c1.setLabel("C1"); c1.addNode(n2); c1.addNode(n1); c1.addNode(n4); c1.addNode(n5); c1.setInternal(true); model.add(c1);
+		BemElement c2 = new BemElement(); c2.setLabel("C2"); c2.addNode(n2); c2.addNode(n1); c2.addNode(n4); c2.addNode(n5); c2.addNode(n6); c2.addNode(n7); c2.addNode(n8); c2.addNode(n9); c2.setInternal(true); model.add(c2);			
+		
 		e1.setShape(new L2());
 		e2.setShape(new L3type2());
 		c1.setShape(new Q4());
 		c2.setShape(new Q8type2());
-
+		
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			PrescribedDegeneration dgn = new PrescribedDegeneration();
 			dgn.setThickness(1.0);
@@ -115,7 +113,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();		
 		IMatrix m;
 		BemNode cp;
-		BemBoundaryElement e;
+		BemElement e;
 
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put("T", new int[] {FundamentalSolution.T, BemRegularIntegrator.SHAPE_KERNEL});
@@ -123,7 +121,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 
 		// --------------------------------------------------------
 
-		e = (BemBoundaryElement) model.getElement("E1");
+		e = (BemElement) model.getElement("E1");
 
 		// --------------------------------------------------------
 
@@ -217,7 +215,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 
 		// --------------------------------------------------------
 
-		e = (BemBoundaryElement) model.getElement("E2");
+		e = (BemElement) model.getElement("E2");
 
 		// --------------------------------------------------------
 
@@ -303,7 +301,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();		
 		IMatrix m;
 		BemNode cp;
-		BemDomainCell c;
+		BemElement c;
 
 		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 		integrations.put("E", new int[] {FundamentalSolution.E, BemRegularIntegrator.SHAPE_KERNEL});
@@ -311,7 +309,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 
 		// --------------------------------------------------------
 
-		c = (BemDomainCell) model.getElement("C1");
+		c = (BemElement) model.getElement("C1");
 
 		// --------------------------------------------------------
 
@@ -463,7 +461,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 
 		// --------------------------------------------------------
 
-		c = (BemDomainCell) model.getElement("C2");
+		c = (BemElement) model.getElement("C2");
 
 		// --------------------------------------------------------
 
@@ -741,11 +739,11 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 
 		IMatrix m;
 		BemNode cp;
-		BemBoundaryElement e;
+		BemElement e;
 
 		// --------------------------------------------------------
 
-		e = (BemBoundaryElement) model.getElement("E1");
+		e = (BemElement) model.getElement("E1");
 
 		// --------------------------------------------------------
 
@@ -779,7 +777,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 
 		// --------------------------------------------------------
 
-		e = (BemBoundaryElement) model.getElement("E2");
+		e = (BemElement) model.getElement("E2");
 
 		// --------------------------------------------------------
 
@@ -845,11 +843,11 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 
 		IMatrix m;
 		BemNode cp;
-		BemDomainCell c;
+		BemElement c;
 
 		// --------------------------------------------------------
 
-		c = (BemDomainCell) model.getElement("C1");
+		c = (BemElement) model.getElement("C1");
 
 		// --------------------------------------------------------
 
@@ -915,7 +913,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 
 		// --------------------------------------------------------
 
-		c = (BemDomainCell) model.getElement("C2");
+		c = (BemElement) model.getElement("C2");
 
 		// --------------------------------------------------------
 
@@ -1034,11 +1032,11 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 
 		IMatrix m;
 		BemNode cp;
-		BemBoundaryElement e;
+		BemElement e;
 
 		// --------------------------------------------------------
 
-		e = (BemBoundaryElement) model.getElement("E1");
+		e = (BemElement) model.getElement("E1");
 
 		// --------------------------------------------------------
 
@@ -1072,7 +1070,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 
 		// --------------------------------------------------------
 
-		e = (BemBoundaryElement) model.getElement("E2");
+		e = (BemElement) model.getElement("E2");
 
 		// --------------------------------------------------------
 
@@ -1138,11 +1136,11 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 
 		IMatrix m;
 		BemNode cp;
-		BemDomainCell c;		
+		BemElement c;		
 
 		// --------------------------------------------------------
 
-		c = (BemDomainCell) model.getElement("C1");
+		c = (BemElement) model.getElement("C1");
 
 		// --------------------------------------------------------
 
@@ -1196,7 +1194,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 
 		// --------------------------------------------------------
 
-		c = (BemDomainCell) model.getElement("C2");
+		c = (BemElement) model.getElement("C2");
 
 		// --------------------------------------------------------
 
@@ -1289,7 +1287,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 	/**  */
 	public void testIntegrationsRelations() {
 		
-		BemDomainCell c = (BemDomainCell) model.getElement("C1");
+		BemElement c = (BemElement) model.getElement("C1");
 		BemNode cp = (BemNode) model.getNode("N5");
 		
 		IMatrix mE = c.getAnalysisModel().getDualInternalVariablesOperator(mat.getPs());
@@ -1350,7 +1348,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		
 		//---------------------------------------------------------------------------------------------------
 		
-		c = (BemDomainCell) model.getElement("C2");
+		c = (BemElement) model.getElement("C2");
 		cp = (BemNode) model.getNode("N7");
 		
 		residualStrain.setSize(c.getAnalysisModel().getNumberOfDualInternalVariables() * c.getIncidence().size());

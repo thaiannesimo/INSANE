@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.assembler.bemDiagonalEvaluation;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -41,13 +41,13 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 public class IndirectCPVDiagonalTerms extends DiagonalTerms {
 
 	/** {@inheritDoc} */
-	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemBoundaryElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemBoundaryElement> nbnElements) {
+	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
 		for (int en = 0; en < bemElement.getIncidence().size(); en++) {
 
 			if (!bemElement.getIncidence().get(en).getNode().equals(ccp)) {
 
-				IMatrix mTij = coefficients.get(BemBoundaryElement.FIRST_BIE_SECOND_KERNEL);
+				IMatrix mTij = coefficients.get(BemElement.FIRST_BIE_SECOND_KERNEL);
 				ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
 
 				for (int j = 0; j < ccp.getNumberOfDegreesOfFreedom(); j++) {
@@ -76,8 +76,8 @@ public class IndirectCPVDiagonalTerms extends DiagonalTerms {
 
 	/** {@inheritDoc} */
 	public void contributionForDiagonalTermsImplicit(IMatrix mAdisp, IMatrix mBdisp, IMatrix mAidisp, IMatrix mBidisp,
-			BemNode ccp, BemNode nbn, BemBoundaryElement bemElement, HashMap<String, IMatrix> coefficients,
-			ArrayList<BemBoundaryElement> nbnElements, int nElements) {
+			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
+			ArrayList<BemElement> nbnElements, int nElements) {
 		if (!ccp.isInternal()) {	
 			contributionForBoundaryDiagonalTerms(mAdisp, mBdisp, ccp, bemElement, coefficients, nbnElements);
 		}

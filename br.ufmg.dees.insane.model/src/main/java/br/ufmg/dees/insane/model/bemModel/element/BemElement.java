@@ -30,8 +30,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -50,9 +52,31 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** A class representing a BEM elements (Domain or boundary).
  * @author Filipe Emanuel
  * @since April 2012 */
-public abstract class BemElement extends ParametricElement {
+public class BemElement extends ParametricElement {
 
-	private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;	
+	private boolean internal = false;
+	
+	// (* The possible keys for the matrix HashMaps. *)
+	// (* SR implies terms used for the SELF REGULAR formulation. *)
+	
+	public static final String FIRST_BIE_FIRST_KERNEL = "FIRST_BIE_FIRST_KERNEL";
+	public static final String FIRST_BIE_SECOND_KERNEL = "FIRST_BIE_SECOND_KERNEL";
+	public static final String FIRST_BIE_THIRD_KERNEL = "FIRST_BIE_THIRD_KERNEL";
+	
+	public static final String SECOND_BIE_FIRST_KERNEL = "SECOND_BIE_FIRST_KERNEL";
+	public static final String SECOND_BIE_SECOND_KERNEL = "SECOND_BIE_SECOND_KERNEL";
+	public static final String SECOND_BIE_THIRD_KERNEL = "SECOND_BIE_THIRD_KERNEL";
+	
+	public static final String SR_FIRST_BIE_SECOND_KERNEL = "SR_FIRST_BIE_SECOND_KERNEL";
+	public static final String SR_SECOND_BIE_SECOND_KERNEL = "SR_SECOND_BIE_SECOND_KERNEL";
+	public static final String SR_NORMAL_SECOND_BIE_FIRST_KERNEL = "SR_NORMAL_SECOND_BIE_FIRST_KERNEL";
+	public static final String SR_COORDINATE_SECOND_BIE_SECOND_KERNEL = "SR_COORDINATE_SECOND_BIE_SECOND_KERNEL";	
+	
+	// (* Displacement gradient matrices. *)
+	
+	public static final String GRADIENT_A = "GRADIENT_A";
+	public static final String GRADIENT_B = "GRADIENT_B";	
 
 	/** Get the element's shift lambda.
 	 * @return The element's shift lambda. */
@@ -128,6 +152,156 @@ public abstract class BemElement extends ParametricElement {
 			//System.out.print("\n" + node.getLabel() + "-" + this.getLabel() + "It.needed");
 			return 0.0;
 		}	
+
+	}
+	
+	/** Get the Cartesian Coordinates of the point defined by the given natural coords.
+	 * @param point the given natural coords.
+	 * @return A IVector containing the respective Cartesian coordinates. */ 
+	public IVector getCartesianPointCoords(double[] point) {		
+		double[] lb = this.getShiftLambda();		
+		IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix(), lb));
+		IVector pointCoords = new IVector(matrixN.getNumRow());
+		pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
+		return pointCoords;
+	}
+
+	/** Get the value of the outward normal of the boundary of the corresponding BemNode considering this element.
+	 * @param n A BemNode
+	 * @return A IVector containing the values of the outward normal. */ 
+	public IVector getNodeNormal(BemNode n) {		
+
+		int loc = whichNode(n);
+
+		IMatrix nodalnaturalCoords = this.getShape().getNaturalNodalCoords();		
+		double[] naturalCoords = new double[nodalnaturalCoords.getNumRow()];		
+		for (int i = 0; i < naturalCoords.length; i++) {
+			naturalCoords [i] = nodalnaturalCoords.getElement(i, loc);
+		}	
+
+		double[] lb = this.getShiftLambda();
+
+		IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
+		IMatrix derivedShapeFunction = this.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix, lb);
+
+		return ((BemAnalysisModel) this.getAnalysisModel()).getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+
+	}
+
+	/** Evaluate the displacement gradient at given boundary node.
+	 * @param nbn A boundary node.
+	 * @return A IMatrix containing the displacement gradient values.*/
+	public IMatrix getDisplacementGradient(BemNode nbn) {
+
+		int iDoF = nbn.getNumberOfDegreesOfFreedom();
+		int loc = this.whichNode(nbn);
+		ElementNode nbnElementNode = this.getIncidence().get(loc);
+		int iNodesPerElem = this.getShape().getNumberOfNodes();
+
+		HashMap<String, IMatrix> displacementGradientMatrices = this.getDisplacementGradientMatrices(nbn);
+		IMatrix mArsj = displacementGradientMatrices.get(BemElement.GRADIENT_A);
+		IMatrix mBrsja = displacementGradientMatrices.get(BemElement.GRADIENT_B);
+
+		IMatrix mdurs = new IMatrix(iDoF, iDoF);
+
+		for (int r = 0; r < iDoF; r++) {
+			for (int s = 0; s < iDoF; s++) {
+				for (int j = 0; j < iDoF; j++) {
+
+					double dtj =  nbnElementNode.getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue(j);
+					double dAkmr = mArsj.getElement(iDoF * r + s, j);
+					mdurs.addElement(r, s, dAkmr * dtj);
+
+					for (int alpha = 0; alpha < iNodesPerElem; alpha++) {
+
+						double duja = this.getIncidence().get(alpha).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j);
+						double dBkmralpha = mBrsja.getElement(iDoF * r + s, iDoF * alpha + j);
+						mdurs.addElement(r, s, dBkmralpha * duja);	
+
+					}
+				}
+			}
+		}
+
+		return mdurs;
+
+	}
+
+	/** Evaluate the displacement gradient at given boundary node.
+	 * @param nbn A boundary node.
+	 * @return A IMatrix containing the gradient values.*/
+	public HashMap<String, IMatrix> getDisplacementGradientMatrices(BemNode nbn) {
+
+		int iDoF = nbn.getNumberOfDegreesOfFreedom();
+		int loc = this.whichNode(nbn);
+		int iNodesPerElem = this.getShape().getNumberOfNodes();
+
+		BemAnalysisModel analysisModel = (BemAnalysisModel) this.getAnalysisModel();
+		HashMap<String, Double> matValues = this.getDegenerations().listIterator().next().getMaterial().getMaterialValues();
+
+		IMatrix nodalnaturalCoords = this.getShape().getNaturalNodalCoords();		
+		double[] naturalCoords = new double[nodalnaturalCoords.getNumRow()];		
+		for (int i = 0; i < naturalCoords.length; i++) {
+			naturalCoords [i] = nodalnaturalCoords.getElement(i, loc);
+		}	
+
+		double[] lb = this.getShiftLambda();		
+		IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
+		IMatrix derivedShapeFunction = this.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix, lb);
+
+		IMatrix mAkmi = analysisModel.getDisplacementGradientMatrixAkmi(matValues);		
+		IMatrix mBkmia = analysisModel.getDisplacementGradientMatrixBkmia(matValues, derivedShapeFunction, cartesianNodalCoordsMatrix);
+
+		IMatrix mLij = analysisModel.getRotationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+
+		IMatrix mArsj = new IMatrix(mAkmi.getNumRow(), mAkmi.getNumCol());
+		IMatrix mNsBrsj = new IMatrix(mBkmia.getNumRow(), mBkmia.getNumCol());
+
+		for (int r = 0; r < iDoF; r++) {
+			for (int s = 0; s < iDoF; s++) {
+				for (int k = 0; k < iDoF; k++) {
+					for (int m = 0; m < iDoF; m++) {
+						for (int i = 0; i < iDoF; i++) {
+							for (int j = 0; j < iDoF; j++) {
+
+								double dLkr = mLij.getElement(k, r);
+								double dLms = mLij.getElement(m, s);
+								double dLij = mLij.getElement(i, j);
+								double dAkmi = mAkmi.getElement(iDoF * k + m, i);
+								mArsj.addElement(iDoF * r + s, j, dLkr * dLms * dAkmi * dLij);
+
+								for (int alpha = 0; alpha < iNodesPerElem; alpha++) {
+									double dBkmia = mBkmia.getElement(iDoF * k + m, iDoF * alpha + i);
+									mNsBrsj.addElement(iDoF * r + s, iDoF * alpha + j, dLkr * dLms * dBkmia * dLij);
+								}
+
+							}
+						}
+					}
+				}
+			}
+		}
+
+		HashMap<String, IMatrix> displacementGradientMatrices = new HashMap<String, IMatrix>();
+		displacementGradientMatrices.put(BemElement.GRADIENT_A, mArsj);
+		displacementGradientMatrices.put(BemElement.GRADIENT_B, mNsBrsj);
+
+		return displacementGradientMatrices;
+
+	}
+
+	/** Get the value of the tractions of the boundary of the corresponding BemNode considering this element.
+	 * @param n A BemNode
+	 * @return A IVector containing the values of the tractions. */
+	public IVector getNodeTraction(BemNode n) {		
+		int iDoF = n.getNumberOfDegreesOfFreedom();
+		int loc = whichNode(n);		
+		IVector vTractions = new IVector(iDoF);				
+		for (int i = 0; i < iDoF; i++) {					
+			vTractions.setElement(i, this.getIncidence().get(loc).getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue(i));					
+		}			
+
+		return vTractions;
 
 	}
 
@@ -267,8 +441,7 @@ public abstract class BemElement extends ParametricElement {
 
 	/** Return the subcells used in the singular integration of this element/cell considering the respective collocation point. 
 	 * @param cp The current collocation point.
-	 * @return An array of subcells.
-	 */
+	 * @return An array of subcells. */
 	public ArrayList<BemAuxiliarySubElement> getSubCells(BemNode cp) {
 
 		if (this.getShape() instanceof Q4) {			
@@ -286,8 +459,7 @@ public abstract class BemElement extends ParametricElement {
 
 	/** Get the S interpolation at a given point.
 	 * @param rIntrCoords Intrinsic coordinates of the respective point.
-	 * @return The S interpolation values.
-	 * */
+	 * @return The S interpolation values. */
 	public IVector getSInterpolation(double[] rIntrCoords) {
 
 		if (this.getShape() instanceof Q4) {			
@@ -305,8 +477,7 @@ public abstract class BemElement extends ParametricElement {
 
 	/** Return the outer boundaries used in the singular integration of this element/cell considering the respective collocation point. 
 	 * @param cp The current collocation point.
-	 * @return An array of outer boundaries.
-	 */
+	 * @return An array of outer boundaries. */
 	public ArrayList<BemAuxiliaryOuterBoundary> getOuterBoundaries(BemNode cp) {
 
 		if (this.getShape() instanceof Q4) {			
@@ -322,46 +493,78 @@ public abstract class BemElement extends ParametricElement {
 		}
 	}
 
+	/** Get the first BIE boundary coefficients of this element.
+	 * @param cp The current collocation node.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public void getFirstBIEBoundaryCoefficients(BemNode cp, HashMap<String, IMatrix> coefficients) {
+		((BemProblemDriver) this.getProblemDriver()).getFirstBIEBoundaryCoefficients(this, cp, coefficients);
+	}
+	
+	/** Get the first BIE domain coefficients of this element.
+	 * @param cp The current collocation node.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public void getFirstBIEDomainCoefficients(BemNode cp, HashMap<String, IMatrix> coefficients) {
+		((BemProblemDriver) this.getProblemDriver()).getFirstBIEDomainCoefficients(this, cp, coefficients);
+	}
+
+	/** Get the second BIE boundary coefficients of this element.
+	 * @param cp The current collocation node.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public void getSecondBIEBoundaryCoefficients(BemNode cp, HashMap<String, IMatrix> coefficients) {
+		((BemProblemDriver) this.getProblemDriver()).getSecondBIEBoundaryCoefficients(this, cp, coefficients);
+	}
+	
+	/** Get the second BIE domain coefficients of this element.
+	 * @param cp The current collocation node.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public void getSecondBIEDomainCoefficients(BemNode cp, HashMap<String, IMatrix> coefficients) {
+		((BemProblemDriver) this.getProblemDriver()).getSecondBIEDomainCoefficients(this, cp, coefficients);
+	}
+	
 	/** Returns the jacobian transformation according to analysis model type.
 	 * @param dl The matrix containing local derivatives of shape functions.
 	 * @param cN The matrix containing the nodal coordinates in Cartesian system.
 	 * @return The jacobian transformation according to analysis model type. */	
-	public abstract double getJacobianTransformation(IMatrix dl, IMatrix cN);
+	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {		
+		if (!internal) { return ((BemAnalysisModel) this.getAnalysisModel()).getBoundaryElementJacobianTransformation(dl, cN);
+		} else { return ((BemAnalysisModel) this.getAnalysisModel()).getDomainCellJacobianTransformation(dl, cN); }		
+	}
 
-	/** Get the coefficients of this element for the first BIE.
-	 * @param cp The current collocation node.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public abstract void getFirstBIECoefficients(BemNode cp, HashMap<String, IMatrix> coefficients);
+	/** Get if this element is internal or not.
+	 *  @return This element internal status (true/false). */	
+	public boolean isInternal() {
+		return internal;
+	}
 
-	/** Get the coefficients of this element for the second BIE.
-	 * @param cp The current collocation node.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public abstract void getSecondBIECoefficients(BemNode cp, HashMap<String, IMatrix> coefficients);
+	/** Set this element internal status (true/false).
+	 *  @param internal The boolean value to be set. */	
+	public void setInternal(boolean internal) {
+		this.internal = internal;
+	}
 
-	@Override
+	/** {@inheritDoc} */
 	public void addDegeneration(Degeneration dg) {
 		this.getDegenerations().add(dg);		
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public void initDegenerations() {
 		// TODO Auto-generated method stub		
 	}
 
-	@Override
-	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a,
-			ArrayList<Double> d) {
+	/** {@inheritDoc} */
+	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public double getElmCoefficient() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public boolean isCombinable(AnalysisModel a) {
 		// TODO Auto-generated method stub
 		return false;

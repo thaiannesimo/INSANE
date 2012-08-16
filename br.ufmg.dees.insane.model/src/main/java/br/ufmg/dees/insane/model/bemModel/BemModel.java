@@ -33,8 +33,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
-import br.ufmg.dees.insane.model.bemModel.element.BemBoundaryElement;
-import br.ufmg.dees.insane.model.bemModel.element.BemDomainCell;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriterionBeer;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
@@ -120,28 +119,28 @@ public class BemModel extends FemModel {
 		ListIterator<Element> elemList = this.getElementsList().listIterator();
 		while (elemList.hasNext()) {
 
-			Element elem = elemList.next();			
+			BemElement element = (BemElement) elemList.next();		
 			AnalysisModel am = this.getGlobalAnalysisModel();
 
 			// Yet to see a nice place to put this initialization.
 			int sizes = 0;
-			if (elem instanceof BemBoundaryElement) {
-				sizes = elem.getAnalysisModel().getNumberOfDOF(1);
-			} else if (elem instanceof BemDomainCell) {
-				sizes = elem.getAnalysisModel().getNumberOfDualInternalVariables();
+			if (!element.isInternal()) {
+				sizes = element.getAnalysisModel().getNumberOfDOF(1);
+			} else {
+				sizes = element.getAnalysisModel().getNumberOfDualInternalVariables();
 			}
 
 			// representation needed only for output data. Change there, no need here.
-			Representation rep = new Representation(elem.getConstitutiveModel(), am);
+			Representation rep = new Representation(element.getConstitutiveModel(), am);
 			rep.init();
-			elem.getDegenerations().get(0).setRepresentation(rep);			
+			element.getDegenerations().get(0).setRepresentation(rep);			
 
-			elem.setGlobalAnalysisModel(am);
-			elem.setMyProblemDriver(this.getProblemDriver());
+			element.setGlobalAnalysisModel(am);
+			element.setMyProblemDriver(this.getProblemDriver());
 
 			// initiating the two ELEMENTNODE needed keys for BEM analysis.
-			for (int n = 0; n < elem.getIncidence().size(); n++) {				
-				ElementNode elmnode = elem.getIncidence().get(n);				
+			for (int n = 0; n < element.getIncidence().size(); n++) {				
+				ElementNode elmnode = element.getIncidence().get(n);				
 				DoublePointValues dualVar = new DoublePointValues();
 				IntPointValues  equations = new IntPointValues();
 
@@ -163,8 +162,8 @@ public class BemModel extends FemModel {
 		int size = 0;
 		ListIterator<Element> elements = this.getElementsList().listIterator();
 		while (elements.hasNext()) {
-			Element element = elements.next();
-			if (element instanceof BemBoundaryElement) {
+			BemElement element = (BemElement) elements.next();
+			if (!element.isInternal()) {
 				size++;
 			}
 		}
@@ -176,8 +175,8 @@ public class BemModel extends FemModel {
 		int size = 0;
 		ListIterator<Element> elements = this.getElementsList().listIterator();
 		while (elements.hasNext()) {
-			Element element = elements.next();
-			if (element instanceof BemDomainCell) {
+			BemElement element = (BemElement) elements.next();
+			if (element.isInternal()) {
 				size++;
 			}
 		}
@@ -218,8 +217,8 @@ public class BemModel extends FemModel {
 	public void setBoundarySolutionOnNodes(IVector vXu) {
 		ListIterator<Element> elements = this.getElementsList().listIterator();
 		while (elements.hasNext()) {
-			Element element = elements.next();
-			if (element instanceof BemBoundaryElement) {
+			BemElement element = (BemElement) elements.next();
+			if (!element.isInternal()) {
 				for (int i = 0; i < element.getIncidence().size(); i++) {
 					ElementNode elmnode = element.getIncidence().get(i);
 					Node node = elmnode.getNode();
@@ -282,8 +281,8 @@ public class BemModel extends FemModel {
 		IVector vXu = new IVector(nBoundaryNodes * iDoF);
 		ListIterator<Element> elements = this.getElementsList().listIterator();
 		while (elements.hasNext()) {
-			Element element = elements.next();
-			if (element instanceof BemBoundaryElement) {
+			BemElement element = (BemElement) elements.next();
+			if (!element.isInternal()) {
 				for (int i = 0; i < element.getIncidence().size(); i++) {
 					ElementNode elmnode = element.getIncidence().get(i);
 					Node node = elmnode.getNode();
