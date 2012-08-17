@@ -275,7 +275,7 @@ public class BemWeaklySingularIntegrator {
 		vKroneckerDelta.setElement(iSingularNode, 1);
 
 		// Evaluation of the mEijk and mWijkl subcell terms.
-		ArrayList<BemAuxiliarySubElement> subCellsList = e.getSubCells(cp);
+		ArrayList<BemAuxiliarySubElement> subCellsList = shape.getSubElements(cp, e);
 		ListIterator<BemAuxiliarySubElement> subCells = subCellsList.listIterator();
 		while (subCells.hasNext()) {
 
@@ -297,7 +297,7 @@ public class BemWeaklySingularIntegrator {
 					double[] modifiedNaturalCoords = cSubCell.getTransformedCoordinates(naturalGaussCoords);
 
 					// mapping function values
-					IVector shapeFunctionS = e.getSInterpolation(modifiedNaturalCoords);					
+					IVector shapeFunctionS = shape.getSInterpolation(modifiedNaturalCoords);					
 
 					// jacobian
 					IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix, lb);
@@ -357,7 +357,7 @@ public class BemWeaklySingularIntegrator {
 		vKroneckerDelta.setElement(iSingularNode, 1);
 
 		// Evaluation of the mEijk and mWijkl subcell terms.
-		ArrayList<BemAuxiliarySubElement> subCellsList = e.getSubCells(cp);
+		ArrayList<BemAuxiliarySubElement> subCellsList = shape.getSubElements(cp, e);
 		ListIterator<BemAuxiliarySubElement> subCells = subCellsList.listIterator();
 		while (subCells.hasNext()) {
 
@@ -384,7 +384,7 @@ public class BemWeaklySingularIntegrator {
 						double[] modifiedNaturalCoords = cSubCell.getTransformedCoordinates(naturalGaussCoords);
 
 						// mapping function values
-						IVector shapeFunctionS = e.getSInterpolation(modifiedNaturalCoords);					
+						IVector shapeFunctionS = shape.getSInterpolation(modifiedNaturalCoords);					
 
 						// jacobian
 						IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix, lb);

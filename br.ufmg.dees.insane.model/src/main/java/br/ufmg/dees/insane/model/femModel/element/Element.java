@@ -324,6 +324,31 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 			incidence.add(a);
 		}
 	}
+	
+	/** Check if the given node is in one of this element ElementNodes.
+	 * @param n A node.
+	 * @return If this element has it in one ElementNode or no. */
+	public boolean containNode(Node n) {
+		for (int i = 0; i < this.getIncidence().size(); i++) {			
+			if (n.equals(this.getIncidence().get(i).getNode())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Check in which location the given node is on this element ElementNodes.
+	 * @param n A node.
+	 * @return The location in which the give node is. */
+	public int whichNode(Node n) {		
+		int iNodeLocId = 0;		
+		for (int i = 0; i < this.getIncidence().size(); i++) {			
+			if (n.getPoint().equals(this.getNode(i).getPoint())) {
+				iNodeLocId = i;
+			}			
+		}
+		return iNodeLocId;
+	}
 
 	/**
 	 * Adds the specified Node to the incidence.
@@ -1010,12 +1035,12 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 			ArrayList<Double> a = allValues.getRow(i);
 			IVector extrapolated = extrapolatesToNodes(coords, a);
 			double[] normalizing = new double[extrapolated.getSize()];
-			for(int cont = 0; cont< extrapolated.getSize();cont++){
+			for (int cont = 0; cont < extrapolated.getSize(); cont++) {
 				double value = extrapolated.getElement(cont);
-				if(value>1.0){
+				if (value > 1.0) {
 					value = 1.0;
 				}
-				if(value<0.0){
+				if (value < 0.0) {
 					value = 0.0;
 				}
 				normalizing[cont] = value;
@@ -1158,8 +1183,8 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 			tangent.mul(cn);
 			double detOfTangent = tangent.determinantLU();
 			if (Math.abs(detOfTangent) < 1.0e-8) {
-				System.out.println("*** Warning @ getNaturalCoords(@Element # " + this.getLabel() + "): determinant of this matrix (" +
-			tangent.getNumRow() + "x" + tangent.getNumCol() + ") = " + detOfTangent + " < 10^-8 at (" + aPoint.getX() + "," + aPoint.getY() + ")");
+				System.out.println("*** Warning @ getNaturalCoords(@Element # " + this.getLabel() + "): determinant of this matrix ("
+			+ tangent.getNumRow() + "x" + tangent.getNumCol() + ") = " + detOfTangent + " < 10^-8 at (" + aPoint.getX() + "," + aPoint.getY() + ")");
 			}
 			IMatrix inverseOfTangent = tangent.pseudoInverse();
 			
@@ -1259,7 +1284,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 * 
 	 */
 	public void setProblemDriver() {
-		if (this.problemDriver.getLabel().equals("GFemParametric")||this.problemDriver.getLabel().equals("GFEMPhysicallyNonLinear")) { //changing from simple shape to enriched shape
+		if (this.problemDriver.getLabel().equals("GFemParametric") || this.problemDriver.getLabel().equals("GFEMPhysicallyNonLinear")) { //changing from simple shape to enriched shape
 			Shape oldShape = this.getShape(); //store the old shape
 			Shape newShape = new EnrichedShape(); //make the new shape (now the shape is enriched)
 			newShape.setOriginalShape(oldShape); //store the old shape into the enrichedShape (will be important to construct the shapeFuction)
@@ -1441,13 +1466,13 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 					Segment sAB = new Segment(node.getPoint(), incidence.get(i).getPoint());
 					ListIterator<Segment> segments = listOfSegments.listIterator();
 					boolean intersects = false;
-					while (segments.hasNext()) {// && !intersects) {
+					while (segments.hasNext()) { // && !intersects) {
 						Segment seg = segments.next();
 						if (sAB.intersects(seg)) {
 							intersects = intersects || true;
-							System.out.println("Segment (" + node.getLabel() + "," + incidence.get(i).getLabel() + ") intercepts segment ([" +
-						seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() + "],["+
-						seg.getSecondPoint().getX() + "," + seg.getSecondPoint().getY() + "])");							
+							System.out.println("Segment (" + node.getLabel() + "," + incidence.get(i).getLabel() + ") intercepts segment (["
+							+ seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() + "],["
+						    + seg.getSecondPoint().getX() + "," + seg.getSecondPoint().getY() + "])");							
 						} else {
 //							System.out.println("Segment (" + node.getLabel() + "," + incidence.get(i).getLabel() + ") does not intercept segment ([" +
 //						seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() + "],["+
@@ -1596,7 +1621,5 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		return this.getLabel().compareToIgnoreCase(x.getLabel());
 //		return this.hashCode() - x.hashCode();
 	}
-	
-	// TODO
 
 }

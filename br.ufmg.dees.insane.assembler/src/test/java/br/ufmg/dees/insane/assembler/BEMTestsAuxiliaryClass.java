@@ -30,7 +30,6 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -214,7 +213,7 @@ public class BEMTestsAuxiliaryClass {
 	 * @param tol Tolerance. */
 	public static void checkElasticStressStrainRelation(BemModel model, double tol) {
 
-		System.out.println("STRESS-STRAIN ELASTIC RELATION");
+		//System.out.println("STRESS-STRAIN ELASTIC RELATION");
 		
 		ListIterator<Node> nodeslist = model.getNodesList().listIterator();
 		while (nodeslist.hasNext()) {
@@ -241,7 +240,7 @@ public class BEMTestsAuxiliaryClass {
 
 		compareTwoVectors(realStress, elasticStress, tol);
 		
-		System.out.println();
+		//System.out.println();
 
 	}
 
@@ -407,11 +406,11 @@ public class BEMTestsAuxiliaryClass {
 	 * @param e precision [unit]. */
 	public static void compareSolutions(IVector[][] solutionsToCompare, ArrayList<String> solutionKeys, double e) {		
 		for (int i = 0; i < solutionsToCompare.length; i++) {
-			System.out.println(solutionKeys.get(i));
+			//System.out.println(solutionKeys.get(i));
 			for (int j = 1; j < solutionsToCompare[i].length; j++) {
-				System.out.print("C0-" + j + "\t");
+				//System.out.print("C0-" + j + "\t");
 				compareTwoVectors(solutionsToCompare[i][0], solutionsToCompare[i][j], e);
-				System.out.println();
+				//System.out.println();
 			}
 		}
 	}
@@ -425,8 +424,8 @@ public class BEMTestsAuxiliaryClass {
 		for (int i = 0; i < v1.getSize(); i++) {
 			double d1 = v1.getElement(i);
 			double d2 = v2.getElement(i);
-			DecimalFormat exp = new DecimalFormat("0E00");			
-			if (Math.abs(d1) > 1e-10) { System.out.print(exp.format(Math.abs((d2 - d1) / d1)) + "\t"); } else { System.out.print(exp.format(0) + "\t"); }
+			//DecimalFormat exp = new DecimalFormat("0E00");			
+			//if (Math.abs(d1) > 1e-10) { System.out.print(exp.format(Math.abs((d2 - d1) / d1)) + "\t"); } else { System.out.print(exp.format(0) + "\t"); }
 			if (Math.abs(d1) > 1e-10) { TestCase.assertEquals("error", 0.0, Math.abs((d2 - d1) / d1), e); } else { TestCase.assertEquals("error", 0.0, d2, 1e-10); }
 		}
 	}
@@ -442,8 +441,8 @@ public class BEMTestsAuxiliaryClass {
 		for (int i = iv; i <= fv; i++) {
 			double d1 = v1.getElement(i);
 			double d2 = v2.getElement(i);
-			DecimalFormat exp = new DecimalFormat("0E00");			
-			if (Math.abs(d1) > 1e-10) { System.out.print(exp.format(Math.abs((d2 - d1) / d1)) + "\t"); } else { System.out.print(exp.format(0) + "\t"); }
+			//DecimalFormat exp = new DecimalFormat("0E00");			
+			//if (Math.abs(d1) > 1e-10) { System.out.print(exp.format(Math.abs((d2 - d1) / d1)) + "\t"); } else { System.out.print(exp.format(0) + "\t"); }
 			if (Math.abs(d1) > 1e-10) { TestCase.assertEquals("error", 0.0, Math.abs((d2 - d1) / d1), e); } else { TestCase.assertEquals("error", 0.0, d2, 1e-10); }
 		}
 	}

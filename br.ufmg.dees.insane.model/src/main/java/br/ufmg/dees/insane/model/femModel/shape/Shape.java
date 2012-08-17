@@ -27,11 +27,14 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.model.bemModel.element.BemAuxiliaryOuterBoundary;
+import br.ufmg.dees.insane.model.bemModel.element.BemAuxiliarySubElement;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementArea;
 import br.ufmg.dees.insane.model.femModel.node.ElementLine;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.ElementVolume;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -297,7 +300,7 @@ public abstract class Shape {
 	 * Returns the IMatrix containing the values of shape function derived and evaluated in provided points (calculated in global coordinates - for gfem derived shape function).
 	 * @param naturalCoords The array containing the natural coordinates in which the shape function will be evaluated.
 	 * @param natCoordsInGlobCoords The naturalCoords mapped in global coords.
-	 * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates in cartesian system.
+	 * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates in Cartesian system.
 	 * @param incidence The ArrayList containing elements' nodes.
 	 * @return The IMatrix containing the values of shape function derived in and evaluated in provided points.
 	 */
@@ -305,6 +308,31 @@ public abstract class Shape {
 			IMatrix cartesianNodalCoordsMatrix, ArrayList<ElementNode> incidence) {
 		// TODO Auto-generated method stub
 		return null;
+	}
+	
+	/** Get the subelements for singular integration (Used for BEM).
+	 * @param n The collocation point.
+	 * @param e The original element/cell.
+	 * @return An array with the subelements. */	
+	public ArrayList<BemAuxiliarySubElement> getSubElements(Node n, Element e) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	
+	/** Get the values of the S shape functions for given intrinsic coordinates (Used for BEM).
+	 * @param rIntrCoords The given intrinsic coordinates.
+	 * @return The S shape functions values. */
+	public IVector getSInterpolation(double[] rIntrCoords) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	
+	/** Get the element/cell's outer boundaries for singular integration (Used for BEM).
+	 * @param n The collocation point.
+	 * @param e The original element/cell.
+	 * @return An array with the element/cell's outer boundaries. */
+	public ArrayList<BemAuxiliaryOuterBoundary> getOuterBoundaries(Node n, Element e) {
+		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
 }

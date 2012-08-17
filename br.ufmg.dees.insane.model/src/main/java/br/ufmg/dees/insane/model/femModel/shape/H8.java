@@ -27,8 +27,15 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Arrays;
 
+import br.ufmg.dees.insane.model.bemModel.element.BemAuxiliaryOuterBoundary;
+import br.ufmg.dees.insane.model.bemModel.element.BemAuxiliaryOuterBoundaryQ4;
+import br.ufmg.dees.insane.model.bemModel.element.BemAuxiliarySubElement;
+import br.ufmg.dees.insane.model.bemModel.element.BemAuxiliarySubElement3D;
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -369,5 +376,433 @@ public class H8 extends NCSHexahedral implements Serializable  {
 		nodes.add(incidence.get(0)); nodes.add(incidence.get(1)); nodes.add(incidence.get(5)); nodes.add(incidence.get(4));
 		return nodes;
 	}
+	
+	/** {@inheritDoc} */	
+	public ArrayList<BemAuxiliarySubElement> getSubElements(Node n, Element e) {
+
+		ArrayList<BemAuxiliarySubElement> rSubCells = new ArrayList<BemAuxiliarySubElement>();
+
+		ArrayList<int[]> vSubCellNodes1 = new ArrayList<int[]>();
+		ArrayList<int[]> vSubCellNodes2 = new ArrayList<int[]>();
+		ArrayList<int[]> vSubCellNodes3 = new ArrayList<int[]>();
+
+		int[] n0 = {0, -1, -1, -1};
+		int[] n1 = {1,  1, -1, -1};
+		int[] n2 = {2,  1,  1, -1};
+		int[] n3 = {3, -1,  1, -1};
+		int[] n4 = {4, -1, -1,  1};
+		int[] n5 = {5,  1, -1,  1};
+		int[] n6 = {6,  1,  1,  1};
+		int[] n7 = {7, -1,  1,  1};
+
+		int iNodeLocId = e.whichNode(n);
+
+		switch (iNodeLocId) {
+		case 0:			
+
+			vSubCellNodes1.add(0, n4);
+			vSubCellNodes1.add(1, n5);
+			vSubCellNodes1.add(2, n6);
+			vSubCellNodes1.add(3, n7);
+			vSubCellNodes1.add(4, n0);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes1));
+
+			vSubCellNodes2.add(0, n1);
+			vSubCellNodes2.add(1, n2);
+			vSubCellNodes2.add(2, n6);
+			vSubCellNodes2.add(3, n5);
+			vSubCellNodes2.add(4, n0);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes2));
+
+			vSubCellNodes3.add(0, n3);
+			vSubCellNodes3.add(1, n7);
+			vSubCellNodes3.add(2, n6);
+			vSubCellNodes3.add(3, n2);
+			vSubCellNodes3.add(4, n0);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes3));	
+
+			break;
+		case 1:
+
+			vSubCellNodes1.add(0, n5);
+			vSubCellNodes1.add(1, n6);
+			vSubCellNodes1.add(2, n7);
+			vSubCellNodes1.add(3, n4);
+			vSubCellNodes1.add(4, n1);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes1));
+
+			vSubCellNodes2.add(0, n0);
+			vSubCellNodes2.add(1, n4);
+			vSubCellNodes2.add(2, n7);
+			vSubCellNodes2.add(3, n3);
+			vSubCellNodes2.add(4, n1);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes2));
+
+			vSubCellNodes3.add(0, n2);
+			vSubCellNodes3.add(1, n3);
+			vSubCellNodes3.add(2, n7);
+			vSubCellNodes3.add(3, n6);
+			vSubCellNodes3.add(4, n1);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes3));	
+
+			break;
+		case 2:
+
+			vSubCellNodes1.add(0, n6);
+			vSubCellNodes1.add(1, n7);
+			vSubCellNodes1.add(2, n4);
+			vSubCellNodes1.add(3, n5);
+			vSubCellNodes1.add(4, n2);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes1));
+
+			vSubCellNodes2.add(0, n3);
+			vSubCellNodes2.add(1, n0);
+			vSubCellNodes2.add(2, n4);
+			vSubCellNodes2.add(3, n7);
+			vSubCellNodes2.add(4, n2);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes2));
+
+			vSubCellNodes3.add(0, n1);
+			vSubCellNodes3.add(1, n5);
+			vSubCellNodes3.add(2, n4);
+			vSubCellNodes3.add(3, n0);
+			vSubCellNodes3.add(4, n2);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes3));	
+
+			break;
+		case 3:
+
+			vSubCellNodes1.add(0, n7);
+			vSubCellNodes1.add(1, n4);
+			vSubCellNodes1.add(2, n5);
+			vSubCellNodes1.add(3, n6);
+			vSubCellNodes1.add(4, n3);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes1));
+
+			vSubCellNodes2.add(0, n0);
+			vSubCellNodes2.add(1, n1);
+			vSubCellNodes2.add(2, n5);
+			vSubCellNodes2.add(3, n4);
+			vSubCellNodes2.add(4, n3);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes2));
+
+			vSubCellNodes3.add(0, n2);
+			vSubCellNodes3.add(1, n6);
+			vSubCellNodes3.add(2, n5);
+			vSubCellNodes3.add(3, n1);
+			vSubCellNodes3.add(4, n3);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes3));	
+
+			break;
+		case 4:
+
+			vSubCellNodes1.add(0, n0);
+			vSubCellNodes1.add(1, n3);
+			vSubCellNodes1.add(2, n2);
+			vSubCellNodes1.add(3, n1);
+			vSubCellNodes1.add(4, n4);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes1));
+
+			vSubCellNodes2.add(0, n7);
+			vSubCellNodes2.add(1, n6);
+			vSubCellNodes2.add(2, n2);
+			vSubCellNodes2.add(3, n3);
+			vSubCellNodes2.add(4, n4);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes2));
+
+			vSubCellNodes3.add(0, n5);
+			vSubCellNodes3.add(1, n1);
+			vSubCellNodes3.add(2, n2);
+			vSubCellNodes3.add(3, n6);
+			vSubCellNodes3.add(4, n4);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes3));		
+
+			break;
+		case 5:
+
+			vSubCellNodes1.add(0, n6);
+			vSubCellNodes1.add(1, n2);
+			vSubCellNodes1.add(2, n3);
+			vSubCellNodes1.add(3, n7);
+			vSubCellNodes1.add(4, n5);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes1));
+
+			vSubCellNodes2.add(0, n4);
+			vSubCellNodes2.add(1, n7);
+			vSubCellNodes2.add(2, n3);
+			vSubCellNodes2.add(3, n0);
+			vSubCellNodes2.add(4, n5);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes2));
+
+			vSubCellNodes3.add(0, n1);
+			vSubCellNodes3.add(1, n0);
+			vSubCellNodes3.add(2, n3);
+			vSubCellNodes3.add(3, n2);
+			vSubCellNodes3.add(4, n5);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes3));	
+
+			break;
+		case 6:
+
+			vSubCellNodes1.add(0, n2);
+			vSubCellNodes1.add(1, n1);
+			vSubCellNodes1.add(2, n0);
+			vSubCellNodes1.add(3, n3);
+			vSubCellNodes1.add(4, n6);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes1));
+
+			vSubCellNodes2.add(0, n7);
+			vSubCellNodes2.add(1, n3);
+			vSubCellNodes2.add(2, n0);
+			vSubCellNodes2.add(3, n4);
+			vSubCellNodes2.add(4, n6);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes2));
+
+			vSubCellNodes3.add(0, n5);
+			vSubCellNodes3.add(1, n4);
+			vSubCellNodes3.add(2, n0);
+			vSubCellNodes3.add(3, n1);
+			vSubCellNodes3.add(4, n6);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes3));	
+
+			break;
+		case 7:
+
+			vSubCellNodes1.add(0, n4);
+			vSubCellNodes1.add(1, n0);
+			vSubCellNodes1.add(2, n1);
+			vSubCellNodes1.add(3, n5);
+			vSubCellNodes1.add(4, n7);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes1));
+
+			vSubCellNodes2.add(0, n6);
+			vSubCellNodes2.add(1, n5);
+			vSubCellNodes2.add(2, n1);
+			vSubCellNodes2.add(3, n2);
+			vSubCellNodes2.add(4, n7);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes2));
+
+			vSubCellNodes3.add(0, n3);
+			vSubCellNodes3.add(1, n2);
+			vSubCellNodes3.add(2, n1);
+			vSubCellNodes3.add(3, n0);
+			vSubCellNodes3.add(4, n7);
+
+			rSubCells.add(new BemAuxiliarySubElement3D(vSubCellNodes3));	
+
+			break;
+		default:
+			
+			throw new UnsupportedOperationException("Operation not supported");
+			
+		}
+
+		return rSubCells;
+	}
+
+
+	/** {@inheritDoc} */
+	public IVector getSInterpolation(double[] rIntrCoords) {
+
+		IVector vShapeFunctionsS = new IVector(8);
+
+		double dXsi = rIntrCoords[0];
+		double dEta = rIntrCoords[1];
+		double dZet = rIntrCoords[2];
+
+		double dPxs = 1. + dXsi;
+		double dMxs = 1. - dXsi;
+		double dPet = 1. + dEta;
+		double dMet = 1. - dEta;
+		double dPze = 1. + dZet;
+		double dMze = 1. - dZet;
+
+		vShapeFunctionsS.setElement(0, 0.125 * dMxs * dMet * dMze);
+		vShapeFunctionsS.setElement(1, 0.125 * dPxs * dMet * dMze);
+		vShapeFunctionsS.setElement(2, 0.125 * dPxs * dPet * dMze);
+		vShapeFunctionsS.setElement(3, 0.125 * dMxs * dPet * dMze);
+		vShapeFunctionsS.setElement(4, 0.125 * dMxs * dMet * dPze);
+		vShapeFunctionsS.setElement(5, 0.125 * dPxs * dMet * dPze);
+		vShapeFunctionsS.setElement(6, 0.125 * dPxs * dPet * dPze);
+		vShapeFunctionsS.setElement(7, 0.125 * dMxs * dPet * dPze);
+
+		return vShapeFunctionsS;
+	}
+
+
+	/** {@inheritDoc} */
+	public ArrayList<BemAuxiliaryOuterBoundary> getOuterBoundaries(Node n, Element e) {
+
+		ArrayList<BemAuxiliaryOuterBoundary> rOuterBoundary = new ArrayList<BemAuxiliaryOuterBoundary>();
+
+		int iNodeLocId = e.whichNode(n);
+		switch (iNodeLocId) {
+		case 0:
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(1).getCoords(),
+					e.getNode(2).getCoords(),
+					e.getNode(6).getCoords(),
+					e.getNode(5).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(2).getCoords(),
+					e.getNode(3).getCoords(),
+					e.getNode(7).getCoords(),
+					e.getNode(6).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(4).getCoords(),
+					e.getNode(5).getCoords(),
+					e.getNode(6).getCoords(),
+					e.getNode(7).getCoords()))));
+			break;
+		case 1:
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(2).getCoords(),
+					e.getNode(3).getCoords(),
+					e.getNode(7).getCoords(),
+					e.getNode(6).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(4).getCoords(),
+					e.getNode(5).getCoords(),
+					e.getNode(6).getCoords(),
+					e.getNode(7).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(3).getCoords(),
+					e.getNode(0).getCoords(),
+					e.getNode(4).getCoords(),
+					e.getNode(7).getCoords()))));
+			break;
+		case 2:
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(4).getCoords(),
+					e.getNode(5).getCoords(),
+					e.getNode(6).getCoords(),
+					e.getNode(7).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(3).getCoords(),
+					e.getNode(0).getCoords(),
+					e.getNode(4).getCoords(),
+					e.getNode(7).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(0).getCoords(),
+					e.getNode(1).getCoords(),
+					e.getNode(5).getCoords(),
+					e.getNode(4).getCoords()))));
+		case 3:
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(0).getCoords(),
+					e.getNode(1).getCoords(),
+					e.getNode(5).getCoords(),
+					e.getNode(4).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(1).getCoords(),
+					e.getNode(2).getCoords(),
+					e.getNode(6).getCoords(),
+					e.getNode(5).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(4).getCoords(),
+					e.getNode(5).getCoords(),
+					e.getNode(6).getCoords(),
+					e.getNode(7).getCoords()))));
+			break;
+		case 4:
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(1).getCoords(),
+					e.getNode(2).getCoords(),
+					e.getNode(6).getCoords(),
+					e.getNode(5).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(2).getCoords(),
+					e.getNode(3).getCoords(),
+					e.getNode(7).getCoords(),
+					e.getNode(6).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(0).getCoords(),
+					e.getNode(3).getCoords(),
+					e.getNode(2).getCoords(),
+					e.getNode(1).getCoords()))));
+			break;
+		case 5:
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(0).getCoords(),
+					e.getNode(3).getCoords(),
+					e.getNode(2).getCoords(),
+					e.getNode(1).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(2).getCoords(),
+					e.getNode(3).getCoords(),
+					e.getNode(7).getCoords(),
+					e.getNode(6).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(3).getCoords(),
+					e.getNode(0).getCoords(),
+					e.getNode(4).getCoords(),
+					e.getNode(7).getCoords()))));
+			break;
+		case 6:
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(0).getCoords(),
+					e.getNode(3).getCoords(),
+					e.getNode(2).getCoords(),
+					e.getNode(1).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(3).getCoords(),
+					e.getNode(0).getCoords(),
+					e.getNode(4).getCoords(),
+					e.getNode(7).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(0).getCoords(),
+					e.getNode(1).getCoords(),
+					e.getNode(5).getCoords(),
+					e.getNode(4).getCoords()))));
+			break;
+		case 7:
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(0).getCoords(),
+					e.getNode(1).getCoords(),
+					e.getNode(5).getCoords(),
+					e.getNode(4).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(1).getCoords(),
+					e.getNode(2).getCoords(),
+					e.getNode(6).getCoords(),
+					e.getNode(5).getCoords()))));
+			rOuterBoundary.add(new BemAuxiliaryOuterBoundaryQ4(new ArrayList<double[]>(Arrays.asList(
+					e.getNode(0).getCoords(),
+					e.getNode(3).getCoords(),
+					e.getNode(2).getCoords(),
+					e.getNode(1).getCoords()))));
+			break;
+		default:
+			
+			throw new UnsupportedOperationException("Operation not supported");
+			
+		}
+
+		return rOuterBoundary;
+	}
+
 	
 }

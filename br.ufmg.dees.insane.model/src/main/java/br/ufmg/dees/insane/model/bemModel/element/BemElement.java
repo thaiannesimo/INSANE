@@ -88,31 +88,6 @@ public class BemElement extends ParametricElement {
 		return lb;
 	}
 
-	/** Check if the sent node is one of this element ElementNodes.
-	 * @param n A node.
-	 * @return If this element has it as a ElementNode or no. */
-	public boolean containNode(Node n) {
-		for (int i = 0; i < this.getIncidence().size(); i++) {			
-			if (n.equals(this.getIncidence().get(i).getNode())) {
-				return true;
-			}
-		}
-		return false;
-	}
-
-	/** Check in which natural location the sent node is on this element ElementNodes.
-	 * @param n A node.
-	 * @return In which the sent node is. */
-	public int whichNode(BemNode n) {		
-		int iNodeLocId = 0;		
-		for (int i = 0; i < this.getIncidence().size(); i++) {			
-			if (n.getPoint().equals(this.getNode(i).getPoint())) {
-				iNodeLocId = i;
-			}			
-		}
-		return iNodeLocId;
-	}
-
 	/** Evaluate the minimum distance between this element and the given node. 
 	 * @param node A node.
 	 * @return The smallest distance between this element and the given node. */
@@ -439,59 +414,32 @@ public class BemElement extends ParametricElement {
 		return nodalDualInternalVar;
 	}
 
-	/** Return the subcells used in the singular integration of this element/cell considering the respective collocation point. 
-	 * @param cp The current collocation point.
-	 * @return An array of subcells. */
-	public ArrayList<BemAuxiliarySubElement> getSubCells(BemNode cp) {
-
-		if (this.getShape() instanceof Q4) {			
-			return BemAuxiliaryForShapeQ4.getSubCells(cp, this);			
-		} else if (this.getShape() instanceof Q8type2) {			
-			return BemAuxiliaryForShapeQ8Type2.getSubCells(cp, this);			
-		} else if (this.getShape() instanceof H8) {			
-			return BemAuxiliaryForShapeH8.getSubCells(cp, this);			
-		} else if (this.getShape() instanceof H20type2) {			
-			return BemAuxiliaryForShapeH20Type2.getSubCells(cp, this);			
-		} else {			
-			return null;
-		}		
-	}
-
-	/** Get the S interpolation at a given point.
-	 * @param rIntrCoords Intrinsic coordinates of the respective point.
-	 * @return The S interpolation values. */
-	public IVector getSInterpolation(double[] rIntrCoords) {
-
-		if (this.getShape() instanceof Q4) {			
-			return BemAuxiliaryForShapeQ4.getSInterpolation(rIntrCoords);			
-		} else if (this.getShape() instanceof Q8type2) {			
-			return BemAuxiliaryForShapeQ8Type2.getSInterpolation(rIntrCoords);			
-		} else if (this.getShape() instanceof H8) {			
-			return BemAuxiliaryForShapeH8.getSInterpolation(rIntrCoords);			
-		} else if (this.getShape() instanceof H20type2) {			
-			return BemAuxiliaryForShapeH20Type2.getSInterpolation(rIntrCoords);			
-		} else {			
-			return null;
-		}
-	}
-
-	/** Return the outer boundaries used in the singular integration of this element/cell considering the respective collocation point. 
-	 * @param cp The current collocation point.
-	 * @return An array of outer boundaries. */
-	public ArrayList<BemAuxiliaryOuterBoundary> getOuterBoundaries(BemNode cp) {
-
-		if (this.getShape() instanceof Q4) {			
-			return BemAuxiliaryForShapeQ4.getOuterBoundaries(cp, this);			
-		} else if (this.getShape() instanceof Q8type2) {			
-			return BemAuxiliaryForShapeQ8Type2.getOuterBoundaries(cp, this);			
-		} else if (this.getShape() instanceof H8) {			
-			return BemAuxiliaryForShapeH8.getOuterBoundaries(cp, this);			
-		} else if (this.getShape() instanceof H20type2) {			
-			return BemAuxiliaryForShapeH20Type2.getOuterBoundaries(cp, this);			
-		} else {			
-			return null;
-		}
-	}
+//	/** Return the subcells used in the singular integration of this element/cell considering the respective collocation point. 
+//	 * @param cp The current collocation point.
+//	 * @return An array of subcells. */
+//	public ArrayList<BemAuxiliarySubElement> getSubCells(BemNode cp) {
+//		
+//		return this.getShape().getSubElements(cp, this);
+//		
+//	}
+//
+//	/** Get the S interpolation at a given point.
+//	 * @param rIntrCoords Intrinsic coordinates of the respective point.
+//	 * @return The S interpolation values. */
+//	public IVector getSInterpolation(double[] rIntrCoords) {
+//		
+//		return this.getShape().getSInterpolation(rIntrCoords);
+//		
+//	}
+//
+//	/** Return the outer boundaries used in the singular integration of this element/cell considering the respective collocation point. 
+//	 * @param cp The current collocation point.
+//	 * @return An array of outer boundaries. */
+//	public ArrayList<BemAuxiliaryOuterBoundary> getOuterBoundaries(BemNode cp) {
+//		
+//		return this.getShape().getOuterBoundaries(cp, this);
+//		
+//	}
 
 	/** Get the first BIE boundary coefficients of this element.
 	 * @param cp The current collocation node.

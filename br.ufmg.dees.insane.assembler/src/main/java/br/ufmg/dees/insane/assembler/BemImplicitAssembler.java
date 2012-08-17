@@ -469,7 +469,7 @@ public class BemImplicitAssembler implements Assembler {
 		ListIterator<Node> nodes = bemModel.getNodesList().listIterator();
 		while (nodes.hasNext()) {
 			BemNode node;
-			node = (BemNode) nodes.next();			
+			node = (BemNode) nodes.next();
 			IMatrix nodaldSde = node.getDgn().mountCt();
 			mdSde.add(nodaldSde, getNodeDIVEquations(node)[0] - 1, getNodeDIVEquations(node)[0] - 1);
 		}

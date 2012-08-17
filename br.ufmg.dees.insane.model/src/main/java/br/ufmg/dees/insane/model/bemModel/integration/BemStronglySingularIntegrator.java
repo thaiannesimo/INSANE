@@ -219,7 +219,7 @@ public class BemStronglySingularIntegrator {
 		vKroneckerDelta.setElement(iSingularNode, 1);
 
 		// Evaluation of the mEijk and mWijkl subcell terms.
-		ArrayList<BemAuxiliarySubElement> subCellsList = e.getSubCells(cp);
+		ArrayList<BemAuxiliarySubElement> subCellsList = shape.getSubElements(cp, e);
 		ListIterator<BemAuxiliarySubElement> subCells = subCellsList.listIterator();
 		while (subCells.hasNext()) {
 
@@ -241,7 +241,7 @@ public class BemStronglySingularIntegrator {
 					double[] modifiedNaturalCoords = cSubCell.getTransformedCoordinates(naturalGaussCoords);
 
 					// mapping function values
-					IVector shapeFunctionS = e.getSInterpolation(modifiedNaturalCoords);					
+					IVector shapeFunctionS = shape.getSInterpolation(modifiedNaturalCoords);					
 
 					// jacobian
 					IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix, lb);
@@ -263,7 +263,7 @@ public class BemStronglySingularIntegrator {
 		}
 
 		// Evaluation of the mWijkl outer boundary terms.
-		ArrayList<BemAuxiliaryOuterBoundary> outerBoundariesList = e.getOuterBoundaries(cp);
+		ArrayList<BemAuxiliaryOuterBoundary> outerBoundariesList = shape.getOuterBoundaries(cp, e);
 		ListIterator<BemAuxiliaryOuterBoundary> outerBoundaries = outerBoundariesList.listIterator();
 		while (outerBoundaries.hasNext()) {
 
@@ -510,7 +510,7 @@ public class BemStronglySingularIntegrator {
 		vKroneckerDelta.setElement(iSingularNode, 1);
 
 		// Evaluation of the mEijk and mWijkl subcell terms.
-		ArrayList<BemAuxiliarySubElement> subCellsList = e.getSubCells(cp);
+		ArrayList<BemAuxiliarySubElement> subCellsList = shape.getSubElements(cp, e);
 		ListIterator<BemAuxiliarySubElement> subCells = subCellsList.listIterator();
 		while (subCells.hasNext()) {
 
@@ -537,7 +537,7 @@ public class BemStronglySingularIntegrator {
 						double[] modifiedNaturalCoords = cSubCell.getTransformedCoordinates(naturalGaussCoords);
 
 						// mapping function values
-						IVector shapeFunctionS = e.getSInterpolation(modifiedNaturalCoords);					
+						IVector shapeFunctionS = shape.getSInterpolation(modifiedNaturalCoords);					
 
 						// jacobian
 						IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix, lb);
@@ -560,7 +560,7 @@ public class BemStronglySingularIntegrator {
 		}
 
 		// Evaluation of the mWijkl outer boundary terms.
-		ArrayList<BemAuxiliaryOuterBoundary> outerBoundariesList = e.getOuterBoundaries(cp);
+		ArrayList<BemAuxiliaryOuterBoundary> outerBoundariesList = shape.getOuterBoundaries(cp, e);
 		ListIterator<BemAuxiliaryOuterBoundary> outerBoundaries = outerBoundariesList.listIterator();
 		while (outerBoundaries.hasNext()) {
 

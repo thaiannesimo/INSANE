@@ -66,7 +66,7 @@ public class BemRegularIntegrator {
 
 		switch (typekey) {
 
-		case BemRegularIntegrator.KERNEL:			
+		case BemRegularIntegrator.KERNEL:
 			coefficients.add(kernel, 0, 0);
 			break;
 
