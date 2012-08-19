@@ -50,7 +50,6 @@ public class VreeEquivalentStrain extends VDSplitEqvStrain implements Serializab
 
 	/** {@inheritDoc} */
 	public double getEquivalentStrain(Tensor splitTensor, Material mat) {
-
 		double k0k1 = ((Leukart) mat).getK0K1();
 		double k2 = ((Leukart) mat).getK2();
 

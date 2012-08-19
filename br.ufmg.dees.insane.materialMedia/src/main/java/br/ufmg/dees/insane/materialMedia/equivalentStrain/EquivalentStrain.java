@@ -54,5 +54,4 @@ public abstract class EquivalentStrain implements Serializable {
 	 * @return The value of the Equivalent Strain.
 	 */
 	public abstract double getEquivalentStrain(Tensor splitTensor, Material mat);
-
 }
