@@ -299,7 +299,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		previous.put(SLFMMLeukartRamm.SDAMAGE, new Double(0.0));
 		previous.put(SLFMMLeukartRamm.TDAMAGE, new Double(0.0));
 		previous.put(SLFMMLeukartRamm.LOADING_FUNCTION, new Double(0.0));
-		
 		cv.put(SLFMMLeukartRamm.EQUIVALENT_STRAIN, new Double(0.0));
 		cv.put(SLFMMLeukartRamm.SDAMAGE, new Double(0.0));
 		cv.put(SLFMMLeukartRamm.TDAMAGE, new Double(0.0));
