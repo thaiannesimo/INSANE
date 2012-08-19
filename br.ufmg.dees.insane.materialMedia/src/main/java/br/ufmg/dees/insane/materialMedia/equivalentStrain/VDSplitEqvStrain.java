@@ -41,7 +41,6 @@ public abstract class VDSplitEqvStrain extends EquivalentStrain implements Seria
 
 	private static final long serialVersionUID = 1L;
 
-	
 	/**
 	 * Constructs one null VDSplitEqvStrain.
 	 */

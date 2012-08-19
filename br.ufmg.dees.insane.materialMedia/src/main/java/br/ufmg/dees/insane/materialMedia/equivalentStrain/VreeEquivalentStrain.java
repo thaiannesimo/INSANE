@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This class represents the de Vree's Equivalent Strain.
  * @author Anderson Renato Vobornik Wolenski, Samuel Silva Penna, Roque Pitangueira
  * @since 02/08/2012
- * @version 04/08/2012, last modified August 2012
+ * @version 19/08/2012, last modified August 2012
  */
 public class VreeEquivalentStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -48,9 +48,9 @@ public class VreeEquivalentStrain extends VDSplitEqvStrain implements Serializab
 	public VreeEquivalentStrain() {
 	}
 
-
 	/** {@inheritDoc} */
 	public double getEquivalentStrain(Tensor splitTensor, Material mat) {
+
 		double k0k1 = ((Leukart) mat).getK0K1();
 		double k2 = ((Leukart) mat).getK2();
 
@@ -69,9 +69,9 @@ public class VreeEquivalentStrain extends VDSplitEqvStrain implements Serializab
 		return (Double) aux4; // Implementing Unit Test
 	}
 	
-	
 	/** {@inheritDoc} */
 	public double getDerEqvStrainEv(Tensor splitTensor, Material mat) {
+
 		double k0k1 = ((Leukart) mat).getK0K1();
 		double k2 = ((Leukart) mat).getK2();
 
@@ -87,12 +87,12 @@ public class VreeEquivalentStrain extends VDSplitEqvStrain implements Serializab
 		double aux1 = (4.0 * k0k1 * k0k1 * eV * eV);
 		double aux2 = (1.5 * k2 * tEd.getValue());
 		double aux3 =  aux0 / Math.sqrt(aux1 + aux2);	
-		return (Double) aux3;  // Implementing Unit Test
+		return (Double) aux3; // Implementing Unit Test
 	}
-
 
 	/** {@inheritDoc} */
 	public Tensor getDerEqvStrainEd(Tensor splitTensor, Material mat) {
+
 		double k0k1 = ((Leukart) mat).getK0K1();
 		double k2 = ((Leukart) mat).getK2();
 
@@ -106,7 +106,6 @@ public class VreeEquivalentStrain extends VDSplitEqvStrain implements Serializab
 		Tensor aux0 = eD.scale2(9.0 * k2 * k0k1 * eV);
 		double aux1 = (2.0 / (3.0 * k0k1 * eV)) * this.getEquivalentStrain(splitTensor, mat);
 		Tensor aux2 = aux0.scale2(1/aux1);
-		return (Tensor) aux2;  // Implementing Unit Test
+		return (Tensor) aux2; // Implementing Unit Test
 	}
-
 }

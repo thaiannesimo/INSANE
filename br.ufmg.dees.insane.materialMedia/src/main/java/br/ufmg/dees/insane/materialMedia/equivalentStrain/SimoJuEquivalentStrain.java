@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This class represents the Simo's and Ju's Equivalent Strain.
  * @author Anderson Renato Vobornik Wolenski, Samuel Silva Penna, Roque Pitangueira
  * @since 26/07/2012
- * @version 04/08/2012, last modified August 2012
+ * @version 19/08/2012, last modified August 2012
  */
 public class SimoJuEquivalentStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -51,12 +51,13 @@ public class SimoJuEquivalentStrain extends VDSplitEqvStrain implements Serializ
 
 	/** {@inheritDoc} */
 	public double getEquivalentStrain(Tensor splitTensor, Material mat) {
+
 		double kMIC = ((Leukart) mat).getEvo();
 		double gMIC = ((Leukart) mat).getEdo();
 
 		double eV = splitTensor.getValue(1, 1) +splitTensor.getValue(2, 2) + splitTensor.getValue(3, 3);
 		
-		double aux0 = (3 * kMIC * eV * eV);
+		double aux0 = (3.0 * kMIC * eV * eV);
 
 		Tensor eD = new Tensor(1);
 		eD.setValue(1, splitTensor.getValue(1, 2) + splitTensor.getValue(2, 1));
@@ -64,13 +65,12 @@ public class SimoJuEquivalentStrain extends VDSplitEqvStrain implements Serializ
 		eD.setValue(3, splitTensor.getValue(2, 3) + splitTensor.getValue(3, 2));
 		
 		Tensor aux1 = (eD.pDOTp(eD));
-		double aux2 = (6 * gMIC * aux1.getValue());
+		double aux2 = (6.0 * gMIC * aux1.getValue());
 
 		double aux3 = Math.sqrt(aux0 + aux2);
 
 		return (Double) aux3; // Implementing Unit Test
 	}
-	
 	
 	/** {@inheritDoc} */
 	public double getDerEqvStrainEv(Tensor splitTensor, Material mat) {
@@ -79,15 +79,14 @@ public class SimoJuEquivalentStrain extends VDSplitEqvStrain implements Serializ
 
 		double eV = splitTensor.getValue(1, 1) + splitTensor.getValue(2, 2) + splitTensor.getValue(3, 3);
 
-		double aux0 = (3 * kMIC * eV);
+		double aux0 = (3.0 * kMIC * eV);
 
 		double aux1 = this.getEquivalentStrain(splitTensor, mat);
 
 		double aux2 = aux0 / aux1;
 
-		return (Double) aux2;  // Implementing Unit Test
+		return (Double) aux2; // Implementing Unit Test
 	}
-
 
 	/** {@inheritDoc} */
 	public Tensor getDerEqvStrainEd(Tensor splitTensor, Material mat) {
@@ -99,13 +98,12 @@ public class SimoJuEquivalentStrain extends VDSplitEqvStrain implements Serializ
 		eD.setValue(2, splitTensor.getValue(1, 3) + splitTensor.getValue(3, 1));
 		eD.setValue(3, splitTensor.getValue(2, 3) + splitTensor.getValue(3, 2));
 
-		Tensor aux0 = eD.scale2(6 * gMIC);
+		Tensor aux0 = eD.scale2(6.0 * gMIC);
 		
 		double aux1 = this.getEquivalentStrain(splitTensor, mat);
 
-		Tensor aux2 = aux0.scale2(1/aux1);
+		Tensor aux2 = aux0.scale2(1.0 / aux1);
 
-		return (Tensor) aux2;
+		return (Tensor) aux2; // Implementing Unit Test
 	}
-
 }
