@@ -1,0 +1,233 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.materialMedia.material;
+
+import java.io.Serializable;
+
+public class BondCEB90 implements BondLaw, Serializable {
+
+	private static final long serialVersionUID = 1L;
+
+	// escorregamento em m
+	private double s1 = 0.006;
+	// escorregamento em m
+	private double s2 = 0.008;
+	// escorregamento em m
+	private double s3 = 0.01;
+	// parâmetro adimensional
+	private double alfa = 0.4;
+	// máxima tensão de aderencia em kN/m²
+	private double tmax = 8;
+	// máxima tensão residual em kN/m²
+	private double tf = 1.35;
+	private String label = "";
+
+	public BondCEB90() {
+		this.setLabel("Modelo CEB-FIP 90");
+	}
+
+	public BondCEB90(double s1, double s2, double s3, double alfa, double tmax, double tf) {
+		this.setLabel("Modelo CEB-FIP 90");
+		this.s1 = s1;
+		this.s2 = s2;
+		this.s3 = s3;
+		this.alfa = alfa;
+		this.tf = tf;
+		this.tmax = tmax;
+	}
+
+	/**
+	 * @return the s1
+	 */
+	public double getS1() {
+		return s1;
+	}
+
+	/**
+	 * @param s1
+	 *            the s1 to set
+	 */
+	public void setS1(double s1) {
+		this.s1 = s1;
+	}
+
+	/**
+	 * @return the s2
+	 */
+	public double getS2() {
+		return s2;
+	}
+
+	/**
+	 * @param s2
+	 *            the s2 to set
+	 */
+	public void setS2(double s2) {
+		this.s2 = s2;
+	}
+
+	/**
+	 * @return the s3
+	 */
+	public double getS3() {
+		return s3;
+	}
+
+	/**
+	 * @param s3
+	 *            the s3 to set
+	 */
+	public void setS3(double s3) {
+		this.s3 = s3;
+	}
+
+	/**
+	 * @return the alfa
+	 */
+	public double getAlfa() {
+		return alfa;
+	}
+
+	/**
+	 * @param alfa
+	 *            the alfa to set
+	 */
+	public void setAlfa(double alfa) {
+		this.alfa = alfa;
+	}
+
+	/**
+	 * @return the tmax
+	 */
+	public double getTmax() {
+		return tmax;
+	}
+
+	/**
+	 * @param tmax
+	 *            the tmax to set
+	 */
+	public void setTmax(double tmax) {
+		this.tmax = tmax;
+	}
+
+	/**
+	 * @return the tf
+	 */
+	public double getTf() {
+		return tf;
+	}
+
+	/**
+	 * @param tf
+	 *            the tf to set
+	 */
+	public void setTf(double tf) {
+		this.tf = tf;
+	}
+
+	/**
+	 * @return the label
+	 */
+	public String getLabel() {
+		return label;
+	}
+
+	/**
+	 * @param label
+	 *            the label to set
+	 */
+	public void setLabel(String label) {
+		this.label = label;
+	}
+
+	/**
+	 * Returns the value of tangent modulus for a given slip
+	 * 
+	 * @param Slip
+	 * @return Tangent modulus
+	 */
+	public double getTangentModulus(double slip) {
+		double ct = 0.0;
+		double s = Math.abs(slip);
+		if (s == 0.0) {
+			s = 0.0000001;
+		}
+
+		if (s < s1 || s == s1) {
+			ct = this.alfa * this.tmax * Math.pow(s / this.s1, (this.alfa - 1)) * (1 / this.s1);
+		}
+		if ((s > this.s1 && s < this.s2) || (s > this.s3)) {
+			ct = 0.00000001;
+
+		} else {
+
+			ct = (this.tf - this.tmax) / (this.s3 - this.s2);
+		}
+
+		return ct;
+	}
+
+	/**
+	 * Returns the value of secant modulus for a given slip
+	 * 
+	 * @param Slip
+	 * @return Secant modulus
+	 */
+	public double getSecantModulus(double slip) {
+
+		double s = Math.abs(slip);
+		if (s == 0.0) {
+			s = 0.0000001;
+		}
+
+		return (this.getStress(s) / s);
+	}
+
+	/**
+	 * Returns the value of stress for a given slip
+	 * 
+	 * @param Slip
+	 * @return Stress
+	 */
+
+	public double getStress(double slip) {
+		double aux = Math.abs(slip);
+		if (aux < this.s1 || aux == this.s1) {
+			return this.tmax * Math.pow((aux / this.s1), this.alfa);
+		}
+		if (aux > this.s1 && aux < this.s2 || aux == this.s2) {
+			return this.tmax;
+		}
+		if (aux > this.s2 && aux < this.s3 || aux == this.s3) {
+			return this.tmax - (this.tmax - this.tf) * ((aux - this.s2) / (this.s3 - this.s2));
+		} else {
+			return this.tf;
+
+		}
+	}
+
+}
