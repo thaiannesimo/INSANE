@@ -271,18 +271,18 @@
                 <xs:element minOccurs="0" ref="Elasticity"/>
                 <xs:element minOccurs="0" ref="Elasticity2"/>
                 <xs:element minOccurs="0" ref="Elasticity11"/>
-		<xs:element minOccurs="0" ref="Elasticity22"/>
-		<xs:element minOccurs="0" ref="Elasticity33"/>
+				<xs:element minOccurs="0" ref="Elasticity22"/>
+				<xs:element minOccurs="0" ref="Elasticity33"/>
                 <xs:element minOccurs="0" ref="Poisson"/>
-		<xs:element minOccurs="0" ref="Poisson12"/>
-		<xs:element minOccurs="0" ref="Poisson13"/>
-		<xs:element minOccurs="0" ref="Poisson23"/>
+				<xs:element minOccurs="0" ref="Poisson12"/>
+				<xs:element minOccurs="0" ref="Poisson13"/>
+				<xs:element minOccurs="0" ref="Poisson23"/>
                 <xs:element minOccurs="0" ref="ShearModulus"/>
                 <xs:element minOccurs="0" ref="ShearFactor"/>
-		<xs:element minOccurs="0" ref="ThermalCoeff"/>
-		<xs:element minOccurs="0" ref="Density"/>
-		<xs:element minOccurs="0" ref="DampingFactor"/>
-		<xs:element minOccurs="0" ref="Yielding"/>
+				<xs:element minOccurs="0" ref="ThermalCoeff"/>
+				<xs:element minOccurs="0" ref="Density"/>
+				<xs:element minOccurs="0" ref="DampingFactor"/>
+				<xs:element minOccurs="0" ref="Yielding"/>
 				<xs:element minOccurs="0" ref="HardeningModulus"/>
 				<xs:element minOccurs="0" ref="Fck"/>
 				<xs:element minOccurs="0" ref="Fc"/>
@@ -306,7 +306,7 @@
 				<xs:element minOccurs="0" ref="Dc1"/>
 				<xs:element minOccurs="0" ref="Dcu"/>
 				<xs:element minOccurs="0" ref="LengthBending"/>
-               			<xs:element minOccurs="0" ref="LengthTorsion"/>
+               	<xs:element minOccurs="0" ref="LengthTorsion"/>
 				<xs:element minOccurs="0" ref="Alpha"/>
 				<xs:element minOccurs="0" ref="Eta"/>
 				<xs:element minOccurs="0" ref="a1"/>
@@ -392,7 +392,9 @@
 				<xs:element minOccurs="0" ref="DeviatoricEvolution"/>
 				<xs:element minOccurs="0" ref="CONSTANT_R"/>
 				<xs:element minOccurs="0" ref="CONSTANT_S"/>
-
+				<xs:element minOccurs="0" ref="BondLawX"/>
+				<xs:element minOccurs="0" ref="BondLawY"/>
+				<xs:element minOccurs="0" ref="BondLawZ"/>
             </xs:choice>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:NCName" use="required"/>
@@ -647,6 +649,52 @@
 	<xs:element name="FdblCR" type="xs:double"/>
 	<xs:element name="FdblU" type="xs:double"/>
 	<xs:element name="DamageThreshold" type="xs:double"/>
+	
+	<xs:element name="BondLawX">
+	    <xs:complexType>
+			    <xs:all>
+	                <xs:element minOccurs="0" ref="BondLawVariables"/>
+	            </xs:all>
+	        <xs:attribute name="class" type="xs:NCName" use="required"/>
+	    </xs:complexType>
+	</xs:element>
+	<xs:element name="BondLawY">
+	    <xs:complexType>
+			    <xs:all>
+	                <xs:element minOccurs="0" ref="BondLawVariables"/>
+	            </xs:all>
+	        <xs:attribute name="class" type="xs:NCName" use="required"/>
+	    </xs:complexType>
+	</xs:element>
+	<xs:element name="BondLawZ">
+	    <xs:complexType>
+			    <xs:all>
+	                <xs:element minOccurs="0" ref="BondLawVariables"/>
+	            </xs:all>
+	        <xs:attribute name="class" type="xs:NCName" use="required"/>
+	    </xs:complexType>
+	</xs:element>
+	
+	<xs:element name="BondLawVariables">
+	    <xs:complexType>
+			    <xs:all>
+	                <xs:element minOccurs="0" ref="s1"/>
+	                <xs:element minOccurs="0" ref="s2"/>
+	                <xs:element minOccurs="0" ref="s3"/>
+					<xs:element minOccurs="0" ref="TauMax"/>
+	                <xs:element minOccurs="0" ref="TauF"/>
+	                <xs:element minOccurs="0" ref="BOND_ALPHA"/>
+	            </xs:all>
+	    </xs:complexType>
+	</xs:element>
+	
+	<xs:element name="s1" type="xs:double"/>
+	<xs:element name="s2" type="xs:double"/>
+	<xs:element name="s3" type="xs:double"/>
+	<xs:element name="TauMax" type="xs:double"/>
+	<xs:element name="TauF" type="xs:double"/>
+	<xs:element name="BOND_ALPHA" type="xs:double"/>
+
 	
 <!-- XML Schema for DEGENERATION_LIST -->
 	
