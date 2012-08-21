@@ -54,7 +54,7 @@ public class SimoJuEquivalentStrain extends VDSplitEqvStrain implements Serializ
 		double kMIC = ((Leukart) mat).getEvo();
 		double gMIC = ((Leukart) mat).getEdo();
 
-		double eV = splitTensor.getValue(1, 1) +splitTensor.getValue(2, 2) + splitTensor.getValue(3, 3);
+		double eV = splitTensor.getValue(1, 1) + splitTensor.getValue(2, 2) + splitTensor.getValue(3, 3);
 		
 		double aux0 = (3.0 * kMIC * eV * eV);
 

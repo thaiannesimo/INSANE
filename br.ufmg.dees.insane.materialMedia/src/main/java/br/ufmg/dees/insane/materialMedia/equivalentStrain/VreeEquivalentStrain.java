@@ -53,7 +53,7 @@ public class VreeEquivalentStrain extends VDSplitEqvStrain implements Serializab
 		double k0k1 = ((Leukart) mat).getK0K1();
 		double k2 = ((Leukart) mat).getK2();
 
-		double eV = splitTensor.getValue(1, 1) +splitTensor.getValue(2, 2) + splitTensor.getValue(3, 3);
+		double eV = splitTensor.getValue(1, 1) + splitTensor.getValue(2, 2) + splitTensor.getValue(3, 3);
 		double aux0 = (3.0 * k0k1 * eV);
 		double aux1 = (9.0 * k0k1 * k0k1 * eV * eV);
 
@@ -74,7 +74,7 @@ public class VreeEquivalentStrain extends VDSplitEqvStrain implements Serializab
 		double k0k1 = ((Leukart) mat).getK0K1();
 		double k2 = ((Leukart) mat).getK2();
 
-		double eV = splitTensor.getValue(1, 1) +splitTensor.getValue(2, 2) + splitTensor.getValue(3, 3);
+		double eV = splitTensor.getValue(1, 1) + splitTensor.getValue(2, 2) + splitTensor.getValue(3, 3);
 
 		Tensor eD = new Tensor(1);
 		eD.setValue(1, splitTensor.getValue(1, 2) + splitTensor.getValue(2, 1));
@@ -95,7 +95,7 @@ public class VreeEquivalentStrain extends VDSplitEqvStrain implements Serializab
 		double k0k1 = ((Leukart) mat).getK0K1();
 		double k2 = ((Leukart) mat).getK2();
 
-		double eV = splitTensor.getValue(1, 1) +splitTensor.getValue(2, 2) + splitTensor.getValue(3, 3);
+		double eV = splitTensor.getValue(1, 1) + splitTensor.getValue(2, 2) + splitTensor.getValue(3, 3);
 
 		Tensor eD = new Tensor(1);
 		eD.setValue(1, splitTensor.getValue(1, 2) + splitTensor.getValue(2, 1));
@@ -104,7 +104,7 @@ public class VreeEquivalentStrain extends VDSplitEqvStrain implements Serializab
 		
 		Tensor aux0 = eD.scale2(9.0 * k2 * k0k1 * eV);
 		double aux1 = (2.0 / (3.0 * k0k1 * eV)) * this.getEquivalentStrain(splitTensor, mat);
-		Tensor aux2 = aux0.scale2(1/aux1);
+		Tensor aux2 = aux0.scale2(1 / aux1);
 		return (Tensor) aux2; // Implementing Unit Test
 	}
 }
