@@ -55,6 +55,9 @@ import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.BFSKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.Beam;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
+import br.ufmg.dees.insane.analysisModel.Bond_1D;
+import br.ufmg.dees.insane.analysisModel.Bond_2D;
+import br.ufmg.dees.insane.analysisModel.Bond_3D;
 import br.ufmg.dees.insane.analysisModel.CKZKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.CKZPlaneShell;
 import br.ufmg.dees.insane.analysisModel.CowperKirchhoffPlate;
@@ -118,7 +121,6 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.DynamicNonLinearSolution;
-import br.ufmg.dees.insane.solution.InfluenceLine;
 import br.ufmg.dees.insane.solution.iterativeStrategy.DisplacementControl;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -224,7 +226,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 		} else {
 			fillBemNodesListFromFile(fileName, root, ns);
 		}
-		fillMaterialsListFromFile(fileName, root, ns);
+//		fillMaterialsListFromFile(fileName, root, ns);
 		fillCrossSetionsListFromFile(fileName, root, ns);
 		fillElementsListFromFile(fileName, root, ns);
 		fillLoadingsFromFile(fileName, root, ns);
@@ -286,8 +288,6 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 			OMElement solElement = root.getFirstChildWithName(new QName(ns, "Solution"));
 			if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("SteadyState")) {
 				heModel.setValue("Solution", "SteadyState");
-			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("GlobalLocal")) {
-				heModel.setValue("Solution", "GlobalLocal");
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("InfluenceLine")) {
 				heModel.setValue("Solution", "InfluenceLine");
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("StaticEquilibriumPath")) {
@@ -375,8 +375,6 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 					heModel.setValue("Step", "OrthogonalResidueStandardNewtonRaphson");
 				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeStandardNewtonRaphson")) {
 					heModel.setValue("Step", "MfreeStandardNewtonRaphson");
-				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphsonMls")) {
-					heModel.setValue("Step", "StandardNewtonRaphsonMls");
 				} else {
 					throw new Exception("Invalid Step Class");
 				}
@@ -872,9 +870,21 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 					heModel.setValue("GlobalAnalysisModel", "HeatTransfer3D");
 					HeatTransfer_3D anl = new HeatTransfer_3D();
 					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("BemPlaneStrain")){
+				} else if (text.equals("BemPlaneStrain")) {
 					heModel.setValue("GlobalAnalysisModel", "BemPlaneStrain");
 					BemPlaneStrain anl = new BemPlaneStrain();
+					this.dofLabels = anl.getDOFLabels();
+				} else if (text.equals("Bond_3D")) {
+					heModel.setValue("GlobalAnalysisModel", "Bond_3D");
+					Bond_3D anl = new Bond_3D();
+					this.dofLabels = anl.getDOFLabels();
+				} else if (text.equals("Bond_2D")) {
+					heModel.setValue("GlobalAnalysisModel", "Bond_2D");
+					Bond_2D anl = new Bond_2D();
+					this.dofLabels = anl.getDOFLabels();
+				} else if (text.equals("Bond_1D")) {
+					heModel.setValue("GlobalAnalysisModel", "Bond_1D");
+					Bond_1D anl = new Bond_1D();
 					this.dofLabels = anl.getDOFLabels();
 				}
 //				else {
