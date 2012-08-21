@@ -34,9 +34,7 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
-import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
@@ -130,16 +128,7 @@ public class ProcessorCommandJOGL implements Command {
 		//PersistenceAsXML.setPath(frame.getPath());
 		//PersistenceAsXML.setFileName(aux);
 
-		PersistenceAsInsane pInsane = new PersistenceAsInsane();
-		pInsane.setModel(femModel);
-		pInsane.setSolution(solution);
-		/***************************************************/
-		pInsane.setCombinable(intFrame.getCombinable());
-		/***************************************************/
-		pXML.getModel().addObserver(pInsane);
-		pInsane.setPath("Area de Trabalho");
-		pInsane.setFileName("model");
-		pInsane.setSimpleName("model");
+		
 		//PersistenceAsInsane.setPath(frame.getPath());
 		//PersistenceAsInsane.setFileName(aux);
 		//PersistenceAsInsane.setSimpleName(aux);
@@ -189,9 +178,7 @@ public class ProcessorCommandJOGL implements Command {
 
 			frame.getStatusBar().getPostBtn().setEnabled(true);
 
-			StepModel stepModel = new StepModel(femModel, solution, loadFactor, intFrame.getCombinable());
-			stepModel.setStepLabel(stepLabel);
-			(frame).setStepModel(stepModel);
+			
 
 			String msg = bundle.getString("dlgProcessor_msg9");
 			frame.getStatusBar().addText(msg);

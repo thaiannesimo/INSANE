@@ -1340,7 +1340,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-//			this.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
 			String ns = root.getNamespace().getNamespaceURI();
@@ -10886,7 +10885,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	 */
 	public void update(Observable o, Object arg) {
 		this.init();
-		Solver_XSD_WS.setEndTime(System.currentTimeMillis());
 		if (path.equals("")) {
 			File newdir0 = new File("RESULTS");
 			if (newdir0.mkdir()) {

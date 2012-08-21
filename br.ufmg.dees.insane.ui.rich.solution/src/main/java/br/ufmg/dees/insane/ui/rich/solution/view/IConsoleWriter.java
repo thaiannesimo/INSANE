@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.ui.rich.solution.view;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 
 /**
@@ -43,7 +42,7 @@ class IConsoleWriter implements Runnable {
 	 * @param p PersistenceAsXML
 	 * @param o PersistenceAsInsane
 	 */
-	public IConsoleWriter(InsaneInterface parent, PersistenceAsXML p, PersistenceAsInsane o) {
+	public IConsoleWriter(InsaneInterface parent, PersistenceAsXML p) {
 		this.parent = parent;
 		this.p = p;
 	}

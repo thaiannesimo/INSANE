@@ -46,7 +46,6 @@ import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.gfemModel.model.GFemModel;
 import br.ufmg.dees.insane.model.mfreeModel.MfreeModel;
 import br.ufmg.dees.insane.model.xfemModel.XFemModel;
-import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.GlobalLocal;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
@@ -59,8 +58,6 @@ import br.ufmg.dees.insane.util.values.ValueCombination;
  */
 public class SolverClass implements Runnable {
 	private final PersistenceAsXML p;
-	//private PersistenceAsXML pl;
-//	private final PersistenceAsInsane o;
 	private boolean isXML = true;
 	private boolean isBinObj = true;
 	private final Interface parent;
@@ -71,7 +68,7 @@ public class SolverClass implements Runnable {
 	 * @param p PersistenceAsXML
 	 * @param o PersistenceAsInsane
 	 */
-	public SolverClass(Interface parent, PersistenceAsXML p, PersistenceAsInsane o) {
+	public SolverClass(Interface parent, PersistenceAsXML p) {
 		this.parent = parent;
 		this.p = p;
 		//this.o = o;

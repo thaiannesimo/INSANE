@@ -51,7 +51,6 @@ import javax.swing.border.TitledBorder;
 
 import br.ufmg.dees.insane.commons.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
 
@@ -332,19 +331,14 @@ public class SolverInterface extends JFrame {
 	 */
 	private void solve() {
 		if (path != null) {
-			PersistenceAsInsane o = new PersistenceAsInsane();
 			String aux = saveName.replace(".xml", "");
 
 			persistence.setPath(savePath);
 			persistence.setSubPath(aux);
 			persistence.setFileName(aux);
-			o.setPath(savePath);
-			o.setSubPath(aux);
-			o.setFileName(aux);
-			o.setSimpleName(aux);
 			if (binCheckBox.isSelected() && xmlCheckBox.isSelected()) {
 				final ShowConsoleWriter console = new ShowConsoleWriter(parent, persistence);
-				SolverClass solver = new SolverClass(this.parent, persistence, o);
+				SolverClass solver = new SolverClass(this.parent, persistence);
 				solver.setBinObj(true);
 				solver.setXML(true);
 				Thread t1 = new Thread(console);
@@ -377,7 +371,7 @@ public class SolverInterface extends JFrame {
 
 			} else if (binCheckBox.isSelected() && !xmlCheckBox.isSelected()) {
 				final ShowConsoleWriter console = new ShowConsoleWriter(parent, persistence);
-				SolverClass solver = new SolverClass(this.parent, persistence, o);
+				SolverClass solver = new SolverClass(this.parent, persistence);
 				solver.setBinObj(true);
 				solver.setXML(false);
 				Thread t1 = new Thread(console);
@@ -410,7 +404,7 @@ public class SolverInterface extends JFrame {
 
 			} else if (!binCheckBox.isSelected() && xmlCheckBox.isSelected()) {
 				final ShowConsoleWriter console = new ShowConsoleWriter(parent, persistence);
-				SolverClass solver = new SolverClass(this.parent, persistence, o);
+				SolverClass solver = new SolverClass(this.parent, persistence);
 				solver.setBinObj(false);
 				solver.setXML(true);
 				Thread t1 = new Thread(console);
