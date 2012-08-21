@@ -33,9 +33,9 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
+
 /**
  * A class representing Bond Material.
- * 
  * @author Saulo Silvestre de Castro
  * @since June 2012
  */
@@ -43,32 +43,73 @@ public class BondMaterial extends Material implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/* The keys for the Map. */
 	/**
-	 * law of slip in the x direction
+	 * law of slip in the x direction.
 	 */
 	private BondLaw lawX;
 	
 	/**
-	 * law of slip in the y direction
+	 * law of slip in the y direction.
 	 */
 	private BondLaw lawY;
 	
 	/**
-	 * law of slip in the z direction
+	 * law of slip in the z direction.
 	 */
 	private BondLaw lawZ;
 	
-	/** The zero value of this Material. */
-	private static final double ZERO = 0.000000001;
-
+	
+	/**
+	 * Construtor da classe.
+	 */
 	public BondMaterial() {
 		this.setLabel("BondMaterial");
 		lawX = new  BondHawkins();
 		lawY = new  BondHawkins();
 		lawZ = new  BondHawkins();
+		this.setMaterialValues(new HashMap<String, Double>());
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getPt() {
+		IMatrix pt = new IMatrix(3, 3);
+		pt.setElement(0, 0, lawX.getTangentModulus(0.0));
+		pt.setElement(0, 0, lawY.getTangentModulus(0.0));
+		pt.setElement(0, 0, lawZ.getTangentModulus(0.0));
+		return pt;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getPt(IMatrix e) {
+		IMatrix pt = new IMatrix(3, 3);
+		pt.setElement(0, 0, lawX.getTangentModulus(e.getElement(0, 0)));
+		pt.setElement(0, 0, lawY.getTangentModulus(e.getElement(1, 1)));
+		pt.setElement(0, 0, lawZ.getTangentModulus(e.getElement(2, 2)));
+		return pt;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getPs() {
+		IMatrix pt = new IMatrix(3, 3);
+		pt.setElement(0, 0, lawX.getSecantModulus(0.0));
+		pt.setElement(0, 0, lawY.getSecantModulus(0.0));
+		pt.setElement(0, 0, lawZ.getSecantModulus(0.0));
+		return pt;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getPs(IMatrix e) {
+		IMatrix pt = new IMatrix(3, 3);
+		pt.setElement(0, 0, lawX.getSecantModulus(e.getElement(0, 0)));
+		pt.setElement(0, 0, lawY.getSecantModulus(e.getElement(1, 1)));
+		pt.setElement(0, 0, lawZ.getSecantModulus(e.getElement(2, 2)));
+		return pt;
+	}
+	
 	/**
 	 * @return the lawX
 	 */

@@ -34,7 +34,7 @@ package br.ufmg.dees.insane.materialMedia.material;
 public interface BondLaw {
 
 	/**
-	 * Returns the label of the law
+	 * Returns the label of the law.
 	 * 
 	 * @return label
 	 */
@@ -43,27 +43,31 @@ public interface BondLaw {
 	/**
 	 * Set the String to label.
 	 * 
-	 * @param label  the label to set
+	 * @param label
+	 *            the label to set
 	 */
 	public abstract void setLabel(String label);
 
 	/**
-	 * Returns the value of tangent modulus for a given slip
-	 * @param Slip
+	 * Returns the value of tangent modulus for a given slip.
+	 * 
+	 * @param s
 	 * @return Tangent modulus
 	 */
-	public abstract double getTangentModulus(double slip);
+	public abstract double getTangentModulus(double s);
 
 	/**
-	 * Returns the value of secant modulus for a given slip
-	 * @param Slip
+	 * Returns the value of secant modulus for a given slip.
+	 * 
+	 * @param slip
 	 * @return Secant modulus
 	 */
 	public abstract double getSecantModulus(double slip);
 
 	/**
-	 * Returns the value of stress for a given slip
-	 * @param Slip
+	 * Returns the value of stress for a given slip.
+	 * 
+	 * @param slip
 	 * @return Stress
 	 */
 	public abstract double getStress(double slip);
