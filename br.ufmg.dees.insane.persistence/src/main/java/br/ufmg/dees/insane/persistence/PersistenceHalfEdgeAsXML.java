@@ -226,7 +226,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 		} else {
 			fillBemNodesListFromFile(fileName, root, ns);
 		}
-//		fillMaterialsListFromFile(fileName, root, ns);
+		fillMaterialsListFromFile(fileName, root, ns);
 		fillCrossSetionsListFromFile(fileName, root, ns);
 		fillElementsListFromFile(fileName, root, ns);
 		fillLoadingsFromFile(fileName, root, ns);

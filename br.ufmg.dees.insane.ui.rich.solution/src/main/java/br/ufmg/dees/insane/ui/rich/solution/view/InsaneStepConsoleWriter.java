@@ -186,7 +186,9 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 			String nbStep = String.valueOf(fmt2.format(((StaticEquilibriumPath) arg).getStep().getLabel()));
 
 			s = "";
+//			double startStepTime = 0.0;
 			if (cont == 0) {
+//				startStepTime = System.currentTimeMillis();
 				s += bundle.getString("swStaticEqPath") + " \n\n";
 			}
 
@@ -203,9 +205,11 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 			s += "\n";
 
 			if (((StaticEquilibriumPath) arg).getStep().getConvergence()) {
+//				double endStepTime = System.currentTimeMillis();
+//				double stepTime = endStepTime-startStepTime;
 				s += "*** " + bundle.getString("swConvergence") + " ***\n";
 				s += bundle.getString("gmFile") + " \"" + "STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
-				
+//				+ "          Time: "+stepTime+"\n\n";			
 				//s += bundle.getString("gmFile") + " \"" + PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" " + bundle.getString("swSuccessSaved") + "\n\n";
 			}
 

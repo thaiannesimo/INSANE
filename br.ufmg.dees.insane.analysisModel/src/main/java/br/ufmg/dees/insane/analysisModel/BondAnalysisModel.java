@@ -27,13 +27,18 @@ package br.ufmg.dees.insane.analysisModel;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
 /**
  * A class representing an analysis model of a LinkElement.
+ * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since modified July 2012
  */
@@ -111,9 +116,91 @@ public abstract class BondAnalysisModel extends Line implements Serializable {
 	/**
 	 * Returns the transformation matrix for the type of BondAnalysisModel.
 	 * 
-	 * @param angle  Matrix with the Orientation of the local axis.
+	 * @param angle Matrix with the Orientation of the local axis.
 	 * @return The local stiffness matrix for the type of BondAnalysisModel.
 	 */
 	public abstract IMatrix getTransformationMatrix(IMatrix angle);
+
+	/**
+	 * M�todo respons�vel por montar a matriz de rigidez do sistema local
+	 * 
+	 * @param properties
+	 * @return
+	 */
+	public IMatrix getLocalStiffnessMatrix(double[] properties) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/**
+	 * ????
+	 * 
+	 * @param
+	 * @return
+	 */
+	public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
+		return null;
+	}
+
+	/**
+	 * Retorna a Matriz B - descartar
+	 * 
+	 * @param
+	 * @return
+	 */
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/**
+	 * Retorna ?????
+	 * 
+	 * @param
+	 * @return
+	 */
+	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/**
+	 * Retorna ?????
+	 * 
+	 * @param
+	 * @return
+	 */
+	public int getNumberOfInternalVariables() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	/**
+	 * Retorna ?????
+	 * 
+	 * @param
+	 * @return
+	 */
+	public int getNumberOfDualInternalVariables() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	/**
+	 * Retorna ?????
+	 * 
+	 * @param
+	 * @return
+	 */
+	public String[] getInternalVariablesLabels() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String[] getDualInternalVariablesLabels() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 }

@@ -26,14 +26,9 @@
 package br.ufmg.dees.insane.analysisModel;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 
-import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
-import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
 /**
  * A class representing a link analysis model.
@@ -46,7 +41,7 @@ public class LinkAnalysisModel extends BondAnalysisModel {
 	private static final long serialVersionUID = 1L;
 
 	/** {@inheritDoc} */
-	protected int getNdf() {
+	public int getNdf() {
 		return 2;
 	}
 
@@ -127,120 +122,10 @@ public class LinkAnalysisModel extends BondAnalysisModel {
 		return t;
 	}
 
-	/**
-	 *  Método responsável por montar a matriz de rigidez do sistema local
-	 * @param properties
-	 * @return
-	 */
-	public IMatrix getLocalStiffnessMatrix(double[] properties) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/**
-	 *  ????
-	 * @param 
-	 * @return
-	 */
-		
-	public Increment getDeformedShape(
-			HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
-	return null;
-	}
-
-	/**
-	 * Retorna a Matriz B - descartar
-	 * @param 
-	 * @return
-	 */
-	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2,
-			IVector n, IMatrix c) {
-	return null;
-	}
-
-	/**
-	 * Retorna a Matriz B - descartar
-	 * @param 
-	 * @return
-	 */
-	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/**
-	 * Retorna a Matriz B - descartar
-	 * @param 
-	 * @return
-	 */
-	public IMatrix modifyDualInternalVariablesOperator(IMatrix e,
-			GeometricProperties gps) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/**
-	 * Retorna a Matriz de rigidez o Flexibilidade
-	 * @param 
-	 * @return
-	 */
-	public IVector modifyDualInternalVariablesVector(IVector s,
-			GeometricProperties gps) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/**
-	 * Retorna ?????
-	 * @param 
-	 * @return
-	 */
-	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/**
-	 * Retorna ?????
-	 * @param 
-	 * @return
-	 */
-	public int getNumberOfInternalVariables() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/**
-	 * Retorna ?????
-	 * @param 
-	 * @return
-	 */
-	public int getNumberOfDualInternalVariables() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	/**
-	 * Retorna ?????
-	 * @param 
-	 * @return
-	 */
-		public String[] getInternalVariablesLabels() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
 	@Override
-	public String[] getDualInternalVariablesLabels() {
+	public IMatrix getTransformationMatrix(IMatrix angle) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
-	@Override
-	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-		
+	
 }
