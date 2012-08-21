@@ -27,58 +27,93 @@ package br.ufmg.dees.insane.analysisModel;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.HashMap;
-
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.pointValues.PointValueArray;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
-import br.ufmg.dees.insane.util.scalarFunction.Increment;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * A class representing an analysis model of a LinkElement.
- * @author Saulo Silvestre de Castro
- * @since June 2012
+ * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
+ * @since modified July 2012
  */
-public abstract class BondAnalysisModel extends AnalysisModel implements Serializable {
+public abstract class BondAnalysisModel extends Line implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/**
-	 * Returns the local stiffness matrix for the type of LinkAnalysisModel.
-	 * @param properties The properties array for the element.
-	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
-	 */
-	public abstract IMatrix getLocalStiffnessMatrix(double[] properties);
+	@Override
+	public abstract int getNdf();
 
-	
-	/**
-	 * Returns the local internal force for the type of BondAnalysisModel.
-	 * @param properties The properties array for the element.
-	 * @param prevU  nodal displacements in global coordinates in previous iteration.
-	 * @param u A vector containing nodal displacements in global coordinates.
-	 * @param f A vector containing actions at extremities.
-	 * @param prevF A vector containing actions at extremities at previous iteration.
-	 * @return The local internal force vector for the type of BondAnalysisModel.
-	 */
-	public IVector getLocalInternalForceVector(IVector prevU, IVector u, IVector prevF, IVector f) {
-		throw new UnsupportedOperationException("Operation not supported");
+	@Override
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String getLabel() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public int getDominion() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public StringPointValues getDOFLabels() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public int getNumberOfDOF(int n) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public int getDOFindex(String s) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public boolean containsDOFlabel(String d) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
+		return e;
+	}
+
+	/** {@inheritDoc} */
+	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
+		return s;
 	}
 
 	/**
 	 * Returns the transformation matrix for the type of BondAnalysisModel.
-	 * @param teta Orientation of the local axis.
+	 * 
+	 * @param angle  Matrix with the Orientation of the local axis.
 	 * @return The local stiffness matrix for the type of BondAnalysisModel.
 	 */
-	public abstract IMatrix getTransformationMatrix(double teta);
+	public abstract IMatrix getTransformationMatrix(IMatrix angle);
 
-		
-	/** 
-	 * Returns a list of points in it's final position.
-	 * @param displacementDiagrams The displacements of a set of points.
-	 * @return A list of points in it's final position.
-	 */
-	public abstract Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams);
-	
 }
