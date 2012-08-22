@@ -33,7 +33,7 @@ import java.util.LinkedList;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
-import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
+import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.EulerPoint;
 import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
@@ -178,7 +178,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 
 		if (this.getAnalysisModel() instanceof EulerSpaceFrame) {
 			continuousPointModel = new EulerPoint();
-		} else if (this.getAnalysisModel() instanceof TimoSpaceFrame) {
+		} else if (this.getAnalysisModel() instanceof TimoshenkoSpaceFrame) {
 			continuousPointModel = new TimoPoint();
 		}
 	}
@@ -186,7 +186,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 	/** {@inheritDoc} */
 	protected ArrayList<AnalysisModel> getValidAnalysisModelsFromINSANE() {
 		ArrayList<AnalysisModel> anlModelList = new ArrayList<AnalysisModel>();
-		anlModelList.add(new TimoSpaceFrame());
+		anlModelList.add(new TimoshenkoSpaceFrame());
 		anlModelList.add(new EulerSpaceFrame());
 
 		return anlModelList;
@@ -971,7 +971,7 @@ public class FramedStaticPhisicallyNonLinearAnalysis extends Combinable implemen
 		ArrayList<Shape> list = new ArrayList<Shape>();
 		if (this.getAnalysisModel() instanceof EulerSpaceFrame) {
 			list.add(new HermiteL2());
-		} else if (this.getAnalysisModel() instanceof TimoSpaceFrame) {
+		} else if (this.getAnalysisModel() instanceof TimoshenkoSpaceFrame) {
 			list.add(new L2());
 			list.add(new L3());
 			list.add(new L4());

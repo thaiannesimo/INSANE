@@ -97,7 +97,7 @@ import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStrain;
 import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStrainMicroplane;
 import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStress;
 import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStressMicroplane;
-import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
+import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
@@ -730,7 +730,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 					this.dofLabels = anl.getDOFLabels();
 				} else if (text.equals("TimoshenkoSpaceFrame")) {
 					heModel.setValue("GlobalAnalysisModel", "TimoshenkoSpaceFrame");
-					TimoSpaceFrame anl = new TimoSpaceFrame();
+					TimoshenkoSpaceFrame anl = new TimoshenkoSpaceFrame();
 					this.dofLabels = anl.getDOFLabels();
 				} else if (text.equals("EulerSpaceFrame")) {
 					heModel.setValue("GlobalAnalysisModel", "EulerSpaceFrame");

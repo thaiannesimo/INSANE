@@ -30,7 +30,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
-import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
+import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
@@ -128,7 +128,7 @@ public class OnePointConstModel extends ConstitutiveModel implements Serializabl
 
 	/** {@inheritDoc} */
 	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof TimoSpaceFrame 
+		if (am instanceof TimoshenkoSpaceFrame 
 			|| am instanceof EulerSpaceFrame) {
 			return true;
 		}

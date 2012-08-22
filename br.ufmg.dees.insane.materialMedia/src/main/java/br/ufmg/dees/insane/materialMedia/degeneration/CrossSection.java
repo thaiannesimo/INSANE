@@ -31,7 +31,7 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
-import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
+import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
@@ -146,7 +146,7 @@ public class CrossSection extends Degeneration implements Serializable {
 
 	/** {@inheritDoc} */
 	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof TimoSpaceFrame 
+		if (am instanceof TimoshenkoSpaceFrame 
 			|| am instanceof EulerSpaceFrame) {
 			return true;
 		}

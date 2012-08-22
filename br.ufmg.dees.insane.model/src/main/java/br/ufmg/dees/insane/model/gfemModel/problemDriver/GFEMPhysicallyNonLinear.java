@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.analysisModel.Plane;
 import br.ufmg.dees.insane.analysisModel.PolarPlane;
 import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysisModel.Solid;
-import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
+import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -157,7 +157,7 @@ public class GFEMPhysicallyNonLinear extends GFemParametric {
 		if (am instanceof Line
 				|| am instanceof Plane
 				|| am instanceof PolarPlane
-				|| am instanceof TimoSpaceFrame
+				|| am instanceof TimoshenkoSpaceFrame
 				|| am instanceof EulerSpaceFrame
 				|| am instanceof ReissnerMindlinPlate
 				|| am instanceof KirchhoffPlate

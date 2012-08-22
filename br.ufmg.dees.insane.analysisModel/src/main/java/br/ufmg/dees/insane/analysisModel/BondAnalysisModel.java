@@ -56,12 +56,6 @@ public abstract class BondAnalysisModel extends Line implements Serializable {
 	}
 
 	@Override
-	public String getLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
 	public int getDominion() {
 		// TODO Auto-generated method stub
 		return 0;
@@ -122,31 +116,30 @@ public abstract class BondAnalysisModel extends Line implements Serializable {
 	public abstract IMatrix getTransformationMatrix(IMatrix angle);
 
 	/**
-	 * M�todo respons�vel por montar a matriz de rigidez do sistema local
+	 * Metodo responsavel por montar a matriz de rigidez do sistema local.
 	 * 
-	 * @param properties
-	 * @return
-	 */
+	 * @param properties properties.
+	 * @return IMatrix
+	 */ 
 	public IMatrix getLocalStiffnessMatrix(double[] properties) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	
 	/**
-	 * ????
-	 * 
-	 * @param
-	 * @return
+	 * @param displacementDiagrams disp.
+	 * @return double increment
 	 */
 	public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
 		return null;
 	}
 
 	/**
-	 * Retorna a Matriz B - descartar
+	 * Retorna a Matriz B - descartar.
 	 * 
-	 * @param
-	 * @return
+	 * @param e IMatrix
+	 * @return IMatrix
 	 */
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		// TODO Auto-generated method stub

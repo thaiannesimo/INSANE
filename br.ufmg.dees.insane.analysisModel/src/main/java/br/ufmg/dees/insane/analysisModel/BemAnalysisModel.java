@@ -103,12 +103,6 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 	}
 
 	@Override
-	public String getLabel() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
 	public int getDominion() {
 		// TODO Auto-generated method stub
 		return 0;

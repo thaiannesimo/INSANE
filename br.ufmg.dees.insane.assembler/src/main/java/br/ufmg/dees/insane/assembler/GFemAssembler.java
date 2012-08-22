@@ -71,7 +71,7 @@ public class GFemAssembler extends FemAssembler {
 	 * 
 	 */
 	public GFemAssembler() {
-		// TODO Auto-generated constructor stub
+		
 	}
 
 	/* (non-Javadoc)
@@ -246,7 +246,6 @@ public class GFemAssembler extends FemAssembler {
 		while (nodes.hasNext()) {
 			Node node = nodes.next();
 			if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
-				int a = node.getNumberOfEnrichedDOF();
 				for (int i = 0; i < node.getNumberOfDegreesOfFreedom() - node.getNumberOfEnrichedDOF(); i++) {
 					int pos = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
 					if (pos > 0) {

@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
-import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
+import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -475,7 +475,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 				|| am instanceof Solid
 				|| am instanceof SpaceFrame
 				|| am instanceof SpaceTruss
-				|| am instanceof TimoSpaceFrame) {
+				|| am instanceof TimoshenkoSpaceFrame) {
 			return true;
 		}
 		return false;

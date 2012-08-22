@@ -135,6 +135,7 @@ public class SaveSequencesAsCommand implements Command {
 				
 				stream.writeObject(file);
 				serialStream.flush();
+				stream.close();
 			} catch (Exception exc) {
 
 				System.out.print(exc);

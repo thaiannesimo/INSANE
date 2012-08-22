@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
-import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
+import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 
@@ -388,7 +388,7 @@ public class MeshAnalysisModel {
 			
 			
 		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(10))) { // Timoshenko Space Frame
-			globalAnalysisModel = new TimoSpaceFrame();
+			globalAnalysisModel = new TimoshenkoSpaceFrame();
 			analysisModelBar    = globalAnalysisModel.getLabel();
 			elementTypeBar 		= "BarElement";
 			elementShapeBar 	= "NULL"; // L2, L3 or L4
@@ -615,9 +615,9 @@ public class MeshAnalysisModel {
 			idMaterialList.add("PolarVonMises");
 			
 		} else if (analysisTypeId.equalsIgnoreCase(analysisTypeList.get(31))) { // Timoshenko Space Frame + Reissner Mindlin Thick Plate
-			globalAnalysisModel = new TimoSpaceFrame();
+			globalAnalysisModel = new TimoshenkoSpaceFrame();
 			
-			analysisModelBar	= (new TimoSpaceFrame()).getLabel();
+			analysisModelBar	= (new TimoshenkoSpaceFrame()).getLabel();
 			elementTypeBar 		= "BarElement";
 			elementShapeBar 	= "NULL";
 			problemDriverBar 	= "Parametric";

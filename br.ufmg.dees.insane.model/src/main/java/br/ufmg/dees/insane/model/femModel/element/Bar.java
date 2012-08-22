@@ -30,7 +30,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.Line;
-import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
+import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
@@ -167,7 +167,7 @@ public class Bar extends ParametricElement {
 	@Override
 	public boolean isCombinable(AnalysisModel am) {
 		if (am instanceof Line
-				|| am instanceof TimoSpaceFrame
+				|| am instanceof TimoshenkoSpaceFrame
 				|| am instanceof EulerSpaceFrame) {
 			return true;
 		}

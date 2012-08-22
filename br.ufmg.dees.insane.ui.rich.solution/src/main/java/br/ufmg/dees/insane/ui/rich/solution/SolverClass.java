@@ -71,7 +71,6 @@ public class SolverClass implements Runnable {
 	public SolverClass(Interface parent, PersistenceAsXML p) {
 		this.parent = parent;
 		this.p = p;
-		//this.o = o;
 	}
 
 	/**
@@ -80,7 +79,6 @@ public class SolverClass implements Runnable {
 	public void run() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", parent.getCurrentLocale());
 		try {
-			// Thread.sleep(500);
 			Assembler a;
 			ArrayList<Assembler> al = new ArrayList<Assembler>();
 			if (p.getModel() instanceof XFemModel) {
@@ -115,8 +113,6 @@ public class SolverClass implements Runnable {
 					String currentLocalPath = s + ((GlobalLocal) p.getSolution()).getLocalPath().get(i) + ".xml";			
 					
 					File file = new File(currentLocalPath);
-					
-					String aux = file.getAbsolutePath();
 					
 					PersistenceAsXML pl = new PersistenceAsXML();
 					pl.id = "local";

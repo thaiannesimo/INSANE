@@ -367,142 +367,6 @@ public abstract class AnalysisModel implements Serializable {
 	 * @return Returns true if the analysis model contains the DOf label
 	 */
 	public abstract boolean containsDOFlabel(String d);
-
-	/** 
-	 * Checks if an given analysisModel is combinable with this analysis model.
-	 * @param am The analysis model to be checked.
-	 * @return Returns true if the analysis model is combinable with this analysis model.
-	 */
-	public boolean isCombinable(AnalysisModel am) {
-		boolean b = false;
-		StringPointValues dofLables = this.getDOFLabels();
-		for (int i = 0; i < dofLables.getSize(); i++) {
-			String dof = dofLables.getStringPointValue(i);
-			b = false;
-			if (am.containsDOFlabel(dof)) {
-				b = true;
-			} else {
-				return false;
-			}
-		}
-		return b;
-	}
-
-	/**
-	 * Generates a list of the analysis models that combine with a given analysis model.
-	 * @param am The given analysis model
-	 * @return An array with the analysis models that combine with the given analysis model
-	 */
-	public static ArrayList<AnalysisModel> getCombinables(AnalysisModel am) {
-		ArrayList<AnalysisModel> amModelList  = new ArrayList<AnalysisModel>();
-		ArrayList<AnalysisModel> all = AnalysisModel.getInstanciables();
-		amModelList.add(am); //the fist one is the AnalysisModel am
-		for (int i = 0; i < all.size(); i++) {
-			AnalysisModel a = all.get(i);
-			if (a.isCombinable(am) && !(a.getLabel().equals(am.getLabel()))) {
-				amModelList.add(a);
-			}
-		}
-		return amModelList;
-	}
-
-	/**
-	 * Generates a list of the INSANE solid analysis models.
-	 * @return An array with the INSANE solid analysis models
-	 */
-	public static ArrayList<AnalysisModel> getSolids() {
-		ArrayList<AnalysisModel> amModelList  = new ArrayList<AnalysisModel>();
-		amModelList.add(new Solid());
-		return amModelList;
-	}
-	
-	/**
-	 * Generates a list of the INSANE plane analysis models.
-	 * @return An array with the INSANE plane analysis models
-	 */
-	public static ArrayList<AnalysisModel> getPlanes() {
-		ArrayList<AnalysisModel> amModelList  = new ArrayList<AnalysisModel>();
-		amModelList.add(new Axisymmetric());
-		amModelList.add(new BFSKirchhoffPlate());
-		amModelList.add(new CKZKirchhoffPlate());
-		amModelList.add(new CowperKirchhoffPlate());
-		amModelList.add(new Heterosis());
-		amModelList.add(new MZCKirchhoffPlate());
-		amModelList.add(new PlaneStrain());
-		amModelList.add(new PlaneStress());
-		amModelList.add(new PolarPlaneStrain());
-		amModelList.add(new PolarPlaneStress());
-		amModelList.add(new ReissnerMindlinPlate());
-		return amModelList;
-	}
-	
-	/**
-	 * Generates a list of the INSANE line analysis models.
-	 * @return An array with the INSANE line analysis models
-	 */
-	public static ArrayList<AnalysisModel> getLines() {
-		ArrayList<AnalysisModel> amModelList  = new ArrayList<AnalysisModel>();
-		amModelList.add(new Beam());
-		amModelList.add(new EulerSpaceFrame());
-		amModelList.add(new Grid());
-		amModelList.add(new Line_1D());
-		amModelList.add(new Line_2D());
-		amModelList.add(new Line_3D());
-		amModelList.add(new PlaneFrame());
-		amModelList.add(new PlaneTruss());
-		amModelList.add(new SpaceFrame());
-		amModelList.add(new SpaceTruss());
-		amModelList.add(new TimoSpaceFrame());
-		return amModelList;
-	}
-	
-	/**
-	 * Returns a list with all instanciable analysis models.
-	 * @return A list with all instanciable analysis models.
-	 */
-	public static ArrayList<AnalysisModel> getInstanciables() {
-		ArrayList<AnalysisModel> iams = new ArrayList<AnalysisModel>();
-		iams.add(new Axisymmetric());
-		iams.add(new Beam());
-		iams.add(new BFSKirchhoffPlate());
-		iams.add(new CKZKirchhoffPlate());
-		iams.add(new CowperKirchhoffPlate());
-		iams.add(new EulerSpaceFrame());
-		iams.add(new Grid());
-		iams.add(new Heterosis());
-		iams.add(new Line_1D());
-		iams.add(new Line_2D());
-		iams.add(new Line_3D());
-		iams.add(new MZCKirchhoffPlate());
-		iams.add(new PlaneFrame());
-		iams.add(new PlaneStrain());
-		iams.add(new PlaneStress());
-		iams.add(new PlaneTruss());
-		iams.add(new PolarPlaneStrain());
-		iams.add(new PolarPlaneStress());
-		iams.add(new ReissnerMindlinPlate());
-		iams.add(new Solid());
-		iams.add(new SpaceFrame());
-		iams.add(new SpaceTruss());
-		iams.add(new TimoSpaceFrame());
-		return iams;
-	}
-
-	/**
-	 * Creates an instance of AnalysisModel according with its label.
-	 * @param am The string label of the analysis model to be created
-	 * @return An instance of AnalysisModel according with its label
-	 */
-	public static AnalysisModel createInstance(String am) {
-		ArrayList<AnalysisModel> all = AnalysisModel.getInstanciables();
-		for (int i = 0; i < all.size(); i++) {
-			AnalysisModel a = all.get(i);
-			if (a.getLabel().equals(am.trim())) {
-				return a;
-			}
-		}
-		return null;
-	}
 	
 	// Methods for invariants
 	/** 
@@ -806,23 +670,330 @@ public abstract class AnalysisModel implements Serializable {
 	public IMatrix getLocalCartesianNodalCoordsMatrix(IMatrix cn) {
 		return cn;
 	}
-
+	
 	/**
-	 * @param d
-	 * @param n
-	 * @param c
-	 * @return
+	 * @param d IMatrix
+	 * @param n IMatrix
+	 * @param c IMatrix
+	 * @return IMatrix
 	 */
 	public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
-		// TODO Auto-generated method stub
-		return null;
+		throw new UnsupportedOperationException("Operation not supported");
 	}
 
-//	public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2,
-//			IMatrix n, IMatrix c) {
-//		// TODO Auto-generated method stub
-//		return null;
-//	}
+	/**
+	 * Checks if an given analysisModel is combinable with this analysis model.
+	 * 
+	 * @param am The analysis model to be checked.
+	 * @return Returns true if the analysis model is combinable with this
+	 *         analysis model.
+	 */
+	public boolean isCombinable(AnalysisModel am) {
+		boolean b = false;
+		StringPointValues dofLables = this.getDOFLabels();
+		for (int i = 0; i < dofLables.getSize(); i++) {
+			String dof = dofLables.getStringPointValue(i);
+			b = false;
+			if (am.containsDOFlabel(dof)) {
+				b = true;
+			} else {
+				return false;
+			}
+		}
+		return b;
+	}
+
+	/**
+	 * Generates a list of the analysis models that combine with a given
+	 * analysis model.
+	 * 
+	 * @param am The given analysis model
+	 * @return An array with the analysis models that combine with the given
+	 *         analysis model
+	 */
+	public static ArrayList<AnalysisModel> getCombinables(AnalysisModel am) {
+		ArrayList<AnalysisModel> amModelList = new ArrayList<AnalysisModel>();
+		ArrayList<AnalysisModel> all = AnalysisModel.getInstanciables();
+		amModelList.add(am); // the fist one is the AnalysisModel am
+		for (int i = 0; i < all.size(); i++) {
+			AnalysisModel a = all.get(i);
+			if (a.isCombinable(am) && !(a.getLabel().equals(am.getLabel()))) {
+				amModelList.add(a);
+			}
+		}
+		return amModelList;
+	}
+
+	/**
+	 * Generates a list of the INSANE solid analysis models.
+	 * 
+	 * @return An array with the INSANE solid analysis models
+	 */
+	public static ArrayList<AnalysisModel> getSolids() {
+		ArrayList<AnalysisModel> amModelList = new ArrayList<AnalysisModel>();
+		amModelList.add(new Solid());
+		return amModelList;
+	}
+
+	/**
+	 * Generates a list of the INSANE plane analysis models.
+	 * 
+	 * @return An array with the INSANE plane analysis models
+	 */
+	public static ArrayList<AnalysisModel> getPlanes() {
+		ArrayList<AnalysisModel> amModelList = new ArrayList<AnalysisModel>();
+		amModelList.add(new Axisymmetric());
+		amModelList.add(new BFSKirchhoffPlate());
+		amModelList.add(new CKZKirchhoffPlate());
+		amModelList.add(new CowperKirchhoffPlate());
+		amModelList.add(new Heterosis());
+		amModelList.add(new MZCKirchhoffPlate());
+		amModelList.add(new PlaneStrain());
+		amModelList.add(new PlaneStress());
+		amModelList.add(new PolarPlaneStrain());
+		amModelList.add(new PolarPlaneStress());
+		amModelList.add(new ReissnerMindlinPlate());
+		return amModelList;
+	}
+
+	/**
+	 * Generates a list of the INSANE line analysis models.
+	 * 
+	 * @return An array with the INSANE line analysis models
+	 */
+	public static ArrayList<AnalysisModel> getLines() {
+		ArrayList<AnalysisModel> amModelList = new ArrayList<AnalysisModel>();
+		amModelList.add(new Beam());
+		amModelList.add(new EulerSpaceFrame());
+		amModelList.add(new Grid());
+		amModelList.add(new Line_1D());
+		amModelList.add(new Line_2D());
+		amModelList.add(new Line_3D());
+		amModelList.add(new PlaneFrame());
+		amModelList.add(new PlaneTruss());
+		amModelList.add(new SpaceFrame());
+		amModelList.add(new SpaceTruss());
+		amModelList.add(new TimoshenkoSpaceFrame());
+		return amModelList;
+	}
+
+	/**
+	 * Returns a list with all instanciable analysis models.
+	 * 
+	 * @return A list with all instanciable analysis models.
+	 */
+	public static ArrayList<AnalysisModel> getInstanciables() {
+		ArrayList<AnalysisModel> iams = new ArrayList<AnalysisModel>();
+		iams.add(new Axisymmetric());
+		iams.add(new Beam());
+		iams.add(new BFSKirchhoffPlate());
+		iams.add(new CKZKirchhoffPlate());
+		iams.add(new CowperKirchhoffPlate());
+		iams.add(new EulerSpaceFrame());
+		iams.add(new Grid());
+		iams.add(new Heterosis());
+		iams.add(new Line_1D());
+		iams.add(new Line_2D());
+		iams.add(new Line_3D());
+		iams.add(new MZCKirchhoffPlate());
+		iams.add(new PlaneFrame());
+		iams.add(new PlaneStrain());
+		iams.add(new PlaneStress());
+		iams.add(new PlaneTruss());
+		iams.add(new PolarPlaneStrain());
+		iams.add(new PolarPlaneStress());
+		iams.add(new ReissnerMindlinPlate());
+		iams.add(new Solid());
+		iams.add(new SpaceFrame());
+		iams.add(new SpaceTruss());
+		iams.add(new TimoshenkoSpaceFrame());
+		return iams;
+	}
 	
+	/**
+	 * The method is a factory of the INSANE analysis models.
+	 * @param s an string Identifying an analysis model.
+	 * @return a instance of an especified analysisi model.
+	 */
+	public static AnalysisModel createInstance(String s) {
+		if (s.equals(Axisymmetric.class.getSimpleName())) {
+			return new Axisymmetric();
+		}
+		if (s.equals(AxisymmetricMfree.class.getSimpleName())) {
+			return new AxisymmetricMfree();
+		}
+		if (s.equals(Beam.class.getSimpleName())) {
+			return new Beam();
+		}
+		if (s.equals(BemHeatTransfer2D.class.getSimpleName())) {
+			return new BemHeatTransfer2D();
+		}
+		if (s.equals(BemPlaneStrain.class.getSimpleName())) {
+			return new BemPlaneStrain();
+		}
+		if (s.equals(BemPlaneStress.class.getSimpleName())) {
+			return new BemPlaneStress();
+		}
+		if (s.equals(BemSolid.class.getSimpleName())) {
+			return new BemSolid();
+		}
+		if (s.equals(BFSKirchhoffPlate.class.getSimpleName())) {
+			return new BFSKirchhoffPlate();
+		}
+		if (s.equals(Bond_1D.class.getSimpleName())) {
+			return new Bond_1D();
+		}
+		if (s.equals(Bond_2D.class.getSimpleName())) {
+			return new Bond_2D();
+		}
+		if (s.equals(Bond_3D.class.getSimpleName())) {
+			return new Bond_3D();
+		}
+		if (s.equals(CKZKirchhoffPlate.class.getSimpleName())) {
+			return new CKZKirchhoffPlate();
+		}
+		if (s.equals(CKZPlaneShell.class.getSimpleName())) {
+			return new CKZPlaneShell();
+		}
+		if (s.equals(CowperKirchhoffPlate.class.getSimpleName())) {
+			return new CowperKirchhoffPlate();
+		}
+		if (s.equals(DiscreteKirchhoffQuadrilateralPlate.class.getSimpleName())) {
+			return new DiscreteKirchhoffQuadrilateralPlate();
+		}
+		if (s.equals(DiscreteKirchhoffQuadrilateralShell.class.getSimpleName())) {
+			return new DiscreteKirchhoffQuadrilateralShell();
+		}
+		if (s.equals(DiscreteKirchhoffTriangularPlate.class.getSimpleName())) {
+			return new DiscreteKirchhoffTriangularPlate();
+		}
+		if (s.equals(DiscreteKirchhoffTriangularShell.class.getSimpleName())) {
+			return new DiscreteKirchhoffTriangularShell();
+		}
+		if (s.equals(EulerSpaceFrame.class.getSimpleName())) {
+			return new EulerSpaceFrame();
+		}
+		if (s.equals(GFemLine_1D.class.getSimpleName())) {
+			return new GFemLine_1D();
+		}
+		if (s.equals(GFemPlaneStrain.class.getSimpleName())) {
+			return new GFemPlaneStrain();
+		}
+		if (s.equals(GFemPlaneStress.class.getSimpleName())) {
+			return new GFemPlaneStress();
+		}
+		if (s.equals(GFemSolid.class.getSimpleName())) {
+			return new GFemSolid();
+		}
+		if (s.equals(GFemTimoSpaceFrame.class.getSimpleName())) {
+			return new GFemTimoSpaceFrame();
+		}
+		if (s.equals(Grid.class.getSimpleName())) {
+			return new Grid();
+		}
+		if (s.equals(HeatTransfer_1D.class.getSimpleName())) {
+			return new HeatTransfer_1D();
+		}
+		if (s.equals(HeatTransfer_2D.class.getSimpleName())) {
+			return new HeatTransfer_2D();
+		}
+		if (s.equals(HeatTransfer_3D.class.getSimpleName())) {
+			return new HeatTransfer_3D();
+		}
+		if (s.equals(Heterosis.class.getSimpleName())) {
+			return new Heterosis();
+		}
+		if (s.equals(Line_1D.class.getSimpleName())) {
+			return new Line_1D();
+		}
+		if (s.equals(Line_2D.class.getSimpleName())) {
+			return new Line_2D();
+		}
+		if (s.equals(Line_3D.class.getSimpleName())) {
+			return new Line_3D();
+		}
+		if (s.equals(LineStretch.class.getSimpleName())) {
+			return new LineStretch();
+		}
+		if (s.equals(LinkAnalysisModel.class.getSimpleName())) {
+			return new LinkAnalysisModel();
+		}
+		if (s.equals(MZCKirchhoffPlate.class.getSimpleName())) {
+			return new MZCKirchhoffPlate();
+		}
+		if (s.equals(MZCPlaneShell.class.getSimpleName())) {
+			return new MZCPlaneShell();
+		}
+		if (s.equals(PlaneFrame.class.getSimpleName())) {
+			return new PlaneFrame();
+		}
+		if (s.equals(PlaneStrain.class.getSimpleName())) {
+			return new PlaneStrain();
+		}
+		if (s.equals(PlaneStrainMfree.class.getSimpleName())) {
+			return new PlaneStrainMfree();
+		}
+		if (s.equals(PlaneStrainSmearedCracking.class.getSimpleName())) {
+			return new PlaneStrainSmearedCracking();
+		}
+		if (s.equals(PlaneStress.class.getSimpleName())) {
+			return new PlaneStress();
+		}
+		if (s.equals(PlaneStressMfree.class.getSimpleName())) {
+			return new PlaneStressMfree();
+		}
+		if (s.equals(PlaneStressMicroplane.class.getSimpleName())) {
+			return new PlaneStressMicroplane();
+		}
+		if (s.equals(PlaneTruss.class.getSimpleName())) {
+			return new PlaneTruss();
+		}
+		if (s.equals(PolarPlaneStrain.class.getSimpleName())) {
+			return new PolarPlaneStrain();
+		}
+		if (s.equals(PolarPlaneStrainMicroplane.class.getSimpleName())) {
+			return new PolarPlaneStrainMicroplane();
+		}
+		if (s.equals(PolarPlaneStress.class.getSimpleName())) {
+			return new PolarPlaneStress();
+		}
+		if (s.equals(PolarPlaneStressMicroplane.class.getSimpleName())) {
+			return new PolarPlaneStressMicroplane();
+		}
+		if (s.equals(ReissnerMindlinPlaneShell.class.getSimpleName())) {
+			return new ReissnerMindlinPlaneShell();
+		}
+		if (s.equals(ReissnerMindlinPlate.class.getSimpleName())) {
+			return new ReissnerMindlinPlate();
+		}
+		if (s.equals(Solid.class.getSimpleName())) {
+			return new Solid();
+		}
+		if (s.equals(SolidMfree.class.getSimpleName())) {
+			return new SolidMfree();
+		}
+		if (s.equals(SpaceFrame.class.getSimpleName())) {
+			return new SpaceFrame();
+		}
+		if (s.equals(SpaceTruss.class.getSimpleName())) {
+			return new SpaceTruss();
+		}
+		if (s.equals(StretchPolarPlaneStrain.class.getSimpleName())) {
+			return new StretchPolarPlaneStrain();
+		}
+		if (s.equals(StretchPolarPlaneStrainMicroplane.class.getSimpleName())) {
+			return new StretchPolarPlaneStrainMicroplane();
+		}
+		if (s.equals(StretchPolarPlaneStress.class.getSimpleName())) {
+			return new StretchPolarPlaneStress();
+		}
+		if (s.equals(StretchPolarPlaneStressMicroplane.class.getSimpleName())) {
+			return new StretchPolarPlaneStressMicroplane();
+		}
+		if (s.equals(TimoshenkoSpaceFrame.class.getSimpleName())) {
+			return new TimoshenkoSpaceFrame();
+		}
+		return null;
+	}
 	
 }

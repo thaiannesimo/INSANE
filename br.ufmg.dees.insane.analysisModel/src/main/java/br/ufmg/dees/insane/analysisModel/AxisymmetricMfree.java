@@ -56,6 +56,7 @@ public class AxisymmetricMfree extends Axisymmetric {
 	 * @param dG2 The matrix containing global second derivatives of shape functions.
 	 * @param nG The vector containing shape functions in global coordinates.
 	 * @param c The matrix containing nodal coordinates in Cartesian system.
+	 * @param u The matrix.
 	 * @return The matrix representing the transformation between internal variable and state variable (B). 
 	 */
 

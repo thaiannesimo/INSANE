@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  */
 public class TimoSpaceFrameTest extends TestCase {
     
-    private TimoSpaceFrame timo;
+    private TimoshenkoSpaceFrame timo;
     private IMatrix dforL2;
     private IVector nforL2;
     private IMatrix ep;
@@ -50,7 +50,7 @@ public class TimoSpaceFrameTest extends TestCase {
     /** {@inheritDoc} */
     @Override
 	protected void setUp() throws Exception {
-        timo = new TimoSpaceFrame();
+        timo = new TimoshenkoSpaceFrame();
         dforL2 = new IMatrix(1, 2);
         nforL2 = new IVector(2);
         dforL2.setElement(0, 0, -0.5);
