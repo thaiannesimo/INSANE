@@ -144,26 +144,6 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 		return false;
 	}
 	
-	/** 
-	 * Returns the jacobian transformation according to analysis model type.
-	 * @param dl The matrix containing local derivatives of shape functions.
-	 * @param cN The matrix containing the nodal coordinates in Cartesian system.
-	 * @return The jacobian transformation according to analysis model type.
-	 */
-	public double getBoundaryElementJacobianTransformation(IMatrix dl, IMatrix cN) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-	
-	/** 
-	 * Returns the jacobian transformation according to analysis model type.
-	 * @param dl The matrix containing local derivatives of shape functions.
-	 * @param cN The matrix containing the nodal coordinates in Cartesian system.
-	 * @return The jacobian transformation according to analysis model type.
-	 */
-	public double getDomainCellJacobianTransformation(IMatrix dl, IMatrix cN) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-	
 	/**
 	 * Get the value of the outward normal of the boundary of the corresponding point considering an element.
 	 * @param derivedShapeFunction The derivative of the shape function on the corresponding point.

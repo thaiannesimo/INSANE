@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.fundamentalSolution.Potential2D;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
@@ -131,10 +130,6 @@ public class BEM2DPotentialLinearElementsTest extends TestCase {
 		
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			String e = model.getElementsList().get(i).getLabel();
-			PrescribedDegeneration dgn = new PrescribedDegeneration();
-			dgn.setThickness(1.0);
-			dgn.setMaterial(m);
-			model.getElementsList().get(i).addDegeneration(dgn);
 			model.getElementsList().get(i).setAnalysisModel(am);
 			model.getElementsList().get(i).setConstitutiveModel(cm);
 			model.getElementsList().get(i).setShape(shape);

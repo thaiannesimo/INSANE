@@ -80,10 +80,12 @@ public class IPoint3d implements Serializable, Cloneable {
 	 * Constructs and initializes a IPoint3d from the array of length 3.
 	 * @param p the array of length 3 containing xyz in order
 	 */
-	public IPoint3d(double[] p) {
+	public IPoint3d(double[] p) {		
+		
 		x = p[0];
-		y = p[1];
-		z = p[2];
+		y = p[1];		
+		if (p.length > 2) { z = p[2]; }
+		
 	}
 
 	/**

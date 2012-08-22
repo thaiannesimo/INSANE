@@ -43,7 +43,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 
 	/**	 */
 	private static final long serialVersionUID = 1L;
-	
+
 	/** {@inheritDoc} */
 	public int getDominion() {
 		return 2;
@@ -63,7 +63,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 	public int getNumberOfDualInternalVariables() {
 		return 3;
 	}
-	
+
 	/** {@inheritDoc}*/
 	public StringPointValues getDOFLabels() {
 		StringPointValues spv = new StringPointValues();
@@ -107,7 +107,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 		String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c4xy"};
 		return dLabels;
 	}
-	
+
 	/** {@inheritDoc}*/
 	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {		
 		IMatrix tangentVectors = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
@@ -119,29 +119,38 @@ public abstract class BemPlane extends BemAnalysisModel {
 	}
 
 	/** {@inheritDoc}*/
-	public double getBoundaryElementJacobianTransformation(IMatrix dl, IMatrix cN) {
-		
-		IMatrix jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
-		jacobian.mul(dl, cN);
-		double j = 0;
+	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 
-		for (int i = 0; i < jacobian.getNumCol(); i++) {
-			j += jacobian.getElement(0, i) * jacobian.getElement(0, i);
+		int nIntrinsicCoords = dl.getNumRow();
+		
+		IMatrix jacobian;
+
+		switch (nIntrinsicCoords) {
+
+		case 1:
+			
+			jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
+			jacobian.mul(dl, cN);
+			double j = 0;
+			for (int i = 0; i < jacobian.getNumCol(); i++) {
+				j += jacobian.getElement(0, i) * jacobian.getElement(0, i);
+			}		
+			return Math.sqrt(j);
+
+		case 2:
+			
+			jacobian = dl.mul2(cN);
+			double detJ = jacobian.determinantLU();
+			return detJ;
+			
+		default:
+			throw new UnsupportedOperationException("Operation not supported");
+
 		}
 
-		return Math.sqrt(j);
 	}
-	
-	/** {@inheritDoc}*/
-	public double getDomainCellJacobianTransformation(IMatrix dl, IMatrix cN) {
-		
-		IMatrix jacobian = new IMatrix(2, 2);
-		jacobian.mul(dl, cN);
-		double detJ = jacobian.determinantLU();
-		return detJ;
-		
-	}
-	
+
+
 	/** {@inheritDoc}*/
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -151,7 +160,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 		}
 		return al;
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {		
 
@@ -167,7 +176,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 
 		return ml;
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix s = new IMatrix(3, 3);
@@ -186,7 +195,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 
 		return s;
 	}
-	
+
 	/** {@inheritDoc}*/
 	public IMatrix getDisplacementGradientMatrixAkmi(HashMap<String, Double> matValues) {
 
@@ -312,7 +321,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 		return coefficients;		
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getDisplacementGradientReducedStrainRelationMatrix() {
 
@@ -421,10 +430,10 @@ public abstract class BemPlane extends BemAnalysisModel {
 		return coefficients;
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
-		
+
 		IMatrix d = new IMatrix(3, 3);
 
 		double ex = e.getElement(0, 0);
@@ -464,12 +473,12 @@ public abstract class BemPlane extends BemAnalysisModel {
 		d.setScale(k);
 
 		return (d);
-		
+
 	}
 
 	/** {@inheritDoc} */
 	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
-		
+
 		Tensor s = new Tensor(4);
 
 		double ex = e.getElement(0, 0);
@@ -518,14 +527,14 @@ public abstract class BemPlane extends BemAnalysisModel {
 		s.setElement(3, 1, gxy);
 
 		return s;
-		
+
 	}
-	
+
 	/** {@inheritDoc} */
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 		return s;
 	}
-	
+
 	/** {@inheritDoc}*/
 	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		return e;

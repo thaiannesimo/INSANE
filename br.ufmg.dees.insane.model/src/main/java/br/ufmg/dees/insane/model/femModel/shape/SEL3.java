@@ -26,24 +26,28 @@
 package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/** A class representing a shape function for the L3type2 element,
- * with nodes numbered as 1 3 2 (not 1 2 3, as in L3).
+/** A class representing a shape function for the SEL3 element.
+ * OBS. Nodes numbered differently from L3.
  * @author Filipe Emanuel, Roque Pitangueira
- * @since June 2011
- */
+ * @since June 2011 */
 
-public class L3type2 extends NCSUnidimensional implements Serializable  {
+public class SEL3 extends NCSUnidimensional implements SubElementable, Serializable  {
 	
 	private static final long serialVersionUID = 1L;
 	
 	private L3 l3 = new L3();
+	
+	/** {@inheritDoc} */
+	public String getType() {
+		return "SEL3";
+	}
 
 	/** {@inheritDoc} */
-	@Override
 	public IVector getShapeFunction(double[] g, IMatrix cN)	{
 		
 		IVector temp = l3.getShapeFunction(g, cN);
@@ -58,7 +62,6 @@ public class L3type2 extends NCSUnidimensional implements Serializable  {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
 		
 		IMatrix temp = l3.getDerivedShapeFunction(g, cN);
@@ -73,7 +76,6 @@ public class L3type2 extends NCSUnidimensional implements Serializable  {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public IMatrix getNaturalNodalCoords() {
 		
 		IMatrix temp = l3.getNaturalNodalCoords();
@@ -88,46 +90,53 @@ public class L3type2 extends NCSUnidimensional implements Serializable  {
 	}
 
 	/** {@inheritDoc} */
-	@Override
-	public String getType() {
-		return "L3type2";
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getLineShape() {
-		return new L3type2();
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getAreaShape() {
-		return new L3type2();
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public NaturalCoordsShape getVolumeShape() {
-		return new L3type2();
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public int getIntegrationOrder() {
-		return 3;
+		return l3.getIntegrationOrder();
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public int[] getDerivedIntegrationOrder() {
-		int[] a = {3};
-		return a;
+		return l3.getDerivedIntegrationOrder();
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public int getNumberOfNodes() {
-		return 3;
+		return l3.getNumberOfNodes();
+	}
+	
+	/** {@inheritDoc} */
+	public NaturalCoordsShape getLineShape() {
+		return new SEL3();
+	}
+
+	/** {@inheritDoc} */
+	public NaturalCoordsShape getAreaShape() {
+		return new SEL3();
+	}
+
+	/** {@inheritDoc} */
+	public NaturalCoordsShape getVolumeShape() {
+		return new SEL3();
+	}
+
+	/** {@inheritDoc} */
+	public Shape getSubElementShape() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** {@inheritDoc} */
+	public ArrayList<ArrayList<Integer>> getSubElementsNodesNumbers(int n) {
+		throw new UnsupportedOperationException("Operation not supported");			
+	}
+	
+	/** {@inheritDoc} */
+	public Shape getBoundaryShape() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** {@inheritDoc} */
+	public ArrayList<ArrayList<Integer>> getBoundariesNodesNumbers() {
+		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
 }

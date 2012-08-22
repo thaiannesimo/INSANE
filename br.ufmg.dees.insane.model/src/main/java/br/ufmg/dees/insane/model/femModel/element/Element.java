@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
@@ -1330,6 +1331,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		ies.add(new ThinPlateElement());
 		ies.add(new Triangular());
 		ies.add(new TriangularThinPlate());
+		ies.add(new BemElement());
 		return ies;
 	}
 
@@ -1342,7 +1344,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		ArrayList<Element> all = Element.getInstanciables();
 		for (int i = 0; i < all.size(); i++) {
 			Element e = all.get(i);
-			if (e.getLabel().equals(s.trim())) {
+			if (e.getLabel() != null && e.getLabel().equals(s.trim())) {
 				return e;
 			}
 		}

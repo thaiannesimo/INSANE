@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** An abstract class representing a parametric BEM DegenTriangle used for singular integration.
  * @author Filipe Emanuel, Tatiana Ribeiro
  * @since July 2012 */
-public class BemAuxiliaryPolarTriangle {
+public class BemAuxiliaryShapePolarTriangle {
 
 	private ArrayList<int[]> mElementLocalNodes;
 	private double mdIntAngle;
@@ -45,7 +45,7 @@ public class BemAuxiliaryPolarTriangle {
 	/** Constructor.
 	 * @param iLocNd Singular node.
 	 * @param iTriN Number of degen shapes. */
-	public BemAuxiliaryPolarTriangle(int iLocNd, int iTriN) {
+	public BemAuxiliaryShapePolarTriangle(int iLocNd, int iTriN) {
 
 		mElementLocalNodes = new ArrayList<int[]>(3);
 

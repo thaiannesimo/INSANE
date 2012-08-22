@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStrain;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
@@ -50,7 +49,7 @@ import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.L2;
-import br.ufmg.dees.insane.model.femModel.shape.Q4;
+import br.ufmg.dees.insane.model.femModel.shape.SEQ4;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -129,7 +128,7 @@ public class BEM2DElasticLinearElements2Test extends TestCase {
 		ConstitutiveModel cm = new LinearElasticConstModel();
 
 		Shape shapeL2 = new L2();
-		Shape shapeQ4 = new Q4();		
+		Shape shapeQ4 = new SEQ4();		
 
 		model.add(m);
 		model.add(cm);
@@ -158,10 +157,6 @@ public class BEM2DElasticLinearElements2Test extends TestCase {
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			String e = model.getElementsList().get(i).getLabel();
-			PrescribedDegeneration dgn = new PrescribedDegeneration();
-			dgn.setThickness(1.0);
-			dgn.setMaterial(m);
-			model.getElementsList().get(i).addDegeneration(dgn);
 			model.getElementsList().get(i).setAnalysisModel(am);
 			model.getElementsList().get(i).setConstitutiveModel(cm);
 

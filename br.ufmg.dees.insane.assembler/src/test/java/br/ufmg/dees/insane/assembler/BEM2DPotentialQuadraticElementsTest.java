@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.fundamentalSolution.Potential2D;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
@@ -52,7 +51,7 @@ import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.femModel.shape.L3type2;
+import br.ufmg.dees.insane.model.femModel.shape.SEL3;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -117,7 +116,7 @@ public class BEM2DPotentialQuadraticElementsTest extends TestCase {
 
 		AnalysisModel am = new BemHeatTransfer2D();
 
-		Shape shape = new L3type2();
+		Shape shape = new SEL3();
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
 
@@ -142,10 +141,6 @@ public class BEM2DPotentialQuadraticElementsTest extends TestCase {
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			String e = model.getElementsList().get(i).getLabel();
-			PrescribedDegeneration dgn = new PrescribedDegeneration();
-			dgn.setThickness(1.0);
-			dgn.setMaterial(m);
-			model.getElementsList().get(i).addDegeneration(dgn);
 			model.getElementsList().get(i).setAnalysisModel(am);
 			model.getElementsList().get(i).setConstitutiveModel(cm);
 			model.getElementsList().get(i).setShape(shape);

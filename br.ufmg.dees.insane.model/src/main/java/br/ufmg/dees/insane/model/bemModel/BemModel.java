@@ -131,9 +131,9 @@ public class BemModel extends FemModel {
 			}
 
 			// representation needed only for output data. Change there, no need here.
-			Representation rep = new Representation(element.getConstitutiveModel(), am);
-			rep.init();
-			element.getDegenerations().get(0).setRepresentation(rep);			
+			//Representation rep = new Representation(element.getConstitutiveModel(), am);
+			//rep.init();
+			//element.getDegenerations().get(0).setRepresentation(rep);			
 
 			element.setGlobalAnalysisModel(am);
 			element.setMyProblemDriver(this.getProblemDriver());

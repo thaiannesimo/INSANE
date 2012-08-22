@@ -158,7 +158,7 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 				}
 
 				// (* OBS. Considering the altered Nu (Poisson's coefficient) to evaluate the Cij taking in account Plane Stress. *)
-				double dNu	= fs.getPoissonCoefficient(nbnElements.get(0).getDegenerations().listIterator().next().getMaterial().getMaterialValues());
+				double dNu	= fs.getPoissonCoefficient(ccp.getDgn().getMaterial().getMaterialValues());
 				double aux = -1.0 / (8.0 * Math.PI * (1.0 - dNu));				
 
 				mJumpTerm.setElement(0, 0, 1.0 + aux * (4.0 * (1.0 - dNu) * (Math.PI + dTheta) + Math.sin(2.0 * dTheta1) - Math.sin(2.0 * dTheta2)));

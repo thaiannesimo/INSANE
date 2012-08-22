@@ -58,59 +58,14 @@ import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Axisymmetric;
-import br.ufmg.dees.insane.analysisModel.BFSKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.Beam;
-import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
-import br.ufmg.dees.insane.analysisModel.BemSolid;
-import br.ufmg.dees.insane.analysisModel.Bond_1D;
-import br.ufmg.dees.insane.analysisModel.Bond_2D;
-import br.ufmg.dees.insane.analysisModel.Bond_3D;
-import br.ufmg.dees.insane.analysisModel.CKZKirchhoffPlate;
-import br.ufmg.dees.insane.analysisModel.CKZPlaneShell;
-import br.ufmg.dees.insane.analysisModel.CowperKirchhoffPlate;
-import br.ufmg.dees.insane.analysisModel.DiscreteKirchhoffQuadrilateralPlate;
-import br.ufmg.dees.insane.analysisModel.DiscreteKirchhoffQuadrilateralShell;
-import br.ufmg.dees.insane.analysisModel.DiscreteKirchhoffTriangularPlate;
-import br.ufmg.dees.insane.analysisModel.DiscreteKirchhoffTriangularShell;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
-import br.ufmg.dees.insane.analysisModel.GFemLine_1D;
-import br.ufmg.dees.insane.analysisModel.GFemPlaneStress;
-import br.ufmg.dees.insane.analysisModel.GFemSolid;
-import br.ufmg.dees.insane.analysisModel.GFemTimoSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.Grid;
-import br.ufmg.dees.insane.analysisModel.HeatTransfer_1D;
-import br.ufmg.dees.insane.analysisModel.HeatTransfer_2D;
-import br.ufmg.dees.insane.analysisModel.HeatTransfer_3D;
-import br.ufmg.dees.insane.analysisModel.Heterosis;
-import br.ufmg.dees.insane.analysisModel.LineStretch;
-import br.ufmg.dees.insane.analysisModel.Line_1D;
-import br.ufmg.dees.insane.analysisModel.Line_2D;
-import br.ufmg.dees.insane.analysisModel.Line_3D;
-import br.ufmg.dees.insane.analysisModel.MZCKirchhoffPlate;
-import br.ufmg.dees.insane.analysisModel.MZCPlaneShell;
 import br.ufmg.dees.insane.analysisModel.PlaneFrame;
-import br.ufmg.dees.insane.analysisModel.PlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PlaneStrainSmearedCracking;
-import br.ufmg.dees.insane.analysisModel.PlaneStress;
-import br.ufmg.dees.insane.analysisModel.PlaneStressMfree;
-import br.ufmg.dees.insane.analysisModel.PlaneStressMicroplane;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStrainMicroplane;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStressMicroplane;
-import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlaneShell;
-import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
-import br.ufmg.dees.insane.analysisModel.Solid;
-import br.ufmg.dees.insane.analysisModel.SolidMfree;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
-import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStrain;
-import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStrainMicroplane;
-import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStress;
-import br.ufmg.dees.insane.analysisModel.StretchPolarPlaneStressMicroplane;
 import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.EulerPoint;
@@ -121,8 +76,6 @@ import br.ufmg.dees.insane.continuousPointModel.MicroplanePointMicrostretch;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointOzbolt;
 import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
-import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStrain;
-import br.ufmg.dees.insane.fundamentalSolution.Kelvin3D;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.CohesiveCrackConstModel;
@@ -232,7 +185,6 @@ import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
 import br.ufmg.dees.insane.model.femModel.element.Bar;
@@ -266,12 +218,10 @@ import br.ufmg.dees.insane.model.femModel.shape.BFS;
 import br.ufmg.dees.insane.model.femModel.shape.CKZ;
 import br.ufmg.dees.insane.model.femModel.shape.Cowper;
 import br.ufmg.dees.insane.model.femModel.shape.H20;
-import br.ufmg.dees.insane.model.femModel.shape.H20type2;
 import br.ufmg.dees.insane.model.femModel.shape.H8;
 import br.ufmg.dees.insane.model.femModel.shape.HermiteL2;
 import br.ufmg.dees.insane.model.femModel.shape.L2;
 import br.ufmg.dees.insane.model.femModel.shape.L3;
-import br.ufmg.dees.insane.model.femModel.shape.L3type2;
 import br.ufmg.dees.insane.model.femModel.shape.L4;
 import br.ufmg.dees.insane.model.femModel.shape.LinearCubic1DCart;
 import br.ufmg.dees.insane.model.femModel.shape.MZC;
@@ -280,13 +230,17 @@ import br.ufmg.dees.insane.model.femModel.shape.Q8;
 import br.ufmg.dees.insane.model.femModel.shape.Q8QP1;
 import br.ufmg.dees.insane.model.femModel.shape.Q8QP2;
 import br.ufmg.dees.insane.model.femModel.shape.Q8QPC;
-import br.ufmg.dees.insane.model.femModel.shape.Q8type2;
 import br.ufmg.dees.insane.model.femModel.shape.Q9;
 import br.ufmg.dees.insane.model.femModel.shape.Q9H;
 import br.ufmg.dees.insane.model.femModel.shape.RMCIQ4;
 import br.ufmg.dees.insane.model.femModel.shape.RMCIQ8;
 import br.ufmg.dees.insane.model.femModel.shape.RMCIQ9;
 import br.ufmg.dees.insane.model.femModel.shape.RMCIT6;
+import br.ufmg.dees.insane.model.femModel.shape.SEH20;
+import br.ufmg.dees.insane.model.femModel.shape.SEH8;
+import br.ufmg.dees.insane.model.femModel.shape.SEL3;
+import br.ufmg.dees.insane.model.femModel.shape.SEQ4;
+import br.ufmg.dees.insane.model.femModel.shape.SEQ8;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.femModel.shape.T10;
 import br.ufmg.dees.insane.model.femModel.shape.T3;
@@ -4216,7 +4170,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							elm = new XFEMElementT6();
 							elm.setShape(model.getShape("T6"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemBoundaryElement.L2")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.L2")) {
 							if (model.getShape("L2") == null) {
 								shp = new L2();
 								model.add(shp);
@@ -4224,65 +4178,65 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							elm = new BemElement();
 							elm.setShape(model.getShape("L2"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemBoundaryElement.L3type2")) {
-							if (model.getShape("L3type2") == null) {
-								shp = new L3type2();
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.SEL3")) {
+							if (model.getShape("SEL3") == null) {
+								shp = new SEL3();
 								model.add(shp);
 							}
 							elm = new BemElement();
-							elm.setShape(model.getShape("L3type2"));
+							elm.setShape(model.getShape("SEL3"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemBoundaryElement.Q4")) {
-							if (model.getShape("Q4") == null) {
-								shp = new Q4();
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.SEQ4")) {
+							if (model.getShape("SEQ4") == null) {
+								shp = new SEQ4();
 								model.add(shp);
 							}
 							elm = new BemElement();
-							elm.setShape(model.getShape("Q4"));
+							elm.setShape(model.getShape("SEQ4"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemBoundaryElement.Q8type2")) {
-							if (model.getShape("Q8type2") == null) {
-								shp = new Q8type2();
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.SEQ8")) {
+							if (model.getShape("SEQ8") == null) {
+								shp = new SEQ8();
 								model.add(shp);
 							}
 							elm = new BemElement();
-							elm.setShape(model.getShape("Q8type2"));
+							elm.setShape(model.getShape("SEQ8"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemDomainCell.Q4")) {
-							if (model.getShape("Q4") == null) {
-								shp = new Q4();
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemCell.SEQ4")) {
+							if (model.getShape("SEQ4") == null) {
+								shp = new SEQ4();
 								model.add(shp);
 							}
 							elm = new BemElement();
 							((BemElement) elm).setInternal(true);
-							elm.setShape(model.getShape("Q4"));
+							elm.setShape(model.getShape("SEQ4"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemDomainCell.Q8type2")) {
-							if (model.getShape("Q8type2") == null) {
-								shp = new Q8type2();
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemCell.SEQ8")) {
+							if (model.getShape("SEQ8") == null) {
+								shp = new SEQ8();
 								model.add(shp);
 							}
 							elm = new BemElement();
 							((BemElement) elm).setInternal(true);
-							elm.setShape(model.getShape("Q8type2"));
+							elm.setShape(model.getShape("SEQ8"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemDomainCell.H8")) {
-							if (model.getShape("H8") == null) {
-								shp = new H8();
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemCell.SEH8")) {
+							if (model.getShape("SEH8") == null) {
+								shp = new SEH8();
 								model.add(shp);
 							}
 							elm = new BemElement();
 							((BemElement) elm).setInternal(true);
-							elm.setShape(model.getShape("H8"));
+							elm.setShape(model.getShape("SEH8"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemDomainCell.H20type2")) {
-							if (model.getShape("H20type2") == null) {
-								shp = new H20type2();
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemCell.SEH20")) {
+							if (model.getShape("SEH20") == null) {
+								shp = new SEH20();
 								model.add(shp);
 							}
 							elm = new BemElement();
 							((BemElement) elm).setInternal(true);
-							elm.setShape(model.getShape("H20type2"));
+							elm.setShape(model.getShape("SEH20"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 						} else {
 							throw new Exception("Invalid Element Class");

@@ -38,6 +38,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Luiza Barroso, Carolina Resende, Filipe Emanuel, Rodrigo Peixoto
  * @since May 2011 */
 public class Kelvin2DPlaneStrainTest extends TestCase {
+	
+	private double diff = 1e-9;
 
 	private static int iDoF = 2;
 	private static int iDIV = 3;
@@ -138,24 +140,11 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		double u21 = -0.000555950954946e-004;
 		double u22 = -0.249614944627908e-004;
 		
-		System.out.print("2D - Plane Strain - Uij Test:");
-		
-		DecimalFormat exp = new DecimalFormat("0.0000000E00");
-		System.out.print("\n");
-		
-		System.out.print(exp.format(u11 / m.getElement(0, 0)) + " ");
-		System.out.print(exp.format(u12 / m.getElement(0, 1)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(u21 / m.getElement(1, 0)) + " ");
-		System.out.print(exp.format(u22 / m.getElement(1, 1)) + " ");
-		System.out.print("\n\n");
+		assertEquals("error", 1.0, u11 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, u12 / m.getElement(0, 1), diff);
 
-		assertEquals("error", u11, m.getElement(0, 0), 1e-14);
-		assertEquals("error", u12, m.getElement(0, 1), 1e-14);
-
-
-		assertEquals("error", u21, m.getElement(1, 0), 1e-14);
-		assertEquals("error", u22, m.getElement(1, 1), 1e-14);
+		assertEquals("error", 1.0, u21 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, u22 / m.getElement(1, 1), diff);
 
 	}
 	
@@ -170,24 +159,11 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		double t21 = 0.004140339930303;
 		double t22 = 0.001146860445378;
 		
-		System.out.print("2D - Plane Strain - Tij Test:");
-		
-		DecimalFormat exp = new DecimalFormat("0.0000000E00");
-		System.out.print("\n");
-		
-		System.out.print(exp.format(t11 / m.getElement(0, 0)) + " ");
-		System.out.print(exp.format(t12 / m.getElement(0, 1)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(t21 / m.getElement(1, 0)) + " ");
-		System.out.print(exp.format(t22 / m.getElement(1, 1)) + " ");
-		System.out.print("\n\n");
+		assertEquals("error", 1.0, t11 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, t12 / m.getElement(0, 1), diff);
 
-		assertEquals("error", t11, m.getElement(0, 0), 1e-14);
-		assertEquals("error", t12, m.getElement(0, 1), 1e-14);
-
-
-		assertEquals("error", t21, m.getElement(1, 0), 1e-14);
-		assertEquals("error", t22, m.getElement(1, 1), 1e-14);
+		assertEquals("error", 1.0, t21 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, t22 / m.getElement(1, 1), diff);
 
 	}
 
@@ -204,28 +180,13 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		double e22 = -0.000091038196023e-006;
 		double e23 = 2 * (0.202626709122520e-006);
 		
-		System.out.print("2D - Plane Strain - Eijk Test:");
-		
-		DecimalFormat exp = new DecimalFormat("0.0000000E00");
-		System.out.print("\n");
-		
-		System.out.print(exp.format(e11 / m.getElement(0, 0)) + " ");
-		System.out.print(exp.format(e12 / m.getElement(0, 1)) + " ");
-		System.out.print(exp.format(e13 / m.getElement(0, 2)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(e21 / m.getElement(1, 0)) + " ");
-		System.out.print(exp.format(e22 / m.getElement(1, 1)) + " ");
-		System.out.print(exp.format(e23 / m.getElement(1, 2)) + " ");
-		System.out.print("\n\n");
+		assertEquals("error", 1.0, e11 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, e12 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, e13 / m.getElement(0, 2), diff);
 
-		assertEquals("error", e11, m.getElement(0, 0), 1e-14);
-		assertEquals("error", e12, m.getElement(0, 1), 1e-14);
-		assertEquals("error", e13, m.getElement(0, 2), 1e-14);
-
-
-		assertEquals("error", e21, m.getElement(1, 0), 1e-14);
-		assertEquals("error", e22, m.getElement(1, 1), 1e-14);
-		assertEquals("error", e23, m.getElement(1, 2), 1e-14);
+		assertEquals("error", 1.0, e21 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, e22 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, e23 / m.getElement(1, 2), diff);
 
 	}
 	
@@ -241,29 +202,14 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		double r21 = -0.000096397314994;
 		double r22 = -0.000001953138576;
 		double r23 = 2 * (0.004347164810181);
-		
-		System.out.print("2D - Plane Strain - Rijk Test:");
-		
-		DecimalFormat exp = new DecimalFormat("0.0000000E00");
-		System.out.print("\n");
-		
-		System.out.print(exp.format(r11 / m.getElement(0, 0)) + " ");
-		System.out.print(exp.format(r12 / m.getElement(0, 1)) + " ");
-		System.out.print(exp.format(r13 / m.getElement(0, 2)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(r21 / m.getElement(1, 0)) + " ");
-		System.out.print(exp.format(r22 / m.getElement(1, 1)) + " ");
-		System.out.print(exp.format(r23 / m.getElement(1, 2)) + " ");
-		System.out.print("\n\n");
 
-		assertEquals("error", r11, m.getElement(0, 0), 1e-14);
-		assertEquals("error", r12, m.getElement(0, 1), 1e-14);
-		assertEquals("error", r13, m.getElement(0, 2), 1e-14);
+		assertEquals("error", 1.0, r11 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, r12 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, r13 / m.getElement(0, 2), diff);
 
-
-		assertEquals("error", r21, m.getElement(1, 0), 1e-14);
-		assertEquals("error", r22, m.getElement(1, 1), 1e-14);
-		assertEquals("error", r23, m.getElement(1, 2), 1e-14);
+		assertEquals("error", 1.0, r21 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, r22 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, r23 / m.getElement(1, 2), diff);
 
 	}
 
@@ -281,29 +227,14 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		double d31 = 0.000241994555083;
 		double d32 = -0.004347164810181;
 		
-		System.out.print("2D - Plane Strain - Dijk Test:");
+		assertEquals("error", 1.0, d11 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, d12 / m.getElement(0, 1), diff);
 		
-		DecimalFormat exp = new DecimalFormat("0.0000000E00");
-		System.out.print("\n");
+		assertEquals("error", 1.0, d21 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, d22 / m.getElement(1, 1), diff);
 		
-		System.out.print(exp.format(d11 / m.getElement(0, 0)) + " ");
-		System.out.print(exp.format(d12 / m.getElement(0, 1)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(d21 / m.getElement(1, 0)) + " ");
-		System.out.print(exp.format(d22 / m.getElement(1, 1)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(d31 / m.getElement(2, 0)) + " ");
-		System.out.print(exp.format(d32 / m.getElement(2, 1)) + " ");
-		System.out.print("\n\n");
-
-		assertEquals("error", d11, m.getElement(0, 0), 1e-14);
-		assertEquals("error", d12, m.getElement(0, 1), 1e-14);
-		
-		assertEquals("error", d21, m.getElement(1, 0), 1e-14);
-		assertEquals("error", d22, m.getElement(1, 1), 1e-14);
-		
-		assertEquals("error", d31, m.getElement(2, 0), 1e-14);
-		assertEquals("error", d32, m.getElement(2, 1), 1e-14);
+		assertEquals("error", 1.0, d31 / m.getElement(2, 0), diff);
+		assertEquals("error", 1.0, d32 / m.getElement(2, 1), diff);
 
 	}
 	
@@ -321,29 +252,14 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		double s31 = 14.468139175826151;
 		double s32 = 3.733436752853363;
 		
-		System.out.print("2D - Plane Strain - Sijk Test:");
+		assertEquals("error", 1.0, s11 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, s12 / m.getElement(0, 1), diff);
 		
-		DecimalFormat exp = new DecimalFormat("0.0000000E00");
-		System.out.print("\n");
+		assertEquals("error", 1.0, s21 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, s22 / m.getElement(1, 1), diff);
 		
-		System.out.print(exp.format(s11 / m.getElement(0, 0)) + " ");
-		System.out.print(exp.format(s12 / m.getElement(0, 1)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(s21 / m.getElement(1, 0)) + " ");
-		System.out.print(exp.format(s22 / m.getElement(1, 1)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(s31 / m.getElement(2, 0)) + " ");
-		System.out.print(exp.format(s32 / m.getElement(2, 1)) + " ");
-		System.out.print("\n\n");
-
-		assertEquals("error", s11, m.getElement(0, 0), 1e-14);
-		assertEquals("error", s12, m.getElement(0, 1), 1e-14);
-		
-		assertEquals("error", s21, m.getElement(1, 0), 1e-14);
-		assertEquals("error", s22, m.getElement(1, 1), 1e-14);
-		
-		assertEquals("error", s31, m.getElement(2, 0), 1e-14);
-		assertEquals("error", s32, m.getElement(2, 1), 1e-14);
+		assertEquals("error", 1.0, s31 / m.getElement(2, 0), diff);
+		assertEquals("error", 1.0, s32 / m.getElement(2, 1), diff);
 
 	}
 
@@ -364,84 +280,17 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		double w32 = -0.000023217624784;
 		double w33 = 2 * (0.000688023090833);
 		
-		System.out.print("2D - Plane Strain - Wijkl Test:");
+		assertEquals("error", 1.0, w11 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, w12 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, w13 / m.getElement(0, 2), diff);
 		
-		DecimalFormat exp = new DecimalFormat("0.0000000E00");
-		System.out.print("\n");
+		assertEquals("error", 1.0, w21 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, w22 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, w23 / m.getElement(1, 2), diff);
 		
-		System.out.print(exp.format(w11 / m.getElement(0, 0)) + " ");
-		System.out.print(exp.format(w12 / m.getElement(0, 1)) + " ");
-		System.out.print(exp.format(w13 / m.getElement(0, 2)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(w21 / m.getElement(1, 0)) + " ");
-		System.out.print(exp.format(w22 / m.getElement(1, 1)) + " ");
-		System.out.print(exp.format(w23 / m.getElement(1, 2)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(w31 / m.getElement(2, 0)) + " ");
-		System.out.print(exp.format(w32 / m.getElement(2, 1)) + " ");
-		System.out.print(exp.format(w33 / m.getElement(2, 2)) + " ");
-		System.out.print("\n\n");
-
-		assertEquals("error", w11, m.getElement(0, 0), 1e-14);
-		assertEquals("error", w12, m.getElement(0, 1), 1e-14);
-		assertEquals("error", w13, m.getElement(0, 2), 1e-14);
-		
-		assertEquals("error", w21, m.getElement(1, 0), 1e-14);
-		assertEquals("error", w22, m.getElement(1, 1), 1e-14);
-		assertEquals("error", w23, m.getElement(1, 2), 1e-14);
-		
-		assertEquals("error", w31, m.getElement(2, 0), 1e-14);
-		assertEquals("error", w32, m.getElement(2, 1), 1e-14);
-		assertEquals("error", w33, m.getElement(2, 2), 1e-14);
-
-	}
-	
-	/**  */
-	public void testGetFreeTermMatrixF() {
-
-		IMatrix m = mFijkl;
-		
-		double f11 = -0.334437086092715;
-		double f12 = -0.003311258278146;
-		double f13 = 0.0;
-		
-		double f21 = -0.003311258278146;		
-		double f22 = -0.334437086092715;
-		double f23 = 0.0;
-		
-		double f31 = 0.0;
-		double f32 = 0.0;
-		double f33 = 2 * (-0.165562913907285);
-		
-		System.out.print("2D - Plane Strain - Fijkl Test:");
-		
-		DecimalFormat exp = new DecimalFormat("0.0000000E00");
-		System.out.print("\n");
-		
-		System.out.print(exp.format(f11 / m.getElement(0, 0)) + " ");
-		System.out.print(exp.format(f12 / m.getElement(0, 1)) + " ");
-		System.out.print(exp.format(1.0 + m.getElement(0, 2)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(f21 / m.getElement(1, 0)) + " ");
-		System.out.print(exp.format(f22 / m.getElement(1, 1)) + " ");
-		System.out.print(exp.format(1.0 + m.getElement(1, 2)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(1.0 + m.getElement(2, 0)) + " ");
-		System.out.print(exp.format(1.0 + m.getElement(2, 1)) + " ");
-		System.out.print(exp.format(f33 / m.getElement(2, 2)) + " ");
-		System.out.print("\n\n");
-
-		assertEquals("error", f11, m.getElement(0, 0), 1e-14);
-		assertEquals("error", f12, m.getElement(0, 1), 1e-14);
-		assertEquals("error", f13, m.getElement(0, 2), 1e-14);
-		
-		assertEquals("error", f21, m.getElement(1, 0), 1e-14);
-		assertEquals("error", f22, m.getElement(1, 1), 1e-14);
-		assertEquals("error", f23, m.getElement(1, 2), 1e-14);
-		
-		assertEquals("error", f31, m.getElement(2, 0), 1e-14);
-		assertEquals("error", f32, m.getElement(2, 1), 1e-14);
-		assertEquals("error", f33, m.getElement(2, 2), 1e-14);
+		assertEquals("error", 1.0, w31 / m.getElement(2, 0), diff);
+		assertEquals("error", 1.0, w32 / m.getElement(2, 1), diff);
+		assertEquals("error", 1.0, w33 / m.getElement(2, 2), diff);
 
 	}
 	
@@ -461,85 +310,18 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		double v31 = 0.839219086435228;
 		double v32 = -0.498112227521786;
 		double v33 = 2 * (14.760886074768504);
-		
-		System.out.print("2D - Plane Strain - Vijkl Test:");
-		
-		DecimalFormat exp = new DecimalFormat("0.0000000E00");
-		System.out.print("\n");
-		
-		System.out.print(exp.format(v11 / m.getElement(0, 0)) + " ");
-		System.out.print(exp.format(v12 / m.getElement(0, 1)) + " ");
-		System.out.print(exp.format(v13 / m.getElement(0, 2)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(v21 / m.getElement(1, 0)) + " ");
-		System.out.print(exp.format(v22 / m.getElement(1, 1)) + " ");
-		System.out.print(exp.format(v23 / m.getElement(1, 2)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(v31 / m.getElement(2, 0)) + " ");
-		System.out.print(exp.format(v32 / m.getElement(2, 1)) + " ");
-		System.out.print(exp.format(v33 / m.getElement(2, 2)) + " ");
-		System.out.print("\n\n");
 
-		assertEquals("error", v11, m.getElement(0, 0), 1e-13);
-		assertEquals("error", v12, m.getElement(0, 1), 1e-14);
-		assertEquals("error", v13, m.getElement(0, 2), 1e-14);
+		assertEquals("error", 1.0, v11 / m.getElement(0, 0), 1e-13);
+		assertEquals("error", 1.0, v12 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, v13 / m.getElement(0, 2), diff);
 		
-		assertEquals("error", v21, m.getElement(1, 0), 1e-14);
-		assertEquals("error", v22, m.getElement(1, 1), 1e-14);
-		assertEquals("error", v23, m.getElement(1, 2), 1e-14);
+		assertEquals("error", 1.0, v21 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, v22 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, v23 / m.getElement(1, 2), diff);
 		
-		assertEquals("error", v31, m.getElement(2, 0), 1e-14);
-		assertEquals("error", v32, m.getElement(2, 1), 1e-14);
-		assertEquals("error", v33, m.getElement(2, 2), 1e-14);
-
-	}
-	
-	/**  */
-	public void testGetFreeTermMatrixH() {
-
-		IMatrix m = mHijkl;
-		
-		double h11 = -7.175032048724699e+003;
-		double h12 = -0.071039921274502e+003;
-		double h13 = 0.0;
-		
-		double h21 = -0.071039921274502e+003;		
-		double h22 = -7.175032048724699e+003;
-		double h23 = 0.0;
-		
-		double h31 = 0.0;
-		double h32 = 0.0;
-		double h33 = 2 * (-3.551996063725099e+003);
-		
-		System.out.print("2D - Plane Strain - Hijkl Test:");
-		
-		DecimalFormat exp = new DecimalFormat("0.0000000E00");
-		System.out.print("\n");
-		
-		System.out.print(exp.format(h11 / m.getElement(0, 0)) + " ");
-		System.out.print(exp.format(h12 / m.getElement(0, 1)) + " ");
-		System.out.print(exp.format(1.0 + m.getElement(0, 2)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(h21 / m.getElement(1, 0)) + " ");
-		System.out.print(exp.format(h22 / m.getElement(1, 1)) + " ");
-		System.out.print(exp.format(1.0 + m.getElement(1, 2)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(1.0 + m.getElement(2, 0)) + " ");
-		System.out.print(exp.format(1.0 + m.getElement(2, 1)) + " ");
-		System.out.print(exp.format(h33 / m.getElement(2, 2)) + " ");
-		System.out.print("\n\n");
-
-		assertEquals("error", h11, m.getElement(0, 0), 1e-10);
-		assertEquals("error", h12, m.getElement(0, 1), 1e-10);
-		assertEquals("error", h13, m.getElement(0, 2), 1e-10);
-		
-		assertEquals("error", h21, m.getElement(1, 0), 1e-10);
-		assertEquals("error", h22, m.getElement(1, 1), 1e-10);
-		assertEquals("error", h23, m.getElement(1, 2), 1e-10);
-		
-		assertEquals("error", h31, m.getElement(2, 0), 1e-10);
-		assertEquals("error", h32, m.getElement(2, 1), 1e-10);
-		assertEquals("error", h33, m.getElement(2, 2), 1e-10);
+		assertEquals("error", 1.0, v31 / m.getElement(2, 0), diff);
+		assertEquals("error", 1.0, v32 / m.getElement(2, 1), diff);
+		assertEquals("error", 1.0, v33 / m.getElement(2, 2), diff);
 
 	}
 	
@@ -557,29 +339,14 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		double de31 = 0.011279664439489e-006;
 		double de32 = -0.202626709122520e-006;
 		
-		System.out.print("2D - Plane Strain - Deijk Test:");
+		assertEquals("error", 1.0, de11 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, de12 / m.getElement(0, 1), diff);
 		
-		DecimalFormat exp = new DecimalFormat("0.0000000E00");
-		System.out.print("\n");
+		assertEquals("error", 1.0, de21 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, de22 / m.getElement(1, 1), diff);
 		
-		System.out.print(exp.format(de11 / m.getElement(0, 0)) + " ");
-		System.out.print(exp.format(de12 / m.getElement(0, 1)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(de21 / m.getElement(1, 0)) + " ");
-		System.out.print(exp.format(de22 / m.getElement(1, 1)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(de31 / m.getElement(2, 0)) + " ");
-		System.out.print(exp.format(de32 / m.getElement(2, 1)) + " ");
-		System.out.print("\n\n");
-
-		assertEquals("error", de11, m.getElement(0, 0), 1e-14);
-		assertEquals("error", de12, m.getElement(0, 1), 1e-14);
-		
-		assertEquals("error", de21, m.getElement(1, 0), 1e-14);
-		assertEquals("error", de22, m.getElement(1, 1), 1e-14);
-		
-		assertEquals("error", de31, m.getElement(2, 0), 1e-14);
-		assertEquals("error", de32, m.getElement(2, 1), 1e-14);
+		assertEquals("error", 1.0, de31 / m.getElement(2, 0), diff);
+		assertEquals("error", 1.0, de32 / m.getElement(2, 1), diff);
 
 	}
 	
@@ -597,29 +364,14 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		double se31 = 0.674377797100877e-003;
 		double se32 = 0.174020088029803e-003;
 		
-		System.out.print("2D - Plane Strain - Seijk Test:");
+		assertEquals("error", 1.0, se11 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, se12 / m.getElement(0, 1), diff);
 		
-		DecimalFormat exp = new DecimalFormat("0.0000000E00");
-		System.out.print("\n");
+		assertEquals("error", 1.0, se21 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, se22 / m.getElement(1, 1), diff);
 		
-		System.out.print(exp.format(se11 / m.getElement(0, 0)) + " ");
-		System.out.print(exp.format(se12 / m.getElement(0, 1)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(se21 / m.getElement(1, 0)) + " ");
-		System.out.print(exp.format(se22 / m.getElement(1, 1)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(se31 / m.getElement(2, 0)) + " ");
-		System.out.print(exp.format(se32 / m.getElement(2, 1)) + " ");
-		System.out.print("\n\n");
-
-		assertEquals("error", se11, m.getElement(0, 0), 1e-14);
-		assertEquals("error", se12, m.getElement(0, 1), 1e-14);
-		
-		assertEquals("error", se21, m.getElement(1, 0), 1e-14);
-		assertEquals("error", se22, m.getElement(1, 1), 1e-14);
-		
-		assertEquals("error", se31, m.getElement(2, 0), 1e-14);
-		assertEquals("error", se32, m.getElement(2, 1), 1e-14);
+		assertEquals("error", 1.0, se31 / m.getElement(2, 0), diff);
+		assertEquals("error", 1.0, se32 / m.getElement(2, 1), diff);
 
 	}
 	
@@ -640,84 +392,17 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		double we32 = -0.010822021039045e-007;
 		double we33 = 2 * (0.320696041634709e-007);
 		
-		System.out.print("2D - Plane Strain - Weijkl Test:");
+		assertEquals("error", 1.0, we11 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, we12 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, we13 / m.getElement(0, 2), diff);
 		
-		DecimalFormat exp = new DecimalFormat("0.0000000E00");
-		System.out.print("\n");
+		assertEquals("error", 1.0, we21 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, we22 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, we23 / m.getElement(1, 2), diff);
 		
-		System.out.print(exp.format(we11 / m.getElement(0, 0)) + " ");
-		System.out.print(exp.format(we12 / m.getElement(0, 1)) + " ");
-		System.out.print(exp.format(we13 / m.getElement(0, 2)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(we21 / m.getElement(1, 0)) + " ");
-		System.out.print(exp.format(we22 / m.getElement(1, 1)) + " ");
-		System.out.print(exp.format(we23 / m.getElement(1, 2)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(we31 / m.getElement(2, 0)) + " ");
-		System.out.print(exp.format(we32 / m.getElement(2, 1)) + " ");
-		System.out.print(exp.format(we33 / m.getElement(2, 2)) + " ");
-		System.out.print("\n\n");
-
-		assertEquals("error", we11, m.getElement(0, 0), 1e-14);
-		assertEquals("error", we12, m.getElement(0, 1), 1e-14);
-		assertEquals("error", we13, m.getElement(0, 2), 1e-14);
-		
-		assertEquals("error", we21, m.getElement(1, 0), 1e-14);
-		assertEquals("error", we22, m.getElement(1, 1), 1e-14);
-		assertEquals("error", we23, m.getElement(1, 2), 1e-14);
-		
-		assertEquals("error", we31, m.getElement(2, 0), 1e-14);
-		assertEquals("error", we32, m.getElement(2, 1), 1e-14);
-		assertEquals("error", we33, m.getElement(2, 2), 1e-14);
-
-	}
-	
-	/**  */
-	public void testGetFreeTermMatrixFe() {
-
-		IMatrix m = mFeijkl;
-		
-		double fe11 = 0.234599580145596e-004;
-		double fe12 = -0.077170914521578e-004;
-		double fe13 = 0.0;
-		
-		double fe21 = -0.077170914521578e-004;		
-		double fe22 = 0.234599580145596e-004;
-		double fe23 = 0.0;
-		
-		double fe31 = 0.0;
-		double fe32 = 0.0;
-		double fe33 = 2 * (0.155885247333587e-004);
-		
-		System.out.print("2D - Plane Strain - Feijkl Test:");
-		
-		DecimalFormat exp = new DecimalFormat("0.0000000E00");
-		System.out.print("\n");
-		
-		System.out.print(exp.format(fe11 / m.getElement(0, 0)) + " ");
-		System.out.print(exp.format(fe12 / m.getElement(0, 1)) + " ");
-		System.out.print(exp.format(1.0 + m.getElement(0, 2)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(fe21 / m.getElement(1, 0)) + " ");
-		System.out.print(exp.format(fe22 / m.getElement(1, 1)) + " ");
-		System.out.print(exp.format(1.0 + m.getElement(1, 2)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(1.0 + m.getElement(2, 0)) + " ");
-		System.out.print(exp.format(1.0 + m.getElement(2, 1)) + " ");
-		System.out.print(exp.format(fe33 / m.getElement(2, 2)) + " ");
-		System.out.print("\n\n");
-
-		assertEquals("error", fe11, m.getElement(0, 0), 1e-14);
-		assertEquals("error", fe12, m.getElement(0, 1), 1e-14);
-		assertEquals("error", fe13, m.getElement(0, 2), 1e-14);
-		
-		assertEquals("error", fe21, m.getElement(1, 0), 1e-14);
-		assertEquals("error", fe22, m.getElement(1, 1), 1e-14);
-		assertEquals("error", fe23, m.getElement(1, 2), 1e-14);
-		
-		assertEquals("error", fe31, m.getElement(2, 0), 1e-14);
-		assertEquals("error", fe32, m.getElement(2, 1), 1e-14);
-		assertEquals("error", fe33, m.getElement(2, 2), 1e-14);
+		assertEquals("error", 1.0, we31 / m.getElement(2, 0), diff);
+		assertEquals("error", 1.0, we32 / m.getElement(2, 1), diff);
+		assertEquals("error", 1.0, we33 / m.getElement(2, 2), diff);
 
 	}
 	
@@ -738,35 +423,110 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		double ve32 = -0.000023217624784;
 		double ve33 = 2 * (0.000688023090833);
 		
-		System.out.print("2D - Plane Strain - Veijkl Test:");
+		assertEquals("error", 1.0, ve11 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, ve12 / m.getElement(0, 1), diff);
+		assertEquals("error", 1.0, ve13 / m.getElement(0, 2), diff);
 		
-		DecimalFormat exp = new DecimalFormat("0.0000000E00");
-		System.out.print("\n");
+		assertEquals("error", 1.0, ve21 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, ve22 / m.getElement(1, 1), diff);
+		assertEquals("error", 1.0, ve23 / m.getElement(1, 2), diff);
 		
-		System.out.print(exp.format(ve11 / m.getElement(0, 0)) + " ");
-		System.out.print(exp.format(ve12 / m.getElement(0, 1)) + " ");
-		System.out.print(exp.format(ve13 / m.getElement(0, 2)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(ve21 / m.getElement(1, 0)) + " ");
-		System.out.print(exp.format(ve22 / m.getElement(1, 1)) + " ");
-		System.out.print(exp.format(ve23 / m.getElement(1, 2)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(ve31 / m.getElement(2, 0)) + " ");
-		System.out.print(exp.format(ve32 / m.getElement(2, 1)) + " ");
-		System.out.print(exp.format(ve33 / m.getElement(2, 2)) + " ");
-		System.out.print("\n\n");
+		assertEquals("error", 1.0, ve31 / m.getElement(2, 0), diff);
+		assertEquals("error", 1.0, ve32 / m.getElement(2, 1), diff);
+		assertEquals("error", 1.0, ve33 / m.getElement(2, 2), diff);
 
-		assertEquals("error", ve11, m.getElement(0, 0), 1e-14);
-		assertEquals("error", ve12, m.getElement(0, 1), 1e-14);
-		assertEquals("error", ve13, m.getElement(0, 2), 1e-14);
+	}
+	
+	/**  */
+	public void testGetFreeTermMatrixF() {
+
+		IMatrix m = mFijkl;
 		
-		assertEquals("error", ve21, m.getElement(1, 0), 1e-14);
-		assertEquals("error", ve22, m.getElement(1, 1), 1e-14);
-		assertEquals("error", ve23, m.getElement(1, 2), 1e-14);
+		double f11 = -0.334437086092715;
+		double f12 = -0.003311258278146;
+		double f13 = 0.0;
 		
-		assertEquals("error", ve31, m.getElement(2, 0), 1e-14);
-		assertEquals("error", ve32, m.getElement(2, 1), 1e-14);
-		assertEquals("error", ve33, m.getElement(2, 2), 1e-14);
+		double f21 = -0.003311258278146;		
+		double f22 = -0.334437086092715;
+		double f23 = 0.0;
+		
+		double f31 = 0.0;
+		double f32 = 0.0;
+		double f33 = 2 * (-0.165562913907285);
+		
+		assertEquals("error", 1.0, f11 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, f12 / m.getElement(0, 1), diff);
+		assertEquals("error", f13, m.getElement(0, 2), 1e-12);
+		
+		assertEquals("error", 1.0, f21 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, f22 / m.getElement(1, 1), diff);
+		assertEquals("error", f23, m.getElement(1, 2), 1e-12);
+		
+		assertEquals("error", f31, m.getElement(2, 0), 1e-12);
+		assertEquals("error", f32, m.getElement(2, 1), 1e-12);
+		assertEquals("error", 1.0, f33 / m.getElement(2, 2), diff);
+
+	}
+	
+	/**  */
+	public void testGetFreeTermMatrixFe() {
+
+		IMatrix m = mFeijkl;
+		
+		double fe11 = 0.234599580145596e-004;
+		double fe12 = -0.077170914521578e-004;
+		double fe13 = 0.0;
+		
+		double fe21 = -0.077170914521578e-004;		
+		double fe22 = 0.234599580145596e-004;
+		double fe23 = 0.0;
+		
+		double fe31 = 0.0;
+		double fe32 = 0.0;
+		double fe33 = 2 * (0.155885247333587e-004);
+		
+		assertEquals("error", 1.0, fe11 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, fe12 / m.getElement(0, 1), diff);
+		assertEquals("error", fe13, m.getElement(0, 2), 1e-12);
+		
+		assertEquals("error", 1.0, fe21 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, fe22 / m.getElement(1, 1), diff);
+		assertEquals("error", fe23, m.getElement(1, 2), 1e-12);
+		
+		assertEquals("error", fe31, m.getElement(2, 0), 1e-12);
+		assertEquals("error", fe32, m.getElement(2, 1), 1e-12);
+		assertEquals("error", 1.0, fe33 / m.getElement(2, 2), diff);
+
+	}
+	
+	/**  */
+	public void testGetFreeTermMatrixH() {
+
+		IMatrix m = mHijkl;
+		
+		double h11 = -7.175032048724699e+003;
+		double h12 = -0.071039921274502e+003;
+		double h13 = 0.0;
+		
+		double h21 = -0.071039921274502e+003;		
+		double h22 = -7.175032048724699e+003;
+		double h23 = 0.0;
+		
+		double h31 = 0.0;
+		double h32 = 0.0;
+		double h33 = 2 * (-3.551996063725099e+003);
+		
+		assertEquals("error", 1.0, h11 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, h12 / m.getElement(0, 1), diff);
+		assertEquals("error", h13, m.getElement(0, 2), 1e-12);
+		
+		assertEquals("error", 1.0, h21 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, h22 / m.getElement(1, 1), diff);
+		assertEquals("error", h23, m.getElement(1, 2), 1e-12);
+		
+		assertEquals("error", h31, m.getElement(2, 0), 1e-12);
+		assertEquals("error", h32, m.getElement(2, 1), 1e-12);
+		assertEquals("error", 1.0, h33 / m.getElement(2, 2), diff);
 
 	}
 	
@@ -787,35 +547,17 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 		double he32 = 0.0;
 		double he33 = 2 * (0.334437086092715);
 		
-		System.out.print("2D - Plane Strain - Heijkl Test:");
+		assertEquals("error", 1.0, he11 / m.getElement(0, 0), diff);
+		assertEquals("error", 1.0, he12 / m.getElement(0, 1), diff);
+		assertEquals("error", he13, m.getElement(0, 2), 1e-12);
 		
-		DecimalFormat exp = new DecimalFormat("0.0000000E00");
-		System.out.print("\n");
+		assertEquals("error", 1.0, he21 / m.getElement(1, 0), diff);
+		assertEquals("error", 1.0, he22 / m.getElement(1, 1), diff);
+		assertEquals("error", he23, m.getElement(1, 2), 1e-12);
 		
-		System.out.print(exp.format(he11 / m.getElement(0, 0)) + " ");
-		System.out.print(exp.format(he12 / m.getElement(0, 1)) + " ");
-		System.out.print(exp.format(1.0 + m.getElement(0, 2)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(he21 / m.getElement(1, 0)) + " ");
-		System.out.print(exp.format(he22 / m.getElement(1, 1)) + " ");
-		System.out.print(exp.format(1.0 + m.getElement(1, 2)) + " ");
-		System.out.print("\n");
-		System.out.print(exp.format(1.0 + m.getElement(2, 0)) + " ");
-		System.out.print(exp.format(1.0 + m.getElement(2, 1)) + " ");
-		System.out.print(exp.format(he33 / m.getElement(2, 2)) + " ");
-		System.out.print("\n\n");
-
-		assertEquals("error", he11, m.getElement(0, 0), 1e-14);
-		assertEquals("error", he12, m.getElement(0, 1), 1e-14);
-		assertEquals("error", he13, m.getElement(0, 2), 1e-14);
-		
-		assertEquals("error", he21, m.getElement(1, 0), 1e-14);
-		assertEquals("error", he22, m.getElement(1, 1), 1e-14);
-		assertEquals("error", he23, m.getElement(1, 2), 1e-14);
-		
-		assertEquals("error", he31, m.getElement(2, 0), 1e-14);
-		assertEquals("error", he32, m.getElement(2, 1), 1e-14);
-		assertEquals("error", he33, m.getElement(2, 2), 1e-14);
+		assertEquals("error", he31, m.getElement(2, 0), 1e-12);
+		assertEquals("error", he32, m.getElement(2, 1), 1e-12);
+		assertEquals("error", 1.0, he33 / m.getElement(2, 2), diff);
 
 	}
 	
@@ -859,6 +601,19 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 	}
 
 	/**  */
+	public void testVijklVeijkl() {
+		for (int i = 0; i < iDIV; i++) {
+			for (int j = 0; j < iDIV; j++) {
+				stress.addElement(i, residualStrain.getElement(j) * mVijkl.getElement(i, j));
+				strain.addElement(i, residualStrain.getElement(j) * mVeijkl.getElement(i, j));				
+			}
+		}
+		System.out.print("2D Plane Stress - Vijkl-Veijkl:");
+		checkPlaneStrainElasticStressStrainRelation(stress, strain);
+		System.out.print("\n");
+	}
+
+	/**  */
 	public void testFijklFeijkl() {
 		for (int i = 0; i < iDIV; i++) {
 			for (int j = 0; j < iDIV; j++) {
@@ -869,19 +624,6 @@ public class Kelvin2DPlaneStrainTest extends TestCase {
 			//strain.addElement(i, -residualStrain.getElement(i));
 		}
 		System.out.print("2D Plane Stress - Fijkl-Feijkl:");
-		checkPlaneStrainElasticStressStrainRelation(stress, strain);
-		System.out.print("\n");
-	}
-	
-	/**  */
-	public void testVijklVeijkl() {
-		for (int i = 0; i < iDIV; i++) {
-			for (int j = 0; j < iDIV; j++) {
-				stress.addElement(i, residualStrain.getElement(j) * mVijkl.getElement(i, j));
-				strain.addElement(i, residualStrain.getElement(j) * mVeijkl.getElement(i, j));				
-			}
-		}
-		System.out.print("2D Plane Stress - Vijkl-Veijkl:");
 		checkPlaneStrainElasticStressStrainRelation(stress, strain);
 		System.out.print("\n");
 	}

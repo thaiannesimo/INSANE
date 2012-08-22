@@ -92,26 +92,34 @@ public class BemHeatTransfer2D extends BemAnalysisModel {
 	}
 
 	/** {@inheritDoc}*/
-	public double getBoundaryElementJacobianTransformation(IMatrix dl, IMatrix cN) {
+	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 
-		IMatrix jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
-		jacobian.mul(dl, cN);
-		double j = 0;
+		int nIntrinsicCoords = dl.getNumRow();
+		
+		IMatrix jacobian;
 
-		for (int i = 0; i < jacobian.getNumCol(); i++) {
-			j += jacobian.getElement(0, i) * jacobian.getElement(0, i);
+		switch (nIntrinsicCoords) {
+
+		case 1:
+			
+			jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
+			jacobian.mul(dl, cN);
+			double j = 0;
+			for (int i = 0; i < jacobian.getNumCol(); i++) {
+				j += jacobian.getElement(0, i) * jacobian.getElement(0, i);
+			}		
+			return Math.sqrt(j);
+
+		case 2:
+			
+			jacobian = dl.mul2(cN);
+			double detJ = jacobian.determinantLU();
+			return detJ;
+			
+		default:
+			throw new UnsupportedOperationException("Operation not supported");
+
 		}
-
-		return Math.sqrt(j);
-	}
-
-	/** {@inheritDoc}*/
-	public double getDomainCellJacobianTransformation(IMatrix dl, IMatrix cN) {
-
-		IMatrix jacobian = new IMatrix(2, 2);
-		jacobian.mul(dl, cN);
-		double detJ = jacobian.determinantLU();
-		return detJ;
 
 	}
 

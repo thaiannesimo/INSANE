@@ -30,7 +30,6 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
@@ -109,13 +108,12 @@ public class BemRegularIntegrator {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 
-		Degeneration degeneration = e.getDegenerations().listIterator().next();
-		HashMap<String, Double> materialvalues = degeneration.getMaterial().getMaterialValues();
+		HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
 
 		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
 		Shape shape = e.getShape();
 		double[] lb = e.getShiftLambda();
-		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 
 		double[] naturalGaussCoords = new double[1];
 		IVector weight = new IVector(1);
@@ -127,7 +125,7 @@ public class BemRegularIntegrator {
 
 			IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-			double jac = e.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			
 			IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
@@ -163,13 +161,12 @@ public class BemRegularIntegrator {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 
-		Degeneration degeneration = e.getDegenerations().listIterator().next();
-		HashMap<String, Double> materialvalues = degeneration.getMaterial().getMaterialValues();
+		HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
 
 		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
 		Shape shape = e.getShape();
 		double[] lb = e.getShiftLambda();
-		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 		
 		double[] naturalGaussCoords = new double[2];
 		IVector weight = new IVector(2);
@@ -185,7 +182,7 @@ public class BemRegularIntegrator {
 
 				IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);								
-				double jac = e.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+				double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 				IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 				
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
@@ -222,13 +219,12 @@ public class BemRegularIntegrator {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
 
-		Degeneration degeneration = e.getDegenerations().listIterator().next();
-		HashMap<String, Double> materialvalues = degeneration.getMaterial().getMaterialValues();
+		HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
 
 		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
 		Shape shape = e.getShape();
 		double[] lb = e.getShiftLambda();
-		IMatrix cartesianNodalCoordsMatrix = e.getLocalCartesianNodalCoordsMatrix();
+		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 
 		double[] naturalGaussCoords = new double[3];
 		IVector weight = new IVector(3);
@@ -247,7 +243,7 @@ public class BemRegularIntegrator {
 
 					IVector shapeFunction = shape.getShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
 					IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalGaussCoords, cartesianNodalCoordsMatrix, lb);
-					double jac = e.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+					double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 					IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 					
 					IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());

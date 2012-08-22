@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStrain;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
@@ -51,8 +50,8 @@ import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.femModel.shape.L3type2;
-import br.ufmg.dees.insane.model.femModel.shape.Q8type2;
+import br.ufmg.dees.insane.model.femModel.shape.SEL3;
+import br.ufmg.dees.insane.model.femModel.shape.SEQ8;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -149,8 +148,8 @@ public class BEM2DElasticQuadraticElements2Test extends TestCase {
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
 
-		Shape shapeL3 = new L3type2();
-		Shape shapeQ8 = new Q8type2();				
+		Shape shapeL3 = new SEL3();
+		Shape shapeQ8 = new SEQ8();				
 
 		model.add(m);
 		model.add(cm);
@@ -176,10 +175,6 @@ public class BEM2DElasticQuadraticElements2Test extends TestCase {
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			String e = model.getElementsList().get(i).getLabel();
-			PrescribedDegeneration dgn = new PrescribedDegeneration();
-			dgn.setThickness(1.0);
-			dgn.setMaterial(m);
-			model.getElementsList().get(i).addDegeneration(dgn);
 			model.getElementsList().get(i).setAnalysisModel(am);
 			model.getElementsList().get(i).setConstitutiveModel(cm);
 

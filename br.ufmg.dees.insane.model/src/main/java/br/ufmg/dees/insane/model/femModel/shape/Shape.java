@@ -27,14 +27,11 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.model.bemModel.element.BemAuxiliaryOuterBoundary;
-import br.ufmg.dees.insane.model.bemModel.element.BemAuxiliarySubElement;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementArea;
 import br.ufmg.dees.insane.model.femModel.node.ElementLine;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.ElementVolume;
-import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -309,30 +306,5 @@ public abstract class Shape {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
-	/** Get the subelements for singular integration (Used for BEM).
-	 * @param n The collocation point.
-	 * @param e The original element/cell.
-	 * @return An array with the subelements. */	
-	public ArrayList<BemAuxiliarySubElement> getSubElements(Node n, Element e) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-	
-	
-	/** Get the values of the S shape functions for given intrinsic coordinates (Used for BEM).
-	 * @param rIntrCoords The given intrinsic coordinates.
-	 * @return The S shape functions values. */
-	public IVector getSInterpolation(double[] rIntrCoords) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-	
-	
-	/** Get the element/cell's outer boundaries for singular integration (Used for BEM).
-	 * @param n The collocation point.
-	 * @param e The original element/cell.
-	 * @return An array with the element/cell's outer boundaries. */
-	public ArrayList<BemAuxiliaryOuterBoundary> getOuterBoundaries(Node n, Element e) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-	
+
 }

@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.bemModel.element;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
@@ -38,12 +39,14 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.femModel.shape.H20type2;
-import br.ufmg.dees.insane.model.femModel.shape.H8;
 import br.ufmg.dees.insane.model.femModel.shape.L2;
-import br.ufmg.dees.insane.model.femModel.shape.L3type2;
 import br.ufmg.dees.insane.model.femModel.shape.Q4;
-import br.ufmg.dees.insane.model.femModel.shape.Q8type2;
+import br.ufmg.dees.insane.model.femModel.shape.SEH20;
+import br.ufmg.dees.insane.model.femModel.shape.SEH8;
+import br.ufmg.dees.insane.model.femModel.shape.SEL3;
+import br.ufmg.dees.insane.model.femModel.shape.SEQ4;
+import br.ufmg.dees.insane.model.femModel.shape.SEQ8;
+import br.ufmg.dees.insane.model.femModel.shape.SubElementable;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -77,6 +80,11 @@ public class BemElement extends ParametricElement {
 	
 	public static final String GRADIENT_A = "GRADIENT_A";
 	public static final String GRADIENT_B = "GRADIENT_B";	
+	
+	/** Simple standard constructor. */
+	public BemElement() {
+		setLabel("BemElement");
+	}
 
 	/** Get the element's shift lambda.
 	 * @return The element's shift lambda. */
@@ -95,11 +103,11 @@ public class BemElement extends ParametricElement {
 
 		// Yet to search for a reasonable way to get the intrinsic dimension iDim directly from the Shape class.
 		int iDim = 0;		
-		if (this.getShape() instanceof L2 || this.getShape() instanceof L3type2) {			
+		if (this.getShape() instanceof L2 || this.getShape() instanceof SEL3) {			
 			iDim = 1;			
-		} else if (this.getShape() instanceof Q4 || this.getShape() instanceof Q8type2) {			
+		} else if (this.getShape() instanceof SEQ4 || this.getShape() instanceof SEQ8) {			
 			iDim = 2;		
-		} else if (this.getShape() instanceof H8 || this.getShape() instanceof H20type2) {			
+		} else if (this.getShape() instanceof SEH8 || this.getShape() instanceof SEH20) {			
 			iDim = 3;		
 		} else {			
 			System.out.print("\n Unindentified shape function!");
@@ -212,7 +220,7 @@ public class BemElement extends ParametricElement {
 		int iNodesPerElem = this.getShape().getNumberOfNodes();
 
 		BemAnalysisModel analysisModel = (BemAnalysisModel) this.getAnalysisModel();
-		HashMap<String, Double> matValues = this.getDegenerations().listIterator().next().getMaterial().getMaterialValues();
+		HashMap<String, Double> matValues = nbn.getDgn().getMaterial().getMaterialValues();
 
 		IMatrix nodalnaturalCoords = this.getShape().getNaturalNodalCoords();		
 		double[] naturalCoords = new double[nodalnaturalCoords.getNumRow()];		
@@ -291,7 +299,7 @@ public class BemElement extends ParametricElement {
 			vLength.setElement(0, distance);
 			return vLength;
 
-		} else if (this.getShape() instanceof L3type2) {
+		} else if (this.getShape() instanceof SEL3) {
 
 			IVector vLength = new IVector(1);
 			double distance = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint()) + getIncidence().get(2).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
@@ -325,7 +333,7 @@ public class BemElement extends ParametricElement {
 
 			return vLength;
 
-		} else if (this.getShape() instanceof Q8type2) {			
+		} else if (this.getShape() instanceof SEQ8) {			
 
 			double distance1 = 0;
 			double distance2 = 0;
@@ -414,33 +422,6 @@ public class BemElement extends ParametricElement {
 		return nodalDualInternalVar;
 	}
 
-//	/** Return the subcells used in the singular integration of this element/cell considering the respective collocation point. 
-//	 * @param cp The current collocation point.
-//	 * @return An array of subcells. */
-//	public ArrayList<BemAuxiliarySubElement> getSubCells(BemNode cp) {
-//		
-//		return this.getShape().getSubElements(cp, this);
-//		
-//	}
-//
-//	/** Get the S interpolation at a given point.
-//	 * @param rIntrCoords Intrinsic coordinates of the respective point.
-//	 * @return The S interpolation values. */
-//	public IVector getSInterpolation(double[] rIntrCoords) {
-//		
-//		return this.getShape().getSInterpolation(rIntrCoords);
-//		
-//	}
-//
-//	/** Return the outer boundaries used in the singular integration of this element/cell considering the respective collocation point. 
-//	 * @param cp The current collocation point.
-//	 * @return An array of outer boundaries. */
-//	public ArrayList<BemAuxiliaryOuterBoundary> getOuterBoundaries(BemNode cp) {
-//		
-//		return this.getShape().getOuterBoundaries(cp, this);
-//		
-//	}
-
 	/** Get the first BIE boundary coefficients of this element.
 	 * @param cp The current collocation node.
 	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
@@ -469,15 +450,6 @@ public class BemElement extends ParametricElement {
 		((BemProblemDriver) this.getProblemDriver()).getSecondBIEDomainCoefficients(this, cp, coefficients);
 	}
 	
-	/** Returns the jacobian transformation according to analysis model type.
-	 * @param dl The matrix containing local derivatives of shape functions.
-	 * @param cN The matrix containing the nodal coordinates in Cartesian system.
-	 * @return The jacobian transformation according to analysis model type. */	
-	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {		
-		if (!internal) { return ((BemAnalysisModel) this.getAnalysisModel()).getBoundaryElementJacobianTransformation(dl, cN);
-		} else { return ((BemAnalysisModel) this.getAnalysisModel()).getDomainCellJacobianTransformation(dl, cN); }		
-	}
-
 	/** Get if this element is internal or not.
 	 *  @return This element internal status (true/false). */	
 	public boolean isInternal() {
@@ -517,5 +489,63 @@ public class BemElement extends ParametricElement {
 		// TODO Auto-generated method stub
 		return false;
 	}
-
+	
+	/** Instantiate an array of elements corresponding to the boundaries of this element.
+	 * @return An array list of elements. */
+	public ArrayList<BemElement> instanciateElementBoundaries() {
+		
+		ArrayList<BemElement> eBoundaries = new ArrayList<BemElement>();		
+		
+		assert (this.getShape() instanceof SubElementable);
+		ArrayList<ArrayList<Integer>> nodesCoords = ((SubElementable) this.getShape()).getBoundariesNodesNumbers();
+		
+		ListIterator<ArrayList<Integer>> nodesIterator = nodesCoords.listIterator();
+		while (nodesIterator.hasNext()) {					
+		
+			ArrayList<Integer> nodes = nodesIterator.next();
+			BemElement be = new BemElement();
+			be.setShape(((SubElementable) this.getShape()).getBoundaryShape());			
+			
+			for (int i = 0; i < nodes.size(); i++) {
+				be.addNode(this.getIncidence().get(nodes.get(i) - 1).getNode());
+			}
+			
+			eBoundaries.add(be);
+			
+		}
+		
+		return eBoundaries;
+		
+	}
+	
+	/** Instantiate an array of sub-elements corresponding to the incidence given.
+	 * @param n The reference incidence.
+	 * @param coords A IMatrix with the original coordinates (Cartesian or Natural).
+	 * @return An array list of sub-elements. */
+	public ArrayList<BemElement> instanciateSubElements(int n, IMatrix coords) {
+		
+		ArrayList<BemElement> eSubElements = new ArrayList<BemElement>();		
+		
+		assert (this.getShape() instanceof SubElementable);
+		ArrayList<ArrayList<Integer>> nodesCoords = ((SubElementable) this.getShape()).getSubElementsNodesNumbers(n + 1);
+		
+		ListIterator<ArrayList<Integer>> nodesIterator = nodesCoords.listIterator();
+		while (nodesIterator.hasNext()) {					
+		
+			ArrayList<Integer> nodes = nodesIterator.next();
+			BemElement be = new BemElement();
+			be.setShape(((SubElementable) this.getShape()).getSubElementShape());						
+			
+			for (int i = 0; i < nodes.size(); i++) {
+				be.addNode(new Node(new IPoint3d(coords.getColumn(nodes.get(i) - 1).toDoubleArray())));
+			}
+			
+			eSubElements.add(be);
+			
+		}
+		
+		return eSubElements;
+		
+	}
+	
 }

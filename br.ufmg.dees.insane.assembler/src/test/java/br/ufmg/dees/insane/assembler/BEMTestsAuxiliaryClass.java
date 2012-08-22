@@ -446,5 +446,20 @@ public class BEMTestsAuxiliaryClass {
 			if (Math.abs(d1) > 1e-10) { TestCase.assertEquals("error", 0.0, Math.abs((d2 - d1) / d1), e); } else { TestCase.assertEquals("error", 0.0, d2, 1e-10); }
 		}
 	}
+	
+	/** @param m1 reference matrix. 
+	 * @param m2 test matrix.
+	 * @param e tolerance. */
+	public static void compareTwoMatrices(IMatrix m1, IMatrix m2, double e) {
+		TestCase.assertEquals("error", m1.getNumRow(), m2.getNumRow());
+		TestCase.assertEquals("error", m1.getNumCol(), m2.getNumCol());
+		for (int i = 0; i < m1.getNumRow(); i++) {
+			for (int j = 0; j < m1.getNumCol(); j++) {
+			double d1 = m1.getElement(i, j);
+			double d2 = m2.getElement(i, j);
+			if (Math.abs(d1) > 1e-10) { TestCase.assertEquals("error", 0.0, (d2 - d1) / d1, e); } else { TestCase.assertEquals("error", 0.0, d2, 1e-10); }
+			}
+		}
+	}
 
 }

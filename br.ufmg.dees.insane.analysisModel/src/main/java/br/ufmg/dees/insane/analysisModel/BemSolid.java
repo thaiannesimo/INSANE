@@ -115,32 +115,37 @@ public class BemSolid extends BemAnalysisModel {
 		vNormal.scale(1 / vNormal.norm());
 		return vNormal;		
 	}
-
+	
+	
 	/** {@inheritDoc}*/
-	@Override
-	public double getBoundaryElementJacobianTransformation(IMatrix dl, IMatrix cN) {
+	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 
-		IMatrix tangentVectors = dl.mul2(cN);
-		IVector vNormal = new IVector(3);
-		IVector tg1 = new IVector(3); tangentVectors.getRow(0, tg1);
-		IVector tg2 = new IVector(3); tangentVectors.getRow(1, tg2);
-		vNormal.cross(tg1, tg2);
+		int nIntrinsicCoords = dl.getNumRow();
 
-		return vNormal.norm();
+		switch (nIntrinsicCoords) {
+
+		case 2:
+			
+			IMatrix tangentVectors = dl.mul2(cN);
+			IVector vNormal = new IVector(3);
+			IVector tg1 = new IVector(3); tangentVectors.getRow(0, tg1);
+			IVector tg2 = new IVector(3); tangentVectors.getRow(1, tg2);
+			vNormal.cross(tg1, tg2);
+			return vNormal.norm();	
+
+		case 3:
+			
+			IMatrix jacobian = dl.mul2(cN);
+			double detJ = jacobian.determinantLU();
+			return detJ;
+			
+		default:
+			throw new UnsupportedOperationException("Operation not supported");
+
+		}
+
 	}
-
-	/** {@inheritDoc}*/
-	@Override
-	public double getDomainCellJacobianTransformation(IMatrix dl, IMatrix cN) {
-
-		IMatrix tangentVectors = dl.mul2(cN);
-
-		double jac = tangentVectors.determinantLU();
-
-		return jac;
-
-	}
-
+	
 	/** {@inheritDoc}*/
 	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n) {

@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DiagonalTerms;
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DirectCPVDiagonalTerms;
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.IndirectCPVDiagonalTerms;
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.SelfRegularDiagonalTerms;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
@@ -622,9 +621,7 @@ public class BemAssembler implements Assembler {
 		mUkm.scale(1.0 / nbnElements.size());
 		nodalDisplacementGradient.put("AVERAGE", mUkm);
 
-		// auxiliary material constants (find a better place to put - now elasticity specific)
-		Degeneration degeneration = nbnElements.get(0).getDegenerations().listIterator().next();
-		HashMap<String, Double> matValues = degeneration.getMaterial().getMaterialValues();
+		HashMap<String, Double> matValues = ccp.getDgn().getMaterial().getMaterialValues();
 		double dE = matValues.get("ELASTICITY");
 		double dNu = matValues.get("POISSON");
 		double dG	= dE / (2.0 * (1.0 + dNu));	
