@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 /**
  * A class representing an analysis model.
  * @author Flavio Fonseca, Marcelo Lucas, Roque Pitangueira, Luciana Camara, Marcos Fonseca, Jamile Fuina, Samuel Penna
- * @since September 2003, last modified June 2008
+ * @since September 2003, last modified august 2012
  */
 
 public abstract class AnalysisModel implements Serializable {

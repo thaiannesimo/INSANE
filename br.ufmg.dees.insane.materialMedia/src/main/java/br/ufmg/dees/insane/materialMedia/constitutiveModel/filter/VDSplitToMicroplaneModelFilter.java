@@ -35,33 +35,33 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents a Microplane Constitutive Model Filter for V-D Split.
- * @author Anderson Renato Vobornik Wolenski, Samuel Silva Penna, Roque Pitangueira
+ * 
+ * @author Anderson Renato Vobornik Wolenski, Samuel Silva Penna, Roque
+ *         Pitangueira
  * @since 19/07/2012
  * @version 03/08/2012, last modified August 2012
  */
 public abstract class VDSplitToMicroplaneModelFilter extends MicroplaneConstitutiveModelFilter implements Serializable {
-	
-	private static final long serialVersionUID = 1L;	
-	
-	/** 
+
+	private static final long serialVersionUID = 1L;
+
+	/**
 	 * Constructs one null MicroplaneConstitutiveModelFilter for V-D Split.
 	 */
 	public VDSplitToMicroplaneModelFilter() {
 	}
-	
-	
+
 	/** {@inheritDoc} */
-	public Tensor getVolumetricStrain(Tensor strainTensor, ContinuousPointModel cpm) throws Exception{
+	public Tensor getVolumetricStrain(Tensor strainTensor, ContinuousPointModel cpm) throws Exception {
 		Tensor vol = ((MicroplanePointLeukart) cpm).getVolInternalVariableOperator();
 		Tensor eV = vol.ijDOTji(strainTensor);
 		return eV;
 	}
-	
-	
+
 	/** {@inheritDoc} */
-	public Tensor getDeviatoricStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv) throws Exception{
+	public Tensor getDeviatoricStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv) throws Exception {
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) cv.get(SLFMMLeukartRamm.MICROPLANE);
-		Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator(mp.getNormal());		
+		Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator(mp.getNormal());
 		Tensor eD = dev.ijkDOTji(strainTensor);
 		return eD;
 	}

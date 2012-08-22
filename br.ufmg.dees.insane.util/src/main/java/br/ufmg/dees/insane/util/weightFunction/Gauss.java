@@ -45,6 +45,7 @@ public class Gauss extends WeightFunction implements java.io.Serializable {
 	
 	/**
 	 * Constructor.
+	 * @param betaR ray
 	 */
 	public Gauss(double betaR) {
 		if (betaR != 0) {

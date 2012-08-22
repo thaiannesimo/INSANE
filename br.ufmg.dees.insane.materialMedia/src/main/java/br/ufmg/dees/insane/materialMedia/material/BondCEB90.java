@@ -37,11 +37,11 @@ public class BondCEB90 implements BondLaw, Serializable {
 	private double s2 = 0.008;
 	// escorregamento em m
 	private double s3 = 0.01;
-	// parâmetro adimensional
+	// parï¿½metro adimensional
 	private double alfa = 0.4;
-	// máxima tensão de aderencia em kN/m²
+	// mï¿½xima tensï¿½o de aderencia em kN/mï¿½
 	private double tmax = 8;
-	// máxima tensão residual em kN/m²
+	// mï¿½xima tensï¿½o residual em kN/mï¿½
 	private double tf = 1.35;
 	private String label = "";
 
@@ -67,8 +67,7 @@ public class BondCEB90 implements BondLaw, Serializable {
 	}
 
 	/**
-	 * @param s1
-	 *            the s1 to set
+	 * @param s1 the s1 to set
 	 */
 	public void setS1(double s1) {
 		this.s1 = s1;
@@ -82,8 +81,7 @@ public class BondCEB90 implements BondLaw, Serializable {
 	}
 
 	/**
-	 * @param s2
-	 *            the s2 to set
+	 * @param s2 the s2 to set
 	 */
 	public void setS2(double s2) {
 		this.s2 = s2;
@@ -97,8 +95,7 @@ public class BondCEB90 implements BondLaw, Serializable {
 	}
 
 	/**
-	 * @param s3
-	 *            the s3 to set
+	 * @param s3 the s3 to set
 	 */
 	public void setS3(double s3) {
 		this.s3 = s3;
@@ -112,8 +109,7 @@ public class BondCEB90 implements BondLaw, Serializable {
 	}
 
 	/**
-	 * @param alfa
-	 *            the alfa to set
+	 * @param alfa the alfa to set
 	 */
 	public void setAlfa(double alfa) {
 		this.alfa = alfa;
@@ -127,8 +123,7 @@ public class BondCEB90 implements BondLaw, Serializable {
 	}
 
 	/**
-	 * @param tmax
-	 *            the tmax to set
+	 * @param tmax the tmax to set
 	 */
 	public void setTmax(double tmax) {
 		this.tmax = tmax;
@@ -142,8 +137,7 @@ public class BondCEB90 implements BondLaw, Serializable {
 	}
 
 	/**
-	 * @param tf
-	 *            the tf to set
+	 * @param tf the tf to set
 	 */
 	public void setTf(double tf) {
 		this.tf = tf;
@@ -157,8 +151,7 @@ public class BondCEB90 implements BondLaw, Serializable {
 	}
 
 	/**
-	 * @param label
-	 *            the label to set
+	 * @param label the label to set
 	 */
 	public void setLabel(String label) {
 		this.label = label;

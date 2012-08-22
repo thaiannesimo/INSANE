@@ -43,15 +43,14 @@ public interface BondLaw {
 	/**
 	 * Set the String to label.
 	 * 
-	 * @param label
-	 *            the label to set
+	 * @param label the label to set
 	 */
 	public abstract void setLabel(String label);
 
 	/**
 	 * Returns the value of tangent modulus for a given slip.
 	 * 
-	 * @param s
+	 * @param s slip
 	 * @return Tangent modulus
 	 */
 	public abstract double getTangentModulus(double s);
@@ -59,7 +58,7 @@ public interface BondLaw {
 	/**
 	 * Returns the value of secant modulus for a given slip.
 	 * 
-	 * @param slip
+	 * @param slip slip
 	 * @return Secant modulus
 	 */
 	public abstract double getSecantModulus(double slip);
@@ -67,7 +66,7 @@ public interface BondLaw {
 	/**
 	 * Returns the value of stress for a given slip.
 	 * 
-	 * @param slip
+	 * @param slip slip
 	 * @return Stress
 	 */
 	public abstract double getStress(double slip);

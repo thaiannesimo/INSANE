@@ -35,7 +35,6 @@ public class Bell extends WeightFunction implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
 	private static final double ALPHA = 1.1;
-//	private static final double ALPHA = Math.cbrt(3.0 / 4.0);
 	
 	/**
 	 * Constructor.
@@ -46,6 +45,7 @@ public class Bell extends WeightFunction implements java.io.Serializable {
 	
 	/**
 	 * Constructor.
+	 * @param betaR ray
 	 */
 	public Bell(double betaR) {
 		if (betaR != 0) {

@@ -34,9 +34,9 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-
 /**
  * A class representing Bond Material.
+ * 
  * @author Saulo Silvestre de Castro
  * @since June 2012
  */
@@ -48,26 +48,25 @@ public class BondMaterial extends Material implements Serializable {
 	 * law of slip in the x direction.
 	 */
 	private BondLaw lawX;
-	
+
 	/**
 	 * law of slip in the y direction.
 	 */
 	private BondLaw lawY;
-	
+
 	/**
 	 * law of slip in the z direction.
 	 */
 	private BondLaw lawZ;
-	
-	
+
 	/**
 	 * Construtor da classe.
 	 */
 	public BondMaterial() {
 		this.setLabel("BondMaterial");
-		lawX = new  BondHawkins();
-		lawY = new  BondHawkins();
-		lawZ = new  BondHawkins();
+		lawX = new BondHawkins();
+		lawY = new BondHawkins();
+		lawZ = new BondHawkins();
 		this.setMaterialValues(new HashMap<String, Double>());
 	}
 
@@ -100,7 +99,7 @@ public class BondMaterial extends Material implements Serializable {
 		pt.setElement(0, 0, lawZ.getSecantModulus(0.0));
 		return pt;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPs(IMatrix e) {
@@ -110,7 +109,7 @@ public class BondMaterial extends Material implements Serializable {
 		pt.setElement(0, 0, lawZ.getSecantModulus(e.getElement(2, 2)));
 		return pt;
 	}
-	
+
 	/**
 	 * @return the lawX
 	 */
@@ -155,8 +154,9 @@ public class BondMaterial extends Material implements Serializable {
 
 	/**
 	 * Returns a vector with values of tangent modulus for a given vector of
-	 * slip. 
-	 * @param slip
+	 * slip.
+	 * 
+	 * @param slip slip.
 	 * @return Tangent modulus
 	 */
 	public IVector getTangentModulus(IVector slip) {
@@ -174,11 +174,12 @@ public class BondMaterial extends Material implements Serializable {
 
 		return tgModulus;
 	};
-	
+
 	/**
 	 * Returns a vector with values of secant modulus for a given vector of
-	 * slip. 
-	 * @param slip
+	 * slip.
+	 * 
+	 * @param slip slip
 	 * @return Secant modulus
 	 */
 	public IVector getSecantModulus(IVector slip) {
@@ -205,5 +206,4 @@ public class BondMaterial extends Material implements Serializable {
 		return false;
 	}
 
-	}
-	
+}

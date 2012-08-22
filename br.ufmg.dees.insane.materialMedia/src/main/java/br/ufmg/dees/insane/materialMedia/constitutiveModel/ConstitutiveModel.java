@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 /**
  * A class representing constitutiveModel.
  *
- * @author Marcos Fonseca, Roque Pitangueira
+ * @author Marcos Fonseca, Roque Pitangueira, Samuel Penna
  * @since 04/05/2005
  */
 public abstract class ConstitutiveModel {

@@ -138,17 +138,8 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 			ev.transpose();
 			IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
 			cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
-
-			// cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES,
-			// am.getActiveInternalVariablesTensor(eigenvalues));
-			// cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS,
-			// am.getActiveInternalVariablesTensor(eigenvalues));
-			//
-			// IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
-			// cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
-
-			this.getEquivalentStrain().setVariables(cv);
-			double eqvStrain = this.getEquivalentStrain().getEquivalentStrain();
+			
+			double eqvStrain = this.getEquivalentStrain(eigenvalues);
 			cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
 
 			// Computing the crack limit
@@ -172,8 +163,8 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 			}
 			cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS, localStrain);
 
-			this.getEquivalentStrain().setVariables(cv);
-			double eqvStrain = this.getEquivalentStrain().getEquivalentStrain();
+			double eqvStrain = this.getEquivalentStrain(localStrain);
+			cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
 			cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
 		}
 
@@ -194,6 +185,27 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 		return res;
 	}
 
+	/**
+	 * The eqv starin.
+	 * @param eigenvalues IMatrix eigenvalues
+	 * @return Mazar's equivalent strain
+	 */
+	public double getEquivalentStrain(IMatrix eigenvalues) {
+		double es = 0.0;
+		for (int i = 0; i < eigenvalues.getNumCol(); i++) {
+			double aux = eigenvalues.getElement(i, i);
+			if (aux > 0) {
+				aux = Math.pow(eigenvalues.getElement(i, i), 2);
+			} else {
+				aux = 0.0;
+			}
+			es += aux;
+		}
+		es = Math.sqrt(es);
+
+		return es;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfPreviousVariables() {

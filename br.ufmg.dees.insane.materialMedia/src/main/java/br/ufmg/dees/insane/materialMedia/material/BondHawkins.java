@@ -44,8 +44,7 @@ public class BondHawkins implements BondLaw, Serializable {
 		this.setLabel("HawkinsBondLaw");
 	}
 
-	public BondHawkins(double k1, double k2, double k3, double sc,
-			double s0, double sn, double tmax) {
+	public BondHawkins(double k1, double k2, double k3, double sc, double s0, double sn, double tmax) {
 		this.setLabel("HawkinsBondLaw");
 		this.k1 = k1;
 		this.k2 = k2;
@@ -60,13 +59,10 @@ public class BondHawkins implements BondLaw, Serializable {
 
 		this.setLabel("HawkinsBondLaw");
 		k1 = 1357 * Math.sqrt(145 * fc);
-		k2 = 0.271 * (50 * Math.sqrt(145 * fc) + 12600 - 4000 / Math.pow(
-				d / 0.0254, 3));
+		k2 = 0.271 * (50 * Math.sqrt(145 * fc) + 12600 - 4000 / Math.pow(d / 0.0254, 3));
 		k3 = (-131 * fc + 550 - (1700 / Math.pow(d, 3))) * 0.27;
-		tmax = (0.96 * Math.pow(145 * fc, 1.8) / 1000) + 335000
-				* (2 - Math.pow(d / 0.0254, 3)) / Math.pow(d / 0.0254, 3 / 2);
-		s0 = (0.002 * Math.pow(145 * fc / (d / 0.0254), 1 / 3) + 70 * 145 * fc
-				/ (d / 0.0254));
+		tmax = (0.96 * Math.pow(145 * fc, 1.8) / 1000) + 335000 * (2 - Math.pow(d / 0.0254, 3)) / Math.pow(d / 0.0254, 3 / 2);
+		s0 = (0.002 * Math.pow(145 * fc / (d / 0.0254), 1 / 3) + 70 * 145 * fc / (d / 0.0254));
 		sc = (tmax - k2 * s0) / (k1 - k2);
 	}
 
@@ -78,8 +74,7 @@ public class BondHawkins implements BondLaw, Serializable {
 	}
 
 	/**
-	 * @param k1
-	 *            the k1 to set
+	 * @param k1 the k1 to set
 	 */
 	public void setK1(double k1) {
 		this.k1 = k1;
@@ -93,8 +88,7 @@ public class BondHawkins implements BondLaw, Serializable {
 	}
 
 	/**
-	 * @param k2
-	 *            the k2 to set
+	 * @param k2 the k2 to set
 	 */
 	public void setK2(double k2) {
 		this.k2 = k2;
@@ -108,8 +102,7 @@ public class BondHawkins implements BondLaw, Serializable {
 	}
 
 	/**
-	 * @param k3
-	 *            the k3 to set
+	 * @param k3 the k3 to set
 	 */
 	public void setK3(double k3) {
 		this.k3 = k3;
@@ -123,8 +116,7 @@ public class BondHawkins implements BondLaw, Serializable {
 	}
 
 	/**
-	 * @param sc
-	 *            the sc to set
+	 * @param sc the sc to set
 	 */
 	public void setSc(double sc) {
 		this.sc = sc;
@@ -138,8 +130,7 @@ public class BondHawkins implements BondLaw, Serializable {
 	}
 
 	/**
-	 * @param s0
-	 *            the s0 to set
+	 * @param s0 the s0 to set
 	 */
 	public void setS0(double s0) {
 		this.s0 = s0;
@@ -154,8 +145,7 @@ public class BondHawkins implements BondLaw, Serializable {
 	}
 
 	/**
-	 * @param sn
-	 *            the sn to set
+	 * @param sn the sn to set
 	 */
 	public void setSn(double sn) {
 		this.sn = sn;
@@ -169,8 +159,7 @@ public class BondHawkins implements BondLaw, Serializable {
 	}
 
 	/**
-	 * @param tmax
-	 *            the tmax to set
+	 * @param tmax the tmax to set
 	 */
 	public void setTmax(double tmax) {
 		this.tmax = tmax;
@@ -188,8 +177,7 @@ public class BondHawkins implements BondLaw, Serializable {
 	/**
 	 * Set the String to label.
 	 * 
-	 * @param label
-	 *            the label to set
+	 * @param label the label to set
 	 */
 	public void setLabel(String label) {
 		this.label = label;
@@ -244,8 +232,7 @@ public class BondHawkins implements BondLaw, Serializable {
 		}
 
 		if (s > this.getSc() && s <= this.getS0()) {
-			t = (this.getK1() * this.getSc()) + (s - this.getSc())
-					* this.getK2();
+			t = (this.getK1() * this.getSc()) + (s - this.getSc()) * this.getK2();
 		}
 
 		if (s > this.getS0()) {

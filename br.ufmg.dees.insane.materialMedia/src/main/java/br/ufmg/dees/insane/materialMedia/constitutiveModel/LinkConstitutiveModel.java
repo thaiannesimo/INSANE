@@ -1,4 +1,3 @@
-
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
@@ -27,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
 import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BondAnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Bond_1D;
@@ -49,19 +49,19 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 	private static final String SLIP_PREVIOUS = "SLIP_PREVIOUS";
 	private static final String SLIP_CURRENT = "SLIP_CURRENT";
 	private static final String LOADING_FUNCTION = "LOAD-FUNCTION";
-	
-	
+
 	/**
 	 * Inits the state of the constitutiveModel owner's variables map.
+	 * 
 	 * @param previous A map with the previous constitutive variables
 	 * @param cv A map with the real constitutive variables
 	 * @param am AnalysisModel
 	 * @param mat A Material
 	 * 
 	 */
-	
+
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-		
+
 		int nIV = am.getNumberOfInternalVariables();
 
 		cv.put(LinkConstitutiveModel.SLIP_CURRENT, new IVector(nIV));
@@ -70,22 +70,25 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 		previous.put(LinkConstitutiveModel.SLIP_CURRENT, new IVector(nIV));
 		previous.put(LinkConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
 		previous.put(LinkConstitutiveModel.SLIP_PREVIOUS, new IVector(nIV));
-	
+
 	}
-	
-	/** 
-	 * Mounts the matrix of the dual internal variable for the informed internal variable.
+
+	/**
+	 * Mounts the matrix of the dual internal variable for the informed internal
+	 * variable.
+	 * 
 	 * @param e A vector representing the material point internal variable.
 	 * @param am The analysis model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner. 
-	 * @param previous A HashMap with constitutive variables that must be stored.
-	 * @return The matrix of the dual internal variable for the informed internal variable.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel
+	 *        owner.
+	 * @param previous A HashMap with constitutive variables that must be
+	 *        stored.
+	 * @return The matrix of the dual internal variable for the informed
+	 *         internal variable.
 	 */
 
-	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am,
-			Material mat, HashMap<Object, Object> cv,
-			HashMap<Object, Object> previous) {
+	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 
 		cv.put(LinkConstitutiveModel.SLIP_CURRENT, e);
 		BondAnalysisModel bam = (BondAnalysisModel) am;
@@ -96,6 +99,7 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 
 	/**
 	 * Returns the label of this ConstitutiveModel.
+	 * 
 	 * @return Returns the label.
 	 */
 	public String getLabel() {
@@ -111,37 +115,41 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 	 * Mounts the tangent constitutive matrix for the informed internal
 	 * variable.
 	 * 
-	 * @param am  The analysis model of the constitutiveModel owner.
+	 * @param am The analysis model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv  A HashMap with constitutive variables of the constitutiveModel owner.
-	 * @return The tangent constitutive matrix for the informed internal variable.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel
+	 *        owner.
+	 * @return The tangent constitutive matrix for the informed internal
+	 *         variable.
 	 * 
 	 */
-	public IMatrix mountCt(AnalysisModel am, Material mat,
-			HashMap<Object, Object> cv) {		
-		
-		BondAnalysisModel  bam = (BondAnalysisModel) am;
-		IMatrix ct = new IMatrix(bam.getNumberOfInternalVariables(),bam.getNumberOfInternalVariables());
+	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+
+		BondAnalysisModel bam = (BondAnalysisModel) am;
+		IMatrix ct = new IMatrix(bam.getNumberOfInternalVariables(), bam.getNumberOfInternalVariables());
 		ct.setZero();
 		BondMaterial m = (BondMaterial) mat;
-		
+
 		IVector b = (IVector) cv.get(LinkConstitutiveModel.SLIP_CURRENT);
 		for (int i = 0; i < b.getSize(); i++) {
-			ct.setElement(i, i, m.getTangentModulus(b).getElement(i));	
+			ct.setElement(i, i, m.getTangentModulus(b).getElement(i));
 		}
-	
+
 		return ct;
 	}
 
-	/** 
+	/**
 	 * Mounts the secant constitutive matrix for the informed internal variable.
+	 * 
 	 * @param am The analysis model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
-	 * @return The secant constitutive matrix for the informed internal variable.
-	  */
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel
+	 *        owner.
+	 * @return The secant constitutive matrix for the informed internal
+	 *         variable.
+	 */
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		
+
 		BondAnalysisModel bam = (BondAnalysisModel) am;
 		IMatrix cs = new IMatrix(bam.getNumberOfInternalVariables(), bam.getNumberOfInternalVariables());
 		cs.setZero();
@@ -154,51 +162,57 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 		return cs;
 
 	}
-	
-	/** 
+
+	/**
 	 * Mounts the secant constitutive matrix for the informed internal variable.
+	 * 
 	 * @param am The analysis model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
-	 * @return The secant constitutive matrix for the informed internal variable.
-	  */
-	public IMatrix mountCs(AnalysisModel am, Material mat,
-			HashMap<Object, Object> cv) {
-		
-		BondAnalysisModel  bam = (BondAnalysisModel) am;
-		IMatrix cs = new IMatrix(bam.getNumberOfInternalVariables(),bam.getNumberOfInternalVariables());
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel
+	 *        owner.
+	 * @return The secant constitutive matrix for the informed internal
+	 *         variable.
+	 */
+	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+
+		BondAnalysisModel bam = (BondAnalysisModel) am;
+		IMatrix cs = new IMatrix(bam.getNumberOfInternalVariables(), bam.getNumberOfInternalVariables());
 		cs.setZero();
 		BondMaterial m = (BondMaterial) mat;
-		
+
 		IVector b = (IVector) cv.get(LinkConstitutiveModel.SLIP_CURRENT);
 		for (int i = 0; i < b.getSize(); i++) {
-			cs.setElement(i, i, m.getSecantModulus(b).getElement(i));	
+			cs.setElement(i, i, m.getSecantModulus(b).getElement(i));
 		}
 		return cs;
 	}
-	
+
 	/**
 	 * Returns the number of previous variables of this ConstitutiveModel.
+	 * 
 	 * @return Returns the number of previous variables.
 	 */
 	public int getNumberOfPreviousVariables() {
-		
-		return 1 ;
+
+		return 1;
 	}
-	
+
 	/**
 	 * Returns the number of real variables of this ConstitutiveModel.
+	 * 
 	 * @return Returns the number of real variables.
 	 */
 	public int getNumberOfVariables() {
 		return 1;
 	}
 
-	
-	/** 
-	 * Checks if an given analysisModel is combinable with this constitutive model.
+	/**
+	 * Checks if an given analysisModel is combinable with this constitutive
+	 * model.
+	 * 
 	 * @param am The analysis model to be checked.
-	 * @return Returns true if the analysis model is combinable with this constitutive model.
+	 * @return Returns true if the analysis model is combinable with this
+	 *         constitutive model.
 	 */
 	public boolean isCombinable(AnalysisModel am) {
 		if (am instanceof Bond_1D || am instanceof Bond_2D || am instanceof Bond_3D) {
@@ -206,32 +220,37 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 		}
 		return true;
 	}
-	
-	/** 
+
+	/**
 	 * Checks the the material of the constitutiveModel owner.
+	 * 
 	 * @param mat The material to check
-	 * @throws MaterialNotValid To prevent a invalid Material for the ConstitutiveModel
+	 * @throws MaterialNotValid To prevent a invalid Material for the
+	 *         ConstitutiveModel
 	 */
 	public void check(Material mat) throws MaterialNotValid {
 		if (!(mat instanceof BondMaterial)) {
 			throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
 		}
 	}
-	
-	/** 
+
+	/**
 	 * Checks the AnalysisModel of the constitutiveModel owner.
+	 * 
 	 * @param am The AnalysisModel to check.
-	 * @throws AnalysisModelNotValid To prevent an invalid AnalysisModel for the ConstitutiveModel
+	 * @throws AnalysisModelNotValid To prevent an invalid AnalysisModel for the
+	 *         ConstitutiveModel
 	 */
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {
 		if (!(this.isCombinable(am))) {
 			throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
 		}
 	}
-	
+
 	/**
-	 * Checks the AnalysisModel and Material of the constitutiveModel owner, and throws the
-	 * exception, if necessary.
+	 * Checks the AnalysisModel and Material of the constitutiveModel owner, and
+	 * throws the exception, if necessary.
+	 * 
 	 * @param am The AnalysisModel to check.
 	 * @param mat The Material to check.
 	 * @throws Exception An Exception can be thrown
@@ -250,6 +269,5 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 			throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
 		}
 	}
-		
-	}
 
+}

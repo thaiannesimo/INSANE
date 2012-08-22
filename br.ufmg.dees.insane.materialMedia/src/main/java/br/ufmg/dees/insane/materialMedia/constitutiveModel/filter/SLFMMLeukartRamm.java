@@ -44,8 +44,11 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * This class represents the Leukart's and Ramm's Constitutive Model (2006), here referred to as Constitutive Model from Leukart and Ramm.
- * @author Anderson Renato Vobornik Wolenski, Samuel Silva Penna, Roque Pitangueira
+ * This class represents the Leukart's and Ramm's Constitutive Model (2006),
+ * here referred to as Constitutive Model from Leukart and Ramm.
+ * 
+ * @author Anderson Renato Vobornik Wolenski, Samuel Silva Penna, Roque
+ *         Pitangueira
  * @since 19/07/2012
  * @version 04/08/2012, last modified August 2012
  */
@@ -53,16 +56,21 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 
 	private static final long serialVersionUID = 1L;
 
-
-	/** The Equivalent Strain of a microplane.*/
+	/** The Equivalent Strain of a microplane. */
 	public static final String EQUIVALENT_STRAIN = "EQUIVALENT_STRAIN";
 
-	/** The Derived of the Equivalent Strain in relation the Volumetric Deformation. */
+	/**
+	 * The Derived of the Equivalent Strain in relation the Volumetric
+	 * Deformation.
+	 */
 	public static final String DER_EQUIV_STRAIN_EV = "DER_EQUIV_STRAIN_EV";
 
-	/** The Derived of the Equivalent Strain in relation the Deviatoric Deformation. */
+	/**
+	 * The Derived of the Equivalent Strain in relation the Deviatoric
+	 * Deformation.
+	 */
 	public static final String DER_EQUIV_STRAIN_ED = "DER_EQUIV_STRAIN_ED";
-	
+
 	/** The secant material properties. */
 	public static final String SDAMAGE = "SDAMAGE";
 
@@ -71,38 +79,38 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 
 	/** The tangent material properties. */
 	public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
-	
-	public static final String STRESS_TENSOR = "STRESS_TENSOR";
-	
 
-	/** 
+	public static final String STRESS_TENSOR = "STRESS_TENSOR";
+
+	/**
 	 * Constructs one null SLFMMLeukartRamm constitutive model.
 	 */
 	public SLFMMLeukartRamm() {
 	}
 
-	
-	/** {@inheritDoc} 
-	 * @throws Exception */
-	public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat, EquivalentStrain eqv, VDSplitEqvStrain derEqvStrain,
-			HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	/**
+	 * {@inheritDoc}
+	 * 
+	 * @throws Exception
+	 */
+	public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat, EquivalentStrain eqv, VDSplitEqvStrain derEqvStrain, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 
 		// V-D Split of the Strain Tensor
 		Tensor strainTensor = new Tensor(2);
 		strainTensor.setTensor(cpm.getActiveInternalVariablesTensor(e));
-		
+
 		Tensor splitStrainTensor = new Tensor(2);
 		Tensor eV = this.getVolumetricStrain(strainTensor, cpm);
-		Tensor eD = this.getDeviatoricStrain(strainTensor, cpm, cv);		
-		splitStrainTensor.setValue(1, 1, eV.getValue(1, 1)/3);
-		splitStrainTensor.setValue(2, 2, eV.getValue(2, 2)/3);
-		splitStrainTensor.setValue(3, 3, eV.getValue(3, 3)/3);
-		splitStrainTensor.setValue(1, 2, eD.getValue(1, 2)/2);
-		splitStrainTensor.setValue(2, 1, eD.getValue(2, 1)/2);
-		splitStrainTensor.setValue(1, 3, eD.getValue(1, 3)/2);
-		splitStrainTensor.setValue(3, 1, eD.getValue(3, 1)/2);
-		splitStrainTensor.setValue(3, 2, eD.getValue(1, 3)/2);
-		splitStrainTensor.setValue(2, 3, eD.getValue(3, 1)/2);
+		Tensor eD = this.getDeviatoricStrain(strainTensor, cpm, cv);
+		splitStrainTensor.setValue(1, 1, eV.getValue(1, 1) / 3);
+		splitStrainTensor.setValue(2, 2, eV.getValue(2, 2) / 3);
+		splitStrainTensor.setValue(3, 3, eV.getValue(3, 3) / 3);
+		splitStrainTensor.setValue(1, 2, eD.getValue(1, 2) / 2);
+		splitStrainTensor.setValue(2, 1, eD.getValue(2, 1) / 2);
+		splitStrainTensor.setValue(1, 3, eD.getValue(1, 3) / 2);
+		splitStrainTensor.setValue(3, 1, eD.getValue(3, 1) / 2);
+		splitStrainTensor.setValue(3, 2, eD.getValue(1, 3) / 2);
+		splitStrainTensor.setValue(2, 3, eD.getValue(3, 1) / 2);
 
 		// V-D Split of the Stress Tensor
 		double gMIC = ((Leukart) mat).getEdo();
@@ -118,16 +126,16 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 
 		double equivalentStrain = ((Double) ((EquivalentStrain) eqv).getEquivalentStrain(splitStrainTensor, mat));
 		cv.put(SLFMMLeukartRamm.EQUIVALENT_STRAIN, equivalentStrain);
-				
+
 		double derEqvStrainEv = ((Double) ((VDSplitEqvStrain) derEqvStrain).getDerEqvStrainEv(splitStrainTensor, mat));
 		cv.put(SLFMMLeukartRamm.DER_EQUIV_STRAIN_EV, derEqvStrainEv);
 
 		Tensor derEqvStrainEd = ((Tensor) ((VDSplitEqvStrain) derEqvStrain).getDerEqvStrainEd(splitStrainTensor, mat));
 		cv.put(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED, derEqvStrainEd);
-		
+
 		// Computing the historical variable.
 		double preMaxStrain = (Double) previous.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
-		
+
 		if (preMaxStrain <= equivalentStrain) {
 			cv.put(SLFMMLeukartRamm.EQUIVALENT_STRAIN, equivalentStrain);
 		} else {
@@ -135,7 +143,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		}
 		this.unLoadLaw(e, cpm, mat, cv, previous);
 	}
-
 
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
@@ -152,38 +159,40 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		devStress.setValue(3, ((Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR)).getValue(2, 3));
 		Tensor aux1 = devT.pijDOTp(devStress);
 
-		Tensor aux2 = (aux0.add2(aux1)).scale(1.0 / (1.0 - ((Double) cv.get(SLFMMLeukartRamm.SDAMAGE)))); // Implementing Unit Test
+		Tensor aux2 = (aux0.add2(aux1)).scale(1.0 / (1.0 - ((Double) cv.get(SLFMMLeukartRamm.SDAMAGE)))); // Implementing
+																											// Unit
+																											// Test
 		aux2.scale(-1.0);
 		return aux2;
 	}
-
 
 	/** {@inheritDoc} */
 	public Tensor getLoadingFunctionPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor vol = ((MicroplanePointLeukart) cpm).getVolInternalVariableOperator();
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) cv.get(SLFMMLeukartRamm.MICROPLANE);
-		Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator(mp.getNormal());		
-	
+		Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator(mp.getNormal());
+
 		double derEqvStrainEv = ((Double) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_EV));
 		Tensor derEqvStrainEd = new Tensor(1);
 		derEqvStrainEd.setValue(1, ((Tensor) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED)).getValue(1));
 		derEqvStrainEd.setValue(2, ((Tensor) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED)).getValue(2));
 		derEqvStrainEd.setValue(3, ((Tensor) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED)).getValue(3));
-		
-		Tensor aux = vol.scale(derEqvStrainEv).add2(derEqvStrainEd.pDOTpkl(dev)); // Implementing Unit Test
+
+		Tensor aux = vol.scale(derEqvStrainEv).add2(derEqvStrainEd.pDOTpkl(dev)); // Implementing
+																					// Unit
+																					// Test
 		return aux;
 	}
-
 
 	/** {@inheritDoc} */
 	public Tensor getHardeningSofteningPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor h = new Tensor(0);
-		double dkdfiMIC = (1/(Double) cv.get(SLFMMLeukartRamm.TDAMAGE)); // VERIFIED 1/H
+		double dkdfiMIC = (1 / (Double) cv.get(SLFMMLeukartRamm.TDAMAGE)); // VERIFIED
+																			// 1/H
 		h.setValue(dkdfiMIC);
 		return h;
 	}
-	
-	
+
 	/** {@inheritDoc} */
 	public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor cs = new Tensor(4);
@@ -198,12 +207,10 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		return cs; // Implementing Unit Test
 	}
 
-	
 	/** {@inheritDoc} */
 	public String getLabel() {
 		return "SLFMMLeukartRamm";
 	}
-
 
 	/** {@inheritDoc} */
 	public void check(ContinuousPointModel cpm) throws ContinuousPointModelNotValid {
@@ -212,16 +219,16 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		}
 	}
 
-
 	/** {@inheritDoc} */
 	public void check(Material mat) throws MaterialNotValid {
 		if (!(mat instanceof Leukart)) {
 			throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
 		}
 	}
-	
+
 	/**
 	 * The method computes the unload law.
+	 * 
 	 * @param e Strain Eigenvalues.
 	 * @param cpm ContinuousPointModel.
 	 * @param mat Material.
@@ -233,9 +240,9 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		double curSDAMAGE = (Double) cv.get(SLFMMLeukartRamm.SDAMAGE);
 		double curTDAMAGE = (Double) cv.get(SLFMMLeukartRamm.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFMMLeukartRamm.SDAMAGE);
-		
+
 		double k0 = ((MicroplaneMaterial) mat).getDamageLaw().getKappa0();
-		
+
 		double kCur = ((Double) cv.get(SLFMMLeukartRamm.SDAMAGE));
 		double kPrev = ((Double) previous.get(SLFMMLeukartRamm.SDAMAGE));
 
@@ -268,7 +275,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		cv.put(SLFMMLeukartRamm.SDAMAGE, curSDAMAGE);
 		cv.put(SLFMMLeukartRamm.TDAMAGE, curTDAMAGE);
 
-		double [] dv = new double[1];
+		double[] dv = new double[1];
 		dv[0] = curSDAMAGE;
 		IVector dam = new IVector(dv);
 		cv.put(Degeneration.DAMAGE_VALUES, dam); // Verified!!!
@@ -279,12 +286,12 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		return 14;
 	}
 
-
 	/** {@inheritDoc} */
-	public int getNumberOfPreviousVariables() { // Verified the number of previous variables
+	public int getNumberOfPreviousVariables() { // Verified the number of
+												// previous variables
 		return 4;
 	}
-	
+
 	/** {@inheritDoc} */
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {
 		try {
@@ -295,7 +302,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		} catch (MaterialNotValid e) {
 			e.printStackTrace();
 		}
-		previous.put(SLFMMLeukartRamm.EQUIVALENT_STRAIN, new Double(((MicroplaneMaterial) mat).getDamageLaw().getKappa0()));		
+		previous.put(SLFMMLeukartRamm.EQUIVALENT_STRAIN, new Double(((MicroplaneMaterial) mat).getDamageLaw().getKappa0()));
 		previous.put(SLFMMLeukartRamm.SDAMAGE, new Double(0.0));
 		previous.put(SLFMMLeukartRamm.TDAMAGE, new Double(0.0));
 		previous.put(SLFMMLeukartRamm.LOADING_FUNCTION, new Double(0.0));
@@ -310,12 +317,12 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		cv.put(Degeneration.DIVAR, new IVector(cpm.getNumberOfDualInternalVariables())); // VERIFIED
 		cv.put(Degeneration.DAMAGE_VALUES, new IVector(1)); // VERIFIED
 	}
-	
+
 	/** {@inheritDoc} */
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 		previous.put(SLFMMLeukartRamm.EQUIVALENT_STRAIN, cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN));
 		previous.put(SLFMMLeukartRamm.SDAMAGE, cv.get(SLFMMLeukartRamm.SDAMAGE));
-		previous.put(SLFMMLeukartRamm.TDAMAGE, cv.get(SLFMMLeukartRamm.TDAMAGE));		
+		previous.put(SLFMMLeukartRamm.TDAMAGE, cv.get(SLFMMLeukartRamm.TDAMAGE));
 		previous.put(SLFMMLeukartRamm.LOADING_FUNCTION, cv.get(SLFMMLeukartRamm.LOADING_FUNCTION));
-	}	
+	}
 }

@@ -92,7 +92,7 @@ public abstract class WeightFunction implements Serializable {
 
 	/**
 	 * Sets beta, the shape parameter.
-	 * @param alpha the shape parameter.
+	 * @param betaR the ray parameter.
 	 */
 
 	public void setBeta(double betaR) {

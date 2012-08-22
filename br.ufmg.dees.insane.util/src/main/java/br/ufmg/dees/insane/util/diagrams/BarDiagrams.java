@@ -199,18 +199,18 @@ public abstract class BarDiagrams {
 				
 		
 		Iterator<String> it = diagrams.keySet().iterator();
-		while(it.hasNext()){
-			String key = (String)it.next();
+		while (it.hasNext()) {
+			String key = (String) it.next();
 			ISequence seq = diagrams.get(key);
-			ArrayList<IPoint3d> pl = (ArrayList<IPoint3d>)seq.getPointsList();
+			ArrayList<IPoint3d> pl = (ArrayList<IPoint3d>) seq.getPointsList();
 			double max = seq.getPoint(0).getY();
-			double min = seq.getPoint(0).getY();;
-			for(int i=0;i<pl.size();i++){
+			double min = seq.getPoint(0).getY();
+			for (int i = 0; i < pl.size(); i++) {
 				double val = pl.get(i).getY();
-				if(val>max){
+				if (val > max) {
 					max = val;
 				}
-				if(val<min){
+				if (val < min) {
 					min = val;
 				}
 			}

@@ -264,22 +264,6 @@ public abstract class Material implements Serializable, Documentable {
 	}
 
 	/**
-	 * Creates a instance of Material according with its label.
-	 * @param mat The string label of the material to be created
-	 * @return A instance of Material according with its label
-	 */
-	public static Material createInstance(String mat) {
-		ArrayList<Material> all = Material.getInstanciables();
-		for (int i = 0; i < all.size(); i++) {
-			Material m = all.get(i);
-			if (m.getLabel().equals(mat.trim())) {
-				return m;
-			}
-		}
-		return null;
-	}
-
-	/**
 	 * @param materialValues the materialValues to set
 	 */
 	public void setMaterialValues(HashMap<String, Double> materialValues) {
@@ -302,4 +286,22 @@ public abstract class Material implements Serializable, Documentable {
 	public HashMap<String, String> getDocument() {
 		return null;
 	}
+	
+	/**
+	 * Creates a instance of Material according with its label.
+	 * @param mat The string label of the material to be created
+	 * @return A instance of Material according with its label
+	 */
+	public static Material createInstance(String mat) {
+		ArrayList<Material> all = Material.getInstanciables();
+		for (int i = 0; i < all.size(); i++) {
+			Material m = all.get(i);
+			if (m.getLabel().equals(mat.trim())) {
+				return m;
+			}
+		}
+		return null;
+	}
+	
+	
 }

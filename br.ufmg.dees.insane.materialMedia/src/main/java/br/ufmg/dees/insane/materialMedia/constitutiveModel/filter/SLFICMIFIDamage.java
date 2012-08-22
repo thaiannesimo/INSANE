@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents a isotropic IFIDamage constitutive model.
+ * 
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
@@ -62,27 +63,27 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
 	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		double e0 = mat.getMaterialValues(Material.ELASTICITY);
 		double v = mat.getMaterialValues(Material.POISSON);
-		
-		double lambda = (v*e0)/((1.0+v)*(1.0-2.0*v));
-		double g = e0/(2.0*(1.0+v));
-		
+
+		double lambda = (v * e0) / ((1.0 + v) * (1.0 - 2.0 * v));
+		double g = e0 / (2.0 * (1.0 + v));
+
 		Tensor elasticOperator = new Tensor(4);
 		Tensor delta = new Tensor(2);
-		delta.setValue(1,1, 1.0);
-		delta.setValue(2,2, 1.0);
-		delta.setValue(3,3, 1.0);
-		
-		for(int i=1;i<=3;i++){
-			for(int j=1;j<=3;j++){
-				for(int k=1;k<=3;k++){
-					for(int l=1;l<=3;l++){
-						double aux = lambda*delta.getValue(i, j)*delta.getValue(k, l)+g*(delta.getValue(i, k)*delta.getValue(j, l) + delta.getValue(i, l)*delta.getValue(j, k));
+		delta.setValue(1, 1, 1.0);
+		delta.setValue(2, 2, 1.0);
+		delta.setValue(3, 3, 1.0);
+
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				for (int k = 1; k <= 3; k++) {
+					for (int l = 1; l <= 3; l++) {
+						double aux = lambda * delta.getValue(i, j) * delta.getValue(k, l) + g * (delta.getValue(i, k) * delta.getValue(j, l) + delta.getValue(i, l) * delta.getValue(j, k));
 						elasticOperator.setValue(i, j, k, l, aux);
-					}	
-				}	
+					}
+				}
 			}
 		}
-		
+
 		return elasticOperator;
 	}
 
@@ -93,7 +94,7 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
 		Tensor secantTensor = new Tensor(elasticTensor.scale(1.0 - damage));
 		return secantTensor;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor m = new Tensor(2);
@@ -111,17 +112,16 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
 		double eqvs = (Double) cv.get(SLFICMIFIDamage.SCALAR_VALUE);
 		Tensor n = new Tensor(2);
 
-		if(eqvs!=0.0){
+		if (eqvs != 0.0) {
 			n.getTensor().setIdentity();
-			double ekk = strainTensor.getValue(1, 1)+strainTensor.getValue(2, 2)+strainTensor.getValue(3, 3);
-			double aux = (1.0/3.0)*(1.0/eqvs)*ekk;
-			
+			double ekk = strainTensor.getValue(1, 1) + strainTensor.getValue(2, 2) + strainTensor.getValue(3, 3);
+			double aux = (1.0 / 3.0) * (1.0 / eqvs) * ekk;
+
 			n.scale(aux);
 		} else {
 			n.getTensor().setZero();
 		}
-		
-		
+
 		return n;
 	}
 
@@ -140,8 +140,8 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
 	 * @return eqv strain
 	 */
 	private double getEquivalentStrain(Tensor strainTensor, AnalysisModel am, Material mat) {
-		double ekk = strainTensor.getValue(1, 1)+strainTensor.getValue(2, 2)+strainTensor.getValue(3, 3);
-		double eqv = (1.0/3.0)*Math.sqrt(ekk*ekk);
+		double ekk = strainTensor.getValue(1, 1) + strainTensor.getValue(2, 2) + strainTensor.getValue(3, 3);
+		double eqv = (1.0 / 3.0) * Math.sqrt(ekk * ekk);
 		return eqv;
 	}
 
@@ -150,11 +150,10 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
 		Tensor strainTensor = new Tensor(2);
 		strainTensor.setTensor(am.getActiveInternalVariablesTensor(e));
 		cv.put(SLFICMIFIDamage.STRAIN_TENSOR, strainTensor);
-		
+
 		double eqvs = this.getEquivalentStrain(strainTensor, am, mat);
 		cv.put(SLFICMIFIDamage.SCALAR_VALUE, eqvs);
-		
-		
+
 		// Computing the historical variable.
 		double preMaxStrain = (Double) previous.get(SLFICMIFIDamage.KAPPA);
 		double curEQVS = eqvs;
@@ -169,6 +168,7 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
 
 	/**
 	 * The method computes the unload law.
+	 * 
 	 * @param e strain eigenvalues.
 	 * @param am analysis model.
 	 * @param mat material.
@@ -179,41 +179,43 @@ public class SLFICMIFIDamage extends IsotropicConstitutiveModelFilter implements
 		double curEQVStrain = (Double) cv.get(SLFICMIFIDamage.SCALAR_VALUE);
 		double curSDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.SDAMAGE);
 		double curTDAMAGE = (Double) cv.get(SLFICMMazarsLemaitre.TDAMAGE);
-//		double prevSDAMAGE = (Double) previous.get(SLFICMIFIDamage.SDAMAGE);
+		// double prevSDAMAGE = (Double) previous.get(SLFICMIFIDamage.SDAMAGE);
 
-//		double k0 = ((IFIMaterial) mat).getDamageLaw().getKappa0();
+		// double k0 = ((IFIMaterial) mat).getDamageLaw().getKappa0();
 		double kcur = (Double) cv.get(SLFICMIFIDamage.KAPPA);
-//		double kprev = (Double) previous.get(SLFICMIFIDamage.KAPPA);
+		// double kprev = (Double) previous.get(SLFICMIFIDamage.KAPPA);
 
 		double f = curEQVStrain - kcur;
-//		double kp = kcur - kprev;
-//		double fp = f - ((Double) previous.get(SLFICMIFIDamage.LOADING_FUNCTION));
+		// double kp = kcur - kprev;
+		// double fp = f - ((Double)
+		// previous.get(SLFICMIFIDamage.LOADING_FUNCTION));
 
-//		if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
-//			// Elastic behavior
-//			curSDAMAGE = 0.0;
-//			curTDAMAGE = 0.0;
-//		} else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >= 0.0 && fp > 0.0) {
-			// Loading with damage
-			curSDAMAGE = ((IFIMaterial) mat).getSecantDamage(curEQVStrain);
-			curTDAMAGE = ((IFIMaterial) mat).getTangentDamage(curEQVStrain);
-//		} else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
-//			// Unloading
-//			curSDAMAGE = prevSDAMAGE;
-//			curTDAMAGE = 0.0;
-//		} else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
-//			// Reloading
-//			curSDAMAGE = prevSDAMAGE;
-//			curTDAMAGE = 0.0;
-//		} else {
-//			curSDAMAGE = ((IFIMaterial) mat).getSecantDamage(curEQVStrain);
-//			curTDAMAGE = ((IFIMaterial) mat).getTangentDamage(curEQVStrain);
-//		}
+		// if (f <= 0.0 && kp == 0.0 && fp >= 0.0 && kcur == k0) {
+		// // Elastic behavior
+		// curSDAMAGE = 0.0;
+		// curTDAMAGE = 0.0;
+		// } else if (f == 0.0 && kp >= 0.0 && fp == 0.0 || f == 0.0 && kp >=
+		// 0.0 && fp > 0.0) {
+		// Loading with damage
+		curSDAMAGE = ((IFIMaterial) mat).getSecantDamage(curEQVStrain);
+		curTDAMAGE = ((IFIMaterial) mat).getTangentDamage(curEQVStrain);
+		// } else if (f <= 0.0 && kp == 0.0 && fp < 0.0) {
+		// // Unloading
+		// curSDAMAGE = prevSDAMAGE;
+		// curTDAMAGE = 0.0;
+		// } else if (f <= 0.0 && kp == 0.0 && fp > 0.0 && kcur != k0) {
+		// // Reloading
+		// curSDAMAGE = prevSDAMAGE;
+		// curTDAMAGE = 0.0;
+		// } else {
+		// curSDAMAGE = ((IFIMaterial) mat).getSecantDamage(curEQVStrain);
+		// curTDAMAGE = ((IFIMaterial) mat).getTangentDamage(curEQVStrain);
+		// }
 
 		cv.put(SLFICMIFIDamage.LOADING_FUNCTION, f);
 		cv.put(SLFICMIFIDamage.SDAMAGE, curSDAMAGE);
 		cv.put(SLFICMIFIDamage.TDAMAGE, curTDAMAGE);
-		
+
 		double[] dv = new double[1];
 		dv[0] = curSDAMAGE;
 		IVector dam = new IVector(dv);

@@ -84,8 +84,6 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 
 	public static final double ZERO = 0.00000000001;
 
-	private EquivalenteStrain equivalentStrain;
-
 	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
@@ -179,7 +177,7 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, curSDAMAGE);
 		cv.put(ScalarDamageConstitutiveModel.TDAMAGE, curTDamage);
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
@@ -235,20 +233,6 @@ public abstract class ScalarDamageConstitutiveModel extends ConstitutiveModel im
 			return true;
 		}
 		return false;
-	}
-
-	/**
-	 * @return equivalent strain.
-	 */
-	public EquivalenteStrain getEquivalentStrain() {
-		return equivalentStrain;
-	}
-
-	/**
-	 * @param equivalentStrain the equivalente strain.
-	 */
-	public void setEquivalentStrain(EquivalenteStrain equivalentStrain) {
-		this.equivalentStrain = equivalentStrain;
 	}
 
 }

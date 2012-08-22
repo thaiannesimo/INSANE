@@ -482,14 +482,11 @@ public abstract class Degeneration implements Serializable {
 	 * @param o The value to be stored
 	 */
 		public void setMeshFreeValues(String key, Object o) {
-//		Object od = new Object(o);
 		meshFreeValues.put(key, o);
 	}
 	
-	/** 
-	 * Stores a value into the degeneration map.
-	 * @param key The key of the map
-	 * @param o The value to be stored
+	/**
+	 * @param map the map.
 	 */
 	public void setMeshFreeValues(HashMap<String, Object> map) {
 		meshFreeValues = map;

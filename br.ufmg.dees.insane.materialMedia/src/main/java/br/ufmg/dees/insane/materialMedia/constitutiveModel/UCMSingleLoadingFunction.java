@@ -103,7 +103,7 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 		tangentOperator = new Tensor(secantOperator.add2(deltaL));
 		IMatrix r = cpm.reduceToMatrix(tangentOperator);
 			
-		if(this.getFilter() instanceof SLFOCMSpaceFrameFilter){
+		if (this.getFilter() instanceof SLFOCMSpaceFrameFilter) {
 			IMatrix pointCoords = new IMatrix(3, 1);
 			IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
 			pointCoords.setElement(0, 0, mpCoords.getX());

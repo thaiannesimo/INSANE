@@ -82,7 +82,6 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.CohesiveCrackConstMod
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinkConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.MazarsEquivalenteStrain;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukartSimo;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukartVree;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicropolarSimo;
@@ -4342,22 +4341,16 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							} else if (text.equals("SORotationalDamage")) {
 								if (model.getConstitutiveModel(text) == null) {
 									cm = new SORotationalDamage();
-									MazarsEquivalenteStrain eqv = new MazarsEquivalenteStrain();
-									((SORotationalDamage) cm).setEquivalentStrain(eqv);
 									model.add(cm);
 								}
 							} else if (text.equals("SOFixedDamage")) {
 								if (model.getConstitutiveModel(text) == null) {
 									cm = new SOFixedDamage();
-									MazarsEquivalenteStrain eqv = new MazarsEquivalenteStrain();
-									((SOFixedDamage) cm).setEquivalentStrain(eqv);
 									model.add(cm);
 								}
 							} else if (text.equals("SIDamage")) {
 								if (model.getConstitutiveModel(text) == null) {
 									cm = new SIDamage();
-									MazarsEquivalenteStrain eqv = new MazarsEquivalenteStrain();
-									((SIDamage) cm).setEquivalentStrain(eqv);
 									model.add(cm);
 								}
 							} else if (text.equals("SLFICM_Mazars")) {

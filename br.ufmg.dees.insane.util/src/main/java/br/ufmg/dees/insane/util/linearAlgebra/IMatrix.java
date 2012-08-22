@@ -34,8 +34,8 @@ import java.util.Map;
  * A double precision, general, dynamically-resizable, two-dimensional matrix class. Row and column
  * numbering begins with zero. The representation is row major.
  * 
- * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Felipe Felix, Alexandre Lopes
- * @since May 2004
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Samuel Silva Penna, Felipe Felix, Alexandre Lopes
+ * @since May 2004, last modified august 2012.
  */
 public class IMatrix implements Serializable, Cloneable {
 
@@ -62,7 +62,6 @@ public class IMatrix implements Serializable, Cloneable {
 	/**
 	 * Constructs a new IMatrix initialized to the values in the matrix array.
 	 * @param matrix array.
-	 * @param m initializing.
 	 */
 	public IMatrix(double[][] matrix) {
 		numRow = matrix.length;

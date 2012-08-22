@@ -131,25 +131,7 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 		IMatrix transMatrix = am.getStrainTransformationMatrix(ev);
 		cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
 
-		// IVector eigenvalues = am.getPrincipalValues(e);
-		// // Getting the maximum positive eigenvalue
-		// double evCur = eigenvalues.getElement(0);
-		// for (int i = 0; i < eigenvalues.getSize(); i++) {
-		// double v = eigenvalues.getElement(i);
-		// if (evCur <= v && v > 0.0) {
-		// evCur = v;
-		// }
-		// }
-		// cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVALUES,
-		// am.getActiveInternalVariablesTensor(eigenvalues));
-		// cv.put(ScalarDamageConstitutiveModel.LOCAL_STRAINS,
-		// am.getActiveInternalVariablesTensor(eigenvalues));
-		//
-		// IMatrix transMatrix = am.getStrainTransformationMatrix(am.getPrincipalDirection(e));
-		// cv.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, transMatrix);
-
-		this.getEquivalentStrain().setVariables(cv);
-		double eqvStrain = this.getEquivalentStrain().getEquivalentStrain();
+		double eqvStrain = this.getEquivalentStrain(strainEigenvalues);
 		cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
 
 		// Getting the maximum positive eigenvalue
@@ -178,6 +160,27 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 		return res;
 	}
 
+	/**
+	 * The eqv starin.
+	 * @param eigenvalues IMatrix eigenvalues
+	 * @return Mazar's equivalent strain
+	 */
+	public double getEquivalentStrain(IMatrix eigenvalues) {
+		double es = 0.0;
+		for (int i = 0; i < eigenvalues.getNumCol(); i++) {
+			double aux = eigenvalues.getElement(i, i);
+			if (aux > 0) {
+				aux = Math.pow(eigenvalues.getElement(i, i), 2);
+			} else {
+				aux = 0.0;
+			}
+			es += aux;
+		}
+		es = Math.sqrt(es);
+
+		return es;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfPreviousVariables() {
@@ -204,7 +207,6 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 		previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
 		previous.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(false));
 
-		IMatrix e1 = new IMatrix(3, 3);
 		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((ExponentialDamage) mat).getDamageS(0.0));
 		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((ExponentialDamage) mat).getDamageT(0.0));
 

@@ -31,37 +31,31 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.util.documentation.Documentable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
-/** 
+/**
  * A class representing LinearElasticIsotropic.
+ * 
  * @author Marcos Fonseca, Flavio Fonseca, Jamile Fuina
  * @since 04/05/2005, last modified June 2008
  */
 public class LinearElasticIsotropic extends LinearMaterial implements Serializable, Documentable {
 
-	//XML tags
-	static public String Poisson 	  = "Poisson coeficient";
-	static public String Elasticity   = "Longitudinal elastic modulus";
-	static public String ShearModulus = "Transverse elastic modulus";
-	static public String ThermalCoeff = "Thermal coefficient";
-	static public String Density  	  = "Density";
-	static public String Description  = "\nLinear elastic isotropic material.\n";
-	
 	private static final long serialVersionUID = 1L;
-	
-	
+
 	/**
-	 * Constructs a Linear Elastic Isotropic Material and sets its label to 
+	 * Constructs a Linear Elastic Isotropic Material and sets its label to
 	 * "LinearElasticIsotropic" and its shear factor to 1.
 	 */
 	public LinearElasticIsotropic() {
 		this.setLabel("LinearElasticIsotropic");
-		this.setMaterialValues(new HashMap<String, Double>(6));		
+		this.setMaterialValues(new HashMap<String, Double>(6));
 	}
 
 	/**
-	 * Constructs a Linear Elastic Isotropic Material and sets its label to 
-	 * "LinearElasticIsotropic", its elasticity modulus to elast, its poisson 
-	 * ratio to ni, its shear modulus to shearmod, its SHEAR_FACTOR and its THERMAL_COEFF.
+	 * Constructs a Linear Elastic Isotropic Material and sets its label to
+	 * "LinearElasticIsotropic", its elasticity modulus to elast, its poisson
+	 * ratio to ni, its shear modulus to shearmod, its SHEAR_FACTOR and its
+	 * THERMAL_COEFF.
+	 * 
 	 * @param elast elast
 	 * @param shearmod shearmod
 	 * @param ni ni
@@ -79,7 +73,6 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
 		this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
 		this.setMaterialValues(Material.DENSITY, density);
 	}
-	
 
 	/** {@inheritDoc} */
 	@Override
@@ -134,24 +127,12 @@ public class LinearElasticIsotropic extends LinearMaterial implements Serializab
 	@Override
 	public IMatrix getPt(IMatrix e) {
 		return this.getPt();
-	}	
+	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPs(IMatrix e) {
 		return this.getPt();
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public HashMap<String, String> getDocument(){
-		HashMap<String, String> map = new HashMap<String, String>();
-		map.put(this.getClass().getSimpleName(), LinearElasticIsotropic.Description);
-		map.put("Density", LinearElasticIsotropic.Density);
-		map.put("Elasticity", LinearElasticIsotropic.Elasticity);
-		map.put("Poisson", LinearElasticIsotropic.Poisson);
-		map.put("ShearModulus", LinearElasticIsotropic.ShearModulus);
-		map.put("ThermalCoeff", LinearElasticIsotropic.ThermalCoeff);
-		return map;
-	}
+	
 }

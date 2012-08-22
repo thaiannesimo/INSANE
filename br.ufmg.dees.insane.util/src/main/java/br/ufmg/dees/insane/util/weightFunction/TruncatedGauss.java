@@ -34,7 +34,7 @@ package br.ufmg.dees.insane.util.weightFunction;
 public class TruncatedGauss extends WeightFunction implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
-	private static final double ALPHA = 1.0/3.0;
+	private static final double ALPHA = 1.0 / 3.0;
 	
 	/**
 	 * Constructor.
@@ -45,6 +45,7 @@ public class TruncatedGauss extends WeightFunction implements java.io.Serializab
 	
 	/**
 	 * Constructor.
+	 * @param betaR ray
 	 */
 	public TruncatedGauss(double betaR) {
 		if (betaR != 0) {

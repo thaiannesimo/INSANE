@@ -126,8 +126,7 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 		cv.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVECTORS, vectors);
 		cv.put(ScalarDamageConstitutiveModel.STRAINS, e);
 
-		this.getEquivalentStrain().setVariables(cv);
-		double eqvStrain = this.getEquivalentStrain().getEquivalentStrain();
+		double eqvStrain = this.getEquivalentStrain(values);
 		cv.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, eqvStrain);
 
 		// Computing the history variable.
@@ -192,6 +191,27 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 		cv.put(ScalarDamageConstitutiveModel.SDAMAGE, curSDAMAGE);
 		cv.put(ScalarDamageConstitutiveModel.TDAMAGE, curTDamage);
 	}
+	
+	/**
+	 * The eqv starin.
+	 * @param eigenvalues IMatrix eigenvalues
+	 * @return Mazar's equivalent strain
+	 */
+	public double getEquivalentStrain(IMatrix eigenvalues) {
+		double es = 0.0;
+		for (int i = 0; i < eigenvalues.getNumCol(); i++) {
+			double aux = eigenvalues.getElement(i, i);
+			if (aux > 0) {
+				aux = Math.pow(eigenvalues.getElement(i, i), 2);
+			} else {
+				aux = 0.0;
+			}
+			es += aux;
+		}
+		es = Math.sqrt(es);
+
+		return es;
+	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -214,7 +234,6 @@ public class SIDamage extends ScalarDamageConstitutiveModel implements Serializa
 		previous.put(ScalarDamageConstitutiveModel.STRAIN_EIGENVECTORS, new IMatrix(nIV, nIV));
 		previous.put(ScalarDamageConstitutiveModel.EQUIVALENT_STRAIN, new Double(0.0));
 
-		IMatrix e1 = new IMatrix(3, 3);
 		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((ExponentialDamage) mat).getDamageS(0.0));
 		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((ExponentialDamage) mat).getDamageT(0.0));
 

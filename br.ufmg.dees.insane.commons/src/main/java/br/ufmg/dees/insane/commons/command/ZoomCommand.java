@@ -44,7 +44,6 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 public class ZoomCommand implements Command {
 
 	private InternalInterface intFrame;
-	private int click = 0;
 	/**
 	 * Creates new ZoomCommand.
 	 * @param parent The parent JInternalFrame
@@ -61,7 +60,6 @@ public class ZoomCommand implements Command {
 	/** {@inheritDoc} */
 	public void execute() {
 		(new RedrawCommandJOGL(this.intFrame)).execute();
-		click++;
 		
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", intFrame.getOwner().getLocale());
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg1"));
