@@ -40,9 +40,10 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /**
  * A class representing constitutiveModel of bond-slip problem.
  * 
- * @author Saulo Silvestre de Castro
- * @since agosto/2012
+ * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
+ * @since August 2012,last modified July 2012
  */
+
 public class LinkConstitutiveModel extends ConstitutiveModel {
 
 	private static final String SLIP_PREVIOUS = "SLIP_PREVIOUS";
@@ -66,7 +67,6 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 		cv.put(LinkConstitutiveModel.SLIP_CURRENT, new IVector(nIV));
 		cv.put(LinkConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
 		cv.put(LinkConstitutiveModel.SLIP_PREVIOUS, new IVector(nIV));
-		
 		previous.put(LinkConstitutiveModel.SLIP_CURRENT, new IVector(nIV));
 		previous.put(LinkConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
 		previous.put(LinkConstitutiveModel.SLIP_PREVIOUS, new IVector(nIV));
@@ -121,28 +121,15 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 			HashMap<Object, Object> cv) {		
 		
 		BondAnalysisModel  bam = (BondAnalysisModel) am;
-		IMatrix ct = new IMatrix(bam.getNdf(), bam.getNdf());
+		IMatrix ct = new IMatrix(bam.getNumberOfInternalVariables(),bam.getNumberOfInternalVariables());
 		ct.setZero();
 		BondMaterial m = (BondMaterial) mat;
-		String dim = am.getLabel();
+		
 		IVector b = (IVector) cv.get(LinkConstitutiveModel.SLIP_CURRENT);
-
-		if (dim.equals("Bond_1D")) {
-			double d = b.getElement(0);
-			ct.setElement(0, 0, m.getLawX().getTangentModulus(d));
+		for (int i = 0; i < b.getSize(); i++) {
+			ct.setElement(i, i, m.getTangentModulus(b).getElement(i));	
 		}
-
-		if (dim.equals("Bond_2D") || dim.equals("Contact_1D")) {
-			ct.setElement(0, 0, m.getLawX().getTangentModulus(b.getElement(0)));
-			ct.setElement(1, 1, m.getLawY().getTangentModulus(b.getElement(1)));
-		}
-
-		if (dim.equals("Bond_3D")) {
-			ct.setElement(0, 0, m.getLawX().getTangentModulus(b.getElement(0)));
-			ct.setElement(1, 1, m.getLawY().getTangentModulus(b.getElement(1)));
-			ct.setElement(2, 2, m.getLawY().getTangentModulus(b.getElement(2)));
-		}
-
+	
 		return ct;
 	}
 
@@ -154,28 +141,18 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 	 * @return The secant constitutive matrix for the informed internal variable.
 	  */
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
+		
 		BondAnalysisModel bam = (BondAnalysisModel) am;
-		IMatrix cs = new IMatrix(bam.getNdf(), bam.getNdf());
+		IMatrix cs = new IMatrix(bam.getNumberOfInternalVariables(), bam.getNumberOfInternalVariables());
 		cs.setZero();
 		BondMaterial m = (BondMaterial) mat;
-		String dim = am.getLabel();
+		IVector b = new IVector(bam.getNumberOfInternalVariables());
 
-		if (dim.equals("Bond_1D")) {
-			cs.setElement(0, 0, m.getLawX().getSecantModulus(0.0));
+		for (int i = 0; i < b.getSize(); i++) {
+			cs.setElement(i, i, m.getTangentModulus(b).getElement(i));
 		}
-
-		if (dim.equals("Bond_2D") || dim.equals("Contact_1D")) {
-			cs.setElement(0, 0, m.getLawX().getSecantModulus(0.0));
-			cs.setElement(1, 1, m.getLawY().getSecantModulus(0.0));
-		}
-
-		if (dim.equals("Bond_3D")) {
-			cs.setElement(0, 0, m.getLawX().getSecantModulus(0.0));
-			cs.setElement(1, 1, m.getLawY().getSecantModulus(0.0));
-			cs.setElement(1, 1, m.getLawY().getSecantModulus(0.0));
-		}
-
 		return cs;
+
 	}
 	
 	/** 
@@ -188,28 +165,15 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 	public IMatrix mountCs(AnalysisModel am, Material mat,
 			HashMap<Object, Object> cv) {
 		
-		BondAnalysisModel bam = (BondAnalysisModel) am;
-		IMatrix cs = new IMatrix(bam.getNdf(), bam.getNdf());
+		BondAnalysisModel  bam = (BondAnalysisModel) am;
+		IMatrix cs = new IMatrix(bam.getNumberOfInternalVariables(),bam.getNumberOfInternalVariables());
 		cs.setZero();
 		BondMaterial m = (BondMaterial) mat;
-		String dim = am.getLabel();
+		
 		IVector b = (IVector) cv.get(LinkConstitutiveModel.SLIP_CURRENT);
-
-		if (dim.equals("Bond_1D")) {
-			cs.setElement(0, 0, m.getLawX().getSecantModulus(b.getElement(0)));
+		for (int i = 0; i < b.getSize(); i++) {
+			cs.setElement(i, i, m.getSecantModulus(b).getElement(i));	
 		}
-
-		if (dim.equals("Bond_2D") || dim.equals("Contact_1D")) {
-			cs.setElement(0, 0, m.getLawX().getSecantModulus(b.getElement(0)));
-			cs.setElement(1, 1, m.getLawY().getSecantModulus(b.getElement(1)));
-		}
-
-		if (dim.equals("Bond_3D")) {
-			cs.setElement(0, 0, m.getLawX().getSecantModulus(b.getElement(0)));
-			cs.setElement(1, 1, m.getLawY().getSecantModulus(b.getElement(1)));
-			cs.setElement(1, 1, m.getLawY().getSecantModulus(b.getElement(2)));
-		}
-
 		return cs;
 	}
 	
@@ -219,7 +183,7 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 	 */
 	public int getNumberOfPreviousVariables() {
 		
-		return 1;
+		return 1 ;
 	}
 	
 	/**

@@ -32,6 +32,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 
 /**
@@ -151,6 +152,48 @@ public class BondMaterial extends Material implements Serializable {
 	public void setLawZ(BondLaw lawZ) {
 		this.lawZ = lawZ;
 	}
+
+	/**
+	 * Returns a vector with values of tangent modulus for a given vector of
+	 * slip. 
+	 * @param slip
+	 * @return Tangent modulus
+	 */
+	public IVector getTangentModulus(IVector slip) {
+
+		IVector tgModulus = new IVector(slip.getSize());
+
+		tgModulus.setElement(0, this.getLawX().getTangentModulus(slip.getElement(0)));
+
+		if (slip.getSize() > 1) {
+			tgModulus.setElement(1, this.getLawY().getTangentModulus(slip.getElement(1)));
+		}
+		if (slip.getSize() > 2) {
+			tgModulus.setElement(2, this.getLawZ().getTangentModulus(slip.getElement(2)));
+		}
+
+		return tgModulus;
+	};
+	
+	/**
+	 * Returns a vector with values of secant modulus for a given vector of
+	 * slip. 
+	 * @param slip
+	 * @return Secant modulus
+	 */
+	public IVector getSecantModulus(IVector slip) {
+
+		IVector secModulus = new IVector(slip.getSize());
+
+		secModulus.setElement(0, this.getLawX().getSecantModulus(slip.getElement(0)));
+		if (slip.getSize() > 1) {
+			secModulus.setElement(1, this.getLawY().getSecantModulus(slip.getElement(1)));
+		}
+		if (slip.getSize() > 2) {
+			secModulus.setElement(2, this.getLawZ().getSecantModulus(slip.getElement(2)));
+		}
+		return secModulus;
+	};
 
 	@Override
 	public ArrayList<ConstitutiveModel> getConstitutiveModels() {
