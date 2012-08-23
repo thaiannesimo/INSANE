@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
@@ -107,9 +108,9 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 		h.setElement(0, 0, hsModulus);
 
 		h.add(dH);
-		if (hsModulus < 0.0) {
-			h.scale(-1.0);
-		}
+//		if (hsModulus < 0.0) {
+//			h.scale(-1.0);
+//		}
 		if (h.getElement(0, 0) != 0) {
 			h.setElement(0, 0, 1.0 / h.getElement(0, 0));
 		} else {
@@ -284,20 +285,44 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 	 * @return vector
 	 */
 	protected IMatrix getD2FDS2(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		// qvm = [(3/2) * s[n+1]ij * s[n+1]ij] ^ 0.5 = [(3/2) ^ 0.5] * norm[s[n+1]ij]
 		double qvm = Math.sqrt(3.0 * this.getJ2(cv));
+		// m = [(3/2) ^ 0.5] * s[n+1]ij / norm[s[n+1]ij]
 		Tensor m = this.getInelasticGrad(am, mat, cv);
+		// normM = (3/2) * 0.5
 		double normM = Math.sqrt(m.ijDOTij(m).getElement(0, 0));
+		// a = s[n+1]ij / norm[s[n+1]ij]
 		Tensor a = m.scale2(1.0 / normM);
 
 		Tensor d = new Tensor(2);
 		d.getTensor().setIdentity();
 		Tensor i = new Tensor(4);
+		// i is the 4th order identity tensor:
+		// i = I(ijkl) = (1/2) * [d(ik) * d(jl) + d(il) * d(jk)]
+		// where d(ij) is the Kronecker Delta
 		i.setTensor((d.ikVECjl(d)).getTensor());
 
+		// aux = 1(ij) VEC 1(kl), where 1(ij) = d(ij) is the
+		// 2nd order identity tensor
 		Tensor aux = d.ijVECkl(d);
+		// aux1 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl)
+		
 		Tensor aux1 = i.sub3(aux.scale2(1.0 / 3.0));
+		if (am instanceof PlaneStress) {
+			Tensor p = new Tensor(4);
+			p.setValue(1, 1, 1, 1, 2.0 / 3.0);
+			p.setValue(1, 2, 1, 2, -1.0 / 3.0);
+			p.setValue(2, 1, 2, 1, -1.0 / 3.0);
+			p.setValue(2, 2, 2, 2, 2.0 / 3.0);
+			p.setValue(3, 3, 3, 3, 2.0);
+			aux1 = p;
+		}
+
+		// aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
+		//        -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
 		Tensor aux2 = aux1.sub3(a.ijVECkl(a));
 		Tensor d2fds2 = new Tensor(4);
+		// ((3/2) / [(3/2) ^ 0.5] * norm[s[n+1]ij]) * aux2
 		d2fds2 = aux2.scale2(3.0 / (qvm * 2.0));
 
 		return am.reduceToMatrix(d2fds2);
@@ -369,13 +394,26 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 	 * @return matrix
 	 */
 	protected IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
+		// compliance is the matrix that applied to the stress vector, returns the strain vector
+		// for plane stress:
+		//
+		// |     Exx    |   | (1/E)   -(Nu/E)   0  | |Sxx|
+		// |     Eyy    | = |-(Nu/E)   (1/E)    0  |*|Syy|
+		// |Gamxy = 2Exy|   |   0        0    (1/G)| |Sxy|
+		//
 		IMatrix compliance = am.getCompliance(mat.getPs());
+		// size = 4, for 2D problems and, size = 7, for 3D problems
 		int size = compliance.getNumCol() + d.getNumCol();
 
 		double dGamma = (Double) cv.get(SLFEPCMVonMises.PLASTIC_MULTIPLIER);
+		// d2fds2(ijkl) = ((3/2) / [(3/2) ^ 0.5] * norm[s[n+1]]) * aux2
+		// where, aux 2 = I(ijkl) - (1/3) * 1(ij) VEC 1(kl) +
+		//               -[(s[n+1]ij VEC s[n+1]kl) / (norm[s[n+1]] ^ 2)]
 		IMatrix d2fds2 = this.getD2FDS2(am, mat, cv, previous);
 
 		IMatrix heissian = new IMatrix(size, size);
+		// First qudrant of matrix Inv[A] of step 3 in the
+		// general closest point algorithm - BOX 3.5, page 146
 		for (int i = 0; i < compliance.getNumRow(); i++) {
 			for (int j = 0; j < compliance.getNumCol(); j++) {
 				double delta = dGamma * d2fds2.getElement(i, j);
@@ -383,6 +421,8 @@ public class SLFEPCMVonMises extends ElastoPlasticConstitutiveModelFilter implem
 				heissian.setElement(i, j, value);
 			}
 		}
+		// Fourth qudrant of matrix Inv[A] of step 3 in the
+		// general closest point algorithm - BOX 3.5, page 146
 		IMatrix aux = d.inverse();
 		IMatrix d2fdq2 = this.getD2FDQ2(am, mat, cv, previous);
 		for (int i = compliance.getNumRow(); i < heissian.getNumRow(); i++) {
