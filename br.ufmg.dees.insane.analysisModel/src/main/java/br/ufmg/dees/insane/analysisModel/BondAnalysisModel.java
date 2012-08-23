@@ -153,7 +153,6 @@ public abstract class BondAnalysisModel extends Line implements Serializable {
 	 * @return
 	 */
 	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
@@ -164,7 +163,6 @@ public abstract class BondAnalysisModel extends Line implements Serializable {
 	 * @return
 	 */
 	public int getNumberOfInternalVariables() {
-		// TODO Auto-generated method stub
 		return 0;
 	}
 

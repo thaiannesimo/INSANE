@@ -75,7 +75,7 @@ public class ShowSelectionCommand implements Command {
 			if (!selectedVList.contains(dataStructure.getVerticesList().get(i))) {
 				invisibleVList.add(dataStructure.getVerticesList().get(i));
 			} else {
-				if(invisibleVList.contains(dataStructure.getVerticesList().get(i))){
+				if (invisibleVList.contains(dataStructure.getVerticesList().get(i))) {
 					invisibleVList.remove(dataStructure.getVerticesList().get(i));
 				}
 			}

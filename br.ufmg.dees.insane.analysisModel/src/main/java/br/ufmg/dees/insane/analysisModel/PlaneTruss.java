@@ -125,6 +125,7 @@ public class PlaneTruss extends FrameElmAnalysis {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		//EPSILONa, GAMAy
+		//String[] dLabels = {"Epsilon_A", "Gamma_Y"};
 		String[] dLabels = {"\u03b5a", "\u03b3y"};
 		return dLabels;
 	}

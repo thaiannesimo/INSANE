@@ -164,6 +164,71 @@ public abstract class Shape {
 	 */
 	public abstract Shape getLineShape();
 
+	/**
+	 * Returns the element instance associated with this shape.
+	 * @return The element instance associated with this shape
+	 */
+	public  abstract Element getElement();
+
+	/** 
+	 * Returns the IVector containing the values of shape function evaluated in provided points (calculated in global coordinates - for gfem shape function).
+	 * @param naturalCoords The array containing the natural coordinates in which the shape function will be evaluated.
+	 * @param natCoordsInGlobCoords The naturalCoords mapped in global coords.
+	 * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates in cartesian system.
+	 * @param incidence The ArrayList containing elements' nodes.
+	 * @return The IVector containing the values of shape function evaluated in provided points.
+	 */
+	public IVector getShapeFunction(double[] naturalCoords,
+			IVector natCoordsInGlobCoords, IMatrix cartesianNodalCoordsMatrix,
+			ArrayList<ElementNode> incidence) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** 
+	 * Returns the IVector containing the values of shape function evaluated in provided points (calculated in global coordinates - for gfem shape function).
+	 * @param naturalCoords The array containing the natural coordinates in which the shape function will be evaluated.
+	 * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates in cartesian system.
+	 * @param incidence The ArrayList containing elements' nodes.
+	 * @return The IVector containing the values of shape function evaluated in provided points.
+	 */
+	public IVector getShapeFunction(double[] naturalCoords,
+			IMatrix cartesianNodalCoordsMatrix, ArrayList<ElementNode> incidence) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** 
+	 * Sets the PU shape (for GFem model).
+	 * @param oldShape The PU shape to be set.
+	 */
+	public void setOriginalShape(Shape oldShape) {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	/** 
+	 * Returns the OriginalShape (PU shape from original FEM shape).
+	 * @return The OriginalShape (PU shape from original FEM shape).
+	 */
+	public Shape getOriginalShape() {
+		return null;
+	}
+
+	/** 
+	 * Returns the IMatrix containing the values of shape function derived and evaluated in provided points (calculated in global coordinates - for gfem derived shape function).
+	 * @param naturalCoords The array containing the natural coordinates in which the shape function will be evaluated.
+	 * @param natCoordsInGlobCoords The naturalCoords mapped in global coords.
+	 * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates in Cartesian system.
+	 * @param incidence The ArrayList containing elements' nodes.
+	 * @return The IMatrix containing the values of shape function derived in and evaluated in provided points.
+	 */
+	public IMatrix getDerivedShapeFunction(double[] naturalCoords, IVector natCoordsInGlobCoords,
+			IMatrix cartesianNodalCoordsMatrix, ArrayList<ElementNode> incidence) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 	/** 
 	 * Checks if an given analysisModel is combinable with this Shape.
 	 * @param a The element model to be checked.
@@ -232,79 +297,124 @@ public abstract class Shape {
 	 * @return A instance of Shape according with its label
 	 */
 	public static Shape createInstance(String s) {
-		ArrayList<Shape> all = Shape.getInstanciables();
-		for (int i = 0; i < all.size(); i++) {
-			Shape sh = all.get(i);
-			if (sh.getType().equals(s.trim())) {
-				return sh;
-			}
+		if (s.equals(AnalyticBFS.class.getSimpleName())) {
+			return new AnalyticBFS();
+		}
+		if (s.equals(AnalyticCKZ.class.getSimpleName())) {
+			return new AnalyticCKZ();
+		}
+		if (s.equals(AnalyticCowper.class.getSimpleName())) {
+			return new AnalyticCowper();
+		}
+		if (s.equals(AnalyticMZC.class.getSimpleName())) {
+			return new AnalyticMZC();
+		}
+		if (s.equals(BFS.class.getSimpleName())) {
+			return new BFS();
+		}
+		if (s.equals(BFS.class.getSimpleName())) {
+			return new BFS();
+		}
+		if (s.equals(CKZ.class.getSimpleName())) {
+			return new CKZ();
+		}
+		if (s.equals(Cowper.class.getSimpleName())) {
+			return new Cowper();
+		}
+		if (s.equals(H20.class.getSimpleName())) {
+			return new H20();
+		}
+		if (s.equals(H8.class.getSimpleName())) {
+			return new H8();
+		}
+		if (s.equals(HermiteL2.class.getSimpleName())) {
+			return new HermiteL2();
+		}
+		if (s.equals(L2.class.getSimpleName())) {
+			return new L2();
+		}
+		if (s.equals(L3.class.getSimpleName())) {
+			return new L3();
+		}
+		if (s.equals(L3Discontinuous.class.getSimpleName())) {
+			return new L3Discontinuous();
+		}
+		if (s.equals(L4.class.getSimpleName())) {
+			return new L4();
+		}
+		if (s.equals(LinearCubic1DCart.class.getSimpleName())) {
+			return new LinearCubic1DCart();
+		}
+		if (s.equals(MZC.class.getSimpleName())) {
+			return new MZC();
+		}
+		if (s.equals(Q4.class.getSimpleName())) {
+			return new Q4();
+		}
+		if (s.equals(Q8.class.getSimpleName())) {
+			return new Q8();
+		}
+		if (s.equals(Q8QP1.class.getSimpleName())) {
+			return new Q8QP1();
+		}
+		if (s.equals(Q8QP2.class.getSimpleName())) {
+			return new Q8QP2();
+		}
+		if (s.equals(Q8QPC.class.getSimpleName())) {
+			return new Q8QPC();
+		}
+		if (s.equals(Q9.class.getSimpleName())) {
+			return new Q9();
+		}
+		if (s.equals(Q9H.class.getSimpleName())) {
+			return new Q9H();
+		}
+		if (s.equals(RMCIQ4.class.getSimpleName())) {
+			return new RMCIQ4();
+		}
+		if (s.equals(RMCIQ8.class.getSimpleName())) {
+			return new RMCIQ8();
+		}
+		if (s.equals(RMCIQ9.class.getSimpleName())) {
+			return new RMCIQ9();
+		}
+		if (s.equals(RMCIT6.class.getSimpleName())) {
+			return new RMCIT6();
+		}
+		if (s.equals(SEH20.class.getSimpleName())) {
+			return new SEH20();
+		}
+		if (s.equals(SEH8.class.getSimpleName())) {
+			return new SEH8();
+		}
+		if (s.equals(SEL3.class.getSimpleName())) {
+			return new SEL3();
+		}
+		if (s.equals(SEQ4.class.getSimpleName())) {
+			return new SEQ4();
+		}
+		if (s.equals(SEQ8.class.getSimpleName())) {
+			return new SEQ8();
+		}
+		if (s.equals(T10.class.getSimpleName())) {
+			return new T10();
+		}
+		if (s.equals(T3.class.getSimpleName())) {
+			return new T3();
+		}
+		if (s.equals(T6.class.getSimpleName())) {
+			return new T6();
+		}
+		if (s.equals(T6QP.class.getSimpleName())) {
+			return new T6QP();
+		}
+		if (s.equals(Tetra10.class.getSimpleName())) {
+			return new Tetra10();
+		}
+		if (s.equals(Tetra4.class.getSimpleName())) {
+			return new Tetra4();
 		}
 		return null;
 	}
-
-	/**
-	 * Returns the element instance associated with this shape.
-	 * @return The element instance associated with this shape
-	 */
-	public  abstract Element getElement();
-
-	/** 
-	 * Returns the IVector containing the values of shape function evaluated in provided points (calculated in global coordinates - for gfem shape function).
-	 * @param naturalCoords The array containing the natural coordinates in which the shape function will be evaluated.
-	 * @param natCoordsInGlobCoords The naturalCoords mapped in global coords.
-	 * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates in cartesian system.
-	 * @param incidence The ArrayList containing elements' nodes.
-	 * @return The IVector containing the values of shape function evaluated in provided points.
-	 */
-	public IVector getShapeFunction(double[] naturalCoords,
-			IVector natCoordsInGlobCoords, IMatrix cartesianNodalCoordsMatrix,
-			ArrayList<ElementNode> incidence) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** 
-	 * Returns the IVector containing the values of shape function evaluated in provided points (calculated in global coordinates - for gfem shape function).
-	 * @param naturalCoords The array containing the natural coordinates in which the shape function will be evaluated.
-	 * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates in cartesian system.
-	 * @param incidence The ArrayList containing elements' nodes.
-	 * @return The IVector containing the values of shape function evaluated in provided points.
-	 */
-	public IVector getShapeFunction(double[] naturalCoords,
-			IMatrix cartesianNodalCoordsMatrix, ArrayList<ElementNode> incidence) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** 
-	 * Sets the PU shape (for GFem model).
-	 * @param oldShape The PU shape to be set.
-	 */
-	public void setOriginalShape(Shape oldShape) {
-		// TODO Auto-generated method stub
-		
-	}
 	
-	/** 
-	 * Returns the OriginalShape (PU shape from original FEM shape).
-	 * @return The OriginalShape (PU shape from original FEM shape).
-	 */
-	public Shape getOriginalShape() {
-		return null;
-	}
-
-	/** 
-	 * Returns the IMatrix containing the values of shape function derived and evaluated in provided points (calculated in global coordinates - for gfem derived shape function).
-	 * @param naturalCoords The array containing the natural coordinates in which the shape function will be evaluated.
-	 * @param natCoordsInGlobCoords The naturalCoords mapped in global coords.
-	 * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates in Cartesian system.
-	 * @param incidence The ArrayList containing elements' nodes.
-	 * @return The IMatrix containing the values of shape function derived in and evaluated in provided points.
-	 */
-	public IMatrix getDerivedShapeFunction(double[] naturalCoords, IVector natCoordsInGlobCoords,
-			IMatrix cartesianNodalCoordsMatrix, ArrayList<ElementNode> incidence) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
 }

@@ -43,25 +43,27 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A command to add multilines using the mouse.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 18 dez 2008
  */
 public class DrawMultilineMouseCommand implements Command {
 
-	private InternalInterface			intFrame;
-	private ControllerJOGL				controller;
-	private DrawingAreaJOGL				da;
-	private HalfEdgeDataStructure		dataStructure;
-	private ResourceBundle				bundle;
-	private IPoint3d 					point;
-	private Vertex						first;
-	private Vertex						newP;
-	private Vertex						oldP;
-	private int							clicks = 0;
-	private ArrayList<Edge> 			eList = new ArrayList<Edge>();
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	private DrawingAreaJOGL da;
+	private HalfEdgeDataStructure dataStructure;
+	private ResourceBundle bundle;
+	private IPoint3d point;
+	private Vertex first;
+	private Vertex newP;
+	private Vertex oldP;
+	private int clicks = 0;
+	private ArrayList<Edge> eList = new ArrayList<Edge>();
 
 	/**
 	 * Default constructor.
+	 * 
 	 * @param parent The InternalInterface
 	 */
 	public DrawMultilineMouseCommand(InternalInterface parent) {
@@ -73,7 +75,7 @@ public class DrawMultilineMouseCommand implements Command {
 		controller.deSelectAll();
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDMMsg1"));
 	}
-	
+
 	/**
 	 * The execute method.
 	 */
@@ -85,23 +87,23 @@ public class DrawMultilineMouseCommand implements Command {
 	}
 
 	/**
-	 * Gets a point of the view and verify if it's a vertex.
-	 * If it's not, it makes a new vertex with the point's coordinates.
+	 * Gets a point of the view and verify if it's a vertex. If it's not, it
+	 * makes a new vertex with the point's coordinates.
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
-		//if Z is locked, get its value;
+		// if Z is locked, get its value;
 		if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 			point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 		}
 		controller.select(point);
-	
+
 		if (!controller.getSelectedVerticesList().isEmpty()) {
-			
+
 			boolean aux = false;
 			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
-				if(!controller.getSelectedVerticesList().get(i).isCtrlVertex()){
-					if(clicks == 1) {
+				if (!controller.getSelectedVerticesList().get(i).isCtrlVertex()) {
+					if (clicks == 1) {
 						first = controller.getSelectedVerticesList().get(i);
 						aux = true;
 					} else {
@@ -115,7 +117,7 @@ public class DrawMultilineMouseCommand implements Command {
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
 
-				if(clicks == 1) {
+				if (clicks == 1) {
 					first = dataStructure.getVerticesList().getLast();
 				} else {
 					newP = dataStructure.getVerticesList().getLast();
@@ -123,17 +125,17 @@ public class DrawMultilineMouseCommand implements Command {
 			}
 
 		} else {
-			
+
 			if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 				opMVFS.addVertex(point);
-				
-				if(clicks == 1) {
+
+				if (clicks == 1) {
 					first = dataStructure.getVerticesList().getLast();
 				} else {
 					newP = dataStructure.getVerticesList().getLast();
 				}
-				
+
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
@@ -141,25 +143,25 @@ public class DrawMultilineMouseCommand implements Command {
 				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
 						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
-					}	
+					}
 				}
-			
+
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
-				
-				if(clicks == 1) {
+
+				if (clicks == 1) {
 					first = dataStructure.getVerticesList().getLast();
 				} else {
 					newP = dataStructure.getVerticesList().getLast();
 				}
-				
+
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
 			}
 		}
 	}
-	
+
 	/**
 	 * Decides what to do, depending on the number of clicks.
 	 */
@@ -169,13 +171,13 @@ public class DrawMultilineMouseCommand implements Command {
 			getVertex();
 			first.setCtrlVertex(false);
 			first.setNotMovable(false);
-    		PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
+			PreviewEdgeCommand pl = new PreviewEdgeCommand(intFrame);
 			pl.setInitialPoint(first.getCoords());
 			da.setMovedCommand(pl);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDMMsg2"));
 			controller.deSelectAll();
 		}
-		
+
 		if (clicks == 2) {
 			getVertex();
 			newP.setCtrlVertex(false);
@@ -187,7 +189,7 @@ public class DrawMultilineMouseCommand implements Command {
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDMMsg2"));
 			controller.deSelectAll();
 		}
-		
+
 		if (clicks > 2) {
 			oldP = dataStructure.getVertex(newP.getId());
 			getVertex();
@@ -201,11 +203,12 @@ public class DrawMultilineMouseCommand implements Command {
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdRight"));
 			controller.deSelectAll();
 		}
-		
+
 	}
-	
+
 	/**
 	 * Makes lines connecting the vertices.
+	 * 
 	 * @param v1 the vertex 1
 	 * @param v2 the vertex 2
 	 */
@@ -214,27 +217,28 @@ public class DrawMultilineMouseCommand implements Command {
 			if (dataStructure.verifyEdge(v1, v2)) {
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
 				opME.addEdge(v1, v2);
-				
+
 				Edge edge = dataStructure.getEdgesList().getLast();
 				eList.add(edge);
-				
+
 				controller.setDataStructure(dataStructure);
 				da.recompose();
 				da.display();
 			} else {
-				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+				// JOptionPane.showMessageDialog(intFrame, opME.getMessage(),
+				// "Ooops...", 2);
 			}
 		}
 	}
 
 	/** The undo method. */
 	public void undo() {
-		
+
 	}
 
 	/** The redo method. */
 	public void redo() {
-		
+
 	}
 
 }

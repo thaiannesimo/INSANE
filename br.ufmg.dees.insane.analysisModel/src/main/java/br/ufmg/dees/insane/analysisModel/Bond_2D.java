@@ -77,7 +77,7 @@ public class Bond_2D extends BondAnalysisModel {
 	/** {@inheritDoc} */
 	public boolean containsDOFlabel(String s) {
 		boolean b = false;
-		if (s.trim().equals("Dx") || s.trim().equals("Dy") ) {
+		if (s.trim().equals("Dx") || s.trim().equals("Dy")) {
 			b = true;
 		}
 		return b;

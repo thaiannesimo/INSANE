@@ -25,8 +25,6 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import java.util.ResourceBundle;
-
 import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
 import br.ufmg.dees.insane.commons.dialogs.MoveVertexDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
@@ -43,7 +41,6 @@ public class MoveVertexCommand implements Command {
 	private InternalInterface	intFrame;
 	private ControllerJOGL		controller;
 	private DrawingAreaJOGL		da;
-	private ResourceBundle		bundle;
 
 	/**
 	 * 
@@ -54,7 +51,6 @@ public class MoveVertexCommand implements Command {
 		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getLocale());
 	}
 
 	/**

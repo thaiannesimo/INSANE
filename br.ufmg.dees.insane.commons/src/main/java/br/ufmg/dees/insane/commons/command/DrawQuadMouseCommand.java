@@ -42,24 +42,26 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A command to add circles using the mouse.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 18 dez 2008
  */
 public class DrawQuadMouseCommand implements Command {
 
-	private InternalInterface			intFrame;
-	private ControllerJOGL				controller;
-	private DrawingAreaJOGL				da;
-	private HalfEdgeDataStructure		dataStructure;
-	private ResourceBundle				bundle;
-	private IPoint3d 					point;
-	private Vertex						start;
-	private Vertex						control;
-	private Vertex						end;
-	private int							clicks = 0;
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	private DrawingAreaJOGL da;
+	private HalfEdgeDataStructure dataStructure;
+	private ResourceBundle bundle;
+	private IPoint3d point;
+	private Vertex start;
+	private Vertex control;
+	private Vertex end;
+	private int clicks = 0;
 
 	/**
 	 * Default constructor.
+	 * 
 	 * @param parent The InternalInterface
 	 */
 	public DrawQuadMouseCommand(InternalInterface parent) {
@@ -88,12 +90,12 @@ public class DrawQuadMouseCommand implements Command {
 	}
 
 	/**
-	 * Gets a point of the view and verify if it's a vertex.
-	 * If it's not, it makes a new vertex with the point's coordinates.
+	 * Gets a point of the view and verify if it's a vertex. If it's not, it
+	 * makes a new vertex with the point's coordinates.
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
-		//if Z is locked, get its value;
+		// if Z is locked, get its value;
 		if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 			point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 		}
@@ -103,33 +105,33 @@ public class DrawQuadMouseCommand implements Command {
 
 			boolean aux = false;
 			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
-				if(!controller.getSelectedVerticesList().get(i).isCtrlVertex()){
-					if(clicks == 1) {
+				if (!controller.getSelectedVerticesList().get(i).isCtrlVertex()) {
+					if (clicks == 1) {
 						start = controller.getSelectedVerticesList().get(i);
 						aux = true;
-					} else if (clicks == 2){
+					} else if (clicks == 2) {
 						if (!dataStructure.isStartEndEdgePoint((controller.getSelectedVerticesList().get(i).getId()))) {
 							control = controller.getSelectedVerticesList().get(i);
 							control.setCtrlVertex(true);
 							aux = true;
 						}
-					} else if (clicks == 3){
+					} else if (clicks == 3) {
 						end = controller.getSelectedVerticesList().get(i);
 						aux = true;
 					}
 				}
-			} 
-			
+			}
+
 			if (!aux) {
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
 
-				if(clicks == 1) {
+				if (clicks == 1) {
 					start = dataStructure.getVerticesList().getLast();
-				} else if (clicks == 2){
+				} else if (clicks == 2) {
 					control = dataStructure.getVerticesList().getLast();
 					control.setCtrlVertex(true);
-				} else if (clicks == 3){
+				} else if (clicks == 3) {
 					end = dataStructure.getVerticesList().getLast();
 				}
 			}
@@ -155,7 +157,7 @@ public class DrawQuadMouseCommand implements Command {
 				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
 						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
-					}	
+					}
 				}
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
@@ -200,7 +202,7 @@ public class DrawQuadMouseCommand implements Command {
 			pq.setEndPoint(point);
 			da.setMovedCommand(pq);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDQMsg3"));
-		} 
+		}
 
 		if (clicks == 3) {
 			da.recompose();

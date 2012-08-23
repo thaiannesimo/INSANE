@@ -42,23 +42,25 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A command to add circles using the mouse.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 18 dez 2008
  */
 public class DrawCircleMouseCommand implements Command {
 
-	private InternalInterface			intFrame;
-	private ControllerJOGL				controller;
-	private DrawingAreaJOGL				da;
-	private HalfEdgeDataStructure		dataStructure;
-	private ResourceBundle				bundle;
-	private IPoint3d 					point;
-	private Vertex						vertex;
-	private Vertex						center;
-	private int							clicks = 0;
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	private DrawingAreaJOGL da;
+	private HalfEdgeDataStructure dataStructure;
+	private ResourceBundle bundle;
+	private IPoint3d point;
+	private Vertex vertex;
+	private Vertex center;
+	private int clicks = 0;
 
 	/**
 	 * Default constructor.
+	 * 
 	 * @param parent The InternalInterface
 	 */
 	public DrawCircleMouseCommand(InternalInterface parent) {
@@ -87,12 +89,12 @@ public class DrawCircleMouseCommand implements Command {
 	}
 
 	/**
-	 * Gets a point of the view and verify if it's a vertex.
-	 * If it's not, it makes a new vertex with the point's coordinates.
+	 * Gets a point of the view and verify if it's a vertex. If it's not, it
+	 * makes a new vertex with the point's coordinates.
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
-		//if Z is locked, get its value;
+		// if Z is locked, get its value;
 		if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 			point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 		}
@@ -102,30 +104,30 @@ public class DrawCircleMouseCommand implements Command {
 
 			boolean aux = false;
 			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
-				if(!controller.getSelectedVerticesList().get(i).isCtrlVertex()){
-					if(clicks == 1) {
+				if (!controller.getSelectedVerticesList().get(i).isCtrlVertex()) {
+					if (clicks == 1) {
 						if (!dataStructure.isStartEndEdgePoint((controller.getSelectedVerticesList().get(i).getId()))) {
 							center = controller.getSelectedVerticesList().get(i);
 							center.setCtrlVertex(true);
 							aux = true;
 						}
-					} else if (clicks == 2){
+					} else if (clicks == 2) {
 						vertex = controller.getSelectedVerticesList().get(i);
 						aux = true;
 					}
 				}
-			} 
+			}
 
 			if (!aux) {
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
 
-				if(clicks == 1) {
+				if (clicks == 1) {
 					center = dataStructure.getVerticesList().getLast();
 					center.setCtrlVertex(true);
-				} else if (clicks == 2){
+				} else if (clicks == 2) {
 					vertex = dataStructure.getVerticesList().getLast();
-				} 
+				}
 			}
 
 		} else {
@@ -147,7 +149,7 @@ public class DrawCircleMouseCommand implements Command {
 				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
 						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
-					}	
+					}
 				}
 
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
@@ -201,7 +203,7 @@ public class DrawCircleMouseCommand implements Command {
 		opME.addEdge(vertex, vertex, center, curve);
 		controller.setDataStructure(dataStructure);
 		da.recompose();
-		da.display();			
+		da.display();
 
 		clicks = 0;
 

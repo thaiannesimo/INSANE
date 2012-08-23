@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCFDTangentEquilibriu
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDSecantEquilibrium;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SCRDTangentEquilibrium;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.SmearedCrackingConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**

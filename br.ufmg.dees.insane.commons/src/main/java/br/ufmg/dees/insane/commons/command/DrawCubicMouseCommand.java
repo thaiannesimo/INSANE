@@ -42,25 +42,27 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A command to add cubic edges using the mouse.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 18 dez 2008
  */
 public class DrawCubicMouseCommand implements Command {
 
-	private InternalInterface			intFrame;
-	private ControllerJOGL				controller;
-	private DrawingAreaJOGL				da;
-	private HalfEdgeDataStructure		dataStructure;
-	private ResourceBundle				bundle;
-	private IPoint3d 					point;
-	private Vertex						start;
-	private Vertex						control1;
-	private Vertex						control2;
-	private Vertex						end;
-	private int							clicks = 0;
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	private DrawingAreaJOGL da;
+	private HalfEdgeDataStructure dataStructure;
+	private ResourceBundle bundle;
+	private IPoint3d point;
+	private Vertex start;
+	private Vertex control1;
+	private Vertex control2;
+	private Vertex end;
+	private int clicks = 0;
 
 	/**
 	 * Default constructor.
+	 * 
 	 * @param parent The InternalInterface
 	 */
 	public DrawCubicMouseCommand(InternalInterface parent) {
@@ -83,18 +85,18 @@ public class DrawCubicMouseCommand implements Command {
 
 		if ((start != null) && (control1 != null) && (control2 != null) && (end != null)) {
 			makeQuadEdge();
-		} 
+		}
 
 		controller.deSelectAll();
 	}
 
 	/**
-	 * Gets a point of the view and verify if it's a vertex.
-	 * If it's not, it makes a new vertex with the point's coordinates.
+	 * Gets a point of the view and verify if it's a vertex. If it's not, it
+	 * makes a new vertex with the point's coordinates.
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
-		//if Z is locked, get its value;
+		// if Z is locked, get its value;
 		if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 			point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 		}
@@ -104,42 +106,42 @@ public class DrawCubicMouseCommand implements Command {
 
 			boolean aux = false;
 			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
-				if(!controller.getSelectedVerticesList().get(i).isCtrlVertex()){
-					if(clicks == 1) {
+				if (!controller.getSelectedVerticesList().get(i).isCtrlVertex()) {
+					if (clicks == 1) {
 						start = controller.getSelectedVerticesList().get(i);
 						aux = true;
-					} else if (clicks == 2){
+					} else if (clicks == 2) {
 						if (!dataStructure.isStartEndEdgePoint((controller.getSelectedVerticesList().get(i).getId()))) {
 							control1 = controller.getSelectedVerticesList().get(i);
 							control1.setCtrlVertex(true);
 							aux = true;
 						}
-					} else if (clicks == 3){
+					} else if (clicks == 3) {
 						if (!dataStructure.isStartEndEdgePoint((controller.getSelectedVerticesList().get(i).getId()))) {
 							control2 = controller.getSelectedVerticesList().get(i);
 							control2.setCtrlVertex(true);
 							aux = true;
 						}
-					} else if (clicks == 4){
+					} else if (clicks == 4) {
 						end = controller.getSelectedVerticesList().get(i);
 						aux = true;
 					}
-				} 
-			} 
+				}
+			}
 
 			if (!aux) {
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
 
-				if(clicks == 1) {
+				if (clicks == 1) {
 					start = dataStructure.getVerticesList().getLast();
-				} else if (clicks == 2){
+				} else if (clicks == 2) {
 					control1 = dataStructure.getVerticesList().getLast();
 					control1.setCtrlVertex(true);
-				} else if (clicks == 3){
+				} else if (clicks == 3) {
 					control2 = dataStructure.getVerticesList().getLast();
 					control2.setCtrlVertex(true);
-				} else if (clicks == 4){
+				} else if (clicks == 4) {
 					end = dataStructure.getVerticesList().getLast();
 				}
 			}
@@ -168,7 +170,7 @@ public class DrawCubicMouseCommand implements Command {
 				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
 						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
-					}	
+					}
 				}
 
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
@@ -181,7 +183,7 @@ public class DrawCubicMouseCommand implements Command {
 				} else if (clicks == 3) {
 					control2 = dataStructure.getVerticesList().getLast();
 					control2.setCtrlVertex(true);
-				}else if (clicks == 4) {
+				} else if (clicks == 4) {
 					end = dataStructure.getVerticesList().getLast();
 				}
 
@@ -230,7 +232,7 @@ public class DrawCubicMouseCommand implements Command {
 			pc.setEndPoint(point);
 			da.setMovedCommand(pc);
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdDCuMsg4"));
-		} 
+		}
 
 		if (clicks == 4) {
 			da.recompose();

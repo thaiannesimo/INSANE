@@ -33,6 +33,7 @@ import java.util.ListIterator;
 import java.util.TreeSet;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.PlaneShell;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach;
@@ -47,6 +48,7 @@ import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
+import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElementT6;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -96,55 +98,61 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	private HashMap<String, Object> elementValues = new HashMap<String, Object>(10);
 
 	/**
-	 * The key for point dual variable (Ex.: Concentrated loads on structural analysis) of this
-	 * Element.
+	 * The key for point dual variable (Ex.: Concentrated loads on structural
+	 * analysis) of this Element.
 	 */
 	public static final String POINT_DUAL_VARIABLE = "POINT_DUAL_VARIABLE";
 
 	/**
-	 * The key for line dual variable (Ex.: line loads on structural analysis) of this Element.
+	 * The key for line dual variable (Ex.: line loads on structural analysis)
+	 * of this Element.
 	 */
 	public static final String LINE_DUAL_VARIABLE = "LINE_DUAL_VARIABLE";
 
 	/**
-	 * The key for area dual variable (Ex.: surface loads on structural analysis) of this Element.
+	 * The key for area dual variable (Ex.: surface loads on structural
+	 * analysis) of this Element.
 	 */
 	public static final String AREA_DUAL_VARIABLE = "AREA_DUAL_VARIABLE";
 
 	/**
-	 * The key for volume dual variable (Ex.: body loads on structural analysis) of this Element.
+	 * The key for volume dual variable (Ex.: body loads on structural analysis)
+	 * of this Element.
 	 */
 	public static final String VOLUME_DUAL_VARIABLE = "VOLUME_DUAL_VARIABLE";
 
 	/** The key for temperature variation of this Element. */
 	public static final String TEMPERATURE_VARIATION = "TEMPERATURE_VARIATION";
-	
+
 	/**
-	 * The key for point dual variable (Ex.: Concentrated restraint on structural analysis) of this
-	 * Element.
+	 * The key for point dual variable (Ex.: Concentrated restraint on
+	 * structural analysis) of this Element.
 	 */
 	public static final String POINT_DUAL_VARIABLE_RESTRAINT = "POINT_DUAL_VARIABLE_RESTRAINT";
 
 	/**
-	 * The key for line dual variable (Ex.: line restraint on structural analysis) of this Element.
+	 * The key for line dual variable (Ex.: line restraint on structural
+	 * analysis) of this Element.
 	 */
 	public static final String LINE_DUAL_VARIABLE_RESTRAINT = "LINE_DUAL_VARIABLE_RESTRAINT";
-	
+
 	/**
-	 * The key for area dual variable (Ex.: surface restraint on structural analysis) of this Element.
+	 * The key for area dual variable (Ex.: surface restraint on structural
+	 * analysis) of this Element.
 	 */
 	public static final String AREA_DUAL_VARIABLE_RESTRAINT = "AREA_DUAL_VARIABLE_RESTRAINT";
-	
+
 	/**
-	 * The key for volume dual variable (Ex.: body restraint on structural analysis) of this Element.
+	 * The key for volume dual variable (Ex.: body restraint on structural
+	 * analysis) of this Element.
 	 */
 	public static final String VOLUME_DUAL_VARIABLE_RESTRAINT = "VOLUME_DUAL_VARIABLE_RESTRAINT";
-	
+
 	/**
 	 * The key for the shift in discontinuous elements in BEM analysis.
 	 */
 	public static final String LAMBDA = "LAMBDA";
-	
+
 	/**
 	 * Returns the label of this Element.
 	 * 
@@ -210,6 +218,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 
 	/**
 	 * Return the bending shape of a shell element.
+	 * 
 	 * @return the shape function.
 	 */
 	public Shape getBendingShapeFunction() {
@@ -218,6 +227,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 
 	/**
 	 * Return the membrane shape of a shell element.
+	 * 
 	 * @return the shape function.
 	 */
 	public Shape getMembraneShapeFunction() {
@@ -284,10 +294,12 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	}
 
 	/**
-	 * Returns the Node in the specified position of the incidence of this Element.
+	 * Returns the Node in the specified position of the incidence of this
+	 * Element.
 	 * 
 	 * @param a The position of the desired Node in the incidence.
-	 * @return The Node in the specified position of the incidence of this Element.
+	 * @return The Node in the specified position of the incidence of this
+	 *         Element.
 	 */
 	public ElementNode getNode(int a) {
 		return (incidence.get(a));
@@ -325,12 +337,15 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 			incidence.add(a);
 		}
 	}
-	
-	/** Check if the given node is in one of this element ElementNodes.
+
+	/**
+	 * Check if the given node is in one of this element ElementNodes.
+	 * 
 	 * @param n A node.
-	 * @return If this element has it in one ElementNode or no. */
+	 * @return If this element has it in one ElementNode or no.
+	 */
 	public boolean containNode(Node n) {
-		for (int i = 0; i < this.getIncidence().size(); i++) {			
+		for (int i = 0; i < this.getIncidence().size(); i++) {
 			if (n.equals(this.getIncidence().get(i).getNode())) {
 				return true;
 			}
@@ -338,15 +353,18 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		return false;
 	}
 
-	/** Check in which location the given node is on this element ElementNodes.
+	/**
+	 * Check in which location the given node is on this element ElementNodes.
+	 * 
 	 * @param n A node.
-	 * @return The location in which the give node is. */
-	public int whichNode(Node n) {		
-		int iNodeLocId = 0;		
-		for (int i = 0; i < this.getIncidence().size(); i++) {			
+	 * @return The location in which the give node is.
+	 */
+	public int whichNode(Node n) {
+		int iNodeLocId = 0;
+		for (int i = 0; i < this.getIncidence().size(); i++) {
 			if (n.getPoint().equals(this.getNode(i).getPoint())) {
 				iNodeLocId = i;
-			}			
+			}
 		}
 		return iNodeLocId;
 	}
@@ -485,27 +503,33 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	}
 
 	/**
-	 * Returns the incremental form of matrix A of this Element in the global coords.
+	 * Returns the incremental form of matrix A of this Element in the global
+	 * coords.
 	 * 
-	 * @return The incremental form of matrix A of this Element in the global coords.
+	 * @return The incremental form of matrix A of this Element in the global
+	 *         coords.
 	 */
 	public IMatrix getIncrementalA() {
 		return this.problemDriver.getIncrementalA(this);
 	}
 
 	/**
-	 * Returns the incremental form of matrix B of this Element in the global coords.
+	 * Returns the incremental form of matrix B of this Element in the global
+	 * coords.
 	 * 
-	 * @return The incremental form of matrix B of this Element in the global coords.
+	 * @return The incremental form of matrix B of this Element in the global
+	 *         coords.
 	 */
 	public IMatrix getIncrementalB() {
 		return this.problemDriver.getIncrementalB(this);
 	}
 
 	/**
-	 * Returns the incremental form of matrix C of this Element in the global coords.
+	 * Returns the incremental form of matrix C of this Element in the global
+	 * coords.
 	 * 
-	 * @return The incremental form of matrix C of this Element in the global coords.
+	 * @return The incremental form of matrix C of this Element in the global
+	 *         coords.
 	 * @throws Exception An Exception can be thrown
 	 */
 	public IMatrix getIncrementalC() throws Exception {
@@ -546,16 +570,16 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 * @return The number of degrees of freedom.
 	 */
 	public int getNumberOfDegreesOfFreedom() {
-//		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
-//		int ndf = 0;
-//		while (nds.hasNext()) {
-//			Node node = (Node) nds.next();
-//			ndf += node.getNumberOfDegreesOfFreedom();
-//		}
-//		return ndf;
+		// ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+		// int ndf = 0;
+		// while (nds.hasNext()) {
+		// Node node = (Node) nds.next();
+		// ndf += node.getNumberOfDegreesOfFreedom();
+		// }
+		// return ndf;
 		return this.getAnalysisModel().getNumberOfDOF(this.getIncidence().size());
 	}
-	
+
 	/**
 	 * Return the number of enriched degrees of freedom of this Element.
 	 * 
@@ -725,10 +749,11 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	}
 
 	/**
-	 * Return the element integration coefficient. For frame elements returns the area of
-	 * transversal section.
+	 * Return the element integration coefficient. For frame elements returns
+	 * the area of transversal section.
 	 * 
-	 * @return thickness * (1 or 1/2) for plane elements and (1 or 1/6) for solid elements.<br>
+	 * @return thickness * (1 or 1/2) for plane elements and (1 or 1/6) for
+	 *         solid elements.<br>
 	 */
 	public abstract double getElmCoefficient();
 
@@ -767,8 +792,13 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		return null;
 	}
 
-	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach#computeNonLocalVariables(br.ufmg.dees.insane.util.linearAlgebra.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach#computeNonLocalVariables(br.ufmg.dees.insane.util.linearAlgebra.IVector,
+	 *      br.ufmg.dees.insane.analysisModel.AnalysisModel,
+	 *      br.ufmg.dees.insane.materialMedia.material.Material,
+	 *      java.util.HashMap, java.util.HashMap)
 	 * @param e vector
 	 * @param am am
 	 * @param mat mat
@@ -820,7 +850,8 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 * Return the Almansi Internal Variables in a provided point.
 	 * 
 	 * @param dg The Degeneration located in the point.
-	 * @return The IVector containing the Almansi Internal Variables in a provided point
+	 * @return The IVector containing the Almansi Internal Variables in a
+	 *         provided point
 	 */
 	public IVector getPointAlmansiInternalVariables(Degeneration dg) {
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
@@ -836,7 +867,8 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 * Return the Green Internal Variables in a provided point.
 	 * 
 	 * @param dg The Degeneration located in the point.
-	 * @return The IVector containing the Gree Internal Variables in a provided point
+	 * @return The IVector containing the Gree Internal Variables in a provided
+	 *         point
 	 */
 	public IVector getPointGreenInternalVariables(Degeneration dg) {
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
@@ -881,7 +913,8 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 * Return the Internal Variables in a provided point.
 	 * 
 	 * @param a The array containing the tree natural coordinates of the point.
-	 * @return iv The IVector containing the internal variables in a provided point
+	 * @return iv The IVector containing the internal variables in a provided
+	 *         point
 	 */
 	public IVector getPointInternalVariables(double[] a) {
 		IMatrix c = this.getCartesianNodalCoordsMatrix();
@@ -904,7 +937,8 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 * Return the Stresses in a provided point.
 	 * 
 	 * @param a The array containing the tree natural coordinates of point.
-	 * @return sigma The IVector containing the dual internal variables in a provided point
+	 * @return sigma The IVector containing the dual internal variables in a
+	 *         provided point
 	 * @throws Exception An Exception can be thrown
 	 */
 	public IVector getPointDualInternalVariables(double[] a) throws Exception {
@@ -912,8 +946,9 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	}
 
 	/**
-	 * Return the IMatrix containing the Internal Variables in all element nodes. This method places
-	 * all Internal Variables at each node in one column of output matrix.
+	 * Return the IMatrix containing the Internal Variables in all element
+	 * nodes. This method places all Internal Variables at each node in one
+	 * column of output matrix.
 	 * 
 	 * @return nodalInternalVar The Internal Variables in all element nodes.
 	 */
@@ -933,8 +968,9 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	}
 
 	/**
-	 * Return the IMatrix containing the Internal Variables in all element nodes. This method places
-	 * all Internal Variables at each node in one column of output matrix.
+	 * Return the IMatrix containing the Internal Variables in all element
+	 * nodes. This method places all Internal Variables at each node in one
+	 * column of output matrix.
 	 * 
 	 * @return nodalInternalVar The Internal Variables in all element nodes.
 	 * @throws Exception An Exception can be thrown
@@ -955,11 +991,12 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	}
 
 	/**
-	 * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This
-	 * method places all Extrapolated Internal Variables at each node in one column of output
-	 * matrix.
+	 * Return the IMatrix containing the Extrapolated Internal Variables in all
+	 * element nodes. This method places all Extrapolated Internal Variables at
+	 * each node in one column of output matrix.
 	 * 
-	 * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
+	 * @return nodalInternalVar The Extrapolated Internal Variables in all
+	 *         element nodes.
 	 */
 	public IMatrix getExtrapolatedNodalPointInternalVariables() {
 		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
@@ -983,11 +1020,12 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	}
 
 	/**
-	 * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This
-	 * method places all Extrapolated Internal Variables at each node in one column of output
-	 * matrix.
+	 * Return the IMatrix containing the Extrapolated Internal Variables in all
+	 * element nodes. This method places all Extrapolated Internal Variables at
+	 * each node in one column of output matrix.
 	 * 
-	 * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
+	 * @return nodalInternalVar The Extrapolated Internal Variables in all
+	 *         element nodes.
 	 * @throws Exception An Exception can be thrown
 	 */
 	public IMatrix getExtrapolatedNodalPointDualInternalVariables() throws Exception {
@@ -1011,13 +1049,14 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		}
 		return values;
 	}
-	
+
 	/**
-	 * Return the IMatrix containing the Extrapolated damage Variables in all element nodes. This
-	 * method places all Extrapolated damage Variables at each node in one column of output
-	 * matrix.
+	 * Return the IMatrix containing the Extrapolated damage Variables in all
+	 * element nodes. This method places all Extrapolated damage Variables at
+	 * each node in one column of output matrix.
 	 * 
-	 * @return nodalDamageVar The Extrapolated damage Variables in all element nodes.
+	 * @return nodalDamageVar The Extrapolated damage Variables in all element
+	 *         nodes.
 	 * @throws Exception An Exception can be thrown
 	 */
 	public IMatrix getExtrapolatedNodalPointDamageVariables() throws Exception {
@@ -1056,14 +1095,17 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 * Return the Internal Variables in a provided degeneration.
 	 * 
 	 * @param dg The degeneration.
-	 * @return The IVector containing the InternalVariables in a provided degeneration
+	 * @return The IVector containing the InternalVariables in a provided
+	 *         degeneration
 	 */
 	public IVector getDegenerationInternalVariables(Degeneration dg) {
 		return this.getPointInternalVariables(dg);
 	}
 
 	/**
-	 * Return the Internal Variables in a provided material point of a degeneration.
+	 * Return the Internal Variables in a provided material point of a
+	 * degeneration.
+	 * 
 	 * @param dg dg
 	 * @param mplabel label
 	 * @param mp mp
@@ -1074,24 +1116,26 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	}
 
 	/**
-	 * Return the Internal Variables in a provided material point of a degeneration.
+	 * Return the Internal Variables in a provided material point of a
+	 * degeneration.
 	 * 
 	 * @param dg The degeneration.
 	 * @param mplabel The material point label.
-	 * @return The IVector containing the InternalVariables in a provided material point of a
-	 *         degeneration.
+	 * @return The IVector containing the InternalVariables in a provided
+	 *         material point of a degeneration.
 	 */
 	public IVector getMPInternalVariables(Degeneration dg, String mplabel) {
 		return dg.getMPInternalVariables(mplabel, this.getDegenerationInternalVariables(dg));
 	}
 
 	/**
-	 * Return the Dual Internal Variables in a provided material point of a degeneration.
+	 * Return the Dual Internal Variables in a provided material point of a
+	 * degeneration.
 	 * 
 	 * @param dg The degeneration.
 	 * @param mplabel The material point label.
-	 * @return sigma The IVector containing the DualInternalVariables in a provided material point
-	 *         of a degeneration.
+	 * @return sigma The IVector containing the DualInternalVariables in a
+	 *         provided material point of a degeneration.
 	 * @throws Exception An Exception can be thrown
 	 */
 	public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
@@ -1099,7 +1143,9 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	}
 
 	/**
-	 * Return the Dual Internal Variables in a provided material point of a degeneration.
+	 * Return the Dual Internal Variables in a provided material point of a
+	 * degeneration.
+	 * 
 	 * @param dg dg
 	 * @param mpLabel label
 	 * @param mp mp
@@ -1184,11 +1230,10 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 			tangent.mul(cn);
 			double detOfTangent = tangent.determinantLU();
 			if (Math.abs(detOfTangent) < 1.0e-8) {
-				System.out.println("*** Warning @ getNaturalCoords(@Element # " + this.getLabel() + "): determinant of this matrix ("
-			+ tangent.getNumRow() + "x" + tangent.getNumCol() + ") = " + detOfTangent + " < 10^-8 at (" + aPoint.getX() + "," + aPoint.getY() + ")");
+				System.out.println("*** Warning @ getNaturalCoords(@Element # " + this.getLabel() + "): determinant of this matrix (" + tangent.getNumRow() + "x" + tangent.getNumCol() + ") = " + detOfTangent + " < 10^-8 at (" + aPoint.getX() + "," + aPoint.getY() + ")");
 			}
 			IMatrix inverseOfTangent = tangent.pseudoInverse();
-			
+
 			if (Math.abs(detOfTangent) <= tol) {
 				rstInc.zero();
 			} else {
@@ -1234,8 +1279,8 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	}
 
 	/**
-	 * Tells the element that the non-linear analysis iteration has ended. Then, the element makes
-	 * what he is supposed to do (default: does nothing).<br>
+	 * Tells the element that the non-linear analysis iteration has ended. Then,
+	 * the element makes what he is supposed to do (default: does nothing).<br>
 	 * Used in FrameElement non-linear analysis.
 	 */
 	public void setIterationEnd() {
@@ -1277,33 +1322,76 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 			node.setGlobalDOFIndexes(indexes);
 		}
 	}
-	
+
 	/**
-	 * Sets the problemDriver in the element according with global analysis model. In case of gfem analysis is necessary store the old shape and replance the real shape.
+	 * Sets the problemDriver in the element according with global analysis
+	 * model. In case of gfem analysis is necessary store the old shape and
+	 * replance the real shape.
 	 * <p>
 	 * Method must be called after the method init() of the element.
 	 * 
 	 */
 	public void setProblemDriver() {
-		if (this.problemDriver.getLabel().equals("GFemParametric") || this.problemDriver.getLabel().equals("GFEMPhysicallyNonLinear")) { //changing from simple shape to enriched shape
-			Shape oldShape = this.getShape(); //store the old shape
-			Shape newShape = new EnrichedShape(); //make the new shape (now the shape is enriched)
-			newShape.setOriginalShape(oldShape); //store the old shape into the enrichedShape (will be important to construct the shapeFuction)
-			this.shape = newShape; //now the shape is enriched too
+		if (this.problemDriver.getLabel().equals("GFemParametric") || this.problemDriver.getLabel().equals("GFEMPhysicallyNonLinear")) { // changing
+																																			// from
+																																			// simple
+																																			// shape
+																																			// to
+																																			// enriched
+																																			// shape
+			Shape oldShape = this.getShape(); // store the old shape
+			Shape newShape = new EnrichedShape(); // make the new shape (now the
+													// shape is enriched)
+			newShape.setOriginalShape(oldShape); // store the old shape into the
+													// enrichedShape (will be
+													// important to construct
+													// the shapeFuction)
+			this.shape = newShape; // now the shape is enriched too
 		}
 	}
 
 	/**
+	 * Returns the local stiffness.
+	 * 
+	 * @return localStifness
+	 */
+	public IMatrix getLocalStiffness() {
+		return this.problemDriver.getLocalC(this);
+	}
+
+	/**
+	 * Sets the element.
+	 * 
+	 * @param elm element
+	 */
+	public void setParametricElm(Element elm) {
+		// TODO Auto-generated method stub
+	}
+
+	/**
+	 * Gets the element. * @return null
+	 */
+	public Element getParametricElm() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/**
 	 * Checks if an given analysisModel is combinable with this element.
+	 * 
 	 * @param a The analysis model to be checked.
-	 * @return Returns true if the analysis model is combinable with this element.
+	 * @return Returns true if the analysis model is combinable with this
+	 *         element.
 	 */
 	public abstract boolean isCombinable(AnalysisModel a);
 
 	/**
-	 * Generates a list of the elements that combine with a given analysis model.
+	 * Generates a list of the elements that combine with a given analysis
+	 * model.
+	 * 
 	 * @param am The given analysis model
-	 * @return An array with the elements that combine with the given analysis model
+	 * @return An array with the elements that combine with the given analysis
+	 *         model
 	 */
 	public static ArrayList<Element> getCombinables(AnalysisModel am) {
 		ArrayList<Element> elementList = new ArrayList<Element>();
@@ -1319,6 +1407,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 
 	/**
 	 * Returns a list with all instanciable elements.
+	 * 
 	 * @return A list with all instanciable elements.
 	 */
 	public static ArrayList<Element> getInstanciables() {
@@ -1337,54 +1426,72 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 
 	/**
 	 * Creates a instance of Element according with its label.
+	 * 
 	 * @param s The string label of the Element to be created
 	 * @return A instance of Element according with its label
 	 */
 	public static Element createInstance(String s) {
-		ArrayList<Element> all = Element.getInstanciables();
-		for (int i = 0; i < all.size(); i++) {
-			Element e = all.get(i);
-			if (e.getLabel() != null && e.getLabel().equals(s.trim())) {
-				return e;
-			}
+		if (s.equals("ParametricElement.Quadrilateral")) {
+			return new Quadrilateral();
 		}
+		if (s.equals("ParametricElement.QuadrilateralCell")) {
+			return new QuadrilateralCell();
+		}
+		if (s.equals("ParametricElement.Triangular")) {
+			return new Triangular();
+		}
+		if (s.equals("ParametricElement.Hexahedral")) {
+			return new Hexahedral();
+		}
+		if (s.equals("ParametricElement.HexahedralCell")) {
+			return new HexahedralCell();
+		}
+		if (s.equals("ParametricElement.Tetrahedral")) {
+			return new Tetrahedral();
+		}
+		if (s.equals("ParametricElement.Bar")) {
+			return new Bar();
+		}
+		if (s.equals("ThinPlateElement")) {
+			return new ThinPlateElement();
+		}
+
+		if (s.equals("ParametricElement.Quadrilateral.FlatShell")) {
+			return new Quadrilateral();
+		}
+		if (s.equals("ParametricElement.Triangular.FlatShell")) {
+			return new Triangular();
+		}
+
+		if (s.equals("BemCell")) {
+			return new BemElement();
+		}
+		if (s.equals("BemElement")) {
+			return new BemElement();
+		}
+
+		if (s.equals("ParametricElement.XFEMElement.XFEMTriangular.XFEMElementT6")) {
+			return new XFEMElementT6();
+		}
+
 		return null;
 	}
 
-	/**
-	 * Returns the local stiffness.
-	 * @return localStifness
-	 */
-	public IMatrix getLocalStiffness() {
-		return this.problemDriver.getLocalC(this);
-	}
-
-	/**
-	 * Sets the element.
-	 * @param elm element
-	 */
-	public void setParametricElm(Element elm) {
-		// TODO Auto-generated method stub
-	}
-
-	/**
-	 * Gets the element.
-	 * * @return null
-	 */
-	public Element getParametricElm() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** MESHFREE */
 	
+	// *************************************************************************************************************************
+	// *************************************************************************************************************************
+	// *************************************************************************************************************************
+	// *************************************************************************************************************************
+	
+	/** MESHFREE */
+
 	// TODO To be decided where to implement cell's methods or use an interface
 	/** The Mesh Free Shape of this Cell. */
 	private MfreeShape mfShape;
 
 	/**
-	 * Cell's support domain, which is a list of all field nodes whose influence domains touch the
-	 * cell's interior or boundaries.
+	 * Cell's support domain, which is a list of all field nodes whose influence
+	 * domains touch the cell's interior or boundaries.
 	 */
 	private ArrayList<MfreeNode> sd;
 
@@ -1402,46 +1509,59 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 
 	/**
 	 * Finds this cell's support domain given an ArrayList of mesh free nodes.
+	 * 
 	 * @param domainNodes The ArrayList of MfreeNode of the problem domain.
 	 * @return An ArrayList containing this cell's support domain.
 	 */
 	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes) {
-		ArrayList<ElementNode> incidence = getIncidence();				// this cell's incidence
-		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();				// the set of nodes making the cell's support domain 
-		ListIterator<MfreeNode> nodes = domainNodes.listIterator();		// a node iterator
-		
-		// Asks each domain node whether it is inside the influence domain of cell's incidence nodes   
+		ArrayList<ElementNode> incidence = getIncidence(); // this cell's
+															// incidence
+		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes
+															// making the cell's
+															// support domain
+		ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node
+																	// iterator
+
+		// Asks each domain node whether it is inside the influence domain of
+		// cell's incidence nodes
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
 			for (int i = 0; i < incidence.size(); i++) {
 				if (node.isInside(incidence.get(i).getPoint())) {
-//				if (node.isInside(incidence.get(i).getPoint()) && !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0))) {
+					// if (node.isInside(incidence.get(i).getPoint()) &&
+					// !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)))
+					// {
 					sn.add(node);
 				}
 			}
 		}
-//		// Asks each incidence node whether it is inside the influence domain of cell's incidence nodes   
-//		for (int i = 0; i < incidence.size(); i++) {
-//			Iterator<MfreeNode> in = (((MfreeNode) incidence.get(i)).getSupportDomain()).iterator();
-//			while (nodes.hasNext()) {
-//				sn.add(nodes.next());
-//			}
-//		}
+		// // Asks each incidence node whether it is inside the influence domain
+		// of cell's incidence nodes
+		// for (int i = 0; i < incidence.size(); i++) {
+		// Iterator<MfreeNode> in = (((MfreeNode)
+		// incidence.get(i)).getSupportDomain()).iterator();
+		// while (nodes.hasNext()) {
+		// sn.add(nodes.next());
+		// }
+		// }
 
-		// Eventually, I should convert the TreeSet to an ArrayList since some methods
+		// Eventually, I should convert the TreeSet to an ArrayList since some
+		// methods
 		// expect such an object
-		// TODO Think about changing this decision by replacing these methods' signatures
+		// TODO Think about changing this decision by replacing these methods'
+		// signatures
 		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
 		Iterator<MfreeNode> nodeIterator = sn.iterator();
-//		int eqn = 0;
+		// int eqn = 0;
 		while (nodeIterator.hasNext()) {
 			MfreeNode node = nodeIterator.next();
 			// Number the equations of this node
-//			int nDOF = node.getNumberOfDegreesOfFreedom();
-//			for (int j = 0; j < nDOF; j++) {
-//					node.getNodeValues(MfreeNode.EQUATIONS).setPointValueAsInt(j, eqn);
-//					eqn++;
-//			}
+			// int nDOF = node.getNumberOfDegreesOfFreedom();
+			// for (int j = 0; j < nDOF; j++) {
+			// node.getNodeValues(MfreeNode.EQUATIONS).setPointValueAsInt(j,
+			// eqn);
+			// eqn++;
+			// }
 			dn.add(node);
 		}
 		return dn;
@@ -1449,22 +1569,30 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 
 	/**
 	 * Finds this cell's support domain given an ArrayList of mesh free nodes.
+	 * 
 	 * @param domainNodes The ArrayList of MfreeNode of the problem domain.
-	 * @param listOfSegments A list of segments defining an inner boundary. 
+	 * @param listOfSegments A list of segments defining an inner boundary.
 	 * @return An ArrayList containing this cell's support domain.
 	 */
 	public ArrayList<MfreeNode> findCellSupportDomain(ArrayList<MfreeNode> domainNodes, List<Segment> listOfSegments) {
-		ArrayList<ElementNode> incidence = getIncidence();				// this cell's incidence
-		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>();				// the set of nodes making the cell's support domain 
-		ListIterator<MfreeNode> nodes = domainNodes.listIterator();		// a node iterator
-		
-		// Asks each domain node whether it is inside the influence domain of cell's incidence nodes 
+		ArrayList<ElementNode> incidence = getIncidence(); // this cell's
+															// incidence
+		TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes
+															// making the cell's
+															// support domain
+		ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node
+																	// iterator
+
+		// Asks each domain node whether it is inside the influence domain of
+		// cell's incidence nodes
 		System.out.println("Element # " + this.getLabel());
 		while (nodes.hasNext()) {
 			MfreeNode node = nodes.next();
 			for (int i = 0; i < incidence.size(); i++) {
 				if (node.isInside(incidence.get(i).getPoint())) {
-//				if (node.isInside(incidence.get(i).getPoint()) && !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0))) {
+					// if (node.isInside(incidence.get(i).getPoint()) &&
+					// !(node.getNodeValues(MfreeNode.ACTIVE).getBooleanPointValue(0)))
+					// {
 					Segment sAB = new Segment(node.getPoint(), incidence.get(i).getPoint());
 					ListIterator<Segment> segments = listOfSegments.listIterator();
 					boolean intersects = false;
@@ -1472,51 +1600,59 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 						Segment seg = segments.next();
 						if (sAB.intersects(seg)) {
 							intersects = intersects || true;
-							System.out.println("Segment (" + node.getLabel() + "," + incidence.get(i).getLabel() + ") intercepts segment (["
-							+ seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() + "],["
-						    + seg.getSecondPoint().getX() + "," + seg.getSecondPoint().getY() + "])");							
+							System.out.println("Segment (" + node.getLabel() + "," + incidence.get(i).getLabel() + ") intercepts segment ([" + seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() + "],[" + seg.getSecondPoint().getX() + "," + seg.getSecondPoint().getY() + "])");
 						} else {
-//							System.out.println("Segment (" + node.getLabel() + "," + incidence.get(i).getLabel() + ") does not intercept segment ([" +
-//						seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() + "],["+
-//						seg.getSecondPoint().getX() + "," + seg.getSecondPoint().getY() + "])");
+							// System.out.println("Segment (" + node.getLabel()
+							// + "," + incidence.get(i).getLabel() +
+							// ") does not intercept segment ([" +
+							// seg.getFirstPoint().getX() + "," +
+							// seg.getFirstPoint().getY() + "],["+
+							// seg.getSecondPoint().getX() + "," +
+							// seg.getSecondPoint().getY() + "])");
 						}
 					}
 					if (!intersects) {
 						sn.add(node);
 					}
-//					sn.add(node);
+					// sn.add(node);
 				}
 			}
 		}
-//		// Asks each incidence node whether it is inside the influence domain of cell's incidence nodes   
-//		for (int i = 0; i < incidence.size(); i++) {
-//			Iterator<MfreeNode> in = (((MfreeNode) incidence.get(i)).getSupportDomain()).iterator();
-//			while (nodes.hasNext()) {
-//				sn.add(nodes.next());
-//			}
-//		}
+		// // Asks each incidence node whether it is inside the influence domain
+		// of cell's incidence nodes
+		// for (int i = 0; i < incidence.size(); i++) {
+		// Iterator<MfreeNode> in = (((MfreeNode)
+		// incidence.get(i)).getSupportDomain()).iterator();
+		// while (nodes.hasNext()) {
+		// sn.add(nodes.next());
+		// }
+		// }
 
-		// Eventually, I should convert the TreeSet to an ArrayList since some methods
+		// Eventually, I should convert the TreeSet to an ArrayList since some
+		// methods
 		// expect such an object
-		// TODO Think about changing this decision by replacing these methods' signatures
+		// TODO Think about changing this decision by replacing these methods'
+		// signatures
 		ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
 		Iterator<MfreeNode> nodeIterator = sn.iterator();
-//		int eqn = 0;
+		// int eqn = 0;
 		while (nodeIterator.hasNext()) {
 			MfreeNode node = nodeIterator.next();
 			// Number the equations of this node
-//			int nDOF = node.getNumberOfDegreesOfFreedom();
-//			for (int j = 0; j < nDOF; j++) {
-//					node.getNodeValues(MfreeNode.EQUATIONS).setPointValueAsInt(j, eqn);
-//					eqn++;
-//			}
+			// int nDOF = node.getNumberOfDegreesOfFreedom();
+			// for (int j = 0; j < nDOF; j++) {
+			// node.getNodeValues(MfreeNode.EQUATIONS).setPointValueAsInt(j,
+			// eqn);
+			// eqn++;
+			// }
 			dn.add(node);
 		}
 		return dn;
 	}
-	
+
 	/**
 	 * Finds this cell's support domain given a TreeSet of mesh free nodes.
+	 * 
 	 * @param domainNodes The TreeSet of MfreeNode of the problem domain.
 	 * @return A TreeSet containing this cell's support domain.
 	 */
@@ -1526,17 +1662,22 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 
 	/**
 	 * Finds a point's support domain given an ArrayList of mesh free nodes.
-	 * @param x The Cartesian Coordinates of the point of interest, i.e., a degeneration.
-	 * @param cellSupportNodes The ArrayList of mesh free nodes comprising the support domain of a
-	 *        cell.
+	 * 
+	 * @param x The Cartesian Coordinates of the point of interest, i.e., a
+	 *        degeneration.
+	 * @param cellSupportNodes The ArrayList of mesh free nodes comprising the
+	 *        support domain of a cell.
 	 * @return An ArrayList of mesh free nodes forming its support domain.
 	 */
 	public ArrayList<MfreeNode> findPointSupportDomain(IPoint3d x, ArrayList<MfreeNode> cellSupportNodes) {
-		// TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes making the cell's
+		// TreeSet<MfreeNode> sn = new TreeSet<MfreeNode>(); // the set of nodes
+		// making the cell's
 		// support domain
-		// ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node iterator
+		// ListIterator<MfreeNode> nodes = domainNodes.listIterator(); // a node
+		// iterator
 		//
-		// // Asks whether point x is inside the influence domain of each node given in domainNodes
+		// // Asks whether point x is inside the influence domain of each node
+		// given in domainNodes
 		// while (nodes.hasNext()) {
 		// MfreeNode node = nodes.next();
 		// if (node.isInside(x)) {
@@ -1544,9 +1685,11 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		// }
 		// }
 		//
-		// // Eventually, I should convert the TreeSet to an ArrayList since some methods
+		// // Eventually, I should convert the TreeSet to an ArrayList since
+		// some methods
 		// // expect such an object
-		// // TODO Think about changing this decision by replacing these methods' signatures
+		// // TODO Think about changing this decision by replacing these
+		// methods' signatures
 		// ArrayList<MfreeNode> dn = new ArrayList<MfreeNode>(sn.size());
 		// Iterator<MfreeNode> nodeIterator = sn.iterator();
 		// while (nodeIterator.hasNext()) {
@@ -1559,8 +1702,11 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 
 	/**
 	 * Finds a point's support domain given a set of mesh free nodes.
-	 * @param x The Cartesian Coordinates of the point of interest, i.e., a degeneration.
-	 * @param cellSupportNodes The set of mesh free nodes comprising the support domain of a cell.
+	 * 
+	 * @param x The Cartesian Coordinates of the point of interest, i.e., a
+	 *        degeneration.
+	 * @param cellSupportNodes The set of mesh free nodes comprising the support
+	 *        domain of a cell.
 	 * @return A set of mesh free nodes forming its support domain.
 	 */
 	public TreeSet<MfreeNode> findPointSupportDomain(IPoint3d x, TreeSet<MfreeNode> cellSupportNodes) {
@@ -1569,6 +1715,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 
 	/**
 	 * Finds this cell's local number of equations.
+	 * 
 	 * @return This cell's local number of equations.
 	 */
 	public int[] getCellLocalEquationsNumber() {
@@ -1581,7 +1728,8 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		// int nDOF = node.getNumberOfDegreesOfFreedom();
 		// for (int i = 0; i < nDOF; i++) {
 		// neq++;
-		// if (node.getNodeValues(MfreeNode.EQUATIONS).getIntPointValue(0) == 0) {
+		// if (node.getNodeValues(MfreeNode.EQUATIONS).getIntPointValue(0) == 0)
+		// {
 		//
 		// }
 		// }
@@ -1594,6 +1742,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 
 	/**
 	 * Gets cell's support domain.
+	 * 
 	 * @return This cell's support domain.
 	 */
 	public ArrayList<MfreeNode> getSupportDomain() {
@@ -1602,8 +1751,9 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	}
 
 	/**
-	 * Sets cell's support domain, which is comprised of all field nodes whose influence domains
-	 * touch the cell's interior or boundaries.
+	 * Sets cell's support domain, which is comprised of all field nodes whose
+	 * influence domains touch the cell's interior or boundaries.
+	 * 
 	 * @param nodes The nodes.
 	 */
 	// public void setSupportDomain(TreeSet<MfreeNode> nodes) {
@@ -1613,15 +1763,15 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	}
 
 	/** {@inheritDoc} */
-	public int compareTo(Element x) { //throws ClassCastException {
-		//		public int compareTo(Object x) throws ClassCastException {
-		//		return this.getLabel().compareTo(((MfreeNode) x).getLabel());
+	public int compareTo(Element x) { // throws ClassCastException {
+		// public int compareTo(Object x) throws ClassCastException {
+		// return this.getLabel().compareTo(((MfreeNode) x).getLabel());
 		// TODO Should explore better ways to compare two nodes
-//		if (!(x instanceof MfreeNode)) {
-//			throw new ClassCastException("A Mesh Free Node object expected.");
-//		}
+		// if (!(x instanceof MfreeNode)) {
+		// throw new ClassCastException("A Mesh Free Node object expected.");
+		// }
 		return this.getLabel().compareToIgnoreCase(x.getLabel());
-//		return this.hashCode() - x.hashCode();
+		// return this.hashCode() - x.hashCode();
 	}
 
 }

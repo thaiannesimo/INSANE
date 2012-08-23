@@ -30,15 +30,16 @@ import br.ufmg.dees.insane.commons.dialogs.DrawMultilineDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. 
- *  
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 03 dez 2008
  */
 public class DrawMultilineKeyboardCommand implements Command {
 
 	private InternalInterface parent;
-	boolean hasFaces;
+	private boolean hasFaces;
 
 	/**
 	 * @param parent the parent internal interface
@@ -46,11 +47,11 @@ public class DrawMultilineKeyboardCommand implements Command {
 	 */
 	public DrawMultilineKeyboardCommand(InternalInterface parent, boolean hasFaces) {
 		this.parent = parent;
-		this.hasFaces = hasFaces;	
+		this.hasFaces = hasFaces;
 	}
 
 	/**
-	 * 	The execute method.
+	 * The execute method.
 	 */
 	public void execute() {
 		DrawMultilineDialog dlg = new DrawMultilineDialog(parent, false, hasFaces);
@@ -61,7 +62,7 @@ public class DrawMultilineKeyboardCommand implements Command {
 	 * Impossible to undo - not implemented.
 	 */
 	public void undo() {
-		
+
 	}
 
 	/**

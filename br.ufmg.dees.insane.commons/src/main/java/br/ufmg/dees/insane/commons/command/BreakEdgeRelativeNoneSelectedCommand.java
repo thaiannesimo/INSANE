@@ -81,8 +81,10 @@ public class BreakEdgeRelativeNoneSelectedCommand implements Command {
 		
 	}
 
+    /**
+     * The execute method of the Command design pattern.
+     */
 	public void execute() {
-		// TODO Auto-generated method stub
 		
 	}
 	

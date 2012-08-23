@@ -285,14 +285,14 @@ public class PlaneStrain extends Plane implements Serializable {
 	@Override
 	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
 
-		// [ l1 m1 n1 ] eigenvector 1
+		//                [ l1 m1 n1 ] eigenvector 1
 		// eigenVectors = [ l2 m2 n2 ] eigenvector 2
-		// [ l3 m3 n3 ] eigenvector 3
+		//                [ l3 m3 n3 ] eigenvector 3
 
-		// transfomation = [ l1*l1 m1*m1 l1*m1 n1*n1 ]
-		// [ l2*l2 m2*m2 l2*m2 n2*n2 ]
-		// [ 2*l1*l2 2*m1*m2 l1*m2+l2*m1 2*n1*n2 ]
-		// [ l3*l3 m3*m3 l3*m3 n3*n3 ]
+		// transfomation =  [   l1*l1		m1*m1		   l1*m1			n1*n1 ]
+		// 					[   l2*l2		m2*m2		   l2*m2			n2*n2 ]
+		// 					[ 2*l1*l2	  2*m1*m2		l1*m2+l2*m1		  2*n1*n2 ]
+		// 				    [   l3*l3		m3*m3		   l3*m3			n3*n3 ]
 
 		IMatrix te = new IMatrix(4, 4);
 		te.setElement(0, 0, eigenVectors.getElement(0, 0) * eigenVectors.getElement(0, 0));
@@ -684,6 +684,7 @@ public class PlaneStrain extends Plane implements Serializable {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		// EPSILONxx, EPSILONyy, GAMMAxy, EPSILONzz
+		//String[] dLabels = { "Epsilon_XX", "Epsilon_YY", "Gamma_XY", "Epsilon_ZZ" };
 		String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b3xy", "\u03b5zz" };
 		return dLabels;
 	}
@@ -692,6 +693,7 @@ public class PlaneStrain extends Plane implements Serializable {
 	@Override
 	public String[] getDualInternalVariablesLabels() {
 		// SIGMAxx, SIGMAyy, TAUxy, SIGMAzz
+		//String[] dLabels = { "Sigma_XX", "Sigma_YY", "Tau_XY", "Sigma_ZZ" };
 		String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c4xy", "\u03c3zz" };
 		return dLabels;
 	}

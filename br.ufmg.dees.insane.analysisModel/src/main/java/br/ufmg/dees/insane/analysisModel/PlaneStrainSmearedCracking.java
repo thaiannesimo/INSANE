@@ -449,6 +449,7 @@ public class PlaneStrainSmearedCracking extends Plane implements Serializable {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		// EPSILONxx, EPSILONyy, GAMMAxy, EPSILONzz
+		//String[] dLabels = { "Epsilon_XX", "Epsilon_YY", "Gamma_XY"};
 		String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b3xy"};
 		return dLabels;
 	}
@@ -457,6 +458,7 @@ public class PlaneStrainSmearedCracking extends Plane implements Serializable {
 	@Override
 	public String[] getDualInternalVariablesLabels() {
 		// SIGMAxx, SIGMAyy, TAUxy, SIGMAzz
+		//String[] dLabels = { "Sigma_XX", "Sigma_YY", "Tau_XY"};
 		String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c4xy" };
 		return dLabels;
 	}

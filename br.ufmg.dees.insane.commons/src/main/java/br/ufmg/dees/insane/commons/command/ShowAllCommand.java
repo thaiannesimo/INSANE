@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 
 /**
  * Command that makes every thing visible.
@@ -75,7 +74,6 @@ public class ShowAllCommand implements Command {
 	/** {@inheritDoc} */
 	public void undo() {
 		// TODO Auto-generated method stub
-
 	}
 
 }

@@ -30,12 +30,12 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * DrawBuildedUpGridDialog - Dialog to create a Grid
+ * DrawBuildedUpGridDialog - Dialog to create a Grid.
  * @author Silveira, Marco Tulio
  * @since 15 February 2011
  */
 
-public class DrawBuildedUpGridCommand implements Command{
+public class DrawBuildedUpGridCommand implements Command {
 
 
 	private InternalInterface intFrame;
@@ -64,7 +64,7 @@ public class DrawBuildedUpGridCommand implements Command{
 	 * 	The execute method.
 	 */
 	public void execute() {
-		if (!owner){
+		if (!owner) {
 			this.dlg = new DrawBuildedUpGridDialog(intFrame, false);
 		} else {
 			this.dlg = new DrawBuildedUpGridDialog(frame, false);
@@ -84,6 +84,9 @@ public class DrawBuildedUpGridCommand implements Command{
 	public void redo() {
 	}
 
+	/**
+	 * @return dlg.
+	 */
 	public DrawBuildedUpGridDialog getDlg() {
 		return dlg;
 	}

@@ -347,6 +347,7 @@ public class Axisymmetric extends Plane implements Serializable {
 	@Override
 	public String[] getDualInternalVariablesLabels() {
 		// Sigma_rr, Sigma_yy, Sigma_theta_theta, Sigma_ry
+		//String[] dLabels = { "Sigma_rr", "Sigma_yy", "Sigma_theta_theta", "Sigma_ry" };
 		String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c3\u03b8\u03b8", "\u03c3xy" };
 		return dLabels;
 	}
@@ -355,6 +356,7 @@ public class Axisymmetric extends Plane implements Serializable {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		// Epsilon_rr, Epsilon_yy, Epsilon_theta_theta, 2*Epsilon_ry
+		//String[] dLabels = { "Epsilon_rr", "Epsilon_yy", "Epsilon_theta_theta", "2*Epsilon_ry" };
 		String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b5\u03b8\u03b8", "2\u03b5xy" };
 		return dLabels;
 	}

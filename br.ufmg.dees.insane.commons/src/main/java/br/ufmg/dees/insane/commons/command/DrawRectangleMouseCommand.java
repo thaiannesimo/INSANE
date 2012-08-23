@@ -43,23 +43,25 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A command to add rectangles using the mouse.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 16 jan 2009
  */
 public class DrawRectangleMouseCommand implements Command {
 
-	private InternalInterface			intFrame;
-	private ControllerJOGL				controller;
-	private DrawingAreaJOGL				da;
-	private HalfEdgeDataStructure		dataStructure;
-	private ResourceBundle				bundle;
-	private IPoint3d 					point;
-	private Vertex						v1;
-	private Vertex						v2;
-	private int							clicks = 0;
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	private DrawingAreaJOGL da;
+	private HalfEdgeDataStructure dataStructure;
+	private ResourceBundle bundle;
+	private IPoint3d point;
+	private Vertex v1;
+	private Vertex v2;
+	private int clicks = 0;
 
 	/**
 	 * Default constructor.
+	 * 
 	 * @param parent The InternalInterface
 	 */
 	public DrawRectangleMouseCommand(InternalInterface parent) {
@@ -88,12 +90,12 @@ public class DrawRectangleMouseCommand implements Command {
 	}
 
 	/**
-	 * Gets a point of the view and verify if it's a vertex.
-	 * If it's not, it makes a new vertex with the point's coordinates.
+	 * Gets a point of the view and verify if it's a vertex. If it's not, it
+	 * makes a new vertex with the point's coordinates.
 	 */
 	private void getVertex() {
 		point = da.getWorldPoint();
-		//if Z is locked, get its value;
+		// if Z is locked, get its value;
 		if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 			point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 		}
@@ -103,11 +105,11 @@ public class DrawRectangleMouseCommand implements Command {
 
 			boolean aux = false;
 			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
-				if(!controller.getSelectedVerticesList().get(i).isCtrlVertex()){
-					if(clicks == 1) {
+				if (!controller.getSelectedVerticesList().get(i).isCtrlVertex()) {
+					if (clicks == 1) {
 						v1 = controller.getSelectedVerticesList().get(i);
 						aux = true;
-					} else if(clicks == 2) {
+					} else if (clicks == 2) {
 						v2 = controller.getSelectedVerticesList().get(i);
 						aux = true;
 					}
@@ -118,9 +120,9 @@ public class DrawRectangleMouseCommand implements Command {
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
 
-				if(clicks == 1) {
+				if (clicks == 1) {
 					v1 = dataStructure.getVerticesList().getLast();
-				} else if(clicks == 2) {
+				} else if (clicks == 2) {
 					v2 = dataStructure.getVerticesList().getLast();
 				}
 			}
@@ -131,7 +133,7 @@ public class DrawRectangleMouseCommand implements Command {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 				opMVFS.addVertex(point);
 
-				if(clicks == 1) {
+				if (clicks == 1) {
 					v1 = dataStructure.getVerticesList().getLast();
 				} else {
 					v2 = dataStructure.getVerticesList().getLast();
@@ -144,12 +146,12 @@ public class DrawRectangleMouseCommand implements Command {
 				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
 						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
-					}	
+					}
 				}
 
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
-				if(clicks == 1) {
+				if (clicks == 1) {
 					v1 = dataStructure.getVerticesList().getLast();
 				} else {
 					v2 = dataStructure.getVerticesList().getLast();
@@ -201,7 +203,7 @@ public class DrawRectangleMouseCommand implements Command {
 
 		vList.add(v1);
 
-		IPoint3d p1 = new IPoint3d(v2.getCoords().getX(), v1.getCoords().getY(), v1.getCoords().getZ()); 
+		IPoint3d p1 = new IPoint3d(v2.getCoords().getX(), v1.getCoords().getY(), v1.getCoords().getZ());
 		if (dataStructure.verifyVertex(p1)) {
 			opMV.addVertex(p1);
 			vList.add(dataStructure.getVerticesList().getLast());
@@ -217,7 +219,7 @@ public class DrawRectangleMouseCommand implements Command {
 
 		vList.add(v2);
 
-		IPoint3d p2 = new IPoint3d(v1.getCoords().getX(), v2.getCoords().getY(), v2.getCoords().getZ()); 
+		IPoint3d p2 = new IPoint3d(v1.getCoords().getX(), v2.getCoords().getY(), v2.getCoords().getZ());
 		if (dataStructure.verifyVertex(p2)) {
 			opMV.addVertex(p2);
 			vList.add(dataStructure.getVerticesList().getLast());
@@ -239,13 +241,14 @@ public class DrawRectangleMouseCommand implements Command {
 		v1 = new Vertex();
 		v1 = new Vertex();
 		clicks = 0;
-		point = new IPoint3d(); 
+		point = new IPoint3d();
 	}
 
 	/**
-	 * Returns the vertex. If there is only control vertex, null is returned. 
+	 * Returns the vertex. If there is only control vertex, null is returned.
+	 * 
 	 * @param p3dn the vertex coordinates
-	 * @param v2 the vertex 2 
+	 * @return vertex.
 	 */
 	public Vertex getVertex(IPoint3d p3dn) {
 		double tolerance = 0.0000001;

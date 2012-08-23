@@ -31,18 +31,20 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 
 /**
  * Command which prepares the Interface to receive data to add lines.
+ * 
  * @author Silveira, Marco Túlio
  * @since december 2010
  * @version 21/12/2010
  */
 
-public class SetMoveWheelCommandJOGL implements Command{
+public class SetMoveWheelCommandJOGL implements Command {
 
 	private InternalInterface intFrame;
 	private DrawingAreaJOGL da;
 
 	/**
 	 * This constructor receives a desktop.
+	 * 
 	 * @param parent The parent InternalInterface
 	 */
 	public SetMoveWheelCommandJOGL(InternalInterface parent) {
@@ -55,22 +57,20 @@ public class SetMoveWheelCommandJOGL implements Command{
 	 * Prepares the Interface to receive data to add lines.
 	 */
 	public void execute() {
-		
-		
-		//Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenCursor.gif"));
+
+		// Image img =
+		// Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenCursor.gif"));
 		try {
-			//da.setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+			// da.setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img,
+			// new Point(0, 0), new String()));
 		} catch (IndexOutOfBoundsException obe) {
 			System.out.println(obe.toString());
 		}
-		//da.removeAllCommands();
-		//da.setWheelMousePressedCommand(new PanCursorCommand(intFrame));
+		// da.removeAllCommands();
+		// da.setWheelMousePressedCommand(new PanCursorCommand(intFrame));
 		da.setMouseWheelDraggedCmd(new MoveMouseCommand(intFrame));
 		da.setMouseWheelReleasedCmd(new SetMoveWheelCommandJOGL(intFrame));
 
-		
-		
-		
 	}
 
 	/** Impossible to undo - not implemented. */

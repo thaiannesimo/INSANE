@@ -30,15 +30,14 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 
 /**
  * A command to add multilines.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 18 dez 2008
  */
 public class DrawMultilineCommand implements Command {
 
-	private InternalInterface	intFrame;
+	private InternalInterface intFrame;
 	boolean hasFaces;
-
-// *****************************************************************************
 
 	/** This constructor default. */
 	public DrawMultilineCommand() {
@@ -47,6 +46,7 @@ public class DrawMultilineCommand implements Command {
 	/**
 	 * 
 	 * Default constructor.
+	 * 
 	 * @param parent The InternalInterfaceGeo
 	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
@@ -55,7 +55,7 @@ public class DrawMultilineCommand implements Command {
 		this.hasFaces = hasFaces;
 	}
 
-// ***************************************************************************
+	// ***************************************************************************
 
 	/**
 	 * The execute method.<br>
@@ -76,18 +76,18 @@ public class DrawMultilineCommand implements Command {
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setMovedCommand(new DoesNothingCommand());
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** Impossible to undo - not implemented. */
 	public void undo() {
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** Impossible to redo - not implemented. */
 	public void redo() {
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 } // end of this class

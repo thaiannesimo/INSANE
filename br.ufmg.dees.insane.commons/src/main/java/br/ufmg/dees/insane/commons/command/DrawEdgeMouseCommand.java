@@ -42,23 +42,25 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A command to add edges using the mouse.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 18 dez 2008
  */
 public class DrawEdgeMouseCommand implements Command {
 
-	private InternalInterface			intFrame;
-	private ControllerJOGL				controller;
-	private DrawingAreaJOGL				da;
-	private HalfEdgeDataStructure		dataStructure;
-	private ResourceBundle				bundle;
-	private IPoint3d 					point;
-	private Vertex						v1;
-	private Vertex						v2;
-	private int							clicks = 0;
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	private DrawingAreaJOGL da;
+	private HalfEdgeDataStructure dataStructure;
+	private ResourceBundle bundle;
+	private IPoint3d point;
+	private Vertex v1;
+	private Vertex v2;
+	private int clicks = 0;
 
 	/**
 	 * Default constructor.
+	 * 
 	 * @param parent The InternalInterface
 	 */
 	public DrawEdgeMouseCommand(InternalInterface parent) {
@@ -93,12 +95,12 @@ public class DrawEdgeMouseCommand implements Command {
 	}
 
 	/**
-	 * Gets a point of the view and verify if it's a vertex.
-	 * If it's not, it makes a new vertex with the point's coordinates.
+	 * Gets a point of the view and verify if it's a vertex. If it's not, it
+	 * makes a new vertex with the point's coordinates.
 	 */
 	private void getVertex() {
 		point = new IPoint3d(da.getWorldPoint());
-		//if Z is locked, get its value;
+		// if Z is locked, get its value;
 		if (((IViewJOGL) controller.getView()).getViewStateJOGL().isZLocked()) {
 			point.setZ(((IViewJOGL) controller.getView()).getViewStateJOGL().getZ());
 		}
@@ -108,8 +110,8 @@ public class DrawEdgeMouseCommand implements Command {
 
 			boolean aux = false;
 			for (int i = 0; i < controller.getSelectedVerticesList().size(); i++) {
-				if(!controller.getSelectedVerticesList().get(i).isCtrlVertex()){
-					if(clicks == 1) {
+				if (!controller.getSelectedVerticesList().get(i).isCtrlVertex()) {
+					if (clicks == 1) {
 						v1 = controller.getSelectedVerticesList().get(i);
 						aux = true;
 					} else {
@@ -123,7 +125,7 @@ public class DrawEdgeMouseCommand implements Command {
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
 
-				if(clicks == 1) {
+				if (clicks == 1) {
 					v1 = dataStructure.getVerticesList().getLast();
 				} else {
 					v2 = dataStructure.getVerticesList().getLast();
@@ -136,7 +138,7 @@ public class DrawEdgeMouseCommand implements Command {
 				EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 				opMVFS.addVertex(point);
 
-				if(clicks == 1) {
+				if (clicks == 1) {
 					v1 = dataStructure.getVerticesList().getLast();
 				} else {
 					v2 = dataStructure.getVerticesList().getLast();
@@ -149,12 +151,12 @@ public class DrawEdgeMouseCommand implements Command {
 				if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 					if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
 						dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
-					}	
+					}
 				}
 
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				opMV.addVertex(point);
-				if(clicks == 1) {
+				if (clicks == 1) {
 					v1 = dataStructure.getVerticesList().getLast();
 				} else {
 					v2 = dataStructure.getVerticesList().getLast();

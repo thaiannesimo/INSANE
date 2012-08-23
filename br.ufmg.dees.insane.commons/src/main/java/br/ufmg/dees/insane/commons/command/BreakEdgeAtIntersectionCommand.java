@@ -225,20 +225,12 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 
 		if (Math.abs(vec1.dot(vec2)) != (vec1.norm() * vec2.norm())) {
 			IPoint3d p = getIntersection(e1, e2);
-			if (((p.getX() <= getMax(e1.getVStart().getCoords().getX(), e1.getVEnd().getCoords().getX())) &
-					p.getX() >= getMin(e1.getVStart().getCoords().getX(), e1.getVEnd().getCoords().getX())) &
-					((p.getY() <= getMax(e1.getVStart().getCoords().getY(), e1.getVEnd().getCoords().getY())) &
-							p.getY() >= getMin(e1.getVStart().getCoords().getY(), e1.getVEnd().getCoords().getY())) &
-							((p.getZ() <= getMax(e1.getVStart().getCoords().getZ(), e1.getVEnd().getCoords().getZ())) &
-									p.getZ() >= getMin(e1.getVStart().getCoords().getZ(), e1.getVEnd().getCoords().getZ()))) { 
-				if (((p.getX() <= getMax(e2.getVStart().getCoords().getX(), e2.getVEnd().getCoords().getX())) &
-						p.getX() >= getMin(e2.getVStart().getCoords().getX(), e2.getVEnd().getCoords().getX())) &
-						((p.getY() <= getMax(e2.getVStart().getCoords().getY(), e2.getVEnd().getCoords().getY())) &
-								p.getY() >= getMin(e2.getVStart().getCoords().getY(), e2.getVEnd().getCoords().getY())) &
-								((p.getZ() <= getMax(e2.getVStart().getCoords().getZ(), e2.getVEnd().getCoords().getZ())) &
-										p.getZ() >= getMin(e2.getVStart().getCoords().getZ(), e2.getVEnd().getCoords().getZ()))) { 
+			if (((p.getX() <= getMax(e1.getVStart().getCoords().getX(), e1.getVEnd().getCoords().getX())) & p.getX() >= getMin(e1.getVStart().getCoords().getX(), e1.getVEnd().getCoords().getX())) & ((p.getY() <= getMax(e1.getVStart().getCoords().getY(), e1.getVEnd().getCoords().getY())) & p.getY() >= getMin(e1.getVStart().getCoords().getY(), e1.getVEnd().getCoords().getY()))
+					& ((p.getZ() <= getMax(e1.getVStart().getCoords().getZ(), e1.getVEnd().getCoords().getZ())) & p.getZ() >= getMin(e1.getVStart().getCoords().getZ(), e1.getVEnd().getCoords().getZ()))) {
+				if (((p.getX() <= getMax(e2.getVStart().getCoords().getX(), e2.getVEnd().getCoords().getX())) & p.getX() >= getMin(e2.getVStart().getCoords().getX(), e2.getVEnd().getCoords().getX())) & ((p.getY() <= getMax(e2.getVStart().getCoords().getY(), e2.getVEnd().getCoords().getY())) & p.getY() >= getMin(e2.getVStart().getCoords().getY(), e2.getVEnd().getCoords().getY()))
+						& ((p.getZ() <= getMax(e2.getVStart().getCoords().getZ(), e2.getVEnd().getCoords().getZ())) & p.getZ() >= getMin(e2.getVStart().getCoords().getZ(), e2.getVEnd().getCoords().getZ()))) {
 					control = true;
-				}				
+				}
 			}
 		}
 
@@ -246,7 +238,12 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 	}
 
 
-	public Double getMax (double n1, double n2) {
+	/**
+	 * @param n1 n1
+	 * @param n2 n2
+	 * @return max
+	 */
+	public Double getMax(double n1, double n2) {
 		double max = 0;
 		if (n1 > n2) {
 			max = n1;
@@ -256,7 +253,12 @@ public class BreakEdgeAtIntersectionCommand implements Command {
 		return max;
 	}
 
-	public Double getMin (double n1, double n2) {
+	/**
+	 * @param n1 n1 
+	 * @param n2 n2
+	 * @return min
+	 */
+	public Double getMin(double n1, double n2) {
 		double min = 0;
 		if (n1 < n2) {
 			min = n1;

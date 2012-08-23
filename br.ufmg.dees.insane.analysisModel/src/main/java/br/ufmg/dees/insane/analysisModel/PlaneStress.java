@@ -509,6 +509,7 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		//EPSILONxx, EPSILONyy, GAMMAxy
+		//String[] dLabels = {"Epsilon_XX", "Epsilon_YY", "Gamma_XY"};
 		String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b3xy"};
 		return dLabels;
 	}
@@ -517,10 +518,11 @@ public class PlaneStress extends Plane implements Serializable {
 	@Override
 	public String[] getDualInternalVariablesLabels() {
 		//SIGMAxx, SIGMAyy, TAUxy
+		//String[] dLabels = {"Sigma_XX", "Sigma_YY", "Tau_XY"};
 		String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c4xy"};
 		return dLabels;
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {

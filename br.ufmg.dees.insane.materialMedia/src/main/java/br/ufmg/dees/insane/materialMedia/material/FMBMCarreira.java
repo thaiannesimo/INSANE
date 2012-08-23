@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
+
 /** 
  * A class representing FMBMCarreira.
  * @author Samuel silva Penna
@@ -135,7 +137,7 @@ public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Dam
 		if (e11 > 0.0) {
 			x = (ft * (kt * kt) * Math.pow(e11 / et, kt - 1.0)) / (e0 * (et * et) * Math.pow(kt - 1.0 + Math.pow((e11) / et, kt), 2));
 		}
-		// Compressão
+		// Compressï¿½o
 		if (e11 < 0) {
 			x = (fc * (kc * kc) * Math.pow(((-e11) / ec), kc - 1.0)) / (e0 * (ec * ec) * Math.pow(kc - 1.0 + Math.pow((-e11) / ec, kc), 2));
 		}
@@ -218,7 +220,7 @@ public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Dam
 
 		double x = 0;
 		
-		// Tração
+		// Traï¿½ï¿½o
 		if (e11 > 0) {
 			x = 1.0 - (1.0 / (e0 * (e11))) * ((ft * kt * (e11 / et)) / (kt - 1.0 + Math.pow(e11 / et, kt)));
 		}
@@ -227,7 +229,7 @@ public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Dam
 			x = 0.0;
 		}
 
-		// Compressão
+		// Compressï¿½o
 		if (e11 < 0.0) {
 			x = 1.0 - (1.0 / (e0 * (-e11))) * ((fc * kc * ((-e11) / ec)) / (kc - 1.0 + Math.pow((-e11) / ec, kc)));
 		}

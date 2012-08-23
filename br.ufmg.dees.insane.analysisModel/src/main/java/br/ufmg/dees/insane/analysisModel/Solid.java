@@ -404,6 +404,8 @@ public class Solid extends AnalysisModel implements Serializable {
 	@Override
 	public String[] getDualInternalVariablesLabels() {
 		// "sigmaXX", "sigmaYY", "sigmaZZ", "tauXY", "tauXZ", "tauYZ"
+		//String[] dLabels = {"Stress_XX", "Stress_YY", "Stress_ZZ", "Stress_XY", "Stress_XZ", "Stress_YZ"};
+		//String[] dLabels = {"Sigma_XX", "Sigma_YY", "Sigma_ZZ", "Tau_XY", "Tau_XZ", "Tau_YZ"};
 		String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c3zz", "\u03c3xy", "\u03c3xz", "\u03c3yz"};
 		return dLabels;
 	}
@@ -412,6 +414,8 @@ public class Solid extends AnalysisModel implements Serializable {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		// "epsilonXX", "epsilonYY", "epsilonZZ", "gammaXY", "gammaXZ", "gammaYZ"
+		//String[] dLabels = {"Strain_XX", "Strain_YY", "Strain_ZZ", "Strain_XY", "Strain_XZ", "Strain_YZ"};
+		//String[] dLabels = {"Epsilon_XX", "Epsilon_YY", "Epsilon_ZZ", "Gamma_XY", "Gamma_XZ", "Gamma_YZ"};
 		String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b5zz", "2\u03b5xy", "2\u03b5xz", "2\u03b5yz"};
 		return dLabels;
 	}
