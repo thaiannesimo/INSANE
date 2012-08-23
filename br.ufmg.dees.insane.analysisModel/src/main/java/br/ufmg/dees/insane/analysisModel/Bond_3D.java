@@ -104,6 +104,12 @@ public class Bond_3D extends BondAnalysisModel {
 	}
 
 	/** {@inheritDoc} */
+	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
+		IMatrix t = new IMatrix(6, 6);
+		t.setIdentity();
+		return t;
+	}
+	/** {@inheritDoc} */
 	public IMatrix getTransformationMatrix(IMatrix angles) {
 
 		IMatrix t = new IMatrix(3, 3);
