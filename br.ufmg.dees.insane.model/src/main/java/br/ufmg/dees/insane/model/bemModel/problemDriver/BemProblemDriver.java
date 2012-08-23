@@ -337,13 +337,39 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	 * @param am A BemAnalysisModel.
 	 * @return The correspondent matrix. */ 	
 	public IMatrix getDisplacementGradientReducedSecondBIEVariableRelationMatrix(BemNode n, BemAnalysisModel am) {		
-		if (secondBIEVariableLabel.equals(Degeneration.DIVAR)) {			
+		if (secondBIEVariableLabel.equals(Degeneration.DIVAR)) {
 			return am.getDisplacementGradientReducedStressRelationMatrix(n.getDgn().getMaterial().getMaterialValues());			
 		} else if (secondBIEVariableLabel.equals(Degeneration.IVAR)) {			
 			return am.getDisplacementGradientReducedStrainRelationMatrix();			
 		} else {			
 			throw new UnsupportedOperationException("Operation not supported");			
 		}		
+	}
+	
+	/** Get the matrix which relates the locally recovered second variable to the initial field at the evaluation point.
+	 * @param n A BemNode.
+	 * @param vNormal Outward normal.
+	 * @param am A BemAnalysisModel.
+	 * @return The correspondent matrix. */ 	
+	public IMatrix getRecoveryDueInitialFieldTerms(BemNode n, IVector vNormal, BemAnalysisModel am) {
+		
+		switch (secondBIEKey) {
+
+		case BemProblemDriver.STRESS_BIE_INITIAL_STRESS:			
+			return am.getStressRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues());
+
+		case BemProblemDriver.STRESS_BIE_INITIAL_STRAIN:			
+			return am.getStressRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues());
+
+		case BemProblemDriver.STRAIN_BIE_INITIAL_STRESS:			
+			return am.getStrainRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues());
+
+		case BemProblemDriver.STRAIN_BIE_INITIAL_STRAIN:			
+			return am.getStrainRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues());
+
+		default:			
+			throw new UnsupportedOperationException("Operation not supported");
+		}
 	}
 
 	/** {@inheritDoc} */

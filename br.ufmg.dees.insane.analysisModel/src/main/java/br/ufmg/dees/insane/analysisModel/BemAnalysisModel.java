@@ -180,8 +180,8 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
-	/** Returns the stress recovery terms relative to prescribed initial stresses.
-	 * (YET TO FIND A BETTER WAY)
+	/** Returns the stress recovery terms due to prescribed initial stresses. Used for the local recovery approach.
+	 * (YET TO EVALUATE THE POSSIBILITY OF A BETTER WAY)
 	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
 	 * @param matValues A map containing the material properties values.
 	 * @return The matrix containing the stress recovery terms coefficients. */	
@@ -189,12 +189,30 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
-	/** Returns the strain recovery terms relative to prescribed initial stresses.
-	 * (YET TO FIND A BETTER WAY)
+	/** Returns the stress recovery terms due to prescribed initial strains. Used for the local recovery approach.
+	 * (YET TO EVALUATE THE POSSIBILITY OF A BETTER WAY)
+	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
+	 * @param matValues A map containing the material properties values.
+	 * @return The matrix containing the stress recovery terms coefficients. */	
+	public IMatrix getStressRecoveryInitialStrainTerms(IVector vNormal, HashMap<String, Double> matValues) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** Returns the strain recovery terms due to prescribed initial stresses. Used for the local recovery approach.
+	 * (YET TO EVALUATE THE POSSIBILITY OF A BETTER WAY)
 	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
 	 * @param matValues A map containing the material properties values.
 	 * @return The matrix containing the stress recovery terms coefficients. */	
 	public IMatrix getStrainRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** Returns the strain recovery terms due to prescribed initial strains. Used for the local recovery approach.
+	 * (YET TO EVALUATE THE POSSIBILITY OF A BETTER WAY)
+	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
+	 * @param matValues A map containing the material properties values.
+	 * @return The matrix containing the stress recovery terms coefficients. */	
+	public IMatrix getStrainRecoveryInitialStrainTerms(IVector vNormal, HashMap<String, Double> matValues) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 

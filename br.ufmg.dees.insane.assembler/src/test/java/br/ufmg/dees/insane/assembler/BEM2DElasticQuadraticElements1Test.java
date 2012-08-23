@@ -82,6 +82,8 @@ public class BEM2DElasticQuadraticElements1Test extends TestCase {
 	private Material m = new LinearElasticIsotropic();
 
 	private LoadCase loadCase = new LoadCase();
+	
+	private boolean print = false;
 
 	/**  */
 	public void setUp() {
@@ -236,9 +238,11 @@ public class BEM2DElasticQuadraticElements1Test extends TestCase {
 	/**  */
 	public void testAssemble1() {
 
-		//System.out.println("\n------------------");
-		//System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
-		//System.out.println("------------------\n");
+		if (print) {		
+			System.out.println("\n------------------");
+			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
+			System.out.println("------------------");
+		}
 		
 		// ----------------------------------------------------------------------------------------------------------------
 		// Defining the initial fields
@@ -250,17 +254,7 @@ public class BEM2DElasticQuadraticElements1Test extends TestCase {
 		srProblemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
 		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, srProblemDriver, loadCase, initialFieldStress);
 		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
-		IVector eSRInternalDisplacementSolution = eAssembler.evaluateInternalDisplacements();
-
-		srProblemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);		
-		IVector eSRStressSolution = eAssembler.evaluateSecondBIE();
-		model.setSecondVariableSolutionOnNodes(eSRStressSolution, ((BemProblemDriver) model.getProblemDriver()).getSecondBIEVariableLabel());		
-
-		srProblemDriver.setSecondBIE(BemProblemDriver.STRAIN_BIE_INITIAL_STRESS);
-		IVector eSRStrainSolution = eAssembler.evaluateSecondBIE();
-		model.setSecondVariableSolutionOnNodes(eSRStrainSolution, ((BemProblemDriver) model.getProblemDriver()).getSecondBIEVariableLabel());		
-
-		BEMTestsAuxiliaryClass.checkElasticStressStrainRelation(model, 1e-8);
+		IVector eSRInternalDisplacementSolution = eAssembler.evaluateInternalDisplacements();	
 
 		assertEquals("error", 1.0, eSRBoundarySolution.getElement(1)  / -1587.17, 1e-3);
 		assertEquals("error", 1.0, eSRBoundarySolution.getElement(3)  / -937.236, 1e-3);
@@ -310,17 +304,19 @@ public class BEM2DElasticQuadraticElements1Test extends TestCase {
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRESS);
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN);
 		
-		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-6);
+		BEMTestsAuxiliaryClass.compareSolutions(model, solutionsToCompare, sets, loadCase, 1e-6, print);
 
 	}
 
 	/**  */
 	public void testAssemble2() {
 
-		//System.out.println("\n------------------");
-		//System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
-		//System.out.println("------------------\n");
-
+		if (print) {		
+			System.out.println("\n------------------");
+			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
+			System.out.println("------------------");
+		}
+		
 		// ----------------------------------------------------------------------------------------------------------------
 		// Defining the initial fields
 
@@ -386,20 +382,22 @@ public class BEM2DElasticQuadraticElements1Test extends TestCase {
 		
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION);
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.INTERNALSOLUTION);
-		//solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRESS);
-		//solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN);
+		solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRESS);
+		solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN);
 		
-		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-6);
+		BEMTestsAuxiliaryClass.compareSolutions(model, solutionsToCompare, sets, loadCase, 1e-6, print);
 
 	}
 
 	/**  */
 	public void testAssemble3() {
 
-		//System.out.println("\n------------------");
-		//System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
-		//System.out.println("------------------\n");
-
+		if (print) {		
+			System.out.println("\n------------------");
+			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
+			System.out.println("------------------");
+		}
+		
 		// ----------------------------------------------------------------------------------------------------------------
 		// Defining the initial fields
 
@@ -479,10 +477,10 @@ public class BEM2DElasticQuadraticElements1Test extends TestCase {
 		
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION);
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.INTERNALSOLUTION);
-		//solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRESS);
-		//solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN);
+		solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRESS);
+		solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN);
 		
-		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-6);
+		BEMTestsAuxiliaryClass.compareSolutions(model, solutionsToCompare, sets, loadCase, 1e-5, print);
 
 	}
 

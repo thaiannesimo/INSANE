@@ -612,17 +612,13 @@ public class BemSolid extends BemAnalysisModel {
 	
 	/** {@inheritDoc} */
 	public IMatrix getStressRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
-		// TODO Auto-generated method stub
-		IMatrix m = new IMatrix(6, 6);
-		return m;
+		throw new UnsupportedOperationException("TO DO!");
 	}
 
 
 	/** {@inheritDoc} */
 	public IMatrix getStrainRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
-		// TODO Auto-generated method stub		
-		IMatrix m = new IMatrix(6, 6);
-		return m;
+		throw new UnsupportedOperationException("TO DO!");
 	}
 
 }

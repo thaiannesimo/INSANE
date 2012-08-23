@@ -113,6 +113,7 @@ public class BemElement extends ParametricElement {
 			System.out.print("\n Unindentified shape function!");
 		}
 
+		//System.out.println("\n\n" + node.getLabel() + "-" + this.getLabel());
 		double[] naturalGaussCoords = new double[iDim];		
 		IPoint3d cartesianGaussPoint = new IPoint3d(this.getCartesianPointCoords(naturalGaussCoords).toDoubleArray());
 

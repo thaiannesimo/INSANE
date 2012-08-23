@@ -79,6 +79,8 @@ public class BEM2DPotentialQuadraticElementsTest extends TestCase {
 	private FundamentalSolution fs = new Potential2D();
 
 	private LoadCase loadCase = new LoadCase();
+	
+	private boolean print = false;
 
 	/**  */
 	public void setUp() {
@@ -268,7 +270,7 @@ public class BEM2DPotentialQuadraticElementsTest extends TestCase {
 		
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION);
 		
-		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-8);
+		BEMTestsAuxiliaryClass.compareSolutions(model, solutionsToCompare, sets, loadCase, 1e-8, print);
 
 	}
 

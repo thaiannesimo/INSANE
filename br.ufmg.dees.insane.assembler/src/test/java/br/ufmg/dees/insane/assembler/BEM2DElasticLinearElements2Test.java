@@ -76,6 +76,8 @@ public class BEM2DElasticLinearElements2Test extends TestCase {
 	private FundamentalSolution fs = new Kelvin2DPlaneStrain();
 
 	private LoadCase loadCase = new LoadCase();
+	
+	private boolean print = false;
 
 	/**  */
 	public void setUp() {
@@ -217,9 +219,11 @@ public class BEM2DElasticLinearElements2Test extends TestCase {
 	/**  */
 	public void testAssemble1() {
 
-		//System.out.println("\n------------------");
-		//System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
-		//System.out.println("------------------\n");
+		if (print) {		
+			System.out.println("\n------------------");
+			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
+			System.out.println("------------------");
+		}
 		
 		// ----------------------------------------------------------------------------------------------------------------
 		// Defining the initial fields
@@ -235,13 +239,6 @@ public class BEM2DElasticLinearElements2Test extends TestCase {
 
 		srProblemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);		
 		IVector eSRStressSolution = eAssembler.evaluateSecondBIE();
-		model.setSecondVariableSolutionOnNodes(eSRStressSolution, ((BemProblemDriver) model.getProblemDriver()).getSecondBIEVariableLabel());
-
-		srProblemDriver.setSecondBIE(BemProblemDriver.STRAIN_BIE_INITIAL_STRESS);
-		IVector eSRStrainSolution = eAssembler.evaluateSecondBIE();
-		model.setSecondVariableSolutionOnNodes(eSRStrainSolution, ((BemProblemDriver) model.getProblemDriver()).getSecondBIEVariableLabel());
-
-		BEMTestsAuxiliaryClass.checkElasticStressStrainRelation(model, 1e-8);
 
 		assertEquals("error", 1.0, -22.4093 / eSRBoundarySolution.getElement(14), 1e-3);
 		assertEquals("error", 1.0, 5.58836  / eSRBoundarySolution.getElement(15), 1e-3);
@@ -293,16 +290,18 @@ public class BEM2DElasticLinearElements2Test extends TestCase {
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRESS);
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN);
 		
-		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-8);
+		BEMTestsAuxiliaryClass.compareSolutions(model, solutionsToCompare, sets, loadCase, 1e-9, print);
 
 	}
 
 	/**  */
 	public void testAssemble2() {
 
-		//System.out.println("\n------------------");
-		//System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
-		//System.out.println("------------------\n");
+		if (print) {		
+			System.out.println("\n------------------");
+			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
+			System.out.println("------------------");
+		}
 		
 		// ----------------------------------------------------------------------------------------------------------------
 		// Defining the initial fields
@@ -372,20 +371,22 @@ public class BEM2DElasticLinearElements2Test extends TestCase {
 		
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION);
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.INTERNALSOLUTION);
-		//solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRESS);
-		//solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN);
+		solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRESS);
+		solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN);
 		
-		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-8);
+		BEMTestsAuxiliaryClass.compareSolutions(model, solutionsToCompare, sets, loadCase, 1e-9, print);
 
 	}	
 
 	/**  */
 	public void testAssemble3() {
 
-		//System.out.println("\n------------------");
-		//System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
-		//System.out.println("------------------\n");
-
+		if (print) {		
+			System.out.println("\n------------------");
+			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
+			System.out.println("------------------");
+		}
+		
 		// ----------------------------------------------------------------------------------------------------------------
 		// Defining the initial fields
 
@@ -454,10 +455,10 @@ public class BEM2DElasticLinearElements2Test extends TestCase {
 		
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION);
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.INTERNALSOLUTION);
-		//solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRESS);
-		//solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN);
+		solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRESS);
+		solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN);
 		
-		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-8);
+		BEMTestsAuxiliaryClass.compareSolutions(model, solutionsToCompare, sets, loadCase, 1e-9, print);
 
 	}
 

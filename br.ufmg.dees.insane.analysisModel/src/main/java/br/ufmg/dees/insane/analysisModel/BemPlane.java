@@ -387,7 +387,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 
 		coefficients.setElement(0, 0, -n1 * n1 * (1 - dc1 * n0 * n0));
 		coefficients.setElement(0, 1, -n1 * n1 * (1 - dc1 * n1 * n1));
-		coefficients.setElement(0, 2, -2.0 * n1 * n1 * (-dc1 * n0 * n1));		
+		coefficients.setElement(0, 2, -2.0 * n1 * n1 * (-dc1 * n0 * n1));	
 
 		coefficients.setElement(1, 0, -n0 * n0 * (1 - dc1 * n0 * n0));
 		coefficients.setElement(1, 1, -n0 * n0 * (1 - dc1 * n1 * n1));
@@ -400,7 +400,11 @@ public abstract class BemPlane extends BemAnalysisModel {
 		return coefficients;
 
 	}
-
+	
+	/** {@inheritDoc} */
+	public IMatrix getStressRecoveryInitialStrainTerms(IVector vNormal, HashMap<String, Double> matValues) {
+	throw new UnsupportedOperationException("TO DO!");
+	}
 
 	/** {@inheritDoc} */
 	public IMatrix getStrainRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
@@ -429,6 +433,11 @@ public abstract class BemPlane extends BemAnalysisModel {
 
 		return coefficients;
 
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getStrainRecoveryInitialStrainTerms(IVector vNormal, HashMap<String, Double> matValues) {
+	throw new UnsupportedOperationException("TO DO!");
 	}
 
 	/** {@inheritDoc} */

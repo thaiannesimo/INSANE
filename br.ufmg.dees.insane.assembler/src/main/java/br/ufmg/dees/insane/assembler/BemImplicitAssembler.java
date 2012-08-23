@@ -101,18 +101,18 @@ public class BemImplicitAssembler implements Assembler {
 
 	/** The number of BoundaryAndInternalDIV. */
 	private int iSizeBoundaryAndInternalDIV = 0;
-	
+
 	/** Indicates if the equation system is singular or not.*/
 	private boolean isSingular = false;
 
 	/**For the diagonal terms evaluation. It is defined and set in init() method.*/
 	private DiagonalTerms diagonalTerms;
-	
+
 	/** {@inheritDoc} */
 	public void setSingular(boolean a) {
 		isSingular = a;
 	}
-	
+
 	/** @return The diagonalTerms attribute.*/	
 	public DiagonalTerms getDiagonalTerms() {
 		return diagonalTerms;
@@ -940,7 +940,9 @@ public class BemImplicitAssembler implements Assembler {
 		ListIterator<Node> nodes = bemModel.getNodesList().listIterator();
 		while (nodes.hasNext()) {
 
-			node = (BemNode) nodes.next();			
+			node = (BemNode) nodes.next();
+			
+			if (node.getDgn().getRepresentation().getPreviousVariables().containsKey("INITIALFIELD")) {
 			IVector nodalResidualDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables("INITIALFIELD");
 
 			for (int j = 0; j < iDIV; j++) {
@@ -949,7 +951,8 @@ public class BemImplicitAssembler implements Assembler {
 				int tempRow = node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue(j);
 				vSo.setElement(tempRow - 1, dsigma);
 
-			}			
+			}		
+			}
 		}
 
 		setvSo(vSo);
@@ -979,14 +982,14 @@ public class BemImplicitAssembler implements Assembler {
 		BemNode node;
 		BemElement element;
 		ElementNode elmnode;
-		
+
 		ListIterator<Element> elements = bemModel.getElementsList().listIterator();
 		while (elements.hasNext()) {
 
 			element = (BemElement) elements.next();
 
 			if (!element.isInternal()) {
-				
+
 				// (* Elements *)
 
 				for (int i = 0; i < element.getIncidence().size(); i++) {
@@ -1093,7 +1096,7 @@ public class BemImplicitAssembler implements Assembler {
 
 			// nbnElements = a list with the boundary elements that share nbn
 			ArrayList<BemElement> nbnElements = getBoundaryNodeElements(nbn);
-			
+
 			diagonalTerms.contributionForBoundaryDiagonalClassicalFreeTermImplicit(mAdisp, mBdisp, ccp, nbnElements);
 
 			// For 2D PLANE STRAIN:
@@ -1119,13 +1122,11 @@ public class BemImplicitAssembler implements Assembler {
 
 			// allocating strain BIE coefficients. Initial strain Free Term contribution.
 			IMatrix mFreeTerm = ((BemProblemDriver) bemModel.getProblemDriver()).getFundamentalSolution().getSecondBIEFreeTerm(((BemProblemDriver) bemModel.getProblemDriver()).getSecondBIEFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
+			double aux = 0.0;
+			if (ccp.isInternal()) { aux = 1.0; } else { aux = 0.5; }
 			for (int i = 0; i < ccpDIV; i++) {
 				for (int k = 0; k < ccpDIV; k++) {
-					if (ccp.isInternal()) {
-						mQs.addElement(ccpDIVEquations[i] - 1, ccpDIVEquations[k] - 1, mFreeTerm.getElement(i, k));	
-					} else {
-						mQs.addElement(ccpDIVEquations[i] - 1, ccpDIVEquations[k] - 1, (0.5 * mFreeTerm.getElement(i, k)));
-					}
+					mQs.addElement(ccpDIVEquations[i] - 1, ccpDIVEquations[k] - 1, aux * mFreeTerm.getElement(i, k));
 				}
 			}
 
@@ -1136,7 +1137,7 @@ public class BemImplicitAssembler implements Assembler {
 
 				// Only boundary elements. Not include internal cells in the following:
 				if (!element.isInternal()) {
-					
+
 					// (* Elements *)
 
 					// elementNodes = number of nodes of the element being integrated
@@ -1318,12 +1319,12 @@ public class BemImplicitAssembler implements Assembler {
 					}
 
 				} else {
-					
+
 					// (* Cells *)
-					
+
 					int cellNodes = element.getIncidence().size();
 					int iDIV = element.getAnalysisModel().getNumberOfDualInternalVariables();
-					
+
 					// (* Evaluating the coefficients of the first and second BIEs for the current cell considering the current collocation point. *)
 					HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 					element.getFirstBIEDomainCoefficients(ccp, coefficients);
@@ -1372,15 +1373,15 @@ public class BemImplicitAssembler implements Assembler {
 
 	/** {@inheritDoc}. */
 	public void init() {
-		
+
 		if (bemModel.getProblemDriver() instanceof SelfRegularBem) { setDiagonalTerms(new SelfRegularDiagonalTerms()); }
 		if (bemModel.getProblemDriver() instanceof DirectCPVBem) { setDiagonalTerms(new DirectCPVDiagonalTerms()); }
 		if (bemModel.getProblemDriver() instanceof IndirectCPVBem) { setDiagonalTerms(new IndirectCPVDiagonalTerms()); }
-		
+
 		bemModel.init();
 		numberEquations();
 		assembleMatrices();
-		
+
 	}
 
 	/** {@inheritDoc} */
@@ -1389,7 +1390,7 @@ public class BemImplicitAssembler implements Assembler {
 		BemNode node;
 		BemElement element;
 		ElementNode elmnode;
-		
+
 		int nunEqBoundaryDoF = 0;
 		int nunExpEqBoundaryElementNodesDoF = 0;
 		int nunEqInternalDoF = 0;		
@@ -1518,7 +1519,7 @@ public class BemImplicitAssembler implements Assembler {
 			}
 		}
 		return bes;
-		
+
 	}
 
 	/** {@inheritDoc}. */
