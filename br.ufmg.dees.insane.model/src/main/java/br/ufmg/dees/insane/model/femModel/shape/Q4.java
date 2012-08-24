@@ -159,4 +159,9 @@ public class Q4 extends NCSQuadrilateral implements Serializable {
 		return 4;
 	}
 	
+	/** {@inheritDoc} */
+	public int getNumberOfNaturalCoords() {
+		return 2;
+	}
+	
 }

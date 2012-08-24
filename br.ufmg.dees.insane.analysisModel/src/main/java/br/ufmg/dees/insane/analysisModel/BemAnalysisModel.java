@@ -32,6 +32,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -234,6 +235,13 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 	 */ 
 	public IMatrix getDisplacementGradientMatrixBkmia(HashMap<String, Double> matValues, IMatrix dl, IMatrix cN) {
 		throw new UnsupportedOperationException("Operation not supported");
-	}	
+	}
+	
+	/** Reduce the given tensor to the vector format.
+	 * @param e The tensor to be reduced.
+	 * @return A vector. */
+	public IVector reduceToVector(Tensor e) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 }

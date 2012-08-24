@@ -356,6 +356,11 @@ public class H20 extends NCSHexahedral implements Serializable  {
 	public int getNumberOfNodes() {
 		return 20;
 	}
+	
+	/** {@inheritDoc} */
+	public int getNumberOfNaturalCoords() {
+		return 3;
+	}
 
 	//The following private methods generate the twelve lines of this H20 hexahedral shape
 	/** {@inheritDoc} */

@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Filipe Emanuel, Roque Pitangueira
  * @since June 2011 */
 
-public class SEL3 extends NCSUnidimensional implements SubElementable, Serializable  {
+public class BL3 extends NCSUnidimensional implements Serializable  {
 	
 	private static final long serialVersionUID = 1L;
 	
@@ -105,18 +105,23 @@ public class SEL3 extends NCSUnidimensional implements SubElementable, Serializa
 	}
 	
 	/** {@inheritDoc} */
+	public int getNumberOfNaturalCoords() {
+		return l3.getNumberOfNaturalCoords();
+	}
+	
+	/** {@inheritDoc} */
 	public NaturalCoordsShape getLineShape() {
-		return new SEL3();
+		return new BL3();
 	}
 
 	/** {@inheritDoc} */
 	public NaturalCoordsShape getAreaShape() {
-		return new SEL3();
+		return new BL3();
 	}
 
 	/** {@inheritDoc} */
 	public NaturalCoordsShape getVolumeShape() {
-		return new SEL3();
+		return new BL3();
 	}
 
 	/** {@inheritDoc} */

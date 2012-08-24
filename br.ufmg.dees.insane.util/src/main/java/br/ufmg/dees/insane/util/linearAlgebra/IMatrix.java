@@ -1127,6 +1127,29 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 	}
+	
+	/**
+	 * Subtraction of this matrix by m2 such as return = this - m2.
+	 * @param m2 the second matrix
+	 * @return aux.
+	 */
+	public final IMatrix sub2(IMatrix m2) {
+		
+		if (this.getNumRow() != m2.getNumRow() || this.getNumCol() != m2.getNumCol()) {
+			throw (new MismatchedSizeException());
+		}
+		
+		IMatrix aux = new IMatrix(this.getNumRow(), this.getNumCol());
+		
+		for (int i = 0; i < this.numRow; i++) {
+			for (int j = 0; j < this.numCol; j++) {
+				aux.getMatrix()[i][j] = this.getElement(i, j) - m2.getElement(i, j);
+			}
+		}
+		
+		return aux;
+		
+	}
 
 	/**
 	 * Transposes this matrix in place.

@@ -220,6 +220,11 @@ public class H8 extends NCSHexahedral implements Serializable  {
 	public int getNumberOfNodes() {
 		return 8;
 	}
+	
+	/** {@inheritDoc} */
+	public int getNumberOfNaturalCoords() {
+		return 3;
+	}
 
 	//The following private methods generate the twelve lines of this H8 hexahedral shape
 

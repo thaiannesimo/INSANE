@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Filipe Emanuel, Roque Pitangueira
  * @since April 2012 */
 
-public class SEH20 extends NCSHexahedral implements SubElementable, Serializable  {
+public class BH20 extends NCSHexahedral implements SubElementable, Serializable  {
 
 	private static final long serialVersionUID = 1L;
 
@@ -47,7 +47,7 @@ public class SEH20 extends NCSHexahedral implements SubElementable, Serializable
 	public String getType() {
 		return "SEH20";
 	}
-
+	
 	/** {@inheritDoc} */
 	public IVector getShapeFunction(double[] g, IMatrix cN) {
 
@@ -243,23 +243,28 @@ public class SEH20 extends NCSHexahedral implements SubElementable, Serializable
 	}
 	
 	/** {@inheritDoc} */
+	public int getNumberOfNaturalCoords() {
+		return h20.getNumberOfNaturalCoords();
+	}
+	
+	/** {@inheritDoc} */
 	public NaturalCoordsShape getLineShape() {
-		return new SEL3();
+		return new BL3();
 	}
 
 	/** {@inheritDoc} */
 	public NaturalCoordsShape getAreaShape() {
-		return new SEQ8();
+		return new BQ8();
 	}
 
 	/** {@inheritDoc} */
 	public NaturalCoordsShape getVolumeShape() {
-		return new SEH20();
+		return new BH20();
 	}
 
 	/** {@inheritDoc} */
 	public Shape getSubElementShape() {
-		return new SEH8();
+		return new BH8();
 	}
 	
 	/** {@inheritDoc} */
@@ -777,7 +782,7 @@ public class SEH20 extends NCSHexahedral implements SubElementable, Serializable
 	
 	/** {@inheritDoc} */
 	public Shape getBoundaryShape() {
-		return new SEQ8();
+		return new BQ8();
 	}
 	
 	/** {@inheritDoc} */

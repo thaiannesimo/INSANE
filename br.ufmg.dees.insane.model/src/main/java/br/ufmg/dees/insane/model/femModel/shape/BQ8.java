@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Filipe Emanuel, Roque Pitangueira
  * @since August 2011 */
 
-public class SEQ8 extends NCSQuadrilateral implements SubElementable, Serializable {
+public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -137,25 +137,30 @@ public class SEQ8 extends NCSQuadrilateral implements SubElementable, Serializab
 	public int getNumberOfNodes() {
 		return q8.getNumberOfNodes();
 	}
+	
+	/** {@inheritDoc} */
+	public int getNumberOfNaturalCoords() {
+		return q8.getNumberOfNaturalCoords();
+	}
 
 	/** {@inheritDoc} */
 	public NaturalCoordsShape getLineShape() {
-		return new SEL3();
+		return new BL3();
 	}
 
 	/** {@inheritDoc} */
 	public NaturalCoordsShape getAreaShape() {
-		return new SEQ8();
+		return new BQ8();
 	}
 
 	/** {@inheritDoc} */
 	public NaturalCoordsShape getVolumeShape() {
-		return new SEQ8();
+		return new BQ8();
 	}
 	
 	/** {@inheritDoc} */
 	public Shape getSubElementShape() {
-		return new SEQ4();
+		return new BQ4();
 	}
 
 	/** {@inheritDoc} */
@@ -284,7 +289,7 @@ public class SEQ8 extends NCSQuadrilateral implements SubElementable, Serializab
 	
 	/** {@inheritDoc} */
 	public Shape getBoundaryShape() {
-		return new SEL3();
+		return new BL3();
 	}
 
 	/** {@inheritDoc} */

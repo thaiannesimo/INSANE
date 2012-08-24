@@ -728,6 +728,27 @@ public class IVector implements Serializable, Cloneable {
 			this.vector[i] = this.vector[i] - vector.getElement(i);
 		}
 	}
+	
+	/**
+	 * Sets the value of this vector to the vector difference of itself and vector (this = this - vector).
+	 * @param vector the other vector
+	 * @return A new vector v such as v = this - given vector.
+	 */
+	public final IVector sub2(IVector vector) {
+		
+		IVector v = new IVector(this.getSize());
+		
+		if (this.size != vector.getSize()) {
+			throw (new MismatchedSizeException());
+		}
+
+		for (int i = 0; i < this.size; i++) {
+			v.setElement(i, this.vector[i] - vector.getElement(i));
+		}
+		
+		return v;
+		
+	}
 
 	/**
 	 * Sets the value of this vector to the vector difference of vectors vector1 and vector2 (this = vector1 - vector2).

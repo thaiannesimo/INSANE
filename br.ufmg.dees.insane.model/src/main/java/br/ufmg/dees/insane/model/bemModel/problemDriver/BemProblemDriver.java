@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriteria;
+import br.ufmg.dees.insane.model.bemModel.integration.BemRegularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
@@ -76,40 +77,6 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	private FundamentalSolution fundamentalSolution;
 	private BemIntegrationCriteria integrationCriteria;
 
-	/** Manages the different types of integration needed and returns a map with the matrices
-	 * of the given boundary element for the first BIE coefficients with the collocation point at cp.
-	 * @param cp The current collocation node.
-	 * @param be The boundary element to be integrated.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public abstract void getFirstBIEBoundaryCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients);
-	
-	/** Manages the different types of integration needed and returns a map with the matrices
-	 * of the given domain cell for the first BIE coefficients with the collocation point at cp.
-	 * @param cp The current collocation node.
-	 * @param dc The domain cell to be integrated.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public void getFirstBIEDomainCoefficients(BemElement dc, BemNode cp, HashMap<String, IMatrix> coefficients) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-	
-	/** Manages the different types of integration needed and returns a map with the matrices
-	 * of the given boundary element for the second BIE coefficients with the collocation point at cp.
-	 * @param cp The current collocation node.
-	 * @param be The boundary element to be integrated.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public void getSecondBIEBoundaryCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-
-	/** Manages the different types of integration needed and returns a map with the matrices
-	 * of the given domain cell for the second BIE coefficients with the collocation point at cp.
-	 * @param cp The current collocation node.
-	 * @param dc The domain cell to be integrated.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public void getSecondBIEDomainCoefficients(BemElement dc, BemNode cp, HashMap<String, IMatrix> coefficients) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-	
 	/** @param firstBIE An int which defines the first BIE to be used. */
 	public void setFirstBIE(int firstBIE) {
 
@@ -200,6 +167,125 @@ public abstract class BemProblemDriver extends ProblemDriver {
 
 		}
 
+	}
+	
+	/** Manages the different types of integration needed and returns a map with the matrices
+	 * of the given boundary element for the first BIE coefficients with the collocation point at cp.
+	 * @param cp The current collocation node.
+	 * @param be The boundary element to be integrated.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public abstract void getFirstBIEBoundaryCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients);
+	
+	/** Manages the different types of integration needed and returns a map with the matrices
+	 * of the given boundary element for the second BIE coefficients with the collocation point at cp.
+	 * @param cp The current collocation node.
+	 * @param be The boundary element to be integrated.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public void getSecondBIEBoundaryCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
+		
+		FundamentalSolution fs = getFundamentalSolution();
+
+		int	io = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);
+		
+		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+		integrations.put(BemElement.SECOND_BIE_SECOND_KERNEL, new int[] {this.getSecondBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+		integrations.put(BemElement.SECOND_BIE_FIRST_KERNEL, new int[] {this.getSecondBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+		integrations.put(BemElement.SR_SECOND_BIE_SECOND_KERNEL, new int[] {this.getSecondBieSecondFundSol(), BemRegularIntegrator.KERNEL});
+		integrations.put(BemElement.SR_COORDINATE_SECOND_BIE_SECOND_KERNEL, new int[] {this.getSecondBieSecondFundSol(), BemRegularIntegrator.COORDINATE_KERNEL});
+		integrations.put(BemElement.SR_NORMAL_SECOND_BIE_FIRST_KERNEL, new int[] {this.getSecondBieFirstFundSol(), BemRegularIntegrator.NORMAL_KERNEL});
+		
+		BemRegularIntegrator.integrate(coefficients, integrations, be, cp, io, fs);
+		
+	}
+	
+	/** Manages the different types of integration needed and returns a map with the matrices
+	 * of the given domain cell for the first BIE coefficients with the collocation point at cp.
+	 * @param cp The current collocation node.
+	 * @param dc The domain cell to be integrated.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public void getFirstBIEDomainCoefficients(BemElement dc, BemNode cp, HashMap<String, IMatrix> coefficients) {
+		
+		FundamentalSolution fs = getFundamentalSolution();
+		boolean singular = dc.containNode(cp);		
+
+		if (singular) {
+			
+			coefficients.put(BemElement.FIRST_BIE_THIRD_KERNEL, dc.getIntWeaklySingular().integrate(this.getFirstBieThirdFundSol(), dc, cp, fs));
+			
+		} else {
+			
+			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+			integrations.put(BemElement.FIRST_BIE_THIRD_KERNEL, new int[] {this.getFirstBieThirdFundSol(), BemRegularIntegrator.SHAPE_KERNEL});				
+			
+			BemRegularIntegrator.integrate(coefficients, integrations, dc, cp, 10, fs);
+			
+		}
+		
+	}
+
+	/** Manages the different types of integration needed and returns a map with the matrices
+	 * of the given domain cell for the second BIE coefficients with the collocation point at cp.
+	 * @param cp The current collocation node.
+	 * @param dc The domain cell to be integrated.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public void getSecondBIEDomainCoefficients(BemElement dc, BemNode cp, HashMap<String, IMatrix> coefficients) {
+		
+		FundamentalSolution fs = getFundamentalSolution();
+		boolean singular = dc.containNode(cp);
+
+		if (singular) {
+			
+			coefficients.put(BemElement.SECOND_BIE_THIRD_KERNEL, dc.getIntStronglySingular().integrate(this.getSecondBieThirdFundSol(), dc, cp, fs));
+			
+		} else {
+			
+			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+			integrations.put(BemElement.SECOND_BIE_THIRD_KERNEL, new int[] {this.getSecondBieThirdFundSol(), BemRegularIntegrator.SHAPE_KERNEL});				
+			
+			BemRegularIntegrator.integrate(coefficients, integrations, dc, cp, 10, fs);
+			
+		}
+		
+	}
+	
+	/** Get the matrix which relates the displacement gradient to the reduced stress or strain vector for the second BIE.
+	 * @param n A BemNode.
+	 * @param am A BemAnalysisModel.
+	 * @return The correspondent matrix. */ 	
+	public IMatrix getDisplacementGradientReducedSecondBIEVariableRelationMatrix(BemNode n, BemAnalysisModel am) {		
+		if (secondBIEVariableLabel.equals(Degeneration.DIVAR)) {
+			return am.getDisplacementGradientReducedStressRelationMatrix(n.getDgn().getMaterial().getMaterialValues());			
+		} else if (secondBIEVariableLabel.equals(Degeneration.IVAR)) {			
+			return am.getDisplacementGradientReducedStrainRelationMatrix();			
+		} else {			
+			throw new UnsupportedOperationException("Operation not supported");			
+		}		
+	}
+	
+	/** Get the matrix which relates the locally recovered second variable to the initial field at the evaluation point.
+	 * @param n A BemNode.
+	 * @param vNormal Outward normal.
+	 * @param am A BemAnalysisModel.
+	 * @return The correspondent matrix. */ 	
+	public IMatrix getRecoveryDueInitialFieldTerms(BemNode n, IVector vNormal, BemAnalysisModel am) {
+		
+		switch (secondBIEKey) {
+
+		case BemProblemDriver.STRESS_BIE_INITIAL_STRESS:			
+			return am.getStressRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues());
+
+		case BemProblemDriver.STRESS_BIE_INITIAL_STRAIN:			
+			return am.getStressRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues());
+
+		case BemProblemDriver.STRAIN_BIE_INITIAL_STRESS:			
+			return am.getStrainRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues());
+
+		case BemProblemDriver.STRAIN_BIE_INITIAL_STRAIN:			
+			return am.getStrainRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues());
+
+		default:			
+			throw new UnsupportedOperationException("Operation not supported");
+		}
 	}
 
 	/** @return The problemdriver's fundamental solution */	
@@ -330,46 +416,6 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	/** @param secondBIEInitialFieldLabel The label to be set*/
 	public void setSecondBIEInitialFieldLabel(String secondBIEInitialFieldLabel) {
 		this.secondBIEInitialFieldLabel = secondBIEInitialFieldLabel;
-	}
-	
-	/** Get the matrix which relates the displacement gradient to the reduced stress or strain vector for the second BIE.
-	 * @param n A BemNode.
-	 * @param am A BemAnalysisModel.
-	 * @return The correspondent matrix. */ 	
-	public IMatrix getDisplacementGradientReducedSecondBIEVariableRelationMatrix(BemNode n, BemAnalysisModel am) {		
-		if (secondBIEVariableLabel.equals(Degeneration.DIVAR)) {
-			return am.getDisplacementGradientReducedStressRelationMatrix(n.getDgn().getMaterial().getMaterialValues());			
-		} else if (secondBIEVariableLabel.equals(Degeneration.IVAR)) {			
-			return am.getDisplacementGradientReducedStrainRelationMatrix();			
-		} else {			
-			throw new UnsupportedOperationException("Operation not supported");			
-		}		
-	}
-	
-	/** Get the matrix which relates the locally recovered second variable to the initial field at the evaluation point.
-	 * @param n A BemNode.
-	 * @param vNormal Outward normal.
-	 * @param am A BemAnalysisModel.
-	 * @return The correspondent matrix. */ 	
-	public IMatrix getRecoveryDueInitialFieldTerms(BemNode n, IVector vNormal, BemAnalysisModel am) {
-		
-		switch (secondBIEKey) {
-
-		case BemProblemDriver.STRESS_BIE_INITIAL_STRESS:			
-			return am.getStressRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues());
-
-		case BemProblemDriver.STRESS_BIE_INITIAL_STRAIN:			
-			return am.getStressRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues());
-
-		case BemProblemDriver.STRAIN_BIE_INITIAL_STRESS:			
-			return am.getStrainRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues());
-
-		case BemProblemDriver.STRAIN_BIE_INITIAL_STRAIN:			
-			return am.getStrainRecoveryInitialStrainTerms(vNormal, n.getDgn().getMaterial().getMaterialValues());
-
-		default:			
-			throw new UnsupportedOperationException("Operation not supported");
-		}
 	}
 
 	/** {@inheritDoc} */

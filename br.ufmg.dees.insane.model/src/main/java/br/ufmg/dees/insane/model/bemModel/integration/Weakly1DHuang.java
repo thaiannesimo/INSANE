@@ -26,9 +26,7 @@
 
 package br.ufmg.dees.insane.model.bemModel.integration;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
@@ -40,18 +38,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
-/** A class which responsible for the weakly singular integration.
+/** A class which responsible for a singular integration.
  * @author Filipe Emanuel
- * @since May 2012 */
-public class BemWeaklySingularIntegrator {
-
-	/** The method responsible to evaluate the weakly singular integrations.
-	 * @param key An id key tag for which kernel to integrate.
-	 * @param e The element to be integrated.
-	 * @param cp The current collocation node.
-	 * @param fs The fundamental solution.
-	 * @return A matrix with the integration coefficients for the given e, cp and key. */
-	public static IMatrix integrateShapeFundSol1D(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
+ * @since August 2012 */
+public class Weakly1DHuang implements BemSingularIntegrator {
+	
+	
+	/** {@inheritDoc} */
+	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
 		// (*  Q. Huang and T. A. Cruse. Some notes on singular integral techniques in boundary
 		// element analysis.  International Journal for Numerical Methods in Engineering, 1993. *)
@@ -235,163 +229,6 @@ public class BemWeaklySingularIntegrator {
 		
 		return coefficients;
 
-	}
-
-	/** The method responsible to evaluate the weakly singular integrations.
-	 * @param key An id key tag for which kernel to integrate.
-	 * @param e The element to be integrated.
-	 * @param cp The current collocation node.
-	 * @param fs The fundamental solution.
-	 * @return A matrix with the integration coefficients for the given e, cp and key. */
-	public static IMatrix integrateShapeFundSol2D(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
-
-		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
-		int xsiIntegrationOrder = 8;
-		int etaIntegrationOrder = 8;
-
-		HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
-
-		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
-		Shape shape = e.getShape();
-		double[] lb = e.getShiftLambda();
-		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
-
-		int iNodesPerElem = shape.getNumberOfNodes();
-
-		IMatrix coefficients = fs.getKernelSize(key);
-		int numRow = coefficients.getNumRow();
-		int numCol = coefficients.getNumCol();
-		coefficients.setSize(numRow, numCol * iNodesPerElem);	
-
-		int iSingularNode = e.whichNode(cp);
-		IVector vKroneckerDelta = new IVector(iNodesPerElem);
-		vKroneckerDelta.setElement(iSingularNode, 1);
-
-		// (* Evaluation of the outer boundary. *)
-		ArrayList<BemElement> subElementsArray = e.instanciateSubElements(iSingularNode, shape.getNaturalNodalCoords());
-		ListIterator<BemElement> subElementsIterator = subElementsArray.listIterator();
-		while (subElementsIterator.hasNext()) {
-
-			BemElement subElement = subElementsIterator.next();
-			subElement.setAnalysisModel(analysisModel);
-			Shape subShape = subElement.getShape();
-			IMatrix subCartesianNodalCoordsMatrix = subElement.getCartesianNodalCoordsMatrix();
-
-			for (int i = 0; i < xsiIntegrationOrder; i++) {
-				for (int j = 0; j < etaIntegrationOrder; j++) {
-
-					double[] naturalGaussCoords = new double[2];
-					naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(xsiIntegrationOrder - 1, i);
-					naturalGaussCoords [1] = iGaussIntegrationPoints.getCoord(etaIntegrationOrder - 1, j);				
-					double xsiWeight = iGaussIntegrationPoints.getWeight(xsiIntegrationOrder - 1, i);
-					double etaWeight = iGaussIntegrationPoints.getWeight(etaIntegrationOrder - 1, j);
-
-					IMatrix subDerivedShapeFunction = subShape.getDerivedShapeFunction(naturalGaussCoords, subCartesianNodalCoordsMatrix, lb);					
-					double subElementJacobian = analysisModel.getJacobianTransformation(subDerivedShapeFunction, subCartesianNodalCoordsMatrix);
-					
-					double[] modifiedNaturalCoords = subElement.getCartesianPointCoords(naturalGaussCoords).toDoubleArray();
-
-					IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix, lb);
-					double elementJacobian = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-					
-					double jac = elementJacobian * subElementJacobian;
-					IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
-
-					IVector shapeFunction = shape.getShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix);
-					IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(modifiedNaturalCoords).toDoubleArray());
-
-					IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
-					for (int k = 0; k < iNodesPerElem; k++) {
-						IMatrix scaledKernel = kernel.scale2(shapeFunction.getElement(k) * jac * xsiWeight * etaWeight);
-						coefficients.add(scaledKernel, 0, numCol * k);
-					}
-				}
-			}
-		}		
-		
-		return coefficients;
-		
-	}
-
-	/** The method responsible to evaluate the weakly singular integrations.
-	 * @param key An id key tag for which kernel to integrate.
-	 * @param e The element to be integrated.
-	 * @param cp The current collocation node.
-	 * @param fs The fundamental solution.
-	 * @return A matrix with the integration coefficients for the given e, cp and key. */
-	public static IMatrix integrateShapeFundSol3D(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
-
-		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
-		int xsiIntegrationOrder = 8;
-		int etaIntegrationOrder = 8;
-		int zetaIntegrationOrder = 8;
-
-		HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
-
-		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
-		Shape shape = e.getShape();
-		double[] lb = e.getShiftLambda();
-		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
-
-		int iNodesPerElem = shape.getNumberOfNodes();
-
-		IMatrix coefficients = fs.getKernelSize(key);
-		int numRow = coefficients.getNumRow();
-		int numCol = coefficients.getNumCol();
-		coefficients.setSize(numRow, numCol * iNodesPerElem);
-
-		int iSingularNode = e.whichNode(cp);
-		IVector vKroneckerDelta = new IVector(iNodesPerElem);
-		vKroneckerDelta.setElement(iSingularNode, 1);
-
-		// (* Evaluation of the outer boundary. *)
-		ArrayList<BemElement> subElementsArray = e.instanciateSubElements(iSingularNode, shape.getNaturalNodalCoords());
-		ListIterator<BemElement> subElementsIterator = subElementsArray.listIterator();
-		while (subElementsIterator.hasNext()) {
-
-			BemElement subElement = subElementsIterator.next();
-			subElement.setAnalysisModel(analysisModel);
-			Shape subShape = subElement.getShape();
-			IMatrix subCartesianNodalCoordsMatrix = subElement.getCartesianNodalCoordsMatrix();
-
-			for (int i = 0; i < xsiIntegrationOrder; i++) {
-				for (int j = 0; j < etaIntegrationOrder; j++) {
-					for (int z = 0; z < etaIntegrationOrder; z++) {
-
-						double[] naturalGaussCoords = new double[3];
-						naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(xsiIntegrationOrder - 1, i);
-						naturalGaussCoords [1] = iGaussIntegrationPoints.getCoord(etaIntegrationOrder - 1, j);
-						naturalGaussCoords [2] = iGaussIntegrationPoints.getCoord(zetaIntegrationOrder - 1, z);
-						double xsiWeight = iGaussIntegrationPoints.getWeight(xsiIntegrationOrder - 1, i);										
-						double etaWeight = iGaussIntegrationPoints.getWeight(etaIntegrationOrder - 1, j);										
-						double zetaWeight = iGaussIntegrationPoints.getWeight(zetaIntegrationOrder - 1, z);
-
-						IMatrix subDerivedShapeFunction = subShape.getDerivedShapeFunction(naturalGaussCoords, subCartesianNodalCoordsMatrix, lb);					
-						double subElementJacobian = analysisModel.getJacobianTransformation(subDerivedShapeFunction, subCartesianNodalCoordsMatrix);
-						
-						double[] modifiedNaturalCoords = subElement.getCartesianPointCoords(naturalGaussCoords).toDoubleArray();
-
-						IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix, lb);
-						double elementJacobian = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-						
-						double jac = elementJacobian * subElementJacobian;
-						IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
-
-						IVector shapeFunction = shape.getShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix);
-						IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(modifiedNaturalCoords).toDoubleArray());
-
-						IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
-						for (int k = 0; k < iNodesPerElem; k++) {
-							IMatrix scaledKernel = kernel.scale2(shapeFunction.getElement(k) * jac * xsiWeight * etaWeight * zetaWeight);
-							coefficients.add(scaledKernel, 0, numCol * k);
-						}	
-					}
-				}				
-			}
-		}
-		
-		return coefficients;
-		
 	}
 
 }

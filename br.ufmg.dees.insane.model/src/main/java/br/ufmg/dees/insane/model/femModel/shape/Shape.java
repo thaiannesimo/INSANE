@@ -124,6 +124,12 @@ public abstract class Shape {
 	 * @return The number of nodes of this shape.
 	 */
 	public abstract int getNumberOfNodes();
+	
+	/** Returns the number of natural coords of this shape.
+	 * @return The number of natural coords of this shape. */
+	public int getNumberOfNaturalCoords() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
 
 	/**
 	 * Returns the lines that describes this shape.
@@ -381,20 +387,20 @@ public abstract class Shape {
 		if (s.equals(RMCIT6.class.getSimpleName())) {
 			return new RMCIT6();
 		}
-		if (s.equals(SEH20.class.getSimpleName())) {
-			return new SEH20();
+		if (s.equals(BH20.class.getSimpleName())) {
+			return new BH20();
 		}
-		if (s.equals(SEH8.class.getSimpleName())) {
-			return new SEH8();
+		if (s.equals(BH8.class.getSimpleName())) {
+			return new BH8();
 		}
-		if (s.equals(SEL3.class.getSimpleName())) {
-			return new SEL3();
+		if (s.equals(BL3.class.getSimpleName())) {
+			return new BL3();
 		}
-		if (s.equals(SEQ4.class.getSimpleName())) {
-			return new SEQ4();
+		if (s.equals(BQ4.class.getSimpleName())) {
+			return new BQ4();
 		}
-		if (s.equals(SEQ8.class.getSimpleName())) {
-			return new SEQ8();
+		if (s.equals(BQ8.class.getSimpleName())) {
+			return new BQ8();
 		}
 		if (s.equals(T10.class.getSimpleName())) {
 			return new T10();

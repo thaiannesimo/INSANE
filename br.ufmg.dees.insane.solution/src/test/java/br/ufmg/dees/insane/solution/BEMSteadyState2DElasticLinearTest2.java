@@ -40,16 +40,21 @@ import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.integration.BemSingularIntegrator;
+import br.ufmg.dees.insane.model.bemModel.integration.Strongly1DGuiggianiCasalini;
+import br.ufmg.dees.insane.model.bemModel.integration.Strongly2DGaoDavies;
+import br.ufmg.dees.insane.model.bemModel.integration.Weakly1DHuang;
+import br.ufmg.dees.insane.model.bemModel.integration.Weakly2DLachatWatson;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem2D;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.L2;
-import br.ufmg.dees.insane.model.femModel.shape.SEQ4;
+import br.ufmg.dees.insane.model.femModel.shape.BQ4;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -70,7 +75,7 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 
 	private BemModel model = new BemModel();
 	private BemAssembler assembler = new BemAssembler();
-	private BemProblemDriver problemDriver = new SelfRegularBem2D();
+	private BemProblemDriver problemDriver = new SelfRegularBem();
 	private Solution solution = new SteadyState();
 	private LoadCase loadCase = new LoadCase();
 	private LoadCombination loadComb = new LoadCombination();
@@ -127,7 +132,12 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 		AnalysisModel am = new BemPlaneStrain();
 
 		Shape shapeL2 = new L2();
-		Shape shapeQ4 = new SEQ4();
+		BemSingularIntegrator w1D = new Weakly1DHuang();
+		BemSingularIntegrator s1D = new Strongly1DGuiggianiCasalini();
+		
+		Shape shapeQ4 = new BQ4();
+		BemSingularIntegrator w2D = new Weakly2DLachatWatson();
+		BemSingularIntegrator s2D = new Strongly2DGaoDavies();
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
 		
@@ -253,6 +263,16 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			model.getElementsList().get(i).setAnalysisModel(am);
 			model.getElementsList().get(i).setConstitutiveModel(cm);
+			
+			if (!((BemElement) model.getElementsList().get(i)).isInternal()) {
+				((BemElement) model.getElementsList().get(i)).setIntWeaklySingular(w1D);
+				((BemElement) model.getElementsList().get(i)).setIntStronglySingular(s1D);
+				}			
+			if (((BemElement) model.getElementsList().get(i)).isInternal()) {
+				((BemElement) model.getElementsList().get(i)).setIntWeaklySingular(w2D);
+				((BemElement) model.getElementsList().get(i)).setIntStronglySingular(s2D);
+			}
+			
 		}
 		
 		// ------------------------------------

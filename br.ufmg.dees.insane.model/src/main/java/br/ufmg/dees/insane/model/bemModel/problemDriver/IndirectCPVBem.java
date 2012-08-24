@@ -26,9 +26,66 @@
 
 package br.ufmg.dees.insane.model.bemModel.problemDriver;
 
-/** A interface for problem drivers for BEM formulation which consider rigid body motion.
+import java.util.HashMap;
+
+import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriteria;
+import br.ufmg.dees.insane.model.bemModel.integration.BemRegularIntegrator;
+import br.ufmg.dees.insane.model.bemModel.node.BemNode;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+
+/**  A class defining a BEM problem driver for a problem using the rigid body motion solution approach.
  * @author Filipe Emanuel
  * @since July 2012 */
-public interface IndirectCPVBem {
+public class IndirectCPVBem extends BemProblemDriver {
+
+	/** */
+	private static final long serialVersionUID = 1L;
+
+	/** {@inheritDoc} */
+	public String getLabel() {
+		return this.getClass().getSimpleName();
+	}
+
+	/** {@inheritDoc} */
+	public void getFirstBIEBoundaryCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
+
+		FundamentalSolution fs = getFundamentalSolution();
+		boolean singular = be.containNode(cp);
+
+		int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);			
+		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+		integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+
+		if (singular) {
+			
+			coefficients.put(BemElement.FIRST_BIE_FIRST_KERNEL, be.getIntWeaklySingular().integrate(this.getFirstBieFirstFundSol(), be, cp, fs));
+			BemRegularIntegrator.integrate(coefficients, integrations, be, cp, io0, fs);
+			cancelStronglySingularContribution(be, cp, coefficients, BemElement.FIRST_BIE_SECOND_KERNEL);
+			
+		} else {
+			
+			integrations.put(BemElement.FIRST_BIE_FIRST_KERNEL, new int[] {this.getFirstBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+			BemRegularIntegrator.integrate(coefficients, integrations, be, cp, io0, fs);
+			
+		}
+
+	}
+
+	/** Cancels the coefficients regularly integrated for the singular point (used when considering rigid body motion during the matrix system formulation). 
+	 * @param cp The current collocation node.
+	 * @param be The boundary element to be integrated.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp.
+	 * @param key A string to identified which matrix in the map.*/
+	private void cancelStronglySingularContribution(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients, String key) {
+		int iNodeLocId = be.whichNode(cp);
+		for (int j = 0; j < cp.getNumberOfDegreesOfFreedom(); j++) {
+			for (int k = 0; k < cp.getNumberOfDegreesOfFreedom(); k++) {						
+				coefficients.get(key).setElement(j, cp.getNumberOfDegreesOfFreedom() * iNodeLocId + k, 0.0);						
+			}
+		}
+
+	}
 
 }

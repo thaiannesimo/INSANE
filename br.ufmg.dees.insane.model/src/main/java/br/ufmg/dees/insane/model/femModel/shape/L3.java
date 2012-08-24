@@ -133,4 +133,9 @@ public class L3 extends NCSUnidimensional implements Serializable  {
 		return 3;
 	}
 	
+	/** {@inheritDoc} */
+	public int getNumberOfNaturalCoords() {
+		return 1;
+	}
+	
 }

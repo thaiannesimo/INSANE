@@ -106,14 +106,16 @@ public class BemSolid extends BemAnalysisModel {
 
 	/** {@inheritDoc}*/
 	@Override
-	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {		
-		IMatrix tangentVectors = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
-		IVector vNormal = new IVector(3);
-		IVector tg1 = new IVector(3); tangentVectors.getRow(0, tg1);
-		IVector tg2 = new IVector(3); tangentVectors.getRow(1, tg2);
-		vNormal.cross(tg1, tg2);
-		vNormal.scale(1 / vNormal.norm());
-		return vNormal;		
+	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {
+			
+			IMatrix tangentVectors3D = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
+			IVector vNormal3D = new IVector(3);
+			IVector tg1 = new IVector(3); tangentVectors3D.getRow(0, tg1);
+			IVector tg2 = new IVector(3); tangentVectors3D.getRow(1, tg2);
+			vNormal3D.cross(tg1, tg2);
+			vNormal3D.scale(1 / vNormal3D.norm());
+			return vNormal3D;
+		
 	}
 	
 	
@@ -123,6 +125,16 @@ public class BemSolid extends BemAnalysisModel {
 		int nIntrinsicCoords = dl.getNumRow();
 
 		switch (nIntrinsicCoords) {
+		
+		case 1:
+			
+			IMatrix jacobian1D = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
+			jacobian1D.mul(dl, cN);
+			double j = 0;
+			for (int i = 0; i < jacobian1D.getNumCol(); i++) {
+				j += jacobian1D.getElement(0, i) * jacobian1D.getElement(0, i);
+			}		
+			return Math.sqrt(j);
 
 		case 2:
 			
@@ -135,8 +147,8 @@ public class BemSolid extends BemAnalysisModel {
 
 		case 3:
 			
-			IMatrix jacobian = dl.mul2(cN);
-			double detJ = jacobian.determinantLU();
+			IMatrix jacobian3D = dl.mul2(cN);
+			double detJ = jacobian3D.determinantLU();
 			return detJ;
 			
 		default:

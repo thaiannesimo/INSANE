@@ -33,6 +33,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.model.bemModel.integration.BemSingularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -41,11 +42,11 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.L2;
 import br.ufmg.dees.insane.model.femModel.shape.Q4;
-import br.ufmg.dees.insane.model.femModel.shape.SEH20;
-import br.ufmg.dees.insane.model.femModel.shape.SEH8;
-import br.ufmg.dees.insane.model.femModel.shape.SEL3;
-import br.ufmg.dees.insane.model.femModel.shape.SEQ4;
-import br.ufmg.dees.insane.model.femModel.shape.SEQ8;
+import br.ufmg.dees.insane.model.femModel.shape.BH20;
+import br.ufmg.dees.insane.model.femModel.shape.BH8;
+import br.ufmg.dees.insane.model.femModel.shape.BL3;
+import br.ufmg.dees.insane.model.femModel.shape.BQ4;
+import br.ufmg.dees.insane.model.femModel.shape.BQ8;
 import br.ufmg.dees.insane.model.femModel.shape.SubElementable;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -58,9 +59,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class BemElement extends ParametricElement {
 
 	private static final long serialVersionUID = 1L;	
-	private boolean internal = false;
 	
-	// (* The possible keys for the matrix HashMaps. *)
+	// (* The possible keys for (HashMap) matrices. *)
 	// (* SR implies terms used for the SELF REGULAR formulation. *)
 	
 	public static final String FIRST_BIE_FIRST_KERNEL = "FIRST_BIE_FIRST_KERNEL";
@@ -79,13 +79,19 @@ public class BemElement extends ParametricElement {
 	// (* Displacement gradient matrices. *)
 	
 	public static final String GRADIENT_A = "GRADIENT_A";
-	public static final String GRADIENT_B = "GRADIENT_B";	
+	public static final String GRADIENT_B = "GRADIENT_B";
 	
-	/** Simple standard constructor. */
-	public BemElement() {
-		setLabel("BemElement");
-	}
-
+	// (* This element singular integrations techniques. *)
+	
+	private BemSingularIntegrator intWeaklySingular;
+	private BemSingularIntegrator intStronglySingular;
+	
+	// (* Key to identify if its a 'domain cell' or an 'boundary element'. *)
+	
+	private boolean internal = false;
+	
+	// --------------------------------------------------------------------
+	
 	/** Get the element's shift lambda.
 	 * @return The element's shift lambda. */
 	public double[] getShiftLambda() {
@@ -103,11 +109,11 @@ public class BemElement extends ParametricElement {
 
 		// Yet to search for a reasonable way to get the intrinsic dimension iDim directly from the Shape class.
 		int iDim = 0;		
-		if (this.getShape() instanceof L2 || this.getShape() instanceof SEL3) {			
+		if (this.getShape() instanceof L2 || this.getShape() instanceof BL3) {			
 			iDim = 1;			
-		} else if (this.getShape() instanceof SEQ4 || this.getShape() instanceof SEQ8) {			
+		} else if (this.getShape() instanceof BQ4 || this.getShape() instanceof BQ8) {			
 			iDim = 2;		
-		} else if (this.getShape() instanceof SEH8 || this.getShape() instanceof SEH20) {			
+		} else if (this.getShape() instanceof BH8 || this.getShape() instanceof BH20) {			
 			iDim = 3;		
 		} else {			
 			System.out.print("\n Unindentified shape function!");
@@ -300,7 +306,7 @@ public class BemElement extends ParametricElement {
 			vLength.setElement(0, distance);
 			return vLength;
 
-		} else if (this.getShape() instanceof SEL3) {
+		} else if (this.getShape() instanceof BL3) {
 
 			IVector vLength = new IVector(1);
 			double distance = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint()) + getIncidence().get(2).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
@@ -334,7 +340,7 @@ public class BemElement extends ParametricElement {
 
 			return vLength;
 
-		} else if (this.getShape() instanceof SEQ8) {			
+		} else if (this.getShape() instanceof BQ8) {			
 
 			double distance1 = 0;
 			double distance2 = 0;
@@ -547,6 +553,30 @@ public class BemElement extends ParametricElement {
 		
 		return eSubElements;
 		
+	}
+	
+	/** Get the element's BemSingularIntegrator responsible for the weakly singular integration.
+	 * @return The element's BemRegularIntegrator. */
+	public BemSingularIntegrator getIntWeaklySingular() {
+		return intWeaklySingular;
+	}
+
+	/** Sets the element's BemSingularIntegrator responsible for the weakly singular integration.
+	 * @param intWeaklySingular The BemRegularIntegrator to be set. */
+	public void setIntWeaklySingular(BemSingularIntegrator intWeaklySingular) {
+		this.intWeaklySingular = intWeaklySingular;
+	}
+
+	/** Get the element's BemSingularIntegrator responsible for the strongly singular integration.
+	 * @return The element's BemSingularIntegrator. */
+	public BemSingularIntegrator getIntStronglySingular() {
+		return intStronglySingular;
+	}
+
+	/** Sets the element's BemSingularIntegrator responsible for the strongly singular integration.
+	 * @param intStronglySingular The BemSingularIntegrator to be set. */
+	public void setIntStronglySingular(BemSingularIntegrator intStronglySingular) {
+		this.intStronglySingular = intStronglySingular;
 	}
 	
 }
