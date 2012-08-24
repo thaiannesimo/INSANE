@@ -44,25 +44,24 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @since August 2012 */
 public abstract class BemRegularIntegrator {
 
-	// Types of regular integrals available.
-
+	// (* Types of regular integrations available. *)
 	public static final int KERNEL = 0;
 	public static final int SHAPE_KERNEL = 1;
 	public static final int NORMAL_KERNEL = 2;
 	public static final int COORDINATE_KERNEL = 3;
 
-	/** Method responsible to evaluate BEM regular integrations.
+	/** Evaluates BEM regular integrations.
 	 * @param coefficientsMap A hash map to hold the integration coefficients.
-	 * @param integrations A hash map containing various id key tags to identify: what to integrate, which type of regular integration to perform, and where to store on the coefficientsMap.
+	 * @param integrations A hash map containing various id key tags to identify: what to integrate, which type of regular integration to perform, and where to store.
 	 * @param e The element to be integrated.
-	 * @param cp The current collocation node.
-	 * @param io The integration order to be used in the regular integration.
+	 * @param cp The collocation node.
+	 * @param io The integration order to be used.
 	 * @param fs The fundamental solution. */
 	public static void integrate(HashMap<String, IMatrix> coefficientsMap, HashMap<String, int[]> integrations, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
 		ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
 		ArrayList<Double> gaussWeights = new ArrayList<Double>();
-		
+
 		initGaussPoints(e, io, gaussPoints, gaussWeights);
 		initMatrices(coefficientsMap, integrations, e, fs);
 
@@ -93,85 +92,75 @@ public abstract class BemRegularIntegrator {
 				IMatrix kernel = fs.getKernel(kernelkey, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
 				kernel.scale(jac * gaussWeight);
 
-				integrateRegularType(typekey, coefficients, kernel, shapeFunction, vNormal, cartesianGaussPoint);
+				integrationType(typekey, coefficients, kernel, shapeFunction, vNormal, cartesianGaussPoint);
 
 			}
 		}
 	}	
 
-	/** Initiates the integration matrices setting the size of each one.
-	 * @param e The boundary element or cell to be integrated.
-	 * @param io The integration order to be used in the regular integration.
+	/** Creates ArrayLists of Gauss points and weights..
+	 * @param e The element to be integrated.
+	 * @param io The integration order to be used.
 	 * @param gaussPoints An arraylist with the Gauss points. 
 	 * @param gaussWeights An arraylist with the Gauss weights. */
 	private static void initGaussPoints(BemElement e, int io, ArrayList<double[]> gaussPoints, ArrayList<Double> gaussWeights) {
 
 		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
-
 		int iNaturalCoords = e.getShape().getNumberOfNaturalCoords();
 
 		switch (iNaturalCoords) {
 
 		case 1:
 			for (int i = 0; i < io; i++) {
-
 				double[] point = new double[iNaturalCoords];
 				point[0] = iGaussIntegrationPoints.getCoord(io - 1, i);
 				gaussPoints.add(point);
-
 				double weight = iGaussIntegrationPoints.getWeight(io - 1, i);
 				gaussWeights.add(weight);
-
 			}
 			break;
-			
+
 		case 2:
 			for (int i = 0; i < io; i++) {
 				for (int j = 0; j < io; j++) {
-
 					double[] point = new double[iNaturalCoords];
 					point[0] = iGaussIntegrationPoints.getCoord(io - 1, i);
 					point[1] = iGaussIntegrationPoints.getCoord(io - 1, j);
 					gaussPoints.add(point);
-
 					double weight = iGaussIntegrationPoints.getWeight(io - 1, i) * iGaussIntegrationPoints.getWeight(io - 1, j);
 					gaussWeights.add(weight);
-
 				}
 			}
 			break;
-			
+
 		case 3:
 			for (int i = 0; i < io; i++) {
 				for (int j = 0; j < io; j++) {
 					for (int z = 0; z < io; z++) {
-
 						double[] point = new double[iNaturalCoords];
 						point[0] = iGaussIntegrationPoints.getCoord(io - 1, i);
 						point[1] = iGaussIntegrationPoints.getCoord(io - 1, j);
 						point[2] = iGaussIntegrationPoints.getCoord(io - 1, z);
 						gaussPoints.add(point);
-
 						double weight = iGaussIntegrationPoints.getWeight(io - 1, i) * iGaussIntegrationPoints.getWeight(io - 1, j) * iGaussIntegrationPoints.getWeight(io - 1, z);
 						gaussWeights.add(weight);
-
 					}
 				}
 			}		
 			break;
-			
+
 		default:
 			throw new UnsupportedOperationException("Regular integration not supported!!");
 		}	
 
 	}	
 
-	/** Initiates the integration matrices setting the size of each one. 
-	 * @param coefficients A hash map which will hold the integration coefficients.
+	/** Initiates the integration matrices setting the size of each one on the coefficientsMap. 
+	 * @param coefficientsMap A hash map which will hold the integration coefficients.
 	 * @param integrations A hash map containing various id key tags to identify: what to integrate, which type of regular integration to perform, and where to store.
-	 * @param e The boundary element or cell to be integrated.
+	 * @param e The element to be integrated.
 	 * @param fs The fundamental solution. */
-	private static void initMatrices(HashMap<String, IMatrix> coefficients, HashMap<String, int[]> integrations, BemElement e, FundamentalSolution fs) {
+	private static void initMatrices(HashMap<String, IMatrix> coefficientsMap, HashMap<String, int[]> integrations, BemElement e, FundamentalSolution fs) {
 
 		for (int r = 0; r < integrations.size(); r++) {			
 
@@ -180,7 +169,7 @@ public abstract class BemRegularIntegrator {
 			int iDoF = e.getAnalysisModel().getDOFLabels().getSize();
 			int iNodesPerElem = e.getIncidence().size();
 
-			IMatrix aux = fs.getKernelSize(kernelkey);			
+			IMatrix coefficients = fs.getKernelSize(kernelkey);			
 
 			switch (typekey) {
 
@@ -188,37 +177,37 @@ public abstract class BemRegularIntegrator {
 				break;
 
 			case BemRegularIntegrator.SHAPE_KERNEL:
-				aux.setSize(aux.getNumRow(), aux.getNumCol() * iNodesPerElem);				
+				coefficients.setSize(coefficients.getNumRow(), coefficients.getNumCol() * iNodesPerElem);				
 				break;
 
 			case BemRegularIntegrator.NORMAL_KERNEL:
-				aux.setSize(aux.getNumRow(), aux.getNumCol() * iDoF);			
+				coefficients.setSize(coefficients.getNumRow(), coefficients.getNumCol() * iDoF);			
 				break;
 
 			case BemRegularIntegrator.COORDINATE_KERNEL:
-				aux.setSize(aux.getNumRow(), aux.getNumCol() * iDoF);				
+				coefficients.setSize(coefficients.getNumRow(), coefficients.getNumCol() * iDoF);				
 				break;
 
 			default:
-				throw new UnsupportedOperationException("Regular integration type undefined!!");
+				throw new UnsupportedOperationException("Undefined regular integration type!");
 			}
 
-			coefficients.put(integrations.keySet().toArray()[r].toString(), aux);
+			coefficientsMap.put(integrations.keySet().toArray()[r].toString(), coefficients);
 
 		}		
 
 	}
 
 	/**
-	 * The method responsible to evaluate the regular integrations.
-	 * @param typekey An id key tag for which type of regular integration to perform (see class defined static int's).
-	 * @param coefficients A IMatrix to hold the integration coefficients.
-	 * @param kernel The fundamental solution kernel as a IMatrix.
-	 * @param shapeFunction The integration point shape function values as a IVector.
-	 * @param vNormal The integration point outward normal as a IVector.
-	 * @param cartesianGaussPoint The integration point Cartesian coordinates as a IPoint3d.
-	 * @return A matrix with the integration coefficients. */
-	private static IMatrix integrateRegularType(int typekey, IMatrix coefficients, IMatrix kernel, IVector shapeFunction, IVector vNormal, IPoint3d cartesianGaussPoint) {
+	 * Considers the peculiarities of the various types of regular integrations.
+	 * @param typekey An id key tag for which type of regular integration been performed (see the static key integers defined in BemRegularIntegrator class).
+	 * @param coefficients The matrix to hold the integration coefficients.
+	 * @param kernel The kernel being integrated.
+	 * @param shapeFunction The integration point shape function values.
+	 * @param vNormal The integration point outward normal.
+	 * @param cartesianGaussPoint The integration point Cartesian coordinates.
+	 * @return The coefficients matrix. */
+	private static IMatrix integrationType(int typekey, IMatrix coefficients, IMatrix kernel, IVector shapeFunction, IVector vNormal, IPoint3d cartesianGaussPoint) {
 
 		switch (typekey) {
 
@@ -245,7 +234,7 @@ public abstract class BemRegularIntegrator {
 			break;
 
 		default:
-			throw new UnsupportedOperationException("Regular integration type undefined!!");
+			throw new UnsupportedOperationException("Undefined regular integration type!");
 		}
 
 		return coefficients;
