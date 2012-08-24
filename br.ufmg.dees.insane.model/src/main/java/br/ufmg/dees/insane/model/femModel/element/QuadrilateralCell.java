@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 import br.ufmg.dees.insane.model.mfreeModel.shape.MfreeShape;
@@ -855,8 +856,8 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 //		IMatrix t = am.getTransformationMatrix(sh.getDerivedShapeFunction(a, c), c);
 		IMatrix matrixB;
 		if (am instanceof PlaneShell) {
-			Shape ms = this.getMembraneShapeFunction();
-			Shape bs = this.getBendingShapeFunction();
+			Shape ms = ((FlatShellShape)this.getShape()).getMembraneShapeFunction();
+			Shape bs = ((FlatShellShape)this.getShape()).getBendingShapeFunction();
 			IMatrix cl = ((PlaneShell) am).getLocalCoords(am.getRotationMatrix(null, c), c);
 			matrixB = ((PlaneShell) am).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl), bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl), bs.getShapeFunction(a, cl), c);
 		} else {
@@ -950,8 +951,8 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 //		IMatrix t = am.getTransformationMatrix(sh.getDerivedShapeFunction(a, c), c);
 		IMatrix matrixB;
 		if (am instanceof PlaneShell) {
-			Shape ms = this.getMembraneShapeFunction();
-			Shape bs = this.getBendingShapeFunction();
+			Shape ms = ((FlatShellShape)this.getShape()).getMembraneShapeFunction();
+			Shape bs = ((FlatShellShape)this.getShape()).getBendingShapeFunction();
 			IMatrix cl = ((PlaneShell) am).getLocalCoords(am.getRotationMatrix(null, c), c);
 			matrixB = ((PlaneShell) am).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl), bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl), bs.getShapeFunction(a, cl), c);
 		} else {
@@ -1048,8 +1049,8 @@ public class QuadrilateralCell extends Quadrilateral { //implements Cell {
 //		IMatrix t = am.getTransformationMatrix(shape.getDerivedShapeFunction(a, c), c);
 		IMatrix matrixB;
 		if (am instanceof PlaneShell) {
-			Shape ms = this.getMembraneShapeFunction();
-			Shape bs = this.getBendingShapeFunction();
+			Shape ms = ((FlatShellShape)this.getShape()).getMembraneShapeFunction();
+			Shape bs = ((FlatShellShape)this.getShape()).getBendingShapeFunction();
 			matrixB = ((PlaneShell) am).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, c), ms.getSecondDerivedShapeFunction(a, c), ms.getShapeFunction(a, c), bs.getDerivedShapeFunction(a, c), bs.getSecondDerivedShapeFunction(a, c), bs.getShapeFunction(a, c), c);
 		} else {
 			matrixB = am.getInternalVariablesOperator(dphi, null, phi, c);

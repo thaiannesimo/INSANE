@@ -30,14 +30,27 @@ package br.ufmg.dees.insane.model.femModel.shape;
  * @author Samuel Silva Penna
  * @since 24/08/2012
  */
-public class FlatShellRMCIQ9 extends Q9 {
+public class FlatShellRMCIQ9 extends Q9 implements FlatShellShape {
 
 	private static final long serialVersionUID = 1L;
 	
+	/** {@inheritDoc} */
+	public String getType() {
+		return FlatShellRMCIQ9.class.getSimpleName();
+	}
+	
+	/**
+	 * @see br.ufmg.dees.insane.model.femModel.shape.FlatShellShape#getBendingShapeFunction()
+	 * @return shape.
+	 */
 	public Shape getBendingShapeFunction() {
 		return new RMCIQ9();
 	} 
 	
+	/**
+	 * @see br.ufmg.dees.insane.model.femModel.shape.FlatShellShape#getBendingShapeFunction()
+	 * @return shape.
+	 */
 	public Shape getMembraneShapeFunction() {
 		return new Q9();
 	}

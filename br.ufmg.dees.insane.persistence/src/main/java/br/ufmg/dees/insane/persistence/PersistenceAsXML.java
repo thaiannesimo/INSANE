@@ -182,23 +182,14 @@ import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
-import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
-import br.ufmg.dees.insane.model.femModel.element.Bar;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
-import br.ufmg.dees.insane.model.femModel.element.Hexahedral;
 import br.ufmg.dees.insane.model.femModel.element.HexahedralCell;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
-import br.ufmg.dees.insane.model.femModel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femModel.element.QuadrilateralCell;
-import br.ufmg.dees.insane.model.femModel.element.Tetrahedral;
-import br.ufmg.dees.insane.model.femModel.element.ThinPlateElement;
-import br.ufmg.dees.insane.model.femModel.element.ThinPlateElementQuadrilateral;
-import br.ufmg.dees.insane.model.femModel.element.Triangular;
-import br.ufmg.dees.insane.model.femModel.element.ThinPlateElementTriangular;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementAreaValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementLineValue;
 import br.ufmg.dees.insane.model.femModel.generalValue.ElementValue;
@@ -214,40 +205,10 @@ import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
-import br.ufmg.dees.insane.model.femModel.shape.BFS;
-import br.ufmg.dees.insane.model.femModel.shape.CKZ;
-import br.ufmg.dees.insane.model.femModel.shape.Cowper;
-import br.ufmg.dees.insane.model.femModel.shape.H20;
-import br.ufmg.dees.insane.model.femModel.shape.H8;
-import br.ufmg.dees.insane.model.femModel.shape.HermiteL2;
-import br.ufmg.dees.insane.model.femModel.shape.L2;
-import br.ufmg.dees.insane.model.femModel.shape.L3;
-import br.ufmg.dees.insane.model.femModel.shape.L4;
-import br.ufmg.dees.insane.model.femModel.shape.LinearCubic1DCart;
-import br.ufmg.dees.insane.model.femModel.shape.MZC;
-import br.ufmg.dees.insane.model.femModel.shape.Q4;
-import br.ufmg.dees.insane.model.femModel.shape.Q8;
 import br.ufmg.dees.insane.model.femModel.shape.Q8QP1;
 import br.ufmg.dees.insane.model.femModel.shape.Q8QP2;
-import br.ufmg.dees.insane.model.femModel.shape.Q8QPC;
-import br.ufmg.dees.insane.model.femModel.shape.Q9;
-import br.ufmg.dees.insane.model.femModel.shape.Q9H;
-import br.ufmg.dees.insane.model.femModel.shape.RMCIQ4;
-import br.ufmg.dees.insane.model.femModel.shape.RMCIQ8;
-import br.ufmg.dees.insane.model.femModel.shape.RMCIQ9;
-import br.ufmg.dees.insane.model.femModel.shape.RMCIT6;
-import br.ufmg.dees.insane.model.femModel.shape.SEH20;
-import br.ufmg.dees.insane.model.femModel.shape.SEH8;
-import br.ufmg.dees.insane.model.femModel.shape.SEL3;
-import br.ufmg.dees.insane.model.femModel.shape.SEQ4;
-import br.ufmg.dees.insane.model.femModel.shape.SEQ8;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.model.femModel.shape.T10;
-import br.ufmg.dees.insane.model.femModel.shape.T3;
-import br.ufmg.dees.insane.model.femModel.shape.T6;
 import br.ufmg.dees.insane.model.femModel.shape.T6QP;
-import br.ufmg.dees.insane.model.femModel.shape.Tetra10;
-import br.ufmg.dees.insane.model.femModel.shape.Tetra4;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
@@ -289,7 +250,6 @@ import br.ufmg.dees.insane.model.xfemModel.geometryEntity.Vertex;
 import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.CohesiveCrackPropagation;
 import br.ufmg.dees.insane.model.xfemModel.phenomenaDetector.PhenomenaDetector;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
-import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElementT6;
 import br.ufmg.dees.insane.model.xfemModel.xfemElementNode.XFEMElementNode;
 import br.ufmg.dees.insane.solution.AccelerationSuperposition;
 import br.ufmg.dees.insane.solution.CentralDifference;
@@ -3685,577 +3645,576 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 					
 					// read each Element
-//					if (!(elementNode == null) && (elementNode.getLocalName().trim().equals("Element"))) {
-//						String att = elementNode.getAttributeValue(new QName(null, "class")).trim();
-//						int endIndex = att.length();
-//						int beginIndex = att.lastIndexOf(".");
-//						String shapeID = att.substring(beginIndex+1, endIndex);
-//						String elmID = att.substring(0,beginIndex);
-//						
-//						if (model.getShape(shapeID) == null) {
-//							shp = Shape.createInstance(shapeID);
-//							model.add(shp);
-//						}
-//						elm = Element.createInstance(elmID);
-//						elm.setShape(model.getShape(shapeID));
-//						elm.setMyProblemDriver(model.getProblemDriver());
-//
-//					}
+					if (!(elementNode == null) && (elementNode.getLocalName().trim().equals("Element"))) {
+						String att = elementNode.getAttributeValue(new QName(null, "class")).trim();
+						int endIndex = att.length();
+						int beginIndex = att.lastIndexOf(".");
+						String shapeID = att.substring(beginIndex+1, endIndex);
+						String elmID = att.substring(0,beginIndex);
+						
+						if (model.getShape(shapeID) == null) {
+							shp = Shape.createInstance(shapeID);
+							model.add(shp);
+						}
+						elm = Element.createInstance(elmID);
+						elm.setShape(model.getShape(shapeID));
+						elm.setMyProblemDriver(model.getProblemDriver());
+					}
 					
 					// read each Element
 					if (!(elementNode == null) && (elementNode.getLocalName().trim().equals("Element"))) {
-						if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
-							if (model.getShape("Q4") == null) {
-								shp = new Q4();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q4"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ4")) {
-							if (model.getShape("RMCIQ4") == null) {
-								shp = new RMCIQ4();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("RMCIQ4"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CELLQ4")) {
-							if (model.getShape("Q4") == null) {
-								shp = new Q4();
-								model.add(shp);
-							}
-							elm = new QuadrilateralCell();
-							elm.setShape(model.getShape("Q4"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-							elm.setMfreeShape(((MfreeModel) model).getMfreeShape());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CELLQ8")) {
-							if (model.getShape("Q8") == null) {
-								shp = new Q8();
-								model.add(shp);
-							}
-							elm = new QuadrilateralCell();
-							elm.setShape(model.getShape("Q8"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-							elm.setMfreeShape(((MfreeModel) model).getMfreeShape());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CELLQ9")) {
-							if (model.getShape("Q9") == null) {
-								shp = new Q9();
-								model.add(shp);
-							}
-							elm = new QuadrilateralCell();
-							elm.setShape(model.getShape("Q9"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-							elm.setMfreeShape(((MfreeModel) model).getMfreeShape());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8")) {
-							if (model.getShape("Q8") == null) {
-								shp = new Q8();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q8"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8QP1") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8QP1") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8QP1")) {
-							if (model.getShape("Q8QP1") == null) {
-								shp = new Q8QP1();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q8QP1"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8QPC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8QPC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8QPC")) {
-							if (model.getShape("Q8QPC") == null) {
-								shp = new Q8QPC();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q8QPC"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8QP2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8QP2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8QP2")) {
-							if (model.getShape("Q8QP2") == null) {
-								shp = new Q8QP2();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q8QP2"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ8")) {
-							if (model.getShape("RMCIQ8") == null) {
-								shp = new RMCIQ8();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("RMCIQ8"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9")) {
-							if (model.getShape("Q9") == null) {
-								shp = new Q9();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q9"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ9")) {
-							if (model.getShape("RMCIQ9") == null) {
-								shp = new RMCIQ9();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("RMCIQ9"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q9H") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9H")) {
-							if (model.getShape("Q9H") == null) {
-								shp = new Q9H();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q9H"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.MZC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("MZC")) {
-							if (model.getShape("MZC") == null) {
-								shp = new MZC();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("MZC"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.BFS") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BFS")) {
-							if (model.getShape("BFS") == null) {
-								shp = new BFS();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("BFS"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.DKQ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("DKQ")) {
-							if (model.getShape("Q8") == null) {
-								shp = new Q8();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q8"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.DKT") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("DKT")) {
-							if (model.getShape("T6") == null) {
-								shp = new T6();
-								model.add(shp);
-							}
-							elm = new Triangular();
-							elm.setShape(model.getShape("T6"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMCIQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ4")) {
-							if (model.getShape("Q4") == null) {
-								shp = new Q4();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q4"));
-							elm.setMembraneShapeFunction(elm.getShape());
-							elm.setBendingShapeFunction(new RMCIQ4());
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMCIQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ8")) {
-							if (model.getShape("Q8") == null) {
-								shp = new Q8();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q8"));
-							elm.setMembraneShapeFunction(elm.getShape());
-							elm.setBendingShapeFunction(new RMCIQ8());
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMCIQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ9")) {
-							if (model.getShape("Q9") == null) {
-								shp = new Q9();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q9"));
-							elm.setMembraneShapeFunction(elm.getShape());
-							elm.setBendingShapeFunction(new RMCIQ9());
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.RMCIT6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
-							if (model.getShape("T6") == null) {
-								shp = new T6();
-								model.add(shp);
-							}
-							elm = new Triangular();
-							elm.setShape(model.getShape("T6"));
-							elm.setMembraneShapeFunction(model.getShape("T6"));
-							elm.setBendingShapeFunction(new RMCIT6());
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMSIQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMSIQ4")) {
-							if (model.getShape("Q4") == null) {
-								shp = new Q4();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q4"));
-							elm.setMembraneShapeFunction(elm.getShape());
-							elm.setBendingShapeFunction(elm.getShape());
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMSIQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMSIQ8")) {
-							if (model.getShape("Q8") == null) {
-								shp = new Q8();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q8"));
-							elm.setMembraneShapeFunction(elm.getShape());
-							elm.setBendingShapeFunction(elm.getShape());
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMSIQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMSIQ9")) {
-							if (model.getShape("Q9") == null) {
-								shp = new Q9();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q9"));
-							elm.setMembraneShapeFunction(elm.getShape());
-							elm.setBendingShapeFunction(elm.getShape());
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
-							if (model.getShape("Q4") == null) {
-								shp = new Q4();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q4"));
-							elm.setMembraneShapeFunction(model.getShape("Q4"));
-							elm.setBendingShapeFunction(new Q4());
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8")) {
-							if (model.getShape("Q8") == null) {
-								shp = new Q8();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q8"));
-							elm.setMembraneShapeFunction(model.getShape("Q8"));
-							elm.setBendingShapeFunction(new Q8());
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9")) {
-							if (model.getShape("Q9") == null) {
-								shp = new Q9();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q9"));
-							elm.setMembraneShapeFunction(model.getShape("Q9"));
-							elm.setBendingShapeFunction(new Q9());
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.T3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T3")) {
-							if (model.getShape("T3") == null) {
-								shp = new T3();
-								model.add(shp);
-							}
-							elm = new Triangular();
-							elm.setShape(model.getShape("T3"));
-							elm.setMembraneShapeFunction(model.getShape("T3"));
-							elm.setBendingShapeFunction(new T3());
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.T6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T6")) {
-							if (model.getShape("T6") == null) {
-								shp = new T6();
-								model.add(shp);
-							}
-							elm = new Triangular();
-							elm.setShape(model.getShape("T6"));
-							elm.setMembraneShapeFunction(model.getShape("T6"));
-							elm.setBendingShapeFunction(new T6());
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.T10") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T10")) {
-							if (model.getShape("T10") == null) {
-								shp = new T10();
-								model.add(shp);
-							}
-							elm = new Triangular();
-							elm.setShape(model.getShape("T10"));
-							elm.setMembraneShapeFunction(model.getShape("T10"));
-							elm.setBendingShapeFunction(new T10());
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.DKQ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("DKQ")) {
-							if (model.getShape("Q4") == null) {
-								shp = new Q4();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q4"));
-							elm.setMembraneShapeFunction(model.getShape("Q4"));
-							elm.setBendingShapeFunction(new Q8());
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.MZC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("MZC")) {
-							if (model.getShape("Q4") == null) {
-								shp = new Q4();
-								model.add(shp);
-							}
-							elm = new Quadrilateral();
-							elm.setShape(model.getShape("Q4"));
-							elm.setMembraneShapeFunction(model.getShape("Q4"));
-							elm.setBendingShapeFunction(new MZC());
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.DKT") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("DKT")) {
-							if (model.getShape("T3") == null) {
-								shp = new T3();
-								model.add(shp);
-							}
-							elm = new Triangular();
-							elm.setShape(model.getShape("T3"));
-							elm.setMembraneShapeFunction(model.getShape("T3"));
-							elm.setBendingShapeFunction(new T6());
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.CKZ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CKZ")) {
-							if (model.getShape("T3") == null) {
-								shp = new T3();
-								model.add(shp);
-							}
-							elm = new Triangular();
-							elm.setShape(model.getShape("T3"));
-							elm.setMembraneShapeFunction(model.getShape("T3"));
-							elm.setBendingShapeFunction(new CKZ());
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T3")) {
-							if (model.getShape("T3") == null) {
-								shp = new T3();
-								model.add(shp);
-							}
-							elm = new Triangular();
-							elm.setShape(model.getShape("T3"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T6")) {
-							if (model.getShape("T6") == null) {
-								shp = new T6();
-								model.add(shp);
-							}
-							elm = new Triangular();
-							elm.setShape(model.getShape("T6"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T6QP") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T6QP")) {
-							if (model.getShape("T6QP") == null) {
-								shp = new T6QP();
-								model.add(shp);
-							}
-							elm = new Triangular();
-							elm.setShape(model.getShape("T6QP"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.RMCIT6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIT6")) {
-							if (model.getShape("RMCIT6") == null) {
-								shp = new RMCIT6();
-								model.add(shp);
-							}
-							elm = new Triangular();
-							elm.setShape(model.getShape("RMCIT6"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T10") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T10")) {
-							if (model.getShape("T10") == null) {
-								shp = new T10();
-								model.add(shp);
-							}
-							elm = new Triangular();
-							elm.setShape(model.getShape("T10"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.CKZ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CKZ")) {
-							if (model.getShape("CKZ") == null) {
-								shp = new CKZ();
-								model.add(shp);
-							}
-							elm = new Triangular();
-							elm.setShape(model.getShape("CKZ"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H8")) {
-							if (model.getShape("H8") == null) {
-								shp = new H8();
-								model.add(shp);
-							}
-							elm = new Hexahedral();
-							elm.setShape(model.getShape("H8"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.HexahedralCell.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H8")) {
-							if (model.getShape("H8") == null) {
-								shp = new H8();
-								model.add(shp);
-							}
-							elm = new HexahedralCell();
-							elm.setShape(model.getShape("H8"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-							elm.setMfreeShape(((MfreeModel) model).getMfreeShape());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H20") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H20")) {
-							if (model.getShape("H20") == null) {
-								shp = new H20();
-								model.add(shp);
-							}
-							elm = new Hexahedral();
-							elm.setShape(model.getShape("H20"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Tetrahedral.Tetra4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Tetra4")) {
-							if (model.getShape("Tetra4") == null) {
-								shp = new Tetra4();
-								model.add(shp);
-							}
-							elm = new Tetrahedral();
-							elm.setShape(model.getShape("Tetra4"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Tetrahedral.Tetra10") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Tetra10")) {
-							if (model.getShape("Tetra10") == null) {
-								shp = new Tetra10();
-								model.add(shp);
-							}
-							elm = new Tetrahedral();
-							elm.setShape(model.getShape("Tetra10"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L2")) {
-							if (model.getShape("L2") == null) {
-								shp = new L2();
-								model.add(shp);
-							}
-							elm = new Bar();
-							elm.setShape(model.getShape("L2"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L3")) {
-							if (model.getShape("L3") == null) {
-								shp = new L3();
-								model.add(shp);
-							}
-							elm = new Bar();
-							elm.setShape(model.getShape("L3"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L4")) {
-							if (model.getShape("L4") == null) {
-								shp = new L4();
-								model.add(shp);
-							}
-							elm = new Bar();
-							elm.setShape(model.getShape("L4"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.HermiteL2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("HermiteL2")) {
-							if (model.getShape("HermiteL2") == null) {
-								shp = new HermiteL2();
-								model.add(shp);
-							}
-							elm = new Bar();
-							elm.setShape(model.getShape("HermiteL2"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElementQuadrilateral.MZC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("MZC")) {
-							if (model.getShape("MZC") == null) {
-								shp = new MZC();
-								model.add(shp);
-							}
-							elm = new ThinPlateElementQuadrilateral();
-							elm.setShape(model.getShape("MZC"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElementQuadrilateral.BFS") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BFS")) {
-							if (model.getShape("BFS") == null) {
-								shp = new BFS();
-								model.add(shp);
-							}
-							elm = new ThinPlateElementQuadrilateral();
-							elm.setShape(model.getShape("BFS"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElementTriangular.CKZ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CKZ")) {
-							if (model.getShape("CKZ") == null) {
-								shp = new CKZ();
-								model.add(shp);
-							}
-							elm = new ThinPlateElementTriangular();
-							elm.setShape(model.getShape("CKZ"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElementTriangular.Cowper") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Cowper")) {
-							if (model.getShape("Cowper") == null) {
-								shp = new Cowper();
-								model.add(shp);
-							}
-							elm = new ThinPlateElementTriangular();
-							elm.setShape(model.getShape("Cowper"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("FrameElement")) {
-							if (model.getShape("LinearCubic1DCart") == null) {
-								shp = new LinearCubic1DCart();
-								model.add(shp);
-							}
-							elm = new FrameElement();
-							elm.setShape(model.getShape("LinearCubic1DCart"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.XFEMElement.XFEMTriangular.XFEMElementT6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMElementT6")) {
-							if (model.getShape("T6") == null) {
-								shp = new T6();
-								model.add(shp);
-							}
-							elm = new XFEMElementT6();
-							elm.setShape(model.getShape("T6"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.L2")) {
-							if (model.getShape("L2") == null) {
-								shp = new L2();
-								model.add(shp);
-							}
-							elm = new BemElement();
-							elm.setShape(model.getShape("L2"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.SEL3")) {
-							if (model.getShape("SEL3") == null) {
-								shp = new SEL3();
-								model.add(shp);
-							}
-							elm = new BemElement();
-							elm.setShape(model.getShape("SEL3"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.SEQ4")) {
-							if (model.getShape("SEQ4") == null) {
-								shp = new SEQ4();
-								model.add(shp);
-							}
-							elm = new BemElement();
-							elm.setShape(model.getShape("SEQ4"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.SEQ8")) {
-							if (model.getShape("SEQ8") == null) {
-								shp = new SEQ8();
-								model.add(shp);
-							}
-							elm = new BemElement();
-							elm.setShape(model.getShape("SEQ8"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemCell.SEQ4")) {
-							if (model.getShape("SEQ4") == null) {
-								shp = new SEQ4();
-								model.add(shp);
-							}
-							elm = new BemElement();
-							((BemElement) elm).setInternal(true);
-							elm.setShape(model.getShape("SEQ4"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemCell.SEQ8")) {
-							if (model.getShape("SEQ8") == null) {
-								shp = new SEQ8();
-								model.add(shp);
-							}
-							elm = new BemElement();
-							((BemElement) elm).setInternal(true);
-							elm.setShape(model.getShape("SEQ8"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemCell.SEH8")) {
-							if (model.getShape("SEH8") == null) {
-								shp = new SEH8();
-								model.add(shp);
-							}
-							elm = new BemElement();
-							((BemElement) elm).setInternal(true);
-							elm.setShape(model.getShape("SEH8"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemCell.SEH20")) {
-							if (model.getShape("SEH20") == null) {
-								shp = new SEH20();
-								model.add(shp);
-							}
-							elm = new BemElement();
-							((BemElement) elm).setInternal(true);
-							elm.setShape(model.getShape("SEH20"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						} else {
-							throw new Exception("Invalid Element Class");
-						}
+//						if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
+//							if (model.getShape("Q4") == null) {
+//								shp = new Q4();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q4"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ4")) {
+//							if (model.getShape("RMCIQ4") == null) {
+//								shp = new RMCIQ4();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("RMCIQ4"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CELLQ4")) {
+//							if (model.getShape("Q4") == null) {
+//								shp = new Q4();
+//								model.add(shp);
+//							}
+//							elm = new QuadrilateralCell();
+//							elm.setShape(model.getShape("Q4"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//							elm.setMfreeShape(((MfreeModel) model).getMfreeShape());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CELLQ8")) {
+//							if (model.getShape("Q8") == null) {
+//								shp = new Q8();
+//								model.add(shp);
+//							}
+//							elm = new QuadrilateralCell();
+//							elm.setShape(model.getShape("Q8"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//							elm.setMfreeShape(((MfreeModel) model).getMfreeShape());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CELLQ9")) {
+//							if (model.getShape("Q9") == null) {
+//								shp = new Q9();
+//								model.add(shp);
+//							}
+//							elm = new QuadrilateralCell();
+//							elm.setShape(model.getShape("Q9"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//							elm.setMfreeShape(((MfreeModel) model).getMfreeShape());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8")) {
+//							if (model.getShape("Q8") == null) {
+//								shp = new Q8();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q8"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8QP1") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8QP1") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8QP1")) {
+//							if (model.getShape("Q8QP1") == null) {
+//								shp = new Q8QP1();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q8QP1"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8QPC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8QPC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8QPC")) {
+//							if (model.getShape("Q8QPC") == null) {
+//								shp = new Q8QPC();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q8QPC"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8QP2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8QP2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8QP2")) {
+//							if (model.getShape("Q8QP2") == null) {
+//								shp = new Q8QP2();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q8QP2"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ8")) {
+//							if (model.getShape("RMCIQ8") == null) {
+//								shp = new RMCIQ8();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("RMCIQ8"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9")) {
+//							if (model.getShape("Q9") == null) {
+//								shp = new Q9();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q9"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ9")) {
+//							if (model.getShape("RMCIQ9") == null) {
+//								shp = new RMCIQ9();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("RMCIQ9"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q9H") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9H")) {
+//							if (model.getShape("Q9H") == null) {
+//								shp = new Q9H();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q9H"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.MZC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("MZC")) {
+//							if (model.getShape("MZC") == null) {
+//								shp = new MZC();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("MZC"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.BFS") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BFS")) {
+//							if (model.getShape("BFS") == null) {
+//								shp = new BFS();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("BFS"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.DKQ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("DKQ")) {
+//							if (model.getShape("Q8") == null) {
+//								shp = new Q8();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q8"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.DKT") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("DKT")) {
+//							if (model.getShape("T6") == null) {
+//								shp = new T6();
+//								model.add(shp);
+//							}
+//							elm = new Triangular();
+//							elm.setShape(model.getShape("T6"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMCIQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ4")) {
+//							if (model.getShape("Q4") == null) {
+//								shp = new Q4();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q4"));
+////							elm.setMembraneShapeFunction(elm.getShape());
+////							elm.setBendingShapeFunction(new RMCIQ4());
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMCIQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ8")) {
+//							if (model.getShape("Q8") == null) {
+//								shp = new Q8();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q8"));
+////							elm.setMembraneShapeFunction(elm.getShape());
+////							elm.setBendingShapeFunction(new RMCIQ8());
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMCIQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ9")) {
+//							if (model.getShape("Q9") == null) {
+//								shp = new Q9();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q9"));
+////							elm.setMembraneShapeFunction(elm.getShape());
+////							elm.setBendingShapeFunction(new RMCIQ9());
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.RMCIT6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
+//							if (model.getShape("T6") == null) {
+//								shp = new T6();
+//								model.add(shp);
+//							}
+//							elm = new Triangular();
+//							elm.setShape(model.getShape("T6"));
+////							elm.setMembraneShapeFunction(model.getShape("T6"));
+////							elm.setBendingShapeFunction(new RMCIT6());
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMSIQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMSIQ4")) {
+//							if (model.getShape("Q4") == null) {
+//								shp = new Q4();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q4"));
+////							elm.setMembraneShapeFunction(elm.getShape());
+////							elm.setBendingShapeFunction(elm.getShape());
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMSIQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMSIQ8")) {
+//							if (model.getShape("Q8") == null) {
+//								shp = new Q8();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q8"));
+////							elm.setMembraneShapeFunction(elm.getShape());
+////							elm.setBendingShapeFunction(elm.getShape());
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.RMSIQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMSIQ9")) {
+//							if (model.getShape("Q9") == null) {
+//								shp = new Q9();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q9"));
+////							elm.setMembraneShapeFunction(elm.getShape());
+////							elm.setBendingShapeFunction(elm.getShape());
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
+//							if (model.getShape("Q4") == null) {
+//								shp = new Q4();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q4"));
+////							elm.setMembraneShapeFunction(model.getShape("Q4"));
+////							elm.setBendingShapeFunction(new Q4());
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8")) {
+//							if (model.getShape("Q8") == null) {
+//								shp = new Q8();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q8"));
+////							elm.setMembraneShapeFunction(model.getShape("Q8"));
+////							elm.setBendingShapeFunction(new Q8());
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9")) {
+//							if (model.getShape("Q9") == null) {
+//								shp = new Q9();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q9"));
+////							elm.setMembraneShapeFunction(model.getShape("Q9"));
+////							elm.setBendingShapeFunction(new Q9());
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.T3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T3")) {
+//							if (model.getShape("T3") == null) {
+//								shp = new T3();
+//								model.add(shp);
+//							}
+//							elm = new Triangular();
+//							elm.setShape(model.getShape("T3"));
+////							elm.setMembraneShapeFunction(model.getShape("T3"));
+////							elm.setBendingShapeFunction(new T3());
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.T6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T6")) {
+//							if (model.getShape("T6") == null) {
+//								shp = new T6();
+//								model.add(shp);
+//							}
+//							elm = new Triangular();
+//							elm.setShape(model.getShape("T6"));
+////							elm.setMembraneShapeFunction(model.getShape("T6"));
+////							elm.setBendingShapeFunction(new T6());
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.T10") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T10")) {
+//							if (model.getShape("T10") == null) {
+//								shp = new T10();
+//								model.add(shp);
+//							}
+//							elm = new Triangular();
+//							elm.setShape(model.getShape("T10"));
+////							elm.setMembraneShapeFunction(model.getShape("T10"));
+////							elm.setBendingShapeFunction(new T10());
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.DKQ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("DKQ")) {
+//							if (model.getShape("Q4") == null) {
+//								shp = new Q4();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q4"));
+////							elm.setMembraneShapeFunction(model.getShape("Q4"));
+////							elm.setBendingShapeFunction(new Q8());
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShell.MZC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("MZC")) {
+//							if (model.getShape("Q4") == null) {
+//								shp = new Q4();
+//								model.add(shp);
+//							}
+//							elm = new Quadrilateral();
+//							elm.setShape(model.getShape("Q4"));
+////							elm.setMembraneShapeFunction(model.getShape("Q4"));
+////							elm.setBendingShapeFunction(new MZC());
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.DKT") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("DKT")) {
+//							if (model.getShape("T3") == null) {
+//								shp = new T3();
+//								model.add(shp);
+//							}
+//							elm = new Triangular();
+//							elm.setShape(model.getShape("T3"));
+////							elm.setMembraneShapeFunction(model.getShape("T3"));
+////							elm.setBendingShapeFunction(new T6());
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.FlatShell.CKZ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CKZ")) {
+//							if (model.getShape("T3") == null) {
+//								shp = new T3();
+//								model.add(shp);
+//							}
+//							elm = new Triangular();
+//							elm.setShape(model.getShape("T3"));
+////							elm.setMembraneShapeFunction(model.getShape("T3"));
+////							elm.setBendingShapeFunction(new CKZ());
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T3")) {
+//							if (model.getShape("T3") == null) {
+//								shp = new T3();
+//								model.add(shp);
+//							}
+//							elm = new Triangular();
+//							elm.setShape(model.getShape("T3"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T6")) {
+//							if (model.getShape("T6") == null) {
+//								shp = new T6();
+//								model.add(shp);
+//							}
+//							elm = new Triangular();
+//							elm.setShape(model.getShape("T6"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T6QP") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T6QP")) {
+//							if (model.getShape("T6QP") == null) {
+//								shp = new T6QP();
+//								model.add(shp);
+//							}
+//							elm = new Triangular();
+//							elm.setShape(model.getShape("T6QP"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.RMCIT6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIT6")) {
+//							if (model.getShape("RMCIT6") == null) {
+//								shp = new RMCIT6();
+//								model.add(shp);
+//							}
+//							elm = new Triangular();
+//							elm.setShape(model.getShape("RMCIT6"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T10") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T10")) {
+//							if (model.getShape("T10") == null) {
+//								shp = new T10();
+//								model.add(shp);
+//							}
+//							elm = new Triangular();
+//							elm.setShape(model.getShape("T10"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.CKZ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CKZ")) {
+//							if (model.getShape("CKZ") == null) {
+//								shp = new CKZ();
+//								model.add(shp);
+//							}
+//							elm = new Triangular();
+//							elm.setShape(model.getShape("CKZ"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H8")) {
+//							if (model.getShape("H8") == null) {
+//								shp = new H8();
+//								model.add(shp);
+//							}
+//							elm = new Hexahedral();
+//							elm.setShape(model.getShape("H8"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.HexahedralCell.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H8")) {
+//							if (model.getShape("H8") == null) {
+//								shp = new H8();
+//								model.add(shp);
+//							}
+//							elm = new HexahedralCell();
+//							elm.setShape(model.getShape("H8"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//							elm.setMfreeShape(((MfreeModel) model).getMfreeShape());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H20") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H20")) {
+//							if (model.getShape("H20") == null) {
+//								shp = new H20();
+//								model.add(shp);
+//							}
+//							elm = new Hexahedral();
+//							elm.setShape(model.getShape("H20"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Tetrahedral.Tetra4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Tetra4")) {
+//							if (model.getShape("Tetra4") == null) {
+//								shp = new Tetra4();
+//								model.add(shp);
+//							}
+//							elm = new Tetrahedral();
+//							elm.setShape(model.getShape("Tetra4"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Tetrahedral.Tetra10") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Tetra10")) {
+//							if (model.getShape("Tetra10") == null) {
+//								shp = new Tetra10();
+//								model.add(shp);
+//							}
+//							elm = new Tetrahedral();
+//							elm.setShape(model.getShape("Tetra10"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L2")) {
+//							if (model.getShape("L2") == null) {
+//								shp = new L2();
+//								model.add(shp);
+//							}
+//							elm = new Bar();
+//							elm.setShape(model.getShape("L2"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L3")) {
+//							if (model.getShape("L3") == null) {
+//								shp = new L3();
+//								model.add(shp);
+//							}
+//							elm = new Bar();
+//							elm.setShape(model.getShape("L3"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L4")) {
+//							if (model.getShape("L4") == null) {
+//								shp = new L4();
+//								model.add(shp);
+//							}
+//							elm = new Bar();
+//							elm.setShape(model.getShape("L4"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.HermiteL2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("HermiteL2")) {
+//							if (model.getShape("HermiteL2") == null) {
+//								shp = new HermiteL2();
+//								model.add(shp);
+//							}
+//							elm = new Bar();
+//							elm.setShape(model.getShape("HermiteL2"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElementQuadrilateral.MZC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("MZC")) {
+//							if (model.getShape("MZC") == null) {
+//								shp = new MZC();
+//								model.add(shp);
+//							}
+//							elm = new ThinPlateElementQuadrilateral();
+//							elm.setShape(model.getShape("MZC"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElementQuadrilateral.BFS") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BFS")) {
+//							if (model.getShape("BFS") == null) {
+//								shp = new BFS();
+//								model.add(shp);
+//							}
+//							elm = new ThinPlateElementQuadrilateral();
+//							elm.setShape(model.getShape("BFS"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElementTriangular.CKZ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CKZ")) {
+//							if (model.getShape("CKZ") == null) {
+//								shp = new CKZ();
+//								model.add(shp);
+//							}
+//							elm = new ThinPlateElementTriangular();
+//							elm.setShape(model.getShape("CKZ"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElementTriangular.Cowper") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Cowper")) {
+//							if (model.getShape("Cowper") == null) {
+//								shp = new Cowper();
+//								model.add(shp);
+//							}
+//							elm = new ThinPlateElementTriangular();
+//							elm.setShape(model.getShape("Cowper"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("FrameElement")) {
+//							if (model.getShape("LinearCubic1DCart") == null) {
+//								shp = new LinearCubic1DCart();
+//								model.add(shp);
+//							}
+//							elm = new FrameElement();
+//							elm.setShape(model.getShape("LinearCubic1DCart"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.XFEMElement.XFEMTriangular.XFEMElementT6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("XFEMElementT6")) {
+//							if (model.getShape("T6") == null) {
+//								shp = new T6();
+//								model.add(shp);
+//							}
+//							elm = new XFEMElementT6();
+//							elm.setShape(model.getShape("T6"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.L2")) {
+//							if (model.getShape("L2") == null) {
+//								shp = new L2();
+//								model.add(shp);
+//							}
+//							elm = new BemElement();
+//							elm.setShape(model.getShape("L2"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.SEL3")) {
+//							if (model.getShape("SEL3") == null) {
+//								shp = new SEL3();
+//								model.add(shp);
+//							}
+//							elm = new BemElement();
+//							elm.setShape(model.getShape("SEL3"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.SEQ4")) {
+//							if (model.getShape("SEQ4") == null) {
+//								shp = new SEQ4();
+//								model.add(shp);
+//							}
+//							elm = new BemElement();
+//							elm.setShape(model.getShape("SEQ4"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemElement.SEQ8")) {
+//							if (model.getShape("SEQ8") == null) {
+//								shp = new SEQ8();
+//								model.add(shp);
+//							}
+//							elm = new BemElement();
+//							elm.setShape(model.getShape("SEQ8"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemCell.SEQ4")) {
+//							if (model.getShape("SEQ4") == null) {
+//								shp = new SEQ4();
+//								model.add(shp);
+//							}
+//							elm = new BemElement();
+//							((BemElement) elm).setInternal(true);
+//							elm.setShape(model.getShape("SEQ4"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemCell.SEQ8")) {
+//							if (model.getShape("SEQ8") == null) {
+//								shp = new SEQ8();
+//								model.add(shp);
+//							}
+//							elm = new BemElement();
+//							((BemElement) elm).setInternal(true);
+//							elm.setShape(model.getShape("SEQ8"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemCell.SEH8")) {
+//							if (model.getShape("SEH8") == null) {
+//								shp = new SEH8();
+//								model.add(shp);
+//							}
+//							elm = new BemElement();
+//							((BemElement) elm).setInternal(true);
+//							elm.setShape(model.getShape("SEH8"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BemCell.SEH20")) {
+//							if (model.getShape("SEH20") == null) {
+//								shp = new SEH20();
+//								model.add(shp);
+//							}
+//							elm = new BemElement();
+//							((BemElement) elm).setInternal(true);
+//							elm.setShape(model.getShape("SEH20"));
+//							elm.setMyProblemDriver(model.getProblemDriver());
+//						} else {
+//							throw new Exception("Invalid Element Class");
+//						}
 
 						if (this.getModel().getProblemDriver() instanceof GFemParametric || this.getModel().getProblemDriver() instanceof GFEMPhysicallyNonLinear) {
 							Element oldElm = elm;
@@ -8956,38 +8915,46 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmNodeValues.addChild(elmNode);
 						cont++;
 					}
-
-					// Creating element "Liberations"
-					if (en.elementNodeValuesContainsKey(ElementNode.LIBERATIONS)) {
-						existsElementNodeValues = true;
-						OMElement elmLiberations = fac.createOMElement("Liberations", "http://www.dees.ufmg.br", null);
-						elmLiberations.addAttribute("node", "" + en.getLabel(), null);
-						PointValues pv = en.getElementNodeValues(ElementNode.LIBERATIONS);
-						for (int i = 0; i < pv.getSize(); i++) {
-							elmLiberations.addChild(fac.createOMText(String.valueOf(pv.getBooleanPointValue(i))));
-							if (i != pv.getSize() - 1) {
-								elmLiberations.addChild(fac.createOMText(" "));
-							}
-						}
-						elmNodeValues.addChild(elmLiberations);
-					}
-
-					// Creating element "ElmPreDisplacements"
-					if (en.elementNodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
-						existsElementNodeValues = true;
-						OMElement elmElmPreDispl = fac.createOMElement("ElmPreDisplacements", "http://www.dees.ufmg.br", null);
-						elmElmPreDispl.addAttribute("node", "" + en.getLabel(), null);
-						PointValues pv = en.getElementNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE);
-						for (int i = 0; i < pv.getSize(); i++) {
-							elmElmPreDispl.addChild(fac.createOMText(String.valueOf(pv.getDoublePointValue(i))));
-							if (i != pv.getSize() - 1) {
-								elmElmPreDispl.addChild(fac.createOMText(" "));
-							}
-						}
-						elmNodeValues.addChild(elmElmPreDispl);
-					}
 					j++;
 				}
+				
+				Iterator<ElementNode> enIter2 = elm.getIncidence().iterator();
+				while (enIter2.hasNext()) {
+					ElementNode en = enIter2.next();
+					if (!(elm instanceof FrameElement) || !(shape instanceof Q8QP1) || !(shape instanceof Q8QP2) || !(shape instanceof T6QP)) {
+						existsElementNodeValues = true;
+						// Creating element "Liberations"
+						if (en.elementNodeValuesContainsKey(ElementNode.LIBERATIONS)) {
+							existsElementNodeValues = true;
+							OMElement elmLiberations = fac.createOMElement("Liberations", "http://www.dees.ufmg.br", null);
+							elmLiberations.addAttribute("node", "" + en.getLabel(), null);
+							PointValues pv = en.getElementNodeValues(ElementNode.LIBERATIONS);
+							for (int i = 0; i < pv.getSize(); i++) {
+								elmLiberations.addChild(fac.createOMText(String.valueOf(pv.getBooleanPointValue(i))));
+								if (i != pv.getSize() - 1) {
+									elmLiberations.addChild(fac.createOMText(" "));
+								}
+							}
+							elmNodeValues.addChild(elmLiberations);
+						}
+						// Creating element "ElmPreDisplacements"
+						if (en.elementNodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+							existsElementNodeValues = true;
+							OMElement elmElmPreDispl = fac.createOMElement("ElmPreDisplacements", "http://www.dees.ufmg.br", null);
+							elmElmPreDispl.addAttribute("node", "" + en.getLabel(), null);
+							PointValues pv = en.getElementNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE);
+							for (int i = 0; i < pv.getSize(); i++) {
+								elmElmPreDispl.addChild(fac.createOMText(String.valueOf(pv.getDoublePointValue(i))));
+								if (i != pv.getSize() - 1) {
+									elmElmPreDispl.addChild(fac.createOMText(" "));
+								}
+							}
+							elmNodeValues.addChild(elmElmPreDispl);
+						}
+					}
+				}
+				
+				
 				if (existsElementNodeValues) {
 					elmElement.addChild(elmNodeValues);
 				}

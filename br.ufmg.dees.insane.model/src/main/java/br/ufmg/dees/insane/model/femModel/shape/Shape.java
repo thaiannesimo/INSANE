@@ -39,8 +39,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /**
  * A class representing a shape function in natural coords.
  *
- * @author Flavio Fonseca, Marcelo Lucas, Roque Pitangueira, Samir Silva
- * @since September 2003, last modified August 2007
+ * @author Flavio Fonseca, Marcelo Lucas, Roque Pitangueira, Samir Silva, Samuel Silva Penna
+ * @since September 2003, last modified 24/08/2012
  */
 
 public abstract class Shape {
@@ -441,6 +441,24 @@ public abstract class Shape {
 		}
 		if (s.equals(FlatShellRMCIT6.class.getSimpleName())) {
 			return new FlatShellRMCIT6();
+		}
+		if (s.equals(FlatShellQ4.class.getSimpleName())) {
+			return new FlatShellQ4();
+		}
+		if (s.equals(FlatShellQ8.class.getSimpleName())) {
+			return new FlatShellQ8();
+		}
+		if (s.equals(FlatShellQ9.class.getSimpleName())) {
+			return new FlatShellQ9();
+		}
+		if (s.equals(FlatShellT3.class.getSimpleName())) {
+			return new FlatShellT3();
+		}
+		if (s.equals(FlatShellT6.class.getSimpleName())) {
+			return new FlatShellT6();
+		}
+		if (s.equals(FlatShellQ4.class.getSimpleName())) {
+			return new FlatShellT10();
 		}
 		return null;
 	}

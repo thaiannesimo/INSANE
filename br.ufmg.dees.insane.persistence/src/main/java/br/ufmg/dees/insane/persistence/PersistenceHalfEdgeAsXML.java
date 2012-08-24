@@ -2471,7 +2471,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 					// read each Element
 					solid = new PlanarSubdivision(label);
 					if (!(elementNode == null) && (elementNode.getLocalName().trim().equals("Element"))) {
-						if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q4") || 
+						if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q4") ||
+								elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ4") ||
 							elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ4") ||
 							elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q4") ||
 							elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Quadrilateral.QuadrilateralCell.Q4") ||
@@ -2484,7 +2485,9 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								vList.add(v);
 							}
 							createFace(vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ4")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ4") || 
+								elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellRMCIQ4") || 
+								elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ4")) {
 							solid.setValue("Shape", "RMCIQ4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
@@ -2494,6 +2497,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 							}
 							createFace(vList, label, solid);			
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8") ||
+								elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ8") ||
 								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8") ||
 								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q8") ||
 								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Quadrilateral.QuadrilateralCell.Q8") ||
@@ -2533,7 +2537,9 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								vList.add(v);
 							}
 							createFace(vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ8")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ8") || 
+								elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellRMCIQ8") ||
+								elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ8")) {
 							solid.setValue("Shape", "RMCIQ8");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
@@ -2543,6 +2549,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 							}
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q9") ||
+								elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellQ9") ||
 								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ9") ||
 								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.QuadrilateralCell.Q9") ||
 								   elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Quadrilateral.QuadrilateralCell.Q9") ||
@@ -2555,7 +2562,9 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								vList.add(v);
 							}
 							createFace(vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ9")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ9") ||
+								elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.FlatShellRMCIQ9") ||
+								elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ9")) {
 							solid.setValue("Shape", "RMCIQ9");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size() - 1; i++) {

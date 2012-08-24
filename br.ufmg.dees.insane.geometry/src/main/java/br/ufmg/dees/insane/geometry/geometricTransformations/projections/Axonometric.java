@@ -64,8 +64,9 @@ public class Axonometric extends Orthographics implements Serializable {
 		t.setElement(0, 1, Math.sin(Math.toRadians(angle1)) * Math.sin(Math.toRadians(angle2)));
 		t.setElement(1, 1, Math.cos(Math.toRadians(angle2)));
 		t.setElement(2, 0, Math.sin(Math.toRadians(angle1)));
+		t.setElement(2, 2, 1.0);
 		t.setElement(2, 1, -Math.cos(Math.toRadians(angle1)) * Math.sin(Math.toRadians(angle2)));
-		t.setElement(3, 3, 1);
+		t.setElement(3, 3, 1.0);
 
 		return t;
 	}

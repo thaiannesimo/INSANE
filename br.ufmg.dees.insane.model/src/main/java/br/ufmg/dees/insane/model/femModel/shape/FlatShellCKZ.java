@@ -30,14 +30,27 @@ package br.ufmg.dees.insane.model.femModel.shape;
  * @author Samuel Silva Penna
  * @since 24/08/2012
  */
-public class FlatShellCKZ extends CKZ {
+public class FlatShellCKZ extends CKZ implements FlatShellShape {
 
 	private static final long serialVersionUID = 1L;
 	
+	/** {@inheritDoc} */
+	public String getType() {
+		return FlatShellCKZ.class.getSimpleName();
+	}
+	
+	/**
+	 * @see br.ufmg.dees.insane.model.femModel.shape.FlatShellShape#getBendingShapeFunction()
+	 * @return shape.
+	 */
 	public Shape getBendingShapeFunction() {
 		return new CKZ();
 	} 
 	
+	/**
+	 * @see br.ufmg.dees.insane.model.femModel.shape.FlatShellShape#getBendingShapeFunction()
+	 * @return shape.
+	 */
 	public Shape getMembraneShapeFunction() {
 		return new T3();
 	}

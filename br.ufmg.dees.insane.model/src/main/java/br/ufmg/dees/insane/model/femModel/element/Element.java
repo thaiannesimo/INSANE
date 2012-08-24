@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
+import br.ufmg.dees.insane.model.femModel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.gfemModel.shape.EnrichedShape;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
@@ -83,9 +84,6 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 
 	/** The Shape of this Element. */
 	private Shape shape;
-
-	private Shape bendingShapeFunction;
-	private Shape membraneShapeFunction;
 
 	/** The Problem drive of this Element. */
 	private ProblemDriver problemDriver;
@@ -213,38 +211,6 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 	 */
 	public Shape getShape() {
 		return shape;
-	}
-
-	/**
-	 * Return the bending shape of a shell element.
-	 * 
-	 * @return the shape function.
-	 */
-	public Shape getBendingShapeFunction() {
-		return bendingShapeFunction;
-	}
-
-	/**
-	 * Return the membrane shape of a shell element.
-	 * 
-	 * @return the shape function.
-	 */
-	public Shape getMembraneShapeFunction() {
-		return membraneShapeFunction;
-	}
-
-	/**
-	 * @param shape the shape function.
-	 */
-	public void setBendingShapeFunction(Shape shape) {
-		this.bendingShapeFunction = shape;
-	}
-
-	/**
-	 * @param shape the shape function.
-	 */
-	public void setMembraneShapeFunction(Shape shape) {
-		this.membraneShapeFunction = shape;
 	}
 
 	/**
@@ -834,8 +800,8 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, b), b);
 		IMatrix matrixB;
 		if (analysisModel instanceof PlaneShell) {
-			Shape ms = this.getMembraneShapeFunction();
-			Shape bs = this.getBendingShapeFunction();
+			Shape ms = ((FlatShellShape)this.getShape()).getMembraneShapeFunction();
+			Shape bs = ((FlatShellShape)this.getShape()).getBendingShapeFunction();
 			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, b), ms.getSecondDerivedShapeFunction(a, b), ms.getShapeFunction(a, b), bs.getDerivedShapeFunction(a, b), bs.getSecondDerivedShapeFunction(a, b), bs.getShapeFunction(a, b), b);
 		} else {
 			matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
@@ -921,8 +887,8 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, c), c);
 		IMatrix matrixB;
 		if (analysisModel instanceof PlaneShell) {
-			Shape ms = this.getMembraneShapeFunction();
-			Shape bs = this.getBendingShapeFunction();
+			Shape ms = ((FlatShellShape)this.getShape()).getMembraneShapeFunction();
+			Shape bs = ((FlatShellShape)this.getShape()).getBendingShapeFunction();
 			IMatrix cl = ((PlaneShell) analysisModel).getLocalCoords(analysisModel.getRotationMatrix(null, c), c);
 			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl), bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl), bs.getShapeFunction(a, cl), c);
 		} else {

@@ -29,6 +29,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PlaneShell;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -80,7 +81,7 @@ public class FlatShell extends SolidMech {
 
 		e.setAnalysisModel(initialAnalysisModel.getPlateAnalysisModel());
 		e.setProblemDriver(this.getBendingProblemDriver());
-		e.setShape(e.getBendingShapeFunction());
+		e.setShape(((FlatShellShape)e.getShape()).getBendingShapeFunction());
 
 		for (int i = 0; i < e.getDegenerations().size(); i++) {
 			Degeneration dgn = e.getDegenerations().get(i);

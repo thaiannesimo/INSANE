@@ -61,7 +61,7 @@ public class SetPlanXYCommandJOGL implements Command {
 	 */
 	public void execute() {
 		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().clearTransformation();
-		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(new Axonometric(0, 0));
+		((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().addTransformation(new Axonometric(0.0, 0.0));
 		
 		Matrix4f thisRot = new Matrix4f(((IViewJOGL) parent.getView()).getViewStateJOGL().getGeoTransform().getMatrix());
 		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().setThisRot(thisRot);

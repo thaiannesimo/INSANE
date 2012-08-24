@@ -30,14 +30,27 @@ package br.ufmg.dees.insane.model.femModel.shape;
  * @author Samuel Silva Penna
  * @since 24/08/2012
  */
-public class FlatShellRMCIT6 extends T6 {
+public class FlatShellRMCIT6 extends T6 implements FlatShellShape {
 
 	private static final long serialVersionUID = 1L;
 	
+	/** {@inheritDoc} */
+	public String getType() {
+		return FlatShellRMCIT6.class.getSimpleName();
+	}
+	
+	/**
+	 * @see br.ufmg.dees.insane.model.femModel.shape.FlatShellShape#getBendingShapeFunction()
+	 * @return shape.
+	 */
 	public Shape getBendingShapeFunction() {
 		return new RMCIT6();
 	} 
 	
+	/**
+	 * @see br.ufmg.dees.insane.model.femModel.shape.FlatShellShape#getBendingShapeFunction()
+	 * @return shape.
+	 */
 	public Shape getMembraneShapeFunction() {
 		return new T6();
 	}

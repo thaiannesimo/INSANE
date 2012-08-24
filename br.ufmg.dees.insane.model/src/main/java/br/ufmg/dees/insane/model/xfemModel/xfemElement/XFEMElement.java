@@ -45,6 +45,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.FlatShellShape;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.xfemModel.XFemModel;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackInterior;
@@ -1666,8 +1667,8 @@ public abstract class XFEMElement extends ParametricElement {
 //		IMatrix t = this.getAnalysisModel().getTransformationMatrix(this.getShape().getDerivedShapeFunction(a, c), c);
 		IMatrix matrixB;
 		if (this.getAnalysisModel() instanceof PlaneShell) {
-			Shape ms = this.getMembraneShapeFunction();
-			Shape bs = this.getBendingShapeFunction();
+			Shape ms = ((FlatShellShape)this.getShape()).getMembraneShapeFunction();
+			Shape bs = ((FlatShellShape)this.getShape()).getBendingShapeFunction();
 			IMatrix cl = ((PlaneShell) this.getAnalysisModel()).getLocalCoords(this.getAnalysisModel().getRotationMatrix(null, c), c);
 			matrixB = ((PlaneShell) this.getAnalysisModel()).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), 
 					ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl),

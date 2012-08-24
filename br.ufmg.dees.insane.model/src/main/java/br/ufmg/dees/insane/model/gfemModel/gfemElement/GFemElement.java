@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 /**
  * A class representing a generalized finite element method.
  *
- * @author Felício Barros, Phillipe Alves, Roque Pitangueira
+ * @author Felï¿½cio Barros, Phillipe Alves, Roque Pitangueira
  * @since October 2010
  */
 public class GFemElement extends ParametricElement {
@@ -480,36 +480,6 @@ public class GFemElement extends ParametricElement {
 	 */
 	public Shape getShape() {
 		return this.elm.getShape();
-	}
-
-	/**
-	 * Return the bending shape of a shell element.
-	 * @return the shape function.
-	 */
-	public Shape getBendingShapeFunction() {
-		return this.elm.getBendingShapeFunction();
-	}
-
-	/**
-	 * Return the membrane shape of a shell element.
-	 * @return the shape function.
-	 */
-	public Shape getMembraneShapeFunction() {
-		return this.elm.getMembraneShapeFunction();
-	}
-
-	/**
-	 * @param shape the shape function.
-	 */
-	public void setBendingShapeFunction(Shape shape) {
-		this.elm.setBendingShapeFunction(shape);
-	}
-
-	/**
-	 * @param shape the shape function.
-	 */
-	public void setMembraneShapeFunction(Shape shape) {
-		this.elm.setMembraneShapeFunction(shape);
 	}
 
 	/**
@@ -1374,7 +1344,7 @@ public class GFemElement extends ParametricElement {
 //		
 //		int problemDimension;
 //		
-//		//verifica se o já está na fase 3 - se tiver o elemento e agora é o elemento global - para verificar se já está na fase 3 verifica se o elemento pai já tem setado mais de um elemento filho
+//		//verifica se o jï¿½ estï¿½ na fase 3 - se tiver o elemento e agora ï¿½ o elemento global - para verificar se jï¿½ estï¿½ na fase 3 verifica se o elemento pai jï¿½ tem setado mais de um elemento filho
 //		if (this.isStep3()) {
 //			GFemElement elementFather = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
 //			Element e = elementFather;	
@@ -1392,7 +1362,7 @@ public class GFemElement extends ParametricElement {
 //			int numberOfNodes = incidence.size();
 //			for (int contNode = 0; contNode < numberOfNodes; contNode++) { //loop in number of nodes --> contNode=currentNode
 //				
-//				// 1 - Armazena a partição da unidade do nó que está sendo analizado
+//				// 1 - Armazena a partiï¿½ï¿½o da unidade do nï¿½ que estï¿½ sendo analizado
 //				if (problemDimension == 1) {
 //					newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
 //				}
@@ -1407,7 +1377,7 @@ public class GFemElement extends ParametricElement {
 //				}
 //				//
 //				
-//				// 2 - Pega todos os tipos de enriquecimento que estão associados ao nó em questão
+//				// 2 - Pega todos os tipos de enriquecimento que estï¿½o associados ao nï¿½ em questï¿½o
 //				enrichmentArray = incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE"); //storing the enrichment matrix
 //				int numberOfEnrichmentTypes = enrichmentArray.size();
 //				//
@@ -1416,16 +1386,16 @@ public class GFemElement extends ParametricElement {
 //				ArrayList<ArrayList<Double>> nodalTotalMultipliers = new ArrayList<ArrayList<Double>>();
 //				//
 //				
-//				// 4 - Percorre cada nó e soma os multiplicadores parciais aos totais
+//				// 4 - Percorre cada nï¿½ e soma os multiplicadores parciais aos totais
 //				for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes; contEnrich++) { //loop in types of enrichment
 //					
-//					// 4.1 - Pega os multiplicadores parciais associados ao nó
+//					// 4.1 - Pega os multiplicadores parciais associados ao nï¿½
 //					ArrayList<ArrayList<Double>> nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
 //					//
 //				
 //					// 4.2 - Aglutina os multiplicadores parciais aos totais
 //					if (enrichmentArray.get(contEnrich) instanceof GlobalLocalEnrichment) {
-//						//multipliers.add(indexMult, enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, null, elementSon)); //para o caso do enriquecimento do tipo global local - só essas informações é que precisam ser do elemento filho
+//						//multipliers.add(indexMult, enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, null, elementSon)); //para o caso do enriquecimento do tipo global local - sï¿½ essas informaï¿½ï¿½es ï¿½ que precisam ser do elemento filho
 //					} else {
 //						if(problemDimension == 1){
 //							nodalTotalMultipliers.add(0, nodalParcialMultipliers.get(0));
@@ -1444,7 +1414,7 @@ public class GFemElement extends ParametricElement {
 //				}
 //				//
 //				
-//				// 5 - Multiplica a partição da unidade pelos multiplicadores		
+//				// 5 - Multiplica a partiï¿½ï¿½o da unidade pelos multiplicadores		
 //				if(problemDimension == 1){
 //					for (int countMultiplier = 0; countMultiplier < nodalTotalMultipliers.get(0).size(); countMultiplier++) {
 //						double newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(0).get(countMultiplier);
@@ -1486,7 +1456,7 @@ public class GFemElement extends ParametricElement {
 //			int numberOfNodes = incidence.size();
 //			for (int contNode = 0; contNode < numberOfNodes; contNode++) { //loop in number of nodes --> contNode=currentNode
 //				
-//				// 1 - Armazena a partição da unidade do nó que está sendo analizado
+//				// 1 - Armazena a partiï¿½ï¿½o da unidade do nï¿½ que estï¿½ sendo analizado
 //				if (problemDimension == 1) {
 //					newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
 //				}
@@ -1501,7 +1471,7 @@ public class GFemElement extends ParametricElement {
 //				}
 //				//
 //				
-//				// 2 - Pega todos os tipos de enriquecimento que estão associados ao nó em questão
+//				// 2 - Pega todos os tipos de enriquecimento que estï¿½o associados ao nï¿½ em questï¿½o
 //				enrichmentArray = incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE"); //storing the enrichment matrix
 //				int numberOfEnrichmentTypes = enrichmentArray.size();
 //				//
@@ -1510,16 +1480,16 @@ public class GFemElement extends ParametricElement {
 //				ArrayList<ArrayList<Double>> nodalTotalMultipliers = new ArrayList<ArrayList<Double>>();
 //				//
 //				
-//				// 4 - Percorre cada nó e soma os multiplicadores parciais aos totais
+//				// 4 - Percorre cada nï¿½ e soma os multiplicadores parciais aos totais
 //				for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes; contEnrich++) { //loop in types of enrichment
 //					
-//					// 4.1 - Pega os multiplicadores parciais associados ao nó
+//					// 4.1 - Pega os multiplicadores parciais associados ao nï¿½
 //					ArrayList<ArrayList<Double>> nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
 //					//
 //				
 //					// 4.2 - Aglutina os multiplicadores parciais aos totais
 //					if (enrichmentArray.get(contEnrich) instanceof GlobalLocalEnrichment) {
-//						//multipliers.add(indexMult, enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, null, elementSon)); //para o caso do enriquecimento do tipo global local - só essas informações é que precisam ser do elemento filho
+//						//multipliers.add(indexMult, enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, null, elementSon)); //para o caso do enriquecimento do tipo global local - sï¿½ essas informaï¿½ï¿½es ï¿½ que precisam ser do elemento filho
 //					} else {
 //						if(problemDimension == 1){
 //							nodalTotalMultipliers.add(0, nodalParcialMultipliers.get(0));
@@ -1538,7 +1508,7 @@ public class GFemElement extends ParametricElement {
 //				}
 //				//
 //				
-//				// 5 - Multiplica a partição da unidade pelos multiplicadores		
+//				// 5 - Multiplica a partiï¿½ï¿½o da unidade pelos multiplicadores		
 //				if(problemDimension == 1){
 //					for (int countMultiplier = 0; countMultiplier < nodalTotalMultipliers.get(0).size(); countMultiplier++) {
 //						double newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(0).get(countMultiplier);
