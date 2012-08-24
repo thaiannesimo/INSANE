@@ -40,18 +40,21 @@ import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.integration.BemSingularIntegrator;
+import br.ufmg.dees.insane.model.bemModel.integration.Strongly1DGuiggianiCasalini;
+import br.ufmg.dees.insane.model.bemModel.integration.Weakly1DHuang;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.DirectCPVBem2D;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.IndirectCPVBem2D;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem2D;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.DirectCPVBem;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.IndirectCPVBem;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.femModel.shape.SEL3;
+import br.ufmg.dees.insane.model.femModel.shape.BL3;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -72,9 +75,9 @@ public class BEM2DPotentialQuadraticElementsTest extends TestCase {
 
 	private BemAssembler eAssembler = new BemAssembler();
 
-	private BemProblemDriver srProblemDriver = new SelfRegularBem2D();
-	private BemProblemDriver cProblemDriver = new DirectCPVBem2D();
-	private BemProblemDriver rbmProblemDriver = new IndirectCPVBem2D();	
+	private BemProblemDriver srProblemDriver = new SelfRegularBem();
+	private BemProblemDriver dCPVProblemDriver = new DirectCPVBem();
+	private BemProblemDriver idCPVProblemDriver = new IndirectCPVBem();
 
 	private FundamentalSolution fs = new Potential2D();
 
@@ -118,7 +121,9 @@ public class BEM2DPotentialQuadraticElementsTest extends TestCase {
 
 		AnalysisModel am = new BemHeatTransfer2D();
 
-		Shape shape = new SEL3();
+		Shape shapeL3 = new BL3();
+		BemSingularIntegrator w1D = new Weakly1DHuang();
+		BemSingularIntegrator s1D = new Strongly1DGuiggianiCasalini();
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
 
@@ -127,7 +132,7 @@ public class BEM2DPotentialQuadraticElementsTest extends TestCase {
 
 		model.add(m);
 		model.add(cm);
-		model.add(shape);
+		model.add(shapeL3);
 		model.setGlobalAnalysisModel(am);
 
 		// ------------------------------------
@@ -145,7 +150,9 @@ public class BEM2DPotentialQuadraticElementsTest extends TestCase {
 			String e = model.getElementsList().get(i).getLabel();
 			model.getElementsList().get(i).setAnalysisModel(am);
 			model.getElementsList().get(i).setConstitutiveModel(cm);
-			model.getElementsList().get(i).setShape(shape);
+			model.getElementsList().get(i).setShape(shapeL3);
+			((BemElement) model.getElementsList().get(i)).setIntWeaklySingular(w1D);
+			((BemElement) model.getElementsList().get(i)).setIntStronglySingular(s1D);
 
 			for (int j = 0; j < model.getElementsList().get(i).getIncidence().size(); j++) {				
 				if (e == "E6") {
@@ -204,8 +211,8 @@ public class BEM2DPotentialQuadraticElementsTest extends TestCase {
 		// ------------------------------------
 		
 		srProblemDriver.setFundamentalSolution(fs);
-		cProblemDriver.setFundamentalSolution(fs);
-		rbmProblemDriver.setFundamentalSolution(fs);
+		dCPVProblemDriver.setFundamentalSolution(fs);
+		idCPVProblemDriver.setFundamentalSolution(fs);
 
 		eAssembler.setModel(model);
 
@@ -256,13 +263,13 @@ public class BEM2DPotentialQuadraticElementsTest extends TestCase {
 		
 		Object[] set2 = new Object[3];
 		set2[0] = eAssembler;
-		set2[1] = cProblemDriver;
+		set2[1] = dCPVProblemDriver;
 		set2[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS;
 		sets.add(set2);
 		
 		Object[] set3 = new Object[3];
 		set3[0] = eAssembler;
-		set3[1] = rbmProblemDriver;
+		set3[1] = idCPVProblemDriver;
 		set3[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS;
 		sets.add(set3);
 		

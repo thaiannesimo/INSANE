@@ -41,9 +41,9 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
-import br.ufmg.dees.insane.model.femModel.shape.SEH8;
-import br.ufmg.dees.insane.model.femModel.shape.SEQ4;
-import br.ufmg.dees.insane.model.femModel.shape.SEQ8;
+import br.ufmg.dees.insane.model.femModel.shape.BH8;
+import br.ufmg.dees.insane.model.femModel.shape.BQ4;
+import br.ufmg.dees.insane.model.femModel.shape.BQ8;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -96,13 +96,29 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 		BemElement e2 = new BemElement(); e2.setLabel("E2"); e2.addNode(n1); e2.addNode(n3); e2.addNode(n8); e2.addNode(n6); e2.addNode(n2); e2.addNode(n5); e2.addNode(n7); e2.addNode(n4); model.add(e2);
 		BemElement c1 = new BemElement(); c1.setLabel("C1"); c1.addNode(nc1); c1.addNode(nc2); c1.addNode(nc3); c1.addNode(nc4); c1.addNode(nc5); c1.addNode(nc6); c1.addNode(nc7); c1.addNode(nc8); c1.setInternal(true); model.add(c1);		
 
-		e1.setShape(new SEQ4());
-		e2.setShape(new SEQ8());		
-		c1.setShape(new SEH8());
+		e1.setShape(new BQ4());
+		e2.setShape(new BQ8());		
+		c1.setShape(new BH8());
+		
+		BemSingularIntegrator w2D = new Weakly2DLachatWatson();
+		BemSingularIntegrator s2D = new Strongly2DGuiggianiGigante();
+		
+		BemSingularIntegrator w3D = new Weakly3DLachatWatson();
+		BemSingularIntegrator s3D = new Strongly3DGaoDavies();
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			model.getElementsList().get(i).setAnalysisModel(am);
-			model.getElementsList().get(i).setConstitutiveModel(cm);
+			model.getElementsList().get(i).setConstitutiveModel(cm);			
+			
+			if (!((BemElement) model.getElementsList().get(i)).isInternal()) {				
+				((BemElement) model.getElementsList().get(i)).setIntWeaklySingular(w2D);
+				((BemElement) model.getElementsList().get(i)).setIntStronglySingular(s2D);			
+				}			
+			if (((BemElement) model.getElementsList().get(i)).isInternal()) {				
+				((BemElement) model.getElementsList().get(i)).setIntWeaklySingular(w3D);
+				((BemElement) model.getElementsList().get(i)).setIntStronglySingular(s3D);					
+			}
+			
 		}
 
 		for (int i = 0; i < model.getNodesList().size(); i++) {		
@@ -135,8 +151,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N1");
 
 		coefficients.clear();
-		BemRegularIntegrator.initMatrices(coefficients, integrations, e, fs);		
-		BemRegularIntegrator.integrate2D(coefficients, integrations, e, cp, 8, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 8, fs);
 
 		m = coefficients.get("U");
 
@@ -173,8 +188,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N6");
 
 		coefficients.clear();
-		BemRegularIntegrator.initMatrices(coefficients, integrations, e, fs);		
-		BemRegularIntegrator.integrate2D(coefficients, integrations, e, cp, 8, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 8, fs);
 
 		m = coefficients.get("U");
 
@@ -215,8 +229,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N9");
 
 		coefficients.clear();
-		BemRegularIntegrator.initMatrices(coefficients, integrations, e, fs);		
-		BemRegularIntegrator.integrate2D(coefficients, integrations, e, cp, 8, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, e, cp, 8, fs);
 
 		m = coefficients.get("U");
 
@@ -273,8 +286,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N9");
 
 		coefficients.clear();
-		BemRegularIntegrator.initMatrices(coefficients, integrations, c, fs);		
-		BemRegularIntegrator.integrate3D(coefficients, integrations, c, cp, 8, fs);
+		BemRegularIntegrator.integrate(coefficients, integrations, c, cp, 8, fs);
 
 		m = coefficients.get("E");
 
@@ -395,7 +407,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N10");
 
-		m = BemWeaklySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.U, e, cp, fs);
+		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
 
 		assertEquals("error", 1.0, 0.000025559778468 / m.getElement(0, 0), 1e-5);
 		assertEquals("error", 1.0, 0.00000100167995236 / m.getElement(0, 1), 1e-5);
@@ -414,7 +426,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N9");
 
-		m = BemWeaklySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.U, e, cp, fs);
+		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
 
 		assertEquals("error", 1.0, -0.00000204286618685 / m.getElement(1, 0), 1e-5);
 		assertEquals("error", 1.0, 0.0000161813421291 / m.getElement(1, 1), 1e-5);
@@ -433,7 +445,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N7");
 
-		m = BemWeaklySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.U, e, cp, fs);
+		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
 
 		assertEquals("error", 1.0, -0.00000127804130756 / m.getElement(2, 0), 1e-5);
 		assertEquals("error", 1.0, -0.000000676235573907 / m.getElement(2, 1), 1e-5);
@@ -456,7 +468,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N3");
 
-		m = BemWeaklySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.U, e, cp, fs);
+		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
 
 		assertEquals("error", 1.0, -0.0000076337439593 / m.getElement(0, 0), 1e-5);
 		assertEquals("error", 1.0, 0.00000135339236068 / m.getElement(0, 1), 1e-5);
@@ -487,7 +499,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N6");
 
-		m = BemWeaklySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.U, e, cp, fs);
+		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
 
 		assertEquals("error", 1.0, 0.00000190277984033 / m.getElement(1, 0), 1e-5);
 		assertEquals("error", 1.0, -0.0000105148628506 / m.getElement(1, 1), 1e-5);
@@ -518,7 +530,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N4");
 
-		m = BemWeaklySingularIntegrator.integrateShapeFundSol2D(FundamentalSolution.U, e, cp, fs);
+		m = e.getIntWeaklySingular().integrate(FundamentalSolution.U, e, cp, fs);
 
 		assertEquals("error", 1.0, -0.000000414416684575 / m.getElement(2, 0), 1e-5);
 		assertEquals("error", 1.0, 9.00670982872E-08 / m.getElement(2, 1), 1e-5);
@@ -564,7 +576,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC1");
 
-		m = BemWeaklySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.E, c, cp, fs);
+		m = c.getIntWeaklySingular().integrate(FundamentalSolution.E, c, cp, fs);
 
 		assertEquals("error", 1, -0.0000148135402451 / m.getElement(0, 0), e);	assertEquals("error", 1, 0.00000206205082824 / m.getElement(1, 0), e);	assertEquals("error", 1, 0.00000112713602848 / m.getElement(2, 0), e);
 		assertEquals("error", 1, 0.00000307602018829 / m.getElement(0, 1), e);	assertEquals("error", 1, -0.0000132727969226 / m.getElement(1, 1), e);	assertEquals("error", 1, 0.0000029416574895 / m.getElement(2, 1), e);
@@ -619,7 +631,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC2");
 
-		m = BemWeaklySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.E, c, cp, fs);
+		m = c.getIntWeaklySingular().integrate(FundamentalSolution.E, c, cp, fs);
 
 		assertEquals("error", 1, 0.0000046541570959 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.000000758624893101 / m.getElement(1, 0), e);	assertEquals("error", 1, -0.000000625848282312 / m.getElement(2, 0), e);
 		assertEquals("error", 1, -0.00000115940955776 / m.getElement(0, 1), e);	assertEquals("error", 1, -0.00000106772124703 / m.getElement(1, 1), e);	assertEquals("error", 1, 0.000000719589517927 / m.getElement(2, 1), e);
@@ -674,7 +686,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC3");
 
-		m = BemWeaklySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.E, c, cp, fs);
+		m = c.getIntWeaklySingular().integrate(FundamentalSolution.E, c, cp, fs);
 
 		assertEquals("error", 1, 0.00000156637218941 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.000000414873136558 / m.getElement(1, 0), e);	assertEquals("error", 1, 0.000000321541894775 / m.getElement(2, 0), e);
 		assertEquals("error", 1, 9.75690857288E-08 / m.getElement(0, 1), e);	assertEquals("error", 1, 0.00000255886623969 / m.getElement(1, 1), e);	assertEquals("error", 1, -0.000000243346394004 / m.getElement(2, 1), e);
@@ -729,7 +741,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC4");
 
-		m = BemWeaklySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.E, c, cp, fs);
+		m = c.getIntWeaklySingular().integrate(FundamentalSolution.E, c, cp, fs);
 
 		assertEquals("error", 1, -0.00000250602204677 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.000000386948634324 / m.getElement(1, 0), e);	assertEquals("error", 1, 0.000000492622174672 / m.getElement(2, 0), e);
 		assertEquals("error", 1, 0.000000248255944622 / m.getElement(0, 1), e);	assertEquals("error", 1, 0.00000259894095364 / m.getElement(1, 1), e);	assertEquals("error", 1, 0.000000210829874213 / m.getElement(2, 1), e);
@@ -784,7 +796,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC5");
 
-		m = BemWeaklySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.E, c, cp, fs);
+		m = c.getIntWeaklySingular().integrate(FundamentalSolution.E, c, cp, fs);
 
 		assertEquals("error", 1, -0.000000748932735211 / m.getElement(0, 0), e);	assertEquals("error", 1, 0.000000963654237157 / m.getElement(1, 0), e);	assertEquals("error", 1, -0.00000186532192947 / m.getElement(2, 0), e);
 		assertEquals("error", 1, 0.000000392591955218 / m.getElement(0, 1), e);	assertEquals("error", 1, -0.00000143225308827 / m.getElement(1, 1), e);	assertEquals("error", 1, -0.00000122341420667 / m.getElement(2, 1), e);
@@ -839,7 +851,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC6");
 
-		m = BemWeaklySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.E, c, cp, fs);
+		m = c.getIntWeaklySingular().integrate(FundamentalSolution.E, c, cp, fs);
 
 		assertEquals("error", 1, 0.0000028259539811 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.000000181636088536 / m.getElement(1, 0), e);	assertEquals("error", 1, 0.000000390264074723 / m.getElement(2, 0), e);
 		assertEquals("error", 1, -0.00000127126470096 / m.getElement(0, 1), e);	assertEquals("error", 1, -0.000000219072670303 / m.getElement(1, 1), e);	assertEquals("error", 1, -0.00000111762944665 / m.getElement(2, 1), e);
@@ -894,7 +906,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC7");
 
-		m = BemWeaklySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.E, c, cp, fs);
+		m = c.getIntWeaklySingular().integrate(FundamentalSolution.E, c, cp, fs);
 
 		assertEquals("error", 1, 0.00000156014822293 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.000000054531155158 / m.getElement(1, 0), e);	assertEquals("error", 1, -0.000000114554659286 / m.getElement(2, 0), e);
 		assertEquals("error", 1, -0.000000351244454238 / m.getElement(0, 1), e);	assertEquals("error", 1, 0.0000010550510465 / m.getElement(1, 1), e);	assertEquals("error", 1, -0.000000371920643507 / m.getElement(2, 1), e);
@@ -949,7 +961,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC8");
 
-		m = BemWeaklySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.E, c, cp, fs);
+		m = c.getIntWeaklySingular().integrate(FundamentalSolution.E, c, cp, fs);
 
 		assertEquals("error", 1, -0.000000400209373714 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.000000748099656053 / m.getElement(1, 0), e);	assertEquals("error", 1, -0.000000942495208988 / m.getElement(2, 0), e);
 		assertEquals("error", 1, -4.66922580553E-08 / m.getElement(0, 1), e);	assertEquals("error", 1, 0.00000156097731123 / m.getElement(1, 1), e);	assertEquals("error", 1, -6.59388547589E-08 / m.getElement(2, 1), e);
@@ -1017,7 +1029,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N10");
 
-		m = BemStronglySingularIntegrator.integrateShapeFundSol2DBoundaryElements(FundamentalSolution.T, e, cp, fs);
+		m = e.getIntStronglySingular().integrate(FundamentalSolution.T, e, cp, fs);
 
 		assertEquals("error", 1.0, -0.00389533824548 / m.getElement(0, 0), 1e-5);
 		assertEquals("error", 1.0, -0.0118013293462 / m.getElement(0, 1), 1e-5);
@@ -1036,7 +1048,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N9");
 
-		m = BemStronglySingularIntegrator.integrateShapeFundSol2DBoundaryElements(FundamentalSolution.T, e, cp, fs);
+		m = e.getIntStronglySingular().integrate(FundamentalSolution.T, e, cp, fs);
 
 		assertEquals("error", 1.0, -0.0201884642778 / m.getElement(1, 0), 1e-5);
 		assertEquals("error", 1.0, 0.00329923335545 / m.getElement(1, 1), 1e-5);
@@ -1055,7 +1067,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N8");
 
-		m = BemStronglySingularIntegrator.integrateShapeFundSol2DBoundaryElements(FundamentalSolution.T, e, cp, fs);
+		m = e.getIntStronglySingular().integrate(FundamentalSolution.T, e, cp, fs);
 
 		assertEquals("error", 1.0, 0.000898065261062 / m.getElement(2, 0), 1e-5);
 		assertEquals("error", 1.0, -0.0175210385957 / m.getElement(2, 1), 1e-5);
@@ -1078,7 +1090,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N1");
 
-		m = BemStronglySingularIntegrator.integrateShapeFundSol2DBoundaryElements(FundamentalSolution.T, e, cp, fs);
+		m = e.getIntStronglySingular().integrate(FundamentalSolution.T, e, cp, fs);
 
 		assertEquals("error", 1.0, -0.0036232480686 / m.getElement(0, 0), 1e-5);
 		assertEquals("error", 1.0, -0.000881894566337 / m.getElement(0, 1), 1e-5);
@@ -1109,7 +1121,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N5");
 
-		m = BemStronglySingularIntegrator.integrateShapeFundSol2DBoundaryElements(FundamentalSolution.T, e, cp, fs);
+		m = e.getIntStronglySingular().integrate(FundamentalSolution.T, e, cp, fs);
 
 		assertEquals("error", 1.0, 0.00184783620265 / m.getElement(1, 0), 1e-5);
 		assertEquals("error", 1.0, 0.0017407559039 / m.getElement(1, 1), 1e-5);
@@ -1140,7 +1152,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("N7");
 
-		m = BemStronglySingularIntegrator.integrateShapeFundSol2DBoundaryElements(FundamentalSolution.T, e, cp, fs);
+		m = e.getIntStronglySingular().integrate(FundamentalSolution.T, e, cp, fs);
 
 		assertEquals("error", 1.0, -0.00239008519517 / m.getElement(2, 0), 1e-5);
 		assertEquals("error", 1.0, -0.0179031861066 / m.getElement(2, 1), 1e-5);
@@ -1186,7 +1198,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC1");
 
-		m = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.W, c, cp, fs);
+		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
 
 		assertEquals("error", 1, -0.0267723083182 / m.getElement(0, 0), e);	assertEquals("error", 1, 0.0112612727967 / m.getElement(1, 0), e);	assertEquals("error", 1, 0.00881177865853 / m.getElement(2, 0), e);	assertEquals("error", 1, -0.0208693383588 / m.getElement(3, 0), e);	assertEquals("error", 1, -0.00418412407199 / m.getElement(5, 0), e);	assertEquals("error", 1, -0.0108435502426 / m.getElement(4, 0), e);
 		assertEquals("error", 1, 0.0118825046349 / m.getElement(0, 1), e);	assertEquals("error", 1, -0.0226287174877 / m.getElement(1, 1), e);	assertEquals("error", 1, 0.00720382798391 / m.getElement(2, 1), e);	assertEquals("error", 1, -0.00744101105727 / m.getElement(3, 1), e);	assertEquals("error", 1, -0.00444334864601 / m.getElement(5, 1), e);	assertEquals("error", 1, 0.00198013002938 / m.getElement(4, 1), e);
@@ -1241,7 +1253,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC2");
 
-		m = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.W, c, cp, fs);
+		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
 
 		assertEquals("error", 1, -0.0162471788484 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.00850878619596 / m.getElement(1, 0), e);	assertEquals("error", 1, -0.00588823139186 / m.getElement(2, 0), e);	assertEquals("error", 1, 0.0208273053361 / m.getElement(3, 0), e);	assertEquals("error", 1, -0.00942379093581 / m.getElement(5, 0), e);	assertEquals("error", 1, 0.0177251962427 / m.getElement(4, 0), e);
 		assertEquals("error", 1, 0.000733255501638 / m.getElement(0, 1), e);	assertEquals("error", 1, 0.0156658171735 / m.getElement(1, 1), e);	assertEquals("error", 1, -0.000078608239897 / m.getElement(2, 1), e);	assertEquals("error", 1, -0.00170418171685 / m.getElement(3, 1), e);	assertEquals("error", 1, 0.00221733013795 / m.getElement(5, 1), e);	assertEquals("error", 1, -0.00338936311126 / m.getElement(4, 1), e);
@@ -1296,7 +1308,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC3");
 
-		m = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.W, c, cp, fs);
+		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
 
 		assertEquals("error", 1, 0.00567935078988 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.00137032586013 / m.getElement(1, 0), e);	assertEquals("error", 1, -0.0012045457883 / m.getElement(2, 0), e);	assertEquals("error", 1, -0.00315668808564 / m.getElement(3, 0), e);	assertEquals("error", 1, 0.000596500695311 / m.getElement(5, 0), e);	assertEquals("error", 1, 0.00203737425733 / m.getElement(4, 0), e);
 		assertEquals("error", 1, -0.0037905388948 / m.getElement(0, 1), e);	assertEquals("error", 1, -0.000619179160882 / m.getElement(1, 1), e);	assertEquals("error", 1, -0.00478443638718 / m.getElement(2, 1), e);	assertEquals("error", 1, -0.00553374595294 / m.getElement(3, 1), e);	assertEquals("error", 1, 0.00804583669554 / m.getElement(5, 1), e);	assertEquals("error", 1, 0.00435779258869 / m.getElement(4, 1), e);
@@ -1351,7 +1363,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC4");
 
-		m = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.W, c, cp, fs);
+		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
 
 		assertEquals("error", 1, 0.0112518411539 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.00489058673885 / m.getElement(1, 0), e);	assertEquals("error", 1, -0.00422646705185 / m.getElement(2, 0), e);	assertEquals("error", 1, 0.00501576530893 / m.getElement(3, 0), e);	assertEquals("error", 1, 0.00316259828486 / m.getElement(5, 0), e);	assertEquals("error", 1, -0.00574244440041 / m.getElement(4, 0), e);
 		assertEquals("error", 1, -0.00495885347941 / m.getElement(0, 1), e);	assertEquals("error", 1, 0.0153955452264 / m.getElement(1, 1), e);	assertEquals("error", 1, -0.00864881088173 / m.getElement(2, 1), e);	assertEquals("error", 1, 0.00725126881289 / m.getElement(3, 1), e);	assertEquals("error", 1, 0.00972919331266 / m.getElement(5, 1), e);	assertEquals("error", 1, -0.00637396513573 / m.getElement(4, 1), e);
@@ -1406,7 +1418,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC5");
 
-		m = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.W, c, cp, fs);
+		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
 
 		assertEquals("error", 1, 0.0155325217421 / m.getElement(0, 0), e);	assertEquals("error", 1, 0.00197153541639 / m.getElement(1, 0), e);	assertEquals("error", 1, 0.0136219699897 / m.getElement(2, 0), e);	assertEquals("error", 1, -0.0000294160895801 / m.getElement(3, 0), e);	assertEquals("error", 1, -0.00992823107651 / m.getElement(5, 0), e);	assertEquals("error", 1, -0.000765732099071 / m.getElement(4, 0), e);
 		assertEquals("error", 1, -0.00188561188592 / m.getElement(0, 1), e);	assertEquals("error", 1, 0.0128138805843 / m.getElement(1, 1), e);	assertEquals("error", 1, 0.000597152770608 / m.getElement(2, 1), e);	assertEquals("error", 1, 0.000152998233722 / m.getElement(3, 1), e);	assertEquals("error", 1, 0.00142434348723 / m.getElement(5, 1), e);	assertEquals("error", 1, -0.00143954125318 / m.getElement(4, 1), e);
@@ -1461,7 +1473,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC6");
 
-		m = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.W, c, cp, fs);
+		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
 
 		assertEquals("error", 1, -0.00616556090164 / m.getElement(0, 0), e);	assertEquals("error", 1, 0.0000970412889621 / m.getElement(1, 0), e);	assertEquals("error", 1, -0.00607231956403 / m.getElement(2, 0), e);	assertEquals("error", 1, 0.00374288920922 / m.getElement(3, 0), e);	assertEquals("error", 1, 0.00248711687085 / m.getElement(5, 0), e);	assertEquals("error", 1, -0.00946888729008 / m.getElement(4, 0), e);
 		assertEquals("error", 1, 0.00574203522947 / m.getElement(0, 1), e);	assertEquals("error", 1, 0.00677349630033 / m.getElement(1, 1), e);	assertEquals("error", 1, 0.00402941482791 / m.getElement(2, 1), e);	assertEquals("error", 1, -0.00187019999352 / m.getElement(3, 1), e);	assertEquals("error", 1, -0.00163967211871 / m.getElement(5, 1), e);	assertEquals("error", 1, 0.00649123689212 / m.getElement(4, 1), e);
@@ -1516,7 +1528,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC7");
 
-		m = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.W, c, cp, fs);
+		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
 
 		assertEquals("error", 1, 0.00294748232854 / m.getElement(0, 0), e);	assertEquals("error", 1, -0.00198180337454 / m.getElement(1, 0), e);	assertEquals("error", 1, -0.0021357130191 / m.getElement(2, 0), e);	assertEquals("error", 1, -0.00266174996377 / m.getElement(3, 0), e);	assertEquals("error", 1, -0.00154290727901 / m.getElement(5, 0), e);	assertEquals("error", 1, -0.00251143629775 / m.getElement(4, 0), e);
 		assertEquals("error", 1, -0.0012657266633 / m.getElement(0, 1), e);	assertEquals("error", 1, 0.00498754611988 / m.getElement(1, 1), e);	assertEquals("error", 1, -0.00125301472374 / m.getElement(2, 1), e);	assertEquals("error", 1, -0.000837184791565 / m.getElement(3, 1), e);	assertEquals("error", 1, -0.000823478813089 / m.getElement(5, 1), e);	assertEquals("error", 1, -0.000315574564148 / m.getElement(4, 1), e);
@@ -1571,7 +1583,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		cp = (BemNode) model.getNode("NC8");
 
-		m = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.W, c, cp, fs);
+		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
 
 		assertEquals("error", 1, 0.00621926309506 / m.getElement(0, 0), e);	assertEquals("error", 1, 0.00126731709423 / m.getElement(1, 0), e);	assertEquals("error", 1, 0.00307608055112 / m.getElement(2, 0), e);	assertEquals("error", 1, -0.00165802557709 / m.getElement(3, 0), e);	assertEquals("error", 1, 0.00357209715064 / m.getElement(5, 0), e);	assertEquals("error", 1, -0.00184251657617 / m.getElement(4, 0), e);
 		assertEquals("error", 1, -0.00137577693528 / m.getElement(0, 1), e);	assertEquals("error", 1, 0.0026057116575 / m.getElement(1, 1), e);	assertEquals("error", 1, -0.00409850690728 / m.getElement(2, 1), e);	assertEquals("error", 1, 0.00262842760941 / m.getElement(3, 1), e);	assertEquals("error", 1, -0.00384080403998 / m.getElement(5, 1), e);	assertEquals("error", 1, 0.00235095671239 / m.getElement(4, 1), e);
@@ -1678,22 +1690,22 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		//---------------------------------------------------------------------------------------------------
 
-		IMatrix mEijk = BemWeaklySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.E, c, cp, fs);
-		IMatrix mRijk = BemWeaklySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.R, c, cp, fs);
+		IMatrix mEijk = c.getIntWeaklySingular().integrate(FundamentalSolution.E, c, cp, fs);
+		IMatrix mRijk = c.getIntWeaklySingular().integrate(FundamentalSolution.R, c, cp, fs);
 
 		IVector sol1 = mEijk.mul(residualStress);
 		IVector sol2 = mRijk.mul(residualStrain);		
 		compareTwoVectors(sol1, sol2, 1e-8);
 
-		IMatrix mWijkl = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.W, c, cp, fs);
-		IMatrix mVijkl = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.V, c, cp, fs);
+		IMatrix mWijkl = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
+		IMatrix mVijkl = c.getIntStronglySingular().integrate(FundamentalSolution.V, c, cp, fs);
 
 		IVector sol3 = mWijkl.mul(residualStress);
 		IVector sol4 = mVijkl.mul(residualStrain);		
 		compareTwoVectors(sol3, sol4, 1e-8);
 
-		IMatrix mWeijkl = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.WE, c, cp, fs);
-		IMatrix mVeijkl = BemStronglySingularIntegrator.integrateShapeFundSol3D(FundamentalSolution.VE, c, cp, fs);
+		IMatrix mWeijkl = c.getIntStronglySingular().integrate(FundamentalSolution.WE, c, cp, fs);
+		IMatrix mVeijkl = c.getIntStronglySingular().integrate(FundamentalSolution.VE, c, cp, fs);
 
 		IVector sol5 = mWeijkl.mul(residualStress);
 		IVector sol6 = mVeijkl.mul(residualStrain);		
