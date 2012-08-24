@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.model.femModel.shape;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.element.TriangularThinPlate;
+import br.ufmg.dees.insane.model.femModel.element.ThinPlateElementTriangular;
 
 /** 
  * A class representing shape referring to the
@@ -43,7 +43,7 @@ public class AnalyticCowper extends Cowper {
 	/** {@inheritDoc} */
 	@Override
 	public Element getElement() {
-		return new TriangularThinPlate();
+		return new ThinPlateElementTriangular();
 	}
 
 }

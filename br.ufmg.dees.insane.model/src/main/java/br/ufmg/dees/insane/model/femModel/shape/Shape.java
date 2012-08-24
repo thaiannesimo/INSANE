@@ -414,6 +414,34 @@ public abstract class Shape {
 		if (s.equals(Tetra4.class.getSimpleName())) {
 			return new Tetra4();
 		}
+		
+		if (s.equals(FlatShellCKZ.class.getSimpleName())) {
+			return new FlatShellCKZ();
+		}
+		if (s.equals(FlatShellDKQ.class.getSimpleName())) {
+			return new FlatShellDKQ();
+		}
+		if (s.equals(FlatShellDKT.class.getSimpleName())) {
+			return new FlatShellDKT();
+		}
+		if (s.equals(FlatShellCKZ.class.getSimpleName())) {
+			return new FlatShellCKZ();
+		}
+		if (s.equals(FlatShellMZC.class.getSimpleName())) {
+			return new FlatShellMZC();
+		}
+		if (s.equals(FlatShellRMCIQ4.class.getSimpleName())) {
+			return new FlatShellRMCIQ4();
+		}
+		if (s.equals(FlatShellRMCIQ8.class.getSimpleName())) {
+			return new FlatShellRMCIQ8();
+		}
+		if (s.equals(FlatShellRMCIQ9.class.getSimpleName())) {
+			return new FlatShellRMCIQ9();
+		}
+		if (s.equals(FlatShellRMCIT6.class.getSimpleName())) {
+			return new FlatShellRMCIT6();
+		}
 		return null;
 	}
 	

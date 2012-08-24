@@ -28,61 +28,67 @@ package br.ufmg.dees.insane.model.femModel.element;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
-import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.model.femModel.shape.T3;
-import br.ufmg.dees.insane.util.extrapolation.TriangularLagrangeanExtrapolation2D;
+import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation2D;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.numericalIntegration.AreaGaussPoint;
+import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 /**
- * A class representing a triangular thin plate element.
+ * A class representing a thin plate element. 
  * (Used in analysis with analytical integration)
- * @author Samir Silva, Roque Pitangueira
- * @since 13/09/2006
+ * @author Samir Silva, Roque Pitangueira, Samuel Silva Penna
+ * @since 13/09/2006, last modified 24/08/2012 
  */
-public class TriangularThinPlate extends ThinPlateElement {
+public class ThinPlateElementQuadrilateral extends ThinPlateElement {
 
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * Constructs a ThinPlateElement.
+	 */	
+	public ThinPlateElementQuadrilateral() {
+	
+	}
+	
 	/** {@inheritDoc} */
 	@Override
-	public void initDegenerations()	{
+	public void initDegenerations() {
 		int k = 1;
-		IntegrationPoint ip = new AreaGaussPoint();
-		int cont = this.getDegenerations().size();
+		IntegrationPoint ip = new GaussPoint();
+		int cont = (int) Math.sqrt(this.getDegenerations().size());
 		for (int i = 0; i < cont; i++) {
-			Representation representation = new Representation();
-			INaturalCoords nc = new INaturalCoords();
-			nc.setCsi1(ip.getCoord(cont - 1, (3 * i)));
-			nc.setCsi2(ip.getCoord(cont - 1, (3 * i + 1)));
-			representation.setNaturalcoords(nc);
-			representation.setWeight(ip.getWeight(cont - 1, i));
-			representation.setAnalysisModel(this.getAnalysisModel());
-			representation.setCm(this.getConstitutiveModel());
-			(this.getDegenerations().get(k - 1)).setRepresentation(representation);
-			(this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
-			k++;
+			for (int j = 0; j < cont; j++) {
+				Representation representation = new Representation();
+				INaturalCoords nc = new INaturalCoords();
+				nc.setCsi1(ip.getCoord((cont - 1), i));
+				nc.setCsi2(ip.getCoord((cont - 1), j));
+				representation.setNaturalcoords(nc);
+				representation.setWeight(ip.getWeight((cont - 1), i) * ip.getWeight((cont - 1), j));
+				representation.setAnalysisModel(this.getAnalysisModel());
+				representation.setCm(this.getConstitutiveModel());
+				(this.getDegenerations().get(k - 1)).setRepresentation(representation);
+				(this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
+				k++;
+			}
 		}
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public IVector getCartesianPointCoords(double[] point) {
-		Shape shp = new T3();
-		IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(shp.getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
+		IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
 		IVector pointCoords = new IVector(matrixN.getNumRow());
 		pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
 		return pointCoords;
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
-		TriangularLagrangeanExtrapolation2D extra = new TriangularLagrangeanExtrapolation2D(natCoords, value);
+		LagrangeanExtrapolation2D extra = new LagrangeanExtrapolation2D(natCoords, value);
 		IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
 		IVector values = new IVector(nodeNatCoords.getNumCol());
 		for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {

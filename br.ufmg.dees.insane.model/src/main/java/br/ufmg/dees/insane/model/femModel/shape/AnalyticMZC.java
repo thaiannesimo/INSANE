@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.model.femModel.shape;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.element.ThinPlateElement;
+import br.ufmg.dees.insane.model.femModel.element.ThinPlateElementQuadrilateral;
 
 /** 
  * A class representing shape referring to the
@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.model.femModel.element.ThinPlateElement;
  * four node developed by Melosh, Zienkiewicz and Cheung,
  * called MZC. Analytic version.
  * 
- * @author Roque Pitangueira
- * @since 07/05/2008
+ * @author Roque Pitangueira, Samuel Silva Penna
+ * @since 07/05/2008, last modified 24/08/2012
  */
 public class AnalyticMZC extends MZC {
 
@@ -44,6 +44,6 @@ private static final long serialVersionUID = 1L;
 	/** {@inheritDoc} */
 	@Override
 	public Element getElement() {
-		return new ThinPlateElement();
+		return new ThinPlateElementQuadrilateral();
 	} 
 }

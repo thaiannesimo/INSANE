@@ -25,30 +25,21 @@
  */
 package br.ufmg.dees.insane.model.femModel.element;
 
-import java.util.ArrayList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation2D;
-import br.ufmg.dees.insane.util.geometry.INaturalCoords;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
-import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 /**
  * A class representing a thin plate element. 
  * (Used in analysis with analytical integration)
- * @author Samir Silva, Roque Pitangueira
- * @since 13/09/2006
+ * @author Samir Silva, Roque Pitangueira, Samuel Silva Penna
+ * @since 13/09/2006, last modified 24/08/2012 
  */
-public class ThinPlateElement extends Element {
+public abstract class ThinPlateElement extends Element {
 
 	private static final long serialVersionUID = 1L;
 
@@ -100,29 +91,6 @@ public class ThinPlateElement extends Element {
 		}
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public void initDegenerations() {
-		int k = 1;
-		IntegrationPoint ip = new GaussPoint();
-		int cont = (int) Math.sqrt(this.getDegenerations().size());
-		for (int i = 0; i < cont; i++) {
-			for (int j = 0; j < cont; j++) {
-				Representation representation = new Representation();
-				INaturalCoords nc = new INaturalCoords();
-				nc.setCsi1(ip.getCoord((cont - 1), i));
-				nc.setCsi2(ip.getCoord((cont - 1), j));
-				representation.setNaturalcoords(nc);
-				representation.setWeight(ip.getWeight((cont - 1), i) * ip.getWeight((cont - 1), j));
-				representation.setAnalysisModel(this.getAnalysisModel());
-				representation.setCm(this.getConstitutiveModel());
-				(this.getDegenerations().get(k - 1)).setRepresentation(representation);
-				(this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
-				k++;
-			}
-		}
-	}
-
 	/**
 	 * Returns this FrameElement's PrescribedDegeneration's Height.
 	 * @return This FrameElement's PrescribedDegeneration's Height
@@ -171,28 +139,6 @@ public class ThinPlateElement extends Element {
 		} else {
 			return 0.0;
 		}
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector getCartesianPointCoords(double[] point) {
-		IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
-		IVector pointCoords = new IVector(matrixN.getNumRow());
-		pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
-		return pointCoords;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
-		LagrangeanExtrapolation2D extra = new LagrangeanExtrapolation2D(natCoords, value);
-		IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
-		IVector values = new IVector(nodeNatCoords.getNumCol());
-		for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
-			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i));
-			values.setElement(i, extra.extrapolateTo(p));
-		}
-		return values;
 	}
 
 	/**

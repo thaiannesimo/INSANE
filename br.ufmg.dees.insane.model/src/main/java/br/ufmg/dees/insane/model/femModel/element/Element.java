@@ -33,7 +33,6 @@ import java.util.ListIterator;
 import java.util.TreeSet;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.PlaneShell;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.NonLocalApproach;
@@ -61,7 +60,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
  * A class representing an element.
  * 
  * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
- * @since September 2003, last modified October 2010 (19/10/2010)
+ * @since September 2003, last modified 24/08/2012
  */
 public abstract class Element implements java.io.Serializable, NonLocalApproach, Comparable<Element> {
 
@@ -1417,9 +1416,9 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		ies.add(new Hexahedral());
 		ies.add(new Quadrilateral());
 		ies.add(new Tetrahedral());
-		ies.add(new ThinPlateElement());
+		ies.add(new ThinPlateElementQuadrilateral());
+		ies.add(new ThinPlateElementTriangular());
 		ies.add(new Triangular());
-		ies.add(new TriangularThinPlate());
 		ies.add(new BemElement());
 		return ies;
 	}
@@ -1452,8 +1451,16 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		if (s.equals("ParametricElement.Bar")) {
 			return new Bar();
 		}
-		if (s.equals("ThinPlateElement")) {
-			return new ThinPlateElement();
+		
+		if (s.equals("FrameElement")) {
+			return new FrameElement();
+		}
+		
+		if (s.equals("ThinPlateElementQuadrilateral")) {
+			return new ThinPlateElementQuadrilateral();
+		}
+		if (s.equals("ThinPlateElementTriangular")) {
+			return new ThinPlateElementTriangular();
 		}
 
 		if (s.equals("ParametricElement.Quadrilateral.FlatShell")) {
