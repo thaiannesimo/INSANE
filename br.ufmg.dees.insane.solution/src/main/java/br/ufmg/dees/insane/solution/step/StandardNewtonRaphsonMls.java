@@ -155,6 +155,8 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 //			assembler.setXu(xMfree);
 //		} else {
 			assembler.setXu(x);
+			((MfreeAssembler) assembler).setXu1(x);
+			((MfreeAssembler) assembler).setXu2(x);
 //		}
 	}
 

@@ -561,7 +561,7 @@ public class HexahedralCell extends Hexahedral { //implements Cell {
 				if ( (i == 0 || i == (this.getIntegrationOrder()[0] - 1)) && (j == 0 || j == (this.getIntegrationOrder()[1] - 1)) && (m == 0 || m == (this.getIntegrationOrder()[1] - 1))) {
 					meshFreeValues.put(Degeneration.SHOULD_PERSIST, true); // persists only corners values
 				} else {
-					meshFreeValues.put(Degeneration.SHOULD_PERSIST, true); 
+					meshFreeValues.put(Degeneration.SHOULD_PERSIST, false); 
 				}
 //				System.out.println((this.getDegenerations().get(k - 1)).getLabel() + " (" + nc.getCsi1() + "," + nc.getCsi2() + "): i = " + i + " j = " + j + " => " + meshFreeValues.get(Degeneration.SHOULD_PERSIST));
 				(this.getDegenerations().get(k - 1)).setMeshFreeValues(meshFreeValues);
@@ -631,6 +631,140 @@ public class HexahedralCell extends Hexahedral { //implements Cell {
 			nodalDualInternalVar.setColumn(i, this.getPointDualInternalVariables(aNodeNatCoord));
 		}
 		return nodalDualInternalVar;
+	}
+
+	/**
+	 * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This
+	 * method places all Extrapolated Internal Variables at each node in one column of output
+	 * matrix.
+	 * 
+	 * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
+	 */
+	public IMatrix getExtrapolatedNodalPointInternalVariables() {
+		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
+		ArrayList<Degeneration> degenerations = this.getDegenerations();
+		int numDegToExtrapolate = 0;
+		for (int i = 0; i < degenerations.size(); i++) {
+			Degeneration dg = degenerations.get(i);
+			if ((Boolean) dg.getMeshFreeValues().get(Degeneration.SHOULD_PERSIST)) {
+				numDegToExtrapolate++;
+			}
+		}
+		IMatrix allValues = new IMatrix(getAnalysisModel().getNumberOfInternalVariables(), numDegToExtrapolate);
+//		IMatrix allValues = new IMatrix(getAnalysisModel().getNumberOfInternalVariables(), degenerations.size());
+		int count = 0;
+		for (int i = 0; i < degenerations.size(); i++) {
+			Degeneration dg = (degenerations.get(i));
+			if ((Boolean) dg.getMeshFreeValues().get(Degeneration.SHOULD_PERSIST)) {
+				coords.add(dg.getRepresentation().getNaturalcoords());
+				IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.IVAR);
+				for (int j = 0; j < iv.getSize(); j++) {
+					allValues.setElement(j, count, iv.getElement(j));
+				}
+				count++;
+			}
+		}
+		IMatrix values = new IMatrix(getAnalysisModel().getNumberOfInternalVariables(), this.getIncidence().size());
+		for (int i = 0; i < allValues.getNumRow(); i++) {
+			ArrayList<Double> a = allValues.getRow(i);
+			IVector extrapolated = extrapolatesToNodes(coords, a);
+			values.setRow(i, extrapolated);
+		}
+		return values;
+	}
+
+	/**
+	 * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes. This
+	 * method places all Extrapolated Internal Variables at each node in one column of output
+	 * matrix.
+	 * 
+	 * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IMatrix getExtrapolatedNodalPointDualInternalVariables() throws Exception {
+		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
+		ArrayList<Degeneration> degenerations = this.getDegenerations();
+		int numDegToExtrapolate = 0;
+		for (int i = 0; i < degenerations.size(); i++) {
+			Degeneration dg = degenerations.get(i);
+			if ((Boolean) dg.getMeshFreeValues().get(Degeneration.SHOULD_PERSIST)) {
+				numDegToExtrapolate++;
+			}
+		}
+		IMatrix allValues = new IMatrix(getAnalysisModel().getNumberOfDualInternalVariables(), numDegToExtrapolate);
+//		IMatrix allValues = new IMatrix(getAnalysisModel().getNumberOfDualInternalVariables(), degenerations.size());
+		int count = 0;
+		for (int i = 0; i < degenerations.size(); i++) {
+			Degeneration dg = (degenerations.get(i));
+			if ((Boolean) dg.getMeshFreeValues().get(Degeneration.SHOULD_PERSIST)) {
+				coords.add(dg.getRepresentation().getNaturalcoords());
+				IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DIVAR);
+				for (int j = 0; j < iv.getSize(); j++) {
+					allValues.setElement(j, count, iv.getElement(j));
+				}
+				count++;
+			}
+		}
+		IMatrix values = new IMatrix(getAnalysisModel().getNumberOfDualInternalVariables(), this.getIncidence().size());
+		for (int i = 0; i < allValues.getNumRow(); i++) {
+			ArrayList<Double> a = allValues.getRow(i);
+			IVector extrapolated = extrapolatesToNodes(coords, a);
+			values.setRow(i, extrapolated);
+		}
+		return values;
+	}
+	
+	/**
+	 * Return the IMatrix containing the Extrapolated damage Variables in all element nodes. This
+	 * method places all Extrapolated damage Variables at each node in one column of output
+	 * matrix.
+	 * 
+	 * @return nodalDamageVar The Extrapolated damage Variables in all element nodes.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IMatrix getExtrapolatedNodalPointDamageVariables() throws Exception {
+		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
+		ArrayList<Degeneration> degenerations = this.getDegenerations();
+		int numDegToExtrapolate = 0;
+		for (int i = 0; i < degenerations.size(); i++) {
+			Degeneration dg = degenerations.get(i);
+			if ((Boolean) dg.getMeshFreeValues().get(Degeneration.SHOULD_PERSIST)) {
+				numDegToExtrapolate++;
+			}
+		}
+		IMatrix allValues = new IMatrix(((IVector) degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize(), numDegToExtrapolate);
+//		IMatrix allValues = new IMatrix(((IVector) degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize(), degenerations.size());
+		int count = 0;
+		for (int i = 0; i < degenerations.size(); i++) {
+			Degeneration dg = degenerations.get(i);
+			if ((Boolean) dg.getMeshFreeValues().get(Degeneration.SHOULD_PERSIST)) {
+				coords.add(dg.getRepresentation().getNaturalcoords());
+				IVector iv = (IVector) dg.getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES);
+				for (int j = 0; j < iv.getSize(); j++) {
+					allValues.setElement(j, count, iv.getElement(j));
+				}
+				count++;
+			}
+		}
+		IMatrix values = new IMatrix(((IVector) degenerations.get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize(), this.getIncidence().size());
+		for (int i = 0; i < allValues.getNumRow(); i++) {
+			ArrayList<Double> a = allValues.getRow(i);
+			IVector extrapolated = extrapolatesToNodes(coords, a);
+			double[] normalizing = new double[extrapolated.getSize()];
+			for(int cont = 0; cont< extrapolated.getSize();cont++){
+				double value = extrapolated.getElement(cont);
+				if(value>1.0){
+					value = 1.0;
+				}
+				if(value<0.0){
+					value = 0.0;
+				}
+				normalizing[cont] = value;
+			}
+			extrapolated = new IVector(normalizing);
+			values.setRow(i, extrapolated);
+		}
+		return values;
 	}
 
 	/**
@@ -704,7 +838,7 @@ public class HexahedralCell extends Hexahedral { //implements Cell {
 	 * @return iv The IVector containing the internal variables in a provided point
 	 */
 	public IVector getPointInternalVariables(double[] a) {
-		System.out.println("getPointInternalVariables(double[" + a[0] + "," + a[1] + "," + a[2] + "]) called for cell # " + this.getLabel());
+//		System.out.println("getPointInternalVariables(double[" + a[0] + "," + a[1] + "," + a[2] + "]) called for cell # " + this.getLabel());
 		IMatrix c = this.getCartesianNodalCoordsMatrix();
 		IPoint3d xq = new IPoint3d(a[0], a[1], a[2]);
 		ArrayList<MfreeNode> sd = this.findPointSupportDomain(xq, getSupportDomain());

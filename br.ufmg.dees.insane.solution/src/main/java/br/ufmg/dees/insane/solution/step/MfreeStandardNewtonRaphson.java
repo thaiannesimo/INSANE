@@ -153,6 +153,7 @@ public class MfreeStandardNewtonRaphson extends Observable implements Step, Clon
 			dxMfree.add(aux3, dxqMfree);
 			xMfree.add(xMfree, dxMfree);
 			assembler.setXu(xMfree);
+			((MfreeAssembler) assembler).setXu1(xMfree);
 			((MfreeAssembler) assembler).setXu2(x);
 //		} else {
 //			assembler.setXu(x);
