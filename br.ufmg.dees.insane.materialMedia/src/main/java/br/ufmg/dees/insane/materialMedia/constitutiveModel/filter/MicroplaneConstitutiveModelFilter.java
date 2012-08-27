@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 
 /**
  * This class represents a Microplane Constitutive Model Filter.
- * @author Anderson Renato Vobornik Wolenski, Samuel Silva Penna, Roque Pitangueira
+ * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
  * @version 03/08/2012, last modified August 2012
  */
@@ -50,7 +50,6 @@ public class MicroplaneConstitutiveModelFilter extends UnifiedConstitutiveModelF
 	 */
 	public MicroplaneConstitutiveModelFilter() {
 	}
-	
 	
 	/** 
 	 * Checks the ContinuousPointModel and Material of the constitutiveModel owner, and throws the exception, if necessary.
@@ -68,6 +67,5 @@ public class MicroplaneConstitutiveModelFilter extends UnifiedConstitutiveModelF
 			e.printStackTrace();
 			throw new Exception("Error MaterialNotValid: " + e.getLocalizedMessage());
 		}
-	}
-		
+	}	
 }

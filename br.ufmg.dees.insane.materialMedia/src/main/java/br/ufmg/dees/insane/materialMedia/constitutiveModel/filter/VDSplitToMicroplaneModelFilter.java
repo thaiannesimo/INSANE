@@ -36,8 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 /**
  * This class represents a Microplane Constitutive Model Filter for V-D Split.
  * 
- * @author Anderson Renato Vobornik Wolenski, Samuel Silva Penna, Roque
- *         Pitangueira
+ * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
  * @version 03/08/2012, last modified August 2012
  */
@@ -65,5 +64,4 @@ public abstract class VDSplitToMicroplaneModelFilter extends MicroplaneConstitut
 		Tensor eD = dev.ijkDOTji(strainTensor);
 		return eD;
 	}
-
 }
