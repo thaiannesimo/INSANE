@@ -42,7 +42,7 @@ public class SelfRegularBem extends BemProblemDriver {
 
 	/** */
 	private static final long serialVersionUID = 1L;
-	
+
 	/** {@inheritDoc} */
 	public String getLabel() {
 		return this.getClass().getSimpleName();
@@ -52,18 +52,30 @@ public class SelfRegularBem extends BemProblemDriver {
 	public void getFirstBIEBoundaryCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
 
 		FundamentalSolution fs = getFundamentalSolution();
-		boolean singular = be.containNode(cp);
-		
-		int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);
+		boolean singular = be.containNode(cp);		
 
-		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-		integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
-		integrations.put(BemElement.SR_FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.KERNEL});
+		if (singular) {
 
-		if (singular) { coefficients.put(BemElement.FIRST_BIE_FIRST_KERNEL, be.getIntWeaklySingular().integrate(this.getFirstBieFirstFundSol(), be, cp, fs));				
-		} else { integrations.put(BemElement.FIRST_BIE_FIRST_KERNEL, new int[] {this.getFirstBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL}); }
-		
-		BemRegularIntegrator.integrate(coefficients, integrations, be, cp, io0, fs);
+			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+			integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+			integrations.put(BemElement.SR_FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.KERNEL});
+			BemRegularIntegrator.integrate(coefficients, integrations, be, cp, 12, fs);
+
+			coefficients.put(BemElement.FIRST_BIE_FIRST_KERNEL, be.getIntWeaklySingular().integrate(this.getFirstBieFirstFundSol(), be, cp, fs));
+
+		} else {
+			
+			int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);
+
+			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+			integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+			integrations.put(BemElement.SR_FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.KERNEL});
+			integrations.put(BemElement.FIRST_BIE_FIRST_KERNEL, new int[] {this.getFirstBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+			BemRegularIntegrator.integrate(coefficients, integrations, be, cp, io0, fs);
+
+		}
+
+
 
 	}
 

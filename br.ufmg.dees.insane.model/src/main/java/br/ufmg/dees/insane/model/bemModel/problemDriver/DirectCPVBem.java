@@ -52,7 +52,7 @@ public class DirectCPVBem extends BemProblemDriver {
 	public void getFirstBIEBoundaryCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
 
 		FundamentalSolution fs = getFundamentalSolution();
-		boolean singular = be.containNode(cp);	
+		boolean singular = be.containNode(cp);
 
 		if (singular) {
 			
@@ -61,13 +61,14 @@ public class DirectCPVBem extends BemProblemDriver {
 			
 		} else {			
 			
-			int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);			
+			int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);		
 			
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 			integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
 			integrations.put(BemElement.FIRST_BIE_FIRST_KERNEL, new int[] {this.getFirstBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
 			
 			BemRegularIntegrator.integrate(coefficients, integrations, be, cp, io0, fs);
+			
 		}
 		
 	}

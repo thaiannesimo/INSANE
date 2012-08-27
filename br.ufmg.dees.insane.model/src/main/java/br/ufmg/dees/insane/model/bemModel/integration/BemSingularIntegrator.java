@@ -36,12 +36,12 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @since August 2012 */
 public interface BemSingularIntegrator {	
 	
-	/** The method responsible to evaluate the singular integrations.
+	/** Evaluate BEM singular integrations.
 	 * @param key An id key tag for which kernel to integrate.
 	 * @param e The element to be integrated.
-	 * @param cp The current collocation node.
+	 * @param cp The collocation node.
 	 * @param fs The fundamental solution.
-	 * @return A matrix with the integration coefficients for the given e, cp and key. */
+	 * @return A matrix with the integration coefficients for the given e, cp, fs and key. */
 	public abstract IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs);
 
 }

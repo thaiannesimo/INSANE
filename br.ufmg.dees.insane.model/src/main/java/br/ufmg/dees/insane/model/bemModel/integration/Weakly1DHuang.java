@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
-/** A class which responsible for a singular integration.
+/** A class which is responsible for 1D weakly singular integrations.
  * @author Filipe Emanuel
  * @since August 2012 */
 public class Weakly1DHuang implements BemSingularIntegrator {

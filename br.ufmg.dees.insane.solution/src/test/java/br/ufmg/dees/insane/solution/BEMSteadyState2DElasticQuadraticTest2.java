@@ -42,9 +42,9 @@ import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.integration.BemSingularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.integration.Strongly1DGuiggianiCasalini;
-import br.ufmg.dees.insane.model.bemModel.integration.Strongly2DGaoDavies;
+import br.ufmg.dees.insane.model.bemModel.integration.Strongly2D3DGaoDavies;
 import br.ufmg.dees.insane.model.bemModel.integration.Weakly1DHuang;
-import br.ufmg.dees.insane.model.bemModel.integration.Weakly2DLachatWatson;
+import br.ufmg.dees.insane.model.bemModel.integration.Weakly2D3DLachatWatson;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem;
@@ -146,8 +146,8 @@ public class BEMSteadyState2DElasticQuadraticTest2 extends TestCase {
 		BemSingularIntegrator s1D = new Strongly1DGuiggianiCasalini();
 		
 		Shape shapeQ8 = new BQ8();
-		BemSingularIntegrator w2D = new Weakly2DLachatWatson();
-		BemSingularIntegrator s2D = new Strongly2DGaoDavies();
+		BemSingularIntegrator w2D = new Weakly2D3DLachatWatson();
+		BemSingularIntegrator s2D = new Strongly2D3DGaoDavies();
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
 

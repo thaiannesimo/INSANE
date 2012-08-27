@@ -35,42 +35,42 @@ import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.femModel.shape.SubElementable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
-/** A class which responsible for the 2D strongly singular integration.
+/** A class which is responsible for 2D and 3D weakly singular integrations.
  * @author Filipe Emanuel
  * @since August 2012 */
-public class Weakly2DLachatWatson implements BemSingularIntegrator {
-	
+public class Weakly2D3DLachatWatson implements BemSingularIntegrator {
+
 	/** {@inheritDoc} */
 	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
-		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
-		int xsiIntegrationOrder = 8;
-		int etaIntegrationOrder = 8;
-
-		HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
+		ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
+		ArrayList<Double> gaussWeights = new ArrayList<Double>();
 
 		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
 		Shape shape = e.getShape();
 		double[] lb = e.getShiftLambda();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
-
+		HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
 		int iNodesPerElem = shape.getNumberOfNodes();
 
 		IMatrix coefficients = fs.getKernelSize(key);
 		int numRow = coefficients.getNumRow();
 		int numCol = coefficients.getNumCol();
-		coefficients.setSize(numRow, numCol * iNodesPerElem);	
-
+		coefficients.setSize(numRow, numCol * iNodesPerElem);
+		
 		int iSingularNode = e.whichNode(cp);
-		IVector vKroneckerDelta = new IVector(iNodesPerElem);
-		vKroneckerDelta.setElement(iSingularNode, 1);
 
-		// (* Evaluation of the outer boundary. *)
+		// (* Evaluation for each sub element. *)
+		
+		int subElementShapeNumberOfNaturalCoords = ((SubElementable) e.getShape()).getSubElementShape().getNumberOfNaturalCoords();
+		IntegrationPoint.fillArrayWithIntegrationPoints(subElementShapeNumberOfNaturalCoords, 8, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
+		
 		ArrayList<BemElement> subElementsArray = e.instanciateSubElements(iSingularNode, shape.getNaturalNodalCoords());
 		ListIterator<BemElement> subElementsIterator = subElementsArray.listIterator();
 		while (subElementsIterator.hasNext()) {
@@ -78,42 +78,36 @@ public class Weakly2DLachatWatson implements BemSingularIntegrator {
 			BemElement subElement = subElementsIterator.next();
 			subElement.setAnalysisModel(analysisModel);
 			Shape subShape = subElement.getShape();
-			IMatrix subCartesianNodalCoordsMatrix = subElement.getCartesianNodalCoordsMatrix();
+			IMatrix subCartesianNodalCoordsMatrix = subElement.getCartesianNodalCoordsMatrix();			
 
-			for (int i = 0; i < xsiIntegrationOrder; i++) {
-				for (int j = 0; j < etaIntegrationOrder; j++) {
+			for (int i = 0; i < gaussPoints.size(); i++) {
 
-					double[] naturalGaussCoords = new double[2];
-					naturalGaussCoords [0] = iGaussIntegrationPoints.getCoord(xsiIntegrationOrder - 1, i);
-					naturalGaussCoords [1] = iGaussIntegrationPoints.getCoord(etaIntegrationOrder - 1, j);				
-					double xsiWeight = iGaussIntegrationPoints.getWeight(xsiIntegrationOrder - 1, i);
-					double etaWeight = iGaussIntegrationPoints.getWeight(etaIntegrationOrder - 1, j);
+				double[] gaussPoint = gaussPoints.get(i);
+				double gaussWeight = gaussWeights.get(i);
 
-					IMatrix subDerivedShapeFunction = subShape.getDerivedShapeFunction(naturalGaussCoords, subCartesianNodalCoordsMatrix, lb);					
-					double subElementJacobian = analysisModel.getJacobianTransformation(subDerivedShapeFunction, subCartesianNodalCoordsMatrix);
-					
-					double[] modifiedNaturalCoords = subElement.getCartesianPointCoords(naturalGaussCoords).toDoubleArray();
+				IMatrix subDerivedShapeFunction = subShape.getDerivedShapeFunction(gaussPoint, subCartesianNodalCoordsMatrix, lb);
+				double subElementJacobian = analysisModel.getJacobianTransformation(subDerivedShapeFunction, subCartesianNodalCoordsMatrix);
 
-					IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix, lb);
-					double elementJacobian = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-					
-					double jac = elementJacobian * subElementJacobian;
-					IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+				double[] modifiedNaturalCoords = subElement.getCartesianPointCoords(gaussPoint).toDoubleArray();
 
-					IVector shapeFunction = shape.getShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix);
-					IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(modifiedNaturalCoords).toDoubleArray());
+				IVector shapeFunction = shape.getShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix);
+				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix, lb);
+				IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(modifiedNaturalCoords).toDoubleArray());
+				double elementJacobian = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+				
+				double jac = elementJacobian * subElementJacobian;
 
-					IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
-					for (int k = 0; k < iNodesPerElem; k++) {
-						IMatrix scaledKernel = kernel.scale2(shapeFunction.getElement(k) * jac * xsiWeight * etaWeight);
-						coefficients.add(scaledKernel, 0, numCol * k);
-					}
+				IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
+				for (int k = 0; k < iNodesPerElem; k++) {
+					IMatrix scaledKernel = kernel.scale2(shapeFunction.getElement(k) * jac * gaussWeight);
+					coefficients.add(scaledKernel, 0, numCol * k);
 				}
 			}
-		}		
-		
+		}
+
 		return coefficients;
-		
+
 	}
 
 }

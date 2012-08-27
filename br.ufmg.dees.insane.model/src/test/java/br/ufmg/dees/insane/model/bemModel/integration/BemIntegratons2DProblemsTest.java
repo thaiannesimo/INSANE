@@ -98,8 +98,8 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		
 		BemSingularIntegrator w1D = new Weakly1DHuang();
 		BemSingularIntegrator s1D = new Strongly1DGuiggianiCasalini();		
-		BemSingularIntegrator w2D = new Weakly2DLachatWatson();
-		BemSingularIntegrator s2D = new Strongly2DGaoDavies();
+		BemSingularIntegrator w2D = new Weakly2D3DLachatWatson();
+		BemSingularIntegrator s2D = new Strongly2D3DGaoDavies();
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			model.getElementsList().get(i).setAnalysisModel(am);

@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.util.numericalIntegration;
 
+import java.util.ArrayList;
+
 /**
  * A class representing a IntegrationPoint.
  * @author Marcelo Lucas, Roque Pitangueira
@@ -92,14 +94,14 @@ public class IntegrationPoint {
 		this.gaussWeights = gaussWeights;
 	}
 	
-	/**
-	 * @param type The type instance to create.
-	 * @return The instance asked.
-	 */
-	
+	/** @param type The type instance to create.
+	 * @return The instance asked. */	
 	public static IntegrationPoint createInstance(int type) {
+		
 		IntegrationPoint ip = null;
+		
 		switch (type) {
+		
 		case 1:
 			ip = new GaussPoint();
 			break;
@@ -115,11 +117,72 @@ public class IntegrationPoint {
 		case 4:
 			ip = new LogarithmicGaussPoint();
 			break;
+		
 		default:
-			break;
+			throw new UnsupportedOperationException("undefined integration point type!");
 		}
 		
 		return ip;
+		
+	}
+	
+	/** Fills ArrayLists with integration points and weights.
+	 * @param iNumberNaturalCoords The number of natural coordinates.
+	 * @param integrationOrder The integration order to be used.
+	 * @param integrationPointType The type of integration point to be used.
+	 * @param gaussPoints An arraylist with the integration points. 
+	 * @param gaussWeights An arraylist with the integration weights. */
+	public static void fillArrayWithIntegrationPoints(int iNumberNaturalCoords, int integrationOrder, int integrationPointType, ArrayList<double[]> gaussPoints, ArrayList<Double> gaussWeights) {
+
+		IntegrationPoint iIntegrationPoints = IntegrationPoint.createInstance(integrationPointType);
+		gaussPoints.clear();
+		gaussWeights.clear();		
+
+		switch (iNumberNaturalCoords) {
+
+		case 1:
+			for (int i = 0; i < integrationOrder; i++) {
+				double[] point = new double[iNumberNaturalCoords];
+				point[0] = iIntegrationPoints.getCoord(integrationOrder - 1, i);
+				gaussPoints.add(point);
+				double weight = iIntegrationPoints.getWeight(integrationOrder - 1, i);
+				gaussWeights.add(weight);
+			}
+			break;
+
+		case 2:
+			for (int i = 0; i < integrationOrder; i++) {
+				for (int j = 0; j < integrationOrder; j++) {
+					double[] point = new double[iNumberNaturalCoords];
+					point[0] = iIntegrationPoints.getCoord(integrationOrder - 1, i);
+					point[1] = iIntegrationPoints.getCoord(integrationOrder - 1, j);
+					gaussPoints.add(point);
+					double weight = iIntegrationPoints.getWeight(integrationOrder - 1, i) * iIntegrationPoints.getWeight(integrationOrder - 1, j);
+					gaussWeights.add(weight);
+				}
+			}
+			break;
+
+		case 3:
+			for (int i = 0; i < integrationOrder; i++) {
+				for (int j = 0; j < integrationOrder; j++) {
+					for (int z = 0; z < integrationOrder; z++) {
+						double[] point = new double[iNumberNaturalCoords];
+						point[0] = iIntegrationPoints.getCoord(integrationOrder - 1, i);
+						point[1] = iIntegrationPoints.getCoord(integrationOrder - 1, j);
+						point[2] = iIntegrationPoints.getCoord(integrationOrder - 1, z);
+						gaussPoints.add(point);
+						double weight = iIntegrationPoints.getWeight(integrationOrder - 1, i) * iIntegrationPoints.getWeight(integrationOrder - 1, j) * iIntegrationPoints.getWeight(integrationOrder - 1, z);
+						gaussWeights.add(weight);
+					}
+				}
+			}		
+			break;
+
+		default:
+			throw new UnsupportedOperationException("Integration points array not supported!");
+		}	
+
 	}
 	
 }

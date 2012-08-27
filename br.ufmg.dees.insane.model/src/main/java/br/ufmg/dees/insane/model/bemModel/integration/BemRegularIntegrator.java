@@ -60,9 +60,9 @@ public abstract class BemRegularIntegrator {
 	public static void integrate(HashMap<String, IMatrix> coefficientsMap, HashMap<String, int[]> integrations, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
 		ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
-		ArrayList<Double> gaussWeights = new ArrayList<Double>();
-
-		initGaussPoints(e, io, gaussPoints, gaussWeights);
+		ArrayList<Double> gaussWeights = new ArrayList<Double>();		
+		IntegrationPoint.fillArrayWithIntegrationPoints(e.getShape().getNumberOfNaturalCoords(), io, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
+		
 		initMatrices(coefficientsMap, integrations, e, fs);
 
 		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
@@ -96,63 +96,6 @@ public abstract class BemRegularIntegrator {
 
 			}
 		}
-	}	
-
-	/** Creates ArrayLists of Gauss points and weights..
-	 * @param e The element to be integrated.
-	 * @param io The integration order to be used.
-	 * @param gaussPoints An arraylist with the Gauss points. 
-	 * @param gaussWeights An arraylist with the Gauss weights. */
-	private static void initGaussPoints(BemElement e, int io, ArrayList<double[]> gaussPoints, ArrayList<Double> gaussWeights) {
-
-		IntegrationPoint iGaussIntegrationPoints = IntegrationPoint.createInstance(IntegrationPoint.GAUSS);
-		int iNaturalCoords = e.getShape().getNumberOfNaturalCoords();
-
-		switch (iNaturalCoords) {
-
-		case 1:
-			for (int i = 0; i < io; i++) {
-				double[] point = new double[iNaturalCoords];
-				point[0] = iGaussIntegrationPoints.getCoord(io - 1, i);
-				gaussPoints.add(point);
-				double weight = iGaussIntegrationPoints.getWeight(io - 1, i);
-				gaussWeights.add(weight);
-			}
-			break;
-
-		case 2:
-			for (int i = 0; i < io; i++) {
-				for (int j = 0; j < io; j++) {
-					double[] point = new double[iNaturalCoords];
-					point[0] = iGaussIntegrationPoints.getCoord(io - 1, i);
-					point[1] = iGaussIntegrationPoints.getCoord(io - 1, j);
-					gaussPoints.add(point);
-					double weight = iGaussIntegrationPoints.getWeight(io - 1, i) * iGaussIntegrationPoints.getWeight(io - 1, j);
-					gaussWeights.add(weight);
-				}
-			}
-			break;
-
-		case 3:
-			for (int i = 0; i < io; i++) {
-				for (int j = 0; j < io; j++) {
-					for (int z = 0; z < io; z++) {
-						double[] point = new double[iNaturalCoords];
-						point[0] = iGaussIntegrationPoints.getCoord(io - 1, i);
-						point[1] = iGaussIntegrationPoints.getCoord(io - 1, j);
-						point[2] = iGaussIntegrationPoints.getCoord(io - 1, z);
-						gaussPoints.add(point);
-						double weight = iGaussIntegrationPoints.getWeight(io - 1, i) * iGaussIntegrationPoints.getWeight(io - 1, j) * iGaussIntegrationPoints.getWeight(io - 1, z);
-						gaussWeights.add(weight);
-					}
-				}
-			}		
-			break;
-
-		default:
-			throw new UnsupportedOperationException("Regular integration not supported!!");
-		}	
-
 	}	
 
 	/** Initiates the integration matrices setting the size of each one on the coefficientsMap. 
