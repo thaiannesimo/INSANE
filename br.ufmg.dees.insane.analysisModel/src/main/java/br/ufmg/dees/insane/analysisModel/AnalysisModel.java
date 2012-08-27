@@ -849,6 +849,9 @@ public abstract class AnalysisModel implements Serializable {
 		if (s.equals(Bond_3D.class.getSimpleName())) {
 			return new Bond_3D();
 		}
+		if (s.equals(OneDimensionalContact_2DOF.class.getSimpleName())) {
+			return new OneDimensionalContact_2DOF();
+		}
 		if (s.equals(CKZKirchhoffPlate.class.getSimpleName())) {
 			return new CKZKirchhoffPlate();
 		}
