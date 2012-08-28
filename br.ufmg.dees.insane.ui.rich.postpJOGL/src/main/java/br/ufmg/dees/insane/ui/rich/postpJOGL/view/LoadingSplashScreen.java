@@ -50,7 +50,7 @@ public final class LoadingSplashScreen extends JProgressBar {
 
 	private Toolkit toolkit;
 	private static LoadingSplashScreen splash;
-	private static int progressHeight = 21; 
+	private static int progressHeight = 25; 
 	private double progress;
 	private Image offscreenImg;
 	private Graphics offscreenGfx;

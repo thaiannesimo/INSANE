@@ -423,6 +423,7 @@ public class MfreeModel extends FemModel {
 		int count = 0;
 		while (jm.hasNext()) {
 			Element cell = jm.next();
+			cell.setMfreeShape(this.getMfreeShape());
 			cell.setGlobalAnalysisModel(getGlobalAnalysisModel());
 //			cell.setSupportDomain(cell.findCellSupportDomain(mfNodes));
 			if (getGlobalAnalysisModel().getDominion() == 2) {

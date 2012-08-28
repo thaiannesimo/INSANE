@@ -579,7 +579,9 @@ public class ContoursNodalResultsComposer implements Composable {
 					if (contour.isLine()) {
 						Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
 						gl.glLineWidth(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getRangeWidth());
-						gl.glBegin(GL.GL_LINE_STRIP);
+						gl.glEnable(GL.GL_LINE_SMOOTH);  
+						gl.glBegin(GL.GL_LINES);
+						gl.glEnable(GL.GL_LINE_WIDTH); 
 						float[] colorsB = new float[3];
 						color.getRGBColorComponents(colorsB);
 						gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
@@ -589,8 +591,9 @@ public class ContoursNodalResultsComposer implements Composable {
 							IPoint3d p = contour.getContoursVertices().get(i);
 							gl.glVertex3d(p.getX(), p.getY(), p.getZ());
 						}
-						
+						gl.glDisable(GL.GL_LINE_WIDTH); 
 						gl.glEnd();
+						gl.glDisable(GL.GL_LINE_SMOOTH);  
 						gl.glFlush();
 					}
 				}				

@@ -800,8 +800,8 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, b), b);
 		IMatrix matrixB;
 		if (analysisModel instanceof PlaneShell) {
-			Shape ms = ((FlatShellShape)this.getShape()).getMembraneShapeFunction();
-			Shape bs = ((FlatShellShape)this.getShape()).getBendingShapeFunction();
+			Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
+			Shape bs = ((FlatShellShape) this.getShape()).getBendingShapeFunction();
 			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, b), ms.getSecondDerivedShapeFunction(a, b), ms.getShapeFunction(a, b), bs.getDerivedShapeFunction(a, b), bs.getSecondDerivedShapeFunction(a, b), bs.getShapeFunction(a, b), b);
 		} else {
 			matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, b), shape.getSecondDerivedShapeFunction(a, b), shape.getShapeFunction(a, b), b);
@@ -887,8 +887,8 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, c), c);
 		IMatrix matrixB;
 		if (analysisModel instanceof PlaneShell) {
-			Shape ms = ((FlatShellShape)this.getShape()).getMembraneShapeFunction();
-			Shape bs = ((FlatShellShape)this.getShape()).getBendingShapeFunction();
+			Shape ms = ((FlatShellShape) this.getShape()).getMembraneShapeFunction();
+			Shape bs = ((FlatShellShape) this.getShape()).getBendingShapeFunction();
 			IMatrix cl = ((PlaneShell) analysisModel).getLocalCoords(analysisModel.getRotationMatrix(null, c), c);
 			matrixB = ((PlaneShell) analysisModel).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl), bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl), bs.getShapeFunction(a, cl), c);
 		} else {

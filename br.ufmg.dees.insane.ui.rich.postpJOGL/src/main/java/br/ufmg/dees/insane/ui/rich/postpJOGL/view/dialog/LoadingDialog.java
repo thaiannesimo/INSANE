@@ -65,7 +65,7 @@ public final class LoadingDialog extends JDialog {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", owner.getLocale());
 		this.setIconImage(ico);
 		this.parent = owner;
-		this.setSize(new Dimension(300, 300));
+		this.setSize(new Dimension(500, 300));
 		this.setLocationRelativeTo(parent);
 		this.setResizable(false);
 		this.setAlwaysOnTop(true);
@@ -96,10 +96,10 @@ public final class LoadingDialog extends JDialog {
 
 		JPanel barPane = new JPanel();
 		barPane.setLayout(new GridLayout(1, 1, 2, 2));
-		barPane.setSize(new Dimension(500, 55));
+		barPane.setSize(new Dimension(500, 35));
 		barPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(""), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 
-		barPane.setMaximumSize(new Dimension(500, 55));
+		barPane.setMaximumSize(new Dimension(500, 35));
 		barPane.add(loadBar);
 
 		// Sets general panel
