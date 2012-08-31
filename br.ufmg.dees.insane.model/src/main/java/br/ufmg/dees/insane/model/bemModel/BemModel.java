@@ -33,11 +33,11 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriterionBeer;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -49,19 +49,10 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** A class representing a BEM model.
  * @author Filipe Emanuel, Tatiana Ribeiro, Roque Pitangueira
- * @since May 2011
- */
-
-public class BemModel extends FemModel {	
+ * @since May 2011 */
+public class BemModel extends Model implements java.io.Serializable {	
 
 	private static final long serialVersionUID = 1L;
-
-	/** {@inheritDoc} */
-	public void update() throws Exception {
-		this.setChanged();
-		this.hasChanged();
-		this.notifyObservers(this);
-	}
 
 	/** {@inheritDoc} */
 	public void init() {
@@ -153,9 +144,40 @@ public class BemModel extends FemModel {
 		}
 
 	}
+	
+	/** Initiates the static variables of the node, according the Model Problem Driver. */
+	public void initKeys() {
+		Node.setNodeLabels(Node.STATE_VARIABLE, this.getProblemDriver().getStateVariableLabel());
+		Node.setNodeLabels(Node.DERIVED_STATE_VARIABLE, this.getProblemDriver().getDerivedStateVariableLabel());
+		Node.setNodeLabels(Node.SECOND_DERIVED_STATE_VARIABLE, this.getProblemDriver().getSecondDerivedStateVariableLabel());
+		Node.setNodeLabels(Node.DUAL_VARIABLE, this.getProblemDriver().getDualVariableLabel());
+		Node.setNodeLabels(Node.PRE_STATE_VARIABLE, "Prescribed " + this.getProblemDriver().getStateVariableLabel());
+		Node.setNodeLabels(Node.PRE_DERIVED_STATE_VARIABLE, "Prescribed " + this.getProblemDriver().getDerivedStateVariableLabel());
+		Node.setNodeLabels(Node.PRE_DUAL_VARIABLE, "Prescribed " + this.getProblemDriver().getDualVariableLabel());
+		Node.setNodeLabels(Node.UNKNOWN_DUAL_VARIABLE, "Unknown " + this.getProblemDriver().getDualVariableLabel());
+		Node.setNodeLabels(Node.COEFFICIENTS_A, this.getProblemDriver().getCoefficientALabel());
+		Node.setNodeLabels(Node.COEFFICIENTS_B, this.getProblemDriver().getCoefficientBLabel());
+		Node.setNodeLabels(Node.COEFFICIENTS_C, this.getProblemDriver().getCoefficientCLabel());
+	}
 
 	/** {@inheritDoc} */
-	public int getElementsListSize() {
+	public void clean() {
+		// TODO Auto-generated method stub		
+	}
+
+	/** {@inheritDoc} */
+	public void cleanResults() {
+		// TODO Auto-generated method stub		
+	}
+
+	/** {@inheritDoc} */
+	public void update() throws Exception {
+		// TODO Auto-generated method stub		
+	}
+
+	/** Returns the number of boundary elements.
+	 *  @return The number of boundary elements. */
+	public int getNumberOfBoundaryElements() {
 		int size = 0;
 		ListIterator<Element> elements = this.getElementsList().listIterator();
 		while (elements.hasNext()) {
@@ -167,8 +189,9 @@ public class BemModel extends FemModel {
 		return size;		
 	}
 
-	/** {@inheritDoc} */
-	public int getCellssListSize() {
+	/** Returns the number of internal elements (cells).
+	 *  @return The number of internal elements (cells). */
+	public int getNumberOfInternalElements() {
 		int size = 0;
 		ListIterator<Element> elements = this.getElementsList().listIterator();
 		while (elements.hasNext()) {
@@ -177,10 +200,11 @@ public class BemModel extends FemModel {
 				size++;
 			}
 		}
-		return size;		
+		return size;	
 	}
 
-	/** @return The number of boundary nodes. */
+	/** Returns the number of boundary nodes.
+	 *  @return The number of boundary nodes. */
 	public int getNumberOfBoundaryNodes() {
 		int size = 0;
 		ListIterator<Node> nodes = this.getNodesList().listIterator();
@@ -193,7 +217,8 @@ public class BemModel extends FemModel {
 		return size;		
 	}
 
-	/** @return The number of internal nodes. */
+	/** Returns the number of internal nodes.
+	 *  @return The number of internal nodes. */
 	public int getNumberOfInternalNodes() {
 		int size = 0;
 		ListIterator<Node> nodes = this.getNodesList().listIterator();

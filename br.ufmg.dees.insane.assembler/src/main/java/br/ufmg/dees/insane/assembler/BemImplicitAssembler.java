@@ -1233,7 +1233,7 @@ public class BemImplicitAssembler implements Assembler {
 						}
 					}
 
-					diagonalTerms.contributionForDiagonalTermsImplicit(mAdisp, mBdisp, mAidisp, mBidisp, ccp, nbn, element, coefficients, nbnElements, bemModel.getElementsListSize()); 
+					diagonalTerms.contributionForDiagonalTermsImplicit(mAdisp, mBdisp, mAidisp, mBidisp, ccp, nbn, element, coefficients, nbnElements, bemModel.getNumberOfBoundaryElements()); 
 
 					// Auxiliary list of elements which share the nearest boundary for the displacement gradient evaluation. 
 					ArrayList<BemElement> auxUkmNbnElements = new ArrayList<BemElement>();
