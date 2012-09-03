@@ -769,6 +769,11 @@ public abstract class AnalysisModel implements Serializable {
 		amModelList.add(new Line_1D());
 		amModelList.add(new Line_2D());
 		amModelList.add(new Line_3D());
+		amModelList.add(new BondPoint_Point());
+		amModelList.add(new BondPoint_Plane());
+		amModelList.add(new BondPoint_Solid());
+		amModelList.add(new LineContact_Plane());
+		amModelList.add(new LineContact_Solid());
 		amModelList.add(new PlaneFrame());
 		amModelList.add(new PlaneTruss());
 		amModelList.add(new SpaceFrame());
@@ -795,6 +800,11 @@ public abstract class AnalysisModel implements Serializable {
 		iams.add(new Line_1D());
 		iams.add(new Line_2D());
 		iams.add(new Line_3D());
+		iams.add(new BondPoint_Point());
+		iams.add(new BondPoint_Plane());
+		iams.add(new BondPoint_Solid());		
+		iams.add(new LineContact_Plane());
+		iams.add(new LineContact_Solid());
 		iams.add(new MZCKirchhoffPlate());
 		iams.add(new PlaneFrame());
 		iams.add(new PlaneStrain());
