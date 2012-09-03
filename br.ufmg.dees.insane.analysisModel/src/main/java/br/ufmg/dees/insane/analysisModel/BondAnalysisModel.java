@@ -194,4 +194,7 @@ public abstract class BondAnalysisModel extends Line implements Serializable {
 		return null;
 	}
 
+	public IMatrix getGeometricOperator(IVector n1) {
+		return null;
+	}
 }

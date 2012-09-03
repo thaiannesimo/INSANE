@@ -274,6 +274,7 @@ public abstract class Shape {
 		is.add(new L2());
 		is.add(new L3());
 		is.add(new L4());
+		is.add(new ContactL2());
 		is.add(new LinearCubic1DCart());
 		is.add(new MZC());
 		is.add(new Q4());
@@ -294,6 +295,7 @@ public abstract class Shape {
 		is.add(new Tetra10());
 		is.add(new Tetra4());
 		is.add(new EnrichedShape());
+		
 		return is;
 	}
 
@@ -342,6 +344,11 @@ public abstract class Shape {
 		if (s.equals(L3.class.getSimpleName())) {
 			return new L3();
 		}
+		if(s.equals(ContactL2.class.getSimpleName())){
+			
+			return new ContactL2();
+			
+		};
 		if (s.equals(L3Discontinuous.class.getSimpleName())) {
 			return new L3Discontinuous();
 		}

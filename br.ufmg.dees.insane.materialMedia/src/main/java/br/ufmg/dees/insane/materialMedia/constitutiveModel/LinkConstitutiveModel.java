@@ -29,9 +29,9 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BondAnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Bond_1D;
-import br.ufmg.dees.insane.analysisModel.Bond_2D;
-import br.ufmg.dees.insane.analysisModel.Bond_3D;
+import br.ufmg.dees.insane.analysisModel.BondPoint_Point;
+import br.ufmg.dees.insane.analysisModel.BondPoint_Plane;
+import br.ufmg.dees.insane.analysisModel.BondPoint_Solid;
 import br.ufmg.dees.insane.materialMedia.material.BondMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -215,7 +215,7 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 	 *         constitutive model.
 	 */
 	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof Bond_1D || am instanceof Bond_2D || am instanceof Bond_3D) {
+		if (am instanceof BondPoint_Point || am instanceof BondPoint_Plane || am instanceof BondPoint_Solid) {
 			return true;
 		}
 		return true;

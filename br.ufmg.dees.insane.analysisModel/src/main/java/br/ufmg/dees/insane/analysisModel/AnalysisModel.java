@@ -840,17 +840,21 @@ public abstract class AnalysisModel implements Serializable {
 		if (s.equals(BFSKirchhoffPlate.class.getSimpleName())) {
 			return new BFSKirchhoffPlate();
 		}
-		if (s.equals(Bond_1D.class.getSimpleName())) {
-			return new Bond_1D();
+		if (s.equals(BondPoint_Point.class.getSimpleName())) {
+			return new BondPoint_Point();
 		}
-		if (s.equals(Bond_2D.class.getSimpleName())) {
-			return new Bond_2D();
+		if (s.equals(BondPoint_Plane.class.getSimpleName())) {
+			return new BondPoint_Plane();
 		}
-		if (s.equals(Bond_3D.class.getSimpleName())) {
-			return new Bond_3D();
+		if (s.equals(BondPoint_Solid.class.getSimpleName())) {
+			return new BondPoint_Solid();
 		}
-		if (s.equals(OneDimensionalContact_2DOF.class.getSimpleName())) {
-			return new OneDimensionalContact_2DOF();
+		if (s.equals(LineContact_Plane.class.getSimpleName())) {
+			return new LineContact_Plane();
+		}
+		
+		if(s.equals(LineContact_Solid.class.getSimpleName())){
+			return new LineContact_Solid();
 		}
 		if (s.equals(CKZKirchhoffPlate.class.getSimpleName())) {
 			return new CKZKirchhoffPlate();
