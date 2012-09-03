@@ -59,7 +59,7 @@ public abstract class VDSplitToMicroplaneModelFilter extends MicroplaneConstitut
 
 	/** {@inheritDoc} */
 	public Tensor getDeviatoricStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv) throws Exception {
-		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) cv.get(SLFMMLeukartRamm.MICROPLANE);
+		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) cv.get(SLFMMLeukartRamm.MICROPLANE); // Buscar em MicroplaneConstitutiveModelFilter a chave MICROPLANE?
 		Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator(mp.getNormal());
 		Tensor eD = dev.ijkDOTji(strainTensor);
 		return eD;

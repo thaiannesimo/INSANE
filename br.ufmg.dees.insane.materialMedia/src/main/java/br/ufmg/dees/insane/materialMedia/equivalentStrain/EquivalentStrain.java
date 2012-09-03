@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 26/07/2012
- * @version 25/08/2012, last modified August 2012
+ * @version 10/09/2012, last modified September 2012
  */
 public abstract class EquivalentStrain implements Serializable {
 
@@ -51,9 +51,9 @@ public abstract class EquivalentStrain implements Serializable {
 	/**
 	 * This method return the value of the Equivalent Strain.
 	 * 
-	 * @param splitTensor Strain Tensor.
+	 * @param splitStrainTensor Strain Tensor.
 	 * @param mat The material.
 	 * @return The value of the Equivalent Strain.
 	 */
-	public abstract double getEquivalentStrain(Tensor splitTensor, Material mat);
+	public abstract double getEquivalentStrain(Tensor splitStrainTensor, Material mat);
 }

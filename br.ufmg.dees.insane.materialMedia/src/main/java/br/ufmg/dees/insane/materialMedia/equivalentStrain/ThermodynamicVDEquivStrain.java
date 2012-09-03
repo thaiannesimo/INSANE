@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This class represents the Thermodynamic Equivalent Strain.
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 18/08/2012
- * @version 25/08/2012, last modified August 2012
+ * @version 10/09/2012, last modified September 2012
  */
 public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -50,19 +50,19 @@ public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Seri
 
 
 	/** {@inheritDoc} */
-	public double getEquivalentStrain(Tensor splitTensor, Material mat) {
+	public double getEquivalentStrain(Tensor splitStrainTensor, Material mat) {
 
 		double kMIC = ((Leukart) mat).getEvo();
 		double gMIC = ((Leukart) mat).getEdo();
 
-		double eV = splitTensor.getValue(1, 1) + splitTensor.getValue(2, 2) + splitTensor.getValue(3, 3);
+		double eV = splitStrainTensor.getValue(1, 1) + splitStrainTensor.getValue(2, 2) + splitStrainTensor.getValue(3, 3);
 		
 		double aux0 = (1.5 * kMIC * eV * eV);
 
 		Tensor eD = new Tensor(1);
-		eD.setValue(1, splitTensor.getValue(1, 2) + splitTensor.getValue(2, 1));
-		eD.setValue(2, splitTensor.getValue(1, 3) + splitTensor.getValue(3, 1));
-		eD.setValue(3, splitTensor.getValue(2, 3) + splitTensor.getValue(3, 2));
+		eD.setValue(1, splitStrainTensor.getValue(1, 2) + splitStrainTensor.getValue(2, 1));
+		eD.setValue(2, splitStrainTensor.getValue(1, 3) + splitStrainTensor.getValue(3, 1));
+		eD.setValue(3, splitStrainTensor.getValue(2, 3) + splitStrainTensor.getValue(3, 2));
 		
 		Tensor aux1 = (eD.pDOTp(eD));
 		double aux2 = (3.0 * gMIC * aux1.getValue());
@@ -73,11 +73,11 @@ public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Seri
 	}
 	
 	/** {@inheritDoc} */
-	public double getDerEqvStrainEv(Tensor splitTensor, Material mat) {
+	public double getDerEqvStrainEv(Tensor splitStrainTensor, Material mat) {
 
 		double kMIC = ((Leukart) mat).getEvo();
 
-		double eV = splitTensor.getValue(1, 1) + splitTensor.getValue(2, 2) + splitTensor.getValue(3, 3);
+		double eV = splitStrainTensor.getValue(1, 1) + splitStrainTensor.getValue(2, 2) + splitStrainTensor.getValue(3, 3);
 
 		double aux0 = (3.0 * kMIC * eV);
 
@@ -87,14 +87,14 @@ public class ThermodynamicVDEquivStrain extends VDSplitEqvStrain implements Seri
 	}
 
 	/** {@inheritDoc} */
-	public Tensor getDerEqvStrainEd(Tensor splitTensor, Material mat) {
+	public Tensor getDerEqvStrainEd(Tensor splitStrainTensor, Material mat) {
 
 		double gMIC = ((Leukart) mat).getEdo();
 
 		Tensor eD = new Tensor(1);
-		eD.setValue(1, splitTensor.getValue(1, 2) + splitTensor.getValue(2, 1));
-		eD.setValue(2, splitTensor.getValue(1, 3) + splitTensor.getValue(3, 1));
-		eD.setValue(3, splitTensor.getValue(2, 3) + splitTensor.getValue(3, 2));
+		eD.setValue(1, splitStrainTensor.getValue(1, 2) + splitStrainTensor.getValue(2, 1));
+		eD.setValue(2, splitStrainTensor.getValue(1, 3) + splitStrainTensor.getValue(3, 1));
+		eD.setValue(3, splitStrainTensor.getValue(2, 3) + splitStrainTensor.getValue(3, 2));
 
 		Tensor aux0 = eD.scale2(6.0 * gMIC);
 

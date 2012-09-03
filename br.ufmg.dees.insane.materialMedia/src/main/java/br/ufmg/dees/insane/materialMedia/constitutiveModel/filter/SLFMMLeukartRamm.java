@@ -107,10 +107,10 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		splitStrainTensor.setValue(2, 3, eD.getValue(3, 1) / 2);
 
 		// V-D Split of the Stress Tensor
-		double gMIC = ((Leukart) mat).getEdo();
-		double kMIC = ((Leukart) mat).getEvo();
-		Tensor sigmaV = eV.scale2(kMIC).scale((1.0 - (Double) cv.get(SLFMMLeukartRamm.SDAMAGE)));
-		Tensor sigmaD = eD.scale2(gMIC).scale((1.0 - (Double) cv.get(SLFMMLeukartRamm.SDAMAGE)));
+		double gMIC = ((Leukart) mat).getEdo(); // SERÁ PRECISO GENERALIZAR??? %%%%%%%%%%%%%%%%%%%%%
+		double kMIC = ((Leukart) mat).getEvo(); // SERÁ PRECISO GENERALIZAR??? %%%%%%%%%%%%%%%%%%%%%
+		Tensor sigmaV = eV.scale(kMIC).scale((1.0 - (Double) cv.get(SLFMMLeukartRamm.SDAMAGE)));
+		Tensor sigmaD = eD.scale(gMIC).scale((1.0 - (Double) cv.get(SLFMMLeukartRamm.SDAMAGE)));
 		Tensor splitStressTensor = new Tensor(2);
 		splitStressTensor.setValue(1, 1, sigmaV.getValue(1, 1));
 		splitStressTensor.setValue(1, 2, sigmaD.getValue(1, 2));
@@ -182,7 +182,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	/** {@inheritDoc} */
 	public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor cs = new Tensor(4);
-		Tensor productVol = ((MicroplanePointLeukart) cpm).getVolumetricFourthOrderOperator();
+		Tensor productVol = ((MicroplanePointLeukart) cpm).getVolFourthOrderInternalVariableOperator();
 		Tensor aux1 = productVol.scale(((MicroplaneMaterial) mat).getEvo());
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) cv.get(SLFMMLeukartRamm.MICROPLANE);
 		Tensor productDev = ((MicroplanePointLeukart) cpm).getDeviatoricFourthOrderOperator(mp.getNormal());

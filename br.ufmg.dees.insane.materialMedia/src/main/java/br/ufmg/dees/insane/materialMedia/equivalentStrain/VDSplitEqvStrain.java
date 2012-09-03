@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 01/08/2012
- * @version 25/08/2012, last modified August 2012
+ * @version 10/09/2012, last modified September 2012
  */
 public abstract class VDSplitEqvStrain extends EquivalentStrain implements
 		Serializable {
@@ -52,19 +52,19 @@ public abstract class VDSplitEqvStrain extends EquivalentStrain implements
 	/**
 	 * This method return the derived of Equivalent Strain in relation the Ev.
 	 * 
-	 * @param splitTensor Strain Tensor.
+	 * @param splitStrainTensor Strain Tensor.
 	 * @param mat The material.
 	 * @return The derived of Equivalent Strain in relation the Ev.
 	 */
-	public abstract double getDerEqvStrainEv(Tensor splitTensor, Material mat);
+	public abstract double getDerEqvStrainEv(Tensor splitStrainTensor, Material mat);
 
 	/**
 	 * This method return the derived of Equivalent Strain in relation the Ed.
 	 * 
-	 * @param splitTensor Strain Tensor.
+	 * @param splitStrainTensor Strain Tensor.
 	 * @param mat The material.
 	 * @return The derived of Equivalent Strain in relation the Ed.
 	 */
-	public abstract Tensor getDerEqvStrainEd(Tensor splitTensor, Material mat);
+	public abstract Tensor getDerEqvStrainEd(Tensor splitStrainTensor, Material mat);
 
 }
