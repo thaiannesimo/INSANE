@@ -422,25 +422,31 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the fourth order symmetric identity tensor.
+	 * Unit Testing performed in this method.
 	 * @return the fourth order symmetric identity tensor.
 	 */
 	public Tensor symmetricIdentity() {
 		Tensor iSym = new Tensor(4);
-		iSym.setElement(0, 0, 1.0);
-		iSym.setElement(0, 4, 0.5);
-		iSym.setElement(0, 8, 0.5);
-		iSym.setElement(1, 3, 0.5);
-		iSym.setElement(2, 6, 0.5);
-		iSym.setElement(3, 1, 0.5);
-		iSym.setElement(4, 0, 0.5);
-		iSym.setElement(4, 4, 1.0);
-		iSym.setElement(4, 8, 0.5);
-		iSym.setElement(5, 7, 0.5);
-		iSym.setElement(6, 2, 0.5);
-		iSym.setElement(7, 5, 0.5);
-		iSym.setElement(8, 0, 0.5);
-		iSym.setElement(8, 4, 0.5);
-		iSym.setElement(8, 8, 1.0);
+//		iSym.setElement(0, 0, 1.0);
+//		iSym.setElement(0, 4, 0.5);
+//		iSym.setElement(0, 8, 0.5);
+//		iSym.setElement(1, 3, 0.5);
+//		iSym.setElement(2, 6, 0.5);
+//		iSym.setElement(3, 1, 0.5);
+//		iSym.setElement(4, 0, 0.5);
+//		iSym.setElement(4, 4, 1.0);
+//		iSym.setElement(4, 8, 0.5);
+//		iSym.setElement(5, 7, 0.5);
+//		iSym.setElement(6, 2, 0.5);
+//		iSym.setElement(7, 5, 0.5);
+//		iSym.setElement(8, 0, 0.5);
+//		iSym.setElement(8, 4, 0.5);
+//		iSym.setElement(8, 8, 1.0);
+		iSym.setValue(1, 1, 1, 1, 1.0);			iSym.setValue(2, 2, 2, 2, 1.0);			iSym.setValue(3, 3, 3, 3, 1.0);
+		iSym.setValue(1, 2, 2, 1, 1.0 / 2.0);	iSym.setValue(2, 1, 1, 2, 1.0 / 2.0);   iSym.setValue(3, 1, 1, 3, 1.0 / 2.0);
+		iSym.setValue(1, 2, 1, 2, 1.0 / 2.0);	iSym.setValue(2, 1, 2, 1, 1.0 / 2.0);   iSym.setValue(3, 1, 3, 1, 1.0 / 2.0);
+		iSym.setValue(1, 3, 1, 3, 1.0 / 2.0);	iSym.setValue(2, 3, 2, 3, 1.0 / 2.0);   iSym.setValue(3, 2, 3, 2, 1.0 / 2.0);
+		iSym.setValue(1, 3, 3, 1, 1.0 / 2.0);	iSym.setValue(2, 3, 3, 2, 1.0 / 2.0);   iSym.setValue(3, 2, 2, 3, 1.0 / 2.0);
 		return iSym;
 	}
 
@@ -467,30 +473,30 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the volumetric part of the fourth order identity tensor.
-	 * @return the volumetric part of the fourth order identity tensor.
+	 * Unit Testing performed in this method.
+	 * @return The volumetric part of the fourth order identity tensor.
 	 */
 	public Tensor volumetricIdentity() {
 		Tensor iVol = new Tensor(4);
-		iVol.setElement(0, 0, 1.0 / 3.0);
-		iVol.setElement(1, 1, 1.0 / 3.0);
-		iVol.setElement(2, 2, 1.0 / 3.0);
-		iVol.setElement(3, 3, 1.0 / 3.0);
-		iVol.setElement(4, 4, 1.0 / 3.0);
-		iVol.setElement(5, 5, 1.0 / 3.0);
-		iVol.setElement(6, 6, 1.0 / 3.0);
-		iVol.setElement(7, 7, 1.0 / 3.0);
-		iVol.setElement(8, 8, 1.0 / 3.0);
+//		iVol.setElement(0, 0, 1.0 / 3.0);
+//		iVol.setElement(1, 1, 1.0 / 3.0);
+//		iVol.setElement(2, 2, 1.0 / 3.0);
+//		iVol.setElement(3, 3, 1.0 / 3.0);
+//		iVol.setElement(4, 4, 1.0 / 3.0);
+//		iVol.setElement(5, 5, 1.0 / 3.0);
+//		iVol.setElement(6, 6, 1.0 / 3.0);
+//		iVol.setElement(7, 7, 1.0 / 3.0);
+//		iVol.setElement(8, 8, 1.0 / 3.0);
+		iVol.setValue(1, 1, 1, 1, 1.0 / 3.0);
+		iVol.setValue(2, 2, 2, 2, 1.0 / 3.0);
+		iVol.setValue(3, 3, 3, 3, 1.0 / 3.0);
+		iVol.setValue(4, 4, 4, 4, 1.0 / 3.0);
+		iVol.setValue(5, 5, 5, 5, 1.0 / 3.0);
+		iVol.setValue(6, 6, 6, 6, 1.0 / 3.0);
+		iVol.setValue(7, 7, 7, 7, 1.0 / 3.0);
+		iVol.setValue(8, 8, 8, 8, 1.0 / 3.0);
+		iVol.setValue(9, 9, 9, 9, 1.0 / 3.0);
 		return iVol;
-	}
-
-	/**
-	 * Returns the deviatoric part of the fourth order identity tensor.
-	 * @return the deviatoric part of the fourth order identity tensor.
-	 */
-	public Tensor deviatoricIdentity() {
-		Tensor iSym = this.symmetricIdentity();
-		Tensor iVol = this.volumetricIdentity();
-		return this.sub(iSym, iVol);
 	}
 
 	/**
@@ -1581,6 +1587,25 @@ public class Tensor implements Serializable {
 	}
 
 
+	/**
+	 * Returns the Deviatoric part of the Fourth Order Tensor.
+	 * Unit testing performed in this method. (Making test!!!! Equal the method deviatoricIdentity)
+	 * @return The Deviatoric part of the the Fourth Order Tensor.
+	 */
+	public Tensor deviatoricFourOrderTensor() {
+		Tensor iDev = new Tensor(4);
+		iDev.setZero();
+		iDev.setValue(1, 1, 1, 1, +2.0 / 3.0);  iDev.setValue(2, 2, 1, 1, -1.0 / 3.0);   iDev.setValue(3, 3, 1, 1, -1.0 / 3.0);
+		iDev.setValue(1, 1, 2, 2, -1.0 / 3.0);  iDev.setValue(2, 2, 2, 2, +2.0 / 3.0);   iDev.setValue(3, 3, 2, 2, -1.0 / 3.0);
+		iDev.setValue(1, 1, 3, 3, -1.0 / 3.0);  iDev.setValue(2, 2, 3, 3, -1.0 / 3.0);   iDev.setValue(3, 3, 3, 3, +2.0 / 3.0);
+
+		iDev.setValue(1, 2, 1, 2, 1.0 / 2.0);  iDev.setValue(2, 1, 1, 2, 1.0 / 2.0);   iDev.setValue(3, 1, 1, 3, 1.0 / 2.0);
+		iDev.setValue(1, 2, 2, 1, 1.0 / 2.0);  iDev.setValue(2, 1, 2, 1, 1.0 / 2.0);   iDev.setValue(3, 1, 3, 1, 1.0 / 2.0);
+		iDev.setValue(1, 3, 1, 3, 1.0 / 2.0);  iDev.setValue(2, 3, 2, 3, 1.0 / 2.0);   iDev.setValue(3, 2, 2, 3, 1.0 / 2.0);
+		iDev.setValue(1, 3, 3, 1, 1.0 / 2.0);  iDev.setValue(2, 3, 3, 2, 1.0 / 2.0);   iDev.setValue(3, 2, 3, 2, 1.0 / 2.0);
+		return iDev;
+	}
+
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	// The Unit Test went to realized all in this methods.
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -1718,6 +1743,16 @@ public class Tensor implements Serializable {
 		}
 		r.setTensor(aux);
 		return r;
+	}
+
+	/**
+	 * Returns the deviatoric part of the fourth order identity tensor.
+	 * @return the deviatoric part of the fourth order identity tensor.
+	 */
+	public Tensor deviatoricIdentity() {
+		Tensor iSym = this.symmetricIdentity();
+		Tensor iVol = this.volumetricIdentity();
+		return this.sub(iSym, iVol);
 	}
 
 }

@@ -32,31 +32,178 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This class represents a new TensorTest.
  * @author Anderson Renato Vobornik Wolenski
  * @since 20/07/2012
- * @version 26/07/2012, last modified August 2012
+ * @version 10/09/2012, last modified September 2012
  */
 public class TensorTestNew extends TestCase {
 
+	private Tensor tensor4Test;
+
+	private Tensor iDev;
+	private Tensor t1Test;
+	private Tensor t2Test;
+	private Tensor t2Test2;
+	private Tensor t3Test;
+	private Tensor t3Test2;
+	private Tensor t4Test;
+
 	/** {@inheritDoc} */
-	protected void setUp() {
+	protected void setUp() throws Exception {
+		tensor4Test = new Tensor(4);
+
+		t1Test = new Tensor(1);
+		t1Test.setValue(1, 2); 		t1Test.setValue(2, 2); 		t1Test.setValue(3, 2);
+
+		t2Test = new Tensor(2);
+		t2Test.setValue(1, 1, 1);		t2Test.setValue(1, 2, 1);		t2Test.setValue(1, 3, 1);
+		t2Test.setValue(2, 1, 1);		t2Test.setValue(2, 2, 1);		t2Test.setValue(2, 3, 1);			
+		t2Test.setValue(3, 1, 1);		t2Test.setValue(3, 2, 1);		t2Test.setValue(3, 3, 1);
+
+		t2Test2 = new Tensor(2);
+		t2Test2.setValue(1, 1, 2);		t2Test2.setValue(1, 2, 0);		t2Test2.setValue(1, 3, 0);
+		t2Test2.setValue(2, 1, 0);		t2Test2.setValue(2, 2, 2);		t2Test2.setValue(2, 3, 0);
+		t2Test2.setValue(3, 1, 0);		t2Test2.setValue(3, 2, 0);		t2Test2.setValue(3, 3, 2);
+
+		t3Test = new Tensor(3);
+		t3Test.setValue(1, 1, 1, 1);		t3Test.setValue(1, 1, 2, 1);		t3Test.setValue(1, 1, 3, 1);
+		t3Test.setValue(1, 2, 1, 1);		t3Test.setValue(1, 2, 2, 1);		t3Test.setValue(1, 2, 3, 1);			
+		t3Test.setValue(1, 3, 1, 1);		t3Test.setValue(1, 3, 2, 1);		t3Test.setValue(1, 3, 3, 1);
+		t3Test.setValue(2, 1, 1, 1);		t3Test.setValue(2, 1, 2, 1);		t3Test.setValue(2, 1, 3, 1);
+		t3Test.setValue(2, 2, 1, 1);		t3Test.setValue(2, 2, 2, 1);		t3Test.setValue(2, 2, 3, 1);			
+		t3Test.setValue(2, 3, 1, 1);		t3Test.setValue(2, 3, 2, 1);		t3Test.setValue(2, 3, 3, 1);
+		t3Test.setValue(3, 1, 1, 1);		t3Test.setValue(3, 1, 2, 1);		t3Test.setValue(3, 1, 3, 1);
+		t3Test.setValue(3, 2, 1, 1);		t3Test.setValue(3, 2, 2, 1);		t3Test.setValue(3, 2, 3, 1);			
+		t3Test.setValue(3, 3, 1, 1);		t3Test.setValue(3, 3, 2, 1);		t3Test.setValue(3, 3, 3, 1);
+
+		t3Test2 = new Tensor(3);
+		t3Test2.setValue(1, 1, 1, 2);		t3Test2.setValue(1, 1, 2, 0);		t3Test2.setValue(1, 1, 3, 0);
+		t3Test2.setValue(1, 2, 1, 0);		t3Test2.setValue(1, 2, 2, 2);		t3Test2.setValue(1, 2, 3, 0);
+		t3Test2.setValue(1, 3, 1, 0);		t3Test2.setValue(1, 3, 2, 0);		t3Test2.setValue(1, 3, 3, 2);
+		t3Test2.setValue(2, 1, 1, 2);		t3Test2.setValue(2, 1, 2, 0);		t3Test2.setValue(2, 1, 3, 0);
+		t3Test2.setValue(2, 2, 1, 0);		t3Test2.setValue(2, 2, 2, 2);		t3Test2.setValue(2, 2, 3, 0);
+		t3Test2.setValue(2, 3, 1, 0);		t3Test2.setValue(2, 3, 2, 0);		t3Test2.setValue(2, 3, 3, 2);
+		t3Test2.setValue(3, 1, 1, 2);		t3Test2.setValue(3, 1, 2, 0);		t3Test2.setValue(3, 1, 3, 0);
+		t3Test2.setValue(3, 2, 1, 0);		t3Test2.setValue(3, 2, 2, 2);		t3Test2.setValue(3, 2, 3, 0);
+		t3Test2.setValue(3, 3, 1, 0);		t3Test2.setValue(3, 3, 2, 0);		t3Test2.setValue(3, 3, 3, 2);
+
+		t4Test = new Tensor(4);
+		t4Test.setValue(1, 1, 1, 1, 1); t4Test.setValue(1, 1, 1, 2, 1);	t4Test.setValue(1, 1, 1, 3, 1);   t4Test.setValue(1, 1, 2, 1, 1); t4Test.setValue(1, 1, 2, 2, 1); t4Test.setValue(1, 1, 2, 3, 1);   t4Test.setValue(1, 1, 3, 1, 1);	t4Test.setValue(1, 1, 3, 2, 1);	t4Test.setValue(1, 1, 3, 3, 1);
+		t4Test.setValue(1, 2, 1, 1, 1); t4Test.setValue(1, 2, 1, 2, 1);	t4Test.setValue(1, 2, 1, 3, 1);   t4Test.setValue(1, 2, 2, 1, 1); t4Test.setValue(1, 2, 2, 2, 1); t4Test.setValue(1, 2, 2, 3, 1);   t4Test.setValue(1, 2, 3, 1, 1);	t4Test.setValue(1, 2, 3, 2, 1);	t4Test.setValue(1, 2, 3, 3, 1);
+		t4Test.setValue(1, 3, 1, 1, 1); t4Test.setValue(1, 3, 1, 2, 1);	t4Test.setValue(1, 3, 1, 3, 1);   t4Test.setValue(1, 3, 2, 1, 1); t4Test.setValue(1, 3, 2, 2, 1); t4Test.setValue(1, 3, 2, 3, 1);   t4Test.setValue(1, 3, 3, 1, 1);	t4Test.setValue(1, 3, 3, 2, 1);	t4Test.setValue(1, 3, 3, 3, 1);
+		t4Test.setValue(2, 1, 1, 1, 1); t4Test.setValue(2, 1, 1, 2, 1);	t4Test.setValue(2, 1, 1, 3, 1);   t4Test.setValue(2, 1, 2, 1, 1); t4Test.setValue(2, 1, 2, 2, 1); t4Test.setValue(2, 1, 2, 3, 1);   t4Test.setValue(2, 1, 3, 1, 1);	t4Test.setValue(2, 1, 3, 2, 1);	t4Test.setValue(2, 1, 3, 3, 1);
+		t4Test.setValue(2, 2, 1, 1, 1); t4Test.setValue(2, 2, 1, 2, 1);	t4Test.setValue(2, 2, 1, 3, 1);   t4Test.setValue(2, 2, 2, 1, 1); t4Test.setValue(2, 2, 2, 2, 1); t4Test.setValue(2, 2, 2, 3, 1);   t4Test.setValue(2, 2, 3, 1, 1);	t4Test.setValue(2, 2, 3, 2, 1);	t4Test.setValue(2, 2, 3, 3, 1);
+		t4Test.setValue(2, 3, 1, 1, 1); t4Test.setValue(2, 3, 1, 2, 1);	t4Test.setValue(2, 3, 1, 3, 1);   t4Test.setValue(2, 3, 2, 1, 1); t4Test.setValue(2, 3, 2, 2, 1); t4Test.setValue(2, 3, 2, 3, 1);   t4Test.setValue(2, 3, 3, 1, 1);	t4Test.setValue(2, 3, 3, 2, 1);	t4Test.setValue(2, 3, 3, 3, 1);
+		t4Test.setValue(3, 1, 1, 1, 1); t4Test.setValue(3, 1, 1, 2, 1);	t4Test.setValue(3, 1, 1, 3, 1);   t4Test.setValue(3, 1, 2, 1, 1); t4Test.setValue(3, 1, 2, 2, 1); t4Test.setValue(3, 1, 2, 3, 1);   t4Test.setValue(3, 1, 3, 1, 1);	t4Test.setValue(3, 1, 3, 2, 1);	t4Test.setValue(3, 1, 3, 3, 1);
+		t4Test.setValue(3, 2, 1, 1, 1); t4Test.setValue(3, 2, 1, 2, 1);	t4Test.setValue(3, 2, 1, 3, 1);   t4Test.setValue(3, 2, 2, 1, 1); t4Test.setValue(3, 2, 2, 2, 1); t4Test.setValue(3, 2, 2, 3, 1);   t4Test.setValue(3, 2, 3, 1, 1);	t4Test.setValue(3, 2, 3, 2, 1);	t4Test.setValue(3, 2, 3, 3, 1);
+		t4Test.setValue(3, 3, 1, 1, 1); t4Test.setValue(3, 3, 1, 2, 1);	t4Test.setValue(3, 3, 1, 3, 1);   t4Test.setValue(3, 3, 2, 1, 1); t4Test.setValue(3, 3, 2, 2, 1); t4Test.setValue(3, 3, 2, 3, 1);   t4Test.setValue(3, 3, 3, 1, 1);	t4Test.setValue(3, 3, 3, 2, 1);	t4Test.setValue(3, 3, 3, 3, 1);
+
+		iDev = new Tensor(4);
+		iDev.setZero();
+		iDev.setValue(1, 1, 1, 1, +2.0 / 3.0);  iDev.setValue(2, 2, 1, 1, -1.0 / 3.0);   iDev.setValue(3, 3, 1, 1, -1.0 / 3.0);
+		iDev.setValue(1, 1, 2, 2, -1.0 / 3.0);  iDev.setValue(2, 2, 2, 2, +2.0 / 3.0);   iDev.setValue(3, 3, 2, 2, -1.0 / 3.0);
+		iDev.setValue(1, 1, 3, 3, -1.0 / 3.0);  iDev.setValue(2, 2, 3, 3, -1.0 / 3.0);   iDev.setValue(3, 3, 3, 3, +2.0 / 3.0);
+		iDev.setValue(1, 2, 1, 2, 1.0 / 2.0);  iDev.setValue(2, 1, 1, 2, 1.0 / 2.0);   iDev.setValue(3, 1, 1, 3, 1.0 / 2.0);
+		iDev.setValue(1, 2, 2, 1, 1.0 / 2.0);  iDev.setValue(2, 1, 2, 1, 1.0 / 2.0);   iDev.setValue(3, 1, 3, 1, 1.0 / 2.0);
+		iDev.setValue(1, 3, 1, 3, 1.0 / 2.0);  iDev.setValue(2, 3, 2, 3, 1.0 / 2.0);   iDev.setValue(3, 2, 2, 3, 1.0 / 2.0);
+		iDev.setValue(1, 3, 3, 1, 1.0 / 2.0);  iDev.setValue(2, 3, 3, 2, 1.0 / 2.0);   iDev.setValue(3, 2, 3, 2, 1.0 / 2.0);
 	}
 
+	/**
+	 * Unit test symmetricIdentity, resulting in a fourth order tensor.
+	 */
+	public void testSymmetricIdentity() {
+		for (int i = 1; i < 3; i++) {
+			for (int j = 1; j < 3; j++) {
+				for (int k = 1; k < 3; k++) {
+					for (int l = 1; l < 3; l++) {
+						if (i == j && k == l && j == k) {
+							assertEquals("error", 1.0, tensor4Test.symmetricIdentity().getValue(i, j, k, l), 0.0);
+						} else {
+							if (i == k && j == l || i == l && j == k) {
+								assertEquals("error", 1.0 / 2.0, tensor4Test.symmetricIdentity().getValue(i, j, k, l), 0.0);
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	/**
+	 * Unit test volumetricIdentity, resulting in a fourth order tensor.
+	 */
+	public void testVolumetricIdentity() {
+		for (int i = 1; i < 3; i++) {
+			for (int j = 1; j < 3; j++) {
+				for (int k = 1; k < 3; k++) {
+					for (int l = 1; l < 3; l++) {
+						if (i == j && k == l && j == k) {
+							assertEquals("error", 1.0 / 3.0, tensor4Test.volumetricIdentity().getValue(i, j, k, l), 0.0);
+						} else {
+							if (i != j || k != l) {
+								assertEquals("error", 0.0, tensor4Test.volumetricIdentity().getValue(i, j, k, l), 0.0);
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	/**
+	 * Unit test deviatoricFourOrderTensor, resulting in a fourth order tensor.
+	 */
+	public void testDeviatoricFourOrderTensor() {
+		for (int i = 1; i < 3; i++) {
+			for (int j = 1; j < 3; j++) {
+				for (int k = 1; k < 3; k++) {
+					for (int l = 1; l < 3; l++) {
+						if (i == j && k == l && j == k) {
+							assertEquals("error", 2.0 / 3.0, tensor4Test.deviatoricFourOrderTensor().getValue(i, j, k, l), 0.0);
+						} else {
+							if (i == j && k == l && j != k) {
+								assertEquals("error", -1.0 / 3.0, tensor4Test.deviatoricFourOrderTensor().getValue(i, j, k, l), 0.0);
+							} else {
+								if (i == k && j == l || i == l && j == k) {
+									assertEquals("error", 1.0 / 2.0, tensor4Test.deviatoricFourOrderTensor().getValue(i, j, k, l), 0.0);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	/**
+	 * Unit test deviatoricIdentity, resulting in a fourth order tensor.
+	 */
+	public void testDeviatoricIdentity() { // VER este resultado!!!!
+		for (int i = 1; i < 3; i++) {
+			for (int j = 1; j < 3; j++) {
+				for (int k = 1; k < 3; k++) {
+					for (int l = 1; l < 3; l++) {
+						if (i == j && k == l && j == k) {
+							assertEquals("error", 2.0 / 3.0, tensor4Test.deviatoricIdentity().getValue(i, j, k, l), 0.0);
+						} else {
+							if (i == j && k == l && j != k) {
+								assertEquals("error", -1.0 / 3.0, tensor4Test.deviatoricIdentity().getValue(i, j, k, l), 0.0);
+							} else {
+								if (i == k && j == l || i == l && j == k) {
+									assertEquals("error", 1.0 / 2.0, tensor4Test.deviatoricIdentity().getValue(i, j, k, l), 0.0);
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	
 	/**
 	 * Unit test (ijVECkl2) for tensorial product between a second order tensor with another second order tensor, resulting in a fourth order tensor.
 	 */
 	public void testTensorijVECkl2() {
-
-		Tensor t1 = new Tensor(2);
-		t1.setValue(1, 1, 1);		t1.setValue(1, 2, 1);		t1.setValue(1, 3, 1);
-		t1.setValue(2, 1, 1);		t1.setValue(2, 2, 1);		t1.setValue(2, 3, 1);			
-		t1.setValue(3, 1, 1);		t1.setValue(3, 2, 1);		t1.setValue(3, 3, 1);
-
-		Tensor t2 = new Tensor(2);
-		t2.setValue(1, 1, 2);		t2.setValue(1, 2, 0);		t2.setValue(1, 3, 0);
-		t2.setValue(2, 1, 0);		t2.setValue(2, 2, 2);		t2.setValue(2, 3, 0);
-		t2.setValue(3, 1, 0);		t2.setValue(3, 2, 0);		t2.setValue(3, 3, 2);
-
-		Tensor result = t1.ijVECkl2(t2);
-
+		Tensor result = t2Test.ijVECkl2(t2Test2);
 		for (int i = 1; i < 3; i++) {
 			for (int j = 1; j < 3; j++) {
 				for (int k = 1; k < 3; k++) {
@@ -78,35 +225,7 @@ public class TensorTestNew extends TestCase {
 	 * Unit test (pijDOTpkl) for contraction between a third order tensor with another third order tensor, resulting in a fourth order tensor.
 	 */
 	public void testTensorpijDOTpkl() {
-
-		Tensor t1 = new Tensor(3);
-		t1.setValue(1, 1, 1, 1);		t1.setValue(1, 1, 2, 1);		t1.setValue(1, 1, 3, 1);
-		t1.setValue(1, 2, 1, 1);		t1.setValue(1, 2, 2, 1);		t1.setValue(1, 2, 3, 1);			
-		t1.setValue(1, 3, 1, 1);		t1.setValue(1, 3, 2, 1);		t1.setValue(1, 3, 3, 1);
-
-		t1.setValue(2, 1, 1, 1);		t1.setValue(2, 1, 2, 1);		t1.setValue(2, 1, 3, 1);
-		t1.setValue(2, 2, 1, 1);		t1.setValue(2, 2, 2, 1);		t1.setValue(2, 2, 3, 1);			
-		t1.setValue(2, 3, 1, 1);		t1.setValue(2, 3, 2, 1);		t1.setValue(2, 3, 3, 1);
-
-		t1.setValue(3, 1, 1, 1);		t1.setValue(3, 1, 2, 1);		t1.setValue(3, 1, 3, 1);
-		t1.setValue(3, 2, 1, 1);		t1.setValue(3, 2, 2, 1);		t1.setValue(3, 2, 3, 1);			
-		t1.setValue(3, 3, 1, 1);		t1.setValue(3, 3, 2, 1);		t1.setValue(3, 3, 3, 1);
-
-		Tensor t2 = new Tensor(3);
-		t2.setValue(1, 1, 1, 2);		t2.setValue(1, 1, 2, 0);		t2.setValue(1, 1, 3, 0);
-		t2.setValue(1, 2, 1, 0);		t2.setValue(1, 2, 2, 2);		t2.setValue(1, 2, 3, 0);
-		t2.setValue(1, 3, 1, 0);		t2.setValue(1, 3, 2, 0);		t2.setValue(1, 3, 3, 2);
-
-		t2.setValue(2, 1, 1, 2);		t2.setValue(2, 1, 2, 0);		t2.setValue(2, 1, 3, 0);
-		t2.setValue(2, 2, 1, 0);		t2.setValue(2, 2, 2, 2);		t2.setValue(2, 2, 3, 0);
-		t2.setValue(2, 3, 1, 0);		t2.setValue(2, 3, 2, 0);		t2.setValue(2, 3, 3, 2);
-
-		t2.setValue(3, 1, 1, 2);		t2.setValue(3, 1, 2, 0);		t2.setValue(3, 1, 3, 0);
-		t2.setValue(3, 2, 1, 0);		t2.setValue(3, 2, 2, 2);		t2.setValue(3, 2, 3, 0);
-		t2.setValue(3, 3, 1, 0);		t2.setValue(3, 3, 2, 0);		t2.setValue(3, 3, 3, 2);
-
-		Tensor result = t1.pijDOTpkl(t2);
-
+		Tensor result = t3Test.pijDOTpkl(t3Test2);
 		for (int i = 1; i < 3; i++) {
 			for (int j = 1; j < 3; j++) {
 				for (int k = 1; k < 3; k++) {
@@ -128,25 +247,7 @@ public class TensorTestNew extends TestCase {
 	 * Unit test (pijDOTp) for contraction between a third order tensor with another firth order tensor, resulting in a second order tensor.
 	 */
 	public void testTensorpijDOTp() {
-
-		Tensor t1 = new Tensor(3);
-		t1.setValue(1, 1, 1, 1);		t1.setValue(1, 1, 2, 1);		t1.setValue(1, 1, 3, 1);
-		t1.setValue(1, 2, 1, 1);		t1.setValue(1, 2, 2, 1);		t1.setValue(1, 2, 3, 1);			
-		t1.setValue(1, 3, 1, 1);		t1.setValue(1, 3, 2, 1);		t1.setValue(1, 3, 3, 1);
-
-		t1.setValue(2, 1, 1, 1);		t1.setValue(2, 1, 2, 1);		t1.setValue(2, 1, 3, 1);
-		t1.setValue(2, 2, 1, 1);		t1.setValue(2, 2, 2, 1);		t1.setValue(2, 2, 3, 1);			
-		t1.setValue(2, 3, 1, 1);		t1.setValue(2, 3, 2, 1);		t1.setValue(2, 3, 3, 1);
-
-		t1.setValue(3, 1, 1, 1);		t1.setValue(3, 1, 2, 1);		t1.setValue(3, 1, 3, 1);
-		t1.setValue(3, 2, 1, 1);		t1.setValue(3, 2, 2, 1);		t1.setValue(3, 2, 3, 1);			
-		t1.setValue(3, 3, 1, 1);		t1.setValue(3, 3, 2, 1);		t1.setValue(3, 3, 3, 1);
-
-		Tensor t2 = new Tensor(1);
-		t2.setValue(1, 2); 		t2.setValue(2, 2); 		t2.setValue(3, 2);
-
-		Tensor result = t1.pijDOTp(t2);
-
+		Tensor result = t3Test.pijDOTp(t1Test);
 		for (int i = 1; i < 3; i++) {
 			for (int j = 1; j < 3; j++) {
 				if (i == j) {
@@ -164,25 +265,7 @@ public class TensorTestNew extends TestCase {
 	 * Unit test (pDOTpkl) for contraction between a firth order tensor with another third order tensor, resulting in a second order tensor.
 	 */
 	public void testTensorpDOTpkl() {
-
-		Tensor t1 = new Tensor(1);
-		t1.setValue(1, 2); 		t1.setValue(2, 2); 		t1.setValue(3, 2);
-
-		Tensor t2 = new Tensor(3);
-		t2.setValue(1, 1, 1, 1);		t2.setValue(1, 1, 2, 1);		t2.setValue(1, 1, 3, 1);
-		t2.setValue(1, 2, 1, 1);		t2.setValue(1, 2, 2, 1);		t2.setValue(1, 2, 3, 1);			
-		t2.setValue(1, 3, 1, 1);		t2.setValue(1, 3, 2, 1);		t2.setValue(1, 3, 3, 1);
-
-		t2.setValue(2, 1, 1, 1);		t2.setValue(2, 1, 2, 1);		t2.setValue(2, 1, 3, 1);
-		t2.setValue(2, 2, 1, 1);		t2.setValue(2, 2, 2, 1);		t2.setValue(2, 2, 3, 1);			
-		t2.setValue(2, 3, 1, 1);		t2.setValue(2, 3, 2, 1);		t2.setValue(2, 3, 3, 1);
-
-		t2.setValue(3, 1, 1, 1);		t2.setValue(3, 1, 2, 1);		t2.setValue(3, 1, 3, 1);
-		t2.setValue(3, 2, 1, 1);		t2.setValue(3, 2, 2, 1);		t2.setValue(3, 2, 3, 1);			
-		t2.setValue(3, 3, 1, 1);		t2.setValue(3, 3, 2, 1);		t2.setValue(3, 3, 3, 1);
-
-		Tensor result = t1.pDOTpkl(t2);
-
+		Tensor result = t1Test.pDOTpkl(t3Test);
 		for (int k = 1; k < 3; k++) {
 			for (int l = 1; l < 3; l++) {
 				if (k == l) {
@@ -200,33 +283,15 @@ public class TensorTestNew extends TestCase {
 	 * Unit test (iDOTijkl) for contraction between a firth order tensor with another fourth order tensor, resulting in a third order tensor.
 	 */
 	public void testTensoriDOTijkl() {
-
-		Tensor t1 = new Tensor(1);
-		t1.setValue(1, 2); 		t1.setValue(2, 1); 		t1.setValue(3, 2);
-
-		Tensor t2 = new Tensor(4);
-		t2.setValue(1, 1, 1, 1, 1); t2.setValue(1, 1, 1, 2, 1);	t2.setValue(1, 1, 1, 3, 1);   t2.setValue(1, 1, 2, 1, 1); t2.setValue(1, 1, 2, 2, 1); t2.setValue(1, 1, 2, 3, 1);   t2.setValue(1, 1, 3, 1, 1);	t2.setValue(1, 1, 3, 2, 1);	t2.setValue(1, 1, 3, 3, 1);
-		t2.setValue(1, 2, 1, 1, 1); t2.setValue(1, 2, 1, 2, 1);	t2.setValue(1, 2, 1, 3, 1);   t2.setValue(1, 2, 2, 1, 1); t2.setValue(1, 2, 2, 2, 1); t2.setValue(1, 2, 2, 3, 1);   t2.setValue(1, 2, 3, 1, 1);	t2.setValue(1, 2, 3, 2, 1);	t2.setValue(1, 2, 3, 3, 1);
-		t2.setValue(1, 3, 1, 1, 1); t2.setValue(1, 3, 1, 2, 1);	t2.setValue(1, 3, 1, 3, 1);   t2.setValue(1, 3, 2, 1, 1); t2.setValue(1, 3, 2, 2, 1); t2.setValue(1, 3, 2, 3, 1);   t2.setValue(1, 3, 3, 1, 1);	t2.setValue(1, 3, 3, 2, 1);	t2.setValue(1, 3, 3, 3, 1);
-
-		t2.setValue(2, 1, 1, 1, 1); t2.setValue(2, 1, 1, 2, 1);	t2.setValue(2, 1, 1, 3, 1);   t2.setValue(2, 1, 2, 1, 1); t2.setValue(2, 1, 2, 2, 1); t2.setValue(2, 1, 2, 3, 1);   t2.setValue(2, 1, 3, 1, 1);	t2.setValue(2, 1, 3, 2, 1);	t2.setValue(2, 1, 3, 3, 1);
-		t2.setValue(2, 2, 1, 1, 1); t2.setValue(2, 2, 1, 2, 1);	t2.setValue(2, 2, 1, 3, 1);   t2.setValue(2, 2, 2, 1, 1); t2.setValue(2, 2, 2, 2, 1); t2.setValue(2, 2, 2, 3, 1);   t2.setValue(2, 2, 3, 1, 1);	t2.setValue(2, 2, 3, 2, 1);	t2.setValue(2, 2, 3, 3, 1);
-		t2.setValue(2, 3, 1, 1, 1); t2.setValue(2, 3, 1, 2, 1);	t2.setValue(2, 3, 1, 3, 1);   t2.setValue(2, 3, 2, 1, 1); t2.setValue(2, 3, 2, 2, 1); t2.setValue(2, 3, 2, 3, 1);   t2.setValue(2, 3, 3, 1, 1);	t2.setValue(2, 3, 3, 2, 1);	t2.setValue(2, 3, 3, 3, 1);
-
-		t2.setValue(3, 1, 1, 1, 1); t2.setValue(3, 1, 1, 2, 1);	t2.setValue(3, 1, 1, 3, 1);   t2.setValue(3, 1, 2, 1, 1); t2.setValue(3, 1, 2, 2, 1); t2.setValue(3, 1, 2, 3, 1);   t2.setValue(3, 1, 3, 1, 1);	t2.setValue(3, 1, 3, 2, 1);	t2.setValue(3, 1, 3, 3, 1);
-		t2.setValue(3, 2, 1, 1, 1); t2.setValue(3, 2, 1, 2, 1);	t2.setValue(3, 2, 1, 3, 1);   t2.setValue(3, 2, 2, 1, 1); t2.setValue(3, 2, 2, 2, 1); t2.setValue(3, 2, 2, 3, 1);   t2.setValue(3, 2, 3, 1, 1);	t2.setValue(3, 2, 3, 2, 1);	t2.setValue(3, 2, 3, 3, 1);
-		t2.setValue(3, 3, 1, 1, 1); t2.setValue(3, 3, 1, 2, 1);	t2.setValue(3, 3, 1, 3, 1);   t2.setValue(3, 3, 2, 1, 1); t2.setValue(3, 3, 2, 2, 1); t2.setValue(3, 3, 2, 3, 1);   t2.setValue(3, 3, 3, 1, 1);	t2.setValue(3, 3, 3, 2, 1);	t2.setValue(3, 3, 3, 3, 1);
-
-		Tensor result = t1.iDOTijkl(t2);
-
+		Tensor result = t1Test.iDOTijkl(t4Test);
 		for (int j = 1; j < 3; j++) {
 			for (int k = 1; k < 3; k++) {
 				for (int l = 1; l < 3; l++) {
 					if (j == k) {
-						assertEquals("error", 5.0, result.getValue(j, k, l), 0.0);
+						assertEquals("error", 6.0, result.getValue(j, k, l), 0.0);
 					} else {
 						if (k == l) {
-							assertEquals("error", 5.0, result.getValue(j, k, l), 0.0);
+							assertEquals("error", 6.0, result.getValue(j, k, l), 0.0);
 						}
 					}
 				}
@@ -238,36 +303,15 @@ public class TensorTestNew extends TestCase {
 	 * Unit test (ijklDOTl) for contraction between a fourth order tensor with another first order tensor, resulting in a third order tensor.
 	 */
 	public void testTensorijklDOTl() {
-
-		Tensor t1 = new Tensor(4);
-		for (int i = 1; i < 3; i++) {
-			for (int j = 1; j < 3; j++) {
-				for (int k = 1; k < 3; k++) {
-					for (int l = 1; l < 3; l++) {
-						if (i == j && k == l) {
-							t1.setValue(i, j, k, l, 1);
-						} else {
-							t1.setValue(i, j, k, l, 1);
-							//	System.out.println(t1.getValue(i, j, k, l));
-						}
-					}
-				}
-			}
-		}
-
-		Tensor t2 = new Tensor(1);
-		t2.setValue(1, 2); 		t2.setValue(2, 1); 		t2.setValue(3, 2);
-
-		Tensor result = t1.ijklDOTl(t2);
-
+		Tensor result = t4Test.ijklDOTl(t1Test);
 		for (int i = 1; i < 3; i++) {
 			for (int j = 1; j < 3; j++) {
 				for (int k = 1; k < 3; k++) {
 					if (i == j) {
-						assertEquals("error", 5.0, result.getValue(i, j, k), 0.0);
+						assertEquals("error", 6.0, result.getValue(i, j, k), 0.0);
 					} else { 
 						if (j == k) {
-							assertEquals("error", 5.0, result.getValue(i, j, k), 0.0);
+							assertEquals("error", 6.0, result.getValue(i, j, k), 0.0);
 						}
 					}
 				}
@@ -279,21 +323,8 @@ public class TensorTestNew extends TestCase {
 	 * Unit test (ijVECkl) for tensorial product between a second order tensor with another second order tensor, resulting in a fourth order tensor.
 	 */
 	public void testTensorijVECkl() {
-
-		Tensor t1 = new Tensor(2);
-		t1.setValue(1, 1, 1);		t1.setValue(1, 2, 1);		t1.setValue(1, 3, 1);
-		t1.setValue(2, 1, 1);		t1.setValue(2, 2, 1);		t1.setValue(2, 3, 1);			
-		t1.setValue(3, 1, 1);		t1.setValue(3, 2, 1);		t1.setValue(3, 3, 1);
-
-		Tensor t2 = new Tensor(2);
-		t2.setValue(1, 1, 2);		t2.setValue(1, 2, 0);		t2.setValue(1, 3, 0);
-		t2.setValue(2, 1, 0);		t2.setValue(2, 2, 2);		t2.setValue(2, 3, 0);
-		t2.setValue(3, 1, 0);		t2.setValue(3, 2, 0);		t2.setValue(3, 3, 2);
-
-		Tensor result1 = t1.ijVECkl2(t2);
-
-		Tensor result2 = t1.ijVECkl(t2);
-
+		Tensor result1 = t2Test.ijVECkl2(t2Test2);
+		Tensor result2 = t2Test.ijVECkl(t2Test2);
 		for (int i = 1; i < 3; i++) {
 			for (int j = 1; j < 3; j++) {
 				for (int k = 1; k < 3; k++) {
@@ -310,6 +341,5 @@ public class TensorTestNew extends TestCase {
 			}
 		}
 	}
-
-
+	
 }
