@@ -55,9 +55,9 @@ import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.BFSKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.Beam;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
-import br.ufmg.dees.insane.analysisModel.Bond_1D;
-import br.ufmg.dees.insane.analysisModel.Bond_2D;
-import br.ufmg.dees.insane.analysisModel.Bond_3D;
+import br.ufmg.dees.insane.analysisModel.BondPoint_Plane;
+import br.ufmg.dees.insane.analysisModel.BondPoint_Point;
+import br.ufmg.dees.insane.analysisModel.BondPoint_Solid;
 import br.ufmg.dees.insane.analysisModel.CKZKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.CKZPlaneShell;
 import br.ufmg.dees.insane.analysisModel.CowperKirchhoffPlate;
@@ -71,6 +71,8 @@ import br.ufmg.dees.insane.analysisModel.HeatTransfer_1D;
 import br.ufmg.dees.insane.analysisModel.HeatTransfer_2D;
 import br.ufmg.dees.insane.analysisModel.HeatTransfer_3D;
 import br.ufmg.dees.insane.analysisModel.Heterosis;
+import br.ufmg.dees.insane.analysisModel.LineContact_Plane;
+import br.ufmg.dees.insane.analysisModel.LineContact_Solid;
 import br.ufmg.dees.insane.analysisModel.LineStretch;
 import br.ufmg.dees.insane.analysisModel.Line_1D;
 import br.ufmg.dees.insane.analysisModel.Line_2D;
@@ -874,19 +876,30 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 					heModel.setValue("GlobalAnalysisModel", "BemPlaneStrain");
 					BemPlaneStrain anl = new BemPlaneStrain();
 					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("Bond_3D")) {
-					heModel.setValue("GlobalAnalysisModel", "Bond_3D");
-					Bond_3D anl = new Bond_3D();
+				} else if (text.equals("BondPoint_Solid")) {
+					heModel.setValue("GlobalAnalysisModel", "BondPoint_Solid");
+					BondPoint_Solid anl = new BondPoint_Solid();
 					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("Bond_2D")) {
-					heModel.setValue("GlobalAnalysisModel", "Bond_2D");
-					Bond_2D anl = new Bond_2D();
+				} else if (text.equals("BondPoint_Plane")) {
+					heModel.setValue("GlobalAnalysisModel", "BondPoint_Plane");
+					BondPoint_Plane anl = new BondPoint_Plane();
 					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("Bond_1D")) {
-					heModel.setValue("GlobalAnalysisModel", "Bond_1D");
-					Bond_1D anl = new Bond_1D();
+				} else if (text.equals("BondPoint_Point")) {
+					heModel.setValue("GlobalAnalysisModel", "BondPoint_Point");
+					BondPoint_Point anl = new BondPoint_Point();
 					this.dofLabels = anl.getDOFLabels();
 				}
+				else if (text.equals("LineContact_Plane")) {
+					heModel.setValue("GlobalAnalysisModel", "LineContact_Plane");
+					LineContact_Plane anl = new LineContact_Plane();
+					this.dofLabels = anl.getDOFLabels();
+				}
+				else if (text.equals("LineContact_Solid")) {
+					heModel.setValue("GlobalAnalysisModel", "LineContact_Solid");
+					LineContact_Solid anl = new LineContact_Solid();
+					this.dofLabels = anl.getDOFLabels();
+				}
+				
 //				else {
 //					throw new Exception("Invalid GlobalAnalysisModel");
 //				}
