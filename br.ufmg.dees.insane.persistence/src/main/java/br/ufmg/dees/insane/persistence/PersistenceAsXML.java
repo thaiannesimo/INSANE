@@ -59,14 +59,11 @@ import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Beam;
-import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
-import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysisModel.Grid;
 import br.ufmg.dees.insane.analysisModel.PlaneFrame;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
-import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.EulerPoint;
 import br.ufmg.dees.insane.continuousPointModel.KirchhoffPlatePoint;
@@ -118,10 +115,10 @@ import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationMicr
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbolt;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
+import br.ufmg.dees.insane.materialMedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.XFEMPrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.BidissipativeMaterial;
 import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
-import br.ufmg.dees.insane.materialMedia.material.EligehausenBondLaw;
 import br.ufmg.dees.insane.materialMedia.material.BondLaw;
 import br.ufmg.dees.insane.materialMedia.material.BondMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Concrete;
@@ -206,10 +203,7 @@ import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
-import br.ufmg.dees.insane.model.femModel.shape.Q8QP1;
-import br.ufmg.dees.insane.model.femModel.shape.Q8QP2;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.model.femModel.shape.T6QP;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.CrackEnrichment;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.EnrichmentType;
 import br.ufmg.dees.insane.model.gfemModel.enrichmentType.PolynomialEnrichment;
@@ -291,7 +285,6 @@ import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonMls;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.solution.step.ToleranceControl;
-import br.ufmg.dees.insane.util.eigenvalueSolver.EigenvalueSolver;
 import br.ufmg.dees.insane.util.eigenvalueSolver.InverseIteration;
 import br.ufmg.dees.insane.util.eigenvalueSolver.SubspaceIteration;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
@@ -7085,6 +7078,38 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmFz.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getFormFactorZ()))));
 						elmDegeneration.addChild(elmFz);
 					}
+					
+					// New UnifiedMicroplaneDegeneration ################################################
+				} else if (dg instanceof UnifiedMicroplaneDegeneration) {
+
+					// Creating elements "numMaxMicroplanes"
+					if (((UnifiedMicroplaneDegeneration) dg).getNumMaxMicroplanes() != 0) {
+						OMElement elmNumMaxMicroplanes = fac.createOMElement("numMaxMicroplanes", "http://www.dees.ufmg.br", null);
+						elmNumMaxMicroplanes.addChild(fac.createOMText(String.valueOf(((UnifiedMicroplaneDegeneration) dg).getNumMaxMicroplanes())));
+						elmDegeneration.addChild(elmNumMaxMicroplanes);
+					}
+
+					// Creating elements "radius"
+					if (((UnifiedMicroplaneDegeneration) dg).getRadius() != 0) {
+						OMElement elmRadius = fac.createOMElement("radius", "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("##0.000");
+						elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((UnifiedMicroplaneDegeneration) dg).getRadius()))));
+						elmDegeneration.addChild(elmRadius);
+					}
+
+					// Creating elements "thickness"
+					if (((UnifiedMicroplaneDegeneration) dg).getThickness() != 0) {
+						OMElement elmThickness = fac.createOMElement("Thickness", "http://www.dees.ufmg.br", null);
+						fmt.applyPattern("##0.000");
+						elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((UnifiedMicroplaneDegeneration) dg).getThickness()))));
+						elmDegeneration.addChild(elmThickness);
+					}
+
+					// Creating elements "MPmaterial"
+					OMElement elmMPmaterial = fac.createOMElement("MPmaterial", "http://www.dees.ufmg.br", null);
+					elmMPmaterial.addChild(fac.createOMText(((UnifiedMicroplaneDegeneration) dg).getMaterial().getLabel()));
+					elmDegeneration.addChild(elmMPmaterial);
+					// New UnifiedMicroplaneDegeneration ###############################################
 
 				} else if (dg instanceof MicroplaneDegenerationOzbolt) {
 

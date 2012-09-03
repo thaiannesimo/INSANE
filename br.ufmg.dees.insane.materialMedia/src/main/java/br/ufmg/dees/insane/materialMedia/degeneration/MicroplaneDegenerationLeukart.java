@@ -166,8 +166,6 @@ public abstract class MicroplaneDegenerationLeukart extends MicroplaneDegenerati
 		}
 		mp.setConstitutiveVariables(MicroplaneConstModelLeukart.KMIC, kmic);
 	}
-
-
 	
 	/** {@inheritDoc} */	
 	@Override
