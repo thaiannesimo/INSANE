@@ -55,9 +55,9 @@ import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.BFSKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.Beam;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
-import br.ufmg.dees.insane.analysisModel.BondPoint_Plane;
-import br.ufmg.dees.insane.analysisModel.BondPoint_Point;
-import br.ufmg.dees.insane.analysisModel.BondPoint_Solid;
+import br.ufmg.dees.insane.analysisModel.ContactPointPlane;
+import br.ufmg.dees.insane.analysisModel.ContactPointPoint;
+import br.ufmg.dees.insane.analysisModel.ContactPointSolid;
 import br.ufmg.dees.insane.analysisModel.CKZKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.CKZPlaneShell;
 import br.ufmg.dees.insane.analysisModel.CowperKirchhoffPlate;
@@ -71,8 +71,8 @@ import br.ufmg.dees.insane.analysisModel.HeatTransfer_1D;
 import br.ufmg.dees.insane.analysisModel.HeatTransfer_2D;
 import br.ufmg.dees.insane.analysisModel.HeatTransfer_3D;
 import br.ufmg.dees.insane.analysisModel.Heterosis;
-import br.ufmg.dees.insane.analysisModel.LineContact_Plane;
-import br.ufmg.dees.insane.analysisModel.LineContact_Solid;
+import br.ufmg.dees.insane.analysisModel.ContactLinePlane;
+import br.ufmg.dees.insane.analysisModel.ContactLineSolid;
 import br.ufmg.dees.insane.analysisModel.LineStretch;
 import br.ufmg.dees.insane.analysisModel.Line_1D;
 import br.ufmg.dees.insane.analysisModel.Line_2D;
@@ -876,27 +876,27 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 					heModel.setValue("GlobalAnalysisModel", "BemPlaneStrain");
 					BemPlaneStrain anl = new BemPlaneStrain();
 					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("BondPoint_Solid")) {
-					heModel.setValue("GlobalAnalysisModel", "BondPoint_Solid");
-					BondPoint_Solid anl = new BondPoint_Solid();
+				} else if (text.equals("ContactPointSolid")) {
+					heModel.setValue("GlobalAnalysisModel", "ContactPointSolid");
+					ContactPointSolid anl = new ContactPointSolid();
 					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("BondPoint_Plane")) {
-					heModel.setValue("GlobalAnalysisModel", "BondPoint_Plane");
-					BondPoint_Plane anl = new BondPoint_Plane();
+				} else if (text.equals("ContactPointPlane")) {
+					heModel.setValue("GlobalAnalysisModel", "ContactPointPlane");
+					ContactPointPlane anl = new ContactPointPlane();
 					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("BondPoint_Point")) {
-					heModel.setValue("GlobalAnalysisModel", "BondPoint_Point");
-					BondPoint_Point anl = new BondPoint_Point();
-					this.dofLabels = anl.getDOFLabels();
-				}
-				else if (text.equals("LineContact_Plane")) {
-					heModel.setValue("GlobalAnalysisModel", "LineContact_Plane");
-					LineContact_Plane anl = new LineContact_Plane();
+				} else if (text.equals("ContactPointPoint")) {
+					heModel.setValue("GlobalAnalysisModel", "ContactPointPoint");
+					ContactPointPoint anl = new ContactPointPoint();
 					this.dofLabels = anl.getDOFLabels();
 				}
-				else if (text.equals("LineContact_Solid")) {
-					heModel.setValue("GlobalAnalysisModel", "LineContact_Solid");
-					LineContact_Solid anl = new LineContact_Solid();
+				else if (text.equals("ContactLinePlane")) {
+					heModel.setValue("GlobalAnalysisModel", "ContactLinePlane");
+					ContactLinePlane anl = new ContactLinePlane();
+					this.dofLabels = anl.getDOFLabels();
+				}
+				else if (text.equals("ContactLineSolid")) {
+					heModel.setValue("GlobalAnalysisModel", "ContactLineSolid");
+					ContactLineSolid anl = new ContactLineSolid();
 					this.dofLabels = anl.getDOFLabels();
 				}
 				
@@ -3067,6 +3067,15 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								vList.add(v);
 							}
 							createFace(vList, label, solid);
+						}else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.ContactL2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ContactL2")) {
+								solid.setValue("Shape", "ContactL2");
+								LinkedList<Vertex> vList = new LinkedList<Vertex>();
+								for (int i = 0; i < incidence.size(); i++) {
+									Vertex v = verticesMap.get(incidence.get(i));
+									v.getFacesID().add(label);
+									vList.add(v);
+								}
+								createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.HermiteL2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("HermiteL2")) {
 							solid.setValue("Shape", "HermiteL2");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();

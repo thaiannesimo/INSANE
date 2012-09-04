@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.scalarFunction.Increment;
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since modified July 2012
  */
-public abstract class BondAnalysisModel extends Line implements Serializable {
+public abstract class ContactAnalysisModel extends Line implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -108,10 +108,10 @@ public abstract class BondAnalysisModel extends Line implements Serializable {
 	}
 
 	/**
-	 * Returns the transformation matrix for the type of BondAnalysisModel.
+	 * Returns the transformation matrix for the type of ContactAnalysisModel.
 	 * 
 	 * @param angle Matrix with the Orientation of the local axis.
-	 * @return The local stiffness matrix for the type of BondAnalysisModel.
+	 * @return The local stiffness matrix for the type of ContactAnalysisModel.
 	 */
 	public abstract IMatrix getTransformationMatrix(IMatrix angle);
 

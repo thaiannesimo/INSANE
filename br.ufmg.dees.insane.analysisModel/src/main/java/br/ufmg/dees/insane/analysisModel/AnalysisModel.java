@@ -769,11 +769,11 @@ public abstract class AnalysisModel implements Serializable {
 		amModelList.add(new Line_1D());
 		amModelList.add(new Line_2D());
 		amModelList.add(new Line_3D());
-		amModelList.add(new BondPoint_Point());
-		amModelList.add(new BondPoint_Plane());
-		amModelList.add(new BondPoint_Solid());
-		amModelList.add(new LineContact_Plane());
-		amModelList.add(new LineContact_Solid());
+		amModelList.add(new ContactPointPoint());
+		amModelList.add(new ContactPointPlane());
+		amModelList.add(new ContactPointSolid());
+		amModelList.add(new ContactLinePlane());
+		amModelList.add(new ContactLineSolid());
 		amModelList.add(new PlaneFrame());
 		amModelList.add(new PlaneTruss());
 		amModelList.add(new SpaceFrame());
@@ -800,11 +800,11 @@ public abstract class AnalysisModel implements Serializable {
 		iams.add(new Line_1D());
 		iams.add(new Line_2D());
 		iams.add(new Line_3D());
-		iams.add(new BondPoint_Point());
-		iams.add(new BondPoint_Plane());
-		iams.add(new BondPoint_Solid());		
-		iams.add(new LineContact_Plane());
-		iams.add(new LineContact_Solid());
+		iams.add(new ContactPointPoint());
+		iams.add(new ContactPointPlane());
+		iams.add(new ContactPointSolid());		
+		iams.add(new ContactLinePlane());
+		iams.add(new ContactLineSolid());
 		iams.add(new MZCKirchhoffPlate());
 		iams.add(new PlaneFrame());
 		iams.add(new PlaneStrain());
@@ -850,21 +850,21 @@ public abstract class AnalysisModel implements Serializable {
 		if (s.equals(BFSKirchhoffPlate.class.getSimpleName())) {
 			return new BFSKirchhoffPlate();
 		}
-		if (s.equals(BondPoint_Point.class.getSimpleName())) {
-			return new BondPoint_Point();
+		if (s.equals(ContactPointPoint.class.getSimpleName())) {
+			return new ContactPointPoint();
 		}
-		if (s.equals(BondPoint_Plane.class.getSimpleName())) {
-			return new BondPoint_Plane();
+		if (s.equals(ContactPointPlane.class.getSimpleName())) {
+			return new ContactPointPlane();
 		}
-		if (s.equals(BondPoint_Solid.class.getSimpleName())) {
-			return new BondPoint_Solid();
+		if (s.equals(ContactPointSolid.class.getSimpleName())) {
+			return new ContactPointSolid();
 		}
-		if (s.equals(LineContact_Plane.class.getSimpleName())) {
-			return new LineContact_Plane();
+		if (s.equals(ContactLinePlane.class.getSimpleName())) {
+			return new ContactLinePlane();
 		}
 		
-		if(s.equals(LineContact_Solid.class.getSimpleName())){
-			return new LineContact_Solid();
+		if(s.equals(ContactLineSolid.class.getSimpleName())){
+			return new ContactLineSolid();
 		}
 		if (s.equals(CKZKirchhoffPlate.class.getSimpleName())) {
 			return new CKZKirchhoffPlate();

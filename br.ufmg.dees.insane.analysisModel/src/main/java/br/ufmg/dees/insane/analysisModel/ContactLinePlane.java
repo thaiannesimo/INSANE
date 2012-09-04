@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @since August 2012
  */
 
-public class LineContact_Plane extends BondAnalysisModel {
+public class ContactLinePlane extends ContactAnalysisModel {
 
 	private static final long serialVersionUID = 1L;
 
@@ -56,7 +56,7 @@ public class LineContact_Plane extends BondAnalysisModel {
 
 	/** {@inheritDoc} */
 	public String getLabel() {
-		return "LineContact_Plane";
+		return "ContactLinePlane";
 	}
 
 	/** {@inheritDoc} */

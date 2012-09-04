@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @author Saulo de Castro
  * @since June 2012
  */
-public class LinkAnalysisModel extends BondAnalysisModel {
+public class LinkAnalysisModel extends ContactAnalysisModel {
 
 	private static final long serialVersionUID = 1L;
 

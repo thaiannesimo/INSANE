@@ -28,10 +28,10 @@ package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.BondAnalysisModel;
-import br.ufmg.dees.insane.analysisModel.BondPoint_Point;
-import br.ufmg.dees.insane.analysisModel.BondPoint_Plane;
-import br.ufmg.dees.insane.analysisModel.BondPoint_Solid;
+import br.ufmg.dees.insane.analysisModel.ContactAnalysisModel;
+import br.ufmg.dees.insane.analysisModel.ContactPointPoint;
+import br.ufmg.dees.insane.analysisModel.ContactPointPlane;
+import br.ufmg.dees.insane.analysisModel.ContactPointSolid;
 import br.ufmg.dees.insane.materialMedia.material.BondMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -91,7 +91,7 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 
 		cv.put(LinkConstitutiveModel.SLIP_CURRENT, e);
-		BondAnalysisModel bam = (BondAnalysisModel) am;
+		ContactAnalysisModel bam = (ContactAnalysisModel) am;
 		IMatrix cs = this.mountCs(bam, mat, cv);
 		IVector stress = cs.mul(e);
 		return stress;
@@ -125,7 +125,7 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 	 */
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-		BondAnalysisModel bam = (BondAnalysisModel) am;
+		ContactAnalysisModel bam = (ContactAnalysisModel) am;
 		IMatrix ct = new IMatrix(bam.getNumberOfInternalVariables(), bam.getNumberOfInternalVariables());
 		ct.setZero();
 		BondMaterial m = (BondMaterial) mat;
@@ -150,7 +150,7 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 	 */
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-		BondAnalysisModel bam = (BondAnalysisModel) am;
+		ContactAnalysisModel bam = (ContactAnalysisModel) am;
 		IMatrix cs = new IMatrix(bam.getNumberOfInternalVariables(), bam.getNumberOfInternalVariables());
 		cs.setZero();
 		BondMaterial m = (BondMaterial) mat;
@@ -175,7 +175,7 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 	 */
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-		BondAnalysisModel bam = (BondAnalysisModel) am;
+		ContactAnalysisModel bam = (ContactAnalysisModel) am;
 		IMatrix cs = new IMatrix(bam.getNumberOfInternalVariables(), bam.getNumberOfInternalVariables());
 		cs.setZero();
 		BondMaterial m = (BondMaterial) mat;
@@ -215,7 +215,7 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 	 *         constitutive model.
 	 */
 	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof BondPoint_Point || am instanceof BondPoint_Plane || am instanceof BondPoint_Solid) {
+		if (am instanceof ContactPointPoint || am instanceof ContactPointPlane || am instanceof ContactPointSolid) {
 			return true;
 		}
 		return true;

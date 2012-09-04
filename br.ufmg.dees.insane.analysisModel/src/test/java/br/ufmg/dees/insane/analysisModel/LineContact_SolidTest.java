@@ -36,14 +36,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  */
 public class LineContact_SolidTest extends TestCase {
 
-	private LineContact_Solid contact;
+	private ContactLineSolid contact;
 	private IVector nL;
 	private IMatrix cN;
 
 	/** {@inheritDoc} */
 	@Override
 	protected void setUp() throws Exception {
-		contact = new LineContact_Solid();
+		contact = new ContactLineSolid();
 
 		cN = new IMatrix(4, 3);
 		cN.setZero();

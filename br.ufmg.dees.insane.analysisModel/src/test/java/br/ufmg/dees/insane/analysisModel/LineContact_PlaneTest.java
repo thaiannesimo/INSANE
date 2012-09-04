@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  */
 public class LineContact_PlaneTest extends TestCase {
     
-    private LineContact_Plane contact; 
+    private ContactLinePlane contact; 
     private IVector nL;
      private IMatrix cN;
   
@@ -43,7 +43,7 @@ public class LineContact_PlaneTest extends TestCase {
     /** {@inheritDoc} */
     @Override
 	protected void setUp() throws Exception {
-		contact = new LineContact_Plane();
+		contact = new ContactLinePlane();
 		
 		cN = new IMatrix(4, 2);
 		cN.setZero();

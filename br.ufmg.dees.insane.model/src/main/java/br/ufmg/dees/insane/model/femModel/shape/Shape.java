@@ -275,6 +275,8 @@ public abstract class Shape {
 		is.add(new L3());
 		is.add(new L4());
 		is.add(new ContactL2());
+		is.add(new ContactL3());
+		is.add(new ContactQ4());
 		is.add(new LinearCubic1DCart());
 		is.add(new MZC());
 		is.add(new Q4());
