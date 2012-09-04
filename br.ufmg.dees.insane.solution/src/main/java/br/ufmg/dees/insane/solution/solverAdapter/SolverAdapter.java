@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 
 /** 
- * A class defining a solution form for Newton Raphson Scheme 
+ * A class defining a solution form for Newton Raphson Scheme.
  * @author Samuel Silva Penna
  * @since August 2012 
  */
@@ -40,24 +40,28 @@ public abstract class SolverAdapter {
 	
 	/**
 	 * Returns Xp.
-	 * @return  Xp
+	 * @param c c
+	 * @param p p
+	 * @return xp
 	 */
 	public abstract IVector getXP(IMatrix c, IVector p);
 	
 	/**
 	 * Returns Xq.
-	 * @return  Xq
+	 * @param c c.
+	 * @param p p.
+	 * @return xq
 	 */
 	public abstract IVector getXQ(IMatrix c, IVector p);
 
-	/** Return the Linear Equation System
+	/** Return the Linear Equation System.
 	 * @return the Linear Equation System
 	 */
 	public LinearEquationSystems getLinearEquationSystems() {
 		return les;
 	}
 
-	/** Sets the Linear Equation System
+	/** Sets the Linear Equation System.
 	 * @param les Linear Equation System
 	 */
 	public void setLinearEquationSystems(LinearEquationSystems les) {

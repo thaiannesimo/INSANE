@@ -29,23 +29,41 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 
-/** 
- * A class defining a solution form for Newton Raphson Scheme 
+/**
+ * A class defining a solution form for Newton Raphson Scheme.
+ * 
  * @author Samuel Silva Penna
- * @since August 2012 
+ * @since August 2012
  */
 public class BEMSolverAdapter extends SolverAdapter {
 
-	public BEMSolverAdapter(){
+	/**
+	 * Constructor.
+	 */
+	public BEMSolverAdapter() {
 		this.setLinearEquationSystems(new LinearEquationSystems());
 	}
-	
+
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @param c IMatrix
+	 * @param p IVector
+	 * @return IVector
+	 */
 	public IVector getXP(IMatrix c, IVector p) {
 		return null;
 	}
-	
+
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @param c IMatrix
+	 * @param q IVector
+	 * @return IVector
+	 */
 	public IVector getXQ(IMatrix c, IVector q) {
 		return null;
 	}
-	
+
 }

@@ -2,6 +2,7 @@ package br.ufmg.dees.insane.parser.transcriptor.modelData;
 
 /**
  * A class that represents the incidence of model elements of the ANSYS.
+ * 
  * @author Igor Silva & Samuel Penna
  * @since 14/12/2011
  */
@@ -16,8 +17,7 @@ public class ElementTranscription {
 	private TranscriptionModel md;
 	private int[] orderIntegration;
 
-	public ElementTranscription(NodeTranscription[] inc, String id, String classe, String modConst,
-			SectionTranscription sec, TranscriptionModel md, int[] ordemIntegracao) {
+	public ElementTranscription(NodeTranscription[] inc, String id, String classe, String modConst, SectionTranscription sec, TranscriptionModel md, int[] ordemIntegracao) {
 		super();
 		this.inc = inc;
 		this.id = id;
@@ -98,27 +98,27 @@ public class ElementTranscription {
 		this.orderIntegration = ordemIntegracao;
 	}
 
-	public String printInc(){
+	public String printInc() {
 		String s = "";
 
-		for (int i = 0; i < this.getInc().length - 1; i++) {		
-			s += this.getInc()[i].getId() +" ";
+		for (int i = 0; i < this.getInc().length - 1; i++) {
+			s += this.getInc()[i].getId() + " ";
 		}
-		for (int i = this.getInc().length - 1; i < this.getInc().length; i++) {		
-			s += this.getInc()[i].getId() +"";
+		for (int i = this.getInc().length - 1; i < this.getInc().length; i++) {
+			s += this.getInc()[i].getId() + "";
 		}
 
 		return s;
 	}
 
-	public String printOrdInt(){
+	public String printOrdInt() {
 		String s = "";
 
-		for (int i = 0; i < this.getOrderIntegration().length - 1; i++) {		
-			s += this.getOrderIntegration()[i] +" ";
+		for (int i = 0; i < this.getOrderIntegration().length - 1; i++) {
+			s += this.getOrderIntegration()[i] + " ";
 		}
-		for (int i = this.getOrderIntegration().length - 1; i < this.getOrderIntegration().length; i++) {		
-			s += this.getOrderIntegration()[i] +"";
+		for (int i = this.getOrderIntegration().length - 1; i < this.getOrderIntegration().length; i++) {
+			s += this.getOrderIntegration()[i] + "";
 		}
 
 		return s;

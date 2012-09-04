@@ -555,15 +555,17 @@ public class StandardNewtonRaphsonBEM extends Observable implements Step, Clonea
 		this.equilibriumType = eqlType;
 	}
 
-	/* (non-Javadoc)
+	/** (non-Javadoc).
 	 * @see br.ufmg.dees.insane.solution.step.Step#getSolverAdapter()
+	 * @return solver adapter. 
 	 */
 	public SolverAdapter getSolverAdapter() {
 		return solverAdapter;
 	}
 
-	/* (non-Javadoc)
+	/** (non-Javadoc).
 	 * @see br.ufmg.dees.insane.solution.step.Step#setSolverAdapter(br.ufmg.dees.insane.solution.solverAdapter.SolverAdapter)
+	 * @param solverAdapter solverAdapter.
 	 */
 	public void setSolverAdapter(SolverAdapter solverAdapter) {
 		this.solverAdapter = solverAdapter;

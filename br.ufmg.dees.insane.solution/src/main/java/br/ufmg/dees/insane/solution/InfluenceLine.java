@@ -41,14 +41,17 @@ public class InfluenceLine extends SteadyState implements Observer, Serializable
 
 	private static final long serialVersionUID = 1L;
 
-	/** Barras que serao percorridas pela carga movel */
-	private String[] loadingPath; 
-	
-	private double increment; 
-	
-	/** Secoes adicionais para o calculo da carga incrementalem que se deseja obter a linha de influencia*/
+	/** Barras que serao percorridas pela carga movel. */
+	private String[] loadingPath;
+
+	private double increment;
+
+	/**
+	 * Secoes adicionais para o calculo da carga incrementalem que se deseja
+	 * obter a linha de influencia.
+	 */
 	private HashMap<String, double[]> sectionsMap = new HashMap<String, double[]>();
-	
+
 	private ArrayList<String> elmKeys = new ArrayList<String>();
 	private ArrayList<Double> section = new ArrayList<Double>();
 
@@ -63,7 +66,7 @@ public class InfluenceLine extends SteadyState implements Observer, Serializable
 	public double getIncrement() {
 		return this.increment;
 	}
-	
+
 	public String[] getLoadingPath() {
 		return loadingPath;
 	}
@@ -96,6 +99,4 @@ public class InfluenceLine extends SteadyState implements Observer, Serializable
 		this.section = section;
 	}
 
-	
-	
 }

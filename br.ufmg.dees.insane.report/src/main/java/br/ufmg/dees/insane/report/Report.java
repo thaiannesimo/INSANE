@@ -456,49 +456,14 @@ public abstract class Report {
 		return s;
 	}
 	
-	/**
-	 * A method to initialize the specific Report type.
-	 * @param file The PDF file
-	 * @param path The path to save the PDF file
-	 * @param combinable The Combinable instance
-	 * @param dataStructure The Half Edge Data Structure instance
-	 * @param activeLoadCombination The active Load Combination label
-	 * @return true if the PDF file was correctly generated
-	 */
-//	public static boolean getReport(File file, String path, HalfEdgeDataStructure dataStructure) {
-//		Report report = null;
-//		
-//	if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("PlaneFrame")) {
-//		report = new PlaneFrameStaticLinearReport(file, path, dataStructure);
-//	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("PlaneTruss")) {
-//	
-//	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("Grid")) {
-//	
-//	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("Beam")) {
-//	
-//	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("SpaceTruss")) {
-//	
-//	} else if (dataStructure.getValue(PostpModel.GLOBAL_ANALYSIS_MODEL).equals("SpaceFrame")) {
-//		
-//	}
-		
-//		if (dataStructure.getValue(PersistenceHalfEdgeAsXML).getAnalysisModel() instanceof PlaneFrame) {
-//			report = new PlaneFrameStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
-//		} else if (combinable.getAnalysisModel() instanceof PlaneTruss) {
-//			report = new PlaneTrussStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
-//		} else if (combinable.getAnalysisModel() instanceof Grid) {
-//			report = new GridStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
-//		} else if (combinable.getAnalysisModel() instanceof Beam) {
-//			report = new BeamStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
-//		} else if (combinable.getAnalysisModel() instanceof SpaceTruss) {
-//			report = new SpaceTrussStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
-//		} else if (combinable.getAnalysisModel() instanceof SpaceFrame) {
-//			report = new SpaceFrameStaticLinearReport(file, path, dataStructure, combinable, activeLoadCombination);
-//		}
-//
-//		return report.composeReport();
-//	}
 	
+	
+	/**
+	 * @param file file
+	 * @param path path
+	 * @param model model
+	 * @return true or false.
+	 */
 	public static boolean getReport(File file, String path, Model model) {
 		Report report = null;
 		if (model.getGlobalAnalysisModel() instanceof PlaneFrame) {

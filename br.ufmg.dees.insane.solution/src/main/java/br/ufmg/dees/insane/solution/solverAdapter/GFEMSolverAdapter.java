@@ -29,35 +29,51 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 
-/** 
- * A class defining a solution form for Newton Raphson Scheme 
+/**
+ * A class defining a solution form for Newton Raphson Scheme.
+ * 
  * @author Samuel Silva Penna
- * @since August 2012 
+ * @since August 2012
  */
 public class GFEMSolverAdapter extends SolverAdapter {
 
-	public GFEMSolverAdapter(){
+	/**
+	 * Constructor.
+	 */
+	public GFEMSolverAdapter() {
 		this.setLinearEquationSystems(new LinearEquationSystems());
 	}
-	
+
+	/**
+	 * (non-Javadoc).
+	 * 
+	 * @param c IMatrix
+	 * @param p IVector
+	 * @return IVector
+	 */
 	public IVector getXP(IMatrix c, IVector p) {
 		LinearEquationSystems sel = this.getLinearEquationSystems();
 		IVector res = sel.croutSolver(c, p);
-//		IVector res = sel.babuskaSolverWithPCCGDiag(c, p);
-//		IVector res = sel.babuskaSolverWithCholesky(c, p);
-//		IVector res = sel.babuskaSolverWithCrout(c, p);
-//		IVector res = sel.preconditionedConjugateGradientsSolver(c, p);
+		// IVector res = sel.babuskaSolverWithPCCGDiag(c, p);
+		// IVector res = sel.babuskaSolverWithCholesky(c, p);
+		// IVector res = sel.babuskaSolverWithCrout(c, p);
+		// IVector res = sel.preconditionedConjugateGradientsSolver(c, p);
 		return res;
 	}
-	
+
+	/** (non-Javadoc).
+	 * @param c IMatrix
+	 * @param q IVector
+	 * @return IVector
+	 */
 	public IVector getXQ(IMatrix c, IVector q) {
 		LinearEquationSystems sel = this.getLinearEquationSystems();
 		IVector res = sel.croutSolver(c, q);
-//		IVector res = sel.babuskaSolverWithPCCGDiag(c, p);
-//		IVector res = sel.babuskaSolverWithCholesky(c, p);
-//		IVector res = sel.babuskaSolverWithCrout(c, p);
-//		IVector res = sel.preconditionedConjugateGradientsSolver(c, p);
+		// IVector res = sel.babuskaSolverWithPCCGDiag(c, p);
+		// IVector res = sel.babuskaSolverWithCholesky(c, p);
+		// IVector res = sel.babuskaSolverWithCrout(c, p);
+		// IVector res = sel.preconditionedConjugateGradientsSolver(c, p);
 		return res;
 	}
-	
+
 }
