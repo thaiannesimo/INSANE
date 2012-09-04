@@ -166,7 +166,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 	// ****************************************************************************
 
 	/**
-	 * Initializes the components of the dialog if the model has faces
+	 * Initializes the components of the dialog if the model has faces.
 	 * 
 	 */
 	public void initComponents1() {
@@ -744,7 +744,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 	// ****************************************************************************
 
 	/**
-	 * Initializes the components of the dialog if the model has not faces
+	 * Initializes the components of the dialog if the model has not faces.
 	 * 
 	 */
 	public void initComponents2() {
@@ -1133,7 +1133,7 @@ public class DrawQuadDialog extends JDialog implements ActionListener {
 				boolean aux1 = false;
 				boolean aux2 = false;
 
-				try{
+				try {
 					if (existingVStartRadioButton.isSelected()) {
 						vStartID = fieldVStartID.getText().trim();
 						vStartCoords = dataStructure.getVertex(vStartID).getCoords();

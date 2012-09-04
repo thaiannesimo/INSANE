@@ -321,8 +321,7 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 	public void damageMultiplier(String mplabel) {
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
 		double kmic = 0.0;
-		if (((Double) mp.getConstitutiveVariables(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN)) >
-		((Double) mp.getPreviousVariables(MicroplaneConstModelLeukart.KMIC))) {
+		if (((Double) mp.getConstitutiveVariables(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN)) > ((Double) mp.getPreviousVariables(MicroplaneConstModelLeukart.KMIC))) {
 			kmic = ((Double) mp.getConstitutiveVariables(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN));
 		} else {
 			kmic = ((Double) mp.getPreviousVariables(MicroplaneConstModelLeukart.KMIC));

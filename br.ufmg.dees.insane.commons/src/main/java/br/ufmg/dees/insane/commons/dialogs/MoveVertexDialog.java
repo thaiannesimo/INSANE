@@ -61,6 +61,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A dialog to move objects. <br>
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 16 fev 2009
  */
@@ -96,6 +97,7 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
@@ -220,8 +222,7 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 
 							IPoint3d coords = new IPoint3d(x, y, z);
 
-							//PROBLEMA AKIII.........seta as novas coordenadas
-
+							// PROBLEMA AKIII.........seta as novas coordenadas
 
 							if (dataStructure.getVertex(coords) == null) {
 								vList.get(i).setCoords(coords);
@@ -230,21 +231,25 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 								prov = dataStructure.getVertex(coords);
 							}
 
-							//ArrayList<Edge> test = dataStructure.getEdgesArray(vList.get(i));
-							/*vList.get(i).getCoords().setX(vList.get(i).getCoords().getX() + deltaX);
-					vList.get(i).getCoords().setY(vList.get(i).getCoords().getY() + deltaY);
-					vList.get(i).getCoords().setZ(vList.get(i).getCoords().getZ() + deltaZ);*/
+							// ArrayList<Edge> test =
+							// dataStructure.getEdgesArray(vList.get(i));
+							/*
+							 * vList.get(i).getCoords().setX(vList.get(i).getCoords
+							 * ().getX() + deltaX);
+							 * vList.get(i).getCoords().setY
+							 * (vList.get(i).getCoords().getY() + deltaY);
+							 * vList.
+							 * get(i).getCoords().setZ(vList.get(i).getCoords
+							 * ().getZ() + deltaZ);
+							 */
 							ArrayList<Edge> vStartEdges = new ArrayList<Edge>();
 							ArrayList<Edge> vEndEdges = new ArrayList<Edge>();
-
 
 							for (int j = 0; j < dataStructure.getEdgesArray(vList.get(i)).size(); j++) {
 								if (dataStructure.getEdgesArray(vList.get(i)).get(j).getShapeCurve() instanceof Circle) {
 									Circle circle = (Circle) dataStructure.getEdgesArray(vList.get(i)).get(j).getShapeCurve();
 
-									IPoint3d newCenter = new IPoint3d(circle.getCenter().getX() + deltaX,
-											circle.getCenter().getY() + deltaY,
-											circle.getCenter().getZ() + deltaZ);
+									IPoint3d newCenter = new IPoint3d(circle.getCenter().getX() + deltaX, circle.getCenter().getY() + deltaY, circle.getCenter().getZ() + deltaZ);
 
 									circle.getCenter().setX(newCenter.getX());
 									circle.getCenter().setY(newCenter.getY());
@@ -256,25 +261,19 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 
 									vList.remove(circle.getPStart());
 
-
 									circle.makeAuxiliarPoints();
 									vCtrlList.remove(dataStructure.getVertex(newCenter));
 								} else if (dataStructure.getEdgesArray(vList.get(i)).get(j).getShapeCurve() instanceof Arc) {
 
-
 									Arc arc = (Arc) dataStructure.getEdges(vList.get(i)).get(j).getShapeCurve();
 
-									IPoint3d newCenter = new IPoint3d(arc.getCenter().getX() + deltaX,
-											arc.getCenter().getY() + deltaY,
-											arc.getCenter().getZ() + deltaZ);
+									IPoint3d newCenter = new IPoint3d(arc.getCenter().getX() + deltaX, arc.getCenter().getY() + deltaY, arc.getCenter().getZ() + deltaZ);
 
 									arc.getCenter().setX(newCenter.getX());
 									arc.getCenter().setY(newCenter.getY());
 									arc.getCenter().setZ(newCenter.getZ());
 
-									IPoint3d newAux = new IPoint3d(arc.getAuxiliarPoint().getX() + deltaX,
-											arc.getAuxiliarPoint().getY() + deltaY,
-											arc.getAuxiliarPoint().getZ() + deltaZ);
+									IPoint3d newAux = new IPoint3d(arc.getAuxiliarPoint().getX() + deltaX, arc.getAuxiliarPoint().getY() + deltaY, arc.getAuxiliarPoint().getZ() + deltaZ);
 
 									arc.getAuxiliarPoint().setX(newAux.getX());
 									arc.getAuxiliarPoint().setY(newAux.getY());
@@ -283,18 +282,26 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 									vCtrlList.remove(dataStructure.getVertex(newCenter));
 									vCtrlList.remove(dataStructure.getVertex(newAux));
 
-									/*if (vList.get(i).getCoords().equals(arc.getStart())) {
-								vList.remove(arc.getEnd());
-								arc.getEnd().setX(arc.getEnd().getX() + deltaX);
-								arc.getEnd().setY(arc.getEnd().getY() + deltaY);
-								arc.getEnd().setZ(arc.getEnd().getZ() + deltaZ);
-							} else if (vList.get(i).getCoords().equals(arc.getEnd())) {
-								vList.remove(arc.getStart());
-								arc.getStart().setX(arc.getStart().getX() + deltaX);
-								arc.getStart().setY(arc.getStart().getY() + deltaY);
-								arc.getStart().setZ(arc.getStart().getZ() + deltaZ);
-							}*/
-
+									/*
+									 * if
+									 * (vList.get(i).getCoords().equals(arc.getStart
+									 * ())) { vList.remove(arc.getEnd());
+									 * arc.getEnd().setX(arc.getEnd().getX() +
+									 * deltaX);
+									 * arc.getEnd().setY(arc.getEnd().getY() +
+									 * deltaY);
+									 * arc.getEnd().setZ(arc.getEnd().getZ() +
+									 * deltaZ); } else if
+									 * (vList.get(i).getCoords
+									 * ().equals(arc.getEnd())) {
+									 * vList.remove(arc.getStart());
+									 * arc.getStart().setX(arc.getStart().getX()
+									 * + deltaX);
+									 * arc.getStart().setY(arc.getStart().getY()
+									 * + deltaY);
+									 * arc.getStart().setZ(arc.getStart().getZ()
+									 * + deltaZ); }
+									 */
 
 									arc.getEnd().setX(arc.getEnd().getX() + deltaX);
 									arc.getEnd().setY(arc.getEnd().getY() + deltaY);
@@ -310,127 +317,187 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 
 									arc.makeAuxiliarPoints();
 
-
-									/*Arc arc = (Arc) dataStructure.getEdgesArray(vList.get(i)).get(j).getShapeCurve();
-
-							IPoint3d newCenter = new IPoint3d(arc.getCenter().getX() + deltaX,
-									  						  arc.getCenter().getY() + deltaY,
-									  						  arc.getCenter().getZ() + deltaZ);
-
-							arc.getCenter().setX(newCenter.getX());
-							arc.getCenter().setY(newCenter.getY());
-							arc.getCenter().setZ(newCenter.getZ());
-
-							IPoint3d newAux = new IPoint3d(arc.getAuxiliarPoint().getX() + deltaX,
-			  						  					   arc.getAuxiliarPoint().getY() + deltaY,
-			  						  					   arc.getAuxiliarPoint().getZ() + deltaZ);
-
-							arc.getAuxiliarPoint().setX(newAux.getX());
-							arc.getAuxiliarPoint().setY(newAux.getY());
-							arc.getAuxiliarPoint().setZ(newAux.getZ());
-
-							vCtrlList.remove(dataStructure.getVertex(newCenter));
-							vCtrlList.remove(dataStructure.getVertex(newAux));*/
-
-									/*if (((prov.getCoords().getX() != vList.get(i).getCoords().getX()) 
-									|| (prov.getCoords().getY() != vList.get(i).getCoords().getY())
-									|| (prov.getCoords().getZ() != vList.get(i).getCoords().getZ())) 
-									&& prov.getCoords().getCoords() != arc.getStart().getCoords() 
-									&& prov.getCoords().getCoords() != arc.getEnd().getCoords()){*/
 									/*
-								if (vList.get(i).getCoords().equals(arc.getStart().getCoords())) {
-									vList.remove(arc.getEnd());
-									arc.getEnd().setX(arc.getEnd().getX() + deltaX);
-									arc.getEnd().setY(arc.getEnd().getY() + deltaY);
-									arc.getEnd().setZ(arc.getEnd().getZ() + deltaZ);
-								} else if (vList.get(i).getCoords().equals(arc.getEnd().getCoords())) {
-									vList.remove(arc.getStart());
-									arc.getStart().setX(arc.getStart().getX() + deltaX);
-									arc.getStart().setY(arc.getStart().getY() + deltaY);
-									arc.getStart().setZ(arc.getStart().getZ() + deltaZ);
-								}
+									 * Arc arc = (Arc)
+									 * dataStructure.getEdgesArray
+									 * (vList.get(i)).get(j).getShapeCurve();
+									 * 
+									 * IPoint3d newCenter = new
+									 * IPoint3d(arc.getCenter().getX() + deltaX,
+									 * arc.getCenter().getY() + deltaY,
+									 * arc.getCenter().getZ() + deltaZ);
+									 * 
+									 * arc.getCenter().setX(newCenter.getX());
+									 * arc.getCenter().setY(newCenter.getY());
+									 * arc.getCenter().setZ(newCenter.getZ());
+									 * 
+									 * IPoint3d newAux = new
+									 * IPoint3d(arc.getAuxiliarPoint().getX() +
+									 * deltaX, arc.getAuxiliarPoint().getY() +
+									 * deltaY, arc.getAuxiliarPoint().getZ() +
+									 * deltaZ);
+									 * 
+									 * arc.getAuxiliarPoint().setX(newAux.getX())
+									 * ;
+									 * arc.getAuxiliarPoint().setY(newAux.getY(
+									 * ));
+									 * arc.getAuxiliarPoint().setZ(newAux.getZ
+									 * ());
+									 * 
+									 * vCtrlList.remove(dataStructure.getVertex(
+									 * newCenter));
+									 * vCtrlList.remove(dataStructure
+									 * .getVertex(newAux));
 									 */
 
-									/*else {
-								if (((x-deltaX) == arc.getEnd().getX()) 
-										&& ((y-deltaY) == arc.getEnd().getY()) 
-										&& ((z-deltaZ) == arc.getEnd().getZ())) {
+									/*
+									 * if (((prov.getCoords().getX() !=
+									 * vList.get(i).getCoords().getX()) ||
+									 * (prov.getCoords().getY() !=
+									 * vList.get(i).getCoords().getY()) ||
+									 * (prov.getCoords().getZ() !=
+									 * vList.get(i).getCoords().getZ())) &&
+									 * prov.getCoords().getCoords() !=
+									 * arc.getStart().getCoords() &&
+									 * prov.getCoords().getCoords() !=
+									 * arc.getEnd().getCoords()){
+									 */
+									/*
+									 * if
+									 * (vList.get(i).getCoords().equals(arc.getStart
+									 * ().getCoords())) {
+									 * vList.remove(arc.getEnd());
+									 * arc.getEnd().setX(arc.getEnd().getX() +
+									 * deltaX);
+									 * arc.getEnd().setY(arc.getEnd().getY() +
+									 * deltaY);
+									 * arc.getEnd().setZ(arc.getEnd().getZ() +
+									 * deltaZ); } else if
+									 * (vList.get(i).getCoords
+									 * ().equals(arc.getEnd().getCoords())) {
+									 * vList.remove(arc.getStart());
+									 * arc.getStart().setX(arc.getStart().getX()
+									 * + deltaX);
+									 * arc.getStart().setY(arc.getStart().getY()
+									 * + deltaY);
+									 * arc.getStart().setZ(arc.getStart().getZ()
+									 * + deltaZ); }
+									 */
 
-						double dist = Math.sqrt(Math.pow((arc.getStart().getX()-vList.get(i).getCoords().getX()), 2)
-											  + Math.pow((arc.getStart().getY()-vList.get(i).getCoords().getY()), 2)
-											  + Math.pow((arc.getStart().getZ()-vList.get(i).getCoords().getZ()), 2));
+									/*
+									 * else { if (((x-deltaX) ==
+									 * arc.getEnd().getX()) && ((y-deltaY) ==
+									 * arc.getEnd().getY()) && ((z-deltaZ) ==
+									 * arc.getEnd().getZ())) {
+									 * 
+									 * double dist =
+									 * Math.sqrt(Math.pow((arc.getStart
+									 * ().getX()-
+									 * vList.get(i).getCoords().getX()), 2) +
+									 * Math
+									 * .pow((arc.getStart().getY()-vList.get(
+									 * i).getCoords().getY()), 2) +
+									 * Math.pow((arc
+									 * .getStart().getZ()-vList.get(
+									 * i).getCoords().getZ()), 2));
+									 * 
+									 * double ang = arc.getAngArc();
+									 * 
+									 * 
+									 * double deltaXtest =
+									 * Math.abs((arc.getStart().getX() -
+									 * vList.get(i).getCoords().getX()) / 2);
+									 * double deltaYtest =
+									 * Math.abs((arc.getStart().getY() -
+									 * vList.get(i).getCoords().getY()) / 2);
+									 * double deltaZtest =
+									 * Math.abs((arc.getStart().getZ() -
+									 * vList.get(i).getCoords().getZ()) / 2);
+									 * 
+									 * double xtest = 0; double ytest = 0;
+									 * double ztest = 0;
+									 * 
+									 * if (arc.getStart().getX() >
+									 * arc.getEnd().getX()) { xtest =
+									 * arc.getStart().getX() - deltaXtest; }
+									 * else { xtest = arc.getStart().getX() +
+									 * deltaXtest; } if (arc.getStart().getY() >
+									 * arc.getEnd().getY()) { ytest =
+									 * arc.getStart().getY() - deltaYtest; }
+									 * else { ytest = arc.getStart().getY() +
+									 * deltaYtest; } if (arc.getStart().getZ() >
+									 * arc.getEnd().getZ()) { ztest =
+									 * arc.getStart().getZ() - deltaZtest; }
+									 * else { ztest = arc.getStart().getZ() +
+									 * deltaZtest; }
+									 * 
+									 * IPoint3d p = new IPoint3d(xtest, ytest,
+									 * ztest);
+									 * 
+									 * double distMed =
+									 * Math.sqrt(Math.pow((p.getX
+									 * ()-vList.get(i).getCoords().getX()), 2) +
+									 * Math
+									 * .pow((p.getY()-vList.get(i).getCoords(
+									 * ).getY()), 2) +
+									 * Math.pow((p.getZ()-vList.get
+									 * (i).getCoords().getZ()), 2));
+									 * 
+									 * 
+									 * double height =
+									 * (dist/2)/Math.tan(Math.toRadians(ang/2));
+									 * 
+									 * double radiustest =
+									 * Math.sqrt(Math.pow(height, 2)+Math.pow(
+									 * (distMed) , 2));
+									 * 
+									 * double angRaddist =
+									 * Math.toDegrees(Math.atan
+									 * (height/distMed));
+									 * 
+									 * double angExt1 =
+									 * Math.toDegrees(Math.atan(
+									 * deltaXtest/deltaYtest));
+									 * 
+									 * double angExt2 = 180 - angRaddist -
+									 * angExt1 ;
+									 * 
+									 * double centerCoordX =
+									 * radiustest*Math.cos(
+									 * Math.toRadians(angExt2)); double
+									 * centerCoordY =
+									 * radiustest*Math.sin(Math.toRadians
+									 * (angExt2));
+									 * 
+									 * 
+									 * IPoint3d newCenter = new
+									 * IPoint3d(centerCoordX, centerCoordY,
+									 * arc.getCenter().getZ() + deltaZ);
+									 * 
+									 * arc.getCenter().setX(newCenter.getX());
+									 * arc.getCenter().setY(newCenter.getY());
+									 * arc.getCenter().setZ(newCenter.getZ());
+									 */
 
-						double ang = arc.getAngArc();
+									/*
+									 * vCtrlList.remove(dataStructure.getVertex(
+									 * newCenter));
+									 * 
+									 * vList.remove(arc.getEnd());
+									 * arc.setEnd(vList.get(i).getCoords());
+									 */
 
-
-						double deltaXtest = Math.abs((arc.getStart().getX() - vList.get(i).getCoords().getX()) / 2);
-						double deltaYtest = Math.abs((arc.getStart().getY() - vList.get(i).getCoords().getY()) / 2);
-						double deltaZtest = Math.abs((arc.getStart().getZ() - vList.get(i).getCoords().getZ()) / 2);
-
-						double xtest = 0;
-						double ytest = 0;
-						double ztest = 0;
-
-						if (arc.getStart().getX() > arc.getEnd().getX()) {
-							xtest = arc.getStart().getX() -  deltaXtest;
-						} else {
-							xtest = arc.getStart().getX() +  deltaXtest;
-						}
-						if (arc.getStart().getY() > arc.getEnd().getY()) {
-							ytest = arc.getStart().getY() -  deltaYtest;
-						} else {
-							ytest = arc.getStart().getY() +  deltaYtest;
-						}
-						if (arc.getStart().getZ() > arc.getEnd().getZ()) {
-							ztest = arc.getStart().getZ() -  deltaZtest;
-						} else {
-							ztest = arc.getStart().getZ() +  deltaZtest;
-						}
-
-						IPoint3d p = new IPoint3d(xtest, ytest, ztest);
-
-						double distMed = Math.sqrt(Math.pow((p.getX()-vList.get(i).getCoords().getX()), 2)
-								  + Math.pow((p.getY()-vList.get(i).getCoords().getY()), 2)
-								  + Math.pow((p.getZ()-vList.get(i).getCoords().getZ()), 2));
-
-
-								double height = (dist/2)/Math.tan(Math.toRadians(ang/2));
-
-								double radiustest = Math.sqrt(Math.pow(height, 2)+Math.pow( (distMed) , 2));
-
-								double angRaddist = Math.toDegrees(Math.atan(height/distMed));
-
-								double angExt1 = Math.toDegrees(Math.atan(deltaXtest/deltaYtest));
-
-								double angExt2 = 180 - angRaddist - angExt1 ;
-
-								double centerCoordX = radiustest*Math.cos(Math.toRadians(angExt2));
-								double centerCoordY = radiustest*Math.sin(Math.toRadians(angExt2));
-
-
-								IPoint3d newCenter = new IPoint3d(centerCoordX,
-										centerCoordY,
-										arc.getCenter().getZ() + deltaZ);
-
-								arc.getCenter().setX(newCenter.getX());
-								arc.getCenter().setY(newCenter.getY());
-								arc.getCenter().setZ(newCenter.getZ());*/
-
-									/*vCtrlList.remove(dataStructure.getVertex(newCenter));						
-
-									vList.remove(arc.getEnd());
-									arc.setEnd(vList.get(i).getCoords());*/
-
-									/*	 else if (((x-deltaX) == arc.getStart().getX()) 
-										&& ((y-deltaY) == arc.getStart().getY()) 
-										&& ((z-deltaZ) == arc.getStart().getZ())) {
-									vList.remove(arc.getStart());			
-									arc.setStart(vList.get(i).getCoords());
-								}
-
-							arc.makeAuxiliarPoints();*/
-									//arc.setNParts(arc.getNParts());
-
+									/*
+									 * else if (((x-deltaX) ==
+									 * arc.getStart().getX()) && ((y-deltaY) ==
+									 * arc.getStart().getY()) && ((z-deltaZ) ==
+									 * arc.getStart().getZ())) {
+									 * vList.remove(arc.getStart());
+									 * arc.setStart(vList.get(i).getCoords()); }
+									 * 
+									 * arc.makeAuxiliarPoints();
+									 */
+									// arc.setNParts(arc.getNParts());
 
 								} else if (dataStructure.getEdgesArray(vList.get(i)).get(j).getShapeCurve() instanceof QuadraticCurve) {
 
@@ -438,95 +505,69 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 
 									vCtrlList.remove(dataStructure.getVertex(quadCurve.getControlPoint()));
 
-									if (((prov.getCoords().getX() != vList.get(i).getCoords().getX()) 
-											|| (prov.getCoords().getY() != vList.get(i).getCoords().getY())
-											|| (prov.getCoords().getZ() != vList.get(i).getCoords().getZ())) 
-											&& prov.getCoords().getCoords() != quadCurve.getPIni().getCoords() 
-											&& prov.getCoords().getCoords() != quadCurve.getPEnd().getCoords()){
+									if (((prov.getCoords().getX() != vList.get(i).getCoords().getX()) || (prov.getCoords().getY() != vList.get(i).getCoords().getY()) || (prov.getCoords().getZ() != vList.get(i).getCoords().getZ())) && prov.getCoords().getCoords() != quadCurve.getPIni().getCoords() && prov.getCoords().getCoords() != quadCurve.getPEnd().getCoords()) {
 
-										if ((vList.get(i).getCoords().getX() == quadCurve.getPEnd().getX()) 
-												&& (vList.get(i).getCoords().getY() == quadCurve.getPEnd().getY()) 
-												&& (vList.get(i).getCoords().getZ() == quadCurve.getPEnd().getZ()) ) {
-											vList.remove(quadCurve.getPEnd());				
-											quadCurve.setPEnd(prov.getCoords());		
-										} else if ((vList.get(i).getCoords().getX() == quadCurve.getPIni().getX()) 
-												&& (vList.get(i).getCoords().getY() == quadCurve.getPIni().getY()) 
-												&& (vList.get(i).getCoords().getZ() == quadCurve.getPIni().getZ())) {
+										if ((vList.get(i).getCoords().getX() == quadCurve.getPEnd().getX()) && (vList.get(i).getCoords().getY() == quadCurve.getPEnd().getY()) && (vList.get(i).getCoords().getZ() == quadCurve.getPEnd().getZ())) {
+											vList.remove(quadCurve.getPEnd());
+											quadCurve.setPEnd(prov.getCoords());
+										} else if ((vList.get(i).getCoords().getX() == quadCurve.getPIni().getX()) && (vList.get(i).getCoords().getY() == quadCurve.getPIni().getY()) && (vList.get(i).getCoords().getZ() == quadCurve.getPIni().getZ())) {
 											vList.remove(quadCurve.getPIni());
 											quadCurve.setPIni(prov.getCoords());
 										}
-									}else {		
-										if (((x-deltaX) == quadCurve.getPEnd().getX()) 
-												&& ((y-deltaY) == quadCurve.getPEnd().getY()) 
-												&& ((z-deltaZ) == quadCurve.getPEnd().getZ())) {
+									} else {
+										if (((x - deltaX) == quadCurve.getPEnd().getX()) && ((y - deltaY) == quadCurve.getPEnd().getY()) && ((z - deltaZ) == quadCurve.getPEnd().getZ())) {
 											vList.remove(quadCurve.getPEnd());
-											quadCurve.setPEnd(vList.get(i).getCoords());			
-										} else if (((x-deltaX) == quadCurve.getPIni().getX()) 
-												&& ((y-deltaY) == quadCurve.getPIni().getY()) 
-												&& ((z-deltaZ) == quadCurve.getPIni().getZ())) {
-											vList.remove(quadCurve.getPIni());			
+											quadCurve.setPEnd(vList.get(i).getCoords());
+										} else if (((x - deltaX) == quadCurve.getPIni().getX()) && ((y - deltaY) == quadCurve.getPIni().getY()) && ((z - deltaZ) == quadCurve.getPIni().getZ())) {
+											vList.remove(quadCurve.getPIni());
 											quadCurve.setPIni(vList.get(i).getCoords());
 										}
 									}
 
-
 									quadCurve.discrete();
 
-								} else if ( dataStructure.getEdgesArray(vList.get(i)).get(j).getShapeCurve() instanceof CubicCurve) {
+								} else if (dataStructure.getEdgesArray(vList.get(i)).get(j).getShapeCurve() instanceof CubicCurve) {
 
 									CubicCurve cubicCurve = (CubicCurve) dataStructure.getEdgesArray(vList.get(i)).get(j).getShapeCurve();
-
 
 									vCtrlList.remove(dataStructure.getVertex(cubicCurve.getControlPoint1()));
 									vCtrlList.remove(dataStructure.getVertex(cubicCurve.getControlPoint2()));
 
-									if (((prov.getCoords().getX() != vList.get(i).getCoords().getX()) 
-											|| (prov.getCoords().getY() != vList.get(i).getCoords().getY())
-											|| (prov.getCoords().getZ() != vList.get(i).getCoords().getZ())) 
-											&& prov.getCoords().getCoords() != cubicCurve.getPIni().getCoords() 
-											&& prov.getCoords().getCoords() != cubicCurve.getPIni().getCoords()){
+									if (((prov.getCoords().getX() != vList.get(i).getCoords().getX()) || (prov.getCoords().getY() != vList.get(i).getCoords().getY()) || (prov.getCoords().getZ() != vList.get(i).getCoords().getZ())) && prov.getCoords().getCoords() != cubicCurve.getPIni().getCoords() && prov.getCoords().getCoords() != cubicCurve.getPIni().getCoords()) {
 
-										if ((vList.get(i).getCoords().getX() == cubicCurve.getPEnd().getX()) 
-												&& (vList.get(i).getCoords().getY() == cubicCurve.getPEnd().getY()) 
-												&& (vList.get(i).getCoords().getZ() == cubicCurve.getPEnd().getZ()) ) {
-											vList.remove(cubicCurve.getPEnd());				
-											cubicCurve.setPEnd(prov.getCoords());		
-										} else if ((vList.get(i).getCoords().getX() == cubicCurve.getPIni().getX()) 
-												&& (vList.get(i).getCoords().getY() == cubicCurve.getPIni().getY()) 
-												&& (vList.get(i).getCoords().getZ() == cubicCurve.getPIni().getZ())) {
+										if ((vList.get(i).getCoords().getX() == cubicCurve.getPEnd().getX()) && (vList.get(i).getCoords().getY() == cubicCurve.getPEnd().getY()) && (vList.get(i).getCoords().getZ() == cubicCurve.getPEnd().getZ())) {
+											vList.remove(cubicCurve.getPEnd());
+											cubicCurve.setPEnd(prov.getCoords());
+										} else if ((vList.get(i).getCoords().getX() == cubicCurve.getPIni().getX()) && (vList.get(i).getCoords().getY() == cubicCurve.getPIni().getY()) && (vList.get(i).getCoords().getZ() == cubicCurve.getPIni().getZ())) {
 											vList.remove(cubicCurve.getPIni());
 											cubicCurve.setPIni(prov.getCoords());
 										}
-									}else {		
-										if (((x-deltaX) == cubicCurve.getPEnd().getX()) 
-												&& ((y-deltaY) == cubicCurve.getPEnd().getY()) 
-												&& ((z-deltaZ) == cubicCurve.getPEnd().getZ())) {
+									} else {
+										if (((x - deltaX) == cubicCurve.getPEnd().getX()) && ((y - deltaY) == cubicCurve.getPEnd().getY()) && ((z - deltaZ) == cubicCurve.getPEnd().getZ())) {
 											vList.remove(cubicCurve.getPEnd());
-											cubicCurve.setPEnd(vList.get(i).getCoords());			
-										} else if (((x-deltaX) == cubicCurve.getPIni().getX()) 
-												&& ((y-deltaY) == cubicCurve.getPIni().getY()) 
-												&& ((z-deltaZ) == cubicCurve.getPIni().getZ())) {
-											vList.remove(cubicCurve.getPIni());			
+											cubicCurve.setPEnd(vList.get(i).getCoords());
+										} else if (((x - deltaX) == cubicCurve.getPIni().getX()) && ((y - deltaY) == cubicCurve.getPIni().getY()) && ((z - deltaZ) == cubicCurve.getPIni().getZ())) {
+											vList.remove(cubicCurve.getPIni());
 											cubicCurve.setPIni(vList.get(i).getCoords());
 										}
 									}
 									cubicCurve.discrete();
 
-								} else if(dataStructure.getEdgesArray(vList.get(i)).get(j).getShapeCurve() == null){
+								} else if (dataStructure.getEdgesArray(vList.get(i)).get(j).getShapeCurve() == null) {
 
-									//int a = dataStructure.getEdgesArray(vList.get(i)).size();
+									// int a =
+									// dataStructure.getEdgesArray(vList.get(i)).size();
 
 									Vertex test1 = dataStructure.getEdgesArray(vList.get(i)).get(j).getVStart();
 									Vertex test2 = dataStructure.getEdgesArray(vList.get(i)).get(j).getVEnd();
 
-									if(	test1 == vList.get(i) ){
+									if (test1 == vList.get(i)) {
 										vStartEdges.add(dataStructure.getEdgesArray(vList.get(i)).get(j));
-									} else if (test2 == vList.get(i)){
+									} else if (test2 == vList.get(i)) {
 										vEndEdges.add(dataStructure.getEdgesArray(vList.get(i)).get(j));
 									}
 
-									if ( j == dataStructure.getEdgesArray(vList.get(i)).size() - 1 ){
-
+									if (j == dataStructure.getEdgesArray(vList.get(i)).size() - 1) {
 
 										for (int l = 0; l < vStartEdges.size(); l++) {
 											vStartEdges.get(l).setVStart(prov);
@@ -541,7 +582,7 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 									}
 
 								}
-							} 
+							}
 						}
 
 						for (int i = 0; i < vCtrlList.size(); i++) {
@@ -560,16 +601,10 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 						close();
 
 					} else {
-						JOptionPane.showMessageDialog(
-								intFrame,
-								bundle.getString("dlgMVError2"),
-								bundle.getString("dlgMVError"), 2);
+						JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgMVError2"), bundle.getString("dlgMVError"), 2);
 					}
 				} else {
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgMVError1"),
-							bundle.getString("dlgMVError"), 2);
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgMVError1"), bundle.getString("dlgMVError"), 2);
 				}
 			}
 		});
@@ -587,8 +622,7 @@ public class MoveVertexDialog extends JDialog implements ActionListener {
 			}
 		});
 
-
-		//panel.updateUI();
+		// panel.updateUI();
 
 	} // end of initComponents
 

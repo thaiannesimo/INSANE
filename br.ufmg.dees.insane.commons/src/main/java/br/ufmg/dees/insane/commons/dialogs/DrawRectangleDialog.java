@@ -118,28 +118,22 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 	private String v2ID;
 	private IPoint3d v2Coords;
 	private Vertex v2;
-	double x1, x2, y1, y2, z1, z2;
+	private double x1, x2, y1, y2, z1, z2;
 
 	/**
 	 * The Constructor method for this class.
 	 * 
-	 * @param parent
-	 *            the parent
-	 * @param modal
-	 *            the modal
+	 * @param parent the parent
+	 * @param modal the modal
 	 */
 	public DrawRectangleDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView())
-				.getControllerJOGL();
+		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView())
-				.getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		this.bundle = ResourceBundle.getBundle(
-				"br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame
-				.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -148,11 +142,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 	 * 
 	 */
 	public void initComponents() {
-		Image ico = Toolkit
-				.getDefaultToolkit()
-				.getImage(
-						ClassLoader
-						.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
 		Dimension dim = new Dimension(305, 260);
@@ -171,10 +161,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		// panel vertex 1
 		panelVertex1 = new JPanel();
 		panelVertex1.setLayout(null);
-		panelVertex1.setBorder(BorderFactory.createTitledBorder(null,
-				bundle.getString("dlgDRFPanelV1"),
-				TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex1.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDRFPanelV1"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertex1.setBounds(5, 5, 140, 170);
 		getContentPane().add(panelVertex1);
 
@@ -200,9 +187,9 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 1 coordinate X
@@ -227,9 +214,9 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 1 coordinate Y
@@ -254,9 +241,9 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 1 coordinate Z
@@ -284,18 +271,15 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// panel vertex 2
 		panelVertex2 = new JPanel();
 		panelVertex2.setLayout(null);
-		panelVertex2.setBorder(BorderFactory.createTitledBorder(null,
-				bundle.getString("dlgDRFPanelV2"),
-				TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex2.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDRFPanelV2"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertex2.setBounds(150, 5, 140, 170);
 		getContentPane().add(panelVertex2);
 
@@ -321,9 +305,9 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 2 coordinate X
@@ -348,9 +332,9 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 2 coordinate Y
@@ -375,9 +359,9 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 2 coordinate Z
@@ -405,9 +389,9 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// ok button
@@ -455,7 +439,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 					z1 = 0;
 					z2 = 0;
 					ac = false;
-				}catch(NullPointerException npe){
+				} catch (NullPointerException npe) {
 					x1 = 0;
 					x2 = 0;
 					y1 = 0;
@@ -466,29 +450,20 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 				}
 
 				if (ac) {
-					if (((x1 == x2) & (y1 == y2)) || ((x1 == x2) & (z1 == z2))
-							|| ((y1 == y2) & (z1 == z2))
-							|| ((x1 != x2) & (y1 != y2) & (z1 != z2))) {
-						JOptionPane.showMessageDialog(
-								intFrame,
-								bundle.getString("dlgDRError3"),
-								bundle.getString("dlgDRError"), 2);
-					}else{
+					if (((x1 == x2) & (y1 == y2)) || ((x1 == x2) & (z1 == z2)) || ((y1 == y2) & (z1 == z2)) || ((x1 != x2) & (y1 != y2) & (z1 != z2))) {
+						JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDRError3"), bundle.getString("dlgDRError"), 2);
+					} else {
 						v1Coords = new IPoint3d(x1, y1, z1);
 						v2Coords = new IPoint3d(x2, y2, z2);
 						boolean aux = true;
-						if (dataStructure.getPlanarSubdivision().getFaceList()
-								.size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList()
-									.getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList()
-								.removeFirst();
+						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 							}
 						} else {
-							if(dataStructure.verifyVertex(v1Coords)){
+							if (dataStructure.verifyVertex(v1Coords)) {
 								aux = false;
-								EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(
-										dataStructure);
+								EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 								opMVFS.addVertex(v1Coords);
 								v1 = dataStructure.getVerticesList().getLast();
 							}
@@ -496,20 +471,17 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
 						if (aux) {
 							if (dataStructure.verifyVertex(v1Coords)) {
-								EulerOperatorMV opMV = new EulerOperatorMV(
-										dataStructure);
+								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 								opMV.addVertex(v1Coords);
 								v1 = dataStructure.getVerticesList().getLast();
 							} else {
-								if(newV1RadioButton.isSelected()){
-									EulerOperatorMV opMV = new EulerOperatorMV(
-											dataStructure);
+								if (newV1RadioButton.isSelected()) {
+									EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 									opMV.addVertex(v1Coords);
 									v1 = dataStructure.getVerticesList().getLast();
-								}else{
+								} else {
 									if (dataStructure.getVertex(v1ID).isCtrlVertex()) {
-										EulerOperatorMV opMV = new EulerOperatorMV(
-												dataStructure);
+										EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 										opMV.addVertex(v1Coords);
 										v1 = dataStructure.getVerticesList().getLast();
 									} else {
@@ -520,20 +492,17 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 						}
 
 						if (dataStructure.verifyVertex(v2Coords)) {
-							EulerOperatorMV opMV = new EulerOperatorMV(
-									dataStructure);
+							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 							opMV.addVertex(v2Coords);
 							v2 = dataStructure.getVerticesList().getLast();
 						} else {
-							if(newV2RadioButton.isSelected()){
-								EulerOperatorMV opMV = new EulerOperatorMV(
-										dataStructure);
+							if (newV2RadioButton.isSelected()) {
+								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 								opMV.addVertex(v2Coords);
 								v2 = dataStructure.getVerticesList().getLast();
-							}else{
+							} else {
 								if (dataStructure.getVertex(v2ID).isCtrlVertex()) {
-									EulerOperatorMV opMV = new EulerOperatorMV(
-											dataStructure);
+									EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 									opMV.addVertex(v2Coords);
 									v2 = dataStructure.getVerticesList().getLast();
 								} else {
@@ -542,24 +511,17 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 							}
 						}
 
-						if (dataStructure.getPlanarSubdivision().getFaceList()
-								.size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList()
-									.getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList()
-								.removeFirst();
+						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 							}
 						}
 						create();
 						clearAll();
 						repaintAll();
 					}
-				}else{
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgDRError1")
-							+ bundle.getString("dlgDRError2"),
-							bundle.getString("dlgDRError"), 2);
+				} else {
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDRError1") + bundle.getString("dlgDRError2"), bundle.getString("dlgDRError"), 2);
 				}
 			}
 		});
@@ -583,8 +545,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		existingV1RadioButton = new JRadioButton();
 		existingV1RadioButton.setText(bundle.getString("dlgExisting2"));
 		existingV1RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		existingV1RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0,
-				0, 0));
+		existingV1RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		existingV1RadioButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent e) {
@@ -638,8 +599,7 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		existingV2RadioButton = new JRadioButton();
 		existingV2RadioButton.setText(bundle.getString("dlgExisting2"));
 		existingV2RadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
-		existingV2RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0,
-				0, 0));
+		existingV2RadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		existingV2RadioButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent e) {
@@ -741,20 +701,20 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		// creates the vertices of the rectangle
 		LinkedList<Vertex> vList = new LinkedList<Vertex>();
 		EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-		IPoint3d P2, P4;
+		IPoint3d p2, p4;
 
-		if(z1 == z2){
-			P2 = new IPoint3d(x2, y1, z1);
-			P4 = new IPoint3d(x1, y2, z1);
+		if (z1 == z2) {
+			p2 = new IPoint3d(x2, y1, z1);
+			p4 = new IPoint3d(x1, y2, z1);
 			vList.add(v1);
 
-			if(dataStructure.verifyVertex(P2)){
-				opMV.addVertex(P2);
+			if (dataStructure.verifyVertex(p2)) {
+				opMV.addVertex(p2);
 				vList.add(dataStructure.getVerticesList().getLast());
-			}else{
-				Vertex v = getVertex(P2);
+			} else {
+				Vertex v = getVertex(p2);
 				if (v == null) {
-					opMV.addVertex(P2);
+					opMV.addVertex(p2);
 					vList.add(dataStructure.getVerticesList().getLast());
 					controller.setDataStructure(dataStructure);
 				} else {
@@ -764,13 +724,13 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
 			vList.add(v2);
 
-			if(dataStructure.verifyVertex(P4)){
-				opMV.addVertex(P4);
+			if (dataStructure.verifyVertex(p4)) {
+				opMV.addVertex(p4);
 				vList.add(dataStructure.getVerticesList().getLast());
-			}else{
-				Vertex v = getVertex(P4);
+			} else {
+				Vertex v = getVertex(p4);
 				if (v == null) {
-					opMV.addVertex(P4);
+					opMV.addVertex(p4);
 					vList.add(dataStructure.getVerticesList().getLast());
 					controller.setDataStructure(dataStructure);
 				} else {
@@ -779,18 +739,18 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 			}
 		}
 
-		if(y1 == y2){
-			P2 = new IPoint3d(x2, y1, z1);
-			P4 = new IPoint3d(x1, y1, z2);
+		if (y1 == y2) {
+			p2 = new IPoint3d(x2, y1, z1);
+			p4 = new IPoint3d(x1, y1, z2);
 			vList.add(v1);
 
-			if(dataStructure.verifyVertex(P2)){
-				opMV.addVertex(P2);
+			if (dataStructure.verifyVertex(p2)) {
+				opMV.addVertex(p2);
 				vList.add(dataStructure.getVerticesList().getLast());
-			}else{
-				Vertex v = getVertex(P2);
+			} else {
+				Vertex v = getVertex(p2);
 				if (v == null) {
-					opMV.addVertex(P2);
+					opMV.addVertex(p2);
 					vList.add(dataStructure.getVerticesList().getLast());
 					controller.setDataStructure(dataStructure);
 				} else {
@@ -800,13 +760,13 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
 			vList.add(v2);
 
-			if(dataStructure.verifyVertex(P4)){
-				opMV.addVertex(P4);
+			if (dataStructure.verifyVertex(p4)) {
+				opMV.addVertex(p4);
 				vList.add(dataStructure.getVerticesList().getLast());
-			}else{
-				Vertex v = getVertex(P4);
+			} else {
+				Vertex v = getVertex(p4);
 				if (v == null) {
-					opMV.addVertex(P4);
+					opMV.addVertex(p4);
 					vList.add(dataStructure.getVerticesList().getLast());
 					controller.setDataStructure(dataStructure);
 				} else {
@@ -815,18 +775,18 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 			}
 		}
 
-		if(x1 == x2){
-			P2 = new IPoint3d(x1, y2, z1);
-			P4 = new IPoint3d(x1, y1, z2);
+		if (x1 == x2) {
+			p2 = new IPoint3d(x1, y2, z1);
+			p4 = new IPoint3d(x1, y1, z2);
 			vList.add(v1);
 
-			if(dataStructure.verifyVertex(P2)){
-				opMV.addVertex(P2);
+			if (dataStructure.verifyVertex(p2)) {
+				opMV.addVertex(p2);
 				vList.add(dataStructure.getVerticesList().getLast());
-			}else{
-				Vertex v = getVertex(P2);
+			} else {
+				Vertex v = getVertex(p2);
 				if (v == null) {
-					opMV.addVertex(P2);
+					opMV.addVertex(p2);
 					vList.add(dataStructure.getVerticesList().getLast());
 					controller.setDataStructure(dataStructure);
 				} else {
@@ -836,13 +796,13 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 
 			vList.add(v2);
 
-			if(dataStructure.verifyVertex(P4)){
-				opMV.addVertex(P4);
+			if (dataStructure.verifyVertex(p4)) {
+				opMV.addVertex(p4);
 				vList.add(dataStructure.getVerticesList().getLast());
-			}else{
-				Vertex v = getVertex(P4);
+			} else {
+				Vertex v = getVertex(p4);
 				if (v == null) {
-					opMV.addVertex(P4);
+					opMV.addVertex(p4);
 					vList.add(dataStructure.getVerticesList().getLast());
 					controller.setDataStructure(dataStructure);
 				} else {
@@ -856,14 +816,15 @@ public class DrawRectangleDialog extends JDialog implements ActionListener {
 		opME.addEdge(vList.get(0), vList.get(1));
 		opME.addEdge(vList.get(1), vList.get(2));
 		opME.addEdge(vList.get(2), vList.get(3));
-		opME.addEdge(vList.get(3), vList.get(0));	
+		opME.addEdge(vList.get(3), vList.get(0));
 		controller.setDataStructure(dataStructure);
 	}
-	
+
 	/**
-	 * Returns the vertex. If there is only control vertex, null is returned. 
+	 * Returns the vertex. If there is only control vertex, null is returned.
+	 * 
 	 * @param p3dn the vertex coordinates
-	 * @param v2 the vertex 2 
+	 * @return vertex
 	 */
 	public Vertex getVertex(IPoint3d p3dn) {
 		double tolerance = 0.0000001;

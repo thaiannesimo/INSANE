@@ -59,15 +59,16 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to create frame plane shells.
+ * 
  * @author Nassrrlh, Jale Peterson.
  * @since 03/03/2011
  */
 
-public class DrawFramePlaneShellDialog extends JDialog implements ActionListener{
+public class DrawFramePlaneShellDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
 
-	//labels
+	// labels
 	private JLabel labelV1CoordX;
 	private JLabel labelV1CoordY;
 	private JLabel labelV1CoordZ;
@@ -77,7 +78,7 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 	private JLabel labelSubHor;
 	private JLabel labelSubVer;
 
-	//fields
+	// fields
 	private DecimalField fieldV1CoordX;
 	private DecimalField fieldV1CoordY;
 	private DecimalField fieldV1CoordZ;
@@ -92,11 +93,11 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 	private JButton closeButton;
 
 	// radio buttons
-	private JRadioButton XYplane;
-	private JRadioButton YZplane;
-	private JRadioButton XZplane;
+	private JRadioButton xyPlane;
+	private JRadioButton yzPlane;
+	private JRadioButton xzPlane;
 
-	// panels 
+	// panels
 	private JPanel panelVertex1;
 	private JPanel panelVertex2;
 	private JPanel panelSpace;
@@ -110,14 +111,15 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 
 	private IPoint3d v1Coords;
 	private IPoint3d v2Coords;
-	private double x1,y1,z1;
-	private double x2,y2,z2;
+	private double x1, y1, z1;
+	private double x2, y2, z2;
 	private int subHor;
 	private int subVer;
-	private Vertex v1,v2;
+	private Vertex v1, v2;
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
@@ -132,14 +134,13 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 		initComponents();
 	}
 
-
 	// ****************************************************************************
 
 	/**
 	 * Initializes the components of the dialog.
 	 * 
 	 */
-	public void initComponents(){
+	public void initComponents() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
@@ -203,7 +204,7 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 		fieldV1CoordZ.setText("0.0");
 		fieldV1CoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelVertex1.add(fieldV1CoordZ);
-		fieldV1CoordZ.setBounds(80, 65, 50, 25);	
+		fieldV1CoordZ.setBounds(80, 65, 50, 25);
 
 		// panel vertex 2
 		panelVertex2 = new JPanel();
@@ -273,7 +274,7 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 		fieldSubHor.setText("1");
 		fieldSubHor.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelSubdivisions.add(fieldSubHor);
-		fieldSubHor.setBounds(80, 17, 50, 25);		
+		fieldSubHor.setBounds(80, 17, 50, 25);
 
 		// label subdivisions (vertical)
 		labelSubVer = new JLabel();
@@ -297,69 +298,69 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 		getContentPane().add(panelSpace);
 
 		// radio button XY Plane
-		XYplane = new JRadioButton();
-		XYplane.setText(bundle.getString("dlgDFPSXY"));
-		XYplane.setFont(new Font("Arial", Font.PLAIN, 11));
-		XYplane.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		XYplane.addActionListener(new ActionListener() {
+		xyPlane = new JRadioButton();
+		xyPlane.setText(bundle.getString("dlgDFPSXY"));
+		xyPlane.setFont(new Font("Arial", Font.PLAIN, 11));
+		xyPlane.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		xyPlane.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent e) {
-				if (XYplane.isSelected()) {
-					YZplane.setSelected(false);	
-					XZplane.setSelected(false);
-				} else if (!XYplane.isSelected()) {
-					XYplane.setSelected(true);
+				if (xyPlane.isSelected()) {
+					yzPlane.setSelected(false);
+					xzPlane.setSelected(false);
+				} else if (!xyPlane.isSelected()) {
+					xyPlane.setSelected(true);
 				}
 			}
 		});
-		XYplane.setMargin(new Insets(0, 0, 0, 0));
-		panelSpace.add(XYplane);
-		XYplane.setBounds(10, 15, 90, 20);
+		xyPlane.setMargin(new Insets(0, 0, 0, 0));
+		panelSpace.add(xyPlane);
+		xyPlane.setBounds(10, 15, 90, 20);
 
 		// radio button YZ Plane
-		YZplane = new JRadioButton();
-		YZplane.setText(bundle.getString("dlgDFPSYZ"));
-		YZplane.setFont(new Font("Arial", Font.PLAIN, 11));
-		YZplane.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		YZplane.addActionListener(new ActionListener() {
+		yzPlane = new JRadioButton();
+		yzPlane.setText(bundle.getString("dlgDFPSYZ"));
+		yzPlane.setFont(new Font("Arial", Font.PLAIN, 11));
+		yzPlane.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		yzPlane.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent e) {
-				if (YZplane.isSelected()) {
-					XYplane.setSelected(false);	
-					XZplane.setSelected(false);
-				} else if (!YZplane.isSelected()) {
-					YZplane.setSelected(true);
+				if (yzPlane.isSelected()) {
+					xyPlane.setSelected(false);
+					xzPlane.setSelected(false);
+				} else if (!yzPlane.isSelected()) {
+					yzPlane.setSelected(true);
 				}
 			}
 		});
-		YZplane.setMargin(new Insets(0, 0, 0, 0));
-		panelSpace.add(YZplane);
-		YZplane.setBounds(100, 15, 90, 20);
+		yzPlane.setMargin(new Insets(0, 0, 0, 0));
+		panelSpace.add(yzPlane);
+		yzPlane.setBounds(100, 15, 90, 20);
 
 		// radio button XZ Plane
-		XZplane = new JRadioButton();
-		XZplane.setText(bundle.getString("dlgDFPSXZ"));
-		XZplane.setFont(new Font("Arial", Font.PLAIN, 11));
-		XZplane.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		XZplane.addActionListener(new ActionListener() {
+		xzPlane = new JRadioButton();
+		xzPlane.setText(bundle.getString("dlgDFPSXZ"));
+		xzPlane.setFont(new Font("Arial", Font.PLAIN, 11));
+		xzPlane.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		xzPlane.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent e) {
-				if (XZplane.isSelected()) {
-					XYplane.setSelected(false);	
-					YZplane.setSelected(false);
-				} else if (!XZplane.isSelected()) {
-					XZplane.setSelected(true);
+				if (xzPlane.isSelected()) {
+					xyPlane.setSelected(false);
+					yzPlane.setSelected(false);
+				} else if (!xzPlane.isSelected()) {
+					xzPlane.setSelected(true);
 				}
 			}
 		});
-		XZplane.setMargin(new Insets(0, 0, 0, 0));
-		panelSpace.add(XZplane);
-		XZplane.setBounds(190, 15, 70, 20);
+		xzPlane.setMargin(new Insets(0, 0, 0, 0));
+		panelSpace.add(xzPlane);
+		xzPlane.setBounds(190, 15, 70, 20);
 
-		//initial selection on "XYPlane"
-		XYplane.setSelected(true);
-		XZplane.setSelected(false);
-		YZplane.setSelected(false);
+		// initial selection on "XYPlane"
+		xyPlane.setSelected(true);
+		xzPlane.setSelected(false);
+		yzPlane.setSelected(false);
 
 		// ok button
 		okButton = new JButton();
@@ -367,17 +368,17 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
 		okButton.setBounds(35, 205, 80, 25);
-		okButton.addActionListener(new ActionListener(){
+		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent e) {
 
 				boolean ac1 = false;
 				boolean ac2 = false;
 
-				try{
+				try {
 					x1 = Double.parseDouble(fieldV1CoordX.getText());
 					y1 = Double.parseDouble(fieldV1CoordY.getText());
-					z1 = Double.parseDouble(fieldV1CoordZ.getText());	
+					z1 = Double.parseDouble(fieldV1CoordZ.getText());
 					x2 = Double.parseDouble(fieldV2CoordX.getText());
 					y2 = Double.parseDouble(fieldV2CoordY.getText());
 					z2 = Double.parseDouble(fieldV2CoordZ.getText());
@@ -387,32 +388,29 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 					v1Coords = new IPoint3d(x1, y1, z1);
 					v2Coords = new IPoint3d(x2, y2, z2);
 					ac1 = true;
-				} catch (NumberFormatException nfe){
+				} catch (NumberFormatException nfe) {
 					ac1 = false;
 					v1Coords = new IPoint3d(0, 0, 0);
 					v2Coords = new IPoint3d(0, 0, 0);
 				}
 
-				if(XYplane.isSelected()){
-					if((v1Coords.getZ() == v2Coords.getZ()) & (v1Coords.getX() != 
-						v2Coords.getX()) & (v1Coords.getY() != v2Coords.getY())){
+				if (xyPlane.isSelected()) {
+					if ((v1Coords.getZ() == v2Coords.getZ()) & (v1Coords.getX() != v2Coords.getX()) & (v1Coords.getY() != v2Coords.getY())) {
 						ac2 = true;
 					}
 				}
-				if(YZplane.isSelected()){
-					if((v1Coords.getX() == v2Coords.getX()) & (v1Coords.getY() != 
-						v2Coords.getY()) & (v1Coords.getZ() != v2Coords.getZ())){
+				if (yzPlane.isSelected()) {
+					if ((v1Coords.getX() == v2Coords.getX()) & (v1Coords.getY() != v2Coords.getY()) & (v1Coords.getZ() != v2Coords.getZ())) {
 						ac2 = true;
 					}
 				}
-				if(XZplane.isSelected()){
-					if((v1Coords.getY() == v2Coords.getY()) & (v1Coords.getX() != 
-						v2Coords.getX()) & (v1Coords.getZ() != v2Coords.getZ())){
+				if (xzPlane.isSelected()) {
+					if ((v1Coords.getY() == v2Coords.getY()) & (v1Coords.getX() != v2Coords.getX()) & (v1Coords.getZ() != v2Coords.getZ())) {
 						ac2 = true;
 					}
 				}
 
-				if((subHor >= 1) & (subVer >= 1) & (ac1) & (ac2)){
+				if ((subHor >= 1) & (subVer >= 1) & (ac1) & (ac2)) {
 					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 						opMVFS.addVertex(v1Coords);
@@ -431,7 +429,6 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 						v1 = dataStructure.getVertex(v1Coords);
 					}
 
-
 					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
 							dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
@@ -445,15 +442,14 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 					} else {
 						v2 = dataStructure.getVertex(v2Coords);
 					}
-					create();	
+					create();
 					clearAll();
 					repaintAll();
-				}else{
-					if(!ac1){
-						JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDFPSError") +
-								bundle.getString("dlgDFPSError1") + bundle.getString("dlgDFPSError2"), "Ooops...", 2);	
-					}else{
-						if(!ac2){
+				} else {
+					if (!ac1) {
+						JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDFPSError") + bundle.getString("dlgDFPSError1") + bundle.getString("dlgDFPSError2"), "Ooops...", 2);
+					} else {
+						if (!ac2) {
 							JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDFPSError3"), "Ooops...", 2);
 						}
 					}
@@ -476,16 +472,14 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 			}
 		});
 
-	}// end of initComponents
-	
+	} // end of initComponents
+
 	/**
 	 * The method disposes this dialog.
 	 */
 	private void close() {
 		this.dispose();
 	}
-
-
 
 	/**
 	 * This method creates the new shell.
@@ -498,110 +492,110 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 		double y1 = 0;
 		double z1 = 0;
 
-		if(XYplane.isSelected()){
-			dx = ((v2.getCoords().getX() - v1.getCoords().getX())/subHor);
-			dy = ((v2.getCoords().getY() - v1.getCoords().getY())/subVer);
+		if (xyPlane.isSelected()) {
+			dx = ((v2.getCoords().getX() - v1.getCoords().getX()) / subHor);
+			dy = ((v2.getCoords().getY() - v1.getCoords().getY()) / subVer);
 			x1 = v1.getCoords().getX();
 			y1 = v1.getCoords().getY();
 			z1 = v1.getCoords().getZ();
 		}
 
-		if(XZplane.isSelected()){
-			dx = ((v2.getCoords().getX() - v1.getCoords().getX())/subHor);
-			dz = ((v2.getCoords().getZ() - v1.getCoords().getZ())/subVer);
+		if (xzPlane.isSelected()) {
+			dx = ((v2.getCoords().getX() - v1.getCoords().getX()) / subHor);
+			dz = ((v2.getCoords().getZ() - v1.getCoords().getZ()) / subVer);
 			x1 = v1.getCoords().getX();
 			y1 = v1.getCoords().getY();
 			z1 = v1.getCoords().getZ();
 		}
 
-		if(YZplane.isSelected()){
-			dz = ((v2.getCoords().getZ() - v1.getCoords().getZ())/subHor);
-			dy = ((v2.getCoords().getY() - v1.getCoords().getY())/subVer);
+		if (yzPlane.isSelected()) {
+			dz = ((v2.getCoords().getZ() - v1.getCoords().getZ()) / subHor);
+			dy = ((v2.getCoords().getY() - v1.getCoords().getY()) / subVer);
 			x1 = v1.getCoords().getX();
 			y1 = v1.getCoords().getY();
 			z1 = v1.getCoords().getZ();
 		}
 
-		for ( int i = 1; i <= subVer; i++ ){
-			for ( int j = 1; j <= subHor; j++ ){
+		for (int i = 1; i <= subVer; i++) {
+			for (int j = 1; j <= subHor; j++) {
 
-				//Creates the vertices of the rectangles of the shell. 
+				// Creates the vertices of the rectangles of the shell.
 				LinkedList<Vertex> vList = new LinkedList<Vertex>();
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				IPoint3d P1 = new IPoint3d();
-				IPoint3d P2 = new IPoint3d();
-				IPoint3d P3 = new IPoint3d();
-				IPoint3d P4 = new IPoint3d();
-				Vertex A1,A2,A3,A4;
+				IPoint3d p1 = new IPoint3d();
+				IPoint3d p2 = new IPoint3d();
+				IPoint3d p3 = new IPoint3d();
+				IPoint3d p4 = new IPoint3d();
+				Vertex a1, a2, a3, a4;
 
-				if(XYplane.isSelected()){
-					P1 = new IPoint3d (x1 + (dx)*(j-1),y1 + (dy)*(i-1), z1);
-					P2 = new IPoint3d (P1.getX() + dx, P1.getY() + dy, z1);
-					P3 = new IPoint3d (P2.getX(), P1.getY(), z1);
-					P4 = new IPoint3d (P1.getX(), P2.getY(), z1);
+				if (xyPlane.isSelected()) {
+					p1 = new IPoint3d(x1 + (dx) * (j - 1), y1 + (dy) * (i - 1), z1);
+					p2 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, z1);
+					p3 = new IPoint3d(p2.getX(), p1.getY(), z1);
+					p4 = new IPoint3d(p1.getX(), p2.getY(), z1);
 				}
 
-				if(XZplane.isSelected()){
-					P1 = new IPoint3d (x1 + (dx)*(j-1), y1, z1 + (dz)*(i-1));
-					P2 = new IPoint3d (P1.getX() + dx, y1, P1.getZ() + dz);
-					P3 = new IPoint3d (P2.getX(), y1, P1.getZ());
-					P4 = new IPoint3d (P1.getX(), y1, P2.getZ());
-				}
-				
-				if(YZplane.isSelected()){
-					P1 = new IPoint3d (x1, y1 + (dy)*(i-1), z1 + (dz)*(j-1));
-					P2 = new IPoint3d (x1, P1.getY() + dy, P1.getZ() + dz);
-					P3 = new IPoint3d (x1, P2.getY(), P1.getZ());
-					P4 = new IPoint3d (x1, P1.getY(), P2.getZ());
+				if (xzPlane.isSelected()) {
+					p1 = new IPoint3d(x1 + (dx) * (j - 1), y1, z1 + (dz) * (i - 1));
+					p2 = new IPoint3d(p1.getX() + dx, y1, p1.getZ() + dz);
+					p3 = new IPoint3d(p2.getX(), y1, p1.getZ());
+					p4 = new IPoint3d(p1.getX(), y1, p2.getZ());
 				}
 
-				if (dataStructure.verifyVertex(P1)){
-					opMV.addVertex(P1);
-					A1 = dataStructure.getVerticesList().getLast();
-					vList.add(A1);
+				if (yzPlane.isSelected()) {
+					p1 = new IPoint3d(x1, y1 + (dy) * (i - 1), z1 + (dz) * (j - 1));
+					p2 = new IPoint3d(x1, p1.getY() + dy, p1.getZ() + dz);
+					p3 = new IPoint3d(x1, p2.getY(), p1.getZ());
+					p4 = new IPoint3d(x1, p1.getY(), p2.getZ());
+				}
+
+				if (dataStructure.verifyVertex(p1)) {
+					opMV.addVertex(p1);
+					a1 = dataStructure.getVerticesList().getLast();
+					vList.add(a1);
 				} else {
-					vList.add(dataStructure.getVertex(P1));
+					vList.add(dataStructure.getVertex(p1));
 				}
 
-				if (dataStructure.verifyVertex(P3)){
-					opMV.addVertex(P3);
-					A3 = dataStructure.getVerticesList().getLast();
-					vList.add(A3);
+				if (dataStructure.verifyVertex(p3)) {
+					opMV.addVertex(p3);
+					a3 = dataStructure.getVerticesList().getLast();
+					vList.add(a3);
 				} else {
-					vList.add(dataStructure.getVertex(P3));
+					vList.add(dataStructure.getVertex(p3));
 				}
 
-				if (dataStructure.verifyVertex(P2)){
-					opMV.addVertex(P2);
-					A2 = dataStructure.getVerticesList().getLast();
-					vList.add(A2);
+				if (dataStructure.verifyVertex(p2)) {
+					opMV.addVertex(p2);
+					a2 = dataStructure.getVerticesList().getLast();
+					vList.add(a2);
 				} else {
-					vList.add(dataStructure.getVertex(P2));
+					vList.add(dataStructure.getVertex(p2));
 				}
 
-				if (dataStructure.verifyVertex(P4)){
-					opMV.addVertex(P4);
-					A4 = dataStructure.getVerticesList().getLast();
-					vList.add(A4);
+				if (dataStructure.verifyVertex(p4)) {
+					opMV.addVertex(p4);
+					a4 = dataStructure.getVerticesList().getLast();
+					vList.add(a4);
 				} else {
-					vList.add(dataStructure.getVertex(P4));
+					vList.add(dataStructure.getVertex(p4));
 				}
 
-				//Create the edges of the rectangles
-				if(dataStructure.verifyEdge(vList.get(0), vList.get(1))){
+				// Create the edges of the rectangles
+				if (dataStructure.verifyEdge(vList.get(0), vList.get(1))) {
 					opME.addEdge(vList.get(0), vList.get(1));
 				}
 
-				if(dataStructure.verifyEdge(vList.get(1), vList.get(2))){
+				if (dataStructure.verifyEdge(vList.get(1), vList.get(2))) {
 					opME.addEdge(vList.get(1), vList.get(2));
 				}
-				
-				if(dataStructure.verifyEdge(vList.get(2), vList.get(3))){
+
+				if (dataStructure.verifyEdge(vList.get(2), vList.get(3))) {
 					opME.addEdge(vList.get(2), vList.get(3));
 				}
 
-				if(dataStructure.verifyEdge(vList.get(3), vList.get(0))){
+				if (dataStructure.verifyEdge(vList.get(3), vList.get(0))) {
 					opME.addEdge(vList.get(3), vList.get(0));
 				}
 
@@ -611,7 +605,7 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 		da.recompose();
 		da.display();
 	}
-	
+
 	/**
 	 * Clears and repaints all fields.
 	 */
@@ -643,7 +637,7 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 	}
 
 	/**
-	 * Clears the initial variables. 
+	 * Clears the initial variables.
 	 */
 	private void clearAll() {
 		v1Coords = null;
@@ -652,7 +646,6 @@ public class DrawFramePlaneShellDialog extends JDialog implements ActionListener
 		v2 = null;
 
 	}
-	
 
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {

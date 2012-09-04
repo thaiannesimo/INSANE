@@ -73,6 +73,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A dialog to move an object.
+ * 
  * @author Vilela, Carlos Henrique Belem & Silveira, Marco Túlio
  * @since 05 mar 2009
  */
@@ -120,7 +121,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 	private JCheckBox createNewVertexBaseCheckBox;
 	private JCheckBox createNewVertexFinalCheckBox;
 
-	// panels 
+	// panels
 	private JPanel panelVertices;
 	private JPanel panelEdges;
 	private JPanel panelFaces;
@@ -172,10 +173,12 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 	private double deltaY;
 	private double deltaZ;
 
-	// ***************************************************************************************************************************************** //		
+	// *****************************************************************************************************************************************
+	// //
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 * @param hasFaces a boolean indicating whether the model has faces or not
@@ -194,7 +197,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 		}
 	}
 
-	// ***************************************************************************************************************************************** //		
+	// *****************************************************************************************************************************************
+	// //
 
 	/**
 	 * Initializes the components of the dialog if the model has faces.
@@ -218,7 +222,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 		getContentPane().setLayout(null);
 		clearAll();
 
-		// ***************************************************************************************************************************************** //		
+		// *****************************************************************************************************************************************
+		// //
 
 		// initializing all the variables
 		panelVertices = new JPanel();
@@ -260,7 +265,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 		edgesList = controller.getSelectedEdgesList();
 		facesList = controller.getSelectedFacesList();
 
-		// ***************************************************************************************************************************************** //				
+		// *****************************************************************************************************************************************
+		// //
 
 		// panel vertices to move
 		panelVertices.setLayout(new GridLayout());
@@ -274,7 +280,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 			selectedVerticesLabelList = new String[sizeV];
 			for (int i = 0; i < sizeV; i++) {
 				selectedVerticesLabelList[i] = verticesList.get(i).getId();
-			}	
+			}
 		} else {
 			selectedVerticesLabelList = new String[1];
 			selectedVerticesLabelList[0] = bundle.getString("dlgNull");
@@ -324,7 +330,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 			selectedEdgesLabelList = new String[sizeE];
 			for (int i = 0; i < sizeE; i++) {
 				selectedEdgesLabelList[i] = edgesList.get(i).getId();
-			}	
+			}
 		} else {
 			selectedEdgesLabelList = new String[1];
 			selectedEdgesLabelList[0] = bundle.getString("dlgNull");
@@ -353,11 +359,11 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 				selectedEdgesLabelList = new String[size];
 				for (int i = 0; i < size; i++) {
 					selectedEdgesLabelList[i] = edgesList.get(i).getId();
-					if(!verticesList.contains(edgesList.get(i).getVStart())){
+					if (!verticesList.contains(edgesList.get(i).getVStart())) {
 						verticesList.add(edgesList.get(i).getVStart());
 					}
 
-					if (!verticesList.contains(edgesList.get(i).getVEnd())){
+					if (!verticesList.contains(edgesList.get(i).getVEnd())) {
 						verticesList.add(edgesList.get(i).getVEnd());
 					}
 				}
@@ -382,7 +388,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 			selectedFacesLabelList = new String[sizeF];
 			for (int i = 0; i < sizeF; i++) {
 				selectedFacesLabelList[i] = facesList.get(i).getId();
-			}	
+			}
 		} else {
 			selectedFacesLabelList = new String[1];
 			selectedFacesLabelList[0] = bundle.getString("dlgNull");
@@ -406,7 +412,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 				new SetSelectFaceCommand(intFrame).execute();
 
 				facesList = controller.getSelectedFacesList();
-				int size = /*edges*/facesList.size();
+				int size = /* edges */facesList.size();
 				selectedFacesLabelList = new String[size];
 				for (int i = 0; i < size; i++) {
 					selectedFacesLabelList[i] = facesList.get(i).getId();
@@ -420,7 +426,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 			}
 		});
 
-		// ***************************************************************************************************************************************** //		
+		// *****************************************************************************************************************************************
+		// //
 
 		// panel vertex 1
 		panelVertex1.setLayout(null);
@@ -577,10 +584,13 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 		panelVertex1.add(getBasePointButton);
 		getBasePointButton.setBounds(10, 210, 123, 25);
 		getBasePointButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent event) { v1Coords = da.getWorldPoint();	}
+			public void actionPerformed(ActionEvent event) {
+				v1Coords = da.getWorldPoint();
+			}
 		});
 
-		// ***************************************************************************************************************************************** //
+		// *****************************************************************************************************************************************
+		// //
 
 		// panel vertex 2
 		panelVertex2.setLayout(null);
@@ -737,10 +747,13 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 		panelVertex2.add(getFinalPointButton);
 		getFinalPointButton.setBounds(10, 210, 123, 25);
 		getFinalPointButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent event) { v2Coords = da.getWorldPoint();	}
+			public void actionPerformed(ActionEvent event) {
+				v2Coords = da.getWorldPoint();
+			}
 		});
 
-		// ***************************************************************************************************************************************** //
+		// *****************************************************************************************************************************************
+		// //
 
 		// ok button
 		okButton = new JButton();
@@ -788,7 +801,9 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 								opMV.addVertex(v1Coords);
 							} else {
-								//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
+								// JOptionPane.showMessageDialog(intFrame,
+								// bundle.getString("dlgVertexExists"),
+								// "Ooops...", 2);
 							}
 						}
 					}
@@ -816,7 +831,9 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 								opMV.addVertex(v2Coords);
 							} else {
-								//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
+								// JOptionPane.showMessageDialog(intFrame,
+								// bundle.getString("dlgVertexExists"),
+								// "Ooops...", 2);
 							}
 						}
 					}
@@ -860,7 +877,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 			}
 		});
 
-		// ***************************************************************************************************************************************** //
+		// *****************************************************************************************************************************************
+		// //
 
 		// initial selection on "existing vertices"
 		newV1RadioButton.setSelected(false);
@@ -895,12 +913,14 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 
 	} // end of initComponents1
 
-	// ***************************************************************************************************************************************** //		
+	// *****************************************************************************************************************************************
+	// //
 
 	/**
 	 * Initializes the components of the dialog if the model has not faces.
+	 * 
 	 * @author Nassrrlh, Jale Peterson.
-     * @since 26/12/2011
+	 * @since 26/12/2011
 	 * 
 	 */
 	public void initComponents2() {
@@ -921,7 +941,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 		getContentPane().setLayout(null);
 		clearAll();
 
-		// ***************************************************************************************************************************************** //		
+		// *****************************************************************************************************************************************
+		// //
 
 		// initializing all the variables
 		panelVertices = new JPanel();
@@ -960,7 +981,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 		alreadyMovedsVerticesIdList = new ArrayList<String>();
 		alreadyMovedsEdgesIdList = new ArrayList<String>();
 
-		// ***************************************************************************************************************************************** //				
+		// *****************************************************************************************************************************************
+		// //
 
 		// panel vertices to move
 		panelVertices.setLayout(new GridLayout());
@@ -975,7 +997,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 			for (int i = 0; i < sizeV; i++) {
 				selectedVerticesLabelList[i] = verticesList.get(i).getId();
 				verticesIdList.add(verticesList.get(i).getId());
-			}	
+			}
 		} else {
 			selectedVerticesLabelList = new String[1];
 			selectedVerticesLabelList[0] = bundle.getString("dlgNull");
@@ -1028,7 +1050,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 			for (int i = 0; i < sizeE; i++) {
 				selectedEdgesLabelList[i] = edgesList.get(i).getId();
 				edgesIdList.add(edgesList.get(i).getId());
-			}	
+			}
 		} else {
 			selectedEdgesLabelList = new String[1];
 			selectedEdgesLabelList[0] = bundle.getString("dlgNull");
@@ -1057,12 +1079,12 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 				selectedEdgesLabelList = new String[size];
 				for (int i = 0; i < size; i++) {
 					selectedEdgesLabelList[i] = edgesList.get(i).getId();
-					if(!verticesList.contains(edgesList.get(i).getVStart())){
+					if (!verticesList.contains(edgesList.get(i).getVStart())) {
 						verticesList.add(edgesList.get(i).getVStart());
 						edgesIdList.add(edgesList.get(i).getId());
 					}
 
-					if (!verticesList.contains(edgesList.get(i).getVEnd())){
+					if (!verticesList.contains(edgesList.get(i).getVEnd())) {
 						verticesList.add(edgesList.get(i).getVEnd());
 					}
 				}
@@ -1075,7 +1097,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 			}
 		});
 
-		// ***************************************************************************************************************************************** //		
+		// *****************************************************************************************************************************************
+		// //
 
 		// panel vertex 1
 		panelVertex1.setLayout(null);
@@ -1183,7 +1206,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 		panelVertex1.add(fieldV1CoordZ);
 		fieldV1CoordZ.setBounds(80, 135, 50, 25);
 
-		// ***************************************************************************************************************************************** //
+		// *****************************************************************************************************************************************
+		// //
 
 		// panel vertex 2
 		panelVertex2.setLayout(null);
@@ -1291,7 +1315,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 		panelVertex2.add(fieldV2CoordZ);
 		fieldV2CoordZ.setBounds(80, 135, 50, 25);
 
-		// ***************************************************************************************************************************************** //
+		// *****************************************************************************************************************************************
+		// //
 
 		// ok button
 		okButton = new JButton();
@@ -1401,7 +1426,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 									}
 								} else {
 									moveVertexId(verticesIdList.get(i));
-								}		
+								}
 							}
 							for (int i = 0; i < edgesIdList.size(); i++) {
 								moveEdgeId(edgesIdList.get(i));
@@ -1432,23 +1457,13 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 							clearAll();
 							repaintAll();
 						} else {
-							JOptionPane.showMessageDialog(
-									intFrame,
-									bundle.getString("dlgMoObError4"),
-									bundle.getString("dlgMoObError"), 2);
+							JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgMoObError4"), bundle.getString("dlgMoObError"), 2);
 						}
 					} else {
-						JOptionPane.showMessageDialog(
-								intFrame,
-								bundle.getString("dlgMoObError3"),
-								bundle.getString("dlgMoObError"), 2);
+						JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgMoObError3"), bundle.getString("dlgMoObError"), 2);
 					}
 				} else {
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgMoObError1") 
-							+ bundle.getString("dlgMoObError2"),
-							bundle.getString("dlgMoObError"), 2);
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgMoObError1") + bundle.getString("dlgMoObError2"), bundle.getString("dlgMoObError"), 2);
 				}
 			}
 		});
@@ -1467,7 +1482,8 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 			}
 		});
 
-		// ***************************************************************************************************************************************** //
+		// *****************************************************************************************************************************************
+		// //
 
 		// initial selection on "existing vertices"
 		labelV1CoordX.setEnabled(false);
@@ -1507,6 +1523,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 
 	/**
 	 * This method moves the selected vertex.
+	 * 
 	 * @param v the vertex to move
 	 * @return the vertex moved
 	 */
@@ -1527,8 +1544,9 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 
 	/**
 	 * This method moves the vertex by the ID.
+	 * 
 	 * @author Nassrrlh, Jale Peterson.
-     * @since 26/12/2011
+	 * @since 26/12/2011
 	 * @param ID the ID of the vertex to move
 	 * @return the vertex moved
 	 */
@@ -1561,7 +1579,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 							moveEdgeId(edgeAux.getId());
 							edgesIdList.add(edgeAux.getId());
 						}
-					}else if (edgeAux.getShapeCurve() instanceof QuadraticCurve) {
+					} else if (edgeAux.getShapeCurve() instanceof QuadraticCurve) {
 						if (edgeAux.getVStart().getId() == v.getId()) {
 							((QuadraticCurve) edgeAux.getShapeCurve()).setPIni(coords);
 						}
@@ -1596,6 +1614,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 
 	/**
 	 * This method moves the selected edge.
+	 * 
 	 * @param e the edge to move
 	 */
 	private void moveEdge(Edge e) {
@@ -1664,13 +1683,13 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 		} else if (curve == null) {
 
 			// move the start point
-			if (verticesList.contains(e.getVStart())){
+			if (verticesList.contains(e.getVStart())) {
 				Vertex start = this.moveVertex(e.getVStart());
 				verticesList.remove((Vertex) start);
 				e.setVStart(start);
 			}
 			// move the end point
-			if (verticesList.contains(e.getVEnd())){
+			if (verticesList.contains(e.getVEnd())) {
 				Vertex end = this.moveVertex(e.getVEnd());
 				verticesList.remove((Vertex) end);
 				e.setVEnd(end);
@@ -1680,8 +1699,9 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 
 	/**
 	 * This method moves the selected edge by the id.
+	 * 
 	 * @author Nassrrlh, Jale Peterson.
-     * @since 26/12/2011
+	 * @since 26/12/2011
 	 * @param id the id of the edge
 	 */
 	private void moveEdgeId(String id) {
@@ -1776,7 +1796,7 @@ public class MoveObjectsDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * Clears the initial variables. 
+	 * Clears the initial variables.
 	 */
 	private void clearAll() {
 		v1Coords = null;

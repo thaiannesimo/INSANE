@@ -61,6 +61,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to input a line. <br>
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 21 out 2008
  */
@@ -114,10 +115,11 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 	private String v2ID;
 	private IPoint3d v2Coords;
 	private Vertex v2;
-	private double x1,y1,z1,x2,y2,z2;
+	private double x1, y1, z1, x2, y2, z2;
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
@@ -184,9 +186,9 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 1 coordinate X
@@ -211,9 +213,9 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 1 coordinate Y
@@ -238,9 +240,9 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 1 coordinate Z
@@ -268,9 +270,9 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// panel vertex 2
@@ -302,9 +304,9 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 2 coordinate X
@@ -329,9 +331,9 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 2 coordinate Y
@@ -356,9 +358,9 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// label vertex 2 coordinate Z
@@ -386,9 +388,9 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// ok button
@@ -436,7 +438,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 					z1 = 0;
 					z2 = 0;
 					ac = false;
-				}catch(NullPointerException npe){
+				} catch (NullPointerException npe) {
 					x1 = 0;
 					x2 = 0;
 					y1 = 0;
@@ -448,41 +450,32 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 
 				if (ac) {
 					if (((x1 == x2) & (y1 == y2)) & (z1 == z2)) {
-						JOptionPane.showMessageDialog(
-								intFrame,
-								bundle.getString("dlgDEdError3"),
-								bundle.getString("dlgDEdError"), 2);
-					}else{
+						JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDEdError3"), bundle.getString("dlgDEdError"), 2);
+					} else {
 						boolean aux = true;
 						v1Coords = new IPoint3d(x1, y1, z1);
 						v2Coords = new IPoint3d(x2, y2, z2);
-						if (dataStructure.getPlanarSubdivision().getFaceList()
-								.size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList()
-									.getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList()
-								.removeFirst();
+						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 							}
 						} else {
-							if(dataStructure.verifyVertex(v1Coords)){
+							if (dataStructure.verifyVertex(v1Coords)) {
 								aux = false;
-								EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(
-										dataStructure);
+								EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 								opMVFS.addVertex(v1Coords);
 								v1 = dataStructure.getVerticesList().getLast();
 							}
 						}
 
 						if (aux) {
-							if(newV1RadioButton.isSelected()){
-								EulerOperatorMV opMV = new EulerOperatorMV(
-										dataStructure);
+							if (newV1RadioButton.isSelected()) {
+								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 								opMV.addVertex(v1Coords);
 								v1 = dataStructure.getVerticesList().getLast();
-							}else{
+							} else {
 								if (dataStructure.getVertex(v1ID).isCtrlVertex()) {
-									EulerOperatorMV opMV = new EulerOperatorMV(
-											dataStructure);
+									EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 									opMV.addVertex(v1Coords);
 									v1 = dataStructure.getVerticesList().getLast();
 								} else {
@@ -491,16 +484,13 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 							}
 						}
 
-
-						if(newV2RadioButton.isSelected()){
-							EulerOperatorMV opMV = new EulerOperatorMV(
-									dataStructure);
+						if (newV2RadioButton.isSelected()) {
+							EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 							opMV.addVertex(v2Coords);
 							v2 = dataStructure.getVerticesList().getLast();
-						}else{
+						} else {
 							if (dataStructure.getVertex(v2ID).isCtrlVertex()) {
-								EulerOperatorMV opMV = new EulerOperatorMV(
-										dataStructure);
+								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 								opMV.addVertex(v2Coords);
 								v2 = dataStructure.getVerticesList().getLast();
 							} else {
@@ -508,13 +498,9 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 							}
 						}
 
-
-						if (dataStructure.getPlanarSubdivision().getFaceList()
-								.size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList()
-									.getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList()
-								.removeFirst();
+						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 							}
 						}
 						EulerOperatorME opME = new EulerOperatorME(dataStructure);
@@ -525,12 +511,8 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 						clearAll();
 						repaintAll();
 					}
-				}else{
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgDEdError1")
-							+ bundle.getString("dlgDEdError2"),
-							bundle.getString("dlgDEdError"), 2);
+				} else {
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDEdError1") + bundle.getString("dlgDEdError2"), bundle.getString("dlgDEdError"), 2);
 				}
 			}
 		});
@@ -722,7 +704,7 @@ public class DrawEdgeDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * Clears the initial variables. 
+	 * Clears the initial variables.
 	 */
 	private void clearAll() {
 		v1Coords = null;

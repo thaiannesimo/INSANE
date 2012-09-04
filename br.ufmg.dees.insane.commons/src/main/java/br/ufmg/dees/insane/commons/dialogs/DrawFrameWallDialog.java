@@ -60,11 +60,11 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to create frame walls.
+ * 
  * @author Nassrrlh, Jale Peterson.
  * @since 03/03/2011
  */
-
-public class DrawFrameWallDialog extends JDialog implements ActionListener{
+public class DrawFrameWallDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
 	// labels
@@ -88,7 +88,7 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener{
 	private JButton okButton;
 	private JButton closeButton;
 
-	// panels 
+	// panels
 	private JPanel panelVertex1;
 	private JPanel panelVertex2;
 	private JPanel panelSubdivisions;
@@ -110,6 +110,7 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener{
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
@@ -183,7 +184,7 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener{
 		// panel vertex 2
 		panelVertex2 = new JPanel();
 		panelVertex2.setLayout(null);
-		panelVertex2.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFWPanelV2" ), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex2.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFWPanelV2"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertex2.setBounds(150, 5, 140, 75);
 		getContentPane().add(panelVertex2);
 
@@ -234,7 +235,7 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener{
 		fieldSubHorizontal.setText("1");
 		fieldSubHorizontal.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelSubdivisions.add(fieldSubHorizontal);
-		fieldSubHorizontal.setBounds(80, 17, 50, 25);		
+		fieldSubHorizontal.setBounds(80, 17, 50, 25);
 
 		// label subdivisions (vertical)
 		labelSubVertical = new JLabel();
@@ -258,35 +259,33 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener{
 		okButton.setBounds(35, 140, 80, 25);
 		okButton.addActionListener(new ActionListener() {
 
-			public void actionPerformed (ActionEvent event) {				
+			public void actionPerformed(ActionEvent event) {
 				double x1 = 0;
 				double y1 = 0;
 				double x2 = 0;
 				double y2 = 0;
 				coordZ = 0;
-				
+
 				if (state.isZLocked()) {
 					coordZ = state.getZ();
-				} 
+				}
 
 				try {
 					x1 = Double.parseDouble(fieldV1CoordX.getText());
 					y1 = Double.parseDouble(fieldV1CoordY.getText());
 					x2 = Double.parseDouble(fieldV2CoordX.getText());
 					y2 = Double.parseDouble(fieldV2CoordY.getText());
-				}
-				catch (NumberFormatException nfe){
+				} catch (NumberFormatException nfe) {
 					x1 = 0;
 					y1 = 0;
 					x2 = 0;
-					y2 = 0;	
+					y2 = 0;
 				}
 
 				try {
 					subHorizontal = Integer.parseInt(fieldSubHorizontal.getText());
 					subVertical = Integer.parseInt(fieldSubVertical.getText());
-				}
-				catch (NumberFormatException nfe){
+				} catch (NumberFormatException nfe) {
 					subHorizontal = 0;
 					subVertical = 0;
 				}
@@ -312,7 +311,6 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener{
 					} else {
 						v1 = dataStructure.getVertex(v1Coords);
 					}
-
 
 					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
 						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
@@ -355,7 +353,7 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener{
 		getContentPane().add(warning);
 		warning.setBounds(5, 170, 300, 25);
 
-	} //end of initComponents
+	} // end of initComponents
 
 	/**
 	 * The method disposes this dialog.
@@ -374,128 +372,128 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener{
 	 * This method creates the new frame wall.
 	 */
 	private void create() {
-		if ((v1 != null) & (v2 != null) & ( v1 != v2) & (subHorizontal > 0) & (subVertical > 0)) {
+		if ((v1 != null) & (v2 != null) & (v1 != v2) & (subHorizontal > 0) & (subVertical > 0)) {
 
-			double dx = ((v2.getCoords().getX() - v1.getCoords().getX())/subHorizontal);
-			double dy = ((v2.getCoords().getY() - v1.getCoords().getY())/subVertical);
+			double dx = ((v2.getCoords().getX() - v1.getCoords().getX()) / subHorizontal);
+			double dy = ((v2.getCoords().getY() - v1.getCoords().getY()) / subVertical);
 			double x1 = v1.getCoords().getX();
 			double y1 = v1.getCoords().getY();
 
-			for ( int i = 1; i <= subVertical; i++ ){
-				for ( int j = 1; j <= subHorizontal; j++ ){
+			for (int i = 1; i <= subVertical; i++) {
+				for (int j = 1; j <= subHorizontal; j++) {
 
-					//Creates the vertices of the rectangles of the wall. 
+					// Creates the vertices of the rectangles of the wall.
 					LinkedList<Vertex> vList = new LinkedList<Vertex>();
 					EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 					EulerOperatorME opME = new EulerOperatorME(dataStructure);
-					IPoint3d P1,P2,P3,P4;
-					Vertex A1,A2,A3,A4;
+					IPoint3d p1, p2, p3, p4;
+					Vertex a1, a2, a3, a4;
 
-					P1 = new IPoint3d (x1 + (dx)*(j-1),y1 + (dy)*(i-1), coordZ);
-					P2 = new IPoint3d (P1.getX() + dx, P1.getY() + dy, coordZ);
-					P3 = new IPoint3d (P2.getX(), P1.getY(), coordZ);
-					P4 = new IPoint3d (P1.getX(), P2.getY(), coordZ);
+					p1 = new IPoint3d(x1 + (dx) * (j - 1), y1 + (dy) * (i - 1), coordZ);
+					p2 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, coordZ);
+					p3 = new IPoint3d(p2.getX(), p1.getY(), coordZ);
+					p4 = new IPoint3d(p1.getX(), p2.getY(), coordZ);
 
-					if ((j == 1)&(i == 1)){
-						A1 = dataStructure.getVertex(P1);
-						vList.add(A1);
-						
-						opMV.addVertex(P3);
-						A3 = dataStructure.getVerticesList().getLast();
-						vList.add(A3);
-						
-						opMV.addVertex(P2);
-						A2 = dataStructure.getVerticesList().getLast();
-						vList.add(A2);
-						
-						opMV.addVertex(P4);
-						A4 = dataStructure.getVerticesList().getLast();
-						vList.add(A4);
+					if ((j == 1) & (i == 1)) {
+						a1 = dataStructure.getVertex(p1);
+						vList.add(a1);
+
+						opMV.addVertex(p3);
+						a3 = dataStructure.getVerticesList().getLast();
+						vList.add(a3);
+
+						opMV.addVertex(p2);
+						a2 = dataStructure.getVerticesList().getLast();
+						vList.add(a2);
+
+						opMV.addVertex(p4);
+						a4 = dataStructure.getVerticesList().getLast();
+						vList.add(a4);
 					}
-					
-					if ((j > 1)&(i == 1)){
-						A1 = dataStructure.getVertex(P1);
-						vList.add(A1);
-						
-						opMV.addVertex(P3);
-						A3 = dataStructure.getVerticesList().getLast();
-						vList.add(A3);
-						
-						opMV.addVertex(P2);
-						A2 = dataStructure.getVerticesList().getLast();
-						vList.add(A2);
-						
-						A4 = dataStructure.getVertex(P4);
-						vList.add(A4);
+
+					if ((j > 1) & (i == 1)) {
+						a1 = dataStructure.getVertex(p1);
+						vList.add(a1);
+
+						opMV.addVertex(p3);
+						a3 = dataStructure.getVerticesList().getLast();
+						vList.add(a3);
+
+						opMV.addVertex(p2);
+						a2 = dataStructure.getVerticesList().getLast();
+						vList.add(a2);
+
+						a4 = dataStructure.getVertex(p4);
+						vList.add(a4);
 					}
-					
-					if ((j == 1)&(i > 1)){
-						A1 = dataStructure.getVertex(P1);
-						vList.add(A1);
-						
-						A3 = dataStructure.getVertex(P3);
-						vList.add(A3);
-						
-						opMV.addVertex(P2);
-						A2 = dataStructure.getVerticesList().getLast();
-						vList.add(A2);
-						
-						opMV.addVertex(P4);
-						A4 = dataStructure.getVerticesList().getLast();
-						vList.add(A4);
+
+					if ((j == 1) & (i > 1)) {
+						a1 = dataStructure.getVertex(p1);
+						vList.add(a1);
+
+						a3 = dataStructure.getVertex(p3);
+						vList.add(a3);
+
+						opMV.addVertex(p2);
+						a2 = dataStructure.getVerticesList().getLast();
+						vList.add(a2);
+
+						opMV.addVertex(p4);
+						a4 = dataStructure.getVerticesList().getLast();
+						vList.add(a4);
 					}
-					
-					if ((j > 1)&(i > 1)){
-						A1 = dataStructure.getVertex(P1);
-						vList.add(A1);
-						
-						A3 = dataStructure.getVertex(P3);
-						vList.add(A3);
-						
-						if ((j == subHorizontal)&(i == subVertical)){
-							A2 = dataStructure.getVertex(P2);
-							vList.add(A2);
-						} else{
-							opMV.addVertex(P2);
-							A2 = dataStructure.getVerticesList().getLast();
-							vList.add(A2);
+
+					if ((j > 1) & (i > 1)) {
+						a1 = dataStructure.getVertex(p1);
+						vList.add(a1);
+
+						a3 = dataStructure.getVertex(p3);
+						vList.add(a3);
+
+						if ((j == subHorizontal) & (i == subVertical)) {
+							a2 = dataStructure.getVertex(p2);
+							vList.add(a2);
+						} else {
+							opMV.addVertex(p2);
+							a2 = dataStructure.getVerticesList().getLast();
+							vList.add(a2);
 						}
-						
-						A4 = dataStructure.getVertex(P4);
-						vList.add(A4);
+
+						a4 = dataStructure.getVertex(p4);
+						vList.add(a4);
 					}
 
-					//Create the edges of the rectangles
-					if ((j == 1)&(i == 1)){
+					// Create the edges of the rectangles
+					if ((j == 1) & (i == 1)) {
 						opME.addEdge(vList.get(0), vList.get(1));
-												
+
 						opME.addEdge(vList.get(1), vList.get(2));
-												
+
 						opME.addEdge(vList.get(2), vList.get(3));
-						
+
 						opME.addEdge(vList.get(3), vList.get(0));
 					}
-					
-					if((j > 1)&(i == 1)){
+
+					if ((j > 1) & (i == 1)) {
 						opME.addEdge(vList.get(0), vList.get(1));
-						
+
 						opME.addEdge(vList.get(1), vList.get(2));
-						
+
 						opME.addEdge(vList.get(2), vList.get(3));
 					}
-					
-					if((j == 1)&(i > 1)){
+
+					if ((j == 1) & (i > 1)) {
 						opME.addEdge(vList.get(1), vList.get(2));
-						
+
 						opME.addEdge(vList.get(2), vList.get(3));
-						
+
 						opME.addEdge(vList.get(3), vList.get(0));
 					}
-					
-					if((j > 1)&(i > 1)){
+
+					if ((j > 1) & (i > 1)) {
 						opME.addEdge(vList.get(1), vList.get(2));
-						
-						opME.addEdge(vList.get(2), vList.get(3));								
+
+						opME.addEdge(vList.get(2), vList.get(3));
 					}
 
 				}
@@ -505,8 +503,6 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener{
 			da.display();
 		}
 	}
-
-
 
 	/**
 	 * Clears and repaints all fields.
@@ -535,7 +531,7 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener{
 	}
 
 	/**
-	 * Clears the initial variables. 
+	 * Clears the initial variables.
 	 */
 	private void clearAll() {
 		v1Coords = null;
@@ -545,6 +541,5 @@ public class DrawFrameWallDialog extends JDialog implements ActionListener{
 
 	}
 
-} //end of this class
-
+} // end of this class
 

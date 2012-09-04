@@ -283,6 +283,7 @@ public class INotePad extends JFrame implements ActionListener {
 				folder = (file + "").substring(0, x);
 				title = (file + "").substring(x + 1);
 				this.setTitle(title + " - INotePad");
+				in.close();
 			} catch (IOException erro) {
 				JOptionPane.showMessageDialog(null, erro, "An error has occurred!", JOptionPane.ERROR_MESSAGE);
 			}

@@ -32,44 +32,46 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 
 /**
  * This class represents the cancel command for JOGL.
- * @author Ferreira, Reginaldo & Pitangueira, Roque & Vilela, Carlos Henrique Belem
+ * 
+ * @author Ferreira, Reginaldo & Pitangueira, Roque & Vilela, Carlos Henrique
+ *         Belem
  * @since March 2007
  * @version 29/12/2008
  */
 public class CancelCommandJOGL implements Command {
-	
-	private InternalInterface	intFrame;
-	private ControllerJOGL		controller;
-	private DrawingAreaJOGL		da;
-    
-    /**
-     *  Cancel all commands and sets the cursor to the selection mode.
-     *  @param parent The parent InternalInterface
-     */
-    public CancelCommandJOGL(InternalInterface parent) {
-    	this.intFrame = parent;
+
+	private InternalInterface intFrame;
+	private ControllerJOGL controller;
+	private DrawingAreaJOGL da;
+
+	/**
+	 * Cancel all commands and sets the cursor to the selection mode.
+	 * 
+	 * @param parent The parent InternalInterface
+	 */
+	public CancelCommandJOGL(InternalInterface parent) {
+		this.intFrame = parent;
 		this.controller = (ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-    }
-    
-    /** {@inheritDoc} */
-    public void execute() {
-        controller.deSelectAll();
+	}
+
+	/** {@inheritDoc} */
+	public void execute() {
+		controller.deSelectAll();
 		da.removeAllCommands();
-    	controller.compose();
-    	da.recompose();
+		controller.compose();
+		da.recompose();
 		da.display();
 		da.setWheelCommand(new ZoomWheelCommand(intFrame));
-		da.setMouseWheelDraggedCmd(new MoveMouseCommand(intFrame) );
-    	da.setCursor();
+		da.setMouseWheelDraggedCmd(new MoveMouseCommand(intFrame));
+		da.setCursor();
 	}
-	
-	/** Impossible to redo - Not implemented. */
-    public void redo() {
-    }
-    
-	/** Impossible to undo - Not implemented. */
-    public void undo() {
-    }
-}
 
+	/** Impossible to redo - Not implemented. */
+	public void redo() {
+	}
+
+	/** Impossible to undo - Not implemented. */
+	public void undo() {
+	}
+}

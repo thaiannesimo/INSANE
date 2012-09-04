@@ -120,23 +120,17 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
 	/**
 	 * The Constructor method for this class.
 	 * 
-	 * @param parent
-	 *            the parent
-	 * @param modal
-	 *            the modal
+	 * @param parent the parent
+	 * @param modal the modal
 	 */
 	public DrawSpaceFrameDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView())
-				.getControllerJOGL();
+		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView())
-				.getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		this.bundle = ResourceBundle.getBundle(
-				"br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame
-				.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -145,11 +139,7 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
 	 * 
 	 */
 	public void initComponents() {
-		Image ico = Toolkit
-				.getDefaultToolkit()
-				.getImage(
-						ClassLoader
-						.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
 		Dimension dim = new Dimension(410, 190);
@@ -168,10 +158,7 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
 		// panel vertex
 		panelVertex = new JPanel();
 		panelVertex.setLayout(null);
-		panelVertex.setBorder(BorderFactory.createTitledBorder(null,
-				bundle.getString("dlgDPFVertex"),
-				TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDPFVertex"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertex.setBounds(5, 5, 150, 100);
 		getContentPane().add(panelVertex);
 
@@ -223,10 +210,7 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
 		// panel distances
 		panelDistances = new JPanel();
 		panelDistances.setLayout(null);
-		panelDistances.setBorder(BorderFactory.createTitledBorder(null,
-				bundle.getString("dlgPFPanelDist"),
-				TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelDistances.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgPFPanelDist"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelDistances.setBounds(160, 5, 245, 50);
 		getContentPane().add(panelDistances);
 
@@ -275,10 +259,7 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
 		// panel subdivisions
 		panelSubdivisions = new JPanel();
 		panelSubdivisions.setLayout(null);
-		panelSubdivisions.setBorder(BorderFactory.createTitledBorder(null,
-				bundle.getString("dlgSFSub"),
-				TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelSubdivisions.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSFSub"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelSubdivisions.setBounds(160, 55, 245, 50);
 		getContentPane().add(panelSubdivisions);
 
@@ -361,8 +342,7 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
 				}
 
 				try {
-					subHorizontal = Integer.parseInt(fieldSubHorizontal
-							.getText());
+					subHorizontal = Integer.parseInt(fieldSubHorizontal.getText());
 					subVertical = Integer.parseInt(fieldSubVertical.getText());
 					subZ = Integer.parseInt(fieldSubZ.getText());
 				} catch (NumberFormatException nfe) {
@@ -371,51 +351,39 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
 					subZ = 0;
 				}
 
-				if ((vCoords != null) & (dx > 0) & (dy > 0) & (dz > 0)
-						& (subZ > 0) & (subHorizontal > 0) & (subVertical > 0)) {
-					dataStructure.getPlanarSubdivision().getVertexList()
-					.clear();
-					dataStructure.getPlanarSubdivision().getEdgeList()
-					.clear();
-					dataStructure.getPlanarSubdivision().getFaceList()
-					.clear();
-					
+				if ((vCoords != null) & (dx > 0) & (dy > 0) & (dz > 0) & (subZ > 0) & (subHorizontal > 0) & (subVertical > 0)) {
+					dataStructure.getPlanarSubdivision().getVertexList().clear();
+					dataStructure.getPlanarSubdivision().getEdgeList().clear();
+					dataStructure.getPlanarSubdivision().getFaceList().clear();
+
 					controller.getSelectedVerticesList().clear();
 					controller.getSelectedEdgesList().clear();
 					controller.getSelectedFacesList().clear();
-					
+
 					dataStructure.getPlanarSubdivision().setMaxNumOfVertices(0);
 					dataStructure.getPlanarSubdivision().setMaxNumOfEdges(0);
 					dataStructure.getPlanarSubdivision().setMaxNumOfFaces(0);
 
-					if (dataStructure.getPlanarSubdivision().getFaceList()
-							.size() != 0) {
-						if ((dataStructure.getPlanarSubdivision().getFaceList()
-								.getFirst().getId()) == null) {
-							dataStructure.getPlanarSubdivision().getFaceList()
-							.removeFirst();
+					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+							dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 						}
 					} else {
-						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(
-								dataStructure);
+						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 						opMVFS.addVertex(vCoords);
 					}
 
 					if (dataStructure.verifyVertex(vCoords)) {
-						EulerOperatorMV opMV = new EulerOperatorMV(
-								dataStructure);
+						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 						opMV.addVertex(vCoords);
 						v = dataStructure.getVerticesList().getLast();
 					} else {
 						v = dataStructure.getVertex(vCoords);
 					}
 
-					if (dataStructure.getPlanarSubdivision().getFaceList()
-							.size() != 0) {
-						if ((dataStructure.getPlanarSubdivision().getFaceList()
-								.getFirst().getId()) == null) {
-							dataStructure.getPlanarSubdivision().getFaceList()
-							.removeFirst();
+					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+							dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 						}
 					}
 
@@ -423,12 +391,7 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
 					clearAll();
 					repaintAll();
 				} else {
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgPFError1")
-							+ bundle.getString("dlgPFError2")
-							+ bundle.getString("dlgPFError3"),
-							bundle.getString("dlgPFError"), 2);
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgPFError1") + bundle.getString("dlgPFError2") + bundle.getString("dlgPFError3"), bundle.getString("dlgPFError"), 2);
 				}
 
 			}
@@ -475,262 +438,260 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
 	 * This method creates the new frame wall.
 	 */
 	private void create() {
-		if ((v != null) & (dx > 0) & (subVertical > 0) & (dy > 0)
-				& (subHorizontal > 0)) {
+		if ((v != null) & (dx > 0) & (subVertical > 0) & (dy > 0) & (subHorizontal > 0)) {
 
-			for(int k = 1; k <= subZ; k++){
+			for (int k = 1; k <= subZ; k++) {
 				for (int i = 1; i <= subVertical; i++) {
 					for (int j = 1; j <= subHorizontal; j++) {
-
 
 						// Creates the vertices of the rectangles
 						LinkedList<Vertex> vList = new LinkedList<Vertex>();
 						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 						EulerOperatorME opME = new EulerOperatorME(dataStructure);
-						IPoint3d P1, P2, P3, P4, P5, P6, P7, P8;
-						Vertex A1, A2, A3, A4, A5, A6, A7, A8;
+						IPoint3d p1, p2, p3, p4, p5, p6, p7, p8;
+						Vertex a1, a2, a3, a4, a5, a6, a7, a8;
 
-						P1 = new IPoint3d(x + (dx) * (j - 1), y + (dy) * (i - 1), z + (dz) * (k - 1));
-						P2 = new IPoint3d(P1.getX() + dx, P1.getY() + dy, z + (dz) * (k - 1));
-						P3 = new IPoint3d(P2.getX(), P1.getY(), z + (dz) * (k - 1));
-						P4 = new IPoint3d(P1.getX(), P2.getY(), z + (dz) * (k - 1));
+						p1 = new IPoint3d(x + (dx) * (j - 1), y + (dy) * (i - 1), z + (dz) * (k - 1));
+						p2 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, z + (dz) * (k - 1));
+						p3 = new IPoint3d(p2.getX(), p1.getY(), z + (dz) * (k - 1));
+						p4 = new IPoint3d(p1.getX(), p2.getY(), z + (dz) * (k - 1));
 
-						P5 = new IPoint3d(x + (dx) * (j - 1), y + (dy) * (i - 1), z + (dz) * (k));
-						P6 = new IPoint3d(P1.getX() + dx, P1.getY() + dy, z + (dz) * (k));
-						P7 = new IPoint3d(P2.getX(), P1.getY(), z + (dz) * (k));
-						P8 = new IPoint3d(P1.getX(), P2.getY(), z + (dz) * (k));
+						p5 = new IPoint3d(x + (dx) * (j - 1), y + (dy) * (i - 1), z + (dz) * (k));
+						p6 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, z + (dz) * (k));
+						p7 = new IPoint3d(p2.getX(), p1.getY(), z + (dz) * (k));
+						p8 = new IPoint3d(p1.getX(), p2.getY(), z + (dz) * (k));
 
 						if ((j == 1) & (i == 1) & (k == 1)) {
 							vList.add(v);
 
-							opMV.addVertex(P3);
-							A3 = dataStructure.getVerticesList().getLast();
-							vList.add(A3);
+							opMV.addVertex(p3);
+							a3 = dataStructure.getVerticesList().getLast();
+							vList.add(a3);
 
-							opMV.addVertex(P2);
-							A2 = dataStructure.getVerticesList().getLast();
-							vList.add(A2);
+							opMV.addVertex(p2);
+							a2 = dataStructure.getVerticesList().getLast();
+							vList.add(a2);
 
-							opMV.addVertex(P4);
-							A4 = dataStructure.getVerticesList().getLast();
-							vList.add(A4);
+							opMV.addVertex(p4);
+							a4 = dataStructure.getVerticesList().getLast();
+							vList.add(a4);
 
-							opMV.addVertex(P5);
-							A5 = dataStructure.getVerticesList().getLast();
-							vList.add(A5);
+							opMV.addVertex(p5);
+							a5 = dataStructure.getVerticesList().getLast();
+							vList.add(a5);
 
-							opMV.addVertex(P7);
-							A7 = dataStructure.getVerticesList().getLast();
-							vList.add(A7);
+							opMV.addVertex(p7);
+							a7 = dataStructure.getVerticesList().getLast();
+							vList.add(a7);
 
-							opMV.addVertex(P6);
-							A6 = dataStructure.getVerticesList().getLast();
-							vList.add(A6);
+							opMV.addVertex(p6);
+							a6 = dataStructure.getVerticesList().getLast();
+							vList.add(a6);
 
-							opMV.addVertex(P8);
-							A8 = dataStructure.getVerticesList().getLast();
-							vList.add(A8);
+							opMV.addVertex(p8);
+							a8 = dataStructure.getVerticesList().getLast();
+							vList.add(a8);
 						}
 
 						if ((j > 1) & (i == 1) & (k == 1)) {
-							A1 = dataStructure.getVertex(P1);
-							vList.add(A1);
+							a1 = dataStructure.getVertex(p1);
+							vList.add(a1);
 
-							opMV.addVertex(P3);
-							A3 = dataStructure.getVerticesList().getLast();
-							vList.add(A3);
+							opMV.addVertex(p3);
+							a3 = dataStructure.getVerticesList().getLast();
+							vList.add(a3);
 
-							opMV.addVertex(P2);
-							A2 = dataStructure.getVerticesList().getLast();
-							vList.add(A2);
+							opMV.addVertex(p2);
+							a2 = dataStructure.getVerticesList().getLast();
+							vList.add(a2);
 
-							A4 = dataStructure.getVertex(P4);
-							vList.add(A4);
+							a4 = dataStructure.getVertex(p4);
+							vList.add(a4);
 
-							A5 = dataStructure.getVertex(P5);
-							vList.add(A5);
+							a5 = dataStructure.getVertex(p5);
+							vList.add(a5);
 
-							opMV.addVertex(P7);
-							A7 = dataStructure.getVerticesList().getLast();
-							vList.add(A7);
+							opMV.addVertex(p7);
+							a7 = dataStructure.getVerticesList().getLast();
+							vList.add(a7);
 
-							opMV.addVertex(P6);
-							A6 = dataStructure.getVerticesList().getLast();
-							vList.add(A6);
+							opMV.addVertex(p6);
+							a6 = dataStructure.getVerticesList().getLast();
+							vList.add(a6);
 
-							A8 = dataStructure.getVertex(P8);
-							vList.add(A8);
+							a8 = dataStructure.getVertex(p8);
+							vList.add(a8);
 						}
 
 						if ((j == 1) & (i > 1) & (k == 1)) {
-							A1 = dataStructure.getVertex(P1);
-							vList.add(A1);
+							a1 = dataStructure.getVertex(p1);
+							vList.add(a1);
 
-							A3 = dataStructure.getVertex(P3);
-							vList.add(A3);
+							a3 = dataStructure.getVertex(p3);
+							vList.add(a3);
 
-							opMV.addVertex(P2);
-							A2 = dataStructure.getVerticesList().getLast();
-							vList.add(A2);
+							opMV.addVertex(p2);
+							a2 = dataStructure.getVerticesList().getLast();
+							vList.add(a2);
 
-							opMV.addVertex(P4);
-							A4 = dataStructure.getVerticesList().getLast();
-							vList.add(A4);
-							
-							A5 = dataStructure.getVertex(P5);
-							vList.add(A5);
+							opMV.addVertex(p4);
+							a4 = dataStructure.getVerticesList().getLast();
+							vList.add(a4);
 
-							A7 = dataStructure.getVertex(P7);
-							vList.add(A7);
+							a5 = dataStructure.getVertex(p5);
+							vList.add(a5);
 
-							opMV.addVertex(P6);
-							A6 = dataStructure.getVerticesList().getLast();
-							vList.add(A6);
+							a7 = dataStructure.getVertex(p7);
+							vList.add(a7);
 
-							opMV.addVertex(P8);
-							A8 = dataStructure.getVerticesList().getLast();
-							vList.add(A8);
+							opMV.addVertex(p6);
+							a6 = dataStructure.getVerticesList().getLast();
+							vList.add(a6);
+
+							opMV.addVertex(p8);
+							a8 = dataStructure.getVerticesList().getLast();
+							vList.add(a8);
 						}
 
 						if ((j > 1) & (i > 1) & (k == 1)) {
-							A1 = dataStructure.getVertex(P1);
-							vList.add(A1);
+							a1 = dataStructure.getVertex(p1);
+							vList.add(a1);
 
-							A3 = dataStructure.getVertex(P3);
-							vList.add(A3);
+							a3 = dataStructure.getVertex(p3);
+							vList.add(a3);
 
-							opMV.addVertex(P2);
-							A2 = dataStructure.getVerticesList().getLast();
-							vList.add(A2);
+							opMV.addVertex(p2);
+							a2 = dataStructure.getVerticesList().getLast();
+							vList.add(a2);
 
-							A4 = dataStructure.getVertex(P4);
-							vList.add(A4);
-							
-							A5 = dataStructure.getVertex(P5);
-							vList.add(A5);
+							a4 = dataStructure.getVertex(p4);
+							vList.add(a4);
 
-							A7 = dataStructure.getVertex(P7);
-							vList.add(A7);
+							a5 = dataStructure.getVertex(p5);
+							vList.add(a5);
 
-							opMV.addVertex(P6);
-							A6 = dataStructure.getVerticesList().getLast();
-							vList.add(A6);
+							a7 = dataStructure.getVertex(p7);
+							vList.add(a7);
 
-							A8 = dataStructure.getVertex(P8);
-							vList.add(A8);
+							opMV.addVertex(p6);
+							a6 = dataStructure.getVerticesList().getLast();
+							vList.add(a6);
+
+							a8 = dataStructure.getVertex(p8);
+							vList.add(a8);
 						}
-						
+
 						if ((j == 1) & (i == 1) & (k > 1)) {
-							A1 = dataStructure.getVertex(P1);
-							vList.add(A1);
+							a1 = dataStructure.getVertex(p1);
+							vList.add(a1);
 
-							A3 = dataStructure.getVertex(P3);
-							vList.add(A3);
+							a3 = dataStructure.getVertex(p3);
+							vList.add(a3);
 
-							A2 = dataStructure.getVertex(P2);
-							vList.add(A2);
+							a2 = dataStructure.getVertex(p2);
+							vList.add(a2);
 
-							A4 = dataStructure.getVertex(P4);
-							vList.add(A4);
-							
-							opMV.addVertex(P5);
-							A5 = dataStructure.getVerticesList().getLast();
-							vList.add(A5);
+							a4 = dataStructure.getVertex(p4);
+							vList.add(a4);
 
-							opMV.addVertex(P7);
-							A7 = dataStructure.getVerticesList().getLast();
-							vList.add(A7);
+							opMV.addVertex(p5);
+							a5 = dataStructure.getVerticesList().getLast();
+							vList.add(a5);
 
-							opMV.addVertex(P6);
-							A6 = dataStructure.getVerticesList().getLast();
-							vList.add(A6);
+							opMV.addVertex(p7);
+							a7 = dataStructure.getVerticesList().getLast();
+							vList.add(a7);
 
-							opMV.addVertex(P8);
-							A8 = dataStructure.getVerticesList().getLast();
-							vList.add(A8);
+							opMV.addVertex(p6);
+							a6 = dataStructure.getVerticesList().getLast();
+							vList.add(a6);
+
+							opMV.addVertex(p8);
+							a8 = dataStructure.getVerticesList().getLast();
+							vList.add(a8);
 						}
-						
+
 						if ((j > 1) & (i == 1) & (k > 1)) {
-							A1 = dataStructure.getVertex(P1);
-							vList.add(A1);
+							a1 = dataStructure.getVertex(p1);
+							vList.add(a1);
 
-							A3 = dataStructure.getVertex(P3);
-							vList.add(A3);
+							a3 = dataStructure.getVertex(p3);
+							vList.add(a3);
 
-							A2 = dataStructure.getVertex(P2);
-							vList.add(A2);
+							a2 = dataStructure.getVertex(p2);
+							vList.add(a2);
 
-							A4 = dataStructure.getVertex(P4);
-							vList.add(A4);
-							
-							A5 = dataStructure.getVertex(P5);
-							vList.add(A5);
+							a4 = dataStructure.getVertex(p4);
+							vList.add(a4);
 
-							opMV.addVertex(P7);
-							A7 = dataStructure.getVerticesList().getLast();
-							vList.add(A7);
+							a5 = dataStructure.getVertex(p5);
+							vList.add(a5);
 
-							opMV.addVertex(P6);
-							A6 = dataStructure.getVerticesList().getLast();
-							vList.add(A6);
+							opMV.addVertex(p7);
+							a7 = dataStructure.getVerticesList().getLast();
+							vList.add(a7);
 
-							A8 = dataStructure.getVertex(P8);
-							vList.add(A8);
+							opMV.addVertex(p6);
+							a6 = dataStructure.getVerticesList().getLast();
+							vList.add(a6);
+
+							a8 = dataStructure.getVertex(p8);
+							vList.add(a8);
 						}
-						
+
 						if ((j == 1) & (i > 1) & (k > 1)) {
-							A1 = dataStructure.getVertex(P1);
-							vList.add(A1);
+							a1 = dataStructure.getVertex(p1);
+							vList.add(a1);
 
-							A3 = dataStructure.getVertex(P3);
-							vList.add(A3);
+							a3 = dataStructure.getVertex(p3);
+							vList.add(a3);
 
-							A2 = dataStructure.getVertex(P2);
-							vList.add(A2);
+							a2 = dataStructure.getVertex(p2);
+							vList.add(a2);
 
-							A4 = dataStructure.getVertex(P4);
-							vList.add(A4);
-							
-							A5 = dataStructure.getVertex(P5);
-							vList.add(A5);
+							a4 = dataStructure.getVertex(p4);
+							vList.add(a4);
 
-							A7 = dataStructure.getVertex(P7);
-							vList.add(A7);
+							a5 = dataStructure.getVertex(p5);
+							vList.add(a5);
 
-							opMV.addVertex(P6);
-							A6 = dataStructure.getVerticesList().getLast();
-							vList.add(A6);
+							a7 = dataStructure.getVertex(p7);
+							vList.add(a7);
 
-							opMV.addVertex(P8);
-							A8 = dataStructure.getVerticesList().getLast();
-							vList.add(A8);
+							opMV.addVertex(p6);
+							a6 = dataStructure.getVerticesList().getLast();
+							vList.add(a6);
+
+							opMV.addVertex(p8);
+							a8 = dataStructure.getVerticesList().getLast();
+							vList.add(a8);
 						}
-						
+
 						if ((j > 1) & (i > 1) & (k > 1)) {
-							A1 = dataStructure.getVertex(P1);
-							vList.add(A1);
+							a1 = dataStructure.getVertex(p1);
+							vList.add(a1);
 
-							A3 = dataStructure.getVertex(P3);
-							vList.add(A3);
+							a3 = dataStructure.getVertex(p3);
+							vList.add(a3);
 
-							A2 = dataStructure.getVertex(P2);
-							vList.add(A2);
+							a2 = dataStructure.getVertex(p2);
+							vList.add(a2);
 
-							A4 = dataStructure.getVertex(P4);
-							vList.add(A4);
-							
-							A5 = dataStructure.getVertex(P5);
-							vList.add(A5);
+							a4 = dataStructure.getVertex(p4);
+							vList.add(a4);
 
-							A7 = dataStructure.getVertex(P7);
-							vList.add(A7);
+							a5 = dataStructure.getVertex(p5);
+							vList.add(a5);
 
-							opMV.addVertex(P6);
-							A6 = dataStructure.getVerticesList().getLast();
-							vList.add(A6);
+							a7 = dataStructure.getVertex(p7);
+							vList.add(a7);
 
-							A8 = dataStructure.getVertex(P8);
-							vList.add(A8);
+							opMV.addVertex(p6);
+							a6 = dataStructure.getVerticesList().getLast();
+							vList.add(a6);
+
+							a8 = dataStructure.getVertex(p8);
+							vList.add(a8);
 						}
 
 						// Create the edges of the rectangles
@@ -771,7 +732,7 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
 							opME.addEdge(vList.get(7), vList.get(6));
 							opME.addEdge(vList.get(6), vList.get(5));
 						}
-						
+
 						if ((j == 1) & (i == 1) & (k > 1)) {
 							opME.addEdge(vList.get(3), vList.get(7));
 							opME.addEdge(vList.get(2), vList.get(6));
@@ -779,13 +740,13 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
 							opME.addEdge(vList.get(7), vList.get(6));
 							opME.addEdge(vList.get(6), vList.get(5));
 						}
-						
+
 						if ((j > 1) & (i == 1) & (k > 1)) {
 							opME.addEdge(vList.get(2), vList.get(6));
 							opME.addEdge(vList.get(7), vList.get(6));
 							opME.addEdge(vList.get(6), vList.get(5));
 						}
-						
+
 						if ((j == 1) & (i > 1) & (k > 1)) {
 							opME.addEdge(vList.get(3), vList.get(7));
 							opME.addEdge(vList.get(2), vList.get(6));
@@ -793,7 +754,7 @@ public class DrawSpaceFrameDialog extends JDialog implements ActionListener {
 							opME.addEdge(vList.get(7), vList.get(6));
 							opME.addEdge(vList.get(6), vList.get(5));
 						}
-						
+
 						if ((j > 1) & (i > 1) & (k > 1)) {
 							opME.addEdge(vList.get(2), vList.get(6));
 							opME.addEdge(vList.get(7), vList.get(6));

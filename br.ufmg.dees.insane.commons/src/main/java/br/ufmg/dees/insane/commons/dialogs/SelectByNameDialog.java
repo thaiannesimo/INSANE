@@ -62,6 +62,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A dialog to select objects by their names.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 19 fev 2009
  */
@@ -118,6 +119,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 * @param hasFaces a boolean indicating whether the model has faces or not
@@ -212,7 +214,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				} else if (objects.get(i) instanceof Face) {
 					labelListObjects[i] = "Face " + ((Face) objects.get(i)).getId();
 				}
-			}	
+			}
 		} else {
 			labelListObjects = new String[1];
 			labelListObjects[0] = bundle.getString("dlgNull");
@@ -270,7 +272,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				} else if (selected.get(i) instanceof Face) {
 					labelListSelected[i] = "Face " + ((Face) selected.get(i)).getId();
 				}
-			}	
+			}
 		} else {
 			labelListSelected = new String[1];
 			labelListSelected[0] = bundle.getString("dlgNull");
@@ -299,14 +301,18 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				if (!checkVertices.isSelected()) {
 					checkVCtrlPts.setSelected(false);
 					checkVCtrlPts.setEnabled(false);
-					while (contains(objects, 1) || contains(selected, 1)) { // repeat while contains vertices
+					while (contains(objects, 1) || contains(selected, 1)) { // repeat
+																			// while
+																			// contains
+																			// vertices
 						hideVertices();
 					}
 					updateLists();
 				} else {
 					checkVCtrlPts.setSelected(true);
 					checkVCtrlPts.setEnabled(true);
-					while (contains(removed, 1)) { // repeat while contains vertices
+					while (contains(removed, 1)) { // repeat while contains
+													// vertices
 						showVertices();
 					}
 					updateLists();
@@ -323,12 +329,17 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkVCtrlPts.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (!checkVCtrlPts.isSelected()) {
-					while (contains(objects, 2) || contains(selected, 2)) { // repeat while contains control points
+					while (contains(objects, 2) || contains(selected, 2)) { // repeat
+																			// while
+																			// contains
+																			// control
+																			// points
 						hideCtrlPts();
 					}
 					updateLists();
 				} else {
-					while (contains(removed, 2)) { // repeat while contains control points
+					while (contains(removed, 2)) { // repeat while contains
+													// control points
 						showCtrlPts();
 					}
 					updateLists();
@@ -355,7 +366,10 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 					checkEQuads.setEnabled(false);
 					checkECubics.setSelected(false);
 					checkECubics.setEnabled(false);
-					while (contains(objects, 3) || contains(selected, 3)) { // repeat while contains edges
+					while (contains(objects, 3) || contains(selected, 3)) { // repeat
+																			// while
+																			// contains
+																			// edges
 						hideEdges();
 					}
 					updateLists();
@@ -370,8 +384,9 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 					checkEQuads.setEnabled(true);
 					checkECubics.setSelected(true);
 					checkECubics.setEnabled(true);
-					while (contains(removed, 3)) { // repeat while contains edges
-						showEdges();						
+					while (contains(removed, 3)) { // repeat while contains
+													// edges
+						showEdges();
 					}
 					updateLists();
 				}
@@ -387,13 +402,18 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkEStraights.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (!checkEStraights.isSelected()) {
-					while (contains(objects, 4) || contains(selected, 4)) { // repeat while contains straight lines
-						hideStraights();						
+					while (contains(objects, 4) || contains(selected, 4)) { // repeat
+																			// while
+																			// contains
+																			// straight
+																			// lines
+						hideStraights();
 					}
 					updateLists();
 				} else {
-					while (contains(removed, 4)) { // repeat while contains straight lines
-						showStraights();						
+					while (contains(removed, 4)) { // repeat while contains
+													// straight lines
+						showStraights();
 					}
 					updateLists();
 				}
@@ -409,13 +429,17 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkECircles.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (!checkECircles.isSelected()) {
-					while (contains(objects, 5) || contains(selected, 5)) { // repeat while contains circles
+					while (contains(objects, 5) || contains(selected, 5)) { // repeat
+																			// while
+																			// contains
+																			// circles
 						hideCircles();
 					}
 					updateLists();
 				} else {
-					while (contains(removed, 5)) { // repeat while contains circles
-						showCircles();						
+					while (contains(removed, 5)) { // repeat while contains
+													// circles
+						showCircles();
 					}
 					updateLists();
 				}
@@ -431,13 +455,17 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkEArcs.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (!checkEArcs.isSelected()) {
-					while (contains(objects, 6) || contains(selected, 6)) { // repeat while contains arcs
+					while (contains(objects, 6) || contains(selected, 6)) { // repeat
+																			// while
+																			// contains
+																			// arcs
 						hideArcs();
 					}
 					updateLists();
 				} else {
-					while (contains(removed, 6)) { // repeat while contains control points
-						showArcs();						
+					while (contains(removed, 6)) { // repeat while contains
+													// control points
+						showArcs();
 					}
 					updateLists();
 				}
@@ -453,13 +481,18 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkEQuads.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (!checkEQuads.isSelected()) {
-					while (contains(objects, 7) || contains(selected, 7)) { // repeat while contains quadratic curves
-						hideQuads();	
+					while (contains(objects, 7) || contains(selected, 7)) { // repeat
+																			// while
+																			// contains
+																			// quadratic
+																			// curves
+						hideQuads();
 					}
 					updateLists();
 				} else {
-					while (contains(removed, 7)) { // repeat while contains quadratic curves
-						showQuads();						
+					while (contains(removed, 7)) { // repeat while contains
+													// quadratic curves
+						showQuads();
 					}
 					updateLists();
 				}
@@ -475,13 +508,18 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkECubics.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (!checkECubics.isSelected()) {
-					while (contains(objects, 8) || contains(selected, 8)) { // repeat while contains cubic curves
-						hideCubics();						
+					while (contains(objects, 8) || contains(selected, 8)) { // repeat
+																			// while
+																			// contains
+																			// cubic
+																			// curves
+						hideCubics();
 					}
 					updateLists();
 				} else {
-					while (contains(removed, 8)) { // repeat while contains cubic curves
-						showCubics();						
+					while (contains(removed, 8)) { // repeat while contains
+													// cubic curves
+						showCubics();
 					}
 					updateLists();
 				}
@@ -501,8 +539,11 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 					checkFCompletes.setEnabled(false);
 					checkFWithHoles.setSelected(false);
 					checkFWithHoles.setEnabled(false);
-					while (contains(objects, 9) || contains(selected, 9)) { // repeat while contains faces
-						hideFaces();	
+					while (contains(objects, 9) || contains(selected, 9)) { // repeat
+																			// while
+																			// contains
+																			// faces
+						hideFaces();
 					}
 					updateLists();
 				} else {
@@ -510,8 +551,9 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 					checkFCompletes.setEnabled(true);
 					checkFWithHoles.setSelected(true);
 					checkFWithHoles.setEnabled(true);
-					while (contains(removed, 9)) { // repeat while contains faces
-						showFaces();						
+					while (contains(removed, 9)) { // repeat while contains
+													// faces
+						showFaces();
 					}
 					updateLists();
 				}
@@ -527,13 +569,19 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkFCompletes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (!checkFCompletes.isSelected()) {
-					while (contains(objects, 10) || contains(selected, 10)) { // repeat while contains faces without holes
+					while (contains(objects, 10) || contains(selected, 10)) { // repeat
+																				// while
+																				// contains
+																				// faces
+																				// without
+																				// holes
 						hideFCompletes();
 					}
 					updateLists();
 				} else {
-					while (contains(removed, 10)) { // repeat while contains faces without holes
-						showFCompletes();						
+					while (contains(removed, 10)) { // repeat while contains
+													// faces without holes
+						showFCompletes();
 					}
 					updateLists();
 				}
@@ -549,13 +597,19 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkFWithHoles.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (!checkFWithHoles.isSelected()) {
-					while (contains(objects, 11) || contains(selected, 11)) { // repeat while contains faces with holes
+					while (contains(objects, 11) || contains(selected, 11)) { // repeat
+																				// while
+																				// contains
+																				// faces
+																				// with
+																				// holes
 						hideFWithHoles();
 					}
 					updateLists();
 				} else {
-					while (contains(removed, 11)) { // repeat while contains faces with holes
-						showFWithHoles();	
+					while (contains(removed, 11)) { // repeat while contains
+													// faces with holes
+						showFWithHoles();
 					}
 					updateLists();
 				}
@@ -650,7 +704,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				} else if (objects.get(i) instanceof Face) {
 					labelListObjects[i] = "Face " + ((Face) objects.get(i)).getId();
 				}
-			}	
+			}
 		} else {
 			labelListObjects = new String[1];
 			labelListObjects[0] = bundle.getString("dlgNull");
@@ -708,7 +762,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				} else if (selected.get(i) instanceof Face) {
 					labelListSelected[i] = "Face " + ((Face) selected.get(i)).getId();
 				}
-			}	
+			}
 		} else {
 			labelListSelected = new String[1];
 			labelListSelected[0] = bundle.getString("dlgNull");
@@ -737,14 +791,18 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				if (!checkVertices.isSelected()) {
 					checkVCtrlPts.setSelected(false);
 					checkVCtrlPts.setEnabled(false);
-					while (contains(objects, 1) || contains(selected, 1)) { // repeat while contains vertices
+					while (contains(objects, 1) || contains(selected, 1)) { // repeat
+																			// while
+																			// contains
+																			// vertices
 						hideVertices();
 					}
 					updateLists();
 				} else {
 					checkVCtrlPts.setSelected(true);
 					checkVCtrlPts.setEnabled(true);
-					while (contains(removed, 1)) { // repeat while contains vertices
+					while (contains(removed, 1)) { // repeat while contains
+													// vertices
 						showVertices();
 					}
 					updateLists();
@@ -761,12 +819,17 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkVCtrlPts.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (!checkVCtrlPts.isSelected()) {
-					while (contains(objects, 2) || contains(selected, 2)) { // repeat while contains control points
+					while (contains(objects, 2) || contains(selected, 2)) { // repeat
+																			// while
+																			// contains
+																			// control
+																			// points
 						hideCtrlPts();
 					}
 					updateLists();
 				} else {
-					while (contains(removed, 2)) { // repeat while contains control points
+					while (contains(removed, 2)) { // repeat while contains
+													// control points
 						showCtrlPts();
 					}
 					updateLists();
@@ -793,7 +856,10 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 					checkEQuads.setEnabled(false);
 					checkECubics.setSelected(false);
 					checkECubics.setEnabled(false);
-					while (contains(objects, 3) || contains(selected, 3)) { // repeat while contains edges
+					while (contains(objects, 3) || contains(selected, 3)) { // repeat
+																			// while
+																			// contains
+																			// edges
 						hideEdges();
 					}
 					updateLists();
@@ -808,8 +874,9 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 					checkEQuads.setEnabled(true);
 					checkECubics.setSelected(true);
 					checkECubics.setEnabled(true);
-					while (contains(removed, 3)) { // repeat while contains edges
-						showEdges();						
+					while (contains(removed, 3)) { // repeat while contains
+													// edges
+						showEdges();
 					}
 					updateLists();
 				}
@@ -825,13 +892,18 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkEStraights.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (!checkEStraights.isSelected()) {
-					while (contains(objects, 4) || contains(selected, 4)) { // repeat while contains straight lines
-						hideStraights();	
+					while (contains(objects, 4) || contains(selected, 4)) { // repeat
+																			// while
+																			// contains
+																			// straight
+																			// lines
+						hideStraights();
 					}
 					updateLists();
 				} else {
-					while (contains(removed, 4)) { // repeat while contains straight lines
-						showStraights();	
+					while (contains(removed, 4)) { // repeat while contains
+													// straight lines
+						showStraights();
 					}
 					updateLists();
 				}
@@ -847,13 +919,17 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkECircles.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (!checkECircles.isSelected()) {
-					while (contains(objects, 5) || contains(selected, 5)) { // repeat while contains circles
+					while (contains(objects, 5) || contains(selected, 5)) { // repeat
+																			// while
+																			// contains
+																			// circles
 						hideCircles();
 					}
 					updateLists();
 				} else {
-					while (contains(removed, 5)) { // repeat while contains circles
-						showCircles();						
+					while (contains(removed, 5)) { // repeat while contains
+													// circles
+						showCircles();
 					}
 					updateLists();
 				}
@@ -869,13 +945,17 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkEArcs.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (!checkEArcs.isSelected()) {
-					while (contains(objects, 6) || contains(selected, 6)) { // repeat while contains arcs
+					while (contains(objects, 6) || contains(selected, 6)) { // repeat
+																			// while
+																			// contains
+																			// arcs
 						hideArcs();
 					}
 					updateLists();
 				} else {
-					while (contains(removed, 6)) { // repeat while contains control points
-						showArcs();						
+					while (contains(removed, 6)) { // repeat while contains
+													// control points
+						showArcs();
 					}
 					updateLists();
 				}
@@ -891,13 +971,18 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkEQuads.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (!checkEQuads.isSelected()) {
-					while (contains(objects, 7) || contains(selected, 7)) { // repeat while contains quadratic curves
-						hideQuads();	
+					while (contains(objects, 7) || contains(selected, 7)) { // repeat
+																			// while
+																			// contains
+																			// quadratic
+																			// curves
+						hideQuads();
 					}
 					updateLists();
 				} else {
-					while (contains(removed, 7)) { // repeat while contains quadratic curves
-						showQuads();						
+					while (contains(removed, 7)) { // repeat while contains
+													// quadratic curves
+						showQuads();
 					}
 					updateLists();
 				}
@@ -913,13 +998,18 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		checkECubics.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (!checkECubics.isSelected()) {
-					while (contains(objects, 8) || contains(selected, 8)) { // repeat while contains cubic curves
-						hideCubics();						
+					while (contains(objects, 8) || contains(selected, 8)) { // repeat
+																			// while
+																			// contains
+																			// cubic
+																			// curves
+						hideCubics();
 					}
 					updateLists();
 				} else {
-					while (contains(removed, 8)) { // repeat while contains cubic curves
-						showCubics();						
+					while (contains(removed, 8)) { // repeat while contains
+													// cubic curves
+						showCubics();
 					}
 					updateLists();
 				}
@@ -941,7 +1031,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		});
 
 	} // end of initComponents2
-	
+
 	/**
 	 * The method disposes this dialog.
 	 */
@@ -950,7 +1040,8 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	}
 
 	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent e) { }
+	public void actionPerformed(ActionEvent e) {
+	}
 
 	/**
 	 * This method copies the labels to the selected objects list.
@@ -1027,7 +1118,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				} else if (objects.get(i) instanceof Face) {
 					labelListObjects[i] = "Face " + ((Face) objects.get(i)).getId();
 				}
-			}	
+			}
 		} else {
 			labelListObjects = new String[1];
 			labelListObjects[0] = bundle.getString("dlgNull");
@@ -1050,7 +1141,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 				} else if (selected.get(i) instanceof Edge) {
 					labelListSelected[i] = "Edge " + ((Edge) selected.get(i)).getId();
 				}
-			}	
+			}
 		} else {
 			labelListSelected = new String[1];
 			labelListSelected[0] = bundle.getString("dlgNull");
@@ -1112,6 +1203,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	 * (9) faces<br>
 	 * (10) complete faces<br>
 	 * (11) faces with holes<br>
+	 * 
 	 * @param list the list of objects
 	 * @param obj the object to verify
 	 * @return true if the list contains the object
@@ -1119,7 +1211,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	private boolean contains(ArrayList<Object> list, int obj) {
 		boolean contains = false;
 
-		switch(obj) {
+		switch (obj) {
 		case 1:
 			for (int i = 0; i < list.size(); i++) {
 				if (list.get(i) instanceof Vertex) {

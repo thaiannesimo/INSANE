@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.commons.dialogs;
 
 import java.awt.Dimension;
@@ -37,7 +62,13 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
+/**
+ * A dialog to draw a circle. <br>
+ * 
+ * @author Vilela, Carlos Henrique Belem
+ * @since 19 nov 2008
+ */
+public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
 	// labels
@@ -49,8 +80,6 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 	private JLabel labelPanelWidth;
 	private JLabel labelPanelHeight;
 
-
-
 	// fields
 	private DecimalField fieldBasePointID;
 	private DecimalField fieldBasePointCoordX;
@@ -59,8 +88,6 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 	private DecimalField fieldPanelNumber;
 	private DecimalField fieldPanelWidth;
 	private DecimalField fieldPanelHeight;
-
-
 
 	// buttons
 	private JButton okButton;
@@ -83,7 +110,6 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 	private JPanel panelBasePoint;
 	private JPanel panelTruss;
 
-
 	private InsaneInterface frame;
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
@@ -96,25 +122,18 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 	private Command cmdExtents;
 	private Command cmdOffSet;
 
-	private String BasePointID;
-	private IPoint3d BasePointCoords;
+	private String basePointID;
+	private IPoint3d basePointCoords;
 	private Vertex v1;
-	private IPoint3d FinalPointCoords;
+	private IPoint3d finalPointCoords;
 	private ArrayList<Vertex> vWidthList = new ArrayList<Vertex>();
-	public ArrayList<Vertex> getvWidthList() {
-		return vWidthList;
-	}
-
-	public void setvWidthList(ArrayList<Vertex> vWidthList) {
-		this.vWidthList = vWidthList;
-	}
-
 	private ArrayList<Vertex> vHeightList = new ArrayList<Vertex>();
 	private ArrayList<Edge> eList = new ArrayList<Edge>();
 	private ArrayList<Vertex> eVertex = new ArrayList<Vertex>();
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
@@ -129,15 +148,15 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 		cmdExtents = new ZoomExtentsCommandJOGL(parent);
 		cmdOffSet = new OffsetObjectCommand(parent);
 		initComponents();
-	}	
+	}
 
-	
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the InsaneInterface
 	 * @param modal the modal
 	 */
-	public DrawBuildedUpTrussDialog(InsaneInterface parent, boolean modal) {	
+	public DrawBuildedUpTrussDialog(InsaneInterface parent, boolean modal) {
 		this.owner = true;
 		this.frame = parent;
 		this.intFrame = this.frame.getActiveInternalFrame();
@@ -150,12 +169,11 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 		this.setResizable(true);
 		this.setModal(true);
 		this.validate();
-		this.setVisible(true);	
+		this.setVisible(true);
 		cmdExtents = new ZoomExtentsCommandJOGL(intFrame);
-		
-	}	
-	
-	
+
+	}
+
 	/**
 	 * Initializes the components of the dialog.
 	 * 
@@ -264,34 +282,33 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 		panelTruss.add(fieldPanelNumber);
 		fieldPanelNumber.setBounds(120, 18, 50, 25);
 
-		//label Panel Width
+		// label Panel Width
 		labelPanelWidth = new JLabel();
 		labelPanelWidth.setText(bundle.getString("dlgTrussGen_msg3"));
 		labelPanelWidth.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelTruss.add(labelPanelWidth);
 		labelPanelWidth.setBounds(10, 43, 110, 25);
 
-		//field Panel Width
+		// field Panel Width
 		fieldPanelWidth = new DecimalField();
 		fieldPanelWidth.setText("0");
 		fieldPanelWidth.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelTruss.add(fieldPanelWidth);
 		fieldPanelWidth.setBounds(120, 43, 50, 25);
 
-		//label Panel Height
+		// label Panel Height
 		labelPanelHeight = new JLabel();
 		labelPanelHeight.setText(bundle.getString("dlgTrussGen_msg4"));
 		labelPanelHeight.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelTruss.add(labelPanelHeight);
 		labelPanelHeight.setBounds(10, 68, 110, 25);
 
-		//Field Panel Height
+		// Field Panel Height
 		fieldPanelHeight = new DecimalField();
 		fieldPanelHeight.setText("0");
 		fieldPanelHeight.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelTruss.add(fieldPanelHeight);
 		fieldPanelHeight.setBounds(120, 68, 50, 25);
-
 
 		// ok button
 		okButton = new JButton();
@@ -307,260 +324,252 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 				double panelWidth = Double.parseDouble(fieldPanelWidth.getText());
 				double panelHeight = Double.parseDouble(fieldPanelHeight.getText());
 
-
-
 				if (existingBasePointRadioButton.isSelected()) {
 
 					v1 = null;
-					BasePointID = fieldBasePointID.getText().trim();
-					v1 = dataStructure.getVertex(BasePointID);
+					basePointID = fieldBasePointID.getText().trim();
+					v1 = dataStructure.getVertex(basePointID);
 					v1.getCoords();
 
-					if(retangShappedCheckBox.isSelected()){
-						if(howeTrussRadioButton.isSelected()){
+					if (retangShappedCheckBox.isSelected()) {
+						if (howeTrussRadioButton.isSelected()) {
 
-							for(int i=0; i<=(panelNumber); i++){
+							for (int i = 0; i <= (panelNumber); i++) {
 
-								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+panelWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-								Vertex vWidth = makeVertex(FinalPointCoords);
+								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
-								if(i>0){
-									makeEdges(vWidthList.get(vWidthList.size()-2),vWidth);
-									if(i<panelNumber){
-										IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(),(vWidth.getCoords().getY()+panelHeight),vWidth.getCoords().getZ());
+								if (i > 0) {
+									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
+									if (i < panelNumber) {
+										IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + panelHeight), vWidth.getCoords().getZ());
 										Vertex vHeight = makeVertex(pointHeight);
 										vHeightList.add(vHeight);
-										makeEdges(vWidth,vHeight);
-										if(vHeightList.size()>1){
-											makeEdges(vHeightList.get(vHeightList.size()-2),vHeight);
+										makeEdges(vWidth, vHeight);
+										if (vHeightList.size() > 1) {
+											makeEdges(vHeightList.get(vHeightList.size() - 2), vHeight);
 										}
 									}
 
-									if (i==1){
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-									} else if ((i>((panelNumber/2)+0.5) && i<panelNumber)){
-										//makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
-									} else if(i<=(panelNumber/2)){
-										//makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-									} else if( i==((panelNumber/2)+0.5)){
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
-									} else if(i==panelNumber){
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-1));
+									if (i == 1) {
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+									} else if ((i > ((panelNumber / 2) + 0.5) && i < panelNumber)) {
+										// makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 2));
+									} else if (i <= (panelNumber / 2)) {
+										// makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+									} else if (i == ((panelNumber / 2) + 0.5)) {
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 2));
+									} else if (i == panelNumber) {
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 1));
 									}
-
-
-
 
 								}
 
 							}
-						}else if(prattTrussRadioButton.isSelected()){
+						} else if (prattTrussRadioButton.isSelected()) {
 
+							for (int i = 0; i <= (panelNumber); i++) {
 
-							for(int i=0; i<=(panelNumber); i++){
-
-								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+panelWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-								Vertex vWidth = makeVertex(FinalPointCoords);
+								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
-								if(i>0){
-									makeEdges(vWidthList.get(vWidthList.size()-2),vWidth);
-									if(i<panelNumber){
-										IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(),(vWidth.getCoords().getY()+panelHeight),vWidth.getCoords().getZ());
+								if (i > 0) {
+									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
+									if (i < panelNumber) {
+										IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + panelHeight), vWidth.getCoords().getZ());
 										Vertex vHeight = makeVertex(pointHeight);
 										vHeightList.add(vHeight);
-										makeEdges(vWidth,vHeight);
-										if(vHeightList.size()>1){
-											makeEdges(vHeightList.get(vHeightList.size()-2),vHeight);
+										makeEdges(vWidth, vHeight);
+										if (vHeightList.size() > 1) {
+											makeEdges(vHeightList.get(vHeightList.size() - 2), vHeight);
 										}
 									}
 
-									if (i==1  || (i>((panelNumber/2)+0.5) && i<panelNumber)){
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-									} else if(i<=(panelNumber/2)){
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
-									} else if( i==((panelNumber/2)+0.5)){
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
-									} else if(i==panelNumber){
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-1));
+									if (i == 1 || (i > ((panelNumber / 2) + 0.5) && i < panelNumber)) {
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+									} else if (i <= (panelNumber / 2)) {
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 2));
+									} else if (i == ((panelNumber / 2) + 0.5)) {
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 2));
+									} else if (i == panelNumber) {
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 1));
 									}
 
 								}
 
 							}
 
-						} else if (warrenTrussRadioButton.isSelected()){
+						} else if (warrenTrussRadioButton.isSelected()) {
 
 							int modCount = 0;
-							for(int i=0; i<=(panelNumber); i++){
+							for (int i = 0; i <= (panelNumber); i++) {
 
-								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+panelWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-								Vertex vWidth = makeVertex(FinalPointCoords);
+								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
-								if(i>0){
-									makeEdges(vWidthList.get(vWidthList.size()-2),vWidth);
-									if(i<panelNumber){
-										IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(),(vWidth.getCoords().getY()+panelHeight),vWidth.getCoords().getZ());
+								if (i > 0) {
+									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
+									if (i < panelNumber) {
+										IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + panelHeight), vWidth.getCoords().getZ());
 										Vertex vHeight = makeVertex(pointHeight);
 										vHeightList.add(vHeight);
-										makeEdges(vWidth,vHeight);
-										if(vHeightList.size()>1){
-											makeEdges(vHeightList.get(vHeightList.size()-2),vHeight);
+										makeEdges(vWidth, vHeight);
+										if (vHeightList.size() > 1) {
+											makeEdges(vHeightList.get(vHeightList.size() - 2), vHeight);
 										}
 									}
 
-									if(i!=panelNumber){
-										//Warren
-										if(modCount==0){
-											makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-											modCount=1;
-										} else if(modCount==1){
-											makeEdges(vWidth,vHeightList.get(vHeightList.size()-2));
-											modCount=0;
+									if (i != panelNumber) {
+										// Warren
+										if (modCount == 0) {
+											makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+											modCount = 1;
+										} else if (modCount == 1) {
+											makeEdges(vWidth, vHeightList.get(vHeightList.size() - 2));
+											modCount = 0;
 										}
-									} else if (i==panelNumber){
-										makeEdges(vWidth,vHeightList.get(vHeightList.size()-1));
+									} else if (i == panelNumber) {
+										makeEdges(vWidth, vHeightList.get(vHeightList.size() - 1));
 									}
 								}
 
 							}
 
 						}
-					} else if(triangShappedCheckBox.isSelected()){
-						if (howeTrussRadioButton.isSelected()){
+					} else if (triangShappedCheckBox.isSelected()) {
+						if (howeTrussRadioButton.isSelected()) {
 
-							for(int i=0; i<=(panelNumber); i++){
+							for (int i = 0; i <= (panelNumber); i++) {
 
-								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+panelWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-								Vertex vWidth = makeVertex(FinalPointCoords);
+								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
-								if(i>0){
-									makeEdges(vWidthList.get(vWidthList.size()-2),vWidth);
-									if(i<panelNumber){
+								if (i > 0) {
+									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
+									if (i < panelNumber) {
 
-										Vertex vHeight;	
-										if(i<=panelNumber/2){
-											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(),(vWidth.getCoords().getY()+(2*panelHeight*i/panelNumber)),vWidth.getCoords().getZ());
+										Vertex vHeight;
+										if (i <= panelNumber / 2) {
+											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + (2 * panelHeight * i / panelNumber)), vWidth.getCoords().getZ());
 											vHeight = makeVertex(pointHeight);
-										}else {
-											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(),(vWidth.getCoords().getY()+(2*panelHeight*(panelNumber-i)/panelNumber)),vWidth.getCoords().getZ());	
+										} else {
+											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + (2 * panelHeight * (panelNumber - i) / panelNumber)), vWidth.getCoords().getZ());
 											vHeight = makeVertex(pointHeight);
 										}
 
-
 										vHeightList.add(vHeight);
-										makeEdges(vWidth,vHeight);
-										if(vHeightList.size()>1){
-											makeEdges(vHeightList.get(vHeightList.size()-2),vHeight);
+										makeEdges(vWidth, vHeight);
+										if (vHeightList.size() > 1) {
+											makeEdges(vHeightList.get(vHeightList.size() - 2), vHeight);
 										}
 									}
 
-									if (i==1){
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-									} else if ((i>((panelNumber/2)+0.5) && i<panelNumber)){
+									if (i == 1) {
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+									} else if ((i > ((panelNumber / 2) + 0.5) && i < panelNumber)) {
 
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
-									} else if(i<=(panelNumber/2)){
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 2));
+									} else if (i <= (panelNumber / 2)) {
 
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-									} else if( i==((panelNumber/2)+0.5)){
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
-									} else if(i==panelNumber){
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-1));
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+									} else if (i == ((panelNumber / 2) + 0.5)) {
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 2));
+									} else if (i == panelNumber) {
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 1));
 									}
 
 								}
 
 							}
-						}else if (prattTrussRadioButton.isSelected()){
+						} else if (prattTrussRadioButton.isSelected()) {
 
+							for (int i = 0; i <= (panelNumber); i++) {
 
-							for(int i=0; i<=(panelNumber); i++){
-
-								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+panelWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-								Vertex vWidth = makeVertex(FinalPointCoords);
+								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
-								if(i>0){
-									makeEdges(vWidthList.get(vWidthList.size()-2),vWidth);
-									if(i<panelNumber){
+								if (i > 0) {
+									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
+									if (i < panelNumber) {
 
-										Vertex vHeight;	
-										if(i<=panelNumber/2){
-											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(),(vWidth.getCoords().getY()+(2*panelHeight*i/panelNumber)),vWidth.getCoords().getZ());
+										Vertex vHeight;
+										if (i <= panelNumber / 2) {
+											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + (2 * panelHeight * i / panelNumber)), vWidth.getCoords().getZ());
 											vHeight = makeVertex(pointHeight);
-										}else {
-											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(),(vWidth.getCoords().getY()+(2*panelHeight*(panelNumber-i)/panelNumber)),vWidth.getCoords().getZ());	
+										} else {
+											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + (2 * panelHeight * (panelNumber - i) / panelNumber)), vWidth.getCoords().getZ());
 											vHeight = makeVertex(pointHeight);
 										}
 										vHeightList.add(vHeight);
-										makeEdges(vWidth,vHeight);
-										if(vHeightList.size()>1){
-											makeEdges(vHeightList.get(vHeightList.size()-2),vHeight);
+										makeEdges(vWidth, vHeight);
+										if (vHeightList.size() > 1) {
+											makeEdges(vHeightList.get(vHeightList.size() - 2), vHeight);
 										}
 									}
 
-									if (i==1  || (i>((panelNumber/2)+0.5) && i<panelNumber)){
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-									} else if(i<=(panelNumber/2)){
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
-									} else if( i==((panelNumber/2)+0.5)){
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
-									} else if(i==panelNumber){
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-1));
+									if (i == 1 || (i > ((panelNumber / 2) + 0.5) && i < panelNumber)) {
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+									} else if (i <= (panelNumber / 2)) {
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 2));
+									} else if (i == ((panelNumber / 2) + 0.5)) {
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 2));
+									} else if (i == panelNumber) {
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 1));
 									}
 
 								}
 
 							}
-						}else if (warrenTrussRadioButton.isSelected()){
+						} else if (warrenTrussRadioButton.isSelected()) {
 
 							int modCount = 0;
-							for(int i=0; i<=(panelNumber); i++){
+							for (int i = 0; i <= (panelNumber); i++) {
 
-								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+panelWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-								Vertex vWidth = makeVertex(FinalPointCoords);
+								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
-								if(i>0){
-									makeEdges(vWidthList.get(vWidthList.size()-2),vWidth);
-									if(i<panelNumber){
-										Vertex vHeight;	
-										if(i<=panelNumber/2){
-											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(),(vWidth.getCoords().getY()+(2*panelHeight*i/panelNumber)),vWidth.getCoords().getZ());
+								if (i > 0) {
+									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
+									if (i < panelNumber) {
+										Vertex vHeight;
+										if (i <= panelNumber / 2) {
+											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + (2 * panelHeight * i / panelNumber)), vWidth.getCoords().getZ());
 											vHeight = makeVertex(pointHeight);
-										}else {
-											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(),(vWidth.getCoords().getY()+(2*panelHeight*(panelNumber-i)/panelNumber)),vWidth.getCoords().getZ());	
+										} else {
+											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + (2 * panelHeight * (panelNumber - i) / panelNumber)), vWidth.getCoords().getZ());
 											vHeight = makeVertex(pointHeight);
 										}
 
 										vHeightList.add(vHeight);
-										makeEdges(vWidth,vHeight);
-										if(vHeightList.size()>1){
-											makeEdges(vHeightList.get(vHeightList.size()-2),vHeight);
+										makeEdges(vWidth, vHeight);
+										if (vHeightList.size() > 1) {
+											makeEdges(vHeightList.get(vHeightList.size() - 2), vHeight);
 										}
 									}
 
-									if(i!=panelNumber){
-										//Warren
-										if(modCount==0){
-											makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-											modCount=1;
-										} else if(modCount==1){
-											makeEdges(vWidth,vHeightList.get(vHeightList.size()-2));
-											modCount=0;
+									if (i != panelNumber) {
+										// Warren
+										if (modCount == 0) {
+											makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+											modCount = 1;
+										} else if (modCount == 1) {
+											makeEdges(vWidth, vHeightList.get(vHeightList.size() - 2));
+											modCount = 0;
 										}
-									} else if (i==panelNumber){
-										makeEdges(vWidth,vHeightList.get(vHeightList.size()-1));
+									} else if (i == panelNumber) {
+										makeEdges(vWidth, vHeightList.get(vHeightList.size() - 1));
 									}
 								}
 
@@ -569,7 +578,6 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 						}
 
 					}
-
 
 				}
 
@@ -578,254 +586,248 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 					double y1 = Double.parseDouble(fieldBasePointCoordY.getText());
 					double z1 = Double.parseDouble(fieldBasePointCoordZ.getText());
 
-					BasePointCoords = new IPoint3d(x1, y1, z1);
+					basePointCoords = new IPoint3d(x1, y1, z1);
 
-					v1 = makeVertex(BasePointCoords);
+					v1 = makeVertex(basePointCoords);
 
-					if(retangShappedCheckBox.isSelected()){
-						if (howeTrussRadioButton.isSelected()){
+					if (retangShappedCheckBox.isSelected()) {
+						if (howeTrussRadioButton.isSelected()) {
 
-							for(int i=0; i<=(panelNumber); i++){
+							for (int i = 0; i <= (panelNumber); i++) {
 
-								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+panelWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-								Vertex vWidth = makeVertex(FinalPointCoords);
+								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
-								if(i>0){
-									makeEdges(vWidthList.get(vWidthList.size()-2),vWidth);
-									if(i<panelNumber){
-										IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(),(vWidth.getCoords().getY()+panelHeight),vWidth.getCoords().getZ());
+								if (i > 0) {
+									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
+									if (i < panelNumber) {
+										IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + panelHeight), vWidth.getCoords().getZ());
 										Vertex vHeight = makeVertex(pointHeight);
 										vHeightList.add(vHeight);
-										makeEdges(vWidth,vHeight);
-										if(vHeightList.size()>1){
-											makeEdges(vHeightList.get(vHeightList.size()-2),vHeight);
+										makeEdges(vWidth, vHeight);
+										if (vHeightList.size() > 1) {
+											makeEdges(vHeightList.get(vHeightList.size() - 2), vHeight);
 										}
 									}
 
-									if (i==1){
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-									} else if ((i>((panelNumber/2)+0.5) && i<panelNumber)){
-										//makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
-									} else if(i<=(panelNumber/2)){
-										//makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-									} else if( i==((panelNumber/2)+0.5)){
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
-									} else if(i==panelNumber){
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-1));
+									if (i == 1) {
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+									} else if ((i > ((panelNumber / 2) + 0.5) && i < panelNumber)) {
+										// makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 2));
+									} else if (i <= (panelNumber / 2)) {
+										// makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+									} else if (i == ((panelNumber / 2) + 0.5)) {
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 2));
+									} else if (i == panelNumber) {
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 1));
 									}
 
 								}
 
 							}
-						}else if (prattTrussRadioButton.isSelected()){
+						} else if (prattTrussRadioButton.isSelected()) {
 
+							for (int i = 0; i <= (panelNumber); i++) {
 
-							for(int i=0; i<=(panelNumber); i++){
-
-								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+panelWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-								Vertex vWidth = makeVertex(FinalPointCoords);
+								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
-								if(i>0){
-									makeEdges(vWidthList.get(vWidthList.size()-2),vWidth);
-									if(i<panelNumber){
-										IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(),(vWidth.getCoords().getY()+panelHeight),vWidth.getCoords().getZ());
+								if (i > 0) {
+									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
+									if (i < panelNumber) {
+										IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + panelHeight), vWidth.getCoords().getZ());
 										Vertex vHeight = makeVertex(pointHeight);
 										vHeightList.add(vHeight);
-										makeEdges(vWidth,vHeight);
-										if(vHeightList.size()>1){
-											makeEdges(vHeightList.get(vHeightList.size()-2),vHeight);
+										makeEdges(vWidth, vHeight);
+										if (vHeightList.size() > 1) {
+											makeEdges(vHeightList.get(vHeightList.size() - 2), vHeight);
 										}
 									}
 
-									if (i==1  || (i>((panelNumber/2)+0.5) && i<panelNumber)){
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-									} else if(i<=(panelNumber/2)){
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
-									} else if( i==((panelNumber/2)+0.5)){
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
-									} else if(i==panelNumber){
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-1));
+									if (i == 1 || (i > ((panelNumber / 2) + 0.5) && i < panelNumber)) {
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+									} else if (i <= (panelNumber / 2)) {
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 2));
+									} else if (i == ((panelNumber / 2) + 0.5)) {
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 2));
+									} else if (i == panelNumber) {
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 1));
 									}
 
 								}
 
 							}
-						}else if (warrenTrussRadioButton.isSelected()){
+						} else if (warrenTrussRadioButton.isSelected()) {
 
 							int modCount = 0;
-							for(int i=0; i<=(panelNumber); i++){
+							for (int i = 0; i <= (panelNumber); i++) {
 
-								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+panelWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-								Vertex vWidth = makeVertex(FinalPointCoords);
+								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
-								if(i>0){
-									makeEdges(vWidthList.get(vWidthList.size()-2),vWidth);
-									if(i<panelNumber){
-										IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(),(vWidth.getCoords().getY()+panelHeight),vWidth.getCoords().getZ());
+								if (i > 0) {
+									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
+									if (i < panelNumber) {
+										IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + panelHeight), vWidth.getCoords().getZ());
 										Vertex vHeight = makeVertex(pointHeight);
 										vHeightList.add(vHeight);
-										makeEdges(vWidth,vHeight);
-										if(vHeightList.size()>1){
-											makeEdges(vHeightList.get(vHeightList.size()-2),vHeight);
+										makeEdges(vWidth, vHeight);
+										if (vHeightList.size() > 1) {
+											makeEdges(vHeightList.get(vHeightList.size() - 2), vHeight);
 										}
 									}
 
-									if(i!=panelNumber){
-										//Warren
-										if(modCount==0){
-											makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-											modCount=1;
-										} else if(modCount==1){
-											makeEdges(vWidth,vHeightList.get(vHeightList.size()-2));
-											modCount=0;
+									if (i != panelNumber) {
+										// Warren
+										if (modCount == 0) {
+											makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+											modCount = 1;
+										} else if (modCount == 1) {
+											makeEdges(vWidth, vHeightList.get(vHeightList.size() - 2));
+											modCount = 0;
 										}
-									} else if (i==panelNumber){
-										makeEdges(vWidth,vHeightList.get(vHeightList.size()-1));
+									} else if (i == panelNumber) {
+										makeEdges(vWidth, vHeightList.get(vHeightList.size() - 1));
 									}
 								}
 
 							}
 
 						}
-					} else if (triangShappedCheckBox.isSelected()){
-						if (howeTrussRadioButton.isSelected()){
+					} else if (triangShappedCheckBox.isSelected()) {
+						if (howeTrussRadioButton.isSelected()) {
 
-							for(int i=0; i<=(panelNumber); i++){
+							for (int i = 0; i <= (panelNumber); i++) {
 
-								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+panelWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-								Vertex vWidth = makeVertex(FinalPointCoords);
+								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
-								if(i>0){
-									makeEdges(vWidthList.get(vWidthList.size()-2),vWidth);
-									if(i<panelNumber){
+								if (i > 0) {
+									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
+									if (i < panelNumber) {
 
-										Vertex vHeight;	
-										if(i<=panelNumber/2){
-											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(),(vWidth.getCoords().getY()+(2*panelHeight*i/panelNumber)),vWidth.getCoords().getZ());
+										Vertex vHeight;
+										if (i <= panelNumber / 2) {
+											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + (2 * panelHeight * i / panelNumber)), vWidth.getCoords().getZ());
 											vHeight = makeVertex(pointHeight);
-										}else {
-											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(),(vWidth.getCoords().getY()+(2*panelHeight*(panelNumber-i)/panelNumber)),vWidth.getCoords().getZ());	
+										} else {
+											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + (2 * panelHeight * (panelNumber - i) / panelNumber)), vWidth.getCoords().getZ());
 											vHeight = makeVertex(pointHeight);
 										}
-
 
 										vHeightList.add(vHeight);
-										makeEdges(vWidth,vHeight);
-										if(vHeightList.size()>1){
-											makeEdges(vHeightList.get(vHeightList.size()-2),vHeight);
+										makeEdges(vWidth, vHeight);
+										if (vHeightList.size() > 1) {
+											makeEdges(vHeightList.get(vHeightList.size() - 2), vHeight);
 										}
 									}
 
-									if (i==1){
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-									} else if ((i>((panelNumber/2)+0.5) && i<panelNumber)){
+									if (i == 1) {
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+									} else if ((i > ((panelNumber / 2) + 0.5) && i < panelNumber)) {
 
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
-									} else if(i<=(panelNumber/2)){
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 2));
+									} else if (i <= (panelNumber / 2)) {
 
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-									} else if( i==((panelNumber/2)+0.5)){
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
-									} else if(i==panelNumber){
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-1));
-									}
-
-
-
-
-								}
-
-							}
-						}else if (prattTrussRadioButton.isSelected()){
-
-
-							for(int i=0; i<=(panelNumber); i++){
-
-								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+panelWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-								Vertex vWidth = makeVertex(FinalPointCoords);
-								vWidthList.add(vWidth);
-
-								if(i>0){
-									makeEdges(vWidthList.get(vWidthList.size()-2),vWidth);
-									if(i<panelNumber){
-
-										Vertex vHeight;	
-										if(i<=panelNumber/2){
-											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(),(vWidth.getCoords().getY()+(2*panelHeight*i/panelNumber)),vWidth.getCoords().getZ());
-											vHeight = makeVertex(pointHeight);
-										}else {
-											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(),(vWidth.getCoords().getY()+(2*panelHeight*(panelNumber-i)/panelNumber)),vWidth.getCoords().getZ());	
-											vHeight = makeVertex(pointHeight);
-										}
-										vHeightList.add(vHeight);
-										makeEdges(vWidth,vHeight);
-										if(vHeightList.size()>1){
-											makeEdges(vHeightList.get(vHeightList.size()-2),vHeight);
-										}
-									}
-
-									if (i==1  || (i>((panelNumber/2)+0.5) && i<panelNumber)){
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-									} else if(i<=(panelNumber/2)){
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
-									} else if( i==((panelNumber/2)+0.5)){
-										makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-2));
-									} else if(i==panelNumber){
-										makeEdges(vWidthList.get(vWidthList.size()-1),vHeightList.get(vHeightList.size()-1));
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+									} else if (i == ((panelNumber / 2) + 0.5)) {
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 2));
+									} else if (i == panelNumber) {
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 1));
 									}
 
 								}
 
 							}
-						}else if (warrenTrussRadioButton.isSelected()){
+						} else if (prattTrussRadioButton.isSelected()) {
+
+							for (int i = 0; i <= (panelNumber); i++) {
+
+								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
+								Vertex vWidth = makeVertex(finalPointCoords);
+								vWidthList.add(vWidth);
+
+								if (i > 0) {
+									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
+									if (i < panelNumber) {
+
+										Vertex vHeight;
+										if (i <= panelNumber / 2) {
+											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + (2 * panelHeight * i / panelNumber)), vWidth.getCoords().getZ());
+											vHeight = makeVertex(pointHeight);
+										} else {
+											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + (2 * panelHeight * (panelNumber - i) / panelNumber)), vWidth.getCoords().getZ());
+											vHeight = makeVertex(pointHeight);
+										}
+										vHeightList.add(vHeight);
+										makeEdges(vWidth, vHeight);
+										if (vHeightList.size() > 1) {
+											makeEdges(vHeightList.get(vHeightList.size() - 2), vHeight);
+										}
+									}
+
+									if (i == 1 || (i > ((panelNumber / 2) + 0.5) && i < panelNumber)) {
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+									} else if (i <= (panelNumber / 2)) {
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 2));
+									} else if (i == ((panelNumber / 2) + 0.5)) {
+										makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 2));
+									} else if (i == panelNumber) {
+										makeEdges(vWidthList.get(vWidthList.size() - 1), vHeightList.get(vHeightList.size() - 1));
+									}
+
+								}
+
+							}
+						} else if (warrenTrussRadioButton.isSelected()) {
 
 							int modCount = 0;
-							for(int i=0; i<=(panelNumber); i++){
+							for (int i = 0; i <= (panelNumber); i++) {
 
-								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+panelWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-								Vertex vWidth = makeVertex(FinalPointCoords);
+								finalPointCoords = new IPoint3d((v1.getCoords().getX() + panelWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
+								Vertex vWidth = makeVertex(finalPointCoords);
 								vWidthList.add(vWidth);
 
-								if(i>0){
-									makeEdges(vWidthList.get(vWidthList.size()-2),vWidth);
-									if(i<panelNumber){
-										Vertex vHeight;	
-										if(i<=panelNumber/2){
-											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(),(vWidth.getCoords().getY()+(2*panelHeight*i/panelNumber)),vWidth.getCoords().getZ());
+								if (i > 0) {
+									makeEdges(vWidthList.get(vWidthList.size() - 2), vWidth);
+									if (i < panelNumber) {
+										Vertex vHeight;
+										if (i <= panelNumber / 2) {
+											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + (2 * panelHeight * i / panelNumber)), vWidth.getCoords().getZ());
 											vHeight = makeVertex(pointHeight);
-										}else {
-											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(),(vWidth.getCoords().getY()+(2*panelHeight*(panelNumber-i)/panelNumber)),vWidth.getCoords().getZ());	
+										} else {
+											IPoint3d pointHeight = new IPoint3d(vWidth.getCoords().getX(), (vWidth.getCoords().getY() + (2 * panelHeight * (panelNumber - i) / panelNumber)), vWidth.getCoords().getZ());
 											vHeight = makeVertex(pointHeight);
 										}
 
 										vHeightList.add(vHeight);
-										makeEdges(vWidth,vHeight);
-										if(vHeightList.size()>1){
-											makeEdges(vHeightList.get(vHeightList.size()-2),vHeight);
+										makeEdges(vWidth, vHeight);
+										if (vHeightList.size() > 1) {
+											makeEdges(vHeightList.get(vHeightList.size() - 2), vHeight);
 										}
 									}
 
-									if(i!=panelNumber){
-										//Warren
-										if(modCount==0){
-											makeEdges(vWidthList.get(vWidthList.size()-2),vHeightList.get(vHeightList.size()-1));
-											modCount=1;
-										} else if(modCount==1){
-											makeEdges(vWidth,vHeightList.get(vHeightList.size()-2));
-											modCount=0;
+									if (i != panelNumber) {
+										// Warren
+										if (modCount == 0) {
+											makeEdges(vWidthList.get(vWidthList.size() - 2), vHeightList.get(vHeightList.size() - 1));
+											modCount = 1;
+										} else if (modCount == 1) {
+											makeEdges(vWidth, vHeightList.get(vHeightList.size() - 2));
+											modCount = 0;
 										}
-									} else if (i==panelNumber){
-										makeEdges(vWidth,vHeightList.get(vHeightList.size()-1));
+									} else if (i == panelNumber) {
+										makeEdges(vWidth, vHeightList.get(vHeightList.size() - 1));
 									}
 								}
 
@@ -837,27 +839,25 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 
 				}
 
-				
-				if(!owner){
+				if (!owner) {
 					cmdExtents.execute();
 				}
 				accepted = true;
-				if (copy3DCheckBox.isSelected()){
+				if (copy3DCheckBox.isSelected()) {
 					eVertex.addAll(getvWidthList());
 					eVertex.addAll(vHeightList);
 					controller.setSelectedVerticesList(eVertex);
 					controller.setSelectedEdgesList(eList);
 					cmdOffSet.execute();
-					
+
 				}
 				clearAll();
 				repaintAll();
 				dispose();
-				
+
 			}
 
 		});
-
 
 		// close button
 		closeButton = new JButton();
@@ -912,12 +912,10 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 		copy3DCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(copy3DCheckBox);
 		copy3DCheckBox.setBounds(210, 200, 100, 25);
-		
-		
-		
+
 		// use existing vertex 1 radio button
 		existingBasePointRadioButton = new JRadioButton();
-		existingBasePointRadioButton.setText(/*bundle.getString("dlgExisting")*/"Use Existing Vertex");
+		existingBasePointRadioButton.setText(/* bundle.getString("dlgExisting") */"Use Existing Vertex");
 		existingBasePointRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		existingBasePointRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		existingBasePointRadioButton.addActionListener(new ActionListener() {
@@ -944,7 +942,10 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 
 		// create new vertex 1 radio button
 		newBasePointRadioButton = new JRadioButton();
-		newBasePointRadioButton.setText("Create New Vertex"/*bundle.getString("dlgCreateNew")*/);
+		newBasePointRadioButton.setText("Create New Vertex"/*
+															 * bundle.getString(
+															 * "dlgCreateNew")
+															 */);
 		newBasePointRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		newBasePointRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		newBasePointRadioButton.addActionListener(new ActionListener() {
@@ -969,7 +970,7 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 		panelBasePoint.add(newBasePointRadioButton);
 		newBasePointRadioButton.setBounds(5, 65, 120, 20);
 
-		//Howe Truss
+		// Howe Truss
 		howeTrussRadioButton = new JRadioButton();
 		howeTrussRadioButton.setText(bundle.getString("dlgTrussGen_msg10"));
 		howeTrussRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -996,12 +997,12 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 		getContentPane().add(howeTrussRadioButton);
 		howeTrussRadioButton.setBounds(10, 5, 110, 20);
 
-		//Pratt Truss
+		// Pratt Truss
 		prattTrussRadioButton = new JRadioButton();
 		prattTrussRadioButton.setText(bundle.getString("dlgTrussGen_msg11"));
 		prattTrussRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		prattTrussRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		prattTrussRadioButton.addActionListener(new ActionListener(){
+		prattTrussRadioButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent e) {
 				if (prattTrussRadioButton.isSelected()) {
@@ -1014,7 +1015,6 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 					labelPanelHeight.setEnabled(true);
 					fieldPanelHeight.setEnabled(true);
 
-
 				} else if (!howeTrussRadioButton.isSelected()) {
 					prattTrussRadioButton.setSelected(true);
 				}
@@ -1024,7 +1024,7 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 		getContentPane().add(prattTrussRadioButton);
 		prattTrussRadioButton.setBounds(125, 5, 110, 20);
 
-		//Warren Truss
+		// Warren Truss
 		warrenTrussRadioButton = new JRadioButton();
 		warrenTrussRadioButton.setText(bundle.getString("dlgTrussGen_msg5"));
 		warrenTrussRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -1052,7 +1052,7 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 		warrenTrussRadioButton.setBounds(235, 5, 110, 20);
 
 		// initial selection on "existing vertices"
-		if(!owner){
+		if (!owner) {
 			newBasePointRadioButton.setSelected(false);
 			labelBasePointCoordX.setEnabled(false);
 			fieldBasePointCoordX.setEnabled(false);
@@ -1063,7 +1063,7 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 			existingBasePointRadioButton.setSelected(true);
 			labelBasePointID.setEnabled(true);
 			fieldBasePointID.setEnabled(true);
-		}else {
+		} else {
 			newBasePointRadioButton.setSelected(true);
 			labelBasePointCoordX.setEnabled(true);
 			fieldBasePointCoordX.setEnabled(true);
@@ -1077,8 +1077,7 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 			fieldBasePointID.setEnabled(false);
 		}
 		panelBasePoint.setVisible(true);
-		
-		
+
 		howeTrussRadioButton.setSelected(true);
 		labelPanelNumber.setEnabled(true);
 		fieldPanelNumber.setEnabled(true);
@@ -1093,8 +1092,7 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 		retangShappedCheckBox.setSelected(false);
 		copy3DCheckBox.setSelected(false);
 
-
-	}// end of initComponents
+	} // end of initComponents
 
 	/**
 	 * The method disposes this dialog.
@@ -1109,10 +1107,11 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 	}
 
 	/**
-	 * Draws the edges between two vertices. 
+	 * Draws the edges between two vertices.
+	 * @param v1 Vertex
+	 * @param v2 Vertex
 	 */
 	private void makeEdges(Vertex v1, Vertex v2) {
-
 
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			if (dataStructure.verifyEdge(v1, v2)) {
@@ -1124,22 +1123,25 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 
 				controller.setDataStructure(dataStructure);
 			} else {
-				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+				// JOptionPane.showMessageDialog(intFrame, opME.getMessage(),
+				// "Ooops...", 2);
 			}
 		}
 	}
 
 	/**
-	 * Transform IPoint3D into Vertex
+	 * Transform IPoint3D into Vertex.
+	 * @param p IPoint3d
+	 * @return vertex
 	 */
-	private Vertex makeVertex(IPoint3d p){
+	private Vertex makeVertex(IPoint3d p) {
 
-		IPoint3d Point = p ;
+		IPoint3d point = p;
 		Vertex v;
 
 		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-			opMVFS.addVertex(Point);
+			opMVFS.addVertex(point);
 			v = dataStructure.getVerticesList().getLast();
 		} else {
 			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
@@ -1148,9 +1150,9 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 				}
 			}
 
-			if (dataStructure.verifyVertex(Point)) {
+			if (dataStructure.verifyVertex(point)) {
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				opMV.addVertex(Point);
+				opMV.addVertex(point);
 				v = dataStructure.getVerticesList().getLast();
 			} else {
 
@@ -1173,9 +1175,6 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 		fieldPanelWidth.setText("0.0");
 		fieldPanelHeight.setText("0.0");
 
-
-
-
 		fieldBasePointCoordX.repaint();
 		fieldBasePointCoordY.repaint();
 		fieldBasePointCoordZ.repaint();
@@ -1184,19 +1183,18 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 		fieldPanelWidth.repaint();
 		fieldPanelHeight.repaint();
 
-		
-		if(!owner){
+		if (!owner) {
 			da.recompose();
 			da.display();
 		}
 	}
 
 	/**
-	 * Clears the initial variables. 
+	 * Clears the initial variables.
 	 */
 	private void clearAll() {
-		BasePointCoords = null;
-		FinalPointCoords = null;
+		basePointCoords = null;
+		finalPointCoords = null;
 		v1 = null;
 		vWidthList = new ArrayList<Vertex>();
 		vHeightList = new ArrayList<Vertex>();
@@ -1204,9 +1202,25 @@ public class DrawBuildedUpTrussDialog extends JDialog implements ActionListener{
 		eList = new ArrayList<Edge>();
 	}
 
+	/**
+	 * @return true or false.
+	 */
 	public boolean isAccepted() {
 		return accepted;
 	}
+	
+	/**
+	 * @return array.
+	 */
+	public ArrayList<Vertex> getvWidthList() {
+		return vWidthList;
+	}
 
+	/**
+	 * @param vWidthList array.
+	 */
+	public void setvWidthList(ArrayList<Vertex> vWidthList) {
+		this.vWidthList = vWidthList;
+	}
 
 }

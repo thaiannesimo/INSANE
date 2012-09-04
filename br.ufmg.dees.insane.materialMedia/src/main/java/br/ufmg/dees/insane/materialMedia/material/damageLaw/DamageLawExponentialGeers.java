@@ -110,42 +110,72 @@ public class DamageLawExponentialGeers extends DamageLaw implements Serializable
 		return dw;
 	}
 
+	/**
+	 * @return n parameter
+	 */
 	public double getN() {
 		return n;
 	}
 
+	/**
+	 * @param n sets n parameter
+	 */
 	public void setN(double n) {
 		this.n = n;
 	}
 
+	/**
+	 * @return n1 parameter
+	 */
 	public double getN1() {
 		return n1;
 	}
 
+	/**
+	 * @param n1 sets n1 parameter
+	 */
 	public void setN1(double n1) {
 		this.n1 = n1;
 	}
 
+	/**
+	 * @return n2 parameter
+	 */
 	public double getN2() {
 		return n2;
 	}
 
+	/**
+	 * @param n2 sets n2 parameter
+	 */
 	public void setN2(double n2) {
 		this.n2 = n2;
 	}
 
+	/**
+	 * @return k0
+	 */
 	public double getK0() {
 		return k0;
 	}
 
+	/**
+	 * @param k0 sets k0 parameter
+	 */
 	public void setK0(double k0) {
 		this.k0 = k0;
 	}
 
+	/**
+	 * @return cg
+	 */
 	public double getCg() {
 		return cg;
 	}
 
+	/**
+	 * @param cg sets cg parameter
+	 */
 	public void setCg(double cg) {
 		this.cg = cg;
 	}

@@ -59,11 +59,12 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to create frame sections.
+ * 
  * @author Nassrrlh, Jale Peterson.
  * @since 03/03/2011
  */
 
-public class DrawFrameSectionDialog extends JDialog implements ActionListener{
+public class DrawFrameSectionDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
 	// labels
@@ -77,7 +78,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 	private JLabel labelSubVer;
 	private JLabel labelSubHeight;
 
-	//fields
+	// fields
 	private DecimalField fieldVCoordX;
 	private DecimalField fieldVCoordY;
 	private DecimalField fieldVCoordZ;
@@ -92,7 +93,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 	private JButton okButton;
 	private JButton closeButton;
 
-	// radio buttons 
+	// radio buttons
 	private JRadioButton modelT;
 	private JRadioButton modelI;
 	private JRadioButton modelC;
@@ -114,12 +115,13 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 	private int subVer;
 	private int subHeight;
 	private IPoint3d v1Coords, v2Coords;
-	private double x,y,z;
+	private double x, y, z;
 	private double length, height, breadth;
 	private double tol;
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
@@ -140,7 +142,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 	 * Initializes the components of the dialog.
 	 * 
 	 */
-	public void initComponents(){
+	public void initComponents() {
 
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
@@ -158,7 +160,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 
 		getContentPane().setLayout(null);
 
-		// panel vertex 
+		// panel vertex
 		panelVertex = new JPanel();
 		panelVertex.setLayout(null);
 		panelVertex.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFSectionVertex"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
@@ -275,7 +277,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 		fieldSubHor.setText("1");
 		fieldSubHor.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelSubdivisions.add(fieldSubHor);
-		fieldSubHor.setBounds(80, 17, 50, 25);		
+		fieldSubHor.setBounds(80, 17, 50, 25);
 
 		// label subdivisions (vertical)
 		labelSubVer = new JLabel();
@@ -321,7 +323,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 
 			public void actionPerformed(ActionEvent e) {
 				if (modelT.isSelected()) {
-					modelI.setSelected(false);	
+					modelI.setSelected(false);
 					modelC.setSelected(false);
 					modelL.setSelected(false);
 				} else if (!modelT.isSelected()) {
@@ -342,7 +344,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 
 			public void actionPerformed(ActionEvent e) {
 				if (modelI.isSelected()) {
-					modelT.setSelected(false);	
+					modelT.setSelected(false);
 					modelC.setSelected(false);
 					modelL.setSelected(false);
 				} else if (!modelI.isSelected()) {
@@ -363,7 +365,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 
 			public void actionPerformed(ActionEvent e) {
 				if (modelC.isSelected()) {
-					modelT.setSelected(false);	
+					modelT.setSelected(false);
 					modelI.setSelected(false);
 					modelL.setSelected(false);
 				} else if (!modelC.isSelected()) {
@@ -384,7 +386,7 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 
 			public void actionPerformed(ActionEvent e) {
 				if (modelL.isSelected()) {
-					modelT.setSelected(false);	
+					modelT.setSelected(false);
 					modelI.setSelected(false);
 					modelC.setSelected(false);
 				} else if (!modelL.isSelected()) {
@@ -396,8 +398,8 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 		panelModels.add(modelL);
 		modelL.setBounds(220, 15, 50, 20);
 
-		//initial selection on "T"
-		modelT.setSelected(true);	
+		// initial selection on "T"
+		modelT.setSelected(true);
 		modelI.setSelected(false);
 		modelC.setSelected(false);
 		modelL.setSelected(false);
@@ -407,17 +409,17 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 		okButton.setText("OK");
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
-		okButton.setBounds(35, 235, 80, 25);	
-		okButton.addActionListener(new ActionListener(){
+		okButton.setBounds(35, 235, 80, 25);
+		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent e) {
 				boolean ac = false;
 				tol = 0;
 
-				try{
+				try {
 					x = Double.parseDouble(fieldVCoordX.getText());
 					y = Double.parseDouble(fieldVCoordY.getText());
-					z = Double.parseDouble(fieldVCoordZ.getText());	
+					z = Double.parseDouble(fieldVCoordZ.getText());
 					length = Double.parseDouble(fieldLength.getText());
 					breadth = Double.parseDouble(fieldBreadth.getText());
 					height = Double.parseDouble(fieldHeight.getText());
@@ -427,11 +429,10 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 
 					v1Coords = new IPoint3d(x, y, z);
 					ac = true;
-				} catch (NumberFormatException nfe){
+				} catch (NumberFormatException nfe) {
 					ac = false;
 				}
-				if((ac)&(length > 0)&(breadth > 0)&(height > 0)&(subHor > 0)&
-						(subVer > 0)&(subHeight > 0)&(subVer % 2 == 0)){
+				if ((ac) & (length > 0) & (breadth > 0) & (height > 0) & (subHor > 0) & (subVer > 0) & (subHeight > 0) & (subVer % 2 == 0)) {
 					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 						opMVFS.addVertex(v1Coords);
@@ -452,29 +453,11 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 						}
 					}
 
-					tol = (Math.min(length,(Math.min(breadth, height))))/(2*(Math.max(subHor,
-							Math.max(subVer, subHeight))));
+					tol = (Math.min(length, (Math.min(breadth, height)))) / (2 * (Math.max(subHor, Math.max(subVer, subHeight))));
 
-					if(modelT.isSelected()){
-						v1Coords = new IPoint3d(x - breadth/2, y, z + height);
-						v2Coords = new IPoint3d(v1Coords.getX() + breadth,
-								y + length, v1Coords.getZ());
-						create(v1Coords, v2Coords, true, false, false, subVer, subHor);
-
-						v1Coords = new IPoint3d(x, y, z);
-						v2Coords = new IPoint3d(x, y + length, z + height);
-						create(v1Coords, v2Coords, false, false, true, subHeight, subHor);						
-					}
-
-					if(modelI.isSelected()){
-						v1Coords = new IPoint3d(x - breadth/2, y, z + height);
-						v2Coords = new IPoint3d(v1Coords.getX() + breadth,
-								y + length, v1Coords.getZ());
-						create(v1Coords, v2Coords, true, false, false, subVer, subHor);
-
-						v1Coords = new IPoint3d(x - breadth/2, y, z);
-						v2Coords = new IPoint3d(v1Coords.getX() + breadth,
-								y + length, v1Coords.getZ());
+					if (modelT.isSelected()) {
+						v1Coords = new IPoint3d(x - breadth / 2, y, z + height);
+						v2Coords = new IPoint3d(v1Coords.getX() + breadth, y + length, v1Coords.getZ());
 						create(v1Coords, v2Coords, true, false, false, subVer, subHor);
 
 						v1Coords = new IPoint3d(x, y, z);
@@ -482,15 +465,27 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 						create(v1Coords, v2Coords, false, false, true, subHeight, subHor);
 					}
 
-					if(modelC.isSelected()){
-						v1Coords = new IPoint3d(x , y, z + height);
-						v2Coords = new IPoint3d(v1Coords.getX() + breadth,
-								y + length, v1Coords.getZ());
+					if (modelI.isSelected()) {
+						v1Coords = new IPoint3d(x - breadth / 2, y, z + height);
+						v2Coords = new IPoint3d(v1Coords.getX() + breadth, y + length, v1Coords.getZ());
+						create(v1Coords, v2Coords, true, false, false, subVer, subHor);
+
+						v1Coords = new IPoint3d(x - breadth / 2, y, z);
+						v2Coords = new IPoint3d(v1Coords.getX() + breadth, y + length, v1Coords.getZ());
 						create(v1Coords, v2Coords, true, false, false, subVer, subHor);
 
 						v1Coords = new IPoint3d(x, y, z);
-						v2Coords = new IPoint3d(v1Coords.getX() + breadth,
-								y + length, v1Coords.getZ());
+						v2Coords = new IPoint3d(x, y + length, z + height);
+						create(v1Coords, v2Coords, false, false, true, subHeight, subHor);
+					}
+
+					if (modelC.isSelected()) {
+						v1Coords = new IPoint3d(x, y, z + height);
+						v2Coords = new IPoint3d(v1Coords.getX() + breadth, y + length, v1Coords.getZ());
+						create(v1Coords, v2Coords, true, false, false, subVer, subHor);
+
+						v1Coords = new IPoint3d(x, y, z);
+						v2Coords = new IPoint3d(v1Coords.getX() + breadth, y + length, v1Coords.getZ());
 						create(v1Coords, v2Coords, true, false, false, subVer, subHor);
 
 						v1Coords = new IPoint3d(x, y, z);
@@ -498,25 +493,20 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 						create(v1Coords, v2Coords, false, false, true, subHeight, subHor);
 					}
 
-					if(modelL.isSelected()){				
+					if (modelL.isSelected()) {
 						v1Coords = new IPoint3d(x, y, z);
-						v2Coords = new IPoint3d(v1Coords.getX() + breadth,
-								y + length, v1Coords.getZ());
+						v2Coords = new IPoint3d(v1Coords.getX() + breadth, y + length, v1Coords.getZ());
 						create(v1Coords, v2Coords, true, false, false, subVer, subHor);
 
 						v1Coords = new IPoint3d(x, y, z);
 						v2Coords = new IPoint3d(x, y + length, z + height);
 						create(v1Coords, v2Coords, false, false, true, subHeight, subHor);
 					}
-				}else{
-					if((ac)&(length > 0)&(breadth > 0)&(height > 0)&(subHor > 0)&
-							(subVer > 0)&(subHeight > 0)&!(subVer % 2 == 0)){
-						JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDFSectionError2")
-								, "Ooops...", 2);
-					}
-					else{
-						JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDFSectionError")
-								, "Ooops...", 2);
+				} else {
+					if ((ac) & (length > 0) & (breadth > 0) & (height > 0) & (subHor > 0) & (subVer > 0) & (subHeight > 0) & !(subVer % 2 == 0)) {
+						JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDFSectionError2"), "Ooops...", 2);
+					} else {
+						JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDFSectionError"), "Ooops...", 2);
 					}
 				}
 
@@ -532,12 +522,12 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 		closeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				//clearAll();
+				// clearAll();
 				close();
 			}
 		});
 
-	}//end of initComponents
+	} // end of initComponents
 
 	/**
 	 * The method disposes this dialog.
@@ -548,9 +538,15 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 
 	/**
 	 * This method creates the frame section.
+	 * @param v1 IPoint3d
+	 * @param v2 IPoint3d
+	 * @param xyPlane boolean
+	 * @param xzPlane boolean
+	 * @param yzPlane boolean
+	 * @param subHor2 integer
+	 * @param subVer2 integer
 	 */
-	private void create(IPoint3d v1, IPoint3d v2, boolean XYplane, boolean XZplane,
-			boolean YZplane, int subHor2, int subVer2) {
+	private void create(IPoint3d v1, IPoint3d v2, boolean xyPlane, boolean xzPlane, boolean yzPlane, int subHor2, int subVer2) {
 		double dx = 0;
 		double dy = 0;
 		double dz = 0;
@@ -558,148 +554,148 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 		double y1 = 0;
 		double z1 = 0;
 
-		if(XYplane){
-			dx = ((v2.getX() - v1.getX())/subHor2);
-			dy = ((v2.getY() - v1.getY())/subVer2);
+		if (xyPlane) {
+			dx = ((v2.getX() - v1.getX()) / subHor2);
+			dy = ((v2.getY() - v1.getY()) / subVer2);
 			x1 = v1.getX();
 			y1 = v1.getY();
 			z1 = v1.getZ();
 		}
 
-		if(XZplane){
-			dx = ((v2.getX() - v1.getX())/subHor2);
-			dz = ((v2.getZ() - v1.getZ())/subVer2);
+		if (xzPlane) {
+			dx = ((v2.getX() - v1.getX()) / subHor2);
+			dz = ((v2.getZ() - v1.getZ()) / subVer2);
 			x1 = v1.getX();
 			y1 = v1.getY();
 			z1 = v1.getZ();
 		}
 
-		if(YZplane){
-			dz = ((v2.getZ() - v1.getZ())/subHor2);
-			dy = ((v2.getY() - v1.getY())/subVer2);
+		if (yzPlane) {
+			dz = ((v2.getZ() - v1.getZ()) / subHor2);
+			dy = ((v2.getY() - v1.getY()) / subVer2);
 			x1 = v1.getX();
 			y1 = v1.getY();
 			z1 = v1.getZ();
 		}
 
-		for ( int i = 1; i <= subVer2; i++ ){
-			for ( int j = 1; j <= subHor2; j++ ){
+		for (int i = 1; i <= subVer2; i++) {
+			for (int j = 1; j <= subHor2; j++) {
 
-				//Creates the vertices.
+				// Creates the vertices.
 				LinkedList<Vertex> vList = new LinkedList<Vertex>();
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				IPoint3d P1 = new IPoint3d();
-				IPoint3d P2 = new IPoint3d();
-				IPoint3d P3 = new IPoint3d();
-				IPoint3d P4 = new IPoint3d();
-				Vertex A1,A2,A3,A4;
+				IPoint3d p1 = new IPoint3d();
+				IPoint3d p2 = new IPoint3d();
+				IPoint3d p3 = new IPoint3d();
+				IPoint3d p4 = new IPoint3d();
+				Vertex a1, a2, a3, a4;
 
-				if(XYplane){
-					P1 = new IPoint3d (x1 + (dx)*(j-1),y1 + (dy)*(i-1), z1);
-					P2 = new IPoint3d (P1.getX() + dx, P1.getY() + dy, z1);
-					P3 = new IPoint3d (P2.getX(), P1.getY(), z1);
-					P4 = new IPoint3d (P1.getX(), P2.getY(), z1);
+				if (xyPlane) {
+					p1 = new IPoint3d(x1 + (dx) * (j - 1), y1 + (dy) * (i - 1), z1);
+					p2 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, z1);
+					p3 = new IPoint3d(p2.getX(), p1.getY(), z1);
+					p4 = new IPoint3d(p1.getX(), p2.getY(), z1);
 				}
 
-				if(XZplane){
-					P1 = new IPoint3d (x1 + (dx)*(j-1), y1, z1 + (dz)*(i-1));
-					P2 = new IPoint3d (P1.getX() + dx, y1, P1.getZ() + dz);
-					P3 = new IPoint3d (P2.getX(), y1, P1.getZ());
-					P4 = new IPoint3d (P1.getX(), y1, P2.getZ());
+				if (xzPlane) {
+					p1 = new IPoint3d(x1 + (dx) * (j - 1), y1, z1 + (dz) * (i - 1));
+					p2 = new IPoint3d(p1.getX() + dx, y1, p1.getZ() + dz);
+					p3 = new IPoint3d(p2.getX(), y1, p1.getZ());
+					p4 = new IPoint3d(p1.getX(), y1, p2.getZ());
 				}
 
-				if(YZplane){
-					P1 = new IPoint3d (x1, y1 + (dy)*(i-1), z1 + (dz)*(j-1));
-					P2 = new IPoint3d (x1, P1.getY() + dy, P1.getZ() + dz);
-					P3 = new IPoint3d (x1, P2.getY(), P1.getZ());
-					P4 = new IPoint3d (x1, P1.getY(), P2.getZ());
+				if (yzPlane) {
+					p1 = new IPoint3d(x1, y1 + (dy) * (i - 1), z1 + (dz) * (j - 1));
+					p2 = new IPoint3d(x1, p1.getY() + dy, p1.getZ() + dz);
+					p3 = new IPoint3d(x1, p2.getY(), p1.getZ());
+					p4 = new IPoint3d(x1, p1.getY(), p2.getZ());
 				}
 
-				if(j == 1){
-					if (dataStructure.verifyVertex(P1, tol, tol, tol)){
-						opMV.addVertex(P1);
-						A1 = dataStructure.getVerticesList().getLast();
-						vList.add(A1);
+				if (j == 1) {
+					if (dataStructure.verifyVertex(p1, tol, tol, tol)) {
+						opMV.addVertex(p1);
+						a1 = dataStructure.getVerticesList().getLast();
+						vList.add(a1);
 					} else {
-						vList.add(dataStructure.getVertex(P1));
+						vList.add(dataStructure.getVertex(p1));
 					}
 
-					if (dataStructure.verifyVertex(P3, tol, tol, tol)){
-						opMV.addVertex(P3);
-						A3 = dataStructure.getVerticesList().getLast();
-						vList.add(A3);
+					if (dataStructure.verifyVertex(p3, tol, tol, tol)) {
+						opMV.addVertex(p3);
+						a3 = dataStructure.getVerticesList().getLast();
+						vList.add(a3);
 					} else {
-						vList.add(dataStructure.getVertex(P3));
+						vList.add(dataStructure.getVertex(p3));
 					}
-				}else{
-					if (dataStructure.verifyVertex(P1, tol, tol, tol)){
-						opMV.addVertex(P1);
-						A1 = dataStructure.getVerticesList().getLast();
-						vList.add(A1);
+				} else {
+					if (dataStructure.verifyVertex(p1, tol, tol, tol)) {
+						opMV.addVertex(p1);
+						a1 = dataStructure.getVerticesList().getLast();
+						vList.add(a1);
 					} else {
-						vList.add(dataStructure.getVertex(P1));
-					}
-
-					if (dataStructure.verifyVertex(P3, tol, tol, tol)){
-						opMV.addVertex(P3);
-						A3 = dataStructure.getVerticesList().getLast();
-						vList.add(A3);
-					} else {
-						vList.add(dataStructure.getVertex(P3));
-					}
-				}
-
-				if(j == subHor2){
-					if (dataStructure.verifyVertex(P2, tol, tol, tol)){
-						opMV.addVertex(P2);
-						A2 = dataStructure.getVerticesList().getLast();
-						vList.add(A2);
-					} else {
-						vList.add(dataStructure.getVertex(P2));
+						vList.add(dataStructure.getVertex(p1));
 					}
 
-					if (dataStructure.verifyVertex(P4, tol, tol, tol)){
-						opMV.addVertex(P4);
-						A4 = dataStructure.getVerticesList().getLast();
-						vList.add(A4);
+					if (dataStructure.verifyVertex(p3, tol, tol, tol)) {
+						opMV.addVertex(p3);
+						a3 = dataStructure.getVerticesList().getLast();
+						vList.add(a3);
 					} else {
-						vList.add(dataStructure.getVertex(P4));
-					}
-				}else{
-					if (dataStructure.verifyVertex(P2, tol, tol, tol)){
-						opMV.addVertex(P2);
-						A2 = dataStructure.getVerticesList().getLast();
-						vList.add(A2);
-					} else {
-						vList.add(dataStructure.getVertex(P2));
-					}
-
-					if (dataStructure.verifyVertex(P4, tol, tol, tol)){
-						opMV.addVertex(P4);
-						A4 = dataStructure.getVerticesList().getLast();
-						vList.add(A4);
-					} else {
-						vList.add(dataStructure.getVertex(P4));
+						vList.add(dataStructure.getVertex(p3));
 					}
 				}
 
-				//Create the edges
-				if(dataStructure.verifyEdge(vList.get(0), vList.get(1))){
+				if (j == subHor2) {
+					if (dataStructure.verifyVertex(p2, tol, tol, tol)) {
+						opMV.addVertex(p2);
+						a2 = dataStructure.getVerticesList().getLast();
+						vList.add(a2);
+					} else {
+						vList.add(dataStructure.getVertex(p2));
+					}
+
+					if (dataStructure.verifyVertex(p4, tol, tol, tol)) {
+						opMV.addVertex(p4);
+						a4 = dataStructure.getVerticesList().getLast();
+						vList.add(a4);
+					} else {
+						vList.add(dataStructure.getVertex(p4));
+					}
+				} else {
+					if (dataStructure.verifyVertex(p2, tol, tol, tol)) {
+						opMV.addVertex(p2);
+						a2 = dataStructure.getVerticesList().getLast();
+						vList.add(a2);
+					} else {
+						vList.add(dataStructure.getVertex(p2));
+					}
+
+					if (dataStructure.verifyVertex(p4, tol, tol, tol)) {
+						opMV.addVertex(p4);
+						a4 = dataStructure.getVerticesList().getLast();
+						vList.add(a4);
+					} else {
+						vList.add(dataStructure.getVertex(p4));
+					}
+				}
+
+				// Create the edges
+				if (dataStructure.verifyEdge(vList.get(0), vList.get(1))) {
 					opME.addEdge(vList.get(0), vList.get(1));
 				}
 
 				opME.addEdge(vList.get(1), vList.get(2));
 
-				if(j == subHor2){
-					if(dataStructure.verifyEdge(vList.get(2), vList.get(3))){
+				if (j == subHor2) {
+					if (dataStructure.verifyEdge(vList.get(2), vList.get(3))) {
 						opME.addEdge(vList.get(2), vList.get(3));
 					}
-				}else{
+				} else {
 					opME.addEdge(vList.get(2), vList.get(3));
 				}
 
-				if(dataStructure.verifyEdge(vList.get(3), vList.get(0))){
+				if (dataStructure.verifyEdge(vList.get(3), vList.get(0))) {
 					opME.addEdge(vList.get(3), vList.get(0));
 				}
 
@@ -717,6 +713,3 @@ public class DrawFrameSectionDialog extends JDialog implements ActionListener{
 	}
 
 }
-
-
-

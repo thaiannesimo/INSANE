@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.commons.dialogs;
 
 import java.awt.Dimension;
@@ -36,9 +61,12 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
-public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
-
-
+/**
+ * 
+ * @author Nassrrlh, Jale Peterson.
+ * @since 03/03/2011
+ */
+public class DrawBuildedUpGridDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
 	// labels
@@ -51,7 +79,6 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 	private JLabel labelPartsX;
 	private JLabel labelPartsZ;
 
-
 	// fields
 	private DecimalField fieldBasePointID;
 	private DecimalField fieldBasePointCoordX;
@@ -61,7 +88,6 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 	private DecimalField fieldLz;
 	private DecimalField fieldPartsX;
 	private DecimalField fieldPartsZ;
-
 
 	// buttons
 	private JButton okButton;
@@ -92,17 +118,18 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 	private boolean accepted = false;
 	private Command cmdExtents;
 
-	private String BasePointID;
-	private IPoint3d BasePointCoords;
+	private String basePointID;
+	private IPoint3d basePointCoords;
 	private Vertex v1;
-	private IPoint3d FinalPointCoords;
-	//private Vertex v2;
+	private IPoint3d finalPointCoords;
+	// private Vertex v2;
 	private ArrayList<Vertex> vLxList = new ArrayList<Vertex>();
 	private ArrayList<Vertex> vLzList = new ArrayList<Vertex>();
 	private ArrayList<Edge> eList = new ArrayList<Edge>();
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
@@ -116,14 +143,15 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		cmdExtents = new ZoomExtentsCommandJOGL(parent);
 		initComponents();
-	}	
+	}
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the InsaneInterface
 	 * @param modal the modal
 	 */
-	public DrawBuildedUpGridDialog(InsaneInterface parent, boolean modal) {	
+	public DrawBuildedUpGridDialog(InsaneInterface parent, boolean modal) {
 		this.owner = true;
 		this.frame = parent;
 		this.intFrame = this.frame.getActiveInternalFrame();
@@ -136,11 +164,10 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 		this.setResizable(true);
 		this.setModal(true);
 		this.validate();
-		this.setVisible(true);	
-		
-	}	
-	
-	
+		this.setVisible(true);
+
+	}
+
 	/**
 	 * Initializes the components of the dialog.
 	 * 
@@ -249,48 +276,47 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 		panelGrid.add(fieldLx);
 		fieldLx.setBounds(120, 18, 50, 25);
 
-		//label Lz
+		// label Lz
 		labelLz = new JLabel();
 		labelLz.setText(bundle.getString("dlgGridGen_msg5"));
 		labelLz.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelGrid.add(labelLz);
 		labelLz.setBounds(10, 43, 110, 25);
 
-		//field Lz
+		// field Lz
 		fieldLz = new DecimalField();
 		fieldLz.setText("0.0");
 		fieldLz.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelGrid.add(fieldLz);
 		fieldLz.setBounds(120, 43, 50, 25);
 
-		//label Parts X
+		// label Parts X
 		labelPartsX = new JLabel();
 		labelPartsX.setText(bundle.getString("dlgGridGen_msg8"));
 		labelPartsX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelGrid.add(labelPartsX);
 		labelPartsX.setBounds(10, 68, 110, 25);
 
-		//Field Parts X
+		// Field Parts X
 		fieldPartsX = new DecimalField();
 		fieldPartsX.setText("0");
 		fieldPartsX.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelGrid.add(fieldPartsX);
 		fieldPartsX.setBounds(120, 68, 50, 25);
 
-		//label Parts Z
+		// label Parts Z
 		labelPartsZ = new JLabel();
 		labelPartsZ.setText(bundle.getString("dlgGridGen_msg9"));
 		labelPartsZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelGrid.add(labelPartsZ);
 		labelPartsZ.setBounds(10, 93, 110, 25);
 
-		//field Parts Z
+		// field Parts Z
 		fieldPartsZ = new DecimalField();
 		fieldPartsZ.setText("0");
 		fieldPartsZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelGrid.add(fieldPartsZ);
 		fieldPartsZ.setBounds(120, 93, 50, 25);
-
 
 		// ok button
 		okButton = new JButton();
@@ -307,98 +333,96 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 				double gridPartsX = Double.parseDouble(fieldPartsX.getText());
 				double gridPartsZ = Double.parseDouble(fieldPartsZ.getText());
 
-
 				if (existingBasePointRadioButton.isSelected()) {
 
 					v1 = null;
-					BasePointID = fieldBasePointID.getText().trim();
-					v1 = dataStructure.getVertex(BasePointID);
+					basePointID = fieldBasePointID.getText().trim();
+					v1 = dataStructure.getVertex(basePointID);
 					v1.getCoords();
 
-					if(openGridRadioButton.isSelected()){
+					if (openGridRadioButton.isSelected()) {
 
 						ArrayList<Vertex> vDeleteList = new ArrayList<Vertex>();
 
-						for(int i=0; i<=gridPartsX; i++){
+						for (int i = 0; i <= gridPartsX; i++) {
 
-							FinalPointCoords = new IPoint3d((v1.getCoords().getX()+gridLxColumns*i),v1.getCoords().getY(),v1.getCoords().getZ());
-							Vertex vLevel = makeVertex(FinalPointCoords);
+							finalPointCoords = new IPoint3d((v1.getCoords().getX() + gridLxColumns * i), v1.getCoords().getY(), v1.getCoords().getZ());
+							Vertex vLevel = makeVertex(finalPointCoords);
 							vLxList.add(vLevel);
 
-							for(int j=1;j<=gridPartsZ;j++){
-								IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()),vLevel.getCoords().getY(),(vLevel.getCoords().getZ()+gridLzLevels*j));
+							for (int j = 1; j <= gridPartsZ; j++) {
+								IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()), vLevel.getCoords().getY(), (vLevel.getCoords().getZ() + gridLzLevels * j));
 
 								Vertex vColumn = makeVertex(pointColumn);
 								vLzList.add(vColumn);
 
-								if(i>0){
+								if (i > 0) {
 
-									if(i<gridPartsX){
-										if(j==1){
-											makeEdges(vLevel,vColumn);  
+									if (i < gridPartsX) {
+										if (j == 1) {
+											makeEdges(vLevel, vColumn);
 										} else {
-											makeEdges(vLzList.get(vLzList.size()-2),vColumn);
+											makeEdges(vLzList.get(vLzList.size() - 2), vColumn);
 										}
 									}
 
-									if(j<gridPartsZ){
-										makeEdges(vLzList.get((int) (vLzList.size()-(gridPartsZ+1))),vColumn);
-									} 
+									if (j < gridPartsZ) {
+										makeEdges(vLzList.get((int) (vLzList.size() - (gridPartsZ + 1))), vColumn);
+									}
 
-									if(i==gridPartsX && j==gridPartsZ){
-										if(dataStructure.getEdges(vColumn).size()==0){
+									if (i == gridPartsX && j == gridPartsZ) {
+										if (dataStructure.getEdges(vColumn).size() == 0) {
 											dataStructure.removeVertexList(vColumn);
 											vDeleteList.add(vColumn);
 										}
 									}
-								}else if((i==0 && j==gridPartsZ)){
-									if(dataStructure.getEdges(vColumn).size()==0){
+								} else if ((i == 0 && j == gridPartsZ)) {
+									if (dataStructure.getEdges(vColumn).size() == 0) {
 										dataStructure.removeVertexList(vColumn);
 										vDeleteList.add(vColumn);
 									}
 								}
 
 							}
-							if(i==0 || i==gridPartsX){
-								if(dataStructure.getEdges(vLevel).size()==0){
+							if (i == 0 || i == gridPartsX) {
+								if (dataStructure.getEdges(vLevel).size() == 0) {
 									dataStructure.removeVertexList(vLevel);
 									vDeleteList.add(vLevel);
 								}
-							}   
+							}
 						}
-					}else if(closedGridRadioButton.isSelected()){
+					} else if (closedGridRadioButton.isSelected()) {
 
-						for(int i=0; i<=gridPartsX; i++){
+						for (int i = 0; i <= gridPartsX; i++) {
 
-							FinalPointCoords = new IPoint3d((v1.getCoords().getX()+gridLxColumns*i),v1.getCoords().getY(),v1.getCoords().getZ());
-							Vertex vLevel = makeVertex(FinalPointCoords);
+							finalPointCoords = new IPoint3d((v1.getCoords().getX() + gridLxColumns * i), v1.getCoords().getY(), v1.getCoords().getZ());
+							Vertex vLevel = makeVertex(finalPointCoords);
 							vLxList.add(vLevel);
 
-							for(int j=1;j<=gridPartsZ;j++){
-								IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()),vLevel.getCoords().getY(),(vLevel.getCoords().getZ()+gridLzLevels*j));
+							for (int j = 1; j <= gridPartsZ; j++) {
+								IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()), vLevel.getCoords().getY(), (vLevel.getCoords().getZ() + gridLzLevels * j));
 
 								Vertex vColumn = makeVertex(pointColumn);
 								vLzList.add(vColumn);
 
-								if(j==1){
-									makeEdges(vLevel,vColumn);  
+								if (j == 1) {
+									makeEdges(vLevel, vColumn);
 								} else {
-									makeEdges(vLzList.get(vLzList.size()-2),vColumn);
+									makeEdges(vLzList.get(vLzList.size() - 2), vColumn);
 								}
 
-
-								if(i>0){
-									if(j==1){
-										makeEdges(vLxList.get(vLxList.size()-2),vLevel);
-										makeEdges(vLzList.get((int) (vLzList.size()-(gridPartsZ+1))),vColumn);
-									}else
-										makeEdges(vLzList.get((int) (vLzList.size()-(gridPartsZ+1))),vColumn);
-								} 
+								if (i > 0) {
+									if (j == 1) {
+										makeEdges(vLxList.get(vLxList.size() - 2), vLevel);
+										makeEdges(vLzList.get((int) (vLzList.size() - (gridPartsZ + 1))), vColumn);
+									} else {
+										makeEdges(vLzList.get((int) (vLzList.size() - (gridPartsZ + 1))), vColumn);
+									}
+								}
 							}
 						}
 
 					}
-
 
 				}
 
@@ -407,93 +431,91 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 					double y1 = Double.parseDouble(fieldBasePointCoordY.getText());
 					double z1 = Double.parseDouble(fieldBasePointCoordZ.getText());
 
-					BasePointCoords = new IPoint3d(x1, y1, z1);
+					basePointCoords = new IPoint3d(x1, y1, z1);
 
-					v1 = makeVertex(BasePointCoords);
+					v1 = makeVertex(basePointCoords);
 
+					if (openGridRadioButton.isSelected()) {
+						for (int i = 0; i <= gridPartsX; i++) {
 
-					if (openGridRadioButton.isSelected()){
-						for(int i=0; i<=gridPartsX; i++){
-
-							FinalPointCoords = new IPoint3d((v1.getCoords().getX()+gridLxColumns*i),v1.getCoords().getY(),v1.getCoords().getZ());
-							Vertex vLevel = makeVertex(FinalPointCoords);
+							finalPointCoords = new IPoint3d((v1.getCoords().getX() + gridLxColumns * i), v1.getCoords().getY(), v1.getCoords().getZ());
+							Vertex vLevel = makeVertex(finalPointCoords);
 							vLxList.add(vLevel);
 
-							for(int j=1;j<=gridPartsZ;j++){
-								IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()),(vLevel.getCoords().getY()),(vLevel.getCoords().getZ()+gridLzLevels*j));
+							for (int j = 1; j <= gridPartsZ; j++) {
+								IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()), (vLevel.getCoords().getY()), (vLevel.getCoords().getZ() + gridLzLevels * j));
 
 								Vertex vColumn = makeVertex(pointColumn);
 								vLzList.add(vColumn);
 
-								if(i>0){
+								if (i > 0) {
 
-									if(i<gridPartsX){
-										if(j==1){
-											makeEdges(vLevel,vColumn);  
+									if (i < gridPartsX) {
+										if (j == 1) {
+											makeEdges(vLevel, vColumn);
 										} else {
-											makeEdges(vLzList.get(vLzList.size()-2),vColumn);
+											makeEdges(vLzList.get(vLzList.size() - 2), vColumn);
 										}
 									}
 
-									if(j<gridPartsZ){
-										makeEdges(vLzList.get((int) (vLzList.size()-(gridPartsZ+1))),vColumn);
-									} 
+									if (j < gridPartsZ) {
+										makeEdges(vLzList.get((int) (vLzList.size() - (gridPartsZ + 1))), vColumn);
+									}
 
-									if(i==gridPartsX && j==gridPartsZ){
-										if(dataStructure.getEdges(vLevel).size()==0){
+									if (i == gridPartsX && j == gridPartsZ) {
+										if (dataStructure.getEdges(vLevel).size() == 0) {
 											dataStructure.removeVertexList(vColumn);
 										}
 									}
-								}else if((i==0 && j==gridPartsZ)){
-									if(dataStructure.getEdges(vColumn).size()==0){
+								} else if ((i == 0 && j == gridPartsZ)) {
+									if (dataStructure.getEdges(vColumn).size() == 0) {
 										dataStructure.removeVertexList(vColumn);
 									}
 								}
 
 							}
-							if(i==0 || i==gridPartsX){
+							if (i == 0 || i == gridPartsX) {
 
-								if(dataStructure.getEdges(vLevel).size()==0){
+								if (dataStructure.getEdges(vLevel).size() == 0) {
 									dataStructure.removeVertexList(vLevel);
 								}
-							}   
+							}
 						}
-					}else if (closedGridRadioButton.isSelected()){
+					} else if (closedGridRadioButton.isSelected()) {
 
-						for(int i=0; i<=gridPartsX; i++){
+						for (int i = 0; i <= gridPartsX; i++) {
 
-							FinalPointCoords = new IPoint3d((v1.getCoords().getX()+gridLxColumns*i),v1.getCoords().getY(),v1.getCoords().getZ());
-							Vertex vLevel = makeVertex(FinalPointCoords);
+							finalPointCoords = new IPoint3d((v1.getCoords().getX() + gridLxColumns * i), v1.getCoords().getY(), v1.getCoords().getZ());
+							Vertex vLevel = makeVertex(finalPointCoords);
 							vLxList.add(vLevel);
 
-							for(int j=1;j<=gridPartsZ;j++){
-								IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()),vLevel.getCoords().getY(),(vLevel.getCoords().getZ()+gridLzLevels*j));
+							for (int j = 1; j <= gridPartsZ; j++) {
+								IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()), vLevel.getCoords().getY(), (vLevel.getCoords().getZ() + gridLzLevels * j));
 
 								Vertex vColumn = makeVertex(pointColumn);
 								vLzList.add(vColumn);
 
-								if(j==1){
-									makeEdges(vLevel,vColumn);  
+								if (j == 1) {
+									makeEdges(vLevel, vColumn);
 								} else {
-									makeEdges(vLzList.get(vLzList.size()-2),vColumn);
+									makeEdges(vLzList.get(vLzList.size() - 2), vColumn);
 								}
 
-
-								if(i>0){
-									if(j==1){
-										makeEdges(vLxList.get(vLxList.size()-2),vLevel);
-										makeEdges(vLzList.get((int) (vLzList.size()-(gridPartsZ+1))),vColumn);
-									}else
-										makeEdges(vLzList.get((int) (vLzList.size()-(gridPartsZ+1))),vColumn);
-								} 
+								if (i > 0) {
+									if (j == 1) {
+										makeEdges(vLxList.get(vLxList.size() - 2), vLevel);
+										makeEdges(vLzList.get((int) (vLzList.size() - (gridPartsZ + 1))), vColumn);
+									} else {
+										makeEdges(vLzList.get((int) (vLzList.size() - (gridPartsZ + 1))), vColumn);
+									}
+								}
 							}
 						}
 					}
 				}
 
-				
 				accepted = true;
-				if(!owner){
+				if (!owner) {
 					cmdExtents.execute();
 				}
 				clearAll();
@@ -502,7 +524,6 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 			}
 
 		});
-
 
 		// close button
 		closeButton = new JButton();
@@ -537,7 +558,7 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 
 		// use existing vertex 1 radio button
 		existingBasePointRadioButton = new JRadioButton();
-		existingBasePointRadioButton.setText(/*bundle.getString("dlgExisting")*/"Use Existing Vertex");
+		existingBasePointRadioButton.setText(/* bundle.getString("dlgExisting") */"Use Existing Vertex");
 		existingBasePointRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		existingBasePointRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		existingBasePointRadioButton.addActionListener(new ActionListener() {
@@ -589,7 +610,7 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 		panelBasePoint.add(newBasePointRadioButton);
 		newBasePointRadioButton.setBounds(5, 65, 120, 20);
 
-		//Open Grid
+		// Open Grid
 		openGridRadioButton = new JRadioButton();
 		openGridRadioButton.setText(bundle.getString("dlgGridGen_msg12"));
 		openGridRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -617,12 +638,12 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 		getContentPane().add(openGridRadioButton);
 		openGridRadioButton.setBounds(50, 5, 120, 20);
 
-		//Closed Grid
+		// Closed Grid
 		closedGridRadioButton = new JRadioButton();
 		closedGridRadioButton.setText(bundle.getString("dlgGridGen_msg13"));
 		closedGridRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		closedGridRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		closedGridRadioButton.addActionListener(new ActionListener(){
+		closedGridRadioButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent e) {
 				if (closedGridRadioButton.isSelected()) {
@@ -645,9 +666,8 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 		getContentPane().add(closedGridRadioButton);
 		closedGridRadioButton.setBounds(195, 5, 120, 20);
 
-
 		// initial selection on "existing vertices"
-		if(!owner){
+		if (!owner) {
 			newBasePointRadioButton.setSelected(false);
 			labelBasePointCoordX.setEnabled(false);
 			fieldBasePointCoordX.setEnabled(false);
@@ -658,8 +678,8 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 			existingBasePointRadioButton.setSelected(true);
 			labelBasePointID.setEnabled(true);
 			fieldBasePointID.setEnabled(true);
-			
-		}else{
+
+		} else {
 			newBasePointRadioButton.setSelected(true);
 			labelBasePointCoordX.setEnabled(true);
 			fieldBasePointCoordX.setEnabled(true);
@@ -673,7 +693,7 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 			fieldBasePointID.setEnabled(false);
 		}
 		panelBasePoint.setVisible(true);
-		
+
 		openGridRadioButton.setSelected(true);
 		labelLx.setEnabled(true);
 		fieldLx.setEnabled(true);
@@ -687,8 +707,7 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 		closedGridRadioButton.setSelected(false);
 		keepPointsCheckBox.setSelected(false);
 
-
-	}// end of initComponents
+	} // end of initComponents
 
 	/**
 	 * The method disposes this dialog.
@@ -703,10 +722,11 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 	}
 
 	/**
-	 * Draws the edges between two vertices. 
+	 * Draws the edges between two vertices.
+	 * @param v1 Vertex
+	 * @param v2 Vertex
 	 */
 	private void makeEdges(Vertex v1, Vertex v2) {
-
 
 		if ((v1 != v2) & (v1 != null) & (v2 != null)) {
 			if (dataStructure.verifyEdge(v1, v2)) {
@@ -718,22 +738,25 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 
 				controller.setDataStructure(dataStructure);
 			} else {
-				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+				// JOptionPane.showMessageDialog(intFrame, opME.getMessage(),
+				// "Ooops...", 2);
 			}
 		}
 	}
 
 	/**
-	 * Transform IPoint3D into Vertex
+	 * Transform IPoint3D into Vertex.
+	 * @param p IPoint3d
+	 * @return Vertex
 	 */
-	private Vertex makeVertex(IPoint3d p){
+	private Vertex makeVertex(IPoint3d p) {
 
-		IPoint3d Point = p ;
+		IPoint3d point = p;
 		Vertex v;
 
 		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-			opMVFS.addVertex(Point);
+			opMVFS.addVertex(point);
 			v = dataStructure.getVerticesList().getLast();
 		} else {
 			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
@@ -742,9 +765,9 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 				}
 			}
 
-			if (dataStructure.verifyVertex(Point)) {
+			if (dataStructure.verifyVertex(point)) {
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				opMV.addVertex(Point);
+				opMV.addVertex(point);
 				v = dataStructure.getVerticesList().getLast();
 			} else {
 
@@ -768,8 +791,6 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 		fieldPartsX.setText("0");
 		fieldPartsZ.setText("0");
 
-
-
 		fieldBasePointCoordX.repaint();
 		fieldBasePointCoordY.repaint();
 		fieldBasePointCoordZ.repaint();
@@ -779,18 +800,18 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 		fieldPartsX.repaint();
 		fieldPartsZ.repaint();
 
-		if(!owner){
+		if (!owner) {
 			da.recompose();
 			da.display();
 		}
 	}
 
 	/**
-	 * Clears the initial variables. 
+	 * Clears the initial variables.
 	 */
 	private void clearAll() {
-		BasePointCoords = null;
-		FinalPointCoords = null;
+		basePointCoords = null;
+		finalPointCoords = null;
 		v1 = null;
 		vLxList = new ArrayList<Vertex>();
 		vLzList = new ArrayList<Vertex>();
@@ -798,9 +819,11 @@ public class DrawBuildedUpGridDialog extends JDialog implements ActionListener{
 		eList = new ArrayList<Edge>();
 	}
 
-
+	/**
+	 * @return true or false.
+	 */
 	public boolean isAccepted() {
 		return accepted;
 	}
-	
+
 }

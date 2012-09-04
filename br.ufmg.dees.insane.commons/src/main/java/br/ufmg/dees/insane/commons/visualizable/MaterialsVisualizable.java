@@ -40,7 +40,7 @@ import java.util.HashMap;
 public class MaterialsVisualizable extends FaceVisualizable implements Visualizable, Serializable {
 
 	private HashMap<String, Color> materialsColorMap = new HashMap<String, Color>();
-	
+
 	/**
 	 * 
 	 */
@@ -55,9 +55,9 @@ public class MaterialsVisualizable extends FaceVisualizable implements Visualiza
 
 	/** {@inheritDoc} */
 	public void setDefault() {
-		this.setColor(new Color(0,51,102));
+		this.setColor(new Color(0, 51, 102));
 		this.setLabel("");
-		this.setLabelColor(new Color(180,180,180));
+		this.setLabelColor(new Color(180, 180, 180));
 		this.setLabelFontType("Arial");
 		this.setLabelSize(10);
 		this.setLabelStyle((byte) Font.PLAIN);
@@ -72,10 +72,10 @@ public class MaterialsVisualizable extends FaceVisualizable implements Visualiza
 	/**
 	 * @return color list
 	 */
-	public ArrayList<Color> getColorsList(){
+	public ArrayList<Color> getColorsList() {
 		ArrayList<Color> colors = new ArrayList<Color>();
-		colors.add(new Color(180,180,180));
-		colors.add(new Color(80,120,175));
+		colors.add(new Color(180, 180, 180));
+		colors.add(new Color(80, 120, 175));
 		colors.add(Color.RED);
 		colors.add(Color.GREEN);
 		colors.add(Color.YELLOW);
@@ -86,23 +86,24 @@ public class MaterialsVisualizable extends FaceVisualizable implements Visualiza
 		colors.add(Color.MAGENTA);
 		return colors;
 	}
-	
+
 	/**
 	 * @param label label.
 	 */
-	public void addColor(String label){
+	public void addColor(String label) {
 		int index = materialsColorMap.keySet().size();
-		if(!this.materialsColorMap.containsKey(label)){
+		if (!this.materialsColorMap.containsKey(label)) {
 			this.materialsColorMap.put(label, getColorsList().get(index));
 		}
 	}
-	
+
 	/**
 	 * @param label label.
+	 * @return color
 	 */
-	public Color getColor(String label){
-		Color color = new Color(0,0,0);
-		if(this.materialsColorMap.containsKey(label)){
+	public Color getColor(String label) {
+		Color color = new Color(0, 0, 0);
+		if (this.materialsColorMap.containsKey(label)) {
 			color = this.materialsColorMap.get(label);
 		} else {
 			int index = materialsColorMap.keySet().size();
@@ -110,9 +111,10 @@ public class MaterialsVisualizable extends FaceVisualizable implements Visualiza
 		}
 		return color;
 	}
-	
+
 	/**
 	 * Return the HashMap<String,Color>.
+	 * 
 	 * @return the materialsColorMap the HashMap<String,Color>.
 	 */
 	public HashMap<String, Color> getMaterialsColorMap() {
@@ -121,6 +123,7 @@ public class MaterialsVisualizable extends FaceVisualizable implements Visualiza
 
 	/**
 	 * Set the HashMap<String,Color> to materialsColorMap.
+	 * 
 	 * @param materialsColorMap the materialsColorMap to set
 	 */
 	public void setMaterialsColorMap(HashMap<String, Color> materialsColorMap) {

@@ -53,7 +53,7 @@ public abstract class InternalInterfaceGeoJOGL extends InsaneInternalInterface i
 	 * @return the InternalInterfaceMeshJOGL instance
 	 */
 	public static InternalInterfaceGeoJOGL createInstance(Combinable combinable) {
-		InternalInterfaceGeoJOGL in = null ;
+		InternalInterfaceGeoJOGL in = null;
 		
 		if (combinable instanceof FramedStaticLinearAnalysis) {
 			 in = new FramedStaticLinearInternalInterfaceGeoJOGL();

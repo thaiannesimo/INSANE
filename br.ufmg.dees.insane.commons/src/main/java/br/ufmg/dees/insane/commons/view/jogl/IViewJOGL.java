@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.commons.controller.ControllerJOGL;
  * @author Samuel Silva Penna.
  * @since October 2008.
  */
-public abstract class IViewJOGL{
+public abstract class IViewJOGL {
 
 	private DrawingAreaJOGL drawingAreaJOGL;
 

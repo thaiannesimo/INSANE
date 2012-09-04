@@ -51,6 +51,10 @@ import com.sun.opengl.util.BufferUtil;
  * @author Samuel Penna, Roque Pitangueira.
  * @since October 2008.
  */
+/**
+ * @author spenna
+ *
+ */
 public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	private static final long serialVersionUID = 1L;
@@ -108,7 +112,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 												// coords
 	private double[] zoomCoord = new double[4]; // wx, wy, wz; // returned xyz
 												// coords
-	
+
 	private double[] pickCoord = new double[4];
 	private boolean pick = false;
 	// view point
@@ -143,6 +147,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * The constructor method.
+	 * 
 	 * @param v IView
 	 * @param caps capabilities
 	 */
@@ -153,6 +158,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Sets wheel command.
+	 * 
 	 * @param cmd command
 	 */
 	public void setWheelCommand(Command cmd) {
@@ -163,6 +169,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Sets wheel moved command.
+	 * 
 	 * @param cmd command
 	 */
 	public void setMovedCommand(Command cmd) {
@@ -173,6 +180,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Sets dragged command.
+	 * 
 	 * @param cmd command
 	 */
 	public void setDraggedCommand(Command cmd) {
@@ -183,6 +191,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Sets clicked command.
+	 * 
 	 * @param cmd command
 	 */
 	public void setClickedCommand(Command cmd) {
@@ -192,6 +201,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Returns clicked command.
+	 * 
 	 * @return clicked command
 	 */
 	public Command getClickedCommand() {
@@ -200,6 +210,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Sets right clicked command.
+	 * 
 	 * @param cmd command
 	 */
 	public void setRightClickedCommand(Command cmd) {
@@ -210,6 +221,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Sets whell clicked command.
+	 * 
 	 * @param cmd command
 	 */
 	public void setWheelClickedCommand(Command cmd) {
@@ -220,6 +232,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Sets entered command.
+	 * 
 	 * @param cmd command
 	 */
 	public void setEnteredCommand(Command cmd) {
@@ -230,6 +243,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Sets exited command.
+	 * 
 	 * @param cmd command
 	 */
 	public void setExitedCommand(Command cmd) {
@@ -240,6 +254,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Sets pressed command.
+	 * 
 	 * @param cmd command
 	 */
 	public void setPressedCommand(Command cmd) {
@@ -250,6 +265,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Sets whell mouse pressed command.
+	 * 
 	 * @param cmd command
 	 */
 	public void setWheelMousePressedCommand(Command cmd) {
@@ -260,6 +276,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Sets released command.
+	 * 
 	 * @param cmd command
 	 */
 	public void setReleasedCommand(Command cmd) {
@@ -290,6 +307,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Returns mouse released command.
+	 * 
 	 * @return mouse released command
 	 */
 	public Command getMouseReleasedCmd() {
@@ -298,6 +316,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * sets mouse released command.
+	 * 
 	 * @param mouseReleasedCmd command
 	 */
 	public void setMouseReleasedCmd(Command mouseReleasedCmd) {
@@ -306,6 +325,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Return mouse dragged command.
+	 * 
 	 * @return mouse dragged command
 	 */
 	public Command getMouseDraggedCmd() {
@@ -314,6 +334,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Sets mouse dragged command.
+	 * 
 	 * @param mouseDraggedCmd command
 	 */
 	public void setMouseDraggedCmd(Command mouseDraggedCmd) {
@@ -329,6 +350,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Sets user cursor.
+	 * 
 	 * @param userCursor The integer that represents a user cursor
 	 * 
 	 */
@@ -348,8 +370,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * Gets the mouse coords, transform and sets the message field on Interface (The parent) status
-	 * bar according to that.
+	 * Gets the mouse coords, transform and sets the message field on Interface
+	 * (The parent) status bar according to that.
+	 * 
 	 * @param e The mouse event.
 	 */
 	public void mouseMoved(MouseEvent e) {
@@ -379,7 +402,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
+	 * 
 	 * @param e The mouse event.
 	 */
 	public void mouseDragged(MouseEvent e) {
@@ -431,7 +456,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		IPoint3d p = new IPoint3d(pickCoord[0], pickCoord[1], pickCoord[2]);
 		return p;
 	}
-		
+
 	/**
 	 * @return the world point.
 	 */
@@ -461,7 +486,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
+	 * 
 	 * @param e The mouse event.
 	 */
 	public void mouseClicked(MouseEvent e) {
@@ -484,7 +511,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
+	 * 
 	 * @param e The mouse event.
 	 */
 	public void mouseEntered(MouseEvent e) {
@@ -495,7 +524,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
+	 * 
 	 * @param e The mouse event.
 	 */
 	public void mouseExited(MouseEvent e) {
@@ -506,7 +537,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
+	 * 
 	 * @param e The mouse event.
 	 */
 	public void mousePressed(MouseEvent e) {
@@ -531,7 +564,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
+	 * 
 	 * @param e The mouse event.
 	 */
 	public void mouseReleased(MouseEvent e) {
@@ -556,7 +591,9 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 	}
 
 	/**
-	 * A method necessary from implementation. It must be overwrited by subclasses.
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
+	 * 
 	 * @param e The mouse event.
 	 */
 	public void mouseWheelMoved(MouseWheelEvent e) {
@@ -568,6 +605,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Returns dcx.
+	 * 
 	 * @return dcx
 	 */
 	public int getDCX() {
@@ -576,6 +614,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Returns dcy.
+	 * 
 	 * @return dcy
 	 */
 	public int getDCY() {
@@ -584,6 +623,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Returns pcx.
+	 * 
 	 * @return pcx
 	 */
 	public int getPCX() {
@@ -592,6 +632,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Returns pcy.
+	 * 
 	 * @return pcy
 	 */
 	public int getPCY() {
@@ -600,6 +641,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Returns rcx.
+	 * 
 	 * @return rcx
 	 */
 	public int getRCX() {
@@ -608,6 +650,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Returns rcy.
+	 * 
 	 * @return rcy
 	 */
 	public int getRCY() {
@@ -616,6 +659,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Sets shape.
+	 * 
 	 * @param s shape
 	 */
 	public void setShape(IPoint3d[] s) {
@@ -624,6 +668,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Returns shape.
+	 * 
 	 * @return shape
 	 */
 	public IPoint3d[] getShape() {
@@ -632,6 +677,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Sets shape.
+	 * 
 	 * @param s shape
 	 */
 	public void setBox(IPoint3d[] s) {
@@ -640,6 +686,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Returns shape.
+	 * 
 	 * @return shape
 	 */
 	public IPoint3d[] getBox() {
@@ -648,6 +695,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Sets shape.
+	 * 
 	 * @param s shape
 	 */
 	public void setZoomBox(IPoint3d[] s) {
@@ -656,6 +704,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Returns shape.
+	 * 
 	 * @return shape
 	 */
 	public IPoint3d[] getZoomBox() {
@@ -692,6 +741,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Return whell rotation.
+	 * 
 	 * @return whell rotation
 	 */
 	public int getWheelRotation() {
@@ -903,7 +953,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			this.view.getViewStateJOGL().setLastZoom(false);
 			this.view.getDrawingAreaJOGL().init(dr);
 		}
-		
+
 		gl.glPushMatrix();
 		gl.glTranslated(this.view.getViewStateJOGL().getTranslationX(), this.view.getViewStateJOGL().getTranslationY(), 0.0);
 
@@ -940,16 +990,13 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		}
 
 		capturing(gl, glu);
-//		if (pick) {
-			picking(gl, glu, dr);
-//			pick = false;
-//		}
-		
-		
+		// if (pick) {
+		picking(gl, glu, dr);
+		// pick = false;
+		// }
+
 		// drawing reference point
-		
-		
-		
+
 		gl.glPointSize(5);
 		gl.glBegin(GL.GL_POINTS);
 		gl.glColor3d(255, 0, 0);
@@ -979,7 +1026,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glPopMatrix();
 
 		gl.glFlush();
-		
+
 	}
 
 	/** {@inheritDoc} */
@@ -1022,7 +1069,8 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		bg.getRGBColorComponents(bcf);
 		gl.glClearColor(bcf[0], bcf[1], bcf[2], 0.5f);
 
-		// initializing the matrices of viewport (view), modelView (world), projection (model).
+		// initializing the matrices of viewport (view), modelView (world),
+		// projection (model).
 		gl.glViewport(0, 0, this.getBounds().width, this.getBounds().height);
 		gl.glMatrixMode(GL.GL_PROJECTION);
 		gl.glLoadIdentity();
@@ -1068,6 +1116,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Capturing view and world coords.
+	 * 
 	 * @param gl the current gl.
 	 * @param glu the current glu.
 	 */
@@ -1109,7 +1158,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
 		gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
-		gl.glGetDoublev(GL.GL_PROJECTION_MATRIX , projmatrix, 0);
+		gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
 
 		realY = viewport[3] - (int) y - 1;
 
@@ -1134,23 +1183,22 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		glu.gluProject(inputWPoint.getX(), inputWPoint.getY(), inputWPoint.getZ(), mvmatrix, 0, projmatrix, 0, viewport, 0, auxVc, 0);
 		this.pV = new Point((int) auxVc[0], (int) auxVc[1]);
 
-		
 	}
-	
+
 	/**
 	 * @param gl graphic library
 	 * @param glu utilities
 	 * @param dr drawable
 	 */
-	public void picking(GL gl,GLU glu, GLAutoDrawable dr){
+	public void picking(GL gl, GLU glu, GLAutoDrawable dr) {
 		int[] selectBuf = new int[4];
 		IntBuffer selectBuffer = BufferUtil.newIntBuffer(4);
-		int hits = 0;
-		
-		int viewport[] = new int[4];
+//		int hits = 0;
+
+		int[] viewport = new int[4];
 		double[] mvmatrix = new double[16];
 		double[] projmatrix = new double[16];
-		
+
 		int x = 0;
 		int y = 0;
 
@@ -1172,7 +1220,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		} else {
 			e = eventMouseClicked;
 		}
-		
+
 		int realY = 0; // GL y coord pos
 		pickCoord = new double[4]; // pCx, pCy, pCz; // returned xyz coords
 		vcoord2 = new double[4];
@@ -1181,11 +1229,11 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			x = e.getX();
 			y = e.getY();
 		}
-		
+
 		gl.glGetIntegerv(GL.GL_VIEWPORT, viewport, 0);
 		gl.glGetDoublev(GL.GL_MODELVIEW_MATRIX, mvmatrix, 0);
-		gl.glGetDoublev(GL.GL_PROJECTION_MATRIX , projmatrix, 0);	
-		
+		gl.glGetDoublev(GL.GL_PROJECTION_MATRIX, projmatrix, 0);
+
 		realY = viewport[3] - (int) y - 1;
 
 		int winX = x;
@@ -1198,58 +1246,66 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		gl.glInitNames();
 		gl.glPushName(0);
 
-		gl.glMatrixMode(GL.GL_PROJECTION);	
-		
+		gl.glMatrixMode(GL.GL_PROJECTION);
+
 		gl.glPushMatrix();
 		gl.glLoadIdentity();
-		
+
 		/* create 15x15 pixel picking region near cursor location */
-		glu.gluPickMatrix((double) winX,(double) (winY), 5.0, 5.0, viewport, 0);
-	
+		glu.gluPickMatrix((double) winX, (double) (winY), 5.0, 5.0, viewport, 0);
+
 		this.setUpLimits(gl, glu);
-		
+
 		gl.glMatrixMode(GL.GL_MODELVIEW);
 		this.view.getControllerJOGL().display(dr);
-		
-		gl.glMatrixMode(GL.GL_PROJECTION);	
-		
+
+		gl.glMatrixMode(GL.GL_PROJECTION);
+
 		gl.glPopMatrix();
 		gl.glFlush();
-		
-		hits = gl.glRenderMode(GL.GL_RENDER);
-		selectBuffer.get( selectBuf );
-		
+
+//		hits = gl.glRenderMode(GL.GL_RENDER);
+		gl.glRenderMode(GL.GL_RENDER);
+		selectBuffer.get(selectBuf);
+
 		int[] pixels = new int[4];
 		pixels = selectBuf;
 		double winZ;
-		
-		if (pixels[1] < 0){
-			winZ = 1 + ( pixels[1] /( Math.pow(2, 32) - 1 ) );
-		}else{
-			winZ = pixels[1] / ( Math.pow(2, 32) - 1 ); 
+
+		if (pixels[1] < 0) {
+			winZ = 1 + (pixels[1] / (Math.pow(2, 32) - 1));
+		} else {
+			winZ = pixels[1] / (Math.pow(2, 32) - 1);
 		}
-		
-		glu.gluUnProject( (double) x, (double) realY, winZ, mvmatrix, 0, projmatrix, 0, viewport, 0, pickCoord, 0);
-		glu.gluProject( pickCoord[0], pickCoord[1], pickCoord[2], mvmatrix, 0, projmatrix, 0, viewport, 0, vcoord2, 0);
-		
-//		processHits( hits,  selectBuf ); //Only to verify the world coords and the pick coords;
-		
+
+		glu.gluUnProject((double) x, (double) realY, winZ, mvmatrix, 0, projmatrix, 0, viewport, 0, pickCoord, 0);
+		glu.gluProject(pickCoord[0], pickCoord[1], pickCoord[2], mvmatrix, 0, projmatrix, 0, viewport, 0, vcoord2, 0);
+
+		// processHits( hits, selectBuf ); //Only to verify the world coords and
+		// the pick coords;
+
 		gl.glMatrixMode(GL.GL_MODELVIEW);
 	}
-	
-	private void processHits(int hits, int buffer[])
-	{
+
+	/**
+	 * @param hits hits
+	 * @param buffer buffer
+	 */
+	protected void processHits(int hits, int[] buffer) {
 		int names, ptr = 0;
 
 		System.out.println("hits = " + hits);
 		// ptr = (GLuint *) buffer;
-		/*if (hits <0){
-			System.out.println("Coordenada pick x= "+pickCoord[0] +"  world x= "+wcoord[0]);
-			System.out.println("Coordenada pick y= "+pickCoord[1] +"  world y= "+wcoord[1]);
-			System.out.println("Coordenada pick z= "+pickCoord[2] +"  world z= "+wcoord[2]);
-		}*/
-		
-		for (int i = 0; i < hits; i++){ /* for each hit */
+		/*
+		 * if (hits <0){ System.out.println("Coordenada pick x= "+pickCoord[0]
+		 * +"  world x= "+wcoord[0]);
+		 * System.out.println("Coordenada pick y= "+pickCoord[1]
+		 * +"  world y= "+wcoord[1]);
+		 * System.out.println("Coordenada pick z= "+pickCoord[2]
+		 * +"  world z= "+wcoord[2]); }
+		 */
+
+		for (int i = 0; i < hits; i++) { /* for each hit */
 			names = buffer[ptr];
 			System.out.println(" number of names for hit = " + names);
 			ptr++;
@@ -1258,27 +1314,28 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 			System.out.println(" z2 is " + buffer[ptr]);
 			ptr++;
 			System.out.println("\n   the name is ");
-			System.out.println("Coordenada pick x= "+pickCoord[0] +"  world x= "+wcoord[0]);
-			System.out.println("Coordenada pick y= "+pickCoord[1] +"  world y= "+wcoord[1]);
-			System.out.println("Coordenada pick z= "+pickCoord[2] +"  world z= "+wcoord[2]);
-			System.out.println("V2 x= "+vcoord2[0]+"  V x= "+vcoord[0]);
-			System.out.println("V2 y= "+vcoord2[1]+"  V y= "+vcoord[1]);
-			System.out.println("V2 z= "+vcoord2[2]+"  V z= "+vcoord[2]);
-			for (int j = 0; j < names; j++){ /* for each name */
+			System.out.println("Coordenada pick x= " + pickCoord[0] + "  world x= " + wcoord[0]);
+			System.out.println("Coordenada pick y= " + pickCoord[1] + "  world y= " + wcoord[1]);
+			System.out.println("Coordenada pick z= " + pickCoord[2] + "  world z= " + wcoord[2]);
+			System.out.println("V2 x= " + vcoord2[0] + "  V x= " + vcoord[0]);
+			System.out.println("V2 y= " + vcoord2[1] + "  V y= " + vcoord[1]);
+			System.out.println("V2 z= " + vcoord2[2] + "  V z= " + vcoord[2]);
+			for (int j = 0; j < names; j++) { /* for each name */
 				System.out.println("" + buffer[ptr]);
 				ptr++;
 			}
 			System.out.println();
 		}
-		if(hits==0){
-			System.out.println("  world x= "+wcoord[0]);
-			System.out.println("  world y= "+wcoord[1]);
-			System.out.println("  world z= "+wcoord[2]);
+		if (hits == 0) {
+			System.out.println("  world x= " + wcoord[0]);
+			System.out.println("  world y= " + wcoord[1]);
+			System.out.println("  world z= " + wcoord[2]);
 		}
 	}
-	
+
 	/**
 	 * Capturing view and world coords.
+	 * 
 	 * @param gl the current gl.
 	 * @param glu the current glu.
 	 */
@@ -1333,13 +1390,13 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 		float[] pixels = new float[3];
 		pixels = buffer.array();
 
-		
 		glu.gluUnProject((double) x, (double) realY, pixels[0], mvmatrix, 0, projmatrix, 0, viewport, 0, zoomCoord, 0);
 		glu.gluProject(zoomCoord[0], zoomCoord[1], zoomCoord[2], mvmatrix, 0, projmatrix, 0, viewport, 0, vcoord, 0);
 	}
 
 	/**
 	 * Set up the lights.
+	 * 
 	 * @param gl gl.
 	 */
 	private void ligthting(GL gl) {
@@ -1516,6 +1573,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Return the MouseEvent.
+	 * 
 	 * @return the eventMouseMoved the MouseEvent.
 	 */
 	public MouseEvent getEventMouseMoved() {
@@ -1524,6 +1582,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Set the MouseEvent to eventMouseMoved.
+	 * 
 	 * @param eventMouseMoved the eventMouseMoved to set
 	 */
 	public void setEventMouseMoved(MouseEvent eventMouseMoved) {
@@ -1532,6 +1591,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Return the MouseEvent.
+	 * 
 	 * @return the eventMouseDragged the MouseEvent.
 	 */
 	public MouseEvent getEventMouseDragged() {
@@ -1540,6 +1600,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Set the MouseEvent to eventMouseDragged.
+	 * 
 	 * @param eventMouseDragged the eventMouseDragged to set
 	 */
 	public void setEventMouseDragged(MouseEvent eventMouseDragged) {
@@ -1548,6 +1609,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Return the MouseEvent.
+	 * 
 	 * @return the eventMouseClicked the MouseEvent.
 	 */
 	public MouseEvent getEventMouseClicked() {
@@ -1556,6 +1618,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Set the MouseEvent to eventMouseClicked.
+	 * 
 	 * @param eventMouseClicked the eventMouseClicked to set
 	 */
 	public void setEventMouseClicked(MouseEvent eventMouseClicked) {
@@ -1564,6 +1627,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Return the MouseEvent.
+	 * 
 	 * @return the eventMouseEntered the MouseEvent.
 	 */
 	public MouseEvent getEventMouseEntered() {
@@ -1572,6 +1636,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Set the MouseEvent to eventMouseEntered.
+	 * 
 	 * @param eventMouseEntered the eventMouseEntered to set
 	 */
 	public void setEventMouseEntered(MouseEvent eventMouseEntered) {
@@ -1580,6 +1645,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Return the MouseEvent.
+	 * 
 	 * @return the eventMouseExited the MouseEvent.
 	 */
 	public MouseEvent getEventMouseExited() {
@@ -1588,6 +1654,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Set the MouseEvent to eventMouseExited.
+	 * 
 	 * @param eventMouseExited the eventMouseExited to set
 	 */
 	public void setEventMouseExited(MouseEvent eventMouseExited) {
@@ -1596,6 +1663,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Return the MouseEvent.
+	 * 
 	 * @return the eventMousePressed the MouseEvent.
 	 */
 	public MouseEvent getEventMousePressed() {
@@ -1604,6 +1672,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Set the MouseEvent to eventMousePressed.
+	 * 
 	 * @param eventMousePressed the eventMousePressed to set
 	 */
 	public void setEventMousePressed(MouseEvent eventMousePressed) {
@@ -1612,6 +1681,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Return the MouseEvent.
+	 * 
 	 * @return the eventMouseReleased the MouseEvent.
 	 */
 	public MouseEvent getEventMouseReleased() {
@@ -1620,6 +1690,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Set the MouseEvent to eventMouseReleased.
+	 * 
 	 * @param eventMouseReleased the eventMouseReleased to set
 	 */
 	public void setEventMouseReleased(MouseEvent eventMouseReleased) {
@@ -1642,6 +1713,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Return the boolean.
+	 * 
 	 * @return the pick the boolean.
 	 */
 	public boolean isPick() {
@@ -1650,6 +1722,7 @@ public class DrawingAreaJOGL extends PrintableGridCanvasJOGL {
 
 	/**
 	 * Set the boolean to pick.
+	 * 
 	 * @param pick the pick to set
 	 */
 	public void setPick(boolean pick) {

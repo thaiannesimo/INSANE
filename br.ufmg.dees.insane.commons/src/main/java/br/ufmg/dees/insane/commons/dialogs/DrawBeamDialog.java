@@ -104,8 +104,6 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 	private ViewStateJOGL state;
 	private ResourceBundle bundle;
 
-
-
 	private IPoint3d vCoords;
 	private Vertex v;
 	private LinkedList<String> idList = new LinkedList<String>();
@@ -119,23 +117,17 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 	/**
 	 * The Constructor method for this class.
 	 * 
-	 * @param parent
-	 *            the parent
-	 * @param modal
-	 *            the modal
+	 * @param parent the parent
+	 * @param modal the modal
 	 */
 	public DrawBeamDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView())
-				.getControllerJOGL();
+		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView())
-				.getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.state = ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		this.bundle = ResourceBundle.getBundle(
-				"br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame
-				.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -144,11 +136,7 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 	 * 
 	 */
 	public void initComponents() {
-		Image ico = Toolkit
-				.getDefaultToolkit()
-				.getImage(
-						ClassLoader
-						.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
 		Dimension dim = new Dimension(465, 200);
@@ -167,10 +155,7 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 		// panel vertex
 		panelVertex = new JPanel();
 		panelVertex.setLayout(null);
-		panelVertex.setBorder(BorderFactory.createTitledBorder(null,
-				bundle.getString("dlgDBVertex"),
-				TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDBVertex"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertex.setBounds(5, 5, 150, 98);
 		getContentPane().add(panelVertex);
 
@@ -222,10 +207,7 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 		// panel details
 		panelDetails = new JPanel();
 		panelDetails.setLayout(null);
-		panelDetails.setBorder(BorderFactory.createTitledBorder(null,
-				bundle.getString("dlgDBPanelDetails"),
-				TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelDetails.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDBPanelDetails"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelDetails.setBounds(160, 5, 300, 115);
 		getContentPane().add(panelDetails);
 
@@ -271,13 +253,13 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 		panelDetails.add(fieldSpan);
 		fieldSpan.setBounds(95, 80, 50, 25);
 
-		//sameSpans radio button
+		// sameSpans radio button
 		sameSpansRadioButton = new JRadioButton();
 		sameSpansRadioButton.setText(bundle.getString("dlgDBSameSpans"));
 		sameSpansRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		sameSpansRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		sameSpansRadioButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {				
+			public void actionPerformed(ActionEvent e) {
 				if (!differentSpansRadioButton.isSelected()) {
 					labelSubdivisions.setEnabled(false);
 					labelLength.setEnabled(false);
@@ -303,7 +285,7 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 		panelDetails.add(sameSpansRadioButton);
 		sameSpansRadioButton.setBounds(5, 15, 200, 20);
 
-		//differentSpans radio button
+		// differentSpans radio button
 		differentSpansRadioButton = new JRadioButton();
 		differentSpansRadioButton.setText(bundle.getString("dlgDBDifferentSpans"));
 		differentSpansRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -375,12 +357,9 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 
 					if ((vCoords != null) & (l > 0) & (sub > 0)) {
 						if (idList.size() == 0) {
-							dataStructure.getPlanarSubdivision().getVertexList()
-							.clear();
-							dataStructure.getPlanarSubdivision().getEdgeList()
-							.clear();
-							dataStructure.getPlanarSubdivision().getFaceList()
-							.clear();
+							dataStructure.getPlanarSubdivision().getVertexList().clear();
+							dataStructure.getPlanarSubdivision().getEdgeList().clear();
+							dataStructure.getPlanarSubdivision().getFaceList().clear();
 
 							controller.getSelectedVerticesList().clear();
 							controller.getSelectedEdgesList().clear();
@@ -390,50 +369,35 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 							dataStructure.getPlanarSubdivision().setMaxNumOfEdges(0);
 							dataStructure.getPlanarSubdivision().setMaxNumOfFaces(0);
 
-							if (dataStructure.getPlanarSubdivision().getFaceList()
-									.size() != 0) {
-								if ((dataStructure.getPlanarSubdivision().getFaceList()
-										.getFirst().getId()) == null) {
-									dataStructure.getPlanarSubdivision().getFaceList()
-									.removeFirst();
+							if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+								if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+									dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 								}
-								dataStructure.getPlanarSubdivision().getEdgeList()
-								.clear();
-								dataStructure.getPlanarSubdivision().getVertexList()
-								.clear();
+								dataStructure.getPlanarSubdivision().getEdgeList().clear();
+								dataStructure.getPlanarSubdivision().getVertexList().clear();
 							} else {
-								EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(
-										dataStructure);
+								EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 								opMVFS.addVertex(vCoords);
 							}
 
 							if (dataStructure.verifyVertex(vCoords)) {
-								EulerOperatorMV opMV = new EulerOperatorMV(
-										dataStructure);
+								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 								opMV.addVertex(vCoords);
 								v = dataStructure.getVerticesList().getLast();
 							} else {
 								v = dataStructure.getVertex(vCoords);
 							}
 
-							if (dataStructure.getPlanarSubdivision().getFaceList()
-									.size() != 0) {
-								if ((dataStructure.getPlanarSubdivision().getFaceList()
-										.getFirst().getId()) == null) {
-									dataStructure.getPlanarSubdivision().getFaceList()
-									.removeFirst();
+							if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+								if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+									dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 								}
 							}
-						} 
+						}
 
 						create();
 					} else {
-						JOptionPane.showMessageDialog(
-								intFrame,
-								bundle.getString("dlgDBError1")
-								+ bundle.getString("dlgDBError2")
-								+ bundle.getString("dlgDBError3"),
-								bundle.getString("dlgDBError"), 2);
+						JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDBError1") + bundle.getString("dlgDBError2") + bundle.getString("dlgDBError3"), bundle.getString("dlgDBError"), 2);
 					}
 
 				} else {
@@ -452,19 +416,12 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 					}
 
 					if ((vCoords == null) || (span <= 0)) {
-						JOptionPane.showMessageDialog(
-								intFrame,
-								bundle.getString("dlgDBError1")
-								+ bundle.getString("dlgDBError4"),
-								bundle.getString("dlgDBError"), 2);
+						JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDBError1") + bundle.getString("dlgDBError4"), bundle.getString("dlgDBError"), 2);
 					} else {
 						if (idList.size() == 0) {
-							dataStructure.getPlanarSubdivision().getVertexList()
-							.clear();
-							dataStructure.getPlanarSubdivision().getEdgeList()
-							.clear();
-							dataStructure.getPlanarSubdivision().getFaceList()
-							.clear();
+							dataStructure.getPlanarSubdivision().getVertexList().clear();
+							dataStructure.getPlanarSubdivision().getEdgeList().clear();
+							dataStructure.getPlanarSubdivision().getFaceList().clear();
 
 							controller.getSelectedVerticesList().clear();
 							controller.getSelectedEdgesList().clear();
@@ -474,38 +431,28 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 							dataStructure.getPlanarSubdivision().setMaxNumOfEdges(0);
 							dataStructure.getPlanarSubdivision().setMaxNumOfFaces(0);
 
-							if (dataStructure.getPlanarSubdivision().getFaceList()
-									.size() != 0) {
-								if ((dataStructure.getPlanarSubdivision().getFaceList()
-										.getFirst().getId()) == null) {
-									dataStructure.getPlanarSubdivision().getFaceList()
-									.removeFirst();
+							if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+								if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+									dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 								}
-								dataStructure.getPlanarSubdivision().getEdgeList()
-								.clear();
-								dataStructure.getPlanarSubdivision().getVertexList()
-								.clear();
+								dataStructure.getPlanarSubdivision().getEdgeList().clear();
+								dataStructure.getPlanarSubdivision().getVertexList().clear();
 							} else {
-								EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(
-										dataStructure);
+								EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
 								opMVFS.addVertex(vCoords);
 							}
 
 							if (dataStructure.verifyVertex(vCoords)) {
-								EulerOperatorMV opMV = new EulerOperatorMV(
-										dataStructure);
+								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 								opMV.addVertex(vCoords);
 								v = dataStructure.getVerticesList().getLast();
 							} else {
 								v = dataStructure.getVertex(vCoords);
 							}
 
-							if (dataStructure.getPlanarSubdivision().getFaceList()
-									.size() != 0) {
-								if ((dataStructure.getPlanarSubdivision().getFaceList()
-										.getFirst().getId()) == null) {
-									dataStructure.getPlanarSubdivision().getFaceList()
-									.removeFirst();
+							if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+								if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+									dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 								}
 							}
 						} else {
@@ -539,7 +486,7 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 		getContentPane().add(warning);
 		warning.setBounds(5, 150, 300, 25);
 
-		//default
+		// default
 		labelSubdivisions.setEnabled(true);
 		labelLength.setEnabled(true);
 		labelSpan.setEnabled(false);
@@ -568,7 +515,7 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 	/**
 	 * This method creates a new span.
 	 */
-	private void addSpan () {
+	private void addSpan() {
 		if ((v != null) & (span > 0)) {
 			if (idList.size() == 0) {
 				labelVCoordX.setEnabled(false);
@@ -582,9 +529,8 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
-				IPoint3d P2 = new IPoint3d(v.getCoords().getX() + span, v.getCoords().getY(), 
-						v.getCoords().getZ());
-				opMV.addVertex(P2);
+				IPoint3d p2 = new IPoint3d(v.getCoords().getX() + span, v.getCoords().getY(), v.getCoords().getZ());
+				opMV.addVertex(p2);
 				opME.addEdge(v, dataStructure.getVerticesList().getLast());
 
 				idList.add(dataStructure.getVerticesList().getLast().getId());
@@ -593,9 +539,8 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
 				Vertex v1 = dataStructure.getVertex(idList.getLast());
-				IPoint3d P2 = new IPoint3d(v1.getCoords().getX() + span, v1.getCoords().getY(), 
-						v1.getCoords().getZ());
-				opMV.addVertex(P2);
+				IPoint3d p2 = new IPoint3d(v1.getCoords().getX() + span, v1.getCoords().getY(), v1.getCoords().getZ());
+				opMV.addVertex(p2);
 				opME.addEdge(v, dataStructure.getVerticesList().getLast());
 
 				idList.add(dataStructure.getVerticesList().getLast().getId());
@@ -604,7 +549,6 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 			controller.setDataStructure(dataStructure);
 			da.recompose();
 			da.display();
-
 
 		}
 	}
@@ -626,28 +570,27 @@ public class DrawBeamDialog extends JDialog implements ActionListener {
 			idList.add(v.getId());
 		}
 
-		double dx = (l/sub);
+		double dx = (l / sub);
 
 		for (int j = 1; j <= sub; j++) {
 
 			// Creates the vertices of the rectangles
 			EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 			EulerOperatorME opME = new EulerOperatorME(dataStructure);
-			IPoint3d P1, P2;
-			Vertex A1, A2;
+			IPoint3d p1, p2;
+			Vertex a1, a2;
 
-			P1 = new IPoint3d(v.getCoords().getX() + (dx) * (j - 1), v.getCoords().getY()
-					, v.getCoords().getZ());
-			P2 = new IPoint3d(P1.getX() + dx, y, z);
+			p1 = new IPoint3d(v.getCoords().getX() + (dx) * (j - 1), v.getCoords().getY(), v.getCoords().getZ());
+			p2 = new IPoint3d(p1.getX() + dx, y, z);
 
-			A1 = dataStructure.getVertex(P1);
+			a1 = dataStructure.getVertex(p1);
 
-			opMV.addVertex(P2);
-			A2 = dataStructure.getVerticesList().getLast();
-			idList.add(A2.getId());
+			opMV.addVertex(p2);
+			a2 = dataStructure.getVerticesList().getLast();
+			idList.add(a2.getId());
 
 			// Create the edges of the rectangles
-			opME.addEdge(A1, A2);
+			opME.addEdge(a1, a2);
 		}
 		controller.setDataStructure(dataStructure);
 		da.recompose();

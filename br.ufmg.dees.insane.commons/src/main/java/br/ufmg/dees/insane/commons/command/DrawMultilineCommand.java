@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 public class DrawMultilineCommand implements Command {
 
 	private InternalInterface intFrame;
-	boolean hasFaces;
+	private boolean hasFaces;
 
 	/** This constructor default. */
 	public DrawMultilineCommand() {

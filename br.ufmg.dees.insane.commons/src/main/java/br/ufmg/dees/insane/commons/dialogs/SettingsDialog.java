@@ -64,6 +64,7 @@ import com.sun.opengl.util.GLUT;
 
 /**
  * A dialog to manage the settings.
+ * 
  * @author Carlos Belem
  * @since 19 October 2009
  */
@@ -71,73 +72,74 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
 
-	private InternalInterface		intFrame;
-	private ResourceBundle			bundle;
-	private ViewStateJOGL			state;
-	
-	private int						width, height;
-	private JTabbedPane				tabbedPane;
-	private boolean					hasFaces;
-	private JCheckBox				applyToAllViews;
-	
-	private VertexVisualizable		vertexVisualizable;
-	private EdgeVisualizable		edgeVisualizable;
-	private FaceVisualizable		faceVisualizable;
-	private SelectionVisualizable	selectionVisualizable;
-	
+	private InternalInterface intFrame;
+	private ResourceBundle bundle;
+	private ViewStateJOGL state;
+
+	private int width, height;
+	private JTabbedPane tabbedPane;
+	private boolean hasFaces;
+	private JCheckBox applyToAllViews;
+
+	private VertexVisualizable vertexVisualizable;
+	private EdgeVisualizable edgeVisualizable;
+	private FaceVisualizable faceVisualizable;
+	private SelectionVisualizable selectionVisualizable;
+
 	private boolean vOn, eOn, fOn, vID, eID, fID, vSel, eSel, fSel;
 	private boolean vCoords, eControl, fOpaque;
 	private int vMark;
 	private float eWidth, fTransparencyValue;
 	private int vFontSize, eFontSize, fFontSize;
 	private Color vColorUS, vColorS, eColorUS, eColorS, fColorUS, fColorS;
-	
+
 	private boolean vOnFINAL, eOnFINAL, fOnFINAL, vIDFINAL, eIDFINAL, fIDFINAL, vSelFINAL, eSelFINAL, fSelFINAL;
 	private boolean vCoordsFINAL, eControlFINAL, fOpaqueFINAL;
 	private int vMarkFINAL;
 	private float eWidthFINAL, fTransparencyValueFINAL;
 	private int vFontSizeFINAL, eFontSizeFINAL, fFontSizeFINAL;
 	private Color vColorUSFINAL, vColorSFINAL, eColorUSFINAL, eColorSFINAL, fColorUSFINAL, fColorSFINAL;
-	
+
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 * @param hasFaces a boolean indicating whether the model has faces or not
 	 */
 	public SettingsDialog(InternalInterface parent, boolean modal, boolean hasFaces) {
 		super(parent.getOwner(), modal);
-		
+
 		this.intFrame = parent;
 		this.state = (ViewStateJOGL) ((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		
+
 		this.vertexVisualizable = state.getVertexVisualizable();
 		this.edgeVisualizable = state.getEdgeVisualizable();
 		this.faceVisualizable = state.getFaceVisualizable();
 		this.selectionVisualizable = state.getSelectionVisualizable();
-		
+
 		this.width = 250;
 		this.height = 410;
 		this.hasFaces = hasFaces;
-		
+
 		getInitialStatus();
 		initComponents();
 	}
-	
+
 	/**
 	 * Initializes the components of the dialog.
 	 */
 	public void initComponents() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
-		
+
 		this.setDimensionComponent(this, new Dimension(width, height));
 		this.setResizable(false);
 		this.setTitle(bundle.getString("dlgSTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-		
+
 		tabbedPane = new JTabbedPane();
 		this.setDimensionComponent(tabbedPane, new Dimension(width, height - 90));
 		tabbedPane.add(bundle.getString("dlgCEPanelVertices"), getTabVertices());
@@ -145,57 +147,58 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		if (hasFaces) {
 			tabbedPane.add("Faces", getTabFaces());
 		}
-		
+
 		applyToAllViews = new JCheckBox();
 		applyToAllViews.setText(bundle.getString("dlgSApply"));
 		applyToAllViews.setFont(new Font("Arial", Font.PLAIN, 11));
 		applyToAllViews.setBounds(10, 0, width, 25);
 		applyToAllViews.setEnabled(false);
-		
+
 		JPanel panelApply = new JPanel();
 		panelApply.setLayout(null);
 		this.setDimensionComponent(panelApply, new Dimension(width - 20, 25));
 		panelApply.add(applyToAllViews);
-		
+
 		getContentPane().add(BorderLayout.NORTH, tabbedPane);
 		getContentPane().add(BorderLayout.CENTER, this.getPanelButtons());
 		getContentPane().add(BorderLayout.SOUTH, panelApply);
 	}
-	
+
 	/**
-    * Returns the vertices configurations dialog.
-    * @return verticesPanel
-    */
+	 * Returns the vertices configurations dialog.
+	 * 
+	 * @return verticesPanel
+	 */
 	private JPanel getTabVertices() {
-        
-    	Dimension dim1 = new Dimension(width - 20, 120);
-    	Dimension dim2 = new Dimension(width - 20, 80);
-    	Dimension dim3 = new Dimension(width - 20, 74);
-    	
+
+		Dimension dim1 = new Dimension(width - 20, 120);
+		Dimension dim2 = new Dimension(width - 20, 80);
+		Dimension dim3 = new Dimension(width - 20, 74);
+
 		JPanel verticesPanel = new JPanel();
-		
+
 		JPanel generalPanel = new JPanel();
-		final JCheckBox	show = new JCheckBox();
-		final JCheckBox	selectable = new JCheckBox();
+		final JCheckBox show = new JCheckBox();
+		final JCheckBox selectable = new JCheckBox();
 		final JLabel markSize = new JLabel();
-		final JComboBox	markSizeValues = new JComboBox();
-		final JCheckBox	coords = new JCheckBox();
-		
+		final JComboBox markSizeValues = new JComboBox();
+		final JCheckBox coords = new JCheckBox();
+
 		JPanel colorsPanel = new JPanel();
 		final JLabel unselected = new JLabel();
 		final JButton unselectedColor = new JButton();
 		final JLabel selected = new JLabel();
 		final JButton selectedColor = new JButton();
-		
+
 		JPanel idPanel = new JPanel();
-		final JCheckBox	idOn = new JCheckBox();
+		final JCheckBox idOn = new JCheckBox();
 		final JLabel fontSize = new JLabel();
-		final JComboBox	fontSizeOptions = new JComboBox();
-		
+		final JComboBox fontSizeOptions = new JComboBox();
+
 		generalPanel.setLayout(null);
 		generalPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSGeneral"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		this.setDimensionComponent(generalPanel, dim1);
-		
+
 		show.setText(bundle.getString("dlgSShowV"));
 		show.setFont(new Font("Arial", Font.PLAIN, 11));
 		show.setBounds(10, 15, width - 50, 25);
@@ -238,7 +241,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		vOnFINAL = show.isSelected();
 		generalPanel.add(show);
-		
+
 		selectable.setText(bundle.getString("dlgSSelecV"));
 		selectable.setFont(new Font("Arial", Font.PLAIN, 11));
 		selectable.setBounds(10, 40, width - 50, 25);
@@ -264,7 +267,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		vSelFINAL = selectable.isSelected();
 		generalPanel.add(selectable);
-		
+
 		markSize.setText(bundle.getString("dlgSMarkSize"));
 		markSize.setFont(new Font("Arial", Font.PLAIN, 11));
 		markSize.setBounds(15, 65, width - 50, 25);
@@ -274,7 +277,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			markSize.setEnabled(false);
 		}
 		generalPanel.add(markSize);
-		
+
 		for (int i = 0; i < 10; i++) {
 			markSizeValues.addItem((i + 1) + "");
 		}
@@ -296,7 +299,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		vMarkFINAL = (markSizeValues.getSelectedIndex() + 1);
 		generalPanel.add(markSizeValues);
-		
+
 		coords.setText(bundle.getString("dlgSShowCoords"));
 		coords.setFont(new Font("Arial", Font.PLAIN, 11));
 		coords.setBounds(10, 90, width - 50, 25);
@@ -322,11 +325,11 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		vCoordsFINAL = coords.isSelected();
 		generalPanel.add(coords);
-		
+
 		colorsPanel.setLayout(null);
 		colorsPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSColors"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		this.setDimensionComponent(colorsPanel, dim2);
-		
+
 		unselected.setText(bundle.getString("dlgSUnselected"));
 		unselected.setFont(new Font("Arial", Font.PLAIN, 11));
 		unselected.setBounds(15, 15, width - 50, 25);
@@ -336,7 +339,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			unselected.setEnabled(false);
 		}
 		colorsPanel.add(unselected);
-		
+
 		unselectedColor.setBackground(vColorUS);
 		unselectedColor.setBounds(115, 15, 100, 25);
 		unselectedColor.addActionListener(new ActionListener() {
@@ -356,7 +359,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		vColorUSFINAL = unselectedColor.getBackground();
 		colorsPanel.add(unselectedColor);
-		
+
 		selected.setText(bundle.getString("dlgSSelected"));
 		selected.setFont(new Font("Arial", Font.PLAIN, 11));
 		selected.setBounds(15, 45, width - 50, 25);
@@ -366,7 +369,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			selected.setEnabled(false);
 		}
 		colorsPanel.add(selected);
-		
+
 		selectedColor.setBackground(vColorS);
 		selectedColor.setBounds(115, 45, 100, 25);
 		selectedColor.addActionListener(new ActionListener() {
@@ -386,11 +389,11 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		vColorSFINAL = selectedColor.getBackground();
 		colorsPanel.add(selectedColor);
-		
+
 		idPanel.setLayout(null);
 		idPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSID"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		this.setDimensionComponent(idPanel, dim3);
-		
+
 		idOn.setText(bundle.getString("dlgSIDOnOff"));
 		idOn.setFont(new Font("Arial", Font.PLAIN, 11));
 		idOn.setBounds(10, 15, width - 50, 25);
@@ -416,7 +419,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		vIDFINAL = idOn.isSelected();
 		idPanel.add(idOn);
-		
+
 		fontSize.setText(bundle.getString("dlgSFontSize"));
 		fontSize.setFont(new Font("Arial", Font.PLAIN, 11));
 		fontSize.setBounds(15, 40, width - 50, 25);
@@ -426,7 +429,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			fontSize.setEnabled(false);
 		}
 		idPanel.add(fontSize);
-		
+
 		fontSizeOptions.addItem(bundle.getString("dlgSFontS"));
 		fontSizeOptions.addItem(bundle.getString("dlgSFontR"));
 		fontSizeOptions.addItem(bundle.getString("dlgSFontL"));
@@ -468,48 +471,49 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			vFontSizeFINAL = GLUT.BITMAP_HELVETICA_18;
 		}
 		idPanel.add(fontSizeOptions);
-		
+
 		verticesPanel.add(BorderLayout.NORTH, generalPanel);
 		verticesPanel.add(BorderLayout.CENTER, colorsPanel);
 		verticesPanel.add(BorderLayout.SOUTH, idPanel);
-		
-	    return verticesPanel;
-    }
-	
+
+		return verticesPanel;
+	}
+
 	/**
-	* Returns the edges configurations dialog.
-	* @return edgesPanel
-	*/
+	 * Returns the edges configurations dialog.
+	 * 
+	 * @return edgesPanel
+	 */
 	private JPanel getTabEdges() {
-	       
+
 		Dimension dim1 = new Dimension(width - 20, 120);
-	   	Dimension dim2 = new Dimension(width - 20, 80);
-	   	Dimension dim3 = new Dimension(width - 20, 74);
-	    	
+		Dimension dim2 = new Dimension(width - 20, 80);
+		Dimension dim3 = new Dimension(width - 20, 74);
+
 		JPanel edgesPanel = new JPanel();
-		
+
 		JPanel generalPanel = new JPanel();
 		final JCheckBox show = new JCheckBox();
 		final JCheckBox selectable = new JCheckBox();
 		final JLabel thickness = new JLabel();
 		final JComboBox thicknessValues = new JComboBox();
 		final JCheckBox ctrlPts = new JCheckBox();
-		
+
 		JPanel colorsPanel = new JPanel();
 		final JLabel unselected = new JLabel();
 		final JButton unselectedColor = new JButton();
 		final JLabel selected = new JLabel();
 		final JButton selectedColor = new JButton();
-		
+
 		JPanel idPanel = new JPanel();
-		final JCheckBox	idOn = new JCheckBox();
+		final JCheckBox idOn = new JCheckBox();
 		final JLabel fontSize = new JLabel();
-		final JComboBox	fontSizeOptions = new JComboBox();
-		
+		final JComboBox fontSizeOptions = new JComboBox();
+
 		generalPanel.setLayout(null);
 		generalPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSGeneral"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		this.setDimensionComponent(generalPanel, dim1);
-		
+
 		show.setText(bundle.getString("dlgSShowE"));
 		show.setFont(new Font("Arial", Font.PLAIN, 11));
 		show.setBounds(10, 15, width - 50, 25);
@@ -552,7 +556,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		eOnFINAL = show.isSelected();
 		generalPanel.add(show);
-		
+
 		selectable.setText(bundle.getString("dlgSSelecE"));
 		selectable.setFont(new Font("Arial", Font.PLAIN, 11));
 		selectable.setBounds(10, 40, width - 50, 25);
@@ -578,7 +582,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		eSelFINAL = selectable.isSelected();
 		generalPanel.add(selectable);
-		
+
 		thickness.setText(bundle.getString("dlgSThickness"));
 		thickness.setFont(new Font("Arial", Font.PLAIN, 11));
 		thickness.setBounds(15, 65, width - 50, 25);
@@ -588,7 +592,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			thickness.setEnabled(false);
 		}
 		generalPanel.add(thickness);
-		
+
 		for (int i = 0; i < 5; i++) {
 			thicknessValues.addItem((i + 1) + "");
 		}
@@ -610,7 +614,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		eWidthFINAL = (thicknessValues.getSelectedIndex() + 1);
 		generalPanel.add(thicknessValues);
-		
+
 		ctrlPts.setText(bundle.getString("dlgSShowCtrl"));
 		ctrlPts.setFont(new Font("Arial", Font.PLAIN, 11));
 		ctrlPts.setBounds(10, 90, width - 50, 25);
@@ -636,11 +640,11 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		eControlFINAL = ctrlPts.isSelected();
 		generalPanel.add(ctrlPts);
-		
+
 		colorsPanel.setLayout(null);
 		colorsPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSColors"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		this.setDimensionComponent(colorsPanel, dim2);
-		
+
 		unselected.setText(bundle.getString("dlgSUnselected"));
 		unselected.setFont(new Font("Arial", Font.PLAIN, 11));
 		unselected.setBounds(15, 15, width - 50, 25);
@@ -650,7 +654,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			unselected.setEnabled(false);
 		}
 		colorsPanel.add(unselected);
-		
+
 		unselectedColor.setBackground(eColorUS);
 		unselectedColor.setBounds(115, 15, 100, 25);
 		unselectedColor.addActionListener(new ActionListener() {
@@ -670,7 +674,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		eColorUSFINAL = unselectedColor.getBackground();
 		colorsPanel.add(unselectedColor);
-		
+
 		selected.setText(bundle.getString("dlgSSelected"));
 		selected.setFont(new Font("Arial", Font.PLAIN, 11));
 		selected.setBounds(15, 45, width - 50, 25);
@@ -680,7 +684,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			selected.setEnabled(false);
 		}
 		colorsPanel.add(selected);
-		
+
 		selectedColor.setBackground(eColorS);
 		selectedColor.setBounds(115, 45, 100, 25);
 		selectedColor.addActionListener(new ActionListener() {
@@ -700,11 +704,11 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		eColorSFINAL = selectedColor.getBackground();
 		colorsPanel.add(selectedColor);
-		
+
 		idPanel.setLayout(null);
 		idPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSID"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		this.setDimensionComponent(idPanel, dim3);
-		
+
 		idOn.setText(bundle.getString("dlgSIDOnOff"));
 		idOn.setFont(new Font("Arial", Font.PLAIN, 11));
 		idOn.setBounds(10, 15, width - 50, 25);
@@ -730,7 +734,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		eIDFINAL = idOn.isSelected();
 		idPanel.add(idOn);
-		
+
 		fontSize.setText(bundle.getString("dlgSFontSize"));
 		fontSize.setFont(new Font("Arial", Font.PLAIN, 11));
 		fontSize.setBounds(15, 40, width - 50, 25);
@@ -740,7 +744,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			fontSize.setEnabled(false);
 		}
 		idPanel.add(fontSize);
-		
+
 		fontSizeOptions.addItem(bundle.getString("dlgSFontS"));
 		fontSizeOptions.addItem(bundle.getString("dlgSFontR"));
 		fontSizeOptions.addItem(bundle.getString("dlgSFontL"));
@@ -782,48 +786,49 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			eFontSize = GLUT.BITMAP_HELVETICA_18;
 		}
 		idPanel.add(fontSizeOptions);
-		
+
 		edgesPanel.add(BorderLayout.NORTH, generalPanel);
 		edgesPanel.add(BorderLayout.CENTER, colorsPanel);
 		edgesPanel.add(BorderLayout.SOUTH, idPanel);
-		
+
 		return edgesPanel;
 	}
-	
+
 	/**
-	* Returns the faces configurations dialog.
-	* @return facesPanel
-	*/
+	 * Returns the faces configurations dialog.
+	 * 
+	 * @return facesPanel
+	 */
 	private JPanel getTabFaces() {
-	       
+
 		Dimension dim1 = new Dimension(width - 20, 120);
-	   	Dimension dim2 = new Dimension(width - 20, 80);
-	   	Dimension dim3 = new Dimension(width - 20, 74);
-	    	
+		Dimension dim2 = new Dimension(width - 20, 80);
+		Dimension dim3 = new Dimension(width - 20, 74);
+
 		JPanel facesPanel = new JPanel();
-		
+
 		JPanel generalPanel = new JPanel();
 		final JCheckBox show = new JCheckBox();
 		final JCheckBox selectable = new JCheckBox();
 		final JCheckBox opaqueColors = new JCheckBox();
 		final JLabel transparency = new JLabel();
 		final JComboBox transparencyValues = new JComboBox();
-		
+
 		JPanel colorsPanel = new JPanel();
 		final JLabel unselected = new JLabel();
 		final JButton unselectedColor = new JButton();
 		final JLabel selected = new JLabel();
 		final JButton selectedColor = new JButton();
-		
+
 		JPanel idPanel = new JPanel();
-		final JCheckBox	idOn = new JCheckBox();
+		final JCheckBox idOn = new JCheckBox();
 		final JLabel fontSize = new JLabel();
-		final JComboBox	fontSizeOptions = new JComboBox();
-		
+		final JComboBox fontSizeOptions = new JComboBox();
+
 		generalPanel.setLayout(null);
 		generalPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSGeneral"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		this.setDimensionComponent(generalPanel, dim1);
-		
+
 		show.setText(bundle.getString("dlgSShowF"));
 		show.setFont(new Font("Arial", Font.PLAIN, 11));
 		show.setBounds(10, 15, width - 50, 25);
@@ -871,7 +876,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		fOnFINAL = show.isSelected();
 		generalPanel.add(show);
-		
+
 		selectable.setText(bundle.getString("dlgSSelecF"));
 		selectable.setFont(new Font("Arial", Font.PLAIN, 11));
 		selectable.setBounds(10, 40, width - 50, 25);
@@ -927,7 +932,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		fOpaqueFINAL = opaqueColors.isSelected();
 		generalPanel.add(opaqueColors);
-		
+
 		transparency.setText(bundle.getString("dlgSTransparency"));
 		transparency.setFont(new Font("Arial", Font.PLAIN, 11));
 		transparency.setBounds(15, 90, width - 50, 25);
@@ -944,7 +949,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			transparency.setEnabled(false);
 		}
 		generalPanel.add(transparency);
-		
+
 		for (int i = 0; i < 100; i += 10) {
 			transparencyValues.addItem((i + 10) + "%");
 		}
@@ -976,11 +981,11 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		float opacity = (transparencyValues.getSelectedIndex() + 1.0f) / 10.0f;
 		fTransparencyValueFINAL = 1.0f - opacity;
 		generalPanel.add(transparencyValues);
-		
+
 		colorsPanel.setLayout(null);
 		colorsPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSColors"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		this.setDimensionComponent(colorsPanel, dim2);
-		
+
 		unselected.setText(bundle.getString("dlgSUnselected"));
 		unselected.setFont(new Font("Arial", Font.PLAIN, 11));
 		unselected.setBounds(15, 15, width - 50, 25);
@@ -990,7 +995,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			unselected.setEnabled(false);
 		}
 		colorsPanel.add(unselected);
-		
+
 		unselectedColor.setBackground(fColorUS);
 		unselectedColor.setBounds(105, 15, 105, 25);
 		unselectedColor.addActionListener(new ActionListener() {
@@ -1010,7 +1015,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		fColorUSFINAL = unselectedColor.getBackground();
 		colorsPanel.add(unselectedColor);
-		
+
 		selected.setText(bundle.getString("dlgSSelected"));
 		selected.setFont(new Font("Arial", Font.PLAIN, 11));
 		selected.setBounds(15, 45, width - 50, 25);
@@ -1020,7 +1025,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			selected.setEnabled(false);
 		}
 		colorsPanel.add(selected);
-		
+
 		selectedColor.setBackground(fColorS);
 		selectedColor.setBounds(105, 45, 105, 25);
 		selectedColor.addActionListener(new ActionListener() {
@@ -1040,11 +1045,11 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		fColorSFINAL = selectedColor.getBackground();
 		colorsPanel.add(selectedColor);
-		
+
 		idPanel.setLayout(null);
 		idPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSID"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		this.setDimensionComponent(idPanel, dim3);
-		
+
 		idOn.setText(bundle.getString("dlgSIDOnOff"));
 		idOn.setFont(new Font("Arial", Font.PLAIN, 11));
 		idOn.setBounds(10, 15, width - 50, 25);
@@ -1070,7 +1075,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		}
 		fIDFINAL = idOn.isSelected();
 		idPanel.add(idOn);
-		
+
 		fontSize.setText(bundle.getString("dlgSFontSize"));
 		fontSize.setFont(new Font("Arial", Font.PLAIN, 11));
 		fontSize.setBounds(15, 40, width - 50, 25);
@@ -1080,7 +1085,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			fontSize.setEnabled(false);
 		}
 		idPanel.add(fontSize);
-		
+
 		fontSizeOptions.addItem(bundle.getString("dlgSFontS"));
 		fontSizeOptions.addItem(bundle.getString("dlgSFontR"));
 		fontSizeOptions.addItem(bundle.getString("dlgSFontL"));
@@ -1122,21 +1127,22 @@ public class SettingsDialog extends JDialog implements ActionListener {
 			fFontSize = GLUT.BITMAP_HELVETICA_18;
 		}
 		idPanel.add(fontSizeOptions);
-		
+
 		facesPanel.add(BorderLayout.NORTH, generalPanel);
 		facesPanel.add(BorderLayout.CENTER, colorsPanel);
 		facesPanel.add(BorderLayout.SOUTH, idPanel);
-		
+
 		return facesPanel;
 	}
-	
+
 	/**
 	 * Returns the panel of buttons.
+	 * 
 	 * @return panelButtos
 	 */
 	private JPanel getPanelButtons() {
 		Dimension dimButtons = new Dimension((width / 2) - 40, 25);
-		
+
 		JButton btnOk = new JButton(bundle.getString("dlgAccept"));
 		btnOk.setFont(new Font("Arial", Font.PLAIN, 11));
 		btnOk.setBounds(17, 8, (width / 2) - 30, 25);
@@ -1148,7 +1154,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
 					for (int i = 0; i < nViewsDtk; i++) {
 						InternalInterface intF = (InternalInterface) desktopViews[i];
-						
+
 						VertexVisualizable vertV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getVertexVisualizable();
 						EdgeVisualizable edgeV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getEdgeVisualizable();
 						FaceVisualizable faceV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getFaceVisualizable();
@@ -1162,7 +1168,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 						vertV.setFontOpenGL(vFontSizeFINAL);
 						vertV.setColor(vColorUSFINAL);
 						seleV.setVertexSelectedColor(vColorSFINAL);
-						
+
 						edgeV.setIsOn(eOnFINAL);
 						edgeV.setLabelOn(eIDFINAL);
 						edgeV.setSelectable(eSelFINAL);
@@ -1171,7 +1177,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 						edgeV.setFontOpenGL(eFontSizeFINAL);
 						edgeV.setColor(eColorUSFINAL);
 						seleV.setEdgeSelectedColor(eColorSFINAL);
-						
+
 						faceV.setIsOn(fOnFINAL);
 						faceV.setLabelOn(fIDFINAL);
 						faceV.setSelectable(fSelFINAL);
@@ -1194,7 +1200,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					vertexVisualizable.setFontOpenGL(vFontSizeFINAL);
 					vertexVisualizable.setColor(vColorUSFINAL);
 					selectionVisualizable.setVertexSelectedColor(vColorSFINAL);
-					
+
 					edgeVisualizable.setIsOn(eOnFINAL);
 					edgeVisualizable.setLabelOn(eIDFINAL);
 					edgeVisualizable.setSelectable(eSelFINAL);
@@ -1203,7 +1209,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					edgeVisualizable.setFontOpenGL(eFontSize);
 					edgeVisualizable.setColor(eColorUSFINAL);
 					selectionVisualizable.setEdgeSelectedColor(eColorSFINAL);
-					
+
 					faceVisualizable.setIsOn(fOnFINAL);
 					faceVisualizable.setLabelOn(fIDFINAL);
 					faceVisualizable.setSelectable(fSelFINAL);
@@ -1212,7 +1218,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					faceVisualizable.setFontOpenGL(fFontSizeFINAL);
 					faceVisualizable.setColor(fColorUSFINAL);
 					selectionVisualizable.setFaceSelectedColor(fColorSFINAL);
-					
+
 					DrawingAreaJOGL da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 					da.recompose();
 					da.display();
@@ -1231,10 +1237,10 @@ public class SettingsDialog extends JDialog implements ActionListener {
 				if (applyToAllViews.isSelected()) {
 					JInternalFrame[] desktopViews = intFrame.getOwner().getDesktop().getAllFrames();
 					int nViewsDtk = desktopViews.length;
-					
+
 					for (int i = 0; i < nViewsDtk; i++) {
 						InternalInterface intF = (InternalInterface) desktopViews[i];
-						
+
 						VertexVisualizable vertV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getVertexVisualizable();
 						EdgeVisualizable edgeV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getEdgeVisualizable();
 						FaceVisualizable faceV = ((IViewJOGL) intF.getView()).getViewStateJOGL().getFaceVisualizable();
@@ -1248,7 +1254,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 						vertV.setFontOpenGL(vFontSize);
 						vertV.setColor(vColorUS);
 						seleV.setVertexSelectedColor(vColorS);
-						
+
 						edgeV.setIsOn(eOn);
 						edgeV.setLabelOn(eID);
 						edgeV.setSelectable(eSel);
@@ -1257,7 +1263,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 						edgeV.setFontOpenGL(eFontSizeFINAL);
 						edgeV.setColor(eColorUS);
 						seleV.setEdgeSelectedColor(eColorS);
-						
+
 						faceV.setIsOn(fOn);
 						faceV.setLabelOn(fID);
 						faceV.setSelectable(fSel);
@@ -1266,7 +1272,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 						faceV.setFontOpenGL(fFontSize);
 						faceV.setColor(fColorUS);
 						seleV.setFaceSelectedColor(fColorS);
-						
+
 						DrawingAreaJOGL da = ((IViewJOGL) intF.getView()).getDrawingAreaJOGL();
 						da.recompose();
 						da.display();
@@ -1280,7 +1286,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					vertexVisualizable.setFontOpenGL(vFontSize);
 					vertexVisualizable.setColor(vColorUS);
 					selectionVisualizable.setVertexSelectedColor(vColorS);
-					
+
 					edgeVisualizable.setIsOn(eOn);
 					edgeVisualizable.setLabelOn(eID);
 					edgeVisualizable.setSelectable(eSel);
@@ -1289,7 +1295,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					edgeVisualizable.setFontOpenGL(eFontSize);
 					edgeVisualizable.setColor(eColorUS);
 					selectionVisualizable.setEdgeSelectedColor(eColorS);
-					
+
 					faceVisualizable.setIsOn(fOn);
 					faceVisualizable.setLabelOn(fID);
 					faceVisualizable.setSelectable(fSel);
@@ -1298,12 +1304,12 @@ public class SettingsDialog extends JDialog implements ActionListener {
 					faceVisualizable.setFontOpenGL(fFontSize);
 					faceVisualizable.setColor(fColorUS);
 					selectionVisualizable.setFaceSelectedColor(fColorS);
-					
+
 					DrawingAreaJOGL da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 					da.recompose();
 					da.display();
 				}
-				
+
 				dispose();
 			}
 		});
@@ -1317,7 +1323,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
 		return panelButtons;
 	}
-	
+
 	/**
 	 * A method to get the initial status of the variables used in this dialog.
 	 */
@@ -1330,7 +1336,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		vFontSize = vertexVisualizable.getFontOpenGL();
 		vColorUS = vertexVisualizable.getColor();
 		vColorS = selectionVisualizable.getVertexSelectedColor();
-		
+
 		eOn = edgeVisualizable.isOn();
 		eID = edgeVisualizable.isLabelOn();
 		eSel = edgeVisualizable.isSelectable();
@@ -1339,7 +1345,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		eFontSize = edgeVisualizable.getFontOpenGL();
 		eColorUS = edgeVisualizable.getColor();
 		eColorS = selectionVisualizable.getEdgeSelectedColor();
-		
+
 		fOn = faceVisualizable.isOn();
 		fID = faceVisualizable.isLabelOn();
 		fSel = faceVisualizable.isSelectable();
@@ -1349,14 +1355,16 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		fColorUS = faceVisualizable.getColor();
 		fColorS = selectionVisualizable.getFaceSelectedColor();
 	}
-	
+
 	/**
 	 * @param e the ActionEvent e.
 	 */
-	public void actionPerformed(ActionEvent e) { }
-	
-	/** 
-	 * Sets the dimensions for the components. 
+	public void actionPerformed(ActionEvent e) {
+	}
+
+	/**
+	 * Sets the dimensions for the components.
+	 * 
 	 * @param comp The Component
 	 * @param dim The Dimension
 	 */
@@ -1366,5 +1374,5 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		comp.setMinimumSize(dim);
 		comp.setMaximumSize(dim);
 	}
-	
+
 }

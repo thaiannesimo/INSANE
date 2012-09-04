@@ -42,21 +42,22 @@ import javax.swing.JDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * A dialog box that handles window closing, the ENTER key and the ESCAPE
- * key for you. All you have to do is implement ok() (called when
- * Enter is pressed) and cancel() (called when Escape is pressed, or window
- * is closed).
- * Adapted from JEdit source code (http://www.jedit.org)
+ * A dialog box that handles window closing, the ENTER key and the ESCAPE key
+ * for you. All you have to do is implement ok() (called when Enter is pressed)
+ * and cancel() (called when Escape is pressed, or window is closed). Adapted
+ * from JEdit source code (http://www.jedit.org)
+ * 
  * @author Slava Pestov
  */
 public abstract class EnhancedDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	private KeyHandler keyHandler;
-	
-	/** 
+
+	/**
 	 * Creates new EnhancedDialog.
+	 * 
 	 * @param parent The parent InternalInterface
 	 * @param title The dialog title
 	 * @param modal sets if it is a modal dialog
@@ -65,8 +66,9 @@ public abstract class EnhancedDialog extends JDialog {
 		this(parent.getOwner(), title, modal);
 	}
 
-	/** 
+	/**
 	 * Creates new EnhancedDialog.
+	 * 
 	 * @param parent The parent Frame
 	 * @param title The dialog title
 	 * @param modal sets if it is a modal dialog
@@ -76,8 +78,9 @@ public abstract class EnhancedDialog extends JDialog {
 		init();
 	}
 
-	/** 
+	/**
 	 * Creates new EnhancedDialog.
+	 * 
 	 * @param parent The parent Dialog
 	 * @param title The dialog title
 	 * @param modal sets if it is a modal dialog
@@ -87,20 +90,17 @@ public abstract class EnhancedDialog extends JDialog {
 		init();
 	}
 
-
 	/** {@inheritDoc} */
 	public abstract void ok();
 
 	/** {@inheritDoc} */
 	public abstract void cancel();
 
-
 	/**
 	 * A private method thats initializes the dialog.
 	 */
 	private void init() {
-		((Container) getLayeredPane()).addContainerListener(
-				new ContainerHandler());
+		((Container) getLayeredPane()).addContainerListener(new ContainerHandler());
 		getContentPane().addContainerListener(new ContainerHandler());
 
 		keyHandler = new KeyHandler();
@@ -111,8 +111,8 @@ public abstract class EnhancedDialog extends JDialog {
 	}
 
 	/**
-	 *A class that  Recursively adds our key listener to sub-components.
-	 *
+	 * A class that Recursively adds our key listener to sub-components.
+	 * 
 	 */
 	class ContainerHandler extends ContainerAdapter {
 
@@ -128,6 +128,7 @@ public abstract class EnhancedDialog extends JDialog {
 
 		/**
 		 * Private method to add a Component.
+		 * 
 		 * @param comp The Component to be added
 		 */
 		private void componentAdded(Component comp) {
@@ -144,6 +145,7 @@ public abstract class EnhancedDialog extends JDialog {
 
 		/**
 		 * Private method to remove a Component.
+		 * 
 		 * @param comp The Component to be removed
 		 */
 		private void componentRemoved(Component comp) {
@@ -161,7 +163,7 @@ public abstract class EnhancedDialog extends JDialog {
 
 	/**
 	 * An implementation of KeyAdapter.
-	 *
+	 * 
 	 */
 	class KeyHandler extends KeyAdapter {
 
@@ -188,7 +190,7 @@ public abstract class EnhancedDialog extends JDialog {
 				}
 				ok();
 				evt.consume();
-			} else if (evt.getKeyCode() == KeyEvent.VK_ESCAPE)	{
+			} else if (evt.getKeyCode() == KeyEvent.VK_ESCAPE) {
 				cancel();
 				evt.consume();
 			}
@@ -197,7 +199,7 @@ public abstract class EnhancedDialog extends JDialog {
 
 	/**
 	 * An implementation of WindowAdapter.
-	 *
+	 * 
 	 */
 	class WindowHandler extends WindowAdapter {
 

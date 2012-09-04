@@ -52,7 +52,7 @@ public class FaceStateVisualizable extends FaceVisualizable implements Visualiza
 
 	/** {@inheritDoc} */
 	public void setDefault() {
-		this.setColor(new Color(0,51,102));
+		this.setColor(new Color(0, 51, 102));
 		this.setLabel("");
 		this.setLabelColor(Color.RED);
 		this.setLabelFontType("Arial");

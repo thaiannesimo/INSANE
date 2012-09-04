@@ -79,6 +79,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A dialog to copy an object.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 19 fev 2009
  */
@@ -126,7 +127,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 	private JCheckBox createNewVertexBaseCheckBox;
 	private JCheckBox createNewVertexFinalCheckBox;
 
-	// panels 
+	// panels
 	private JPanel panelVertices;
 	private JPanel panelEdges;
 	private JPanel panelFaces;
@@ -174,10 +175,12 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 	private Face face;
 	private boolean hasFaces;
 
-	// ***************************************************************************************************************************************** //		
+	// *****************************************************************************************************************************************
+	// //
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 * @param hasFaces a boolean indicating whether the model has faces or not
@@ -196,7 +199,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 		}
 	}
 
-	// ***************************************************************************************************************************************** //		
+	// *****************************************************************************************************************************************
+	// //
 
 	/**
 	 * Initializes the components of the dialog if the model has faces.
@@ -220,7 +224,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 		getContentPane().setLayout(null);
 		clearAll();
 
-		// ***************************************************************************************************************************************** //		
+		// *****************************************************************************************************************************************
+		// //
 
 		// initializing all the variables
 		panelVertices = new JPanel();
@@ -262,7 +267,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 		edgesList = controller.getSelectedEdgesList();
 		facesList = controller.getSelectedFacesList();
 
-		// ***************************************************************************************************************************************** //				
+		// *****************************************************************************************************************************************
+		// //
 
 		// panel vertices to copy
 		panelVertices.setLayout(new GridLayout());
@@ -276,7 +282,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			selectedVerticesLabelList = new String[sizeV];
 			for (int i = 0; i < sizeV; i++) {
 				selectedVerticesLabelList[i] = verticesList.get(i).getId();
-			}	
+			}
 		} else {
 			selectedVerticesLabelList = new String[1];
 			selectedVerticesLabelList[0] = bundle.getString("dlgNull");
@@ -326,7 +332,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			selectedEdgesLabelList = new String[sizeE];
 			for (int i = 0; i < sizeE; i++) {
 				selectedEdgesLabelList[i] = edgesList.get(i).getId();
-			}	
+			}
 		} else {
 			selectedEdgesLabelList = new String[1];
 			selectedEdgesLabelList[0] = bundle.getString("dlgNull");
@@ -376,7 +382,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			selectedFacesLabelList = new String[sizeF];
 			for (int i = 0; i < sizeF; i++) {
 				selectedFacesLabelList[i] = facesList.get(i).getId();
-			}	
+			}
 		} else {
 			selectedFacesLabelList = new String[1];
 			selectedFacesLabelList[0] = bundle.getString("dlgNull");
@@ -414,7 +420,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			}
 		});
 
-		// ***************************************************************************************************************************************** //		
+		// *****************************************************************************************************************************************
+		// //
 
 		// panel vertex 1
 		panelVertex1.setLayout(null);
@@ -580,7 +587,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
 		});
 
-		// ***************************************************************************************************************************************** //
+		// *****************************************************************************************************************************************
+		// //
 
 		// panel vertex 2
 		panelVertex2.setLayout(null);
@@ -746,7 +754,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
 		});
 
-		// ***************************************************************************************************************************************** //
+		// *****************************************************************************************************************************************
+		// //
 
 		// ok button
 		okButton = new JButton();
@@ -794,7 +803,9 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 								opMV.addVertex(v1Coords);
 							} else {
-								//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
+								// JOptionPane.showMessageDialog(intFrame,
+								// bundle.getString("dlgVertexExists"),
+								// "Ooops...", 2);
 							}
 						}
 					}
@@ -822,7 +833,9 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 								EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 								opMV.addVertex(v2Coords);
 							} else {
-								//JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgVertexExists"), "Ooops...", 2);
+								// JOptionPane.showMessageDialog(intFrame,
+								// bundle.getString("dlgVertexExists"),
+								// "Ooops...", 2);
 							}
 						}
 					}
@@ -864,7 +877,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			}
 		});
 
-		// ***************************************************************************************************************************************** //
+		// *****************************************************************************************************************************************
+		// //
 
 		// initial selection on "existing vertices"
 		newV1RadioButton.setSelected(false);
@@ -921,7 +935,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 		getContentPane().setLayout(null);
 		clearAll();
 
-		// ***************************************************************************************************************************************** //		
+		// *****************************************************************************************************************************************
+		// //
 
 		// initializing all the variables
 		panelVertices = new JPanel();
@@ -954,7 +969,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 		verticesList = controller.getSelectedVerticesList();
 		edgesList = controller.getSelectedEdgesList();
 
-		// ***************************************************************************************************************************************** //				
+		// *****************************************************************************************************************************************
+		// //
 
 		// panel vertices to copy
 		panelVertices.setLayout(new GridLayout());
@@ -968,7 +984,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			selectedVerticesLabelList = new String[sizeV];
 			for (int i = 0; i < sizeV; i++) {
 				selectedVerticesLabelList[i] = verticesList.get(i).getId();
-			}	
+			}
 		} else {
 			selectedVerticesLabelList = new String[1];
 			selectedVerticesLabelList[0] = bundle.getString("dlgNull");
@@ -1018,7 +1034,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			selectedEdgesLabelList = new String[sizeE];
 			for (int i = 0; i < sizeE; i++) {
 				selectedEdgesLabelList[i] = edgesList.get(i).getId();
-			}	
+			}
 		} else {
 			selectedEdgesLabelList = new String[1];
 			selectedEdgesLabelList[0] = bundle.getString("dlgNull");
@@ -1056,7 +1072,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			}
 		});
 
-		// ***************************************************************************************************************************************** //		
+		// *****************************************************************************************************************************************
+		// //
 
 		// panel vertex 1
 		panelVertex1.setLayout(null);
@@ -1164,7 +1181,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 		panelVertex1.add(fieldV1CoordZ);
 		fieldV1CoordZ.setBounds(80, 135, 50, 25);
 
-		// ***************************************************************************************************************************************** //
+		// *****************************************************************************************************************************************
+		// //
 
 		// panel vertex 2
 		panelVertex2.setLayout(null);
@@ -1272,7 +1290,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 		panelVertex2.add(fieldV2CoordZ);
 		fieldV2CoordZ.setBounds(80, 135, 50, 25);
 
-		// ***************************************************************************************************************************************** //
+		// *****************************************************************************************************************************************
+		// //
 
 		// ok button
 		okButton = new JButton();
@@ -1357,8 +1376,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 				}
 
 				if (aux1 & aux2) {
-						if (!((x1 == x2) & (y1 == y2) & (z1 == z2))) {
-							if ((edgesList.size() != 0) || (verticesList.size() != 0)) {
+					if (!((x1 == x2) & (y1 == y2) & (z1 == z2))) {
+						if ((edgesList.size() != 0) || (verticesList.size() != 0)) {
 							deltaX = x2 - x1;
 							deltaY = y2 - y1;
 							deltaZ = z2 - z1;
@@ -1376,24 +1395,14 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
 							clearAll();
 							repaintAll();
-							} else {
-								JOptionPane.showMessageDialog(
-										intFrame,
-										bundle.getString("dlgCOError4"),
-										bundle.getString("dlgCOError"), 2);
-							}
 						} else {
-							JOptionPane.showMessageDialog(
-									intFrame,
-									bundle.getString("dlgCOError3"),
-									bundle.getString("dlgCOError"), 2);
+							JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgCOError4"), bundle.getString("dlgCOError"), 2);
 						}
+					} else {
+						JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgCOError3"), bundle.getString("dlgCOError"), 2);
+					}
 				} else {
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgCOError1") 
-							+ bundle.getString("dlgCOError2"),
-							bundle.getString("dlgCOError"), 2);
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgCOError1") + bundle.getString("dlgCOError2"), bundle.getString("dlgCOError"), 2);
 				}
 			}
 		});
@@ -1411,7 +1420,8 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			}
 		});
 
-		// ***************************************************************************************************************************************** //
+		// *****************************************************************************************************************************************
+		// //
 
 		// initial selection on "existing vertices"
 		newV1RadioButton.setSelected(false);
@@ -1453,6 +1463,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
 	/**
 	 * This method copies the selected vertex.
+	 * 
 	 * @param v the vertex to copy
 	 * @return the vertex copied
 	 */
@@ -1483,6 +1494,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
 	/**
 	 * This method copies the selected edge.
+	 * 
 	 * @param e the edge to copy
 	 * @return the copied edge
 	 */
@@ -1585,6 +1597,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 
 	/**
 	 * This method copies the face.
+	 * 
 	 * @param f the face to copy
 	 */
 	private void copyFace(Face f) {
@@ -1594,7 +1607,10 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 				Edge e = new Edge();
 				ArrayList<Edge> copiedEdgesForFaceList = new ArrayList<Edge>();
 				// coping the edges (and vertices) of the face
-				if (f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) { // if it's a circle
+				if (f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge().getShapeCurve() instanceof Circle) { // if
+																													// it's
+																													// a
+																													// circle
 					isCircle = true;
 					e = this.copyEdge(f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
 					this.edgesList.remove((Edge) f.getLoopList().get(i).getHalfEdgeList().get(0).getEdge());
@@ -1642,14 +1658,19 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 					}
 					face = dataStructure.getFacesList().getLast();
 				} else { // if internal loop, add hole to the face
-					/*Loop loop = new Loop();
-					loop.setHalfEdgeList(heList);
-					face.getLoopList().add(loop);
-					if (isCircle) {
-						dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setEdge(e);
-						dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
-						dataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
-					}*/
+					/*
+					 * Loop loop = new Loop(); loop.setHalfEdgeList(heList);
+					 * face.getLoopList().add(loop); if (isCircle) {
+					 * dataStructure
+					 * .getFacesList().getLast().getLoopList().get(i
+					 * ).getHalfEdgeList().get(0).setEdge(e);
+					 * dataStructure.getFacesList
+					 * ().getLast().getLoopList().get(i
+					 * ).getHalfEdgeList().get(0).setVertex(e.getVStart());
+					 * dataStructure
+					 * .getFacesList().getLast().getLoopList().get(i
+					 * ).setHalfEdgeList(heList); }
+					 */
 					if (isCircle) {
 						Loop loop = new Loop();
 						loop.setHalfEdgeList(heList);
@@ -1658,11 +1679,11 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 						dataStructure.getFacesList().getLast().getLoopList().get(i).getHalfEdgeList().get(0).setVertex(e.getVStart());
 						dataStructure.getFacesList().getLast().getLoopList().get(i).setHalfEdgeList(heList);
 
-					} else {			
+					} else {
 
 						EulerOperatorMF opMF = new EulerOperatorMF(dataStructure);
 						opMF.addFace(heList);
-						Face faceHole = dataStructure.getFacesList().getLast();			
+						Face faceHole = dataStructure.getFacesList().getLast();
 
 						EulerOperatorKFMH opKFME = new EulerOperatorKFMH(dataStructure);
 						opKFME.makeHole(face, faceHole);
@@ -1697,7 +1718,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 	}
 
 	/**
-	 * Clears the initial variables. 
+	 * Clears the initial variables.
 	 */
 	private void clearAll() {
 		verticesList = new ArrayList<Vertex>();

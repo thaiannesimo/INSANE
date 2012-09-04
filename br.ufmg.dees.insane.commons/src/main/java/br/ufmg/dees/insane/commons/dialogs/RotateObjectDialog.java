@@ -66,6 +66,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 /**
  * A dialog to rotate an object.
+ * 
  * @author Vilela, Carlos Henrique Belem & Cordeiro, Coelho Debora
  * @since 09 mar 2009
  */
@@ -109,7 +110,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 	private ArrayList<String> verticesIdList = new ArrayList<String>();
 	private ArrayList<String> edgesIdList = new ArrayList<String>();
 	private ArrayList<String> alreadyMovedsEdgesIdList = new ArrayList<String>();
-	
+
 	private HashMap<String, Vertex> moveds = new HashMap<String, Vertex>();
 
 	private int axis = 3; // (1)X / (2)Y / (3)Z
@@ -121,6 +122,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
@@ -367,7 +369,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 								}
 							} else {
 								rotateVertexId(verticesIdList.get(i));
-							}		
+							}
 						}
 						for (int i = 0; i < edgesIdList.size(); i++) {
 							rotateEdgeId(edgesIdList.get(i));
@@ -384,17 +386,13 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 					moveds = new HashMap<String, Vertex>();
 					verticesIdList = new ArrayList<String>();
 					edgesIdList = new ArrayList<String>();
-					
+
 					da.recompose();
 					da.display();
 					controller.deSelectAll();
 					close();
 				} else {
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgRotOError1")
-							+ bundle.getString("dlgRotOError2"),
-							bundle.getString("dlgRotOError"), 2);
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgRotOError1") + bundle.getString("dlgRotOError2"), bundle.getString("dlgRotOError"), 2);
 				}
 			}
 		});
@@ -436,6 +434,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 
 	/**
 	 * Rotates the vertex by the id.
+	 * 
 	 * @param id the id of the vertex
 	 * @return the rotated vertex
 	 */
@@ -451,29 +450,28 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				switch (axis) {
 				case (1): // axis X
 					deltaY = v.getCoords().getY() - position1;
-				deltaZ = v.getCoords().getZ() - position2;
+					deltaZ = v.getCoords().getZ() - position2;
 
-				x = v.getCoords().getX();
-				y = -Math.sin(angle) * deltaZ + Math.cos(angle) * deltaY;
-				z = -Math.cos(angle) * deltaZ - Math.sin(angle) * deltaY;
-				break;
+					x = v.getCoords().getX();
+					y = -Math.sin(angle) * deltaZ + Math.cos(angle) * deltaY;
+					z = -Math.cos(angle) * deltaZ - Math.sin(angle) * deltaY;
+					break;
 				case (2): // axis Y
 					deltaX = v.getCoords().getX() - position1;
-				deltaZ = v.getCoords().getZ() - position2;
+					deltaZ = v.getCoords().getZ() - position2;
 
-				x = Math.sin(angle) * deltaZ + Math.cos(angle) * deltaX;
-				y = v.getCoords().getY();
-				z = Math.cos(angle) * deltaZ - Math.sin(angle) * deltaX;
-				break;
+					x = Math.sin(angle) * deltaZ + Math.cos(angle) * deltaX;
+					y = v.getCoords().getY();
+					z = Math.cos(angle) * deltaZ - Math.sin(angle) * deltaX;
+					break;
 				case (3): // axis Z
 					deltaX = v.getCoords().getX() - position1;
-				deltaY = v.getCoords().getY() - position2;
+					deltaY = v.getCoords().getY() - position2;
 
-
-				x = Math.cos(angle) * deltaX - Math.sin(angle) * deltaY;
-				y = Math.sin(angle) * deltaX + Math.cos(angle) * deltaY;
-				z = v.getCoords().getZ();
-				break;
+					x = Math.cos(angle) * deltaX - Math.sin(angle) * deltaY;
+					y = Math.sin(angle) * deltaX + Math.cos(angle) * deltaY;
+					z = v.getCoords().getZ();
+					break;
 				default:
 					break;
 				}
@@ -495,7 +493,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 								rotateEdgeId(edgeAux.getId());
 								edgesIdList.add(edgeAux.getId());
 							}
-						}else if (edgeAux.getShapeCurve() instanceof QuadraticCurve) {
+						} else if (edgeAux.getShapeCurve() instanceof QuadraticCurve) {
 							if (edgeAux.getVStart().getId() == v.getId()) {
 								((QuadraticCurve) edgeAux.getShapeCurve()).setPIni(coords);
 							}
@@ -532,29 +530,28 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				switch (axis) {
 				case (1): // axis X
 					deltaY = v.getCoords().getY() - position1;
-				deltaZ = v.getCoords().getZ() - position2;
+					deltaZ = v.getCoords().getZ() - position2;
 
-				x = v.getCoords().getX();
-				y = -Math.sin(angle) * deltaZ + Math.cos(angle) * deltaY;
-				z = -Math.cos(angle) * deltaZ - Math.sin(angle) * deltaY;
-				break;
+					x = v.getCoords().getX();
+					y = -Math.sin(angle) * deltaZ + Math.cos(angle) * deltaY;
+					z = -Math.cos(angle) * deltaZ - Math.sin(angle) * deltaY;
+					break;
 				case (2): // axis Y
 					deltaX = v.getCoords().getX() - position1;
-				deltaZ = v.getCoords().getZ() - position2;
+					deltaZ = v.getCoords().getZ() - position2;
 
-				x = Math.sin(angle) * deltaZ + Math.cos(angle) * deltaX;
-				y = v.getCoords().getY();
-				z = Math.cos(angle) * deltaZ - Math.sin(angle) * deltaX;
-				break;
+					x = Math.sin(angle) * deltaZ + Math.cos(angle) * deltaX;
+					y = v.getCoords().getY();
+					z = Math.cos(angle) * deltaZ - Math.sin(angle) * deltaX;
+					break;
 				case (3): // axis Z
 					deltaX = v.getCoords().getX() - position1;
-				deltaY = v.getCoords().getY() - position2;
+					deltaY = v.getCoords().getY() - position2;
 
-
-				x = Math.cos(angle) * deltaX - Math.sin(angle) * deltaY;
-				y = Math.sin(angle) * deltaX + Math.cos(angle) * deltaY;
-				z = v.getCoords().getZ();
-				break;
+					x = Math.cos(angle) * deltaX - Math.sin(angle) * deltaY;
+					y = Math.sin(angle) * deltaX + Math.cos(angle) * deltaY;
+					z = v.getCoords().getZ();
+					break;
 				default:
 					break;
 				}
@@ -577,6 +574,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 
 	/**
 	 * This method rotates the edge by the id.
+	 * 
 	 * @param id the id of the edge
 	 */
 	private void rotateEdgeId(String id) {
@@ -584,19 +582,19 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 		Curve curve = e.getShapeCurve();
 		if (!alreadyMovedsEdgesIdList.contains(id)) {
 			alreadyMovedsEdgesIdList.add(id);
-			if (curve instanceof Circle) {				
+			if (curve instanceof Circle) {
 				// move the center point
 				Vertex center = this.rotateVertexId(e.getCenter().getId());
-				((Circle) e.getShapeCurve()).setCenter(center.getCoords());				
+				((Circle) e.getShapeCurve()).setCenter(center.getCoords());
 				// move the start point
 				Vertex start = this.rotateVertexId(e.getVStart().getId());
-				((Circle) e.getShapeCurve()).setPStart(start.getCoords());				
+				((Circle) e.getShapeCurve()).setPStart(start.getCoords());
 				// redo the circle
-				((Circle) e.getShapeCurve()).makeAuxiliarPoints();				
+				((Circle) e.getShapeCurve()).makeAuxiliarPoints();
 			} else if (curve instanceof Arc) {
 				// move the center point
 				Vertex center = this.rotateVertexId(e.getCenter().getId());
-				((Arc) e.getShapeCurve()).setCenter(center.getCoords());	 
+				((Arc) e.getShapeCurve()).setCenter(center.getCoords());
 				// move the control point (for the mapping of the arc)
 				IPoint3d aux = new IPoint3d(center.getCoords().getX() + 10, center.getCoords().getY(), center.getCoords().getZ());
 				((Arc) e.getShapeCurve()).setAuxiliarPoint(aux);
@@ -608,7 +606,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 				((Arc) e.getShapeCurve()).setStart(start.getCoords());
 				// redo the arc
 				((Arc) e.getShapeCurve()).setEnd(e.getVEnd().getCoords());
-				((Arc) e.getShapeCurve()).setStart(e.getVStart().getCoords());	
+				((Arc) e.getShapeCurve()).setStart(e.getVStart().getCoords());
 				((Arc) e.getShapeCurve()).makeAuxiliarPoints();
 			} else if (curve instanceof QuadraticCurve) {
 				// move the control point
@@ -650,6 +648,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 
 	/**
 	 * This method rotates and copies the selected edge by the id.
+	 * 
 	 * @param id the id of the edge
 	 * @return the rotated and copied edge
 	 */
@@ -658,7 +657,7 @@ public class RotateObjectDialog extends JDialog implements ActionListener {
 		Curve curve = e.getShapeCurve();
 		Edge edge = new Edge();
 
-		if(!alreadyMovedsEdgesIdList.contains(id)) {
+		if (!alreadyMovedsEdgesIdList.contains(id)) {
 			alreadyMovedsEdgesIdList.add(id);
 			if (curve == null) {
 				// copy the start point

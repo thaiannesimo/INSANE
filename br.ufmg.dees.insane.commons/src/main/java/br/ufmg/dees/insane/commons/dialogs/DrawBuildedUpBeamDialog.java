@@ -57,12 +57,14 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.EulerOperatorMVFS;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+
 /**
- * DrawBuildedUpBeamDialog - Dialog to create a Beam
+ * DrawBuildedUpBeamDialog - Dialog to create a Beam.
+ * 
  * @author Silveira, Marco Tulio
  * @since 15 February 2011
  */
-public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
+public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
 	// labels
@@ -109,16 +111,17 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 	private boolean accepted = false;
 	private Command cmdExtents;
 
-	private String BasePointID;
-	private IPoint3d BasePointCoords;
+	private String basePointID;
+	private IPoint3d basePointCoords;
 	private Vertex v1;
-	private IPoint3d FinalPointCoords;
+	private IPoint3d finalPointCoords;
 	private Vertex v2;
 
 	private int modCounter;
-	
+
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
@@ -132,15 +135,15 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		cmdExtents = new ZoomExtentsCommandJOGL(parent);
 		initComponents();
-	}	
+	}
 
-	
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the InsaneInterface
 	 * @param modal the modal
 	 */
-	public DrawBuildedUpBeamDialog(InsaneInterface parent, boolean modal) {	
+	public DrawBuildedUpBeamDialog(InsaneInterface parent, boolean modal) {
 		this.owner = true;
 		this.frame = parent;
 		this.intFrame = this.frame.getActiveInternalFrame();
@@ -153,10 +156,10 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 		this.setResizable(true);
 		this.setModal(true);
 		this.validate();
-		this.setVisible(true);	
-		
-	}	
-	
+		this.setVisible(true);
+
+	}
+
 	/**
 	 * Initializes the components of the dialog.
 	 * 
@@ -265,28 +268,28 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 		panelLenght.add(fieldBeamLenght);
 		fieldBeamLenght.setBounds(80, 38, 50, 25);
 
-		//label Different Lenght
+		// label Different Lenght
 		labelBeamDifferentLenght = new JLabel();
 		labelBeamDifferentLenght.setText(bundle.getString("dlgBeamGen_msg7"));
 		labelBeamDifferentLenght.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelLenght.add(labelBeamDifferentLenght);
 		labelBeamDifferentLenght.setBounds(10, 118, 65, 25);
 
-		//field Different Lenght
+		// field Different Lenght
 		fieldBeamDifferentLenght = new DecimalField();
 		fieldBeamDifferentLenght.setText("0.0");
 		fieldBeamDifferentLenght.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelLenght.add(fieldBeamDifferentLenght);
 		fieldBeamDifferentLenght.setBounds(80, 118, 50, 25);
 
-		//label Beam Openings
+		// label Beam Openings
 		labelBeamOpeningsNumber = new JLabel();
 		labelBeamOpeningsNumber.setText(bundle.getString("dlgBeamGen_msg8"));
 		labelBeamOpeningsNumber.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelLenght.add(labelBeamOpeningsNumber);
 		labelBeamOpeningsNumber.setBounds(10, 63, 65, 25);
 
-		//Field Beam Openings
+		// Field Beam Openings
 		fieldBeamOpeningsNumber = new DecimalField();
 		fieldBeamOpeningsNumber.setText("0");
 		fieldBeamOpeningsNumber.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -303,52 +306,51 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 
 			public void actionPerformed(ActionEvent event) {
 
-				double lenghtBeam          = Double.parseDouble(fieldBeamLenght.getText());
-				double openingsNumber      = Double.parseDouble(fieldBeamOpeningsNumber.getText());
+				double lenghtBeam = Double.parseDouble(fieldBeamLenght.getText());
+				double openingsNumber = Double.parseDouble(fieldBeamOpeningsNumber.getText());
 				double lenghtBeamDifferent = Double.parseDouble(fieldBeamDifferentLenght.getText());
-
 
 				if (existingBasePointRadioButton.isSelected()) {
 
-					if(modCounter!=0){
-						
+					if (modCounter != 0) {
+
 						v1 = dataStructure.getVerticesList().getLast();
 						v1.getCoords();
-						
-					}else{
-					//v1 = null;
-					BasePointID = fieldBasePointID.getText().trim();
-					v1 = dataStructure.getVertex(BasePointID);
-					v1.getCoords();
+
+					} else {
+						// v1 = null;
+						basePointID = fieldBasePointID.getText().trim();
+						v1 = dataStructure.getVertex(basePointID);
+						v1.getCoords();
 					}
 
-					if (equalOpeningsRadioButton.isSelected()){   	
-						if (openingsNumber!=0){
-							for(int i=0; i<openingsNumber; i++){
+					if (equalOpeningsRadioButton.isSelected()) {
+						if (openingsNumber != 0) {
+							for (int i = 0; i < openingsNumber; i++) {
 
-								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+lenghtBeam),v1.getCoords().getY(),v1.getCoords().getZ());
+								finalPointCoords = new IPoint3d((v1.getCoords().getX() + lenghtBeam), v1.getCoords().getY(), v1.getCoords().getZ());
 
-								v2 = makeVertex(FinalPointCoords);
+								v2 = makeVertex(finalPointCoords);
 								create();
-								BasePointCoords = FinalPointCoords;
-								v1 = makeVertex(BasePointCoords);
+								basePointCoords = finalPointCoords;
+								v1 = makeVertex(basePointCoords);
 
 							}
 
 						} else {
-							FinalPointCoords = new IPoint3d((v1.getCoords().getX()+lenghtBeam),v1.getCoords().getY(),v1.getCoords().getZ());
+							finalPointCoords = new IPoint3d((v1.getCoords().getX() + lenghtBeam), v1.getCoords().getY(), v1.getCoords().getZ());
 						}
 						clearAll();
-					} else if (differentOpeningsRadioButton.isSelected()){
+					} else if (differentOpeningsRadioButton.isSelected()) {
 
-						FinalPointCoords = new IPoint3d((v1.getCoords().getX()+lenghtBeamDifferent),v1.getCoords().getY(),v1.getCoords().getZ());
+						finalPointCoords = new IPoint3d((v1.getCoords().getX() + lenghtBeamDifferent), v1.getCoords().getY(), v1.getCoords().getZ());
 
-						v2 = makeVertex(FinalPointCoords);						
+						v2 = makeVertex(finalPointCoords);
 						create();
 
-						BasePointCoords = FinalPointCoords;
-						v1 = makeVertex(BasePointCoords);
-						
+						basePointCoords = finalPointCoords;
+						v1 = makeVertex(basePointCoords);
+
 						modCounter++;
 
 					}
@@ -356,65 +358,62 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 				}
 
 				if (newBasePointRadioButton.isSelected()) {
-					
-					if (modCounter==0){
-					double x1 = Double.parseDouble(fieldBasePointCoordX.getText());
-					double y1 = Double.parseDouble(fieldBasePointCoordY.getText());
-					double z1 = Double.parseDouble(fieldBasePointCoordZ.getText());
 
-					BasePointCoords = new IPoint3d(x1, y1, z1);
+					if (modCounter == 0) {
+						double x1 = Double.parseDouble(fieldBasePointCoordX.getText());
+						double y1 = Double.parseDouble(fieldBasePointCoordY.getText());
+						double z1 = Double.parseDouble(fieldBasePointCoordZ.getText());
 
-					v1 = makeVertex(BasePointCoords);
-					//v1 = dataStructure.getVerticesList().getLast();
+						basePointCoords = new IPoint3d(x1, y1, z1);
+
+						v1 = makeVertex(basePointCoords);
+						// v1 = dataStructure.getVerticesList().getLast();
 					} else {
 						v1 = dataStructure.getVerticesList().getLast();
 					}
-					if (equalOpeningsRadioButton.isSelected()){
-						if (openingsNumber!=0){
-							for(int i=0; i<openingsNumber; i++){
+					if (equalOpeningsRadioButton.isSelected()) {
+						if (openingsNumber != 0) {
+							for (int i = 0; i < openingsNumber; i++) {
 
-								FinalPointCoords = new IPoint3d((BasePointCoords.getX()+lenghtBeam),BasePointCoords.getY(),BasePointCoords.getZ());
-								v2 = makeVertex(FinalPointCoords);							
-								create();								
-								BasePointCoords = FinalPointCoords;
-								v1 = makeVertex(BasePointCoords);
-								
+								finalPointCoords = new IPoint3d((basePointCoords.getX() + lenghtBeam), basePointCoords.getY(), basePointCoords.getZ());
+								v2 = makeVertex(finalPointCoords);
+								create();
+								basePointCoords = finalPointCoords;
+								v1 = makeVertex(basePointCoords);
 
 							}
 
-						}else{
-							FinalPointCoords = new IPoint3d((BasePointCoords.getX()+lenghtBeam),BasePointCoords.getY(),BasePointCoords.getZ());
+						} else {
+							finalPointCoords = new IPoint3d((basePointCoords.getX() + lenghtBeam), basePointCoords.getY(), basePointCoords.getZ());
 						}
 						clearAll();
-					}else if (differentOpeningsRadioButton.isSelected()){
+					} else if (differentOpeningsRadioButton.isSelected()) {
 
-						FinalPointCoords = new IPoint3d((v1.getCoords().getX()+lenghtBeamDifferent),v1.getCoords().getY(),v1.getCoords().getZ());
-						v2 = makeVertex(FinalPointCoords);
+						finalPointCoords = new IPoint3d((v1.getCoords().getX() + lenghtBeamDifferent), v1.getCoords().getY(), v1.getCoords().getZ());
+						v2 = makeVertex(finalPointCoords);
 						create();
-						BasePointCoords = FinalPointCoords;
-						v1 = makeVertex(BasePointCoords);					
-						
+						basePointCoords = finalPointCoords;
+						v1 = makeVertex(basePointCoords);
+
 						modCounter++;
 
-					}		
+					}
 
 				}
 
-				//create();
-				//clearAll();
+				// create();
+				// clearAll();
 				accepted = true;
 				repaintAll();
-				if(!owner){
+				if (!owner) {
 					cmdExtents.execute();
 				}
 				dispose();
 			}
 
 		});
-		
-		
 
-        //reset button
+		// reset button
 		resetButton = new JButton();
 		resetButton.setText("Reset");
 		resetButton.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -423,18 +422,16 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 		resetButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				
+
 				clearAll();
 				repaintAll();
-				
+
 			}
 		});
-		
-		
-		
+
 		// close button
 		closeButton = new JButton();
-		closeButton.setText(/*bundle.getString("dlgClose")*/"Close");
+		closeButton.setText(/* bundle.getString("dlgClose") */"Close");
 		closeButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(closeButton);
 		closeButton.setBounds(195, 180, 80, 25);
@@ -448,7 +445,7 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 
 		// use existing vertex 1 radio button
 		existingBasePointRadioButton = new JRadioButton();
-		existingBasePointRadioButton.setText(/*bundle.getString("dlgExisting")*/"Use Existing Vertex");
+		existingBasePointRadioButton.setText(/* bundle.getString("dlgExisting") */"Use Existing Vertex");
 		existingBasePointRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		existingBasePointRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		existingBasePointRadioButton.addActionListener(new ActionListener() {
@@ -475,7 +472,10 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 
 		// create new vertex 1 radio button
 		newBasePointRadioButton = new JRadioButton();
-		newBasePointRadioButton.setText("Create New Vertex"/*bundle.getString("dlgCreateNew")*/);
+		newBasePointRadioButton.setText("Create New Vertex"/*
+															 * bundle.getString(
+															 * "dlgCreateNew")
+															 */);
 		newBasePointRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		newBasePointRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		newBasePointRadioButton.addActionListener(new ActionListener() {
@@ -500,9 +500,12 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 		panelBasePoint.add(newBasePointRadioButton);
 		newBasePointRadioButton.setBounds(5, 65, 120, 20);
 
-		//Create Equal Openings
+		// Create Equal Openings
 		equalOpeningsRadioButton = new JRadioButton();
-		equalOpeningsRadioButton.setText("Equal Openings"/*bundle.getString("dlgCreateNew")*/);
+		equalOpeningsRadioButton.setText("Equal Openings"/*
+														 * bundle.getString(
+														 * "dlgCreateNew")
+														 */);
 		equalOpeningsRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		equalOpeningsRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		equalOpeningsRadioButton.addActionListener(new ActionListener() {
@@ -525,12 +528,12 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 		panelLenght.add(equalOpeningsRadioButton);
 		equalOpeningsRadioButton.setBounds(15, 15, 120, 20);
 
-		//Create different Openings
+		// Create different Openings
 		differentOpeningsRadioButton = new JRadioButton();
 		differentOpeningsRadioButton.setText("Different Openings");
 		differentOpeningsRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		differentOpeningsRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		differentOpeningsRadioButton.addActionListener(new ActionListener(){
+		differentOpeningsRadioButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent e) {
 				if (differentOpeningsRadioButton.isSelected()) {
@@ -551,9 +554,8 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 		panelLenght.add(differentOpeningsRadioButton);
 		differentOpeningsRadioButton.setBounds(15, 95, 120, 20);
 
-
 		// initial selection on "existing vertices"
-		if(!owner){
+		if (!owner) {
 			newBasePointRadioButton.setSelected(false);
 			labelBasePointCoordX.setEnabled(false);
 			fieldBasePointCoordX.setEnabled(false);
@@ -564,7 +566,7 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 			existingBasePointRadioButton.setSelected(true);
 			labelBasePointID.setEnabled(true);
 			fieldBasePointID.setEnabled(true);
-		} else{
+		} else {
 			newBasePointRadioButton.setSelected(true);
 			labelBasePointCoordX.setEnabled(true);
 			fieldBasePointCoordX.setEnabled(true);
@@ -588,9 +590,9 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 		labelBeamDifferentLenght.setEnabled(false);
 		fieldBeamDifferentLenght.setEnabled(false);
 
-		//	fieldBeamLenght.setText("0.0");
+		// fieldBeamLenght.setText("0.0");
 
-	}// end of initComponents
+	} // end of initComponents
 
 	/**
 	 * The method disposes this dialog.
@@ -605,16 +607,18 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 	}
 
 	/**
-	 * Transform IPoint3D into Vertex
+	 * Transform IPoint3D into Vertex.
+	 * @param p IPoint3d
+	 * @return Vertex
 	 */
-	private Vertex makeVertex(IPoint3d p){
+	private Vertex makeVertex(IPoint3d p) {
 
-		IPoint3d Point = p ;
+		IPoint3d point = p;
 		Vertex v;
 
 		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-			opMVFS.addVertex(Point);
+			opMVFS.addVertex(point);
 			v = dataStructure.getVerticesList().getLast();
 		} else {
 			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
@@ -623,9 +627,9 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 				}
 			}
 
-			if (dataStructure.verifyVertex(Point)) {
+			if (dataStructure.verifyVertex(point)) {
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				opMV.addVertex(Point);
+				opMV.addVertex(point);
 				v = dataStructure.getVerticesList().getLast();
 			} else {
 
@@ -646,13 +650,14 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 				EulerOperatorME opME = new EulerOperatorME(dataStructure);
 				opME.addEdge(v1, v2);
 				controller.setDataStructure(dataStructure);
-				if(!owner){
-				da.recompose();
-				da.display();
+				if (!owner) {
+					da.recompose();
+					da.display();
 				}
-				//controller.fit();
+				// controller.fit();
 			} else {
-				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+				// JOptionPane.showMessageDialog(intFrame, opME.getMessage(),
+				// "Ooops...", 2);
 			}
 		}
 	}
@@ -669,7 +674,6 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 		fieldBeamDifferentLenght.setText("0.0");
 		fieldBeamOpeningsNumber.setText("0");
 
-
 		fieldBasePointCoordX.repaint();
 		fieldBasePointCoordY.repaint();
 		fieldBasePointCoordZ.repaint();
@@ -678,24 +682,26 @@ public class DrawBuildedUpBeamDialog extends JDialog implements ActionListener{
 		fieldBeamDifferentLenght.repaint();
 		fieldBeamOpeningsNumber.repaint();
 
-		if(!owner){
+		if (!owner) {
 			da.recompose();
 			da.display();
 		}
 	}
 
 	/**
-	 * Clears the initial variables. 
+	 * Clears the initial variables.
 	 */
 	private void clearAll() {
-		BasePointCoords = null;
-		FinalPointCoords = null;
+		basePointCoords = null;
+		finalPointCoords = null;
 		v1 = null;
 		v2 = null;
 		modCounter = 0;
 	}
 
-
+	/**
+	 * @return true or false.
+	 */
 	public boolean isAccepted() {
 		return accepted;
 	}

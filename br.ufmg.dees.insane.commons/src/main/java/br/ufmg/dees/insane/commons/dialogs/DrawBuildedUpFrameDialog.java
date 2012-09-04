@@ -62,13 +62,13 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
- * DrawBuildedUpFrameDialog - Dialog to create a Frame
+ * DrawBuildedUpFrameDialog - Dialog to create a Frame.
+ * 
  * @author Silveira, Marco Tulio
  * @since 15 February 2011
  */
 
-public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
-
+public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
 	// labels
@@ -120,10 +120,10 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 	private boolean accepted = false;
 	private Command cmdExtents;
 
-	private String BasePointID;
-	private IPoint3d BasePointCoords;
+	private String basePointID;
+	private IPoint3d basePointCoords;
 	private Vertex v1;
-	private IPoint3d FinalPointCoords;
+	private IPoint3d finalPointCoords;
 	private ArrayList<Vertex> vLevelList = new ArrayList<Vertex>();
 	private ArrayList<Vertex> vColumnList = new ArrayList<Vertex>();
 	private ArrayList<Vertex> vDeepList = new ArrayList<Vertex>();
@@ -131,6 +131,7 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
@@ -145,14 +146,15 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		cmdExtents = new ZoomExtentsCommandJOGL(parent);
 		initComponents();
-	}	
+	}
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the InsaneInterface
 	 * @param modal the modal
 	 */
-	public DrawBuildedUpFrameDialog(InsaneInterface parent, boolean modal) {	
+	public DrawBuildedUpFrameDialog(InsaneInterface parent, boolean modal) {
 		this.owner = true;
 		this.frame = parent;
 		this.intFrame = this.frame.getActiveInternalFrame();
@@ -165,10 +167,10 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 		this.setResizable(true);
 		this.setModal(true);
 		this.validate();
-		this.setVisible(true);	
-		
-	}	
-	
+		this.setVisible(true);
+
+	}
+
 	/**
 	 * Initializes the components of the dialog.
 	 * 
@@ -249,9 +251,9 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 		// field vertex 1 coordinate Z
 		fieldBasePointCoordZ = new DecimalField();
 		fieldBasePointCoordZ.setText("0.0");
-			if (state.isZLocked()) {
-				fieldBasePointCoordZ.setText("" + state.getZ());
-			}
+		if (state.isZLocked()) {
+			fieldBasePointCoordZ.setText("" + state.getZ());
+		}
 		fieldBasePointCoordZ.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelBasePoint.add(fieldBasePointCoordZ);
 		fieldBasePointCoordZ.setBounds(80, 135, 50, 25);
@@ -277,70 +279,70 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 		panelFrame.add(fieldFrameColumns);
 		fieldFrameColumns.setBounds(120, 18, 50, 25);
 
-		//label Frame Levels
+		// label Frame Levels
 		labelFrameLevels = new JLabel();
 		labelFrameLevels.setText(bundle.getString("dlgFrameGen_msg3"));
 		labelFrameLevels.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelFrame.add(labelFrameLevels);
 		labelFrameLevels.setBounds(10, 43, 110, 25);
 
-		//field Frame Levels
+		// field Frame Levels
 		fieldFrameLevels = new DecimalField();
 		fieldFrameLevels.setText("0");
 		fieldFrameLevels.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelFrame.add(fieldFrameLevels);
 		fieldFrameLevels.setBounds(120, 43, 50, 25);
 
-		//label Frame Z Planes
+		// label Frame Z Planes
 		labelFrameZPlanes = new JLabel();
 		labelFrameZPlanes.setText(bundle.getString("dlgFrameGen_msg4"));
 		labelFrameZPlanes.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelFrame.add(labelFrameZPlanes);
 		labelFrameZPlanes.setBounds(10, 68, 110, 25);
 
-		//Field Frame Z Planes
+		// Field Frame Z Planes
 		fieldFrameZPlanes = new DecimalField();
 		fieldFrameZPlanes.setText("0");
 		fieldFrameZPlanes.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelFrame.add(fieldFrameZPlanes);
 		fieldFrameZPlanes.setBounds(120, 68, 50, 25);
 
-		//label Width
+		// label Width
 		labelFrameWidth = new JLabel();
 		labelFrameWidth.setText(bundle.getString("dlgFrameGen_msg5"));
 		labelFrameWidth.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelFrame.add(labelFrameWidth);
 		labelFrameWidth.setBounds(10, 93, 65, 25);
 
-		//field Width
+		// field Width
 		fieldFrameWidth = new DecimalField();
 		fieldFrameWidth.setText("0.0");
 		fieldFrameWidth.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelFrame.add(fieldFrameWidth);
 		fieldFrameWidth.setBounds(80, 93, 50, 25);
 
-		//label Height
+		// label Height
 		labelFrameHeight = new JLabel();
 		labelFrameHeight.setText(bundle.getString("dlgFrameGen_msg6"));
 		labelFrameHeight.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelFrame.add(labelFrameHeight);
 		labelFrameHeight.setBounds(10, 118, 65, 25);
 
-		//field Height
+		// field Height
 		fieldFrameHeight = new DecimalField();
 		fieldFrameHeight.setText("0.0");
 		fieldFrameHeight.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelFrame.add(fieldFrameHeight);
 		fieldFrameHeight.setBounds(80, 118, 50, 25);
 
-		//label Deep
+		// label Deep
 		labelFrameDeep = new JLabel();
 		labelFrameDeep.setText(bundle.getString("dlgFrameGen_msg7"));
 		labelFrameDeep.setFont(new Font("Arial", Font.PLAIN, 11));
 		panelFrame.add(labelFrameDeep);
 		labelFrameDeep.setBounds(10, 143, 65, 25);
 
-		//field Deep
+		// field Deep
 		fieldFrameDeep = new DecimalField();
 		fieldFrameDeep.setText("0.0");
 		fieldFrameDeep.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -357,12 +359,11 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 
 			public void actionPerformed(ActionEvent event) {
 				createFrame();
-				((InsaneInternalInterface)intFrame).setModel(dataStructure);
+				((InsaneInternalInterface) intFrame).setModel(dataStructure);
 				frame.addInternalFrame(intFrame);
 			}
 
 		});
-
 
 		// close button
 		closeButton = new JButton();
@@ -432,7 +433,7 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 		panelBasePoint.add(newBasePointRadioButton);
 		newBasePointRadioButton.setBounds(5, 65, 120, 20);
 
-		//Create Plane Frame
+		// Create Plane Frame
 		planeFrameRadioButton = new JRadioButton();
 		planeFrameRadioButton.setText(bundle.getString("dlgFrameGen_msg10"));
 		planeFrameRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -463,12 +464,12 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 		getContentPane().add(planeFrameRadioButton);
 		planeFrameRadioButton.setBounds(50, 5, 120, 20);
 
-		//Create Space Frame
+		// Create Space Frame
 		spaceFrameRadioButton = new JRadioButton();
 		spaceFrameRadioButton.setText(bundle.getString("dlgFrameGen_msg11"));
 		spaceFrameRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		spaceFrameRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		spaceFrameRadioButton.addActionListener(new ActionListener(){
+		spaceFrameRadioButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent e) {
 				if (spaceFrameRadioButton.isSelected()) {
@@ -494,9 +495,8 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 		getContentPane().add(spaceFrameRadioButton);
 		spaceFrameRadioButton.setBounds(195, 5, 120, 20);
 
-
 		// initial selection on "existing vertices"
-		if(!owner){
+		if (!owner) {
 			newBasePointRadioButton.setSelected(false);
 			labelBasePointCoordX.setEnabled(false);
 			fieldBasePointCoordX.setEnabled(false);
@@ -508,7 +508,7 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 			labelBasePointID.setEnabled(true);
 			fieldBasePointID.setEnabled(true);
 			panelBasePoint.setVisible(true);
-		} else{
+		} else {
 			newBasePointRadioButton.setSelected(true);
 			labelBasePointCoordX.setEnabled(true);
 			fieldBasePointCoordX.setEnabled(true);
@@ -538,7 +538,7 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 		labelFrameDeep.setEnabled(false);
 		fieldFrameDeep.setEnabled(false);
 
-	}// end of initComponents
+	} // end of initComponents
 
 	/**
 	 * The method disposes this dialog.
@@ -552,6 +552,9 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 		// TODO Auto-generated method stub
 	}
 
+	/**
+	 *  Create frame.
+	 */
 	public void createFrame() {
 
 		double frameColumns = Double.parseDouble(fieldFrameColumns.getText());
@@ -561,106 +564,102 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 		double frameHeight = Double.parseDouble(fieldFrameHeight.getText());
 		double frameDeep = Double.parseDouble(fieldFrameDeep.getText());
 
-
 		if (existingBasePointRadioButton.isSelected()) {
 
 			v1 = null;
-			BasePointID = fieldBasePointID.getText().trim();
-			v1 = dataStructure.getVertex(BasePointID);
+			basePointID = fieldBasePointID.getText().trim();
+			v1 = dataStructure.getVertex(basePointID);
 			v1.getCoords();
 
+			if (planeFrameRadioButton.isSelected()) {
+				if (frameLevels != 0) {
+					for (int i = 0; i <= frameColumns; i++) {
 
-			if (planeFrameRadioButton.isSelected()){   	
-				if (frameLevels!=0){
-					for(int i=0; i<=frameColumns; i++){
-
-						FinalPointCoords = new IPoint3d((v1.getCoords().getX()+frameWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-						Vertex vLevel = makeVertex(FinalPointCoords);
+						finalPointCoords = new IPoint3d((v1.getCoords().getX() + frameWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
+						Vertex vLevel = makeVertex(finalPointCoords);
 
 						vLevelList.add(vLevel);
-						for(int j=1;j<=frameLevels;j++){
-							IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()),(vLevel.getCoords().getY()+frameHeight*j),vLevel.getCoords().getZ());
+						for (int j = 1; j <= frameLevels; j++) {
+							IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()), (vLevel.getCoords().getY() + frameHeight * j), vLevel.getCoords().getZ());
 
 							Vertex vColumn = makeVertex(pointColumn);
 							vColumnList.add(vColumn);
 
-							if(j==1){
-								makeEdges(vLevel,vColumn);  
+							if (j == 1) {
+								makeEdges(vLevel, vColumn);
 							} else {
-								makeEdges(vColumnList.get(vColumnList.size()-2),vColumn);
+								makeEdges(vColumnList.get(vColumnList.size() - 2), vColumn);
 							}
 
-							if(i>0){
-								makeEdges(vColumnList.get((int) (vColumnList.size()-(frameLevels+1))),vColumn);
+							if (i > 0) {
+								makeEdges(vColumnList.get((int) (vColumnList.size() - (frameLevels + 1))), vColumn);
 							}
 
 						}
 
 					}
 
-				} 
-			} else if (spaceFrameRadioButton.isSelected()){	
-				if (frameLevels!=0){
-					for(int i=0; i<=frameColumns; i++){
+				}
+			} else if (spaceFrameRadioButton.isSelected()) {
+				if (frameLevels != 0) {
+					for (int i = 0; i <= frameColumns; i++) {
 
-						for(int j=0;j<=frameLevels;j++){
+						for (int j = 0; j <= frameLevels; j++) {
 
-							if(j==0){
-								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+frameWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-								Vertex vLevel = makeVertex(FinalPointCoords);
+							if (j == 0) {
+								finalPointCoords = new IPoint3d((v1.getCoords().getX() + frameWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
+								Vertex vLevel = makeVertex(finalPointCoords);
 
 								vLevelList.add(vLevel);
 
-							} else{
+							} else {
 
-								Vertex vLevelIndex = (vLevelList.get(vLevelList.size()-1));
+								Vertex vLevelIndex = (vLevelList.get(vLevelList.size() - 1));
 
-								IPoint3d pointColumn = new IPoint3d((vLevelIndex.getCoords().getX()),(vLevelIndex.getCoords().getY()+frameHeight*j),vLevelIndex.getCoords().getZ());
+								IPoint3d pointColumn = new IPoint3d((vLevelIndex.getCoords().getX()), (vLevelIndex.getCoords().getY() + frameHeight * j), vLevelIndex.getCoords().getZ());
 
 								Vertex vColumn = makeVertex(pointColumn);
 								vColumnList.add(vColumn);
 
-								if(j==1){
-									makeEdges(vLevelIndex,vColumn);  
+								if (j == 1) {
+									makeEdges(vLevelIndex, vColumn);
 								} else {
-									makeEdges(vColumnList.get(vColumnList.size()-2),vColumn);
+									makeEdges(vColumnList.get(vColumnList.size() - 2), vColumn);
 								}
 
-								if(i>0){
-									makeEdges(vColumnList.get((int) (vColumnList.size()-(frameLevels+1))),vColumn);
+								if (i > 0) {
+									makeEdges(vColumnList.get((int) (vColumnList.size() - (frameLevels + 1))), vColumn);
 								}
 							}
-							for(int k=1;k<=frameZPlanes;k++){
-								if(j==0){
-									Vertex vLevelIndex = (vLevelList.get(vLevelList.size()-1));
-									IPoint3d pointZPlane = new IPoint3d((vLevelIndex.getCoords().getX()),(vLevelIndex.getCoords().getY()),(vLevelIndex.getCoords().getZ()+frameDeep*k));
+							for (int k = 1; k <= frameZPlanes; k++) {
+								if (j == 0) {
+									Vertex vLevelIndex = (vLevelList.get(vLevelList.size() - 1));
+									IPoint3d pointZPlane = new IPoint3d((vLevelIndex.getCoords().getX()), (vLevelIndex.getCoords().getY()), (vLevelIndex.getCoords().getZ() + frameDeep * k));
 
 									Vertex vZPlane = makeVertex(pointZPlane);
 									vDeepList.add(vZPlane);
-								} else if(j>0){
-									Vertex vColumnIndex = (vColumnList.get(vColumnList.size()-1));
-									IPoint3d pointZPlane = new IPoint3d((vColumnIndex.getCoords().getX()),(vColumnIndex.getCoords().getY()),(vColumnIndex.getCoords().getZ()+frameDeep*k));
+								} else if (j > 0) {
+									Vertex vColumnIndex = (vColumnList.get(vColumnList.size() - 1));
+									IPoint3d pointZPlane = new IPoint3d((vColumnIndex.getCoords().getX()), (vColumnIndex.getCoords().getY()), (vColumnIndex.getCoords().getZ() + frameDeep * k));
 
 									Vertex vZPlane = makeVertex(pointZPlane);
 									vDeepList.add(vZPlane);
 
-									if(k==1){
-										makeEdges(vColumnIndex,vZPlane);
-										makeEdges(vDeepList.get((int) (vDeepList.size()-(frameZPlanes+1))),vZPlane);
+									if (k == 1) {
+										makeEdges(vColumnIndex, vZPlane);
+										makeEdges(vDeepList.get((int) (vDeepList.size() - (frameZPlanes + 1))), vZPlane);
 									} else {
-										makeEdges(vDeepList.get(vDeepList.size()-2),vZPlane);
-										makeEdges(vDeepList.get((int) (vDeepList.size()-(frameZPlanes+1))),vZPlane);
+										makeEdges(vDeepList.get(vDeepList.size() - 2), vZPlane);
+										makeEdges(vDeepList.get((int) (vDeepList.size() - (frameZPlanes + 1))), vZPlane);
 									}
 
-									if(i>0){
-										makeEdges(vDeepList.get((int) (vDeepList.size()-((frameZPlanes*frameLevels)+frameZPlanes+1))),vZPlane);
+									if (i > 0) {
+										makeEdges(vDeepList.get((int) (vDeepList.size() - ((frameZPlanes * frameLevels) + frameZPlanes + 1))), vZPlane);
 									}
 
 								}
 
-
 							}
-
 
 						}
 
@@ -669,7 +668,6 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 				}
 
 			}
-
 
 		}
 
@@ -678,105 +676,101 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 			double y1 = Double.parseDouble(fieldBasePointCoordY.getText());
 			double z1 = Double.parseDouble(fieldBasePointCoordZ.getText());
 
-			BasePointCoords = new IPoint3d(x1, y1, z1);
+			basePointCoords = new IPoint3d(x1, y1, z1);
 
-			v1 = makeVertex(BasePointCoords);
+			v1 = makeVertex(basePointCoords);
 
+			if (planeFrameRadioButton.isSelected()) {
+				if (frameLevels != 0) {
+					for (int i = 0; i <= frameColumns; i++) {
 
-			if (planeFrameRadioButton.isSelected()){
-				if (frameLevels!=0){
-					for(int i=0; i<=frameColumns; i++){
-
-						FinalPointCoords = new IPoint3d((v1.getCoords().getX()+frameWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-						Vertex vLevel = makeVertex(FinalPointCoords);
+						finalPointCoords = new IPoint3d((v1.getCoords().getX() + frameWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
+						Vertex vLevel = makeVertex(finalPointCoords);
 
 						vLevelList.add(vLevel);
-						for(int j=1;j<=frameLevels;j++){
-							IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()),(vLevel.getCoords().getY()+frameHeight*j),vLevel.getCoords().getZ());
+						for (int j = 1; j <= frameLevels; j++) {
+							IPoint3d pointColumn = new IPoint3d((vLevel.getCoords().getX()), (vLevel.getCoords().getY() + frameHeight * j), vLevel.getCoords().getZ());
 
 							Vertex vColumn = makeVertex(pointColumn);
 							vColumnList.add(vColumn);
 
-							if(j==1){
-								makeEdges(vLevel,vColumn);  
+							if (j == 1) {
+								makeEdges(vLevel, vColumn);
 							} else {
-								makeEdges(vColumnList.get(vColumnList.size()-2),vColumn);
+								makeEdges(vColumnList.get(vColumnList.size() - 2), vColumn);
 							}
 
-							if(i>0){
-								makeEdges(vColumnList.get((int) (vColumnList.size()-(frameLevels+1))),vColumn);
-							}  
-						}		
+							if (i > 0) {
+								makeEdges(vColumnList.get((int) (vColumnList.size() - (frameLevels + 1))), vColumn);
+							}
+						}
 					}
 
 				} else {
 
 				}
 
+			} else if (spaceFrameRadioButton.isSelected()) {
 
-			}else if (spaceFrameRadioButton.isSelected()){
+				if (frameLevels != 0) {
+					for (int i = 0; i <= frameColumns; i++) {
 
-				if (frameLevels!=0){
-					for(int i=0; i<=frameColumns; i++){
+						for (int j = 0; j <= frameLevels; j++) {
 
-						for(int j=0;j<=frameLevels;j++){
-
-							if(j==0){
-								FinalPointCoords = new IPoint3d((v1.getCoords().getX()+frameWidth*i),v1.getCoords().getY(),v1.getCoords().getZ());
-								Vertex vLevel = makeVertex(FinalPointCoords);
+							if (j == 0) {
+								finalPointCoords = new IPoint3d((v1.getCoords().getX() + frameWidth * i), v1.getCoords().getY(), v1.getCoords().getZ());
+								Vertex vLevel = makeVertex(finalPointCoords);
 
 								vLevelList.add(vLevel);
 
-							} else{
+							} else {
 
-								Vertex vLevelIndex = (vLevelList.get(vLevelList.size()-1));
+								Vertex vLevelIndex = (vLevelList.get(vLevelList.size() - 1));
 
-								IPoint3d pointColumn = new IPoint3d((vLevelIndex.getCoords().getX()),(vLevelIndex.getCoords().getY()+frameHeight*j),vLevelIndex.getCoords().getZ());
+								IPoint3d pointColumn = new IPoint3d((vLevelIndex.getCoords().getX()), (vLevelIndex.getCoords().getY() + frameHeight * j), vLevelIndex.getCoords().getZ());
 
 								Vertex vColumn = makeVertex(pointColumn);
 								vColumnList.add(vColumn);
 
-								if(j==1){
-									makeEdges(vLevelIndex,vColumn);  
+								if (j == 1) {
+									makeEdges(vLevelIndex, vColumn);
 								} else {
-									makeEdges(vColumnList.get(vColumnList.size()-2),vColumn);
+									makeEdges(vColumnList.get(vColumnList.size() - 2), vColumn);
 								}
 
-								if(i>0){
-									makeEdges(vColumnList.get((int) (vColumnList.size()-(frameLevels+1))),vColumn);
+								if (i > 0) {
+									makeEdges(vColumnList.get((int) (vColumnList.size() - (frameLevels + 1))), vColumn);
 								}
 							}
-							for(int k=1;k<=frameZPlanes;k++){
-								if(j==0){
-									Vertex vLevelIndex = (vLevelList.get(vLevelList.size()-1));
-									IPoint3d pointZPlane = new IPoint3d((vLevelIndex.getCoords().getX()),(vLevelIndex.getCoords().getY()),(vLevelIndex.getCoords().getZ()+frameDeep*k));
+							for (int k = 1; k <= frameZPlanes; k++) {
+								if (j == 0) {
+									Vertex vLevelIndex = (vLevelList.get(vLevelList.size() - 1));
+									IPoint3d pointZPlane = new IPoint3d((vLevelIndex.getCoords().getX()), (vLevelIndex.getCoords().getY()), (vLevelIndex.getCoords().getZ() + frameDeep * k));
 
 									Vertex vZPlane = makeVertex(pointZPlane);
 									vDeepList.add(vZPlane);
-								} else if(j>0){
-									Vertex vColumnIndex = (vColumnList.get(vColumnList.size()-1));
-									IPoint3d pointZPlane = new IPoint3d((vColumnIndex.getCoords().getX()),(vColumnIndex.getCoords().getY()),(vColumnIndex.getCoords().getZ()+frameDeep*k));
+								} else if (j > 0) {
+									Vertex vColumnIndex = (vColumnList.get(vColumnList.size() - 1));
+									IPoint3d pointZPlane = new IPoint3d((vColumnIndex.getCoords().getX()), (vColumnIndex.getCoords().getY()), (vColumnIndex.getCoords().getZ() + frameDeep * k));
 
 									Vertex vZPlane = makeVertex(pointZPlane);
 									vDeepList.add(vZPlane);
 
-									if(k==1){
-										makeEdges(vColumnIndex,vZPlane);
-										makeEdges(vDeepList.get((int) (vDeepList.size()-(frameZPlanes+1))),vZPlane);
+									if (k == 1) {
+										makeEdges(vColumnIndex, vZPlane);
+										makeEdges(vDeepList.get((int) (vDeepList.size() - (frameZPlanes + 1))), vZPlane);
 									} else {
-										makeEdges(vDeepList.get(vDeepList.size()-2),vZPlane);
-										makeEdges(vDeepList.get((int) (vDeepList.size()-(frameZPlanes+1))),vZPlane);
+										makeEdges(vDeepList.get(vDeepList.size() - 2), vZPlane);
+										makeEdges(vDeepList.get((int) (vDeepList.size() - (frameZPlanes + 1))), vZPlane);
 									}
 
-									if(i>0){
-										makeEdges(vDeepList.get((int) (vDeepList.size()-((frameZPlanes*frameLevels)+frameZPlanes+1))),vZPlane);
+									if (i > 0) {
+										makeEdges(vDeepList.get((int) (vDeepList.size() - ((frameZPlanes * frameLevels) + frameZPlanes + 1))), vZPlane);
 									}
 
 								}
 
-
 							}
-
 
 						}
 
@@ -786,20 +780,21 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 
 			}
 
-
 		}
 
 		accepted = true;
 		clearAll();
 		repaintAll();
-		if(!owner){
+		if (!owner) {
 			cmdExtents.execute();
 		}
 		dispose();
 	}
-	
+
 	/**
-	 * Draws the edges between two vertices. 
+	 * Draws the edges between two vertices.
+	 * @param v1 Vertex
+	 * @param v2 Vertex
 	 */
 	private void makeEdges(Vertex v1, Vertex v2) {
 
@@ -814,22 +809,25 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 				controller.setDataStructure(dataStructure);
 
 			} else {
-				//JOptionPane.showMessageDialog(intFrame, opME.getMessage(), "Ooops...", 2);
+				// JOptionPane.showMessageDialog(intFrame, opME.getMessage(),
+				// "Ooops...", 2);
 			}
 		}
 	}
 
 	/**
-	 * Transform IPoint3D into Vertex
+	 * Transform IPoint3D into Vertex.
+	 * @param p IPoint3d
+	 * @return Vertex
 	 */
-	private Vertex makeVertex(IPoint3d p){
+	private Vertex makeVertex(IPoint3d p) {
 
-		IPoint3d Point = p ;
+		IPoint3d point = p;
 		Vertex v;
 
 		if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 			EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-			opMVFS.addVertex(Point);
+			opMVFS.addVertex(point);
 			v = dataStructure.getVerticesList().getLast();
 		} else {
 			if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
@@ -838,9 +836,9 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 				}
 			}
 
-			if (dataStructure.verifyVertex(Point)) {
+			if (dataStructure.verifyVertex(point)) {
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-				opMV.addVertex(Point);
+				opMV.addVertex(point);
 				v = dataStructure.getVerticesList().getLast();
 			} else {
 				v = dataStructure.getVertex(p);
@@ -865,7 +863,6 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 		fieldFrameHeight.setText("0.0");
 		fieldFrameDeep.setText("0.0");
 
-
 		fieldBasePointCoordX.repaint();
 		fieldBasePointCoordY.repaint();
 		fieldBasePointCoordZ.repaint();
@@ -877,18 +874,18 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 		fieldFrameHeight.repaint();
 		fieldFrameDeep.repaint();
 
-		if(!owner){
+		if (!owner) {
 			da.recompose();
 			da.display();
 		}
 	}
 
 	/**
-	 * Clears the initial variables. 
+	 * Clears the initial variables.
 	 */
 	private void clearAll() {
-		BasePointCoords = null;
-		FinalPointCoords = null;
+		basePointCoords = null;
+		finalPointCoords = null;
 		v1 = null;
 		vLevelList = new ArrayList<Vertex>();
 		vColumnList = new ArrayList<Vertex>();
@@ -896,15 +893,23 @@ public class DrawBuildedUpFrameDialog extends JDialog implements ActionListener{
 		eList = new ArrayList<Edge>();
 	}
 
-
+	/**
+	 * @return true or false.
+	 */
 	public boolean isAccepted() {
 		return accepted;
 	}
 
+	/**
+	 * @return intFrame.
+	 */
 	public InternalInterface getIntFrame() {
 		return intFrame;
 	}
 
+	/**
+	 * @param intFrame intFrame.
+	 */
 	public void setIntFrame(InternalInterface intFrame) {
 		this.intFrame = intFrame;
 	}

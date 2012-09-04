@@ -54,6 +54,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to list information about the edges. <br>
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 07 nov 2008
  */
@@ -93,6 +94,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
@@ -171,7 +173,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 							labelVStart.repaint();
 							labelVEnd.repaint();
 							aux = true;
-						} 
+						}
 					}
 				} catch (NumberFormatException nfe) {
 					aux = false;
@@ -184,10 +186,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 					labelVEnd.setText(bundle.getString("dlgEIFinV") + bundle.getString("dlgNull"));
 					labelVStart.repaint();
 					labelVEnd.repaint();
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgEIError1"),
-							bundle.getString("dlgEIError"), 2);
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgEIError1"), bundle.getString("dlgEIError"), 2);
 				}
 			}
 		});
@@ -232,7 +231,7 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 						dataStructure.getPlanarSubdivision().getEdgeList().get(i).setVStart(auxVS);
 						dataStructure.getPlanarSubdivision().getEdgeList().get(i).setLeftHalfEdge(auxHeL);
 						dataStructure.getPlanarSubdivision().getEdgeList().get(i).setLeftHalfEdge(auxHeR);
-					} 
+					}
 				}
 
 				if (edge == null) {
@@ -295,25 +294,23 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 			public void actionPerformed(ActionEvent event) {
 				edge = null;
 				boolean aux = false;
-				String ID = "";
+				String id = "";
 				try {
 					String vStartID = fieldEnterVStart.getText().trim();
 					String vEndID = fieldEnterVEnd.getText().trim();
 
 					int f = 0;
 					for (int i = 0; i < dataStructure.getPlanarSubdivision().getEdgeList().size(); i++) {
-						if (((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVStart().getId().trim()).equals(vStartID.trim())
-								& (dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVEnd().getId().trim()).equals(vEndID.trim()))
-								| ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVEnd().getId().trim()).equals(vStartID.trim())
-										& (dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVStart().getId().trim()).equals(vEndID.trim()))) {
+						if (((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVStart().getId().trim()).equals(vStartID.trim()) & (dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVEnd().getId().trim()).equals(vEndID.trim()))
+								| ((dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVEnd().getId().trim()).equals(vStartID.trim()) & (dataStructure.getPlanarSubdivision().getEdgeList().get(i).getVStart().getId().trim()).equals(vEndID.trim()))) {
 							if (f == 0) {
-								ID += dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId();
+								id += dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId();
 								f = 1;
 								aux = true;
 							} else {
-								ID += ", " + dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId();
+								id += ", " + dataStructure.getPlanarSubdivision().getEdgeList().get(i).getId();
 							}
-						} 
+						}
 					}
 				} catch (NumberFormatException nfe) {
 					aux = false;
@@ -322,13 +319,10 @@ public class EdgeInfoDialog extends JDialog implements ActionListener {
 				}
 
 				if (aux) {
-					labelID.setText("ID: " + ID);
+					labelID.setText("ID: " + id);
 					labelID.repaint();
 				} else {
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgEIError1"),
-							bundle.getString("dlgEIError"), 2);
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgEIError1"), bundle.getString("dlgEIError"), 2);
 					labelID.setText("ID: " + bundle.getString("dlgNull"));
 					labelID.repaint();
 				}

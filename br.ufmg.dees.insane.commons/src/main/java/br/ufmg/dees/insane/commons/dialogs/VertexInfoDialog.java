@@ -278,7 +278,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 
 			public void actionPerformed(ActionEvent event) {
 				boolean aux;
-				String ID = "";
+				String id = "";
 				double x, y, z;
 				try {
 					x = Double.parseDouble(fieldEnterX.getText());
@@ -291,10 +291,10 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 					for (int i = 0; i < dataStructure.getPlanarSubdivision().getVertexList().size(); i++) {
 						if ((dataStructure.getPlanarSubdivision().getVertexList().get(i).getCoords()).equals(coords)) {
 							if (f == 0) {
-								ID += dataStructure.getPlanarSubdivision().getVertexList().get(i).getId();
+								id += dataStructure.getPlanarSubdivision().getVertexList().get(i).getId();
 								f = 1;
 							} else {
-								ID += ", " + dataStructure.getPlanarSubdivision().getVertexList().get(i).getId();
+								id += ", " + dataStructure.getPlanarSubdivision().getVertexList().get(i).getId();
 							}
 						}
 					}
@@ -310,7 +310,7 @@ public class VertexInfoDialog extends JDialog implements ActionListener {
 
 
 				if (aux) {
-					labelID.setText("ID: " + ID);
+					labelID.setText("ID: " + id);
 					labelID.repaint();
 				} else {
 					JOptionPane.showMessageDialog(

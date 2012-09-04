@@ -57,6 +57,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 /**
  * A dialog to list information about the faces. <br>
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 19 nov 2008
  */
@@ -73,32 +74,33 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 	private JButton getInfoButton;
 	private JButton clearButton;
 	private JButton closeButton;
-	
+
 	// panels
 	private JPanel panel;
 	private JPanel panelVertices;
 	private JPanel panelEdges;
-	
-	//lists
+
+	// lists
 	private JList vList;
 	private JList eList;
-	
-	//scroll panes
+
+	// scroll panes
 	private JScrollPane verticesScrollPane;
 	private JScrollPane edgesScrollPane;
-	
+
 	private Face face = new Face();
 	private String[] verticesLabelList;
 	private String[] edgesLabelList;
 	private LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 	private LinkedList<Edge> edgesList = new LinkedList<Edge>();
-	
+
 	private InternalInterface intFrame;
 	private HalfEdgeDataStructure dataStructure;
 	private ResourceBundle bundle;
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
@@ -153,7 +155,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 		fieldFaceID.setFont(new Font("Arial", Font.PLAIN, 11));
 		panel.add(fieldFaceID);
 		fieldFaceID.setBounds(65, 15, 44, 25);
-		
+
 		// get info button
 		getInfoButton = new JButton();
 		getInfoButton.setText(bundle.getString("dlgFIGetInfo"));
@@ -161,23 +163,23 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 		panel.add(getInfoButton);
 		getInfoButton.setBounds(10, 50, 98, 25);
 		getInfoButton.addActionListener(new ActionListener() {
-			
+
 			public void actionPerformed(ActionEvent event) {
 				face = null;
 				int faceIDNum = (int) (Double.parseDouble(fieldFaceID.getText()));
 				String faceID = (String) (faceIDNum + "");
-				
+
 				for (int i = 0; i < dataStructure.getPlanarSubdivision().getFaceList().size(); i++) {
 					if ((dataStructure.getPlanarSubdivision().getFaceList().get(i).getId().trim()).equals(faceID.trim())) {
 						face = dataStructure.getPlanarSubdivision().getFaceList().get(i);
-					} 
+					}
 				}
-				
+
 				if (face != null) {
 					verticesList = dataStructure.getVerticesFace(dataStructure.getFace(face.getId()));
 					for (int j = 0; j < face.getLoopList().size(); j++) {
-						edgesList.addAll(dataStructure.getEdgesFromLoop(face.getLoopList().get(j)));						
-					} 
+						edgesList.addAll(dataStructure.getEdgesFromLoop(face.getLoopList().get(j)));
+					}
 					updateLists();
 					repaintAll();
 				} else {
@@ -186,13 +188,13 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 					updateLists();
 					repaintAll();
 				}
-				
+
 				clearButton.setEnabled(true);
 				getInfoButton.setEnabled(false);
 				fieldFaceID.setEnabled(false);
 			}
 		});
-		
+
 		// clear button
 		clearButton = new JButton();
 		clearButton.setText(bundle.getString("dlgDReClear"));
@@ -237,14 +239,14 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 		panelVertices.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgFIVertices"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertices.setBounds(123, 5, 100, 145);
 		getContentPane().add(panelVertices);
-		
+
 		// edges panel
 		panelEdges = new JPanel();
 		panelEdges.setLayout(new GridLayout());
 		panelEdges.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgFIEdges"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelEdges.setBounds(223, 5, 100, 145);
 		getContentPane().add(panelEdges);
-		
+
 		// lists
 		updateLists();
 		verticesScrollPane = new JScrollPane();
@@ -266,42 +268,42 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 	 * This method updates the vertices and edges lists.
 	 */
 	public void updateLists() {
-	// vertices list
-	int sizeV = verticesList.size();
-	if (sizeV != 0) {
-		verticesLabelList = new String[sizeV];
-		for (int i = 0; i < sizeV; i++) {
-			verticesLabelList[i] = verticesList.get(i).getId();
-		}	
-	} else {
-		verticesLabelList = new String[1];
-		verticesLabelList[0] = bundle.getString("dlgNull");
+		// vertices list
+		int sizeV = verticesList.size();
+		if (sizeV != 0) {
+			verticesLabelList = new String[sizeV];
+			for (int i = 0; i < sizeV; i++) {
+				verticesLabelList[i] = verticesList.get(i).getId();
+			}
+		} else {
+			verticesLabelList = new String[1];
+			verticesLabelList[0] = bundle.getString("dlgNull");
+		}
+
+		vList = new JList(verticesLabelList);
+		vList.setBackground(new Color(0, 0, 0));
+		vList.setForeground(new Color(0, 255, 0));
+		vList.setFont(new Font("Arial", Font.PLAIN, 11));
+
+		// edges list
+		int sizeE = edgesList.size();
+		if (sizeE != 0) {
+			edgesLabelList = new String[sizeE];
+			for (int i = 0; i < sizeE; i++) {
+				edgesLabelList[i] = edgesList.get(i).getId();
+			}
+		} else {
+			edgesLabelList = new String[1];
+			edgesLabelList[0] = bundle.getString("dlgNull");
+		}
+
+		eList = new JList(edgesLabelList);
+		eList.setBackground(new Color(0, 0, 0));
+		eList.setForeground(new Color(0, 255, 0));
+		eList.setFont(new Font("Arial", Font.PLAIN, 11));
+
 	}
 
-	vList = new JList(verticesLabelList);
-	vList.setBackground(new Color(0, 0, 0));
-	vList.setForeground(new Color(0, 255, 0));
-	vList.setFont(new Font("Arial", Font.PLAIN, 11));
-
-	// edges list
-	int sizeE = edgesList.size();
-	if (sizeE != 0) {
-		edgesLabelList = new String[sizeE];
-		for (int i = 0; i < sizeE; i++) {
-			edgesLabelList[i] = edgesList.get(i).getId();
-		}	
-	} else {
-		edgesLabelList = new String[1];
-		edgesLabelList[0] = bundle.getString("dlgNull");
-	}
-
-	eList = new JList(edgesLabelList);
-	eList.setBackground(new Color(0, 0, 0));
-	eList.setForeground(new Color(0, 255, 0));
-	eList.setFont(new Font("Arial", Font.PLAIN, 11));
-
-	}
-	
 	/**
 	 * Repaints the lists, panels and scroll panes.
 	 */
@@ -310,15 +312,16 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 		verticesScrollPane.setViewportView(vList);
 		verticesScrollPane.repaint();
 		panelVertices.repaint();
-	
+
 		eList.repaint();
 		edgesScrollPane.setViewportView(eList);
 		edgesScrollPane.repaint();
 		panelEdges.repaint();
 
 	}
-	
+
 	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent e) { }
-	
+	public void actionPerformed(ActionEvent e) {
+	}
+
 } // end

@@ -105,23 +105,17 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
 	/**
 	 * The Constructor method for this class.
 	 * 
-	 * @param parent
-	 *            the parent
-	 * @param modal
-	 *            the modal
+	 * @param parent the parent
+	 * @param modal the modal
 	 */
 	public DrawPrattTrussDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView())
-				.getControllerJOGL();
+		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView())
-				.getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		this.bundle = ResourceBundle.getBundle(
-				"br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame
-				.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -132,11 +126,7 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
 	 * 
 	 */
 	public void initComponents() {
-		Image ico = Toolkit
-				.getDefaultToolkit()
-				.getImage(
-						ClassLoader
-						.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
 		Dimension dim = new Dimension(320, 190);
@@ -155,10 +145,7 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
 		// panel vertex
 		panelVertex = new JPanel();
 		panelVertex.setLayout(null);
-		panelVertex.setBorder(BorderFactory.createTitledBorder(null,
-				bundle.getString("dlgDPTVertex"),
-				TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDPTVertex"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertex.setBounds(5, 5, 140, 100);
 		getContentPane().add(panelVertex);
 
@@ -207,10 +194,7 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
 		// panel details
 		panelDetails = new JPanel();
 		panelDetails.setLayout(null);
-		panelDetails.setBorder(BorderFactory.createTitledBorder(null,
-				bundle.getString("dlgDPTPanelDetails"),
-				TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelDetails.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDPTPanelDetails"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelDetails.setBounds(150, 5, 160, 100);
 		getContentPane().add(panelDetails);
 
@@ -286,12 +270,7 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
 					clearAll();
 					repaintAll();
 				} else {
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgDPTError1")
-							+ bundle.getString("dlgDPTError2")
-							+ bundle.getString("dlgDPTError3"),
-							bundle.getString("dlgDPTError"), 2);
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDPTError1") + bundle.getString("dlgDPTError2") + bundle.getString("dlgDPTError3"), bundle.getString("dlgDPTError"), 2);
 				}
 			}
 
@@ -332,17 +311,14 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
 	 */
 	private void create() {
 		// erases the geometry
-		dataStructure.getPlanarSubdivision().getVertexList()
-		.clear();
-		dataStructure.getPlanarSubdivision().getEdgeList()
-		.clear();
-		dataStructure.getPlanarSubdivision().getFaceList()
-		.clear();
-		
+		dataStructure.getPlanarSubdivision().getVertexList().clear();
+		dataStructure.getPlanarSubdivision().getEdgeList().clear();
+		dataStructure.getPlanarSubdivision().getFaceList().clear();
+
 		controller.getSelectedVerticesList().clear();
 		controller.getSelectedEdgesList().clear();
 		controller.getSelectedFacesList().clear();
-		
+
 		dataStructure.getPlanarSubdivision().setMaxNumOfVertices(0);
 		dataStructure.getPlanarSubdivision().setMaxNumOfEdges(0);
 		dataStructure.getPlanarSubdivision().setMaxNumOfFaces(0);
@@ -356,111 +332,109 @@ public class DrawPrattTrussDialog extends JDialog implements ActionListener {
 			opMV.addVertex(vCoords);
 		}
 
-
 		if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-			if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst()
-					.getId()) == null) {
-				dataStructure.getPlanarSubdivision().getFaceList()
-				.removeFirst();
+			if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+				dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 			}
 		}
-		
-		//Create the Pratt truss
+
+		// Create the Pratt truss
 		EulerOperatorME opME = new EulerOperatorME(dataStructure);
-		double dy = height/(sub/2);
-		double dx = length/sub;
-		
-		for(int j = 1; j <= sub; j++){
+		double dy = height / (sub / 2);
+		double dx = length / sub;
+
+		for (int j = 1; j <= sub; j++) {
 			LinkedList<Vertex> vList = new LinkedList<Vertex>();
-			IPoint3d P1, P2, P3, P4;
-			Vertex A1, A2, A3, A4;
-			if(j <= (sub/2)){
-				P1 = new IPoint3d(x + dx*(j-1), y, z);
-				P2 = new IPoint3d(x + dx*(j), y, z);
-				P3 = new IPoint3d(x + dx*(j), y + dy*(j), z);
-				P4 = new IPoint3d(x + dx*(j-1), y + dy*(j-1), z);	
-			}else{
-				P1 = new IPoint3d(x + dx*(j-1), y, z);
-				P2 = new IPoint3d(x + dx*(j), y, z);
-				P3 = new IPoint3d(x + dx*(j), y + height - dy*(j-(sub/2)), z);
-				P4 = new IPoint3d(x + dx*(j-1), y + height - dy*(j-(sub/2 + 1)), z);
-			}
-			if(j == 1){
-				A1 = dataStructure.getVertex(P1);
-				vList.add(A1);
-
-				opMV.addVertex(P2);
-				A2 = dataStructure.getVerticesList().getLast();
-				vList.add(A2);
-
-				opMV.addVertex(P3);
-				A3 = dataStructure.getVerticesList().getLast();
-				vList.add(A3);
-			}
-			if((j != 1) & (j != sub)){
-				A1 = dataStructure.getVertex(P1);
-				vList.add(A1);
-
-				opMV.addVertex(P2);
-				A2 = dataStructure.getVerticesList().getLast();
-				vList.add(A2);
-
-				opMV.addVertex(P3);
-				A3 = dataStructure.getVerticesList().getLast();
-				vList.add(A3);
-
-				A4 = dataStructure.getVertex(P4);
-				vList.add(A4);
-			}
-			if(j == sub){
-				A1 = dataStructure.getVertex(P1);
-				vList.add(A1);
-
-				opMV.addVertex(P2);
-				A2 = dataStructure.getVerticesList().getLast();
-				vList.add(A2);
-
-				A4 = dataStructure.getVertex(P4);
-				vList.add(A4);
-			}
+			IPoint3d p1, p2, p3, p4;
+			Vertex a1, a2, a3, a4;
 			
-			//create the edges
-			if(j == 1){
+			if (j <= (sub / 2)) {
+				p1 = new IPoint3d(x + dx * (j - 1), y, z);
+				p2 = new IPoint3d(x + dx * (j), y, z);
+				p3 = new IPoint3d(x + dx * (j), y + dy * (j), z);
+				p4 = new IPoint3d(x + dx * (j - 1), y + dy * (j - 1), z);
+			} else {
+				p1 = new IPoint3d(x + dx * (j - 1), y, z);
+				p2 = new IPoint3d(x + dx * (j), y, z);
+				p3 = new IPoint3d(x + dx * (j), y + height - dy * (j - (sub / 2)), z);
+				p4 = new IPoint3d(x + dx * (j - 1), y + height - dy * (j - (sub / 2 + 1)), z);
+			}
+			if (j == 1) {
+				a1 = dataStructure.getVertex(p1);
+				vList.add(a1);
+
+				opMV.addVertex(p2);
+				a2 = dataStructure.getVerticesList().getLast();
+				vList.add(a2);
+
+				opMV.addVertex(p3);
+				a3 = dataStructure.getVerticesList().getLast();
+				vList.add(a3);
+			}
+			if ((j != 1) & (j != sub)) {
+				a1 = dataStructure.getVertex(p1);
+				vList.add(a1);
+
+				opMV.addVertex(p2);
+				a2 = dataStructure.getVerticesList().getLast();
+				vList.add(a2);
+
+				opMV.addVertex(p3);
+				a3 = dataStructure.getVerticesList().getLast();
+				vList.add(a3);
+
+				a4 = dataStructure.getVertex(p4);
+				vList.add(a4);
+			}
+			if (j == sub) {
+				a1 = dataStructure.getVertex(p1);
+				vList.add(a1);
+
+				opMV.addVertex(p2);
+				a2 = dataStructure.getVerticesList().getLast();
+				vList.add(a2);
+
+				a4 = dataStructure.getVertex(p4);
+				vList.add(a4);
+			}
+
+			// create the edges
+			if (j == 1) {
 				opME.addEdge(vList.get(0), vList.get(1));
 
 				opME.addEdge(vList.get(1), vList.get(2));
-				
+
 				opME.addEdge(vList.get(2), vList.get(0));
 			}
-			if((j <= (sub/2)) & (j != 1)){
+			if ((j <= (sub / 2)) & (j != 1)) {
 				opME.addEdge(vList.get(0), vList.get(1));
 
 				opME.addEdge(vList.get(1), vList.get(2));
-				
+
 				opME.addEdge(vList.get(2), vList.get(3));
-				
+
 				opME.addEdge(vList.get(2), vList.get(0));
 			}
-			if((j > (sub/2)) & (j != sub)){
+			if ((j > (sub / 2)) & (j != sub)) {
 				opME.addEdge(vList.get(0), vList.get(1));
 
 				opME.addEdge(vList.get(1), vList.get(2));
-				
+
 				opME.addEdge(vList.get(2), vList.get(3));
-				
+
 				opME.addEdge(vList.get(3), vList.get(1));
 			}
-			if(j == sub){
+			if (j == sub) {
 				opME.addEdge(vList.get(0), vList.get(1));
 
 				opME.addEdge(vList.get(1), vList.get(2));
 			}
 		}
-		
+
 		controller.setDataStructure(dataStructure);
 		da.recompose();
 		da.display();
-	}// end of create
+	} // end of create
 
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {

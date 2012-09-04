@@ -67,6 +67,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to draw a circle. <br>
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 19 nov 2008
  */
@@ -130,8 +131,10 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
+	 * @param hasFaces boolean
 	 */
 	public DrawCircleDialog(InternalInterface parent, boolean modal, boolean hasFaces) {
 		super(parent.getOwner(), modal);
@@ -151,7 +154,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 	// ************************************************************************************************************************************
 
 	/**
-	 * Initializes the components of the dialog if the model has faces
+	 * Initializes the components of the dialog if the model has faces.
 	 * 
 	 */
 	public void initComponents1() {
@@ -404,7 +407,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 				coordZ = Double.parseDouble(fieldForCenterZ.getText());
 				ray = Double.parseDouble(fieldForRay2.getText());
 
-				center = new IPoint3d(coordX, coordY, coordZ); 
+				center = new IPoint3d(coordX, coordY, coordZ);
 
 				if ((center != null) & (ray != 0)) {
 					EulerOperatorMV opMVc = new EulerOperatorMV(dataStructure);
@@ -589,7 +592,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 	// ************************************************************************************************************************************
 
 	/**
-	 * Initializes the components of the dialog if the model has not faces
+	 * Initializes the components of the dialog if the model has not faces.
 	 * 
 	 */
 	public void initComponents2() {
@@ -722,9 +725,9 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 		// ray label
 		labelRay1 = new JLabel();
@@ -747,9 +750,9 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// ok [center by vertex] button
@@ -767,7 +770,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 					vertexID = fieldForCenterV.getText().trim();
 					ray = Double.parseDouble(fieldForRay1.getText());
 					aux = true;
-				} catch (NumberFormatException nfe){
+				} catch (NumberFormatException nfe) {
 					aux = false;
 				} catch (NullPointerException npe) {
 					aux = false;
@@ -776,7 +779,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 				if ((aux) & (ray > 0)) {
 					if (dataStructure.verifyEdge(vertexID)) {
 						EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
-						opMV.addVertex(dataStructure.getVertex(vertexID).getCoords());	
+						opMV.addVertex(dataStructure.getVertex(vertexID).getCoords());
 						vCenter = dataStructure.getVerticesList().getLast();
 						vCenter.setCtrlVertex(true);
 					} else {
@@ -797,11 +800,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 						da.display();
 					}
 				} else {
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgDCError1") + 
-							bundle.getString("dlgDCError3"),
-							bundle.getString("dlgDCError"), 2);
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDCError1") + bundle.getString("dlgDCError3"), bundle.getString("dlgDCError"), 2);
 				}
 			}
 		});
@@ -836,9 +835,9 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 		// coordinate Y of center label
 		labelCenterY = new JLabel();
@@ -861,9 +860,9 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 		// coordinate Z of center label
 		labelCenterZ = new JLabel();
@@ -889,9 +888,9 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 		// ray label
 		labelRay2 = new JLabel();
@@ -914,9 +913,9 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 
 			public void focusLost(FocusEvent e) {
 				// TODO Auto-generated method stub
-				
+
 			}
-			
+
 		});
 
 		// ok [center by coords] button
@@ -948,7 +947,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 					aux = false;
 				}
 
-				center = new IPoint3d(coordX, coordY, coordZ); 
+				center = new IPoint3d(coordX, coordY, coordZ);
 
 				if ((aux) & (ray > 0)) {
 					if ((center != null) & (ray != 0)) {
@@ -971,22 +970,15 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 						fieldForRay2.repaint();
 					}
 
-					if (dataStructure.getPlanarSubdivision().getFaceList()
-							.size() != 0) {
-						if ((dataStructure.getPlanarSubdivision().getFaceList()
-								.getFirst().getId()) == null) {
-							dataStructure.getPlanarSubdivision().getFaceList()
-							.removeFirst();
+					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
+						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+							dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 						}
 					}
 					da.recompose();
 					da.display();
 				} else {
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgDCError1") + 
-							bundle.getString("dlgDCError2"),
-							bundle.getString("dlgDCError"), 2);
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDCError1") + bundle.getString("dlgDCError2"), bundle.getString("dlgDCError"), 2);
 				}
 			}
 		});
@@ -1133,7 +1125,6 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 
 	} // end of initComponents2
 
-
 	/**
 	 * The method disposes this dialog.
 	 */
@@ -1142,12 +1133,14 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 	}
 
 	/** {@inheritDoc} */
-	public void actionPerformed(ActionEvent e) { }
+	public void actionPerformed(ActionEvent e) {
+	}
 
 	// ************************************************************************************************************************************
 
 	/**
-	 * This method calculates and creates the new vertex for the edge and also the edge itself.
+	 * This method calculates and creates the new vertex for the edge and also
+	 * the edge itself.
 	 */
 	private void create() {
 
@@ -1182,7 +1175,7 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 		opME.addEdge(vertex, vertex, vCenter, curve);
 		controller.setDataStructure(dataStructure);
 		da.recompose();
-		da.display();	
+		da.display();
 		ray = 0;
 	}
 
@@ -1226,10 +1219,10 @@ public class DrawCircleDialog extends JDialog implements ActionListener {
 
 				controller.setDataStructure(dataStructure);
 			} else {
-				//JOptionPane.showMessageDialog(intFrame, opMF.getMessage(), "Ooops...", 2);
+				// JOptionPane.showMessageDialog(intFrame, opMF.getMessage(),
+				// "Ooops...", 2);
 			}
 		}
 	}
-
 
 } // end

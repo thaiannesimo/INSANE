@@ -62,8 +62,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @since 03/03/2011
  */
 
-public class DrawFrameCylindricalShellDialog extends JDialog implements
-ActionListener {
+public class DrawFrameCylindricalShellDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
 	// labels
@@ -110,24 +109,17 @@ ActionListener {
 	/**
 	 * The Constructor method for this class.
 	 * 
-	 * @param parent
-	 *            the parent
-	 * @param modal
-	 *            the modal
+	 * @param parent the parent
+	 * @param modal the modal
 	 */
-	public DrawFrameCylindricalShellDialog(InternalInterface parent,
-			boolean modal) {
+	public DrawFrameCylindricalShellDialog(InternalInterface parent, boolean modal) {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
-		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView())
-				.getControllerJOGL();
+		this.controller = (ControllerJOGL) ((IViewJOGL) intFrame.getView()).getControllerJOGL();
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
-		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView())
-				.getControllerJOGL()).getDataStructure();
+		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		((IViewJOGL) this.intFrame.getView()).getViewStateJOGL();
-		this.bundle = ResourceBundle.getBundle(
-				"br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame
-				.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
 		initComponents();
 	}
 
@@ -138,11 +130,7 @@ ActionListener {
 	 * 
 	 */
 	public void initComponents() {
-		Image ico = Toolkit
-				.getDefaultToolkit()
-				.getImage(
-						ClassLoader
-						.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
 		Dimension dim = new Dimension(320, 240);
@@ -161,10 +149,7 @@ ActionListener {
 		// panel vertex
 		panelVertex = new JPanel();
 		panelVertex.setLayout(null);
-		panelVertex.setBorder(BorderFactory.createTitledBorder(null,
-				bundle.getString("dlgDFCYSVertex"),
-				TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelVertex.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFCYSVertex"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelVertex.setBounds(5, 5, 140, 100);
 		getContentPane().add(panelVertex);
 
@@ -213,10 +198,7 @@ ActionListener {
 		// panel dimensions
 		panelDim = new JPanel();
 		panelDim.setLayout(null);
-		panelDim.setBorder(BorderFactory.createTitledBorder(null,
-				bundle.getString("dlgDFCYSDim"),
-				TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelDim.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFCYSDim"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelDim.setBounds(150, 5, 160, 100);
 		getContentPane().add(panelDim);
 
@@ -265,10 +247,7 @@ ActionListener {
 		// panel subdivisions
 		panelSubdivisions = new JPanel();
 		panelSubdivisions.setLayout(null);
-		panelSubdivisions.setBorder(BorderFactory.createTitledBorder(null,
-				bundle.getString("dlgDFCYSSubdivisions"),
-				TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
+		panelSubdivisions.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgDFCYSSubdivisions"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		panelSubdivisions.setBounds(5, 105, 305, 50);
 		getContentPane().add(panelSubdivisions);
 
@@ -335,18 +314,12 @@ ActionListener {
 					}
 				}
 
-				if ((ac) & (size > 0) & (subHor >= 1) & (subVer >= 1)
-						& (angle != 0)) {
+				if ((ac) & (size > 0) & (subHor >= 1) & (subVer >= 1) & (angle != 0)) {
 					create();
 					clearAll();
 					repaintAll();
 				} else {
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgDFCYSError1")
-							+ bundle.getString("dlgDFCYSError2")
-							+ bundle.getString("dlgDFCYSError3"),
-							bundle.getString("dlgDFCYSError"), 2);
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgDFCYSError1") + bundle.getString("dlgDFCYSError2") + bundle.getString("dlgDFCYSError3"), bundle.getString("dlgDFCYSError"), 2);
 				}
 
 			}
@@ -389,17 +362,14 @@ ActionListener {
 	 */
 	private void create() {
 		// erases the geometry
-		dataStructure.getPlanarSubdivision().getVertexList()
-		.clear();
-		dataStructure.getPlanarSubdivision().getEdgeList()
-		.clear();
-		dataStructure.getPlanarSubdivision().getFaceList()
-		.clear();
+		dataStructure.getPlanarSubdivision().getVertexList().clear();
+		dataStructure.getPlanarSubdivision().getEdgeList().clear();
+		dataStructure.getPlanarSubdivision().getFaceList().clear();
 
 		controller.getSelectedVerticesList().clear();
 		controller.getSelectedEdgesList().clear();
 		controller.getSelectedFacesList().clear();
-		
+
 		dataStructure.getPlanarSubdivision().setMaxNumOfVertices(0);
 		dataStructure.getPlanarSubdivision().setMaxNumOfEdges(0);
 		dataStructure.getPlanarSubdivision().setMaxNumOfFaces(0);
@@ -414,24 +384,20 @@ ActionListener {
 		for (int i = 1; i <= subHor; i++) {
 			for (int j = 1; j <= subVer; j++) {
 				LinkedList<Vertex> vList = new LinkedList<Vertex>();
-				IPoint3d P1 = new IPoint3d();
-				IPoint3d P2 = new IPoint3d();
-				IPoint3d P3 = new IPoint3d();
-				IPoint3d P4 = new IPoint3d();
+				IPoint3d p1 = new IPoint3d();
+				IPoint3d p2 = new IPoint3d();
+				IPoint3d p3 = new IPoint3d();
+				IPoint3d p4 = new IPoint3d();
 
 				// create the vertices
-				P1 = new IPoint3d(x + dy * (i - 1), y + ray
-						* Math.sin(dangle * (j - 1)), z + ray
-						* Math.cos(dangle * (j - 1)));
-				P3 = new IPoint3d(x + dy * (i), y + ray
-						* Math.sin(dangle * (j)), z + ray
-						* Math.cos(dangle * (j)));
-				P2 = new IPoint3d(P1.getX(), P3.getY(), P3.getZ());
-				P4 = new IPoint3d(P3.getX(), P1.getY(), P1.getZ());
+				p1 = new IPoint3d(x + dy * (i - 1), y + ray * Math.sin(dangle * (j - 1)), z + ray * Math.cos(dangle * (j - 1)));
+				p3 = new IPoint3d(x + dy * (i), y + ray * Math.sin(dangle * (j)), z + ray * Math.cos(dangle * (j)));
+				p2 = new IPoint3d(p1.getX(), p3.getY(), p3.getZ());
+				p4 = new IPoint3d(p3.getX(), p1.getY(), p1.getZ());
 
 				if (((angle == 360) || (angle == -360)) & (j == subVer)) {
-					P2 = new IPoint3d(x + dy * (i - 1), y, z + ray);
-					P3 = new IPoint3d(x + dy * (i), y, z + ray);
+					p2 = new IPoint3d(x + dy * (i - 1), y, z + ray);
+					p3 = new IPoint3d(x + dy * (i), y, z + ray);
 				}
 
 				EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
@@ -439,90 +405,86 @@ ActionListener {
 				if ((j == 1) & (i == 1)) {
 					if (dataStructure.getPlanarSubdivision().getVertexList().size() == 0) {
 						EulerOperatorMVFS opMVFS = new EulerOperatorMVFS(dataStructure);
-						opMVFS.addVertex(P1);
+						opMVFS.addVertex(p1);
 						vList.add(dataStructure.getVerticesList().getLast());
 					} else {
 						if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-							if ((dataStructure.getPlanarSubdivision().getFaceList()
-									.getFirst().getId()) == null) {
-								dataStructure.getPlanarSubdivision().getFaceList()
-								.removeFirst();
+							if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+								dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 							}
 						}
 					}
-					if (dataStructure.verifyVertex(P1)) {
-						opMV.addVertex(P1);
+					if (dataStructure.verifyVertex(p1)) {
+						opMV.addVertex(p1);
 						vList.add(dataStructure.getVerticesList().getLast());
 					}
 
 					if (dataStructure.getPlanarSubdivision().getFaceList().size() != 0) {
-						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst()
-								.getId()) == null) {
-							dataStructure.getPlanarSubdivision().getFaceList()
-							.removeFirst();
+						if ((dataStructure.getPlanarSubdivision().getFaceList().getFirst().getId()) == null) {
+							dataStructure.getPlanarSubdivision().getFaceList().removeFirst();
 						}
 					}
 
-					opMV.addVertex(P2);
+					opMV.addVertex(p2);
 					vList.add(dataStructure.getVerticesList().getLast());
 
-					opMV.addVertex(P3);
+					opMV.addVertex(p3);
 					vList.add(dataStructure.getVerticesList().getLast());
 
-					opMV.addVertex(P4);
+					opMV.addVertex(p4);
 					vList.add(dataStructure.getVerticesList().getLast());
 
 					opME.addEdge(vList.get(0), vList.get(1));
 					opME.addEdge(vList.get(1), vList.get(2));
 					opME.addEdge(vList.get(2), vList.get(3));
-					opME.addEdge(vList.get(3), vList.get(0));				
+					opME.addEdge(vList.get(3), vList.get(0));
 
 				}
 
 				if ((i == 1) & (j > 1)) {
-					vList.add(dataStructure.getVertex(P1));
+					vList.add(dataStructure.getVertex(p1));
 
-					if ((j == subVer) & ((angle == 360) || (angle == -360))){
-						vList.add(dataStructure.getVertex(P2));
-						vList.add(dataStructure.getVertex(P3));
+					if ((j == subVer) & ((angle == 360) || (angle == -360))) {
+						vList.add(dataStructure.getVertex(p2));
+						vList.add(dataStructure.getVertex(p3));
 						opME.addEdge(vList.get(0), vList.get(1));
 					} else {
-						opMV.addVertex(P2);
+						opMV.addVertex(p2);
 						vList.add(dataStructure.getVerticesList().getLast());
-						opMV.addVertex(P3);
+						opMV.addVertex(p3);
 						vList.add(dataStructure.getVerticesList().getLast());
 						opME.addEdge(vList.get(0), vList.get(1));
 						opME.addEdge(vList.get(1), vList.get(2));
 					}
 
-					vList.add(dataStructure.getVertex(P4));
+					vList.add(dataStructure.getVertex(p4));
 					opME.addEdge(vList.get(2), vList.get(3));
 				}
 
 				if ((i > 1) & (j == 1)) {
-					vList.add(dataStructure.getVertex(P1));
-					vList.add(dataStructure.getVertex(P2));
-					opMV.addVertex(P3);
+					vList.add(dataStructure.getVertex(p1));
+					vList.add(dataStructure.getVertex(p2));
+					opMV.addVertex(p3);
 					vList.add(dataStructure.getVerticesList().getLast());
-					opMV.addVertex(P4);
+					opMV.addVertex(p4);
 					vList.add(dataStructure.getVerticesList().getLast());
 
 					opME.addEdge(vList.get(1), vList.get(2));
 					opME.addEdge(vList.get(2), vList.get(3));
-					opME.addEdge(vList.get(3), vList.get(0));	
+					opME.addEdge(vList.get(3), vList.get(0));
 				}
 
 				if ((i > 1) & (j > 1)) {
-					vList.add(dataStructure.getVertex(P1));
-					vList.add(dataStructure.getVertex(P2));
-					if ((j == subVer) & ((angle == 360) || (angle == -360))){
-						vList.add(dataStructure.getVertex(P3));
+					vList.add(dataStructure.getVertex(p1));
+					vList.add(dataStructure.getVertex(p2));
+					if ((j == subVer) & ((angle == 360) || (angle == -360))) {
+						vList.add(dataStructure.getVertex(p3));
 					} else {
-						opMV.addVertex(P3);
+						opMV.addVertex(p3);
 						vList.add(dataStructure.getVerticesList().getLast());
 						opME.addEdge(vList.get(1), vList.get(2));
 					}
-					vList.add(dataStructure.getVertex(P4));
+					vList.add(dataStructure.getVertex(p4));
 					opME.addEdge(vList.get(2), vList.get(3));
 				}
 
@@ -531,7 +493,7 @@ ActionListener {
 		controller.setDataStructure(dataStructure);
 		da.recompose();
 		da.display();
-	}// end of create
+	} // end of create
 
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {

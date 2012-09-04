@@ -56,6 +56,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 /**
  * A class representing the state of the view.
+ * 
  * @author Penna, Samuel & Pitangueira, Roque & Vilela, Carlos Henrique Belem
  */
 public class ViewStateJOGL implements Serializable {
@@ -82,20 +83,9 @@ public class ViewStateJOGL implements Serializable {
 	private BoundaryVisualizable boundaryVisualizable = new BoundaryVisualizable();
 	private SelectionVisualizable selectionVisualizable = new SelectionVisualizable();
 	private MaterialsVisualizable materialsVisualizable = new MaterialsVisualizable();
-	
 	private String path = "";
-	
-	public String getPath() {
-		return path;
-	}
-
-	public void setPath(String path) {
-		this.path = path;
-	}
-
 	private boolean zLocked = true;
 	private double z = 0.0;
-	
 	private boolean isTranslating;
 	private double movX = 0.0;
 	private double movY = 0.0;
@@ -103,12 +93,11 @@ public class ViewStateJOGL implements Serializable {
 	private double translationX = 0.0;
 	private double translationY = 0.0;
 	private double translationZ = 0.0;
-	
 	private Vertex basePoint;
-	
-//	// the model file path
-//	private String path = new String("");
-//	private String name = new String("untitled.isn");
+
+	// // the model file path
+	// private String path = new String("");
+	// private String name = new String("untitled.isn");
 
 	// The number view precision
 	private int precision = 4;
@@ -122,10 +111,10 @@ public class ViewStateJOGL implements Serializable {
 	private double vdepth = 10;
 	private double[] limits = new double[6];
 	private boolean limitsHasChanged = false;
-	private ArrayList<double[]> previousLimits = new ArrayList<double[]>(); 
+	private ArrayList<double[]> previousLimits = new ArrayList<double[]>();
 	private double[] firstLimits = new double[6];
 	private boolean lastZoom = false;
-	
+
 	// The limits and increments of the grid
 	private double gx = 1;
 	private double gy = 1;
@@ -165,7 +154,7 @@ public class ViewStateJOGL implements Serializable {
 	private double axisXPosition;
 	private double axisYPosition;
 	private double axisZPosition;
-	
+
 	// The perspectives and projections
 	private boolean isXY = false;
 	private boolean isYZ = false;
@@ -177,7 +166,7 @@ public class ViewStateJOGL implements Serializable {
 	private boolean isInAction = false;
 	private boolean isLighting = false;
 	private boolean isPerspectiveOn = false;
-	
+
 	/**
 	 * The constructor default.
 	 */
@@ -186,22 +175,20 @@ public class ViewStateJOGL implements Serializable {
 		geoTransform.addTransformation(projection);
 	}
 
-//	/**
-//	 * The file path.
-//	 * @param s path
-//	 * @uml.property name="path"
-//	 */
-//	public void setPath(String s) {
-//		path = s;
-//	}
-//
-//	/**
-//	 * @return the path.
-//	 */
-//	public String getPath() {
-//		return path;
-//	}
+	/**
+	 * @return String
+	 */
+	public String getPath() {
+		return path;
+	}
 
+	/**
+	 * @param path path.
+	 */
+	public void setPath(String path) {
+		this.path = path;
+	}
+	
 	/**
 	 * @param i the of decimal fields.
 	 */
@@ -218,6 +205,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Set the limits of drawing area.
+	 * 
 	 * @param oX origin x.
 	 * @param oY origin y
 	 * @param oZ origin z
@@ -242,6 +230,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Set the limits of drawing area.
+	 * 
 	 * @param width drawing area length x
 	 * @param height drawing area length y
 	 * @param depth drawing area length x
@@ -263,6 +252,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Set Limits.
+	 * 
 	 * @param limits the limits
 	 */
 	public void setLimits(double[] limits) {
@@ -277,6 +267,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Return the limits.
+	 * 
 	 * @return limits.
 	 */
 	public double[] getLimits() {
@@ -339,6 +330,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Sets the grid limits.
+	 * 
 	 * @param gx gx.
 	 * @param gy gy
 	 * @param gz gz
@@ -371,6 +363,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Sets the grid increments.
+	 * 
 	 * @param x increment x.
 	 * @param y increment y.
 	 * @param z increment z.
@@ -458,21 +451,21 @@ public class ViewStateJOGL implements Serializable {
 		return snap;
 	}
 
-//	/**
-//	 * The method return the name.
-//	 * @return Returns The name.
-//	 */
-//	public String getName() {
-//		return name;
-//	}
-//
-//	/**
-//	 * The method set the field name from the parameter name.
-//	 * @param name The name to set.
-//	 */
-//	public void setName(String name) {
-//		this.name = name;
-//	}
+	// /**
+	// * The method return the name.
+	// * @return Returns The name.
+	// */
+	// public String getName() {
+	// return name;
+	// }
+	//
+	// /**
+	// * The method set the field name from the parameter name.
+	// * @param name The name to set.
+	// */
+	// public void setName(String name) {
+	// this.name = name;
+	// }
 
 	/**
 	 * @return true or false.
@@ -739,7 +732,7 @@ public class ViewStateJOGL implements Serializable {
 	public void setBoundaryVisualizable(BoundaryVisualizable boundaryVisualizable) {
 		this.boundaryVisualizable = boundaryVisualizable;
 	}
-	
+
 	/**
 	 * @return the releasesVisualizable
 	 */
@@ -762,10 +755,10 @@ public class ViewStateJOGL implements Serializable {
 	}
 
 	/**
-	 * @param preDisplacementsVisualizable the preDisplacementsVisualizable to set
+	 * @param preDisplacementsVisualizable the preDisplacementsVisualizable to
+	 *        set
 	 */
-	public void setPreDisplacementsVisualizable(
-			PreDisplacementsVisualizable preDisplacementsVisualizable) {
+	public void setPreDisplacementsVisualizable(PreDisplacementsVisualizable preDisplacementsVisualizable) {
 		this.preDisplacementsVisualizable = preDisplacementsVisualizable;
 	}
 
@@ -897,6 +890,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Return the boolean.
+	 * 
 	 * @return the isInAction the boolean.
 	 */
 	public boolean isInAction() {
@@ -905,6 +899,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Set the boolean to isInAction.
+	 * 
 	 * @param isInAction the isInAction to set
 	 */
 	public void setInAction(boolean isInAction) {
@@ -913,6 +908,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Return the GeometricTransformation.
+	 * 
 	 * @return the geoTransform the GeometricTransformation.
 	 */
 	public GeometricTransformation getGeoTransform() {
@@ -921,6 +917,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Set the GeometricTransformation to geoTransform.
+	 * 
 	 * @param geoTransform the geoTransform to set
 	 */
 	public void setGeoTransform(GeometricTransformation geoTransform) {
@@ -929,6 +926,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Return the Projection.
+	 * 
 	 * @return the projection the Projection.
 	 */
 	public Projection getProjection() {
@@ -937,6 +935,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Set the Projection to projection.
+	 * 
 	 * @param projection the projection to set
 	 */
 	public void setProjection(Projection projection) {
@@ -945,6 +944,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Return the double.
+	 * 
 	 * @return the angleStep the double.
 	 */
 	public double getAngleStep() {
@@ -953,6 +953,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Set the double to angleStep.
+	 * 
 	 * @param angleStep the angleStep to set
 	 */
 	public void setAngleStep(double angleStep) {
@@ -961,6 +962,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Return the boolean.
+	 * 
 	 * @return the isLighting the boolean.
 	 */
 	public boolean isLighting() {
@@ -969,6 +971,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Set the boolean to isLighting.
+	 * 
 	 * @param isLighting the isLighting to set
 	 */
 	public void setLighting(boolean isLighting) {
@@ -991,6 +994,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Return the SelectionVisualizable.
+	 * 
 	 * @return the selectionVisualizable the SelectionVisualizable.
 	 */
 	public SelectionVisualizable getSelectionVisualizable() {
@@ -999,6 +1003,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Set the SelectionVisualizable to selectionVisualizable.
+	 * 
 	 * @param selectionVisualizable the selectionVisualizable to set
 	 */
 	public void setSelectionVisualizable(SelectionVisualizable selectionVisualizable) {
@@ -1096,6 +1101,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Return the isXY.
+	 * 
 	 * @return the isXY
 	 */
 	public boolean isXY() {
@@ -1116,6 +1122,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Return the isYZ.
+	 * 
 	 * @return the isYZ
 	 */
 	public boolean isYZ() {
@@ -1136,6 +1143,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Return the isXZ.
+	 * 
 	 * @return the isXZ
 	 */
 	public boolean isXZ() {
@@ -1156,6 +1164,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Return the isPerspective.
+	 * 
 	 * @return the isPerspective
 	 */
 	public boolean isPerspective() {
@@ -1176,6 +1185,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Return the isPerspSE.
+	 * 
 	 * @return the isPerspSE
 	 */
 	public boolean isPerspSE() {
@@ -1196,6 +1206,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Return the isPerspSW.
+	 * 
 	 * @return the isPerspSW
 	 */
 	public boolean isPerspSW() {
@@ -1213,7 +1224,7 @@ public class ViewStateJOGL implements Serializable {
 		this.isPerspSE = false;
 		this.isPerspSW = true;
 	}
-	
+
 	/**
 	 * Sets isXY, isXY, isYZ, isPerspective, isPerspSE, and isPerspSW false.
 	 */
@@ -1225,7 +1236,7 @@ public class ViewStateJOGL implements Serializable {
 		this.isPerspSE = false;
 		this.isPerspSW = false;
 	}
-	
+
 	/**
 	 * @return axisAtBaricenter
 	 */
@@ -1306,8 +1317,7 @@ public class ViewStateJOGL implements Serializable {
 	/**
 	 * @param restraintsStateVisualizable the restraintsStateVisualizable to set
 	 */
-	public void setRestraintsStateVisualizable(
-			RestraintsStateVisualizable restraintsStateVisualizable) {
+	public void setRestraintsStateVisualizable(RestraintsStateVisualizable restraintsStateVisualizable) {
 		this.restraintsStateVisualizable = restraintsStateVisualizable;
 	}
 
@@ -1355,6 +1365,7 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Return the MaterialsVisualizable.
+	 * 
 	 * @return the materialsVisualizable the MaterialsVisualizable.
 	 */
 	public MaterialsVisualizable getMaterialsVisualizable() {
@@ -1363,10 +1374,11 @@ public class ViewStateJOGL implements Serializable {
 
 	/**
 	 * Set the MaterialsVisualizable to materialsVisualizable.
+	 * 
 	 * @param materialsVisualizable the materialsVisualizable to set
 	 */
 	public void setMaterialsVisualizable(MaterialsVisualizable materialsVisualizable) {
 		this.materialsVisualizable = materialsVisualizable;
 	}
-	
+
 }

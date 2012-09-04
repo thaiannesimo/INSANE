@@ -452,75 +452,75 @@ public class DrawPlaneFrameDialog extends JDialog implements ActionListener {
 					LinkedList<Vertex> vList = new LinkedList<Vertex>();
 					EulerOperatorMV opMV = new EulerOperatorMV(dataStructure);
 					EulerOperatorME opME = new EulerOperatorME(dataStructure);
-					IPoint3d P1, P2, P3, P4;
-					Vertex A1, A2, A3, A4;
+					IPoint3d p1, p2, p3, p4;
+					Vertex a1, a2, a3, a4;
 
-					P1 = new IPoint3d(x + (dx) * (j - 1), y + (dy) * (i - 1), z);
-					P2 = new IPoint3d(P1.getX() + dx, P1.getY() + dy, z);
-					P3 = new IPoint3d(P2.getX(), P1.getY(), z);
-					P4 = new IPoint3d(P1.getX(), P2.getY(), z);
+					p1 = new IPoint3d(x + (dx) * (j - 1), y + (dy) * (i - 1), z);
+					p2 = new IPoint3d(p1.getX() + dx, p1.getY() + dy, z);
+					p3 = new IPoint3d(p2.getX(), p1.getY(), z);
+					p4 = new IPoint3d(p1.getX(), p2.getY(), z);
 
 					if ((j == 1) & (i == 1)) {
 						vList.add(v);
 
-						opMV.addVertex(P3);
-						A3 = dataStructure.getVerticesList().getLast();
-						vList.add(A3);
+						opMV.addVertex(p3);
+						a3 = dataStructure.getVerticesList().getLast();
+						vList.add(a3);
 
-						opMV.addVertex(P2);
-						A2 = dataStructure.getVerticesList().getLast();
-						vList.add(A2);
+						opMV.addVertex(p2);
+						a2 = dataStructure.getVerticesList().getLast();
+						vList.add(a2);
 
-						opMV.addVertex(P4);
-						A4 = dataStructure.getVerticesList().getLast();
-						vList.add(A4);
+						opMV.addVertex(p4);
+						a4 = dataStructure.getVerticesList().getLast();
+						vList.add(a4);
 					}
 
 					if ((j > 1) & (i == 1)) {
-						A1 = dataStructure.getVertex(P1);
-						vList.add(A1);
+						a1 = dataStructure.getVertex(p1);
+						vList.add(a1);
 
-						opMV.addVertex(P3);
-						A3 = dataStructure.getVerticesList().getLast();
-						vList.add(A3);
+						opMV.addVertex(p3);
+						a3 = dataStructure.getVerticesList().getLast();
+						vList.add(a3);
 
-						opMV.addVertex(P2);
-						A2 = dataStructure.getVerticesList().getLast();
-						vList.add(A2);
+						opMV.addVertex(p2);
+						a2 = dataStructure.getVerticesList().getLast();
+						vList.add(a2);
 
-						A4 = dataStructure.getVertex(P4);
-						vList.add(A4);
+						a4 = dataStructure.getVertex(p4);
+						vList.add(a4);
 					}
 
 					if ((j == 1) & (i > 1)) {
-						A1 = dataStructure.getVertex(P1);
-						vList.add(A1);
+						a1 = dataStructure.getVertex(p1);
+						vList.add(a1);
 
-						A3 = dataStructure.getVertex(P3);
-						vList.add(A3);
+						a3 = dataStructure.getVertex(p3);
+						vList.add(a3);
 
-						opMV.addVertex(P2);
-						A2 = dataStructure.getVerticesList().getLast();
-						vList.add(A2);
+						opMV.addVertex(p2);
+						a2 = dataStructure.getVerticesList().getLast();
+						vList.add(a2);
 
-						opMV.addVertex(P4);
-						A4 = dataStructure.getVerticesList().getLast();
-						vList.add(A4);
+						opMV.addVertex(p4);
+						a4 = dataStructure.getVerticesList().getLast();
+						vList.add(a4);
 					}
 
 					if ((j > 1) & (i > 1)) {
-						A1 = dataStructure.getVertex(P1);
-						vList.add(A1);
+						a1 = dataStructure.getVertex(p1);
+						vList.add(a1);
 
-						A3 = dataStructure.getVertex(P3);
-						vList.add(A3);
+						a3 = dataStructure.getVertex(p3);
+						vList.add(a3);
 
-						opMV.addVertex(P2);
-						A2 = dataStructure.getVerticesList().getLast();
-						vList.add(A2);
+						opMV.addVertex(p2);
+						a2 = dataStructure.getVerticesList().getLast();
+						vList.add(a2);
 
-						A4 = dataStructure.getVertex(P4);
-						vList.add(A4);
+						a4 = dataStructure.getVertex(p4);
+						vList.add(a4);
 					}
 
 					// Create the edges of the rectangles

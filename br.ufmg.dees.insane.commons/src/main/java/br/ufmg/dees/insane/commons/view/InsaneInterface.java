@@ -241,6 +241,9 @@ public class InsaneInterface extends Interface {
 		this.getDesktop().setOpaque(true);
 	}
 
+	/**
+	 *  Initial desktop pane.
+	 */
 	public void initInitialDesktopPane() {
 		Image background = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Desktop.gif"));
 		desktopPane.setImage(background);
@@ -267,6 +270,9 @@ public class InsaneInterface extends Interface {
 		return null;
 	}
 
+	/**
+	 * Set desktop.
+	 */
 	public void setDesktopInterface() {
 
 		// Makes the Menu Bar
@@ -1545,10 +1551,16 @@ public class InsaneInterface extends Interface {
 		return toolDynamicLinearSolidModels;
 	}
 
+	/**
+	 * @return CmdMenu.
+	 */
 	public CmdMenu getItemAnsysToInsaneFiles() {
 		return itemAnsysToInsaneFiles;
 	}
 
+	/**
+	 * @param itemAnsysToInsaneFiles CmdMenu
+	 */
 	public void setItemAnsysToInsaneFiles(CmdMenu itemAnsysToInsaneFiles) {
 		InsaneInterface.itemAnsysToInsaneFiles = itemAnsysToInsaneFiles;
 	}

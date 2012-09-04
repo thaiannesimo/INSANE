@@ -65,6 +65,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * A dialog to scale an object.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 09 mar 2009
  */
@@ -101,6 +102,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent
 	 * @param modal the modal
 	 */
@@ -230,7 +232,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 								if (!vList.contains(e.getVEnd())) {
 									vList.add(e.getVEnd());
 								}
-							}	
+							}
 						}
 
 						for (int i = 0; i < vList.size(); i++) {
@@ -239,7 +241,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 								for (int j = 0; j < aux2.size(); j++) {
 									Edge e = dataStructure.getEdge(aux2.get(j));
 									Curve curve = dataStructure.getEdge(aux2.get(j)).getShapeCurve();
-									
+
 									if (curve instanceof Arc) {
 										if (!edgesList.contains(e)) {
 											edgesList.add(e);
@@ -262,7 +264,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 
 						// scaling
 						for (int i = 0; i < edgesList.size(); i++) {
-							scaleEdge(edgesList.get(i));	
+							scaleEdge(edgesList.get(i));
 						}
 
 						da.recompose();
@@ -270,18 +272,10 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 						controller.deSelectAll();
 						close();
 					} else {
-						JOptionPane.showMessageDialog(
-								intFrame,
-								bundle.getString("dlgSOError1")
-								+ bundle.getString("dlgSOError2"),
-								bundle.getString("dlgSOError"), 2);
+						JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgSOError1") + bundle.getString("dlgSOError2"), bundle.getString("dlgSOError"), 2);
 					}
 				} else {
-					JOptionPane.showMessageDialog(
-							intFrame,
-							bundle.getString("dlgSOError1")
-							+ bundle.getString("dlgSOError2"),
-							bundle.getString("dlgSOError"), 2);
+					JOptionPane.showMessageDialog(intFrame, bundle.getString("dlgSOError1") + bundle.getString("dlgSOError2"), bundle.getString("dlgSOError"), 2);
 				}
 			}
 		});
@@ -318,6 +312,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 
 	/**
 	 * This method moves the selected vertex by the id.
+	 * 
 	 * @param id the id of the vertex to move
 	 * @return the vertex moved
 	 */
@@ -327,22 +322,21 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 			alreadyMovedsVertices.add(v.getId());
 
 			GeometricTransformation transform = new GeometricTransformation();
-			transform.addTransformation(new Translation(-b.getX(), -b.getY(),-b.getZ()));
+			transform.addTransformation(new Translation(-b.getX(), -b.getY(), -b.getZ()));
 			transform.addTransformation(new ScaleTransform(s, s, s));
 			transform.addTransformation(new Translation(b.getX(), b.getY(), b.getZ()));
 
 			IMatrix mat = transform.getMatrix();
-			IMatrix m = new IMatrix(1,4);
+			IMatrix m = new IMatrix(1, 4);
 			m.setElement(0, 0, v.getCoords().getX());
 			m.setElement(0, 1, v.getCoords().getY());
 			m.setElement(0, 2, v.getCoords().getZ());
 			m.setElement(0, 3, 1.0);
 
-
 			m.mul(mat);
-			v.getCoords().setX(m.getElement(0,0));
-			v.getCoords().setY(m.getElement(0,1));
-			v.getCoords().setZ(m.getElement(0,2));
+			v.getCoords().setX(m.getElement(0, 0));
+			v.getCoords().setY(m.getElement(0, 1));
+			v.getCoords().setZ(m.getElement(0, 2));
 
 			ArrayList<String> aux = dataStructure.getEdgesByVertexId(id);
 			if (aux.size() >= 2) {
@@ -373,7 +367,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 							((CubicCurve) edgeAux.getShapeCurve()).setCtrl2(v.getCoords());
 						}
 						((CubicCurve) edgeAux.getShapeCurve()).discrete();
-					} 
+					}
 				}
 			}
 		}
@@ -383,6 +377,7 @@ public class ScaleObjectDialog extends JDialog implements ActionListener {
 
 	/**
 	 * This method scales the selected edge.
+	 * 
 	 * @param e the edge to scale
 	 */
 	private void scaleEdge(Edge e) {

@@ -573,34 +573,46 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 		return visIntFrames;
 	}
 	
+	/** (non-Javadoc).
+	 * @param e event.
+	 */
 	public void internalFrameOpened(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
-		
 	}
 
+	/** (non-Javadoc).
+	 * @param e event.
+	 */
 	public void internalFrameClosing(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
-		
 	}
 
+	/** (non-Javadoc).
+	 * @param e event.
+	 */
 	public void internalFrameClosed(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
-		
 	}
 
+	/** (non-Javadoc).
+	 * @param e event.
+	 */
 	public void internalFrameIconified(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
-		
 	}
 
+	/** (non-Javadoc).
+	 * @param e event.
+	 */
 	public void internalFrameDeiconified(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
-		
 	}
 
+	/** (non-Javadoc).
+	 * @param e event.
+	 */
 	public void internalFrameDeactivated(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
-		
 	}
 	
 	

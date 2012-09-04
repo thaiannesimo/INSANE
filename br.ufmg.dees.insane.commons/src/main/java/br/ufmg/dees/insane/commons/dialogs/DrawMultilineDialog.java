@@ -674,7 +674,7 @@ public class DrawMultilineDialog extends JDialog implements ActionListener {
 	/**
 	 * Returns the vertex. If there is only control vertex, null is returned. 
 	 * @param p3dn the vertex coordinates
-	 * @param v2 the vertex 2 
+	 * @return v2 the vertex 2 
 	 */
 	public Vertex getVertex(IPoint3d p3dn) {
 		double tolerance = 0.0000001;
