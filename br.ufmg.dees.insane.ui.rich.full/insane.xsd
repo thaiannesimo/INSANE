@@ -514,7 +514,7 @@
 	<xs:element name="bthc" type="xs:double"/>
 	<xs:element name="CONSTANT_R" type="xs:double"/>
 	<xs:element name="CONSTANT_S" type="xs:double"/>
-	
+
 	<xs:element name="ThermoForceDamageLaw">
 	    <xs:complexType>
 			    <xs:all>
@@ -630,6 +630,14 @@
 			<xs:element minOccurs="0" ref="Fdbl0"/>
 	                <xs:element minOccurs="0" ref="FdblCR"/>
 			<xs:element minOccurs="0" ref="FdblU"/>
+			<xs:element minOccurs="0" ref="a"/>
+			<xs:element minOccurs="0" ref="b"/>
+			<xs:element minOccurs="0" ref="k0"/>
+			<xs:element minOccurs="0" ref="kf"/>
+			<xs:element minOccurs="0" ref="n"/>
+			<xs:element minOccurs="0" ref="n1"/>
+			<xs:element minOccurs="0" ref="n2"/>
+			<xs:element minOccurs="0" ref="cg"/>
 			<xs:element minOccurs="0" ref="DamageThreshold"/>
 	            </xs:all>
 	    </xs:complexType>
@@ -649,7 +657,13 @@
 	<xs:element name="FdblCR" type="xs:double"/>
 	<xs:element name="FdblU" type="xs:double"/>
 	<xs:element name="DamageThreshold" type="xs:double"/>
-	
+	<xs:element name="n" type="xs:double"/>
+	<xs:element name="n1" type="xs:double"/>
+	<xs:element name="n2" type="xs:double"/>
+	<xs:element name="cg" type="xs:double"/>
+	<xs:element name="k0" type="xs:double"/>
+	<xs:element name="kf" type="xs:double"/>
+
 	<xs:element name="BondLawX">
 	    <xs:complexType>
 			    <xs:all>

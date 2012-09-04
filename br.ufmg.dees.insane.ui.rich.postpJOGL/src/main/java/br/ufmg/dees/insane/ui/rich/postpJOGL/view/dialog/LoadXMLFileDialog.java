@@ -548,15 +548,7 @@ public final class LoadXMLFileDialog extends JDialog {
 					this.advanceSplashProgress();
 					aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(loadCont));
 
-					
-					
 					try {
-						try {
-							p.readXmlFile(path + File.separator + aux);
-						} catch (Exception e1) {
-							// TODO Auto-generated catch block
-							e1.printStackTrace();
-						}
 						p.fillInsaneFromFile(path + File.separator + aux);
 					} catch (Exception e) {
 						// TODO Auto-generated catch block
@@ -748,38 +740,29 @@ public final class LoadXMLFileDialog extends JDialog {
 					PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
 					this.advanceSplashProgress();
 					aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(loadCont));
-					boolean isValidated = true;
+
 					try {
-						try {
-							p.readXmlFile(path + File.separator + aux);
-						} catch (Exception e1) {
-							isValidated = false;
-						}
-						if(isValidated){
-							p.fillInsaneFromFile(path + File.separator + aux);
-						}
+						p.fillInsaneFromFile(path + File.separator + aux);
 					} catch (Exception e) {
 						// TODO Auto-generated catch block
 						e.printStackTrace();
 					}
 
-					if (isValidated) {
-						HalfEdgeDataStructure model = p.getHeModel();
-						stepPostp = new StepPostp();
-						stepPostp.setLabel("" + (Integer) model.getValue("StepNumber"));
-						stepPostp.setModel(model);
-						postpModel.getModelList().add(stepPostp);
+					HalfEdgeDataStructure model = p.getHeModel();
+					stepPostp = new StepPostp();
+					stepPostp.setLabel("" + (Integer) model.getValue("StepNumber"));
+					stepPostp.setModel(model);
+					postpModel.getModelList().add(stepPostp);
 
-						if (allStepsCheckBox.isSelected()) {
-							loadCont++;
-						} else {
-							loadCont += (int) stepField.getValue();
-						}
-
-						loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
-						loadDialog.getTextArea().append("  " + aux + "\n");
-						loadDialog.getTextArea().repaint();
+					if (allStepsCheckBox.isSelected()) {
+						loadCont++;
+					} else {
+						loadCont += (int) stepField.getValue();
 					}
+
+					loadDialog.getScrollPane().getVerticalScrollBar().setValue(loadDialog.getTextArea().getHeight() - 1);
+					loadDialog.getTextArea().append("  " + aux + "\n");
+					loadDialog.getTextArea().repaint();
 				}
 
 			}

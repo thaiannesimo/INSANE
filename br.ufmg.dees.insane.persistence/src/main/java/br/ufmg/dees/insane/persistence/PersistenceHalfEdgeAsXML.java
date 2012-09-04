@@ -243,33 +243,17 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 	public void fillModelFromFile(String fileName, OMElement root, String ns) throws Exception {
 		// All the classes which will be instantiated are declared here
 		heModel = new HalfEdgeDataStructure();
-
 		try {
 			// Read "<Model ...>"
 			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 			if (!(modelElement == null)) {
-				if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModel")) {
-					heModel.setId("FemModel");
-				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLocalFemModel")) {
-					heModel.setId("NonLocalFemModel");
-				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeModel")) {
-					heModel.setId("MfreeModel");
-				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("XFemModel")) {
-					heModel.setId("XFemModel");
-				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("GFemModel")) {
-					heModel.setId("GFemModel");
-				} else if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("BemModel")) {
-					heModel.setId("BemModel");
-				} else {
-					throw new Exception("Invalid Model Class");
-				}
+				String text = modelElement.getAttributeValue(new QName(null, "class")).trim();
+				heModel.setId(text);
 			}
-
 			heModel.setSolidList(solidsList);
 			heModel.setVertices(vertices);
 			heModel.setEdges(edges);
 			heModel.setFaces(faces);
-
 		} catch (Exception e) {
 			System.out.println("Error fill model");
 		}
@@ -288,33 +272,9 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 		try {
 			// Read "<Solution ...>"
 			OMElement solElement = root.getFirstChildWithName(new QName(ns, "Solution"));
-			if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("SteadyState")) {
-				heModel.setValue("Solution", "SteadyState");
-			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("InfluenceLine")) {
-				heModel.setValue("Solution", "InfluenceLine");
-			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("StaticEquilibriumPath")) {
-				heModel.setValue("Solution", "StaticEquilibriumPath");
-			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModalVibration")) {
-				heModel.setValue("Solution", "ModalVibration");
-			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NewmarkBeta")) {
-				heModel.setValue("Solution", "NewmarkBeta");
-			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("AccelerationSuperposition")) {
-				heModel.setValue("Solution", "AccelerationSuperposition");
-			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("DisplacementSuperposition")) {
-				heModel.setValue("Solution", "DisplacementSuperposition");
-			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("CentralDifference")) {
-				heModel.setValue("Solution", "CentralDifference");
-			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("WilsonTheta")) {
-				heModel.setValue("Solution", "WilsonTheta");
-			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLinearNewmarkBeta")) {
-				heModel.setValue("Solution", "NonLinearNewmarkBeta");
-			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NonLinearWilsonTheta")) {
-				heModel.setValue("Solution", "NonLinearWilsonTheta");
-			} else {
-				throw new Exception("Invalid Solution Class");
-			}
-
-			String text;
+			String text = solElement.getAttributeValue(new QName(null, "class")).trim();
+			heModel.setValue("Solution", text);
+			
 			// Read "<NumMaxSteps ...>"
 			OMElement xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumMaxSteps"));
 			if (!(xmlElement == null)) {
@@ -369,17 +329,9 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 			// Read "<Step ...>"
 			OMElement stepElement = solElement.getFirstChildWithName(new QName(ns, "Step"));
 			if (!(stepElement == null)) {
-				if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphson")) {
-					heModel.setValue("Step", "StandardNewtonRaphson");
-				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModifiedNewtonRaphson")) {
-					heModel.setValue("Step", "ModifiedNewtonRaphson");
-				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("OrthogonalResidueStandardNewtonRaphson")) {
-					heModel.setValue("Step", "OrthogonalResidueStandardNewtonRaphson");
-				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("MfreeStandardNewtonRaphson")) {
-					heModel.setValue("Step", "MfreeStandardNewtonRaphson");
-				} else {
-					throw new Exception("Invalid Step Class");
-				}
+				text = stepElement.getAttributeValue(new QName(null, "class")).trim();
+				heModel.setValue("Step", text);
+				
 				xmlElement = stepElement.getFirstChildWithName(new QName(ns, "NumMaxIterations"));
 				if (!(xmlElement == null)) {
 					text = xmlElement.getText().trim();
@@ -445,25 +397,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 						String isClass = (isNode.getAttributeValue(new QName(null, "class"))).trim();
 						String isLoadFactor = (isNode.getAttributeValue(new QName(null, "LoadFactor"))).trim();
 						heModel.setValue("LoadFactor", Double.parseDouble(isLoadFactor));
-						if (isClass.equals("CilindricalArcLengthControl")) {
-							heModel.setValue("IterativeStrategy", "CilindricalArcLengthControl");
-						} else if (isClass.equals("InitialOrthogonalArcLengthControl")) {
-							heModel.setValue("IterativeStrategy", "InitialOrthogonalArcLengthControl");
-						} else if (isClass.equals("UpdateOrthogonalArcLengthControl")) {
-							heModel.setValue("IterativeStrategy", "UpdateOrthogonalArcLengthControl");
-						} else if (isClass.equals("DisplacementControl")) {
-							heModel.setValue("IterativeStrategy", "DisplacementControl");
-						} else if (isClass.equals("GeneralizedDisplacementControl")) {
-							heModel.setValue("IterativeStrategy", "GeneralizedDisplacementControl");
-						} else if (isClass.equals("LoadControl")) {
-							heModel.setValue("IterativeStrategy", "LoadControl");
-						} else if (isClass.equals("OrthogonalResidueControl")) {
-							heModel.setValue("IterativeStrategy", "OrthogonalResidueControl");
-						} else if (isClass.equals("WorkControl")) {
-							heModel.setValue("IterativeStrategy", "WorkControl");
-						} else {
-							throw new Exception("Invalid IterativeStrategy Class");
-						}
+						heModel.setValue("IterativeStrategy", isClass);
 
 						// Read "<NodeControl ...>"
 						xmlElement = isNode.getFirstChildWithName(new QName(ns, "NodeControl"));
@@ -690,219 +624,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 			OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel"));
 			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
-				if (text.equals("ReissnerMindlinPlate")) {
-					heModel.setValue("GlobalAnalysisModel", "ReissnerMindlinPlate");
-					ReissnerMindlinPlate anl = new ReissnerMindlinPlate();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("Axisymmetric")) {
-					heModel.setValue("GlobalAnalysisModel", "Axisymmetric");
-					Axisymmetric anl = new Axisymmetric();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("Line_1D")) {
-					heModel.setValue("GlobalAnalysisModel", "Line_1D");
-					Line_1D anl = new Line_1D();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("Line_2D")) {
-					heModel.setValue("GlobalAnalysisModel", "Line_2D");
-					Line_2D anl = new Line_2D();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("Line_3D")) {
-					heModel.setValue("GlobalAnalysisModel", "Line_3D");
-					Line_3D anl = new Line_3D();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("Heterosis")) {
-					heModel.setValue("GlobalAnalysisModel", "Heterosis");
-					Heterosis anl = new Heterosis();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("MZCKirchhoffPlate")) {
-					heModel.setValue("GlobalAnalysisModel", "MZCKirchhoffPlate");
-					MZCKirchhoffPlate anl = new MZCKirchhoffPlate();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("BFSKirchhoffPlate")) {
-					heModel.setValue("GlobalAnalysisModel", "BFSKirchhoffPlate");
-					BFSKirchhoffPlate anl = new BFSKirchhoffPlate();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("CKZKirchhoffPlate")) {
-					heModel.setValue("GlobalAnalysisModel", "CKZKirchhoffPlate");
-					CKZKirchhoffPlate anl = new CKZKirchhoffPlate();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("CowperKirchhoffPlate")) {
-					heModel.setValue("GlobalAnalysisModel", "CowperKirchhoffPlate");
-					CowperKirchhoffPlate anl = new CowperKirchhoffPlate();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("TimoshenkoSpaceFrame")) {
-					heModel.setValue("GlobalAnalysisModel", "TimoshenkoSpaceFrame");
-					TimoshenkoSpaceFrame anl = new TimoshenkoSpaceFrame();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("EulerSpaceFrame")) {
-					heModel.setValue("GlobalAnalysisModel", "EulerSpaceFrame");
-					EulerSpaceFrame anl = new EulerSpaceFrame();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("PolarPlaneStrain")) {
-					heModel.setValue("GlobalAnalysisModel", "PolarPlaneStrain");
-					PolarPlaneStrain anl = new PolarPlaneStrain();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("PolarPlaneStress")) {
-					heModel.setValue("GlobalAnalysisModel", "PolarPlaneStress");
-					PolarPlaneStress anl = new PolarPlaneStress();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("PolarPlaneStressMicroplane")) {
-					heModel.setValue("GlobalAnalysisModel", "PolarPlaneStressMicroplane");
-					PolarPlaneStressMicroplane anl = new PolarPlaneStressMicroplane();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("PolarPlaneStrainMicroplane")) {
-					heModel.setValue("GlobalAnalysisModel", "PolarPlaneStrainMicroplane");
-					PolarPlaneStrainMicroplane anl = new PolarPlaneStrainMicroplane();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("StretchPolarPlaneStressMicroplane")) {
-					heModel.setValue("GlobalAnalysisModel", "StretchPolarPlaneStressMicroplane");
-					StretchPolarPlaneStressMicroplane anl = new StretchPolarPlaneStressMicroplane();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("StretchPolarPlaneStrainMicroplane")) {
-					heModel.setValue("GlobalAnalysisModel", "StretchPolarPlaneStrainMicroplane");
-					StretchPolarPlaneStrainMicroplane anl = new StretchPolarPlaneStrainMicroplane();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("StretchPolarPlaneStress")) {
-					heModel.setValue("GlobalAnalysisModel", "StretchPolarPlaneStress");
-					StretchPolarPlaneStress anl = new StretchPolarPlaneStress();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("StretchPolarPlaneStrain")) {
-					heModel.setValue("GlobalAnalysisModel", "StretchPolarPlaneStrain");
-					StretchPolarPlaneStrain anl = new StretchPolarPlaneStrain();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("LineStretch")) {
-					heModel.setValue("GlobalAnalysisModel", "LineStretch");
-					LineStretch anl = new LineStretch();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("PlaneStrain")) {
-					heModel.setValue("GlobalAnalysisModel", "PlaneStrain");
-					PlaneStrain anl = new PlaneStrain();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("PlaneStrainSmearedCracking")) {
-					heModel.setValue("GlobalAnalysisModel", "PlaneStrainSmearedCracking");
-					PlaneStrainSmearedCracking anl = new PlaneStrainSmearedCracking();
-					this.dofLabels = anl.getDOFLabels();
-				}
-				// else if (text.equals("PlaneStrainCosserat")) {
-				// heModel.setValue("GlobalAnalysisModel", "PlaneStrainCosserat");
-				// PlaneStrainCosserat anl = new PlaneStrainCosserat();
-				// this.dofLabels = anl.getDOFLabels();
-				// }
-				else if (text.equals("PlaneStress")) {
-					heModel.setValue("GlobalAnalysisModel", "PlaneStress");
-					PlaneStress anl = new PlaneStress();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("GFemPlaneStress")) {
-					heModel.setValue("GlobalAnalysisModel", "GFemPlaneStress");
-					PlaneStress anl = new PlaneStress();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("PlaneStressMicroplane")) {
-					heModel.setValue("GlobalAnalysisModel", "PlaneStressMicroplane");
-					PlaneStressMicroplane anl = new PlaneStressMicroplane();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("PlaneStressMfree")) {
-					heModel.setValue("GlobalAnalysisModel", "PlaneStressMfree");
-					PlaneStressMfree anl = new PlaneStressMfree();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("PlaneTruss")) {
-					heModel.setValue("GlobalAnalysisModel", "PlaneTruss");
-					PlaneTruss anl = new PlaneTruss();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("Beam")) {
-					heModel.setValue("GlobalAnalysisModel", "Beam");
-					Beam anl = new Beam();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("Grid")) {
-					heModel.setValue("GlobalAnalysisModel", "Grid");
-					Grid anl = new Grid();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("PlaneFrame")) {
-					heModel.setValue("GlobalAnalysisModel", "PlaneFrame");
-					PlaneFrame anl = new PlaneFrame();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("SpaceTruss")) {
-					heModel.setValue("GlobalAnalysisModel", "SpaceTruss");
-					SpaceTruss anl = new SpaceTruss();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("SpaceFrame")) {
-					heModel.setValue("GlobalAnalysisModel", "SpaceFrame");
-					SpaceFrame anl = new SpaceFrame();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("Solid")) {
-					heModel.setValue("GlobalAnalysisModel", "Solid");
-					Solid anl = new Solid();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("ReissnerMindlinPlaneShell")) {
-					heModel.setValue("GlobalAnalysisModel", "ReissnerMindlinPlaneShell");
-					ReissnerMindlinPlaneShell anl = new ReissnerMindlinPlaneShell();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("DiscreteKirchhoffQuadrilateralShell")) {
-					heModel.setValue("GlobalAnalysisModel", "DiscreteKirchhoffQuadrilateralShell");
-					DiscreteKirchhoffQuadrilateralShell anl = new DiscreteKirchhoffQuadrilateralShell();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("DiscreteKirchhoffTriangularShell")) {
-					heModel.setValue("GlobalAnalysisModel", "DiscreteKirchhoffTriangularShell");
-					DiscreteKirchhoffTriangularShell anl = new DiscreteKirchhoffTriangularShell();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("MZCPlaneShell")) {
-					heModel.setValue("GlobalAnalysisModel", "MZCPlaneShell");
-					MZCPlaneShell anl = new MZCPlaneShell();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("CKZPlaneShell")) {
-					heModel.setValue("GlobalAnalysisModel", "CKZPlaneShell");
-					CKZPlaneShell anl = new CKZPlaneShell();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("DiscreteKirchhoffQuadrilateralPlate")) {
-					heModel.setValue("GlobalAnalysisModel", "DiscreteKirchhoffQuadrilateralPlate");
-					DiscreteKirchhoffQuadrilateralPlate anl = new DiscreteKirchhoffQuadrilateralPlate();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("DiscreteKirchhoffTriangularPlate")) {
-					heModel.setValue("GlobalAnalysisModel", "DiscreteKirchhoffTriangularPlate");
-					DiscreteKirchhoffTriangularPlate anl = new DiscreteKirchhoffTriangularPlate();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("HeatTransfer_1D")) {
-					heModel.setValue("GlobalAnalysisModel", "HeatTransfer_1D");
-					HeatTransfer_1D anl = new HeatTransfer_1D();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("HeatTransfer_2D")) {
-					heModel.setValue("GlobalAnalysisModel", "HeatTransfer_2D");
-					HeatTransfer_2D anl = new HeatTransfer_2D();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("HeatTransfer_3D")) {
-					heModel.setValue("GlobalAnalysisModel", "HeatTransfer3D");
-					HeatTransfer_3D anl = new HeatTransfer_3D();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("BemPlaneStrain")) {
-					heModel.setValue("GlobalAnalysisModel", "BemPlaneStrain");
-					BemPlaneStrain anl = new BemPlaneStrain();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("ContactPointSolid")) {
-					heModel.setValue("GlobalAnalysisModel", "ContactPointSolid");
-					ContactPointSolid anl = new ContactPointSolid();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("ContactPointPlane")) {
-					heModel.setValue("GlobalAnalysisModel", "ContactPointPlane");
-					ContactPointPlane anl = new ContactPointPlane();
-					this.dofLabels = anl.getDOFLabels();
-				} else if (text.equals("ContactPointPoint")) {
-					heModel.setValue("GlobalAnalysisModel", "ContactPointPoint");
-					ContactPointPoint anl = new ContactPointPoint();
-					this.dofLabels = anl.getDOFLabels();
-				}
-				else if (text.equals("ContactLinePlane")) {
-					heModel.setValue("GlobalAnalysisModel", "ContactLinePlane");
-					ContactLinePlane anl = new ContactLinePlane();
-					this.dofLabels = anl.getDOFLabels();
-				}
-				else if (text.equals("ContactLineSolid")) {
-					heModel.setValue("GlobalAnalysisModel", "ContactLineSolid");
-					ContactLineSolid anl = new ContactLineSolid();
-					this.dofLabels = anl.getDOFLabels();
-				}
-				
-//				else {
-//					throw new Exception("Invalid GlobalAnalysisModel");
-//				}
+				heModel.setValue("GlobalAnalysisModel", text);
 			} // end of if (!(xmlElement==null))
 
 		} catch (Exception e) {
