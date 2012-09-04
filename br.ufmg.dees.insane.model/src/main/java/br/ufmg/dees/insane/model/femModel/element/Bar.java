@@ -28,10 +28,9 @@ package br.ufmg.dees.insane.model.femModel.element;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
-import br.ufmg.dees.insane.analysisModel.Line;
 import br.ufmg.dees.insane.analysisModel.ContactLinePlane;
 import br.ufmg.dees.insane.analysisModel.ContactLineSolid;
+import br.ufmg.dees.insane.analysisModel.Line;
 import br.ufmg.dees.insane.analysisModel.TimoshenkoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;

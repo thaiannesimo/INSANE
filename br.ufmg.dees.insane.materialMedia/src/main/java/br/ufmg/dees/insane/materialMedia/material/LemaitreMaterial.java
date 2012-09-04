@@ -32,8 +32,8 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
-//import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+//import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;;
 
 /** 
  * A class representing the Lemaitre's material.

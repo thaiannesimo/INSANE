@@ -29,8 +29,8 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.ContactAnalysisModel;
-import br.ufmg.dees.insane.analysisModel.ContactPointPoint;
 import br.ufmg.dees.insane.analysisModel.ContactPointPlane;
+import br.ufmg.dees.insane.analysisModel.ContactPointPoint;
 import br.ufmg.dees.insane.analysisModel.ContactPointSolid;
 import br.ufmg.dees.insane.materialMedia.material.BondMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;

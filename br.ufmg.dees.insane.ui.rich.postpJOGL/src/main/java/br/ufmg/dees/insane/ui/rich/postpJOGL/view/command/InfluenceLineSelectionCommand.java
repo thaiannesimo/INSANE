@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
-import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.InfluenceLineSelectionDialog;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.InfluenceLineSelectionDialog2;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 import br.ufmg.dees.insane.util.scalarFunction.Increment;
