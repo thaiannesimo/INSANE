@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.LemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -40,8 +41,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This class represents the Lemaitre's Elastoplastic Damage Constitutive Model (1985). 
  * Papers: "A continuous damage mechanics model for ductile fracture" and "Coupled elasto-plasticity and damage constitutive equations" (Lemaitre 1985 a,b).
  * The book "Computational Methods for Plasticity: Theory and Applications" (Neto et al., 2008) describes this model (chapter 12).
- * @author Anelize Borges Monteiro
- * @since 25/06/2012; last modified 31/07/2012
+ * @author Anelize Borges Monteiro, Samuel Silva Penna, Roque Pitangueira
+ * @since 25/06/2012; last modified 05/09/2012
  */
 public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implements Serializable {
 
@@ -202,7 +203,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
 	//..........................................................................................
 	// Hardening/softening potential H
-	// 20/07/2012
+	// 05/09/2012
 	//..........................................................................................
 	/** {@inheritDoc} */
 	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
@@ -218,9 +219,6 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
 
 		h.add(dH);
-		if (hsModulus < 0.0) { 
-			h.scale(-1.0);
-		}
 		if (h.getElement(0, 0) != 0) {
 			h.setElement(0, 0, 1.0 / h.getElement(0, 0));
 		} else {
@@ -230,7 +228,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	}
 
 	//..........................................................................................
-	// Segundo invariante do tensor desviador (J2). See the equation (4.11) Penna (2011).
+	// Deviator tensor's second invariant (J2). See the equation (4.11) Penna (2011).
 	// To construct the loading function
 	// 04/07/2012
 	//..........................................................................................
@@ -483,7 +481,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
 	//..........................................................................................
 	// Second derivative of F with respect to the sigma s  
-	// 19/07/2012
+	// 05/09/2012
 	//..........................................................................................
 	/**(non-Javadoc).
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getResidualPlasticFlow(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
@@ -497,9 +495,9 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		double d = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE));
 		double v1 = 1.0 / (1.0 - d); 
 		double qvm = Math.sqrt(3.0 * this.getJ2(cv)) * v1;
-		Tensor m = this.getStressBasedInelasticPotential(am, mat, cv); 
-		double normM = Math.sqrt(m.ijDOTij(m).getElement(0, 0));
-		Tensor a = m.scale2(1.0 / normM);
+		Tensor n = this.getStressBasedLoadingFunctionPotential(am, mat, cv); 
+		double normN = Math.sqrt(n.ijDOTij(n).getElement(0, 0));
+		Tensor a = n.scale2(1.0 / normN);
 
 		Tensor g = new Tensor(2);
 		g.getTensor().setIdentity();
@@ -507,7 +505,16 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		i.setTensor((g.ikVECjl(g)).getTensor());
 
 		Tensor v2 = g.ijVECkl(g); 
-		Tensor v3 = i.sub3(v2.scale2(1.0 / 3.0)); 
+		Tensor v3 = i.sub3(v2.scale2(1.0 / 3.0));
+		if (am instanceof PlaneStress) {
+			Tensor p = new Tensor(4);
+			p.setValue(1, 1, 1, 1, 2.0 / 3.0);
+			p.setValue(1, 2, 1, 2, -1.0 / 3.0);
+			p.setValue(2, 1, 2, 1, -1.0 / 3.0);
+			p.setValue(2, 2, 2, 2, 2.0 / 3.0);
+			p.setValue(3, 3, 3, 3, 2.0);
+			v3 = p;
+		}
 		Tensor v4 = v3.sub3(a.ijVECkl(a)); 
 		Tensor d2fds2 = new Tensor(4);
 		d2fds2 = v4.scale2(3.0 / (qvm * 2.0));
@@ -693,13 +700,15 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 */
 	protected IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IMatrix compliance = am.getCompliance(mat.getPs());
-		IMatrix y = this.getY(am, mat, cv); // CHECK!
+		IMatrix y = this.getY(am, mat, cv);
 		int size = compliance.getNumCol() + d.getNumCol() + y.getNumCol();
 
 		double dGamma = (Double) cv.get(SLFEPCMLemaitre.PLASTIC_MULTIPLIER);
 		IMatrix d2fds2 = this.getD2FDS2(am, mat, cv, previous);
 
 		IMatrix heissian = new IMatrix(size, size);
+		// First quadrant of the matrix Inv[A] of step 3 in the
+		// general closest point algorithm - BOX 3.5, page 146
 		for (int i = 0; i < compliance.getNumRow(); i++) {
 			for (int j = 0; j < compliance.getNumCol(); j++) {
 				double delta = dGamma * d2fds2.getElement(i, j);
@@ -707,6 +716,8 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 				heissian.setElement(i, j, value);
 			}
 		}
+		// Fourth quadrant of the matrix Inv[A] of step 3 in the
+		// general closest point algorithm - BOX 3.5, page 146
 		IMatrix v1 = d.inverse();
 		IMatrix d2fdq2 = this.getD2FDQ2(am, mat, cv, previous);
 		for (int i = compliance.getNumRow(); i < (compliance.getNumCol() + d.getNumCol()); i++) {
@@ -744,7 +755,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 */
 	protected IMatrix getOperator(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IMatrix compliance = am.getCompliance(mat.getPs());
-		IMatrix y = this.getY(am, mat, cv); // CHECK!
+		IMatrix y = this.getY(am, mat, cv); 
 		int size = compliance.getNumCol() + d.getNumCol() + y.getNumCol();
 
 		IMatrix heissian = new IMatrix(size, size);
