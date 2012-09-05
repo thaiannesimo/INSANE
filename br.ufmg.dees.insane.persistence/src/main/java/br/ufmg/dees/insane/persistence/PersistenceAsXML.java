@@ -81,6 +81,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ContactConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukartSimo;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukartVree;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicropolarSimo;
@@ -3269,7 +3270,12 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 											cm = new LinearElasticConstModel();
 											model.add(cm);
 										}
-									} else if (text.equals("OnePointConstModel")) {
+									} 	else if (text.equals("ContactConstitutiveModel")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new ContactConstitutiveModel();
+											model.add(cm);
+										}
+									}else if (text.equals("OnePointConstModel")) {
 										if (model.getConstitutiveModel(text) == null) {
 											cm = new OnePointConstModel();
 											model.add(cm);
@@ -3817,6 +3823,11 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							if (text.equals("LinearElasticConstModel")) {
 								if (model.getConstitutiveModel(text) == null) {
 									cm = new LinearElasticConstModel();
+									model.add(cm);
+								}
+							} else if (text.equals("ContactConstitutiveModel")) {
+								if (model.getConstitutiveModel(text) == null) {
+									cm = new ContactConstitutiveModel();
 									model.add(cm);
 								}
 							} else if (text.equals("VonMisesConstModel")) {

@@ -44,85 +44,47 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since August 2012,last modified July 2012
  */
 
-public class LinkConstitutiveModel extends ConstitutiveModel {
+public class ContactConstitutiveModel extends ConstitutiveModel {
 
 	private static final String SLIP_PREVIOUS = "SLIP_PREVIOUS";
 	private static final String SLIP_CURRENT = "SLIP_CURRENT";
 	private static final String LOADING_FUNCTION = "LOAD-FUNCTION";
 
-	/**
-	 * Inits the state of the constitutiveModel owner's variables map.
-	 * 
-	 * @param previous A map with the previous constitutive variables
-	 * @param cv A map with the real constitutive variables
-	 * @param am AnalysisModel
-	 * @param mat A Material
-	 * 
-	 */
-
+	/** {@inheritDoc} */
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 
 		int nIV = am.getNumberOfInternalVariables();
 
-		cv.put(LinkConstitutiveModel.SLIP_CURRENT, new IVector(nIV));
-		cv.put(LinkConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
-		cv.put(LinkConstitutiveModel.SLIP_PREVIOUS, new IVector(nIV));
-		previous.put(LinkConstitutiveModel.SLIP_CURRENT, new IVector(nIV));
-		previous.put(LinkConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
-		previous.put(LinkConstitutiveModel.SLIP_PREVIOUS, new IVector(nIV));
+		cv.put(ContactConstitutiveModel.SLIP_CURRENT, new IVector(nIV));
+		cv.put(ContactConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
+		cv.put(ContactConstitutiveModel.SLIP_PREVIOUS, new IVector(nIV));
+		previous.put(ContactConstitutiveModel.SLIP_CURRENT, new IVector(nIV));
+		previous.put(ContactConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
+		previous.put(ContactConstitutiveModel.SLIP_PREVIOUS, new IVector(nIV));
 
 	}
 
-	/**
-	 * Mounts the matrix of the dual internal variable for the informed internal
-	 * variable.
-	 * 
-	 * @param e A vector representing the material point internal variable.
-	 * @param am The analysis model of the constitutiveModel owner.
-	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel
-	 *        owner.
-	 * @param previous A HashMap with constitutive variables that must be
-	 *        stored.
-	 * @return The matrix of the dual internal variable for the informed
-	 *         internal variable.
-	 */
-
+	/** {@inheritDoc} */
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 
-		cv.put(LinkConstitutiveModel.SLIP_CURRENT, e);
+		cv.put(ContactConstitutiveModel.SLIP_CURRENT, e);
 		ContactAnalysisModel bam = (ContactAnalysisModel) am;
 		IMatrix cs = this.mountCs(bam, mat, cv);
 		IVector stress = cs.mul(e);
 		return stress;
 	}
 
-	/**
-	 * Returns the label of this ConstitutiveModel.
-	 * 
-	 * @return Returns the label.
-	 */
+	/** {@inheritDoc} */
 	public String getLabel() {
-		return "LinkConstitutiveModel";
+		return "ContactConstitutiveModel";
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-		previous.put(LinkConstitutiveModel.SLIP_CURRENT, cv.get(LinkConstitutiveModel.SLIP_CURRENT));
+		previous.put(ContactConstitutiveModel.SLIP_CURRENT, cv.get(ContactConstitutiveModel.SLIP_CURRENT));
 	}
 
-	/**
-	 * Mounts the tangent constitutive matrix for the informed internal
-	 * variable.
-	 * 
-	 * @param am The analysis model of the constitutiveModel owner.
-	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel
-	 *        owner.
-	 * @return The tangent constitutive matrix for the informed internal
-	 *         variable.
-	 * 
-	 */
+	/** {@inheritDoc} */
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
 		ContactAnalysisModel bam = (ContactAnalysisModel) am;
@@ -130,7 +92,7 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 		ct.setZero();
 		BondMaterial m = (BondMaterial) mat;
 
-		IVector b = (IVector) cv.get(LinkConstitutiveModel.SLIP_CURRENT);
+		IVector b = (IVector) cv.get(ContactConstitutiveModel.SLIP_CURRENT);
 		for (int i = 0; i < b.getSize(); i++) {
 			ct.setElement(i, i, m.getTangentModulus(b).getElement(i));
 		}
@@ -138,16 +100,7 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 		return ct;
 	}
 
-	/**
-	 * Mounts the secant constitutive matrix for the informed internal variable.
-	 * 
-	 * @param am The analysis model of the constitutiveModel owner.
-	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel
-	 *        owner.
-	 * @return The secant constitutive matrix for the informed internal
-	 *         variable.
-	 */
+	/** {@inheritDoc} */
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
 		ContactAnalysisModel bam = (ContactAnalysisModel) am;
@@ -163,16 +116,7 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 
 	}
 
-	/**
-	 * Mounts the secant constitutive matrix for the informed internal variable.
-	 * 
-	 * @param am The analysis model of the constitutiveModel owner.
-	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel
-	 *        owner.
-	 * @return The secant constitutive matrix for the informed internal
-	 *         variable.
-	 */
+	/** {@inheritDoc} */
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
 		ContactAnalysisModel bam = (ContactAnalysisModel) am;
@@ -180,40 +124,25 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 		cs.setZero();
 		BondMaterial m = (BondMaterial) mat;
 
-		IVector b = (IVector) cv.get(LinkConstitutiveModel.SLIP_CURRENT);
+		IVector b = (IVector) cv.get(ContactConstitutiveModel.SLIP_CURRENT);
 		for (int i = 0; i < b.getSize(); i++) {
 			cs.setElement(i, i, m.getSecantModulus(b).getElement(i));
 		}
 		return cs;
 	}
 
-	/**
-	 * Returns the number of previous variables of this ConstitutiveModel.
-	 * 
-	 * @return Returns the number of previous variables.
-	 */
+	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
 
 		return 1;
 	}
 
-	/**
-	 * Returns the number of real variables of this ConstitutiveModel.
-	 * 
-	 * @return Returns the number of real variables.
-	 */
+	/** {@inheritDoc} */
 	public int getNumberOfVariables() {
 		return 1;
 	}
 
-	/**
-	 * Checks if an given analysisModel is combinable with this constitutive
-	 * model.
-	 * 
-	 * @param am The analysis model to be checked.
-	 * @return Returns true if the analysis model is combinable with this
-	 *         constitutive model.
-	 */
+	/** {@inheritDoc} */
 	public boolean isCombinable(AnalysisModel am) {
 		if (am instanceof ContactPointPoint || am instanceof ContactPointPlane || am instanceof ContactPointSolid) {
 			return true;
@@ -221,40 +150,21 @@ public class LinkConstitutiveModel extends ConstitutiveModel {
 		return true;
 	}
 
-	/**
-	 * Checks the the material of the constitutiveModel owner.
-	 * 
-	 * @param mat The material to check
-	 * @throws MaterialNotValid To prevent a invalid Material for the
-	 *         ConstitutiveModel
-	 */
+	/** {@inheritDoc} */
 	public void check(Material mat) throws MaterialNotValid {
 		if (!(mat instanceof BondMaterial)) {
 			throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
 		}
 	}
 
-	/**
-	 * Checks the AnalysisModel of the constitutiveModel owner.
-	 * 
-	 * @param am The AnalysisModel to check.
-	 * @throws AnalysisModelNotValid To prevent an invalid AnalysisModel for the
-	 *         ConstitutiveModel
-	 */
+	/** {@inheritDoc} */
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {
 		if (!(this.isCombinable(am))) {
 			throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
 		}
 	}
 
-	/**
-	 * Checks the AnalysisModel and Material of the constitutiveModel owner, and
-	 * throws the exception, if necessary.
-	 * 
-	 * @param am The AnalysisModel to check.
-	 * @param mat The Material to check.
-	 * @throws Exception An Exception can be thrown
-	 */
+	/** {@inheritDoc} */
 	public void check(AnalysisModel am, Material mat) throws Exception {
 		try {
 			this.check(am);
