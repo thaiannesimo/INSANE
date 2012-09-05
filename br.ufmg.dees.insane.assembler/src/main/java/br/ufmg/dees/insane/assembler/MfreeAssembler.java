@@ -455,6 +455,9 @@ public class MfreeAssembler extends FemAssembler {
 		return (pdv);
 	}
 
+	/**
+	 * @param xu IVector
+	 */
 	public void setXu1(IVector xu) {
 
 //		IVector u = this.getXuFromMLS(xu);
@@ -476,6 +479,9 @@ public class MfreeAssembler extends FemAssembler {
 		}
 	}
 
+	/**
+	 * @param xu IVector
+	 */
 	public void setXu2(IVector xu) {
 
 //		IVector u = this.getXuFromMLS(xu);
@@ -867,6 +873,7 @@ public class MfreeAssembler extends FemAssembler {
 
 	/**
 	 * Sets the mesh free nodal parameters.
+	 * @param xu IVector
 	 */
 	public void setMfreeXu(IVector xu) {
 		Iterator<MfreeNode> nodes = ((MfreeModel) getModel()).getMfreeNodesList().iterator();

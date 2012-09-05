@@ -70,14 +70,11 @@ public class LoftingToLagranT extends Lofting {
 
 	}
 
-// ****************************************************************************
-
 	/**
 	 * Makes the mapping points.
 	 */
 	private void mapNodes() {
 
-		int lastNode = 0;
 
 		RegionLofting rgLofting = (RegionLofting) this.getRegion();
 
@@ -113,7 +110,6 @@ public class LoftingToLagranT extends Lofting {
 		for (int i = 0; i <= nPartsBetweenCurves; i++) {
 			double v = (double) i / (nPartsBetweenCurves);
 			for (int j = 0; j < nPoints1; j++) {
-				lastNode++;
 				a = (1.0 - v) * curve1[j].getX() + v * curve2[j].getX();
 				b = (1.0 - v) * curve1[j].getY() + v * curve2[j].getY();
 
@@ -149,7 +145,6 @@ public class LoftingToLagranT extends Lofting {
 		int nElements1 = (nPoints1 - 1) / (nPointsElementSide - 1);
 		int nElements2 = (this.getTransverseCurvePoints() - 1) / (nPointsElementSide - 1);
 		//int nElements = nElements1 * nElements2;
-		int element = 0;
 
 		IPoint3d[] corner = new IPoint3d[4];
 		IPoint3d[] conec = new IPoint3d[(int) (nPointsElementSide * ((nPointsElementSide + 1.0) / 2))];
@@ -167,7 +162,6 @@ public class LoftingToLagranT extends Lofting {
 				// anti-horario
 				if ((distance1 / distance2) < 1.01) {
 
-					element++;
 					no = -1;
 					// lado inferior
 					for (int k = 1; k <= nPointsElementSide; k++) {
@@ -199,7 +193,6 @@ public class LoftingToLagranT extends Lofting {
 					MapElement mapElem = new MapElement(conec, bound, 'T', 'L');
 					this.getMapElements().add(mapElem);
 
-					element++;
 					no = -1;
 					// lado superior
 					for (int k = nPointsElementSide; k > 0; k--) {
@@ -241,7 +234,6 @@ public class LoftingToLagranT extends Lofting {
 
 				} else {
 
-					element++;
 					no = -1;
 					// lado superior
 					for (int k = nPointsElementSide; k > 0; k--) {
@@ -276,7 +268,6 @@ public class LoftingToLagranT extends Lofting {
 					MapElement mapElem = new MapElement(conec, bound, 'T', 'L');
 					this.getMapElements().add(mapElem);
 
-					element++;
 					no = -1;
 					// lado inferior
 					for (int k = 1; k <= nPointsElementSide; k++) {

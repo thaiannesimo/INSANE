@@ -97,8 +97,8 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	private JScrollPane scrollSelected;
 
 	// lists
-	private JList listObjects;
-	private JList listSelected;
+	private JList<String> listObjects;
+	private JList<String> listSelected;
 
 	// label lists
 	private String[] labelListObjects;
@@ -115,7 +115,6 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	private ArrayList<Object> objects = new ArrayList<Object>();
 	private ArrayList<Object> selected = new ArrayList<Object>();
 	private ArrayList<Object> removed = new ArrayList<Object>();
-	private boolean hasFaces;
 
 	/**
 	 * The Constructor method for this class.
@@ -131,7 +130,6 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		this.da = ((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL();
 		this.dataStructure = ((ControllerJOGL) ((IViewJOGL) parent.getView()).getControllerJOGL()).getDataStructure();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.DrawingAreaJOGL", intFrame.getOwner().getLocale());
-		this.hasFaces = hasFaces;
 		if (hasFaces) {
 			initComponents1();
 		} else {
@@ -180,8 +178,8 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		panelShow = new JPanel();
 		scrollObjects = new JScrollPane();
 		scrollSelected = new JScrollPane();
-		listObjects = new JList();
-		listSelected = new JList();
+		listObjects = new JList<String>();
+		listSelected = new JList<String>();
 
 		objects.addAll(dataStructure.getVerticesList());
 		objects.addAll(dataStructure.getEdgesList());
@@ -219,7 +217,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			labelListObjects = new String[1];
 			labelListObjects[0] = bundle.getString("dlgNull");
 		}
-		listObjects = new JList(labelListObjects);
+		listObjects = new JList<String>(labelListObjects);
 		listObjects.setBackground(new Color(0, 0, 0));
 		listObjects.setForeground(new Color(0, 255, 0));
 		listObjects.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -277,7 +275,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			labelListSelected = new String[1];
 			labelListSelected[0] = bundle.getString("dlgNull");
 		}
-		listSelected = new JList(labelListSelected);
+		listSelected = new JList<String>(labelListSelected);
 		listSelected.setBackground(new Color(0, 0, 0));
 		listSelected.setForeground(new Color(0, 255, 0));
 		listSelected.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -670,8 +668,8 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 		panelShow = new JPanel();
 		scrollObjects = new JScrollPane();
 		scrollSelected = new JScrollPane();
-		listObjects = new JList();
-		listSelected = new JList();
+		listObjects = new JList<String>();
+		listSelected = new JList<String>();
 
 		objects.addAll(dataStructure.getVerticesList());
 		objects.addAll(dataStructure.getEdgesList());
@@ -709,7 +707,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			labelListObjects = new String[1];
 			labelListObjects[0] = bundle.getString("dlgNull");
 		}
-		listObjects = new JList(labelListObjects);
+		listObjects = new JList<String>(labelListObjects);
 		listObjects.setBackground(new Color(0, 0, 0));
 		listObjects.setForeground(new Color(0, 255, 0));
 		listObjects.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -767,7 +765,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			labelListSelected = new String[1];
 			labelListSelected[0] = bundle.getString("dlgNull");
 		}
-		listSelected = new JList(labelListSelected);
+		listSelected = new JList<String>(labelListSelected);
 		listSelected.setBackground(new Color(0, 0, 0));
 		listSelected.setForeground(new Color(0, 255, 0));
 		listSelected.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -1046,6 +1044,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	/**
 	 * This method copies the labels to the selected objects list.
 	 */
+	@SuppressWarnings("deprecation")
 	private void copyToSelectionList() {
 		Object[] selectedObjects = this.listObjects.getSelectedValues();
 		int size = selectedObjects.length;
@@ -1075,6 +1074,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 	/**
 	 * This method removes the labels from the selected objects list.
 	 */
+	@SuppressWarnings("deprecation")
 	private void removeFromSelectionList() {
 		Object[] selectedObjects = this.listSelected.getSelectedValues();
 		int size = selectedObjects.length;
@@ -1123,7 +1123,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			labelListObjects = new String[1];
 			labelListObjects[0] = bundle.getString("dlgNull");
 		}
-		listObjects = new JList(labelListObjects);
+		listObjects = new JList<String>(labelListObjects);
 		listObjects.setBackground(new Color(0, 0, 0));
 		listObjects.setForeground(new Color(0, 255, 0));
 		listObjects.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -1146,7 +1146,7 @@ public class SelectByNameDialog extends JDialog implements ActionListener {
 			labelListSelected = new String[1];
 			labelListSelected[0] = bundle.getString("dlgNull");
 		}
-		listSelected = new JList(labelListSelected);
+		listSelected = new JList<String>(labelListSelected);
 		listSelected.setBackground(new Color(0, 0, 0));
 		listSelected.setForeground(new Color(0, 255, 0));
 		listSelected.setFont(new Font("Arial", Font.PLAIN, 11));

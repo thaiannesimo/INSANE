@@ -181,7 +181,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		final JCheckBox show = new JCheckBox();
 		final JCheckBox selectable = new JCheckBox();
 		final JLabel markSize = new JLabel();
-		final JComboBox markSizeValues = new JComboBox();
+		final JComboBox<Object> markSizeValues = new JComboBox<Object>();
 		final JCheckBox coords = new JCheckBox();
 
 		JPanel colorsPanel = new JPanel();
@@ -193,7 +193,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		JPanel idPanel = new JPanel();
 		final JCheckBox idOn = new JCheckBox();
 		final JLabel fontSize = new JLabel();
-		final JComboBox fontSizeOptions = new JComboBox();
+		final JComboBox<Object> fontSizeOptions = new JComboBox<Object>();
 
 		generalPanel.setLayout(null);
 		generalPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSGeneral"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
@@ -496,7 +496,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		final JCheckBox show = new JCheckBox();
 		final JCheckBox selectable = new JCheckBox();
 		final JLabel thickness = new JLabel();
-		final JComboBox thicknessValues = new JComboBox();
+		final JComboBox<Object> thicknessValues = new JComboBox<Object>();
 		final JCheckBox ctrlPts = new JCheckBox();
 
 		JPanel colorsPanel = new JPanel();
@@ -508,7 +508,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		JPanel idPanel = new JPanel();
 		final JCheckBox idOn = new JCheckBox();
 		final JLabel fontSize = new JLabel();
-		final JComboBox fontSizeOptions = new JComboBox();
+		final JComboBox<Object> fontSizeOptions = new JComboBox<Object>();
 
 		generalPanel.setLayout(null);
 		generalPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSGeneral"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
@@ -812,7 +812,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		final JCheckBox selectable = new JCheckBox();
 		final JCheckBox opaqueColors = new JCheckBox();
 		final JLabel transparency = new JLabel();
-		final JComboBox transparencyValues = new JComboBox();
+		final JComboBox<Object> transparencyValues = new JComboBox<Object>();
 
 		JPanel colorsPanel = new JPanel();
 		final JLabel unselected = new JLabel();
@@ -823,7 +823,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 		JPanel idPanel = new JPanel();
 		final JCheckBox idOn = new JCheckBox();
 		final JLabel fontSize = new JLabel();
-		final JComboBox fontSizeOptions = new JComboBox();
+		final JComboBox<Object> fontSizeOptions = new JComboBox<Object>();
 
 		generalPanel.setLayout(null);
 		generalPanel.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgSGeneral"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));

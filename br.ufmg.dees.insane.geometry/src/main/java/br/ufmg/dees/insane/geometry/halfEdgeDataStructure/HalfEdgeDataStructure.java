@@ -46,8 +46,8 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 /**
  * This class represents the HalfEdgeDataStructure.
  * 
- * @author Penna, Samuel & Ferreira, Reginaldo & Pitangueira, Roque & Belem, Carlos & Cordeiro,
- *         Debora.
+ * @author Penna, Samuel & Ferreira, Reginaldo & Pitangueira, Roque & Belem,
+ *         Carlos & Cordeiro, Debora.
  * @since 2006
  * @version 30/12/2008
  */
@@ -86,6 +86,8 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * The constructor of this class.
+	 * 
+	 * @param id identifier.
 	 */
 	public HalfEdgeDataStructure(String id) {
 		this.id = id;
@@ -100,9 +102,10 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	}
 
 	/**
-	 * The method fill a face through their vertices and the face id and put it in the planar
-	 * subdivision. Edges list of the face are filled, as well as the half-Edges list and Loops
-	 * list. At last the face is added in the model.
+	 * The method fill a face through their vertices and the face id and put it
+	 * in the planar subdivision. Edges list of the face are filled, as well as
+	 * the half-Edges list and Loops list. At last the face is added in the
+	 * model.
 	 * 
 	 * @param vertices The List of vertices of this face.
 	 * @param faceId The identification of this face.
@@ -162,19 +165,21 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 			}
 
 		}
-		Face face = new Face(faceId, loop); 
+		Face face = new Face(faceId, loop);
 		loop.setFace(face);
 		this.planarSubdivision.getFaceList().add(new Face(faceId, loop));
 		this.faces.add(face);
 	}
 
 	/**
-	 * The method fill a face through their vertices and the face id and put it in the planar
-	 * subdivision. Edges list of the face are filled, as well as the half-Edges list and Loops
-	 * list. At last the face is added in the model.
+	 * The method fill a face through their vertices and the face id and put it
+	 * in the planar subdivision. Edges list of the face are filled, as well as
+	 * the half-Edges list and Loops list. At last the face is added in the
+	 * model.
 	 * 
 	 * @param vertices The List of vertices of this face.
 	 * @param faceId The identification of this face.
+	 * @param planarSubdivision heds
 	 */
 	public void fillModelFromAFace(LinkedList<Vertex> vertices, String faceId, PlanarSubdivision planarSubdivision) {
 		int i;
@@ -231,19 +236,20 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 			}
 
 		}
-		Face face = new Face(faceId, loop); 
+		Face face = new Face(faceId, loop);
 		loop.setFace(face);
 		planarSubdivision.getFaceList().add(new Face(faceId, loop));
 		this.faces.add(face);
 	}
 
 	/*
-	 * Caso duas edges possuam os mesmos vertices porque elas sao iguais: Isto : edge1.vStart ==
-	 * edge2.vEnd e edge1.vEnd == edge2.vStart
+	 * Caso duas edges possuam os mesmos vertices porque elas sao iguais: Isto :
+	 * edge1.vStart == edge2.vEnd e edge1.vEnd == edge2.vStart
 	 */
 	/**
-	 * The method check if an edges exist in a linkedlist. If they are equals return true if are not
-	 * return false.
+	 * The method check if an edges exist in a linkedlist. If they are equals
+	 * return true if are not return false.
+	 * 
 	 * @param edge The edge.
 	 * @param edgesList The linkedList.
 	 * @return compare true or false.
@@ -265,7 +271,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	}
 
 	/**
-	 * The method search in a linkedList an edge equals to the edge passed as parameter.
+	 * The method search in a linkedList an edge equals to the edge passed as
+	 * parameter.
+	 * 
 	 * @param edge The edge.
 	 * @param edgesList The linkedList.
 	 * @return The edge founded.
@@ -285,8 +293,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	}
 
 	/**
-	 * The method check if a vertex exist in a linkedList. If they are equals return true if are not
-	 * return false.
+	 * The method check if a vertex exist in a linkedList. If they are equals
+	 * return true if are not return false.
+	 * 
 	 * @param vertex The vertex.
 	 * @param verticesList The linkedList
 	 * @return compare true or false.
@@ -306,7 +315,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	}
 
 	/**
-	 * The method search in a linkedList a vertex equals to the vertex passed as parameter.
+	 * The method search in a linkedList a vertex equals to the vertex passed as
+	 * parameter.
+	 * 
 	 * @param vertex The vertex
 	 * @param verticesList The linkedList
 	 * @return The vertex founded
@@ -327,6 +338,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * The method initialize the planar subdivision.
+	 * 
 	 * @param id The identification of the planar subdivision.
 	 * @return The planarSubdivision.
 	 */
@@ -340,7 +352,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Returns a face with specified id from a planar subdivision passed as parameter.
+	 * Returns a face with specified id from a planar subdivision passed as
+	 * parameter.
+	 * 
 	 * @param idFace The face identification.
 	 * @param plnSub The planar subdivision.
 	 * @return The face.
@@ -357,6 +371,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Set a face in the planar subdivision.
+	 * 
 	 * @param face The face.
 	 * @param plnSub The planar subdivision.
 	 */
@@ -370,6 +385,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Return the halfedges of a face.
+	 * 
 	 * @param face nThe face.
 	 * @return the linkedList of halfedges.
 	 */
@@ -389,6 +405,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * This method removes one face from the face's list.
+	 * 
 	 * @param face The face to be removed.
 	 */
 	public void removeFaceList(Face face) {
@@ -397,6 +414,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * This method adds one face to the face's list of a planar subdivision.
+	 * 
 	 * @param face The face.
 	 */
 	public void addFaceInPSList(Face face) {
@@ -405,6 +423,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Returns the edges of a face.
+	 * 
 	 * @param f The face.
 	 * @return The LinkedList of Edges.
 	 */
@@ -427,6 +446,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Returns a LinkedList of edges that contains an specified vertex.
+	 * 
 	 * @param v The vertex
 	 * @return The LinkedList of edges
 	 */
@@ -445,10 +465,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		return edgesWithVertex;
 	}
 
-
-
 	/**
 	 * Returns a LinkedList of edges that contains an specified vertex.
+	 * 
 	 * @param v The vertex
 	 * @return The ArrayList of edges
 	 */
@@ -467,9 +486,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		return edgesWithVertex;
 	}
 
-
 	/**
 	 * Return the vertices of a face.
+	 * 
 	 * @param f the face.
 	 * @return The LinkedList of vertices.
 	 */
@@ -492,6 +511,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Return the vertices of a face.
+	 * 
 	 * @param f the face.
 	 * @return The ID of vertices.
 	 */
@@ -518,6 +538,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Returns a linkedList of faces that contains an specified vertex.
+	 * 
 	 * @param vertex The vertex.
 	 * @param ps The planarSubdivison.
 	 * @return The LinkedList of faces.
@@ -538,15 +559,15 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Returns a linkedList of faces that contains an specified vertex.
+	 * 
 	 * @param vertex The vertex.
-	 * @param ps The planarSubdivison.
 	 * @return The LinkedList of faces.
 	 */
 	public LinkedList<Face> getFaces(Vertex vertex) {
 		LinkedList<Face> faces = new LinkedList<Face>();
 		LinkedList<Vertex> aux = new LinkedList<Vertex>();
 
-		for(int k=0;k<this.getSolidList().size();k++){
+		for (int k = 0; k < this.getSolidList().size(); k++) {
 			PlanarSubdivision ps = this.getSolidList().get(k);
 			for (int i = 0; i < ps.getFaceList().size(); i++) {
 				aux = this.getVerticesFace(this.planarSubdivision.getFaceList().get(i));
@@ -561,8 +582,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Returns a list of faces that contains a specified vertex. The search is made only in the
-	 * boundary of the face.
+	 * Returns a list of faces that contains a specified vertex. The search is
+	 * made only in the boundary of the face.
+	 * 
 	 * @param id The id of the vertex
 	 * @return faces A list of face
 	 */
@@ -600,6 +622,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * This method removes one edge from the edge's list.
+	 * 
 	 * @param e The edge to be removed.
 	 */
 	public void removeEdgeList(Edge e) {
@@ -608,6 +631,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Returns one edge by an idetification.
+	 * 
 	 * @param id The identification.
 	 * @return The edge founded
 	 */
@@ -623,6 +647,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Returns the size the edge's list.
+	 * 
 	 * @return The number of edges.
 	 */
 	public int getNumberOfEdge() {
@@ -631,6 +656,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * This method adds one edge to the edge's list.
+	 * 
 	 * @param e The edge.
 	 */
 	public void addEdgeInPSList(Edge e) {
@@ -639,6 +665,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Returns a list of curve edge that share the same vertex.
+	 * 
 	 * @param v The vertex.
 	 * @return The edges list.
 	 */
@@ -660,6 +687,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Return a list of edges from an specific loop.
+	 * 
 	 * @param loop the loop
 	 * @return the LinkedList of edges.
 	 */
@@ -676,6 +704,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Returns a list of faces that have the same edge.
+	 * 
 	 * @param edge The edge.
 	 * @return the list of faces.
 	 */
@@ -691,7 +720,8 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 			halfEdgesFace = new LinkedList<HalfEdge>();
 			halfEdgesFace = this.getHalfEdges(face);
-			// if ((halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR))) {
+			// if ((halfEdgesFace.contains(heL)) ||
+			// (halfEdgesFace.contains(heR))) {
 			// faceList.add(face);
 			// }
 
@@ -708,6 +738,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Returns the size the face's list.
+	 * 
 	 * @return The number of faces.
 	 */
 	public int getNumberOfFaces() {
@@ -716,6 +747,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Returns the face.
+	 * 
 	 * @param id The face identification.
 	 * @return The face.
 	 */
@@ -759,6 +791,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Returns the vertex.
+	 * 
 	 * @param id The vertex identification.
 	 * @return the specified vertex
 	 */
@@ -774,7 +807,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Returns the vertex.
+	 * 
 	 * @param id The vertex identification.
+	 * @param solid The heds.
 	 * @return the specified vertex
 	 */
 	public Vertex getVertex(String id, PlanarSubdivision solid) {
@@ -789,7 +824,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Returns the vertex.
+	 * 
 	 * @param id The vertex identification.
+	 * @param vertices The vertices list.
 	 * @return the specified vertex
 	 */
 	public Vertex getVertex(String id, LinkedList<Vertex> vertices) {
@@ -820,7 +857,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		}
 		return null;
 	}
-	
+
 	/**
 	 * @param p3dn A point to be search.
 	 * @return Returns the list of the vertex that have p3dn as coordinates.
@@ -842,6 +879,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Sets a vertex.
+	 * 
 	 * @param id The identification.
 	 * @param vertex The vertex.
 	 */
@@ -871,6 +909,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Return a list of vertex from the specific loop.
+	 * 
 	 * @param loop The loop
 	 * @return the linkedList of vertices.
 	 */
@@ -885,6 +924,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Returns the size the vertex's list.
+	 * 
 	 * @return The number of vertices.
 	 */
 	public int getNumberOfVertex() {
@@ -893,6 +933,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * This method adds one vertex to the vertex's list.
+	 * 
 	 * @param v The vertex.
 	 */
 	public void addVertexInPSList(Vertex v) {
@@ -901,6 +942,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * This method removes one vertex from the vertex's list.
+	 * 
 	 * @param v The vertex.
 	 */
 	public void removeVertexList(Vertex v) {
@@ -937,6 +979,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Returns a report about the planar subdivision.
+	 * 
 	 * @return The summary.
 	 */
 	public String getSummary() {
@@ -972,7 +1015,8 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 			ed = (this.planarSubdivision.getEdgeList().get(j));
 			vI = ed.getVStart();
 			vF = ed.getVEnd();
-			summary += "\n Edge " + ed.getId() + "  [ v" + vI.getId() + " ( " + numberFormat.format(vI.getCoords().getX()) + " , " + numberFormat.format(vI.getCoords().getY()) + " , " + numberFormat.format(vI.getCoords().getZ()) + " )" + "  v" + vF.getId() + " ( " + numberFormat.format(vF.getCoords().getX()) + " , " + numberFormat.format(vF.getCoords().getY()) + " , " + numberFormat.format(vF.getCoords().getZ()) + " ) ] ";
+			summary += "\n Edge " + ed.getId() + "  [ v" + vI.getId() + " ( " + numberFormat.format(vI.getCoords().getX()) + " , " + numberFormat.format(vI.getCoords().getY()) + " , " + numberFormat.format(vI.getCoords().getZ()) + " )" + "  v" + vF.getId() + " ( " + numberFormat.format(vF.getCoords().getX()) + " , " + numberFormat.format(vF.getCoords().getY()) + " , "
+					+ numberFormat.format(vF.getCoords().getZ()) + " ) ] ";
 		}
 
 		// ----------------------------------------------------------------------
@@ -1003,15 +1047,12 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 			}
 		}
 
-
 		return summary;
 	}
 
-
-
-
 	/**
 	 * Returns the half edges that will form the face.
+	 * 
 	 * @param edgeList a list of face's edges.
 	 * @return heList
 	 */
@@ -1115,6 +1156,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Returns the half edges that will form the face.
+	 * 
 	 * @param edgeList a list of face's edges.
 	 * @return heList
 	 */
@@ -1223,6 +1265,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Returns the half edges that will form the face.
+	 * 
 	 * @param eList a list of face's edges.
 	 * @return heList
 	 */
@@ -1304,6 +1347,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * It puts in order the selected edges (clockwise or counter-clockwise).
+	 * 
 	 * @param edgeList the list of edges
 	 * @return closedPolygon
 	 */
@@ -1403,6 +1447,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * A method to check if a vertex is on a face.
+	 * 
 	 * @param v the vertex
 	 * @param f the face
 	 * @return if the vertex is on the face
@@ -1434,8 +1479,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	}
 
 	/**
-	 * This method sets the tolerance. The value is used to compare points generated by transfinite
-	 * mapping with the points in vertex.
+	 * This method sets the tolerance. The value is used to compare points
+	 * generated by transfinite mapping with the points in vertex.
+	 * 
 	 * @param tolerance the tolerance to set
 	 */
 	public void setTolerance(double tolerance) {
@@ -1444,6 +1490,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * This method returns true if all vertices are aligned.
+	 * 
 	 * @param eList the edges list
 	 * @return aligned
 	 */
@@ -1469,6 +1516,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * This method returns the vertices inside an edges list.
+	 * 
 	 * @param eList the edges list
 	 * @return vList
 	 */
@@ -1487,7 +1535,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	}
 
 	/**
-	 * This method checks if the vertex already exist on the current data structure.
+	 * This method checks if the vertex already exist on the current data
+	 * structure.
+	 * 
 	 * @param p the vertex's coordinates to verify
 	 * @return true if the vertex doesn't exist on the current data structure
 	 */
@@ -1497,8 +1547,11 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 		for (int i = 0; i < this.getPlanarSubdivision().getVertexList().size(); i++) {
 			IPoint3d auxC = this.getPlanarSubdivision().getVertexList().get(i).getCoords();
-			if (/*(auxC.getX() == p.getX()) && (auxC.getY() == p.getY()) && (auxC.getZ() == p.getZ())*/
-					Math.abs((auxC.getX()- p.getX()))<=tolerance && Math.abs((auxC.getY() - p.getY()))<=tolerance && Math.abs((auxC.getZ() - p.getZ()))<=tolerance) {
+			if (/*
+				 * (auxC.getX() == p.getX()) && (auxC.getY() == p.getY()) &&
+				 * (auxC.getZ() == p.getZ())
+				 */
+			Math.abs((auxC.getX() - p.getX())) <= tolerance && Math.abs((auxC.getY() - p.getY())) <= tolerance && Math.abs((auxC.getZ() - p.getZ())) <= tolerance) {
 				control = false;
 			}
 		}
@@ -1506,10 +1559,10 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		return control;
 	}
 
-
 	/**
-	 * This method checks if the vertex already exist on the current data structure with
-	 * tolerance.
+	 * This method checks if the vertex already exist on the current data
+	 * structure with tolerance.
+	 * 
 	 * @param p the vertex's coordinates to verify
 	 * @param tolX the tolerance in the x coordinate
 	 * @param tolY the tolerance in the y coordinate
@@ -1521,9 +1574,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 		for (int i = 0; i < this.getPlanarSubdivision().getVertexList().size(); i++) {
 			IPoint3d auxC = this.getPlanarSubdivision().getVertexList().get(i).getCoords();
-			if (((auxC.getX() < p.getX() + tolX)&(auxC.getX() > p.getX() - tolX)) && 
-					((auxC.getY() < p.getY() + tolY)&(auxC.getY() > p.getY() - tolY)) && 
-					(auxC.getZ() < p.getZ() + tolZ)&(auxC.getZ() > p.getZ() - tolZ)) {
+			if (((auxC.getX() < p.getX() + tolX) & (auxC.getX() > p.getX() - tolX)) && ((auxC.getY() < p.getY() + tolY) & (auxC.getY() > p.getY() - tolY)) && (auxC.getZ() < p.getZ() + tolZ) & (auxC.getZ() > p.getZ() - tolZ)) {
 				control = false;
 			}
 		}
@@ -1531,10 +1582,10 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		return control;
 	}
 
-
-
 	/**
-	 * This method checks if the edge already exist on the current data structure.
+	 * This method checks if the edge already exist on the current data
+	 * structure.
+	 * 
 	 * @param v1 the first vertex of the edge
 	 * @param v2 the second vertex of the edge
 	 * @return true if the edge doesn't exist on the current data structure
@@ -1555,7 +1606,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	}
 
 	/**
-	 * This method checks if the edge already exist on the current data structure.
+	 * This method checks if the edge already exist on the current data
+	 * structure.
+	 * 
 	 * @param v1 the first vertex of the edge
 	 * @param v2 the second vertex of the edge
 	 * @param curve the edge's curve
@@ -1577,54 +1630,55 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Checks if there is some edge containing the vertex on the current data structure.
-	 * @param the ID of the vertex
+	 * Checks if there is some edge containing the vertex on the current data
+	 * structure.
+	 * 
+	 * @param id  The id of the vertex
 	 * @return true if there is a edge
 	 */
-	public boolean verifyEdge(String ID) {
+	public boolean verifyEdge(String id) {
 		boolean control = false;
 
 		for (int i = 0; i < this.getPlanarSubdivision().getEdgeList().size(); i++) {
 			Edge auxE = this.getPlanarSubdivision().getEdgeList().get(i);
 			Curve curve = auxE.getShapeCurve();
 
-			if (curve == null) { 
-				if (auxE.getVStart().getId().equals(ID)) {
+			if (curve == null) {
+				if (auxE.getVStart().getId().equals(id)) {
 					control = true;
-				} else if (auxE.getVEnd().getId().equals(ID)) {
+				} else if (auxE.getVEnd().getId().equals(id)) {
 					control = true;
 				}
 			} else if (curve instanceof Circle) {
-				if (auxE.getVStart().getId().equals(ID)) {
+				if (auxE.getVStart().getId().equals(id)) {
 					control = true;
-				} else if (auxE.getCenter().getId().equals(ID)) {
+				} else if (auxE.getCenter().getId().equals(id)) {
 					control = true;
 				}
 			} else if (curve instanceof Arc) {
-				if (auxE.getVStart().getId().equals(ID)) {
+				if (auxE.getVStart().getId().equals(id)) {
 					control = true;
-				} else if (auxE.getCenter().getId().equals(ID)) {
+				} else if (auxE.getCenter().getId().equals(id)) {
 					control = true;
-				} else if (auxE.getVEnd().getId().equals(ID)) {
+				} else if (auxE.getVEnd().getId().equals(id)) {
 					control = true;
 				}
 			} else if (curve instanceof QuadraticCurve) {
-				if (auxE.getVStart().getId().equals(ID)) {
+				if (auxE.getVStart().getId().equals(id)) {
 					control = true;
-				} else if (auxE.getControl1().getId().equals(ID)) {
+				} else if (auxE.getControl1().getId().equals(id)) {
 					control = true;
-				} else if (auxE.getVEnd().getId().equals(ID)) {
+				} else if (auxE.getVEnd().getId().equals(id)) {
 					control = true;
 				}
 			} else if (curve instanceof CubicCurve) {
-				if (auxE.getVStart().getId().equals(ID)) {
+				if (auxE.getVStart().getId().equals(id)) {
 					control = true;
-				} else if (auxE.getControl1().getId().equals(ID)) {
+				} else if (auxE.getControl1().getId().equals(id)) {
 					control = true;
-				} else if (auxE.getControl2().getId().equals(ID)) {
+				} else if (auxE.getControl2().getId().equals(id)) {
 					control = true;
-				}
-				else if (auxE.getVEnd().getId().equals(ID)) {
+				} else if (auxE.getVEnd().getId().equals(id)) {
 					control = true;
 				}
 			}
@@ -1633,82 +1687,82 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 		return control;
 	}
-	
+
 	/**
-	 * Gets the list of edges that containing the vertex
-	 * @param the ID of the vertex
+	 * Gets the list of edges that containing the vertex.
+	 * 
+	 * @param id the ID of the vertex
 	 * @return the list of the id
 	 */
-	public ArrayList<String> getEdgesByVertexId(String ID) {
-		ArrayList<String> eList = new ArrayList<String>(); 
+	public ArrayList<String> getEdgesByVertexId(String id) {
+		ArrayList<String> eList = new ArrayList<String>();
 
 		for (int i = 0; i < this.getPlanarSubdivision().getEdgeList().size(); i++) {
 			Edge auxE = this.getPlanarSubdivision().getEdgeList().get(i);
 			Curve curve = auxE.getShapeCurve();
 
-			if (curve == null) { 
-				if (auxE.getVStart().getId().equals(ID)) {
+			if (curve == null) {
+				if (auxE.getVStart().getId().equals(id)) {
 					if (!eList.contains(auxE.getId())) {
 						eList.add(auxE.getId());
 					}
-				} else if (auxE.getVEnd().getId().equals(ID)) {
+				} else if (auxE.getVEnd().getId().equals(id)) {
 					if (!eList.contains(auxE.getId())) {
 						eList.add(auxE.getId());
 					}
 				}
 			} else if (curve instanceof Circle) {
-				if (auxE.getVStart().getId().equals(ID)) {
+				if (auxE.getVStart().getId().equals(id)) {
 					if (!eList.contains(auxE.getId())) {
 						eList.add(auxE.getId());
 					}
-				} else if (auxE.getCenter().getId().equals(ID)) {
+				} else if (auxE.getCenter().getId().equals(id)) {
 					if (!eList.contains(auxE.getId())) {
 						eList.add(auxE.getId());
 					}
 				}
 			} else if (curve instanceof Arc) {
-				if (auxE.getVStart().getId().equals(ID)) {
+				if (auxE.getVStart().getId().equals(id)) {
 					if (!eList.contains(auxE.getId())) {
 						eList.add(auxE.getId());
 					}
-				} else if (auxE.getCenter().getId().equals(ID)) {
+				} else if (auxE.getCenter().getId().equals(id)) {
 					if (!eList.contains(auxE.getId())) {
 						eList.add(auxE.getId());
 					}
-				} else if (auxE.getVEnd().getId().equals(ID)) {
+				} else if (auxE.getVEnd().getId().equals(id)) {
 					if (!eList.contains(auxE.getId())) {
 						eList.add(auxE.getId());
 					}
 				}
 			} else if (curve instanceof QuadraticCurve) {
-				if (auxE.getVStart().getId().equals(ID)) {
+				if (auxE.getVStart().getId().equals(id)) {
 					if (!eList.contains(auxE.getId())) {
 						eList.add(auxE.getId());
 					}
-				} else if (auxE.getControl1().getId().equals(ID)) {
+				} else if (auxE.getControl1().getId().equals(id)) {
 					if (!eList.contains(auxE.getId())) {
 						eList.add(auxE.getId());
 					}
-				} else if (auxE.getVEnd().getId().equals(ID)) {
+				} else if (auxE.getVEnd().getId().equals(id)) {
 					if (!eList.contains(auxE.getId())) {
 						eList.add(auxE.getId());
 					}
 				}
 			} else if (curve instanceof CubicCurve) {
-				if (auxE.getVStart().getId().equals(ID)) {
+				if (auxE.getVStart().getId().equals(id)) {
 					if (!eList.contains(auxE.getId())) {
 						eList.add(auxE.getId());
 					}
-				} else if (auxE.getControl1().getId().equals(ID)) {
+				} else if (auxE.getControl1().getId().equals(id)) {
 					if (!eList.contains(auxE.getId())) {
 						eList.add(auxE.getId());
 					}
-				} else if (auxE.getControl2().getId().equals(ID)) {
+				} else if (auxE.getControl2().getId().equals(id)) {
 					if (!eList.contains(auxE.getId())) {
 						eList.add(auxE.getId());
 					}
-				}
-				else if (auxE.getVEnd().getId().equals(ID)) {
+				} else if (auxE.getVEnd().getId().equals(id)) {
 					if (!eList.contains(auxE.getId())) {
 						eList.add(auxE.getId());
 					}
@@ -1719,19 +1773,21 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 		return eList;
 	}
-	
+
 	/**
-	 * Checks if there is some edge containing the vertex as the start or the end point on the current data structure.
-	 * @param the ID of the vertex
+	 * Checks if there is some edge containing the vertex as the start or the
+	 * end point on the current data structure.
+	 * 
+	 * @param id the ID of the vertex
 	 * @return true if there is a edge
 	 */
-	public boolean isStartEndEdgePoint(String ID) {
+	public boolean isStartEndEdgePoint(String id) {
 		boolean control = false;
 
 		for (int i = 0; i < this.getPlanarSubdivision().getEdgeList().size(); i++) {
 			Edge auxE = this.getPlanarSubdivision().getEdgeList().get(i);
-			
-			if ((ID == auxE.getVStart().getId()) || (ID == auxE.getVEnd().getId())) {
+
+			if ((id == auxE.getVStart().getId()) || (id == auxE.getVEnd().getId())) {
 				return true;
 			}
 
@@ -1741,14 +1797,16 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Checks if there is some edge containing the vertex as a control point on the current data structure.
-	 * @param the ID of the vertex
+	 * Checks if there is some edge containing the vertex as a control point on
+	 * the current data structure.
+	 * 
+	 * @param id the ID of the vertex
 	 * @return true if there is a edge
 	 */
-	public boolean isControlEdgePoint(String ID) {
-		double x = this.getVertex(ID).getCoords().getX();
-		double y = this.getVertex(ID).getCoords().getY();
-		double z = this.getVertex(ID).getCoords().getZ();
+	public boolean isControlEdgePoint(String id) {
+		double x = this.getVertex(id).getCoords().getX();
+		double y = this.getVertex(id).getCoords().getY();
+		double z = this.getVertex(id).getCoords().getZ();
 		boolean control = false;
 
 		for (int i = 0; i < this.getPlanarSubdivision().getEdgeList().size(); i++) {
@@ -1756,31 +1814,21 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 			Curve curve = auxE.getShapeCurve();
 
 			if (curve instanceof Circle) {
-				if ((((Circle) curve).getCenter().getX() == x) &&
-						(((Circle) curve).getCenter().getY() == y) &&
-						(((Circle) curve).getCenter().getZ() == z)) {
+				if ((((Circle) curve).getCenter().getX() == x) && (((Circle) curve).getCenter().getY() == y) && (((Circle) curve).getCenter().getZ() == z)) {
 					control = true;
 				}
 			} else if (curve instanceof Arc) {
-				if ((((Arc) curve).getCenter().getX() == x) &&
-						(((Arc) curve).getCenter().getY() == y) &&
-						(((Arc) curve).getCenter().getZ() == z)) {
+				if ((((Arc) curve).getCenter().getX() == x) && (((Arc) curve).getCenter().getY() == y) && (((Arc) curve).getCenter().getZ() == z)) {
 					control = true;
 				}
 			} else if (curve instanceof QuadraticCurve) {
-				if ((((QuadraticCurve) curve).getControlPoint().getX() == x) &&
-						(((QuadraticCurve) curve).getControlPoint().getY() == y) &&
-						(((QuadraticCurve) curve).getControlPoint().getZ() == z)) {
+				if ((((QuadraticCurve) curve).getControlPoint().getX() == x) && (((QuadraticCurve) curve).getControlPoint().getY() == y) && (((QuadraticCurve) curve).getControlPoint().getZ() == z)) {
 					control = true;
 				}
 			} else if (curve instanceof CubicCurve) {
-				if ((((CubicCurve) curve).getControlPoint1().getX() == x) &&
-						(((CubicCurve) curve).getControlPoint1().getY() == y) &&
-						(((CubicCurve) curve).getControlPoint1().getZ() == z)) {
+				if ((((CubicCurve) curve).getControlPoint1().getX() == x) && (((CubicCurve) curve).getControlPoint1().getY() == y) && (((CubicCurve) curve).getControlPoint1().getZ() == z)) {
 					control = true;
-				} else if ((((CubicCurve) curve).getControlPoint2().getX() == x) &&
-						(((CubicCurve) curve).getControlPoint2().getY() == y) &&
-						(((CubicCurve) curve).getControlPoint2().getZ() == z)) {
+				} else if ((((CubicCurve) curve).getControlPoint2().getX() == x) && (((CubicCurve) curve).getControlPoint2().getY() == y) && (((CubicCurve) curve).getControlPoint2().getZ() == z)) {
 					control = true;
 				}
 			}
@@ -1791,7 +1839,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	}
 
 	/**
-	 * This method checks if the face already exist on the current data structure.
+	 * This method checks if the face already exist on the current data
+	 * structure.
+	 * 
 	 * @param heList the list of half-edges of the face
 	 * @return true (should be implemented)
 	 */
@@ -1801,7 +1851,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	}
 
 	/**
-	 * This method checks if the face already exist on the current data structure.
+	 * This method checks if the face already exist on the current data
+	 * structure.
+	 * 
 	 * @param vList the list of vertices of the face
 	 * @return true (should be implemented)
 	 */
@@ -1811,7 +1863,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 	}
 
 	/**
-	 * This method checks if the face already exist on the current data structure.
+	 * This method checks if the face already exist on the current data
+	 * structure.
+	 * 
 	 * @param edge the circular edge of the face
 	 * @return true (should be implemented)
 	 */
@@ -1822,6 +1876,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * A method to clone the data structure.
+	 * 
 	 * @return the new data structure
 	 */
 	public HalfEdgeDataStructure clone() {
@@ -1873,6 +1928,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * This method copies the selected vertex.
+	 * 
 	 * @param v the vertex to copy
 	 * @return the vertex copied
 	 */
@@ -1895,6 +1951,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * This method copies the selected edge.
+	 * 
 	 * @param e the edge to copy
 	 * @return the copied edge
 	 */
@@ -1999,6 +2056,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * This method copies the face.
+	 * 
 	 * @param f the face to copy
 	 */
 	private void copyFace(Face f) {
@@ -2071,9 +2129,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		}
 	}
 
-	
 	/**
-	 * Return the specified solid
+	 * Return the specified solid.
+	 * 
 	 * @param id the id.
 	 * @return the solid.
 	 */
@@ -2089,10 +2147,10 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		}
 		return solid;
 	}
-	
-	
+
 	/**
 	 * Return the LinkedList<PlanarSubdivision>.
+	 * 
 	 * @return the solidList the LinkedList<PlanarSubdivision>.
 	 */
 	public LinkedList<PlanarSubdivision> getSolidList() {
@@ -2101,14 +2159,16 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Set the LinkedList<PlanarSubdivision> to solidList.
+	 * 
 	 * @param solidList the solidList to set
 	 */
 	public void setSolidList(LinkedList<PlanarSubdivision> solidList) {
 		this.solidList = solidList;
 	}
 
-	/** 
+	/**
 	 * Returns a value of this face.
+	 * 
 	 * @param key The key of the value.
 	 * @return The face value.
 	 */
@@ -2118,6 +2178,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * The method set a value at a key of the face values.
+	 * 
 	 * @param key The key of the value.
 	 * @param value The value.
 	 */
@@ -2149,6 +2210,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Returns the keys of this face.
+	 * 
 	 * @return The keys of this face.
 	 */
 	public ArrayList<String> getKeys() {
@@ -2162,7 +2224,9 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 		this.keys = keys;
 	}
 
-	/**The method sets the HashMap.
+	/**
+	 * The method sets the HashMap.
+	 * 
 	 * @param values the values to set
 	 */
 	public void setValues(HashMap<String, Object> values) {
@@ -2171,6 +2235,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Return the LinkedList<Vertex>.
+	 * 
 	 * @return the vertices the LinkedList<Vertex>.
 	 */
 	public LinkedList<Vertex> getVertices() {
@@ -2179,6 +2244,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Set the LinkedList<Vertex> to vertices.
+	 * 
 	 * @param vertices the vertices to set
 	 */
 	public void setVertices(LinkedList<Vertex> vertices) {
@@ -2187,6 +2253,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Return the LinkedList<Edge>.
+	 * 
 	 * @return the edges the LinkedList<Edge>.
 	 */
 	public LinkedList<Edge> getEdges() {
@@ -2195,6 +2262,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Set the LinkedList<Edge> to edges.
+	 * 
 	 * @param edges the edges to set
 	 */
 	public void setEdges(LinkedList<Edge> edges) {
@@ -2203,6 +2271,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Return the LinkedList<Face>.
+	 * 
 	 * @return the faces the LinkedList<Face>.
 	 */
 	public LinkedList<Face> getFaces() {
@@ -2211,6 +2280,7 @@ public class HalfEdgeDataStructure implements Serializable, Cloneable {
 
 	/**
 	 * Set the LinkedList<Face> to faces.
+	 * 
 	 * @param faces the faces to set
 	 */
 	public void setFaces(LinkedList<Face> faces) {

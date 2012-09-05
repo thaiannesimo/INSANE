@@ -135,65 +135,42 @@ public abstract class ContactAnalysisModel extends Line implements Serializable 
 		return null;
 	}
 
-	/**
-	 * Retorna a Matriz B - descartar.
-	 * 
-	 * @param e IMatrix
-	 * @return IMatrix
-	 */
+
+	/** {@inheritDoc} */
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/**
-	 * Retorna ?????
-	 * 
-	 * @param
-	 * @return
-	 */
+	/** {@inheritDoc} */
 	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		return null;
 	}
-
-	/**
-	 * Retorna ?????
-	 * 
-	 * @param
-	 * @return
-	 */
+	
+	/** {@inheritDoc} */
 	public int getNumberOfInternalVariables() {
 		return 0;
 	}
 
-	/**
-	 * Retorna ?????
-	 * 
-	 * @param
-	 * @return
-	 */
+	/** {@inheritDoc} */
 	public int getNumberOfDualInternalVariables() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
-
-	/**
-	 * Retorna ?????
-	 * 
-	 * @param
-	 * @return
-	 */
+	
+	/** {@inheritDoc} */
 	public String[] getInternalVariablesLabels() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public String[] getDualInternalVariablesLabels() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	public IMatrix getGeometricOperator(IVector n1) {
 		return null;
 	}

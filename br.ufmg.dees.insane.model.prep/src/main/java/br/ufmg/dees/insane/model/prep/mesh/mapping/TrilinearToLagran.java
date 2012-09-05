@@ -39,8 +39,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class TrilinearToLagran extends Trilinear {
 
 	private Point2D[] curve1, curve2, curve3;
-	
-// *****************************************************************************
 
 	/**
 	 * The default constructor.
@@ -55,16 +53,10 @@ public class TrilinearToLagran extends Trilinear {
 		this.conectivite();
 	}
 
-// *****************************************************************************
-
 	/**
 	 * Makes the mapping points.
 	 */
 	private void mapNodes() {
-		//String et = this.getElementType();
-		
-		int lastNode  = 0;
-		
 		RegionTrilinear rgTrilinear = (RegionTrilinear) this.getRegion();
 		
 		ArrayList<IPoint3d> pointsB1 = rgTrilinear.getBoundary1().getPoints();
@@ -102,7 +94,6 @@ public class TrilinearToLagran extends Trilinear {
 			double v = (double) j / (nPoints1 - 1);
 			for (int k = (nPoints1 - j - 1); k >= 0; k--) {
 				i = nPoints1 - j - k - 1;
-				lastNode++;
 				double u = (double) i / (nPoints1 - 1);
 				double w = (double) k / (nPoints1 - 1);
 				ci = nPoints1 - (i + 1);
@@ -148,7 +139,6 @@ public class TrilinearToLagran extends Trilinear {
 		IPoint3d[] bound = new IPoint3d[3 * (nPointsElementSide - 1)];
 		int nElements1 = (nPoints1 - 1) / (nPointsElementSide - 1);
 		int nElements = nElements1;
-		int element = 0;
 		int pht = 0;
 		int pha = 0;
 		int pit = 0;
@@ -164,7 +154,6 @@ public class TrilinearToLagran extends Trilinear {
 			}
 			// triangulos na vertical "/\"
 			for (int j = 0; j < nElements; j++) {
-				element++;
 				int no = -1;
 				// lado direito "\"
 				for (int k = (nPointsElementSide - 1); k >= 0; k--) {
@@ -219,7 +208,6 @@ public class TrilinearToLagran extends Trilinear {
 			}
 			// triangulos invertidos "\/"
 			for (int j = 0; j < (nElements - 1); j++) {
-				element++;
 				int no = -1;
 
 				// lado direito "/"

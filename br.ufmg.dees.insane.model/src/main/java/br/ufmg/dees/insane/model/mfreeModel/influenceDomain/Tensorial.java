@@ -188,18 +188,22 @@ public abstract class Tensorial extends Geometry implements InfluenceDomain {
 		this.side.setElement(2, sideZ);
 	}
 
+	/** {@inheritDoc} */
 	public double getRho(int i) {
 		return this.getSide(i) * getAlpha();
 	}
 	
+	/** {@inheritDoc} */
 	public double getRhoX() {
 		return this.getSide(0) * getAlpha();
 	}
 
+	/** {@inheritDoc} */
 	public double getRhoY() {
 		return this.getSide(1) * getAlpha();
 	}
 
+	/** {@inheritDoc} */
 	public double getRhoZ() {
 		return this.getSide(2) * getAlpha();
 	}

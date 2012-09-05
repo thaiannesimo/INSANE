@@ -25,10 +25,9 @@
  */
 package br.ufmg.dees.insane.model.femModel.problemDriver;
 
-
 /**
  * Problem driver for geometrically non-linear analysis of frame elements.
- * @author Jônatas Medeiros, Roque Pitangueira
+ * @author Jonatas Medeiros, Roque Pitangueira
  * @since May 2010, last modified January 2011
  */
 public abstract class GeometricallyNonLinearFrame extends Frame {

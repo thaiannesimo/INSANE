@@ -323,7 +323,7 @@ public final class ComputationalGeometry {
 
 	/**
 	 * The method return the Barycentre of a set of vertices.
-	 * @param vertices The set of vertices
+	 * @param points The set of vertices
 	 * @return vertex The vertex of Barycentre .
 	 */
 	public static Vertex barycentre2(ArrayList<IPoint3d> points) {

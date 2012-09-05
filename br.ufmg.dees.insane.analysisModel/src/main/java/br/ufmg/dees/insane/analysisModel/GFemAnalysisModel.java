@@ -30,16 +30,49 @@ import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
+/**A interface representing a GFem Ananlysisi Model.
+ * @author Phillipe Alves
+ *
+ */
 public interface GFemAnalysisModel {
 
+/**
+ * @param dG IMatrix
+ * @param d2 IMatrix
+ * @param n IMatrix
+ * @param c IMatrix
+ * @return IMatrix
+ */
 public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c);
 	
+/**
+ * @param dl IMatrix
+ * @param cN IMatrix
+ * @return IMatrix
+ */
 public double getJacobianTransformation(IMatrix dl, IMatrix cN);
 	
+/**
+ * @param n IVector
+ * @param cN IMatrix
+ * @param gps GeometricProperties
+ * @return double
+ */
 public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps);
 	
+/**
+ * @param dl IMatrix
+ * @param cN IMatrix
+ * @return IMatrix
+ */
 public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN);
 	
+/**
+ * @param d IMatrix
+ * @param n IMatrix
+ * @param c IMatrix
+ * @return IMatrix
+ */
 public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c);
 
 }

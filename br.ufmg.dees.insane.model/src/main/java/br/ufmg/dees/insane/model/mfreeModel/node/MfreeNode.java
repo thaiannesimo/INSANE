@@ -83,6 +83,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 	
 	/**
 	 * Constructs a free node given a 3D point.
+	 * @param n point 3d.
 	 */
 	public MfreeNode(IPoint3d n) {
 		super(n);
@@ -415,6 +416,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 
 	/**
 	 * Gets rho in "dir" direction. 
+	 * @param dir 
 	 * @return rho_dir.
 	 */
 	public double getRho(int dir) {
@@ -485,7 +487,6 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 	
 	/** 
 	 * The method initilizes the unknown variables of the node.
-	 * @param dofLabels The labels of the degrees of freedom of this Node.
 	 */
 	public void init() {
 //		this.setNodeValues(DOF_LABELS, dofLabels);

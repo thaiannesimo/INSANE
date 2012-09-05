@@ -90,6 +90,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	/**
 	 * It's called by the constructor. <br>
 	 * Sets Panels, components and provides a window listener.
+	 * 
 	 * @throws Exception An Exception can be thrown
 	 */
 	private void init() throws Exception {
@@ -110,6 +111,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
 	/**
 	 * Sets the Model.
+	 * 
 	 * @param stepPostp The StepPostp to be set.
 	 */
 	public void setModel(OldStepPostp stepPostp) {
@@ -146,7 +148,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
 		// Setting settings bar
 		solverBar.removeAll();
-		
+
 		solverBar.add(loadSolverButton);
 		loadSolverButton.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solve16.gif")));
 		loadSolverButton.setCommand(loadSolverCmd);
@@ -182,6 +184,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
 	/**
 	 * Adds a Command to the undoList.
+	 * 
 	 * @param cmd a the desired command
 	 */
 	public void addToUndo(Command cmd) {
@@ -190,6 +193,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
 	/**
 	 * Adds a Command to the redoList.
+	 * 
 	 * @param cmd a the desired command
 	 */
 	public void addToRedo(Command cmd) {
@@ -208,6 +212,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
 	/**
 	 * Sets the Status Bar coord text.
+	 * 
 	 * @param x The first "X" coordinate.
 	 * @param y The second "Y" coordinate.
 	 */
@@ -218,6 +223,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
 	/**
 	 * Sets the Status Bar message.
+	 * 
 	 * @param str The text to be shown
 	 */
 	public void setMessage(String str) {
@@ -235,7 +241,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	 * The method sets the Interface in use.
 	 */
 	public void setInterfaceCommands() {
-		((LoadSolverCommand)this.loadSolverCmd).setParent((InsaneInterface)this.getOwner());
+		((LoadSolverCommand) this.loadSolverCmd).setParent((InsaneInterface) this.getOwner());
 	}
 
 	/** Sets the StateButtons of this Interface. */
@@ -277,6 +283,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
 	/**
 	 * The method return the getCurrentPath.
+	 * 
 	 * @return the currentPath
 	 */
 	public String getCurrentPath() {
@@ -285,6 +292,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
 	/**
 	 * The method sets the String.
+	 * 
 	 * @param currentPath the currentPath to set
 	 */
 	public void setCurrentPath(String currentPath) {
@@ -294,7 +302,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	@Override
 	public void setModel(HalfEdgeDataStructure model) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 }

@@ -73,8 +73,6 @@ public class BilinearToLagranT extends Bilinear {
 		}
 		//int nPointsElementSide = aux1;
 
-		int lastNode = 0;
-
 		RegionBilinear rgBilinear = (RegionBilinear) this.getRegion();
 
 		ArrayList<IPoint3d> pointsB1 = rgBilinear.getBoundary1().getPoints();
@@ -116,7 +114,6 @@ public class BilinearToLagranT extends Bilinear {
 			double v = (double) i / (nPoints2 - 1);
 			for (int j = 0; j < nPoints1; j++) {
 				cj = nPoints1 - (j + 1);
-				lastNode++;
 				double u = (double) j / (nPoints1 - 1);
 				a = (1.0 - v) * curve1[j].getX() + v * curve3[cj].getX() + (1.0 - u) * curve4[ci].getX() + u * curve2[i].getX() - (1.0 - u) * (1.0 - v) * curve1[0].getX() - u * (1.0 - v)
 						* curve1[nPoints1 - 1].getX() - (1.0 - u) * v * curve3[nPoints1 - 1].getX() - u * v * curve3[0].getX();
@@ -154,7 +151,6 @@ public class BilinearToLagranT extends Bilinear {
 		int nElements1 = (nPoints1 - 1) / (nPointsElementSide - 1);
 		int nElements2 = (nPoints2 - 1) / (nPointsElementSide - 1);
 		//int nElements = nElements1 * nElements2;
-		int element = 0;
 
 		IPoint3d[] corner = new IPoint3d[4];
 		IPoint3d[] conec = new IPoint3d[(int) (nPointsElementSide * ((nPointsElementSide + 1.0) / 2))];
@@ -172,7 +168,6 @@ public class BilinearToLagranT extends Bilinear {
 				// anti-horario
 				if ((distance1 / distance2) < 1.01) {
 
-					element++;
 					no = -1;
 					// lado inferior
 					for (int k = 1; k <= nPointsElementSide; k++) {
@@ -205,7 +200,6 @@ public class BilinearToLagranT extends Bilinear {
 					MapElement mapElem = new MapElement(conec, bound, 'T', 'L');
 					this.getMapElements().add(mapElem);
 
-					element++;
 					no = -1;
 					// lado superior
 					for (int k = nPointsElementSide; k > 0; k--) {
@@ -247,7 +241,6 @@ public class BilinearToLagranT extends Bilinear {
 
 				} else {
 
-					element++;
 					no = -1;
 					// lado superior
 					for (int k = nPointsElementSide; k > 0; k--) {
@@ -282,7 +275,6 @@ public class BilinearToLagranT extends Bilinear {
 					MapElement mapElem = new MapElement(conec, bound, 'T', 'L');
 					this.getMapElements().add(mapElem);
 
-					element++;
 					no = -1;
 					// lado inferior
 					for (int k = 1; k <= nPointsElementSide; k++) {

@@ -119,7 +119,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 
 	/**
 	 * Evaluates vectors dxp and dxq using Crout. 
-	 * @throws Exception
+	 * @throws Exception e
 	 */
 	private void setXPXQ() throws Exception {
 		IMatrix lu = new IMatrix(this.cuu.getNumRow(), this.cuu.getNumCol());
@@ -671,7 +671,7 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 
 	/**(non-Javadoc).
 	 * @see br.ufmg.dees.insane.solution.step.Step#getEquilibriumType()
-	 * @return
+	 * @return eq type.
 	 */
 	public byte getEquilibriumType() {
 		return equilibriumType;
@@ -679,20 +679,21 @@ public class StandardNewtonRaphsonMls extends Observable implements Step, Clonea
 
 	/**(non-Javadoc).
 	 * @see br.ufmg.dees.insane.solution.step.Step#setEquilibriumType(byte)
-	 * @param eqlType
+	 * @param eqlType eq type.
 	 */
 	public void setEquilibriumType(byte eqlType) {
 		this.equilibriumType = eqlType;
 	}
 
+	/** {@inheritDoc} */
 	public SolverAdapter getSolverAdapter() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	public void setSolverAdapter(SolverAdapter sA) {
 		// TODO Auto-generated method stub
-		
 	}
 
 }

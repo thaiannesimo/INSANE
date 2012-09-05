@@ -165,7 +165,7 @@ public class Edge implements Serializable {
 	}
 
 	/**
-	 * @param start The center to set.
+	 * @param v The center to set.
 	 */
 	public void setCenter(Vertex v) {
 		center = v;
@@ -179,7 +179,7 @@ public class Edge implements Serializable {
 	}
 
 	/**
-	 * @param start The control to set.
+	 * @param control The control to set.
 	 */
 	public void setControl1(Vertex control) {
 		control1 = control;
@@ -193,7 +193,7 @@ public class Edge implements Serializable {
 	}
 
 	/**
-	 * @param start The vertex of control 2 to set.
+	 * @param control The vertex of control 2 to set.
 	 */
 	public void setControl2(Vertex control) {
 		control2 = control;

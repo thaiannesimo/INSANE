@@ -66,7 +66,6 @@ public class SolverClass implements Runnable {
 	 * Constructor method.
 	 * @param parent The parent interface
 	 * @param p PersistenceAsXML
-	 * @param o PersistenceAsInsane
 	 */
 	public SolverClass(Interface parent, PersistenceAsXML p) {
 		this.parent = parent;
@@ -95,7 +94,7 @@ public class SolverClass implements Runnable {
 				a = new FemAssembler();
 			}
 	
-			p.id = "Main";
+			p.setId("Main");
 			p.init();
 			a.setModel(p.getModel());
 			p.getModel().addObserver(p);
@@ -115,7 +114,7 @@ public class SolverClass implements Runnable {
 					File file = new File(currentLocalPath);
 					
 					PersistenceAsXML pl = new PersistenceAsXML();
-					pl.id = "local";
+					pl.setId("local");
 					pl.setPath(p.getPath());
 					pl.setSubPath(p.getSubPath());
 					String aux2 = file.getName().replace(".xml", "");
@@ -153,7 +152,7 @@ public class SolverClass implements Runnable {
 						ValueCombination restraintCombination;
 						
 						//adding restraints (related with penalty method)
-						if ((pl.getModel() instanceof GFemModel) && (((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().isEmpty() == false)) { 
+						if ((pl.getModel() instanceof GFemModel) && (((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().isEmpty())) { 
 							ite = ((GFemModel) currentLocalAssembler.getModel()).getRestraintCombinationsList().iterator();
 							restraintCombination = ite.next();
 						} else {
@@ -173,7 +172,7 @@ public class SolverClass implements Runnable {
 				p.getSolution().setLoadCombination(loadCombination);
 				
 				// applying penalty method (only in GFemModel)
-				if ((p.getModel() instanceof GFemModel) && (((GFemModel) a.getModel()).getRestraintCombinationsList().isEmpty() == false)) { 
+				if ((p.getModel() instanceof GFemModel) && (((GFemModel) a.getModel()).getRestraintCombinationsList().isEmpty())) { 
 					Iterator<ValueCombination> ite = ((GFemModel) a.getModel()).getRestraintCombinationsList().iterator();
 					ValueCombination restraintCombination = ite.next();
 					p.getSolution().setRestraintCombination(restraintCombination);

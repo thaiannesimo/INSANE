@@ -39,8 +39,6 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 public class TrilinearToSeren extends Trilinear {
 
 	private Point2D[] curve1, curve2, curve3;
-	
-// *****************************************************************************
 
 	/**
 	 * The default constructor.
@@ -55,16 +53,10 @@ public class TrilinearToSeren extends Trilinear {
 		this.conectivite();
 	}
 
-// *****************************************************************************
-
 	/**
 	 * Makes the mapping points.
 	 */
 	private void mapNodes() {
-		//String et = this.elementType;
-		
-		int lastNode  = 0;
-		
 		RegionTrilinear rgTrilinear = (RegionTrilinear) this.getRegion();
 		
 		ArrayList<IPoint3d> pointsB1 = rgTrilinear.getBoundary1().getPoints();
@@ -101,7 +93,6 @@ public class TrilinearToSeren extends Trilinear {
 			for (int k = (nPoints1 - j - 1); k >= 0; k--) {
 				i = nPoints1 - j - k - 1;
 				if (j % (nPointsElementSide - 1) == 0 || k % (nPointsElementSide - 1) == 0 || i % (nPointsElementSide - 1) == 0) {
-					lastNode++;
 					double u = (double) i / (nPoints1 - 1);
 					double w = (double) k / (nPoints1 - 1);
 					ci = nPoints1 - (i + 1);
@@ -144,7 +135,6 @@ public class TrilinearToSeren extends Trilinear {
 		IPoint3d[] conec = new IPoint3d[this.getNPointsPerElement()];
 		int nElements1 = (nPoints1 - 1) / (nPointsElementSide - 1);
 		int nElements = nElements1;
-		int element = 0;
 		int pht = 0;
 		int pha = 0;
 		int pit = 0;
@@ -155,7 +145,6 @@ public class TrilinearToSeren extends Trilinear {
 			pia = (nPointsElementSide - 2) * (nElements * 2);
 			// triangulos na vertical "/\"
 			for (int j = 0; j < nElements; j++) {
-				element++;
 				int no = -1;
 				// lado direito "\"
 				for (int k = (nPointsElementSide - 1); k >= 0; k--) {
@@ -180,7 +169,6 @@ public class TrilinearToSeren extends Trilinear {
 			}
 			// triangulos invertidos "\/"
 			for (int j = 0; j < (nElements - 1); j++) {
-				element++;
 				int no = -1;
 				// lado esquerdo "\"
 				for (int k = 1; k <= nPointsElementSide; k++) {

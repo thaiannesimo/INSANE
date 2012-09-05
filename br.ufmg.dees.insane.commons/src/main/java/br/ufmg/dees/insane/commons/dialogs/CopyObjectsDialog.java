@@ -140,9 +140,9 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 	private JScrollPane selectedFacesScrollPane;
 
 	// lists
-	private JList selectedVerticesList;
-	private JList selectedEdgesList;
-	private JList selectedFacesList;
+	private JList<String> selectedVerticesList;
+	private JList<String> selectedEdgesList;
+	private JList<String> selectedFacesList;
 
 	// label lists
 	private String[] selectedVerticesLabelList;
@@ -173,7 +173,6 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 	private double deltaY;
 	private double deltaZ;
 	private Face face;
-	private boolean hasFaces;
 
 	// *****************************************************************************************************************************************
 	// //
@@ -287,7 +286,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			selectedVerticesLabelList = new String[1];
 			selectedVerticesLabelList[0] = bundle.getString("dlgNull");
 		}
-		selectedVerticesList = new JList(selectedVerticesLabelList);
+		selectedVerticesList = new JList<String>(selectedVerticesLabelList);
 		selectedVerticesList.setBackground(new Color(0, 0, 0));
 		selectedVerticesList.setForeground(new Color(0, 255, 0));
 		selectedVerticesList.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -311,7 +310,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 				for (int i = 0; i < size; i++) {
 					selectedVerticesLabelList[i] = verticesList.get(i).getId();
 				}
-				selectedVerticesList = new JList(selectedVerticesLabelList);
+				selectedVerticesList = new JList<String>(selectedVerticesLabelList);
 				selectedVerticesList.setBackground(new Color(0, 0, 0));
 				selectedVerticesList.setForeground(new Color(0, 255, 0));
 				selectedVerticesList.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -337,7 +336,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			selectedEdgesLabelList = new String[1];
 			selectedEdgesLabelList[0] = bundle.getString("dlgNull");
 		}
-		selectedEdgesList = new JList(selectedEdgesLabelList);
+		selectedEdgesList = new JList<String>(selectedEdgesLabelList);
 		selectedEdgesList.setBackground(new Color(0, 0, 0));
 		selectedEdgesList.setForeground(new Color(0, 255, 0));
 		selectedEdgesList.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -361,7 +360,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 				for (int i = 0; i < size; i++) {
 					selectedEdgesLabelList[i] = edgesList.get(i).getId();
 				}
-				selectedEdgesList = new JList(selectedEdgesLabelList);
+				selectedEdgesList = new JList<String>(selectedEdgesLabelList);
 				selectedEdgesList.setBackground(new Color(0, 0, 0));
 				selectedEdgesList.setForeground(new Color(0, 255, 0));
 				selectedEdgesList.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -387,7 +386,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			selectedFacesLabelList = new String[1];
 			selectedFacesLabelList[0] = bundle.getString("dlgNull");
 		}
-		selectedFacesList = new JList(selectedFacesLabelList);
+		selectedFacesList = new JList<String>(selectedFacesLabelList);
 		selectedFacesList.setBackground(new Color(0, 0, 0));
 		selectedFacesList.setForeground(new Color(0, 255, 0));
 		selectedFacesList.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -411,7 +410,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 				for (int i = 0; i < size; i++) {
 					selectedFacesLabelList[i] = facesList.get(i).getId();
 				}
-				selectedFacesList = new JList(selectedFacesLabelList);
+				selectedFacesList = new JList<String>(selectedFacesLabelList);
 				selectedFacesList.setBackground(new Color(0, 0, 0));
 				selectedFacesList.setForeground(new Color(0, 255, 0));
 				selectedFacesList.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -989,7 +988,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			selectedVerticesLabelList = new String[1];
 			selectedVerticesLabelList[0] = bundle.getString("dlgNull");
 		}
-		selectedVerticesList = new JList(selectedVerticesLabelList);
+		selectedVerticesList = new JList<String>(selectedVerticesLabelList);
 		selectedVerticesList.setBackground(new Color(0, 0, 0));
 		selectedVerticesList.setForeground(new Color(0, 255, 0));
 		selectedVerticesList.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -1013,7 +1012,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 				for (int i = 0; i < size; i++) {
 					selectedVerticesLabelList[i] = verticesList.get(i).getId();
 				}
-				selectedVerticesList = new JList(selectedVerticesLabelList);
+				selectedVerticesList = new JList<String>(selectedVerticesLabelList);
 				selectedVerticesList.setBackground(new Color(0, 0, 0));
 				selectedVerticesList.setForeground(new Color(0, 255, 0));
 				selectedVerticesList.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -1039,7 +1038,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 			selectedEdgesLabelList = new String[1];
 			selectedEdgesLabelList[0] = bundle.getString("dlgNull");
 		}
-		selectedEdgesList = new JList(selectedEdgesLabelList);
+		selectedEdgesList = new JList<String>(selectedEdgesLabelList);
 		selectedEdgesList.setBackground(new Color(0, 0, 0));
 		selectedEdgesList.setForeground(new Color(0, 255, 0));
 		selectedEdgesList.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -1063,7 +1062,7 @@ public class CopyObjectsDialog extends JDialog implements ActionListener {
 				for (int i = 0; i < size; i++) {
 					selectedEdgesLabelList[i] = edgesList.get(i).getId();
 				}
-				selectedEdgesList = new JList(selectedEdgesLabelList);
+				selectedEdgesList = new JList<String>(selectedEdgesLabelList);
 				selectedEdgesList.setBackground(new Color(0, 0, 0));
 				selectedEdgesList.setForeground(new Color(0, 255, 0));
 				selectedEdgesList.setFont(new Font("Arial", Font.PLAIN, 11));

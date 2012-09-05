@@ -182,6 +182,7 @@ public interface InfluenceDomain {
 	
 	/**
 	 * Gets rho in "dir" direction.
+	 * @param dir dir.
 	 * @return rho_dir.
 	 */
 	public abstract double getRho(int dir);

@@ -35,7 +35,11 @@ import br.ufmg.dees.insane.util.pointValues.PointValueArray;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
-public class IDSpcaceFrame extends IDiagrams{
+/**
+ * @author Samuel Silva Penna & Roque Pitangueira.
+ * @since 18/06/2010
+ */
+public class IDSpcaceFrame extends IDiagrams {
 
 	private static final long serialVersionUID = 1L;
 	

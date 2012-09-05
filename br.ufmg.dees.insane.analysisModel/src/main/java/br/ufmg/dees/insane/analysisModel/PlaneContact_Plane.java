@@ -43,22 +43,22 @@ public class PlaneContact_Plane extends ContactAnalysisModel {
 
 	private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc}*/
+	/** {@inheritDoc} */
 	public int getNdf() {
 		return 2;
 	}
 
-	/** {@inheritDoc}*/
+	/** {@inheritDoc} */
 	public int getNumberOfDOF(int n) {
 		return n * this.getNdf();
 	}
 
-	/** {@inheritDoc}*/
+	/** {@inheritDoc} */
 	public String getLabel() {
 		return "PlaneContact_Plane";
 	}
 
-	/** {@inheritDoc}*/
+	/** {@inheritDoc} */
 	public StringPointValues getDOFLabels() {
 		StringPointValues spv = new StringPointValues();
 		spv.addPointValue("Dx");
@@ -66,7 +66,7 @@ public class PlaneContact_Plane extends ContactAnalysisModel {
 		return spv;
 	}
 
-	/** {@inheritDoc}*/
+	/** {@inheritDoc} */
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv = this.getDOFLabels();
@@ -76,16 +76,16 @@ public class PlaneContact_Plane extends ContactAnalysisModel {
 		return al;
 	}
 
-	/** {@inheritDoc}*/
+	/** {@inheritDoc} */
 	public boolean containsDOFlabel(String d) {
 		boolean b = false;
-		if (d.trim().equals("Dx") || d.trim().equals("Dy")){
-		b = true;
+		if (d.trim().equals("Dx") || d.trim().equals("Dy")) {
+			b = true;
 		}
 		return b;
 	}
 
-	/** {@inheritDoc}*/
+	/** {@inheritDoc} */
 	public int getDOFindex(String s) {
 		if (s.trim().equals("Dx")) {
 			return 0;
@@ -96,22 +96,20 @@ public class PlaneContact_Plane extends ContactAnalysisModel {
 		}
 	}
 
-	/** {@inheritDoc}*/
+	/** {@inheritDoc} */
 	public int getDominion() {
 		return 2;
 	}
 
-
-	/** {@inheritDoc}*/
+	/** {@inheritDoc} */
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-		
-		
-		IMatrix prov= new IMatrix((int)(2*cN.getNumRow()),(int)(2*cN.getNumRow()));
-		
+
+		IMatrix prov = new IMatrix((int) (2 * cN.getNumRow()), (int) (2 * cN.getNumRow()));
+
 		prov.identityMinus();
 		int i = 0;
 		int j = 1;
-		int m = (int) (cN.getNumRow()*0.5 - 1);
+		int m = (int) (cN.getNumRow() * 0.5 - 1);
 		double xi = cN.getElement(i, 0);
 		double yi = cN.getElement(i, 1);
 		double zi = cN.getElement(i, 2);
@@ -136,16 +134,15 @@ public class PlaneContact_Plane extends ContactAnalysisModel {
 		lzx = lzx / dz;
 		lzy = lzy / dz;
 		lzz = lzz / dz;
-		
+
 		double lxx = 0.0;
 		double lxy = 0.0;
 		double lxz = 0.0;
 		double lyx = 0.0;
 		double lyy = 0.0;
 		double lyz = 0.0;
-		
-		
-		// Calculates the direction cosines of the x local axis 
+
+		// Calculates the direction cosines of the x local axis
 		if (lzx == 0.0 && lzy == 0) {
 			lxx = 1.0;
 			lxy = 0.0;
@@ -155,7 +152,7 @@ public class PlaneContact_Plane extends ContactAnalysisModel {
 			lxy = 1.0 / Math.sqrt(1.0 + (lzy / lzx) * (lzy / lzx));
 			lxz = 0.0;
 		}
-		
+
 		// Calculates the direction cosines of the y local axis
 		if (lzx == 0.0 && lzy == 0) {
 			lyx = 0.0;
@@ -170,9 +167,7 @@ public class PlaneContact_Plane extends ContactAnalysisModel {
 			lyy = lyy / dy;
 			lyz = lyz / dy;
 		}
-		
 
-		
 		IMatrix l = new IMatrix(5, 6);
 		l.setElement(0, 0, lxx);
 		l.setElement(0, 1, lxy);
@@ -190,21 +185,19 @@ public class PlaneContact_Plane extends ContactAnalysisModel {
 		l.setElement(4, 4, lxy);
 		l.setElement(4, 5, lxz);
 
-		int nNos = (int) (cN.getNumRow()*0.5);
+		int nNos = (int) (cN.getNumRow() * 0.5);
 		IMatrix transf = new IMatrix(nNos * 5, nNos * 6);
 		// Inserting the l matrix at the node positions
 		for (int k = 0; k < nNos; k++) {
 			l.copySubMatrix(0, 0, 5, 6, 5 * k, 6 * k, transf);
 		}
-		
+
 		return prov;
-	
+
 	}
 
-	/** {@inheritDoc}*/
-	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2,
-			IVector n, IMatrix c) {
-
+	/** {@inheritDoc} */
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 
 		IMatrix matrixN = getStateVariablesOperator(d, n, c);
 
@@ -215,27 +208,26 @@ public class PlaneContact_Plane extends ContactAnalysisModel {
 
 		a.setElement(1, 1, -1);
 		a.setElement(1, 3, 1);
-		
+
 		IMatrix b = new IMatrix(2, this.getNumberOfDOF(c.getNumRow()));
 		b.setZero();
 		b.mul(a, matrixN);
-		
+
 		return b;
-		
+
 	}
 
-	/** {@inheritDoc}*/
+	/** {@inheritDoc} */
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
-		
+
 		IMatrix jacobian = new IMatrix(2, 2);
 		jacobian.mul(dl, cN);
 		double detJ = jacobian.determinantLU();
 		return detJ;
 	}
 
-	/** {@inheritDoc}*/
-	public double getIntegrationFactor(IVector n, IMatrix cN,
-			GeometricProperties gps) {
+	/** {@inheritDoc} */
+	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
 		return 1.0;
 	}
 
@@ -246,8 +238,8 @@ public class PlaneContact_Plane extends ContactAnalysisModel {
 	}
 
 	/** {@inheritDoc} */
-		public String[] getInternalVariablesLabels() {
-		String[] dLabels = { "EPSILONxx", "EPSILONyy"};
+	public String[] getInternalVariablesLabels() {
+		String[] dLabels = { "EPSILONxx", "EPSILONyy" };
 		return dLabels;
 	}
 
@@ -260,15 +252,15 @@ public class PlaneContact_Plane extends ContactAnalysisModel {
 	public int getNumberOfDualInternalVariables() {
 		return 2;
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getTransformationMatrix(IMatrix angle) {
-	return null;
+		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
-		
+
 		IMatrix matrixN = new IMatrix(4, this.getNumberOfDOF(n.getSize()));
 		matrixN.setZero();
 
@@ -289,10 +281,10 @@ public class PlaneContact_Plane extends ContactAnalysisModel {
 		return matrixN;
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getGeometricOperator(IVector n1) {
-		
+
 		IMatrix geoOp = new IMatrix(3, 3 * n1.getSize());
 		for (int i = 0; i < (n1.getSize()); i++) {
 			for (int j = 0; j < 3; j++) {
@@ -303,4 +295,3 @@ public class PlaneContact_Plane extends ContactAnalysisModel {
 		return geoOp;
 	};
 }
-

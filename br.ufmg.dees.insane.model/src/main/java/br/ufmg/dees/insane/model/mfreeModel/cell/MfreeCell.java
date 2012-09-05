@@ -265,7 +265,7 @@ public abstract class MfreeCell extends ParametricElement {
 
 	/**
 	 * Sets the list of coupling elements to this cell.
-	 * @param elemList This cell's list of all coupling elements.
+	 * @param el This cell's list of all coupling elements.
 	 */
 	public void setElementList(ArrayList<Element> el) {
 		this.elemList = el;

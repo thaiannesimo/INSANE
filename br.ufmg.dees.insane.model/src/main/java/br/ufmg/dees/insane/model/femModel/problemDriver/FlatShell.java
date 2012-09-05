@@ -50,7 +50,7 @@ public class FlatShell extends SolidMech {
 	public String getLabel() {
 		return "FlatShell";
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getA(Element e) {
 		// TODO Auto-generated method stub
@@ -81,7 +81,7 @@ public class FlatShell extends SolidMech {
 
 		e.setAnalysisModel(initialAnalysisModel.getPlateAnalysisModel());
 		e.setProblemDriver(this.getBendingProblemDriver());
-		e.setShape(((FlatShellShape)e.getShape()).getBendingShapeFunction());
+		e.setShape(((FlatShellShape) e.getShape()).getBendingShapeFunction());
 
 		for (int i = 0; i < e.getDegenerations().size(); i++) {
 			Degeneration dgn = e.getDegenerations().get(i);
@@ -165,13 +165,13 @@ public class FlatShell extends SolidMech {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	@Override
 	public IVector getRpm(Element e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	@Override
 	public IVector getRpmCauchy(Element e) {
 		// TODO Auto-generated method stub
@@ -183,7 +183,7 @@ public class FlatShell extends SolidMech {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	@Override
 	public IMatrix getCpmCauchy(Element e) throws Exception {
 		// TODO Auto-generated method stub
@@ -195,10 +195,10 @@ public class FlatShell extends SolidMech {
 		// TODO Auto-generated method stub
 		return false;
 	}
-	
 
 	/**
 	 * Return the bending problemdriver.
+	 * 
 	 * @return the problemDrive
 	 */
 	public ProblemDriver getBendingProblemDriver() {
@@ -214,6 +214,7 @@ public class FlatShell extends SolidMech {
 
 	/**
 	 * Return the membrane problemdriver.
+	 * 
 	 * @return the problemDrive
 	 */
 	public ProblemDriver getMembraneProblemDriver() {

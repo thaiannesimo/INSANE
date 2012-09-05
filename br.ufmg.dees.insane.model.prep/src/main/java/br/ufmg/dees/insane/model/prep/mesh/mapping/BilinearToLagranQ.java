@@ -61,7 +61,6 @@ public class BilinearToLagranQ extends Bilinear {
 	 * Makes the mapping points.
 	 */
 	private void mapNodes() {
-		int lastNode  = 0;
 	
 		RegionBilinear rgBilinear = (RegionBilinear) this.getRegion();
 		
@@ -104,7 +103,6 @@ public class BilinearToLagranQ extends Bilinear {
 			double v = (double) i / (nPoints2 - 1);
 			for (int j = 0; j < nPoints1; j++) {
 				cj = nPoints1 - (j + 1);
-				lastNode++;
 				double u = (double) j / (nPoints1 - 1);
 				a =  (1.0 - v) * curve1[j].getX() + v * curve3[cj].getX()
 					+ (1.0 - u) * curve4[ci].getX() + u * curve2[ i].getX()
@@ -136,14 +134,12 @@ public class BilinearToLagranQ extends Bilinear {
 		int nPointsElementSide = (int) Math.sqrt(this.getNPointsPerElement());
 		int nElements1 = (nPoints1 - 1) / (nPointsElementSide - 1);
 		int nElements2 = (nPoints2 - 1) / (nPointsElementSide - 1);
-		int element = 0;
 		
 		IPoint3d[] conec = new IPoint3d[nPointsElementSide * nPointsElementSide];
 		IPoint3d[] bound = new IPoint3d[4 * (nPointsElementSide - 1)];
 
 		for (int i = 0; i < nElements2; i++) {
 			for (int j = 0; j < nElements1; j++) {
-				element++;
 				int no = -1;
 				//	algoritimo para gerar o contorno do elemento no sentido anti-horario
 				// lado superior

@@ -59,10 +59,10 @@ public class MlsShape3DShifted extends MfreeShape {
 	/**
 	 *  Constructor for moving least square shape function in 2D space.
 	 *  @param order The order of the polynomial approximation (1=linear, 2=quadratic, ...)
-	 *  @param Lagrange If true, the polynomial basis function will be of Lagrange type. If not, Pascal type.
+	 *  @param lagrange If true, the polynomial basis function will be of Lagrange type. If not, Pascal type.
 	 */
-	public MlsShape3DShifted(int order, boolean Lagrange) {
-		if (Lagrange) {
+	public MlsShape3DShifted(int order, boolean lagrange) {
+		if (lagrange) {
 			setBf(new Lagrange3d(order));
 		} else {
 			setBf(new Poly3d(order));
@@ -72,11 +72,11 @@ public class MlsShape3DShifted extends MfreeShape {
 	/**
 	 *  Constructor for moving least square shape function in 2D space.
 	 *  @param order The order of the polynomial approximation (1=linear, 2=quadratic, ...)
-	 *  @param Lagrange If true, the polynomial basis function will be of Lagrange type. If not, Pascal type.
+	 *  @param lagrange If true, the polynomial basis function will be of Lagrange type. If not, Pascal type.
 	 *  @param ortho flag to use orthogonal basis (test)
 	 */
-	public MlsShape3DShifted(int order, boolean Lagrange, boolean ortho) {
-		if (Lagrange) {
+	public MlsShape3DShifted(int order, boolean lagrange, boolean ortho) {
+		if (lagrange) {
 			setBf(new Lagrange3d(order));
 		} else {
 			setBf(new Poly3d(order));

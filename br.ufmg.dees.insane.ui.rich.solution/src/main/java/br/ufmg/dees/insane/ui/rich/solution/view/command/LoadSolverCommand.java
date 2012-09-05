@@ -43,7 +43,9 @@ public class LoadSolverCommand implements Command {
 
 	private InsaneInterface parent;
 
-	
+	/**
+	 * @param frame A parent interface 
+	 */
 	public LoadSolverCommand(InsaneInterface frame) {
 		super();
 		this.parent = frame;

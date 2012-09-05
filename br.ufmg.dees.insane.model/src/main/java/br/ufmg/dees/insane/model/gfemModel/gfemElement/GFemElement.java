@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.model.gfemModel.gfemElement;
 
 import java.util.ArrayList;
@@ -25,36 +50,10 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
-/*
- * INSANE - Interactive Structural Analysis Environment
- *
- * Copyright (C) 2003-2007
- * Universidade Federal de Minas Gerais
- * Escola de Engenharia
- * Departamento de Engenharia de Estruturas
- * 
- * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.insane.dees.ufmg.br
- * 
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or any later version.
- * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- * 
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- */
-
 /**
  * A class representing a generalized finite element method.
- *
- * @author Fel�cio Barros, Phillipe Alves, Roque Pitangueira
+ * 
+ * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since October 2010
  */
 public class GFemElement extends ParametricElement {
@@ -62,76 +61,53 @@ public class GFemElement extends ParametricElement {
 	private ParametricElement elm;
 
 	private static final long serialVersionUID = 1L;
-	
+
 	/**
-	 * The key talking for do values interpolation (load, restraints, ...) from element shape function.
+	 * The key talking for do values interpolation (load, restraints, ...) from
+	 * element shape function.
 	 */
-	public final String VALUES_INTERPOLATION_FROM_ELEMENT = "VALUES_INTERPOLATION_FROM_ELEMENT";
-	
+	public static final String VALUES_INTERPOLATION_FROM_ELEMENT = "VALUES_INTERPOLATION_FROM_ELEMENT";
+
 	/**
-	 * The key informing who is the global element from local element. 
+	 * The key informing who is the global element from local element.
 	 */
-	public final static String GLOBAL_ELEMENT = "GLOBAL_ELEMENT";
-	
+	public static final String GLOBAL_ELEMENT = "GLOBAL_ELEMENT";
+
 	/**
-	 * The key informing who are the local element from global element. 
+	 * The key informing who are the local element from global element.
 	 */
-	public final static String LOCAL_ELEMENTS = "LOCAL_ELEMENTS";
-	
+	public static final String LOCAL_ELEMENTS = "LOCAL_ELEMENTS";
+
 	/**
-	 * The key informing how boundary from global element will transfer to local element  
-	 * 0->don't transfer any information  1->transfer original Dirichlet boundary 2->transfer original Neumann boundary
-	 * 3->transfer Dirichlet global answer 4->transfer Neumann global answer 5->transfer Dirichlet and Neumann global answer
+	 * The key informing how boundary from global element will transfer to local
+	 * element. 0->don't transfer any information 1->transfer original Dirichlet
+	 * boundary 2->transfer original Neumann boundary 3->transfer Dirichlet
+	 * global answer 4->transfer Neumann global answer 5->transfer Dirichlet and
+	 * Neumann global answer
 	 */
-	public final String BOUNDARY_INFORMATION = "BOUNDARY_INFORMATION";
-	
+	public static final String BOUNDARY_INFORMATION = "BOUNDARY_INFORMATION";
+
 	/**
-	 * The key informing in which step the element is been analysed
-	 * step 1-->global analysis     step 2-->local analysis     step 3-->global analysis using local enrichment 
+	 * The key informing in which step the element is been analysed. step
+	 * 1-->global analysis step 2-->local analysis step 3-->global analysis
+	 * using local enrichment
 	 */
-	public final String STEP_GL = "STEP_GL";
-	
+	public static final String STEP_GL = "STEP_GL";
+
 	/**
 	 * The key informing what is the local name that the element is inside.
-	 * null-->global element (no information about local)      something-->the name of the local model (which was informed in input file) 
+	 * null-->global element (no information about local) something-->the name
+	 * of the local model (which was informed in input file)
 	 */
-	public final String LOCAL_NAME = "LOCAL_NAME";
-	
+	public static final String LOCAL_NAME = "LOCAL_NAME";
+
 	/**
-	 * The key informing what local elements are twins with the slave local element
-	 * null-->global element (no information about local)      something-->twins elements
+	 * The key informing what local elements are twins with the slave local
+	 * element. null-->global element (no information about local)
+	 * something-->twins elements
 	 */
-	public final String LOCAL_TWINS = "LOCAL_TWINS";
-	
-//	/**
-//	 * Return the Internal Variables in a provided point.
-//	 * 
-//	 * @param dg The Degeneration located in the point.
-//	 * @return The IVector containing the Internal Variables in a provided point
-//	 */
-//	public IVector getPointInternalVariables(Degeneration dg) {
-//		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
-//		IVector displ = new IVector(this.getStateVariables());
-//		IVector natCoordsInGlobCoords = this.getCartesianPointCoords(a);
-//		ArrayList<ElementNode> incidence = this.getIncidence();
-//		
-//		//IMatrix t = elm.getAnalysisModel().getTransformationMatrix(elm.getShape().getDerivedShapeFunction(a, natCoordsInGlobCoords, this.getCartesianNodalCoordsMatrix(), incidence), this.getCartesianNodalCoordsMatrix());
-//		IMatrix t = elm.getAnalysisModel().getTransformationMatrix(((EnrichedShape) elm.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
-//		IMatrix matrixB;
-//		if (elm.getAnalysisModel() instanceof PlaneShell) {
-//			Shape ms = this.getMembraneShapeFunction();
-//			Shape bs = this.getBendingShapeFunction();
-//			matrixB = ((PlaneShell) elm.getAnalysisModel()).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ms.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), bs.getSecondDerivedShapeFunction(a, this
-//					.getCartesianNodalCoordsMatrix()), bs.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
-//		} else {
-//			//matrixB = elm.getAnalysisModel().getInternalVariablesOperator(elm.getShape().getDerivedShapeFunction(a, natCoordsInGlobCoords, this.getCartesianNodalCoordsMatrix(), incidence), elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), elm.getShape().getShapeFunction(a, natCoordsInGlobCoords, this.getCartesianNodalCoordsMatrix(), incidence), this.getCartesianNodalCoordsMatrix());
-//			IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);
-//			matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ((EnrichedShape)this.getShape()).getShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
-//		}
-//		matrixB = dg.internalVariableOperatorModifier(matrixB);
-//		return (matrixB.mul(t.mul(displ)));
-//	}
-	
+	public static final String LOCAL_TWINS = "LOCAL_TWINS";
+
 	/**
 	 * Return the Internal Variables in a provided point.
 	 * 
@@ -144,11 +120,11 @@ public class GFemElement extends ParametricElement {
 		IMatrix t = elm.getAnalysisModel().getTransformationMatrix(((EnrichedShape) elm.getShape()).getDerivedShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
 		IMatrix matrixB;
 		IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);
-		matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ((EnrichedShape)this.getShape()).getShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
+		matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, elm.getShape().getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), ((EnrichedShape) this.getShape()).getShapeFunction(a, this), this.getCartesianNodalCoordsMatrix());
 		matrixB = dg.internalVariableOperatorModifier(matrixB);
 		return (matrixB.mul(t.mul(displ)));
 	}
-	
+
 	/**
 	 * Return the nodal state variable of this Element.
 	 * 
@@ -161,8 +137,8 @@ public class GFemElement extends ParametricElement {
 		while (nodes.hasNext()) {
 			int k = 0;
 			ElementNode node = nodes.next();
-			//PointValues pv = node.getNodeValues(Node.DOF_LABELS);
-			PointValues dofLabels = node.getNode().getNodeValues(Node.DOF_LABELS);    
+			// PointValues pv = node.getNodeValues(Node.DOF_LABELS);
+			PointValues dofLabels = node.getNode().getNodeValues(Node.DOF_LABELS);
 			int nDOF = dofLabels.getSize();
 			for (int i = 0; i < nDOF; i++) {
 				if (nDOF == elm.getGlobalAnalysisModel().getNumberOfDOF(1)) {
@@ -177,46 +153,67 @@ public class GFemElement extends ParametricElement {
 		return (elmNodeStateVariables);
 	}
 
-//	/**
-//	 * Return the Internal Variables in a provided point.
-//	 * 
-//	 * @param a The array containing the tree natural coordinates of the point.
-//	 * @return iv The IVector containing the internal variables in a provided
-//	 *         point
-//	 */
-//	public IVector getPointInternalVariables(double[] a) {
-//		IMatrix c = this.getCartesianNodalCoordsMatrix();
-//		IVector displ = new IVector(this.getStateVariables());
-//		IVector natCoordsInGlobCoords = this.getCartesianPointCoords(a);
-//		ArrayList<ElementNode> incidence = this.getIncidence();
-//		
-//		//IMatrix t = this.elm.getAnalysisModel().getTransformationMatrix(this.elm.getShape().getDerivedShapeFunction(a, natCoordsInGlobCoords, c, incidence), c);
-//		IMatrix t = this.getAnalysisModel().getTransformationMatrix(((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this), c);
-//		IMatrix matrixB;
-//		if (this.getAnalysisModel() instanceof PlaneShell) {
-//			Shape ms = this.getMembraneShapeFunction();
-//			Shape bs = this.getBendingShapeFunction();
-//			IMatrix cl = ((PlaneShell) this.getAnalysisModel()).getLocalCoords(this.getAnalysisModel().getRotationMatrix(null, c), c);
-//			matrixB = ((PlaneShell) this.getAnalysisModel()).getInternalVariablesOperator(ms.getDerivedShapeFunction(a, cl), 
-//					ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl),
-//					bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a, cl), 
-//					bs.getShapeFunction(a, cl), c);
-//		} else {
-//			//matrixB = this.getAnalysisModel().getInternalVariablesOperator(this.getShape().getDerivedShapeFunction(a, natCoordsInGlobCoords, c, incidence), this.getShape().getSecondDerivedShapeFunction(a, c), this.getShape().getShapeFunction(a, natCoordsInGlobCoords, c, incidence), c);
-//			
-//			IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);
-//			IMatrix d2 = this.getShape().getSecondDerivedShapeFunction(a, c);
-//			IMatrix n = ((EnrichedShape) this.getShape()).getShapeFunction(a, this);
-//			
-//			matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
-//			
-//			//matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this.elm), this.getShape().getSecondDerivedShapeFunction(a, c), ((EnrichedShape) this.getShape()).getShapeFunction(a, this.elm), c);
-//		}
-//		matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
-//		return (matrixB.mul(t.mul(displ)));
-//	}
-	
-	
+	// /**
+	// * Return the Internal Variables in a provided point.
+	// *
+	// * @param a The array containing the tree natural coordinates of the
+	// point.
+	// * @return iv The IVector containing the internal variables in a provided
+	// * point
+	// */
+	// public IVector getPointInternalVariables(double[] a) {
+	// IMatrix c = this.getCartesianNodalCoordsMatrix();
+	// IVector displ = new IVector(this.getStateVariables());
+	// IVector natCoordsInGlobCoords = this.getCartesianPointCoords(a);
+	// ArrayList<ElementNode> incidence = this.getIncidence();
+	//
+	// //IMatrix t =
+	// this.elm.getAnalysisModel().getTransformationMatrix(this.elm.getShape().getDerivedShapeFunction(a,
+	// natCoordsInGlobCoords, c, incidence), c);
+	// IMatrix t =
+	// this.getAnalysisModel().getTransformationMatrix(((EnrichedShape)
+	// this.getShape()).getDerivedShapeFunction(a, this), c);
+	// IMatrix matrixB;
+	// if (this.getAnalysisModel() instanceof PlaneShell) {
+	// Shape ms = this.getMembraneShapeFunction();
+	// Shape bs = this.getBendingShapeFunction();
+	// IMatrix cl = ((PlaneShell)
+	// this.getAnalysisModel()).getLocalCoords(this.getAnalysisModel().getRotationMatrix(null,
+	// c), c);
+	// matrixB = ((PlaneShell)
+	// this.getAnalysisModel()).getInternalVariablesOperator(ms.getDerivedShapeFunction(a,
+	// cl),
+	// ms.getSecondDerivedShapeFunction(a, cl), ms.getShapeFunction(a, cl),
+	// bs.getDerivedShapeFunction(a, cl), bs.getSecondDerivedShapeFunction(a,
+	// cl),
+	// bs.getShapeFunction(a, cl), c);
+	// } else {
+	// //matrixB =
+	// this.getAnalysisModel().getInternalVariablesOperator(this.getShape().getDerivedShapeFunction(a,
+	// natCoordsInGlobCoords, c, incidence),
+	// this.getShape().getSecondDerivedShapeFunction(a, c),
+	// this.getShape().getShapeFunction(a, natCoordsInGlobCoords, c, incidence),
+	// c);
+	//
+	// IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a,
+	// this);
+	// IMatrix d2 = this.getShape().getSecondDerivedShapeFunction(a, c);
+	// IMatrix n = ((EnrichedShape) this.getShape()).getShapeFunction(a, this);
+	//
+	// matrixB = ((GFemAnalysisModel)
+	// this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+	//
+	// //matrixB = ((GFemAnalysisModel)
+	// this.getAnalysisModel()).getInternalVariablesOperator(((EnrichedShape)
+	// this.getShape()).getDerivedShapeFunction(a, this.elm),
+	// this.getShape().getSecondDerivedShapeFunction(a, c), ((EnrichedShape)
+	// this.getShape()).getShapeFunction(a, this.elm), c);
+	// }
+	// matrixB =
+	// this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+	// return (matrixB.mul(t.mul(displ)));
+	// }
+
 	/**
 	 * Return the Internal Variables in a provided point.
 	 * 
@@ -227,24 +224,25 @@ public class GFemElement extends ParametricElement {
 	public IVector getPointInternalVariables(double[] a) {
 		IMatrix c = this.getCartesianNodalCoordsMatrix();
 		IVector displ = new IVector(this.getStateVariables());
-		
+
 		IMatrix t = new IMatrix(this.getNumberOfDegreesOfFreedom(), this.getNumberOfDegreesOfFreedom());
 		t.setIdentity();
-		
+
 		IMatrix matrixB;
 		IMatrix dG = ((EnrichedShape) this.getShape()).getDerivedShapeFunction(a, this);
 		IMatrix d2 = this.getShape().getSecondDerivedShapeFunction(a, c);
 		IMatrix n = ((EnrichedShape) this.getShape()).getShapeFunction(a, this);
-		matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);	
-	    matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
-		
+		matrixB = ((GFemAnalysisModel) this.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+		matrixB = this.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+
 		return (matrixB.mul(t.mul(displ)));
 	}
-	
+
 	/**
 	 * Return the Internal Variables in a provided point.
 	 * 
-	 * @param a The array containing the tree natural coordinates of the point (GlobalElement).
+	 * @param a The array containing the tree natural coordinates of the point
+	 *        (GlobalElement).
 	 * @param e ElementSon where parameter a can be found.
 	 * @return iv The IVector containing the internal variables in a provided
 	 *         point
@@ -252,69 +250,70 @@ public class GFemElement extends ParametricElement {
 	public IVector getPointInternalVariables(double[] a, Element e) {
 		IMatrix c = this.getCartesianNodalCoordsMatrix();
 		IVector displ = new IVector(this.getStateVariables());
-		
+
 		IMatrix t = new IMatrix(this.getNumberOfDegreesOfFreedom(), this.getNumberOfDegreesOfFreedom());
 		t.setIdentity();
-		
-		//a no elemento filho
-		//a em coord global
+
+		// a no elemento filho
+		// a em coord global
 		IMatrix cN = this.getLocalCartesianNodalCoordsMatrix();
 		Shape originalShape = ((EnrichedShape) this.getShape()).getOriginalShape();
 		IVector originalShapeFunction = originalShape.getShapeFunction(a, cN);
-		IVector locFatherInGlobal = new  IVector(cN.getNumCol());
+		IVector locFatherInGlobal = new IVector(cN.getNumCol());
 		locFatherInGlobal.mult(originalShapeFunction, cN);
-		
-		//--/--passndo a coordenada g do global para o local
+
+		// --/--passndo a coordenada g do global para o local
 		double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1))).getCoords();
-		//--/--
-		
+		// --/--
+
 		IMatrix matrixB;
 		IMatrix dG = ((EnrichedShape) e.getShape()).getDerivedShapeFunction(b, e);
 		IMatrix d2 = e.getShape().getSecondDerivedShapeFunction(b, c);
 		IMatrix n = ((EnrichedShape) e.getShape()).getShapeFunction(b, e);
-		matrixB = ((GFemAnalysisModel) e.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);	
-	    matrixB = e.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
-	    
+		matrixB = ((GFemAnalysisModel) e.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+		matrixB = e.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+
 		return (matrixB.mul(t.mul(displ)));
 	}
-	
+
 	/**
 	 * Return the Internal Variables in a provided point.
 	 * 
 	 * @param a The array containing the tree natural coordinates of the point.
 	 * @return iv The IVector containing the internal variables in a provided
 	 *         point
-	 * @throws Exception 
+	 * @param e element. 
+	 * @throws Exception e.
 	 */
 	public IVector getPointDualInternalVariables(double[] a, Element e) throws Exception {
 		IMatrix c = this.getCartesianNodalCoordsMatrix();
 		IVector displ = new IVector(this.getStateVariables());
-		
+
 		IMatrix t = new IMatrix(this.getNumberOfDegreesOfFreedom(), this.getNumberOfDegreesOfFreedom());
 		t.setIdentity();
-		
-		//a no elemento filho
-		//a em coord global
+
+		// a no elemento filho
+		// a em coord global
 		IMatrix cN = this.getLocalCartesianNodalCoordsMatrix();
 		Shape originalShape = ((EnrichedShape) this.getShape()).getOriginalShape();
 		IVector originalShapeFunction = originalShape.getShapeFunction(a, cN);
-		IVector locFatherInGlobal = new  IVector(cN.getNumCol());
+		IVector locFatherInGlobal = new IVector(cN.getNumCol());
 		locFatherInGlobal.mult(originalShapeFunction, cN);
-		
-		//--/--passndo a coordenada g do global para o local
+
+		// --/--passndo a coordenada g do global para o local
 		double[] b = e.getNaturalCoords(new IPoint3d(locFatherInGlobal.getElement(0), locFatherInGlobal.getElement(1))).getCoords();
-		//--/--
-		
+		// --/--
+
 		IMatrix matrixB;
 		IMatrix dG = ((EnrichedShape) e.getShape()).getDerivedShapeFunction(b, e);
 		IMatrix d2 = e.getShape().getSecondDerivedShapeFunction(b, c);
 		IMatrix n = ((EnrichedShape) e.getShape()).getShapeFunction(b, e);
-		matrixB = ((GFemAnalysisModel) e.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);	
-	    matrixB = e.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
-	    
-	    IVector strain = matrixB.mul(t.mul(displ));
-	    IVector dualVariable = e.getDegenerations().get(0).mountDualInternalVariableVector(strain);    
-	    
+		matrixB = ((GFemAnalysisModel) e.getAnalysisModel()).getInternalVariablesOperator(dG, d2, n, c);
+		matrixB = e.getDegenerations().get(0).internalVariableOperatorModifier(matrixB);
+
+		IVector strain = matrixB.mul(t.mul(displ));
+		IVector dualVariable = e.getDegenerations().get(0).mountDualInternalVariableVector(strain);
+
 		return dualVariable;
 	}
 
@@ -322,13 +321,15 @@ public class GFemElement extends ParametricElement {
 	 * Return the traction in a provided point.
 	 * 
 	 * @param a The array containing the tree natural coordinates of point.
-	 * @return sigma The IVector containing the dual internal variables in a provided point
+	 * @param directionVector direction.
+	 * @return sigma The IVector containing the dual internal variables in a
+	 *         provided point
 	 */
 	public IVector getPointTraction(double[] a, IVector directionVector) {
-		
+
 		IVector traction = new IVector(2);
-		
-		//dualInternalVariable
+
+		// dualInternalVariable
 		IVector dualVariable = new IVector(3);
 		try {
 			IVector strain = this.getPointInternalVariables(a);
@@ -336,22 +337,21 @@ public class GFemElement extends ParametricElement {
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
-		} //only for linear case
-		
-		//mounting stress tensor 
-		IMatrix stressTensor = new IMatrix(2, 2);
-		stressTensor.setElement(0, 0, dualVariable.getElement(0)); //sigmaxx
-		stressTensor.setElement(0, 1, dualVariable.getElement(2)); //tauxy
-		stressTensor.setElement(1, 0, dualVariable.getElement(2)); //tauxy
-		stressTensor.setElement(1, 1, dualVariable.getElement(1)); //sigmayy
+		} // only for linear case
 
-		//calculing traction vector
+		// mounting stress tensor
+		IMatrix stressTensor = new IMatrix(2, 2);
+		stressTensor.setElement(0, 0, dualVariable.getElement(0)); // sigmaxx
+		stressTensor.setElement(0, 1, dualVariable.getElement(2)); // tauxy
+		stressTensor.setElement(1, 0, dualVariable.getElement(2)); // tauxy
+		stressTensor.setElement(1, 1, dualVariable.getElement(1)); // sigmayy
+
+		// calculing traction vector
 		traction.mult(directionVector, stressTensor);
-		
-		return traction; 
+
+		return traction;
 	}
-	
-	
+
 	/**
 	 * Return the Stresses in a provided point.
 	 * 
@@ -363,13 +363,13 @@ public class GFemElement extends ParametricElement {
 	public IVector getPointDualInternalVariables(double[] a) throws Exception {
 		return this.getDegenerations().get(0).mountDualInternalVariableVector(this.getPointInternalVariables(a));
 	}
-	
+
 	/**
 	 * Return the IMatrix containing the Internal Variables in all element
 	 * nodes. This method places all Internal Variables at each node in one
-	 * column of output matrix. This method was modified from original because for
-	 * Gfem process is necessary add new parameters (incidence and naturalCoords in 
-	 * Global coords)
+	 * column of output matrix. This method was modified from original because
+	 * for Gfem process is necessary add new parameters (incidence and
+	 * naturalCoords in Global coords)
 	 * 
 	 * @return nodalInternalVar The Internal Variables in all element nodes.
 	 */
@@ -387,7 +387,7 @@ public class GFemElement extends ParametricElement {
 		}
 		return nodalInternalVar;
 	}
-	
+
 	/**
 	 * Return the IMatrix containing the Internal Variables in all element
 	 * nodes. This method places all Internal Variables at each node in one
@@ -410,15 +410,17 @@ public class GFemElement extends ParametricElement {
 		}
 		return nodalDualInternalVar;
 	}
-	
-	public void setParametricElm(Element elm){
+
+	/** {@inheritDoc} */
+	public void setParametricElm(Element elm) {
 		this.elm = ((ParametricElement) elm);
 	}
-	
-	public Element getParametricElm(){
+
+	/** {@inheritDoc} */
+	public Element getParametricElm() {
 		return this.elm;
 	}
-	
+
 	/**
 	 * Returns the label of this Element.
 	 * 
@@ -591,16 +593,16 @@ public class GFemElement extends ParametricElement {
 	 * Inits this element.
 	 */
 	public void init() {
-				
+
 		int[] integrationOrder = this.elm.getIntegrationOrder();
-		
-		//initializing integration order
+
+		// initializing integration order
 		this.initIntegrationOrder();
 
-		//creating correct number of degenerations
+		// creating correct number of degenerations
 		int dgNumber = integrationOrder[0];
 		if (integrationOrder[1] != 0) {
-			dgNumber = dgNumber * integrationOrder[1]; 
+			dgNumber = dgNumber * integrationOrder[1];
 		}
 		if (integrationOrder[2] != 0) {
 			dgNumber = dgNumber * integrationOrder[2];
@@ -608,7 +610,7 @@ public class GFemElement extends ParametricElement {
 		for (int i = 1; i < dgNumber; i++) {
 			this.addDegeneration(this.getDegenerations().get(0));
 		}
-		
+
 		this.elm.setIntegrationOrder(integrationOrder);
 
 		this.initDegenerations();
@@ -620,8 +622,8 @@ public class GFemElement extends ParametricElement {
 		this.setDOFLabels();
 		this.setElementGlobalIndexes();
 		this.setProblemDriver();
-		
-		//setting local elements
+
+		// setting local elements
 		ArrayList<Element> localElements = new ArrayList<Element>();
 		localElements.add(this);
 		this.setElementValues("LOCAL_ELEMENTS", localElements);
@@ -758,7 +760,7 @@ public class GFemElement extends ParametricElement {
 		}
 		return ndf;
 	}
-	
+
 	/**
 	 * Return the number of enriched degrees of freedom of this Element.
 	 * 
@@ -859,8 +861,8 @@ public class GFemElement extends ParametricElement {
 				oldDOFs = (StringPointValues) node.getNodeValues(Node.DOF_LABELS);
 				if (newDOFs.getSize() > oldDOFs.getSize()) {
 					this.getNode(i).init(newDOFs);
-				} else {//gfem
-					this.getNode(i).init(oldDOFs);//gfem
+				} else { // gfem
+					this.getNode(i).init(oldDOFs); // gfem
 				}
 			}
 			i++;
@@ -877,14 +879,15 @@ public class GFemElement extends ParametricElement {
 		return this.elm.getCartesianPointCoords(point);
 	}
 
-	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous){
+	/** {@inheritDoc} */
+	public IVector computeNonLocalVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		return this.elm.computeNonLocalVariables(e, am, mat, cv, previous);
 	}
-	
+
 	/**
 	 * Update the non local variable.
 	 */
-	public void updateNonLocalVariables(){
+	public void updateNonLocalVariables() {
 		this.elm.updateNonLocalVariables();
 	}
 
@@ -952,13 +955,14 @@ public class GFemElement extends ParametricElement {
 	 * 
 	 * @param dg The degeneration.
 	 * @param mplabel The material point label.
+	 * @param mp The material point label.
 	 * @return The IVector containing the InternalVariables in a provided
 	 *         material point of a degeneration.
 	 */
-	public IVector getMPInternalVariables(Degeneration dg, String mplabel, MaterialPoint mp ) {
+	public IVector getMPInternalVariables(Degeneration dg, String mplabel, MaterialPoint mp) {
 		return this.elm.getMPInternalVariables(dg, mplabel, mp);
 	}
-	
+
 	/**
 	 * Return the Internal Variables in a provided material point of a
 	 * degeneration.
@@ -985,17 +989,8 @@ public class GFemElement extends ParametricElement {
 	public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
 		return this.elm.getMPDualInternalVariables(dg, mplabel);
 	}
-	
-	/**
-	 * Return the Dual Internal Variables in a provided material point of a
-	 * degeneration.
-	 * 
-	 * @param dg The degeneration.
-	 * @param mpLabel The material point label.
-	 * @return sigma The IVector containing the DualInternalVariables in a
-	 *         provided material point of a degeneration.
-	 * @throws Exception An Exception can be thrown
-	 */
+
+	/** {@inheritDoc} */
 	public IVector getMPDualInternalVariables(Degeneration dg, String mpLabel, MaterialPoint mp) throws Exception {
 		return this.elm.getMPDualInternalVariables(dg, mpLabel, mp);
 	}
@@ -1059,17 +1054,6 @@ public class GFemElement extends ParametricElement {
 	}
 
 	/**
-	 * 
-	 * @param dV dv
-	 * @param v v
-	 * @param tol tol
-	 * @return convergence
-	 */
-	private boolean convergence(IVector dV, IVector v, double tol) {
-		return dV.norm() / v.norm() < tol;
-	}
-
-	/**
 	 * @return the problemDriver
 	 */
 	public ProblemDriver getProblemDriver() {
@@ -1088,12 +1072,14 @@ public class GFemElement extends ParametricElement {
 	 */
 	public void setProblemDriver() {
 		this.elm.setProblemDriver();
-//		Shape oldShape = this.getShape(); //store the old shape
-//		Shape newShape = new EnrichedShape(); //make the new shape (now the shape is enriched)
-//		newShape.setOriginalShape(oldShape); //store the old shape into the enrichedShape (will be important to construct the shapeFuction)
-//		this.elm.setShape(newShape); //now the shape is enriched too
+		// Shape oldShape = this.getShape(); //store the old shape
+		// Shape newShape = new EnrichedShape(); //make the new shape (now the
+		// shape is enriched)
+		// newShape.setOriginalShape(oldShape); //store the old shape into the
+		// enrichedShape (will be important to construct the shapeFuction)
+		// this.elm.setShape(newShape); //now the shape is enriched too
 	}
-	
+
 	/**
 	 * Tells the element that the non-linear analysis iteration has ended. Then,
 	 * the element makes what he is supposed to do (default: does nothing).<br>
@@ -1129,6 +1115,7 @@ public class GFemElement extends ParametricElement {
 	/**
 	 * Generates a list of the elements that combine with a given analysis
 	 * model.
+	 * 
 	 * @param am The given analysis model
 	 * @return An array with the elements that combine with the given analysis
 	 *         model
@@ -1147,6 +1134,7 @@ public class GFemElement extends ParametricElement {
 
 	/**
 	 * Creates a instance of Element according with its label.
+	 * 
 	 * @param s The string label of the Element to be created
 	 * @return A instance of Element according with its label
 	 */
@@ -1163,6 +1151,7 @@ public class GFemElement extends ParametricElement {
 
 	/**
 	 * Returns the local stiffness.
+	 * 
 	 * @return localStifness
 	 */
 	public IMatrix getLocalStiffness() {
@@ -1198,11 +1187,11 @@ public class GFemElement extends ParametricElement {
 	public void update() {
 		this.elm.update();
 	}
-	
+
 	/**
-	 * Inits the integration order of this element with the default integration order
-	 * informed by the shape. If another integration order was previously informed,
-	 * as to reduce it, this method does nothing.
+	 * Inits the integration order of this element with the default integration
+	 * order informed by the shape. If another integration order was previously
+	 * informed, as to reduce it, this method does nothing.
 	 */
 	private void initIntegrationOrder() {
 		int[] integrationOrder = this.elm.getIntegrationOrder();
@@ -1216,9 +1205,10 @@ public class GFemElement extends ParametricElement {
 			}
 		}
 	}
-	
+
 	/**
 	 * Gets the integration order of this element.
+	 * 
 	 * @return Returns the integration order of this element.
 	 */
 	public int[] getIntegrationOrder() {
@@ -1227,23 +1217,26 @@ public class GFemElement extends ParametricElement {
 
 	/**
 	 * Sets the integration order of this element.
+	 * 
 	 * @param io The IntegrationOrder to set.
 	 */
 	public void setIntegrationOrder(int[] io) {
 		this.elm.setIntegrationOrder(io);
-	}	
-	
+	}
+
 	/**
 	 * Geting penalty factor part from C Matrix.
+	 * 
 	 * @return penalty factor part from C Matrix
 	 * @throws Exception An Exception can be thrown
 	 */
 	public IMatrix getCpm() throws Exception {
 		return this.elm.getProblemDriver().getCpm(this);
 	}
-	
+
 	/**
 	 * Geting penalty factor part from C Matrix.
+	 * 
 	 * @return penalty factor part from C Matrix
 	 * @throws Exception An Exception can be thrown
 	 */
@@ -1252,31 +1245,42 @@ public class GFemElement extends ParametricElement {
 	}
 
 	/**
-	 * Geting penalty factor part from E (related with restraint, so Rpm) Matrix.
+	 * Geting penalty factor part from E (related with restraint, so Rpm)
+	 * Matrix.
+	 * 
 	 * @return penalty factor part from e matrix
 	 */
 	public IVector getRpm() {
 		return this.elm.getProblemDriver().getRpm(this);
 	}
-	
+
 	/**
-	 * Geting penalty factor part from E (related with restraint, so Rpm) Matrix.
+	 * Geting penalty factor part from E (related with restraint, so Rpm)
+	 * Matrix.
+	 * 
 	 * @return penalty factor part from e matrix
 	 */
 	public IVector getRpmCauchy() {
 		return this.elm.getProblemDriver().getRpmCauchy(this);
 	}
-	
+
+	/**
+	 * @return element.
+	 */
 	public ParametricElement getElm() {
 		return elm;
 	}
 
+	/**
+	 * @param elm element.
+	 */
 	public void setElm(ParametricElement elm) {
 		this.elm = elm;
 	}
-	
+
 	/**
-	 * Verify if the element contains some node with Global Local Enrichment. 
+	 * Verify if the element contains some node with Global Local Enrichment.
+	 * 
 	 * @return if exist some node with Global Local enrichment returns true
 	 */
 	public boolean isEnrichedAsGlobalLocal() {
@@ -1292,7 +1296,8 @@ public class GFemElement extends ParametricElement {
 	}
 
 	/**
-	 * Verify if the element contains some node with Global Local Enrichment. 
+	 * Verify if the element contains some node with Global Local Enrichment.
+	 * 
 	 * @return if exist some node with Global Local enrichment returns true
 	 */
 	public ArrayList<ElementNode> getNodesWithGLEnrichment() {
@@ -1306,22 +1311,28 @@ public class GFemElement extends ParametricElement {
 		}
 		return nodesEnriched;
 	}
-	
+
 	/**
 	 * Verifies if the element is in step 3 from Global Local Analysis.
+	 * 
 	 * @return true = element in step 3, false = element in step 1 or 2.
 	 */
 	public boolean isStep3() {
 		boolean answer = false;
-//		if ((this.elementValuesContainsKey("GLOBAL_ELEMENT")) && (((ArrayList<Element>) ((GFemElement) this.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS")).size() > 1)) {
-//			answer = true;
-//		}
-//		if ((this.elementValuesContainsKey("GLOBAL_ELEMENT"))) {
-//			if ((((ArrayList<Element>) ((GFemElement) this.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS")).size() > 1)) {
-//				answer = true;
-//			}
-//		}
-		if ((this.elementValuesContainsKey("GLOBAL_ELEMENT"))) {		
+		// if ((this.elementValuesContainsKey("GLOBAL_ELEMENT")) &&
+		// (((ArrayList<Element>) ((GFemElement)
+		// this.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS")).size()
+		// > 1)) {
+		// answer = true;
+		// }
+		// if ((this.elementValuesContainsKey("GLOBAL_ELEMENT"))) {
+		// if ((((ArrayList<Element>) ((GFemElement)
+		// this.getElementValues("GLOBAL_ELEMENT")).getElementValues("LOCAL_ELEMENTS")).size()
+		// > 1)) {
+		// answer = true;
+		// }
+		// }
+		if ((this.elementValuesContainsKey("GLOBAL_ELEMENT"))) {
 			if (((GFemElement) this.getElementValues("GLOBAL_ELEMENT")).elementValuesContainsKey("STEP_GL")) {
 				int step = ((Integer) ((GFemElement) this.getElementValues("GLOBAL_ELEMENT")).getElementValues("STEP_GL"));
 				if (step == 3) {
@@ -1329,238 +1340,286 @@ public class GFemElement extends ParametricElement {
 				}
 			}
 		}
-		return answer;	
+		return answer;
 	}
-	
-//	/** 
-//	 * MODIFICADO PARA GLOBAL LOCAL
-//	 **/
-//	public IMatrix getShapeFunction(double[] g) {
-//			
-//		ArrayList<Double> newShapeFunctionX = new ArrayList<Double>();
-//		ArrayList<Double> newShapeFunctionY = new ArrayList<Double>();
-//		ArrayList<Double> newShapeFunctionZ = new ArrayList<Double>();
-//		ArrayList<EnrichmentType> enrichmentArray = new ArrayList<EnrichmentType>();
-//		
-//		int problemDimension;
-//		
-//		//verifica se o j� est� na fase 3 - se tiver o elemento e agora � o elemento global - para verificar se j� est� na fase 3 verifica se o elemento pai j� tem setado mais de um elemento filho
-//		if (this.isStep3()) {
-//			GFemElement elementFather = ((GFemElement) this.getElementValues("GLOBAL_ELEMENT"));
-//			Element e = elementFather;	
-//			IMatrix cN = this.getLocalCartesianNodalCoordsMatrix();
-//			IVector originalShapeFunction = ((EnrichedShape)e.getShape()).getOriginalShape().getShapeFunction(g, cN);
-//			IVector nCgC = e.getCartesianPointCoords(g);
-//			
-//			nCgC = this.getCartesianPointCoords(g);
-//			
-//			problemDimension = cN.getNumCol();
-//			
-//			ArrayList<ElementNode> incidence = e.getIncidence(); 
-//			
-//			//loop all nodes and store each multiplier and multiply by PU
-//			int numberOfNodes = incidence.size();
-//			for (int contNode = 0; contNode < numberOfNodes; contNode++) { //loop in number of nodes --> contNode=currentNode
-//				
-//				// 1 - Armazena a parti��o da unidade do n� que est� sendo analizado
-//				if (problemDimension == 1) {
-//					newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
-//				}
-//				if (problemDimension == 2) {
-//					newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
-//					newShapeFunctionY.add(originalShapeFunction.getElement(contNode));
-//				}
-//				if (problemDimension == 3) {
-//					newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
-//					newShapeFunctionY.add(originalShapeFunction.getElement(contNode));
-//					newShapeFunctionZ.add(originalShapeFunction.getElement(contNode));
-//				}
-//				//
-//				
-//				// 2 - Pega todos os tipos de enriquecimento que est�o associados ao n� em quest�o
-//				enrichmentArray = incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE"); //storing the enrichment matrix
-//				int numberOfEnrichmentTypes = enrichmentArray.size();
-//				//
-//				
-//				// 3 - Cria o total multipliers que vai aglutinar todos os multiplicadores parciais (relacionado aos tipos de enriquecimento)
-//				ArrayList<ArrayList<Double>> nodalTotalMultipliers = new ArrayList<ArrayList<Double>>();
-//				//
-//				
-//				// 4 - Percorre cada n� e soma os multiplicadores parciais aos totais
-//				for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes; contEnrich++) { //loop in types of enrichment
-//					
-//					// 4.1 - Pega os multiplicadores parciais associados ao n�
-//					ArrayList<ArrayList<Double>> nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
-//					//
-//				
-//					// 4.2 - Aglutina os multiplicadores parciais aos totais
-//					if (enrichmentArray.get(contEnrich) instanceof GlobalLocalEnrichment) {
-//						//multipliers.add(indexMult, enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, null, elementSon)); //para o caso do enriquecimento do tipo global local - s� essas informa��es � que precisam ser do elemento filho
-//					} else {
-//						if(problemDimension == 1){
-//							nodalTotalMultipliers.add(0, nodalParcialMultipliers.get(0));
-//						}
-//						if(problemDimension == 2){
-//							nodalTotalMultipliers.add(0, nodalParcialMultipliers.get(0));
-//							nodalTotalMultipliers.add(1, nodalParcialMultipliers.get(1));
-//						}
-//						if(problemDimension == 3){
-//							nodalTotalMultipliers.add(0, nodalParcialMultipliers.get(0));
-//							nodalTotalMultipliers.add(1, nodalParcialMultipliers.get(1));
-//							nodalTotalMultipliers.add(2, nodalParcialMultipliers.get(2));
-//						}
-//					}
-//					//	
-//				}
-//				//
-//				
-//				// 5 - Multiplica a parti��o da unidade pelos multiplicadores		
-//				if(problemDimension == 1){
-//					for (int countMultiplier = 0; countMultiplier < nodalTotalMultipliers.get(0).size(); countMultiplier++) {
-//						double newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(0).get(countMultiplier);
-//						newShapeFunctionX.add(newValue);
-//					}
-//				}
-//				if(problemDimension == 2){
-//					for (int countMultiplier = 0; countMultiplier < nodalTotalMultipliers.get(0).size(); countMultiplier++) {
-//						double newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(0).get(countMultiplier);
-//						newShapeFunctionX.add(newValue);
-//						newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(1).get(countMultiplier);
-//						newShapeFunctionY.add(newValue);
-//					}
-//				}
-//				if(problemDimension == 3){
-//					for (int countMultiplier = 0; countMultiplier < nodalTotalMultipliers.get(0).size(); countMultiplier++) {
-//						double newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(0).get(countMultiplier);
-//						newShapeFunctionX.add(newValue);
-//						newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(1).get(countMultiplier);
-//						newShapeFunctionY.add(newValue);
-//						newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(2).get(countMultiplier);
-//						newShapeFunctionZ.add(newValue);
-//					}
-//				}
-//				//
-//			}	
-//		} else{
-//			IMatrix cN = this.getLocalCartesianNodalCoordsMatrix();
-//			IVector originalShapeFunction = ((EnrichedShape)this.getShape()).getOriginalShape().getShapeFunction(g, cN);
-//			IVector nCgC = this.getCartesianPointCoords(g);
-//			
-//			nCgC = this.getCartesianPointCoords(g);
-//			
-//			ArrayList<ElementNode> incidence = this.getIncidence(); 
-//				
-//			problemDimension = cN.getNumCol();
-//			
-//			//loop all nodes and store each multiplier and multiply by PU
-//			int numberOfNodes = incidence.size();
-//			for (int contNode = 0; contNode < numberOfNodes; contNode++) { //loop in number of nodes --> contNode=currentNode
-//				
-//				// 1 - Armazena a parti��o da unidade do n� que est� sendo analizado
-//				if (problemDimension == 1) {
-//					newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
-//				}
-//				if (problemDimension == 2) {
-//					newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
-//					newShapeFunctionY.add(originalShapeFunction.getElement(contNode));
-//				}
-//				if (problemDimension == 3) {
-//					newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
-//					newShapeFunctionY.add(originalShapeFunction.getElement(contNode));
-//					newShapeFunctionZ.add(originalShapeFunction.getElement(contNode));
-//				}
-//				//
-//				
-//				// 2 - Pega todos os tipos de enriquecimento que est�o associados ao n� em quest�o
-//				enrichmentArray = incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE"); //storing the enrichment matrix
-//				int numberOfEnrichmentTypes = enrichmentArray.size();
-//				//
-//				
-//				// 3 - Cria o total multipliers que vai aglutinar todos os multiplicadores parciais (relacionado aos tipos de enriquecimento)
-//				ArrayList<ArrayList<Double>> nodalTotalMultipliers = new ArrayList<ArrayList<Double>>();
-//				//
-//				
-//				// 4 - Percorre cada n� e soma os multiplicadores parciais aos totais
-//				for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes; contEnrich++) { //loop in types of enrichment
-//					
-//					// 4.1 - Pega os multiplicadores parciais associados ao n�
-//					ArrayList<ArrayList<Double>> nodalParcialMultipliers = enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, incidence.get(contNode));
-//					//
-//				
-//					// 4.2 - Aglutina os multiplicadores parciais aos totais
-//					if (enrichmentArray.get(contEnrich) instanceof GlobalLocalEnrichment) {
-//						//multipliers.add(indexMult, enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, null, elementSon)); //para o caso do enriquecimento do tipo global local - s� essas informa��es � que precisam ser do elemento filho
-//					} else {
-//						if(problemDimension == 1){
-//							nodalTotalMultipliers.add(0, nodalParcialMultipliers.get(0));
-//						}
-//						if(problemDimension == 2){
-//							nodalTotalMultipliers.add(0, nodalParcialMultipliers.get(0));
-//							nodalTotalMultipliers.add(1, nodalParcialMultipliers.get(1));
-//						}
-//						if(problemDimension == 3){
-//							nodalTotalMultipliers.add(0, nodalParcialMultipliers.get(0));
-//							nodalTotalMultipliers.add(1, nodalParcialMultipliers.get(1));
-//							nodalTotalMultipliers.add(2, nodalParcialMultipliers.get(2));
-//						}
-//					}
-//					//	
-//				}
-//				//
-//				
-//				// 5 - Multiplica a parti��o da unidade pelos multiplicadores		
-//				if(problemDimension == 1){
-//					for (int countMultiplier = 0; countMultiplier < nodalTotalMultipliers.get(0).size(); countMultiplier++) {
-//						double newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(0).get(countMultiplier);
-//						newShapeFunctionX.add(newValue);
-//					}
-//				}
-//				if(problemDimension == 2){
-//					for (int countMultiplier = 0; countMultiplier < nodalTotalMultipliers.get(0).size(); countMultiplier++) {
-//						double newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(0).get(countMultiplier);
-//						newShapeFunctionX.add(newValue);
-//						newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(1).get(countMultiplier);
-//						newShapeFunctionY.add(newValue);
-//					}
-//				}
-//				if(problemDimension == 3){
-//					for (int countMultiplier = 0; countMultiplier < nodalTotalMultipliers.get(0).size(); countMultiplier++) {
-//						double newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(0).get(countMultiplier);
-//						newShapeFunctionX.add(newValue);
-//						newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(1).get(countMultiplier);
-//						newShapeFunctionY.add(newValue);
-//						newValue = originalShapeFunction.getElement(contNode) * nodalTotalMultipliers.get(2).get(countMultiplier);
-//						newShapeFunctionZ.add(newValue);
-//					}
-//				}
-//				//
-//			}	
-//		}
-//		
-//		//Mudando de ArrayList para Matrix
-//		IMatrix n = new IMatrix(problemDimension, newShapeFunctionX.size());
-//		
-//		if(problemDimension == 1){
-//			for(int i=0; i<newShapeFunctionX.size(); i++){
-//				n.setElement(0, i, newShapeFunctionX.get(i));
-//			}
-//		}
-//		if(problemDimension == 2){
-//			for(int i=0; i<newShapeFunctionX.size(); i++){
-//				n.setElement(0, i, newShapeFunctionX.get(i));
-//				n.setElement(1, i, newShapeFunctionY.get(i));
-//			}
-//		}
-//		if(problemDimension == 3){
-//			for(int i=0; i<newShapeFunctionX.size(); i++){
-//				n.setElement(0, i, newShapeFunctionX.get(i));
-//				n.setElement(1, i, newShapeFunctionY.get(i));
-//				n.setElement(2, i, newShapeFunctionZ.get(i));
-//			}
-//		}
-//		
-//		return n;	
-//	}
-	
-}
 
+	// /**
+	// * MODIFICADO PARA GLOBAL LOCAL
+	// **/
+	// public IMatrix getShapeFunction(double[] g) {
+	//
+	// ArrayList<Double> newShapeFunctionX = new ArrayList<Double>();
+	// ArrayList<Double> newShapeFunctionY = new ArrayList<Double>();
+	// ArrayList<Double> newShapeFunctionZ = new ArrayList<Double>();
+	// ArrayList<EnrichmentType> enrichmentArray = new
+	// ArrayList<EnrichmentType>();
+	//
+	// int problemDimension;
+	//
+	// //verifica se o j� est� na fase 3 - se tiver o elemento e agora � o
+	// elemento global - para verificar se j� est� na fase 3 verifica se o
+	// elemento pai j� tem setado mais de um elemento filho
+	// if (this.isStep3()) {
+	// GFemElement elementFather = ((GFemElement)
+	// this.getElementValues("GLOBAL_ELEMENT"));
+	// Element e = elementFather;
+	// IMatrix cN = this.getLocalCartesianNodalCoordsMatrix();
+	// IVector originalShapeFunction =
+	// ((EnrichedShape)e.getShape()).getOriginalShape().getShapeFunction(g, cN);
+	// IVector nCgC = e.getCartesianPointCoords(g);
+	//
+	// nCgC = this.getCartesianPointCoords(g);
+	//
+	// problemDimension = cN.getNumCol();
+	//
+	// ArrayList<ElementNode> incidence = e.getIncidence();
+	//
+	// //loop all nodes and store each multiplier and multiply by PU
+	// int numberOfNodes = incidence.size();
+	// for (int contNode = 0; contNode < numberOfNodes; contNode++) { //loop in
+	// number of nodes --> contNode=currentNode
+	//
+	// // 1 - Armazena a parti��o da unidade do n� que est� sendo analizado
+	// if (problemDimension == 1) {
+	// newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
+	// }
+	// if (problemDimension == 2) {
+	// newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
+	// newShapeFunctionY.add(originalShapeFunction.getElement(contNode));
+	// }
+	// if (problemDimension == 3) {
+	// newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
+	// newShapeFunctionY.add(originalShapeFunction.getElement(contNode));
+	// newShapeFunctionZ.add(originalShapeFunction.getElement(contNode));
+	// }
+	// //
+	//
+	// // 2 - Pega todos os tipos de enriquecimento que est�o associados ao n�
+	// em quest�o
+	// enrichmentArray =
+	// incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE");
+	// //storing the enrichment matrix
+	// int numberOfEnrichmentTypes = enrichmentArray.size();
+	// //
+	//
+	// // 3 - Cria o total multipliers que vai aglutinar todos os
+	// multiplicadores parciais (relacionado aos tipos de enriquecimento)
+	// ArrayList<ArrayList<Double>> nodalTotalMultipliers = new
+	// ArrayList<ArrayList<Double>>();
+	// //
+	//
+	// // 4 - Percorre cada n� e soma os multiplicadores parciais aos totais
+	// for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes;
+	// contEnrich++) { //loop in types of enrichment
+	//
+	// // 4.1 - Pega os multiplicadores parciais associados ao n�
+	// ArrayList<ArrayList<Double>> nodalParcialMultipliers =
+	// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
+	// incidence.get(contNode));
+	// //
+	//
+	// // 4.2 - Aglutina os multiplicadores parciais aos totais
+	// if (enrichmentArray.get(contEnrich) instanceof GlobalLocalEnrichment) {
+	// //multipliers.add(indexMult,
+	// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, null,
+	// elementSon)); //para o caso do enriquecimento do tipo global local - s�
+	// essas informa��es � que precisam ser do elemento filho
+	// } else {
+	// if(problemDimension == 1){
+	// nodalTotalMultipliers.add(0, nodalParcialMultipliers.get(0));
+	// }
+	// if(problemDimension == 2){
+	// nodalTotalMultipliers.add(0, nodalParcialMultipliers.get(0));
+	// nodalTotalMultipliers.add(1, nodalParcialMultipliers.get(1));
+	// }
+	// if(problemDimension == 3){
+	// nodalTotalMultipliers.add(0, nodalParcialMultipliers.get(0));
+	// nodalTotalMultipliers.add(1, nodalParcialMultipliers.get(1));
+	// nodalTotalMultipliers.add(2, nodalParcialMultipliers.get(2));
+	// }
+	// }
+	// //
+	// }
+	// //
+	//
+	// // 5 - Multiplica a parti��o da unidade pelos multiplicadores
+	// if(problemDimension == 1){
+	// for (int countMultiplier = 0; countMultiplier <
+	// nodalTotalMultipliers.get(0).size(); countMultiplier++) {
+	// double newValue = originalShapeFunction.getElement(contNode) *
+	// nodalTotalMultipliers.get(0).get(countMultiplier);
+	// newShapeFunctionX.add(newValue);
+	// }
+	// }
+	// if(problemDimension == 2){
+	// for (int countMultiplier = 0; countMultiplier <
+	// nodalTotalMultipliers.get(0).size(); countMultiplier++) {
+	// double newValue = originalShapeFunction.getElement(contNode) *
+	// nodalTotalMultipliers.get(0).get(countMultiplier);
+	// newShapeFunctionX.add(newValue);
+	// newValue = originalShapeFunction.getElement(contNode) *
+	// nodalTotalMultipliers.get(1).get(countMultiplier);
+	// newShapeFunctionY.add(newValue);
+	// }
+	// }
+	// if(problemDimension == 3){
+	// for (int countMultiplier = 0; countMultiplier <
+	// nodalTotalMultipliers.get(0).size(); countMultiplier++) {
+	// double newValue = originalShapeFunction.getElement(contNode) *
+	// nodalTotalMultipliers.get(0).get(countMultiplier);
+	// newShapeFunctionX.add(newValue);
+	// newValue = originalShapeFunction.getElement(contNode) *
+	// nodalTotalMultipliers.get(1).get(countMultiplier);
+	// newShapeFunctionY.add(newValue);
+	// newValue = originalShapeFunction.getElement(contNode) *
+	// nodalTotalMultipliers.get(2).get(countMultiplier);
+	// newShapeFunctionZ.add(newValue);
+	// }
+	// }
+	// //
+	// }
+	// } else{
+	// IMatrix cN = this.getLocalCartesianNodalCoordsMatrix();
+	// IVector originalShapeFunction =
+	// ((EnrichedShape)this.getShape()).getOriginalShape().getShapeFunction(g,
+	// cN);
+	// IVector nCgC = this.getCartesianPointCoords(g);
+	//
+	// nCgC = this.getCartesianPointCoords(g);
+	//
+	// ArrayList<ElementNode> incidence = this.getIncidence();
+	//
+	// problemDimension = cN.getNumCol();
+	//
+	// //loop all nodes and store each multiplier and multiply by PU
+	// int numberOfNodes = incidence.size();
+	// for (int contNode = 0; contNode < numberOfNodes; contNode++) { //loop in
+	// number of nodes --> contNode=currentNode
+	//
+	// // 1 - Armazena a parti��o da unidade do n� que est� sendo analizado
+	// if (problemDimension == 1) {
+	// newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
+	// }
+	// if (problemDimension == 2) {
+	// newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
+	// newShapeFunctionY.add(originalShapeFunction.getElement(contNode));
+	// }
+	// if (problemDimension == 3) {
+	// newShapeFunctionX.add(originalShapeFunction.getElement(contNode));
+	// newShapeFunctionY.add(originalShapeFunction.getElement(contNode));
+	// newShapeFunctionZ.add(originalShapeFunction.getElement(contNode));
+	// }
+	// //
+	//
+	// // 2 - Pega todos os tipos de enriquecimento que est�o associados ao n�
+	// em quest�o
+	// enrichmentArray =
+	// incidence.get(contNode).getNode().getArrayNodeValues("ENRICHMENT_TYPE");
+	// //storing the enrichment matrix
+	// int numberOfEnrichmentTypes = enrichmentArray.size();
+	// //
+	//
+	// // 3 - Cria o total multipliers que vai aglutinar todos os
+	// multiplicadores parciais (relacionado aos tipos de enriquecimento)
+	// ArrayList<ArrayList<Double>> nodalTotalMultipliers = new
+	// ArrayList<ArrayList<Double>>();
+	// //
+	//
+	// // 4 - Percorre cada n� e soma os multiplicadores parciais aos totais
+	// for (int contEnrich = 0; contEnrich < numberOfEnrichmentTypes;
+	// contEnrich++) { //loop in types of enrichment
+	//
+	// // 4.1 - Pega os multiplicadores parciais associados ao n�
+	// ArrayList<ArrayList<Double>> nodalParcialMultipliers =
+	// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC,
+	// incidence.get(contNode));
+	// //
+	//
+	// // 4.2 - Aglutina os multiplicadores parciais aos totais
+	// if (enrichmentArray.get(contEnrich) instanceof GlobalLocalEnrichment) {
+	// //multipliers.add(indexMult,
+	// enrichmentArray.get(contEnrich).getEnrichmentMultipliers(nCgC, null,
+	// elementSon)); //para o caso do enriquecimento do tipo global local - s�
+	// essas informa��es � que precisam ser do elemento filho
+	// } else {
+	// if(problemDimension == 1){
+	// nodalTotalMultipliers.add(0, nodalParcialMultipliers.get(0));
+	// }
+	// if(problemDimension == 2){
+	// nodalTotalMultipliers.add(0, nodalParcialMultipliers.get(0));
+	// nodalTotalMultipliers.add(1, nodalParcialMultipliers.get(1));
+	// }
+	// if(problemDimension == 3){
+	// nodalTotalMultipliers.add(0, nodalParcialMultipliers.get(0));
+	// nodalTotalMultipliers.add(1, nodalParcialMultipliers.get(1));
+	// nodalTotalMultipliers.add(2, nodalParcialMultipliers.get(2));
+	// }
+	// }
+	// //
+	// }
+	// //
+	//
+	// // 5 - Multiplica a parti��o da unidade pelos multiplicadores
+	// if(problemDimension == 1){
+	// for (int countMultiplier = 0; countMultiplier <
+	// nodalTotalMultipliers.get(0).size(); countMultiplier++) {
+	// double newValue = originalShapeFunction.getElement(contNode) *
+	// nodalTotalMultipliers.get(0).get(countMultiplier);
+	// newShapeFunctionX.add(newValue);
+	// }
+	// }
+	// if(problemDimension == 2){
+	// for (int countMultiplier = 0; countMultiplier <
+	// nodalTotalMultipliers.get(0).size(); countMultiplier++) {
+	// double newValue = originalShapeFunction.getElement(contNode) *
+	// nodalTotalMultipliers.get(0).get(countMultiplier);
+	// newShapeFunctionX.add(newValue);
+	// newValue = originalShapeFunction.getElement(contNode) *
+	// nodalTotalMultipliers.get(1).get(countMultiplier);
+	// newShapeFunctionY.add(newValue);
+	// }
+	// }
+	// if(problemDimension == 3){
+	// for (int countMultiplier = 0; countMultiplier <
+	// nodalTotalMultipliers.get(0).size(); countMultiplier++) {
+	// double newValue = originalShapeFunction.getElement(contNode) *
+	// nodalTotalMultipliers.get(0).get(countMultiplier);
+	// newShapeFunctionX.add(newValue);
+	// newValue = originalShapeFunction.getElement(contNode) *
+	// nodalTotalMultipliers.get(1).get(countMultiplier);
+	// newShapeFunctionY.add(newValue);
+	// newValue = originalShapeFunction.getElement(contNode) *
+	// nodalTotalMultipliers.get(2).get(countMultiplier);
+	// newShapeFunctionZ.add(newValue);
+	// }
+	// }
+	// //
+	// }
+	// }
+	//
+	// //Mudando de ArrayList para Matrix
+	// IMatrix n = new IMatrix(problemDimension, newShapeFunctionX.size());
+	//
+	// if(problemDimension == 1){
+	// for(int i=0; i<newShapeFunctionX.size(); i++){
+	// n.setElement(0, i, newShapeFunctionX.get(i));
+	// }
+	// }
+	// if(problemDimension == 2){
+	// for(int i=0; i<newShapeFunctionX.size(); i++){
+	// n.setElement(0, i, newShapeFunctionX.get(i));
+	// n.setElement(1, i, newShapeFunctionY.get(i));
+	// }
+	// }
+	// if(problemDimension == 3){
+	// for(int i=0; i<newShapeFunctionX.size(); i++){
+	// n.setElement(0, i, newShapeFunctionX.get(i));
+	// n.setElement(1, i, newShapeFunctionY.get(i));
+	// n.setElement(2, i, newShapeFunctionZ.get(i));
+	// }
+	// }
+	//
+	// return n;
+	// }
+
+}

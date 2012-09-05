@@ -66,8 +66,6 @@ public class BilinearToSerenT extends Bilinear {
 	private void mapNodes() {
 		int nPointsElementSide = this.getNPointsPerElement() / 3 + 1;
 
-		int lastNode = 0;
-
 		RegionBilinear rgBilinear = (RegionBilinear) this.getRegion();
 
 		ArrayList<IPoint3d> pointsB1 = rgBilinear.getBoundary1().getPoints();
@@ -110,7 +108,6 @@ public class BilinearToSerenT extends Bilinear {
 			for (int j = 0; j < nPoints1; j++) {
 				if (i % (nPointsElementSide - 1) == 0 || j % (nPointsElementSide - 1) == 0 || j % (nPointsElementSide - 1) == (i % (nPointsElementSide - 1))) {
 					cj = nPoints1 - (j + 1);
-					lastNode++;
 					double u = (double) j / (nPoints1 - 1);
 					a = (1.0 - v) * curve1[j].getX() + v * curve3[cj].getX() + (1.0 - u) * curve4[ci].getX() + u * curve2[i].getX() - (1.0 - u) * (1.0 - v) * curve1[0].getX() - u * (1.0 - v)
 							* curve1[nPoints1 - 1].getX() - (1.0 - u) * v * curve3[nPoints1 - 1].getX() - u * v * curve3[0].getX();
@@ -136,7 +133,6 @@ public class BilinearToSerenT extends Bilinear {
 		int nPointsElementSide = (this.getNPointsPerElement() / 3) + 1;
 		int nElements1 = (nPoints1 - 1) / (nPointsElementSide - 1);
 		int nElements2 = (nPoints2 - 1) / (nPointsElementSide - 1);
-		int element = 0;
 		double xx, yy, xx1, yy1, xx2, yy2;
 
 		IPoint3d[] corner = new IPoint3d[4];
@@ -154,7 +150,6 @@ public class BilinearToSerenT extends Bilinear {
 				// algoritimo para gerar o contorno do elemento no sentido
 				// anti-horario
 				if ((distance1 / distance2) < 1.01) {
-					element++;
 					no = -1;
 					// algoritimo para gerar elemento no sentido anti-horario
 					// lado inferior
@@ -182,7 +177,6 @@ public class BilinearToSerenT extends Bilinear {
 					MapElement mapElem = new MapElement(conec, conec, 'T', 'S');
 					this.getMapElements().add(mapElem);
 
-					element++;
 					no = -1;
 					// vertice inferior direito
 					no++;
@@ -218,7 +212,6 @@ public class BilinearToSerenT extends Bilinear {
 					this.getMapElements().add(mapElem);
 
 				} else {
-					element++;
 					no = -1;
 					// algoritimo para gerar elemento no sentido anti-horario
 					// lado superior
@@ -246,7 +239,6 @@ public class BilinearToSerenT extends Bilinear {
 					MapElement mapElem = new MapElement(conec, conec, 'T', 'S');
 					this.getMapElements().add(mapElem);
 
-					element++;
 					no = -1;
 					// lado inferior
 					for (int k = 1; k <= nPointsElementSide; k++) {

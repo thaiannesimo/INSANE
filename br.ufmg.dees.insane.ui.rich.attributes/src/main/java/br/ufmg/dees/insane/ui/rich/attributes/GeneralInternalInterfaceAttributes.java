@@ -133,7 +133,6 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private static DecimalField	dcfAngIncr				= new DecimalField();
 	
 	private ArrayList<HalfEdgeDataStructure> halfEdgeModelList;
-	private HalfEdgeDataStructure model;
 	private GeneralInternalInterfaceAttributes intFrame = this;
 
 	//private Command			cmdInformation			= new NotImplementedCommand(this);
@@ -451,8 +450,6 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private static CmdButton 	btnHideSelected     		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
 	private String[] stepLabels;
 	
-// *****************************************************************************
-
 	/**
 	 * The constructor method. <br>
 	 * Calls the setInitialInterface() method throwing an exception.
@@ -466,25 +463,11 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	}
 	
 	/**
-	 * @return the steps labels.
-	 */
-//	public String[] getStepsLabels() {
-//		String[] labels = new String[this.femModel.getModelList().size()];
-//		for (int i = 0; i < labels.length; i++) {
-//			labels[i] = this.femModel.getModelList().get(i).getLabel();
-//		}
-//		return labels;
-//	}
-	
-	
-	/**
 	 * @return the internal interface label's.
 	 */
 	public String getLabel() {
 		return "InternalInterfaceAttributes";
 	}
-	
-// ****************************************************************************
 
 	/**
 	 * Initializes the internal frame.
@@ -494,10 +477,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		this.validate();
 		this.getContentPane().add(this.getDrawArea(), BorderLayout.CENTER);
 		this.setFonts();
-//		this.setInitialInterface();
 	}
-
-// ****************************************************************************
 
 	/** Sets the initial Interface. */
 	public void setInitialInterface() {
@@ -594,7 +574,6 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 //		}
 		this.halfEdgeModelList  = new ArrayList<HalfEdgeDataStructure>(); 
 		this.halfEdgeModelList.add(model);
-		this.model = model;
 		
 		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setModel(model);
 		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setVertices(model.getVertices());
@@ -647,8 +626,9 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 //		this.stepLabels = getStepsLabels();
 	}
 	
-// ****************************************************************************
-	
+	/**
+	 * sets Defaults.
+	 */
 	public void setDefault() {
 		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
 		
@@ -668,35 +648,6 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		
 		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getMaterialsVisualizable().setIsOn(false);
 	}
-	
-// ****************************************************************************
-
-	/**
-	 * Sets the Mesh Model to this Internal Interface.
-	 * @param dataStructure the half-edge data structure
-	 */
-//	public void setModel(HalfEdgeDataStructure dataStructure) {
-//		((AttributesController)((AttributesView) this.view).getControllerJOGL()).setModel(dataStructure);
-//		
-//		((IViewJOGL) this.view).getControllerJOGL().init();
-//		Rectangle2D.Double limits = ((IViewJOGL) this.view).getControllerJOGL().findMinMax();
-//		double w = Math.abs(limits.width - limits.x);
-//		double h = Math.abs(limits.height - limits.y);
-//		double d = 0.0;
-//		if (w >= h) {
-//			d = w;
-//		} else {
-//			d = h;
-//		}
-//
-//		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 40.0);
-//		
-//		((AttributesView) this.view).getControllerJOGL().init();
-//		((AttributesView) this.view).getControllerJOGL().compose();
-//		((AttributesView) this.view).getDrawingAreaJOGL().display();
-//	}
-
-// ****************************************************************************
 
 	/**
 	 * Gets the Geometric Model.
@@ -2379,6 +2330,20 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	public void internalFrameOpened(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 		
+	}
+
+	/**
+	 * @return labels.
+	 */
+	public String[] getStepLabels() {
+		return stepLabels;
+	}
+
+	/**
+	 * @param stepLabels labels.
+	 */
+	public void setStepLabels(String[] stepLabels) {
+		this.stepLabels = stepLabels;
 	}
 
 // ****************************************************************************

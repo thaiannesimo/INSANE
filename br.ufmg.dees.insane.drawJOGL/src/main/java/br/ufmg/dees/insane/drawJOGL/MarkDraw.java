@@ -90,6 +90,9 @@ public class MarkDraw extends Draw {
 	 * @param point the point.
 	 * @param view the view.
 	 * @param represents the represents.
+	 * @param scaleX double
+	 * @param scaleY double
+	 * @param type byte
 	 */
 	public MarkDraw(IPoint3d point, double scaleX, double scaleY, byte type, IViewJOGL view, Object represents) {
 		this.point = point;
@@ -292,6 +295,86 @@ public class MarkDraw extends Draw {
 	 */
 	public void setPoint(IPoint3d point) {
 		this.point = point;
+	}
+
+	/** {@inheritDoc} */
+	public boolean isSelected() {
+		return isSelected;
+	}
+
+	/** {@inheritDoc} */
+	public void setSelected(boolean isSelected) {
+		this.isSelected = isSelected;
+	}
+
+	/** {@inheritDoc} */
+	public String getLabel() {
+		return label;
+	}
+
+	/** {@inheritDoc} */
+	public void setLabel(String label) {
+		this.label = label;
+	}
+
+	/** {@inheritDoc} */
+	public byte getLabelPlace() {
+		return labelPlace;
+	}
+
+	/** {@inheritDoc} */
+	public void setLabelPlace(byte labelPlace) {
+		this.labelPlace = labelPlace;
+	}
+
+	/** {@inheritDoc} */
+	public int getFontSize() {
+		return fontSize;
+	}
+
+	/** {@inheritDoc} */
+	public void setFontSize(int fontSize) {
+		this.fontSize = fontSize;
+	}
+
+	/** {@inheritDoc} */
+	public String getFont() {
+		return font;
+	}
+
+	/** {@inheritDoc} */
+	public void setFont(String font) {
+		this.font = font;
+	}
+
+	/** {@inheritDoc} */
+	public Color getLabelColor() {
+		return labelColor;
+	}
+
+	/** {@inheritDoc} */
+	public void setLabelColor(Color labelColor) {
+		this.labelColor = labelColor;
+	}
+
+	/** {@inheritDoc} */
+	public Color getMarkColor() {
+		return markColor;
+	}
+
+	/** {@inheritDoc} */
+	public void setMarkColor(Color markColor) {
+		this.markColor = markColor;
+	}
+
+	/** {@inheritDoc} */
+	public boolean isLabelOn() {
+		return labelOn;
+	}
+
+	/** {@inheritDoc} */
+	public void setLabelOn(boolean labelOn) {
+		this.labelOn = labelOn;
 	}
 
 }

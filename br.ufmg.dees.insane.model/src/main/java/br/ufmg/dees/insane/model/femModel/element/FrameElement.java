@@ -862,7 +862,7 @@ public class FrameElement extends Element {
 		IMatrix forces = new IMatrix(nDOF, 2);
 		for (int i = 0; i < nDOF; i++) {
 			forces.setElement(i, 0, initialForces.getElement(i));
-			forces.setElement(i, 1, initialForces.getElement(i+nDOF));
+			forces.setElement(i, 1, initialForces.getElement(i + nDOF));
 		}
 		return forces;
 	}

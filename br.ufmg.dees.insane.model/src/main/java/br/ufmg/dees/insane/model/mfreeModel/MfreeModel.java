@@ -90,7 +90,7 @@ public class MfreeModel extends FemModel {
 
 	/**
 	 * Sets the list of inner boundaries.
-	 * @param listOfSegments
+	 * @param listOfSegments segments.
 	 */
 	public void setListOfSegments(List<Segment> listOfSegments) {
 		this.listOfSegments = listOfSegments;

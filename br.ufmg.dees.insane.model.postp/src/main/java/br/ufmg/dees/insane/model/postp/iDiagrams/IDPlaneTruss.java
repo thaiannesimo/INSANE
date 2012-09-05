@@ -34,42 +34,14 @@ import br.ufmg.dees.insane.util.pointValues.PointValueArray;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
-public class IDPlaneTruss extends IDiagrams{
+/**
+ * @author Samuel Silva Penna & Roque Pitangueira.
+ * @since 18/06/2010
+ */
+public class IDPlaneTruss extends IDiagrams {
 
 	private static final long serialVersionUID = 1L;
 	
-//	/** {@inheritDoc} */
-//	@Override
-//	public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
-//		
-//		IVector f1 = new IVector(4);
-//		double l = properties [0];
-//		double e = properties[1];
-//		double a = properties[7];
-//		double deltaU = u.getElement(2) - u.getElement(0);
-//		double deltaV = u.getElement(3) - u.getElement(1);
-//		double fxb = e * a * deltaU / l + (0.5 * e * a * (deltaU * deltaU / (l * l) + deltaV * deltaV / (l * l)));
-//		
-//		f1.setElement(0, -1 - deltaU / l);
-//		f1.setElement(1, -deltaV / l);
-//		f1.setElement(2, 1 + deltaU / l);
-//		f1.setElement(3, deltaV / l);
-//		
-//		f1.scale(fxb);
-//		
-//		return f1;
-//		
-//		/*
-//		IVector f1 = new IVector(6);
-//		IVector deltaU = new IVector(6);
-//		deltaU.sub(u, prevU);
-//		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, u, prevF);
-//		f1.mul(k, deltaU);
-//		f1.add(prevF);
-//
-//		return f1;*/
-//	}
-
 	/** {@inheritDoc} */
 	@Override
 	public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs, ArrayList<PointValueArray> lfs) {

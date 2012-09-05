@@ -35,19 +35,23 @@ import br.ufmg.dees.insane.util.pointValues.PointValueArray;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
-public class IDPlaneFrame extends IDiagrams{
+/**
+ * @author Samuel Silva Penna & Roque Pitangueira.
+ * @since 18/06/2010
+ */
+public class IDPlaneFrame extends IDiagrams {
 
 	private static final long serialVersionUID = 1L;
 
 	/** {@inheritDoc} */
 	@Override
 	public IVector getLocalSectionForces(double x, IVector ifs, ArrayList<PointValues> pfs, ArrayList<PointValueArray> lfs) {
-		//Adding the initial node forces
+		// Adding the initial node forces
 		double fx = ifs.getElement(0);
 		double fy = ifs.getElement(1);
 		double mz = ifs.getElement(2) - fy * x;
 
-		//Adding the point loads
+		// Adding the point loads
 		for (int i = 0; i < pfs.size(); i++) {
 			PointValues pointForce = pfs.get(i);
 			double xP = pointForce.getPoint().getX();
@@ -59,7 +63,7 @@ public class IDPlaneFrame extends IDiagrams{
 			}
 		}
 
-		//Adding the line loads (only linear)
+		// Adding the line loads (only linear)
 		for (int i = 0; i < lfs.size(); i++) {
 			PointValueArray lineForces = lfs.get(i);
 			PointValues pointForceA = lineForces.getPointValuesArray().get(0);
@@ -97,30 +101,30 @@ public class IDPlaneFrame extends IDiagrams{
 	/** {@inheritDoc} */
 	@Override
 	public PointValues getLocalSectionDisplacements(double dx, PointValues fa, PointValues fb, IVector dn, PointValues da, double[] ps) {
-		//forces at section A
+		// forces at section A
 		double fxA = fa.getDoublePointValue(0);
 		double mzA = -fa.getDoublePointValue(2);
 
-		//forces at section B
+		// forces at section B
 		double fxB = fb.getDoublePointValue(0);
 		double mzB = -fb.getDoublePointValue(2);
 
-		//displacements at section A
+		// displacements at section A
 		double dxA = da.getDoublePointValue(0);
 		double dyA = da.getDoublePointValue(1);
 		double rzA = da.getDoublePointValue(2);
 
-		//section and material properties
+		// section and material properties
 		double e = ps[1];
 		double iz = ps[6];
 		double a = ps[7];
 
-		//incremental displacements
+		// incremental displacements
 		double dDx = ((fxA + fxB) / (2.0 * e * a)) * dx;
 		double dDy = (rzA + ((2 * mzA + mzB) * dx) / (6 * e * iz)) * dx;
 		double dRz = ((mzA + mzB) / (2.0 * e * iz)) * dx;
 
-		//Total displacements at section B
+		// Total displacements at section B
 		DoublePointValues dB = new DoublePointValues();
 		dB.addDoublePointValue(0, dxA + dDx);
 		dB.addDoublePointValue(1, dyA + dDy);
@@ -145,6 +149,5 @@ public class IDPlaneFrame extends IDiagrams{
 
 		return deform;
 	}
-	
-	
+
 }

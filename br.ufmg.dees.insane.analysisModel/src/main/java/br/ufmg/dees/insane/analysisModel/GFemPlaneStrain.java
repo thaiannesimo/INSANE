@@ -50,6 +50,7 @@ public class GFemPlaneStrain extends PlaneStrain implements GFemAnalysisModel {
 	}
 	
 	/** MODIFICADO PARA GL */
+	/** {@inheritDoc} */
 	public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
 		int nGL = dG.getNumCol();
 		IMatrix b = new IMatrix(4, nGL * 2);

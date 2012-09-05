@@ -78,9 +78,9 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 	private JPanel panelVertices;
 
 	// lists
-	private JList fList;
-	private JList hList;
-	private JList vList;
+	private JList<String> fList;
+	private JList<String> hList;
+	private JList<String> vList;
 
 	// scroll panes
 	private JScrollPane facesScrollPane;
@@ -312,7 +312,7 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 			facesLabelList[0] = bundle.getString("dlgNull");
 		}
 
-		fList = new JList(facesLabelList);
+		fList = new JList<String>(facesLabelList);
 		fList.setBackground(new Color(0, 0, 0));
 		fList.setForeground(new Color(0, 255, 0));
 		fList.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -330,7 +330,7 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 			holesLabelList[0] = bundle.getString("dlgNull");
 		}
 
-		hList = new JList(holesLabelList);
+		hList = new JList<String>(holesLabelList);
 		hList.setBackground(new Color(0, 0, 0));
 		hList.setForeground(new Color(0, 255, 0));
 		hList.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -348,7 +348,7 @@ public class RemoveHoleDialog extends JDialog implements ActionListener {
 			verticesLabelList[0] = bundle.getString("dlgNull");
 		}
 
-		vList = new JList(verticesLabelList);
+		vList = new JList<String>(verticesLabelList);
 		vList.setBackground(new Color(0, 0, 0));
 		vList.setForeground(new Color(0, 255, 0));
 		vList.setFont(new Font("Arial", Font.PLAIN, 11));

@@ -24,46 +24,48 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 package br.ufmg.dees.insane.analysisModel;
+
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * Test class for Contact_1D.
+ * 
  * @author Saulo Silvestre de Castro
  * @since Agosto 2012
  */
 public class LineContact_PlaneTest extends TestCase {
-    
-    private ContactLinePlane contact; 
-    private IVector nL;
-     private IMatrix cN;
-  
-    
-    /** {@inheritDoc} */
-    @Override
+
+	private ContactLinePlane contact;
+	private IVector nL;
+	private IMatrix cN;
+
+	/** {@inheritDoc} */
+	@Override
 	protected void setUp() throws Exception {
 		contact = new ContactLinePlane();
-		
+
 		cN = new IMatrix(4, 2);
 		cN.setZero();
 		cN.setElement(1, 0, 1);
 		cN.setElement(2, 0, 1);
-		
+
 		nL = new IVector(4);
 		nL.zero();
 		nL.setElement(0, 0.21132486504);
 		nL.setElement(1, 0.78867513496);
 		nL.setElement(2, 0.78867513496);
 		nL.setElement(3, 0.21132486504);
-		
+
 	}
 
-    /**
-     * Class under test for IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c).
-     */
-    public void testGetInternalVariablesOperator() {
-    	
+	/**
+	 * Class under test for IMatrix getInternalVariablesOperator(IMatrix d,
+	 * IMatrix d2, IVector n, IMatrix c).
+	 */
+	public void testGetInternalVariablesOperator() {
+
 		IMatrix t = new IMatrix(2, 8);
 		t.setZero();
 		t.setElement(0, 0, -0.21132486504);
@@ -76,50 +78,53 @@ public class LineContact_PlaneTest extends TestCase {
 		t.setElement(1, 7, 0.21132486504);
 
 		IMatrix b = contact.getInternalVariablesOperator(null, null, nL, cN);
-      
-      for (int i = 0; i < b.getNumRow(); i++) {
-		for (int j = 0; j < b.getNumCol(); j++) {
-		 assertEquals(b.getElement(i, j), t.getElement(i, j),0.00000000001);
+
+		for (int i = 0; i < b.getNumRow(); i++) {
+			for (int j = 0; j < b.getNumCol(); j++) {
+				assertEquals(b.getElement(i, j), t.getElement(i, j), 0.00000000001);
+			}
 		}
+
 	}
-    
-    }
-    
-    /**
-     * Class under test for  double getIntegrationFactor(IVector n, IMatrix cN,GeometricProperties gps).
-     */
+
+	/**
+	 * Class under test for double getIntegrationFactor(IVector n, IMatrix
+	 * cN,GeometricProperties gps).
+	 */
 	public void testGetJacobianTransformation() {
 		double j = 0.5;
 		assertEquals(j, contact.getJacobianTransformation(null, cN));
 
 	}
-	
+
 	/**
-     * Class under test for  double getTransformationMatrix(IMatrix dl, IMatrix cN).
-     */
+	 * Class under test for double getTransformationMatrix(IMatrix dl, IMatrix
+	 * cN).
+	 */
 	public void testGetTransformationMatrix() {
 		IMatrix t = new IMatrix(cN.getNumRow() * 2, cN.getNumRow() * 2);
 
 		double cos = 1;
 		double sen = 0;
 		IMatrix tn = new IMatrix(2, 2);
-		
+
 		tn.setElement(0, 0, cos);
 		tn.setElement(0, 1, sen);
 		tn.setElement(1, 0, -sen);
 		tn.setElement(1, 1, cos);
-		
+
 		int index = 0;
 		for (int i = 0; i < cN.getNumRow(); i++) {
 			t.add(tn, index, index);
 			index = index + 2;
 		}
-	
+
 		assertEquals(t, contact.getTransformationMatrix(null, cN));
 	}
-	
+
 	/**
-	 * Class under test for double  IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c).
+	 * Class under test for double IMatrix getStateVariablesOperator(IMatrix d,
+	 * IVector n, IMatrix c).
 	 */
 	public void testGetStateVariablesOperator() {
 
@@ -153,7 +158,7 @@ public class LineContact_PlaneTest extends TestCase {
 	}
 
 	/**
-	 * Class under test for  IMatrix getGeometricOperator(IVector n1).
+	 * Class under test for IMatrix getGeometricOperator(IVector n1).
 	 */
 	public void testGetGeometricOperator() {
 
@@ -181,7 +186,7 @@ public class LineContact_PlaneTest extends TestCase {
 		matrixN.setElement(2, 11, n4);
 
 		matrixN.scale(0.5);
-		
+
 		IMatrix t = contact.getGeometricOperator(nL);
 
 		for (int i = 0; i < t.getNumRow(); i++) {
@@ -190,5 +195,5 @@ public class LineContact_PlaneTest extends TestCase {
 			}
 		}
 	}
-  
+
 }

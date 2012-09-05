@@ -140,7 +140,7 @@ public class FaceDraw extends Draw {
 	 * Draw texture.
 	 * @param gl gl
 	 */
-	private void texture(GL gl){
+	private void texture(GL gl) {
 		gl.glPixelStorei(GL.GL_UNPACK_ALIGNMENT, 1);
 		// Habilita o modelo de coloriza��o de Gouraud
 		// gl.glShadeModel(GL.GL_SMOOTH);

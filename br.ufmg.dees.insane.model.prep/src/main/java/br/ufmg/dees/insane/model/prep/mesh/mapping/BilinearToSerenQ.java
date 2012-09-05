@@ -63,7 +63,6 @@ public class BilinearToSerenQ extends Bilinear {
 	 */
 	private void mapNodes() {
 		int nPointsElementSide = this.getNPointsPerElement() / 4 + 1;
-		int lastNode  = 0;
 
 		RegionBilinear rgBilinear = (RegionBilinear) this.getRegion();
 		
@@ -108,7 +107,6 @@ public class BilinearToSerenQ extends Bilinear {
 			for (int j = 0; j < nPoints1; j++) {
 				if (i % (nPointsElementSide - 1) == 0 || j % (nPointsElementSide - 1) == 0) {
 					cj = nPoints1 - (j + 1);
-					lastNode++;
 					double u = (double) j / (nPoints1 - 1);
 					a =  (1.0 - v) * curve1[j].getX() + v * curve3[cj].getX()
 						+ (1.0 - u) * curve4[ci].getX() + u * curve2[i].getX()
@@ -141,13 +139,11 @@ public class BilinearToSerenQ extends Bilinear {
 		int nPointsElementSide = (this.getNPointsPerElement() / 4) + 1;
 		int nElements1 = (nPoints1 - 1) / (nPointsElementSide - 1);
 		int nElements2 = (nPoints2 - 1) / (nPointsElementSide - 1);
-		int element = 0;
 		
 		IPoint3d[] conec = new IPoint3d[4 * (nPointsElementSide - 1)];
 		
 		for (int i = 0; i < nElements2; i++) {
 			for (int j = 0; j < nElements1; j++) {
-				element++;
 				int no = -1;
 				//	algoritimo para gerar elemento no sentido anti-horario
 				// lado superior

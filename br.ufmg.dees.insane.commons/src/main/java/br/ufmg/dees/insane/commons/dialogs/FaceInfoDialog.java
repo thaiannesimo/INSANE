@@ -81,8 +81,8 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 	private JPanel panelEdges;
 
 	// lists
-	private JList vList;
-	private JList eList;
+	private JList<String> vList;
+	private JList<String> eList;
 
 	// scroll panes
 	private JScrollPane verticesScrollPane;
@@ -280,7 +280,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 			verticesLabelList[0] = bundle.getString("dlgNull");
 		}
 
-		vList = new JList(verticesLabelList);
+		vList = new JList<String>(verticesLabelList);
 		vList.setBackground(new Color(0, 0, 0));
 		vList.setForeground(new Color(0, 255, 0));
 		vList.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -297,7 +297,7 @@ public class FaceInfoDialog extends JDialog implements ActionListener {
 			edgesLabelList[0] = bundle.getString("dlgNull");
 		}
 
-		eList = new JList(edgesLabelList);
+		eList = new JList<String>(edgesLabelList);
 		eList.setBackground(new Color(0, 0, 0));
 		eList.setForeground(new Color(0, 255, 0));
 		eList.setFont(new Font("Arial", Font.PLAIN, 11));

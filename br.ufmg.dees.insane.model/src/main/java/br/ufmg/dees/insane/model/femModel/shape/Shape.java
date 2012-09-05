@@ -345,12 +345,10 @@ public abstract class Shape {
 		}
 		if (s.equals(L3.class.getSimpleName())) {
 			return new L3();
-		}
-		if(s.equals(ContactL2.class.getSimpleName())){
-			
+		} 		
+		if (s.equals(ContactL2.class.getSimpleName())) {
 			return new ContactL2();
-			
-		};
+		}
 		if (s.equals(L3Discontinuous.class.getSimpleName())) {
 			return new L3Discontinuous();
 		}

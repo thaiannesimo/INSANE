@@ -51,6 +51,7 @@ public class GFemPlaneStress extends PlaneStress implements GFemAnalysisModel {
 	}
 	
 	/** MODIFICADO PARA GL */
+	/** {@inheritDoc} */
 	public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
 		int nGL = dG.getNumCol();
 		IMatrix b = new IMatrix(3, nGL * 2);

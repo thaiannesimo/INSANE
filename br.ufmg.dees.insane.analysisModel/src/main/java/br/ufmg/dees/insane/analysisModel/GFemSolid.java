@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
  * A class representing GfemSolid.
- * @author Felício Bruzzi, Phillipe Alves, Roque Pitangueira
+ * @author Felï¿½cio Bruzzi, Phillipe Alves, Roque Pitangueira
  * @since 2/2011
  */
 public class GFemSolid extends Solid implements GFemAnalysisModel {
@@ -82,6 +82,7 @@ public class GFemSolid extends Solid implements GFemAnalysisModel {
 		return matrixN;
 	}
 
+	/** {@inheritDoc} */
 	public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
 		int nGL = dG.getNumCol();
 		IMatrix b = new IMatrix(6, (3 * nGL));

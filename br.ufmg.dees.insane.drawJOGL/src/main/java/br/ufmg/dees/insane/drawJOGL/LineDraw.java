@@ -54,6 +54,7 @@ public class LineDraw extends Draw {
 
 	/**
 	 * The constructor of this class.
+	 * 
 	 * @param pi the initial point.
 	 * @param pf the final point.
 	 */
@@ -65,6 +66,7 @@ public class LineDraw extends Draw {
 
 	/**
 	 * The constructor of this class.
+	 * 
 	 * @param pi the initial point.
 	 * @param pf the final point.
 	 * @param view the view.
@@ -87,10 +89,10 @@ public class LineDraw extends Draw {
 		} else {
 			gl.glEnable(GL.GL_DEPTH_TEST);
 		}
-		
+
 		gl.glLineWidth(this.width);
 		gl.glBegin(GL.GL_LINES);
-		
+
 		if (isBlend()) {
 			float[] colors = new float[3];
 			this.getColor().getRGBColorComponents(colors);
@@ -100,7 +102,7 @@ public class LineDraw extends Draw {
 			this.getColor().getRGBColorComponents(colors);
 			gl.glColor3f(colors[0], colors[1], colors[2]);
 		}
-		
+
 		double xi = pi.getX();
 		double yi = pi.getY();
 		double zi = pi.getZ();
@@ -125,7 +127,7 @@ public class LineDraw extends Draw {
 	@Override
 	public boolean contains(Point p) {
 		boolean control = false;
-		
+
 		LinkedList<Point> pList = new LinkedList<Point>();
 
 		Point pIni = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewPoint(this.pi);
@@ -145,7 +147,7 @@ public class LineDraw extends Draw {
 		Point pAux12 = new Point((pAux5.x + pAux2.x) / 2, (pAux5.y + pAux2.y) / 2);
 		Point pAux13 = new Point((pAux2.x + pAux6.x) / 2, (pAux2.y + pAux6.y) / 2);
 		Point pAux14 = new Point((pAux6.x + pEnd.x) / 2, (pAux6.y + pEnd.y) / 2);
-		
+
 		pList.add(pIni);
 		pList.add(pAux7);
 		pList.add(pAux3);
@@ -163,7 +165,7 @@ public class LineDraw extends Draw {
 		pList.add(pAux6);
 		pList.add(pAux14);
 		pList.add(pEnd);
-		
+
 		for (int i = 0; i < pList.size(); i++) {
 			Point pp = pList.get(i);
 			shape = new Polygon();
@@ -175,10 +177,10 @@ public class LineDraw extends Draw {
 				control = true;
 			}
 		}
-		
+
 		return control;
 	}
-	
+
 	/** {@inheritDoc} */
 	public boolean contains(IPoint3d p) {
 		boolean control = false;
@@ -187,88 +189,108 @@ public class LineDraw extends Draw {
 		Point auxView = ((IViewJOGL) this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
 		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
 		IPoint3d aux2 = new IPoint3d(((IViewJOGL) this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2));
-		double delta = aux.distance(aux2);// / 2.0;
+		double delta = aux.distance(aux2); // / 2.0;
 
-		double IFx = pf.getX() - pi.getX();
-		double IFy = pf.getY() - pi.getY();
-		double IFz = pf.getZ() - pi.getZ();
-		double IF = Math.sqrt(IFx * IFx + IFy * IFy + IFz * IFz);
+		double iFx = pf.getX() - pi.getX();
+		double iFy = pf.getY() - pi.getY();
+		double iFz = pf.getZ() - pi.getZ();
+		double iF = Math.sqrt(iFx * iFx + iFy * iFy + iFz * iFz);
 
-		double IPx = p.getX() - pi.getX();
-		double IPy = p.getY() - pi.getY();
-		double IPz = p.getZ() - pi.getZ();
-		double IP = Math.sqrt(IPx * IPx + IPy * IPy + IPz * IPz);
+		double iPx = p.getX() - pi.getX();
+		double iPy = p.getY() - pi.getY();
+		double iPz = p.getZ() - pi.getZ();
+		double iP = Math.sqrt(iPx * iPx + iPy * iPy + iPz * iPz);
 
-		double ifx = IFx / IF;
-		double ify = IFy / IF;
-		double ifz = IFz / IF;
+		double ifx = iFx / iF;
+		double ify = iFy / iF;
+		double ifz = iFz / iF;
 
-		double IQ = IPx * ifx + IPy * ify + IPz * ifz;
-		double PQ = Math.sqrt(IP * IP - IQ * IQ);
+		double iQ = iPx * ifx + iPy * ify + iPz * ifz;
+		double pQ = Math.sqrt(iP * iP - iQ * iQ);
 
-		if (IQ > 0.0 && IQ < IF && PQ < delta) {
+		if (iQ > 0.0 && iQ < iF && pQ < delta) {
 			control = true;
 		} else {
 			control = false;
 		}
 
 		return control;
-		
-//		LinkedList<IPoint3d> pList = new LinkedList<IPoint3d>();
-//		
-//		IPoint3d pCen = new IPoint3d((pi.getX() + pf.getX()) / 2, (pi.getY() + pf.getY()) / 2,  (pi.getZ() + pf.getZ()) / 2);
-//		IPoint3d pAux1 = new IPoint3d((pi.getX() + pCen.getX()) / 2, (pi.getY() + pCen.getY()) / 2, (pi.getZ() + pCen.getZ()) / 2);
-//		IPoint3d pAux2 = new IPoint3d((pf.getX() + pCen.getX()) / 2, (pf.getY() + pCen.getY()) / 2, (pf.getZ() + pCen.getZ()) / 2);
-//		IPoint3d pAux3 = new IPoint3d((pi.getX() + pAux1.getX()) / 2, (pi.getY() + pAux1.getY()) / 2, (pi.getZ() + pAux1.getZ()) / 2);
-//		IPoint3d pAux4 = new IPoint3d((pAux1.getX() + pCen.getX()) / 2, (pAux1.getY() + pCen.getY()) / 2, (pAux1.getZ() + pCen.getZ()) / 2);
-//		IPoint3d pAux5 = new IPoint3d((pCen.getX() + pAux2.getX()) / 2, (pCen.getY() + pAux2.getY()) / 2, (pCen.getZ() + pAux2.getZ()) / 2);
-//		IPoint3d pAux6 = new IPoint3d((pAux2.getX() + pf.getX()) / 2, (pAux2.getY() + pf.getY()) / 2, (pAux2.getZ() + pf.getZ()) / 2);
-//		IPoint3d pAux7 = new IPoint3d((pi.getX() + pAux3.getX()) / 2, (pi.getY() + pAux3.getY()) / 2, (pi.getZ() + pAux3.getZ()) / 2);
-//		IPoint3d pAux8 = new IPoint3d((pAux3.getX() + pAux1.getX()) / 2, (pAux3.getY() + pAux1.getY()) / 2, (pAux3.getZ() + pAux1.getZ()) / 2);
-//		IPoint3d pAux9 = new IPoint3d((pAux1.getX() + pAux4.getX()) / 2, (pAux1.getY() + pAux4.getY()) / 2, (pAux1.getZ() + pAux4.getZ()) / 2);
-//		IPoint3d pAux10 = new IPoint3d((pAux4.getX() + pCen.getX()) / 2, (pAux4.getY() + pCen.getY()) / 2, (pAux4.getZ() + pCen.getZ()) / 2);
-//		IPoint3d pAux11 = new IPoint3d((pCen.getX() + pAux5.getX()) / 2, (pCen.getY() + pAux5.getY()) / 2, (pCen.getZ() + pAux5.getZ()) / 2);
-//		IPoint3d pAux12 = new IPoint3d((pAux5.getX() + pAux2.getX()) / 2, (pAux5.getY() + pAux2.getY()) / 2, (pAux5.getZ() + pAux2.getZ()) / 2);
-//		IPoint3d pAux13 = new IPoint3d((pAux2.getX() + pAux6.getX()) / 2, (pAux2.getY() + pAux6.getY()) / 2, (pAux2.getZ() + pAux6.getZ()) / 2);
-//		IPoint3d pAux14 = new IPoint3d((pAux6.getX() + pf.getX()) / 2, (pAux6.getY() + pf.getY()) / 2, (pAux6.getZ() + pf.getZ()) / 2);
-//		
-//		pList.add(pi);
-//		pList.add(pAux7);
-//		pList.add(pAux3);
-//		pList.add(pAux8);
-//		pList.add(pAux1);
-//		pList.add(pAux9);
-//		pList.add(pAux4);
-//		pList.add(pAux10);
-//		pList.add(pCen);
-//		pList.add(pAux11);
-//		pList.add(pAux5);
-//		pList.add(pAux12);
-//		pList.add(pAux2);
-//		pList.add(pAux13);
-//		pList.add(pAux6);
-//		pList.add(pAux14);
-//		pList.add(pf);
-//		
-//		for (int i = 0; i < pList.size(); i++) {
-//			IPoint3d pp = pList.get(i);
-//			GeneralPath gp = new GeneralPath();
-//			gp.moveTo(pp.getX() + delta, pp.getY() + delta);
-//			gp.lineTo(pp.getX() + delta, pp.getY() - delta);
-//			gp.lineTo(pp.getX() - delta, pp.getY() - delta);
-//			gp.lineTo(pp.getX() - delta, pp.getY() + delta);
-//			gp.closePath();
-//
-//			if (gp.contains(p.getX(), p.getY())) {
-//				if ((pp.getZ() - 2 * delta <= p.getZ()) && (pp.getZ() + 2 * delta >= p.getZ())) {
-//					control = true;
-//				}
-//			}
-//		}
-//			
-//		return control;
+
+		// LinkedList<IPoint3d> pList = new LinkedList<IPoint3d>();
+		//
+		// IPoint3d pCen = new IPoint3d((pi.getX() + pf.getX()) / 2, (pi.getY()
+		// + pf.getY()) / 2, (pi.getZ() + pf.getZ()) / 2);
+		// IPoint3d pAux1 = new IPoint3d((pi.getX() + pCen.getX()) / 2,
+		// (pi.getY() + pCen.getY()) / 2, (pi.getZ() + pCen.getZ()) / 2);
+		// IPoint3d pAux2 = new IPoint3d((pf.getX() + pCen.getX()) / 2,
+		// (pf.getY() + pCen.getY()) / 2, (pf.getZ() + pCen.getZ()) / 2);
+		// IPoint3d pAux3 = new IPoint3d((pi.getX() + pAux1.getX()) / 2,
+		// (pi.getY() + pAux1.getY()) / 2, (pi.getZ() + pAux1.getZ()) / 2);
+		// IPoint3d pAux4 = new IPoint3d((pAux1.getX() + pCen.getX()) / 2,
+		// (pAux1.getY() + pCen.getY()) / 2, (pAux1.getZ() + pCen.getZ()) / 2);
+		// IPoint3d pAux5 = new IPoint3d((pCen.getX() + pAux2.getX()) / 2,
+		// (pCen.getY() + pAux2.getY()) / 2, (pCen.getZ() + pAux2.getZ()) / 2);
+		// IPoint3d pAux6 = new IPoint3d((pAux2.getX() + pf.getX()) / 2,
+		// (pAux2.getY() + pf.getY()) / 2, (pAux2.getZ() + pf.getZ()) / 2);
+		// IPoint3d pAux7 = new IPoint3d((pi.getX() + pAux3.getX()) / 2,
+		// (pi.getY() + pAux3.getY()) / 2, (pi.getZ() + pAux3.getZ()) / 2);
+		// IPoint3d pAux8 = new IPoint3d((pAux3.getX() + pAux1.getX()) / 2,
+		// (pAux3.getY() + pAux1.getY()) / 2, (pAux3.getZ() + pAux1.getZ()) /
+		// 2);
+		// IPoint3d pAux9 = new IPoint3d((pAux1.getX() + pAux4.getX()) / 2,
+		// (pAux1.getY() + pAux4.getY()) / 2, (pAux1.getZ() + pAux4.getZ()) /
+		// 2);
+		// IPoint3d pAux10 = new IPoint3d((pAux4.getX() + pCen.getX()) / 2,
+		// (pAux4.getY() + pCen.getY()) / 2, (pAux4.getZ() + pCen.getZ()) / 2);
+		// IPoint3d pAux11 = new IPoint3d((pCen.getX() + pAux5.getX()) / 2,
+		// (pCen.getY() + pAux5.getY()) / 2, (pCen.getZ() + pAux5.getZ()) / 2);
+		// IPoint3d pAux12 = new IPoint3d((pAux5.getX() + pAux2.getX()) / 2,
+		// (pAux5.getY() + pAux2.getY()) / 2, (pAux5.getZ() + pAux2.getZ()) /
+		// 2);
+		// IPoint3d pAux13 = new IPoint3d((pAux2.getX() + pAux6.getX()) / 2,
+		// (pAux2.getY() + pAux6.getY()) / 2, (pAux2.getZ() + pAux6.getZ()) /
+		// 2);
+		// IPoint3d pAux14 = new IPoint3d((pAux6.getX() + pf.getX()) / 2,
+		// (pAux6.getY() + pf.getY()) / 2, (pAux6.getZ() + pf.getZ()) / 2);
+		//
+		// pList.add(pi);
+		// pList.add(pAux7);
+		// pList.add(pAux3);
+		// pList.add(pAux8);
+		// pList.add(pAux1);
+		// pList.add(pAux9);
+		// pList.add(pAux4);
+		// pList.add(pAux10);
+		// pList.add(pCen);
+		// pList.add(pAux11);
+		// pList.add(pAux5);
+		// pList.add(pAux12);
+		// pList.add(pAux2);
+		// pList.add(pAux13);
+		// pList.add(pAux6);
+		// pList.add(pAux14);
+		// pList.add(pf);
+		//
+		// for (int i = 0; i < pList.size(); i++) {
+		// IPoint3d pp = pList.get(i);
+		// GeneralPath gp = new GeneralPath();
+		// gp.moveTo(pp.getX() + delta, pp.getY() + delta);
+		// gp.lineTo(pp.getX() + delta, pp.getY() - delta);
+		// gp.lineTo(pp.getX() - delta, pp.getY() - delta);
+		// gp.lineTo(pp.getX() - delta, pp.getY() + delta);
+		// gp.closePath();
+		//
+		// if (gp.contains(p.getX(), p.getY())) {
+		// if ((pp.getZ() - 2 * delta <= p.getZ()) && (pp.getZ() + 2 * delta >=
+		// p.getZ())) {
+		// control = true;
+		// }
+		// }
+		// }
+		//
+		// return control;
 	}
-	
+
 	/** {@inheritDoc} */
 	public Rectangle getBounds() {
 		// TODO Auto-generated method stub
@@ -305,6 +327,7 @@ public class LineDraw extends Draw {
 
 	/**
 	 * Return the IPoint3d.
+	 * 
 	 * @return the pi the IPoint3d.
 	 */
 	public IPoint3d getPi() {
@@ -313,6 +336,7 @@ public class LineDraw extends Draw {
 
 	/**
 	 * Set the IPoint3d to pi.
+	 * 
 	 * @param pi the pi to set
 	 */
 	public void setPi(IPoint3d pi) {
@@ -321,6 +345,7 @@ public class LineDraw extends Draw {
 
 	/**
 	 * Return the IPoint3d.
+	 * 
 	 * @return the pf the IPoint3d.
 	 */
 	public IPoint3d getPf() {
@@ -329,6 +354,7 @@ public class LineDraw extends Draw {
 
 	/**
 	 * Set the IPoint3d to pf.
+	 * 
 	 * @param pf the pf to set
 	 */
 	public void setPf(IPoint3d pf) {
@@ -337,6 +363,7 @@ public class LineDraw extends Draw {
 
 	/**
 	 * Return the float.
+	 * 
 	 * @return the width the float.
 	 */
 	public float getWidth() {
@@ -345,6 +372,7 @@ public class LineDraw extends Draw {
 
 	/**
 	 * Set the float to width.
+	 * 
 	 * @param width the width to set
 	 */
 	public void setWidth(float width) {
@@ -353,6 +381,7 @@ public class LineDraw extends Draw {
 
 	/**
 	 * Return the float.
+	 * 
 	 * @return the intensity the float.
 	 */
 	public float getIntensity() {
@@ -361,6 +390,7 @@ public class LineDraw extends Draw {
 
 	/**
 	 * Set the float to intensity.
+	 * 
 	 * @param intensity the intensity to set
 	 */
 	public void setIntensity(float intensity) {
@@ -369,6 +399,7 @@ public class LineDraw extends Draw {
 
 	/**
 	 * Return the boolean.
+	 * 
 	 * @return the isBlend the boolean.
 	 */
 	public boolean isBlend() {
@@ -377,6 +408,7 @@ public class LineDraw extends Draw {
 
 	/**
 	 * Set the boolean to isBlend.
+	 * 
 	 * @param isBlend the isBlend to set
 	 */
 	public void setBlend(boolean isBlend) {

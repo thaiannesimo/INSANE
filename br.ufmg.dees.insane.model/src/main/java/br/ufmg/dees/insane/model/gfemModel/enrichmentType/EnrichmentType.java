@@ -1,7 +1,7 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2010
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
@@ -23,7 +23,6 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.model.gfemModel.enrichmentType;
 
 import java.util.ArrayList;
@@ -35,13 +34,11 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /**
  * A class representing a general enriched.
  *
- * @author Felício Barros, Phillipe Alves, Roque Pitangueira
+ * @author Felicio Barros, Phillipe Alves, Roque Pitangueira
  * @since October 2010
  */
 public abstract class EnrichmentType {
 
-	private static final long serialVersionUID = 1L;
-	
 	public abstract void setEnrichmentParameters(ArrayList<Integer> parX, ArrayList<Integer> parY, ArrayList<Integer> parZ);
 	
 	public abstract void setEnrichmentParameterX(ArrayList<Integer> parX);

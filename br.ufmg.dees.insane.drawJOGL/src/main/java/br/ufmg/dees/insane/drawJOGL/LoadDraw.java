@@ -155,22 +155,7 @@ public abstract class LoadDraw extends Draw {
 				gl.glFlush();
 
 				gl.glBegin(GL.GL_POLYGON);
-
-				Vertex v11;
-				Vertex v21;
-				Vertex v31;
-
-				if (this.getOrientation() > 0.0) {
-					v11 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v31 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v21 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-
-				} else {
-					v11 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v21 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v31 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-
-				}
+				
 
 				double[] normal1 = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 				gl.glNormal3d(normal1[0], normal1[1], normal1[2]);
@@ -321,22 +306,6 @@ public abstract class LoadDraw extends Draw {
 				gl.glFlush();
 
 				gl.glBegin(GL.GL_POLYGON);
-
-				Vertex v11;
-				Vertex v21;
-				Vertex v31;
-
-				if (this.getOrientation() > 0.0) {
-					v31 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v11 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v21 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-
-				} else {
-					v11 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v31 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v21 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-
-				}
 
 				double[] normal1 = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 				gl.glNormal3d(normal1[0], normal1[1], normal1[2]);
@@ -489,21 +458,6 @@ public abstract class LoadDraw extends Draw {
 				gl.glFlush();
 
 				gl.glBegin(GL.GL_POLYGON);
-
-				Vertex v11;
-				Vertex v21;
-				Vertex v31;
-
-				if (this.getOrientation() > 0.0) {
-					v31 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v21 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v11 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-
-				} else {
-					v11 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v21 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v31 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-				}
 
 				double[] normal1 = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 				gl.glNormal3d(normal1[0], normal1[1], normal1[2]);
@@ -666,21 +620,6 @@ public abstract class LoadDraw extends Draw {
 				gl.glFlush();
 
 				gl.glBegin(GL.GL_POLYGON);
-				Vertex v11;
-				Vertex v21;
-				Vertex v31;
-
-				if (this.getOrientation() > 0.0) {
-					v31 = new Vertex("", new IPoint3d(this.getVo().getX() + heightCone, this.getVo().getY(), this.getVo().getZ()));
-					v11 = new Vertex("", new IPoint3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ()));
-					v21 = new Vertex("", new IPoint3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ()));
-
-				} else {
-					v31 = new Vertex("", new IPoint3d(this.getVo().getX() + heightCone, this.getVo().getY(), this.getVo().getZ()));
-					v21 = new Vertex("", new IPoint3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ()));
-					v11 = new Vertex("", new IPoint3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ()));
-
-				}
 
 				double[] normal1 = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 				gl.glNormal3d(normal1[0], normal1[1], normal1[2]);
@@ -694,21 +633,6 @@ public abstract class LoadDraw extends Draw {
 
 				gl.glBegin(GL.GL_POLYGON);
 
-				Vertex v12;
-				Vertex v22;
-				Vertex v32;
-
-				if (this.getOrientation() > 0.0) {
-					v12 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v32 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v22 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-
-				} else {
-					v12 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v22 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v32 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-
-				}
 
 				double[] normal2 = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 				gl.glNormal3d(normal2[0], normal2[1], normal2[2]);
@@ -891,23 +815,7 @@ public abstract class LoadDraw extends Draw {
 				gl.glFlush();
 
 				gl.glBegin(GL.GL_POLYGON);
-
-				Vertex v11;
-				Vertex v21;
-				Vertex v31;
-
-				if (this.getOrientation() > 0.0) {
-					v11 = new Vertex("", this.getVo());
-					v31 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
-					v21 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
-
-				} else {
-					v31 = new Vertex("", this.getVo());
-					v11 = new Vertex("", new IPoint3d(list.get(i).getX(), list.get(i).getY(), list.get(i).getZ()));
-					v21 = new Vertex("", new IPoint3d(list.get(i + 1).getX(), list.get(i + 1).getY(), list.get(i + 1).getZ()));
-
-				}
-
+				
 				double[] normal1 = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 				gl.glNormal3d(normal1[0], normal1[1], normal1[2]);
 
@@ -919,22 +827,6 @@ public abstract class LoadDraw extends Draw {
 				gl.glFlush();
 
 				gl.glBegin(GL.GL_POLYGON);
-
-				Vertex v12;
-				Vertex v22;
-				Vertex v32;
-
-				if (this.getOrientation() > 0.0) {
-					v32 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v12 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v22 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-
-				} else {
-					v12 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v22 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v32 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-
-				}
 
 				double[] normal2 = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 				gl.glNormal3d(normal2[0], normal2[1], normal2[2]);
@@ -1113,20 +1005,7 @@ public abstract class LoadDraw extends Draw {
 				gl.glFlush();
 
 				gl.glBegin(GL.GL_POLYGON);
-
-				Vertex v11;
-				Vertex v21;
-				Vertex v31;
-
-				if (this.getOrientation() > 0.0) {
-					v31 = new Vertex("", p);
-					v11 = new Vertex("", new IPoint3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ()));
-					v21 = new Vertex("", new IPoint3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ()));
-				} else {
-					v31 = new Vertex("", p);
-					v21 = new Vertex("", new IPoint3d(list3.get(i).getX(), list3.get(i).getY(), list3.get(i).getZ()));
-					v11 = new Vertex("", new IPoint3d(list3.get(i + 1).getX(), list3.get(i + 1).getY(), list3.get(i + 1).getZ()));
-				}
+				
 				double[] normal1 = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 				gl.glNormal3d(normal1[0], normal1[1], normal1[2]);
 
@@ -1138,22 +1017,7 @@ public abstract class LoadDraw extends Draw {
 				gl.glFlush();
 
 				gl.glBegin(GL.GL_POLYGON);
-
-				Vertex v12;
-				Vertex v22;
-				Vertex v32;
-
-				if (this.getOrientation() > 0.0) {
-					v32 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v22 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v12 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-
-				} else {
-					v12 = new Vertex("", new IPoint3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ()));
-					v22 = new Vertex("", new IPoint3d(list1.get(i + 1).getX(), list1.get(i + 1).getY(), list1.get(i + 1).getZ()));
-					v32 = new Vertex("", new IPoint3d(list2.get(i + 1).getX(), list2.get(i + 1).getY(), list2.get(i + 1).getZ()));
-				}
-
+				
 				double[] normal2 = ComputationalGeometry.crossProductSpaceNormalized(v1, v2, v3);
 				gl.glNormal3d(normal2[0], normal2[1], normal2[2]);
 				gl.glVertex3d(list1.get(i).getX(), list1.get(i).getY(), list1.get(i).getZ());

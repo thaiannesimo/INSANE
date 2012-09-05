@@ -168,6 +168,7 @@ public abstract class EnhancedDialog extends JDialog {
 	class KeyHandler extends KeyAdapter {
 
 		/** {@inheritDoc} */
+		@SuppressWarnings("unchecked")
 		public void keyPressed(KeyEvent evt) {
 			if (evt.isConsumed()) {
 				return;
@@ -177,7 +178,7 @@ public abstract class EnhancedDialog extends JDialog {
 				Component comp = getFocusOwner();
 				while (comp != null) {
 					if (comp instanceof JComboBox) {
-						JComboBox combo = (JComboBox) comp;
+						JComboBox<Object> combo = (JComboBox<Object>) comp;
 						if (combo.isEditable()) {
 							Object selected = combo.getEditor().getItem();
 							if (selected != null) {

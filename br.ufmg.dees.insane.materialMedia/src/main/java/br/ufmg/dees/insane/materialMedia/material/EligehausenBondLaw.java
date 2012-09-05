@@ -30,7 +30,8 @@ import java.io.Serializable;
 /**
  * 
  * Class that represents the bond law proposed by Eligehausen for monotonic
- * loading
+ * loading.
+ * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since August 2012,last modified July 2012
  */
@@ -47,30 +48,29 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
 	private double s3 = 0.011;
 	// parï¿½metro adimensional
 	private double alfa = 0.4;
-	// mï¿½xima tensï¿½o de aderencia em kN/m²
+	// mï¿½xima tensï¿½o de aderencia em kN/mï¿½
 	private double tmax = 13500;
-	// mï¿½xima tensï¿½o residual em kN/m²
+	// mï¿½xima tensï¿½o residual em kN/mï¿½
 	private double tf = 5000;
 	private String label = "";
-	
-	/**
-	*Constructor without parameters
-	*/
 
+	/**
+	 * Constructor without parameters.
+	 */
 	public EligehausenBondLaw() {
 		this.setLabel("Eligehausen Bond Law");
 	}
-	
-	/**
-	*Constructor with parameters
-	*@param s1
-	*@param s2
-	*@param s3
-	*@param alfa
-	*@param tmax
-	*@param tf
-	*/
 
+	/**
+	 * Constructor with parameters.
+	 * 
+	 * @param s1
+	 * @param s2
+	 * @param s3
+	 * @param alfa
+	 * @param tmax
+	 * @param tf
+	 */
 	public EligehausenBondLaw(double s1, double s2, double s3, double alfa, double tmax, double tf) {
 		this.setLabel("Eligehausen Bond Law");
 		this.s1 = s1;

@@ -89,7 +89,7 @@ public class Lagrange3d extends Polynomial {
 		for (int i = 0; i < nm; i++) {
 			for (int j = 0; j < nm; j++) {
 				for (int k = 0; k < nm; k++) {
-					if (k == 0 ) {
+					if (k == 0) {
 						dp.setElement(l, 0, 0.0);
 					} else {
 						dp.setElement(l, 0, (k * Math.pow(x, (k - 1))) * Math.pow(y, j) * Math.pow(z, i));

@@ -80,7 +80,8 @@ public class GFemParametric extends SolidMech {
 	}
 	
 	/** MODIFICADO PARA GLOBAL LOCAL */
-	@Override
+	/** {@inheritDoc} */
+	@SuppressWarnings("unchecked")
 	public IMatrix getC(Element e) throws Exception {
 		
 		ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
@@ -236,7 +237,7 @@ public class GFemParametric extends SolidMech {
 			}
 			
 			//add Line Equivalent Node Values for Global Local solution
-			if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && (((GFemElement) e).isStep3() == false)) {
+			if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && (((GFemElement) e).isStep3())) {
 				//ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) e.getElementValues("BOUNDARY_INFORMATION");	
 				EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, null);
 				finalStiffnessMatrixPM.add(equivalenteNodalValues.getStiffnessMatrixPMFromElement());
@@ -313,7 +314,7 @@ public class GFemParametric extends SolidMech {
 			}
 			
 			//add Line Equivalent Node Values for Global Local solution
-			if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && (((GFemElement) e).isStep3() == false)) {
+			if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && (((GFemElement) e).isStep3())) {
 				//ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) e.getElementValues("BOUNDARY_INFORMATION");	
 				EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, null);
 				finalStiffnessMatrixPM.add(equivalenteNodalValues.getStiffnessMatrixCauchy());
@@ -431,7 +432,7 @@ public class GFemParametric extends SolidMech {
 //	}
 	
 	/** {@inheritDoc} */
-	@SuppressWarnings("unchecked")
+	@SuppressWarnings({ "unchecked", "unused" })
 	@Override
 	public IVector getE(Element e) {
 		
@@ -638,7 +639,7 @@ public class GFemParametric extends SolidMech {
 			}
 			
 			//add Line Equivalent Node Values for Global Local solution
-			if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && (((GFemElement) e).isStep3() == false)) {
+			if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && (((GFemElement) e).isStep3())) {
 				//ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) e.getElementValues("BOUNDARY_INFORMATION");	
 				EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, null);
 				e1.add(equivalenteNodalValues.getGFemEquivalentNodalValuesFromElement());
@@ -682,6 +683,8 @@ public class GFemParametric extends SolidMech {
 		return e1;
 	}
 	
+	/** {@inheritDoc} */
+	@SuppressWarnings("unchecked")
 	public IVector getRpmCauchy(Element e) {
 		
 		ListIterator<Element> le = ((ArrayList<Element>) e.getElementValues("LOCAL_ELEMENTS")).listIterator();
@@ -717,7 +720,7 @@ public class GFemParametric extends SolidMech {
 			}
 			
 			//add Line Equivalent Node Values for Global Local solution
-			if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && (((GFemElement) e).isStep3() == false)) {
+			if (e.elementValuesContainsKey(GFemElement.GLOBAL_ELEMENT) && (((GFemElement) e).isStep3())) {
 				//ArrayList<Integer> boundaryInformation = (ArrayList<Integer>) e.getElementValues("BOUNDARY_INFORMATION");	
 				EquivalentNodalGeneralValue equivalenteNodalValues = new LineEquivalentNodalGeneralValue(e, null);
 				e1.add(equivalenteNodalValues.getCauchyIntegral());
@@ -767,11 +770,11 @@ public class GFemParametric extends SolidMech {
 		while (gns.hasNext()) {
 			Degeneration degeneration = gns.next();
 			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-			
-			IMatrix shapeFunction = ((EnrichedShape)shape).getShapeFunction(naturalCoords, e); 
-			IMatrix originalDerivedShapeFunction = ((EnrichedShape)shape).getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-								
-			IMatrix derivedShapeFunction = ((EnrichedShape)shape).getDerivedShapeFunction(naturalCoords, e);
+
+			IMatrix shapeFunction = ((EnrichedShape) shape).getShapeFunction(naturalCoords, e);
+			IMatrix originalDerivedShapeFunction = ((EnrichedShape) shape).getOriginalShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
+
+			IMatrix derivedShapeFunction = ((EnrichedShape) shape).getDerivedShapeFunction(naturalCoords, e);
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			
 			IVector f = new IVector(numberOfDegreesOfFreedom);

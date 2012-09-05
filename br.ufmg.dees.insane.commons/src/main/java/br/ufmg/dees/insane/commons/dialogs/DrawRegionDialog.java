@@ -105,8 +105,8 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 	private JPanel panelSelectedVertices;
 	
 	// lists
-	private JList selectedEdgesList;
-	private JList selectedVerticesList;
+	private JList<String> selectedEdgesList;
+	private JList<String> selectedVerticesList;
 	
 	// scroll panes
 	private JScrollPane selectedEdgesScrollPane;
@@ -240,7 +240,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 				for (int i = 0; i < size; i++) {
 					selectedEdgesLabelList[i] = edgesList.get(i).getId();
 				}
-				selectedEdgesList = new JList(selectedEdgesLabelList);
+				selectedEdgesList = new JList<String>(selectedEdgesLabelList);
 				selectedEdgesList.setBackground(new Color(0, 0, 0));
 				selectedEdgesList.setForeground(new Color(0, 255, 0));
 				selectedEdgesList.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -311,7 +311,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		}
 		
 		
-		selectedEdgesList = new JList(selectedEdgesLabelList);
+		selectedEdgesList = new JList<String>(selectedEdgesLabelList);
 		selectedEdgesList.setBackground(new Color(0, 0, 0));
 		selectedEdgesList.setForeground(new Color(0, 255, 0));
 		selectedEdgesList.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -374,7 +374,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 				for (int i = 0; i < size; i++) {
 					selectedVerticesLabelList[i] = verticesList.get(i).getId();
 				}
-				selectedVerticesList = new JList(selectedVerticesLabelList);
+				selectedVerticesList = new JList<String>(selectedVerticesLabelList);
 				selectedVerticesList.setBackground(new Color(0, 0, 0));
 				selectedVerticesList.setForeground(new Color(0, 255, 0));
 				selectedVerticesList.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -444,7 +444,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 		}
 		
 		
-		selectedVerticesList = new JList(selectedVerticesLabelList);
+		selectedVerticesList = new JList<String>(selectedVerticesLabelList);
 		selectedVerticesList.setBackground(new Color(0, 0, 0));
 		selectedVerticesList.setForeground(new Color(0, 255, 0));
 		selectedVerticesList.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -722,7 +722,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 			selectedEdgesLabelList[0] = "null";
 		}
 
-		selectedEdgesList = new JList(selectedEdgesLabelList);
+		selectedEdgesList = new JList<String>(selectedEdgesLabelList);
 		selectedEdgesList.setBackground(new Color(0, 0, 0));
 		selectedEdgesList.setForeground(new Color(0, 255, 0));
 		selectedEdgesList.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -739,7 +739,7 @@ public class DrawRegionDialog extends JDialog implements ActionListener {
 			selectedVerticesLabelList[0] = "null";
 		}
 
-		selectedVerticesList = new JList(selectedVerticesLabelList);
+		selectedVerticesList = new JList<String>(selectedVerticesLabelList);
 		selectedVerticesList.setBackground(new Color(0, 0, 0));
 		selectedVerticesList.setForeground(new Color(0, 255, 0));
 		selectedVerticesList.setFont(new Font("Arial", Font.PLAIN, 11));

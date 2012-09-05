@@ -78,8 +78,8 @@ public class VerticesSettingsDialog extends JDialog {
 	private JCheckBox selectedWindowCheckBox;
 	private JCheckBox coordsOnCheckBox;
 	private JCheckBox coordsOffCheckBox;
-	private JComboBox fontComboBox;
-	private JComboBox fontSizeComboBox;
+	private JComboBox<Object> fontComboBox;
+	private JComboBox<Object> fontSizeComboBox;
 	private JLabel jLabel1;
 	private JLabel jLabel2;
 	private JLabel jLabel4;
@@ -147,8 +147,8 @@ public class VerticesSettingsDialog extends JDialog {
 		labelSettingsPanel = new JPanel();
 		jLabel1 = new JLabel();
 		jLabel2 = new JLabel();
-		fontComboBox = new JComboBox();
-		fontSizeComboBox = new JComboBox();
+		fontComboBox = new JComboBox<Object>();
+		fontSizeComboBox = new JComboBox<Object>();
 		plainRadioButton = new JRadioButton();
 		italicRadioButton = new JRadioButton();
 		boldRadioButton = new JRadioButton();
@@ -188,7 +188,7 @@ public class VerticesSettingsDialog extends JDialog {
 		labelSettingsPanel.add(jLabel1);
 		jLabel1.setBounds(10, 20, 30, 25);
 
-		fontComboBox.setModel(new DefaultComboBoxModel(new String[] { "Arial", "Monospaced", "SansSerif", "Time" }));
+		fontComboBox.setModel(new DefaultComboBoxModel<Object>(new String[] { "Arial", "Monospaced", "SansSerif", "Time" }));
 		fontComboBox.setSelectedItem(this.state.getVertexVisualizable().getLabelFontType());
 		fontComboBox.setFont(new Font("Arial", 0, 12));
 		labelSettingsPanel.add(fontComboBox);
@@ -199,7 +199,7 @@ public class VerticesSettingsDialog extends JDialog {
 		labelSettingsPanel.add(jLabel2);
 		jLabel2.setBounds(225, 20, 55, 25);
 
-		fontSizeComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "2", "4", "6", "8", "10", "12", "16", "18" }));
+		fontSizeComboBox.setModel(new DefaultComboBoxModel<Object>(new String[] { "2", "4", "6", "8", "10", "12", "16", "18" }));
 		fontSizeComboBox.setSelectedItem(this.state.getVertexVisualizable().getLabelSize() + "");
 		fontSizeComboBox.setFont(new Font("Arial", Font.PLAIN, 12));
 		fontSizeComboBox.setEditable(true);

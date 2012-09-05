@@ -41,8 +41,6 @@ public class LoftingToSerenT extends Lofting {
 	private Point2D[]	curve1, curve2;
 	private boolean		linearDivisor;
 
-// ****************************************************************************
-
 	/**
 	 * The default constructor.
 	 * @param nppe The number of points by element.
@@ -60,15 +58,10 @@ public class LoftingToSerenT extends Lofting {
 		this.conectivite();
 	}
 
-// ****************************************************************************
-
 	/**
 	 * Makes the mapping points.
 	 */
 	private void mapNodes() {
-
-		int lastNode = 0;
-
 		RegionLofting rgLofting = (RegionLofting) this.getRegion();
 
 		ArrayList<IPoint3d> pointsB1 = rgLofting.getBoundary1().getPoints();
@@ -96,7 +89,6 @@ public class LoftingToSerenT extends Lofting {
 			double v = (double) i / (nPartsBetweenCurves);
 			for (int j = 0; j < nPoints1; j++) {
 				if (i % (nPointsElementSide - 1) == 0 || j % (nPointsElementSide - 1) == 0 || j % (nPointsElementSide - 1) == (i % (nPointsElementSide - 1))) {
-					lastNode++;
 					a = (1.0 - v) * curve1[j].getX() + v * curve2[j].getX();
 					b = (1.0 - v) * curve1[j].getY() + v * curve2[j].getY();
 
@@ -106,8 +98,6 @@ public class LoftingToSerenT extends Lofting {
 			}
 		}
 	}
-
-// ****************************************************************************
 
 	/**
 	 * Makes the map element.
@@ -121,7 +111,6 @@ public class LoftingToSerenT extends Lofting {
 		int nElements1 = (nPoints1 - 1) / (nPointsElementSide - 1);
 		int nElements2 = (this.getTransverseCurvePoints() - 1) / (nPointsElementSide - 1);
 		//int nElements = nElements1 * nElements2;
-		int element = 0;
 
 		IPoint3d[] corner = new IPoint3d[4];
 		IPoint3d[] conec = new IPoint3d[3 * (nPointsElementSide - 1)];
@@ -137,7 +126,6 @@ public class LoftingToSerenT extends Lofting {
 				// algoritimo para gerar o contorno do elemento no sentido
 				// anti-horario
 				if ((distance1 / distance2) < 1.01) {
-					element++;
 					no = -1;
 					// algoritimo para gerar elemento no sentido anti-horario
 					// lado inferior
@@ -164,7 +152,6 @@ public class LoftingToSerenT extends Lofting {
 					MapElement mapElem = new MapElement(conec, conec, 'T', 'S');
 					this.getMapElements().add(mapElem);
 
-					element++;
 					no = -1;
 					// vertice inferior direito
 					no++;
@@ -199,7 +186,6 @@ public class LoftingToSerenT extends Lofting {
 					this.getMapElements().add(mapElem);
 
 				} else {
-					element++;
 					no = -1;
 					// algoritimo para gerar elemento no sentido anti-horario
 					// lado superior
@@ -226,7 +212,6 @@ public class LoftingToSerenT extends Lofting {
 					MapElement mapElem = new MapElement(conec, conec, 'T', 'S');
 					this.getMapElements().add(mapElem);
 
-					element++;
 					no = -1;
 					// lado inferior
 					for (int k = 1; k <= nPointsElementSide; k++) {
@@ -270,5 +255,4 @@ public class LoftingToSerenT extends Lofting {
 		}
 	}
 
-// ****************************************************************************
 }

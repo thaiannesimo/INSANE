@@ -82,6 +82,7 @@ import br.ufmg.dees.insane.util.xfem.Segment;
 
 /**
  * This class fill a PostpModel from a FemModel.
+ * 
  * @author Samuel Silva Penna, Flavio Fonseca
  * @since 16/06/2006, last modified September 2007
  */
@@ -98,6 +99,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	/**
 	 * The constructor Constructs a PostpModel from a FemModel.
+	 * 
 	 * @param fem The fem model to be passed as parameter
 	 * @param solution solution.
 	 * @param parserState The parser state to be passed as parameter
@@ -115,6 +117,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	/**
 	 * The constructor Constructs a PostpModel from a FemModel.
+	 * 
 	 * @param fem The fem model to be passed as parameter
 	 * @param solution The solution
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
@@ -374,14 +377,14 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 						diagram.setMax(max);
 						diagram.setMin(min);
 						patch.setValue("DIAGRAM_" + key, diagram);
-						
+
 					}
 
 					// Setting deformed shape
 					patch.setValue("DeformedShape", deformed);
 					patch.setValue("LOCAL_INC", 0.0005);
 					patch.setValue("DEGENERATION", element.getDegenerations().get(0).getOriginalLabel());
-					
+
 					// get the element nodal internal forces
 					IVector initialForces = ((Frame) element.getProblemDriver()).getLocalF(element);
 					String[] keys = element.getAnalysisModel().getDualInternalVariablesLabels();
@@ -389,7 +392,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 						patch.setValue(keys[j] + "-i", initialForces.getElement(j));
 						patch.setValue(keys[j] + "-f", initialForces.getElement(j + keys.length));
 					}
-					
+
 				}
 
 				// the rotation matrix in this case is the rotation matrix of
@@ -407,7 +410,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				patch.setValue("Angles", element.getAnalysisModel().getSpaceAngles(null, cn));
 			} else {
 				// the rotation matrix in this case is the identity matrix.
-				IMatrix rotMatrix = new IMatrix(3,3);
+				IMatrix rotMatrix = new IMatrix(3, 3);
 				rotMatrix.setIdentity();
 				patch.setValue("RotationMatrix", rotMatrix);
 				patch.setValue("Angles", element.getAnalysisModel().getSpaceAngles(null, null));
@@ -462,7 +465,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				incidence.add((element).getNode(j).getLabel());
 			}
 			patch.setValue("Incidence", incidence);
-			
+
 			if (element.getDegenerations().get(0) instanceof PrescribedDegeneration) {
 				double t = 0.0;
 				if (element.getDegenerations().get(0).getDegenerationValues().containsKey(Degeneration.THICKNESS)) {
@@ -485,6 +488,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	/**
 	 * The method checks if an ArrayList of Strings contains a key passed as
 	 * paramenter.
+	 * 
 	 * @param key The key.
 	 * @param keysList The ArrayList.
 	 * @return true or false.
@@ -500,6 +504,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	/**
 	 * The method fill patch all loading data from fem model.
+	 * 
 	 * @param fem The fem model used to get loading information.
 	 * @param patches The patch to be set.
 	 * @return The patch model List with loading data.
@@ -674,6 +679,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	/**
 	 * The method return a patch with an specified label from a list.
+	 * 
 	 * @param label The label.
 	 * @param patches The list of patch.
 	 * @return The patch.
@@ -692,6 +698,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	/**
 	 * The method creates all point models of a post processor geometric model
 	 * from a list of nodes obtained from the fem model.
+	 * 
 	 * @return The point model List
 	 */
 	@SuppressWarnings("unchecked")
@@ -759,6 +766,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	/**
 	 * The method checks if a point exists in a list.
+	 * 
 	 * @param label The label of the point
 	 * @param pointsList The point list
 	 * @return true or false
@@ -778,6 +786,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	/**
 	 * The method set points to compute smooth results.
+	 * 
 	 * @param pointsList The point list that will be set.
 	 * @return a point list
 	 */
@@ -801,6 +810,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	/**
 	 * The method searchs in model list a point equals to a given point and
 	 * return it.
+	 * 
 	 * @param point The point.
 	 * @param pointList The list of points
 	 * @return the point
@@ -821,6 +831,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	/**
 	 * The method return the getFem.
+	 * 
 	 * @return the fem
 	 */
 	public FemModel getFem() {
@@ -829,6 +840,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	/**
 	 * The method sets the FemModel.
+	 * 
 	 * @param fem the fem to set
 	 */
 	public void setFem(FemModel fem) {
@@ -837,6 +849,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	/**
 	 * The method return the getSolution.
+	 * 
 	 * @return the solution
 	 */
 	public Solution getSolution() {
@@ -845,6 +858,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	/**
 	 * The method sets the Solution.
+	 * 
 	 * @param solution the solution to set
 	 */
 	public void setSolution(Solution solution) {
@@ -853,6 +867,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	/**
 	 * The method return the getGeoPostpModel.
+	 * 
 	 * @return the geoPostpModel
 	 */
 	public OldGeoPostpModel getGeoPostpModel() {
@@ -861,6 +876,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	/**
 	 * The method sets the GeoPostpModel.
+	 * 
 	 * @param geoPostpModel the geoPostpModel to set
 	 */
 	public void setGeoPostpModel(OldGeoPostpModel geoPostpModel) {
@@ -869,6 +885,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	/**
 	 * The method return the getLoadFactor.
+	 * 
 	 * @return the loadFactor
 	 */
 	public double getLoadFactor() {
@@ -877,6 +894,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	/**
 	 * The method sets the double.
+	 * 
 	 * @param loadFactor the loadFactor to set
 	 */
 	public void setLoadFactor(double loadFactor) {
@@ -885,6 +903,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	/**
 	 * The method return the parserState.
+	 * 
 	 * @return the parserState.
 	 */
 	public ParserState getParserState() {
@@ -893,6 +912,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 	/**
 	 * Set the parserState to parserState.
+	 * 
 	 * @param parserState the parserState to set
 	 */
 	public void setParserState(ParserState parserState) {

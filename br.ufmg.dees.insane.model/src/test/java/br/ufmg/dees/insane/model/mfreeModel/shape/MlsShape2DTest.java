@@ -525,9 +525,15 @@ public class MlsShape2DTest extends TestCase {
 		m = ((Polynomial) shape.getBf()).getNumberOfBasisFunctions();
 		p = new IVector(m); //p.setSize(m);
 		// p = [1, x, x^2, y, xy, x^2 y, y^2, x y^2, x^2 y^2]
-		p.setElement(0, 1.0  ); p.setElement(1, x        ); p.setElement(2, x * x);
-		p.setElement(3, y    ); p.setElement(4, x * y    ); p.setElement(5, x * x * y); 
-		p.setElement(6, y * y); p.setElement(7, x * y * y); p.setElement(8, x * x * y * y);
+		p.setElement(0, 1.0);
+		p.setElement(1, x);
+		p.setElement(2, x * x);
+		p.setElement(3, y);
+		p.setElement(4, x * y);
+		p.setElement(5, x * x * y);
+		p.setElement(6, y * y);
+		p.setElement(7, x * y * y);
+		p.setElement(8, x * x * y * y);
 		pt = new IVector(m); //pt.setSize(m);
 		pt = shape.getBf().computeBasis(xI);
 		for (int i = 0; i < m; i++) {

@@ -55,46 +55,79 @@ public class InfluenceLine extends SteadyState implements Observer, Serializable
 	private ArrayList<String> elmKeys = new ArrayList<String>();
 	private ArrayList<Double> section = new ArrayList<Double>();
 
+	/**
+	 * Default constructor.
+	 */
 	public InfluenceLine() {
 
 	}
 
+	/**
+	 * @param a increment.
+	 */
 	public void setIncrement(double a) {
 		this.increment = a;
 	}
 
+	/**
+	 * @return Increment.
+	 */
 	public double getIncrement() {
 		return this.increment;
 	}
 
+	/**
+	 * @return loading path.
+	 */
 	public String[] getLoadingPath() {
 		return loadingPath;
 	}
 
+	/**
+	 * @param loadingPath loading path.
+	 */
 	public void setLoadingPath(String[] loadingPath) {
 		this.loadingPath = loadingPath;
 	}
 
+	/**
+	 * @return sections map.
+	 */
 	public HashMap<String, double[]> getSectionsMap() {
 		return sectionsMap;
 	}
 
+	/**
+	 * @param sectionsMap sections map.
+	 */
 	public void setSectionsMap(HashMap<String, double[]> sectionsMap) {
 		this.sectionsMap = sectionsMap;
 	}
 
+	/**
+	 * @return elements keys.
+	 */
 	public ArrayList<String> getElmKeys() {
 		return elmKeys;
 	}
 
+	/**
+	 * @param keys keys.
+	 */
 	public void setKeys(ArrayList<String> keys) {
 		this.elmKeys = keys;
 	}
 
+	/**
+	 * @return section.
+	 */
 	public ArrayList<Double> getSection() {
 		return section;
 	}
 
+	/**
+	 * @param section section.
+	 */
 	public void setSection(ArrayList<Double> section) {
 		this.section = section;
 	}

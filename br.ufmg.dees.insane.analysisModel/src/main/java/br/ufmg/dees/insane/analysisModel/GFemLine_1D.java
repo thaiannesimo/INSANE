@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
  * A class representing GfemLine_1D.
- * @author Fel�cio Bruzzi, Phillipe Alves, Roque Pitangueira
+ * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira
  * @since 2/2011
  */
 public class GFemLine_1D extends Line_1D implements GFemAnalysisModel {
@@ -69,9 +69,7 @@ public class GFemLine_1D extends Line_1D implements GFemAnalysisModel {
 		return t;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.GFemAnalysisModel#getInternalVariablesOperator(br.ufmg.dees.insane.util.linearAlgebra.IMatrix, br.ufmg.dees.insane.util.linearAlgebra.IMatrix, br.ufmg.dees.insane.util.linearAlgebra.IMatrix, br.ufmg.dees.insane.util.linearAlgebra.IMatrix)
-	 */
+	/** {@inheritDoc} */
 	public IMatrix getInternalVariablesOperator(IMatrix dG, IMatrix d2, IMatrix n, IMatrix c) {
 		IMatrix b = new IMatrix(1, dG.getNumCol());
 		for (int i = 0; i < b.getNumCol(); i++) {
@@ -81,9 +79,7 @@ public class GFemLine_1D extends Line_1D implements GFemAnalysisModel {
 		return b;
 	}
 	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getStateVariablesOperator(br.ufmg.dees.insane.util.linearAlgebra.IMatrix, br.ufmg.dees.insane.util.linearAlgebra.IMatrix, br.ufmg.dees.insane.util.linearAlgebra.IMatrix)
-	 */
+	/** {@inheritDoc} */
 	public IMatrix getStateVariablesOperator(IMatrix d, IMatrix n, IMatrix c) {
 		return n;
 	}

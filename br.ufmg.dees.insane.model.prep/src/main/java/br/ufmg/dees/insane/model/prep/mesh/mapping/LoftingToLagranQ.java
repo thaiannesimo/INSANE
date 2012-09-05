@@ -63,7 +63,6 @@ public class LoftingToLagranQ extends Lofting {
 	 * Makes the mapping points.
 	 */
 	private void mapNodes() {
-		int lastNode = 0;
 
 		RegionLofting rgLofting = (RegionLofting) this.getRegion();
 
@@ -90,7 +89,6 @@ public class LoftingToLagranQ extends Lofting {
 		for (int i = 0; i <= nPartsBetweenCurves; i++) {
 			double v = (double) i / (nPartsBetweenCurves);
 			for (int j = 0; j < nPoints1; j++) {
-				lastNode++;
 				a = (1.0 - v) * curve1[j].getX() + v * curve2[j].getX();
 				b = (1.0 - v) * curve1[j].getY() + v * curve2[j].getY();
 
@@ -111,13 +109,11 @@ public class LoftingToLagranQ extends Lofting {
 
 		int nElements1 = (nPoints1 - 1) / (nPointsElementSide - 1);
 		int nElements2 = (this.getTransverseCurvePoints() - 1) / (nPointsElementSide - 1);
-		int element = 0;
 
 		IPoint3d[] conec = new IPoint3d[nPointsElementSide * nPointsElementSide];
 		IPoint3d[] bound = new IPoint3d[4 * (nPointsElementSide - 1)];
 		for (int i = 0; i < nElements2; i++) {
 			for (int j = 0; j < nElements1; j++) {
-				element++;
 				int no = -1;
 				// algoritimo para gerar o contorno do elemento no sentido
 				// anti-horario

@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * Test class for OneDimensionalContact_3DOF.
+ * 
  * @author Saulo Silvestre de Castro
  * @since Agosto 2012
  */
@@ -70,26 +71,26 @@ public class LineContact_SolidTest extends TestCase {
 	 */
 	public void testGetInternalVariablesOperator() {
 
-		double N1 = 0.21132486504;
-		double N2 = 0.78867513496;
+		double n1 = 0.21132486504;
+		double n2 = 0.78867513496;
 
 		IMatrix t = new IMatrix(3, 12);
 
 		t.setZero();
-		t.setElement(0, 0, -N1);
-		t.setElement(0, 3, -N2);
-		t.setElement(0, 6, N2);
-		t.setElement(0, 9, N1);
+		t.setElement(0, 0, -n1);
+		t.setElement(0, 3, -n2);
+		t.setElement(0, 6, n2);
+		t.setElement(0, 9, n1);
 
-		t.setElement(1, 1, -N1);
-		t.setElement(1, 4, -N2);
-		t.setElement(1, 7, N2);
-		t.setElement(1, 10, N1);
+		t.setElement(1, 1, -n1);
+		t.setElement(1, 4, -n2);
+		t.setElement(1, 7, n2);
+		t.setElement(1, 10, n1);
 
-		t.setElement(2, 2, -N1);
-		t.setElement(2, 5, -N2);
-		t.setElement(2, 8, N2);
-		t.setElement(2, 11, N1);
+		t.setElement(2, 2, -n1);
+		t.setElement(2, 5, -n2);
+		t.setElement(2, 8, n2);
+		t.setElement(2, 11, n1);
 
 		IMatrix b = contact.getInternalVariablesOperator(null, null, nL, cN);
 
@@ -151,7 +152,8 @@ public class LineContact_SolidTest extends TestCase {
 	}
 
 	/**
-	 * Class under test for double  IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c).
+	 * Class under test for double IMatrix getStateVariablesOperator(IMatrix d,
+	 * IVector n, IMatrix c).
 	 */
 	public void testGetStateVariablesOperator() {
 
@@ -191,7 +193,7 @@ public class LineContact_SolidTest extends TestCase {
 	}
 
 	/**
-	 * Class under test for  IMatrix getGeometricOperator(IVector n1).
+	 * Class under test for IMatrix getGeometricOperator(IVector n1).
 	 */
 	public void testGetGeometricOperator() {
 
@@ -219,7 +221,7 @@ public class LineContact_SolidTest extends TestCase {
 		matrixN.setElement(2, 11, n4);
 
 		matrixN.scale(0.5);
-		
+
 		IMatrix t = contact.getGeometricOperator(nL);
 
 		for (int i = 0; i < t.getNumRow(); i++) {
