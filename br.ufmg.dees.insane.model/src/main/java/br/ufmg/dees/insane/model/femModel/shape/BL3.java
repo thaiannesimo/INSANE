@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * OBS. Nodes numbered differently from L3.
  * @author Filipe Emanuel, Roque Pitangueira
  * @since June 2011 */
-
 public class BL3 extends NCSUnidimensional implements Serializable  {
 	
 	private static final long serialVersionUID = 1L;
@@ -44,7 +43,7 @@ public class BL3 extends NCSUnidimensional implements Serializable  {
 	
 	/** {@inheritDoc} */
 	public String getType() {
-		return "SEL3";
+		return "BL3";
 	}
 
 	/** {@inheritDoc} */

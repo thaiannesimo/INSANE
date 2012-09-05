@@ -140,73 +140,70 @@ public class BEMTestsAuxiliaryClass {
 	}
 
 	/** Print Displacements, Tractions, Strains, Stresses and Equivalent Nodal Forces.
-	 * @param model A BemModel. */
-	public static void plotDTSSENF(BemModel model) {
+	 * @param model A BemModel.
+	 * @param print display on console, true or false. */
+	public static void plotDTSSENF(BemModel model, boolean print) {
 
-		System.out.println("\n-------------------");
-		System.out.println("Printing results...");
-		System.out.println("-------------------");
+		int iDIV = model.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
 
-		System.out.print("\nCOORDINATES: ");
-		ListIterator<Node> list0 = model.getNodesList().listIterator();
-		while (list0.hasNext()) {
-			BemNode node = (BemNode) list0.next();
-			System.out.print("\n" + node.getLabel() + ": ");
-			for (int i = 0; i < 2; i++) {
-				System.out.print(node.getCoords()[i] + " ");
+		if (print) {
+
+			DecimalFormat exp = new DecimalFormat("0.0000000E00");
+
+			System.out.println("\n-------------------");
+			System.out.println("Printing results...");
+			System.out.println("-------------------");
+
+			System.out.print("\n\nCOORDINATES: ");
+			ListIterator<Node> list0 = model.getNodesList().listIterator();
+			while (list0.hasNext()) {
+				BemNode node = (BemNode) list0.next();
+				System.out.print("\n" + node.getLabel() + ": ");
+				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) { System.out.print(exp.format(node.getCoords()[i]) + " "); }
 			}
-		}
-		System.out.println("\n");
 
-		System.out.println("\nDISPLACEMENTS: ");
-		ListIterator<Node> list1 = model.getNodesList().listIterator();
-		while (list1.hasNext()) {
-			BemNode node = (BemNode) list1.next();
-			ArrayList<Double> array = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();			
-			IVector nodalStateVariables = new IVector(array.size());
-			for (int i = 0; i < array.size(); i++) {				
-				nodalStateVariables.setElement(i, array.get(i));				
+			System.out.print("\n\nDISPLACEMENTS: ");
+			ListIterator<Node> list1 = model.getNodesList().listIterator();
+			while (list1.hasNext()) {
+				BemNode node = (BemNode) list1.next();
+				ArrayList<Double> array = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();			
+				System.out.print("\n" + node.getLabel() + ": ");
+				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) { System.out.print(exp.format(array.get(i)) + " "); }
 			}
-			System.out.print(node.getLabel() + ": ");
-			System.out.print(nodalStateVariables + "\n");
-		}
 
-		System.out.println("\nTRACTIONS: ");
-		ListIterator<Element> list2 = model.getElementsList().listIterator();
-		while (list2.hasNext()) {
-			Element element = list2.next();			
-			if (element instanceof BemElement) {
-				System.out.println(element.getLabel() + ": ");
-				for (int i = 0; i < element.getIncidence().size(); i++) {				
-					ArrayList<Double> array = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue();
-					IVector nodalTractions = new IVector(array.size());
-					for (int j = 0; j < array.size(); j++) {				
-						nodalTractions.setElement(j, array.get(j));				
-					}
-					System.out.print(element.getIncidence().get(i).getLabel() + ": ");
-					System.out.println(nodalTractions);							
-				}			
+			System.out.print("\n\nSTRAINS: ");
+			ListIterator<Node> list3 = model.getNodesList().listIterator();
+			while (list3.hasNext()) {
+				BemNode node = (BemNode) list3.next();			
+				IVector vector = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.IVAR);
+				System.out.print("\n" + node.getLabel() + ": ");
+				for (int i = 0; i < iDIV; i++) { System.out.print(exp.format(vector.getElement(i)) + " "); }
 			}
-		}
 
-		System.out.println("\nSTRAINS: ");
-		ListIterator<Node> list3 = model.getNodesList().listIterator();
-		while (list3.hasNext()) {
-			BemNode node = (BemNode) list3.next();			
-			IVector nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.IVAR);
-			System.out.print(node.getLabel() + ": ");
-			System.out.println(nodalDualInternalVariables);
-		}
+			System.out.print("\n\nSTRESSES: ");
+			ListIterator<Node> list4 = model.getNodesList().listIterator();
+			while (list4.hasNext()) {
+				BemNode node = (BemNode) list4.next();			
+				IVector vector = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.DIVAR);
+				System.out.print("\n" + node.getLabel() + ": ");
+				for (int i = 0; i < iDIV; i++) { System.out.print(exp.format(vector.getElement(i)) + " "); }
+			}
 
-		System.out.println("\nSTRESSES: ");
-		ListIterator<Node> list4 = model.getNodesList().listIterator();
-		while (list4.hasNext()) {
-			BemNode node = (BemNode) list4.next();			
-			IVector nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.DIVAR);
-			System.out.print(node.getLabel() + ": ");
-			System.out.print(nodalDualInternalVariables + "\n");
-		}
+			System.out.print("\n\nTRACTIONS: ");
+			ListIterator<Element> list2 = model.getElementsList().listIterator();
+			while (list2.hasNext()) {
+				BemElement element = (BemElement) list2.next();				
+				if (!element.isInternal()) {
+					System.out.println();
+					for (int i = 0; i < element.getIncidence().size(); i++) {			
+						ArrayList<Double> array = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue();
+						System.out.print("\n" + element.getLabel() + " - " + element.getIncidence().get(i).getNode().getLabel() + ": ");
+						for (int j = 0; j < element.getIncidence().get(i).getNode().getNumberOfDegreesOfFreedom(); j++) { System.out.print(exp.format(array.get(j)) + " "); }						
+					}			
+				}
+			}
 
+		}
 	}	
 
 	/** Compares multiple solutions for multiple sets.
@@ -217,13 +214,13 @@ public class BEMTestsAuxiliaryClass {
 	 * @param e precision [unit].
 	 * @param print display on console, true or false. */
 	public static void compareSolutions(Model model, ArrayList<String> solutionKeys, ArrayList<Object[]> sets, LoadCase loadCase, double e, boolean print) {		
-		
+
 		IVector[][] solutions = new IVector[solutionKeys.size()][sets.size()];		
 		for (int i = 0; i < sets.size(); i++) {								
 			solveSet(solutions, solutionKeys, sets.get(i), i, loadCase, print);			
 		}
-		
-		
+
+
 		for (int i = 0; i < solutionKeys.size(); i++) {
 			if (print) { System.out.println(solutionKeys.get(i)); }
 			for (int j = 1; j < solutions[i].length; j++) {			
@@ -293,6 +290,7 @@ public class BEMTestsAuxiliaryClass {
 			}
 
 			iAssembler.getModel().setProblemDriver(problemDriver);
+			changeElementsProblemDriver(iAssembler.getModel());
 			iAssembler.init();
 			iAssembler.setLoading(loadCase);
 			addInitialField(iAssembler.getModel(), initialField);
@@ -319,17 +317,17 @@ public class BEMTestsAuxiliaryClass {
 			}
 
 		}
-		
-		
+
+
 		if (solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRESS) && solutionKeys.contains(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)) {
 
-				if (print) { System.out.print("C" + setKey + "-"); }
+			if (print) { System.out.print("C" + setKey + "-"); }
 
-				((BemModel) ((Assembler) set[0]).getModel()).setSecondVariableSolutionOnNodes(solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey], Degeneration.DIVAR);
-				((BemModel) ((Assembler) set[0]).getModel()).setSecondVariableSolutionOnNodes(solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)][setKey], Degeneration.IVAR);
+			((BemModel) ((Assembler) set[0]).getModel()).setSecondVariableSolutionOnNodes(solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRESS)][setKey], Degeneration.DIVAR);
+			((BemModel) ((Assembler) set[0]).getModel()).setSecondVariableSolutionOnNodes(solutions[solutionKeys.indexOf(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN)][setKey], Degeneration.IVAR);
 
-				BEMTestsAuxiliaryClass.checkElasticStressStrainRelation(((BemModel) ((Assembler) set[0]).getModel()), 1e-9, print);
-				
+			BEMTestsAuxiliaryClass.checkElasticStressStrainRelation(((BemModel) ((Assembler) set[0]).getModel()), 1e-9, print);
+
 		}
 
 	}
@@ -342,6 +340,7 @@ public class BEMTestsAuxiliaryClass {
 	 * @return A vector with the solution. */
 	public static IVector evaluateSolutionVector(BemAssembler eAssembler, BemProblemDriver problemDriver, LoadCase loadCase, HashMap<String, IVector> initialField) {
 		eAssembler.getModel().setProblemDriver(problemDriver);
+		changeElementsProblemDriver(eAssembler.getModel());
 		eAssembler.init();
 		eAssembler.setLoading(loadCase);
 		addInitialField(eAssembler.getModel(), initialField);
@@ -381,18 +380,28 @@ public class BEMTestsAuxiliaryClass {
 	 * @param model temp.
 	 * @param initialField temp. */	
 	public static void addInitialField(Model model, HashMap<String, IVector> initialField) {	
-		
+
 		ListIterator<Node> nodeslist = model.getNodesList().listIterator();
 		while (nodeslist.hasNext()) {
 			((BemNode) nodeslist.next()).getDgn().getRepresentation().getPreviousVariables().remove("INITIALFIELD");
 		}
-		
+
 		Iterator<String> iField = initialField.keySet().iterator();
 		while (iField.hasNext()) {
 			String key = iField.next();
 			IVector vInitialField = initialField.get(key);
 			BemNode n = ((BemNode) model.getNode(key));			
 			n.getDgn().getRepresentation().setPreviousVariables("INITIALFIELD", vInitialField);
+		}
+
+	}
+
+	/** Sets (or changes) the problem driver for each element.
+	 * @param model temp. */	
+	public static void changeElementsProblemDriver(Model model) {	
+		ListIterator<Element> elemList = model.getElementsList().listIterator();
+		while (elemList.hasNext()) {	
+			elemList.next().setMyProblemDriver(model.getProblemDriver());		
 		}
 
 	}

@@ -176,31 +176,66 @@ public abstract class BemPlane extends BemAnalysisModel {
 
 		return ml;
 	}
-
+	
 	/** {@inheritDoc} */
-	public IMatrix reduceToMatrix(Tensor tensor) {
-		IMatrix s = new IMatrix(3, 3);
+	@Override
+	public Tensor getComplianceTensor(IMatrix e) {
+		Tensor c = new Tensor(4);
+		
+		// Need to verify the non isotropic modification of the Poisson C.
 
-		s.setElement(0, 0, tensor.getElement(0, 0));
-		s.setElement(0, 1, tensor.getElement(1, 1));
-		s.setElement(0, 2, tensor.getElement(0, 1));
+		double ex  = e.getElement(0, 0);
+		double vxy = getPoissonCoefficient(e.getElement(0, 1));
+		double vxz = getPoissonCoefficient(e.getElement(0, 2));
 
-		s.setElement(1, 0, tensor.getElement(3, 3));
-		s.setElement(1, 1, tensor.getElement(4, 4));
-		s.setElement(1, 2, tensor.getElement(3, 4));
+		double vyx = getPoissonCoefficient(e.getElement(1, 0));
+		double ey  = e.getElement(1, 1);
+		double vyz = getPoissonCoefficient(e.getElement(1, 2));
 
-		s.setElement(2, 0, tensor.getElement(0, 3));
-		s.setElement(2, 1, tensor.getElement(1, 4));
-		s.setElement(2, 2, 2 * tensor.getElement(0, 4));
+		double vzx = getPoissonCoefficient(e.getElement(2, 0));
+		double vzy = getPoissonCoefficient(e.getElement(2, 1));
+		double ez  = e.getElement(2, 2);
 
-		return s;
+		double gxy = e.getElement(3, 3);
+		double gxz = e.getElement(4, 4);
+		double gyz = e.getElement(5, 5);
+
+		// all non-zero elastic constants are set
+		c.setElement(0, 0, 1.0 / ex);
+		c.setElement(1, 1, -vyx / ey);
+		c.setElement(2, 2, -vzx / ez);
+
+		c.setElement(3, 3, -vxy / ex);
+		c.setElement(4, 4, 1.0 / ey);
+		c.setElement(5, 5, -vzy / ez);
+
+		c.setElement(6, 6, -vxz / ex);
+		c.setElement(7, 7, -vyz / ey);
+		c.setElement(8, 8, 1.0 / ey);
+
+		c.setElement(0, 4, 1.0 / gxy);
+		c.setElement(1, 3, 1.0 / gxy);
+		c.setElement(4, 0, 1.0 / gxy);
+		c.setElement(3, 1, 1.0 / gxy);
+
+		c.setElement(0, 8, 1.0 / gxz);
+		c.setElement(2, 6, 1.0 / gxz);
+		c.setElement(8, 0, 1.0 / gxz);
+		c.setElement(6, 2, 1.0 / gxz);
+
+		c.setElement(4, 8, 1.0 / gyz);
+		c.setElement(5, 7, 1.0 / gyz);
+		c.setElement(8, 4, 1.0 / gyz);
+		c.setElement(7, 5, 1.0 / gyz);
+
+		return c;
 	}
 
 	/** {@inheritDoc}*/
 	public IMatrix getDisplacementGradientMatrixAkmi(HashMap<String, Double> matValues) {
 
 		double dE = matValues.get("ELASTICITY");
-		double dNu = getPoissonCoefficient(matValues);
+		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 		double dMi	= dE / (2.0 * (1.0 + dNu));
 		double dLambda	= (dNu * dE) / ((1.0 + dNu) * (1.0 - 2.0 * dNu));
 
@@ -227,7 +262,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 		int iDoF = cN.getNumCol();
 
 		double dE = matValues.get("ELASTICITY");
-		double dNu = getPoissonCoefficient(matValues);
+		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 		double dMi	= dE / (2.0 * (1.0 + dNu));
 		double dLambda	= (dNu * dE) / ((1.0 + dNu) * (1.0 - 2.0 * dNu));
 
@@ -263,7 +298,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 	public IMatrix getDisplacementGradientReducedStressRelationMatrix(HashMap<String, Double> matValues) {
 
 		double dE = matValues.get("ELASTICITY");
-		double dNu = getPoissonCoefficient(matValues);
+		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 		double dG	= dE / (2.0 * (1.0 + dNu));	
 		double dmc = (2.0 * dG * dNu) / (1.0 - 2.0 * dNu);
 
@@ -292,7 +327,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 	public IMatrix getDisplacementGradientExpandedStressRelationMatrix(HashMap<String, Double> matValues) {
 
 		double dE = matValues.get("ELASTICITY");
-		double dNu = getPoissonCoefficient(matValues);
+		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 		double dG	= dE / (2.0 * (1.0 + dNu));	
 		double dmc = (2.0 * dG * dNu) / (1.0 - 2.0 * dNu);
 
@@ -378,7 +413,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 	/** {@inheritDoc} */
 	public IMatrix getStressRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
 
-		double dNu = getPoissonCoefficient(matValues);
+		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 		double dc1 = 1 / (1 - dNu);
 		double n0 = vNormal.getElement(0);
 		double n1 = vNormal.getElement(1);
@@ -410,7 +445,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 	public IMatrix getStrainRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
 
 		double dE = matValues.get("ELASTICITY");
-		double dNu = getPoissonCoefficient(matValues);
+		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 		double c1 = (1.0 + dNu) / dE;
 		double c2 = 1.0 / (1.0 - dNu);
 
@@ -440,104 +475,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 	throw new UnsupportedOperationException("TO DO!");
 	}
 
-	/** {@inheritDoc} */
-	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 
-		IMatrix d = new IMatrix(3, 3);
-
-		double ex = e.getElement(0, 0);
-		double vxy = e.getElement(0, 1);
-		double vxz = e.getElement(0, 2);
-
-		double vyx = e.getElement(1, 0);
-		double ey = e.getElement(1, 1);
-		double vyz = e.getElement(1, 2);
-
-		double vzx = e.getElement(2, 0);
-		double vzy = e.getElement(2, 1);
-
-		double gxy = e.getElement(3, 3);
-
-		double ax = 1.0 - vyz * vzy;
-		double ay = vxy + vxz * vzy;
-
-		double bx = vyx + vyz * vzx;
-		double by = 1.0 - vxz * vzx;
-
-
-		double k = 1.0 / (ax * by - ay * bx);
-
-		d.setElement(0, 0, ax * ex);
-		d.setElement(0, 1, ay * ex);
-		d.setElement(0, 2, 0.0);
-
-		d.setElement(1, 0, bx * ey);
-		d.setElement(1, 1, by * ey);
-		d.setElement(1, 2, 0.0);
-
-		d.setElement(2, 0, 0.0);
-		d.setElement(2, 1, 0.0);
-		d.setElement(2, 2, 2 * gxy / k);
-
-		d.setScale(k);
-
-		return (d);
-
-	}
-
-	/** {@inheritDoc} */
-	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
-
-		Tensor s = new Tensor(4);
-
-		double ex = e.getElement(0, 0);
-		double vxy = e.getElement(0, 1);
-		double vxz = e.getElement(0, 2);
-
-		double vyx = e.getElement(1, 0);
-		double ey = e.getElement(1, 1);
-		double vyz = e.getElement(1, 2);
-
-		double vzx = e.getElement(2, 0);
-		double vzy = e.getElement(2, 1);
-		double ez = e.getElement(2, 2);
-
-		double gxy = e.getElement(3, 3);
-
-		double ax = 1.0 - vyz * vzy;
-		double ay = vxy + vxz * vzy;
-		double az = vxz + vyz * vxy;
-
-		double bx = vyx + vyz * vzx;
-		double by = 1.0 - vxz * vzx;
-		double bz = vyz + vxz * vyx;
-
-		double cx = vzx + vyx * vzy;
-		double cy = vzy + vxy * vzx;
-		double cz = 1.0 - vxy * vyx;
-
-		double k = 1.0 / (ax * by - ay * bx);
-
-		s.setElement(0, 0, k * ax * ex);
-		s.setElement(1, 1, k * ay * ex);
-		s.setElement(2, 2, k * az * ex);
-
-		s.setElement(3, 3, k * bx * ey);
-		s.setElement(4, 4, k * by * ey);
-		s.setElement(5, 5, k * bz * ey);
-
-		s.setElement(6, 6, k * cx * ez);
-		s.setElement(7, 7, k * cy * ez);
-		s.setElement(8, 8, k * cz * ez);
-
-		s.setElement(0, 4, gxy);
-		s.setElement(1, 3, gxy);
-		s.setElement(4, 0, gxy);
-		s.setElement(3, 1, gxy);
-
-		return s;
-
-	}
 
 	/** {@inheritDoc} */
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
@@ -548,10 +486,10 @@ public abstract class BemPlane extends BemAnalysisModel {
 	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		return e;
 	}
-
-	/** Gets the Young's modulus from the HashMap altered due to plane stress state or plane strain state analysis.
-	 * @param matValues A map containing the material properties values
-	 * @return The altered Young's modulus as a double. */
-	public abstract double getPoissonCoefficient(HashMap<String, Double> matValues);
+	
+	/** Gets the altered Poisson's coefficient due to plane stress state or plane strain state analysis.
+	 * @param dNu The unaltered coefficient.
+	 * @return The altered Poisson's coefficient as a double. */
+	public abstract double getPoissonCoefficient(double dNu);
 
 }

@@ -8368,7 +8368,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				elmInternalValues.addChild(dualIntVarLabels);
 
 				// Creating elements "DamageVarLabels"
-				if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
+				if (!(elm.getDegenerations().get(0).getRepresentation() == null) && elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
 					OMElement damageVarLabels = fac.createOMElement("DamageVarLabels", "http://www.dees.ufmg.br", null);
 					int size = ((IVector) elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().get(Degeneration.DAMAGE_VALUES)).getSize();
 					String[] labelsD = new String[size];
@@ -8408,12 +8408,10 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
 						intDamageVar = elm.getExtrapolatedNodalPointDamageVariables();
 					}
-				} 
-				else if (this.getSolution() instanceof GlobalLocal ){
+				} else if (this.getSolution() instanceof GlobalLocal) {
 //					intVar = elm.getNodalPointInternalVariables();
 //					intDualVar = elm.getNodalPointDualInternalVariables();
-				} 
-				else {
+				} else {
 					intVar = elm.getNodalPointInternalVariables();
 					intDualVar = elm.getNodalPointDualInternalVariables();
 				}
@@ -8458,7 +8456,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							elmNode.addChild(elmNodalStress);
 
 							// Creating elements "NodalGeneralizedDam"
-							if (elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
+							if (!(elm.getDegenerations().get(0).getRepresentation() == null) && elm.getDegenerations().get(0).getRepresentation().getConstitutiveVariables().containsKey(Degeneration.DAMAGE_VALUES)) {
 								if (intDamageVar != null) {
 									OMElement elmNodalDam = fac.createOMElement("Nodal" + "Damage", "http://www.dees.ufmg.br", null);
 									fmt.applyPattern("0.000000000E00"); // rps

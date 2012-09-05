@@ -399,7 +399,6 @@ public class BemAssembler implements Assembler {
 		bemModel.setBoundarySolutionOnNodes(vXu);		
 		bemModel.setInternalDisplacementSolutionOnNodes(evaluateInternalDisplacements());
 		bemModel.setSecondVariableSolutionOnNodes(evaluateSecondBIE(), variable);
-		evaluateSecondBIE();		
 		this.vXu = vXu;
 	}
 
@@ -1480,6 +1479,7 @@ public class BemAssembler implements Assembler {
 		bemModel.init();		
 		numberEquations();
 		assembleMatrices();
+		
 	}
 
 	/** {@inheritDoc} */
@@ -1633,7 +1633,7 @@ public class BemAssembler implements Assembler {
 	}
 
 	/** {@inheritDoc}. */
-	public void update() throws Exception {
+	public void update() throws Exception {		
 		this.bemModel.update();		
 	}
 

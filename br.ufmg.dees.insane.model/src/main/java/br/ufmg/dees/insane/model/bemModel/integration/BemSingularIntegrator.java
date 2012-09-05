@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 /** An interface for singular integration classes.
  * @author Filipe Emanuel
  * @since August 2012 */
-public interface BemSingularIntegrator {	
-	
+public abstract class BemSingularIntegrator {	
+
 	/** Evaluate BEM singular integrations.
 	 * @param key An id key tag for which kernel to integrate.
 	 * @param e The element to be integrated.
@@ -43,5 +43,29 @@ public interface BemSingularIntegrator {
 	 * @param fs The fundamental solution.
 	 * @return A matrix with the integration coefficients for the given e, cp, fs and key. */
 	public abstract IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs);
+
+	/** Returns an instance of BemSingularIntegrator according with its label.
+	 * @param s The label of the BemSingularIntegrator to be created.
+	 * @return An instance of BemSingularIntegrator according with its label. */
+	public static BemSingularIntegrator createInstance(String s) {
+		
+		if (s.equals(Weakly1DHuang.class.getSimpleName())) {
+			return new Weakly1DHuang();
+		}
+		if (s.equals(Weakly2D3DLachatWatson.class.getSimpleName())) {
+			return new Weakly2D3DLachatWatson();
+		}
+		if (s.equals(Strongly1DGuiggianiCasalini.class.getSimpleName())) {
+			return new Strongly1DGuiggianiCasalini();
+		}
+		if (s.equals(Strongly2DGuiggianiGigante.class.getSimpleName())) {
+			return new Strongly2DGuiggianiGigante();
+		}
+		if (s.equals(Strongly2D3DGaoDavies.class.getSimpleName())) {
+			return new Strongly2D3DGaoDavies();
+		}
+		throw new UnsupportedOperationException("Could not instantiate integration technique!");
+		
+	}
 
 }

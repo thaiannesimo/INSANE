@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 /** A class which is responsible for 2D and 3D weakly singular integrations.
  * @author Filipe Emanuel
  * @since August 2012 */
-public class Weakly2D3DLachatWatson implements BemSingularIntegrator {
+public class Weakly2D3DLachatWatson extends BemSingularIntegrator {
 
 	/** {@inheritDoc} */
 	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {

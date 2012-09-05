@@ -31,14 +31,13 @@ import java.util.ArrayList;
 /** A class representing a shape function for the SEH8 element.
  * @author Filipe Emanuel, Roque Pitangueira
  * @since August 2012 */
-
 public class BH8 extends H8 implements SubElementable, Serializable  {
 	
 	private static final long serialVersionUID = 1L;
 	
 	/** {@inheritDoc} */
 	public String getType() {
-		return "SEH8";
+		return "BH8";
 	}
 	
 	/** {@inheritDoc} */

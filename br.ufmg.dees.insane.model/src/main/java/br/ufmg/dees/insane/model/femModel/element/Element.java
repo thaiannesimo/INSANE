@@ -1437,7 +1437,9 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 		}
 
 		if (s.equals("BemCell")) {
-			return new BemElement();
+			BemElement e = new BemElement();
+			e.setInternal(true);
+			return e;
 		}
 		if (s.equals("BemElement")) {
 			return new BemElement();

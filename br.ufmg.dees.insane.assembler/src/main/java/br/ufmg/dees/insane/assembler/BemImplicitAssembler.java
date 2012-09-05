@@ -38,7 +38,6 @@ import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DirectCPVDiagonalTerm
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.IndirectCPVDiagonalTerms;
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.SelfRegularDiagonalTerms;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
@@ -440,8 +439,8 @@ public class BemImplicitAssembler implements Assembler {
 
 			BemNode node;
 			node = (BemNode) nodes.next();
-			IVector nodalXu = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.IVAR);
-			vXu.add(nodalXu, getNodeDIVEquations(node)[0] - 1);
+			IVector nodalEn = (IVector) node.getDgn().getRepresentation().getPreviousVariables(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR);
+			vXu.add(nodalEn, getNodeDIVEquations(node)[0] - 1);
 
 		}
 
@@ -524,7 +523,6 @@ public class BemImplicitAssembler implements Assembler {
 		while (nodes.hasNext()) {
 			BemNode node;
 			node = (BemNode) nodes.next();
-			// 
 			IVector nodalEn = (IVector) node.getDgn().getRepresentation().getPreviousVariables(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR);
 			IVector nodalDEn = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables("VAR");
 			IVector nodalEnn = nodalEn.add2(nodalDEn);

@@ -25,7 +25,10 @@
  */
 package br.ufmg.dees.insane.analysisModel;
 
-import java.util.HashMap;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
+
 
 /** A class representing a BEM Plane Stress analysis model.
  * @author Filipe Emanuel
@@ -38,10 +41,113 @@ public class BemPlaneStress extends BemPlane {
 	public String getLabel() {
 		return "BemPlaneStress";
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
+		IMatrix d = new IMatrix(3, 3);
+
+		double ex  = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+
+		double vyx = e.getElement(1, 0);
+		double ey  = e.getElement(1, 1);
+
+		double gxy = e.getElement(3, 3);
+
+		double k = 1.0 / (1.0 - vxy * vyx);
+
+		d.setElement(0, 0, k * ex);
+		d.setElement(0, 1, k * vxy * ex);
+		d.setElement(0, 2, 0.0);
+		d.setElement(1, 0, k * vyx * ey);
+		d.setElement(1, 1, k * ey);
+		d.setElement(1, 2, 0.0);
+		d.setElement(2, 0, 0.0);
+		d.setElement(2, 1, 0.0);
+		d.setElement(2, 2, k * (1.0 - vxy * vyx) * gxy);
+		return d;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
+		Tensor s = new Tensor(4);
+
+		double ex = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+
+		double vyx = e.getElement(1, 0);
+		double ey = e.getElement(1, 1);
+
+		double gxy = e.getElement(3, 3);
+
+		double k = 1.0 / (1.0 - vxy * vyx);
+
+		s.setElement(0, 0, k * ex);
+		s.setElement(1, 1, k * vxy * ex);
+		s.setElement(3, 3, k * vyx * ey);
+		s.setElement(4, 4, k * ey);
+		s.setElement(0, 4, gxy);
+		s.setElement(1, 3, gxy);
+		s.setElement(4, 0, gxy);
+		s.setElement(3, 1, gxy);
+		return s;
+	}
+	
+	/** {@inheritDoc} */
+	public IVector getActiveInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(3);
+		vec.setElement(0, a.getElement(0, 0));
+		vec.setElement(1, a.getElement(1, 1));
+		vec.setElement(2, a.getElement(0, 1) * 2.0);
+		return vec;
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getCompliance(IMatrix e) {
+		IMatrix c = new IMatrix(3, 3);
+
+		double ex  = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+
+		double vyx = e.getElement(1, 0);
+		double ey  = e.getElement(1, 1);
+
+		double gxy = e.getElement(3, 3);
+
+		c.setElement(0, 0, 1.0 / ex);
+		c.setElement(0, 1, -vyx / ey);
+		
+		c.setElement(1, 0, -vxy / ex);
+		c.setElement(1, 1, 1.0 / ey);
+		
+		c.setElement(2, 2, 1.0 / gxy);	
+
+		return c;
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix reduceToMatrix(Tensor tensor) {
+		IMatrix s = new IMatrix(3, 3);
+		
+		s.setElement(0, 0, tensor.getElement(0, 0));
+		s.setElement(0, 1, tensor.getElement(1, 1));
+		s.setElement(0, 2, tensor.getElement(0, 1));
+		
+		s.setElement(1, 0, tensor.getElement(3, 3));
+		s.setElement(1, 1, tensor.getElement(4, 4));
+		s.setElement(1, 2, tensor.getElement(3, 4));
+		
+		s.setElement(2, 0, tensor.getElement(0, 3));
+		s.setElement(2, 1, tensor.getElement(1, 4));
+		s.setElement(2, 2, tensor.getElement(0, 4));
+		
+		return s;
+	}
 
 	/** {@inheritDoc} */
-	public double getPoissonCoefficient(HashMap<String, Double> matValues) {
-		double dNu = matValues.get("POISSON");
+	public double getPoissonCoefficient(double dNu) {
 		return dNu / (1.0 + dNu);
 	}
 

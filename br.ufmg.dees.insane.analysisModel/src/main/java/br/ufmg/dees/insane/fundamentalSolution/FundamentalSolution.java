@@ -108,4 +108,23 @@ public abstract class FundamentalSolution {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
+	/** The method is a factory of the INSANE fundamental solutions.
+	 * @param s an string Identifying a fundamental solution.
+	 * @return a instance of an specified fundamental solution. */
+	public static FundamentalSolution createInstance(String s) {
+		if (s.equals(Potential2D.class.getSimpleName())) {
+			return new Potential2D();
+		}
+		if (s.equals(Kelvin2DPlaneStrain.class.getSimpleName())) {
+			return new Kelvin2DPlaneStrain();
+		}
+		if (s.equals(Kelvin2DPlaneStress.class.getSimpleName())) {
+			return new Kelvin2DPlaneStress();
+		}
+		if (s.equals(Kelvin3D.class.getSimpleName())) {
+			return new Kelvin3D();
+		}
+		throw new UnsupportedOperationException("Undefined Fundamental Solution!");
+	}
+	
 }

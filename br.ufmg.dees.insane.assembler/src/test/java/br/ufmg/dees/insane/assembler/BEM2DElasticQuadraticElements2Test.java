@@ -40,11 +40,6 @@ import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
-import br.ufmg.dees.insane.model.bemModel.integration.BemSingularIntegrator;
-import br.ufmg.dees.insane.model.bemModel.integration.Strongly1DGuiggianiCasalini;
-import br.ufmg.dees.insane.model.bemModel.integration.Strongly2D3DGaoDavies;
-import br.ufmg.dees.insane.model.bemModel.integration.Weakly1DHuang;
-import br.ufmg.dees.insane.model.bemModel.integration.Weakly2D3DLachatWatson;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.DirectCPVBem;
@@ -156,12 +151,7 @@ public class BEM2DElasticQuadraticElements2Test extends TestCase {
 		ConstitutiveModel cm = new LinearElasticConstModel();
 
 		Shape shapeL3 = new BL3();
-		BemSingularIntegrator w1D = new Weakly1DHuang();
-		BemSingularIntegrator s1D = new Strongly1DGuiggianiCasalini();
-		
-		Shape shapeQ8 = new BQ8();
-		BemSingularIntegrator w2D = new Weakly2D3DLachatWatson();
-		BemSingularIntegrator s2D = new Strongly2D3DGaoDavies();		
+		Shape shapeQ8 = new BQ8();		
 
 		model.add(m);
 		model.add(cm);
@@ -190,16 +180,8 @@ public class BEM2DElasticQuadraticElements2Test extends TestCase {
 			model.getElementsList().get(i).setAnalysisModel(am);
 			model.getElementsList().get(i).setConstitutiveModel(cm);
 
-			if (!((BemElement) model.getElementsList().get(i)).isInternal()) {				
-				model.getElementsList().get(i).setShape(shapeL3);
-				((BemElement) model.getElementsList().get(i)).setIntWeaklySingular(w1D);
-				((BemElement) model.getElementsList().get(i)).setIntStronglySingular(s1D);				
-				}			
-			if (((BemElement) model.getElementsList().get(i)).isInternal()) {				
-				model.getElementsList().get(i).setShape(shapeQ8);
-				((BemElement) model.getElementsList().get(i)).setIntWeaklySingular(w2D);
-				((BemElement) model.getElementsList().get(i)).setIntStronglySingular(s2D);
-			}
+			if (!((BemElement) model.getElementsList().get(i)).isInternal()) { model.getElementsList().get(i).setShape(shapeL3); }			
+			if (((BemElement) model.getElementsList().get(i)).isInternal()) { model.getElementsList().get(i).setShape(shapeQ8); }
 
 			for (int j = 0; j < model.getElementsList().get(i).getIncidence().size(); j++) {				
 				if (e == "E1") {
@@ -292,6 +274,8 @@ public class BEM2DElasticQuadraticElements2Test extends TestCase {
 
 		srProblemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);		
 		IVector eSRStressSolution = eAssembler.evaluateSecondBIE();
+		
+		
 
 		assertEquals("error", 1.0, eSRBoundarySolution.getElement(1)  / -1587.17 , 1e-3);		
 		assertEquals("error", 1.0, eSRBoundarySolution.getElement(3)  / -937.236 , 1e-3);

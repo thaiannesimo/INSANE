@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -384,12 +385,29 @@ public abstract class ProblemDriver implements Serializable {
 		if (s.equals("GFemParametric")) {
 			return new GFemParametric();
 		}
-		if (s.equals("SelfRegBem_ISTRESS")) {
+		
+		if (s.equals("SelfRegBem.Kelvin2DPlaneStress.StressInitialStress")) {
 			BemProblemDriver pd = new SelfRegularBem();
+			pd.setFundamentalSolution(FundamentalSolution.createInstance("Kelvin2DPlaneStress"));
 			pd.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
 			pd.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
 			return pd;
 		}
+		if (s.equals("SelfRegBem.Kelvin2DPlaneStrain.StressInitialStress")) {
+			BemProblemDriver pd = new SelfRegularBem();
+			pd.setFundamentalSolution(FundamentalSolution.createInstance("Kelvin2DPlaneStrain"));
+			pd.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
+			pd.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
+			return pd;
+		}
+		if (s.equals("SelfRegBem.Kelvin3D.StressInitialStress")) {
+			BemProblemDriver pd = new SelfRegularBem();
+			pd.setFundamentalSolution(FundamentalSolution.createInstance("Kelvin3D"));
+			pd.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
+			pd.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
+			return pd;
+		}
+		
 		return null;
 	}
 }

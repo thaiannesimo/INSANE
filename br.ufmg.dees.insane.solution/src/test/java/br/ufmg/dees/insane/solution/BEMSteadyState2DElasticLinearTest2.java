@@ -40,11 +40,6 @@ import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
-import br.ufmg.dees.insane.model.bemModel.integration.BemSingularIntegrator;
-import br.ufmg.dees.insane.model.bemModel.integration.Strongly1DGuiggianiCasalini;
-import br.ufmg.dees.insane.model.bemModel.integration.Strongly2D3DGaoDavies;
-import br.ufmg.dees.insane.model.bemModel.integration.Weakly1DHuang;
-import br.ufmg.dees.insane.model.bemModel.integration.Weakly2D3DLachatWatson;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem;
@@ -68,9 +63,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
 /** A test of the solution class SteadyState with: BemAssembler + SelfRegBemProblemDriver + Kelvin2D.
  * @author Filipe Emanuel, Roque Pitangueira
- * @since October 2011
- */
-
+ * @since October 2011 */
 public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 
 	private BemModel model = new BemModel();
@@ -131,13 +124,8 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 
 		AnalysisModel am = new BemPlaneStrain();
 
-		Shape shapeL2 = new L2();
-		BemSingularIntegrator w1D = new Weakly1DHuang();
-		BemSingularIntegrator s1D = new Strongly1DGuiggianiCasalini();
-		
+		Shape shapeL2 = new L2();		
 		Shape shapeQ4 = new BQ4();
-		BemSingularIntegrator w2D = new Weakly2D3DLachatWatson();
-		BemSingularIntegrator s2D = new Strongly2D3DGaoDavies();
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
 		
@@ -263,16 +251,7 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			model.getElementsList().get(i).setAnalysisModel(am);
 			model.getElementsList().get(i).setConstitutiveModel(cm);
-			
-			if (!((BemElement) model.getElementsList().get(i)).isInternal()) {
-				((BemElement) model.getElementsList().get(i)).setIntWeaklySingular(w1D);
-				((BemElement) model.getElementsList().get(i)).setIntStronglySingular(s1D);
-				}			
-			if (((BemElement) model.getElementsList().get(i)).isInternal()) {
-				((BemElement) model.getElementsList().get(i)).setIntWeaklySingular(w2D);
-				((BemElement) model.getElementsList().get(i)).setIntStronglySingular(s2D);
-			}
-			
+			model.getElementsList().get(i).setProblemDriver(problemDriver);
 		}
 		
 		// ------------------------------------

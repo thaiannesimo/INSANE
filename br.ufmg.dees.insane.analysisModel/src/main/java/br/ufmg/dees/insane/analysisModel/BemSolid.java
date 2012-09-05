@@ -107,27 +107,27 @@ public class BemSolid extends BemAnalysisModel {
 	/** {@inheritDoc}*/
 	@Override
 	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {
-			
-			IMatrix tangentVectors3D = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
-			IVector vNormal3D = new IVector(3);
-			IVector tg1 = new IVector(3); tangentVectors3D.getRow(0, tg1);
-			IVector tg2 = new IVector(3); tangentVectors3D.getRow(1, tg2);
-			vNormal3D.cross(tg1, tg2);
-			vNormal3D.scale(1 / vNormal3D.norm());
-			return vNormal3D;
-		
+
+		IMatrix tangentVectors3D = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
+		IVector vNormal3D = new IVector(3);
+		IVector tg1 = new IVector(3); tangentVectors3D.getRow(0, tg1);
+		IVector tg2 = new IVector(3); tangentVectors3D.getRow(1, tg2);
+		vNormal3D.cross(tg1, tg2);
+		vNormal3D.scale(1 / vNormal3D.norm());
+		return vNormal3D;
+
 	}
-	
-	
+
+
 	/** {@inheritDoc}*/
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 
 		int nIntrinsicCoords = dl.getNumRow();
 
 		switch (nIntrinsicCoords) {
-		
+
 		case 1:
-			
+
 			IMatrix jacobian1D = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
 			jacobian1D.mul(dl, cN);
 			double j = 0;
@@ -137,7 +137,7 @@ public class BemSolid extends BemAnalysisModel {
 			return Math.sqrt(j);
 
 		case 2:
-			
+
 			IMatrix tangentVectors = dl.mul2(cN);
 			IVector vNormal = new IVector(3);
 			IVector tg1 = new IVector(3); tangentVectors.getRow(0, tg1);
@@ -146,18 +146,18 @@ public class BemSolid extends BemAnalysisModel {
 			return vNormal.norm();	
 
 		case 3:
-			
+
 			IMatrix jacobian3D = dl.mul2(cN);
 			double detJ = jacobian3D.determinantLU();
 			return detJ;
-			
+
 		default:
 			throw new UnsupportedOperationException("Operation not supported");
 
 		}
 
 	}
-	
+
 	/** {@inheritDoc}*/
 	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
@@ -318,12 +318,98 @@ public class BemSolid extends BemAnalysisModel {
 	}
 	
 	/** {@inheritDoc} */
-	public IMatrix reduceToMatrix(Tensor tensor) {
-		// TODO Auto-generated method stub
-		IMatrix s = new IMatrix(3, 3);
-		return s;
+	@Override
+	public IMatrix getCompliance(IMatrix e) {
+		IMatrix c = new IMatrix(6, 6);
+
+		double ex  = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+		double vxz = e.getElement(0, 2);
+
+		double vyx = e.getElement(1, 0);
+		double ey  = e.getElement(1, 1);
+		double vyz = e.getElement(1, 2);
+
+		double vzx = e.getElement(2, 0);
+		double vzy = e.getElement(2, 1);
+		double ez  = e.getElement(2, 2);
+
+		double gxy = e.getElement(3, 3);
+		double gxz = e.getElement(4, 4);
+		double gyz = e.getElement(5, 5);
+
+		// all non-zero elastic constants are set
+		c.setElement(0, 0, 1.0 / ex);
+		c.setElement(0, 1, -vyx / ey);
+		c.setElement(0, 2, -vzx / ez);
+
+		c.setElement(1, 0, -vxy / ex);
+		c.setElement(1, 1, 1.0 / ey);
+		c.setElement(1, 2, -vzy / ez);
+
+		c.setElement(2, 0, -vxz / ex);
+		c.setElement(2, 1, -vyz / ey);
+		c.setElement(2, 2, 1.0 / ey);
+
+		c.setElement(3, 3, 1.0 / gxy);
+		c.setElement(4, 4, 1.0 / gxz);
+		c.setElement(5, 5, 1.0 / gyz);
+
+		return c;
 	}
-	
+
+	/** {@inheritDoc} */
+	public IMatrix reduceToMatrix(Tensor tensor) {
+
+		IMatrix s = new IMatrix(6, 6);
+
+		s.setElement(0, 0, tensor.getElement(0, 0));
+		s.setElement(0, 1, tensor.getElement(1, 1));
+		s.setElement(0, 2, tensor.getElement(2, 2));
+		s.setElement(0, 3, tensor.getElement(0, 1));
+		s.setElement(0, 4, tensor.getElement(0, 2));
+		s.setElement(0, 5, tensor.getElement(1, 2));
+
+		s.setElement(1, 0, tensor.getElement(3, 3));
+		s.setElement(1, 1, tensor.getElement(4, 4));
+		s.setElement(1, 2, tensor.getElement(5, 5));
+		s.setElement(1, 3, tensor.getElement(3, 4));
+		s.setElement(1, 4, tensor.getElement(3, 5));
+		s.setElement(1, 5, tensor.getElement(4, 5));
+
+		s.setElement(2, 0, tensor.getElement(6, 6));
+		s.setElement(2, 1, tensor.getElement(7, 7));
+		s.setElement(2, 2, tensor.getElement(8, 8));
+		s.setElement(2, 3, tensor.getElement(6, 7));
+		s.setElement(2, 4, tensor.getElement(6, 8));
+		s.setElement(2, 5, tensor.getElement(7, 8));
+
+
+		s.setElement(3, 0, tensor.getElement(0, 3));
+		s.setElement(3, 1, tensor.getElement(1, 4));
+		s.setElement(3, 2, tensor.getElement(2, 5));
+		s.setElement(3, 3, tensor.getElement(0, 4));
+		s.setElement(3, 4, tensor.getElement(0, 5));
+		s.setElement(3, 5, tensor.getElement(1, 5));
+
+		s.setElement(4, 0, tensor.getElement(0, 6));
+		s.setElement(4, 1, tensor.getElement(1, 7));
+		s.setElement(4, 2, tensor.getElement(2, 8));
+		s.setElement(4, 3, tensor.getElement(0, 7));
+		s.setElement(4, 4, tensor.getElement(0, 8));
+		s.setElement(4, 5, tensor.getElement(1, 8));
+
+		s.setElement(5, 0, tensor.getElement(3, 6));
+		s.setElement(5, 1, tensor.getElement(4, 7));
+		s.setElement(5, 2, tensor.getElement(5, 8));
+		s.setElement(5, 3, tensor.getElement(3, 7));
+		s.setElement(5, 4, tensor.getElement(3, 8));
+		s.setElement(5, 5, tensor.getElement(4, 8));
+
+		return s;
+
+	}
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
@@ -383,6 +469,58 @@ public class BemSolid extends BemAnalysisModel {
 	
 	/** {@inheritDoc} */
 	@Override
+	public Tensor getComplianceTensor(IMatrix e) {
+		Tensor c = new Tensor(4);
+
+		double ex  = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+		double vxz = e.getElement(0, 2);
+
+		double vyx = e.getElement(1, 0);
+		double ey  = e.getElement(1, 1);
+		double vyz = e.getElement(1, 2);
+
+		double vzx = e.getElement(2, 0);
+		double vzy = e.getElement(2, 1);
+		double ez  = e.getElement(2, 2);
+
+		double gxy = e.getElement(3, 3);
+		double gxz = e.getElement(4, 4);
+		double gyz = e.getElement(5, 5);
+
+		// all non-zero elastic constants are set
+		c.setElement(0, 0, 1.0 / ex);
+		c.setElement(1, 1, -vyx / ey);
+		c.setElement(2, 2, -vzx / ez);
+
+		c.setElement(3, 3, -vxy / ex);
+		c.setElement(4, 4, 1.0 / ey);
+		c.setElement(5, 5, -vzy / ez);
+
+		c.setElement(6, 6, -vxz / ex);
+		c.setElement(7, 7, -vyz / ey);
+		c.setElement(8, 8, 1.0 / ey);
+
+		c.setElement(0, 4, 1.0 / gxy);
+		c.setElement(1, 3, 1.0 / gxy);
+		c.setElement(4, 0, 1.0 / gxy);
+		c.setElement(3, 1, 1.0 / gxy);
+
+		c.setElement(0, 8, 1.0 / gxz);
+		c.setElement(2, 6, 1.0 / gxz);
+		c.setElement(8, 0, 1.0 / gxz);
+		c.setElement(6, 2, 1.0 / gxz);
+
+		c.setElement(4, 8, 1.0 / gyz);
+		c.setElement(5, 7, 1.0 / gyz);
+		c.setElement(8, 4, 1.0 / gyz);
+		c.setElement(7, 5, 1.0 / gyz);
+
+		return c;
+	}
+
+	/** {@inheritDoc} */
+	@Override
 	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
 		Tensor s = new Tensor(4);
 
@@ -415,17 +553,17 @@ public class BemSolid extends BemAnalysisModel {
 		s.setElement(6, 6, (vxz + vxy * vyz) / (ex * ey * delta));
 		s.setElement(7, 7, (vyz + vxz * vyx) / (ex * ey * delta));
 		s.setElement(8, 8, (1 - vxy * vyx) / (ex * ey * delta));
-		
+
 		s.setElement(0, 4, gxy);
 		s.setElement(1, 3, gxy);
 		s.setElement(4, 0, gxy);
 		s.setElement(3, 1, gxy);
-		
+
 		s.setElement(0, 8, gxz);
 		s.setElement(2, 6, gxz);
 		s.setElement(8, 0, gxz);
 		s.setElement(6, 2, gxz);
-		
+
 		s.setElement(4, 8, gyz);
 		s.setElement(5, 7, gyz);
 		s.setElement(8, 4, gyz);
@@ -433,7 +571,7 @@ public class BemSolid extends BemAnalysisModel {
 
 		return s;
 	}
-	
+
 	/** {@inheritDoc} */
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 		// TODO Auto-generated method stub				
@@ -445,7 +583,7 @@ public class BemSolid extends BemAnalysisModel {
 		// TODO Auto-generated method stub
 		return e;
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getDisplacementGradientReducedStressRelationMatrix(HashMap<String, Double> matValues) {
 
@@ -456,27 +594,27 @@ public class BemSolid extends BemAnalysisModel {
 		double ca1 = dLa + 2 * dMi;
 
 		IMatrix m = new IMatrix(18, 3);
-		
+
 		m.setElement(0, 0, ca1); m.setElement(0, 1, 0.0); m.setElement(0, 2, 0.0);				
 		m.setElement(1, 0, 0.0); m.setElement(1, 1, dLa); m.setElement(1, 2, 0.0);
 		m.setElement(2, 0, 0.0); m.setElement(2, 1, 0.0); m.setElement(2, 2, dLa);
-		
+
 		m.setElement(3, 0, dLa); m.setElement(3, 1, 0.0); m.setElement(3, 2, 0.0);
 		m.setElement(4, 0, 0.0); m.setElement(4, 1, ca1); m.setElement(4, 2, 0.0);
 		m.setElement(5, 0, 0.0); m.setElement(5, 1, 0.0); m.setElement(5, 2, dLa);
-		
+
 		m.setElement(6, 0, dLa); m.setElement(6, 1, 0.0); m.setElement(6, 2, 0.0);
 		m.setElement(7, 0, 0.0); m.setElement(7, 1, dLa); m.setElement(7, 2, 0.0);
 		m.setElement(8, 0, 0.0); m.setElement(8, 1, 0.0); m.setElement(8, 2, ca1);
-		
+
 		m.setElement(9, 0, 0.0); m.setElement(9, 1, dMi); m.setElement(9, 2, 0.0);
 		m.setElement(10, 0, dMi); m.setElement(10, 1, 0.0); m.setElement(10, 2, 0.0);
 		m.setElement(11, 0, 0.0); m.setElement(11, 1, 0.0); m.setElement(11, 2, 0.0);
-		
+
 		m.setElement(12, 0, 0.0); m.setElement(12, 1, 0.0); m.setElement(12, 2, dMi);
 		m.setElement(13, 0, 0.0); m.setElement(13, 1, 0.0); m.setElement(13, 2, 0.0);
 		m.setElement(14, 0, dMi); m.setElement(14, 1, 0.0); m.setElement(14, 2, 0.0);
-		
+
 		m.setElement(15, 0, 0.0); m.setElement(15, 1, 0.0); m.setElement(15, 2, 0.0);
 		m.setElement(16, 0, 0.0); m.setElement(16, 1, 0.0); m.setElement(16, 2, dMi);
 		m.setElement(17, 0, 0.0); m.setElement(17, 1, dMi); m.setElement(17, 2, 0.0);
@@ -499,21 +637,21 @@ public class BemSolid extends BemAnalysisModel {
 		m.setElement(0, 0, ca1); m.setElement(0, 1, 0.0); m.setElement(0, 2, 0.0);				
 		m.setElement(1, 0, 0.0); m.setElement(1, 1, dLa); m.setElement(1, 2, 0.0);
 		m.setElement(2, 0, 0.0); m.setElement(2, 1, 0.0); m.setElement(2, 2, dLa);
-		
+
 		m.setElement(3, 0, 0.0); m.setElement(3, 1, dMi); m.setElement(3, 2, 0.0);
 		m.setElement(4, 0, dMi); m.setElement(4, 1, 0.0); m.setElement(4, 2, 0.0);
 		m.setElement(5, 0, 0.0); m.setElement(5, 1, 0.0); m.setElement(5, 2, 0.0);
-		
+
 		m.setElement(6, 0, 0.0); m.setElement(6, 1, 0.0); m.setElement(6, 2, dMi);
 		m.setElement(7, 0, 0.0); m.setElement(7, 1, 0.0); m.setElement(7, 2, 0.0);
 		m.setElement(8, 0, dMi); m.setElement(8, 1, 0.0); m.setElement(8, 2, 0.0);		
-		
+
 		//-------------------------------------------------------
-		
+
 		m.setElement(0, 3, 0.0); m.setElement(0, 4, dMi); m.setElement(0, 5, 0.0);
 		m.setElement(1, 3, dMi); m.setElement(1, 4, 0.0); m.setElement(1, 5, 0.0);
 		m.setElement(2, 3, 0.0); m.setElement(2, 4, 0.0); m.setElement(2, 5, 0.0);
-		
+
 		m.setElement(3, 3, dLa); m.setElement(3, 4, 0.0); m.setElement(3, 5, 0.0);
 		m.setElement(4, 3, 0.0); m.setElement(4, 4, ca1); m.setElement(4, 5, 0.0);
 		m.setElement(5, 3, 0.0); m.setElement(5, 4, 0.0); m.setElement(5, 5, dLa);		
@@ -521,17 +659,17 @@ public class BemSolid extends BemAnalysisModel {
 		m.setElement(6, 3, 0.0); m.setElement(6, 4, 0.0); m.setElement(6, 5, 0.0);
 		m.setElement(7, 3, 0.0); m.setElement(7, 4, 0.0); m.setElement(7, 5, dMi);
 		m.setElement(8, 3, 0.0); m.setElement(8, 4, dMi); m.setElement(8, 5, 0.0);
-		
+
 		//-------------------------------------------------------
-		
+
 		m.setElement(0, 6, 0.0); m.setElement(0, 7, 0.0); m.setElement(0, 8, dMi);
 		m.setElement(1, 6, 0.0); m.setElement(1, 7, 0.0); m.setElement(1, 8, 0.0);
 		m.setElement(2, 6, dMi); m.setElement(2, 7, 0.0); m.setElement(2, 8, 0.0);
-		
+
 		m.setElement(3, 6, 0.0); m.setElement(3, 7, 0.0); m.setElement(3, 8, 0.0);
 		m.setElement(4, 6, 0.0); m.setElement(4, 7, 0.0); m.setElement(4, 8, dMi);
 		m.setElement(5, 6, 0.0); m.setElement(5, 7, dMi); m.setElement(5, 8, 0.0);
-		
+
 		m.setElement(6, 6, dLa); m.setElement(6, 7, 0.0); m.setElement(6, 8, 0.0);
 		m.setElement(7, 6, 0.0); m.setElement(7, 7, dLa); m.setElement(7, 8, 0.0);
 		m.setElement(8, 6, 0.0); m.setElement(8, 7, 0.0); m.setElement(8, 8, ca1);
@@ -548,23 +686,23 @@ public class BemSolid extends BemAnalysisModel {
 		m.setElement(0, 0, 1.0); m.setElement(0, 1, 0.0); m.setElement(0, 2, 0.0);				
 		m.setElement(1, 0, 0.0); m.setElement(1, 1, 0.0); m.setElement(1, 2, 0.0);
 		m.setElement(2, 0, 0.0); m.setElement(2, 1, 0.0); m.setElement(2, 2, 0.0);
-		
+
 		m.setElement(3, 0, 0.0); m.setElement(3, 1, 0.0); m.setElement(3, 2, 0.0);
 		m.setElement(4, 0, 0.0); m.setElement(4, 1, 1.0); m.setElement(4, 2, 0.0);
 		m.setElement(5, 0, 0.0); m.setElement(5, 1, 0.0); m.setElement(5, 2, 0.0);
-		
+
 		m.setElement(6, 0, 0.0); m.setElement(6, 1, 0.0); m.setElement(6, 2, 0.0);
 		m.setElement(7, 0, 0.0); m.setElement(7, 1, 0.0); m.setElement(7, 2, 0.0);
 		m.setElement(8, 0, 0.0); m.setElement(8, 1, 0.0); m.setElement(8, 2, 1.0);
-		
+
 		m.setElement(9, 0, 0.0); m.setElement(9, 1, 0.5); m.setElement(9, 2, 0.0);
 		m.setElement(10, 0, 0.5); m.setElement(10, 1, 0.0); m.setElement(10, 2, 0.0);
 		m.setElement(11, 0, 0.0); m.setElement(11, 1, 0.0); m.setElement(11, 2, 0.0);
-		
+
 		m.setElement(12, 0, 0.0); m.setElement(12, 1, 0.0); m.setElement(12, 2, 0.5);
 		m.setElement(13, 0, 0.0); m.setElement(13, 1, 0.0); m.setElement(13, 2, 0.0);
 		m.setElement(14, 0, 0.5); m.setElement(14, 1, 0.0); m.setElement(14, 2, 0.0);
-		
+
 		m.setElement(15, 0, 0.0); m.setElement(15, 1, 0.0); m.setElement(15, 2, 0.0);
 		m.setElement(16, 0, 0.0); m.setElement(16, 1, 0.0); m.setElement(16, 2, 0.5);
 		m.setElement(17, 0, 0.0); m.setElement(17, 1, 0.5); m.setElement(17, 2, 0.0);
@@ -581,21 +719,21 @@ public class BemSolid extends BemAnalysisModel {
 		m.setElement(0, 0, 1.0); m.setElement(0, 1, 0.0); m.setElement(0, 2, 0.0);				
 		m.setElement(1, 0, 0.0); m.setElement(1, 1, 0.0); m.setElement(1, 2, 0.0);
 		m.setElement(2, 0, 0.0); m.setElement(2, 1, 0.0); m.setElement(2, 2, 0.0);
-		
+
 		m.setElement(3, 0, 0.0); m.setElement(3, 1, 0.5); m.setElement(3, 2, 0.0);
 		m.setElement(4, 0, 0.5); m.setElement(4, 1, 0.0); m.setElement(4, 2, 0.0);
 		m.setElement(5, 0, 0.0); m.setElement(5, 1, 0.0); m.setElement(5, 2, 0.0);
-		
+
 		m.setElement(6, 0, 0.0); m.setElement(6, 1, 0.0); m.setElement(6, 2, 0.5);
 		m.setElement(7, 0, 0.0); m.setElement(7, 1, 0.0); m.setElement(7, 2, 0.0);
 		m.setElement(8, 0, 0.5); m.setElement(8, 1, 0.0); m.setElement(8, 2, 0.0);		
-		
+
 		//-------------------------------------------------------
-		
+
 		m.setElement(0, 3, 0.0); m.setElement(0, 4, 0.5); m.setElement(0, 5, 0.0);
 		m.setElement(1, 3, 0.5); m.setElement(1, 4, 0.0); m.setElement(1, 5, 0.0);
 		m.setElement(2, 3, 0.0); m.setElement(2, 4, 0.0); m.setElement(2, 5, 0.0);
-		
+
 		m.setElement(3, 3, 0.0); m.setElement(3, 4, 0.0); m.setElement(3, 5, 0.0);
 		m.setElement(4, 3, 0.0); m.setElement(4, 4, 1.0); m.setElement(4, 5, 0.0);
 		m.setElement(5, 3, 0.0); m.setElement(5, 4, 0.0); m.setElement(5, 5, 0.0);		
@@ -603,17 +741,17 @@ public class BemSolid extends BemAnalysisModel {
 		m.setElement(6, 3, 0.0); m.setElement(6, 4, 0.0); m.setElement(6, 5, 0.0);
 		m.setElement(7, 3, 0.0); m.setElement(7, 4, 0.0); m.setElement(7, 5, 0.5);
 		m.setElement(8, 3, 0.0); m.setElement(8, 4, 0.5); m.setElement(8, 5, 0.0);
-		
+
 		//-------------------------------------------------------
-		
+
 		m.setElement(0, 6, 0.0); m.setElement(0, 7, 0.0); m.setElement(0, 8, 0.5);
 		m.setElement(1, 6, 0.0); m.setElement(1, 7, 0.0); m.setElement(1, 8, 0.0);
 		m.setElement(2, 6, 0.5); m.setElement(2, 7, 0.0); m.setElement(2, 8, 0.0);
-		
+
 		m.setElement(3, 6, 0.0); m.setElement(3, 7, 0.0); m.setElement(3, 8, 0.0);
 		m.setElement(4, 6, 0.0); m.setElement(4, 7, 0.0); m.setElement(4, 8, 0.5);
 		m.setElement(5, 6, 0.0); m.setElement(5, 7, 0.5); m.setElement(5, 8, 0.0);
-		
+
 		m.setElement(6, 6, 0.0); m.setElement(6, 7, 0.0); m.setElement(6, 8, 0.0);
 		m.setElement(7, 6, 0.0); m.setElement(7, 7, 0.0); m.setElement(7, 8, 0.0);
 		m.setElement(8, 6, 0.0); m.setElement(8, 7, 0.0); m.setElement(8, 8, 1.0);
@@ -621,7 +759,7 @@ public class BemSolid extends BemAnalysisModel {
 		return m;	
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getStressRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
 		throw new UnsupportedOperationException("TO DO!");

@@ -31,14 +31,13 @@ import java.util.ArrayList;
 /** A class representing a shape function for the SEQ4 element.
  * @author Filipe Emanuel, Roque Pitangueira
  * @since August 2012 */
-
 public class BQ4 extends Q4 implements SubElementable, Serializable  {
 	
 	private static final long serialVersionUID = 1L;
 	
 	/** {@inheritDoc} */
 	public String getType() {
-		return "SEQ4";
+		return "BQ4";
 	}
 	
 	/** {@inheritDoc} */

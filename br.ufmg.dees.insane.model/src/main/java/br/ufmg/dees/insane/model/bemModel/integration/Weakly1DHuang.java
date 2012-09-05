@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 /** A class which is responsible for 1D weakly singular integrations.
  * @author Filipe Emanuel
  * @since August 2012 */
-public class Weakly1DHuang implements BemSingularIntegrator {
+public class Weakly1DHuang extends BemSingularIntegrator {
 	
 	
 	/** {@inheritDoc} */

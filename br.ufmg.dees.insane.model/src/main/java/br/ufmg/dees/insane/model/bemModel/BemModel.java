@@ -31,16 +31,31 @@ import java.util.HashMap;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriterionBeer;
+import br.ufmg.dees.insane.model.bemModel.integration.BemSingularIntegrator;
+import br.ufmg.dees.insane.model.bemModel.integration.Strongly1DGuiggianiCasalini;
+import br.ufmg.dees.insane.model.bemModel.integration.Strongly2D3DGaoDavies;
+import br.ufmg.dees.insane.model.bemModel.integration.Strongly2DGuiggianiGigante;
+import br.ufmg.dees.insane.model.bemModel.integration.Weakly1DHuang;
+import br.ufmg.dees.insane.model.bemModel.integration.Weakly2D3DLachatWatson;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.BH20;
+import br.ufmg.dees.insane.model.femModel.shape.BH8;
+import br.ufmg.dees.insane.model.femModel.shape.BL3;
+import br.ufmg.dees.insane.model.femModel.shape.BQ4;
+import br.ufmg.dees.insane.model.femModel.shape.BQ8;
+import br.ufmg.dees.insane.model.femModel.shape.L2;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
@@ -65,16 +80,17 @@ public class BemModel extends Model implements java.io.Serializable {
 			BemNode node = (BemNode) i.next();
 
 			AnalysisModel am = this.getGlobalAnalysisModel();
+			Material mat = this.getMaterialsList().get(0);
 
 			// node first initialization setting the same material,
 			// constitutive and analysis model on all model nodes.
-			// yet to check alternative ways.
-
+			// yet to check alternative ways!!
 			PrescribedDegeneration dgn = new PrescribedDegeneration();
 			dgn.setThickness(1.0);
 			dgn.setMaterial(this.getMaterialsList().get(0));
 			Representation rep = new Representation(this.getConstitutiveModelsList().get(0), am);		
 			rep.init();
+			rep.getCm().init(rep.getPreviousVariables(), rep.getConstitutiveVariables(), am, mat);
 			dgn.setRepresentation(rep);
 
 			node.setDgn(dgn);
@@ -94,39 +110,59 @@ public class BemModel extends Model implements java.io.Serializable {
 			HashMap<String, HashMap<String, IMatrix>> nodalMapOfCofficients = new HashMap<String, HashMap<String, IMatrix>>();
 
 			int iDoF = node.getNumberOfDegreesOfFreedom();
+			int iDIV = this.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
 
 			IVector nodalEquivalentForces = new IVector(iDoF);
+			IVector internal = new IVector(iDIV);
+			IVector dualInternal = new IVector(iDIV);
 
 			node.getDgn().getRepresentation().setPreviousVariables("COEFFICIENTS", nodalMapOfCofficients);
 			node.getDgn().getRepresentation().setPreviousVariables("EQUIVALENTNODALFORCES", nodalEquivalentForces);
-
-			((BemProblemDriver) this.getProblemDriver()).setIntegrationCriteria(new BemIntegrationCriterionBeer());
+			node.getDgn().getRepresentation().setPreviousVariables(Degeneration.IVAR, internal);
+			node.getDgn().getRepresentation().setPreviousVariables(Degeneration.DIVAR, dualInternal);			
 
 		}
 
 		ListIterator<Element> elemList = this.getElementsList().listIterator();
 		while (elemList.hasNext()) {
 
-			BemElement element = (BemElement) elemList.next();		
-			AnalysisModel am = this.getGlobalAnalysisModel();
-
-			// Yet to see a nice place to put this initialization.
+			BemElement element = (BemElement) elemList.next();
+			Shape shape = element.getShape();
 			int sizes = 0;
+			
+			// Yet to see a nice place to put this initialization!!		
+			BemSingularIntegrator w1D = BemSingularIntegrator.createInstance(Weakly1DHuang.class.getSimpleName());
+			BemSingularIntegrator w2D3D = BemSingularIntegrator.createInstance(Weakly2D3DLachatWatson.class.getSimpleName());			
+			BemSingularIntegrator s1D = BemSingularIntegrator.createInstance(Strongly1DGuiggianiCasalini.class.getSimpleName());
+			BemSingularIntegrator s2D = BemSingularIntegrator.createInstance(Strongly2DGuiggianiGigante.class.getSimpleName());
+			BemSingularIntegrator s2D3D = BemSingularIntegrator.createInstance(Strongly2D3DGaoDavies.class.getSimpleName());			
 			if (!element.isInternal()) {
-				sizes = element.getAnalysisModel().getNumberOfDOF(1);
+				sizes = element.getAnalysisModel().getNumberOfDOF(1);				
+				if (shape instanceof L2 || shape instanceof BL3) {
+					element.setIntWeaklySingular(w1D);
+					element.setIntStronglySingular(s1D);
+				} else if (shape instanceof BQ4 || shape instanceof BQ8) {
+					element.setIntWeaklySingular(w2D3D);
+					element.setIntStronglySingular(s2D);
+				} else {
+					throw new UnsupportedOperationException("Could not instantiate integration technique!");
+				}
 			} else {
 				sizes = element.getAnalysisModel().getNumberOfDualInternalVariables();
+				if (shape instanceof BQ4 || shape instanceof BQ8) {
+					element.setIntWeaklySingular(w2D3D);
+					element.setIntStronglySingular(s2D3D);
+				} else if (shape instanceof BH8 || shape instanceof BH20) {
+					element.setIntWeaklySingular(w2D3D);
+					element.setIntStronglySingular(s2D3D);
+				} else {
+					throw new UnsupportedOperationException("Could not instantiate integration technique!");
+				}
 			}
 
-			// representation needed only for output data. Change there, no need here.
-			//Representation rep = new Representation(element.getConstitutiveModel(), am);
-			//rep.init();
-			//element.getDegenerations().get(0).setRepresentation(rep);			
-
-			element.setGlobalAnalysisModel(am);
-			element.setMyProblemDriver(this.getProblemDriver());
-
-			// initiating the two ELEMENTNODE needed keys for BEM analysis.
+			//---------------------------------------------------------------------
+			
+			// initiating the two ELEMENTNODE needed keys for BEM analysis technique.
 			for (int n = 0; n < element.getIncidence().size(); n++) {				
 				ElementNode elmnode = element.getIncidence().get(n);				
 				DoublePointValues dualVar = new DoublePointValues();
@@ -137,14 +173,17 @@ public class BemModel extends Model implements java.io.Serializable {
 					equations.addPointValue(0);					
 				}				
 				elmnode.getElementNodeValues().put(ElementNode.EQUATIONS, equations);
-				elmnode.getElementNodeValues().put(ElementNode.DUAL_VARIABLE, dualVar);			
-
-
+				elmnode.getElementNodeValues().put(ElementNode.DUAL_VARIABLE, dualVar);
 			}
+
+
 		}
 
+		// Yet to see a nice place to put this initialization!!
+		((BemProblemDriver) this.getProblemDriver()).setIntegrationCriteria(new BemIntegrationCriterionBeer());
+
 	}
-	
+
 	/** Initiates the static variables of the node, according the Model Problem Driver. */
 	public void initKeys() {
 		Node.setNodeLabels(Node.STATE_VARIABLE, this.getProblemDriver().getStateVariableLabel());
@@ -172,7 +211,14 @@ public class BemModel extends Model implements java.io.Serializable {
 
 	/** {@inheritDoc} */
 	public void update() throws Exception {
-		// TODO Auto-generated method stub		
+		this.setChanged();
+		this.hasChanged();
+		this.notifyObservers(this);
+		ListIterator<Node> nodes = this.getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			BemNode node = (BemNode) nodes.next();
+			node.update();
+		}
 	}
 
 	/** Returns the number of boundary elements.
@@ -261,7 +307,7 @@ public class BemModel extends Model implements java.io.Serializable {
 			}
 		}		
 	}
-	
+
 
 	/** @param vIDisp The vector containing the solution. */
 	public void setInternalDisplacementSolutionOnNodes(IVector vIDisp) {
@@ -277,7 +323,7 @@ public class BemModel extends Model implements java.io.Serializable {
 			}
 		}
 	}
-	
+
 	/** @param vSecondVariableVector The vector containing the solution.
 	 *  @param variable The key Degeneration.IVAR or Degeneration.DIVAR. */
 	public void setSecondVariableSolutionOnNodes(IVector vSecondVariableVector, String variable) {

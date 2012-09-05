@@ -663,9 +663,9 @@ public abstract class AnalysisModel implements Serializable {
 	}
 	
 	/**
-	 * Returns the local cartesian nodal coordinates matrix.
-	 * @param cn The globla cartesian nodal coordinates matrix
-	 * @return The local cartesian nodal coordinates matrix.
+	 * Returns the local Cartesian nodal coordinates matrix.
+	 * @param cn The Global Cartesian nodal coordinates matrix
+	 * @return The local Cartesian nodal coordinates matrix.
 	 */
 	public IMatrix getLocalCartesianNodalCoordsMatrix(IMatrix cn) {
 		return cn;
@@ -823,7 +823,7 @@ public abstract class AnalysisModel implements Serializable {
 	/**
 	 * The method is a factory of the INSANE analysis models.
 	 * @param s an string Identifying an analysis model.
-	 * @return a instance of an especified analysisi model.
+	 * @return a instance of an specified analysis model.
 	 */
 	public static AnalysisModel createInstance(String s) {
 		if (s.equals(Axisymmetric.class.getSimpleName())) {
@@ -861,11 +861,11 @@ public abstract class AnalysisModel implements Serializable {
 		}
 		if (s.equals(ContactLinePlane.class.getSimpleName())) {
 			return new ContactLinePlane();
-		}
-		
-		if(s.equals(ContactLineSolid.class.getSimpleName())){
+		}		
+		if (s.equals(ContactLineSolid.class.getSimpleName())) {
 			return new ContactLineSolid();
 		}
+		
 		if (s.equals(CKZKirchhoffPlate.class.getSimpleName())) {
 			return new CKZKirchhoffPlate();
 		}

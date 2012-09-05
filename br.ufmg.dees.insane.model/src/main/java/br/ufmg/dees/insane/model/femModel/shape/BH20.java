@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * OBS. Nodes numbered differently from H20.
  * @author Filipe Emanuel, Roque Pitangueira
  * @since April 2012 */
-
 public class BH20 extends NCSHexahedral implements SubElementable, Serializable  {
 
 	private static final long serialVersionUID = 1L;
@@ -45,7 +44,7 @@ public class BH20 extends NCSHexahedral implements SubElementable, Serializable 
 	
 	/** {@inheritDoc} */
 	public String getType() {
-		return "SEH20";
+		return "BH20";
 	}
 	
 	/** {@inheritDoc} */

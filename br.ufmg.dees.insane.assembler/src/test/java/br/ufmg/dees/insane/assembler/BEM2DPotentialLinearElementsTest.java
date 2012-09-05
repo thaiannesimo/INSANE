@@ -40,9 +40,6 @@ import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
-import br.ufmg.dees.insane.model.bemModel.integration.BemSingularIntegrator;
-import br.ufmg.dees.insane.model.bemModel.integration.Strongly1DGuiggianiCasalini;
-import br.ufmg.dees.insane.model.bemModel.integration.Weakly1DHuang;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.DirectCPVBem;
@@ -114,8 +111,6 @@ public class BEM2DPotentialLinearElementsTest extends TestCase {
 		AnalysisModel am = new BemHeatTransfer2D();
 
 		Shape shapeL2 = new L2();
-		BemSingularIntegrator w1D = new Weakly1DHuang();
-		BemSingularIntegrator s1D = new Strongly1DGuiggianiCasalini();
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
 
@@ -140,8 +135,6 @@ public class BEM2DPotentialLinearElementsTest extends TestCase {
 			model.getElementsList().get(i).setAnalysisModel(am);
 			model.getElementsList().get(i).setConstitutiveModel(cm);
 			model.getElementsList().get(i).setShape(shapeL2);
-			((BemElement) model.getElementsList().get(i)).setIntWeaklySingular(w1D);
-			((BemElement) model.getElementsList().get(i)).setIntStronglySingular(s1D);
 
 			for (int j = 0; j < model.getElementsList().get(i).getIncidence().size(); j++) {				
 				if (e == "E4") {

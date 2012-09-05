@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * OBS. Nodes numbered differently from Q8.
  * @author Filipe Emanuel, Roque Pitangueira
  * @since August 2011 */
-
 public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -44,7 +43,7 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 
 	/** {@inheritDoc} */
 	public String getType() {
-		return "SEQ8";
+		return "BQ8";
 	}
 
 	/** {@inheritDoc} */

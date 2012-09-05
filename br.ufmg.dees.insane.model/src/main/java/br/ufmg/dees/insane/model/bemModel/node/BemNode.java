@@ -43,17 +43,22 @@ public class BemNode extends Node {
 	private static final long serialVersionUID = 1L;	
 	private Degeneration dgn;
 	private boolean internal = false;
-	
+
 	/** Constructs a BemNode settings its point and initializing the map.
 	 * @param p The point of this Node. */	
 	public BemNode(IPoint3d p) {
 		this.setPoint(p);
 		this.setNodeValues(new HashMap<String, Object>());
 	}
-	
+
 	/** Constructs a Node and and initialize the map. */
 	public BemNode() {
 		this.setNodeValues(new HashMap<String, Object>());
+	}
+
+	/**Updates all variables of the degeneration of this BemNode. */
+	public void update() {
+		this.getDgn().update();
 	}
 
 	/** Get this node degeneration.
@@ -89,20 +94,22 @@ public class BemNode extends Node {
 		DoublePointValues stateVar = new DoublePointValues();			
 		IntPointValues  equations = new IntPointValues();
 		IntPointValues  divequations = new IntPointValues();
-		
+
 		for (int i = 0; i < dofLabels.getSize(); i++) {
 			stateVar.addPointValue(0.0);
 			equations.addPointValue(0);
 		}
-		
+
 		for (int i = 0; i < dgn.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(); i++) {
 			divequations.addPointValue(0);
 		}
-		
+
 		this.setNodeValues(Node.STATE_VARIABLE, stateVar);
 		this.setNodeValues(Node.EQUATIONS, equations);
 		this.setNodeValues(Node.DIVEQUATIONS, divequations);
-		
+
 	}
-	
+
+
+
 }
