@@ -150,8 +150,8 @@ public class SLFOCMSpaceFrameFilter extends OrthotropicConstitutiveModelFilter i
 		cv.put(SLFOCMSpaceFrameFilter.STRAIN_TENSOR, strainTensor);
 		cv.put(SLFOCMSpaceFrameFilter.EQUIVALENT_STRAIN, eqvs);
 
-		double cW1 = ((Damagable) mat).getDamageS(eqvs);
-		double cDW1 = ((Damagable) mat).getDamageT(eqvs);
+		double cW1 = ((Damagable) mat).getSecantDamage(eqvs);
+		double cDW1 = ((Damagable) mat).getTangentDamage(eqvs);
 		cv.put(SLFOCMSpaceFrameFilter.SDAMAGE, cW1);
 		cv.put(SLFOCMSpaceFrameFilter.TDAMAGE, cDW1);
 		// this.unLoadLaw(e, null, mat, cv, previous);

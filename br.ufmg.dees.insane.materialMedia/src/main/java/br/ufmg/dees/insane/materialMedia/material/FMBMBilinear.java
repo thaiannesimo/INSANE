@@ -28,12 +28,14 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
+
 /**
  * A class representing Fracture Mechanics Based Material Bilinear.
  * @author Samuel Silva Penna
  * @since 12/06/2008
  */
-public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Serializable {
+public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Damagable, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -120,7 +122,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
 	}
 
 	/** {@inheritDoc} */
-	public double getDamageT(double e11) {
+	public double getTangentDamage(double e11) {
 		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
 		double e2 = this.getMaterialValues(FractureMechanicsBasedMaterials.E2).doubleValue();
@@ -232,7 +234,7 @@ public class FMBMBilinear extends FractureMechanicsBasedMaterials implements Ser
 	}
 
 	/** {@inheritDoc} */
-	public double getDamageS(double e11) {
+	public double getSecantDamage(double e11) {
 		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
 		double e2 = this.getMaterialValues(FractureMechanicsBasedMaterials.E2).doubleValue();

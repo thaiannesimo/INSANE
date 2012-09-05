@@ -117,7 +117,7 @@ public class VolumetricDamage extends Material implements Damagable, Serializabl
 	 * @param ev equivalente strain.
 	 * @return an secant material properties
 	 */
-	public double getDamageS(double ev) {
+	public double getSecantDamage(double ev) {
 		double law = 0.0;
 		double tol = 700;
 		// tension
@@ -142,7 +142,7 @@ public class VolumetricDamage extends Material implements Damagable, Serializabl
 	 * @param ev equivalente strain.
 	 * @return an tangent material properties
 	 */
-	public double getDamageT(double ev) { 
+	public double getTangentDamage(double ev) { 
 		double volGrad = 0.0;
 		double tol = 700;
 		// tension

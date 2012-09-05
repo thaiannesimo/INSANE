@@ -38,7 +38,7 @@ public class FMBMBilinearIngraffea extends FractureMechanicsBasedMaterials imple
 	private static final long serialVersionUID = 1L;
 
 	/**
-	 * Constructs a Concrete bilinear Material.
+	 * Constructs a Concrete bilinear Material in compression and Ingraffea material in tension.
 	 */
 	public FMBMBilinearIngraffea() {
 		this.setLabel("FMBMBilinearIngrafea");

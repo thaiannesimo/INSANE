@@ -218,7 +218,7 @@ public class ConcreteCarreira extends Concrete implements Serializable {
 	}
 	
 	/**{@inheritDoc} */
-	public double getDamageT(double e11) {
+	public double getTangentDamage(double e11) {
 		double fc = this.getMaterialValues(Concrete.F_C).doubleValue();
 		double ec = this.getMaterialValues(Concrete.E_C).doubleValue();
 		double e0 = this.getMaterialValues(Concrete.E0).doubleValue();
@@ -233,7 +233,7 @@ public class ConcreteCarreira extends Concrete implements Serializable {
 		if (e11 > 0.0) {
 			x = (ft * (kt * kt) * Math.pow(e11 / et, kt - 1.0)) / (e0 * (et * et) * Math.pow(kt - 1.0 + Math.pow(e11 / et, kt), 2));
 		}
-		// Compressão
+		// Compressï¿½o
 		if (e11 < 0) {
 			x = (fc * (kc * kc) * Math.pow(-e11 / ec, kc - 1.0)) / (e0 * (ec * ec) * Math.pow(kc - 1.0 + Math.pow(-e11 / ec, kc), 2));
 		}
@@ -250,7 +250,7 @@ public class ConcreteCarreira extends Concrete implements Serializable {
 	}
 	
 	/**{@inheritDoc} */
-	public double getDamageS(double e11) {
+	public double getSecantDamage(double e11) {
 		double fc = this.getMaterialValues(Concrete.F_C).doubleValue();
 		double ec = this.getMaterialValues(Concrete.E_C).doubleValue();
 		double e0 = this.getMaterialValues(Concrete.E0).doubleValue();
@@ -262,7 +262,7 @@ public class ConcreteCarreira extends Concrete implements Serializable {
 		
 		double x = 0;
 		
-		// Tração
+		// Traï¿½ï¿½o
 		if (e11 > 0) {
 			x = 1.0 - (1.0 / (e0 * (e11))) * ((ft * kt * (e11 / et)) / (kt - 1.0 + Math.pow(e11 / et, kt)));
 		}
@@ -271,7 +271,7 @@ public class ConcreteCarreira extends Concrete implements Serializable {
 			x = 0.0;
 		}
 
-		// Compressão
+		// Compressï¿½o
 		if (e11 < 0.0) {
 			x = 1.0 - (1.0 / (e0 * (-e11))) * ((fc * kc * ((-e11) / ec)) / (kc - 1.0 + Math.pow(-e11 / ec, kc)));
 		}

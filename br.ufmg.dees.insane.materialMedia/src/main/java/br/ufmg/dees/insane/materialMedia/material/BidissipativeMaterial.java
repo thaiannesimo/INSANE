@@ -336,7 +336,7 @@ public class BidissipativeMaterial extends Material implements Damagable, Serial
 	 * @param eps equivalente strain.
 	 * @return an secant material properties
 	 */
-	public double getDamageS(double eps) {
+	public double getSecantDamage(double eps) {
 		return volDamage(eps);
 	}
 
@@ -372,7 +372,7 @@ public class BidissipativeMaterial extends Material implements Damagable, Serial
 	 * @param eps equivalente strain.
 	 * @return an tangent material properties
 	 */
-	public double getDamageT(double eps) {
+	public double getTangentDamage(double eps) {
 		return volDamageGrad(eps);
 	}
 

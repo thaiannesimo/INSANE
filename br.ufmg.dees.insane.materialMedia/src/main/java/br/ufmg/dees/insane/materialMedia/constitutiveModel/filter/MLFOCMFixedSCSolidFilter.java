@@ -500,12 +500,12 @@ public class MLFOCMFixedSCSolidFilter extends OrthotropicConstitutiveModelFilter
 
 			if (f1 <= 0.0 && k1p == 0.0 && f1p >= 0.0 && k1cur == k01) {
 				// Elastic behavior
-				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(0, 0));
-				cDW1 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(0, 0));
+				cW1 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(0, 0));
+				cDW1 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(0, 0));
 			} else if (f1 == 0.0 && k1p >= 0.0 && f1p == 0.0 || f1 == 0.0 && k1p >= 0.0 && f1p > 0.0) {
 				// Loading with damage
-				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(0, 0));
-				cDW1 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(0, 0));
+				cW1 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(0, 0));
+				cDW1 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(0, 0));
 			} else if (f1 <= 0.0 && k1p == 0.0 && f1p < 0.0) {
 				// Unloading
 				cW1 = (Double) previous.get(MLFOCMFixedSCSolidFilter.W_1);
@@ -516,8 +516,8 @@ public class MLFOCMFixedSCSolidFilter extends OrthotropicConstitutiveModelFilter
 				cDW1 = (Double) previous.get(MLFOCMFixedSCSolidFilter.W_1);
 			} else {
 				// System.out.println("Tilt");
-				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(0, 0));
-				cDW1 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(0, 0));
+				cW1 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(0, 0));
+				cDW1 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(0, 0));
 			}
 			cv.put(MLFOCMFixedSCSolidFilter.LOADING_FUNCTION_1, f1);
 		} else {
@@ -531,12 +531,12 @@ public class MLFOCMFixedSCSolidFilter extends OrthotropicConstitutiveModelFilter
 
 			if (f1 <= 0.0 && k1p == 0.0 && f1p >= 0.0 && k1cur == k01) {
 				// Elastic behavior
-				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(0, 0));
-				cDW1 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(0, 0));
+				cW1 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(0, 0));
+				cDW1 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(0, 0));
 			} else if (f1 == 0.0 && k1p >= 0.0 && f1p == 0.0 || f1 == 0.0 && k1p >= 0.0 && f1p > 0.0) {
 				// Loading with damage
-				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(0, 0));
-				cDW1 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(0, 0));
+				cW1 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(0, 0));
+				cDW1 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(0, 0));
 			} else if (f1 <= 0.0 && k1p == 0.0 && f1p < 0.0) {
 				// Unloading
 				cW1 = (Double) previous.get(MLFOCMFixedSCSolidFilter.W_1);
@@ -547,8 +547,8 @@ public class MLFOCMFixedSCSolidFilter extends OrthotropicConstitutiveModelFilter
 				cDW1 = (Double) previous.get(MLFOCMFixedSCSolidFilter.W_1);
 			} else {
 				// System.out.println("Tilt");
-				cW1 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(0, 0));
-				cDW1 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(0, 0));
+				cW1 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(0, 0));
+				cDW1 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(0, 0));
 			}
 			cv.put(MLFOCMFixedSCSolidFilter.LOADING_FUNCTION_1, f1);
 		}
@@ -565,12 +565,12 @@ public class MLFOCMFixedSCSolidFilter extends OrthotropicConstitutiveModelFilter
 
 			if (f2 <= 0.0 && k2p == 0.0 && f2p >= 0.0 && k2cur == k02) {
 				// Elastic behavior
-				cW2 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(1, 1));
-				cDW2 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(1, 1));
+				cW2 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(1, 1));
+				cDW2 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(1, 1));
 			} else if (f2 == 0.0 && k2p >= 0.0 && f2p == 0.0 || f2 == 0.0 && k2p >= 0.0 && f2p > 0.0) {
 				// Loading with damage
-				cW2 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(1, 1));
-				cDW2 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(1, 1));
+				cW2 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(1, 1));
+				cDW2 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(1, 1));
 			} else if (f2 <= 0.0 && k2p == 0.0 && f2p < 0.0) {
 				// Unloading
 				cW2 = (Double) previous.get(MLFOCMFixedSCSolidFilter.W_2);
@@ -581,8 +581,8 @@ public class MLFOCMFixedSCSolidFilter extends OrthotropicConstitutiveModelFilter
 				cDW2 = (Double) previous.get(MLFOCMFixedSCSolidFilter.W_2);
 			} else {
 				// System.out.println("Tilt");
-				cW2 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(1, 1));
-				cDW2 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(1, 1));
+				cW2 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(1, 1));
+				cDW2 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(1, 1));
 			}
 			cv.put(MLFOCMFixedSCSolidFilter.LOADING_FUNCTION_2, f2);
 		} else {
@@ -596,12 +596,12 @@ public class MLFOCMFixedSCSolidFilter extends OrthotropicConstitutiveModelFilter
 
 			if (f2 <= 0.0 && k2p == 0.0 && f2p >= 0.0 && k2cur == k02) {
 				// Elastic behavior
-				cW2 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(1, 1));
-				cDW2 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(1, 1));
+				cW2 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(1, 1));
+				cDW2 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(1, 1));
 			} else if (f2 == 0.0 && k2p >= 0.0 && f2p == 0.0 || f2 == 0.0 && k2p >= 0.0 && f2p > 0.0) {
 				// Loading with damage
-				cW2 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(1, 1));
-				cDW2 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(1, 1));
+				cW2 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(1, 1));
+				cDW2 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(1, 1));
 			} else if (f2 <= 0.0 && k2p == 0.0 && f2p < 0.0) {
 				// Unloading
 				cW2 = (Double) previous.get(MLFOCMFixedSCSolidFilter.W_2);
@@ -612,8 +612,8 @@ public class MLFOCMFixedSCSolidFilter extends OrthotropicConstitutiveModelFilter
 				cDW2 = (Double) previous.get(MLFOCMFixedSCSolidFilter.W_2);
 			} else {
 				// System.out.println("Tilt");
-				cW2 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(1, 1));
-				cDW2 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(1, 1));
+				cW2 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(1, 1));
+				cDW2 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(1, 1));
 			}
 			cv.put(MLFOCMFixedSCSolidFilter.LOADING_FUNCTION_2, f2);
 		}
@@ -630,12 +630,12 @@ public class MLFOCMFixedSCSolidFilter extends OrthotropicConstitutiveModelFilter
 
 			if (f3 <= 0.0 && k3p == 0.0 && f3p >= 0.0 && k3cur == k03) {
 				// Elastic behavior
-				cW3 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(2, 2));
-				cDW3 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(2, 2));
+				cW3 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(2, 2));
+				cDW3 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(2, 2));
 			} else if (f3 == 0.0 && k3p >= 0.0 && f3p == 0.0 || f3 == 0.0 && k3p >= 0.0 && f3p > 0.0) {
 				// Loading with damage
-				cW3 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(2, 2));
-				cDW3 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(2, 2));
+				cW3 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(2, 2));
+				cDW3 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(2, 2));
 			} else if (f3 <= 0.0 && k3p == 0.0 && f3p < 0.0) {
 				// Unloading
 				cW3 = (Double) previous.get(MLFOCMFixedSCSolidFilter.W_3);
@@ -646,8 +646,8 @@ public class MLFOCMFixedSCSolidFilter extends OrthotropicConstitutiveModelFilter
 				cDW3 = (Double) previous.get(MLFOCMFixedSCSolidFilter.W_3);
 			} else {
 				// System.out.println("Tilt");
-				cW3 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(2, 2));
-				cDW3 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(2, 2));
+				cW3 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(2, 2));
+				cDW3 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(2, 2));
 			}
 			cv.put(MLFOCMFixedSCSolidFilter.LOADING_FUNCTION_3, f3);
 		} else {
@@ -661,12 +661,12 @@ public class MLFOCMFixedSCSolidFilter extends OrthotropicConstitutiveModelFilter
 
 			if (f3 <= 0.0 && k3p == 0.0 && f3p >= 0.0 && k3cur == k03) {
 				// Elastic behavior
-				cW3 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(2, 2));
-				cDW3 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(2, 2));
+				cW3 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(2, 2));
+				cDW3 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(2, 2));
 			} else if (f3 == 0.0 && k3p >= 0.0 && f3p == 0.0 || f3 == 0.0 && k3p >= 0.0 && f3p > 0.0) {
 				// Loading with damage
-				cW3 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(2, 2));
-				cDW3 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(2, 2));
+				cW3 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(2, 2));
+				cDW3 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(2, 2));
 			} else if (f3 <= 0.0 && k3p == 0.0 && f3p < 0.0) {
 				// Unloading
 				cW3 = (Double) previous.get(MLFOCMFixedSCSolidFilter.W_3);
@@ -677,8 +677,8 @@ public class MLFOCMFixedSCSolidFilter extends OrthotropicConstitutiveModelFilter
 				cDW3 = (Double) previous.get(MLFOCMFixedSCSolidFilter.W_3);
 			} else {
 				// System.out.println("Tilt");
-				cW3 = ((FractureMechanicsBasedMaterials) mat).getDamageS(currentStrainEigenvalues.getElement(2, 2));
-				cDW3 = ((FractureMechanicsBasedMaterials) mat).getDamageT(currentStrainEigenvalues.getElement(2, 2));
+				cW3 = ((FractureMechanicsBasedMaterials) mat).getSecantDamage(currentStrainEigenvalues.getElement(2, 2));
+				cDW3 = ((FractureMechanicsBasedMaterials) mat).getTangentDamage(currentStrainEigenvalues.getElement(2, 2));
 			}
 			cv.put(MLFOCMFixedSCSolidFilter.LOADING_FUNCTION_3, f3);
 		}

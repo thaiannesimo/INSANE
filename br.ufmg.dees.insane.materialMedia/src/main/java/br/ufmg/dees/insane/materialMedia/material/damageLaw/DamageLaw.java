@@ -58,14 +58,14 @@ public abstract class DamageLaw implements Serializable {
 	}
 
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable#getDamageS(double)
+	 * @see br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable#getSecantDamage(double)
 	 * @param eps strain
 	 * @return secant damage
 	 */
 	public abstract double getSecantDamage(double eps);
 	
 	/**(non-Javadoc).
-	 * @see br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable#getDamageT(double)
+	 * @see br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable#getTangentDamage(double)
 	 * @param eps strain
 	 * @return tangent damage
 	 */

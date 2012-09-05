@@ -207,8 +207,8 @@ public class SORotationalDamage extends ScalarDamageConstitutiveModel implements
 		previous.put(ScalarDamageConstitutiveModel.TRANSFORMATION_MATRIX, new IMatrix(nIV, nIV));
 		previous.put(ScalarDamageConstitutiveModel.IS_DAMAGE, new Boolean(false));
 
-		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((ExponentialDamage) mat).getDamageS(0.0));
-		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((ExponentialDamage) mat).getDamageT(0.0));
+		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((ExponentialDamage) mat).getSecantDamage(0.0));
+		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((ExponentialDamage) mat).getTangentDamage(0.0));
 
 		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
 

@@ -42,8 +42,7 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
 	private static final long serialVersionUID = 1L;
 
 	/**
-	 * Constructs a Concrete bilinear Material and sets its poisson to 0.2 and
-	 * its shear factor to 1.
+	 * Constructs a Concrete Carreira Material in compression and Ingraffea Material in tension.
 	 */
 	public FMBMCarreiraIngraffea() {
 		this.setLabel("FMBMCarreiraIngrafea");
@@ -125,7 +124,7 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
 	}
 
 	/** {@inheritDoc} */
-	public double getDamageT(double e11) {
+	public double getTangentDamage(double e11) {
 		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
 		double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
@@ -222,7 +221,7 @@ public class FMBMCarreiraIngraffea extends FractureMechanicsBasedMaterials imple
 	}
 
 	/** {@inheritDoc} */
-	public double getDamageS(double e11) {
+	public double getSecantDamage(double e11) {
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
 		double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
 		double h = this.getMaterialValues(FractureMechanicsBasedMaterials.H).doubleValue();

@@ -189,7 +189,7 @@ public class MazarsDamage extends Material implements Damagable, Serializable {
 	 * @param eps equivalente strain.
 	 * @return an secant material properties
 	 */
-	public double getDamageS(double eps) {
+	public double getSecantDamage(double eps) {
 		double alpha = this.getMaterialValues(MazarsDamage.ALPHA).doubleValue();
 		double betha = this.getMaterialValues(MazarsDamage.BETHA).doubleValue();
 		double ko = this.getMaterialValues(MazarsDamage.KAPPA_0).doubleValue();
@@ -220,7 +220,7 @@ public class MazarsDamage extends Material implements Damagable, Serializable {
 	 * @param eps equivalente strain.
 	 * @return an tangent material properties
 	 */
-	public double getDamageT(double eps) {
+	public double getTangentDamage(double eps) {
 		double alpha = this.getMaterialValues(MazarsDamage.ALPHA).doubleValue();
 		double betha = this.getMaterialValues(MazarsDamage.BETHA).doubleValue();
 		double ko = this.getMaterialValues(MazarsDamage.KAPPA_0).doubleValue();

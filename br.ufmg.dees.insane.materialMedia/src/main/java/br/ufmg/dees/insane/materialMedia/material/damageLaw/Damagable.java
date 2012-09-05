@@ -30,7 +30,7 @@ package br.ufmg.dees.insane.materialMedia.material.damageLaw;
  * A class representing Damage Material.
  * 
  * @author Samuel Silva Penna
- * @since May 2009
+ * @since May 2009, last modified 05/09/2012
  */
 public interface Damagable {
 
@@ -45,13 +45,13 @@ public interface Damagable {
 	 * @param eps equivalente strain.
 	 * @return an secant material properties
 	 */
-	public double getDamageS(double eps); 
+	public double getSecantDamage(double eps); 
 
 	/**
 	 * Return an specified tangent material properties.
 	 * @param eps equivalente strain.
 	 * @return an tangent material properties
 	 */
-	public double getDamageT(double eps);	
+	public double getTangentDamage(double eps);	
 
 }

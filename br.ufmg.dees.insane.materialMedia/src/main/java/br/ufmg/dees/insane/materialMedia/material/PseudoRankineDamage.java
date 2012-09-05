@@ -167,7 +167,7 @@ public class PseudoRankineDamage extends Material implements Damagable, Serializ
 	 * @param eps equivalente strain.
 	 * @return an secant material properties
 	 */
-	public double getDamageS(double eps) {
+	public double getSecantDamage(double eps) {
 		double st = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
 		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
 		double r0 = this.getMaterialValues(PseudoRankineDamage.R_0);
@@ -201,7 +201,7 @@ public class PseudoRankineDamage extends Material implements Damagable, Serializ
 	 * @param eps equivalente strain.
 	 * @return an tangent material properties
 	 */
-	public double getDamageT(double eps) {
+	public double getTangentDamage(double eps) {
 		double st = this.getMaterialValues(FractureMechanicsBasedMaterials.F_T).doubleValue();
 		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
 		double r0 = this.getMaterialValues(PseudoRankineDamage.R_0);

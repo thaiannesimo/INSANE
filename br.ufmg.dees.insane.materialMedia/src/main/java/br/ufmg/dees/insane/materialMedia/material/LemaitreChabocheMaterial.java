@@ -31,6 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
 import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLaw;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -39,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Samuel Silva Penna
  * @since March 2011
  */
-public class LemaitreChabocheMaterial extends Material implements Serializable {
+public class LemaitreChabocheMaterial extends Material implements Damagable, Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
@@ -67,10 +68,7 @@ public class LemaitreChabocheMaterial extends Material implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getPt() {
-		// Checking if the values are set
-		// Some problems do not require all material attributes to be set
-		// Ex.: A PlaneTruss needs only the elasticity
+	public IMatrix getPs() {
 		double elasticity = 0;
 		double poisson = 0;
 		double shearModulus = 0;
@@ -92,26 +90,33 @@ public class LemaitreChabocheMaterial extends Material implements Serializable {
 		if (this.getMaterialValues().containsKey(Material.SHEAR_FACTOR)) {
 			shearFactor = this.getMaterialValues(Material.SHEAR_FACTOR);
 		}
-		IMatrix pt = new IMatrix(6, 6);
-		pt.setElement(0, 0, elasticity);
-		pt.setElement(0, 1, poisson);
-		pt.setElement(0, 2, poisson);
-		pt.setElement(1, 0, poisson);
-		pt.setElement(1, 1, elasticity);
-		pt.setElement(1, 2, poisson);
-		pt.setElement(2, 0, poisson);
-		pt.setElement(2, 1, poisson);
-		pt.setElement(2, 2, elasticity);
-		pt.setElement(3, 3, shearModulus);
-		pt.setElement(4, 4, shearModulus);
-		pt.setElement(5, 5, shearModulus);
-		pt.setElement(3, 4, shearFactor);
-		pt.setElement(3, 5, shearFactor);
-		pt.setElement(4, 3, shearFactor);
-		pt.setElement(4, 5, shearFactor);
-		pt.setElement(5, 3, shearFactor);
-		pt.setElement(5, 4, shearFactor);
-		return pt;
+		IMatrix ps = new IMatrix(6, 6);
+		ps.setElement(0, 0, elasticity);
+		ps.setElement(0, 1, poisson);
+		ps.setElement(0, 2, poisson);
+		ps.setElement(1, 0, poisson);
+		ps.setElement(1, 1, elasticity);
+		ps.setElement(1, 2, poisson);
+		ps.setElement(2, 0, poisson);
+		ps.setElement(2, 1, poisson);
+		ps.setElement(2, 2, elasticity);
+		ps.setElement(3, 3, shearModulus);
+		ps.setElement(4, 4, shearModulus);
+		ps.setElement(5, 5, shearModulus);
+		ps.setElement(3, 4, shearFactor);
+		ps.setElement(3, 5, shearFactor);
+		ps.setElement(4, 3, shearFactor);
+		ps.setElement(4, 5, shearFactor);
+		ps.setElement(5, 3, shearFactor);
+		ps.setElement(5, 4, shearFactor);
+		return ps;
+	}
+
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getPt() {
+		return this.getPs();
 	}
 
 	/** {@inheritDoc} */
@@ -123,7 +128,7 @@ public class LemaitreChabocheMaterial extends Material implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPs(IMatrix e) {
-		return this.getPt();
+		return this.getPs();
 	}
 	
 	/**{@inheritDoc} */

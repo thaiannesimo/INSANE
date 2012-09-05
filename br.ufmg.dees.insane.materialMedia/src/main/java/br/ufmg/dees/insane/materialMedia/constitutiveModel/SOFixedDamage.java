@@ -235,8 +235,8 @@ public class SOFixedDamage extends ScalarDamageConstitutiveModel implements Seri
 
 		// IMatrix e1 = new IMatrix(3, 3);
 		// e1.setZero();
-		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((ExponentialDamage) mat).getDamageS(0.0));
-		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((ExponentialDamage) mat).getDamageT(0.0));
+		previous.put(ScalarDamageConstitutiveModel.SDAMAGE, ((ExponentialDamage) mat).getSecantDamage(0.0));
+		previous.put(ScalarDamageConstitutiveModel.TDAMAGE, ((ExponentialDamage) mat).getTangentDamage(0.0));
 
 		double k0 = ((ExponentialDamage) mat).getMaterialValues(ExponentialDamage.KAPPA_0);
 

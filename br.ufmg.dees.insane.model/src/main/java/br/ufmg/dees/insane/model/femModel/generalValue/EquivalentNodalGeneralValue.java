@@ -1211,9 +1211,9 @@ public abstract class EquivalentNodalGeneralValue {
 				// sonShape).getShapeFunction(rst, this.element);
 
 				// dissimulation for take shape with localElementPU
-				fatherElement.setElementValues(fatherElement.STEP_GL, 2);
+				fatherElement.setElementValues(GFemElement.STEP_GL, 2);
 				IMatrix shapeFunction = ((EnrichedShape) this.element.getShape()).getShapeFunction(rst, this.element);
-				fatherElement.setElementValues(fatherElement.STEP_GL, 3);
+				fatherElement.setElementValues(GFemElement.STEP_GL, 3);
 				// end dissimulation
 
 				// encontra o deslocamento no ponto de gauss
@@ -1259,9 +1259,9 @@ public abstract class EquivalentNodalGeneralValue {
 				// sonShape).getShapeFunction(rst, this.element);
 
 				// dissimulation for take shape with localElementPU
-				fatherElement.setElementValues(fatherElement.STEP_GL, 2);
+				fatherElement.setElementValues(GFemElement.STEP_GL, 2);
 				IMatrix shapeFunction = ((EnrichedShape) this.element.getShape()).getShapeFunction(rst, this.element);
-				fatherElement.setElementValues(fatherElement.STEP_GL, 3);
+				fatherElement.setElementValues(GFemElement.STEP_GL, 3);
 				// end dissimulation
 
 				// encontra o deslocamento no ponto de gauss
@@ -1307,9 +1307,9 @@ public abstract class EquivalentNodalGeneralValue {
 				// sonShape).getShapeFunction(rst, this.element);
 
 				// dissimulation for take shape with localElementPU
-				fatherElement.setElementValues(fatherElement.STEP_GL, 2);
+				fatherElement.setElementValues(GFemElement.STEP_GL, 2);
 				IMatrix shapeFunction = ((EnrichedShape) this.element.getShape()).getShapeFunction(rst, this.element);
-				fatherElement.setElementValues(fatherElement.STEP_GL, 3);
+				fatherElement.setElementValues(GFemElement.STEP_GL, 3);
 				// end dissimulation
 
 				// encontra o deslocamento no ponto de gauss
@@ -1355,9 +1355,9 @@ public abstract class EquivalentNodalGeneralValue {
 				// sonShape).getShapeFunction(rst, this.element);
 
 				// dissimulation for take shape with localElementPU
-				fatherElement.setElementValues(fatherElement.STEP_GL, 2);
+				fatherElement.setElementValues(GFemElement.STEP_GL, 2);
 				IMatrix shapeFunction = ((EnrichedShape) this.element.getShape()).getShapeFunction(rst, this.element);
-				fatherElement.setElementValues(fatherElement.STEP_GL, 3);
+				fatherElement.setElementValues(GFemElement.STEP_GL, 3);
 				// end dissimulation
 
 				// encontra o deslocamento no ponto de gauss

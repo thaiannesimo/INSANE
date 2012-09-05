@@ -49,12 +49,12 @@ public class Steel extends Material implements Damagable {
 	public static final String YIELDING = "YIELDING";
 	
 	/** {@inheritDoc} */
-	public double getDamageS(double eps) {
+	public double getSecantDamage(double eps) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
 
 	/** {@inheritDoc} */
-	public double getDamageT(double eps) {
+	public double getTangentDamage(double eps) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
 	

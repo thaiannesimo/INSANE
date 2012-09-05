@@ -38,7 +38,7 @@ public class FMBMCarreiraBilinear extends FractureMechanicsBasedMaterials implem
 	private static final long serialVersionUID = 1L;
 
 	/**
-	 * Constructs a Concrete bilinear Material.
+	 * Constructs a Concrete bilinear Material in compression and Carreira in tension.
 	 */
 	public FMBMCarreiraBilinear() {
 		this.setLabel("FMBMCarreiraBilinear");

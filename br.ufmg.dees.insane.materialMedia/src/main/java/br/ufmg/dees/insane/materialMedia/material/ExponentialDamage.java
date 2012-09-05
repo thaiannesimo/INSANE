@@ -192,7 +192,7 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 	 * @param eps equivalente strain.
 	 * @return an secant material properties
 	 */
-	public double getDamageS(double eps) {
+	public double getSecantDamage(double eps) {
 		double alpha = this.getMaterialValues(ExponentialDamage.ALPHA).doubleValue();
 		double betha = this.getMaterialValues(ExponentialDamage.BETHA).doubleValue();
 		double ko = this.getMaterialValues(ExponentialDamage.KAPPA_0).doubleValue();
@@ -223,7 +223,7 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 	 * @param eps equivalente strain.
 	 * @return an tangent material properties
 	 */
-	public double getDamageT(double eps) {
+	public double getTangentDamage(double eps) {
 		double alpha = this.getMaterialValues(ExponentialDamage.ALPHA).doubleValue();
 		double betha = this.getMaterialValues(ExponentialDamage.BETHA).doubleValue();
 		double ko = this.getMaterialValues(ExponentialDamage.KAPPA_0).doubleValue();

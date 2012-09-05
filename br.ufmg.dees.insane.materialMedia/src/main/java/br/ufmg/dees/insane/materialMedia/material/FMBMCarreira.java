@@ -28,19 +28,17 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
-
 /** 
  * A class representing FMBMCarreira.
  * @author Samuel silva Penna
  * @since 08/07/2008
  *  */
-public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Damagable, Serializable {
+public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	/**
-	 * Constructs a FMBM Carreira Material and sets its poisson to 0.2 
+	 * Constructs a FMBM Carreira Material.
 	 * and its shear factor to 1.
 	 */
 	public FMBMCarreira() {
@@ -111,7 +109,7 @@ public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Dam
 	}
 
 	/**{@inheritDoc} */
-	public double getDamageT(double e11) {
+	public double getTangentDamage(double e11) {
 		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
 		double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();
@@ -197,7 +195,7 @@ public class FMBMCarreira extends FractureMechanicsBasedMaterials implements Dam
 	}
 	
 	/**{@inheritDoc} */
-	public double getDamageS(double e11) {
+	public double getSecantDamage(double e11) {
 		double fc = this.getMaterialValues(FractureMechanicsBasedMaterials.F_C).doubleValue();
 		double ec = this.getMaterialValues(FractureMechanicsBasedMaterials.E_C).doubleValue();
 		double e0 = this.getMaterialValues(FractureMechanicsBasedMaterials.E0).doubleValue();

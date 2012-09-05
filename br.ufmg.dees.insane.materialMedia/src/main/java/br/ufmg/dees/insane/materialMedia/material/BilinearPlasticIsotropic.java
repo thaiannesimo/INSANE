@@ -398,7 +398,7 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 	}	
 
 	/** {@inheritDoc} */
-	public double getDamageS(double eps) {
+	public double getSecantDamage(double eps) {
 		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
 		double e2 = this.getMaterialValues(BilinearPlasticIsotropic.ELASTICITY22).doubleValue();
 		double fy = this.getMaterialValues(Steel.YIELDING).doubleValue();
@@ -417,7 +417,7 @@ public class BilinearPlasticIsotropic extends Steel implements Serializable {
 	}
 
 	/** {@inheritDoc} */
-	public double getDamageT(double eps) {
+	public double getTangentDamage(double eps) {
 		double e0 = this.getMaterialValues(Material.ELASTICITY).doubleValue();
 		double e2 = this.getMaterialValues(BilinearPlasticIsotropic.ELASTICITY22).doubleValue();
 		double fy = this.getMaterialValues(Steel.YIELDING).doubleValue();

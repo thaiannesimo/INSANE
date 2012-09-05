@@ -305,9 +305,9 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 	protected Tensor getIntegrityTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor i = new Tensor(2);
 		Tensor strains = (Tensor) cv.get(SLFOCMPseudoRankinePlaneStress.STRAIN_EIGENVALUES);
-		double fi1 = 1.0 - ((Damagable) mat).getDamageS(strains.getElement(0, 0));
-		double fi2 = 1.0 - ((Damagable) mat).getDamageS(strains.getElement(1, 1));
-		double fi3 = 1.0 - ((Damagable) mat).getDamageS(strains.getElement(2, 2));
+		double fi1 = 1.0 - ((Damagable) mat).getSecantDamage(strains.getElement(0, 0));
+		double fi2 = 1.0 - ((Damagable) mat).getSecantDamage(strains.getElement(1, 1));
+		double fi3 = 1.0 - ((Damagable) mat).getSecantDamage(strains.getElement(2, 2));
 		i.setElement(0, 0, fi1);
 		i.setElement(1, 1, fi2);
 		i.setElement(2, 2, fi3);
@@ -479,9 +479,9 @@ public class SLFOCMPseudoRankinePlaneStress extends SLFOCMPseudoRankine implemen
 		double f2 = i.getElement(1, 1);
 		double f3 = i.getElement(2, 2);
 		Tensor strains = (Tensor) cv.get(SLFOCMPseudoRankinePlaneStress.STRAIN_EIGENVALUES);
-		double df1 = ((Damagable) mat).getDamageT(strains.getElement(0, 0));
-		double df2 = ((Damagable) mat).getDamageT(strains.getElement(1, 1));
-		double df3 = ((Damagable) mat).getDamageT(strains.getElement(2, 2));
+		double df1 = ((Damagable) mat).getTangentDamage(strains.getElement(0, 0));
+		double df2 = ((Damagable) mat).getTangentDamage(strains.getElement(1, 1));
+		double df3 = ((Damagable) mat).getTangentDamage(strains.getElement(2, 2));
 
 		Tensor vol = new Tensor(2);
 		vol.setElement(0, 0, -3.0 * k * r0 * (Math.exp(-3.0 * k * lhs)));
