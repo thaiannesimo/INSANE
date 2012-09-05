@@ -73,8 +73,6 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	/** The tangent material properties. */
 	public static final String LOADING_FUNCTION = "LOADING_FUNCTION";
 
-	/** The Stress Tensor of a microplane. */
-	public static final String STRESS_TENSOR = "STRESS_TENSOR";
 
 	/**
 	 * Constructs one null SLFMMLeukartRamm constitutive model.
@@ -107,15 +105,17 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		splitStrainTensor.setValue(2, 3, eD.getValue(3, 1) / 2);
 
 		// V-D Split of the Stress Tensor
-		double gMIC = ((Leukart) mat).getEdo(); // SERÁ PRECISO GENERALIZAR??? %%%%%%%%%%%%%%%%%%%%%
-		double kMIC = ((Leukart) mat).getEvo(); // SERÁ PRECISO GENERALIZAR??? %%%%%%%%%%%%%%%%%%%%%
-		Tensor sigmaV = eV.scale(kMIC).scale((1.0 - (Double) cv.get(SLFMMLeukartRamm.SDAMAGE)));
-		Tensor sigmaD = eD.scale(gMIC).scale((1.0 - (Double) cv.get(SLFMMLeukartRamm.SDAMAGE)));
+		double kMIC = ((Leukart) mat).getEvo();
+		double gMIC = ((Leukart) mat).getEdo();
+		Tensor sigmaV = new Tensor(0);
+		sigmaV = eV.scale(kMIC).scale((1.0 - (Double) cv.get(SLFMMLeukartRamm.SDAMAGE)));
+		Tensor sigmaD = new Tensor(1);
+		sigmaD = eD.scale(2.0 * gMIC).scale((1.0 - (Double) cv.get(SLFMMLeukartRamm.SDAMAGE)));
 		Tensor splitStressTensor = new Tensor(2);
-		splitStressTensor.setValue(1, 1, sigmaV.getValue(1, 1));
-		splitStressTensor.setValue(1, 2, sigmaD.getValue(1, 2));
-		splitStressTensor.setValue(1, 3, sigmaD.getValue(1, 3));
-		splitStressTensor.setValue(1, 3, sigmaD.getValue(2, 3));
+		splitStressTensor.setValue(1, 1, sigmaV.getValue());  // Verificar onde setar.
+		splitStressTensor.setValue(1, 2, sigmaD.getValue(1)); // Verificar onde setar.
+		splitStressTensor.setValue(1, 3, sigmaD.getValue(2)); // Verificar onde setar.
+		splitStressTensor.setValue(2, 3, sigmaD.getValue(3)); // Verificar onde setar.
 		cv.put(SLFMMLeukartRamm.STRESS_TENSOR, splitStressTensor);
 
 		double equivalentStrain = ((Double) ((EquivalentStrain) eqv).getEquivalentStrain(splitStrainTensor, mat));
@@ -144,13 +144,12 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		Tensor volStress = new Tensor(0);
 		volStress.setValue(((Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR)).getValue(1, 1));
 		Tensor aux0 = (vol.scale(volStress.getValue()));
-
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) cv.get(SLFMMLeukartRamm.MICROPLANE);
 		Tensor devT = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator(mp.getNormal());
 		Tensor devStress = new Tensor(1);
-		devStress.setValue(1, ((Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR)).getValue(1, 2));
-		devStress.setValue(2, ((Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR)).getValue(1, 3));
-		devStress.setValue(3, ((Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR)).getValue(2, 3));
+		devStress.setValue(1, ((Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR)).getValue(1, 2)); // Verificar onde setar.
+		devStress.setValue(2, ((Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR)).getValue(1, 3)); // Verificar onde setar.
+		devStress.setValue(3, ((Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR)).getValue(2, 3)); // Verificar onde setar.
 		Tensor aux1 = devT.pijDOTp(devStress);
 		Tensor aux2 = (aux0.add2(aux1)).scale(1.0 / (1.0 - ((Double) cv.get(SLFMMLeukartRamm.SDAMAGE))));
 		aux2.scale(-1.0);

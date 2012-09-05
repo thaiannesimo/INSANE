@@ -41,8 +41,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * Class representing Degeneration.
- * @author Roque Pitangueira, Marcos Fonseca
+ * @author Roque Pitangueira, Marcos Fonseca, Anderson Renato Vobornik Wolenski
  * @since Aug 2, 2005
+ * @version 10/09/2012, last modified September 2012
  */
 public abstract class Degeneration implements Serializable {
 
@@ -410,11 +411,12 @@ public abstract class Degeneration implements Serializable {
 
 	/**
 	 * Returns a list with all instanciable constitutive models.
-	 * @return A list with all instanciable constitutive models.
+	 * @return The list with all instanciable constitutive models.
 	 */
 	public static ArrayList<Degeneration> getInstanciables() {
 		ArrayList<Degeneration> idgs = new ArrayList<Degeneration>();
 		idgs.add(new CrossSection());
+		idgs.add(new UnifiedMicroplaneDegeneration());
 		idgs.add(new MicroplaneDegenerationLeukartVree());
 		idgs.add(new MicroplaneDegenerationLeukartSimo());
 		idgs.add(new MicroplaneDegenerationOzbolt());
