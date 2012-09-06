@@ -1368,9 +1368,8 @@ public class Tensor implements Serializable {
 
 
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-	// New tensorial operations used for Microplanes Unified Models (MicroplaneConstitutiveModelFilter). The Unit Test went to realized in all methods.
+	// New tensorial operations used for Microplanes Unified Models. The Unit Test went to realized in all methods.
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
 	/**
 	 * Returns the contractions between a third order tensor with another third order tensor, resulting in a fourth order tensor.
 	 * Unit testing performed in this method. (OK!!!!)
@@ -1631,7 +1630,6 @@ public class Tensor implements Serializable {
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	// The next methods are duplicated.
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
 	/**
 	 * Returns the scalar product of a first order tensor (this) with another one of first order, resulting in a zero order tensor.
 	 * @param m2 The first order tensor.

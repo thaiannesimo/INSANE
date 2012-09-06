@@ -314,4 +314,17 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 //		return m;
 //	}
 	
+//	/** {@inheritDoc} */
+//	@Override
+//	public Object clone() throws CloneNotSupportedException {
+//		UnifiedMicroplaneDegeneration mpdg;
+//		mpdg.setLabel(this.getLabel());
+//		mpdg.setOriginalLabel(this.getOriginalLabel());
+//		mpdg.setRepresentation(this.getRepresentation());
+//		mpdg.setMaterial(this.getMaterial());
+//		mpdg.setNumMaxMicroplanes(this.getNumMaxMicroplanes());
+//		mpdg.setRadius(this.getRadius());
+//		mpdg.setThickness(this.getThickness());
+//		return mpdg;
+//	}
 }
