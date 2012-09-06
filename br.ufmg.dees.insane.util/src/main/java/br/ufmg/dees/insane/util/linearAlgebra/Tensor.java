@@ -173,28 +173,6 @@ public class Tensor implements Serializable {
 	}
 
 	/**
-	 * Returns the scalar product of a fourth order tensor with another one of second order, resulting in a second order tensor.
-	 * @param m2 The second third order tensor.
-	 * @return the second order tensor.
-	 */
-	public Tensor klDOTklij(Tensor m2) {
-		Tensor m = new Tensor(2);
-		for (int i = 1; i <= 3; i++) {
-			for (int j = 1; j <= 3; j++) {
-				double aux = 0.0;
-				for (int k = 1; k <= 3; k++) {
-					for (int l = 1; l <= 3; l++) {
-						aux = aux + this.getValue(i, j, k, l) * m2.getValue(i, j);
-					}
-				}
-				m.setValue(i, j, aux);
-			}
-		}
-		return m;
-	}
-
-
-	/**
 	 * Returns the scalar product of a first order tensor with another one of fourth order, resulting in a third order tensor.
 	 * @param m1 The first order tensor.
 	 * @param m2 The fourth order tensor.
@@ -1586,9 +1564,8 @@ public class Tensor implements Serializable {
 	}
 
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-	// The Unit Test went to realized all in this methods.
+	// The Unit Test didn't went to realized in next methods.
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
 	/**
 	 * This method return the result of a product between two second order tensor resulting in a fourth order tensor: Rijkl = Pij x Qkl.
 	 * @param m2 The second order tensor.
@@ -1622,6 +1599,27 @@ public class Tensor implements Serializable {
 				for (int k = 1; k <= 3; k++) {
 					for (int l = 1; l <= 3; l++) {
 						aux = aux + this.getValue(i, j, k, l) * m2.getValue(k, l);
+					}
+				}
+				m.setValue(i, j, aux);
+			}
+		}
+		return m;
+	}
+	
+	/**
+	 * Returns the scalar product of a fourth order tensor with another one of second order, resulting in a second order tensor.
+	 * @param m2 The second third order tensor.
+	 * @return the second order tensor.
+	 */
+	public Tensor klDOTklij(Tensor m2) {
+		Tensor m = new Tensor(2);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double aux = 0.0;
+				for (int k = 1; k <= 3; k++) {
+					for (int l = 1; l <= 3; l++) {
+						aux = aux + this.getValue(i, j, k, l) * m2.getValue(i, j);
 					}
 				}
 				m.setValue(i, j, aux);

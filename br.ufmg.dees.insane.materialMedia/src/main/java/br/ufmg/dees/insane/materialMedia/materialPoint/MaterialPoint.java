@@ -405,9 +405,9 @@ public class MaterialPoint implements Cloneable, Serializable {
     	return mp;
     }
     
-    /** Returns the DualInternalVariable of this MaterialPoint.
+    /** Returns the vector DualInternalVariable of this MaterialPoint.
      * @param v the InternalVariable of this MaterialPoint.
-     * @return The DualInternalVariable of this MaterialPoint.
+     * @return The vector DualInternalVariable of this MaterialPoint.
      * @throws Exception To prevent invalid data
      */
     public IVector getDualInternalVariables(IVector v) throws Exception {
