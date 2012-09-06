@@ -7227,8 +7227,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmDegeneration.addChild(elmFz);
 					}
 
-					// New UnifiedMicroplaneDegeneration
-					// ################################################
 				} else if (dg instanceof UnifiedMicroplaneDegeneration) {
 
 					// Creating elements "numMaxMicroplanes"
@@ -7258,8 +7256,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					OMElement elmMPmaterial = fac.createOMElement("MPmaterial", "http://www.dees.ufmg.br", null);
 					elmMPmaterial.addChild(fac.createOMText(((UnifiedMicroplaneDegeneration) dg).getMaterial().getLabel()));
 					elmDegeneration.addChild(elmMPmaterial);
-					// New UnifiedMicroplaneDegeneration
-					// ###############################################
 
 				} else if (dg instanceof MicroplaneDegenerationOzbolt) {
 

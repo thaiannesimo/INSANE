@@ -50,16 +50,29 @@ public abstract class VDSplitToMicroplaneModelFilter extends MicroplaneConstitut
 	public VDSplitToMicroplaneModelFilter() {
 	}
 
-	/** {@inheritDoc} */
+	/** 
+	 * This method calculated the Volumetric Parcel of the Strain Tensor, and throws the exception, if necessary.
+	 * @param cpm The ContinuousPointModel.
+	 * @param strainTensor The Strain Tensor.
+	 * @return eV Returns the Volumetric Parcel of the Strain Tensor.
+	 * @throws Exception - An Exception can be thrown.
+	 */
 	public Tensor getVolumetricStrain(Tensor strainTensor, ContinuousPointModel cpm) throws Exception {
 		Tensor vol = ((MicroplanePointLeukart) cpm).getVolInternalVariableOperator();
 		Tensor eV = vol.ijDOTji(strainTensor);
 		return eV;
 	}
 
-	/** {@inheritDoc} */
+	/** 
+	 * This method calculated the Deviatoric Parcel of the Strain Tensor, and throws the exception, if necessary.
+	 * @param cpm The ContinuousPointModel.
+	 * @param strainTensor The Strain Tensor.
+	 * @param cv Constitutive Variables.
+	 * @return eD Returns the Deviatoric Parcel of the Strain Tensor.
+	 * @throws Exception - An Exception can be thrown.
+	 */
 	public Tensor getDeviatoricStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv) throws Exception {
-		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) cv.get(SLFMMLeukartRamm.MICROPLANE); // Buscar em MicroplaneConstitutiveModelFilter a chave MICROPLANE?
+		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) cv.get(SLFMMLeukartRamm.MICROPLANE);
 		Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator(mp.getNormal());
 		Tensor eD = dev.ijkDOTji(strainTensor);
 		return eD;

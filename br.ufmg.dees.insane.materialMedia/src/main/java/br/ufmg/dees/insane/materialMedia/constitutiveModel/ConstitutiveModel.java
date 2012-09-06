@@ -58,27 +58,27 @@ public abstract class ConstitutiveModel {
 
 	/** 
 	 * Mounts the constitutive matrix for the non-informed internal variable.
-	 * @param am The analysis model of the constitutiveModel owner.
+	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
 	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
 	 * @return The constitutive matrix for the non-informed internal variable.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+	public IMatrix mountC(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 	
 	/** 
 	 * Mounts the constitutive tensor for the non-informed internal variable.
-	 * @param am The Continuous Point Model of the constitutiveModel owner.
+	 * @param cpm The Continuous Point Model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
 	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
 	 * @return The constitutive tensor for the non-informed internal variable.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public Tensor mountCTensor(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+	public Tensor mountCTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
@@ -97,7 +97,7 @@ public abstract class ConstitutiveModel {
 
 	/** 
 	 * Mounts the tangent constitutive matrix for the informed internal variable.
-	 * @param am The continuous point model of the constitutiveModel owner.
+	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
 	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
 	 * @param previous A HashMap with the previous constitutive variables
@@ -105,20 +105,20 @@ public abstract class ConstitutiveModel {
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 	
 	/** 
 	 * Mounts the tangent constitutive tensor for the informed internal variable.
-	 * @param am The Continuous Point Model of the constitutiveModel owner.
+	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
 	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
 	 * @return The tangent constitutive tensor for the informed internal variable.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public Tensor mountCtTensor(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+	public Tensor mountCtTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
@@ -137,27 +137,27 @@ public abstract class ConstitutiveModel {
 
 	/**
 	 * Mounts the secant constitutive matrix for the informed internal variable.
-	 * @param am The continuous point model of the constitutiveModel owner.
+	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
 	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
 	 * @return The secant constitutive matrix for the informed internal variable.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+	public IMatrix mountCs(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 	
 	/**
 	 * Mounts the secant constitutive tensor for the informed internal variable.
-	 * @param am The Continuous Point Model of the constitutiveModel owner.
+	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
 	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
 	 * @return The secant constitutive tensor for the informed internal variable.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public Tensor mountCsTensor(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+	public Tensor mountCsTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
@@ -179,7 +179,7 @@ public abstract class ConstitutiveModel {
 	/** 
 	 * Mounts the matrix of the dual internal variable for the informed internal variable.
 	 * @param e A vector representing the material point internal variable.
-	 * @param am The Continuous Point Model of the constitutiveModel owner.
+	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
 	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner. 
 	 * @param previous a HashMap with the previous constitutive variables
@@ -187,7 +187,7 @@ public abstract class ConstitutiveModel {
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
@@ -202,10 +202,10 @@ public abstract class ConstitutiveModel {
 
 	/** 
 	 * Checks the the ContinuousPointModel of the constitutiveModel owner.
-	 * @param am The ContinuousPointModel to check.
+	 * @param cpm The ContinuousPointModel to check.
 	 * @throws ContinuousPointModelNotValid To prevent an invalid ContinuousPointModel for the ConstitutiveModel
 	 */
-	public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
+	public void check(ContinuousPointModel cpm) throws ContinuousPointModelNotValid {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
@@ -233,7 +233,7 @@ public abstract class ConstitutiveModel {
 	 * Inits the state of the constitutiveModel owner's variables map.
 	 * @param previous A map with the previous constitutive variables
 	 * @param cv A map with the real constitutive variables
-	 * @param am AnalysisModel
+	 * @param am A AnalysisModel
 	 * @param mat A Material
 	 * 
 	 */
@@ -245,11 +245,11 @@ public abstract class ConstitutiveModel {
 	 * Inits the state of the constitutiveModel owner's variables map.
 	 * @param previous A map with the previous constitutive variables
 	 * @param cv A map with the real constitutive variables
-	 * @param am AnalysisModel
+	 * @param cpm A Continuous Point Model
 	 * @param mat A Material
 	 * 
 	 */
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am, Material mat) {
+	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 

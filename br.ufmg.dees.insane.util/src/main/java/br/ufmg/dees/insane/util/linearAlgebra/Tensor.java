@@ -177,27 +177,6 @@ public class Tensor implements Serializable {
 	 * @param m2 The second third order tensor.
 	 * @return the second order tensor.
 	 */
-	public Tensor ijklDOTkl(Tensor m2) {
-		Tensor m = new Tensor(2);
-		for (int i = 1; i <= 3; i++) {
-			for (int j = 1; j <= 3; j++) {
-				double aux = 0.0;
-				for (int k = 1; k <= 3; k++) {
-					for (int l = 1; l <= 3; l++) {
-						aux = aux + this.getValue(i, j, k, l) * m2.getValue(k, l);
-					}
-				}
-				m.setValue(i, j, aux);
-			}
-		}
-		return m;
-	}
-
-	/**
-	 * Returns the scalar product of a fourth order tensor with another one of second order, resulting in a second order tensor.
-	 * @param m2 The second third order tensor.
-	 * @return the second order tensor.
-	 */
 	public Tensor klDOTklij(Tensor m2) {
 		Tensor m = new Tensor(2);
 		for (int i = 1; i <= 3; i++) {
@@ -1630,6 +1609,26 @@ public class Tensor implements Serializable {
 		return r;
 	}
 
+	/**
+	 * Returns the scalar product of a fourth order tensor with another one of second order, resulting in a second order tensor.
+	 * @param m2 The second third order tensor.
+	 * @return The second order tensor.
+	 */
+	public Tensor ijklDOTkl(Tensor m2) {
+		Tensor m = new Tensor(2);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				double aux = 0.0;
+				for (int k = 1; k <= 3; k++) {
+					for (int l = 1; l <= 3; l++) {
+						aux = aux + this.getValue(i, j, k, l) * m2.getValue(k, l);
+					}
+				}
+				m.setValue(i, j, aux);
+			}
+		}
+		return m;
+	}
 
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	// The next methods are duplicated.
