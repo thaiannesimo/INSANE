@@ -648,7 +648,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 																			// corners
 																			// values
 				} else {
-					meshFreeValues.put(Degeneration.SHOULD_PERSIST, true);
+					meshFreeValues.put(Degeneration.SHOULD_PERSIST, false);
 				}
 				// System.out.println((this.getDegenerations().get(k -
 				// 1)).getLabel() + " (" + nc.getCsi1() + "," + nc.getCsi2() +
