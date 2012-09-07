@@ -769,7 +769,7 @@ public abstract class AnalysisModel implements Serializable {
 		amModelList.add(new Line_1D());
 		amModelList.add(new Line_2D());
 		amModelList.add(new Line_3D());
-		amModelList.add(new ContactPointPoint());
+		amModelList.add(new ContactPointLine());
 		amModelList.add(new ContactPointPlane());
 		amModelList.add(new ContactPointSolid());
 		amModelList.add(new ContactLinePlane());
@@ -800,7 +800,7 @@ public abstract class AnalysisModel implements Serializable {
 		iams.add(new Line_1D());
 		iams.add(new Line_2D());
 		iams.add(new Line_3D());
-		iams.add(new ContactPointPoint());
+		iams.add(new ContactPointLine());
 		iams.add(new ContactPointPlane());
 		iams.add(new ContactPointSolid());		
 		iams.add(new ContactLinePlane());
@@ -850,8 +850,8 @@ public abstract class AnalysisModel implements Serializable {
 		if (s.equals(BFSKirchhoffPlate.class.getSimpleName())) {
 			return new BFSKirchhoffPlate();
 		}
-		if (s.equals(ContactPointPoint.class.getSimpleName())) {
-			return new ContactPointPoint();
+		if (s.equals(ContactPointLine.class.getSimpleName())) {
+			return new ContactPointLine();
 		}
 		if (s.equals(ContactPointPlane.class.getSimpleName())) {
 			return new ContactPointPlane();

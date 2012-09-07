@@ -192,12 +192,6 @@ public class ContactLinePlane extends ContactAnalysisModel {
 		return 2;
 	}
 
-	@Override
-	public IMatrix getTransformationMatrix(IMatrix angle) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
 	/** {@inheritDoc} */
 	public IMatrix getGeometricOperator(IVector n1) {
 		
@@ -244,4 +238,5 @@ public class ContactLinePlane extends ContactAnalysisModel {
 
 		return matrixN;
 	}
+	
 }

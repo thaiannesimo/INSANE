@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.analysisModel;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
@@ -169,5 +170,8 @@ public class ContactPointPlane extends ContactAnalysisModel {
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 		return 1.0;
 	}
-
+	/** {@inheritDoc}*/
+	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
+			return s;
+	}
 }

@@ -26,15 +26,9 @@
 package br.ufmg.dees.insane.analysisModel;
 
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
-import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.pointValues.StringPointValues;
-import br.ufmg.dees.insane.util.scalarFunction.Increment;
 
 /**
  * A class representing an analysis model of a LinkElement.
@@ -42,136 +36,62 @@ import br.ufmg.dees.insane.util.scalarFunction.Increment;
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
  * @since modified July 2012
  */
-public abstract class ContactAnalysisModel extends Line implements Serializable {
+public abstract class ContactAnalysisModel extends AnalysisModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	@Override
+	/**
+	 * Returns the number of degrees of freedom for this analysis model.
+	 * @return The number of degrees of freedom for this analysis model.
+	 */
 	public abstract int getNdf();
-
-	@Override
-	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		// TODO Auto-generated method stub
-		return null;
+	
+	/** {@inheritDoc}*/
+	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
+		return e;
+	}
+	
+	/** {@inheritDoc}*/
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
+		IMatrix d = new IMatrix(1, 1);
+		d.setElement(0, 0, e.getElement(0, 0));
+		return d;
 	}
 
-	@Override
-	public int getDominion() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public StringPointValues getDOFLabels() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<StringPointValues> getDOFLabels(int n) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public int getNumberOfDOF(int n) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	public int getDOFindex(String s) {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	public boolean containsDOFlabel(String d) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	@Override
+	/** {@inheritDoc}*/
 	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		return e;
 	}
 
-	/** {@inheritDoc} */
+	/** {@inheritDoc}*/
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
-		return s;
-	}
-
-	/**
-	 * Returns the transformation matrix for the type of ContactAnalysisModel.
-	 * 
-	 * @param angle Matrix with the Orientation of the local axis.
-	 * @return The local stiffness matrix for the type of ContactAnalysisModel.
-	 */
-	public abstract IMatrix getTransformationMatrix(IMatrix angle);
-
-	/**
-	 * Metodo responsavel por montar a matriz de rigidez do sistema local.
-	 * 
-	 * @param properties properties.
-	 * @return IMatrix
-	 */ 
-	public IMatrix getLocalStiffnessMatrix(double[] properties) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	
-	/**
-	 * @param displacementDiagrams disp.
-	 * @return double increment
-	 */
-	public Increment getDeformedShape(HashMap<String, ArrayList<IPoint3d>> displacementDiagrams) {
-		return null;
-	}
-
-
-	/** {@inheritDoc} */
-	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
-		return null;
+			return s;
 	}
 	
-	/** {@inheritDoc} */
-	public int getNumberOfInternalVariables() {
-		return 0;
-	}
-
-	/** {@inheritDoc} */
-	public int getNumberOfDualInternalVariables() {
-		// TODO Auto-generated method stub
-		return 0;
+	/** {@inheritDoc}*/
+	public double getIntegrationFactor(IVector n, IMatrix cn, GeometricProperties gps) {
+		return 1.0;
 	}
 	
-	/** {@inheritDoc} */
-	public String[] getInternalVariablesLabels() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public String[] getDualInternalVariablesLabels() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
+	/** {@inheritDoc}*/
 	public IMatrix getGeometricOperator(IVector n1) {
-		return null;
+		IMatrix geoOp = new IMatrix(3, 3 * n1.getSize());
+		for (int i = 0; i < (n1.getSize()); i++) {
+			for (int j = 0; j < 3; j++) {
+				geoOp.setElement(j, (3 * i) + j, n1.getElement(i));
+			}
+		}
+		return geoOp;
+	}
+	
+	/** {@inheritDoc}*/
+	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
+		IMatrix matrixN = new IMatrix(this.getNdf(), this.getNdf() * n.getSize());
+		for (int i = 0; i < (n.getSize()); i++) {
+			for (int j = 0; j < (this.getNdf()); j++) {
+				matrixN.setElement(j, ((this.getNdf()) * i) + j, n.getElement(i));
+			}
+		}
+		return matrixN;
 	}
 }

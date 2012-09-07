@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.analysisModel;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -123,7 +124,37 @@ public class LinkAnalysisModel extends ContactAnalysisModel {
 	}
 
 	@Override
-	public IMatrix getTransformationMatrix(IMatrix angle) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public int getNumberOfInternalVariables() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public int getNumberOfDualInternalVariables() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public String[] getInternalVariablesLabels() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String[] getDualInternalVariablesLabels() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 		// TODO Auto-generated method stub
 		return null;
 	}

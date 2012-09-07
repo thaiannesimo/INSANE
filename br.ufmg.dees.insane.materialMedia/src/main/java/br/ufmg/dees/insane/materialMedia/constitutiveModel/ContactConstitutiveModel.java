@@ -30,7 +30,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.ContactAnalysisModel;
 import br.ufmg.dees.insane.analysisModel.ContactPointPlane;
-import br.ufmg.dees.insane.analysisModel.ContactPointPoint;
+import br.ufmg.dees.insane.analysisModel.ContactPointLine;
 import br.ufmg.dees.insane.analysisModel.ContactPointSolid;
 import br.ufmg.dees.insane.materialMedia.material.BondMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -144,7 +144,7 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 
 	/** {@inheritDoc} */
 	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof ContactPointPoint || am instanceof ContactPointPlane || am instanceof ContactPointSolid) {
+		if (am instanceof ContactPointLine || am instanceof ContactPointPlane || am instanceof ContactPointSolid) {
 			return true;
 		}
 		return true;
