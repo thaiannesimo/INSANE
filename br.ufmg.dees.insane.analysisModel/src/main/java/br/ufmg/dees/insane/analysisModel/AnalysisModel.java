@@ -932,9 +932,6 @@ public abstract class AnalysisModel implements Serializable {
 		if (s.equals(LineStretch.class.getSimpleName())) {
 			return new LineStretch();
 		}
-		if (s.equals(LinkAnalysisModel.class.getSimpleName())) {
-			return new LinkAnalysisModel();
-		}
 		if (s.equals(MZCKirchhoffPlate.class.getSimpleName())) {
 			return new MZCKirchhoffPlate();
 		}
