@@ -64,9 +64,9 @@ public class BondMaterial extends Material implements Serializable {
 	 */
 	public BondMaterial() {
 		this.setLabel("BondMaterial");
-		lawX = new BondHawkins();
-		lawY = new BondHawkins();
-		lawZ = new BondHawkins();
+		lawX = new EligehausenBondLaw();
+		lawY = new EligehausenBondLaw();
+		lawZ = new EligehausenBondLaw();
 		this.setMaterialValues(new HashMap<String, Double>());
 	}
 

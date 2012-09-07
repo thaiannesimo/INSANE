@@ -167,7 +167,7 @@ public class ContactPointSolid extends ContactAnalysisModel {
 
 	/** {@inheritDoc} */
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		IMatrix b = new IMatrix(3, 2);
+		IMatrix b = new IMatrix(3, 6);
 		b.setZero();
 		b.setElement(0, 0, -1);
 		b.setElement(0, 3, 1);
