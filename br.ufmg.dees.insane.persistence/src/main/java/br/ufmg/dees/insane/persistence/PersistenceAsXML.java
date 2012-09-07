@@ -80,8 +80,8 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ContactConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukartSimo;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukartVree;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicropolarSimo;
@@ -103,6 +103,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMultipleLoadingFun
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFMMLeukartRamm;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -332,15 +333,14 @@ import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
 import br.ufmg.dees.insane.util.weightFunction.Wendland;
 
 /**
- * A class representing PersistenceAsXML using XML Schema for validation and
- * Axiom (Axis2) to handle xml files.
+ * A class representing PersistenceAsXML using XML Schema for validation and Axiom (Axis2) to handle xml files.
  * 
- * The Class ValidateSAXStream, validates the xml file against the Insane XML
- * Schema
+ * The Class ValidateSAXStream, validates the xml file against the Insane XML Schema
  * 
  * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca,
- *         Jamile Fuina, Samuel Penna, Luciana Camara
+ *         Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski
  * @since September 2003.
+ * @version 07/09/2012, last modified September 2012
  */
 public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
@@ -355,9 +355,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 	private int cont = 0;
 	
-	/**
-	 * This counter is used in influence line data.
-	 */
+	/** This counter is used in influence line data. */
 	private int icont = 0;
 
 	private static int printSteps = 1;
@@ -371,16 +369,16 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 	private String subPath = null;
 
-	// creating the axiom factory
+	/** creating the axiom factory. */
 	private static OMFactory fac;
 
-	// creating a namespace
+	/** creating a namespace. */
 	private static OMNamespace omNs;
 
-	// Creating root element "Insane"
+	/** Creating root element "Insane". */
 	private static OMElement root;
 
-	// Creating root element "Model"
+	/** Creating root element "Model". */
 	private static OMElement elmModel;
 
 	/** The OMElement (root xml element=insane) which will be serialized. */
@@ -3199,8 +3197,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 			OMElement xmlElement;
 
-			// ***TAGS FOR CROSSSECTIONS DATA INPUT***
-
 			// Read "<DegenerationList ...>"
 			OMElement degenerationListElement = modelElement.getFirstChildWithName(new QName(ns, "DegenerationList"));
 			if (!(degenerationListElement == null)) {
@@ -3212,6 +3208,9 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PrescribedDegeneration")) {
 							PrescribedDegeneration pdg = new PrescribedDegeneration();
 							dg = pdg;
+						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("UnifiedMicroplaneDegeneration")) {
+							UnifiedMicroplaneDegeneration unifMicDg = new UnifiedMicroplaneDegeneration();
+							dg = unifMicDg;
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationOzbolt")) {
 							MicroplaneDegenerationOzbolt mdg = new MicroplaneDegenerationOzbolt();
 							dg = mdg;
@@ -3275,11 +3274,19 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 											cm = new ContactConstitutiveModel();
 											model.add(cm);
 										}
-									}else if (text.equals("OnePointConstModel")) {
+									} else if (text.equals("OnePointConstModel")) {
 										if (model.getConstitutiveModel(text) == null) {
 											cm = new OnePointConstModel();
 											model.add(cm);
 										}
+//									} else if (text.equals("SLFMM_Leukart_Ramm")) {
+//										if (model.getConstitutiveModel(text) == null) {
+//											cm = new UCMSingleLoadingFunction();
+//											((UnifiedConstitutiveModel) cm).setLabel("SLFMM_Leukart_Ramm");
+//											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("SLFMM_Leukart_Ramm");
+//											((UnifiedConstitutiveModel) cm).setFilter(filter);
+//											model.add(cm);
+//										}
 									} else if (text.equals("SLFOCM_SpaceFrame")) {
 										if (model.getConstitutiveModel(text) == null) {
 											cm = new UCMSingleLoadingFunction();
@@ -3373,7 +3380,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									}
 									degenerationPoint.setCm(model.getConstitutiveModel(text));
 								} // end of Read "<PointConstitutiveModel...>"
-									// Read "<PointAnalysisModel ...>"
+								
+								// Read "<PointAnalysisModel ...>"
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "PointAnalysisModel"));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
@@ -3422,7 +3430,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									}
 									degenerationPoint.setContinuousPointModel(model.getContinuousPointModel(text));
 								} // end of Read "<PointAnalysisModel ...>"
-									// Read "<PointMaterial ...>"
+								
+								// Read "<PointMaterial ...>"
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "PointMaterial"));
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
@@ -3555,21 +3564,20 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "numMaxMicroplanes"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
+							if (dg instanceof UnifiedMicroplaneDegeneration) {
+								((UnifiedMicroplaneDegeneration) dg).setNumMaxMicroplanes(Integer.parseInt(text));
+							}
 							if (dg instanceof MicroplaneDegenerationOzbolt) {
 								((MicroplaneDegenerationOzbolt) dg).setNumMaxMicroplanes(Integer.parseInt(text));
-
 							}
 							if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
 								((MicroplaneDegenerationLeukart) dg).setNumMaxMicroplanes(Integer.parseInt(text));
-
 							}
 							if (dg instanceof MicroplaneDegenerationMicrostretchVree || dg instanceof MicroplaneDegenerationMicrostretchSimo) {
 								((MicroplaneDegenerationMicrostretch) dg).setNumMaxMicroplanes(Integer.parseInt(text));
-
 							}
 							if (dg instanceof MicroplaneDegenerationMicropolarVree || dg instanceof MicroplaneDegenerationMicropolarSimo) {
 								((MicroplaneDegenerationMicropolar) dg).setNumMaxMicroplanes(Integer.parseInt(text));
-
 							}
 						} // end of Read "<numMaxMicroplanes ...>"
 
@@ -3578,21 +3586,20 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							if (Boolean.parseBoolean(text)) {
+								if (dg instanceof UnifiedMicroplaneDegeneration) {
+									((UnifiedMicroplaneDegeneration) dg).setSymmetric(true);
+								}
 								if (dg instanceof MicroplaneDegenerationOzbolt) {
 									((MicroplaneDegenerationOzbolt) dg).setSymmetric(true);
-
 								}
 								if (dg instanceof MicroplaneDegenerationLeukartVree || dg instanceof MicroplaneDegenerationLeukartSimo) {
 									((MicroplaneDegenerationLeukart) dg).setSymmetric(true);
-
 								}
 								if (dg instanceof MicroplaneDegenerationMicrostretchVree || dg instanceof MicroplaneDegenerationMicrostretchSimo) {
 									((MicroplaneDegenerationMicrostretch) dg).setSymmetric(true);
-
 								}
 								if (dg instanceof MicroplaneDegenerationMicropolarVree || dg instanceof MicroplaneDegenerationMicropolarSimo) {
 									((MicroplaneDegenerationMicropolar) dg).setSymmetric(true);
-
 								}
 							}
 						} // end of Read "<symmetric ...>"
@@ -3601,6 +3608,9 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "radius"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
+							if (dg instanceof UnifiedMicroplaneDegeneration) {
+								((UnifiedMicroplaneDegeneration) dg).setRadius(Double.parseDouble(text));
+							}
 							if (dg instanceof MicroplaneDegenerationOzbolt) {
 								((MicroplaneDegenerationOzbolt) dg).setRadius(Double.parseDouble(text));
 							}
@@ -3619,6 +3629,9 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Thickness"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
+							if (dg instanceof UnifiedMicroplaneDegeneration) {
+								((UnifiedMicroplaneDegeneration) dg).setThickness(Double.parseDouble(text));
+							}
 							if (dg instanceof MicroplaneDegenerationOzbolt) {
 								((MicroplaneDegenerationOzbolt) dg).setThickness(Double.parseDouble(text));
 							}
@@ -3637,6 +3650,14 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "MPmaterial"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
+							if (dg instanceof UnifiedMicroplaneDegeneration) {
+								((UnifiedMicroplaneDegeneration) dg).setMaterial(model.getMaterial(text));
+								int nmp = dg.getNumberOfPoints();
+								boolean sym = dg.isSymmetricMicroplanes();
+								for (int i = 0; i < nmp; i++) {
+									dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new SLFMMLeukartRamm(), new MicroplanePointLeukart()));
+								}
+							}
 							if (dg instanceof MicroplaneDegenerationOzbolt) {
 								((MicroplaneDegenerationOzbolt) dg).setMaterial(model.getMaterial(text));
 								int nmp = dg.getNumberOfPoints();
@@ -3700,7 +3721,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				} // end of while (DegenerationListIter.hasNext())
 			}
 		} catch (Exception e) {
-			System.out.println("Error fill Cross sections");
+			System.out.println("Error fill Degenerations List");
 		}
 	}
 
@@ -3873,6 +3894,14 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							} else if (text.equals("SIDamage")) {
 								if (model.getConstitutiveModel(text) == null) {
 									cm = new SIDamage();
+									model.add(cm);
+								}
+							} else if (text.equals("SLFMM_Leukart_Ramm")) {
+								if (model.getConstitutiveModel(text) == null) {
+									cm = new UCMSingleLoadingFunction();
+									((UnifiedConstitutiveModel) cm).setLabel("SLFMM_Leukart_Ramm");
+									UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("SLFMM_Leukart_Ramm");
+									((UnifiedConstitutiveModel) cm).setFilter(filter);
 									model.add(cm);
 								}
 							} else if (text.equals("SLFICM_Mazars")) {

@@ -88,15 +88,35 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		return (radius);
 	}
 	/** 
+	 * Sets the sphere radius of microplanes of the Degeneration.
+	 * @param a The sphere radius of microplanes of the Degeneration.
+	 */
+	public void setRadius(double a) {
+		radius = a;
+	}
+	/** 
 	 * Returns the thickness of this Degeneration.
 	 * @return The thickness of this Degeneration.
 	 */
 	public double getThickness() {
 		return (thickness);
 	}
+	/** 
+	 * Sets the thickness of this Degeneration.
+	 * @param a The thickness of this Degeneration.
+	 */
+	public void setThickness(double a) {
+		thickness = a;
+	}
 	/** {@inheritDoc} */ 
 	public Material getMaterial() {
 		return material;
+	}
+	/**
+	 * @param material the material to set
+	 */
+	public void setMaterial(Material material) {
+		this.material = material;
 	}
 	/** {@inheritDoc} */ 
 	public int getNumberOfPoints() {
@@ -109,7 +129,33 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 	public int getNumMaxMicroplanes() {
 		return (numMaxMicroplanes);
 	}
+	/** 
+	 * Sets the maximum number of microplanes of the Degeneration.
+	 * @param a The maximum number of microplanes of the Degeneration.
+	 */
+	public void setNumMaxMicroplanes(int a) {
+		numMaxMicroplanes = a;
+	}
+	/** 
+	 * Returns if the table of microplanes is symmetrical or not.
+	 * @return If the table of microplanes is symmetrical or not.
+	 */
+	public boolean getSymmetric() {
+		return (symmetric);
+	}
+	/** 
+	 * Sets if the table of microplanes is symmetrical or not. 
+	 * @param a If the table of microplanes is symmetrical or not
+	 */
+	public void setSymmetric(boolean a) {
+		symmetric = a;
+	}
 
+	/**
+	 * Constructs this Constitutive Model.
+	 * */
+	public UnifiedMicroplaneDegeneration() {
+	}
 	
 	/** {@inheritDoc} */
 	public IMatrix mountC() throws Exception {
@@ -237,11 +283,20 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		GeometricProperties gp = new PrescribedGeometricProperties(properties);
 		return gp;
 	}
-	
-	/** {@inheritDoc} */
-	public boolean isSymmetricMicroplanes() {
-		return this.symmetric;
-	}
+
+//	/** {@inheritDoc} */
+//	@Override
+//	public Object clone() throws CloneNotSupportedException {
+//		UnifiedMicroplaneDegeneration mpdg;
+//		mpdg.setLabel(this.getLabel());
+//		mpdg.setOriginalLabel(this.getOriginalLabel());
+//		mpdg.setRepresentation(this.getRepresentation());
+//		mpdg.setMaterial(this.getMaterial());
+//		mpdg.setNumMaxMicroplanes(this.getNumMaxMicroplanes());
+//		mpdg.setRadius(this.getRadius());
+//		mpdg.setThickness(this.getThickness());
+//		return mpdg;
+//	}
 
 	/** {@inheritDoc} */
 	public boolean isCombinable(AnalysisModel am) {
@@ -258,6 +313,11 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 			return true;
 		}
 		return false;
+	}
+	
+	/** {@inheritDoc} */
+	public boolean isSymmetricMicroplanes() {
+		return this.symmetric;
 	}
 	
 //	/** 
@@ -288,43 +348,5 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 //			}
 //		}
 //		return m;
-//	}
-	
-//	/** 
-//	 * It returns the fourth order tensor in a matrix 9 x 9.
-//	 * @param t The fourth order tensor.
-//	 * @return the fourth order tensor in a matrix 9 x 9.
-//	 */
-//	public IMatrix fourthOrderTensorToMatrix9x9(Tensor t) {
-//		IMatrix m = new IMatrix(9, 9);
-//		int aux = 0;
-//		for (int a = 0; a < 3; a++) {
-//			for (int b = 0; b < 3; b++) {
-//				int cont = 0;
-//				for (int c = 0; c < 3; c++) {
-//					for (int d = 0; d < 3; d++) {
-//						m.setElement(aux, cont, t.getElement(3 * a + c, 3 * b + d));
-//						cont++;
-//						
-//					}
-//				}
-//				aux++;				
-//			}
-//		}
-//		return m;
-//	}
-	
-//	/** {@inheritDoc} */
-//	@Override
-//	public Object clone() throws CloneNotSupportedException {
-//		UnifiedMicroplaneDegeneration mpdg;
-//		mpdg.setLabel(this.getLabel());
-//		mpdg.setOriginalLabel(this.getOriginalLabel());
-//		mpdg.setRepresentation(this.getRepresentation());
-//		mpdg.setMaterial(this.getMaterial());
-//		mpdg.setNumMaxMicroplanes(this.getNumMaxMicroplanes());
-//		mpdg.setRadius(this.getRadius());
-//		mpdg.setThickness(this.getThickness());
-//		return mpdg;
 //	}
 }

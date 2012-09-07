@@ -75,6 +75,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This class represents a unified constitutive model.
  * @author Samuel Silva Penna
  * @since 12/05/2010
+ * @version 07/09/2012, last modified September 2012
  */
 public class UnifiedConstitutiveModel extends ConstitutiveModel implements Serializable {
 

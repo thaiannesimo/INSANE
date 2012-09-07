@@ -30,18 +30,20 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MicroplaneConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A class representing a Microplane as a Material Point.
- * @author Jamile Fuina
+ * @author Jamile Fuina, Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 24/09/2007
+ * @version 07/09/2012, last modified September 2012
  */
 public class MicroplaneMaterialPoint extends MaterialPoint {
 
 	private static final long serialVersionUID = 1L;
 
-	/** The components of normal vector to microplane and the weigth to numeric integration.*/
+	/** The components of normal vector to microplane and the weight to numeric integration.*/
 	private double n1, n2, n3, wgt;
 	
 	public static final double[][] MTRX21SIMETRIC = {
@@ -94,7 +96,7 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 			MTRX33[0][0] = 1.000000000000;  MTRX33[0][1] = 0.000000000000;   MTRX33[0][2] = 0.000000000000;   MTRX33[0][3] = 0.0098535399343;
 			MTRX33[1][0] = 0.000000000000;  MTRX33[1][1] = 1.000000000000;   MTRX33[1][2] = 0.000000000000;   MTRX33[1][3] = 0.0098535399343;
 			MTRX33[2][0] = 0.000000000000;  MTRX33[2][1] = 0.000000000000;   MTRX33[2][2] = 1.000000000000;   MTRX33[2][3] = 0.0098535399343;
-			MTRX33[3][0] = 0.707106781187;  MTRX33[3][1] = .707106781187;    MTRX33[3][2] = 0.000000000000;   MTRX33[3][3] = 0.0162969685886;
+			MTRX33[3][0] = 0.707106781187;  MTRX33[3][1] = 0.707106781187;    MTRX33[3][2] = 0.000000000000;   MTRX33[3][3] = 0.0162969685886;
 			MTRX33[4][0] = 0.707106781187;  MTRX33[4][1] = -0.707106781187;  MTRX33[4][2] = 0.000000000000;   MTRX33[4][3] = 0.0162969685886;
 			MTRX33[5][0] = 0.707106781187;  MTRX33[5][1] = 0.000000000000;   MTRX33[5][2] = 0.707106781187;   MTRX33[5][3] = 0.0162969685886;
 			MTRX33[6][0] = 0.707106781187;  MTRX33[6][1] = 0.000000000000;   MTRX33[6][2] = -0.707106781187;  MTRX33[6][3] = 0.0162969685886;
@@ -127,7 +129,6 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 
 	/**Constructs each microplane to Microplane Constitutive Model.*/
 	public MicroplaneMaterialPoint() {
-
 	}
 
 	/** 
@@ -135,12 +136,11 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 	 * @param numMaxMicroplanes The maximum number of microplanes.
 	 * @param currentMicroplane The current microplane.
 	 * @param mat The material
-	 * * @param sym It says if the table of microplanes is symmetrical or not.
+	 * @param sym It says if the table of microplanes is symmetrical or not.
 	 * @param cm The constitutive model
 	 * @param cpm The continuous point model
 	 */
-	public MicroplaneMaterialPoint(int numMaxMicroplanes, boolean sym,
-			int currentMicroplane, Material mat, ConstitutiveModel cm,
+	public MicroplaneMaterialPoint(int numMaxMicroplanes, boolean sym, int currentMicroplane, Material mat, ConstitutiveModel cm,
 			ContinuousPointModel cpm) {
 		this.setLabel("MP-" + currentMicroplane);
 		this.setMaterial(mat);
@@ -164,20 +164,51 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 			this.n3 = MTRX33[currentMicroplane][2];
 			this.wgt = MTRX33[currentMicroplane][3];
 		}
-
+	}
+	
+	/** 
+	 * Sets the components of normal vector and the weigth to numeric integration of this microplane.
+	 * @param numMaxMicroplanes The maximum number of microplanes.
+	 * @param currentMicroplane The current microplane.
+	 * @param mat The material
+	 * @param sym It says if the table of microplanes is symmetrical or not.
+	 * @param cmf The Unified Constitutive Model
+	 * @param cpm The continuous point model
+	 */
+	public MicroplaneMaterialPoint(int numMaxMicroplanes, boolean sym, int currentMicroplane, Material mat, MicroplaneConstitutiveModelFilter cmf,
+			ContinuousPointModel cpm) {
+		this.setLabel("MP-" + currentMicroplane);
+		this.setMaterial(mat);
+		this.setCmf(cmf);
+		this.setContinuousPointModel(cpm);
+		if (numMaxMicroplanes == 21 && !sym) {
+			this.n1 = MTRX21NONSIMETRIC[currentMicroplane][0];
+			this.n2 = MTRX21NONSIMETRIC[currentMicroplane][1];
+			this.n3 = MTRX21NONSIMETRIC[currentMicroplane][2];
+			this.wgt = MTRX21NONSIMETRIC[currentMicroplane][3];
+		}
+		if (numMaxMicroplanes == 21 && sym) {
+			this.n1 = MTRX21SIMETRIC[currentMicroplane][0];
+			this.n2 = MTRX21SIMETRIC[currentMicroplane][1];
+			this.n3 = MTRX21SIMETRIC[currentMicroplane][2];
+			this.wgt = MTRX21SIMETRIC[currentMicroplane][3];
+		}
+		if (numMaxMicroplanes == 33) {
+			this.n1 = MTRX33[currentMicroplane][0];
+			this.n2 = MTRX33[currentMicroplane][1];
+			this.n3 = MTRX33[currentMicroplane][2];
+			this.wgt = MTRX33[currentMicroplane][3];
+		}
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public void init() {
-		this.setConstitutiveVariablesMap(new HashMap<Object, Object>(this
-				.getCm().getNumberOfVariables()));
-		this.setPreviousVariablesMap(new HashMap<Object, Object>(this.getCm()
-				.getNumberOfPreviousVariables()));
-		this.setConstitutiveVariables(MicroplaneConstModel.MICROPLANE, this);
-		this.getCm().init(this.getPreviousVariablesMap(),
-				this.getConstitutiveVariablesMap(),
-				this.getContinuousPointModel(), this.getMaterial());
+		this.setConstitutiveVariablesMap(new HashMap<Object, Object>(this.getCm().getNumberOfVariables()));
+		this.setPreviousVariablesMap(new HashMap<Object, Object>(this.getCm().getNumberOfPreviousVariables()));
+		this.setConstitutiveVariables(MicroplaneConstModel.MICROPLANE, this); // Está especializada para MicroplaneConstModel!!! Ver????
+		this.setConstitutiveVariables(MicroplaneConstitutiveModelFilter.MICROPLANE, this); // ?????
+		this.getCm().init(this.getPreviousVariablesMap(), this.getConstitutiveVariablesMap(), this.getContinuousPointModel(), this.getMaterial());
 	}
 
 	/** {@inheritDoc} */
@@ -187,6 +218,7 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 		mp.setLabel(this.getLabel());
 		mp.setMaterial(this.getMaterial());
 		mp.setCm(this.getCm());
+		mp.setCmf(this.getCmf()); // ?????
 		mp.setContinuousPointModel(this.getContinuousPointModel());
 		mp.n1 = this.n1;
 		mp.n2 = this.n2;
@@ -208,17 +240,17 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 	}
 
 	/**
+	 * Returns the weight for numeric integration this microplane.
 	 * @return the wgt
 	 */
 	public double getWgt() {
 		return wgt;
 	}
-
 	/**
+	 * Sets the weight for numeric integration this microplane.
 	 * @param wgt the wgt to set
 	 */
 	public void setWgt(double wgt) {
 		this.wgt = wgt;
 	}
-
 }
