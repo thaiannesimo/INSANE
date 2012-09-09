@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.EquivalentStrain;
 import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLaw;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -32,7 +33,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * A class representing MicroplaneMaterial.
  *
  * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Anderson Renato Vobornik Wolenski
- * @since September 2007, last modified August 2012
+ * @since September 2007
+ * @version 10/09/2012, last modified September 2012
  */
 public abstract class MicroplaneMaterial extends Material {
 	
@@ -93,7 +95,10 @@ public abstract class MicroplaneMaterial extends Material {
 
 	/** Parameter that represents the Evolution Damage Function.*/
 	private DamageLaw damageLaw;
-	
+
+	/** Parameter that represents the Equivalent Strain.*/
+	private EquivalentStrain equivStrain;
+
 	
 	/** {@inheritDoc} */
 	@Override
@@ -127,7 +132,6 @@ public abstract class MicroplaneMaterial extends Material {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
-	
 	/**
 	 * Return the DamageLaw.
 	 * @return damageLaw The Evolution Damage Function.
@@ -135,13 +139,27 @@ public abstract class MicroplaneMaterial extends Material {
 	public DamageLaw getDamageLaw() {
 		return damageLaw;
 	}
-
 	/**
 	 * Set the DamageLaw to damageLaw.
 	 * @param damageLaw The Evolution Damage Function
 	 */
 	public void setDamageLaw(DamageLaw damageLaw) {
 		this.damageLaw = damageLaw;
+	}
+	
+	/**
+	 * Return the EquivalentStrain.
+	 * @return equivStrain The Equivalent Strain.
+	 */
+	public EquivalentStrain getEquivalentStrain() {
+		return equivStrain;
+	}
+	/**
+	 * Set the EquivalentStrain to Equivalent Strain.
+	 * @param equivStrain The Equivalent Strain.
+	 */
+	public void setEquivalentStrain(EquivalentStrain equivStrain) {
+		this.equivStrain = equivStrain;
 	}
 	
 	/**
@@ -152,7 +170,6 @@ public abstract class MicroplaneMaterial extends Material {
 	public double getSecantDamage(double eps) {
 		return damageLaw.getSecantDamage(eps);
 	}
-	
 	/**
 	 * Return the Tangent Damage.
 	 * @param eps strain.

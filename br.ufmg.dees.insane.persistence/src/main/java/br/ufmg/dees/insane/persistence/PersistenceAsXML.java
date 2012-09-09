@@ -103,7 +103,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMMultipleLoadingFun
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UCMSingleLoadingFunction;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFMMLeukartRamm;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MicroplaneConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -121,6 +121,13 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialMedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.XFEMPrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.EquivalentStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.JuVDEquivStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.LemaitreVDEquivStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.MazarsVDEquivStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.SimoJuVDEquivStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.ThermodynamicVDEquivStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.VreeVDEquivStrain;
 import br.ufmg.dees.insane.materialMedia.material.BidissipativeMaterial;
 import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.BondLaw;
@@ -1848,7 +1855,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 			OMElement xmlElement;
 
 			// ***TAGS FOR MATERIALS DATA INPUT***
-
 			// Read "<MaterialList ...>"
 			OMElement materialListElement = modelElement.getFirstChildWithName(new QName(ns, "MaterialList"));
 			if (!(materialListElement == null)) {
@@ -1955,7 +1961,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						// Read Attribute "<Material label=...>"
 						mat.setLabel(materialNode.getAttributeValue(new QName(null, "label")).trim());
 
-						// read Material elements
+						// Read Material elements
 						// Read "<Elasticity ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Elasticity"));
 						if (!(xmlElement == null)) {
@@ -2094,26 +2100,25 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Steel.YIELDING, Double.parseDouble(text));
 						}
-
+						// Read "<Yielding ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Yielding"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ElastoPlasticMaterial.YIELDING, Double.parseDouble(text));
 						}
-
+						// Read "<Yielding ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Yielding"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(MicromorphicMaterial.YIELDING, Double.parseDouble(text));
 						}
-
 						// Read "<HardeningModulus ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningModulus"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS, Double.parseDouble(text));
 						}
-
+						// Read "<HardeningModulus ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningModulus"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
@@ -2137,7 +2142,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Concrete.F_T, Double.parseDouble(text));
 						}
-
 						// Read "<Ftr1 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ftr1"));
 						if (!(xmlElement == null)) {
@@ -2156,7 +2160,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Concrete.L_C_S, Double.parseDouble(text));
 						}
-
 						// Read "<alpha ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "alpha"));
 						if (!(xmlElement == null)) {
@@ -2175,7 +2178,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(FractureMechanicsBasedMaterials.SP2, Double.parseDouble(text));
 						}
-
 						// Read "<ec ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ec"));
 						if (!(xmlElement == null)) {
@@ -2188,7 +2190,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Concrete.E_T, Double.parseDouble(text));
 						}
-
 						// Read "<E0 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E0"));
 						if (!(xmlElement == null)) {
@@ -2459,147 +2460,126 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(FractureMechanicsBasedMaterials.H, Double.parseDouble(text));
 						}
-
 						// Read "<Bth ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Bth"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(FractureMechanicsBasedMaterials.BTH, Double.parseDouble(text));
 						}
-
 						// Read "<KAPPA_0 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.KAPPA_0, Double.parseDouble(text));
 						}
-
 						// Read "<KAPPA_F ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_F"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialSoftening.KAPPA_F, Double.parseDouble(text));
 						}
-
 						// Read "<KAPPA_0_T ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0_T"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.KAPPA_0_T, Double.parseDouble(text));
 						}
-
 						// Read "<KAPPA_0_C ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0_C"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.KAPPA_0_C, Double.parseDouble(text));
 						}
-
 						// Read "<KAPPA_0_D ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0_D"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.KAPPA_0_D, Double.parseDouble(text));
 						}
-
 						// Read "<Kr ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Kr"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(DeVreeMaterial.K_R, Double.parseDouble(text));
 						}
-
 						// Read "<E2 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E2"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(FractureMechanicsBasedMaterials.E2, Double.parseDouble(text));
 						}
-
 						// Read "<Kc ...>" used in materials FMBMCarreira
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KC"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(FractureMechanicsBasedMaterials.KC, Double.parseDouble(text));
 						}
-
 						// Read "<Kt ...>" used in materials FMBMCarreira
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KT"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(FractureMechanicsBasedMaterials.KT, Double.parseDouble(text));
 						}
-
 						// Read "<Betha ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.BETHA, Double.parseDouble(text));
 						}
-
 						// Read "<Betha_T ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha_T"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.BETHA_T, Double.parseDouble(text));
 						}
-
 						// Read "<Betha_C ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha_C"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.BETHA_C, Double.parseDouble(text));
 						}
-
 						// Read "<Betha_D ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Betha_D"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.BETHA_D, Double.parseDouble(text));
 						}
-
 						// Read "<Aph ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.ALPHA, Double.parseDouble(text));
 						}
-
 						// Read "<Aph_T ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph_T"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.ALPHA_T, Double.parseDouble(text));
 						}
-
 						// Read "<Aph_C ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph_C"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.ALPHA_C, Double.parseDouble(text));
 						}
-
 						// Read "<Aph_D ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Aph_D"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.ALPHA_D, Double.parseDouble(text));
 						}
-
 						// Read "<KAPPA_0 ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_0"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialDamage.KAPPA_0, Double.parseDouble(text));
 						}
-
 						// Read "<KAPPA_F ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "KAPPA_F"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ExponentialSoftening.KAPPA_F, Double.parseDouble(text));
 						}
-
 						// Read "<at ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "at"));
 						if (!(xmlElement == null)) {
@@ -2618,7 +2598,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(BidissipativeMaterial.KA_T, Double.parseDouble(text));
 						}
-
 						// Read "<ac ...>" used in materials DamageMaterial
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ac"));
 						if (!(xmlElement == null)) {
@@ -2709,34 +2688,34 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(LemaitreMaterial.CONSTANT_S, Double.parseDouble(text));
 						}
-
-						// Read "<ThermoForceDamageLaw ...>" used in materials
-						// DamageLaw
+						// Read "<LeukartDamageLaw ...>" used in materials DamageLaw
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LeukartDamageLaw"));
+						if (!(xmlElement == null)) {
+							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
+							fillDamageLaw(ns, xmlElement, mat, dl);
+							((MicroplaneMaterial) mat).setDamageLaw(dl);
+						}
+						// Read "<ThermoForceDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ThermoForceDamageLaw"));
 						if (!(xmlElement == null)) {
 							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
 							fillDamageLaw(ns, xmlElement, mat, dl);
 							((ThermoForceMaterial) mat).setDamageLaw(dl);
 						}
-
-						// Read "<IFIDamageLaw ...>" used in materials
-						// DamageLaw
+						// Read "<IFIDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "IFIDamageLaw"));
 						if (!(xmlElement == null)) {
 							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
 							fillDamageLaw(ns, xmlElement, mat, dl);
 							((IFIMaterial) mat).setDamageLaw(dl);
 						}
-
-						// Read "<SimoJuDamageLaw ...>" used in materials
-						// DamageLaw
+						// Read "<SimoJuDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "SimoJuDamageLaw"));
 						if (!(xmlElement == null)) {
 							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
 							fillDamageLaw(ns, xmlElement, mat, dl);
 							((SimoJuMaterial) mat).setDamageLaw(dl);
 						}
-
 						// Read "<JuDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "JuDamageLaw"));
 						if (!(xmlElement == null)) {
@@ -2744,70 +2723,62 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							fillDamageLaw(ns, xmlElement, mat, dl);
 							((JuMaterial) mat).setDamageLaw(dl);
 						}
-
-						// Read "<MazarsDamageLaw ...>" used in materials
-						// DamageLaw
+						// Read "<MazarsDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MazarsDamageLaw"));
 						if (!(xmlElement == null)) {
 							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
 							fillDamageLaw(ns, xmlElement, mat, dl);
 							((MazarsMaterial) mat).setDamageLaw(dl);
 						}
-
-						// Read "<MazarsLemaitreDamageLaw ...>" used in
-						// materials DamageLaw
+						// Read "<MazarsLemaitreDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "MazarsLemaitreDamageLaw"));
 						if (!(xmlElement == null)) {
 							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
 							fillDamageLaw(ns, xmlElement, mat, dl);
 							((MazarsLemaitreMaterial) mat).setDamageLaw(dl);
 						}
-
-						// Read "<DeVreeDamageLaw ...>" used in materials
-						// DamageLaw
+						// Read "<DeVreeDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DeVreeDamageLaw"));
 						if (!(xmlElement == null)) {
 							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
 							fillDamageLaw(ns, xmlElement, mat, dl);
 							((DeVreeMaterial) mat).setDamageLaw(dl);
 						}
-
-						// Read "<LemaitreDamageLaw ...>" used in materials
-						// DamageLaw
+						// Read "<LemaitreChabocheDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LemaitreChabocheDamageLaw"));
 						if (!(xmlElement == null)) {
 							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
 							fillDamageLaw(ns, xmlElement, mat, dl);
 							((LemaitreChabocheMaterial) mat).setDamageLaw(dl);
 						}
-
-						// Read "<VolumetricTensionEvolution ...>" used in
-						// materials DamageLaw
+						// Read "<VolumetricTensionEvolution ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "VolumetricTensionEvolution"));
 						if (!(xmlElement == null)) {
 							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
 							fillDamageLaw(ns, xmlElement, mat, dl);
 							((VolumetricMaterial) mat).setVolumetricTensionLaw(dl);
 						}
-
-						// Read "<VolumetricCompressionEvolution ...>" used in
-						// materials DamageLaw
+						// Read "<VolumetricCompressionEvolution ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "VolumetricCompressionEvolution"));
 						if (!(xmlElement == null)) {
 							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
 							fillDamageLaw(ns, xmlElement, mat, dl);
 							((VolumetricMaterial) mat).setVolumetricCompressionLaw(dl);
 						}
-
-						// Read "<DeviatoricEvolution ...>" used in materials
-						// DamageLaw
+						// Read "<DeviatoricEvolution ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DeviatoricEvolution"));
 						if (!(xmlElement == null)) {
 							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
 							fillDamageLaw(ns, xmlElement, mat, dl);
 							((VolumetricDeviatoricMaterial) mat).setDeviatoricLaw(dl);
 						}
-
+						// Read "<LeukartEquivStrain ...>" used in materials Equivalent Strain
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LeukartEquivStrain"));
+						if (!(xmlElement == null)) {
+							EquivalentStrain dl = this.getEquivalentStrain(ns, xmlElement);
+							// fillDamageLaw(ns, xmlElement, mat, dl);
+							((MicroplaneMaterial) mat).setEquivalentStrain(dl);
+						}
 						// Read "<BondLaw ...>" used in materials
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BondLawX"));
 						if (!(xmlElement == null)) {
@@ -2815,64 +2786,56 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							fillBondLaw(ns, xmlElement, mat, bl);
 							((BondMaterial) mat).setLawX(bl);
 						}
-
+						// Read "<BondLaw ...>" used in materials
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BondLawY"));
 						if (!(xmlElement == null)) {
 							BondLaw bl = this.getBondLaw(ns, xmlElement);
 							fillBondLaw(ns, xmlElement, mat, bl);
 							((BondMaterial) mat).setLawY(bl);
 						}
-
+						// Read "<BondLaw ...>" used in materials
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BondLawZ"));
 						if (!(xmlElement == null)) {
 							BondLaw bl = this.getBondLaw(ns, xmlElement);
 							fillBondLaw(ns, xmlElement, mat, bl);
 							((BondMaterial) mat).setLawZ(bl);
 						}
-
-						// Read "<FractureEnergy ...>" used in materials
-						// ConcreteCohesiveCrack
+						// Read "<FractureEnergy ...>" used in materials ConcreteCohesiveCrack
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "FractureEnergy"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ConcreteCohesiveCrack.FRACTURE_ENERGY, Double.parseDouble(text));
 						}
-
-						// Read "<TensileStrength ...>" used in materials
-						// ConcreteCohesiveCrack
+						// Read "<TensileStrength ...>" used in materials ConcreteCohesiveCrack
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "TensileStrength"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ConcreteCohesiveCrack.TENSILE_STRENGTH, Double.parseDouble(text));
 						}
-
-						// Read "<InitialCrackShearStiffness ...>" used in
-						// materials
-						// ConcreteCohesiveCrack
+						// Read "<InitialCrackShearStiffness ...>" used in materials ConcreteCohesiveCrack
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "InitialCrackShearStiffness"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ConcreteCohesiveCrack.INITIAL_CRACK_SHEAR_STIFFNESS, Double.parseDouble(text));
 						}
-
+						// Read "<Conductivity ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Conductivity"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ThermalMaterial.CONDUCTIVITY, Double.parseDouble(text));
 						}
-
+						// Read "<SpecificHeat ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "SpecificHeat"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ThermalMaterial.SPECIFC_HEAT, Double.parseDouble(text));
 						}
-
+						// Read "<Emissivity ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Emissivity"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(ThermalMaterial.EMISSIVITY, Double.parseDouble(text));
 						}
-
 						model.add(mat);
 					} // end of read each Material
 				} // end of while (materialListIter.hasNext())
@@ -2884,9 +2847,36 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	}
 
 	/**
-	 * @param xmlElement oemelement.
-	 * @param ns namespace
-	 * @return damage law.
+	 * This method fill the Equivalent Strain of the material.
+	 *
+	 * @param xmlElement omeElement.
+	 * @param ns The name of the Equivalent Strain for one material.
+	 * @return The Equivalent Strain.
+	 */
+	private EquivalentStrain getEquivalentStrain(String ns, OMElement xmlElement) {
+		EquivalentStrain dl = null;
+		if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("JuVDEquivStrain")) {
+			dl = new JuVDEquivStrain();
+		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("LemaitreVDEquivStrain")) {
+			dl = new LemaitreVDEquivStrain();
+		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MazarsVDEquivStrain")) {
+			dl = new MazarsVDEquivStrain();
+		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("SimoJuVDEquivStrain")) {
+			dl = new SimoJuVDEquivStrain();
+		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("ThermodynamicVDEquivStrain")) {
+			dl = new ThermodynamicVDEquivStrain();
+		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("VreeVDEquivStrain")) {
+			dl = new VreeVDEquivStrain();
+		}
+		return dl;
+	}
+
+	/**
+	 * This method fill the damage law of the material.
+	 *
+	 * @param xmlElement omeElement.
+	 * @param ns The name of the Damage Law for one material.
+	 * @return The damage law.
 	 */
 	private DamageLaw getDamageLaw(String ns, OMElement xmlElement) {
 		DamageLaw dl = null;
@@ -2911,23 +2901,12 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	}
 
 	/**
-	 * @param ns namespace.
-	 * @param xmlElement oemelement.
-	 * @return damage law.
-	 */
-	private BondLaw getBondLaw(String ns, OMElement xmlElement) {
-		BondLaw bl = null;
-		if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("EligehausenBondLaw")) {
-			bl = new EligehausenBondLaw();
-		}
-		return bl;
-	}
-
-	/**
-	 * @param ns nama space.
-	 * @param xmlElement oemelemet
-	 * @param mat material.
-	 * @param dl damage law.
+	 * This method fill the variables of damage law.
+	 *
+	 * @param ns The name of the Damage Law for one material.
+	 * @param xmlElement omeElemet
+	 * @param mat The material.
+	 * @param dl The damage law.
 	 */
 	private void fillDamageLaw(String ns, OMElement xmlElement, Material mat, DamageLaw dl) {
 		// Exponential variables to fill
@@ -3110,22 +3089,33 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				text = internalXMLElement.getText().trim();
 				((DamageLawPotentialSimplified) dl).setA(Double.parseDouble(text));
 			}
-
 		} else {
 
 		}
-
 		internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "DamageThreshold"));
 		if (!(internalXMLElement == null)) {
 			text = internalXMLElement.getText().trim();
 			dl.setDamageThreshold(Double.parseDouble(text));
 		}
+	}
 
+
+	/**
+	 * @param ns name space.
+	 * @param xmlElement omeElement.
+	 * @return damage law.
+	 */
+	private BondLaw getBondLaw(String ns, OMElement xmlElement) {
+		BondLaw bl = null;
+		if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("EligehausenBondLaw")) {
+			bl = new EligehausenBondLaw();
+		}
+		return bl;
 	}
 
 	/**
-	 * @param ns nama space.
-	 * @param xmlElement oemelemet
+	 * @param ns name space.
+	 * @param xmlElement omeElemet
 	 * @param mat material.
 	 * @param bl damage law.
 	 */
@@ -3167,11 +3157,10 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				((EligehausenBondLaw) bl).setAlfa(Double.parseDouble(text));
 			}
 		}
-
 	}
 
 	/**
-	 * This method fill the cross sections list.
+	 * This method fill the Degeneration list.
 	 * 
 	 * @param fileName the with data.
 	 * @throws Exception The exception.
@@ -3197,6 +3186,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 			OMElement xmlElement;
 
+			// ***TAGS FOR DEGENERATION DATA INPUT***
 			// Read "<DegenerationList ...>"
 			OMElement degenerationListElement = modelElement.getFirstChildWithName(new QName(ns, "DegenerationList"));
 			if (!(degenerationListElement == null)) {
@@ -3655,7 +3645,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								int nmp = dg.getNumberOfPoints();
 								boolean sym = dg.isSymmetricMicroplanes();
 								for (int i = 0; i < nmp; i++) {
-									dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new SLFMMLeukartRamm(), new MicroplanePointLeukart()));
+									dg.add(new MicroplaneMaterialPoint(nmp, sym, i, dg.getMaterial(), new MicroplaneConstitutiveModelFilter(), new MicroplanePointLeukart()));
 								}
 							}
 							if (dg instanceof MicroplaneDegenerationOzbolt) {
