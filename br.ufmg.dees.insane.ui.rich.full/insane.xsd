@@ -277,8 +277,8 @@
 				<xs:element minOccurs="0" ref="Poisson12"/>
 				<xs:element minOccurs="0" ref="Poisson13"/>
 				<xs:element minOccurs="0" ref="Poisson23"/>
-                <xs:element minOccurs="0" ref="ShearModulus"/>
-                <xs:element minOccurs="0" ref="ShearFactor"/>
+                		<xs:element minOccurs="0" ref="ShearModulus"/>
+                		<xs:element minOccurs="0" ref="ShearFactor"/>
 				<xs:element minOccurs="0" ref="ThermalCoeff"/>
 				<xs:element minOccurs="0" ref="Density"/>
 				<xs:element minOccurs="0" ref="DampingFactor"/>
@@ -306,7 +306,7 @@
 				<xs:element minOccurs="0" ref="Dc1"/>
 				<xs:element minOccurs="0" ref="Dcu"/>
 				<xs:element minOccurs="0" ref="LengthBending"/>
-               	<xs:element minOccurs="0" ref="LengthTorsion"/>
+               			<xs:element minOccurs="0" ref="LengthTorsion"/>
 				<xs:element minOccurs="0" ref="Alpha"/>
 				<xs:element minOccurs="0" ref="Eta"/>
 				<xs:element minOccurs="0" ref="a1"/>
@@ -784,7 +784,26 @@
     <xs:element name="PointMaterial" type="xs:NCName"/>
     <xs:element name="PointAnalysisModel" type="xs:NCName"/>
     <xs:element name="PointConstitutiveModel" type="xs:NCName"/>
-    <xs:element name="GeometricProperties">
+    
+    <xs:element name="MicroplaneDegenerationPoint">
+        <xs:complexType>
+            <xs:all>
+                <xs:element ref="radius"/>
+                <xs:element ref="Thickness"/>
+                <xs:element ref="MicroplaneMaterial"/>
+                <xs:element ref="MicroplaneContinuousPointModel"/>
+		<xs:element ref="MicroplaneConstitutiveModel"/>
+            </xs:all>
+            <xs:attribute name="numMicroplanes" type="xs:integer" use="required"/>
+	    <xs:attribute name="symmetric" use="required"/>
+            <xs:attribute name="label" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="MicroplaneMaterial" type="xs:NCName"/>
+    <xs:element name="MicroplaneContinuousPointModel" type="xs:NCName"/>
+    <xs:element name="MicroplaneConstitutiveModel" type="xs:NCName"/>
+
+<xs:element name="GeometricProperties">
         <xs:complexType>
             <xs:all>
                 <xs:element minOccurs="0" ref="SectionArea"/>
@@ -1145,6 +1164,7 @@
             </xs:sequence>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:string" use="required"/>
+
         </xs:complexType>
     </xs:element>
     <xs:element name="Vertices" type="xs:string"/>

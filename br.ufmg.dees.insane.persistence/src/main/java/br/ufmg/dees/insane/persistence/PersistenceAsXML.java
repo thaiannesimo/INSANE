@@ -3236,7 +3236,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						}
 
 						dg.setOriginalLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
-
 						dg.setLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
 
 						// Read all the "<DegenerationPoint ...>"
@@ -3269,14 +3268,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 											cm = new OnePointConstModel();
 											model.add(cm);
 										}
-//									} else if (text.equals("SLFMM_Leukart_Ramm")) {
-//										if (model.getConstitutiveModel(text) == null) {
-//											cm = new UCMSingleLoadingFunction();
-//											((UnifiedConstitutiveModel) cm).setLabel("SLFMM_Leukart_Ramm");
-//											UnifiedConstitutiveModelFilter filter = ((UnifiedConstitutiveModel) cm).createFilter("SLFMM_Leukart_Ramm");
-//											((UnifiedConstitutiveModel) cm).setFilter(filter);
-//											model.add(cm);
-//										}
 									} else if (text.equals("SLFOCM_SpaceFrame")) {
 										if (model.getConstitutiveModel(text) == null) {
 											cm = new UCMSingleLoadingFunction();
@@ -3330,41 +3321,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 											cm = new VonMisesConstModel();
 											model.add(cm);
 										}
-									} else if (text.equals("MicroplaneConstModelOzbolt")) {
-										if (model.getConstitutiveModel(text) == null) {
-											cm = new MicroplaneConstModelOzbolt();
-											model.add(cm);
-										}
-									} else if (text.equals("MicroplaneConstModelLeukartVree")) {
-										if (model.getConstitutiveModel(text) == null) {
-											cm = new MicroplaneConstModelLeukartVree();
-											model.add(cm);
-										}
-									} else if (text.equals("MicroplaneConstModelLeukartSimo")) {
-										if (model.getConstitutiveModel(text) == null) {
-											cm = new MicroplaneConstModelLeukartSimo();
-											model.add(cm);
-										}
-									} else if (text.equals("MicroplaneConstModelMicrostretchVree")) {
-										if (model.getConstitutiveModel(text) == null) {
-											cm = new MicroplaneConstModelMicrostretchVree();
-											model.add(cm);
-										}
-									} else if (text.equals("MicroplaneConstModelMicrostretchSimo")) {
-										if (model.getConstitutiveModel(text) == null) {
-											cm = new MicroplaneConstModelMicrostretchSimo();
-											model.add(cm);
-										}
-									} else if (text.equals("MicroplaneConstModelMicropolarVree")) {
-										if (model.getConstitutiveModel(text) == null) {
-											cm = new MicroplaneConstModelMicropolarVree();
-											model.add(cm);
-										}
-									} else if (text.equals("MicroplaneConstModelMicropolarSimo")) {
-										if (model.getConstitutiveModel(text) == null) {
-											cm = new MicroplaneConstModelMicropolarSimo();
-											model.add(cm);
-										}
 									} else {
 										throw new Exception("Invalid PointConstitutiveModel");
 									}
@@ -3395,26 +3351,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 											cpm = new KirchhoffPlatePoint();
 											model.add(cpm);
 										}
-									} else if (text.equals("MicroplanePointModelOzbolt")) {
-										if (model.getAnalysisModel(text) == null) {
-											cpm = new MicroplanePointOzbolt();
-											model.add(cpm);
-										}
-									} else if (text.equals("MicroplanePointModelLeukart")) {
-										if (model.getAnalysisModel(text) == null) {
-											cpm = new MicroplanePointLeukart();
-											model.add(cpm);
-										}
-									} else if (text.equals("MicroplanePointMicrostretch")) {
-										if (model.getAnalysisModel(text) == null) {
-											cpm = new MicroplanePointMicrostretch();
-											model.add(cpm);
-										}
-									} else if (text.equals("MicroplanePointMicropolar")) {
-										if (model.getAnalysisModel(text) == null) {
-											cpm = new MicroplanePointMicropolar();
-											model.add(cpm);
-										}
 									} else {
 										throw new Exception("Invalid PointAnalysisModel");
 									}
@@ -3442,6 +3378,68 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							} // end of Read each "<DegenerationPoint ...>"
 						} // end of while (DegenerationPointListIter.hasNext())
 
+						// Read all the "<DegenerationMicroplanePoint ...>"
+						Iterator<OMElement> degenerationMicroplanePointListIter = degenerationNode.getChildElements();
+						while (degenerationMicroplanePointListIter.hasNext()) {
+							OMElement dpElement = (OMElement) degenerationMicroplanePointListIter.next();
+							// read each Degeneration Microplane Point
+							if (!(dpElement == null) && (dpElement.getLocalName().trim().equals("MicroplaneDegenerationPoint"))) {
+
+								int numMicroplane = Integer.parseInt(dpElement.getAttributeValue(new QName(null, "numMicroplanes")).trim());
+								boolean symmetric = Boolean.parseBoolean(dpElement.getAttributeValue(new QName(null, "label")).trim());
+								String label = dpElement.getAttributeValue(new QName(null, "label")).trim();
+
+								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "radius"));
+								double radius = 0.0;
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									radius = Double.parseDouble(text);
+								}
+
+								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "Thickness"));
+								double thickness = 0.0;
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
+									thickness = Double.parseDouble(text);
+								}
+
+								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "MicroplaneMaterial"));
+								String microplaneMaterial = "";
+								if (!(xmlElement == null)) {
+									microplaneMaterial = xmlElement.getText().trim();
+								}
+
+								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "MicroplaneContinuousPointModel"));
+								String microplaneContinuousPointModel = "";
+								if (!(xmlElement == null)) {
+									microplaneContinuousPointModel = xmlElement.getText().trim();
+								}
+
+								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "MicroplaneConstitutiveModel"));
+								String microplaneConstitutiveModel = "";
+								if (!(xmlElement == null)) {
+									microplaneConstitutiveModel = xmlElement.getText().trim();
+								}
+
+								((UnifiedMicroplaneDegeneration) dg).setLabel(label);
+								((UnifiedMicroplaneDegeneration) dg).setMaterial(model.getMaterial(microplaneMaterial));
+								((UnifiedMicroplaneDegeneration) dg).setRadius(radius);
+								((UnifiedMicroplaneDegeneration) dg).setThickness(thickness);
+								for (int i = 0; i < numMicroplane; i++) {
+									dg.add(new MicroplaneMaterialPoint(numMicroplane, symmetric, i, dg.getMaterial(), new UnifiedConstitutiveModel(), new MicroplanePointLeukart()));
+								}
+
+							} // end of Read "<DegenerationMicroplanePoint...>"
+
+						} // end of while (DegenerationPointListIter.hasNext())
+						
+						
+						
+						
+						
+						
+						
+						
 						// Read "<Area ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Area"));
 						if (!(xmlElement == null)) {
