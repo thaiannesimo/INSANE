@@ -216,7 +216,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		double curTDAMAGE = (Double) cv.get(SLFMMLeukartRamm.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFMMLeukartRamm.SDAMAGE);
 		
-		double k0 = ((MicroplaneMaterial) mat).getDamageLaw().getKappa0();
+		double k0 = ((Leukart) mat).getDamageLaw().getKappa0();
 		double kCur = (Double) cv.get(SLFMMLeukartRamm.SDAMAGE);
 		double kPrev = (Double) previous.get(SLFMMLeukartRamm.SDAMAGE);
 		double f = curEqvStrain - kCur;
@@ -272,7 +272,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		} catch (MaterialNotValid e) {
 			e.printStackTrace();
 		}
-		previous.put(SLFMMLeukartRamm.EQUIVALENT_STRAIN, new Double(((MicroplaneMaterial) mat).getDamageLaw().getKappa0()));
+		previous.put(SLFMMLeukartRamm.EQUIVALENT_STRAIN, new Double(((Leukart) mat).getDamageLaw().getKappa0()));
 		previous.put(SLFMMLeukartRamm.SDAMAGE, new Double(0.0));
 		previous.put(SLFMMLeukartRamm.TDAMAGE, new Double(0.0));
 		previous.put(SLFMMLeukartRamm.LOADING_FUNCTION, new Double(0.0));

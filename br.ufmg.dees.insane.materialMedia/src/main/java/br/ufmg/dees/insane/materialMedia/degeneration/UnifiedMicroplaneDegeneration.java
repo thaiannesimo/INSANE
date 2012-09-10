@@ -80,6 +80,12 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 	/** It indicates if is the first iteration of first step of process incremental iterative.*/
 	private int iterationFirst;
 	
+//	/** The constitutive model of this Degeneration.*/
+//	private MicroplaneConstitutiveModelFilter microplaneCM;
+//
+//	/** The analysis model of this Degeneration.*/
+//	private MicroplanePoint microplanePM;
+
 	/** 
 	 * Returns the sphere radius of microplanes of the Degeneration.
 	 * @return The sphere radius of microplanes of the Degeneration.
@@ -150,12 +156,38 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 	public void setSymmetric(boolean a) {
 		symmetric = a;
 	}
-
+//	/**
+//	 * @return the constitutive model of this Degeneration.
+//	 */
+//	public MicroplaneConstitutiveModelFilter getMicroplaneCM() {
+//		return microplaneCM;
+//	}
+//	/**
+//	 * @param microplaneCM the constitutive model to set
+//	 */
+//	public void setMicroplaneCM(MicroplaneConstitutiveModelFilter microplaneCM) {
+//		this.microplaneCM = microplaneCM;
+//	}
+//	/**
+//	 * @return the analysis model of this Degeneration.
+//	 */
+//	public MicroplanePoint getMicroplanePM() {
+//		return microplanePM;
+//	}
+//	/**
+//	 * @param microplanePM the analysis model to set
+//	 */
+//	public void setMicroplanePM(MicroplanePoint microplanePM) {
+//		this.microplanePM = microplanePM;
+//	}
 	/**
 	 * Constructs this Constitutive Model.
 	 * */
 	public UnifiedMicroplaneDegeneration() {
+//		this.setMicroplaneCM(new SLFMMLeukartRamm());
+//		this.setMicroplanePM(new MicroplanePointLeukart());
 	}
+
 	
 	/** {@inheritDoc} */
 	public IMatrix mountC() throws Exception {
@@ -250,7 +282,6 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		Representation repr = this.getRepresentation();
 		repr.setConstitutiveVariables(new HashMap<Object, Object>(2)); // ??
 		repr.setPreviousVariables(new HashMap<Object, Object>(2)); // ??
-		// Ambas podem ser inicializadas no filtro?
 		repr.getConstitutiveVariables().put(Degeneration.IVAR, new IVector(repr.getAnalysisModel().getNumberOfInternalVariables()));
 		repr.getConstitutiveVariables().put(Degeneration.DIVAR, new IVector(repr.getAnalysisModel().getNumberOfDualInternalVariables()));
 		ListIterator<MaterialPoint> materialPointList = this.getMaterialPoints().listIterator();
@@ -283,24 +314,16 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		GeometricProperties gp = new PrescribedGeometricProperties(properties);
 		return gp;
 	}
-
-//	/** {@inheritDoc} */
-//	@Override
-//	public Object clone() throws CloneNotSupportedException {
-//		UnifiedMicroplaneDegeneration mpdg;
-//		mpdg.setLabel(this.getLabel());
-//		mpdg.setOriginalLabel(this.getOriginalLabel());
-//		mpdg.setRepresentation(this.getRepresentation());
-//		mpdg.setMaterial(this.getMaterial());
-//		mpdg.setNumMaxMicroplanes(this.getNumMaxMicroplanes());
-//		mpdg.setRadius(this.getRadius());
-//		mpdg.setThickness(this.getThickness());
-//		return mpdg;
-//	}
-
+	
+	/** {@inheritDoc} */
+	public boolean isSymmetricMicroplanes() {
+		return this.symmetric;
+	}
+	
 	/** {@inheritDoc} */
 	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof PlaneStrain 
+		if (am instanceof PlaneStrain
+//			|| am instanceof PlaneStressMicroplane			
 			|| am instanceof PlaneStress
 			|| am instanceof PolarPlaneStress
 			|| am instanceof PolarPlaneStrain
@@ -315,10 +338,25 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		return false;
 	}
 	
-	/** {@inheritDoc} */
-	public boolean isSymmetricMicroplanes() {
-		return this.symmetric;
-	}
+//	/** {@inheritDoc} */ 
+//	public IMatrix internalVariableOperatorModifier(IMatrix b) {
+//		return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, this.getMaterial().getPt());
+//	}
+//
+//	/** {@inheritDoc} */
+//	@Override
+//	public Object clone() throws CloneNotSupportedException {
+//		UnifiedMicroplaneDegeneration mpdg = new UnifiedMicroplaneDegeneration();
+//		mpdg.setLabel(this.getLabel());
+//		mpdg.setOriginalLabel(this.getOriginalLabel());
+//		mpdg.setRepresentation(this.getRepresentation());
+//		mpdg.setMaterial(this.getMaterial());
+//		mpdg.setNumMaxMicroplanes(this.getNumMaxMicroplanes());
+//		mpdg.setRadius(this.getRadius());
+//		mpdg.setThickness(this.getThickness());
+//		return mpdg;
+//	}
+//	
 	
 //	/** 
 //	 * It returns the fourth order tensor in a matrix 6 x 6.

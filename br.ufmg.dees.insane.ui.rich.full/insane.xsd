@@ -379,6 +379,8 @@
 				<xs:element minOccurs="0" ref="btht"/>
 				<xs:element minOccurs="0" ref="bthc"/>
 				<xs:element minOccurs="0" ref="Kr"/>
+				<xs:element minOccurs="0" ref="EquivalentStrain"/>
+				<xs:element minOccurs="0" ref="LeukartDamageLaw"/>
 				<xs:element minOccurs="0" ref="ThermoForceDamageLaw"/>
 				<xs:element minOccurs="0" ref="IFIDamageLaw"/>
 				<xs:element minOccurs="0" ref="SimoJuDamageLaw"/>
@@ -514,6 +516,16 @@
 	<xs:element name="bthc" type="xs:double"/>
 	<xs:element name="CONSTANT_R" type="xs:double"/>
 	<xs:element name="CONSTANT_S" type="xs:double"/>
+    <xs:element name="EquivalentStrain" type="xs:string"/>
+
+	<xs:element name="LeukartDamageLaw">
+	    <xs:complexType>
+			    <xs:all>
+	                <xs:element minOccurs="0" ref="DamageLawVariables"/>
+	            </xs:all>
+	        <xs:attribute name="class" type="xs:NCName" use="required"/>
+	    </xs:complexType>
+	</xs:element>
 
 	<xs:element name="ThermoForceDamageLaw">
 	    <xs:complexType>

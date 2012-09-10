@@ -32,6 +32,10 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukartSimo;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukartVree;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.EquivalentStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.InterfaceEquivStrain;
+import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
+import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLaw;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -39,9 +43,62 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Jamile Fuina
  * @since 15/04/2008
  */
-public class Leukart extends MicroplaneMaterial {
+public class Leukart extends MicroplaneMaterial implements Damagable, InterfaceEquivStrain {
 
 	private static final long serialVersionUID = 1L;
+
+	/** Parameter that represents the Evolution Damage Function.*/
+	private DamageLaw damageLaw;
+
+	/** Parameter that represents the Equivalent Strain.*/
+	private EquivalentStrain equivStrain;
+	
+	/**
+	 * Return the DamageLaw.
+	 * @return damageLaw The Evolution Damage Function.
+	 */
+	public DamageLaw getDamageLaw() {
+		return damageLaw;
+	}
+	/**
+	 * Set the DamageLaw to damageLaw.
+	 * @param damageLaw The Evolution Damage Function.
+	 */
+	public void setDamageLaw(DamageLaw damageLaw) {
+		this.damageLaw = damageLaw;
+	}
+	
+	/**
+	 * Return the EquivalentStrain.
+	 * @return equivStrain The Equivalent Strain.
+	 */
+	public EquivalentStrain getEquivalentStrain() {
+		return equivStrain;
+	}
+	/**
+	 * Set the EquivalentStrain to Equivalent Strain.
+	 * @param equivStrain The Equivalent Strain.
+	 */
+	public void setEquivalentStrain(EquivalentStrain equivStrain) {
+		this.equivStrain = equivStrain;
+	}
+	
+	/**
+	 * Return the Secant Damage.
+	 * @param eps strain.
+	 * @return damage
+	 */
+	public double getSecantDamage(double eps) {
+		return damageLaw.getSecantDamage(eps);
+	}
+	/**
+	 * Return the Tangent Damage.
+	 * @param eps strain.
+	 * @return damage
+	 */
+	public double getTangentDamage(double eps) {
+		return damageLaw.getTangentDamage(eps);
+	}
 
 	/**
 	 * Constructs a material used in the microplane constitutive model and sets its type to "Leukart".
@@ -144,10 +201,9 @@ public class Leukart extends MicroplaneMaterial {
 	@Override
 	public boolean isCombinable(ConstitutiveModel a, AnalysisModel am) {
 		if (a instanceof MicroplaneConstModelLeukartSimo
-				|| a instanceof MicroplaneConstModelLeukartVree) {
+			|| a instanceof MicroplaneConstModelLeukartVree) {
 			return true;
 		}
 		return false;
 	}
-
 }

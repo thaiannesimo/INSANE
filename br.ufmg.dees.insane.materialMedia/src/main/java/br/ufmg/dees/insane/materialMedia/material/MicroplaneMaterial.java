@@ -25,8 +25,6 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.EquivalentStrain;
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLaw;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
@@ -91,14 +89,7 @@ public abstract class MicroplaneMaterial extends Material {
 	public static final String KO = "ko";
 	
 	/** Parameter that represents the ratio between the uniaxial compressive and tensile strength.*/
-	public static final String RATIO = "ratio";	
-
-	/** Parameter that represents the Evolution Damage Function.*/
-	private DamageLaw damageLaw;
-
-	/** Parameter that represents the Equivalent Strain.*/
-	private EquivalentStrain equivStrain;
-
+	public static final String RATIO = "ratio";
 	
 	/** {@inheritDoc} */
 	@Override
@@ -130,53 +121,5 @@ public abstract class MicroplaneMaterial extends Material {
 	 */
 	public double getEto() {
 		throw new UnsupportedOperationException("Operation not supported");
-	}
-	
-	/**
-	 * Return the DamageLaw.
-	 * @return damageLaw The Evolution Damage Function.
-	 */
-	public DamageLaw getDamageLaw() {
-		return damageLaw;
-	}
-	/**
-	 * Set the DamageLaw to damageLaw.
-	 * @param damageLaw The Evolution Damage Function
-	 */
-	public void setDamageLaw(DamageLaw damageLaw) {
-		this.damageLaw = damageLaw;
-	}
-	
-	/**
-	 * Return the EquivalentStrain.
-	 * @return equivStrain The Equivalent Strain.
-	 */
-	public EquivalentStrain getEquivalentStrain() {
-		return equivStrain;
-	}
-	/**
-	 * Set the EquivalentStrain to Equivalent Strain.
-	 * @param equivStrain The Equivalent Strain.
-	 */
-	public void setEquivalentStrain(EquivalentStrain equivStrain) {
-		this.equivStrain = equivStrain;
-	}
-	
-	/**
-	 * Return the Secant Damage.
-	 * @param eps strain.
-	 * @return damage
-	 */
-	public double getSecantDamage(double eps) {
-		return damageLaw.getSecantDamage(eps);
-	}
-	/**
-	 * Return the Tangent Damage.
-	 * @param eps strain.
-	 * @return damage
-	 */
-	public double getTangentDamage(double eps) {
-		return damageLaw.getTangentDamage(eps);
-	}
-	
+	}	
 }

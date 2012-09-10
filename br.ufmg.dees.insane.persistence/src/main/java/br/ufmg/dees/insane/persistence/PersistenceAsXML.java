@@ -122,6 +122,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialMedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.XFEMPrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.equivalentStrain.EquivalentStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.InterfaceEquivStrain;
 import br.ufmg.dees.insane.materialMedia.equivalentStrain.JuVDEquivStrain;
 import br.ufmg.dees.insane.materialMedia.equivalentStrain.LemaitreVDEquivStrain;
 import br.ufmg.dees.insane.materialMedia.equivalentStrain.MazarsVDEquivStrain;
@@ -2322,25 +2323,25 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(MicroplaneMaterial.A30, Double.parseDouble(text));
 						}
-						// Read "<alfa ...>"
+						// Read "<Alfa ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Alfa"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(MicroplaneMaterial.ALFA, Double.parseDouble(text));
 						}
-						// Read "<beta ...>"
+						// Read "<Beta ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Beta"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(MicroplaneMaterial.BETA, Double.parseDouble(text));
 						}
-						// Read "<k0 ...>"
+						// Read "<K0 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "K0"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(MicroplaneMaterial.KO, Double.parseDouble(text));
 						}
-						// Read "<ratio ...>"
+						// Read "<Ratio ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ratio"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
@@ -2693,7 +2694,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						if (!(xmlElement == null)) {
 							DamageLaw dl = this.getDamageLaw(ns, xmlElement);
 							fillDamageLaw(ns, xmlElement, mat, dl);
-							((MicroplaneMaterial) mat).setDamageLaw(dl);
+							((Leukart) mat).setDamageLaw(dl);
 						}
 						// Read "<ThermoForceDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ThermoForceDamageLaw"));
@@ -2773,11 +2774,11 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							((VolumetricDeviatoricMaterial) mat).setDeviatoricLaw(dl);
 						}
 						// Read "<LeukartEquivStrain ...>" used in materials Equivalent Strain
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LeukartEquivStrain"));
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EquivalentStrain"));
 						if (!(xmlElement == null)) {
-							EquivalentStrain dl = this.getEquivalentStrain(ns, xmlElement);
+							EquivalentStrain equivStrain = this.getEquivalentStrain(ns, xmlElement);
 							// fillDamageLaw(ns, xmlElement, mat, dl);
-							((MicroplaneMaterial) mat).setEquivalentStrain(dl);
+							((InterfaceEquivStrain) mat).setEquivalentStrain(equivStrain);
 						}
 						// Read "<BondLaw ...>" used in materials
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BondLawX"));
@@ -2843,7 +2844,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		} catch (Exception e) {
 			System.out.println("Erro fill material");
 		}
-
 	}
 
 	/**
@@ -6705,6 +6705,15 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					elmMaterial.addChild(elmMatPar);
 				}
 
+				if (material instanceof Leukart) {
+					OMElement elmTagDamLaw = fac.createOMElement("LeukartDamageLaw", "http://www.dees.ufmg.br", null);
+					elmTagDamLaw.addAttribute("class", "" + ((Leukart) material).getDamageLaw().getClass().getSimpleName(), null);
+					elmMaterial.addChild(elmTagDamLaw);
+					
+					DamageLaw damLaw = ((Leukart) material).getDamageLaw();
+					fillFileFromDamageLaw(elmTagDamLaw, damLaw);
+				}
+
 				if (material instanceof ThermoForceMaterial) {
 					OMElement elmTagDamLaw = fac.createOMElement("ThermoForceDamageLaw", "http://www.dees.ufmg.br", null);
 					elmTagDamLaw.addAttribute("class", "" + ((ThermoForceMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
@@ -7453,15 +7462,13 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 				}
 
-			}
-			// End of creating elements "CrossSection"
+			} // End of creating elements "Degeneration"
 
 			docOutput = root;
 
 		} catch (Exception e) {
-			System.out.println("Error fill file from cross sections");
+			System.out.println("Error fill file from Degeneration");
 		}
-
 	}
 
 	/**
@@ -7926,7 +7933,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		} catch (Exception e) {
 			System.out.println("Error fill file from nodes output data!");
 		}
-
 	}
 
 	/**
@@ -8780,12 +8786,10 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									} // end if model not instance meshfree
 								}
 							} // End of creating elements "Degeneration"
-						}
-						// End of creating elements "DegenerationList"
+						} // End of creating elements "DegenerationList"
 					}
 				}
-			}
-			// End of creating elements "Element"
+			} // End of creating elements "Element"
 
 			docOutput = root;
 
