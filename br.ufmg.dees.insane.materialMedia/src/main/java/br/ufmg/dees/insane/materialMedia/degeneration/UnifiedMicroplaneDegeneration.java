@@ -280,8 +280,8 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 	public void init() {
 		this.iterationFirst = 1;
 		Representation repr = this.getRepresentation();
-		repr.setConstitutiveVariables(new HashMap<Object, Object>(2)); // ??
-		repr.setPreviousVariables(new HashMap<Object, Object>(2)); // ??
+		repr.setConstitutiveVariables(new HashMap<Object, Object>(2));
+		repr.setPreviousVariables(new HashMap<Object, Object>(2));
 		repr.getConstitutiveVariables().put(Degeneration.IVAR, new IVector(repr.getAnalysisModel().getNumberOfInternalVariables()));
 		repr.getConstitutiveVariables().put(Degeneration.DIVAR, new IVector(repr.getAnalysisModel().getNumberOfDualInternalVariables()));
 		ListIterator<MaterialPoint> materialPointList = this.getMaterialPoints().listIterator();
@@ -338,25 +338,25 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		return false;
 	}
 	
-//	/** {@inheritDoc} */ 
-//	public IMatrix internalVariableOperatorModifier(IMatrix b) {
-//		return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, this.getMaterial().getPt());
-//	}
-//
-//	/** {@inheritDoc} */
-//	@Override
-//	public Object clone() throws CloneNotSupportedException {
-//		UnifiedMicroplaneDegeneration mpdg = new UnifiedMicroplaneDegeneration();
-//		mpdg.setLabel(this.getLabel());
-//		mpdg.setOriginalLabel(this.getOriginalLabel());
-//		mpdg.setRepresentation(this.getRepresentation());
-//		mpdg.setMaterial(this.getMaterial());
-//		mpdg.setNumMaxMicroplanes(this.getNumMaxMicroplanes());
-//		mpdg.setRadius(this.getRadius());
-//		mpdg.setThickness(this.getThickness());
-//		return mpdg;
-//	}
-//	
+	/** {@inheritDoc} */ 
+	public IMatrix internalVariableOperatorModifier(IMatrix b) {
+		return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, this.getMaterial().getPt());
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public Object clone() throws CloneNotSupportedException {
+		UnifiedMicroplaneDegeneration mpdg = new UnifiedMicroplaneDegeneration();
+		mpdg.setLabel(this.getLabel());
+		mpdg.setOriginalLabel(this.getOriginalLabel());
+		mpdg.setRepresentation(this.getRepresentation());
+		mpdg.setMaterial(this.getMaterial());
+		mpdg.setNumMaxMicroplanes(this.getNumMaxMicroplanes());
+		mpdg.setRadius(this.getRadius());
+		mpdg.setThickness(this.getThickness());
+		return mpdg;
+	}
+	
 	
 //	/** 
 //	 * It returns the fourth order tensor in a matrix 6 x 6.

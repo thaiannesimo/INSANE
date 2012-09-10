@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** A class representing a Microplane as a Material Point.
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 24/09/2007
- * @version 07/09/2012, last modified September 2012
+ * @version 10/09/2012, last modified September 2012
  */
 public class MicroplaneMaterialPoint extends MaterialPoint {
 
@@ -145,41 +145,6 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 		this.setLabel("MP-" + currentMicroplane);
 		this.setMaterial(mat);
 		this.setCm(cm);
-		this.setContinuousPointModel(cpm);
-		if (numMaxMicroplanes == 21 && !sym) {
-			this.n1 = MTRX21NONSIMETRIC[currentMicroplane][0];
-			this.n2 = MTRX21NONSIMETRIC[currentMicroplane][1];
-			this.n3 = MTRX21NONSIMETRIC[currentMicroplane][2];
-			this.wgt = MTRX21NONSIMETRIC[currentMicroplane][3];
-		}
-		if (numMaxMicroplanes == 21 && sym) {
-			this.n1 = MTRX21SIMETRIC[currentMicroplane][0];
-			this.n2 = MTRX21SIMETRIC[currentMicroplane][1];
-			this.n3 = MTRX21SIMETRIC[currentMicroplane][2];
-			this.wgt = MTRX21SIMETRIC[currentMicroplane][3];
-		}
-		if (numMaxMicroplanes == 33) {
-			this.n1 = MTRX33[currentMicroplane][0];
-			this.n2 = MTRX33[currentMicroplane][1];
-			this.n3 = MTRX33[currentMicroplane][2];
-			this.wgt = MTRX33[currentMicroplane][3];
-		}
-	}
-	
-	/** 
-	 * Sets the components of normal vector and the weigth to numeric integration of this microplane.
-	 * @param numMaxMicroplanes The maximum number of microplanes.
-	 * @param currentMicroplane The current microplane.
-	 * @param mat The material
-	 * @param sym It says if the table of microplanes is symmetrical or not.
-	 * @param cmf The Unified Constitutive Model
-	 * @param cpm The continuous point model
-	 */
-	public MicroplaneMaterialPoint(int numMaxMicroplanes, boolean sym, int currentMicroplane, Material mat, MicroplaneConstitutiveModelFilter cmf,
-			ContinuousPointModel cpm) {
-		this.setLabel("MP-" + currentMicroplane);
-		this.setMaterial(mat);
-		this.setCmf(cmf);
 		this.setContinuousPointModel(cpm);
 		if (numMaxMicroplanes == 21 && !sym) {
 			this.n1 = MTRX21NONSIMETRIC[currentMicroplane][0];

@@ -20,12 +20,12 @@
 	<xs:element name="Solution">
 	        <xs:complexType>
 	            <xs:all>
-			<xs:element minOccurs="0" ref="Increment"/>
-			<xs:element minOccurs="0" ref="LoadingPath"/>
-			<xs:element minOccurs="0" ref="ElementSectionsList"/>
-			<xs:element minOccurs="0" ref="CurrentPath"/>
-			<xs:element minOccurs="0" ref="ElementSections"/>
-			<xs:element minOccurs="0" ref="PositionSections"/>
+					<xs:element minOccurs="0" ref="Increment"/>
+					<xs:element minOccurs="0" ref="LoadingPath"/>
+					<xs:element minOccurs="0" ref="ElementSectionsList"/>
+					<xs:element minOccurs="0" ref="CurrentPath"/>
+					<xs:element minOccurs="0" ref="ElementSections"/>
+					<xs:element minOccurs="0" ref="PositionSections"/>
 	                <xs:element minOccurs="0" ref="NumMaxSteps"/>
 	                <xs:element minOccurs="0" ref="PrintSteps"/>
 	                <xs:element minOccurs="0" ref="Step"/>
@@ -46,7 +46,7 @@
                 	<xs:element minOccurs="0" ref="IterationMethod"/>
                 	<xs:element minOccurs="0" ref="NumMaxIterations"/>
                 	<xs:element minOccurs="0" ref="ConvergenceType"/>
-			<xs:element minOccurs="0" ref="EquilibriumType"/>
+					<xs:element minOccurs="0" ref="EquilibriumType"/>
                 	<xs:element minOccurs="0" ref="Tolerance"/>
                 	<xs:element minOccurs="0" ref="IncrementalFactor"/>
                 	<xs:element minOccurs="0" ref="IterationControl"/>
@@ -277,8 +277,8 @@
 				<xs:element minOccurs="0" ref="Poisson12"/>
 				<xs:element minOccurs="0" ref="Poisson13"/>
 				<xs:element minOccurs="0" ref="Poisson23"/>
-                		<xs:element minOccurs="0" ref="ShearModulus"/>
-                		<xs:element minOccurs="0" ref="ShearFactor"/>
+                <xs:element minOccurs="0" ref="ShearModulus"/>
+                <xs:element minOccurs="0" ref="ShearFactor"/>
 				<xs:element minOccurs="0" ref="ThermalCoeff"/>
 				<xs:element minOccurs="0" ref="Density"/>
 				<xs:element minOccurs="0" ref="DampingFactor"/>
@@ -306,7 +306,7 @@
 				<xs:element minOccurs="0" ref="Dc1"/>
 				<xs:element minOccurs="0" ref="Dcu"/>
 				<xs:element minOccurs="0" ref="LengthBending"/>
-               			<xs:element minOccurs="0" ref="LengthTorsion"/>
+               	<xs:element minOccurs="0" ref="LengthTorsion"/>
 				<xs:element minOccurs="0" ref="Alpha"/>
 				<xs:element minOccurs="0" ref="Eta"/>
 				<xs:element minOccurs="0" ref="a1"/>
@@ -516,7 +516,6 @@
 	<xs:element name="bthc" type="xs:double"/>
 	<xs:element name="CONSTANT_R" type="xs:double"/>
 	<xs:element name="CONSTANT_S" type="xs:double"/>
-    <xs:element name="EquivalentStrain" type="xs:string"/>
 
 	<xs:element name="LeukartDamageLaw">
 	    <xs:complexType>
@@ -631,26 +630,26 @@
 	                <xs:element minOccurs="0" ref="ALPHA"/>
 	                <xs:element minOccurs="0" ref="BETHA"/>
 	                <xs:element minOccurs="0" ref="KAPPA"/>
-			<xs:element minOccurs="0" ref="TLim"/>
+					<xs:element minOccurs="0" ref="TLim"/>
 	                <xs:element minOccurs="0" ref="DLim"/>
 	                <xs:element minOccurs="0" ref="Eeq"/>
-			<xs:element minOccurs="0" ref="Kdl0"/>
+					<xs:element minOccurs="0" ref="Kdl0"/>
 	                <xs:element minOccurs="0" ref="KdlF"/>
-			<xs:element minOccurs="0" ref="Kdbl0"/>
+					<xs:element minOccurs="0" ref="Kdbl0"/>
 	                <xs:element minOccurs="0" ref="KdblCR"/>
-			<xs:element minOccurs="0" ref="KdblU"/>
-			<xs:element minOccurs="0" ref="Fdbl0"/>
+					<xs:element minOccurs="0" ref="KdblU"/>
+					<xs:element minOccurs="0" ref="Fdbl0"/>
 	                <xs:element minOccurs="0" ref="FdblCR"/>
-			<xs:element minOccurs="0" ref="FdblU"/>
-			<xs:element minOccurs="0" ref="a"/>
-			<xs:element minOccurs="0" ref="b"/>
-			<xs:element minOccurs="0" ref="k0"/>
-			<xs:element minOccurs="0" ref="kf"/>
-			<xs:element minOccurs="0" ref="n"/>
-			<xs:element minOccurs="0" ref="n1"/>
-			<xs:element minOccurs="0" ref="n2"/>
-			<xs:element minOccurs="0" ref="cg"/>
-			<xs:element minOccurs="0" ref="DamageThreshold"/>
+					<xs:element minOccurs="0" ref="FdblU"/>
+					<xs:element minOccurs="0" ref="a"/>
+					<xs:element minOccurs="0" ref="b"/>
+					<xs:element minOccurs="0" ref="k0"/>
+					<xs:element minOccurs="0" ref="kf"/>
+					<xs:element minOccurs="0" ref="n"/>
+					<xs:element minOccurs="0" ref="n1"/>
+					<xs:element minOccurs="0" ref="n2"/>
+					<xs:element minOccurs="0" ref="cg"/>
+					<xs:element minOccurs="0" ref="DamageThreshold"/>
 	            </xs:all>
 	    </xs:complexType>
 	</xs:element>
@@ -1581,8 +1580,8 @@
     <xs:element name="Geometry">
         <xs:complexType>
         <xs:sequence>
-        		<xs:element maxOccurs="unbounded" minOccurs="0" ref="AlphaR"/>
-        		<xs:element maxOccurs="unbounded" minOccurs="0" ref="BetaR"/>
+        	<xs:element maxOccurs="unbounded" minOccurs="0" ref="AlphaR"/>
+        	<xs:element maxOccurs="unbounded" minOccurs="0" ref="BetaR"/>
             <xs:element maxOccurs="unbounded" minOccurs="0" ref="Raio"/>
             <xs:element maxOccurs="unbounded" minOccurs="0" ref="Sides"/>
             <xs:element maxOccurs="unbounded" minOccurs="0" ref="WeightFunction"/>
@@ -1644,17 +1643,17 @@
         <xs:complexType>
             <xs:all>
             	<xs:element minOccurs="0" ref="Internal"/>
-		<xs:element minOccurs="0" ref="Angle"/>
+				<xs:element minOccurs="0" ref="Angle"/>
                 <xs:element minOccurs="0" ref="DOFLabels"/>
                 <xs:element minOccurs="0" ref="Restraints"/>
                 <xs:element minOccurs="0" ref="PreDisplacements"/>
                 <xs:element minOccurs="0" ref="PreVelocities"/>
-		<xs:element minOccurs="0" ref="Mass"/>
-		<xs:element minOccurs="0" ref="Damping"/>
-		<xs:element minOccurs="0" ref="Stiffness"/>
-		<xs:element minOccurs="0" ref="Displacements"/>
-		<xs:element minOccurs="0" ref="Velocities"/>
-		<xs:element minOccurs="0" ref="Accelerations"/>
+				<xs:element minOccurs="0" ref="Mass"/>
+				<xs:element minOccurs="0" ref="Damping"/>
+				<xs:element minOccurs="0" ref="Stiffness"/>
+				<xs:element minOccurs="0" ref="Displacements"/>
+				<xs:element minOccurs="0" ref="Velocities"/>
+				<xs:element minOccurs="0" ref="Accelerations"/>
                 <xs:element minOccurs="0" ref="Reactions"/>
                 <xs:element minOccurs="0" ref="PreTemperature"/>
                 <xs:element minOccurs="0" ref="Temperature"/>
