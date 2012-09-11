@@ -86,8 +86,7 @@ public abstract class ConstitutiveModel {
 	 * 
 	 * @param am The analysis model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel
-	 *        owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
 	 * @return The constitutive matrix for the non-informed internal variable.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
 	 *         execution when runned by web Service - substitution of
@@ -102,8 +101,7 @@ public abstract class ConstitutiveModel {
 	 * 
 	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel
-	 *        owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
 	 * @return The constitutive matrix for the non-informed internal variable.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
 	 *         execution when runned by web Service - substitution of
@@ -118,8 +116,7 @@ public abstract class ConstitutiveModel {
 	 * 
 	 * @param cpm The Continuous Point Model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel
-	 *        owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
 	 * @return The constitutive tensor for the non-informed internal variable.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
 	 *         execution when runned by web Service - substitution of
@@ -135,10 +132,8 @@ public abstract class ConstitutiveModel {
 	 * 
 	 * @param am The analysis model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel
-	 *        owner.
-	 * @return The tangent constitutive matrix for the informed internal
-	 *         variable.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @return The tangent constitutive matrix for the informed internal variable.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
 	 *         execution when runned by web Service - substitution of
 	 *         system.exit)
@@ -153,11 +148,9 @@ public abstract class ConstitutiveModel {
 	 * 
 	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel
-	 *        owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
 	 * @param previous A HashMap with the previous constitutive variables
-	 * @return The tangent constitutive matrix for the informed internal
-	 *         variable.
+	 * @return The tangent constitutive matrix for the informed internal variable.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
 	 *         execution when runned by web Service - substitution of
 	 *         system.exit)
@@ -172,10 +165,8 @@ public abstract class ConstitutiveModel {
 	 * 
 	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel
-	 *        owner.
-	 * @return The tangent constitutive tensor for the informed internal
-	 *         variable.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @return The tangent constitutive tensor for the informed internal variable.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
 	 *         execution when runned by web Service - substitution of
 	 *         system.exit)
@@ -189,10 +180,8 @@ public abstract class ConstitutiveModel {
 	 * 
 	 * @param am The analysis model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel
-	 *        owner.
-	 * @return The secant constitutive matrix for the informed internal
-	 *         variable.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @return The secant constitutive matrix for the informed internal variable.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
 	 *         execution when runned by web Service - substitution of
 	 *         system.exit)
@@ -206,10 +195,8 @@ public abstract class ConstitutiveModel {
 	 * 
 	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel
-	 *        owner.
-	 * @return The secant constitutive matrix for the informed internal
-	 *         variable.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @return The secant constitutive matrix for the informed internal variable.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
 	 *         execution when runned by web Service - substitution of
 	 *         system.exit)
@@ -223,10 +210,8 @@ public abstract class ConstitutiveModel {
 	 * 
 	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel
-	 *        owner.
-	 * @return The secant constitutive tensor for the informed internal
-	 *         variable.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @return The secant constitutive tensor for the informed internal variable.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
 	 *         execution when runned by web Service - substitution of
 	 *         system.exit)
@@ -242,12 +227,9 @@ public abstract class ConstitutiveModel {
 	 * @param e A vector representing the material point internal variable.
 	 * @param am The analysis model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel
-	 *        owner.
-	 * @param previous A HashMap with constitutive variables that must be
-	 *        stored.
-	 * @return The matrix of the dual internal variable for the informed
-	 *         internal variable.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @param previous A HashMap with constitutive variables that must be stored.
+	 * @return The matrix of the dual internal variable for the informed internal variable.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
 	 *         execution when runned by web Service - substitution of
 	 *         system.exit)
@@ -263,11 +245,9 @@ public abstract class ConstitutiveModel {
 	 * @param e A vector representing the material point internal variable.
 	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel
-	 *        owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
 	 * @param previous a HashMap with the previous constitutive variables
-	 * @return The matrix of the dual internal variable for the informed
-	 *         internal variable.
+	 * @return The matrix of the dual internal variable for the informed internal variable.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
 	 *         execution when runned by web Service - substitution of
 	 *         system.exit)
@@ -363,22 +343,18 @@ public abstract class ConstitutiveModel {
 	public abstract int getNumberOfPreviousVariables();
 
 	/**
-	 * Checks if an given analysisModel is combinable with this constitutive
-	 * model.
+	 * Checks if an given analysisModel is combinable with this constitutive model.
 	 * 
 	 * @param a The analysis model to be checked.
-	 * @return Returns true if the analysis model is combinable with this
-	 *         constitutive model.
+	 * @return Returns true if the analysis model is combinable with this constitutive model.
 	 */
 	public abstract boolean isCombinable(AnalysisModel a);
 
 	/**
-	 * Generates a list of the constitutive models that combine with a given
-	 * analysis model.
+	 * Generates a list of the constitutive models that combine with a given analysis model.
 	 * 
 	 * @param am The given analysis model
-	 * @return An array with the constitutive models that combine with the given
-	 *         analysis model
+	 * @return An array with the constitutive models that combine with the given analysis model
 	 */
 	public static ArrayList<ConstitutiveModel> getCombinables(AnalysisModel am) {
 		ArrayList<ConstitutiveModel> constitutiveModelList = new ArrayList<ConstitutiveModel>();
@@ -411,6 +387,7 @@ public abstract class ConstitutiveModel {
 
 	/**
 	 * This method is a factory of the Constitutive Model.
+	 * 
 	 * @param constModel The label of the constitutive model.
 	 * @param anlModel The label of the analysis model. Some constitutive models
 	 *        needs informations of the analysis model to be created.

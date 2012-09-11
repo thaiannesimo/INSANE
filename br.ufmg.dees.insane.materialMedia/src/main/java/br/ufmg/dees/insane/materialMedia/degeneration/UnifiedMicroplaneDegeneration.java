@@ -205,7 +205,7 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 	
 	/** {@inheritDoc} */
 	public IMatrix mountCs() throws Exception {
-			IMatrix cs = new IMatrix(9, 9);
+			IMatrix cs = new IMatrix(9, 9); // Dimension Matrix!!!???
 			Tensor aux1 = new Tensor(4);
 			double factor = 6.0 / this.getRadius();
 			ListIterator<MaterialPoint> materialPointList = this.getMaterialPoints().listIterator();
@@ -236,11 +236,11 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 				Tensor aux3 = aux2.scale(mp.getWgt());
 				aux1.add(aux3);
 			}
-			Tensor aux4 = aux1.scale(factor);
-			ct = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(aux4);
 //			Tensor aux4 = aux1.scale(factor);
-//			IMatrix aux5 = this.fourthOrderTensorToMatrix6x6(aux4);
-//			ct = this.getRepresentation().getAnalysisModel().reducedDualInternalVariablesOperator(aux5);
+//			ct = ((MicroplanePoint) this.getMaterialPoint(0).getContinuousPointModel()).toMatrix(aux4);
+			Tensor aux4 = aux1.scale(factor);
+			IMatrix aux5 = this.fourthOrderTensorToMatrix6x6(aux4);
+			ct = this.getRepresentation().getAnalysisModel().reducedDualInternalVariablesOperator(aux5);
 			return ct;
 		} else {
 			this.iterationFirst = 0;
@@ -358,33 +358,33 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 	}
 	
 	
-//	/** 
-//	 * It returns the fourth order tensor in a matrix 6 x 6.
-//	 * @param t The fourth order tensor.
-//	 * @return the fourth order tensor in a matrix 6 x 6.
-//	 */
-//	public IMatrix fourthOrderTensorToMatrix6x6(Tensor t) {
-//		IMatrix m = new IMatrix(6, 6);
-//		int[] omj = new int[6];
-//		omj[0] = 0;
-//		omj[1] = 3;
-//		omj[2] = 4;
-//		omj[3] = 1;
-//		omj[4] = 5;
-//		omj[5] = 2;
-//		int auxL = -1;
-//		for (int a = 0; a < 3; a++) {
-//			for (int b = a; b < 3; b++) {
-//				auxL = auxL + 1;
-//				int auxC = -1;
-//				for (int c = 0; c < 3; c++) {
-//					for (int d = c; d < 3; d++) {
-//						auxC = auxC + 1;
-//							m.setElement(omj[auxL], omj[auxC], t.getElement(3 * a + c, 3 * b + d));
-//					}
-//				}
-//			}
-//		}
-//		return m;
-//	}
+	/** 
+	 * It returns the fourth order tensor in a matrix 6 x 6.
+	 * @param t The fourth order tensor.
+	 * @return the fourth order tensor in a matrix 6 x 6.
+	 */
+	public IMatrix fourthOrderTensorToMatrix6x6(Tensor t) {
+		IMatrix m = new IMatrix(6, 6);
+		int[] omj = new int[6];
+		omj[0] = 0;
+		omj[1] = 3;
+		omj[2] = 4;
+		omj[3] = 1;
+		omj[4] = 5;
+		omj[5] = 2;
+		int auxL = -1;
+		for (int a = 0; a < 3; a++) {
+			for (int b = a; b < 3; b++) {
+				auxL = auxL + 1;
+				int auxC = -1;
+				for (int c = 0; c < 3; c++) {
+					for (int d = c; d < 3; d++) {
+						auxC = auxC + 1;
+							m.setElement(omj[auxL], omj[auxC], t.getElement(3 * a + c, 3 * b + d));
+					}
+				}
+			}
+		}
+		return m;
+	}
 }

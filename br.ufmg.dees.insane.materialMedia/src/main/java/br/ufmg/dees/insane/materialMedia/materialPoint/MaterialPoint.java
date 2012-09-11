@@ -30,7 +30,6 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -41,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  *A class representing MaterialPoint.
  * @author CENOURA!!!, Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 04/05/2005
- * @version 07/09/2012, last modified September 2012
+ * @version 11/09/2012, last modified September 2012
  */
 public class MaterialPoint implements Cloneable, Serializable {
 
@@ -58,9 +57,6 @@ public class MaterialPoint implements Cloneable, Serializable {
 	
     /** The ConstitutiveModel of this MaterialPoint.*/
 	private ConstitutiveModel cm;
-
-    /** The ConstitutiveModelFlter of this MaterialPoint.*/
-	private ConstitutiveModelFilter cmf;
 
     /** The ContinuousPointModel of this MaterialPoint.*/
 	private ContinuousPointModel continuousPointModel;
@@ -199,19 +195,6 @@ public class MaterialPoint implements Cloneable, Serializable {
      */
     public void setCm(ConstitutiveModel cm) {
         this.cm = cm;
-    }
-    
-    /** Returns the ConstitutiveModelFilter of this MaterialPoint.
-     * @return The ConstitutiveModelFilter this MaterialPoint.
-     */
-    public ConstitutiveModelFilter getCmf() {
-        return cmf;
-    }
-    /** Sets the ConstitutiveModelFilter of this MaterialPoint.
-     * @param cmf The ConstitutiveModelFilter of this MaterialPoint.
-     */
-    public void setCmf(ConstitutiveModelFilter cmf) {
-        this.cmf = cmf;
     }
     
 	/**
@@ -413,7 +396,6 @@ public class MaterialPoint implements Cloneable, Serializable {
         mp.point = this.point;
         mp.material = this.material;
         mp.cm = this.cm;
-        mp.cmf = this.cmf; // Ver!!! ############
         mp.continuousPointModel = this.continuousPointModel;
         mp.volume = this.volume;
     	return mp;
