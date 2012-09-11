@@ -47,6 +47,7 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 
 /**
  * This class is a implementation of the interface Command.
+ * 
  * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
  * @see br.ufmg.dees.insane.commons.command.Command
  */
@@ -56,19 +57,21 @@ public class SaveFileCommand implements Command {
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("icss", "INSANE-CROSSECTION Files");
 	private boolean validFile;
-	
+
 	/**
 	 * Creates new SaveFileCommand and sets the FileFilter do FileChooser.
+	 * 
 	 * @param parent The JFrame parent.
 	 */
 	public SaveFileCommand(InternalInterface parent) {
-		this.parent = (InsaneInternalInterface)parent;
+		this.parent = (InsaneInternalInterface) parent;
 		fileChooser.setFileFilter(filter);
 	}
 
 	/**
-	 * Saves the current model accordding to ModelState name. If ModelState has its initial name it
-	 * prompts a dialog to choose another name.
+	 * Saves the current model accordding to ModelState name. If ModelState has
+	 * its initial name it prompts a dialog to choose another name.
+	 * 
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
@@ -105,8 +108,7 @@ public class SaveFileCommand implements Command {
 							} else {
 								validFile = true;
 							}
-							
-						
+
 						} else {
 							return;
 						}
@@ -114,16 +116,16 @@ public class SaveFileCommand implements Command {
 					String modelName = fileChooser.getSelectedFile().getName();
 					String path = fileChooser.getSelectedFile().getPath();
 					this.parent.setModelName(modelName);
-					this.parent.setPath(path);					
+					this.parent.setPath(path);
 					save();
 				} else {
-					String path = this.parent.getPath() + File.separator + this.parent.getModelName()+File.separator + this.parent.getModelName()+".igeo";
+					String path = this.parent.getPath() + File.separator + this.parent.getModelName() + File.separator + this.parent.getModelName() + ".igeo";
 					fileChooser.setSelectedFile(new File(path));
 					save();
-			}
+				}
 				((IViewJOGL) ((InternalInterfaceCrossSection) this.parent).getView()).getDrawingAreaJOGL().display();
 			}
-		} 
+		}
 	}
 
 	/**
@@ -132,22 +134,23 @@ public class SaveFileCommand implements Command {
 	private void save() {
 		if (parent instanceof InternalInterfaceCrossSection) {
 			try {
-		
+
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-				
+
 				CrossSectionGeometricModel model = ((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getControllerJOGL()).getCrossSection();
 				CrossSectionViewState viewState = ((CrossSectionViewState) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getViewStateJOGL());
 				CrossSectionFile file = new CrossSectionFile(model, viewState, parent.getCombinable());
-				
+
 				stream.writeObject(file);
 				serialStream.flush();
 				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceCrossSection) this.parent).getModelName());
+				stream.close();
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 			}
-		} 
+		}
 
 	}
 

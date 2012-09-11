@@ -45,9 +45,9 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionFile;
 import br.ufmg.dees.insane.ui.rich.crossSection.model.DiscreteCrossSectionModel;
 import br.ufmg.dees.insane.ui.rich.crossSection.view.DiscreteCrossSectionViewState;
 
-
 /**
  * This class is a implementation of the interface Command.
+ * 
  * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
  * @see br.ufmg.dees.insane.commons.command.Command
  */
@@ -57,19 +57,21 @@ public class SaveFileDiscreteCommand implements Command {
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("idcs", "INSANE-DISCRETECROSSECTION Files");
 	private boolean validFile;
-	
+
 	/**
 	 * Creates new SaveFileCommand and sets the FileFilter do FileChooser.
+	 * 
 	 * @param parent The JFrame parent.
 	 */
 	public SaveFileDiscreteCommand(InternalInterface parent) {
-		this.parent = (InsaneInternalInterface)parent;
+		this.parent = (InsaneInternalInterface) parent;
 		fileChooser.setFileFilter(filter);
 	}
 
 	/**
-	 * Saves the current model accordding to ModelState name. If ModelState has its initial name it
-	 * prompts a dialog to choose another name.
+	 * Saves the current model accordding to ModelState name. If ModelState has
+	 * its initial name it prompts a dialog to choose another name.
+	 * 
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
@@ -106,8 +108,7 @@ public class SaveFileDiscreteCommand implements Command {
 							} else {
 								validFile = true;
 							}
-							
-						
+
 						} else {
 							return;
 						}
@@ -118,13 +119,13 @@ public class SaveFileDiscreteCommand implements Command {
 					this.parent.setPath(path);
 					save();
 				} else {
-					String path = this.parent.getPath() + File.separator + this.parent.getModelName()+".idcs";
+					String path = this.parent.getPath() + File.separator + this.parent.getModelName() + ".idcs";
 					fileChooser.setSelectedFile(new File(path));
 					save();
-			}
+				}
 				((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) this.parent).getView()).getDrawingAreaJOGL().display();
 			}
-		} 
+		}
 	}
 
 	/**
@@ -133,22 +134,23 @@ public class SaveFileDiscreteCommand implements Command {
 	private void save() {
 		if (parent instanceof InternalInterfaceDiscreteCrossSection) {
 			try {
-		
+
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-				
+
 				DiscreteCrossSectionModel model = ((DiscreteCrossSectionController) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) parent).getView()).getControllerJOGL()).getModel();
 				DiscreteCrossSectionViewState viewState = ((DiscreteCrossSectionViewState) ((IViewJOGL) ((InternalInterfaceDiscreteCrossSection) parent).getView()).getViewStateJOGL());
 				DiscreteCrossSectionFile file = new DiscreteCrossSectionFile(model, viewState, parent.getCombinable());
-				
+
 				stream.writeObject(file);
 				serialStream.flush();
 				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceDiscreteCrossSection) this.parent).getModelName());
+				stream.close();
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 			}
-		} 
+		}
 
 	}
 

@@ -76,13 +76,13 @@ public final class GeneralSettingsDialog extends JDialog {
 	private Container container;
 	private GridBagLayout layout;
 	private GridBagConstraints constraints;
-	private JComboBox edgesLabelsFontCombo;
-	private JComboBox edgesLabelsFontStyleCombo;
-	private JComboBox verticesLabelsFontCombo;
-	private JComboBox verticesLabelsFontStyleCombo;
-	private JComboBox facesLabelsFontCombo;
-	private JComboBox facesLabelsFontStyleCombo;
-	private JComboBox facesFillTypeCombo;
+	private JComboBox<String> edgesLabelsFontCombo;
+	private JComboBox<String> edgesLabelsFontStyleCombo;
+	private JComboBox<String> verticesLabelsFontCombo;
+	private JComboBox<String> verticesLabelsFontStyleCombo;
+	private JComboBox<String> facesLabelsFontCombo;
+	private JComboBox<String> facesLabelsFontStyleCombo;
+	private JComboBox<String> facesFillTypeCombo;
 	private JTextField edgesLabelsColorField = new JTextField();
 	private JTextField edgesLinesColorField = new JTextField();
 	private JTextField verticesLabelsColorField = new JTextField();
@@ -175,7 +175,7 @@ public final class GeneralSettingsDialog extends JDialog {
 		textFontStr[2] = "SansSerif";
 		textFontStr[3] = "Time";
 		textFontStr[4] = "NONE";
-		edgesLabelsFontCombo = new JComboBox(textFontStr);
+		edgesLabelsFontCombo = new JComboBox<String>(textFontStr);
 		edgesPane.add(new JLabel("Labels font:"));
 		edgesLabelsFontCombo.setMaximumSize(new Dimension(75, 25));
 		edgesLabelsFontCombo.setPreferredSize(new Dimension(75, 25));
@@ -196,7 +196,7 @@ public final class GeneralSettingsDialog extends JDialog {
 		textStyle[0] = "Plain";
 		textStyle[1] = "Bold";
 		textStyle[2] = "Italic";
-		edgesLabelsFontStyleCombo = new JComboBox(textStyle);
+		edgesLabelsFontStyleCombo = new JComboBox<String>(textStyle);
 		edgesPane.add(new JLabel("Font Style:"));
 		edgesLabelsFontStyleCombo.setMaximumSize(new Dimension(75, 25));
 		edgesLabelsFontStyleCombo.setPreferredSize(new Dimension(75, 25));
@@ -255,7 +255,7 @@ public final class GeneralSettingsDialog extends JDialog {
 		verticesPane.setMaximumSize(new Dimension(350, 300));
 		verticesPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Vertices"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 		// set the title font
-		verticesLabelsFontCombo = new JComboBox(textFontStr);
+		verticesLabelsFontCombo = new JComboBox<String>(textFontStr);
 		verticesPane.add(new JLabel("Labels font:"));
 		verticesLabelsFontCombo.setMaximumSize(new Dimension(75, 25));
 		verticesLabelsFontCombo.setPreferredSize(new Dimension(75, 25));
@@ -272,7 +272,7 @@ public final class GeneralSettingsDialog extends JDialog {
 		verticesLabelsFontSizeDecimalField.setEditable(true);
 		verticesPane.add(verticesLabelsFontSizeDecimalField);
 		// title font Style
-		verticesLabelsFontStyleCombo = new JComboBox(textStyle);
+		verticesLabelsFontStyleCombo = new JComboBox<String>(textStyle);
 		verticesPane.add(new JLabel("Font Style:"));
 		verticesLabelsFontStyleCombo.setMaximumSize(new Dimension(75, 25));
 		verticesLabelsFontStyleCombo.setPreferredSize(new Dimension(75, 25));
@@ -356,7 +356,7 @@ public final class GeneralSettingsDialog extends JDialog {
 		facesPane.setMaximumSize(new Dimension(350, 300));
 		facesPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Faces"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 		// set the title font
-		facesLabelsFontCombo = new JComboBox(textFontStr);
+		facesLabelsFontCombo = new JComboBox<String>(textFontStr);
 		facesPane.add(new JLabel("Labels font:"));
 		facesLabelsFontCombo.setMaximumSize(new Dimension(75, 25));
 		facesLabelsFontCombo.setPreferredSize(new Dimension(75, 25));
@@ -373,7 +373,7 @@ public final class GeneralSettingsDialog extends JDialog {
 		facesLabelsFontSizeDecimalField.setEditable(true);
 		facesPane.add(facesLabelsFontSizeDecimalField);
 		// title font Style
-		facesLabelsFontStyleCombo = new JComboBox(textStyle);
+		facesLabelsFontStyleCombo = new JComboBox<String>(textStyle);
 		facesPane.add(new JLabel("Font Style:"));
 		facesLabelsFontStyleCombo.setMaximumSize(new Dimension(75, 25));
 		facesLabelsFontStyleCombo.setPreferredSize(new Dimension(75, 25));
@@ -408,7 +408,7 @@ public final class GeneralSettingsDialog extends JDialog {
 		fillTypeStr[0] = "OPAQUE";
 		fillTypeStr[1] = "TRANSPARENT";
 		fillTypeStr[2] = "NONE";
-		facesFillTypeCombo = new JComboBox(fillTypeStr);
+		facesFillTypeCombo = new JComboBox<String>(fillTypeStr);
 		facesPane.add(new JLabel("Fill Type:"));
 		facesFillTypeCombo.setMaximumSize(new Dimension(75, 25));
 		facesFillTypeCombo.setPreferredSize(new Dimension(75, 25));

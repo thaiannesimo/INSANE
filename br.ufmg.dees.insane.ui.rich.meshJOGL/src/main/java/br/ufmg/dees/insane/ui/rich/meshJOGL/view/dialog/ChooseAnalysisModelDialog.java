@@ -68,7 +68,7 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
 	private String						gAnModelChoosed;
 	private ResourceBundle				bundle;
 	private final int 					w;
-	private JList 						anModelList;
+	private JList<String>						anModelList;
 	private Combinable					combinable;
 
 	/**
@@ -112,7 +112,7 @@ public class ChooseAnalysisModelDialog extends JDialog implements ActionListener
     	anTypePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg301")));
   		this.setDimensionComponent(anTypePanel, dimAnalysisPanel);
   		
-  		anModelList = new JList();
+  		anModelList = new JList<String>();
   		anModelList.setListData(combinable.getAnalysisModelTypes());
   		anModelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
   		anModelList.setSelectedIndex(0);

@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.ui.rich.meshJOGL.view.command;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 
 /**
  * Command that makes the Nodal Loads visible (or not).

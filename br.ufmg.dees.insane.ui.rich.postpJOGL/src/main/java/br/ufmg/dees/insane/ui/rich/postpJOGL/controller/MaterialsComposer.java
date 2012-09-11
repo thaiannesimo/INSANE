@@ -165,7 +165,7 @@ public class MaterialsComposer implements Composable {
 					FaceDraw draw = new FaceDraw(verticesList, this.view, face);
 					draw.setNormal(normal);
 					
-					String degLabel = (String)face.getPlanarSubdivision().getValue("ElmDegenerations");
+					String degLabel = (String) face.getPlanarSubdivision().getValue("ElmDegenerations");
 					this.view.getViewStateJOGL().getMaterialsVisualizable().addColor(degLabel);
 									
 					draw.setColor(this.view.getViewStateJOGL().getMaterialsVisualizable().getColor(degLabel));

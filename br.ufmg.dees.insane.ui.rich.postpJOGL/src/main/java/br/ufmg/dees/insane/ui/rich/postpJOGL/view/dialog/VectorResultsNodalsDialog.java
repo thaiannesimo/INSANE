@@ -77,8 +77,8 @@ public class VectorResultsNodalsDialog extends JDialog {
 	private JButton addButton;
 	private JCheckBox openInANewWindowCheckBox;
 	private JLabel jLabel1;
-	private JList keyValuesList;
-	private JList vectorValuesList;
+	private JList<String> keyValuesList;
+	private JList<String> vectorValuesList;
 	private JPanel vectorPanel;
 	private JPanel jPanel2;
 	private JPanel vectorValuesListPanel;
@@ -135,7 +135,7 @@ public class VectorResultsNodalsDialog extends JDialog {
 		this.setIconImage(ico);
 
 		keyValuesScrollPane = new JScrollPane();
-		keyValuesList = new JList();
+		keyValuesList = new JList<String>();
 		copyTextField1 = new JTextField();
 		copyTextField2 = new JTextField();
 		copyButton1 = new JButton();
@@ -151,7 +151,7 @@ public class VectorResultsNodalsDialog extends JDialog {
 		closeButton = new JButton();
 		vectorValuesListPanel = new JPanel();
 		jScrollPane2 = new JScrollPane();
-		vectorValuesList = new JList();
+		vectorValuesList = new JList<String>();
 		addButton = new JButton();
 		openInANewWindowCheckBox = new JCheckBox();
 
@@ -418,7 +418,8 @@ public class VectorResultsNodalsDialog extends JDialog {
 	 * @param list The list.
 	 * @return the text added.
 	 */
-	private String addText(JList list) {
+	@SuppressWarnings("deprecation")
+	private String addText(JList<String> list) {
 		String text = "";
 		for (int i = 0; i < list.getSelectedValues().length; i++) {
 			text += ((String) list.getSelectedValues()[i]);

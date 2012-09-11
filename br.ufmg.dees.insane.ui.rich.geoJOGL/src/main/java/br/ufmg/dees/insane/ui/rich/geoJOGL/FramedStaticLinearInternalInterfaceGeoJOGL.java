@@ -143,6 +143,10 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenFrameGeoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SaveFileAsGeoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SaveFileGeoCommand;
 
+/**
+ * @author Carlos Henrique Belem Vilela, Samuel Silva Penna &  Roque Pitangueira
+ * @since 17 out 2008
+ */
 public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL implements InternalFrameListener {
 
 	private static final long 	serialVersionUID		= 1L;
@@ -580,8 +584,10 @@ public class FramedStaticLinearInternalInterfaceGeoJOGL extends InternalInterfac
 
 	}
 
+	/**
+	 * @return model
+	 */
 	public HalfEdgeDataStructure getModel() {	
-
 		HalfEdgeDataStructure dataStructure;
 		dataStructure = ((ControllerJOGL) ((IViewJOGL) this.getView()).getControllerJOGL()).getDataStructure();
 		return dataStructure;

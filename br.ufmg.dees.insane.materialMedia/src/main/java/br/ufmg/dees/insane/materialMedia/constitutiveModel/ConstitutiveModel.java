@@ -626,7 +626,7 @@ public abstract class ConstitutiveModel {
 			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_JuVDEquivStrain");
 			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
-			EquivalentStrain eqvs = EquivalentStrain.createInstanceEquivStrain(JuVDEquivStrain.class.getSimpleName());
+			EquivalentStrain eqvs = EquivalentStrain.createInstance(JuVDEquivStrain.class.getSimpleName());
 			filter.setEquivalentStrain(eqvs);
 		}
 		if ((constModel).equals("SLFMM_LeukartRamm_LemaitreVDEquivStrain")) {
@@ -634,7 +634,7 @@ public abstract class ConstitutiveModel {
 			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_LemaitreVDEquivStrain");
 			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
-			EquivalentStrain eqvs = EquivalentStrain.createInstanceEquivStrain(LemaitreVDEquivStrain.class.getSimpleName());
+			EquivalentStrain eqvs = EquivalentStrain.createInstance(LemaitreVDEquivStrain.class.getSimpleName());
 			filter.setEquivalentStrain(eqvs);
 		}
 		if ((constModel).equals("SLFMM_LeukartRamm_MazarsVDEquivStrain")) {
@@ -642,7 +642,7 @@ public abstract class ConstitutiveModel {
 			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_MazarsVDEquivStrain");
 			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
-			EquivalentStrain eqvs = EquivalentStrain.createInstanceEquivStrain(MazarsVDEquivStrain.class.getSimpleName());
+			EquivalentStrain eqvs = EquivalentStrain.createInstance(MazarsVDEquivStrain.class.getSimpleName());
 			filter.setEquivalentStrain(eqvs);
 		}
 		if ((constModel).equals("SLFMM_LeukartRamm_SimoJuVDEquivStrain")) {
@@ -650,7 +650,7 @@ public abstract class ConstitutiveModel {
 			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_SimoJuVDEquivStrain");
 			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
-			EquivalentStrain eqvs = EquivalentStrain.createInstanceEquivStrain(SimoJuVDEquivStrain.class.getSimpleName());
+			EquivalentStrain eqvs = EquivalentStrain.createInstance(SimoJuVDEquivStrain.class.getSimpleName());
 			filter.setEquivalentStrain(eqvs);
 		}
 		if ((constModel).equals("SLFMM_LeukartRamm_ThermodynamicVDEquivStrain")) {
@@ -658,7 +658,7 @@ public abstract class ConstitutiveModel {
 			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_ThermodynamicVDEquivStrain");
 			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
-			EquivalentStrain eqvs = EquivalentStrain.createInstanceEquivStrain(ThermodynamicVDEquivStrain.class.getSimpleName());
+			EquivalentStrain eqvs = EquivalentStrain.createInstance(ThermodynamicVDEquivStrain.class.getSimpleName());
 			filter.setEquivalentStrain(eqvs);
 		}
 		if ((constModel).equals("SLFMM_LeukartRamm_VreeVDEquivStrain")) {
@@ -666,7 +666,7 @@ public abstract class ConstitutiveModel {
 			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_VreeVDEquivStrain");
 			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
-			EquivalentStrain eqvs = EquivalentStrain.createInstanceEquivStrain(VreeVDEquivStrain.class.getSimpleName());
+			EquivalentStrain eqvs = EquivalentStrain.createInstance(VreeVDEquivStrain.class.getSimpleName());
 			filter.setEquivalentStrain(eqvs);
 		}
 		return cm;

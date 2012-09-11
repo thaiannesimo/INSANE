@@ -194,6 +194,7 @@ public class SaveFileGeoCommand implements Command {
 				serialStream.flush();
 				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + dataStructure.getId());
 				JOptionPane.showMessageDialog(parent, bundle.getString("cmdSaveSavedFile"), "Info", 2);
+				stream.close();
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
@@ -211,6 +212,7 @@ public class SaveFileGeoCommand implements Command {
 				serialStream.flush();
 				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + dataStructure.getId());
 				JOptionPane.showMessageDialog(parent, bundle.getString("cmdSaveSavedFile"), "Info", 2);
+				stream.close();
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);

@@ -70,6 +70,7 @@ import br.ufmg.dees.insane.xyzPlotJOGL.view.XYZPlotViewStateJOGL;
 
 /**
  * A dialog used to create and show sequences in a graphic.
+ * 
  * @author Samuel Penna, Roque Pitangueira
  */
 public class AddGraphicDialog extends JDialog {
@@ -80,19 +81,19 @@ public class AddGraphicDialog extends JDialog {
 	private GeneralInternalInterfacePostpJOGL intFrame;
 	private XYZPlotViewStateJOGL xyPlotViewState;
 	private PostpModel postpModel;
-	private JList createdSequencesList;
+	private JList<String> createdSequencesList;
 	private JTextField nodeLabelField;
 	private JTextField sequenceTitleField;
-	private JComboBox xAxisValuesCombo;
-	private JComboBox yAxisValuesCombo;
+	private JComboBox<String> xAxisValuesCombo;
+	private JComboBox<String> yAxisValuesCombo;
 	private JButton newButton;
 	private JButton addButton;
 	private JButton deleteSequenceButton;
 	private JButton modifySequenceButton;
 	private JButton viewSequenceButton;
 	private JButton clearSelectionButton;
-	private JComboBox initialStepField;
-	private JComboBox finalStepField;
+	private JComboBox<String> initialStepField;
+	private JComboBox<String> finalStepField;
 	private JButton okButton;
 	private JButton cancelButton;
 	private JCheckBox onNodes;
@@ -109,8 +110,10 @@ public class AddGraphicDialog extends JDialog {
 	private int ini;
 	private int fin;
 	private final String[] stepLabels;
+
 	/**
 	 * The constructor of this class.
+	 * 
 	 * @param parent The parent interface.
 	 * @param vs The view state.
 	 */
@@ -128,6 +131,7 @@ public class AddGraphicDialog extends JDialog {
 	/**
 	 * Initializes the dialog.
 	 */
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public void init() {
 		this.setTitle(bundle.getString("dlgAddGraphicTitle") + " - " + this.intFrame.getPostpModel().getLabel());
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
@@ -149,7 +153,7 @@ public class AddGraphicDialog extends JDialog {
 		nodeLabelField.setEnabled(false);
 		createPane.add(nodeLabelField);
 
-		xAxisValuesCombo = new JComboBox(keysValues);
+		xAxisValuesCombo = new JComboBox<String>(keysValues);
 		createPane.add(new JLabel(bundle.getString("dlgXAxisValue")));
 		xAxisValuesCombo.setMaximumSize(new Dimension(150, 25));
 		xAxisValuesCombo.setPreferredSize(new Dimension(150, 25));
@@ -158,7 +162,7 @@ public class AddGraphicDialog extends JDialog {
 		xAxisValuesCombo.setEnabled(false);
 		createPane.add(xAxisValuesCombo);
 
-		yAxisValuesCombo = new JComboBox(keysValues);
+		yAxisValuesCombo = new JComboBox<String>(keysValues);
 		createPane.add(new JLabel(bundle.getString("dlgYAxisValue")));
 		yAxisValuesCombo.setMaximumSize(new Dimension(150, 25));
 		yAxisValuesCombo.setPreferredSize(new Dimension(150, 25));
@@ -219,7 +223,7 @@ public class AddGraphicDialog extends JDialog {
 		createdSequencesPane.setSize(new Dimension(500, 500));
 		createdSequencesPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(bundle.getString("dlgSequencesList")), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 		createdSequencesPane.setLayout(new BoxLayout(createdSequencesPane, BoxLayout.Y_AXIS));
-		createdSequencesList = new JList();
+		createdSequencesList = new JList<String>();
 		createdSequencesList.setBackground(Color.BLACK);
 		createdSequencesList.setForeground(Color.GREEN);
 		createdSequencesList.setVisibleRowCount(5);
@@ -252,9 +256,9 @@ public class AddGraphicDialog extends JDialog {
 			sequenceTitleField.setEnabled(true);
 			createPane.setEnabled(true);
 			String text = "";
-//			for(int i=0;i<this.selection.size();i++){
+			// for(int i=0;i<this.selection.size();i++){
 			text += this.selection.get(0).getId();
-//			}
+			// }
 			nodeLabelField.setText(text);
 		}
 
@@ -289,6 +293,7 @@ public class AddGraphicDialog extends JDialog {
 
 		modifySequenceButton.addActionListener(new ActionListener() {
 
+			@SuppressWarnings("deprecation")
 			public void actionPerformed(ActionEvent event) {
 				if (createdSequencesList.getSelectedValues().length == 1) {
 					ISequence seq = getSequence((String) createdSequencesList.getSelectedValues()[0]);
@@ -309,7 +314,7 @@ public class AddGraphicDialog extends JDialog {
 		});
 
 		deleteSequenceButton.addActionListener(new ActionListener() {
-
+			@SuppressWarnings("deprecation")
 			public void actionPerformed(ActionEvent event) {
 				for (int i = 0; i < createdSequencesList.getSelectedValues().length; i++) {
 					removeSequence((String) createdSequencesList.getSelectedValues()[i]);
@@ -319,7 +324,7 @@ public class AddGraphicDialog extends JDialog {
 		});
 
 		viewSequenceButton.addActionListener(new ActionListener() {
-
+			@SuppressWarnings("deprecation")
 			public void actionPerformed(ActionEvent event) {
 				viewGraphic(createdSequencesList.getSelectedValues());
 			}
@@ -334,7 +339,7 @@ public class AddGraphicDialog extends JDialog {
 
 		JLabel iniStep = new JLabel(bundle.getString("dlgStep") + " i");
 
-		initialStepField = new JComboBox();
+		initialStepField = new JComboBox<String>();
 		initialStepField.setEditable(false);
 		initialStepField.setBackground(Color.WHITE);
 		initialStepField.setAutoscrolls(true);
@@ -343,7 +348,7 @@ public class AddGraphicDialog extends JDialog {
 
 		JLabel finStep = new JLabel(bundle.getString("dlgStep") + " j");
 
-		finalStepField = new JComboBox();
+		finalStepField = new JComboBox<String>();
 		finalStepField.setEditable(false);
 		finalStepField.setBackground(Color.WHITE);
 		finalStepField.setAutoscrolls(true);
@@ -351,7 +356,6 @@ public class AddGraphicDialog extends JDialog {
 		finalStepField.setSelectedIndex(this.stepLabels.length - 1);
 
 		okButton.addActionListener(new ActionListener() {
-
 			public void actionPerformed(ActionEvent event) {
 				nodeLabelField.setText("");
 				close();
@@ -359,15 +363,14 @@ public class AddGraphicDialog extends JDialog {
 		});
 
 		cancelButton.addActionListener(new ActionListener() {
-
 			public void actionPerformed(ActionEvent event) {
 				close();
 			}
 		});
 
-		// 
+		//
 		// Adding components in the contentPane
-		// 
+		//
 		contentPane.setLayout(null);
 		addComponent(contentPane, createPane, 5, 5, 310, 175);
 		addComponent(contentPane, newButton, 25, 185, 80, 25);
@@ -390,10 +393,10 @@ public class AddGraphicDialog extends JDialog {
 		this.setLocationRelativeTo(this.intFrame.getOwner());
 		this.setResizable(false);
 		this.setAlwaysOnTop(true);
-//		this.setVisible(true);
+		// this.setVisible(true);
 
 	}
-	
+
 	/**
 	 * Err message.
 	 */
@@ -403,6 +406,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * Add Component Without a Layout Manager (Absolute Positioning).
+	 * 
 	 * @param container The frame container.
 	 * @param c The componente to be added.
 	 * @param x The x positon.
@@ -414,9 +418,10 @@ public class AddGraphicDialog extends JDialog {
 		c.setBounds(x, y, width, height);
 		container.add(c);
 	}
-	
+
 	/**
 	 * The method creates a new sequence.
+	 * 
 	 * @return true or false.
 	 */
 	@SuppressWarnings("unchecked")
@@ -446,7 +451,7 @@ public class AddGraphicDialog extends JDialog {
 					// Check if pointModel contains the respective value
 					if (pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
 						if ((pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-							double n = (Double)(pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
+							double n = (Double) (pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
 							seqPoint.setX(n);
 						} else {
 							seqPoint.setX(0.0);
@@ -454,7 +459,7 @@ public class AddGraphicDialog extends JDialog {
 					}
 					if (pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
 						if ((pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-							double n = (Double)(pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem())) ;
+							double n = (Double) (pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
 							seqPoint.setY(n);
 						} else {
 							seqPoint.setY(0.0);
@@ -490,7 +495,7 @@ public class AddGraphicDialog extends JDialog {
 						if (v.getId().equals(nid)) {
 							pointModel = v;
 							IPoint3d seqPoint = new IPoint3d();
-							
+
 							// Check if pointModel contains the respective value
 							if (pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
 								if ((pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
@@ -524,54 +529,74 @@ public class AddGraphicDialog extends JDialog {
 								}
 							}
 							pointList.add(seqPoint);
-							
+
 						}
 					}
-					
+
 				}
-				
-//				
-//				Vertex v = step.getVertex(nodeLabelField.getText(), step.getVertices());
-//				if (v != null) {
-//					pointModel = v;
-//					IPoint3d seqPoint = new IPoint3d();
-//
-//					// Check if pointModel contains the respective value
-//					if (pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
-//						if ((pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-//							seqPoint.setX((Double) pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
-//						} else {
-//							seqPoint.setX(0.0);
-//						}
-//					}
-//					if (pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
-//						if ((pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-//							seqPoint.setY((Double) pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
-//						} else {
-//							seqPoint.setY(0.0);
-//						}
-//					}
-//
-//					if (step.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
-//
-//						if ((step.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-//							seqPoint.setX((Double) step.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
-//						} else {
-//							seqPoint.setX(0.0);
-//						}
-//					}
-//					if (step.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
-//
-//						if ((step.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-//							seqPoint.setY((Double) step.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
-//						} else {
-//							seqPoint.setY(0.0);
-//						}
-//					}
-//					pointList.add(seqPoint);
-//				}
-				
-				
+
+				//
+				// Vertex v = step.getVertex(nodeLabelField.getText(),
+				// step.getVertices());
+				// if (v != null) {
+				// pointModel = v;
+				// IPoint3d seqPoint = new IPoint3d();
+				//
+				// // Check if pointModel contains the respective value
+				// if
+				// (pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem()))
+				// {
+				// if ((pointModel.getValue((String)
+				// this.xAxisValuesCombo.getSelectedItem())) instanceof Double)
+				// {
+				// seqPoint.setX((Double) pointModel.getValue((String)
+				// this.xAxisValuesCombo.getSelectedItem()));
+				// } else {
+				// seqPoint.setX(0.0);
+				// }
+				// }
+				// if
+				// (pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem()))
+				// {
+				// if ((pointModel.getValue((String)
+				// this.yAxisValuesCombo.getSelectedItem())) instanceof Double)
+				// {
+				// seqPoint.setY((Double) pointModel.getValue((String)
+				// this.yAxisValuesCombo.getSelectedItem()));
+				// } else {
+				// seqPoint.setY(0.0);
+				// }
+				// }
+				//
+				// if
+				// (step.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem()))
+				// {
+				//
+				// if ((step.getValue((String)
+				// this.xAxisValuesCombo.getSelectedItem())) instanceof Double)
+				// {
+				// seqPoint.setX((Double) step.getValue((String)
+				// this.xAxisValuesCombo.getSelectedItem()));
+				// } else {
+				// seqPoint.setX(0.0);
+				// }
+				// }
+				// if
+				// (step.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem()))
+				// {
+				//
+				// if ((step.getValue((String)
+				// this.yAxisValuesCombo.getSelectedItem())) instanceof Double)
+				// {
+				// seqPoint.setY((Double) step.getValue((String)
+				// this.yAxisValuesCombo.getSelectedItem()));
+				// } else {
+				// seqPoint.setY(0.0);
+				// }
+				// }
+				// pointList.add(seqPoint);
+				// }
+
 			}
 
 		}
@@ -609,8 +634,10 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * Show the graphics.
+	 * 
 	 * @param sequencesLabels The labels of the sequences.
 	 */
+	@SuppressWarnings("deprecation")
 	public void viewGraphic(Object[] sequencesLabels) {
 		ArrayList<ISequence> sequencesSelection = new ArrayList<ISequence>();
 
@@ -670,16 +697,15 @@ public class AddGraphicDialog extends JDialog {
 			xyPlotIntFrame.show();
 
 			this.intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
-			
-			
-//			InternalInterfaceXYPlot e = new InternalInterfaceXYPlot();
-//			e.setModel(graphicTest);
-//			e.validate();
-//			e.show();
-//
-//			this.intFrame.getOwner().addInternalFrame(e);
-			
-			//xyPlotIntFrame.getView().getDrawingAreaJOGL().recompose();
+
+			// InternalInterfaceXYPlot e = new InternalInterfaceXYPlot();
+			// e.setModel(graphicTest);
+			// e.validate();
+			// e.show();
+			//
+			// this.intFrame.getOwner().addInternalFrame(e);
+
+			// xyPlotIntFrame.getView().getDrawingAreaJOGL().recompose();
 		}
 		((IViewJOGL) this.intFrame.getView()).getControllerJOGL().getSelection().clear();
 	}
@@ -751,16 +777,18 @@ public class AddGraphicDialog extends JDialog {
 	 * Sets the sequences labels in the selection list.
 	 */
 	public void setUpSequencesLabelsList() {
-		ArrayList<String> createdSequences = new ArrayList<String>();
+		String[] createdSequences = new String[this.sequences.size()];
 		for (int i = 0; i < this.sequences.size(); i++) {
-			createdSequences.add((this.sequences.get(i)).getLabel());
+			createdSequences[i] = (this.sequences.get(i)).getLabel();
 		}
-		this.createdSequencesList.setListData(createdSequences.toArray());
-		createdSequences.clear();
+		this.createdSequencesList.setListData(createdSequences);
+		createdSequences = new String[0];
 	}
 
 	/**
-	 * The method find the max and minimum to x and y coordinates of the draw's points.
+	 * The method find the max and minimum to x and y coordinates of the draw's
+	 * points.
+	 * 
 	 * @return limits the draw's limits
 	 * @param pointsList The list of points.
 	 */
@@ -827,6 +855,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * Return a sequence with an specified label.
+	 * 
 	 * @param seqLabel The label of the sequence.
 	 * @return The specified sequence.
 	 */
@@ -843,6 +872,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * The method returns the postpModel.
+	 * 
 	 * @return the postpModel
 	 */
 	public PostpModel getPostpModel() {
@@ -851,6 +881,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * Set PostpModel to postpModel.
+	 * 
 	 * @param postpModel the postpModel to set
 	 */
 	public void setPostpModel(PostpModel postpModel) {
@@ -859,6 +890,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * The method returns the keysValues.
+	 * 
 	 * @return the keysValues
 	 */
 	public String[] getKeysValues() {
@@ -867,6 +899,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * Set String[] to keysValues.
+	 * 
 	 * @param keysValues the keysValues to set
 	 */
 	public void setKeysValues(String[] keysValues) {
@@ -875,6 +908,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * The method returns the keysValuesDG.
+	 * 
 	 * @return the keysValuesDG
 	 */
 	public String[] getKeysValuesDG() {
@@ -883,6 +917,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * Set String[] to keysValuesDG.
+	 * 
 	 * @param keysValuesDG the keysValuesDG to set
 	 */
 	public void setKeysValuesDG(String[] keysValuesDG) {
@@ -891,6 +926,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * The method returns the xAxis.
+	 * 
 	 * @return the xAxis
 	 */
 	public Axis getXAxis() {
@@ -899,6 +935,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * Set Axis to axis.
+	 * 
 	 * @param axis the xAxis to set
 	 */
 	public void setXAxis(Axis axis) {
@@ -907,6 +944,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * The method returns the yAxis.
+	 * 
 	 * @return the yAxis
 	 */
 	public Axis getYAxis() {
@@ -915,6 +953,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * Set Axis to axis.
+	 * 
 	 * @param axis the yAxis to set
 	 */
 	public void setYAxis(Axis axis) {
@@ -923,6 +962,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * The method returns the intFrame.
+	 * 
 	 * @return the intFrame
 	 */
 	public GeneralInternalInterfacePostpJOGL getIntFrame() {
@@ -931,6 +971,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * The method returns the xyPlotViewState.
+	 * 
 	 * @return the xyPlotViewState
 	 */
 	public XYZPlotViewStateJOGL getXYZPlotViewState() {
@@ -939,6 +980,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * The method returns the selection.
+	 * 
 	 * @return the selection
 	 */
 	public ArrayList<Vertex> getSelection() {
@@ -947,6 +989,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * Set ArrayList to selection.
+	 * 
 	 * @param selection the selection to set
 	 */
 	public void setSelection(ArrayList<Vertex> selection) {
@@ -955,6 +998,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * The method returns the sequences.
+	 * 
 	 * @return the sequences
 	 */
 	public ArrayList<ISequence> getSequences() {
@@ -963,6 +1007,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * Return the JCheckBox.
+	 * 
 	 * @return the onNodes the JCheckBox.
 	 */
 	public JCheckBox getOnNodes() {
@@ -971,6 +1016,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * Set the JCheckBox to onNodes.
+	 * 
 	 * @param onNodes the onNodes to set
 	 */
 	public void setOnNodes(JCheckBox onNodes) {
@@ -979,6 +1025,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * Return the JCheckBox.
+	 * 
 	 * @return the onDegeneration the JCheckBox.
 	 */
 	public JCheckBox getOnDegeneration() {
@@ -987,6 +1034,7 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * Set the JCheckBox to onDegeneration.
+	 * 
 	 * @param onDegeneration the onDegeneration to set
 	 */
 	public void setOnDegeneration(JCheckBox onDegeneration) {
@@ -995,33 +1043,37 @@ public class AddGraphicDialog extends JDialog {
 
 	/**
 	 * Return the JComboBox.
+	 * 
 	 * @return the xAxisValuesCombo the JComboBox.
 	 */
-	public JComboBox getxAxisValuesCombo() {
+	public JComboBox<String> getxAxisValuesCombo() {
 		return xAxisValuesCombo;
 	}
 
 	/**
 	 * Set the JComboBox to xAxisValuesCombo.
+	 * 
 	 * @param xAxisValuesCombo the xAxisValuesCombo to set
 	 */
-	public void setxAxisValuesCombo(JComboBox xAxisValuesCombo) {
+	public void setxAxisValuesCombo(JComboBox<String> xAxisValuesCombo) {
 		this.xAxisValuesCombo = xAxisValuesCombo;
 	}
 
 	/**
 	 * Return the JComboBox.
+	 * 
 	 * @return the yAxisValuesCombo the JComboBox.
 	 */
-	public JComboBox getyAxisValuesCombo() {
+	public JComboBox<String> getyAxisValuesCombo() {
 		return yAxisValuesCombo;
 	}
 
 	/**
 	 * Set the JComboBox to yAxisValuesCombo.
+	 * 
 	 * @param yAxisValuesCombo the yAxisValuesCombo to set
 	 */
-	public void setyAxisValuesCombo(JComboBox yAxisValuesCombo) {
+	public void setyAxisValuesCombo(JComboBox<String> yAxisValuesCombo) {
 		this.yAxisValuesCombo = yAxisValuesCombo;
 	}
 

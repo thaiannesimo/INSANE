@@ -101,7 +101,7 @@ public class SaveFileAsDiscreteCommand implements Command {
 						}
 						// Checks if the file exists
 						if (fileChooser.getSelectedFile().exists()) {
-							if ( ((InternalInterfaceDiscreteCrossSection) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
+							if (((InternalInterfaceDiscreteCrossSection) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
 								validFile = true;
 							} else {
 								int value = 10;
@@ -142,6 +142,7 @@ public class SaveFileAsDiscreteCommand implements Command {
 				stream.writeObject(file);
 				serialStream.flush();
 				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " +  ((InternalInterfaceDiscreteCrossSection) this.parent).getModelName());
+				stream.close();
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);

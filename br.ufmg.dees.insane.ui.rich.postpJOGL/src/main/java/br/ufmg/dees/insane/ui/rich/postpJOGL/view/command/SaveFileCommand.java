@@ -180,6 +180,7 @@ public class SaveFileCommand implements Command {
 				stream.writeObject(((GeneralInternalInterfacePostpJOGL) this.parent).getPostpModel());
 				serialStream.flush();
 				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((GeneralInternalInterfacePostpJOGL) this.parent).getName());
+				stream.close();
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
@@ -191,6 +192,7 @@ public class SaveFileCommand implements Command {
 				stream.writeObject(((InternalInterfaceXYZPlotJOGL) this.parent).getModel());
 				serialStream.flush();
 				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - ");
+				stream.close();
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);

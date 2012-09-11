@@ -62,6 +62,7 @@ public class OpenCrossSectionCommand implements Command {
 	/**
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
 	 * @param parent The JFrame parent.
+	 * @param dlg dialog.
 	 */
 	public OpenCrossSectionCommand(InsaneInterface parent, Dialog dlg) {
 		this.owner = parent;

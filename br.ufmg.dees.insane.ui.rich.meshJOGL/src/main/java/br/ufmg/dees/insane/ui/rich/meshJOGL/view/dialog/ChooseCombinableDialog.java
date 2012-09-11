@@ -72,7 +72,7 @@ public class ChooseCombinableDialog extends JDialog {
 	private ResourceBundle bundle3;
 	
 	//lists
-	private JList combinablesList;
+	private JList<String> combinablesList;
 	
 	//scrollPanes
 	private JScrollPane combinablesListScrollPane;
@@ -138,7 +138,7 @@ public class ChooseCombinableDialog extends JDialog {
 		getContentPane().add(combinablesPanel);
 		
 		//combinablesList
-		combinablesList = new JList(combinablesLabelList);
+		combinablesList = new JList<String>(combinablesLabelList);
 		combinablesList.setBackground(new Color(0, 0, 0));
 		combinablesList.setForeground(new Color(0, 255, 0));
 		combinablesListScrollPane = new JScrollPane();
@@ -283,7 +283,7 @@ public class ChooseCombinableDialog extends JDialog {
  * A class to specialize an abstract list.
  * @author Samuel Silva Penna
  */
-class InnerListModel extends AbstractListModel {
+class InnerListModel extends AbstractListModel<String> {
 
 	private static final long serialVersionUID = 0L;
 
@@ -363,7 +363,7 @@ class InnerListModel extends AbstractListModel {
 	 * @param index index.
 	 * @return length.
 	 */
-	public Object getElementAt(int index) {
+	public String getElementAt(int index) {
 		return strings[index];
 	}
 

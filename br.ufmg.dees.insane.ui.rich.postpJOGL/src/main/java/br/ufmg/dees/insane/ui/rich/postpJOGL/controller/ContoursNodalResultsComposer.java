@@ -53,11 +53,12 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * The class compose the contours nodal results.
+ * 
  * @author Samuel Silva Penna
  * @since December 2008
  */
 public class ContoursNodalResultsComposer implements Composable {
-	
+
 	public static final String CONTOURS_NODAL_RESULTS = "CONTOURS_NODAL_RESULTS";
 	private HalfEdgeDataStructure modelFemMesh;
 	private IViewJOGL view;
@@ -79,6 +80,7 @@ public class ContoursNodalResultsComposer implements Composable {
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param view The view.
 	 * @param modelFemMesh The model mesh.
 	 */
@@ -96,20 +98,20 @@ public class ContoursNodalResultsComposer implements Composable {
 		// drawing the nodal plot contours
 		if (this.nodalsPlotContoursState.isContourOnOff() && !this.view.getViewStateJOGL().isInAction()) {
 			this.key = this.nodalsPlotContoursState.getKeyValue();
-//			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
+			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
 				contoursNodalResultsCompose();
-//			} else {
-//				contoursNodalResultsComposeSelection();
-//			}
+			} else {
+				contoursNodalResultsComposeSelection();
+			}
 		}
 		// drawing the nodal plot contours on deformed shape
 		if (this.nodalsPlotContoursState.isContourMeshStateOnOff() && !this.view.getViewStateJOGL().isInAction()) {
 			this.key = this.nodalsPlotContoursState.getKeyValue();
-//			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
+			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
 				contoursNodalResultsOnMeshStateCompose();
-//			} else {
-//				contoursNodalResultsOnMeshStateComposeSelection();
-//			}
+			} else {
+				contoursNodalResultsOnMeshStateComposeSelection();
+			}
 		}
 	}
 
@@ -178,20 +180,22 @@ public class ContoursNodalResultsComposer implements Composable {
 				isLine = true;
 			} else if (aux.trim().equals("HeatTransfer_1D")) {
 				isLine = true;
-			} else if (aux1.trim().equals("L3type2")&& aux.trim().equals("BemPlaneStrain")) {
+			} else if (aux1.trim().equals("L3type2") && aux.trim().equals("BemPlaneStrain")) {
 				isLine = true;
-			} else if (aux1.trim().equals("L2")&& aux.trim().equals("BemPlaneStrain")) {
+			} else if (aux1.trim().equals("L2") && aux.trim().equals("BemPlaneStrain")) {
 				isLine = true;
-			} else if (aux1.trim().equals("L3type2")&& aux.trim().equals("BemPlaneStress")) {
+			} else if (aux1.trim().equals("L3type2") && aux.trim().equals("BemPlaneStress")) {
 				isLine = true;
-			} else if (aux1.trim().equals("L2")&& aux.trim().equals("BemPlaneStress")) {
+			} else if (aux1.trim().equals("L2") && aux.trim().equals("BemPlaneStress")) {
 				isLine = true;
-			} 
-//			else if (aux1.trim().equals("Q4")&& aux.trim().equals("BemSolid")) {
-//				isLine = true;
-//			} else if (aux1.trim().equals("Q8type2")&& aux.trim().equals("BemSolid")) {
-//				isLine = true;
-//			} 
+			}
+			// else if (aux1.trim().equals("Q4")&&
+			// aux.trim().equals("BemSolid")) {
+			// isLine = true;
+			// } else if (aux1.trim().equals("Q8type2")&&
+			// aux.trim().equals("BemSolid")) {
+			// isLine = true;
+			// }
 
 			if (!postpViewState.getFaceVisualizable().getInvisibleList().contains(t)) {
 				Loop loop = t.getLoopList().get(0);
@@ -229,7 +233,7 @@ public class ContoursNodalResultsComposer implements Composable {
 		}
 		((PostpJOGLController) this.view.getControllerJOGL()).setResLimits(resLimits);
 	}
-	
+
 	/**
 	 * The method compose the nodal results contours.
 	 */
@@ -284,7 +288,7 @@ public class ContoursNodalResultsComposer implements Composable {
 				isLine = true;
 			} else if (aux.trim().equals("HeatTransfer_1D")) {
 				isLine = true;
-			} 
+			}
 
 			Loop loop = t.getLoopList().get(0);
 			ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
@@ -547,7 +551,7 @@ public class ContoursNodalResultsComposer implements Composable {
 
 				// This "for" is in regressive way
 				// Bidimensional faces
-				
+
 				for (int j = (contoursList.size() - 2); j > 0; j--) {
 					Contour contour = contoursList.get(j - 1);
 					if (!contour.isLine()) {
@@ -579,9 +583,9 @@ public class ContoursNodalResultsComposer implements Composable {
 					if (contour.isLine()) {
 						Color color = (this.scaleColorsState.getColorsPalette().get(j - 1));
 						gl.glLineWidth(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getRangeWidth());
-						gl.glEnable(GL.GL_LINE_SMOOTH);  
+						gl.glEnable(GL.GL_LINE_SMOOTH);
 						gl.glBegin(GL.GL_LINES);
-						gl.glEnable(GL.GL_LINE_WIDTH); 
+						gl.glEnable(GL.GL_LINE_WIDTH);
 						float[] colorsB = new float[3];
 						color.getRGBColorComponents(colorsB);
 						gl.glColor3f(colorsB[0], colorsB[1], colorsB[2]);
@@ -591,12 +595,12 @@ public class ContoursNodalResultsComposer implements Composable {
 							IPoint3d p = contour.getContoursVertices().get(i);
 							gl.glVertex3d(p.getX(), p.getY(), p.getZ());
 						}
-						gl.glDisable(GL.GL_LINE_WIDTH); 
+						gl.glDisable(GL.GL_LINE_WIDTH);
 						gl.glEnd();
-						gl.glDisable(GL.GL_LINE_SMOOTH);  
+						gl.glDisable(GL.GL_LINE_SMOOTH);
 						gl.glFlush();
 					}
-				}				
+				}
 			}
 		} else if (this.nodalsPlotContoursState.isContourMeshStateOnOff() && !this.postpViewState.isInAction()) {
 			for (int k = 0; k < this.contoursOnMeshState.size(); k++) {
@@ -660,6 +664,7 @@ public class ContoursNodalResultsComposer implements Composable {
 
 	/**
 	 * The method return the max node value.
+	 * 
 	 * @return The max node Value.
 	 */
 	private double findMaxNodeValue() {
@@ -698,6 +703,7 @@ public class ContoursNodalResultsComposer implements Composable {
 
 	/**
 	 * The method return the min node value.
+	 * 
 	 * @return The min node Value.
 	 */
 	private double findMinNodeValue() {
@@ -709,7 +715,7 @@ public class ContoursNodalResultsComposer implements Composable {
 				break;
 			}
 		}
-		
+
 		if (v == null) {
 			v = this.modelFemMesh.getVertices().get(0);
 		}
@@ -718,7 +724,7 @@ public class ContoursNodalResultsComposer implements Composable {
 		} else {
 			vMin = 0.0;
 		}
-		
+
 		for (int i = 0; i < this.modelFemMesh.getVertices().size(); i++) {
 			double aux = 0.0;
 			v = this.modelFemMesh.getVertices().get(i);
@@ -736,6 +742,7 @@ public class ContoursNodalResultsComposer implements Composable {
 
 	/**
 	 * The method return the max node value.
+	 * 
 	 * @return The max node Value.
 	 */
 	private double findMaxNodeValueGlobal() {
@@ -765,6 +772,7 @@ public class ContoursNodalResultsComposer implements Composable {
 
 	/**
 	 * The method return the min node value.
+	 * 
 	 * @return The min node Value.
 	 */
 	private double findMinNodeValueGlobal() {
@@ -794,6 +802,7 @@ public class ContoursNodalResultsComposer implements Composable {
 
 	/**
 	 * The method return the max node value.
+	 * 
 	 * @return The max node Value.
 	 */
 	private double findMaxNodeValueSelection() {
@@ -817,6 +826,7 @@ public class ContoursNodalResultsComposer implements Composable {
 
 	/**
 	 * The method return the min node value.
+	 * 
 	 * @return The min node Value.
 	 */
 	private double findMinNodeValueSelection() {
@@ -840,6 +850,7 @@ public class ContoursNodalResultsComposer implements Composable {
 
 	/**
 	 * The method return the max node value.
+	 * 
 	 * @return The max node Value.
 	 */
 	private double findMaxNodeValueGlobalSelection() {
@@ -872,6 +883,7 @@ public class ContoursNodalResultsComposer implements Composable {
 
 	/**
 	 * The method return the min node value.
+	 * 
 	 * @return The min node Value.
 	 */
 	private double findMinNodeValueGlobalSelection() {

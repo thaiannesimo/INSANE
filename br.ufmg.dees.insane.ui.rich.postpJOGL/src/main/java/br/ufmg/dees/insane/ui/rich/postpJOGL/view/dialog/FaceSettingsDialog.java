@@ -36,6 +36,7 @@ import java.awt.event.ActionListener;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JColorChooser;
@@ -74,10 +75,10 @@ public class FaceSettingsDialog extends JDialog {
 	private JCheckBox labelOffCheckBox;
 	private JCheckBox modifyAllCheckBox;
 	private JCheckBox modifySelectedCheckBox;
-	private JComboBox fontComboBox;
-	private JComboBox fontSizeComboBox;
-	private JComboBox fillTypeFaceComboBox;
-	private JComboBox fillTypeStateFaceComboBox;
+	private JComboBox<String> fontComboBox;
+	private JComboBox<String> fontSizeComboBox;
+	private JComboBox<String> fillTypeFaceComboBox;
+	private JComboBox<String> fillTypeStateFaceComboBox;
 	private JLabel jLabel1;
 	private JLabel jLabel2;
 	private JLabel jLabel3;
@@ -130,6 +131,7 @@ public class FaceSettingsDialog extends JDialog {
 	/**
 	 * This method is called from within the constructor to initialize the form.
 	 */
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	private void initComponents() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
@@ -147,8 +149,8 @@ public class FaceSettingsDialog extends JDialog {
 		labelPanel = new JPanel();
 		jLabel1 = new JLabel();
 		jLabel2 = new JLabel();
-		fontComboBox = new JComboBox();
-		fontSizeComboBox = new JComboBox();
+		fontComboBox = new JComboBox<String>();
+		fontSizeComboBox = new JComboBox<String>();
 		plainRadioButton = new JRadioButton();
 		italicRadioButton = new JRadioButton();
 		boldRadioButton = new JRadioButton();
@@ -159,7 +161,7 @@ public class FaceSettingsDialog extends JDialog {
 		jLabel9 = new JLabel();
 		faceSettingsPanel = new JPanel();
 		jLabel3 = new JLabel();
-		fillTypeFaceComboBox = new JComboBox();
+		fillTypeFaceComboBox = new JComboBox<String>();
 		jLabel4 = new JLabel();
 		jLabel5 = new JLabel();
 		intensityFillFaceTextField = new JTextField();
@@ -167,7 +169,7 @@ public class FaceSettingsDialog extends JDialog {
 		faceColorTextField = new JTextField();
 		stateFacePanel = new JPanel();
 		jLabel6 = new JLabel();
-		fillTypeStateFaceComboBox = new JComboBox();
+		fillTypeStateFaceComboBox = new JComboBox<String>();
 		jLabel7 = new JLabel();
 		jLabel8 = new JLabel();
 		intensityFillStateFaceTextField = new JTextField();
@@ -190,7 +192,7 @@ public class FaceSettingsDialog extends JDialog {
 		labelPanel.add(jLabel1);
 		jLabel1.setBounds(10, 20, 35, 25);
 
-		fontComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Arial", "Monospaced", "SansSerif", "Time" }));
+		fontComboBox.setModel(new DefaultComboBoxModel(new String[] { "Arial", "Monospaced", "SansSerif", "Time" }));
 		fontComboBox.setSelectedItem(this.state.getFaceVisualizable().getLabelFontType());
 		fontComboBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		labelPanel.add(fontComboBox);
@@ -201,7 +203,7 @@ public class FaceSettingsDialog extends JDialog {
 		labelPanel.add(jLabel2);
 		jLabel2.setBounds(220, 20, 50, 25);
 
-		fontSizeComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "2", "4", "6", "8", "10", "12", "16", "18" }));
+		fontSizeComboBox.setModel(new DefaultComboBoxModel(new String[] { "2", "4", "6", "8", "10", "12", "16", "18" }));
 		fontSizeComboBox.setSelectedItem(this.state.getFaceVisualizable().getLabelSize() + "");
 		fontSizeComboBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		fontSizeComboBox.setEditable(true);

@@ -35,7 +35,6 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import java.util.ResourceBundle;
 
 import javax.swing.AbstractListModel;
 import javax.swing.BorderFactory;
@@ -61,13 +60,13 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.PostpViewStateJOGL;
 
 /**
  * A dialog to select diagrams to show.
+ * 
  * @author Samuel Silva Penna
  */
 public class DiagramSelectionDialog extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 
-	private ResourceBundle bundle;
 	// Variables declaration - do not modify
 	private JButton copyButton;
 	private JButton removeButton;
@@ -77,8 +76,8 @@ public class DiagramSelectionDialog extends JDialog {
 	private JButton okButton;
 	private JButton resetButton;
 	private JButton replaceButton;
-	private JList valuesList;
-	private JList selectedValuesList;
+	private JList<String> valuesList;
+	private JList<String> selectedValuesList;
 	private JPanel mainPanel;
 	private JPanel valuesPanel;
 	private JPanel selectedValueListPanel;
@@ -92,16 +91,17 @@ public class DiagramSelectionDialog extends JDialog {
 	// End of variables declaration
 	private PostpViewStateJOGL state;
 	private PostpModel postpModel;
-	//private StepPostp stepPostp;
+	// private StepPostp stepPostp;
 	private GeneralInternalInterfacePostpJOGL intFrame;
 	private String[] keysList;
 	private int pixelSize;
 	private InnerListModel listModel = new InnerListModel();
-	
+
 	private HalfEdgeDataStructure model;
-	
+
 	/**
 	 * The constructor of this class.
+	 * 
 	 * @param parent The parent interface.
 	 * @param keys The keys.
 	 */
@@ -109,7 +109,7 @@ public class DiagramSelectionDialog extends JDialog {
 		this.intFrame = parent;
 		this.postpModel = this.intFrame.getPostpModel();
 		this.model = ((GeneralInternalInterfacePostpJOGL) this.intFrame).getModel();
-		
+
 		this.setTitle("Contours Range");
 		this.keysList = new String[keys.length + 1];
 		for (int i = 0; i < this.keysList.length - 1; i++) {
@@ -118,11 +118,14 @@ public class DiagramSelectionDialog extends JDialog {
 		this.keysList[keysList.length - 1] = "";
 		this.intFrame = parent;
 		this.state = (PostpViewStateJOGL) ((IViewJOGL) parent.getView()).getViewStateJOGL();
-		// this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
+		// this.bundle =
+		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
 		// parent.getOwner().getLocale());
-		//initComponents();
-		//setUp();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getOwner().getLocale());
+		// initComponents();
+		// setUp();
+		// this.bundle =
+		// ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp",
+		// parent.getOwner().getLocale());
 		new Thread(new Runnable() {
 			public void run() {
 				initComponents();
@@ -133,6 +136,7 @@ public class DiagramSelectionDialog extends JDialog {
 
 	/**
 	 * The constructor of this class.
+	 * 
 	 * @param parent parent.
 	 * @param modal boolean.
 	 */
@@ -153,7 +157,7 @@ public class DiagramSelectionDialog extends JDialog {
 		mainPanel = new JPanel();
 		selectedValueListPanel = new JPanel();
 		selectedValuesListScrollPane = new JScrollPane();
-		selectedValuesList = new JList();
+		selectedValuesList = new JList<String>();
 		copyButton = new JButton();
 		removeButton = new JButton();
 		viewButton = new JButton();
@@ -162,7 +166,7 @@ public class DiagramSelectionDialog extends JDialog {
 		okButton = new JButton();
 		valuesPanel = new JPanel();
 		valueListScrollPane = new JScrollPane();
-		valuesList = new JList();
+		valuesList = new JList<String>();
 		resetButton = new JButton();
 		replaceButton = new JButton();
 		diagramSizePanel = new JPanel();
@@ -188,7 +192,7 @@ public class DiagramSelectionDialog extends JDialog {
 		valuesPanel.setBorder(BorderFactory.createTitledBorder(""));
 		valuesPanel.setLayout(new GridLayout());
 
-		valuesList = new JList(keysList);
+		valuesList = new JList<String>(keysList);
 		valuesList.setBackground(new Color(0, 0, 0));
 		valuesList.setForeground(new Color(0, 255, 0));
 		valueListScrollPane.setViewportView(valuesList);
@@ -342,6 +346,7 @@ public class DiagramSelectionDialog extends JDialog {
 	/**
 	 * Copy the selected values of the valuesList to the selectedValuesList.
 	 */
+	@SuppressWarnings("deprecation")
 	private void copy() {
 		Object[] selectedValues = this.valuesList.getSelectedValues();
 		String[] choices = new String[selectedValues.length];
@@ -360,6 +365,7 @@ public class DiagramSelectionDialog extends JDialog {
 	/**
 	 * Replace the selected values of the valuesList to the selectedValuesList.
 	 */
+	@SuppressWarnings("deprecation")
 	private void replace() {
 		Object[] selectedValues = this.valuesList.getSelectedValues();
 		String[] choices = new String[selectedValues.length];
@@ -374,6 +380,7 @@ public class DiagramSelectionDialog extends JDialog {
 	/**
 	 * Copy the selected values of the valuesList to the selectedValuesList.
 	 */
+	@SuppressWarnings("deprecation")
 	private void remove() {
 		Object[] selectedValues = this.selectedValuesList.getSelectedValues();
 		String[] choices = new String[selectedValues.length];
@@ -403,15 +410,17 @@ public class DiagramSelectionDialog extends JDialog {
 			intFrame.validate();
 			intFrame.setPostpModel(this.postpModel);
 			intFrame.setModel(this.model);
-			//intFrame.setModel(((StepPostp) this.postpModel.getModelList().get(0)).getModel());
+			// intFrame.setModel(((StepPostp)
+			// this.postpModel.getModelList().get(0)).getModel());
 			intFrame.setTitle(postpModel.getLabel());
 			((InsaneInterface) this.intFrame.getOwner()).addInternalFrame(intFrame);
 			intFrame.toFront();
 
 			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 			DiagramVisualizable visualizable = this.state.getDiagramViewState();
-//			InfluenceLineVisualizable visualizable = this.state.getInfluenceLineViewState();
-			
+			// InfluenceLineVisualizable visualizable =
+			// this.state.getInfluenceLineViewState();
+
 			visualizable.setKeyValues(((InnerListModel) selectedValuesList.getModel()).toList(((InnerListModel) selectedValuesList.getModel()).getStrings()));
 			visualizable.setDiagramSize(pixelSize);
 			visualizable.setDiagramOnOff(true);
@@ -421,9 +430,10 @@ public class DiagramSelectionDialog extends JDialog {
 		} else {
 			this.state = (PostpViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 			DiagramVisualizable visualizable = this.state.getDiagramViewState();
-			
-//			InfluenceLineVisualizable visualizable = this.state.getInfluenceLineViewState();
-			
+
+			// InfluenceLineVisualizable visualizable =
+			// this.state.getInfluenceLineViewState();
+
 			visualizable.setKeyValues(((InnerListModel) selectedValuesList.getModel()).toList(((InnerListModel) selectedValuesList.getModel()).getStrings()));
 			visualizable.setDiagramSize(pixelSize);
 			visualizable.setDiagramOnOff(true);
@@ -452,6 +462,7 @@ public class DiagramSelectionDialog extends JDialog {
 
 	/**
 	 * The method return the state.
+	 * 
 	 * @return the state.
 	 */
 	public PostpViewStateJOGL getState() {
@@ -460,6 +471,7 @@ public class DiagramSelectionDialog extends JDialog {
 
 	/**
 	 * Set the state to state.
+	 * 
 	 * @param state the state to set
 	 */
 	public void setState(PostpViewStateJOGL state) {
@@ -468,6 +480,7 @@ public class DiagramSelectionDialog extends JDialog {
 
 	/**
 	 * The method return the postpModel.
+	 * 
 	 * @return the postpModel.
 	 */
 	public PostpModel getPostpModel() {
@@ -476,6 +489,7 @@ public class DiagramSelectionDialog extends JDialog {
 
 	/**
 	 * Set the postpModel to postpModel.
+	 * 
 	 * @param postpModel the postpModel to set
 	 */
 	public void setPostpModel(PostpModel postpModel) {
@@ -496,31 +510,31 @@ public class DiagramSelectionDialog extends JDialog {
 		this.model = model;
 	}
 
-	
-	
 	/**
 	 * The method return the stepPostp.
+	 * 
 	 * @return the stepPostp.
 	 */
-//	public StepPostp getStepPostp() {
-//		return stepPostp;
-//	}
-//
-//	/**
-//	 * Set the stepPostp to stepPostp.
-//	 * @param stepPostp the stepPostp to set
-//	 */
-//	public void setStepPostp(StepPostp stepPostp) {
-//		this.stepPostp = stepPostp;
-//	}
+	// public StepPostp getStepPostp() {
+	// return stepPostp;
+	// }
+	//
+	// /**
+	// * Set the stepPostp to stepPostp.
+	// * @param stepPostp the stepPostp to set
+	// */
+	// public void setStepPostp(StepPostp stepPostp) {
+	// this.stepPostp = stepPostp;
+	// }
 
 }
 
 /**
  * A class to specialize a abstract list.
+ * 
  * @author Samuel Silva Penna
  */
-class InnerListModel extends AbstractListModel {
+class InnerListModel extends AbstractListModel<String> {
 
 	private static final long serialVersionUID = 0L;
 
@@ -528,6 +542,7 @@ class InnerListModel extends AbstractListModel {
 
 	/**
 	 * The constructor of this class.
+	 * 
 	 * @param strings strings.
 	 */
 	public InnerListModel(String[] strings) {
@@ -600,7 +615,7 @@ class InnerListModel extends AbstractListModel {
 	 * @param index index.
 	 * @return length.
 	 */
-	public Object getElementAt(int index) {
+	public String getElementAt(int index) {
 		return strings[index];
 	}
 
@@ -613,6 +628,7 @@ class InnerListModel extends AbstractListModel {
 
 	/**
 	 * The method return the strings.
+	 * 
 	 * @return the strings.
 	 */
 	public String[] getStrings() {
@@ -621,6 +637,7 @@ class InnerListModel extends AbstractListModel {
 
 	/**
 	 * Set the strings to strings.
+	 * 
 	 * @param strings the strings to set
 	 */
 	public void setStrings(String[] strings) {

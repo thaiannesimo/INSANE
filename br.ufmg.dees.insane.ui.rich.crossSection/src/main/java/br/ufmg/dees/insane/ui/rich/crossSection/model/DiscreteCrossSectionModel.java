@@ -140,6 +140,9 @@ public class DiscreteCrossSectionModel implements Serializable {
 		this.label = label;
 	}
 	
+	/**
+	 * @return heds
+	 */
 	public HalfEdgeDataStructure getTranslatedDataStructure() {
 		this.setCentroid();
 		HalfEdgeDataStructure data = discreteDataStructure;
@@ -169,7 +172,10 @@ public class DiscreteCrossSectionModel implements Serializable {
 		return data;
 	}
 	
-	public void setCentroid(){
+	/**
+	 *  Set centroid.
+	 */
+	public void setCentroid() {
 				
 		HalfEdgeDataStructure data = this.getDiscreteDataStructure();	
 		

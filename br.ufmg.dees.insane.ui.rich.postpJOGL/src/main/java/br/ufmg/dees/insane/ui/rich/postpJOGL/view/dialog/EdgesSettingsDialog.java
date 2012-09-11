@@ -36,6 +36,7 @@ import java.awt.event.ActionListener;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JColorChooser;
@@ -72,8 +73,8 @@ public class EdgesSettingsDialog extends JDialog {
 	private JCheckBox labelOffCheckBox;
 	private JCheckBox allWindowsCheckBox;
 	private JCheckBox selectedWindowsCheckBox;
-	private JComboBox fontComboBox;
-	private JComboBox fontSizeComboBox;
+	private JComboBox<String> fontComboBox;
+	private JComboBox<String> fontSizeComboBox;
 	private JLabel jLabel1;
 	private JLabel jLabel2;
 	private JLabel jLabel4;
@@ -133,6 +134,7 @@ public class EdgesSettingsDialog extends JDialog {
 	/**
 	 * This method is called from within the constructor to initialize the form.
 	 */
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	private void initComponents() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
@@ -150,8 +152,8 @@ public class EdgesSettingsDialog extends JDialog {
 		labelSettingsPanel = new JPanel();
 		jLabel1 = new JLabel();
 		jLabel2 = new JLabel();
-		fontComboBox = new JComboBox();
-		fontSizeComboBox = new JComboBox();
+		fontComboBox = new JComboBox<String>();
+		fontSizeComboBox = new JComboBox<String>();
 		plainRadioButton = new JRadioButton();
 		italicRadioButton = new JRadioButton();
 		boldRadioButton = new JRadioButton();
@@ -194,7 +196,7 @@ public class EdgesSettingsDialog extends JDialog {
 		labelSettingsPanel.add(jLabel1);
 		jLabel1.setBounds(10, 20, 45, 20);
 
-		fontComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Arial", "Monospaced", "SansSerif", "Time" }));
+		fontComboBox.setModel(new DefaultComboBoxModel(new String[] { "Arial", "Monospaced", "SansSerif", "Time" }));
 		fontComboBox.setSelectedItem(this.state.getEdgeVisualizable().getLabelFontType());
 		fontComboBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		labelSettingsPanel.add(fontComboBox);
@@ -205,7 +207,7 @@ public class EdgesSettingsDialog extends JDialog {
 		labelSettingsPanel.add(jLabel2);
 		jLabel2.setBounds(220, 20, 50, 20);
 
-		fontSizeComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "2", "4", "6", "8", "10", "12", "16", "18" }));
+		fontSizeComboBox.setModel(new DefaultComboBoxModel(new String[] { "2", "4", "6", "8", "10", "12", "16", "18" }));
 		fontSizeComboBox.setFont(new Font("Arial", Font.PLAIN, 11));
 		fontSizeComboBox.setSelectedItem(this.state.getEdgeVisualizable().getLabelSize() + "");
 		fontSizeComboBox.setEditable(true);

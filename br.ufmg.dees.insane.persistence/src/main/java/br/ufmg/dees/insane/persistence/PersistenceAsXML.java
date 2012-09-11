@@ -3222,7 +3222,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								((UnifiedMicroplaneDegeneration) dg).setRadius(radius);
 								((UnifiedMicroplaneDegeneration) dg).setThickness(thickness);
 								for (int i = 0; i < numMicroplane; i++) {
-									ContinuousPointModel continuousPM = ContinuousPointModel.createInstanceContinuousPM(microplaneContinuousPointModel);
+									ContinuousPointModel continuousPM = ContinuousPointModel.createInstance(microplaneContinuousPointModel);
 									ConstitutiveModel constModel = ConstitutiveModel.createInstance(microplaneConstitutiveModel, this.model.getGlobalAnalysisModel().getClass().getSimpleName());
 									dg.add(new MicroplaneMaterialPoint(numMicroplane, symmetric, i, dg.getMaterial(), constModel, continuousPM));
 								}
@@ -7969,7 +7969,8 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				elm = elms.next();
 				OMElement elmElement = fac.createOMElement("Element", "http://www.dees.ufmg.br", null);
 				if (elm instanceof FrameElement) {
-					elmElement.addAttribute("class", "" + elm.getClass().getSimpleName(), null);
+					String auxShape = elm.getShape().getClass().getSimpleName();
+					elmElement.addAttribute("class", "" + elm.getClass().getSimpleName() + "." + auxShape, null);
 				} else {
 					String auxShape = elm.getShape().getClass().getSimpleName();
 					String auxElm = elm.getClass().getSimpleName();

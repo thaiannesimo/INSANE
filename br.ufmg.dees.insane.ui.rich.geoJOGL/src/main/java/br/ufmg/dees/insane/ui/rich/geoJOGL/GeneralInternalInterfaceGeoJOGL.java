@@ -142,8 +142,7 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SaveFileAsGeoCommand;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.SaveFileGeoCommand;
 
 /**
- * @author Vilela, Carlos Henrique Belem & Ferreira, Reginaldo & Pitangueira,
- *         Roque
+ * @author Carlos Henrique Belem Vilela, Samuel Silva Penna &  Roque Pitangueira
  * @since 17 out 2008
  */
 public class GeneralInternalInterfaceGeoJOGL extends InternalInterfaceGeoJOGL implements InternalFrameListener {

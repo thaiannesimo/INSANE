@@ -390,7 +390,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 	private static JTextField currentStepField = new JTextField();
 	private static CmdButton previousStepButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowLeft.gif")));
 	private static CmdButton goToStepButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GoToStep.gif")));
-	private static JComboBox setStepField = new JComboBox();
+	private static JComboBox<String> setStepField = new JComboBox<String>();
 	private static CmdButton startButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Play.gif")));
 	private static CmdButton stopButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stop.gif")));
 
@@ -987,6 +987,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 	}
 
 	/** {@inheritDoc} */
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	@Override
 	public ArrayList<JToolBar> getNorthToolBarList() {
 		// Setting tools
@@ -2139,7 +2140,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 	 * The method returns the step field.
 	 * @return the step field
 	 */
-	public static JComboBox getSetStepField() {
+	public static JComboBox<String> getSetStepField() {
 		return setStepField;
 	}
 
@@ -2147,7 +2148,7 @@ public class GeneralInternalInterfacePostpJOGL extends InternalInterfacePostpJOG
 	 * The method sets the step field.
 	 * @param setStepField the step field.
 	 */
-	public static void setSetStepField(JComboBox setStepField) {
+	public static void setSetStepField(JComboBox<String> setStepField) {
 		GeneralInternalInterfacePostpJOGL.setStepField = setStepField;
 	}
 

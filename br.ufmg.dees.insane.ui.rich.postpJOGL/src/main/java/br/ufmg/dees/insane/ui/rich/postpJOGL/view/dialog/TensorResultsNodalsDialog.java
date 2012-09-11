@@ -75,8 +75,8 @@ public class TensorResultsNodalsDialog extends JDialog {
 	private JButton resetButton;
 	private JButton viewButton;
 	private JButton closeButton;
-	private JList keyListPanel;
-	private JList tensorList;
+	private JList<String> keyListPanel;
+	private JList<String> tensorList;
 	private JPanel tensorPanel;
 	private JPanel labelPanel;
 	private JPanel tensorListPanel;
@@ -141,8 +141,8 @@ public class TensorResultsNodalsDialog extends JDialog {
 
 		keyListScrollPane = new JScrollPane();
 		tensorListScrollPane = new JScrollPane();
-		keyListPanel = new JList();
-		tensorList = new JList();
+		keyListPanel = new JList<String>();
+		tensorList = new JList<String>();
 		copyTextField1 = new JTextField();
 		copyTextField2 = new JTextField();
 		copyTextField3 = new JTextField();
@@ -568,7 +568,8 @@ public class TensorResultsNodalsDialog extends JDialog {
 	 * @param list The list.
 	 * @return The text added.
 	 */
-	private String addText(JList list) {
+	@SuppressWarnings("deprecation")
+	private String addText(JList<String> list) {
 		String text = "";
 		for (int i = 0; i < list.getSelectedValues().length; i++) {
 			text += ((String) list.getSelectedValues()[i]);

@@ -38,7 +38,6 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.dialog.TranslationDialog;
  */
 public class MoveCommand implements Command {
 
-	private static final long serialVersionUID = 1L;
 	private GeneralInternalInterfacePostpJOGL intFrame;
 
 	/**

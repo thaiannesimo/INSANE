@@ -66,9 +66,9 @@ public class ShowMaterialInformationDialog extends JDialog {
 	private ResourceBundle bundle;
 	
 	//lists
-	private JList pointsList;
-	private JList selectedPointsList;
-	private JList materialsList;
+	private JList<String> pointsList;
+	private JList<String> selectedPointsList;
+	private JList<String> materialsList;
 	
 	//scrollPanes
 	private JScrollPane pointsListScrollPane;
@@ -159,7 +159,7 @@ public class ShowMaterialInformationDialog extends JDialog {
 		getContentPane().add(points);	
 			
 		//PointsList
-		pointsList = new JList(pointsLabelList);
+		pointsList = new JList<String>(pointsLabelList);
 		pointsList.setBackground(new Color(0, 0, 0));
 		pointsList.setForeground(new Color(0, 255, 0));
 		pointsListScrollPane = new JScrollPane();
@@ -172,7 +172,7 @@ public class ShowMaterialInformationDialog extends JDialog {
 		selectedPointsPanel.setBounds(20, 20, 100, 230);
 		points.add(selectedPointsPanel);
 		
-		selectedPointsList = new JList();
+		selectedPointsList = new JList<String>();
 		selectedPointsList.setModel(listModel);
 		selectedPointsList.setBackground(new Color(0, 0, 0));
 		selectedPointsList.setForeground(new Color(255, 153, 0));
@@ -196,7 +196,7 @@ public class ShowMaterialInformationDialog extends JDialog {
 		materials.add(materialsPanel);
 		
 		//materialsList
-		materialsList = new JList(materialsLabelList);
+		materialsList = new JList<String>(materialsLabelList);
 		materialsList.setBackground(new Color(0, 0, 0));
 		materialsList.setForeground(new Color(0, 255, 0));
 		materialsListScrollPane = new JScrollPane();

@@ -358,7 +358,6 @@ public class FacesStateComposer implements Composable {
 		verticesList = this.modelFemMesh.getVerticesFace(f);
 		double x = 0;
 		double y = 0;
-		double z = 0;
 		for (int i = 0; i < verticesList.size(); i++) {
 			IMatrix m = new IMatrix(4, 4);
 			m = this.view.getViewStateJOGL().getGeoTransform().getMatrix();
@@ -370,7 +369,6 @@ public class FacesStateComposer implements Composable {
 			pt.mul(m);
 			x += pt.getElement(0, 0);
 			y += pt.getElement(0, 1);
-			z += pt.getElement(0, 2);
 		}
 		double[] d = new double[2];
 		d[0] = x / verticesList.size();

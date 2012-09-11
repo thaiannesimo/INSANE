@@ -500,7 +500,7 @@ public class BarDiagramsFromXML {
 			Iterator elementListIter = barsNode.getChildElements();
 			while (elementListIter.hasNext()) {
 				OMElement elementNode = (OMElement) elementListIter.next();
-				if (!(elementNode == null) && elementNode.getAttributeValue(new QName(null, "class")).trim().equals("FrameElement")) {
+				if (!(elementNode == null) && elementNode.getAttributeValue(new QName(null, "class")).trim().equals("FrameElement.LinearCubic1DCart")) {
 					String label = elementNode.getAttributeValue(new QName(null, "label")).trim();
 					if (bar.equals(label)) {
 						theBar = elementNode;

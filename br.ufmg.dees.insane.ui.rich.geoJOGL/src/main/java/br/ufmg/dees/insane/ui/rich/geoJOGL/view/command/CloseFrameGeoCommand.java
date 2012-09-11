@@ -34,8 +34,9 @@ import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.FramedStaticLinearInternalInterfaceGeoJOGL;
 
 /**
- * This class closes the FramedStaticLinearInternalInterfaceGeoJOGL asking if the user
- * wants to save the model before. It's unabled to undo or redo.
+ * This class closes the FramedStaticLinearInternalInterfaceGeoJOGL asking if
+ * the user wants to save the model before. It's unabled to undo or redo.
+ * 
  * @author Jale Nassrrlh
  * @since 09/03/2012
  */
@@ -44,28 +45,29 @@ public class CloseFrameGeoCommand implements Command {
 
 	/**
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
+	 * 
 	 * @param parent The JFrame parent.
 	 */
 	public CloseFrameGeoCommand(FramedStaticLinearInternalInterfaceGeoJOGL parent) {
 		this.parent = parent;
 	}
 
-	public void execute () {  
+	/** {@inheritDoc} */
+	public void execute() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
-		int result = JOptionPane.showConfirmDialog(null, bundle.getString("cmdCloseFrameGeoMessage"),
-				bundle.getString("cmdCloseFrameGeoTitle"),JOptionPane.YES_NO_CANCEL_OPTION);  
-		if (result == JOptionPane.YES_OPTION){             
-			SaveFileGeoCommand saveFile = new SaveFileGeoCommand (parent);
+		int result = JOptionPane.showConfirmDialog(null, bundle.getString("cmdCloseFrameGeoMessage"), bundle.getString("cmdCloseFrameGeoTitle"), JOptionPane.YES_NO_CANCEL_OPTION);
+		if (result == JOptionPane.YES_OPTION) {
+			SaveFileGeoCommand saveFile = new SaveFileGeoCommand(parent);
 			saveFile.execute();
-			this.parent.setVisible(false);  
-			this.parent.dispose();   
+			this.parent.setVisible(false);
+			this.parent.dispose();
 			ModelList.getModelList().remove(this.parent.getView().getControllerJOGL().getDataStructure().getId());
-		} else if (result == JOptionPane.NO_OPTION){ 
-			this.parent.setVisible(false);  
-			this.parent.dispose(); 
+		} else if (result == JOptionPane.NO_OPTION) {
+			this.parent.setVisible(false);
+			this.parent.dispose();
 			ModelList.getModelList().remove(this.parent.getView().getControllerJOGL().getDataStructure().getId());
 		}
-	} 
+	}
 
 	/**
 	 * Impossible to undo - not implemented.

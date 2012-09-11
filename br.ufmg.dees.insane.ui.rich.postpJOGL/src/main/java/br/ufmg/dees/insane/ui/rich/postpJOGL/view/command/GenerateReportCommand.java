@@ -40,19 +40,21 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.GeneralInternalInterfacePostpJOGL;
 
 /**
  * A command to break edges into smaller edges.
+ * 
  * @author Vilela, Carlos Henrique Belem
  * @since 17 fev 2009
  */
 public class GenerateReportCommand implements Command {
 
-	private InternalInterface			intFrame;
-	private final JFileChooser 			fileChooser = new JFileChooser();
-	private final ExtensionFileFilter	filter = new ExtensionFileFilter("pdf", "INSANE-REPORT Files");
-	private boolean 					validFile;
+	private InternalInterface intFrame;
+	private final JFileChooser fileChooser = new JFileChooser();
+	private final ExtensionFileFilter filter = new ExtensionFileFilter("pdf", "INSANE-REPORT Files");
+	private boolean validFile;
 	private HalfEdgeDataStructure dataStructure;
 
 	/**
 	 * Default constructor.
+	 * 
 	 * @param parent The InternalInterfaceGeo
 	 */
 	public GenerateReportCommand(InternalInterface parent) {
@@ -109,19 +111,21 @@ public class GenerateReportCommand implements Command {
 				}
 				path = fileChooser.getSelectedFile().getPath();
 			}
-		} 
+		}
 
 		/*******************************************************************************/
-		String XMLFile = ((GeneralInternalInterfacePostpJOGL) intFrame).getPath();
+		String xmlFile = ((GeneralInternalInterfacePostpJOGL) intFrame).getPath();
 
-		//Teste da classe BarDiagramsFromXML
-//		BarDiagramsFromXML bd = new BarDiagramsFromXML(XMLFile);
-//
-//		HashMap<String, ArrayList<IPoint3d>> forceDiagrams = bd.getForceDiagram("1", 0.1);
-//		HashMap<String, ArrayList<IPoint3d>> dispDiagrams = bd.getDisplacementDiagram("1", forceDiagrams);
-//		Increment deformada = bd.getDeformedShape("1", dispDiagrams);
+		// Teste da classe BarDiagramsFromXML
+		// BarDiagramsFromXML bd = new BarDiagramsFromXML(XMLFile);
+		//
+		// HashMap<String, ArrayList<IPoint3d>> forceDiagrams =
+		// bd.getForceDiagram("1", 0.1);
+		// HashMap<String, ArrayList<IPoint3d>> dispDiagrams =
+		// bd.getDisplacementDiagram("1", forceDiagrams);
+		// Increment deformada = bd.getDeformedShape("1", dispDiagrams);
 
-		PDFReport report = PDFReport.createInstance(XMLFile);
+		PDFReport report = PDFReport.createInstance(xmlFile);
 		report.setPdfFile(path);
 		report.setPrintAll(true);
 		File file = fileChooser.getSelectedFile();

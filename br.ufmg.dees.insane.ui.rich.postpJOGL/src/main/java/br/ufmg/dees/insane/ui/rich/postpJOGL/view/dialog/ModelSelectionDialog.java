@@ -67,7 +67,7 @@ public class ModelSelectionDialog extends JDialog {
 	private final JPanel modelPane = new JPanel();
 	private final JPanel buttonPane = new JPanel();
 	private final JPanel okButtonPane = new JPanel();
-	private JList panelList;
+	private JList<String> panelList;
 	private JButton viewButton;
 	private JButton closeButton;
 	private JButton delButton;
@@ -107,7 +107,7 @@ public class ModelSelectionDialog extends JDialog {
 		modelPane.setPreferredSize(new Dimension(300, 300));
 		modelPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(bundle.getString("dlgModelSelectionBorder")), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 
-		panelList = new JList(keysList);
+		panelList = new JList<String>(keysList);
 		panelList.setSize(200, 300);
 		panelList.setBackground(Color.BLACK);
 		panelList.setForeground(Color.GREEN);
@@ -150,7 +150,7 @@ public class ModelSelectionDialog extends JDialog {
 		getContentPane().add(mainPane);
 
 		viewButton.addActionListener(new ActionListener() {
-
+			@SuppressWarnings("deprecation")
 			public void actionPerformed(ActionEvent event) {
 				if (panelList.getSelectedValues().length != 0) {
 					postpModel = (PostpModel) (ModelList.getModelList().get(panelList.getSelectedValues()[0]));
@@ -171,6 +171,7 @@ public class ModelSelectionDialog extends JDialog {
 
 		closeButton.addActionListener(new ActionListener() {
 
+			@SuppressWarnings("deprecation")
 			public void actionPerformed(ActionEvent event) {
 				if (panelList.getSelectedValues().length != 0) {
 					ArrayList<JInternalFrame> intFramesTemp = new ArrayList<JInternalFrame>();
@@ -193,6 +194,7 @@ public class ModelSelectionDialog extends JDialog {
 
 		delButton.addActionListener(new ActionListener() {
 
+			@SuppressWarnings("deprecation")
 			public void actionPerformed(ActionEvent event) {
 				if (panelList.getSelectedValues().length != 0) {
 					ArrayList<JInternalFrame> intFramesTemp = new ArrayList<JInternalFrame>();

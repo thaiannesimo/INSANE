@@ -46,9 +46,11 @@ import br.ufmg.dees.insane.ui.rich.crossSection.model.CrossSectionGeometricModel
 import br.ufmg.dees.insane.ui.rich.crossSection.view.CrossSectionViewState;
 
 /**
- * This class is a implementation of the interface Command. Its unabled to undo or redo. Its
- * "execute" method verify the existence of a model, and if that is one, it calls a file chooser to
- * set the models name and the save routine is called.
+ * This class is a implementation of the interface Command. Its unabled to undo
+ * or redo. Its "execute" method verify the existence of a model, and if that is
+ * one, it calls a file chooser to set the models name and the save routine is
+ * called.
+ * 
  * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira
  * @since 05/07/2006
  * @see postp_view.command.Command
@@ -62,6 +64,7 @@ public class SaveFileAsCommand implements Command {
 
 	/**
 	 * Creates new SaveAsFileCommand and sets the FileFilter to FileChooser.
+	 * 
 	 * @param parent The JFrame parent.
 	 */
 	public SaveFileAsCommand(InternalInterface parent) {
@@ -70,8 +73,9 @@ public class SaveFileAsCommand implements Command {
 	}
 
 	/**
-	 * Saves the current model accordding to ModelState name. Prompts a dialog to choose another
-	 * model name.
+	 * Saves the current model accordding to ModelState name. Prompts a dialog
+	 * to choose another model name.
+	 * 
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
@@ -100,7 +104,7 @@ public class SaveFileAsCommand implements Command {
 						}
 						// Checks if the file exists
 						if (fileChooser.getSelectedFile().exists()) {
-							if ( ((InternalInterfaceCrossSection) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
+							if (((InternalInterfaceCrossSection) this.parent).getPath().equals(fileChooser.getSelectedFile().getPath())) {
 								validFile = true;
 							} else {
 								int value = 10;
@@ -116,14 +120,14 @@ public class SaveFileAsCommand implements Command {
 						return;
 					}
 				}
-				
+
 				String modelName = fileChooser.getSelectedFile().getName();
 				String path = fileChooser.getSelectedFile().getPath();
 				((InternalInterfaceCrossSection) this.parent).setModelName(modelName);
-				((InternalInterfaceCrossSection) this.parent).setPath(path);	
+				((InternalInterfaceCrossSection) this.parent).setPath(path);
 				save();
 			}
-		} 
+		}
 	}
 
 	/**
@@ -134,20 +138,20 @@ public class SaveFileAsCommand implements Command {
 			try {
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-				
+
 				CrossSectionGeometricModel model = ((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getControllerJOGL()).getCrossSection();
 				CrossSectionViewState viewState = ((CrossSectionViewState) ((IViewJOGL) ((InternalInterfaceCrossSection) parent).getView()).getViewStateJOGL());
 				CrossSectionFile file = new CrossSectionFile(model, viewState, parent.getCombinable());
-				
+
 				stream.writeObject(file);
 				serialStream.flush();
 				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceCrossSection) this.parent).getModelName());
-			
+				stream.close();
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
 			}
-		} 
+		}
 	}
 
 	/**

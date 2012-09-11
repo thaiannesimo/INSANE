@@ -98,14 +98,7 @@ public final class LoadXMLFileDialog extends JDialog {
 	private int finStep = 0;
 	private LoadXMLFileDialog thisDialog;
 	private Combinable combinable;
-
-	public Combinable getCombinable() {
-		return combinable;
-	}
-
-	public void setCombinable(Combinable combinable) {
-		this.combinable = combinable;
-	}
+	
 
 	/**
 	 * The constructor of this class.
@@ -807,6 +800,21 @@ public final class LoadXMLFileDialog extends JDialog {
 		}
 	}
 
+	
+	/**
+	 * @return combinable
+	 */
+	public Combinable getCombinable() {
+		return combinable;
+	}
+
+	/**
+	 * @param combinable combinable.
+	 */
+	public void setCombinable(Combinable combinable) {
+		this.combinable = combinable;
+	}
+	
 	/**
 	 * Auxiliary class.
 	 */

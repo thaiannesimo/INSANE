@@ -56,10 +56,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.plotModel.ISequence;
 
-import com.sun.opengl.util.GLUT;
-
 /**
  * The class compose the element values.
+ * 
  * @author Samuel Silva Penna
  * @since October 2007
  */
@@ -68,16 +67,14 @@ public class InfluenceLineComposer implements Composable {
 	private IViewJOGL view;
 	private ArrayList<Draw> diagramDraw = new ArrayList<Draw>();
 	private ArrayList<Draw> lineDraw = new ArrayList<Draw>();
-	private HalfEdgeDataStructure modelFemMesh;
 	private InfluenceLineVisualizable influenceLineVisualizable;
 	private PostpModel postpModel;
 	public static final String DIAGRAM_COMPOSER = "DIAGRAM_COMPOSER";
 
-	/*Jogl Variables*/
+	/* Jogl Variables */
 	private int startList;
 	private GLU glu;
-	private GLUT glut = new GLUT();
-	
+
 	/**
 	 * The Constructor method for this class.
 	 */
@@ -87,12 +84,11 @@ public class InfluenceLineComposer implements Composable {
 
 	/**
 	 * The Constructor method for this class.
-	 * @param view The view.
-	 * @param model The model
+	 * @param view iview
+	 * @param postpModel heds
 	 */
-	public InfluenceLineComposer(IViewJOGL view, HalfEdgeDataStructure model, PostpModel postpModel) {
+	public InfluenceLineComposer(IViewJOGL view, PostpModel postpModel) {
 		this.view = view;
-		this.modelFemMesh = model;
 		this.postpModel = postpModel;
 		this.influenceLineVisualizable = ((PostpViewStateJOGL) view.getViewStateJOGL()).getInfluenceLineViewState();
 	}
@@ -109,39 +105,38 @@ public class InfluenceLineComposer implements Composable {
 	 */
 	private void influenceLineCompose() {
 		diagramDraw = new ArrayList<Draw>();
-				
+
 		String element = "3";
 		double xs = 2.1;
 		double ys = 0.0;
-		
-		
+
 		for (int k = 0; k < influenceLineVisualizable.getKeyValues().size(); k++) {
 			String key = influenceLineVisualizable.getKeyValues().get(k);
-			
+
 			ISequence[] influenceLine = null;
 			StepPostp stepAux = (StepPostp) postpModel.getModelList().get(0);
-			
-			String[] loadingPath = (String[])stepAux.getModel().getValue("LoadingPath");
-			
-			influenceLine = new ISequence[loadingPath.length*influenceLineVisualizable.getKeyValues().size()];
-			for(int i=0;i<influenceLine.length;i++){
+
+			String[] loadingPath = (String[]) stepAux.getModel().getValue("LoadingPath");
+
+			influenceLine = new ISequence[loadingPath.length * influenceLineVisualizable.getKeyValues().size()];
+			for (int i = 0; i < influenceLine.length; i++) {
 				influenceLine[i] = new ISequence();
 			}
-			
+
 			for (int i = 0; i < postpModel.getModelList().size(); i++) {
 				StepPostp step = (StepPostp) postpModel.getModelList().get(i);
 
 				String elm = (String) step.getModel().getValue("CurrentPath-Element");
 				double x = (Double) step.getModel().getValue("CurrentPath-LoadingCoord");
-				
+
 				LinkedList<PlanarSubdivision> solids = step.getModel().getSolidList();
-				
+
 				PlanarSubdivision currentSolid = this.getSolid(solids, element);
 				ISequence diagram = ((ISequence) currentSolid.getValue(key));
-				
+
 				PlanarSubdivision solidAux = this.getSolid(solids, elm);
-				int index = this.getIndexOf(loadingPath,solidAux.getId());
-				
+				int index = this.getIndexOf(loadingPath, solidAux.getId());
+
 				for (int j = 0; j < diagram.getPointsList().size(); j++) {
 					IPoint3d p = diagram.getPointsList().get(j);
 					if (Math.abs(p.getX() - xs) < 0.0001) {
@@ -150,20 +145,18 @@ public class InfluenceLineComposer implements Composable {
 						influenceLine[index].add(newP);
 					}
 				}
-				
-				
-				
+
 			}
 
-			for(int i=0;i<loadingPath.length;i++){
+			for (int i = 0; i < loadingPath.length; i++) {
 				String solidLabel = loadingPath[i];
 				PlanarSubdivision solid = stepAux.getModel().getSolid(solidLabel);
 				Vertex vi = solid.getVertexList().getFirst();
 				Vertex vf = solid.getVertexList().getLast();
-				
-				LineDraw line = new LineDraw(vi.getCoords(), vf.getCoords(), this.view,solid);
+
+				LineDraw line = new LineDraw(vi.getCoords(), vf.getCoords(), this.view, solid);
 				lineDraw.add(line);
-				
+
 				Color color = influenceLineVisualizable.getColorsMap().get(key);
 				DiagramDraw draw = new DiagramDraw((ArrayList<IPoint3d>) influenceLine[i].getPointsList(), vi.getCoords(), vf.getCoords(), this.view);
 				draw.setWidth(influenceLineVisualizable.getWidth());
@@ -180,64 +173,64 @@ public class InfluenceLineComposer implements Composable {
 				draw.setRotationMatrix((IMatrix) solid.getValue("RotationMatrix"));
 				diagramDraw.add(draw);
 			}
-			
+
 		}
-		
-		
-		
-		
-		
+
 	}
-	
-	/**Returns an specified solid from a list passed as parameter
+
+	/**
+	 * Returns an specified solid from a list passed as parameter.
+	 * 
 	 * @param solids passed list
 	 * @param label id of the specified solid
 	 * @return the specified solid
 	 */
-	private PlanarSubdivision getSolid(LinkedList<PlanarSubdivision> solids, String label){
+	private PlanarSubdivision getSolid(LinkedList<PlanarSubdivision> solids, String label) {
 		PlanarSubdivision aux = null;
-		for(int i=0;i<solids.size();i++){
+		for (int i = 0; i < solids.size(); i++) {
 			PlanarSubdivision s = solids.get(i);
-			if(s.getId().equals(label)){
+			if (s.getId().equals(label)) {
 				aux = s;
 				break;
 			}
 		}
 		return aux;
 	}
-	
-	/**Returns an specified solid from a list passed as parameter
-	 * @param solids passed list
+
+	/**
+	 * Returns an specified solid from a list passed as parameter.
+	 * 
+	 * @param list passed
 	 * @param label id of the specified solid
 	 * @return the specified solid
 	 */
-	private int getIndexOf(String[] list, String label){
+	private int getIndexOf(String[] list, String label) {
 		int index = 0;
-		for(int i=0;i<list.length;i++){
+		for (int i = 0; i < list.length; i++) {
 			String s = list[i];
-			if(s.equals(label)){
+			if (s.equals(label)) {
 				index = i;
 				break;
 			}
 		}
 		return index;
 	}
-	
-	
+
 	/**
-	 * Find min and max of a specified diagram.
-	 * @param key The label of the value of the diagram.
-	 * @return the max and min values.
+	 * Find max value of a specified diagram.
+	 * 
+	 * @param seqList The label of the value of the diagram.
+	 * @return the max values.
 	 */
 	private double findMaxAbsValue(ISequence[] seqList) {
 		double maxAbsValue = 0.0;
 		double max = Math.abs(((ISequence) seqList[0]).getMax());
 		double min = Math.abs(((ISequence) seqList[0]).getMin());
-		
-		for(int i=0;i<seqList.length;i++){
+
+		for (int i = 0; i < seqList.length; i++) {
 			ISequence aux = seqList[i];
-			ArrayList<IPoint3d> pointsList = (ArrayList<IPoint3d>)aux.getPointsList();
-			for(int j=0;j<pointsList.size();j++){
+			ArrayList<IPoint3d> pointsList = (ArrayList<IPoint3d>) aux.getPointsList();
+			for (int j = 0; j < pointsList.size(); j++) {
 				IPoint3d p = pointsList.get(j);
 				double fmax = Math.abs(p.getY());
 				double fmin = Math.abs(p.getY());
@@ -247,11 +240,10 @@ public class InfluenceLineComposer implements Composable {
 				if (fmin < min) {
 					min = fmin;
 				}
-				
+
 			}
 		}
-		
-	
+
 		if (max >= min) {
 			maxAbsValue = max;
 		}
@@ -260,83 +252,6 @@ public class InfluenceLineComposer implements Composable {
 		}
 
 		return maxAbsValue;
-	}
-	
-	/**
-	 * Find min and max of a specified diagram.
-	 * @param key The label of the value of the diagram.
-	 * @return the max and min values.
-	 */
-	private double findMaxAbsValue4(String key) {
-		double maxAbsValue = 0.0;
-		double max = Math.abs(((ISequence) this.modelFemMesh.getSolidList().get(0).getValue(key)).getMax());
-		
-		Iterator<PlanarSubdivision> it = this.modelFemMesh.getSolidList().iterator();
-		while (it.hasNext()) {
-			PlanarSubdivision solid = it.next();
-			ISequence seq = ((ISequence) solid.getValue(key));
-			for (int j = 0; j < seq.getPointsList().size(); j++) {
-				double y = Math.abs(seq.getPointsList().get(j).getY());
-				if (y > max) {
-					max = y;
-				}
-			}
-
-		}
-
-		maxAbsValue = max;
-		return maxAbsValue;
-	}
-	
-	/**
-	 * Find min and max of a specified diagram.
-	 * @param key The label of the value of the diagram.
-	 * @return the max and min values.
-	 */
-	private double findMaxAbsValue2(String key) {
-		double maxAbsValue = 0.0;
-		double max = Math.abs(((ISequence) this.modelFemMesh.getSolidList().get(0).getValue(key)).getMax());
-		
-		Iterator<PlanarSubdivision> it = this.modelFemMesh.getSolidList().iterator();
-		while (it.hasNext()) {
-			PlanarSubdivision solid = it.next();
-			ISequence seq = ((ISequence) solid.getValue(key));
-			for (int j = 0; j < seq.getPointsList().size(); j++) {
-				double y = Math.abs(seq.getPointsList().get(j).getY());
-				if (y > max) {
-					max = y;
-				}
-			}
-
-		}
-
-		maxAbsValue = max;
-		return maxAbsValue;
-	}
-	
-	/**
-	 * Find min and max of a specified diagram.
-	 * @param key The label of the value of the diagram.
-	 * @return the max and min values.
-	 */
-	private double findMaxAbsValue3(String key) {
-		double maxAbsValue = 0.0;
-		double max = Math.abs(((ISequence) this.modelFemMesh.getSolidList().get(0).getValue(key)).getMax());
-		double min = Math.abs(((ISequence) this.modelFemMesh.getSolidList().get(0).getValue(key)).getMin());
-		Iterator<PlanarSubdivision> it = this.modelFemMesh.getSolidList().iterator();
-		while (it.hasNext()) {
-			PlanarSubdivision solid = it.next();
-			double fmax = Math.abs(((ISequence) solid.getValue(key)).getMax());
-			double fmin = Math.abs(((ISequence) solid.getValue(key)).getMin());
-			if (fmax > max) {
-				max = fmax;
-			}
-			if (fmin > max) {
-				max = fmin;
-			}
-		}
-
-		return max;
 	}
 
 	/** {@inheritDoc} */
@@ -348,6 +263,7 @@ public class InfluenceLineComposer implements Composable {
 
 	/**
 	 * The Method draws the element values.
+	 * 
 	 * @param dr The jogl drawable.
 	 */
 	private void diagramDraw(GLAutoDrawable dr) {
@@ -359,11 +275,11 @@ public class InfluenceLineComposer implements Composable {
 				draw.draw(gl);
 			}
 		}
-		
+
 		LineDraw draw;
 		ListIterator<Draw> sts = lineDraw.listIterator();
 		while (sts.hasNext()) {
-			draw = (LineDraw)sts.next();
+			draw = (LineDraw) sts.next();
 			EdgeVisualizable edgeVisualizable = this.view.getViewStateJOGL().getEdgeVisualizable();
 			draw.setColor(edgeVisualizable.getColor());
 			((LineDraw) draw).setWidth(edgeVisualizable.getWidth());
@@ -371,11 +287,12 @@ public class InfluenceLineComposer implements Composable {
 			((LineDraw) draw).setBlend(edgeVisualizable.isBlend());
 			draw.draw(gl);
 		}
-		
+
 	}
-	
+
 	/**
 	 * The method draws the faces.
+	 * 
 	 * @param dr the jogl drawable.
 	 */
 	public void diagramDrawT(GLAutoDrawable dr) {
@@ -391,9 +308,7 @@ public class InfluenceLineComposer implements Composable {
 		for (int i = 0; i < diagramDraw.size(); i++) {
 			tobj = glu.gluNewTess();
 			DiagramDraw fD = (DiagramDraw) diagramDraw.get(i);
-			//Face f = (Face) fD.getRepresents();
-
-			
+			// Face f = (Face) fD.getRepresents();
 
 			ArrayList<IPoint3d> pointsList = fD.getPoints();
 			LinkedList<double[]> coordsList = new LinkedList<double[]>();
@@ -461,7 +376,7 @@ public class InfluenceLineComposer implements Composable {
 	public void select(IPoint3d p) {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public void selectAll() {
 		// TODO Auto-generated method stub
@@ -515,7 +430,7 @@ public class InfluenceLineComposer implements Composable {
 	public void removeAll() {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc} */
 	public HalfEdgeDataStructure getDataStructure() {
 		// TODO Auto-generated method stub

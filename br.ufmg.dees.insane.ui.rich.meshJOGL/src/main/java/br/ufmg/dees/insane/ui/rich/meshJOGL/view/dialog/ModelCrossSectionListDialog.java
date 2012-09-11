@@ -84,7 +84,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 
 	private JPanel propertiesPanel, panel1;
 
-	private JList listPanel;
+	private JList<String> listPanel;
 	private TwoPanelsTable table;
 	
 	private InternalInterface intFrame;
@@ -99,7 +99,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	private ArrayList<String> degenerationsList;
 	private int matIndex;
 	private String[] degenerationNames;
-	private JComboBox cmbMatMedia, cmbDegMedia;
+	private JComboBox<String> cmbMatMedia, cmbDegMedia;
 	
 	/**
 	 * Default constructor.
@@ -177,7 +177,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		// ComboBox
 		ArrayList<String> idDegenerationList = combinable.getValidDegenerationTypes();
 		
-		cmbDegMedia = new JComboBox();
+		cmbDegMedia = new JComboBox<String>();
 		for (int i = 0; i < idDegenerationList.size(); i++) {
 			cmbDegMedia.addItem(idDegenerationList.get(i));
 		}
@@ -196,15 +196,15 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		panel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
 		this.setDimensionComponent(panel2, dimPanelList);
 
-		listPanel = new JList(updatesDegenerationNames());
+		listPanel = new JList<String>(updatesDegenerationNames());
 		listPanel.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		listPanel.setSelectedIndex(0);
 		listPanel.setVisibleRowCount(10);
 		listPanel.setFixedCellHeight(20);
 		listPanel.setAutoscrolls(true);
 		listPanel.addListSelectionListener(new ListSelectionListener() {
+			@SuppressWarnings("deprecation")
 			public void valueChanged(ListSelectionEvent e) {
-
 				if (listPanel.getSelectedValues().length != 0) {
 					btnApply.setEnabled(false);
 					btnAdd.setEnabled(true);
@@ -280,7 +280,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 		// ComboBox
 		ArrayList<String> idMaterialList = combinable.getMaterialsKeys();
 		
-		cmbMatMedia = new JComboBox();
+		cmbMatMedia = new JComboBox<String>();
 		for (int i = 0; i < idMaterialList.size(); i++) {
 			cmbMatMedia.addItem(idMaterialList.get(i));
 		}
@@ -477,6 +477,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	/**
 	 * Removes a material from the list, as long as it's not used.
 	 */
+	@SuppressWarnings("deprecation")
 	private void removeDegeneration() {
 		LinkedList<Edge>  edgesList = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure().getEdgesList();
 		if (listPanel.getSelectedValues().length != 0) {
@@ -525,6 +526,7 @@ public class ModelCrossSectionListDialog extends JDialog implements ActionListen
 	/** 
 	 * Modifies a cross section from a FEM Model.
 	 */
+	@SuppressWarnings("deprecation")
 	private void modifyMaterial() {
 		if (listPanel.getSelectedValues().length != 0) {
 			matIndex = listPanel.getSelectedIndex();

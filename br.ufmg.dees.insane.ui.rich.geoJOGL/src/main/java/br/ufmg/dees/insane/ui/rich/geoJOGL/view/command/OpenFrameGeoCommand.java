@@ -92,6 +92,7 @@ public class OpenFrameGeoCommand implements Command {
 		try {
 			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
 			objAux = stream.readObject();
+			stream.close();
 		} catch (Exception exc) {
 			Toolkit.getDefaultToolkit().beep();
 			JOptionPane.showMessageDialog(parent, bundle.getString("cmdOpenFrameWarning3"), bundle.getString("cmdOpenFrameWarning"), 2);

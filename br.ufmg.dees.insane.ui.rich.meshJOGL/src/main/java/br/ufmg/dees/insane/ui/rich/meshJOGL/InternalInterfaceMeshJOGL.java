@@ -79,6 +79,10 @@ public abstract class InternalInterfaceMeshJOGL extends InsaneInternalInterface 
 	 */
 	public abstract void setMeshModel(HalfEdgeDataStructure dataStructure);
 
+	/**
+	 * @param x coord x
+	 * @param y coord y
+	 */
 	public void setCoord(String x, String y) {
 		InsaneInterface owner = ((InsaneInterface) this.getOwner());
 		owner.setCoord("", "", "");

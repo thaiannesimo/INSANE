@@ -187,6 +187,7 @@ public class SaveFileAsCommand implements Command {
 
 				stream.writeObject(file);
 				serialStream.flush();
+				stream.close();
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
@@ -203,6 +204,7 @@ public class SaveFileAsCommand implements Command {
 
 //				stream.writeObject(file);
 //				serialStream.flush();
+				stream.close();
 			} catch (Exception exc) {
 
 				System.out.print(exc);

@@ -145,6 +145,7 @@ public class SaveFileAsMeshCommand implements Command {
 				
 				stream.writeObject(file);
 				serialStream.flush();
+				stream.close();
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, exc.getMessage(), bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);

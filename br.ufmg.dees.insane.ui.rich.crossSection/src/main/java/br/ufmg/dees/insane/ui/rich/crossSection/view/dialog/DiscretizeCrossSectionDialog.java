@@ -258,7 +258,6 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 				LinkedList<Face> fList = new LinkedList<Face>();
 				LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 				
-				int aux = 0;
 				int aux2 = 0;
 				for (int i = 0; i < divX; i++) {
 					for (int j = 0; j < divY; j++) {
@@ -330,8 +329,6 @@ public class DiscretizeCrossSectionDialog extends JDialog {
 							
 						aux2++;
 						}
-						
-						aux++;
 					}
 					
 				for (int h = 0; h < eList.size(); h++) {

@@ -429,10 +429,16 @@ public class PostpViewStateJOGL extends ViewStateJOGL implements Serializable {
 		this.elementsPlotContoursViewState = elementsPlotContoursViewState;
 	}
 
+	/**
+	 * @return influenceline vieew state.
+	 */
 	public InfluenceLineVisualizable getInfluenceLineViewState() {
 		return influenceLineViewState;
 	}
 
+	/**
+	 * @param influenceLineViewState state.
+	 */
 	public void setInfluenceLineViewState(
 			InfluenceLineVisualizable influenceLineViewState) {
 		this.influenceLineViewState = influenceLineViewState;

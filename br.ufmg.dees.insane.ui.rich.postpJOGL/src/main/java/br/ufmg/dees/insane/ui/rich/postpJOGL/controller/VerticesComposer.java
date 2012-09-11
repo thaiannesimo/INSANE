@@ -51,6 +51,7 @@ import com.sun.opengl.util.GLUT;
 
 /**
  * The class compose the vertices.
+ * 
  * @author Samuel Silva Penna
  * @since September 2007
  */
@@ -76,6 +77,7 @@ public class VerticesComposer implements Composable {
 
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param view the view.
 	 * @param model model
 	 */
@@ -140,6 +142,7 @@ public class VerticesComposer implements Composable {
 
 	/**
 	 * Auxiliar method.
+	 * 
 	 * @param drawable drawable.
 	 */
 	private void drawVertices(GLAutoDrawable drawable) {
@@ -175,7 +178,7 @@ public class VerticesComposer implements Composable {
 				gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
 				glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), "" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
 			}
-			
+
 			if (this.getVisualizable().isLabelOn() && ((VertexVisualizable) this.getVisualizable()).isCoordsOn()) {
 				float x = (float) (v.getCoords().getX());
 				float y = (float) (v.getCoords().getY());
@@ -185,9 +188,9 @@ public class VerticesComposer implements Composable {
 				numberFormat.setMaximumFractionDigits(3);
 
 				gl.glRasterPos3f((float) (x + delta), (float) (y + delta), (float) z);
-				glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), ((Vertex) verticesDraw.get(i).getRepresents()).getId()+""+"-" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
+				glut.glutBitmapString(vertexVisualizable.getFontOpenGL(), ((Vertex) verticesDraw.get(i).getRepresents()).getId() + "" + "-" + "(" + numberFormat.format(x) + ", " + numberFormat.format(y) + ", " + numberFormat.format(z) + ")");
 			}
-			
+
 		}
 	}
 
@@ -262,6 +265,7 @@ public class VerticesComposer implements Composable {
 
 	/**
 	 * The method return the getSelectedVertex.
+	 * 
 	 * @return the selectedVertex
 	 */
 	public LinkedList<Vertex> getSelectedVertex() {
@@ -270,6 +274,7 @@ public class VerticesComposer implements Composable {
 
 	/**
 	 * The method sets the LinkedList.
+	 * 
 	 * @param selectedVertex the selectedVertex to set
 	 */
 	public void setSelectedVertex(LinkedList<Vertex> selectedVertex) {

@@ -63,15 +63,6 @@ public class PostpJOGLController extends ControllerJOGL {
 
 	private HalfEdgeDataStructure model;
 	private PostpModel postpModel;
-
-	public PostpModel getPostpModel() {
-		return postpModel;
-	}
-
-	public void setPostpModel(PostpModel postpModel) {
-		this.postpModel = postpModel;
-	}
-
 	private LinkedList<Vertex> vertices;
 	// private LinkedList<Vertex> gaussVertex;
 
@@ -150,7 +141,7 @@ public class PostpJOGLController extends ControllerJOGL {
 		diagramsComposer = new DiagramsComposer(this.view, this.model);
 		this.addComposer(diagramsComposer);
 		
-		influenceLineComposer = new InfluenceLineComposer(this.view, this.model, this.postpModel);
+		influenceLineComposer = new InfluenceLineComposer(this.view, this.postpModel);
 		this.addComposer(influenceLineComposer);
 
 		edgesComposer = new EdgesComposer(this.view, this.model);
@@ -601,6 +592,20 @@ public class PostpJOGLController extends ControllerJOGL {
 		this.modalAnalysisComposer = modalAnalysisComposer;
 	}
 
+	/**
+	 * @return postpmodel.
+	 */
+	public PostpModel getPostpModel() {
+		return postpModel;
+	}
+
+	/**
+	 * @param postpModel postpmodel
+	 */
+	public void setPostpModel(PostpModel postpModel) {
+		this.postpModel = postpModel;
+	}
+	
 	// /**
 	// * @param dr GLAutoDrawable.
 	// */

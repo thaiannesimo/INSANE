@@ -647,7 +647,10 @@ public class InternalInterfaceDiscreteCrossSection extends InsaneInternalInterfa
 		numberFormat.setMaximumFractionDigits(0);
 	}
 	
-	/** {@inheritDoc} */
+	/** 
+	 * @author Debora Cordeiro
+	 * @since 2008
+	 */
 	class IntFrameListner implements InternalFrameListener {
 		/** {@inheritDoc} */
 		public void internalFrameOpened(InternalFrameEvent e) {

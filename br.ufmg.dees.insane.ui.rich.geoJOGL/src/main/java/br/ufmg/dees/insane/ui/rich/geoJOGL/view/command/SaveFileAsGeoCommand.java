@@ -47,9 +47,11 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 
 /**
- * This class is a implementation of the interface Command. Its unabled to undo or redo. Its
- * "execute" method verify the existence of a model, and if that is one, it calls a file chooser to
- * set the models name and the save routine is called.
+ * This class is a implementation of the interface Command. Its unabled to undo
+ * or redo. Its "execute" method verify the existence of a model, and if that is
+ * one, it calls a file chooser to set the models name and the save routine is
+ * called.
+ * 
  * @author Samuel Penna, Flavio Fonseca, Roque Pitangueira, Carlos Belem
  * @since 05/07/2006
  */
@@ -63,6 +65,7 @@ public class SaveFileAsGeoCommand implements Command {
 
 	/**
 	 * Creates new SaveAsFileCommand and sets the FileFilter to FileChooser.
+	 * 
 	 * @param parent The JFrame parent.
 	 */
 	public SaveFileAsGeoCommand(InternalInterface parent) {
@@ -71,8 +74,9 @@ public class SaveFileAsGeoCommand implements Command {
 	}
 
 	/**
-	 * Saves the current model according to ModelState name. Prompts a dialog to choose another
-	 * model name.
+	 * Saves the current model according to ModelState name. Prompts a dialog to
+	 * choose another model name.
+	 * 
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
@@ -83,7 +87,8 @@ public class SaveFileAsGeoCommand implements Command {
 				if (((IViewJOGL) ((GeneralInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
 					validFile = false;
 					while (!validFile) {
-						// fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
+						// fileChooser.setCurrentDirectory(new
+						// File(((InternalInterfacePostp)
 						// this.parent).getView().getViewState().getPath()));
 						fileChooser.setDialogTitle(bundle.getString("cmdSaveAsTitle"));
 						int retVal = fileChooser.showSaveDialog(parent);
@@ -100,7 +105,8 @@ public class SaveFileAsGeoCommand implements Command {
 							if (!ext.equals("igeo")) {
 								s = s + ".igeo";
 								File file = fileChooser.getSelectedFile();
-								// Changing the file in case of no good extensions
+								// Changing the file in case of no good
+								// extensions
 								fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
 							}
 							// Checks if the file exists
@@ -127,11 +133,13 @@ public class SaveFileAsGeoCommand implements Command {
 					((GeneralInternalInterfaceGeoJOGL) this.parent).setPath(path);
 					save();
 				}
-			} if (this.parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
+			}
+			if (this.parent instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
 				if (((IViewJOGL) ((FramedStaticLinearInternalInterfaceGeoJOGL) this.parent).getView()).getControllerJOGL().getDataStructure() != null) {
 					validFile = false;
 					while (!validFile) {
-						// fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp)
+						// fileChooser.setCurrentDirectory(new
+						// File(((InternalInterfacePostp)
 						// this.parent).getView().getViewState().getPath()));
 						fileChooser.setDialogTitle(bundle.getString("cmdSaveAsTitle"));
 						int retVal = fileChooser.showSaveDialog(parent);
@@ -148,7 +156,8 @@ public class SaveFileAsGeoCommand implements Command {
 							if (!ext.equals("igeo")) {
 								s = s + ".igeo";
 								File file = fileChooser.getSelectedFile();
-								// Changing the file in case of no good extensions
+								// Changing the file in case of no good
+								// extensions
 								fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
 							}
 							// Checks if the file exists
@@ -195,6 +204,7 @@ public class SaveFileAsGeoCommand implements Command {
 				stream.writeObject(file);
 				serialStream.flush();
 				JOptionPane.showMessageDialog(parent, bundle.getString("cmdSaveAsSavedFile"), "Info", 2);
+				stream.close();
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
@@ -212,11 +222,12 @@ public class SaveFileAsGeoCommand implements Command {
 				serialStream.flush();
 
 				JOptionPane.showMessageDialog(parent, bundle.getString("cmdSaveAsSavedFile"), "Info", 2);
+				stream.close();
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
 			}
-		} 
+		}
 	}
 
 	/**

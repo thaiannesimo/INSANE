@@ -62,7 +62,7 @@ public class GraphicCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@SuppressWarnings("unchecked")
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public void execute() {
 		if (this.intFrame != null) {
 			ArrayList<String> keys = new ArrayList<String>();

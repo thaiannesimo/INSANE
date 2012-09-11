@@ -60,57 +60,59 @@ import br.ufmg.dees.insane.ui.rich.crossSection.view.command.ClearSelectionComma
 import br.ufmg.dees.insane.ui.rich.crossSection.view.command.CreateMaterialCommand;
 
 /**
- * This dialog allows the user to choose different materials for each face by giving it's label.
+ * This dialog allows the user to choose different materials for each face by
+ * giving it's label.
+ * 
  * @author Débora Cordeiro
  * @since 2008
  */
 public class ChooseFacesMaterialDialog extends JDialog {
-		
+
 	private static final long serialVersionUID = 1L;
 	private ResourceBundle bundle;
-	
-	//lists
-	private JList facesList;
-	private JList selectedFList;
-	private JList materialsList;
-	
-	//scrollPanes
+
+	// lists
+	private JList<String> facesList;
+	private JList<String> selectedFList;
+	private JList<String> materialsList;
+
+	// scrollPanes
 	private JScrollPane facesListScrollPane;
 	private JScrollPane selectedfacesListScrollPane;
 	private JScrollPane materialsListScrollPane;
-	
-	//panels
+
+	// panels
 	private JPanel faces;
 	private JPanel facesPanel;
 	private JPanel selectedFacesPanel;
 	private JPanel materials;
 	private JPanel materialsPanel;
-			
-	//buttons 
+
+	// buttons
 	private JButton selectButton;
 	private JButton pickPoitsButton;
-	private JButton applyButton; 
+	private JButton applyButton;
 	private JButton cancelButton;
 	private JButton okButton;
 	private JButton materialButton;
 	private JButton btnColorBody;
-	
-		
+
 	private InternalInterfaceCrossSection intFrame;
 	private CrossSectionGeometricModel crossSection;
 	private ViewStateJOGL state;
 	private Combinable combinable;
-	private ArrayList<String>  materialsAvailable;
+	private ArrayList<String> materialsAvailable;
 	private ArrayList<Face> selectedFacesList;
-		
+
 	private String[] facesLabelList;
 	private String[] selectedFacesLabelList;
 	private String[] materialsLabelList;
 	private InnerListModel listModel = new InnerListModel();
-	private boolean apllyTest = false; 
-	
+	private boolean apllyTest = false;
+
 	/**
 	 * The Constructor method for this class.
+	 * 
 	 * @param parent the parent interface
 	 * @param modal the modal
 	 */
@@ -120,10 +122,10 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		this.state = (ViewStateJOGL) ((IViewJOGL) intFrame.getView()).getViewStateJOGL();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
 		this.selectedFacesList = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getSelectedFacesList();
-		this.crossSection = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection();				
+		this.crossSection = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection();
 		this.combinable = intFrame.getCombinable();
 		this.materialsAvailable = this.getExistingMaterialsList();
-		
+
 		initComponents();
 	}
 
@@ -132,25 +134,24 @@ public class ChooseFacesMaterialDialog extends JDialog {
 	 * 
 	 */
 	private void initComponents() {
-		
-		//Redraws the discretized cross section with each face's label.
+
+		// Redraws the discretized cross section with each face's label.
 		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().getVisualizable().setIsOn(true);
 		((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getFacesComposer().getVisualizable().setLabelOn(true);
-		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();	
-		
+		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
+
 		int size1 = crossSection.getDataStructure().getFacesList().size();
 		facesLabelList = new String[size1];
 		for (int i = 0; i < size1; i++) {
 			facesLabelList[i] = crossSection.getDataStructure().getFacesList().get(i).getId();
 		}
-				
-		
+
 		int size2 = materialsAvailable.size();
 		materialsLabelList = new String[size2];
 		for (int j = 0; j < size2; j++) {
-			materialsLabelList[j] = materialsAvailable.get(j);			
+			materialsLabelList[j] = materialsAvailable.get(j);
 		}
-		
+
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
@@ -165,38 +166,38 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
 		getContentPane().setLayout(null);
-		
-		//faces
+
+		// faces
 		faces = new JPanel();
 		faces.setLayout(null);
 		faces.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCFMPFaces"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		faces.setBounds(10, 10, 250, 300);
 		getContentPane().add(faces);
-		
-		//facesPanel
+
+		// facesPanel
 		facesPanel = new JPanel();
 		facesPanel.setLayout(new GridLayout());
 		facesPanel.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		facesPanel.setBounds(10, 20, 100, 230);
 		faces.add(facesPanel);
-		
-		//PointsList
-		facesList = new JList(facesLabelList);
+
+		// PointsList
+		facesList = new JList<String>(facesLabelList);
 		facesList.setBackground(new Color(0, 0, 0));
 		facesList.setForeground(new Color(0, 255, 0));
 		facesListScrollPane = new JScrollPane();
 		facesListScrollPane.setViewportView(facesList);
 
 		facesPanel.add(facesListScrollPane);
-		
-		//selectedFacesPanel
+
+		// selectedFacesPanel
 		selectedFacesPanel = new JPanel();
 		selectedFacesPanel.setLayout(new GridLayout());
 		selectedFacesPanel.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		selectedFacesPanel.setBounds(140, 20, 100, 230);
 		faces.add(selectedFacesPanel);
-		
-		selectedFList = new JList();
+
+		selectedFList = new JList<String>();
 		selectedFList.setModel(listModel);
 		selectedFList.setBackground(new Color(0, 0, 0));
 		selectedFList.setForeground(new Color(255, 153, 0));
@@ -204,8 +205,8 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		selectedfacesListScrollPane.setViewportView(selectedFList);
 
 		selectedFacesPanel.add(selectedfacesListScrollPane);
-		
-		//pickPoitsButton
+
+		// pickPoitsButton
 		pickPoitsButton = new JButton();
 		pickPoitsButton.setText(bundle.getString("dlgCCSMBPP"));
 		pickPoitsButton.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -214,14 +215,14 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		pickPoitsButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				
-			 Command commandSelection = new SelectMouseCommandJOGL(intFrame);
-			 commandSelection.execute();
-						
+
+				Command commandSelection = new SelectMouseCommandJOGL(intFrame);
+				commandSelection.execute();
+
 			}
 		});
-		
-		//selectButton
+
+		// selectButton
 		selectButton = new JButton();
 		selectButton.setText(bundle.getString("dlgCFMBtnSelect"));
 		selectButton.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -230,34 +231,34 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		selectButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				copyToSelectionList();			
+				copyToSelectionList();
 			}
 		});
-				
-		//materials
+
+		// materials
 		materials = new JPanel();
 		materials.setLayout(null);
 		materials.setBorder(BorderFactory.createTitledBorder(null, bundle.getString("dlgCFMPMaterials"), TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		materials.setBounds(270, 10, 200, 350);
 		getContentPane().add(materials);
-		
-		//materialsPanel
+
+		// materialsPanel
 		materialsPanel = new JPanel();
 		materialsPanel.setLayout(new GridLayout());
 		materialsPanel.setBorder(BorderFactory.createTitledBorder(null, "", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 11)));
 		materialsPanel.setBounds(10, 20, 180, 280);
 		materials.add(materialsPanel);
-		
-		//materialsList
-		materialsList = new JList(materialsLabelList);
+
+		// materialsList
+		materialsList = new JList<String>(materialsLabelList);
 		materialsList.setBackground(new Color(0, 0, 0));
 		materialsList.setForeground(new Color(0, 255, 0));
 		materialsListScrollPane = new JScrollPane();
 		materialsListScrollPane.setViewportView(materialsList);
 		materialsList.setSelectionMode(0);
 		materialsPanel.add(materialsListScrollPane);
-		
-		//Color
+
+		// Color
 		btnColorBody = new JButton();
 		btnColorBody.setBackground(state.getFaceVisualizable().getColorBodyList().get("colorCrossSection"));
 		btnColorBody.setText(bundle.getString("dlgCFMBtbColor"));
@@ -269,7 +270,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 			}
 		});
 		materials.add(btnColorBody);
-		
+
 		// Material button
 		materialButton = new JButton();
 		materialButton.setText(bundle.getString("dlgCFMBtbCreateMaterial"));
@@ -279,20 +280,20 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		materialButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				CreateMaterialCommand mat = new CreateMaterialCommand(intFrame); 	
+				CreateMaterialCommand mat = new CreateMaterialCommand(intFrame);
 				mat.execute();
-							
+
 				materialsAvailable = getExistingMaterialsList();
 				int size2 = materialsAvailable.size();
 				materialsLabelList = new String[size2];
 				for (int j = 0; j < size2; j++) {
-					materialsLabelList[j] = materialsAvailable.get(j);			
+					materialsLabelList[j] = materialsAvailable.get(j);
 				}
-					
+
 				materialsList.setListData(materialsLabelList);
 				materialsList.repaint();
 				materialsPanel.repaint();
-				
+
 			}
 		});
 		// apply button
@@ -305,15 +306,13 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		applyButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-							
+
 				apllyTest = true;
 				apply();
 				clearSelectionList();
 				clearSelection();
 				((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
-				
-				
-				
+
 			}
 		});
 
@@ -326,7 +325,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-								
+
 				if (!apllyTest) {
 					apply();
 				}
@@ -335,7 +334,7 @@ public class ChooseFacesMaterialDialog extends JDialog {
 				close();
 			}
 		});
-		
+
 		// Material button
 		cancelButton = new JButton();
 		cancelButton.setText(bundle.getString("dlgCFMBtnCancel"));
@@ -346,127 +345,123 @@ public class ChooseFacesMaterialDialog extends JDialog {
 
 			public void actionPerformed(ActionEvent event) {
 				close();
-				
+
 			}
 		});
-		
-	} //end of initComponents
-	
-	
+
+	} // end of initComponents
 
 	/**
-	 * The method disposes this dialog. 
+	 * The method disposes this dialog.
 	 */
 	private void close() {
 		this.dispose();
 		clearSelection();
 		state.getFaceVisualizable().setLabelOn(false);
 		((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().setClickedCommand(null);
-		
+
 	}
-	
+
 	/**
 	 * This method copy the points label to the selection list.
 	 */
+	@SuppressWarnings("deprecation")
 	private void copyToSelectionList() {
-		
 		Object[] selectedFaces = this.facesList.getSelectedValues();
 		int size1 = selectedFaces.length;
 		int size2 = selectedFacesList.size();
-		
+
 		if (size1 != 0) {
-			copy();		
+			copy();
 		}
-	
+
 		if (size2 != 0) {
 			getPickPoints();
 		}
 	}
 
-/**
- * Copy the selected values of the pointsList to the selectedFList.
- */
-private void copy() {
-	Object[] selectedFaces = this.facesList.getSelectedValues();
-	String[] choices = new String[selectedFaces.length];
-	for (int i = 0; i < selectedFaces.length; i++) {
-		choices[i] = (String) selectedFaces[i];
-		selectedFacesList.add(((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFace(((String) selectedFaces[i])));
+	/**
+	 * Copy the selected values of the pointsList to the selectedFList.
+	 */
+	@SuppressWarnings("deprecation")
+	private void copy() {
+		Object[] selectedFaces = this.facesList.getSelectedValues();
+		String[] choices = new String[selectedFaces.length];
+		for (int i = 0; i < selectedFaces.length; i++) {
+			choices[i] = (String) selectedFaces[i];
+			selectedFacesList.add(((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFace(((String) selectedFaces[i])));
+		}
+
+		listModel = new InnerListModel();
+		listModel.add(((InnerListModel) selectedFList.getModel()).getStrings());
+		listModel.add(choices);
+		selectedFList.setModel(listModel);
 	}
-	
-	listModel = new InnerListModel();
-	listModel.add(((InnerListModel) selectedFList.getModel()).getStrings());
-	listModel.add(choices);
-	selectedFList.setModel(listModel);
-}
 
-/**
- * This method gets the labels of the points selected by the mouse.
- */
-private void getPickPoints() {
-	 int size = selectedFacesList.size();
-	 String[] choices = new String[size];
-	 
-	 for (int i = 0; i < (selectedFacesList.size()); i++) {
-		 choices[i] = selectedFacesList.get(i).getId();				 
-	 }
-	 
-	 listModel = new InnerListModel();
-	 listModel.add(((InnerListModel) selectedFList.getModel()).getStrings());	
-	 listModel.add(choices);
-	 selectedFList.setModel(listModel);	
-	 
-}
+	/**
+	 * This method gets the labels of the points selected by the mouse.
+	 */
+	private void getPickPoints() {
+		int size = selectedFacesList.size();
+		String[] choices = new String[size];
 
-/**
- * Cleans the selectedFList.
- */
-private void clearSelectionList() {
-	listModel = new InnerListModel();
-	selectedFList.setModel(listModel);
-	
-}
+		for (int i = 0; i < (selectedFacesList.size()); i++) {
+			choices[i] = selectedFacesList.get(i).getId();
+		}
 
-/**
- * Cleans the selectedPolygonsList.
- */
-private void clearSelection() {
-	ClearSelectionCommand clear = new ClearSelectionCommand(intFrame);
-	clear.execute();
-	selectedFacesList = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelectedFacesList();
-}
+		listModel = new InnerListModel();
+		listModel.add(((InnerListModel) selectedFList.getModel()).getStrings());
+		listModel.add(choices);
+		selectedFList.setModel(listModel);
 
-/**
- * Changes the material.
- */
-private void apply() {
-selectedFacesLabelList = ((InnerListModel) selectedFList.getModel()).getStrings();
-
-	int index = materialsList.getSelectedIndex();
-	String materialLabel = materialsAvailable.get(index);
-	for (int i = 0; i < selectedFacesLabelList.length; i++) {
-		Face f = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFace(selectedFacesLabelList[i]);
-		f.setValue("materialLabel", materialLabel);
-		
 	}
-	state.getFaceVisualizable().getColorBodyList().put(materialLabel, btnColorBody.getBackground());
-	
-} // end of initComponents
 
-/**
- * This method returns a String array list with the existing materials
- * names.
- * @return matList the list of existing materials labels.
- */
-public ArrayList<String> getExistingMaterialsList() {
-	ArrayList<String> matList = new ArrayList<String>();
-	matList.addAll(this.combinable.getMaterialsMap().keySet());
+	/**
+	 * Cleans the selectedFList.
+	 */
+	private void clearSelectionList() {
+		listModel = new InnerListModel();
+		selectedFList.setModel(listModel);
 
-	return matList;
+	}
+
+	/**
+	 * Cleans the selectedPolygonsList.
+	 */
+	private void clearSelection() {
+		ClearSelectionCommand clear = new ClearSelectionCommand(intFrame);
+		clear.execute();
+		selectedFacesList = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getSelectedFacesList();
+	}
+
+	/**
+	 * Changes the material.
+	 */
+	private void apply() {
+		selectedFacesLabelList = ((InnerListModel) selectedFList.getModel()).getStrings();
+
+		int index = materialsList.getSelectedIndex();
+		String materialLabel = materialsAvailable.get(index);
+		for (int i = 0; i < selectedFacesLabelList.length; i++) {
+			Face f = ((CrossSectionController) ((IViewJOGL) intFrame.getView()).getControllerJOGL()).getCrossSection().getDataStructure().getFace(selectedFacesLabelList[i]);
+			f.setValue("materialLabel", materialLabel);
+
+		}
+		state.getFaceVisualizable().getColorBodyList().put(materialLabel, btnColorBody.getBackground());
+
+	} // end of initComponents
+
+	/**
+	 * This method returns a String array list with the existing materials
+	 * names.
+	 * 
+	 * @return matList the list of existing materials labels.
+	 */
+	public ArrayList<String> getExistingMaterialsList() {
+		ArrayList<String> matList = new ArrayList<String>();
+		matList.addAll(this.combinable.getMaterialsMap().keySet());
+
+		return matList;
+	}
+
 }
-
-} 
-
-
-
-

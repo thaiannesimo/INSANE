@@ -62,7 +62,7 @@ public abstract class EquivalentStrain implements Serializable {
 	 * @param s an string Identifying an Equivalent Strain.
 	 * @return a instance of an specified Equivalent Strain.
 	 */
-	public static EquivalentStrain createInstanceEquivStrain(String s) {
+	public static EquivalentStrain createInstance(String s) {
 		// Creating a instance of a Equivalent Strain.
 		EquivalentStrain eqvStrain = null;
 		if (s.equals(JuVDEquivStrain.class.getSimpleName())) {

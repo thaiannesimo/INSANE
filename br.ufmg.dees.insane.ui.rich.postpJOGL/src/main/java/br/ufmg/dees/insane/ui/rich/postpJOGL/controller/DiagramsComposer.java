@@ -110,7 +110,7 @@ public class DiagramsComposer implements Composable {
 			
 			double maxAbsValue = 0.0;
 			if (!key.equals("DeformedShape")) {
-				maxAbsValue = findMaxAbsValue2(key);
+				maxAbsValue = findMaxAbsValue(key);
 			}
 			if (!key.equals("DeformedShape")) {
 				while (it.hasNext()) {
@@ -146,44 +146,13 @@ public class DiagramsComposer implements Composable {
 			}
 		}
 	}
-
-	/**
-	 * Find min and max of a specified diagram.
-	 * @param key The label of the value of the diagram.
-	 * @return the max and min values.
-	 */
-	private double findMaxAbsValue(String key) {
-		double maxAbsValue = 0.0;
-		double max = Math.abs(((ISequence) this.modelFemMesh.getSolidList().get(0).getValue(key)).getMax());
-		double min = Math.abs(((ISequence) this.modelFemMesh.getSolidList().get(0).getValue(key)).getMin());
-		Iterator<PlanarSubdivision> it = this.modelFemMesh.getSolidList().iterator();
-		while (it.hasNext()) {
-			PlanarSubdivision solid = it.next();
-			double fmax = Math.abs(((ISequence) solid.getValue(key)).getMax());
-			double fmin = Math.abs(((ISequence) solid.getValue(key)).getMin());
-			if (fmax > max) {
-				max = fmax;
-			}
-			if (fmin < min) {
-				min = fmin;
-			}
-		}
-		if (max >= min) {
-			maxAbsValue = max;
-		}
-		if (min >= max) {
-			maxAbsValue = min;
-		}
-
-		return maxAbsValue;
-	}
 	
 	/**
 	 * Find min and max of a specified diagram.
 	 * @param key The label of the value of the diagram.
 	 * @return the max and min values.
 	 */
-	private double findMaxAbsValue2(String key) {
+	private double findMaxAbsValue(String key) {
 		double maxAbsValue = 0.0;
 		double max = Math.abs(((ISequence) this.modelFemMesh.getSolidList().get(0).getValue(key)).getMax());
 		
@@ -202,31 +171,6 @@ public class DiagramsComposer implements Composable {
 
 		maxAbsValue = max;
 		return maxAbsValue;
-	}
-	
-	/**
-	 * Find min and max of a specified diagram.
-	 * @param key The label of the value of the diagram.
-	 * @return the max and min values.
-	 */
-	private double findMaxAbsValue3(String key) {
-		double maxAbsValue = 0.0;
-		double max = Math.abs(((ISequence) this.modelFemMesh.getSolidList().get(0).getValue(key)).getMax());
-		double min = Math.abs(((ISequence) this.modelFemMesh.getSolidList().get(0).getValue(key)).getMin());
-		Iterator<PlanarSubdivision> it = this.modelFemMesh.getSolidList().iterator();
-		while (it.hasNext()) {
-			PlanarSubdivision solid = it.next();
-			double fmax = Math.abs(((ISequence) solid.getValue(key)).getMax());
-			double fmin = Math.abs(((ISequence) solid.getValue(key)).getMin());
-			if (fmax > max) {
-				max = fmax;
-			}
-			if (fmin > max) {
-				max = fmin;
-			}
-		}
-
-		return max;
 	}
 
 	/** {@inheritDoc} */

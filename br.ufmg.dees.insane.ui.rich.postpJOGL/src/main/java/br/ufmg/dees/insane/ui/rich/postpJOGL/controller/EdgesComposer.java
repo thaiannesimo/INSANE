@@ -97,7 +97,7 @@ public class EdgesComposer implements Composable {
 		for (int i = 0; i < this.edges.size(); i++) {
 			Edge edge = this.edges.get(i);
 			if (!edgeVisualizable.getInvisibleList().contains(edge)) {
-				LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(),this.view,edge);
+				LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(), this.view, edge);
 				edgesDraw.add(line);
 			}
 		}

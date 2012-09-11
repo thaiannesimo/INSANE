@@ -69,6 +69,9 @@ public class OpenMeshCommand implements Command {
 	}
 
 	
+	/**
+	 * @param parent parent interface.
+	 */
 	public OpenMeshCommand(InternalInterfaceFramedStaticLinearMesh parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
@@ -101,6 +104,7 @@ public class OpenMeshCommand implements Command {
 		try {
 			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
 			objAux = stream.readObject();
+			stream.close();
 		} catch (Exception exc) {
 			Toolkit.getDefaultToolkit().beep();
 			JOptionPane.showMessageDialog(parent, bundle.getString("openError"), bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);

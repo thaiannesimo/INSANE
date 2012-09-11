@@ -75,7 +75,7 @@ public class MeshStateListDialog extends JDialog {
 	private GridBagLayout layout;
 	private GridBagConstraints constraints;
 
-	private JList panelList;
+	private JList<String> panelList;
 
 	private JLabel label1;
 	private JLabel label2;
@@ -138,7 +138,7 @@ public class MeshStateListDialog extends JDialog {
 
 		JPanel listPane = new JPanel();
 
-		panelList = new JList(keysList);
+		panelList = new JList<String>(keysList);
 		panelList.setSize(100, 100);
 		panelList.setBackground(Color.BLACK);
 		panelList.setForeground(Color.GREEN);
@@ -318,7 +318,8 @@ public class MeshStateListDialog extends JDialog {
 	 * @param list the Jlist
 	 * @return the text selected
 	 */
-	public String addText(JList list) {
+	@SuppressWarnings("deprecation")
+	public String addText(JList<String> list) {
 		String text = "";
 
 		for (int i = 0; i < list.getSelectedValues().length; i++) {

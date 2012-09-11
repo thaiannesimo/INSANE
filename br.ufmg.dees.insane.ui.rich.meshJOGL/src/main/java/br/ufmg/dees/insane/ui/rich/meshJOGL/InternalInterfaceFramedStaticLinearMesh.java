@@ -105,12 +105,12 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.view.command.SaveFileMeshCommand;
 
 
 /** 
- * InternalInterfaceFramedStaticLinearMesh for Framed Static Linear Analysis
+ * InternalInterfaceFramedStaticLinearMesh for Framed Static Linear Analysis.
  * @author  Marco T. Silveira, Roque Pitangueira
  * @since  March 2010
  */
 
-public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMeshJOGL implements InternalFrameListener{
+public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMeshJOGL implements InternalFrameListener {
 
 	private static final long	serialVersionUID		= 1L;
 
@@ -251,7 +251,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 	private static CmdMenu		itemSelectByName		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAllText16.gif")));
 	private static CmdMenu		itemSelAllVertex		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllV16.gif")));
 	private static CmdMenu		itemSelAllEdges			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllE16.gif")));
-	private static CmdMenu		itemSelAllFaces			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionAllF16.gif")));
 	private static CmdMenu		itemSelAllBoundaries	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectBoundary.gif")));
 	private static CmdMenu		itemSelectAll			= new CmdMenu();
 	private static CmdMenu		itemDeSelectAll			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
@@ -338,7 +337,6 @@ public class InternalInterfaceFramedStaticLinearMesh extends InternalInterfaceMe
 	private static CmdButton	btnSelect				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
 	private static CmdButton	btnSelectVertex			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
 	private static CmdButton	btnSelectEdge			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
-	private static CmdButton	btnSelectFace			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
 	private static CmdButton	btnSelectBoundary		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectBoundary.gif")));
 	private static CmdButton	btnSelectClear			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 

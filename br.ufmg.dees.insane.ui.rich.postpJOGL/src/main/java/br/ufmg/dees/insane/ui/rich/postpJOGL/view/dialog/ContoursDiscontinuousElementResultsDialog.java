@@ -72,10 +72,10 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 	private PostpViewStateJOGL state;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
-	private JList panelList;
+	private JList<String> panelList;
 	private JPanel contentPane;
 	private final String[] precisionStr = { "0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000", "0.000000000", "0.0000000000", "0.00000000000", "0.000000000000" };
-	private final JComboBox precision = new JComboBox(precisionStr);
+	private final JComboBox<String> precision = new JComboBox<String>(precisionStr);
 	private JButton copyButton1;
 	private JButton setColorsButton;
 	private JButton viewButton;
@@ -124,7 +124,7 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 		listPane.setSize(new Dimension(500, 700));
 		listPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(bundle.getString("dlgDiscValueSelection")), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 		listPane.setLayout(new BoxLayout(listPane, BoxLayout.Y_AXIS));
-		panelList = new JList(keysList);
+		panelList = new JList<String>(keysList);
 		panelList.setBackground(Color.BLACK);
 		panelList.setForeground(Color.GREEN);
 		panelList.setVisibleRowCount(5);
@@ -233,7 +233,8 @@ public class ContoursDiscontinuousElementResultsDialog extends JDialog {
 	 * @param list The list.
 	 * @return The text.
 	 */
-	public String addText(JList list) {
+	@SuppressWarnings("deprecation")
+	public String addText(JList<String> list) {
 		String text = "";
 		for (int i = 0; i < list.getSelectedValues().length; i++) {
 			text += ((String) list.getSelectedValues()[i]);

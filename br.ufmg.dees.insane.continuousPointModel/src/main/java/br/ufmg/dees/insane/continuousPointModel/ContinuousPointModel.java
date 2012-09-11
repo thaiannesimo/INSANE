@@ -162,7 +162,7 @@ public abstract class ContinuousPointModel {
 	 * @param continuousPModel The label of the Continuous Point Model.
 	 * @return The Continuous Point Model.
 	 */
-	public static ContinuousPointModel createInstanceContinuousPM(String continuousPModel) {
+	public static ContinuousPointModel createInstance(String continuousPModel) {
 		// Creating a instance of a Continuous Point Model.
 		ContinuousPointModel cpm = null;
 		if (EulerPoint.class.getSimpleName().equals(continuousPModel)) {
