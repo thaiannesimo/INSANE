@@ -30,6 +30,35 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMBiDissipativeDamageModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDamageKirchhoffPlateFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDamageModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDeviatoricDamageModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStrainFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCPlaneStressFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMFixedSCSolidFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMKirchhoffPlateFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMReissnerMindlinPlateFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCAxisymmetricFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCPlaneStrainFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCPlaneStressFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMRotationalSCSolidFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFOCMThemodynamicalForceDamageModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMLemaitre;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMDeVree;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMIFIDamage;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMJu;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMKPlateSIDamageMazars;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMLemaitreChaboche;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazars;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLemaitre;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMRMPlateSIDamageMazars;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageMazars;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankine;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSpaceFrameFilter;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -37,99 +66,127 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * A class representing constitutiveModel.
- *
+ * 
  * @author Marcos Fonseca, Roque Pitangueira, Samuel Penna
  * @since 04/05/2005
  */
 public abstract class ConstitutiveModel {
 
-	/** 
+	/**
 	 * Mounts the constitutive matrix for the non-informed internal variable.
+	 * 
 	 * @param am The analysis model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel
+	 *        owner.
 	 * @return The constitutive matrix for the non-informed internal variable.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
-	/** 
+	/**
 	 * Mounts the constitutive matrix for the non-informed internal variable.
+	 * 
 	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel
+	 *        owner.
 	 * @return The constitutive matrix for the non-informed internal variable.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
 	public IMatrix mountC(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
-	
-	/** 
+
+	/**
 	 * Mounts the constitutive tensor for the non-informed internal variable.
+	 * 
 	 * @param cpm The Continuous Point Model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel
+	 *        owner.
 	 * @return The constitutive tensor for the non-informed internal variable.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
 	public Tensor mountCTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
-	/** 
-	 * Mounts the tangent constitutive matrix for the informed internal variable.
+	/**
+	 * Mounts the tangent constitutive matrix for the informed internal
+	 * variable.
+	 * 
 	 * @param am The analysis model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
-	 * @return The tangent constitutive matrix for the informed internal variable.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel
+	 *        owner.
+	 * @return The tangent constitutive matrix for the informed internal
+	 *         variable.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
-	/** 
-	 * Mounts the tangent constitutive matrix for the informed internal variable.
+	/**
+	 * Mounts the tangent constitutive matrix for the informed internal
+	 * variable.
+	 * 
 	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel
+	 *        owner.
 	 * @param previous A HashMap with the previous constitutive variables
-	 * @return The tangent constitutive matrix for the informed internal variable.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @return The tangent constitutive matrix for the informed internal
+	 *         variable.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
 	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
-	
-	/** 
-	 * Mounts the tangent constitutive tensor for the informed internal variable.
+
+	/**
+	 * Mounts the tangent constitutive tensor for the informed internal
+	 * variable.
+	 * 
 	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
-	 * @return The tangent constitutive tensor for the informed internal variable.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel
+	 *        owner.
+	 * @return The tangent constitutive tensor for the informed internal
+	 *         variable.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
 	public Tensor mountCtTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
-	/** 
+	/**
 	 * Mounts the secant constitutive matrix for the informed internal variable.
+	 * 
 	 * @param am The analysis model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
-	 * @return The secant constitutive matrix for the informed internal variable.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel
+	 *        owner.
+	 * @return The secant constitutive matrix for the informed internal
+	 *         variable.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
@@ -137,93 +194,120 @@ public abstract class ConstitutiveModel {
 
 	/**
 	 * Mounts the secant constitutive matrix for the informed internal variable.
+	 * 
 	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
-	 * @return The secant constitutive matrix for the informed internal variable.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel
+	 *        owner.
+	 * @return The secant constitutive matrix for the informed internal
+	 *         variable.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
 	public IMatrix mountCs(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
-	
+
 	/**
 	 * Mounts the secant constitutive tensor for the informed internal variable.
+	 * 
 	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
-	 * @return The secant constitutive tensor for the informed internal variable.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel
+	 *        owner.
+	 * @return The secant constitutive tensor for the informed internal
+	 *         variable.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
 	public Tensor mountCsTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
-	/** 
-	 * Mounts the matrix of the dual internal variable for the informed internal variable.
+	/**
+	 * Mounts the matrix of the dual internal variable for the informed internal
+	 * variable.
+	 * 
 	 * @param e A vector representing the material point internal variable.
 	 * @param am The analysis model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner. 
-	 * @param previous A HashMap with constitutive variables that must be stored.
-	 * @return The matrix of the dual internal variable for the informed internal variable.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel
+	 *        owner.
+	 * @param previous A HashMap with constitutive variables that must be
+	 *        stored.
+	 * @return The matrix of the dual internal variable for the informed
+	 *         internal variable.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
-	/** 
-	 * Mounts the matrix of the dual internal variable for the informed internal variable.
+	/**
+	 * Mounts the matrix of the dual internal variable for the informed internal
+	 * variable.
+	 * 
 	 * @param e A vector representing the material point internal variable.
 	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner. 
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel
+	 *        owner.
 	 * @param previous a HashMap with the previous constitutive variables
-	 * @return The matrix of the dual internal variable for the informed internal variable.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @return The matrix of the dual internal variable for the informed
+	 *         internal variable.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
 	 */
 	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
-	/** 
+	/**
 	 * Checks the AnalysisModel of the constitutiveModel owner.
+	 * 
 	 * @param am The AnalysisModel to check.
-	 * @throws AnalysisModelNotValid To prevent an invalid AnalysisModel for the ConstitutiveModel
+	 * @throws AnalysisModelNotValid To prevent an invalid AnalysisModel for the
+	 *         ConstitutiveModel
 	 */
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
-	/** 
+	/**
 	 * Checks the the ContinuousPointModel of the constitutiveModel owner.
+	 * 
 	 * @param cpm The ContinuousPointModel to check.
-	 * @throws ContinuousPointModelNotValid To prevent an invalid ContinuousPointModel for the ConstitutiveModel
+	 * @throws ContinuousPointModelNotValid To prevent an invalid
+	 *         ContinuousPointModel for the ConstitutiveModel
 	 */
 	public void check(ContinuousPointModel cpm) throws ContinuousPointModelNotValid {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
-	/** 
+	/**
 	 * Checks the the material of the constitutiveModel owner.
+	 * 
 	 * @param mat The material to check
-	 * @throws MaterialNotValid To prevent a invalid Material for the ConstitutiveModel
+	 * @throws MaterialNotValid To prevent a invalid Material for the
+	 *         ConstitutiveModel
 	 */
 	public abstract void check(Material mat) throws MaterialNotValid;
 
 	/**
 	 * Returns the label of this ConstitutiveModel.
+	 * 
 	 * @return Returns the label.
 	 */
 	public abstract String getLabel();
 
-	/** 
-	 * The constitutive model updates the state of its owner's variables. 
+	/**
+	 * The constitutive model updates the state of its owner's variables.
+	 * 
 	 * @param previous A map with the previous constitutive variables
 	 * @param cv A map with the real constitutive variables
 	 */
@@ -231,6 +315,7 @@ public abstract class ConstitutiveModel {
 
 	/**
 	 * Inits the state of the constitutiveModel owner's variables map.
+	 * 
 	 * @param previous A map with the previous constitutive variables
 	 * @param cv A map with the real constitutive variables
 	 * @param am A AnalysisModel
@@ -240,9 +325,10 @@ public abstract class ConstitutiveModel {
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
-	
+
 	/**
 	 * Inits the state of the constitutiveModel owner's variables map.
+	 * 
 	 * @param previous A map with the previous constitutive variables
 	 * @param cv A map with the real constitutive variables
 	 * @param cpm A Continuous Point Model
@@ -255,31 +341,39 @@ public abstract class ConstitutiveModel {
 
 	/**
 	 * Returns the number of real variables of this ConstitutiveModel.
+	 * 
 	 * @return Returns the number of real variables.
 	 */
 	public abstract int getNumberOfVariables();
 
 	/**
 	 * Returns the number of previous variables of this ConstitutiveModel.
+	 * 
 	 * @return Returns the number of previous variables.
 	 */
 	public abstract int getNumberOfPreviousVariables();
 
-	/** 
-	 * Checks if an given analysisModel is combinable with this constitutive model.
+	/**
+	 * Checks if an given analysisModel is combinable with this constitutive
+	 * model.
+	 * 
 	 * @param a The analysis model to be checked.
-	 * @return Returns true if the analysis model is combinable with this constitutive model.
+	 * @return Returns true if the analysis model is combinable with this
+	 *         constitutive model.
 	 */
 	public abstract boolean isCombinable(AnalysisModel a);
 
 	/**
-	 * Generates a list of the constitutive models that combine with a given analysis model.
+	 * Generates a list of the constitutive models that combine with a given
+	 * analysis model.
+	 * 
 	 * @param am The given analysis model
-	 * @return An array with the constitutive models that combine with the given analysis model
+	 * @return An array with the constitutive models that combine with the given
+	 *         analysis model
 	 */
 	public static ArrayList<ConstitutiveModel> getCombinables(AnalysisModel am) {
-		ArrayList<ConstitutiveModel> constitutiveModelList  = new ArrayList<ConstitutiveModel>();
-		ArrayList<ConstitutiveModel> all =  ConstitutiveModel.getInstanciables();
+		ArrayList<ConstitutiveModel> constitutiveModelList = new ArrayList<ConstitutiveModel>();
+		ArrayList<ConstitutiveModel> all = ConstitutiveModel.getInstanciables();
 		for (int i = 0; i < all.size(); i++) {
 			ConstitutiveModel cm = all.get(i);
 			if (cm.isCombinable(am)) {
@@ -291,6 +385,7 @@ public abstract class ConstitutiveModel {
 
 	/**
 	 * Returns a list with all instanciable constitutive models.
+	 * 
 	 * @return A list with all instanciable constitutive models.
 	 */
 	public static ArrayList<ConstitutiveModel> getInstanciables() {
@@ -306,19 +401,252 @@ public abstract class ConstitutiveModel {
 	}
 
 	/**
-	 * Creates a instance of ConstitutiveModel according with its label.
-	 * @param s The string label of the constitutive model to be created
-	 * @return A instance of ConstitutiveModel according with its label
+	 * @param constModel the label of the constitutive model.
+	 * @param anlModel the label of the analysis model. Some constitutive models
+	 *        needs informations of the analysis model to be created.
+	 * @return the filter.
 	 */
-	public static ConstitutiveModel createInstance(String s) {
-		ArrayList<ConstitutiveModel> all = ConstitutiveModel.getInstanciables();
-		for (int i = 0; i < all.size(); i++) {
-			ConstitutiveModel cm = all.get(i);
-			if (cm.getLabel().equals(s.trim())) {
-				return cm;
-			}
+	public static ConstitutiveModel createInstance(String constModel, String anlModel) {
+		// Creating a instance of a constitutive model.
+		ConstitutiveModel cm = null;
+		if (LinearElasticConstModel.class.getSimpleName().equals(constModel)) {
+			cm = new LinearElasticConstModel();
 		}
-		return null;
+		if (ContactConstitutiveModel.class.getSimpleName().equals(constModel)) {
+			cm = new ContactConstitutiveModel();
+		}
+		if (VonMisesConstModel.class.getSimpleName().equals(constModel)) {
+			cm = new VonMisesConstModel();
+		}
+		if (PolarVonMisesConstModel.class.getSimpleName().equals(constModel)) {
+			cm = new PolarVonMisesConstModel();
+		}
+		if (SCFDTangentEquilibrium.class.getSimpleName().equals(constModel)) {
+			cm = new SCFDTangentEquilibrium();
+		}
+		if (SCFDSecantEquilibrium.class.getSimpleName().equals(constModel)) {
+			cm = new SCFDSecantEquilibrium();
+		}
+		if (SCRDTangentEquilibrium.class.getSimpleName().equals(constModel)) {
+			cm = new SCRDTangentEquilibrium();
+		}
+		if (SCRDSecantEquilibrium.class.getSimpleName().equals(constModel)) {
+			cm = new SCRDSecantEquilibrium();
+		}
+		if (SORotationalDamage.class.getSimpleName().equals(constModel)) {
+			cm = new SORotationalDamage();
+		}
+		if (SOFixedDamage.class.getSimpleName().equals(constModel)) {
+			cm = new SOFixedDamage();
+		}
+		if (SIDamage.class.getSimpleName().equals(constModel)) {
+			cm = new SIDamage();
+		}
+
+		// SLFICM: Single Loading Function Isotropic Constitutive Model
+		// MLFOCM: Multiple Loading Function Orthotropic Constitutive Model
+		// SLFMM: Single Loading Function Microplane Model
+		// if (constModel.equals("SLFMM_Leukart_Ramm")) {
+		// cm = new UCMSingleLoadingFunction();
+		if (constModel.equals("SLFICM_Mazars")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Mazars");
+			SLFICMMazars filter = new SLFICMMazars();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFICM_SIDamage_DeVree")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_DeVree");
+			SLFICMDeVree filter = new SLFICMDeVree();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFICM_SIDamage_LemaitreChaboche")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_LemaitreChaboche");
+			SLFICMLemaitreChaboche filter = new SLFICMLemaitreChaboche();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFICM_MazarsLemaitre")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_MazarsLemaitre");
+			SLFICMMazarsLemaitre filter = new SLFICMMazarsLemaitre();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFICM_SimoJu")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SimoJu");
+			SLFICMSimoJu filter = new SLFICMSimoJu();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFEPCM_Lemaitre")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFEPCM_Lemaitre");
+			SLFEPCMLemaitre filter = new SLFEPCMLemaitre();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFICM_IFIDamage")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_IFIDamage");
+			SLFICMIFIDamage filter = new SLFICMIFIDamage();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFICM_Ju")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Ju");
+			SLFICMJu filter = new SLFICMJu();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFICM_SIDamage_Mazars")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_SIDamage_Mazars");
+			SLFICMSIDamageMazars filter = new SLFICMSIDamageMazars();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFOCM_SODamage_DeBorst")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_SODamage_DeBorst");
+			SLFOCMSODamageDeBorstFilter filter = new SLFOCMSODamageDeBorstFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFOCM_Plasticity_VonMises")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_Plasticity_VonMises");
+			SLFEPCMVonMises filter = new SLFEPCMVonMises();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("MLFOCM_Themodynamical_Force_Damage")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_Themodynamical_Force_Damage");
+			MLFOCMThemodynamicalForceDamageModelFilter filter = new MLFOCMThemodynamicalForceDamageModelFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("SLFOCM_PseudoRankine")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_PseudoRankine");
+			SLFOCMPseudoRankine filter = new SLFOCMPseudoRankine();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("MLFICM_BD_DamageModel")) {
+			cm = new UCMMultipleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("MLFICM_BD_DamageModel");
+			MLFICMBiDissipativeDamageModelFilter filter = new MLFICMBiDissipativeDamageModelFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("MLFICM_Volumetric_DamageModel")) {
+			cm = new UCMMultipleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Volumetric_DamageModel");
+			MLFICMVolumetricDamageModelFilter filter = new MLFICMVolumetricDamageModelFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if (constModel.equals("MLFICM_Volumetric_Deviatoric_DamageModel")) {
+			cm = new UCMMultipleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Volumetric_Deviatoric_DamageModel");
+			MLFICMVolumetricDeviatoricDamageModelFilter filter = new MLFICMVolumetricDeviatoricDamageModelFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStress") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStressMfree")) {
+			cm = new UCMMultipleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
+			MLFOCMFixedSCPlaneStressFilter filter = new MLFOCMFixedSCPlaneStressFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrain")) {
+			cm = new UCMMultipleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
+			MLFOCMFixedSCPlaneStrainFilter filter = new MLFOCMFixedSCPlaneStrainFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_Axisymmetric")) {
+			cm = new UCMMultipleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
+			MLFOCMFixedSCPlaneStrainFilter filter = new MLFOCMFixedSCPlaneStrainFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_Solid")) {
+			cm = new UCMMultipleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
+			MLFOCMFixedSCSolidFilter filter = new MLFOCMFixedSCSolidFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStress") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStressMfree")) {
+			cm = new UCMMultipleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD");
+			MLFOCMRotationalSCPlaneStressFilter filter = new MLFOCMRotationalSCPlaneStressFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStrain")) {
+			cm = new UCMMultipleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD");
+			MLFOCMRotationalSCPlaneStrainFilter filter = new MLFOCMRotationalSCPlaneStrainFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_Axisymmetric")) {
+			cm = new UCMMultipleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD");
+			MLFOCMRotationalSCAxisymmetricFilter filter = new MLFOCMRotationalSCAxisymmetricFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_Solid")) {
+			cm = new UCMMultipleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD");
+			MLFOCMRotationalSCSolidFilter filter = new MLFOCMRotationalSCSolidFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		
+		//*********************************************************
+		// Initializing Constitutive models of degerations models.
+		//*********************************************************
+		
+		// Constitutive Models for multiples layers plates		
+		if (OnePointConstModel.class.getSimpleName().equals(constModel)) {
+			cm = new OnePointConstModel();
+		}
+		if ((constModel).equals("SLFOCM_SpaceFrame")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFOCM_SpaceFrame");
+			SLFOCMSpaceFrameFilter filter = new SLFOCMSpaceFrameFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		
+		// Constitutive Models for multiples layers plates
+		if ((constModel).equals("SLFICM_Kirchhoff_Plate_SIDamage_Mazars")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Kirchhoff_Plate_SIDamage_Mazars");
+			SLFICMKPlateSIDamageMazars filter = new SLFICMKPlateSIDamageMazars();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if ((constModel).equals("SLFICM_ReissnerMindlin_Plate_SIDamage_Mazars")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_ReissnerMindlin_Plate_SIDamage_Mazars");
+			SLFICMRMPlateSIDamageMazars filter = new SLFICMRMPlateSIDamageMazars();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if ((constModel).equals("MLFOCM_SCM_FD_KirchhoffPlate")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_ReissnerMindlin_Plate_SIDamage_Mazars");
+			MLFOCMKirchhoffPlateFilter filter = new MLFOCMKirchhoffPlateFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if ((constModel).equals("MLFOCM_SCM_FD_ReissnerMindlinPlate")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD_ReissnerMindlinPlate");
+			MLFOCMReissnerMindlinPlateFilter filter = new MLFOCMReissnerMindlinPlateFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+		if ((constModel).equals("MLFICM_Volumetric_Damage_KirchhoffPlate")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Volumetric_Damage_KirchhoffPlate");
+			MLFICMVolumetricDamageKirchhoffPlateFilter filter = new MLFICMVolumetricDamageKirchhoffPlateFilter();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+		}
+
+		// ((UnifiedConstitutiveModel) cm).setLabel("SLFMM_Leukart_Ramm");
+				// SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
+				// ((UnifiedConstitutiveModel) cm).setFilter(filter);
+				// }
+		
+		
+		return cm;
 	}
 
 }
