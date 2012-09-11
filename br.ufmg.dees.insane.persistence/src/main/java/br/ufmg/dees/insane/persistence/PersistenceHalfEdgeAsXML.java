@@ -53,6 +53,7 @@ import org.apache.axiom.om.OMFactory;
 import org.apache.axiom.om.OMNamespace;
 import org.apache.axiom.om.impl.builder.StAXOMBuilder;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
@@ -666,6 +667,10 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 										dof.addPointValue(s);
 									}
 									this.dofLabels = dof;
+									vertex.setValue(Node.DOF_LABELS, dof);
+								} else {
+									AnalysisModel anlModel = AnalysisModel.createInstance((String) heModel.getValue("GlobalAnalysisModel"));
+									this.dofLabels = anlModel.getDOFLabels();
 									vertex.setValue(Node.DOF_LABELS, dof);
 								} // end of Read "<DOFLabels ...>"
 
@@ -2624,7 +2629,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								vList.add(v);
 							}
 							createFace(vList, label, solid);
-						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("FrameElement")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("FrameElement.LinearCubic1DCart")) {
 							solid.setValue("Shape", "LinearCubic1DCart");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
