@@ -376,7 +376,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		} else if (constModel.equals("SLFOCM_Plasticity_VonMises")) {
 			filter = new SLFEPCMVonMises();
 			return filter;
-		} else if (constModel.equals("SLFMM_Leukart_Ramm")) {
+		} else if (constModel.equals("SLFMM_LeukartRamm")) {
 			filter = new SLFMMLeukartRamm();
 			return filter;
 		} else {
@@ -384,5 +384,4 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		}
 		return null;
 	}
-
 }

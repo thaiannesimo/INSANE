@@ -149,7 +149,7 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 	public boolean getSymmetric() {
 		return (symmetric);
 	}
-	/** 
+	/**
 	 * Sets if the table of microplanes is symmetrical or not. 
 	 * @param a If the table of microplanes is symmetrical or not
 	 */

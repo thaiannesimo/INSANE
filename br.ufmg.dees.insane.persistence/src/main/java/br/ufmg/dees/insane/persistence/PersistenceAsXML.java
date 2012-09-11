@@ -87,7 +87,6 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelM
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicrostretchSimo;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelMicrostretchVree;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelOzbolt;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukart;
@@ -104,14 +103,6 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
 import br.ufmg.dees.insane.materialMedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.XFEMPrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.EquivalentStrain;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.InterfaceEquivStrain;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.JuVDEquivStrain;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.LemaitreVDEquivStrain;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.MazarsVDEquivStrain;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.SimoJuVDEquivStrain;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.ThermodynamicVDEquivStrain;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.VreeVDEquivStrain;
 import br.ufmg.dees.insane.materialMedia.material.BidissipativeMaterial;
 import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.BondLaw;
@@ -2756,13 +2747,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							fillDamageLaw(ns, xmlElement, mat, dl);
 							((VolumetricDeviatoricMaterial) mat).setDeviatoricLaw(dl);
 						}
-						// Read "<LeukartEquivStrain ...>" used in materials Equivalent Strain
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "EquivalentStrain"));
-						if (!(xmlElement == null)) {
-							EquivalentStrain equivStrain = this.getEquivalentStrain(ns, xmlElement);
-							// fillDamageLaw(ns, xmlElement, mat, dl);
-							((InterfaceEquivStrain) mat).setEquivalentStrain(equivStrain);
-						}
 						// Read "<BondLaw ...>" used in materials
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BondLawX"));
 						if (!(xmlElement == null)) {
@@ -2827,31 +2811,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		} catch (Exception e) {
 			System.out.println("Erro fill material");
 		}
-	}
-
-	/**
-	 * This method fill the Equivalent Strain of the material.
-	 *
-	 * @param xmlElement omeElement.
-	 * @param ns The name of the Equivalent Strain for one material.
-	 * @return The Equivalent Strain.
-	 */
-	private EquivalentStrain getEquivalentStrain(String ns, OMElement xmlElement) {
-		EquivalentStrain dl = null;
-		if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("JuVDEquivStrain")) {
-			dl = new JuVDEquivStrain();
-		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("LemaitreVDEquivStrain")) {
-			dl = new LemaitreVDEquivStrain();
-		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("MazarsVDEquivStrain")) {
-			dl = new MazarsVDEquivStrain();
-		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("SimoJuVDEquivStrain")) {
-			dl = new SimoJuVDEquivStrain();
-		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("ThermodynamicVDEquivStrain")) {
-			dl = new ThermodynamicVDEquivStrain();
-		} else if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("VreeVDEquivStrain")) {
-			dl = new VreeVDEquivStrain();
-		}
-		return dl;
 	}
 
 	/**
@@ -3232,7 +3191,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								StringTokenizer stk = new StringTokenizer(dpElement.getAttributeValue(new QName(null, "SectionCoord")).trim(), " ");
 								degenerationPoint.setPoint(Double.parseDouble(stk.nextToken()), Double.parseDouble(stk.nextToken()));
 								
-								
 								// Read "<PointConstitutiveModel>"
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "PointConstitutiveModel"));
 								if (!(xmlElement == null)) {
@@ -3302,11 +3260,10 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						Iterator<OMElement> degenerationMicroplanePointListIter = degenerationNode.getChildElements();
 						while (degenerationMicroplanePointListIter.hasNext()) {
 							OMElement dpElement = (OMElement) degenerationMicroplanePointListIter.next();
-							// read each Degeneration Microplane Point
+							// Read each DegenerationMicroplanePoint
 							if (!(dpElement == null) && (dpElement.getLocalName().trim().equals("MicroplaneDegenerationPoint"))) {
-
 								int numMicroplane = Integer.parseInt(dpElement.getAttributeValue(new QName(null, "numMicroplanes")).trim());
-								boolean symmetric = Boolean.parseBoolean(dpElement.getAttributeValue(new QName(null, "label")).trim());
+								boolean symmetric = Boolean.parseBoolean(dpElement.getAttributeValue(new QName(null, "symmetric")).trim());
 								String label = dpElement.getAttributeValue(new QName(null, "label")).trim();
 
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "radius"));
@@ -3315,50 +3272,38 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									text = xmlElement.getText().trim();
 									radius = Double.parseDouble(text);
 								}
-
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "Thickness"));
 								double thickness = 0.0;
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									thickness = Double.parseDouble(text);
 								}
-
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "MicroplaneMaterial"));
 								String microplaneMaterial = "";
 								if (!(xmlElement == null)) {
 									microplaneMaterial = xmlElement.getText().trim();
 								}
-
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "MicroplaneContinuousPointModel"));
 								String microplaneContinuousPointModel = "";
 								if (!(xmlElement == null)) {
 									microplaneContinuousPointModel = xmlElement.getText().trim();
 								}
-
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "MicroplaneConstitutiveModel"));
 								String microplaneConstitutiveModel = "";
 								if (!(xmlElement == null)) {
 									microplaneConstitutiveModel = xmlElement.getText().trim();
 								}
-
 								((UnifiedMicroplaneDegeneration) dg).setLabel(label);
 								((UnifiedMicroplaneDegeneration) dg).setMaterial(model.getMaterial(microplaneMaterial));
 								((UnifiedMicroplaneDegeneration) dg).setRadius(radius);
 								((UnifiedMicroplaneDegeneration) dg).setThickness(thickness);
 								for (int i = 0; i < numMicroplane; i++) {
-									dg.add(new MicroplaneMaterialPoint(numMicroplane, symmetric, i, dg.getMaterial(), new UnifiedConstitutiveModel(), new MicroplanePointLeukart()));
+									ContinuousPointModel continuousPM = ContinuousPointModel.createInstanceContinuousPM(microplaneContinuousPointModel);
+									ConstitutiveModel constModel = ConstitutiveModel.createInstance(microplaneConstitutiveModel, this.model.getGlobalAnalysisModel().getClass().getSimpleName());
+									dg.add(new MicroplaneMaterialPoint(numMicroplane, symmetric, i, dg.getMaterial(), constModel, continuousPM));
 								}
-
 							} // end of Read "<DegenerationMicroplanePoint...>"
-
 						} // end of while (DegenerationPointListIter.hasNext())
-						
-						
-						
-						
-						
-						
-						
 						
 						// Read "<Area ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Area"));
@@ -3472,9 +3417,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "numMaxMicroplanes"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							if (dg instanceof UnifiedMicroplaneDegeneration) {
-								((UnifiedMicroplaneDegeneration) dg).setNumMaxMicroplanes(Integer.parseInt(text));
-							}
 							if (dg instanceof MicroplaneDegenerationOzbolt) {
 								((MicroplaneDegenerationOzbolt) dg).setNumMaxMicroplanes(Integer.parseInt(text));
 							}
@@ -3494,9 +3436,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							if (Boolean.parseBoolean(text)) {
-								if (dg instanceof UnifiedMicroplaneDegeneration) {
-									((UnifiedMicroplaneDegeneration) dg).setSymmetric(true);
-								}
 								if (dg instanceof MicroplaneDegenerationOzbolt) {
 									((MicroplaneDegenerationOzbolt) dg).setSymmetric(true);
 								}
@@ -3516,9 +3455,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "radius"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							if (dg instanceof UnifiedMicroplaneDegeneration) {
-								((UnifiedMicroplaneDegeneration) dg).setRadius(Double.parseDouble(text));
-							}
 							if (dg instanceof MicroplaneDegenerationOzbolt) {
 								((MicroplaneDegenerationOzbolt) dg).setRadius(Double.parseDouble(text));
 							}
@@ -3537,9 +3473,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Thickness"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							if (dg instanceof UnifiedMicroplaneDegeneration) {
-								((UnifiedMicroplaneDegeneration) dg).setThickness(Double.parseDouble(text));
-							}
 							if (dg instanceof MicroplaneDegenerationOzbolt) {
 								((MicroplaneDegenerationOzbolt) dg).setThickness(Double.parseDouble(text));
 							}
@@ -3682,7 +3615,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							elm = new GFemElement();
 							elm.setParametricElm(oldElm);
 						}
-
 						elm.setLabel(elementNode.getAttributeValue(new QName(null, "label")).trim());
 
 						// Read "<Incidence ...>"
@@ -3721,7 +3653,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									}
 								}
 							}
-						}
+						} // end a Read "<Incidence ...>"
 
 						// Read "<IntegrationOrder>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "IntegrationOrder"));
@@ -3735,7 +3667,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								i++;
 							}
 							((ParametricElement) elm).setIntegrationOrder(io);
-						}
+						} // end a Read "<IntegrationOrder>"
 						
 						// Read "<ConstitutiveModel>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
@@ -3757,9 +3689,9 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							elm.addDegeneration(model.getDegeneration(text));
-						}
+						} // end a Read "<ElmDegenerations>"
 
-						// Read "<AnalysisModel ...>"
+						// Read "<AnalysisModel...>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "AnalysisModel"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
@@ -3767,7 +3699,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								model.add(AnalysisModel.createInstance(text));
 							}
 							elm.setAnalysisModel(model.getAnalysisModel(text));
-						}
+						} // end of Read "<AnalysisModel...>"
 
 						// Read "<ValuesInterpolationFrom ...>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ValuesInterpolationFrom"));
@@ -3780,7 +3712,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							} else {
 								throw new Exception("Invalid ValueInterpolationFrom Element");
 							}
-						} // end of Read "<ValuesInterpolationFrom>"
+						} // end of Read "<ValuesInterpolationFrom ...>"
 
 						// Read "<BoundaryInformation ...>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "BoundaryInformation"));
@@ -3792,16 +3724,14 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 								boundaryInformation.add(Integer.parseInt(stk.nextToken()));
 							}
 							elm.setElementValues("BOUNDARY_INFORMATION", boundaryInformation);
-						}
-						// end of Read "<BoundaryInformation ...>"
+						} // end of Read "<BoundaryInformation ...>"
 
 						// Read "<GlobalElement ...>"
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "GlobalElement"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							elm.setElementValues("GLOBAL_ELEMENT", text);
-						}
-						// end of Read "<GlobalElement ...>"
+						} // end of Read "<GlobalElement ...>"
 
 						// Read <ElementNodeValues>
 						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElementNodeValues"));
@@ -3858,7 +3788,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									}
 									elmNode.getElementNodeValues().put(ElementNode.TRACTION_PRESCRIBED, bpv);
 								} // End of <ElmBemNode>
-
 							}
 						} // end of Read "<TractionPrescribed>"
 

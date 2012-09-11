@@ -56,19 +56,28 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMMazarsLe
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMRMPlateSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSIDamageMazars;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFICMSimoJu;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFMMLeukartRamm;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRankine;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSpaceFrameFilter;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.EquivalentStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.JuVDEquivStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.LemaitreVDEquivStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.MazarsVDEquivStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.SimoJuVDEquivStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.ThermodynamicVDEquivStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.VreeVDEquivStrain;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * A class representing constitutiveModel.
+ * A class representing a Constitutive Model.
  * 
- * @author Marcos Fonseca, Roque Pitangueira, Samuel Penna
+ * @author Marcos Fonseca, Roque Pitangueira, Samuel Penna, Anderson Wolenski
  * @since 04/05/2005
+ * @version 11/09/2012, last modified September 2012
  */
 public abstract class ConstitutiveModel {
 
@@ -401,8 +410,9 @@ public abstract class ConstitutiveModel {
 	}
 
 	/**
-	 * @param constModel the label of the constitutive model.
-	 * @param anlModel the label of the analysis model. Some constitutive models
+	 * This method is a factory of the Constitutive Model.
+	 * @param constModel The label of the constitutive model.
+	 * @param anlModel The label of the analysis model. Some constitutive models
 	 *        needs informations of the analysis model to be created.
 	 * @return the filter.
 	 */
@@ -442,12 +452,9 @@ public abstract class ConstitutiveModel {
 		if (SIDamage.class.getSimpleName().equals(constModel)) {
 			cm = new SIDamage();
 		}
-
 		// SLFICM: Single Loading Function Isotropic Constitutive Model
 		// MLFOCM: Multiple Loading Function Orthotropic Constitutive Model
 		// SLFMM: Single Loading Function Microplane Model
-		// if (constModel.equals("SLFMM_Leukart_Ramm")) {
-		// cm = new UCMSingleLoadingFunction();
 		if (constModel.equals("SLFICM_Mazars")) {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Mazars");
@@ -594,9 +601,8 @@ public abstract class ConstitutiveModel {
 		}
 		
 		//*********************************************************
-		// Initializing Constitutive models of degerations models.
+		// Initializing Constitutive models of degeneration models.
 		//*********************************************************
-		
 		// Constitutive Models for multiples layers plates		
 		if (OnePointConstModel.class.getSimpleName().equals(constModel)) {
 			cm = new OnePointConstModel();
@@ -607,8 +613,6 @@ public abstract class ConstitutiveModel {
 			SLFOCMSpaceFrameFilter filter = new SLFOCMSpaceFrameFilter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
-		
-		// Constitutive Models for multiples layers plates
 		if ((constModel).equals("SLFICM_Kirchhoff_Plate_SIDamage_Mazars")) {
 			cm = new UCMSingleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_Kirchhoff_Plate_SIDamage_Mazars");
@@ -639,14 +643,55 @@ public abstract class ConstitutiveModel {
 			MLFICMVolumetricDamageKirchhoffPlateFilter filter = new MLFICMVolumetricDamageKirchhoffPlateFilter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
-
-		// ((UnifiedConstitutiveModel) cm).setLabel("SLFMM_Leukart_Ramm");
-				// SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
-				// ((UnifiedConstitutiveModel) cm).setFilter(filter);
-				// }
-		
-		
+		// Constitutive Models with Equivalent Strain
+		if ((constModel).equals("SLFMM_LeukartRamm_JuVDEquivStrain")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_JuVDEquivStrain");
+			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+			EquivalentStrain eqvs = EquivalentStrain.createInstanceEquivStrain(JuVDEquivStrain.class.getSimpleName());
+			filter.setEquivalentStrain(eqvs);
+		}
+		if ((constModel).equals("SLFMM_LeukartRamm_LemaitreVDEquivStrain")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_LemaitreVDEquivStrain");
+			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+			EquivalentStrain eqvs = EquivalentStrain.createInstanceEquivStrain(LemaitreVDEquivStrain.class.getSimpleName());
+			filter.setEquivalentStrain(eqvs);
+		}
+		if ((constModel).equals("SLFMM_LeukartRamm_MazarsVDEquivStrain")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_MazarsVDEquivStrain");
+			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+			EquivalentStrain eqvs = EquivalentStrain.createInstanceEquivStrain(MazarsVDEquivStrain.class.getSimpleName());
+			filter.setEquivalentStrain(eqvs);
+		}
+		if ((constModel).equals("SLFMM_LeukartRamm_SimoJuVDEquivStrain")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_SimoJuVDEquivStrain");
+			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+			EquivalentStrain eqvs = EquivalentStrain.createInstanceEquivStrain(SimoJuVDEquivStrain.class.getSimpleName());
+			filter.setEquivalentStrain(eqvs);
+		}
+		if ((constModel).equals("SLFMM_LeukartRamm_ThermodynamicVDEquivStrain")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_ThermodynamicVDEquivStrain");
+			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+			EquivalentStrain eqvs = EquivalentStrain.createInstanceEquivStrain(ThermodynamicVDEquivStrain.class.getSimpleName());
+			filter.setEquivalentStrain(eqvs);
+		}
+		if ((constModel).equals("SLFMM_LeukartRamm_VreeVDEquivStrain")) {
+			cm = new UCMSingleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_VreeVDEquivStrain");
+			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
+			((UnifiedConstitutiveModel) cm).setFilter(filter);
+			EquivalentStrain eqvs = EquivalentStrain.createInstanceEquivStrain(VreeVDEquivStrain.class.getSimpleName());
+			filter.setEquivalentStrain(eqvs);
+		}
 		return cm;
 	}
-
 }

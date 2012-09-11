@@ -156,4 +156,39 @@ public abstract class ContinuousPointModel {
 	 * @return the matrix correspondent to tensor
 	 */
 	public abstract IMatrix reduceToMatrix(Tensor tensor);
+
+	/**
+	 * This method is a factory of the ContinuousPointModel.
+	 * @param continuousPModel The label of the Continuous Point Model.
+	 * @return The Continuous Point Model.
+	 */
+	public static ContinuousPointModel createInstanceContinuousPM(String continuousPModel) {
+		// Creating a instance of a Continuous Point Model.
+		ContinuousPointModel cpm = null;
+		if (EulerPoint.class.getSimpleName().equals(continuousPModel)) {
+			cpm = new EulerPoint();
+		}
+		if (KirchhoffPlatePoint.class.getSimpleName().equals(continuousPModel)) {
+			cpm = new KirchhoffPlatePoint();
+		}
+		if (MicroplanePointLeukart.class.getSimpleName().equals(continuousPModel)) {
+			cpm = new MicroplanePointLeukart();
+		}
+		if (MicroplanePointMicropolar.class.getSimpleName().equals(continuousPModel)) {
+			cpm = new MicroplanePointMicropolar();
+		}
+		if (MicroplanePointMicrostretch.class.getSimpleName().equals(continuousPModel)) {
+			cpm = new MicroplanePointMicrostretch();
+		}
+		if (MicroplanePointOzbolt.class.getSimpleName().equals(continuousPModel)) {
+			cpm = new MicroplanePointOzbolt();
+		}
+		if (ReissnerMindlinPlatePoint.class.getSimpleName().equals(continuousPModel)) {
+			cpm = new ReissnerMindlinPlatePoint();
+		}
+		if (TimoPoint.class.getSimpleName().equals(continuousPModel)) {
+			cpm = new TimoPoint();
+		}
+		return cpm;
+	}
 }

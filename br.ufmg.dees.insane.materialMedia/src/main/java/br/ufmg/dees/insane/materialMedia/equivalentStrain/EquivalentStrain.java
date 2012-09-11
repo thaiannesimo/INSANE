@@ -57,5 +57,32 @@ public abstract class EquivalentStrain implements Serializable {
 	 */
 	public abstract double getEquivalentStrain(Tensor splitStrainTensor, Material mat);
 	
-	
+	/**
+	 * This method is a factory of the Equivalent Strain.
+	 * @param s an string Identifying an Equivalent Strain.
+	 * @return a instance of an specified Equivalent Strain.
+	 */
+	public static EquivalentStrain createInstanceEquivStrain(String s) {
+		// Creating a instance of a Equivalent Strain.
+		EquivalentStrain eqvStrain = null;
+		if (s.equals(JuVDEquivStrain.class.getSimpleName())) {
+			eqvStrain = new JuVDEquivStrain();
+		}
+		if (s.equals(LemaitreVDEquivStrain.class.getSimpleName())) {
+			eqvStrain = new LemaitreVDEquivStrain();
+		}
+		if (s.equals(MazarsVDEquivStrain.class.getSimpleName())) {
+			eqvStrain = new MazarsVDEquivStrain();
+		}
+		if (s.equals(SimoJuVDEquivStrain.class.getSimpleName())) {
+			eqvStrain = new SimoJuVDEquivStrain();
+		}
+		if (s.equals(ThermodynamicVDEquivStrain.class.getSimpleName())) {
+			eqvStrain = new ThermodynamicVDEquivStrain();
+		}
+		if (s.equals(VreeVDEquivStrain.class.getSimpleName())) {
+			eqvStrain = new VreeVDEquivStrain();
+		}
+		return eqvStrain;
+	}
 }
