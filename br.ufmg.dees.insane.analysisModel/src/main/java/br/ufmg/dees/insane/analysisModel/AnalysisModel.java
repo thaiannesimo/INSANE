@@ -748,6 +748,8 @@ public abstract class AnalysisModel implements Serializable {
 		amModelList.add(new CowperKirchhoffPlate());
 		amModelList.add(new Heterosis());
 		amModelList.add(new MZCKirchhoffPlate());
+		amModelList.add(new ContactPlanePlane());
+		amModelList.add(new ContactPlaneSolid());
 		amModelList.add(new PlaneStrain());
 		amModelList.add(new PlaneStress());
 		amModelList.add(new PolarPlaneStrain());
@@ -805,6 +807,8 @@ public abstract class AnalysisModel implements Serializable {
 		iams.add(new ContactPointSolid());		
 		iams.add(new ContactLinePlane());
 		iams.add(new ContactLineSolid());
+		iams.add(new ContactPlanePlane());
+		iams.add(new ContactPlaneSolid());
 		iams.add(new MZCKirchhoffPlate());
 		iams.add(new PlaneFrame());
 		iams.add(new PlaneStrain());
@@ -861,11 +865,16 @@ public abstract class AnalysisModel implements Serializable {
 		}
 		if (s.equals(ContactLinePlane.class.getSimpleName())) {
 			return new ContactLinePlane();
-		}		
+		}
 		if (s.equals(ContactLineSolid.class.getSimpleName())) {
 			return new ContactLineSolid();
 		}
-		
+		if (s.equals(ContactPlanePlane.class.getSimpleName())) {
+			return new ContactPlanePlane();
+		}
+		if (s.equals(ContactPlaneSolid.class.getSimpleName())) {
+			return new ContactPlaneSolid();
+		}
 		if (s.equals(CKZKirchhoffPlate.class.getSimpleName())) {
 			return new CKZKirchhoffPlate();
 		}

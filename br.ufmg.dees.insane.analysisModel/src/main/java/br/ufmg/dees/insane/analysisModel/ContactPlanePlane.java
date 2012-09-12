@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @since August 2012
  */
 
-public class PlaneContact_Plane extends ContactAnalysisModel {
+public class ContactPlanePlane extends ContactAnalysisModel {
 
 	private static final long serialVersionUID = 1L;
 
@@ -55,7 +55,7 @@ public class PlaneContact_Plane extends ContactAnalysisModel {
 
 	/** {@inheritDoc} */
 	public String getLabel() {
-		return "PlaneContact_Plane";
+		return "ContactPlanePlane";
 	}
 
 	/** {@inheritDoc} */
@@ -104,94 +104,8 @@ public class PlaneContact_Plane extends ContactAnalysisModel {
 	/** {@inheritDoc} */
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 
-		IMatrix prov = new IMatrix((int) (2 * cN.getNumRow()), (int) (2 * cN.getNumRow()));
-
-		prov.identityMinus();
-		int i = 0;
-		int j = 1;
-		int m = (int) (cN.getNumRow() * 0.5 - 1);
-		double xi = cN.getElement(i, 0);
-		double yi = cN.getElement(i, 1);
-		double zi = cN.getElement(i, 2);
-		double xj = cN.getElement(j, 0);
-		double yj = cN.getElement(j, 1);
-		double zj = cN.getElement(j, 2);
-		double xm = cN.getElement(m, 0);
-		double ym = cN.getElement(m, 1);
-		double zm = cN.getElement(m, 2);
-
-		// Calculates the direction cosines of the z local axis
-		double xim = xm - xi;
-		double yim = ym - yi;
-		double zim = zm - zi;
-		double xij = xj - xi;
-		double yij = yj - yi;
-		double zij = zj - zi;
-		double lzx = yij * zim - zij * yim;
-		double lzy = xim * zij - zim * xij;
-		double lzz = xij * yim - yij * xim;
-		double dz = Math.sqrt(lzx * lzx + lzy * lzy + lzz * lzz);
-		lzx = lzx / dz;
-		lzy = lzy / dz;
-		lzz = lzz / dz;
-
-		double lxx = 0.0;
-		double lxy = 0.0;
-		double lxz = 0.0;
-		double lyx = 0.0;
-		double lyy = 0.0;
-		double lyz = 0.0;
-
-		// Calculates the direction cosines of the x local axis
-		if (lzx == 0.0 && lzy == 0) {
-			lxx = 1.0;
-			lxy = 0.0;
-			lxz = 0.0;
-		} else {
-			lxx = -1.0 / Math.sqrt(1.0 + (lzx / lzy) * (lzx / lzy));
-			lxy = 1.0 / Math.sqrt(1.0 + (lzy / lzx) * (lzy / lzx));
-			lxz = 0.0;
-		}
-
-		// Calculates the direction cosines of the y local axis
-		if (lzx == 0.0 && lzy == 0) {
-			lyx = 0.0;
-			lyy = 1.0;
-			lyz = 0.0;
-		} else {
-			lyx = -lxy * lzz;
-			lyy = lzz * lxx;
-			lyz = lzx * lxy - lzy * lxx;
-			double dy = Math.sqrt(lyx * lyx + lyy * lyy + lyz * lyz);
-			lyx = lyx / dy;
-			lyy = lyy / dy;
-			lyz = lyz / dy;
-		}
-
-		IMatrix l = new IMatrix(5, 6);
-		l.setElement(0, 0, lxx);
-		l.setElement(0, 1, lxy);
-		l.setElement(0, 2, lxz);
-		l.setElement(1, 0, lyx);
-		l.setElement(1, 1, lyy);
-		l.setElement(1, 2, lyz);
-		l.setElement(2, 0, lzx);
-		l.setElement(2, 1, lzy);
-		l.setElement(2, 2, lzz);
-		l.setElement(3, 3, -lyx);
-		l.setElement(3, 4, -lyy);
-		l.setElement(3, 5, -lyz);
-		l.setElement(4, 3, lxx);
-		l.setElement(4, 4, lxy);
-		l.setElement(4, 5, lxz);
-
-		int nNos = (int) (cN.getNumRow() * 0.5);
-		IMatrix transf = new IMatrix(nNos * 5, nNos * 6);
-		// Inserting the l matrix at the node positions
-		for (int k = 0; k < nNos; k++) {
-			l.copySubMatrix(0, 0, 5, 6, 5 * k, 6 * k, transf);
-		}
-
+		IMatrix prov = new IMatrix(this.getNumberOfDOF(cN.getNumRow()), this.getNumberOfDOF(cN.getNumRow()));
+		prov.setIdentity();
 		return prov;
 
 	}
@@ -284,8 +198,7 @@ public class PlaneContact_Plane extends ContactAnalysisModel {
 
 	/** {@inheritDoc} */
 	public IMatrix getGeometricOperator(IVector n1) {
-
-		IMatrix geoOp = new IMatrix(3, 3 * n1.getSize());
+		IMatrix geoOp = new IMatrix(3, n1.getSize()*3);
 		for (int i = 0; i < (n1.getSize()); i++) {
 			for (int j = 0; j < 3; j++) {
 				geoOp.setElement(j, (3 * i) + j, n1.getElement(i));
@@ -294,4 +207,5 @@ public class PlaneContact_Plane extends ContactAnalysisModel {
 		geoOp.scale(0.5);
 		return geoOp;
 	};
+
 }

@@ -69,7 +69,7 @@ public class ContactQ4 extends Q4 implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getNaturalNodalCoords() {
-		IMatrix natCoords = new IMatrix(2, 4);
+		IMatrix natCoords = new IMatrix(2, 8);
 
 		//coordenadas naturais de xi
 		natCoords.setElement(0, 0, -1);

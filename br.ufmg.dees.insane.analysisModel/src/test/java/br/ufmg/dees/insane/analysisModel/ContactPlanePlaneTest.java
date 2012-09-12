@@ -30,14 +30,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * Test class for Contact_1D.
+ * Test class for ContactPlaneTest.
  * 
  * @author Saulo Silvestre de Castro
  * @since Agosto 2012
  */
-public class PlaneContact_PlaneTest extends TestCase {
+public class ContactPlanePlaneTest extends TestCase {
 
-	private PlaneContact_Plane contact;
+	private ContactPlanePlane contact;
 	private IVector nL;
 	private IMatrix cN;
 	private IMatrix dL;
@@ -45,7 +45,7 @@ public class PlaneContact_PlaneTest extends TestCase {
 	/** {@inheritDoc} */
 	@Override
 	protected void setUp() throws Exception {
-		contact = new PlaneContact_Plane();
+		contact = new ContactPlanePlane();
 
 		cN = new IMatrix(8, 2);
 		cN.setZero();
@@ -82,7 +82,7 @@ public class PlaneContact_PlaneTest extends TestCase {
 		double n2 = -0.1056624;
 		double n3 = 0.1056624;
 		double n4 = 0.3943376;
-		
+
 		dL.setElement(0, 0, n1);
 		dL.setElement(0, 1, n4);
 		dL.setElement(0, 2, n3);
@@ -114,7 +114,7 @@ public class PlaneContact_PlaneTest extends TestCase {
 		double n3 = nL.getElement(2);
 		double n4 = nL.getElement(3);
 
-		IMatrix t = new IMatrix(2, 16);
+		IMatrix t = new IMatrix(3, 16);
 		t.setZero();
 		t.setElement(0, 0, -n1);
 		t.setElement(0, 2, -n2);
@@ -154,31 +154,18 @@ public class PlaneContact_PlaneTest extends TestCase {
 
 	}
 
-	//
-	// /**
-	// * Class under test for double getTransformationMatrix(IMatrix dl, IMatrix
-	// cN).
-	// */
-	// public void testGetTransformationMatrix() {
-	// // IMatrix t = new IMatrix(cN.getNumRow() * 2, cN.getNumRow() * 2);
-	// //
-	// // double cos = 1;
-	// // double sen = 0;
-	// // IMatrix tn = new IMatrix(2, 2);
-	// //
-	// // tn.setElement(0, 0, cos);
-	// // tn.setElement(0, 1, sen);
-	// // tn.setElement(1, 0, -sen);
-	// // tn.setElement(1, 1, cos);
-	// //
-	// // int index = 0;
-	// // for (int i = 0; i < cN.getNumRow(); i++) {
-	// // t.add(tn, index, index);
-	// // index = index + 2;
-	// // }
-	// //
-	// // assertEquals(t, contact.getTransformationMatrix(null, cN));
-	// }
+	
+	 /**
+	 * Class under test for double getTransformationMatrix(IMatrix dl, IMatrix
+	 cN).
+	 */
+	 public void testGetTransformationMatrix() {
+	
+		IMatrix t = new IMatrix(cN.getNumRow() * 2, cN.getNumRow() * 2);
+		t.setIdentity();
+
+		assertEquals(t, contact.getTransformationMatrix(null, cN));
+	 }
 
 	/**
 	 * Class under test for double IMatrix getStateVariablesOperator(IMatrix d,
@@ -267,5 +254,4 @@ public class PlaneContact_PlaneTest extends TestCase {
 			}
 		}
 	}
-
 }

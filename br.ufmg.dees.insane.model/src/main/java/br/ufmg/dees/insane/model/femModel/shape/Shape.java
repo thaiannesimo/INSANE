@@ -349,6 +349,12 @@ public abstract class Shape {
 		if (s.equals(ContactL2.class.getSimpleName())) {
 			return new ContactL2();
 		}
+		if (s.equals(ContactL3.class.getSimpleName())) {
+			return new ContactL3();
+		}
+		if (s.equals(ContactQ4.class.getSimpleName())) {
+			return new ContactQ4();
+		}
 		if (s.equals(L3Discontinuous.class.getSimpleName())) {
 			return new L3Discontinuous();
 		}
