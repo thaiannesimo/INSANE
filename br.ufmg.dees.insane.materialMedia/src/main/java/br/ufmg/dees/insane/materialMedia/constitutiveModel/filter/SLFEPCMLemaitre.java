@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * Papers: "A continuous damage mechanics model for ductile fracture" and "Coupled elasto-plasticity and damage constitutive equations" (Lemaitre 1985 a,b).
  * The book "Computational Methods for Plasticity: Theory and Applications" (Neto et al., 2008) describes this model (chapter 12).
  * @author Anelize Borges Monteiro, Samuel Silva Penna, Roque Pitangueira
- * @since 25/06/2012; last modified 05/09/2012
+ * @since 25/06/2012; last modified 06/09/2012
  */
 public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implements Serializable {
 
@@ -88,7 +88,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		Tensor complianceTensor = this.getComplianceTensor(am, mat, cv); 
 		double d = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE)); 
 		double v1 = 1.0 / (1.0 - d); 
-		double aux = Math.pow(v1, 2) * (-(1.0 / 2.0)) * (stressTensor.ijDOTij(complianceTensor.ijklDOTkl(stressTensor))).getElement(0, 0); 
+		double aux = Math.pow(v1, 2) * (-(1.0 / 2.0)) * (stressTensor.ijDOTij(complianceTensor.ijklDOTkl(stressTensor))).getElement(0, 0); // Check the sign  
 		IMatrix y = new IMatrix(1, 1);
 		y.setElement(0, 0, aux);
 		return y; 
@@ -110,7 +110,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		double s = mat.getMaterialValues(LemaitreMaterial.CONSTANT_S); 
 
 		double v1 = 1.0 / (1.0 - d);  
-		double aux = v1 * Math.pow(-this.getY(am, mat, cv).getElement(0, 0) / r, s); 
+		double aux = v1 * Math.pow(-this.getY(am, mat, cv).getElement(0, 0) / r, s); // Check the sign   
 		IMatrix dqdy = new IMatrix(1, 1);
 		dqdy.setElement(0, 0, aux);
 		return dqdy; 
@@ -135,7 +135,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		double s = mat.getMaterialValues(LemaitreMaterial.CONSTANT_S); 
 
 		double v1 = 1.0 / (1.0 - d); 
-		double v2 = v1 * Math.pow(-this.getY(am, mat, cv).getElement(0, 0) / r, s); // Check.   
+		double v2 = v1 * Math.pow(-this.getY(am, mat, cv).getElement(0, 0) / r, s); // Check the sign   
 		Tensor m = new Tensor(complianceTensor);
 		m.ijklDOTkl(stressTensor).scale(v2);
 
@@ -289,7 +289,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		double s = mat.getMaterialValues(LemaitreMaterial.CONSTANT_S);
 		double v1 = 1.0 / (1.0 - d); 
 		double v2 = 1.0 / (s + 1.0);
-		double v3 = Math.pow(-this.getY(am, mat, cv).getElement(0, 0) / r, s + 1.0);
+		double v3 = Math.pow(-this.getY(am, mat, cv).getElement(0, 0) / r, s + 1.0); // Check the sign  
 		double v4 = r * v1 * v2 * v3;
 		return this.getLoadingFunction(am, mat, cv, previous) + v4; 
 	}
@@ -590,7 +590,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		double s = mat.getMaterialValues(LemaitreMaterial.CONSTANT_S);
 		double v1 = 1.0 / (1.0 - d);
 		double v2 = 1.0 / (r);
-		double v3 = Math.pow(-this.getY(am, mat, cv).getElement(0, 0) * v2, s - 1.0);
+		double v3 = Math.pow(-this.getY(am, mat, cv).getElement(0, 0) * v2, s - 1.0); // Check the sign  
 		double d2qdy2 = s * v1 * v2 * v3;
 		IMatrix aux = new IMatrix(1, 1);
 		aux.setElement(0, 0, d2qdy2);
@@ -742,7 +742,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	
 	//.........................
 	// Operator
-	// 31/07/2012
+	// 06/09/2012
 	//.........................
 	/**(non-Javadoc).
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter#getHeissianMatrix(br.ufmg.dees.insane.util.linearAlgebra.IMatrix, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap, java.util.HashMap)
@@ -767,15 +767,15 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		}
 		IMatrix aux = d.inverse();
 
-		for (int i = compliance.getNumRow(); i < heissian.getNumRow(); i++) {
-			for (int j = compliance.getNumCol(); j < heissian.getNumCol(); j++) {
+		for (int i = compliance.getNumRow(); i < heissian.getNumRow() - d.getNumRow(); i++) {
+			for (int j = compliance.getNumCol(); j < heissian.getNumCol() - d.getNumCol(); j++) {
 				double value = aux.getElement(i - compliance.getNumRow(), j - compliance.getNumCol());
 				heissian.setElement(i, j, value);
 			}
 		}
 
 		IMatrix v2 = y.inverse();
-		for (int i = (compliance.getNumCol() + d.getNumCol()); i < heissian.getNumRow(); i++) {
+		for (int i = (compliance.getNumRow() + d.getNumRow()); i < heissian.getNumRow(); i++) {
 			for (int j = (compliance.getNumCol() + d.getNumCol()); j < heissian.getNumCol(); j++) {
 				double value = v2.getElement(i - (compliance.getNumCol() + d.getNumCol()), j - (compliance.getNumCol() + d.getNumCol()));
 				heissian.setElement(i, j, value);
@@ -797,7 +797,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	protected IVector getInternalVariblesIncrements(IVector vector, AnalysisModel am) { 
 		int size = am.getNumberOfInternalVariables();
 		IVector dalpha = new IVector(getNumHardeningInternalVariables() + getNumDamageInternalVariables());
-		for (int i = size; i < vector.getSize() + getNumHardeningInternalVariables(); i++) {
+		for (int i = size; i < vector.getSize() - getNumHardeningInternalVariables(); i++) {
 			dalpha.setElement(i - size, vector.getElement(i));
 		}
 		for (int i = size + getNumHardeningInternalVariables(); i < vector.getSize(); i++) {
@@ -813,6 +813,13 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 */
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		// this.unLoadLaw(e, am, mat, cv, previous);
+		
+//		IVector alpha = ((IVector) (cv.get(ElastoPlasticConstitutiveModelFilter.ALPHA)));
+//		double[] dv = new double[1];
+//		dv[0] = alpha.getElement(alpha.getSize() - 1);
+//		IVector dam = new IVector(dv);
+//		cv.put(Degeneration.DAMAGE_VALUES, dam);
+//		cv.put(SLFEPCMLemaitre.SCALAR_DAMAGE, dam.getElement(0));
 	}
 
 	
@@ -883,8 +890,10 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		cv.put(SLFEPCMLemaitre.SCALAR_DAMAGE, 0.0);
 		cv.put(SLFEPCMLemaitre.KAPPA, k0);
 
+		// cv.put(Degeneration.DAMAGE_VALUES, new IVector(getNumDamageInternalVariables()));
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
 		cv.put(Degeneration.DIVAR, new IVector(am.getNumberOfDualInternalVariables()));
+		
 	}
 
 
