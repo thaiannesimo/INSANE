@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.parser.transcriptor;
 
 import java.io.FileReader;
@@ -14,19 +39,24 @@ import br.ufmg.dees.insane.parser.transcriptor.modelData.TranscriptionModel;
 public class TranscriptionAnsysToModelData {
 
 	private TranscriptionModel model;
-	
+
 	private String elementTypeFile;
 	private String materialListFile;
 	private String nodeListFile;
 	private String restraintsListFile;
 	private String elementListFile;
-//	private String loadingListFile;
-	
-	public TranscriptionAnsysToModelData(){
+
+	/**
+	 * The constructor of this class.
+	 */
+	public TranscriptionAnsysToModelData() {
 		this.model = new TranscriptionModel();
 	}
-	
-	public void fillModelFromAnsys() throws IOException{
+
+	/**
+	 * @throws IOException e
+	 */
+	public void fillModelFromAnsys() throws IOException {
 
 		String classeM = "FemModel";
 		String problema = "Parametric";
@@ -39,57 +69,54 @@ public class TranscriptionAnsysToModelData {
 		try {
 			fiTE = new FileReader(nomeArqElemT);
 
-			val = FillingModelDataFromAnsysFiles.readElementType(fiTE, model);		
+			val = FillingModelDataFromAnsysFiles.readElementType(fiTE, model);
 
 		} catch (Exception e) {
 			String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
 			System.out.println(msg);
 		}
-		
+
 		int gL = val[0];
 		int ref = val[1];
-		
-		
-		//Material
+
+		// Material
 		String nomeArqMaterial = materialListFile;
 		FileReader fiM = null;
 		try {
 			fiM = new FileReader(nomeArqMaterial);
 
-			FillingModelDataFromAnsysFiles.readMaterial(fiM, model);			
+			FillingModelDataFromAnsysFiles.readMaterial(fiM, model);
 
 		} catch (Exception e) {
 			String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
 			System.out.println(msg);
 		}
 
-		
-		//Secao
+		// Secao
 		for (int i = 0; i < 1; i++) {
 			model.setSections(FillingModelDataFromAnsysFiles.readSection(model));
 		}
 
-		
-		//Nodes
+		// Nodes
 		String nomeArqNo = nodeListFile;
 		FileReader fiN = null;
 		try {
 			fiN = new FileReader(nomeArqNo);
 
-			FillingModelDataFromAnsysFiles.readNode(fiN, model, gL);			
+			FillingModelDataFromAnsysFiles.readNode(fiN, model, gL);
 
 		} catch (Exception e) {
 			String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
 			System.out.println(msg);
 		}
 
-		//Restraints
+		// Restraints
 		String nomeArqRestr = restraintsListFile;
 		FileReader fiR = null;
 		try {
 			fiR = new FileReader(nomeArqRestr);
 
-			FillingModelDataFromAnsysFiles.readRestriction(fiR, gL, model);			
+			FillingModelDataFromAnsysFiles.readRestriction(fiR, gL, model);
 
 		} catch (Exception e) {
 			String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
@@ -104,101 +131,104 @@ public class TranscriptionAnsysToModelData {
 			}
 			model.getNodes()[i].setRestr(rest);
 		}
-		
-		
-		//Elements
+
+		// Elements
 		String nomeArqElem = elementListFile;
 		FileReader fiE = null;
 		try {
 			fiE = new FileReader(nomeArqElem);
 
-			FillingModelDataFromAnsysFiles.readElement(fiE, model, ref, model.getSections()[0]);			
+			FillingModelDataFromAnsysFiles.readElement(fiE, model, ref, model.getSections()[0]);
 
 		} catch (Exception e) {
 			String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
 			System.out.println(msg);
 		}
-		
-
-//		int resp;
-//		int nC;
-//		String tipo = "";
-//		boolean verifique;
-//
-//				String nomeArqCarregamento = "";
-//
-//				
-//					tipo = "NodeLoad";
-//					nomeArqCarregamento = loadingListFile;
-//					FileReader fiC = null;
-//					try {
-//						fiC = new FileReader(nomeArqCarregamento);
-//
-//						FillingModelDataFromAnsysFiles.lerCarregamento(fiC, model, tipo, i, text);
-//
-//					} catch (Exception e) {
-//						String msg = "ERRO DE LEITURA DE DADOS!!!\n" + e.getMessage();
-//						System.out.println(msg);
-//					}
-				
-					
-		
 	}
 
+
+	/**
+	 * @return model
+	 */
 	public TranscriptionModel getModel() {
 		return model;
 	}
 
+	/**
+	 * @param model model.
+	 */
 	public void setModel(TranscriptionModel model) {
 		this.model = model;
 	}
 
+	/**
+	 * @return string
+	 */
 	public String getElementTypeFile() {
 		return elementTypeFile;
 	}
 
+	/**
+	 * @param elementTypeFile string
+	 */
 	public void setElementTypeFile(String elementTypeFile) {
 		this.elementTypeFile = elementTypeFile;
 	}
 
+	/**
+	 * @return string.
+	 */
 	public String getMaterialListFile() {
 		return materialListFile;
 	}
 
+	/**
+	 * @param materialListFile string
+	 */
 	public void setMaterialListFile(String materialListFile) {
 		this.materialListFile = materialListFile;
 	}
 
+	/**
+	 * @return string.
+	 */
 	public String getNodeListFile() {
 		return nodeListFile;
 	}
 
+	/**
+	 * @param nodeListFile string
+	 */
 	public void setNodeListFile(String nodeListFile) {
 		this.nodeListFile = nodeListFile;
 	}
 
+	/**
+	 * @return string.
+	 */
 	public String getRestraintsListFile() {
 		return restraintsListFile;
 	}
 
+	/**
+	 * @param restraintsListFile string
+	 */
 	public void setRestraintsListFile(String restraintsListFile) {
 		this.restraintsListFile = restraintsListFile;
 	}
 
+	/**
+	 * @return string
+	 */
 	public String getElementListFile() {
 		return elementListFile;
 	}
 
+	/**
+	 * @param elementListFile string
+	 */
 	public void setElementListFile(String elementListFile) {
 		this.elementListFile = elementListFile;
 	}
 
-//	public String getLoadingListFile() {
-//		return loadingListFile;
-//	}
-//
-//	public void setLoadingListFile(String loadingListFile) {
-//		this.loadingListFile = loadingListFile;
-//	}
-	
 }
