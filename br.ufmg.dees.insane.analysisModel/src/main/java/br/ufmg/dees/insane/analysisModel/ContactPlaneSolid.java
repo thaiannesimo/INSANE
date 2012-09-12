@@ -138,11 +138,11 @@ public class ContactPlaneSolid extends ContactAnalysisModel {
 	/** {@inheritDoc} */
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 
-		IMatrix jacobian = new IMatrix(2, 2);
-		IMatrix cn=new IMatrix(cN.getNumRow(),2);
-		cn.setColumn(0, cN.getColumn(0));
-		cn.setColumn(1, cN.getColumn(1));
-		jacobian.mul(dl, cn);
+		IMatrix jacobian = new IMatrix(3, 3);
+		IMatrix dL=new IMatrix(3,dl.getNumCol());
+		dL.add(dl, 0, 0);
+		jacobian.mul(dL, cN);
+		jacobian.setElement(2, 2, 1);
 		double detJ = jacobian.determinantLU();
 		return detJ;
 	}
@@ -160,7 +160,7 @@ public class ContactPlaneSolid extends ContactAnalysisModel {
 
 	/** {@inheritDoc} */
 	public String[] getInternalVariablesLabels() {
-		String[] dLabels = { "EPSILONxx", "EPSILONyy", "SIGMAzz" };
+		String[] dLabels = { "EPSILONxx", "EPSILONyy", "EPSILONzz" };
 		return dLabels;
 	}
 

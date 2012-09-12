@@ -46,7 +46,7 @@ public class ContactPlaneSolidTest extends TestCase {
 	protected void setUp() throws Exception {
 		contact = new ContactPlaneSolid();
 
-		cN = new IMatrix(8, 2);
+		cN = new IMatrix(8, 3);
 		cN.setZero();
 
 		// Alinhamento i
