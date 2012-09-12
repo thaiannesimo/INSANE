@@ -80,7 +80,7 @@ public class ContactPlaneSolid extends ContactAnalysisModel {
 	/** {@inheritDoc} */
 	public boolean containsDOFlabel(String d) {
 		boolean b = false;
-		if (d.trim().equals("Dx") || d.trim().equals("Dy")|| d.trim().equals("Dz")) {
+		if (d.trim().equals("Dx") || d.trim().equals("Dy") || d.trim().equals("Dz")) {
 			b = true;
 		}
 		return b;
@@ -139,7 +139,7 @@ public class ContactPlaneSolid extends ContactAnalysisModel {
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 
 		IMatrix jacobian = new IMatrix(3, 3);
-		IMatrix dL=new IMatrix(3,dl.getNumCol());
+		IMatrix dL = new IMatrix(3, dl.getNumCol());
 		dL.add(dl, 0, 0);
 		jacobian.mul(dL, cN);
 		jacobian.setElement(2, 2, 1);
@@ -185,7 +185,7 @@ public class ContactPlaneSolid extends ContactAnalysisModel {
 		IMatrix matrixN = new IMatrix(6, this.getNumberOfDOF(n.getSize()));
 		matrixN.setZero();
 
-		IMatrix l = new IMatrix(3, (int)(this.getNumberOfDOF(n.getSize())/2));
+		IMatrix l = new IMatrix(3, (int) (this.getNumberOfDOF(n.getSize()) / 2));
 		l.setZero();
 		for (int i = 0; i < l.getNumRow(); i++) {
 			int inter2 = 0;
