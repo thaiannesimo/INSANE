@@ -54,7 +54,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceMeshJOGL;
 
@@ -67,7 +66,6 @@ public class ChooseCombinableDialog extends JDialog {
 		
 	private static final long serialVersionUID = 1L;
 	private ResourceBundle bundle;
-	private ResourceBundle bundle2;
 	private ResourceBundle bundle3;
 	
 	//lists
@@ -97,7 +95,6 @@ public class ChooseCombinableDialog extends JDialog {
 		super(parent.getOwner(), modal);
 		this.intFrame = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichCrossSection", intFrame.getOwner().getLocale());
-		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.bundle3 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
 		
 		combinablesLabelList = new String[Combinable.getInstanciables().size()];
@@ -160,12 +157,6 @@ public class ChooseCombinableDialog extends JDialog {
 					if (combinable == null) {
 						JOptionPane.showMessageDialog(intFrame, bundle3.getString("dlgCombinableWarning"), bundle3.getString("warning"), JOptionPane.WARNING_MESSAGE);
 					} else {						
-							// Making a new MeshPrepModel
-							HalfEdgeDataStructure meshModel = new HalfEdgeDataStructure();
-
-							// Getting the GeoDataStructure.
-							HalfEdgeDataStructure geoModel = ((IViewJOGL) intFrame.getView()).getControllerJOGL().getDataStructure();
-											
 							// Makes the Internal Interface Mesh
 							InternalInterfaceMeshJOGL newIntFrame = InternalInterfaceMeshJOGL.createInstance(combinable);
 							

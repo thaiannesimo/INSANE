@@ -198,7 +198,7 @@ public class ContactPlanePlane extends ContactAnalysisModel {
 
 	/** {@inheritDoc} */
 	public IMatrix getGeometricOperator(IVector n1) {
-		IMatrix geoOp = new IMatrix(3, n1.getSize()*3);
+		IMatrix geoOp = new IMatrix(3, n1.getSize() * 3);
 		for (int i = 0; i < (n1.getSize()); i++) {
 			for (int j = 0; j < 3; j++) {
 				geoOp.setElement(j, (3 * i) + j, n1.getElement(i));
