@@ -55,7 +55,6 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.parser.ParserGeoJOGLToMeshJOGL;
 import br.ufmg.dees.insane.parser.combinations.Combinable;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceMeshJOGL;
 
@@ -192,38 +191,38 @@ public class ChooseCombinableDialog extends JDialog {
 							((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setGridColor(geoView.getDrawingAreaJOGL().getGridColor());
 							
 							// Copying the GeoDataStructure
-						 	ParserGeoJOGLToMeshJOGL parser = new ParserGeoJOGLToMeshJOGL();
-							meshModel = parser.copyDataStructure(geoModel);
-							
-							intFrame.getOwner().addInternalFrame(newIntFrame);
-							newIntFrame.setCombinable(combinable);
-							// Setting the copy of GeoDataStructure to the MeshModel
-							//meshModel.setDataStructure(copyDataStructure);
-
-							// Setting another attributes
-							//meshModel.setIsModified(false);
-							//meshModel.setHasAttributes(false);
-							//int nMdl = ModelList.getMeshModelList().size() + 1; //
-							
-							//meshModel.setName(geoModel.getName().replace(".geo", "") + "@M" + nMdl);
-							//meshModel.setPath(geoModel.getPath());
-							//meshModel.setFileParent(geoModel.getFileParent());
-							meshModel.setId(geoModel.getId().replace(".igeo", "") + "@M");
-							
-							// Setting the mesh name and path to the frame
-							((InsaneInterface) intFrame.getOwner()).setMeshName(meshModel.getId());
-							//frame.setPath(geoModel.getFileParent());
-									
-							newIntFrame.setMeshModel(meshModel);
-							newIntFrame.setTitle(bundle2.getString("gIntFrameMesh") + meshModel.getId() + " - v1");
-							newIntFrame.setName("v1");
-							
-							// setting the IViewJOGL and the ViewStateJOGL
-							newIntFrame.setView(meshView);
-							((IViewJOGL) newIntFrame.getView()).setViewStateJOGL(meshViewState);
-												
-							((InsaneInterface) intFrame.getOwner()).getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
-							((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle2.getString("cmdNew_msg1") + meshModel.getId() + bundle2.getString("cmdNew_msg2"));
+//						 	ParserGeoJOGLToMeshJOGL parser = new ParserGeoJOGLToMeshJOGL();
+//							meshModel = parser.copyDataStructure(geoModel);
+//							
+//							intFrame.getOwner().addInternalFrame(newIntFrame);
+//							newIntFrame.setCombinable(combinable);
+//							// Setting the copy of GeoDataStructure to the MeshModel
+//							//meshModel.setDataStructure(copyDataStructure);
+//
+//							// Setting another attributes
+//							//meshModel.setIsModified(false);
+//							//meshModel.setHasAttributes(false);
+//							//int nMdl = ModelList.getMeshModelList().size() + 1; //
+//							
+//							//meshModel.setName(geoModel.getName().replace(".geo", "") + "@M" + nMdl);
+//							//meshModel.setPath(geoModel.getPath());
+//							//meshModel.setFileParent(geoModel.getFileParent());
+//							meshModel.setId(geoModel.getId().replace(".igeo", "") + "@M");
+//							
+//							// Setting the mesh name and path to the frame
+//							((InsaneInterface) intFrame.getOwner()).setMeshName(meshModel.getId());
+//							//frame.setPath(geoModel.getFileParent());
+//									
+//							newIntFrame.setMeshModel(meshModel);
+//							newIntFrame.setTitle(bundle2.getString("gIntFrameMesh") + meshModel.getId() + " - v1");
+//							newIntFrame.setName("v1");
+//							
+//							// setting the IViewJOGL and the ViewStateJOGL
+//							newIntFrame.setView(meshView);
+//							((IViewJOGL) newIntFrame.getView()).setViewStateJOGL(meshViewState);
+//												
+//							((InsaneInterface) intFrame.getOwner()).getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
+//							((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle2.getString("cmdNew_msg1") + meshModel.getId() + bundle2.getString("cmdNew_msg2"));
 												
 							// Clear the undo list.
 							((InsaneInterface) intFrame.getOwner()).getUndoCmd().getUndoList().clear();

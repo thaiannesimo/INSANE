@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.parser.ParserMeshToAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceFramedStaticLinearMesh;
@@ -122,8 +121,6 @@ public class AttributesCommand implements Command {
 		((IViewJOGL) newIntFrame.getView()).getDrawingAreaJOGL().setGridColor(meshView.getDrawingAreaJOGL().getGridColor());
 
 		// Copying the MeshDataStructure
-		ParserMeshToAttributes parser = new ParserMeshToAttributes();
-		attbModel = parser.copyDataStructure(meshModel);
 
 		intFrame.getOwner().addInternalFrame(newIntFrame);
 
