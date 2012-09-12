@@ -499,7 +499,7 @@ public abstract class ConstitutiveModel {
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		if (constModel.equals("MLFOCM_Themodynamical_Force_Damage")) {
-			cm = new UCMSingleLoadingFunction();
+			cm = new UCMMultipleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_Themodynamical_Force_Damage");
 			MLFOCMThemodynamicalForceDamageModelFilter filter = new MLFOCMThemodynamicalForceDamageModelFilter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
@@ -603,19 +603,19 @@ public abstract class ConstitutiveModel {
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		if ((constModel).equals("MLFOCM_SCM_FD_KirchhoffPlate")) {
-			cm = new UCMSingleLoadingFunction();
-			((UnifiedConstitutiveModel) cm).setLabel("SLFICM_ReissnerMindlin_Plate_SIDamage_Mazars");
+			cm = new UCMMultipleLoadingFunction();
+			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD_KirchhoffPlate");
 			MLFOCMKirchhoffPlateFilter filter = new MLFOCMKirchhoffPlateFilter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		if ((constModel).equals("MLFOCM_SCM_FD_ReissnerMindlinPlate")) {
-			cm = new UCMSingleLoadingFunction();
+			cm = new UCMMultipleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD_ReissnerMindlinPlate");
 			MLFOCMReissnerMindlinPlateFilter filter = new MLFOCMReissnerMindlinPlateFilter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
 		if ((constModel).equals("MLFICM_Volumetric_Damage_KirchhoffPlate")) {
-			cm = new UCMSingleLoadingFunction();
+			cm = new UCMMultipleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("MLFICM_Volumetric_Damage_KirchhoffPlate");
 			MLFICMVolumetricDamageKirchhoffPlateFilter filter = new MLFICMVolumetricDamageKirchhoffPlateFilter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);

@@ -3178,56 +3178,58 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						}
 						dg.setOriginalLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
 						dg.setLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
-						
+
 						// Read all the "<DegenerationMicroplanePoint ...>"
 						Iterator<OMElement> degenerationMicroplanePointListIter = degenerationNode.getChildElements();
-						while (degenerationMicroplanePointListIter.hasNext()) {
-							OMElement dgMPElement = (OMElement) degenerationMicroplanePointListIter.next();
-							// Read each DegenerationMicroplanePoint
-							if (!(dgMPElement == null) && (dgMPElement.getLocalName().trim().equals("MicroplaneDegenerationPoint"))) {
-								
-								int numMicroplane = Integer.parseInt(dgMPElement.getAttributeValue(new QName(null, "numMicroplanes")).trim());
-								boolean symmetric = Boolean.parseBoolean(dgMPElement.getAttributeValue(new QName(null, "symmetric")).trim());
-								String label = dgMPElement.getAttributeValue(new QName(null, "label")).trim();
+						if (!(degenerationListElement == null)) {
+							while (degenerationMicroplanePointListIter.hasNext()) {
+								OMElement dgMPElement = (OMElement) degenerationMicroplanePointListIter.next();
+								// Read each DegenerationMicroplanePoint
+								if (!(dgMPElement == null) && (dgMPElement.getLocalName().trim().equals("MicroplaneDegenerationPoint"))) {
 
-								xmlElement = dgMPElement.getFirstChildWithName(new QName(ns, "radius"));
-								double radius = 0.0;
-								if (!(xmlElement == null)) {
-									text = xmlElement.getText().trim();
-									radius = Double.parseDouble(text);
-								}
-								xmlElement = dgMPElement.getFirstChildWithName(new QName(ns, "Thickness"));
-								double thickness = 0.0;
-								if (!(xmlElement == null)) {
-									text = xmlElement.getText().trim();
-									thickness = Double.parseDouble(text);
-								}
-								xmlElement = dgMPElement.getFirstChildWithName(new QName(ns, "MicroplaneMaterial"));
-								String microplaneMaterial = "";
-								if (!(xmlElement == null)) {
-									microplaneMaterial = xmlElement.getText().trim();
-								}								
-								xmlElement = dgMPElement.getFirstChildWithName(new QName(ns, "MicroplaneContinuousPointModel"));
-								String microplaneContinuousPointModel = "";
-								if (!(xmlElement == null)) {
-									microplaneContinuousPointModel = xmlElement.getText().trim();
-								}
-								xmlElement = dgMPElement.getFirstChildWithName(new QName(ns, "MicroplaneConstitutiveModel"));
-								String microplaneConstitutiveModel = "";
-								if (!(xmlElement == null)) {
-									microplaneConstitutiveModel = xmlElement.getText().trim();
-								}
-								((UnifiedMicroplaneDegeneration) dg).setLabel(label);
-								((UnifiedMicroplaneDegeneration) dg).setMaterial(model.getMaterial(microplaneMaterial));
-								((UnifiedMicroplaneDegeneration) dg).setRadius(radius);
-								((UnifiedMicroplaneDegeneration) dg).setThickness(thickness);
-								for (int i = 0; i < numMicroplane; i++) {
-									ContinuousPointModel continuousPM = ContinuousPointModel.createInstance(microplaneContinuousPointModel);
-									ConstitutiveModel constModel = ConstitutiveModel.createInstance(microplaneConstitutiveModel, this.model.getGlobalAnalysisModel().getClass().getSimpleName());
-									dg.add(new MicroplaneMaterialPoint(numMicroplane, symmetric, i, dg.getMaterial(), constModel, continuousPM));
-								}
-							} // end of Read "<DegenerationMicroplanePoint...>"
-						} // end of while (degenerationMicroplanePointListIter.hasNext())
+									int numMicroplane = Integer.parseInt(dgMPElement.getAttributeValue(new QName(null, "numMicroplanes")).trim());
+									boolean symmetric = Boolean.parseBoolean(dgMPElement.getAttributeValue(new QName(null, "symmetric")).trim());
+									String label = dgMPElement.getAttributeValue(new QName(null, "label")).trim();
+
+									xmlElement = dgMPElement.getFirstChildWithName(new QName(ns, "radius"));
+									double radius = 0.0;
+									if (!(xmlElement == null)) {
+										text = xmlElement.getText().trim();
+										radius = Double.parseDouble(text);
+									}
+									xmlElement = dgMPElement.getFirstChildWithName(new QName(ns, "Thickness"));
+									double thickness = 0.0;
+									if (!(xmlElement == null)) {
+										text = xmlElement.getText().trim();
+										thickness = Double.parseDouble(text);
+									}
+									xmlElement = dgMPElement.getFirstChildWithName(new QName(ns, "MicroplaneMaterial"));
+									String microplaneMaterial = "";
+									if (!(xmlElement == null)) {
+										microplaneMaterial = xmlElement.getText().trim();
+									}
+									xmlElement = dgMPElement.getFirstChildWithName(new QName(ns, "MicroplaneContinuousPointModel"));
+									String microplaneContinuousPointModel = "";
+									if (!(xmlElement == null)) {
+										microplaneContinuousPointModel = xmlElement.getText().trim();
+									}
+									xmlElement = dgMPElement.getFirstChildWithName(new QName(ns, "MicroplaneConstitutiveModel"));
+									String microplaneConstitutiveModel = "";
+									if (!(xmlElement == null)) {
+										microplaneConstitutiveModel = xmlElement.getText().trim();
+									}
+									((UnifiedMicroplaneDegeneration) dg).setLabel(label);
+									((UnifiedMicroplaneDegeneration) dg).setMaterial(model.getMaterial(microplaneMaterial));
+									((UnifiedMicroplaneDegeneration) dg).setRadius(radius);
+									((UnifiedMicroplaneDegeneration) dg).setThickness(thickness);
+									for (int i = 0; i < numMicroplane; i++) {
+										ContinuousPointModel continuousPM = ContinuousPointModel.createInstance(microplaneContinuousPointModel);
+										ConstitutiveModel constModel = ConstitutiveModel.createInstance(microplaneConstitutiveModel, this.model.getGlobalAnalysisModel().getClass().getSimpleName());
+										dg.add(new MicroplaneMaterialPoint(numMicroplane, symmetric, i, dg.getMaterial(), constModel, continuousPM));
+									}
+								} // end of Read "<DegenerationMicroplanePoint...>"
+							} // end of while (degenerationMicroplanePointListIter.hasNext())
+						}
 
 						
 						// Read all the "<DegenerationPoint ...>"
