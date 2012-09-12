@@ -32,11 +32,13 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
  * A command to open a new star menu.
  */
 public class NewStartMenuCommand implements Command {
+
 	private InsaneInterface frame;
 	private NewStartMenuDialog dlg;
 
 	/**
-	 *
+	 * The constructor of this class.
+	 * @param frame frame.
 	 */
 	public NewStartMenuCommand(InsaneInterface frame) {
 		this.frame = frame;
@@ -49,16 +51,17 @@ public class NewStartMenuCommand implements Command {
 		dlg = new NewStartMenuDialog(frame);
 		dlg.setVisible(true);
 	}
-	
+
 	/**
-	 * return the dialog
+	 * @return the dialog.
 	 */
 	public NewStartMenuDialog getDialog() {
 		return dlg;
 	}
-	
+
 	/**
-	 * set the dialog
+	 * set the dialog.
+	 * @param dialog dlg
 	 */
 	public void setDialog(NewStartMenuDialog dialog) {
 		this.dlg = dialog;

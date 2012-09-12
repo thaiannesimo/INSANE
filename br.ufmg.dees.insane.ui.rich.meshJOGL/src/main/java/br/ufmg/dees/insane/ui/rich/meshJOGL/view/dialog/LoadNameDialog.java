@@ -45,27 +45,26 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
  * A dialog to read the load's name.
- * @author Vilela, Carlos & Ferreira, Reginaldo & Pitangueira, Roque
- * @since 17 August 2009
  */
 public class LoadNameDialog extends JDialog implements ActionListener {
 
-	private static final long	serialVersionUID	= 1L;
-	public static final int		OK_OPTION			= 0;
-	public static final int		CANCEL_OPTION		= 1;
-	private JButton				btnOk, btnCancel;
-	private boolean				existName;
-	private int					optionButton		= CANCEL_OPTION;
-	private JTextField			txtfName;
-	private Container			container;
-	private ResourceBundle		bundle;
-	private ResourceBundle		bundle2;
-	private String[]			loadsNames;
+	private static final long serialVersionUID = 1L;
+	
+	public static final int OK_OPTION = 0;
+	public static final int CANCEL_OPTION = 1;
+	private JButton btnOk, btnCancel;
+	private boolean existName;
+	private int optionButton = CANCEL_OPTION;
+	private JTextField txtfName;
+	private Container container;
+	private ResourceBundle bundle;
+	private ResourceBundle bundle2;
+	private String[] loadsNames;
 
 	/**
 	 * Default constructor.
 	 * @param frame The InsaneInterface
-	 * @param dlg  The JDialog
+	 * @param dlg The JDialog
 	 * @param loadNames The vector of load names
 	 */
 	public LoadNameDialog(InsaneInterface frame, JDialog dlg, String[] loadNames) {
@@ -80,7 +79,7 @@ public class LoadNameDialog extends JDialog implements ActionListener {
 		this.setVisible(true);
 	}
 
-// ****************************************************************************
+	
 
 	/** Initializes the components of the dialog. */
 	public void initialize() {
@@ -133,9 +132,9 @@ public class LoadNameDialog extends JDialog implements ActionListener {
 		container.add(BorderLayout.SOUTH, panelButtons);
 	}
 
-// ****************************************************************************
+	
 
-	/** 
+	/**
 	 * Sets the dimensions for the components.
 	 * @param comp The Component
 	 * @param dim The Dimension
@@ -147,16 +146,16 @@ public class LoadNameDialog extends JDialog implements ActionListener {
 		comp.setMaximumSize(dim);
 	}
 
-// ****************************************************************************
+	
 
 	/** {@inheritDoc} */
 	public String getName() {
 		return this.txtfName.getText();
 	}
 
-// ****************************************************************************
+	
 
-	/** 
+	/**
 	 * Returns the option_button.
 	 * @return optionButton
 	 */
@@ -164,7 +163,7 @@ public class LoadNameDialog extends JDialog implements ActionListener {
 		return this.optionButton;
 	}
 
-// ****************************************************************************
+	
 
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
@@ -182,9 +181,9 @@ public class LoadNameDialog extends JDialog implements ActionListener {
 		}
 	}
 
-// ****************************************************************************
+	
 
-	/** 
+	/**
 	 * Verify if the name of the model already exist.
 	 * @return existName
 	 */
@@ -207,6 +206,5 @@ public class LoadNameDialog extends JDialog implements ActionListener {
 
 	}
 
-// ****************************************************************************
 } // end
 

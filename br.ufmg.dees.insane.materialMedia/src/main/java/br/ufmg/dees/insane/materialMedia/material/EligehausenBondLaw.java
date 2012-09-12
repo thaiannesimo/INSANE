@@ -64,12 +64,12 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
 	/**
 	 * Constructor with parameters.
 	 * 
-	 * @param s1
-	 * @param s2
-	 * @param s3
-	 * @param alfa
-	 * @param tmax
-	 * @param tf
+	 * @param s1 s1
+	 * @param s2 s2
+	 * @param s3 s3
+	 * @param alfa alfa
+	 * @param tmax tmax
+	 * @param tf tf
 	 */
 	public EligehausenBondLaw(double s1, double s2, double s3, double alfa, double tmax, double tf) {
 		this.setLabel("Eligehausen Bond Law");
@@ -180,9 +180,9 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
 	}
 
 	/**
-	 * Returns the value of tangent modulus for a given slip
+	 * Returns the value of tangent modulus for a given slip.
 	 * 
-	 * @param slip
+	 * @param slip slip
 	 * @return Tangent modulus
 	 */
 	public double getTangentModulus(double slip) {
@@ -209,9 +209,9 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
 	}
 
 	/**
-	 * Returns the value of secant modulus for a given slip
+	 * Returns the value of secant modulus for a given slip.
 	 * 
-	 * @param Slip
+	 * @param slip Slip
 	 * @return Secant modulus
 	 */
 	public double getSecantModulus(double slip) {
@@ -225,9 +225,9 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
 	}
 
 	/**
-	 * Returns the value of stress for a given slip
+	 * Returns the value of stress for a given slip.
 	 * 
-	 * @param slip
+	 * @param slip slip
 	 * @return stress
 	 */
 

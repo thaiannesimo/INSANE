@@ -29,9 +29,7 @@ import java.io.Serializable;
 
 /**
  * A class representing a curve.
- * @author	Reginaldo Ferreira, Roque Pitangueira
- * @since   28/04/2007
- * @version 16/08/2007
+ *
  */
 public class Curve implements Serializable {
 

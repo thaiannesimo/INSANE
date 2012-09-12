@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.VisibleLoadCombination
  */
 public class VisibleLoadCombinationCommand implements Command {
 	
-	private /*General*/InternalInterfaceAttributes	intFrame;
+	private InternalInterfaceAttributes	intFrame;
 	    
     /**
      *  @param parent The parent InternalInterface

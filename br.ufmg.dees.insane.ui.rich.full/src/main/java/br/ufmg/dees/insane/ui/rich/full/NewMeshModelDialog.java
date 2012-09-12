@@ -47,9 +47,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
  * This is a dialog to choose the elements combination to compose the meshModel.
- * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since 29/11/2007
- * @version 29/11/2007
  */
 public class NewMeshModelDialog extends JDialog implements ActionListener {
 	
@@ -65,8 +62,6 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
 	private JRadioButton rdbFramed, rdbPlane, rdbComb;
 	private String combOption;
 
-//  ****************************************************************************
-	
 	/**
 	 * The default constructor.
 	 * @param parent the active InternalInterfaceMesh.
@@ -91,8 +86,6 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
         this.setVisible(true);
 	}
 	
-//	****************************************************************************     
-    
     /** Initializes the components of the dialog. */
     public void init() { 
         container = getContentPane();
@@ -100,8 +93,6 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
         container.add(BorderLayout.SOUTH, getPanelButtons());
     }
 	
-//  ****************************************************************************  
-    
     /**
      * Gets the main panel.
      * @return mainPanel
@@ -117,8 +108,6 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
 	    
 	    return mainPanel;
     }
-    
-//  ****************************************************************************
     
     /**
      * Returns the model date panel.
@@ -144,7 +133,7 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
 	    return modelDatePanel;
     }
     
-//  ****************************************************************************
+
     
     /**
      * Returns the combination panel.
@@ -205,7 +194,7 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
 	    return combPanel;
     }    
 
-//  ****************************************************************************    
+    
     
     /**
      * Returns the buttons panel.
@@ -233,7 +222,7 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
     	return panelButtons;
     } 	    
     
-//  ****************************************************************************
+
 	
     /** {@inheritDoc} */
     public void actionPerformed(ActionEvent e) {
@@ -256,7 +245,7 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
     	} 
 	}
     
-//  ****************************************************************************    
+    
     
 	/**
 	 * @return the combOption (FRAMED or PLANE or COMB). 
@@ -265,7 +254,7 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
 		return combOption;
 	}  
 	
-//  ****************************************************************************
+
     
     /** 
      * Returns the option_button.
@@ -275,7 +264,7 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
     	return this.optionButton;
     }	
 	
-//  ****************************************************************************
+
 	
     /** 
      * Sets the dimensions for the components.
@@ -289,5 +278,4 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
     	comp.setMaximumSize(dim);
     }  
     
-//  ****************************************************************************
 }

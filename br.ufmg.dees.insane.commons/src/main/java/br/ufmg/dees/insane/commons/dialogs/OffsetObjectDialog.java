@@ -72,7 +72,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 /**
  * A dialog to offset an object.
  * 
- * @author Vilela, Carlos Henrique Belem & Silveira, Marco Túlio
+ * @author Vilela, Carlos Henrique Belem & Silveira, Marco Tulio
  * @since 09 mar 2009
  */
 public class OffsetObjectDialog extends JDialog implements ActionListener {

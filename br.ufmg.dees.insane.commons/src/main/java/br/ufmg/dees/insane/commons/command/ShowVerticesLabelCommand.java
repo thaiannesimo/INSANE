@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 
 	/**
 	 * Command to show or hide the vertices label.
-	 * @author Samuel Penna, Roque Pitangueira, Débora Cordeiro
+	 * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
 	 * @since January 2009
 	 */
 	public class ShowVerticesLabelCommand implements Command {

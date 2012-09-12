@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A command to break edges (at 2 edges' intersection).
- * @author Vilela, Carlos Henrique Belem & Silveira, Marco Túlio
+ * @author Vilela, Carlos Henrique Belem & Silveira, Marco Tulio
  * @since 27 abr 2009
  * @version 2 march 2011
  */

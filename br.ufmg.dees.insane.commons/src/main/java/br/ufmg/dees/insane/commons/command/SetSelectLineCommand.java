@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * This class is a implementation of the interface Command.
- * @author Carlos Belem, Debora Cordeiro, Samuel Penna, Marco Túlio Silveira
+ * @author Carlos Belem, Debora Cordeiro, Samuel Penna, Marco Tulio Silveira
  */
 public class SetSelectLineCommand implements Command {
 

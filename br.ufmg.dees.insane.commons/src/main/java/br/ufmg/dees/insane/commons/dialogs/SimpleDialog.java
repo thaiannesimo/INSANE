@@ -42,8 +42,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * An abstract class extending JDialog representing a dialog on screen.
- *
- * @author Ferreira, Reginaldo & Fonseca, Flavio & Pitangueira, Roque
+ * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque & Penna, Samuel. 
  * @see gui.InsaneInterface
  * @since April 2004
  * @version 27/08/2007

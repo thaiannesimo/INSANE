@@ -49,21 +49,20 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * A dialog to create a new concentrated load on the element. <br>
- * @author Cordeiro, Debora 
+ * @author Cordeiro, Debora
  */
 public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 
-	private static final long	serialVersionUID	= 1L;
-	private JButton				btnOk, btnCancel;
-	private boolean				existName;
-	private JTextField			txtfName;
-	private Container			container;
-	private ResourceBundle		bundle;
-	private ResourceBundle		bundle2;
-	private LoadingElementsConcentratedDialog	dlg;
-	private ArrayList<String>	loadNames;
-	private JComboBox           concLoads;
-
+	private static final long serialVersionUID = 1L;
+	private JButton btnOk, btnCancel;
+	private boolean existName;
+	private JTextField txtfName;
+	private Container container;
+	private ResourceBundle bundle;
+	private ResourceBundle bundle2;
+	private LoadingElementsConcentratedDialog dlg;
+	private ArrayList<String> loadNames;
+	private JComboBox<String> concLoads;
 
 	/**
 	 * Default constructor.
@@ -85,7 +84,7 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 		this.setVisible(true);
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** Initializes the components of the dialog. */
 	public void initialize() {
@@ -93,7 +92,7 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 		Dimension dimButtons = new Dimension(85, 25);
 		Dimension dimTxtFields = new Dimension(200, 20);
 		Dimension dimLabels = new Dimension(50, 20);
-		
+
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
@@ -121,19 +120,19 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 						loadNames.clear();
 						loadNames = dlg.getConcLoadID();
 						loadNames.add(txtfName.getText());
-						
+
 						concLoads.removeAllItems();
-						
+
 						for (int i = 0; i < loadNames.size(); i++) {
 							concLoads.addItem(loadNames.get(i));
-						}					
-						
+						}
+
 						concLoads.setSelectedItem(txtfName.getText());
 						concLoads.repaint();
 					}
-													
+
 					dispose();
-				} 
+				}
 			}
 		});
 
@@ -169,9 +168,9 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 		container.add(BorderLayout.SOUTH, panelButtons);
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
-	/** 
+	/**
 	 * Sets the dimensions for the components.
 	 * @param comp The Component
 	 * @param dim The Dimension
@@ -183,16 +182,16 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 		comp.setMaximumSize(dim);
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public String getName() {
 		return this.txtfName.getText();
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
-	/** 
+	/**
 	 * Verify if the name of the model already exist.
 	 * @return existName
 	 */
@@ -214,14 +213,14 @@ public class CreateNewConcLoadDialog extends JDialog implements ActionListener {
 		return this.existName;
 
 	}
-	
-	/** 
+
+	/**
 	 * 
 	 * @param e the event
 	 */
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 } // end

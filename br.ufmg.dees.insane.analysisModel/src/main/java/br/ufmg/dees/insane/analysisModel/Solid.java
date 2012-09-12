@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * A class representing a solid analysis model of a ParametricElement.
- * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Ramon Silva, Jamile Fuina
+ * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Ramon Silva, Jamile Fuina, Samuel Penna
  * @since September 2004, last modified June 2008
  */
 public class Solid extends AnalysisModel implements Serializable {

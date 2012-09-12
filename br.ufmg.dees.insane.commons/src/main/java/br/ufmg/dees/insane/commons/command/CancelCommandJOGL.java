@@ -33,8 +33,8 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 /**
  * This class represents the cancel command for JOGL.
  * 
- * @author Ferreira, Reginaldo & Pitangueira, Roque & Vilela, Carlos Henrique
- *         Belem
+ * @author Vilela, Carlos Henrique Belem, Penna, Samuel & Pitangueira, Roque  
+ *         
  * @since March 2007
  * @version 29/12/2008
  */

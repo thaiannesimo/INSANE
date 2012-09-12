@@ -32,9 +32,8 @@ import java.io.Serializable;
 /**
  * A class representing the visualization properties.
  * 
- * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since 03/12/2007
- * @version 03/12/2007
+ * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque & Penna, Samuel. 
+ * @since 2009
  */
 public class BoundaryVisualizable implements Visualizable, Serializable {
 	/**

@@ -38,8 +38,8 @@ import javax.swing.ScrollPaneConstants;
 
 /**
  * A class representing console dialog on desktop.
- * @author Reginaldo Ferreira, Roque Pitangueira
- * @since october 2006
+ * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque & Penna, Samuel. 
+ * @since october 2009
  */
 public class TextAreaDialog extends JDialog {
 

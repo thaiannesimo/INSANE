@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.LoadingNodesDialog;
 
 /**
  * This command sets the loads to selected nodes.
- * @author Vilela, Carlos & Ferreira, Reginaldo, & Pitangueira, Roque
+ * @author Vilela, Carlos & Pitangueira, Roque
  * @since 17 August 2009
  */
 public class NodalLoadsCommand implements Command, Cloneable {

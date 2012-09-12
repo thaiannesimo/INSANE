@@ -29,8 +29,6 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.InformationDialog;
 
@@ -42,8 +40,6 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.InformationDialog;
 public class InformationCommand implements Command {
 
 	private InternalInterfaceAttributes parent;
-	private StepPostp model;
-	private PostpModel postpModel;
 
 	/**
 	 * The Constructor method for this class.
@@ -84,38 +80,6 @@ public class InformationCommand implements Command {
 	/** {@inheritDoc} */
 	public void redo() {
 
-	}
-
-	/**
-	 * The method return the model.
-	 * @return Returns The model.
-	 */
-	public StepPostp getModel() {
-		return model;
-	}
-
-	/**
-	 * The method set the field model from the parameter model.
-	 * @param model The model to set.
-	 */
-	public void setModel(StepPostp model) {
-		this.model = model;
-	}
-
-	/**
-	 * The method return the postpModel.
-	 * @return Returns The postpModel.
-	 */
-	public PostpModel getPostpModel() {
-		return postpModel;
-	}
-
-	/**
-	 * The method set the field postpModel from the parameter postpModel.
-	 * @param postpModel The postpModel to set.
-	 */
-	public void setPostpModel(PostpModel postpModel) {
-		this.postpModel = postpModel;
 	}
 
 	/**

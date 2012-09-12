@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.commons.dialogs.TextAreaDialog;
 
 /**
  * A class representing console dialog on desktop.<br>
- * @author Flavio Fonseca, Reginaldo Ferreira, Roque Pitangueira
+ * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque & Penna, Samuel. 
  * @since October 2006 - Modified April 2007
  */
 public class TextAreaPanel extends JPanel implements InterfaceComponent {

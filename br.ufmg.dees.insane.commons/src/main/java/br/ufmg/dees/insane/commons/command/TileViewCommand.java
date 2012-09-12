@@ -35,9 +35,8 @@ import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since october 2006
- * @version 14/07/2007
+* @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel.
+ * @since 2009
  */
 
 public class TileViewCommand implements Command {

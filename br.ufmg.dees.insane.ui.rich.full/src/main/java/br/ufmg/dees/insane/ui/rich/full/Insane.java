@@ -107,33 +107,37 @@ public class Insane {
 		frame.getStatusBar().getAttributesBtn().setCommand(new AttributesCommand(frame));
 		frame.getStatusBar().getProcessorBtn().setCommand(new NewProcessorCommandJOGL(frame));
 		frame.getStatusBar().getPostBtn().setCommand(new PostProcessorCommandJOGL(frame));
-	}	
-	
+	}
+
+	/**
+	 * Set initial commands.
+	 * @param frame interface.
+	 */
 	private void initInitialInterfaceCommands(InsaneInterface frame) {
 		frame.getToolLinearFrameModels().setCommand(new OpenNewFrameGeoModelCommand(frame));
 		frame.getToolLinearPlaneModels().setCommand(null);
 		frame.getToolLinearPlateModels().setCommand(null);
 		frame.getToolLinearShellModels().setCommand(null);
 		frame.getToolLinearSolidModels().setCommand(null);
-		
+
 		frame.getToolPhyNonLinearFrameModels().setCommand(null);
 		frame.getToolPhyNonLinarPlaneModels().setCommand(null);
 		frame.getToolPhyNonLinearPlateModels().setCommand(null);
 		frame.getToolPhyNonLinearShellModels().setCommand(null);
 		frame.getToolPhyNonLinearSolidModels().setCommand(null);
-		
+
 		frame.getToolGeoNonLinearFrameModels().setCommand(null);
 		frame.getToolGeoNonLinarPlaneModels().setCommand(null);
 		frame.getToolGeoNonLinearPlateModels().setCommand(null);
 		frame.getToolGeoNonLinearShellModels().setCommand(null);
 		frame.getToolGeoNonLinearSolidModels().setCommand(null);
-		
+
 		frame.getToolDynamicLinearFrameModels().setCommand(null);
 		frame.getToolDynamicLinearPlaneModels().setCommand(null);
 		frame.getToolDynamicLinearPlateModels().setCommand(null);
 		frame.getToolDynamicLinearShellModels().setCommand(null);
 		frame.getToolDynamicLinearSolidModels().setCommand(null);
-		
+
 		frame.getToolSolverFromFile().setCommand(new LoadSolverCommand(frame));
 		frame.getToolCrossSection().setCommand(new OpenCrossSectionCommand(frame));
 		frame.getToolPosFromFile().setCommand(new ImportPostpXMLCommandJOGL(frame));
@@ -141,13 +145,13 @@ public class Insane {
 		frame.getToolLearn().setCommand(null);
 		frame.getToolMesh().setCommand(null);
 	}
-	
+
 	/**
 	 * Sets Look And Feel. Starts Application
 	 * @param args The arguments
 	 */
 	public static void main(String[] args) {
-		//settingLibraryPath();
+		// settingLibraryPath();
 		Locale currentLocale = getLocale();
 		try {
 			splash = SplashScreen.getInstance();
@@ -245,9 +249,9 @@ public class Insane {
 			}
 		} catch (Exception e) {
 		}
-		System.setProperty("sun.java2d.noddraw", "true" );
-		System.setProperty("sun.java2d.ddforcevram","false");
-  
+		System.setProperty("sun.java2d.noddraw", "true");
+		System.setProperty("sun.java2d.ddforcevram", "false");
+
 		new Insane(currentLocale);
 	}
 
@@ -283,7 +287,10 @@ public class Insane {
 		return locale;
 	}
 
-	public static void settingLibraryPath(){
+	/**
+	 * Set up Libraries.
+	 */
+	public static void settingLibraryPath() {
 		System.out.println();
 		System.out.println("JAVA SYSTEM INFORMATION PROGRAM");
 		System.out.println();
@@ -322,8 +329,9 @@ public class Insane {
 			Field field = clazz.getDeclaredField("sys_paths");
 
 			boolean accessible = field.isAccessible();
-			if (!accessible)
+			if (!accessible) {
 				field.setAccessible(true);
+			}
 			Object original = field.get(clazz);
 
 			field.set(clazz, null);
@@ -351,6 +359,5 @@ public class Insane {
 			e.printStackTrace();
 		}
 	}
-	
-	
+
 }

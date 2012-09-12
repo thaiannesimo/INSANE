@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Rot
 
 /**
  * This class is used to apply a geometric transformation over the elements.
- * @author Vilela, Carlos Henrique Belem & Ferreira, Reginaldo & Pitangueira, Roque & Penna, Samuel.
+* @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel.
  * @since 2 June 2009
  */
 public class SetPerspectiveSWCommandJOGL implements Command {

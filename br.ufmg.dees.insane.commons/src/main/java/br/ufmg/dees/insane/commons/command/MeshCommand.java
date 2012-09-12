@@ -29,10 +29,9 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
-*
-* @author Fonseca, Flavio & Pitangueira, Roque & Ferreira Reginaldo.
+* @author Fonseca, Flavio, Vilela, Carlos Henrique Belem, Penna, Samuel & Pitangueira, Roque
 * @since  April 2007
-* @version 17/08/2007
+* @version 2008
 */
 public class MeshCommand implements Command {
 	

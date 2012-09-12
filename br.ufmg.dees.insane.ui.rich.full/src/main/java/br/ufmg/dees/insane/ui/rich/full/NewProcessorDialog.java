@@ -59,67 +59,64 @@ import br.ufmg.dees.insane.ui.rich.attributes.InternalInterfaceAttributes;
 
 /**
  * This class represents a dialog to set nodal load.
- * @author Cordeiro, Debora 
+ * @author Cordeiro, Debora
  * @since 21 Oct 2009
  */
 public class NewProcessorDialog extends JDialog implements ActionListener, ChangeListener {
 
-private static final long		serialVersionUID	= 1L;
-		
-	private JButton					btnOK;
-	private JButton					btnCancel;	
-	
+	private static final long serialVersionUID = 1L;
+
+	private JButton btnOK;
+	private JButton btnCancel;
+
 	public static final int OK_OPTION = 0;
-    public static final int CANCEL_OPTION = 1;
-    private int optionButton = CANCEL_OPTION;
-    
-	private TwoPanelsTable			tableProperties;
-	
-	private InternalInterfaceAttributes	intFrame;
-	private int						w;
-	private Container				container;
-	private JComboBox               solutionStrategies; 
-	private JComboBox               step; 
-	private ResourceBundle			bundle;
-	private ResourceBundle			bundle2;
-	private Combinable				combinable;
-	private ArrayList<String>		leftList;
-	private ArrayList<String>		propertiesID;
-	private ArrayList<String>		solutionStrategiesID;
-	private String[]				stepsID;
-	
-	private Image                   ico;
-	private String 					sol;
-	private static Dimension		dimButtons			= new Dimension(100, 25);
-	
-	private boolean 				ok;
-	
-	private FemAssembler			femAssembler;
-	private Solution				solution;
-	
-// ****************************************************************************
+	public static final int CANCEL_OPTION = 1;
+	private int optionButton = CANCEL_OPTION;
+
+	private TwoPanelsTable tableProperties;
+
+	private InternalInterfaceAttributes intFrame;
+	private int w;
+	private Container container;
+	private JComboBox<String> solutionStrategies;
+	private JComboBox<String> step;
+	private ResourceBundle bundle2;
+	private Combinable combinable;
+	private ArrayList<String> leftList;
+	private ArrayList<String> propertiesID;
+	private ArrayList<String> solutionStrategiesID;
+	private String[] stepsID;
+
+	private Image ico;
+	private String sol;
+	private static Dimension dimButtons = new Dimension(100, 25);
+
+	private boolean ok;
+
+	private FemAssembler femAssembler;
+	private Solution solution;
+
+	// ****************************************************************************
 
 	/**
 	 * Default constructor.
 	 * @param parent The InternalInterfaceAttributes
-	 * @param vertexList ArrayList of Vertex
 	 */
 	public NewProcessorDialog(InternalInterfaceAttributes parent) {
 		this.intFrame = parent;
-		
+
 		this.combinable = intFrame.getCombinable();
 		this.propertiesID = new ArrayList<String>();
 		this.sol = combinable.getSolutionName();
-		if(combinable.getValidIterativeStrategyTypes() != null){
+		if (combinable.getValidIterativeStrategyTypes() != null) {
 			this.solutionStrategiesID = combinable.getValidIterativeStrategyTypes();
-		}else{
+		} else {
 			solutionStrategiesID.add("Not Supported");
 		}
-		
+
 		this.stepsID = combinable.getValidStepsFromINSANE();
-		
+
 		this.leftList = new ArrayList<String>(10);
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.bundle2 = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichMeshJOGL", intFrame.getOwner().getLocale());
 		this.w = 355;
 		init();
@@ -136,7 +133,7 @@ private static final long		serialVersionUID	= 1L;
 	public void init() {
 		ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
-					
+
 		container = getContentPane();
 		container.setLayout(new BoxLayout(container, BoxLayout.Y_AXIS));
 		container.add(getSolutiontypePanel());
@@ -145,124 +142,121 @@ private static final long		serialVersionUID	= 1L;
 		container.add(getTab());
 		container.add(getPanelButtons());
 	}
-    
+
 	/**
-     * Returns the loading panel.
-     * @return elemAnalysisPanel
-     */
-    private JPanel getISPanel() {
-        
-    	Dimension dimLoadingPanel  = new Dimension(w, 60);
-    	    	
-    	JPanel loadingPanel = new JPanel();
-    	loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    	loadingPanel.setBorder(BorderFactory.createTitledBorder("Solution Strategy"));
-    	this.setDimensionComponent(loadingPanel, dimLoadingPanel);
-    	  		
-  		Dimension dimComboBox = new Dimension(250, 25);
-  		solutionStrategies = new JComboBox();
+	 * Returns the loading panel.
+	 * @return elemAnalysisPanel
+	 */
+	private JPanel getISPanel() {
+
+		Dimension dimLoadingPanel = new Dimension(w, 60);
+
+		JPanel loadingPanel = new JPanel();
+		loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+		loadingPanel.setBorder(BorderFactory.createTitledBorder("Solution Strategy"));
+		this.setDimensionComponent(loadingPanel, dimLoadingPanel);
+
+		Dimension dimComboBox = new Dimension(250, 25);
+		solutionStrategies = new JComboBox<String>();
 		this.setDimensionComponent(solutionStrategies, dimComboBox);
 
 		for (int i = 0; i < solutionStrategiesID.size(); i++) {
 			solutionStrategies.addItem(solutionStrategiesID.get(i));
 		}
-		
 
 		if (solutionStrategiesID.size() != 0) {
 			solutionStrategies.setSelectedIndex(0);
-		}		
+		}
 		solutionStrategies.addActionListener(this);
-		
+
 		loadingPanel.add(solutionStrategies);
-				
-	    return loadingPanel;
-    } 	
-    
-    /**
-     * Returns the loading panel.
-     * @return elemAnalysisPanel
-     */
-    private JPanel getStepPanel() {
-        
-    	Dimension dimLoadingPanel  = new Dimension(w, 60);
-    	    	
-    	JPanel loadingPanel = new JPanel();
-    	loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    	loadingPanel.setBorder(BorderFactory.createTitledBorder("Step"));
-    	this.setDimensionComponent(loadingPanel, dimLoadingPanel);
-    	  		
-  		Dimension dimComboBox = new Dimension(250, 25);
-  		step = new JComboBox();
+
+		return loadingPanel;
+	}
+
+	/**
+	 * Returns the loading panel.
+	 * @return elemAnalysisPanel
+	 */
+	private JPanel getStepPanel() {
+
+		Dimension dimLoadingPanel = new Dimension(w, 60);
+
+		JPanel loadingPanel = new JPanel();
+		loadingPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+		loadingPanel.setBorder(BorderFactory.createTitledBorder("Step"));
+		this.setDimensionComponent(loadingPanel, dimLoadingPanel);
+
+		Dimension dimComboBox = new Dimension(250, 25);
+		step = new JComboBox<String>();
 		this.setDimensionComponent(step, dimComboBox);
 
 		for (int i = 0; i < stepsID.length; i++) {
 			step.addItem(stepsID[i]);
-		}		
+		}
 
 		if (propertiesID.size() != 0) {
 			step.setSelectedIndex(0);
 		}
-		
+
 		step.addActionListener(this);
-		
+
 		loadingPanel.add(step);
-				
-	    return loadingPanel;
-    } 	
-	
-	
-    /**
-     * Returns the analysis model panel.
-     * @return elemAnalysisPanel
-     */
-    private JPanel getSolutiontypePanel() {
-        
-    	Dimension dimAnalysisPanel  = new Dimension(w, 45);
-    	Dimension dimTxtf           = new Dimension(w - 20, 20);
-    	
-    	JPanel elemAnalysisPanel = new JPanel();
-    	elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-    	elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder("Solution"));
-    	this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
 
-    	JLabel label = new JLabel(sol);
-  		this.setDimensionComponent(label, dimTxtf);
-    
+		return loadingPanel;
+	}
+
+	/**
+	 * Returns the analysis model panel.
+	 * @return elemAnalysisPanel
+	 */
+	private JPanel getSolutiontypePanel() {
+
+		Dimension dimAnalysisPanel = new Dimension(w, 45);
+		Dimension dimTxtf = new Dimension(w - 20, 20);
+
+		JPanel elemAnalysisPanel = new JPanel();
+		elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+		elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder("Solution"));
+		this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
+
+		JLabel label = new JLabel(sol);
+		this.setDimensionComponent(label, dimTxtf);
+
 		elemAnalysisPanel.add(label);
-        
-	    return elemAnalysisPanel;
-    } 	
 
-    /** 
-	 * Return the tab Restraints. 
+		return elemAnalysisPanel;
+	}
+
+	/**
+	 * Return the tab Restraints.
 	 * @return panelLoads
 	 */
 	private JPanel getTab() {
 		JPanel panelLoads = new JPanel();
 		panelLoads.setLayout(new BoxLayout(panelLoads, BoxLayout.Y_AXIS));
 		this.setDimensionComponent(panelLoads, new Dimension(w, 220));
-	
+
 		ArrayList<String> list = new ArrayList<String>();
 		for (int i = 0; i < 7; i++) {
 			list.add(" ");
 		}
-				
+
 		tableProperties = new TwoPanelsTable(panelLoads, list, TwoPanelsTable.COMPONENT_JTEXTFIELD, 165);
 		tableProperties.setHeader("Propertie", bundle2.getString("value"));
 		tableProperties.setColors(Color.BLACK, Color.GREEN);
 		tableProperties.enable();
 		tableProperties.setEnabled(true);
-		
+
 		for (int i = 0; i < list.size(); i++) {
 			tableProperties.setComponentValue(i, list.get(i));
 		}
-	
-		
+
 		updateValues();
-				
+
 		return panelLoads;
 	}
-	
+
 	/**
 	 * Returns the panel buttons.
 	 * @return panelButtons
@@ -272,7 +266,7 @@ private static final long		serialVersionUID	= 1L;
 		this.setDimensionComponent(btnOK, dimButtons);
 		btnOK.addActionListener(this);
 		getRootPane().setDefaultButton(btnOK);
-		
+
 		btnCancel = new JButton("Cancel");
 		this.setDimensionComponent(btnCancel, dimButtons);
 		btnCancel.addActionListener(this);
@@ -287,10 +281,8 @@ private static final long		serialVersionUID	= 1L;
 		return panelButtons;
 	}
 
-// ****************************************************************************
-
-	/** 
-	 * Sets the dimensions for the components. 
+	/**
+	 * Sets the dimensions for the components.
 	 * @param comp The Component
 	 * @param dim The Dimension
 	 */
@@ -301,116 +293,111 @@ private static final long		serialVersionUID	= 1L;
 		comp.setMaximumSize(dim);
 	}
 
-
-	/** 
-	 * Updates the values. 
+	/**
+	 * Updates the values.
 	 */
 	public void updateValues() {
-		
+
 		this.clearTableValues();
-		
+
 		leftList = new ArrayList<String>();
 		String[] solutionKeys = combinable.getSolutionValues();
 		for (int i = 0; i < solutionKeys.length; i++) {
 			leftList.add(solutionKeys[i]);
 		}
-		
+
 		String[] isKeys = combinable.getIterativeStrategyKeys(solutionStrategies.getSelectedItem().toString().trim());
 		for (int i = 0; i < isKeys.length; i++) {
 			leftList.add(isKeys[i]);
 		}
-		
-		//try {
-			
-			for (int i = 0; i < leftList.size(); i++) {
-				tableProperties.setComponentValueL(i, leftList.get(i));
-			}
-			
-			for (int i = 0; i < leftList.size(); i++) {
-				tableProperties.setComponentValue(i, 0);
-			}
-			
-			
-			
-		//} catch (NullPointerException e) {
-			
-		//	for (int i = 0; i < leftList.size(); i++) {
-	//			tableProperties.setComponentValue(i, 0.0);
-		//	}
-					
-	//	}
+
+		// try {
+
+		for (int i = 0; i < leftList.size(); i++) {
+			tableProperties.setComponentValueL(i, leftList.get(i));
+		}
+
+		for (int i = 0; i < leftList.size(); i++) {
+			tableProperties.setComponentValue(i, 0);
+		}
+
+		// } catch (NullPointerException e) {
+
+		// for (int i = 0; i < leftList.size(); i++) {
+		// tableProperties.setComponentValue(i, 0.0);
+		// }
+
+		// }
 	}
-	
+
+	/**
+	 * Clear table.
+	 */
 	private void clearTableValues() {
-		
-		
+
 		ArrayList<String> list = new ArrayList<String>();
 		for (int i = 0; i < 7; i++) {
 			list.add(" ");
 		}
-		
+
 		for (int i = 0; i < list.size(); i++) {
 			tableProperties.setComponentValueL(i, list.get(i));
 		}
-		
+
 		for (int i = 0; i < list.size(); i++) {
 			tableProperties.setComponentValue(i, list.get(i));
 		}
-		
-		
+
 	}
-	
-	
-	
+
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnOK) {
-			
+
 			try {
-				
-				HashMap<String, Object> map =  new HashMap<String, Object>();
-				
+
+				HashMap<String, Object> map = new HashMap<String, Object>();
+
 				for (int i = 0; i < leftList.size(); i++) {
-								
+
 					map.put(leftList.get(i), tableProperties.getComponentValueAsString(i));
-				
+
 				}
 				map.put("ITERATIVE_STRATEGY", solutionStrategies.getSelectedItem());
 				map.put("STEP", step.getSelectedItem());
-				
+
 				combinable.setSolutionMap(map);
-				
+
 				FemModel femModel = intFrame.getFemModel();
 				femAssembler = new FemAssembler();
 				femAssembler.setModel(femModel);
-							
+
 				solution = intFrame.getCombinable().getSolution();
 				solution.setAssembler(femAssembler);
-				
+
 				this.ok = true;
 				this.dispose();
-			
-							
+
 			} catch (NumberFormatException exc) {
 				JOptionPane.showMessageDialog(this, bundle2.getString("dlgLNWarning"), bundle2.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);
 			}
-								
+
 		} else if (e.getSource() == btnCancel) {
 			this.dispose();
-			
+
 		} else if (e.getSource() == solutionStrategies) {
-			updateValues();	
-		
-		} else if (e.getSource() == step){
-			
+			updateValues();
+
+		} else if (e.getSource() == step) {
+
 		}
-		
+
 	}
 
-	
 	/** {@inheritDoc} */
-	public void stateChanged(ChangeEvent e) { }
+	public void stateChanged(ChangeEvent e) {
+	}
 
 	/**
 	 * @return the ok
@@ -481,6 +468,5 @@ private static final long		serialVersionUID	= 1L;
 	public void setSolution(Solution solution) {
 		this.solution = solution;
 	}
-	
-	
+
 }

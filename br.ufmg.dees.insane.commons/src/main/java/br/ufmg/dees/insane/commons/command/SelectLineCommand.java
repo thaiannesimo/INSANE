@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 
 /**
  * This class is a implementation of the interface Command.
- * @author Carlos Belem, Debora Cordeiro, Samuel Penna, Marco Túlio Silveira
+ * @author Carlos Belem, Debora Cordeiro, Samuel Penna, Marco Tulio Silveira
  */
 public class SelectLineCommand implements Command {
 

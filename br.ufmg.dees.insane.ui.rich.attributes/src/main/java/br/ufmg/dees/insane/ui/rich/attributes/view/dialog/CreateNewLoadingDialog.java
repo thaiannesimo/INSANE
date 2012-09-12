@@ -55,27 +55,28 @@ import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 
 /**
  * A dialog to create a new loading. <br>
- * @author Cordeiro, Debora 
+ * @author Cordeiro, Debora
  */
 public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 
-	private static final long	serialVersionUID	= 1L;
-	private JButton				btnOk, btnCancel;
-	private boolean				existName;
-	private JTextField			txtfName;
-	private Container			container;
-	private ResourceBundle		bundle;
-	private ResourceBundle		bundle2;
-	private ArrayList<String>	loadingNames;
-	private Combinable          combinable;
-	private JComboBox[]         loadings;
-	private InternalInterface	intFrame;
+	private static final long serialVersionUID = 1L;
+	private JButton btnOk, btnCancel;
+	private boolean existName;
+	private JTextField txtfName;
+	private Container container;
+	private ResourceBundle bundle;
+	private ResourceBundle bundle2;
+	private ArrayList<String> loadingNames;
+	private Combinable combinable;
+	private JComboBox<String>[] loadings;
+	private InternalInterface intFrame;
+
 	/**
 	 * Default constructor.
 	 * @param intFrame The InsaneInterface
 	 * @param loadings the JCombobox
 	 */
-	public CreateNewLoadingDialog(InternalInterface intFrame, JComboBox[] loadings) {
+	public CreateNewLoadingDialog(InternalInterface intFrame, JComboBox<String>[] loadings) {
 		this.intFrame = intFrame;
 		this.combinable = intFrame.getCombinable();
 		this.loadingNames = combinable.getLoadingsLabels();
@@ -86,10 +87,8 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 		initialize();
 		this.setLocationRelativeTo(intFrame);
 		this.setDimensionComponent(this, new Dimension(290, 100));
-	
-	}
 
-// ****************************************************************************
+	}
 
 	/** Initializes the components of the dialog. */
 	public void initialize() {
@@ -97,7 +96,7 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 		Dimension dimButtons = new Dimension(85, 25);
 		Dimension dimTxtFields = new Dimension(200, 20);
 		Dimension dimLabels = new Dimension(50, 20);
-		
+
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
@@ -122,38 +121,38 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 				if (!nameExist()) {
 					Loading loading = new Loading(txtfName.getText());
 					combinable.getLoadings().add(loading);
-					
+
 					int x = loadingNames.size() + 1;
-					
+
 					LoadCase loadCase = new LoadCase(bundle2.getString("loadCase") + " " + x);
 					loadCase.setLoading(loading);
-					
+
 					ConstantFunction function = new ConstantFunction();
 					function.setAmplitude(1.0);
 					function.setLabel("Function");
-					
+
 					loadCase.setScalarFunction(function);
-										
+
 					combinable.getLoadCases().add(loadCase);
-					
+
 					combinable.getLoadCombination("LoadCombination1").add(loadCase);
 					((AttributesViewState) ((IViewJOGL) intFrame.getView()).getViewStateJOGL()).getVisibleLoads().get("LoadCombination1").add(loadCase.getLabel());
 					((IViewJOGL) intFrame.getView()).getDrawingAreaJOGL().recompose();
 					for (int i = 0; i < loadings.length; i++) {
-					
+
 						loadings[i].removeAllItems();
 						loadings[i].repaint();
-						
+
 						for (int j = 0; j < combinable.getLoadingsLabels().size(); j++) {
 							loadings[i].addItem(combinable.getLoadingsLabels().get(j));
 						}
-						
+
 						loadings[i].setSelectedItem(txtfName.getText());
-										
+
 					}
-					
+
 					dispose();
-				} 
+				}
 			}
 		});
 
@@ -189,9 +188,9 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 		container.add(BorderLayout.SOUTH, panelButtons);
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
-	/** 
+	/**
 	 * Sets the dimensions for the components.
 	 * @param comp The Component
 	 * @param dim The Dimension
@@ -203,16 +202,16 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 		comp.setMaximumSize(dim);
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public String getName() {
 		return this.txtfName.getText();
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
-	/** 
+	/**
 	 * Verify if the name of the model already exist.
 	 * @return existName
 	 */
@@ -234,13 +233,14 @@ public class CreateNewLoadingDialog extends JDialog implements ActionListener {
 		return this.existName;
 
 	}
-	/** 
+
+	/**
 	 * 
 	 * @param e the event
 	 */
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 } // end

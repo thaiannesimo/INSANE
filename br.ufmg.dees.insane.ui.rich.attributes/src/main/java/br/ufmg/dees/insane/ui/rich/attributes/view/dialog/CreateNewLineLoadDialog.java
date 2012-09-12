@@ -49,22 +49,22 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * A dialog to create a new loading. <br>
- * @author Cordeiro, Debora 
+ * @author Cordeiro, Debora
  */
 public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 
-	private static final long	serialVersionUID	= 1L;
-	public static final int		OK_OPTION			= 0;
-	public static final int		CANCEL_OPTION		= 1;
-	private JButton				btnOk, btnCancel;
-	private boolean				existName;
-	private int					optionButton		= CANCEL_OPTION;
-	private JTextField			txtfName;
-	private Container			container;
-	private ResourceBundle		bundle;
-	private ResourceBundle		bundle2;
-	private JComboBox           lineLoads;
-	private ArrayList<String>	loadNames;
+	private static final long serialVersionUID = 1L;
+	public static final int OK_OPTION = 0;
+	public static final int CANCEL_OPTION = 1;
+	private JButton btnOk, btnCancel;
+	private boolean existName;
+	private int optionButton = CANCEL_OPTION;
+	private JTextField txtfName;
+	private Container container;
+	private ResourceBundle bundle;
+	private ResourceBundle bundle2;
+	private JComboBox<String> lineLoads;
+	private ArrayList<String> loadNames;
 	private LoadingElementsDistributedDialog dlg;
 
 	/**
@@ -87,7 +87,7 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 		this.setVisible(true);
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** Initializes the components of the dialog. */
 	public void initialize() {
@@ -95,7 +95,7 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 		Dimension dimButtons = new Dimension(85, 25);
 		Dimension dimTxtFields = new Dimension(200, 20);
 		Dimension dimLabels = new Dimension(50, 20);
-		
+
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
@@ -123,19 +123,19 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 						loadNames.clear();
 						loadNames = dlg.getLineLoadsID();
 						loadNames.add(txtfName.getText());
-						
+
 						lineLoads.removeAllItems();
-						
+
 						for (int i = 0; i < loadNames.size(); i++) {
 							lineLoads.addItem(loadNames.get(i));
-						}					
-						
+						}
+
 						lineLoads.setSelectedItem(txtfName.getText());
 						lineLoads.repaint();
 					}
-													
+
 					dispose();
-				} 
+				}
 			}
 		});
 
@@ -171,9 +171,9 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 		container.add(BorderLayout.SOUTH, panelButtons);
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
-	/** 
+	/**
 	 * Sets the dimensions for the components.
 	 * @param comp The Component
 	 * @param dim The Dimension
@@ -185,16 +185,16 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 		comp.setMaximumSize(dim);
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public String getName() {
 		return this.txtfName.getText();
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
-	/** 
+	/**
 	 * Returns the option_button.
 	 * @return optionButton
 	 */
@@ -202,9 +202,9 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 		return this.optionButton;
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
-	/** 
+	/**
 	 * Verify if the name of the model already exist.
 	 * @return existName
 	 */
@@ -222,17 +222,18 @@ public class CreateNewLineLoadDialog extends JDialog implements ActionListener {
 				}
 			} // end for
 		}
-		
+
 		return this.existName;
 
 	}
-	/** 
+
+	/**
 	 * 
 	 * @param e the event
 	 */
 	public void actionPerformed(ActionEvent e) {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 } // end

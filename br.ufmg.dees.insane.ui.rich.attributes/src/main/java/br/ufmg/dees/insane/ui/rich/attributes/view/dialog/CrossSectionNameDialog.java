@@ -46,30 +46,19 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
  * A dialog to read a cross section name. <br>
- * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since 29/09/2007
- * @version 29/09/2007
  */
 public class CrossSectionNameDialog extends JDialog implements ActionListener {
 
-// -----------------------------------------------------------------------------
-// Fields
-// -----------------------------------------------------------------------------
-
-	private static final long	serialVersionUID	= 1L;
-	public static final int		OK_OPTION			= 0;
-	public static final int		CANCEL_OPTION		= 1;
-	private JButton				btnOk, btnCancel;
-	private boolean				existName;
-	private int					optionButton		= CANCEL_OPTION;
-	private JTextField			txtfName;
-	private Container			container;
-	private ResourceBundle		bundle;
-	private ArrayList<String>	listNames;
-
-// -----------------------------------------------------------------------------
-// Constructor
-// -----------------------------------------------------------------------------
+	private static final long serialVersionUID = 1L;
+	public static final int OK_OPTION = 0;
+	public static final int CANCEL_OPTION = 1;
+	private JButton btnOk, btnCancel;
+	private boolean existName;
+	private int optionButton = CANCEL_OPTION;
+	private JTextField txtfName;
+	private Container container;
+	private ResourceBundle bundle;
+	private ArrayList<String> listNames;
 
 	/**
 	 * Default constructor.
@@ -88,7 +77,7 @@ public class CrossSectionNameDialog extends JDialog implements ActionListener {
 		this.setVisible(true);
 	}
 
-// ****************************************************************************
+	
 
 	/** Initializes the components of the dialog. */
 	public void initialize() {
@@ -140,9 +129,9 @@ public class CrossSectionNameDialog extends JDialog implements ActionListener {
 		container.add(BorderLayout.SOUTH, panelButtons);
 	}
 
-// ****************************************************************************
+	
 
-	/** 
+	/**
 	 * Sets the dimensions for the components.
 	 * @param comp The Component
 	 * @param dim The Dimension
@@ -154,16 +143,16 @@ public class CrossSectionNameDialog extends JDialog implements ActionListener {
 		comp.setMaximumSize(dim);
 	}
 
-// ****************************************************************************
+	
 
 	/** {@inheritDoc} */
 	public String getName() {
 		return this.txtfName.getText();
 	}
 
-// ****************************************************************************
+	
 
-	/** 
+	/**
 	 * Returns the option_button.
 	 * @return optionButton
 	 */
@@ -171,7 +160,7 @@ public class CrossSectionNameDialog extends JDialog implements ActionListener {
 		return this.optionButton;
 	}
 
-// ****************************************************************************
+	
 
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
@@ -189,9 +178,9 @@ public class CrossSectionNameDialog extends JDialog implements ActionListener {
 		}
 	}
 
-// ****************************************************************************
+	
 
-	/** 
+	/**
 	 * Verify if the name of the model already exist.
 	 * @return existName
 	 */
@@ -213,6 +202,5 @@ public class CrossSectionNameDialog extends JDialog implements ActionListener {
 		return this.existName;
 	}
 
-// ****************************************************************************
 } // end
 

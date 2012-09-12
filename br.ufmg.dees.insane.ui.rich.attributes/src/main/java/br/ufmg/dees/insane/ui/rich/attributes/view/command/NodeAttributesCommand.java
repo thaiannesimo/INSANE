@@ -39,9 +39,8 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.NodeAttributesDialog;
 
 /**
  * This command sets the attributes of the selected nodes.
- * @author Vilela, Carlos & Ferreira, Reginaldo, & Pitangueira, Roque
- * @since 12/09/2007
- * @version 20/02/2009
+ * @author Vilela, Carlos &  Pitangueira, Roque
+ * @since 20/02/2009
  */
 public class NodeAttributesCommand implements Command, Cloneable {
 

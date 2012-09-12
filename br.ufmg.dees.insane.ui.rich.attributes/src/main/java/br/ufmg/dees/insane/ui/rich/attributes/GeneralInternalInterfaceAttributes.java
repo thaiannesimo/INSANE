@@ -233,9 +233,9 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private Command 			cmdShowElementsLabels 	= new ShowEdgesLabelCommand(this);
 	private Command 			cmdShowElementsSection	= new ShowCrossSectionsCommand(this);
 	
-// ****************************************************************************
+
 // Menu Itens
-// ****************************************************************************
+
 
 	// Menu File
 	private static JMenu		menuFile				= new JMenu();
@@ -346,9 +346,9 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	private static CmdMenu		itemElemPtLoads			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
 	private static CmdMenu		itemElemLineLoads		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));	
 
-// ****************************************************************************
+
 // ToolBars Butons
-// ****************************************************************************
+
 
 	// ToolBar File
 	private static JToolBar		fileToolBar				= new JToolBar();
@@ -542,7 +542,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		
 	}
 
-// ****************************************************************************
+
 
 	/**
 	 * Sets the coordinates to the status bar.
@@ -559,7 +559,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		InsaneInterface owner = ((InsaneInterface) this.getOwner());
 		owner.setCoord("X= " + x, " |  Y= " + y, " |  Z= ");
 	}
-// ****************************************************************************
+
 	
 	/**
 	 * The method sets the Model.
@@ -657,7 +657,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return ((AttributesController) ((AttributesView) this.getView()).getControllerJOGL()).getDataStructure();
 	}
 
-// ****************************************************************************
+
 
 	/**
 	 * Returns the current controller.
@@ -667,7 +667,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return (AttributesController) ((AttributesView) this.getView()).getControllerJOGL();
 	}
 
-// ****************************************************************************
+
 	
 	/** {@inheritDoc} */
 	public void update(Observable arg0, Object arg1) {
@@ -677,7 +677,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		
 	}
 
-// ****************************************************************************
+
 
 	/**
 	 * Return the name of the internal frame.
@@ -687,14 +687,14 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return this.getName();
 	}
 
-// ****************************************************************************
+
 
 	/** {@inheritDoc} */
 	public int getModule() {
 		return InsaneConstants.MODULE_ATTRIBUTES;
 	}
 
-// ****************************************************************************
+
 
 	/** {@inheritDoc} */
 	public ArrayList<JMenu> getMenuList() {
@@ -717,7 +717,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return menus;
 	}
 
-// ****************************************************************************
+
 
 	/** {@inheritDoc} */
 	public ArrayList<JToolBar> getNorthToolBarList() {
@@ -735,7 +735,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return tbs;
 	}
 
-// ****************************************************************************
+
 
 	/** {@inheritDoc} */
 	public ArrayList<JToolBar> getEastToolBarList() {
@@ -746,7 +746,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return tbs;
 	}
 
-// ****************************************************************************
+
 
 	/** {@inheritDoc} */
 	public ArrayList<JToolBar> getWestToolBarList() {
@@ -758,7 +758,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return tbs;
 	}
 
-// ****************************************************************************
+
 
 	/** Makes the File menu with its components. */
 	private void setMenuFile() {
@@ -770,7 +770,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		frame.getItemOpenMesh().setCommand(cmdOpenMesh);
 	}
 
-// ****************************************************************************
+
 
 	/** {@inheritDoc} */
 	public void setStateUndoRedo() {
@@ -795,7 +795,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		}
 	}
 
-// ****************************************************************************
+
 
 	/** Sets the state of the buttons Grid / Snap / Keyboard. */
 	private void setStateButtons() {
@@ -806,7 +806,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		frame.getStatusBar().getKeyBoardButton().setSelected(false);
 	}
 
-// ****************************************************************************
+
 
 	/** {@inheritDoc} */
 	public void setAllLabels(Locale currentLoc) {
@@ -1022,7 +1022,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		
 	}
 
-// ****************************************************************************
+
 
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent evt) {
@@ -1030,7 +1030,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		obj.getCommand().execute();
 	}
 
-// ****************************************************************************
+
 
 	/**
 	 * Makes the Window menu with its components.
@@ -1249,7 +1249,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return menuView;
 	}
 
-// ****************************************************************************
+
 
 	/** 
 	 * Makes the Edit menu with its components.
@@ -1288,7 +1288,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return menuEdit;
 	}
 
-// ****************************************************************************
+
 
 	/** 
 	 * Makes the Select menu.
@@ -1361,7 +1361,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return menuSelect;
 	}
 	
-// ****************************************************************************
+
 
 	/** 
 	 * Returns the Model menu with its components.
@@ -1415,7 +1415,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 	}
 			
 	
-// ****************************************************************************
+
 
 	/** 
 	 * Makes the Node menu with its components.
@@ -1437,7 +1437,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return menuNode;
 	}
 
-// ****************************************************************************
+
 
 	/**
 	 * Makes the Element menu with its components.
@@ -1485,9 +1485,9 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return menuElement;
 	}
 
-// ****************************************************************************
+
 // ToolBars
-// ****************************************************************************
+
 
 	/** 
 	 * Makes the ToolBar File with its components.
@@ -1550,7 +1550,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return fileToolBar;
 	}
 	
-// ****************************************************************************
+
 
 	/** 
 	 * Makes the ToolBar Model with its components.
@@ -1576,7 +1576,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return modelToolBar;
 	}
 
-// ****************************************************************************
+
 
 	/** 
 	 * Makes the ToolBar Node with its components.
@@ -1595,7 +1595,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return nodeToolBar;
 	}
 
-// ****************************************************************************
+
 
 	/** 
 	 * Makes the ToolBar Element with its components.
@@ -1640,7 +1640,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return elmToolBar;
 	}
 
-// ****************************************************************************
+
 
 	/** 
 	 * Makes the ToolBar Section/Material with its components.
@@ -1666,7 +1666,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return secmatToolBar;
 	}
 
-// ****************************************************************************
+
 
 	/** 
 	 * Makes the ToolBar Loads with its components.
@@ -1714,7 +1714,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return loadsToolBar;
 	}
 
-// ****************************************************************************
+
 
 	/** 
 	 * Makes the ToolBar Settings with its components.
@@ -1746,7 +1746,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return settingsToolBar;
 	}
 
-// ****************************************************************************
+
 
 	/** 
 	 * Makes the ToolBar Zoom with its components.
@@ -1801,7 +1801,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return zoomToolBar;
 	}
 
-// ****************************************************************************
+
 
 	/** 
 	 * Makes the ToolBar Mouse with its components.
@@ -1841,7 +1841,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return mouseToolBar;
 	}
 
-// ****************************************************************************
+
 
 	/** 
 	 * Makes the ToolBar View with its components.
@@ -1921,7 +1921,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return viewToolBar;
 	}
 
-// ****************************************************************************
+
 
 	/** 
 	 * Makes the ToolBar Inquiry with its components.
@@ -1945,7 +1945,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return inquiryToolBar;
 	}
 
-// ****************************************************************************
+
 
 	/** 
 	 * Makes the ToolBar Select with its components.
@@ -1989,7 +1989,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return selectToolBar;
 	}
 	
-// ****************************************************************************
+
 
 	/** 
 	 * Makes the Show/Hide ToolBar with its components.
@@ -2046,7 +2046,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return onOffToolBar;
 	}
 	
-// ****************************************************************************
+
 
 	/** 
 	 * Makes the Show/Hide Element ToolBar with its components.
@@ -2077,7 +2077,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return showToolBar;
 	}	
 	
-// ****************************************************************************
+
 
 	/** 
 	 * Return the angle increment to rotations.
@@ -2088,7 +2088,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		return Double.valueOf(dcfAngIncr.getText());
 	}
 
-// ****************************************************************************
+
 
 	/** 
 	 * Sets the dimension for the buttons.
@@ -2102,7 +2102,7 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		btn.setMaximumSize(dim);
 	}
 
-// ****************************************************************************
+
 	
 	/**
 	 * Enables the load buttons.
@@ -2288,8 +2288,6 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		}
 	}
 
-// ****************************************************************************
-
 	/** {@inheritDoc}*/
 	public void internalFrameActivated(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
@@ -2346,5 +2344,4 @@ public class GeneralInternalInterfaceAttributes extends InternalInterfaceAttribu
 		this.stepLabels = stepLabels;
 	}
 
-// ****************************************************************************
 } // end of this class

@@ -78,7 +78,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 	private JPanel propertiesPanel;
 
-	private JList listPanel;
+	private JList<String> listPanel;
 	private TwoPanelsTable table;
 	private InternalInterface intFrame;
 	private InsaneInterface frame;
@@ -92,7 +92,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	private int matIndex;
 	private String[] columnName;
 	private String[] materialNames;
-	private JComboBox cmbMatMedia;
+	private JComboBox<String> cmbMatMedia;
 	
 	/**
 	 * Default constructor.
@@ -173,7 +173,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		// ComboBox
 		ArrayList<String> idMaterialList = combinable.getValidMaterialTypes();
 		
-		cmbMatMedia = new JComboBox();
+		cmbMatMedia = new JComboBox<String>();
 		for (int i = 0; i < idMaterialList.size(); i++) {
 			cmbMatMedia.addItem(idMaterialList.get(i));
 		}
@@ -189,15 +189,15 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		panel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
 		this.setDimensionComponent(panel2, dimPanelList);
 
-		listPanel = new JList(updatesMaterialNames());
+		listPanel = new JList<String>(updatesMaterialNames());
 		listPanel.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		listPanel.setSelectedIndex(0);
 		listPanel.setVisibleRowCount(10);
 		listPanel.setFixedCellHeight(20);
 		listPanel.setAutoscrolls(true);
 		listPanel.addListSelectionListener(new ListSelectionListener() {
+			@SuppressWarnings("deprecation")
 			public void valueChanged(ListSelectionEvent e) {
-
 				if (listPanel.getSelectedValues().length != 0) {
 					btnApply.setEnabled(false);
 					btnAdd.setEnabled(true);
@@ -445,6 +445,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	/**
 	 * Removes a material from the list, as long as it's not used.
 	 */
+	@SuppressWarnings("deprecation")
 	private void removeMaterial() {
 		if (listPanel.getSelectedValues().length != 0) {
 			String matName = materialsList.get(matIndex);
@@ -491,6 +492,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	/** 
 	 * Modifies a cross section from a FEM Model.
 	 */
+	@SuppressWarnings("deprecation")
 	private void modifyMaterial() {
 		if (listPanel.getSelectedValues().length != 0) {
 			matIndex = listPanel.getSelectedIndex();

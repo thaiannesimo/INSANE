@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 
 	/**
 	 * Command to show or hide the vertices coordinates.
-	 * @author Samuel Penna, Roque Pitangueira, Débora Cordeiro
+	 * @author Samuel Penna, Roque Pitangueira, Debora Cordeiro
 	 * @since January 2009
 	 */
 	public class ShowVerticesCoordsCommand implements Command {

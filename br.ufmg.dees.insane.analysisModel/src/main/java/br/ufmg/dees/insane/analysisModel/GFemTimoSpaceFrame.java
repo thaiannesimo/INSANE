@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
  * A class representing a generalized TimoSpaceFrame.
- * @author Fel�cio Bruzzi, Phillipe Alves, Roque Pitangueira
+ * @author Felicio Bruzzi, Phillipe Alves, Roque Pitangueira
  * @since 2/05/2011, last modified May 2011
  */
 public class GFemTimoSpaceFrame extends TimoshenkoSpaceFrame implements GFemAnalysisModel {

@@ -28,18 +28,17 @@ package br.ufmg.dees.insane.ui.rich.attributes.view.command;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
-import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 
 /**
  * Command that makes the Cross Sections' Names visible (or not).
  * @author Carlos Henrique Belem Vilela
  * @since 04 may 2010
- *
+ * 
  */
 public class ShowCrossSectionsCommand implements Command {
-	
+
 	private InternalInterface parent;
-		
+
 	/**
 	 * The constructor.
 	 * @param parent the InternalInterface
@@ -57,7 +56,7 @@ public class ShowCrossSectionsCommand implements Command {
 		} else {
 			(((IViewJOGL) parent.getView()).getViewStateJOGL()).getEdgeVisualizable().setCrossSectionOn(true);
 		}
-		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();	
+		((IViewJOGL) parent.getView()).getDrawingAreaJOGL().recompose();
 	}
 
 	/** {@inheritDoc} */

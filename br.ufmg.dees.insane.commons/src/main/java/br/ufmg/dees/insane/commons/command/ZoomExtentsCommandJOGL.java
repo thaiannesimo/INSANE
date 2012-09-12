@@ -29,7 +29,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 
 /**
- * @author Samuel Silva Penna, Débora Cordeiro
+ * @author Samuel Silva Penna, Debora Cordeiro
  *
  */
 public class ZoomExtentsCommandJOGL implements Command {

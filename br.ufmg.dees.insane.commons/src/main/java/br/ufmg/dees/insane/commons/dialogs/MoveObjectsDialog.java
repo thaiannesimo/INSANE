@@ -74,7 +74,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 /**
  * A dialog to move an object.
  * 
- * @author Vilela, Carlos Henrique Belem & Silveira, Marco Túlio
+ * @author Vilela, Carlos Henrique Belem & Silveira, Marco Tulio
  * @since 05 mar 2009
  */
 public class MoveObjectsDialog extends JDialog implements ActionListener {

@@ -46,8 +46,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 /**
  * This class represents the HalfEdgeDataStructure.
  * 
- * @author Penna, Samuel & Ferreira, Reginaldo & Pitangueira, Roque & Belem,
- *         Carlos & Cordeiro, Debora.
+ * @author Penna, Samuel & Pitangueira, Roque & Belem, Carlos & Cordeiro, Debora.
  * @since 2006
  * @version 30/12/2008
  */

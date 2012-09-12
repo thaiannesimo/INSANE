@@ -113,6 +113,7 @@ public class OpenCommand implements Command {
 		try {
 			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
 			objAux = stream.readObject();
+			stream.close();
 		} catch (Exception exc) {
 			Toolkit.getDefaultToolkit().beep();
 			JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
@@ -153,7 +154,7 @@ public class OpenCommand implements Command {
 				((CrossSectionView) intFrame.getView()).setViewStateJOGL(((CrossSectionFile) objAux).getViewState());
 				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).setCrossSection(model);
 				((CrossSectionController) ((IViewJOGL) ((InternalInterfaceCrossSection) intFrame).getView()).getControllerJOGL()).init();
-				intFrame.setTitle(model.getLabel());;
+				intFrame.setTitle(model.getLabel());
 				parent.addInternalFrame(intFrame);
 				intFrame.toFront();
 				intFrame.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceCrossSection) intFrame).getModelName());

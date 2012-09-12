@@ -40,6 +40,9 @@ import javax.swing.JTextField;
  * </pre>
  *
  * @see    javax.swing.JTextField
+ * 
+ * @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel.
+ * 
  */
 public class DecimalField extends JTextField {
 	

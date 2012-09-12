@@ -133,7 +133,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	private IViewJOGL	 			view				= new AttributesView(this);
 	private static DecimalField	dcfAngIncr				= new DecimalField();
 	private ArrayList<HalfEdgeDataStructure> halfEdgeModelList;
-	private HalfEdgeDataStructure model;
 	private GFEMInternalInterfaceAttributes intFrame = this;
 
 	//private Command			cmdInformation			= new NotImplementedCommand(this);
@@ -236,9 +235,9 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	private Command 			cmdShowElementsLabels 	= new ShowEdgesLabelCommand(this);
 	private Command 			cmdShowElementsSection	= new ShowCrossSectionsCommand(this);
 	
-// ****************************************************************************
+
 // Menu Itens
-// ****************************************************************************
+
 
 	// Menu File
 	private static JMenu		menuFile				= new JMenu();
@@ -350,9 +349,9 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	private static CmdMenu		itemElemPtLoads			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
 	private static CmdMenu		itemElemLineLoads		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));	
 
-// ****************************************************************************
+
 // ToolBars Butons
-// ****************************************************************************
+
 
 	// ToolBar File
 	private static JToolBar		fileToolBar				= new JToolBar();
@@ -453,10 +452,8 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	private static CmdButton 	btnShowSelected     		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
 	private static CmdButton 	btnShowAll          		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
 	private static CmdButton 	btnHideSelected     		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
-	private String[] stepLabels;
-	
-// *****************************************************************************
 
+	
 	/**
 	 * The constructor method. <br>
 	 * Calls the setInitialInterface() method throwing an exception.
@@ -470,26 +467,12 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	}
 	
 	/**
-	 * @return the steps labels.
-	 */
-//	public String[] getStepsLabels() {
-//		String[] labels = new String[this.femModel.getModelList().size()];
-//		for (int i = 0; i < labels.length; i++) {
-//			labels[i] = this.femModel.getModelList().get(i).getLabel();
-//		}
-//		return labels;
-//	}
-	
-	
-	/**
 	 * @return the internal interface label's.
 	 */
 	public String getLabel() {
 		return "GFEMInternalInterfaceAttributes";
 	}
 	
-// ****************************************************************************
-
 	/**
 	 * Initializes the internal frame.
 	 * @throws Exception The txt
@@ -498,10 +481,7 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		this.validate();
 		this.getContentPane().add(this.getDrawArea(), BorderLayout.CENTER);
 		this.setFonts();
-//		this.setInitialInterface();
 	}
-
-// ****************************************************************************
 
 	/** Sets the initial Interface. */
 	public void setInitialInterface() {
@@ -567,8 +547,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		
 	}
 
-// ****************************************************************************
-
 	/**
 	 * Sets the coordinates to the status bar.
 	 * @param x The String x
@@ -584,22 +562,14 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		InsaneInterface owner = ((InsaneInterface) this.getOwner());
 		owner.setCoord("X= " + x, " |  Y= " + y, " |  Z= ");
 	}
-// ****************************************************************************
 	
 	/**
 	 * The method sets the Model.
 	 * @param model The Model to be set.
 	 */
 	public void setModel(HalfEdgeDataStructure model) {
-//		this.stepPostp = stepPostp;
-//		parser = new ParserHalfEdge(stepPostp);
-//		this.halfEdgeModelList = parser.getHalfEdgeList();
-//		if (this.halfEdgeModelList != null) {
-//			((PostpJOGLController) ((PostpJOGLView) this.view).getControllerJOGL()).setModel(this.halfEdgeModelList);
-//		}
 		this.halfEdgeModelList  = new ArrayList<HalfEdgeDataStructure>(); 
 		this.halfEdgeModelList.add(model);
-		this.model = model;
 		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setModel(model);
 		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setVertices(model.getVertices());
 		((AttributesController) ((AttributesView) this.view).getControllerJOGL()).setIntFrame(this);
@@ -625,7 +595,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		// this.view).getViewState().getGridYInc());
 		((AttributesView) this.view).getDrawingAreaJOGL().setBackground(((AttributesView) this.view).getViewStateJOGL().getBgcolor());
 		((AttributesView) this.view).getControllerJOGL().compose();
-//		this.stepLabels = getStepLabels();
 
 		((IViewJOGL) this.view).getControllerJOGL().init();
 	
@@ -647,12 +616,12 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		((AttributesView) this.view).getControllerJOGL().fit();
 		((AttributesView) this.view).getControllerJOGL().compose();
 		((AttributesView) this.view).getDrawingAreaJOGL().display();
-		
-//		this.stepLabels = getStepsLabels();
 	}
 	
-// ****************************************************************************
 	
+	/**
+	 * Default.
+	 */
 	public void setDefault() {
 		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getFaceVisualizable().setIsOn(true);
 		
@@ -673,35 +642,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).getMaterialsVisualizable().setIsOn(false);
 	}
 	
-// ****************************************************************************
-
-	/**
-	 * Sets the Mesh Model to this Internal Interface.
-	 * @param dataStructure the half-edge data structure
-	 */
-//	public void setModel(HalfEdgeDataStructure dataStructure) {
-//		((AttributesController)((AttributesView) this.view).getControllerJOGL()).setModel(dataStructure);
-//		
-//		((IViewJOGL) this.view).getControllerJOGL().init();
-//		Rectangle2D.Double limits = ((IViewJOGL) this.view).getControllerJOGL().findMinMax();
-//		double w = Math.abs(limits.width - limits.x);
-//		double h = Math.abs(limits.height - limits.y);
-//		double d = 0.0;
-//		if (w >= h) {
-//			d = w;
-//		} else {
-//			d = h;
-//		}
-//
-//		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 40.0);
-//		
-//		((AttributesView) this.view).getControllerJOGL().init();
-//		((AttributesView) this.view).getControllerJOGL().compose();
-//		((AttributesView) this.view).getDrawingAreaJOGL().display();
-//	}
-
-// ****************************************************************************
-
 	/**
 	 * Gets the Geometric Model.
 	 * @return MeshPrepModel
@@ -709,8 +649,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 	public HalfEdgeDataStructure getModel() {
 		return ((AttributesController) ((AttributesView) this.getView()).getControllerJOGL()).getDataStructure();
 	}
-
-// ****************************************************************************
 
 	/**
 	 * Returns the current controller.
@@ -720,8 +658,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		return (AttributesController) ((AttributesView) this.getView()).getControllerJOGL();
 	}
 
-// ****************************************************************************
-	
 	/** {@inheritDoc} */
 	public void update(Observable arg0, Object arg1) {
 		((IViewJOGL) this.getView()).getDrawingAreaJOGL().recompose();
@@ -729,8 +665,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		this.setTitle("<+>  " + 	((IViewJOGL) this.view).getControllerJOGL().getDataStructure().getId() + " - " + this.getName());
 		
 	}
-
-// ****************************************************************************
 
 	/**
 	 * Return the name of the internal frame.
@@ -740,14 +674,11 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		return this.getName();
 	}
 
-// ****************************************************************************
-
 	/** {@inheritDoc} */
 	public int getModule() {
 		return InsaneConstants.MODULE_ATTRIBUTES;
 	}
 
-// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public ArrayList<JMenu> getMenuList() {
@@ -770,8 +701,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		return menus;
 	}
 
-// ****************************************************************************
-
 	/** {@inheritDoc} */
 	public ArrayList<JToolBar> getNorthToolBarList() {
 
@@ -788,8 +717,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		return tbs;
 	}
 
-// ****************************************************************************
-
 	/** {@inheritDoc} */
 	public ArrayList<JToolBar> getEastToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
@@ -798,8 +725,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		tbs.add(getToolBarMouse());
 		return tbs;
 	}
-
-// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public ArrayList<JToolBar> getWestToolBarList() {
@@ -811,8 +736,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		return tbs;
 	}
 
-// ****************************************************************************
-
 	/** Makes the File menu with its components. */
 	private void setMenuFile() {
 		InsaneInterface frame = (InsaneInterface) this.getOwner();
@@ -822,8 +745,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		frame.getItemExit().setCommand(cmdExit);
 		frame.getItemOpenMesh().setCommand(cmdOpenMesh);
 	}
-
-// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public void setStateUndoRedo() {
@@ -848,8 +769,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		}
 	}
 
-// ****************************************************************************
-
 	/** Sets the state of the buttons Grid / Snap / Keyboard. */
 	private void setStateButtons() {
 		InsaneInterface frame = (InsaneInterface) this.getOwner();
@@ -858,8 +777,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		frame.getStatusBar().getKeyBoardButton().setEnabled(true);
 		frame.getStatusBar().getKeyBoardButton().setSelected(false);
 	}
-
-// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public void setAllLabels(Locale currentLoc) {
@@ -929,18 +846,14 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		// Menu Loads
 		menuLoads.setText(bundle.getString("uiFem_Load"));
 		itemLoadCombinations.setText(bundle.getString("uiFem_Combin"));
-		/**************************************************************/
 		itemLoadCases.setText("Set load cases");
-		/**************************************************************/
 		itemNodalLoads.setText(bundle.getString("uiFem_NForces"));
 		itemElemPtLoads.setText(bundle.getString("uiFem_ECForces"));
 		itemElemLineLoads.setText(bundle.getString("uiFem_EDForces"));
 
 		loadsToolBar.setName(bundle.getString("uiFem_Load"));
 		btnLoadCombinations.setToolTipText(bundle.getString("uiFem_Combin"));
-		/**************************************************************/
 		btnLoadCases.setToolTipText("Set load cases");
-		/**************************************************************/
 		btnNodalLoads.setToolTipText(bundle.getString("uiFem_NForces"));
 		btnElemPtLoads.setToolTipText(bundle.getString("uiFem_ECForces"));
 		btnElemLineLoads.setToolTipText(bundle.getString("uiFem_EDForces"));
@@ -1079,15 +992,11 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		
 	}
 
-// ****************************************************************************
-
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent evt) {
 		CommandHolder obj = (CommandHolder) evt.getSource();
 		obj.getCommand().execute();
 	}
-
-// ****************************************************************************
 
 	/**
 	 * Makes the Window menu with its components.
@@ -1111,8 +1020,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 
 		return menuWindow;
 	}
-
-// ***************************************************************************
 
 	/**
 	 * Makes the Settings menu with its components.
@@ -1153,8 +1060,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 
 		return menuSettings;
 	}
-
-// ***************************************************************************
 	
 	/**
 	 * Makes the View menu with its components.
@@ -1306,8 +1211,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		return menuView;
 	}
 
-// ****************************************************************************
-
 	/** 
 	 * Makes the Edit menu with its components.
 	 * @return menuEdit
@@ -1344,8 +1247,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 
 		return menuEdit;
 	}
-
-// ****************************************************************************
 
 	/** 
 	 * Makes the Select menu.
@@ -1418,8 +1319,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		return menuSelect;
 	}
 	
-// ****************************************************************************
-
 	/** 
 	 * Returns the Model menu with its components.
 	 * @return menuModel
@@ -1475,9 +1374,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		return menuModel;
 	}
 			
-	
-// ****************************************************************************
-
 	/** 
 	 * Makes the Node menu with its components.
 	 * @return menuNode
@@ -1497,8 +1393,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 
 		return menuNode;
 	}
-
-// ****************************************************************************
 
 	/**
 	 * Makes the Element menu with its components.
@@ -1545,10 +1439,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		
 		return menuElement;
 	}
-
-// ****************************************************************************
-// ToolBars
-// ****************************************************************************
 
 	/** 
 	 * Makes the ToolBar File with its components.
@@ -1610,8 +1500,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 
 		return fileToolBar;
 	}
-	
-// ****************************************************************************
 
 	/** 
 	 * Makes the ToolBar Model with its components.
@@ -1637,8 +1525,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		return modelToolBar;
 	}
 
-// ****************************************************************************
-
 	/** 
 	 * Makes the ToolBar Node with its components.
 	 * @return nodeToolBar
@@ -1655,8 +1541,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		
 		return nodeToolBar;
 	}
-
-// ****************************************************************************
 
 	/** 
 	 * Makes the ToolBar Element with its components.
@@ -1701,8 +1585,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		return elmToolBar;
 	}
 
-// ****************************************************************************
-
 	/** 
 	 * Makes the ToolBar Section/Material with its components.
 	 * @return secmatToolBar
@@ -1732,8 +1614,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 
 		return secmatToolBar;
 	}
-
-// ****************************************************************************
 
 	/** 
 	 * Makes the ToolBar Loads with its components.
@@ -1781,8 +1661,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		return loadsToolBar;
 	}
 
-// ****************************************************************************
-
 	/** 
 	 * Makes the ToolBar Settings with its components.
 	 * @return settingsToolBar
@@ -1812,8 +1690,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 
 		return settingsToolBar;
 	}
-
-// ****************************************************************************
 
 	/** 
 	 * Makes the ToolBar Zoom with its components.
@@ -1868,8 +1744,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		return zoomToolBar;
 	}
 
-// ****************************************************************************
-
 	/** 
 	 * Makes the ToolBar Mouse with its components.
 	 * @return mouseToolBar
@@ -1907,8 +1781,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 
 		return mouseToolBar;
 	}
-
-// ****************************************************************************
 
 	/** 
 	 * Makes the ToolBar View with its components.
@@ -1988,8 +1860,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		return viewToolBar;
 	}
 
-// ****************************************************************************
-
 	/** 
 	 * Makes the ToolBar Inquiry with its components.
 	 * @return inquiryToolBar
@@ -2011,8 +1881,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 
 		return inquiryToolBar;
 	}
-
-// ****************************************************************************
 
 	/** 
 	 * Makes the ToolBar Select with its components.
@@ -2056,8 +1924,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		return selectToolBar;
 	}
 	
-// ****************************************************************************
-
 	/** 
 	 * Makes the Show/Hide ToolBar with its components.
 	 * @return loadsToolBar
@@ -2113,8 +1979,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		return onOffToolBar;
 	}
 	
-// ****************************************************************************
-
 	/** 
 	 * Makes the Show/Hide Element ToolBar with its components.
 	 * @return showElemToolBar
@@ -2144,8 +2008,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		return showToolBar;
 	}	
 	
-// ****************************************************************************
-
 	/** 
 	 * Return the angle increment to rotations.
 	 * @return dcfAngIncr
@@ -2154,8 +2016,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		((IViewJOGL) this.view).getViewStateJOGL().setAngleStep(Double.valueOf(dcfAngIncr.getText()));
 		return Double.valueOf(dcfAngIncr.getText());
 	}
-
-// ****************************************************************************
 
 	/** 
 	 * Sets the dimension for the buttons.
@@ -2169,8 +2029,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		btn.setMaximumSize(dim);
 	}
 
-// ****************************************************************************
-	
 	/**
 	 * Enables the load buttons.
 	 * @param op The boolean option
@@ -2355,8 +2213,6 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		}
 	}
 
-// ****************************************************************************
-
 	/** {@inheritDoc}*/
 	public void internalFrameActivated(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
@@ -2399,5 +2255,4 @@ public class GFEMInternalInterfaceAttributes extends InternalInterfaceAttributes
 		
 	}
 
-// ****************************************************************************
 } // end of this class

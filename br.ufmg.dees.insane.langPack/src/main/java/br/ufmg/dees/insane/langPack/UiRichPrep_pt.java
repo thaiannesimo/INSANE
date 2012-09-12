@@ -30,10 +30,7 @@ import java.util.ListResourceBundle;
 /**
  * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.prep<br>
  * Portuguese version.
- * 
- * @author Reginaldo
- * @since 04/08/2007
- * @version 18/01/2008
+ *
  */
 public class UiRichPrep_pt extends ListResourceBundle {
 

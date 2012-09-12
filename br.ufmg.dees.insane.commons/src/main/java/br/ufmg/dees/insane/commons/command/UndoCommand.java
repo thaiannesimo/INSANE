@@ -33,9 +33,9 @@ import br.ufmg.dees.insane.commons.view.Interface;
 
 /** The undo command.
  *
- * @author Fonseca, Flavio & Pitangueira, Roque, Ferreira, Reginaldo
+*  @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel.
  * @since February 2004
- * @version 15/05/2007
+ * @version 2009
  */
 public class UndoCommand implements Command {
 

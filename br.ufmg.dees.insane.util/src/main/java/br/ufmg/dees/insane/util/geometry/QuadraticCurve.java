@@ -29,10 +29,7 @@ import java.io.Serializable;
 
 /**
  * A class representing a quadratic curve.
- * @author Ferreira, Reginaldo & Pitangueira, Roque & Vilela, Carlos Henrique Belem
- * @since 30/06/2007
- * @version 20/08/2007
- * @version 10/03/2009
+ *
  */
 public class QuadraticCurve extends Curve implements Serializable {
 

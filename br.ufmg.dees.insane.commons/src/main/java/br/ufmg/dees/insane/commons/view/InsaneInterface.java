@@ -65,7 +65,7 @@ import br.ufmg.dees.insane.commons.command.UndoCommand;
 
 /**
  * This class makes an Interface for INSANE.
- * @author Flavio Fonseca, Samuel Penna, Reginaldo Ferreira, Roque Pitangueira
+ * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque & Penna, Samuel. 
  * @since April 2007
  * @version 08/05/2007 (RLF)
  */

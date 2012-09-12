@@ -35,8 +35,8 @@ import br.ufmg.dees.insane.ui.rich.meshJOGL.InternalInterfaceMeshJOGL;
 import br.ufmg.dees.insane.ui.rich.meshJOGL.view.dialog.ChooseCombinableDialog;
 
 /**
- * This command makes a new MeshModel using a copy of Planar Subdivision 
- * from the Geometric Model (OpenGL).
+ * This command makes a new MeshModel using a copy of Planar Subdivision from the Geometric Model
+ * (OpenGL).
  * @author Vilela, Carlos & Roque & Cordeiro, Debora
  * @since 28 July 2009
  */
@@ -46,8 +46,7 @@ public class NewMeshJOGLModelCommand implements Command {
 	private InternalInterface intFrame;
 	private InsaneInterface frame;
 
-//  ****************************************************************************	
-	
+
 	/**
 	 * This constructor receives frame.
 	 * @param owner The owner InsaneInterface
@@ -56,50 +55,41 @@ public class NewMeshJOGLModelCommand implements Command {
 		this.frame = owner;
 	}
 
-//  ****************************************************************************	
 	/**
 	 * Makes the model.
 	 */
-	public void execute() {		
+	public void execute() {
 		this.intFrame = this.frame.getActiveInternalFrame();
-		
+
 		if (intFrame instanceof GeneralInternalInterfaceGeoJOGL) {
 			this.makeMeshModel();
-		}else if (intFrame instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
+		} else if (intFrame instanceof FramedStaticLinearInternalInterfaceGeoJOGL) {
 			this.makeMeshModel();
-		}else if (intFrame instanceof InternalInterfaceMeshJOGL) {
+		} else if (intFrame instanceof InternalInterfaceMeshJOGL) {
 			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
 		}
 	}
-	
-//  ****************************************************************************
-	
+
 	/**
 	 * Makes a mesh model.
 	 */
 	private void makeMeshModel() {
-				
 		// Opening a dialog to choose the combinable.
 		ChooseCombinableDialog combDialog = new ChooseCombinableDialog(intFrame, false);
 		combDialog.setVisible(true);
-					
+
 	}
 
-//  ****************************************************************************
-	
 	/**
 	 * Impossible to undo - Not implemented.
 	 */
 	public void undo() {
 	}
 
-//  ****************************************************************************
-	
 	/**
 	 * Impossible to redo - Not implemented.
 	 */
 	public void redo() {
 	}
-	
-//  ****************************************************************************	
+
 }

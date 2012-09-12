@@ -33,7 +33,6 @@ import java.util.ListIterator;
 
 import javax.media.opengl.GL;
 import javax.media.opengl.GLAutoDrawable;
-import javax.media.opengl.glu.GLU;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
@@ -74,9 +73,7 @@ public class FacesComposer implements Composable {
 	private ArrayList<Draw> facesDraw2 = new ArrayList<Draw>();
 
 	/* Jogl Variables */
-	private int startList;
 	private GLUT glut = new GLUT();
-	private GLU glu;
 
 	public static final String FACES_COMPOSER = "FACES_COMPOSER";
 
@@ -93,7 +90,7 @@ public class FacesComposer implements Composable {
 	 * @param model The model
 	 */
 	public FacesComposer(IViewJOGL view, HalfEdgeDataStructure model) {
-		this.view = (AttributesView)view;
+		this.view = (AttributesView) view;
 		this.modelFemMesh = model;
 		this.faces = model.getFaces();
 		this.faceVisualizable = ((AttributesViewState) view.getViewStateJOGL()).getFaceVisualizable();
@@ -101,12 +98,12 @@ public class FacesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public synchronized void compose() {
-//			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
-				facesCompose();
-//			} else {
-//				facesComposeSelection();
-//			}
-//		}
+		// if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().size() == 0) {
+		facesCompose();
+		// } else {
+		// facesComposeSelection();
+		// }
+		// }
 	}
 
 	/**
@@ -118,7 +115,7 @@ public class FacesComposer implements Composable {
 		// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
-			
+
 			boolean isLine = false;
 			String aux = (String) face.getPlanarSubdivision().getValue("AnalysisModel");
 			if (aux.trim().equals("TimoshenkoSpaceFrame")) {
@@ -170,22 +167,6 @@ public class FacesComposer implements Composable {
 		}
 	}
 
-	/**
-	 * The method compose the faces.
-	 */
-	private synchronized void facesComposeSelection() {
-//		facesDraw = new ArrayList<Draw>();
-//		// LinkedList<Face> faces = this.modelFemMesh.getFacesList();
-//		for (int k = 0; k < faces.size(); k++) {
-//			Face face = faces.get(k);
-//			if (((PostpJOGLController) view.getControllerJOGL()).getVisibleFacesList().contains(face)) {
-//				LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
-//				FaceDraw draw = new FaceDraw(verticesList, this.view, face);
-//				this.facesDraw.add(draw);
-//			}
-//		}
-	}
-
 	/** {@inheritDoc} */
 	public void display(GLAutoDrawable dr) {
 		if (faceVisualizable.isOn() && !(this.view.getViewStateJOGL().isInAction())) {
@@ -199,7 +180,7 @@ public class FacesComposer implements Composable {
 	 */
 	private synchronized void facesDraw(GLAutoDrawable dr) {
 		GL gl = dr.getGL();
-		
+
 		gl.glEnable(GL.GL_DEPTH_TEST);
 		for (int k = 0; k < this.facesDraw.size(); k++) {
 			FaceDraw face = ((FaceDraw) this.facesDraw.get(k));
@@ -212,7 +193,7 @@ public class FacesComposer implements Composable {
 
 			gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 			gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
-			gl.glPolygonOffset(1.0f,1.0f);
+			gl.glPolygonOffset(1.0f, 1.0f);
 			// double[] factor = new double[10];
 			// gl.glGetDoublev(GL.GL_POLYGON_OFFSET_FACTOR,factor,0);
 			face.setIntensity(faceVisualizable.getIntensity());
@@ -223,13 +204,13 @@ public class FacesComposer implements Composable {
 		}
 		gl.glDisable(GL.GL_DEPTH_TEST);
 
-		// getting delta value
-		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-		Point auxView = ((AttributesView) this.view).getDrawingAreaJOGL().getViewUnity(aux);
-		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-		IPoint3d aux2 = new IPoint3d(((AttributesView) this.view).getDrawingAreaJOGL().getWorldUnity(auxView2));
-		double delta = aux2.distance(aux);
-		//((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).setDelta(delta);
+//		// getting delta value
+//		IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+//		Point auxView = ((AttributesView) this.view).getDrawingAreaJOGL().getViewUnity(aux);
+//		Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+//		IPoint3d aux2 = new IPoint3d(((AttributesView) this.view).getDrawingAreaJOGL().getWorldUnity(auxView2));
+//		double delta = aux2.distance(aux);
+//		 ((AttributesViewState) ((AttributesView) this.view).getViewStateJOGL()).setDelta(delta);
 
 		// drawing the faces labels
 		if (this.faceVisualizable.isLabelOn()) {

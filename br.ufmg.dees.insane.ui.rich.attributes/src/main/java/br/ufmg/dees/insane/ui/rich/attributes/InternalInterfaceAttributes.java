@@ -45,24 +45,25 @@ import br.ufmg.dees.insane.parser.combinations.PlaneStaticLinearAnalysis;
 public abstract class InternalInterfaceAttributes extends InsaneInternalInterface implements InternalFrameListener {
 
 	private FemModel femModel;
-	
+
 	/**
 	 * The default serial version ID.
 	 */
 	private static final long serialVersionUID = 1L;
 
 	/**
-	 * A method to return an instance of the InternalInterfaceMeshJOGL according to the Combinable type.
+	 * A method to return an instance of the InternalInterfaceMeshJOGL according to the Combinable
+	 * type.
 	 * @param combinable The Combinable instance
 	 * @return the InternalInterfaceMeshJOGL instance
 	 */
 	public static InternalInterfaceAttributes createInstance(Combinable combinable) {
 		InternalInterfaceAttributes in = new GeneralInternalInterfaceAttributes();
-		
+
 		if (combinable instanceof FramedStaticLinearAnalysis) {
 
 		} else if (combinable instanceof FramedStaticPhisicallyNonLinearAnalysis) {
-		
+
 		} else if (combinable instanceof FramedDynamicLinearModalAnalysis) {
 
 		} else if (combinable instanceof FramedStaticGeometricallyNonLinearAnalysis) {
@@ -74,21 +75,35 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
 		} else {
 			in = new GFEMInternalInterfaceAttributes();
 		}
-		
+
 		return in;
 	}
-	
+
+	/**
+	 * @param x coord x
+	 * @param y coor y
+	 */
 	public void setCoord(String x, String y) {
-    }
-	
+	}
+
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.view.InsaneInternalInterface#setModel(br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure)
+	 * @param dataStructure heds
+	 */
 	public void setModel(HalfEdgeDataStructure dataStructure) {
 	}
 
+	/**
+	 * @return component.
+	 */ 
 	public JComponent getBtnExportXMLFem() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/**
+	 * @return component.
+	 */
 	public JComponent getItemExportFEM() {
 		// TODO Auto-generated method stub
 		return null;
@@ -100,14 +115,12 @@ public abstract class InternalInterfaceAttributes extends InsaneInternalInterfac
 	public void setFemModel(FemModel model) {
 		this.femModel = model;
 	}
-	
+
 	/**
 	 * @return the femModel
 	 */
 	public FemModel getFemModel() {
 		return femModel;
 	}
-	
-	
-	
+
 } // end of this class

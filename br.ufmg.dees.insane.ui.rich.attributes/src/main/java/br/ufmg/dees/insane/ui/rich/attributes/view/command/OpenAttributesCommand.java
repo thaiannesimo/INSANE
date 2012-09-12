@@ -90,6 +90,7 @@ public class OpenAttributesCommand implements Command {
 		try {
 			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
 			objAux = stream.readObject();
+			stream.close();
 		} catch (Exception exc) {
 			Toolkit.getDefaultToolkit().beep();
 			JOptionPane.showMessageDialog(parent, bundle.getString("openError"), bundle.getString("errorMessage"), JOptionPane.ERROR_MESSAGE);

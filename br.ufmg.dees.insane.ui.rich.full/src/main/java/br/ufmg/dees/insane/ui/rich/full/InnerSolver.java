@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.full;
 
 import java.util.Iterator;
@@ -7,17 +32,31 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.util.loads.LoadCombination;
 
-class InnerSolver extends Thread {
-	PersistenceAsXML pXML;
-	FemAssembler a;
-	InternalInterface intFrame;
+/**
+ * @author Samuel Silva Penna
+ *
+ */
+public class InnerSolver extends Thread {
+	
+	private PersistenceAsXML pXML;
+	private FemAssembler a;
+	private InternalInterface intFrame;
 
+	/**
+	 * The constructor of this class.
+	 * @param pXML persistence
+	 * @param a Assembler
+	 * @param intFrame interface.
+	 */
 	public InnerSolver(PersistenceAsXML pXML, FemAssembler a, InternalInterface intFrame) {
 		this.pXML = pXML;
 		this.a = a;
 		this.intFrame = intFrame;
 	}
 
+	/**(non-Javadoc).
+	 * @see java.lang.Thread#run()
+	 */
 	public void run() {
 
 		try {
@@ -26,18 +65,16 @@ class InnerSolver extends Thread {
 				a.assignInitialState();
 				LoadCombination loadCombination = it.next();
 				pXML.getSolution().setLoadCombination(loadCombination);
-				pXML.setData(intFrame.getCombinable().getDegenerationsDataStructureMap());
+				PersistenceAsXML.setData(intFrame.getCombinable().getDegenerationsDataStructureMap());
 
 				try {
 					pXML.getSolution().execute();
 				} catch (Exception e) {
-					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
 			}
 
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}

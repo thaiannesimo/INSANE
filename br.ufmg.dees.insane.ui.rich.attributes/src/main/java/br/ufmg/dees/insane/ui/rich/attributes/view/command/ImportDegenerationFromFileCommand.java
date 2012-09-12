@@ -98,6 +98,7 @@ public class ImportDegenerationFromFileCommand implements Command {
 		try {
 			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
 			objAux = stream.readObject();
+			stream.close();
 		} catch (Exception exc) {
 			Toolkit.getDefaultToolkit().beep();
 			JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);

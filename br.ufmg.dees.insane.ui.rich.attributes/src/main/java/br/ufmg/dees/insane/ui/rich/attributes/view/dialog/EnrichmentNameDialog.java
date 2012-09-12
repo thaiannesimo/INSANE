@@ -49,31 +49,23 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
  */
 public class EnrichmentNameDialog extends JDialog implements ActionListener {
 
-// -----------------------------------------------------------------------------
-// Fields
-// -----------------------------------------------------------------------------
-
-	private static final long	serialVersionUID	= 1L;
-	public static final int		OK_OPTION			= 0;
-	public static final int		CANCEL_OPTION		= 1;
-	private JButton				btnOk, btnCancel;
-	private boolean				existName;
-	private int					optionButton		= CANCEL_OPTION;
-	private JTextField			txtfName;
-	private Container			container;
-	private String[]			enrichmentNames;
-	private String				currentMatMedia;
-
-// -----------------------------------------------------------------------------
-// Constructor
-// -----------------------------------------------------------------------------
+	private static final long serialVersionUID = 1L;
+	public static final int OK_OPTION = 0;
+	public static final int CANCEL_OPTION = 1;
+	private JButton btnOk, btnCancel;
+	private boolean existName;
+	private int optionButton = CANCEL_OPTION;
+	private JTextField txtfName;
+	private Container container;
+	private String[] enrichmentNames;
+	private String currentMatMedia;
 
 	/**
 	 * Default constructor.
 	 * @param frame The InsaneInterface
-	 * @param dlg  The JDialog
-	 * @param materialNames The vector of String
+	 * @param dlg The JDialog
 	 * @param matType The String
+	 * @param enrichmentNames enrichmentNames
 	 */
 	public EnrichmentNameDialog(InsaneInterface frame, JDialog dlg, String[] enrichmentNames, String matType) {
 		super(dlg, null, true);
@@ -85,8 +77,6 @@ public class EnrichmentNameDialog extends JDialog implements ActionListener {
 		this.setLocationRelativeTo(dlg);
 		this.setVisible(true);
 	}
-
-// ****************************************************************************
 
 	/** Initializes the components of the dialog. */
 	public void initialize() {
@@ -139,9 +129,7 @@ public class EnrichmentNameDialog extends JDialog implements ActionListener {
 		container.add(BorderLayout.SOUTH, panelButtons);
 	}
 
-// ****************************************************************************
-
-	/** 
+	/**
 	 * Sets the dimensions for the components.
 	 * @param comp The Component
 	 * @param dim The Dimension
@@ -153,24 +141,18 @@ public class EnrichmentNameDialog extends JDialog implements ActionListener {
 		comp.setMaximumSize(dim);
 	}
 
-// ****************************************************************************
-
 	/** {@inheritDoc} */
 	public String getName() {
 		return this.txtfName.getText();
 	}
 
-// ****************************************************************************
-
-	/** 
+	/**
 	 * Returns the option_button.
 	 * @return optionButton
 	 */
 	public int getOptionButton() {
 		return this.optionButton;
 	}
-
-// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
@@ -188,9 +170,7 @@ public class EnrichmentNameDialog extends JDialog implements ActionListener {
 		}
 	}
 
-// ****************************************************************************
-
-	/** 
+	/**
 	 * Verify if the name of the model already exist.
 	 * @return existName
 	 */
@@ -213,6 +193,5 @@ public class EnrichmentNameDialog extends JDialog implements ActionListener {
 
 	}
 
-// ****************************************************************************
 } // end
 

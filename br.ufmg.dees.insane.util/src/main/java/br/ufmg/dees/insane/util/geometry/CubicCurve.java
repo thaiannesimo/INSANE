@@ -29,10 +29,7 @@ import java.io.Serializable;
 
 /**
  * A class representing a cubic curve.
- * @author Reginaldo Ferreira, Roque Pitangueira, Carlos Henrique Belem Vilela
- * @since 30/06/2007
- * @version 20/08/2007
- * @version 10/03/2009
+ *
  */
 public class CubicCurve extends Curve implements Serializable {
 

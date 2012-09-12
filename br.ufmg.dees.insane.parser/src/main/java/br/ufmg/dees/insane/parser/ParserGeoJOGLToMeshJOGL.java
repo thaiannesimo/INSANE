@@ -29,19 +29,19 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 
 /**
  * This class represents a parser between GeoJOGLModel and MeshJOGLModel.
- * @author Vilela, Carlos & Ferreira, Reginaldo & Pitangueira, Roque
+ * @author Vilela, Carlos & Pitangueira, Roque
  * @since 28 July 2009
  */
 public class ParserGeoJOGLToMeshJOGL {
 
 	/**
-	 *  The default constructor.
+	 * The default constructor.
 	 */
 	public ParserGeoJOGLToMeshJOGL() {
 	}
 
-	/** 
-	 * Returns a copy of GeoMeshModel's Planar Subdivision. 
+	/**
+	 * Returns a copy of GeoMeshModel's Planar Subdivision.
 	 * @param geoModel The preprocessor geometric model
 	 * @return a copy of the geometric model
 	 */

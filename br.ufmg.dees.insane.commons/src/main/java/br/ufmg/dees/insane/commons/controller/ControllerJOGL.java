@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 /**
  * A interface defining a model controller.
  * 
- * @author Penna, Samuel & Pitangueira, Roque & Cordeiro, Débora & Vilela, Carlos
+ * @author Penna, Samuel & Pitangueira, Roque & Cordeiro, Debora & Vilela, Carlos
  * @since april 2005
  * @version fev 2009
  */

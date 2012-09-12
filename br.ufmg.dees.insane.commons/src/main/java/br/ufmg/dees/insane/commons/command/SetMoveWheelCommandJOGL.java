@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 /**
  * Command which prepares the Interface to receive data to add lines.
  * 
- * @author Silveira, Marco Túlio
+ * @author Silveira, Marco Tulio
  * @since december 2010
  * @version 21/12/2010
  */

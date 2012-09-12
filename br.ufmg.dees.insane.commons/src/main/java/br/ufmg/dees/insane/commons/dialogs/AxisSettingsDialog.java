@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A dialog to Mirror Command. <br>
- * @author Ferreira, Reginaldo & Pitangueira, Roque & Vilela, Carlos
+ * @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel.
  * @since 5 August 2009
  */
 public class AxisSettingsDialog extends JDialog implements ActionListener {

@@ -31,9 +31,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class representing a circle.
- * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since 03/07/2007
- * @version 20/08/2007
+ *
  */
 public class Circle extends Curve implements Serializable {
 

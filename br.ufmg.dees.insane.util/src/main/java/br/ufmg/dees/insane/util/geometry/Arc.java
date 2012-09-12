@@ -31,9 +31,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class representing an arc.
- * @author Reginaldo Ferreira, Roque Pitangueira
- * @since 03/07/2007
- * @version 20/08/2007
  */
 public class Arc extends Curve implements Serializable {
 

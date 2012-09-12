@@ -37,11 +37,11 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.CreateNewLoadCombinati
  * @since 10 November 2009
  */
 public class CreateNewLoadCombinationCommand implements Command {
-	
-	private /*General*/InternalInterfaceAttributes	intFrame;
-	private JList						combinationsList;
-	private JList						usedLoadCasesList;
-	private JList						notUsedLoadCasesList;
+
+	private InternalInterfaceAttributes intFrame;
+	private JList<String> combinationsList;
+	private JList<String> usedLoadCasesList;
+	private JList<String> notUsedLoadCasesList;
 
 	/**
 	 * @param parent The parent InternalInterfaceAttributes
@@ -49,7 +49,7 @@ public class CreateNewLoadCombinationCommand implements Command {
 	 * @param usedLoadCasesList The list of used LoadCases of the "Set Combinations" dialog
 	 * @param notUsedLoadCasesList The list of not used LoadCases of the "Set Combinations" dialog
 	 */
-	public CreateNewLoadCombinationCommand(/*General*/InternalInterfaceAttributes parent, JList combinationsList, JList usedLoadCasesList, JList notUsedLoadCasesList) {
+	public CreateNewLoadCombinationCommand(InternalInterfaceAttributes parent, JList<String> combinationsList, JList<String> usedLoadCasesList, JList<String> notUsedLoadCasesList) {
 		this.intFrame = parent;
 		this.combinationsList = combinationsList;
 		this.usedLoadCasesList = usedLoadCasesList;
@@ -63,10 +63,10 @@ public class CreateNewLoadCombinationCommand implements Command {
 	}
 
 	/** Impossible to redo - Not implemented. */
-    public void redo() {
-    }
-    
+	public void redo() {
+	}
+
 	/** Impossible to undo - Not implemented. */
-    public void undo() {
-    }
+	public void undo() {
+	}
 }

@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.ui.rich.attributes.view.dialog.ElementAttributesDialo
 
 /**
  * This command sets the attributes of the selected elements.
- * @author Belem, Carlos & Ferreira, Reginaldo, & Pitangueira, Roque
+ * @author Belem, Carlos & Pitangueira, Roque
  * @since 24 August 2009
  */
 public class ElementAttributesCommand implements Command, Cloneable {

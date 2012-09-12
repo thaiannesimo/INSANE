@@ -39,13 +39,17 @@ import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.dialogs.DrawingAreaSettingsDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.GeneralInternalInterfaceGeoJOGL;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLFile;
 import br.ufmg.dees.insane.ui.rich.geoJOGL.view.GeoJOGLViewState;
 
+/**
+ * @author Samuel Silva Penna
+ * 
+ */
 public class NewJOGLModelCommand implements Command {
 
 	private InsaneInterface frame;
@@ -64,27 +68,27 @@ public class NewJOGLModelCommand implements Command {
 	public void execute() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 
-		if (ModelList.getGeoModelList().size() == 0) {
+		if (ModelList.getModelList().size() == 0) {
 			fileChooser = new JFileChooser();
 			String s = bundle.getString("dlgModelName_msg1");
 			fileChooser.setSelectedFile(new File(s));
 			fileChooser.setFileFilter(new ExtensionFileFilter("igeo", "INSANE-PREP Files"));
 			fileChooser.setDialogTitle(bundle.getString("dlgModelName_msg0"));
 			fileChooser.setApproveButtonText(bundle.getString("btnOk"));
-			
+
 			int optionButton = fileChooser.showDialog(frame, null);
 
 			if (optionButton == JFileChooser.APPROVE_OPTION) {
 				String modelName = fileChooser.getSelectedFile().getName();
 				String path = fileChooser.getSelectedFile().getPath();
-				frame.setPath(path);	
-				
+				frame.setPath(path);
+
 				GeneralInternalInterfaceGeoJOGL intFrame = new GeneralInternalInterfaceGeoJOGL();
 				intFrame.setPath(path);
 				intFrame.setModelName(modelName);
-				
+
 				frame.addInternalFrame(intFrame);
-				((GeneralInternalInterfaceGeoJOGL)intFrame).getModel().setId(modelName);
+				((GeneralInternalInterfaceGeoJOGL) intFrame).getModel().setId(modelName);
 				frame.getItemSave().setVisible(true);
 				frame.getItemSaveAs().setVisible(true);
 
@@ -92,36 +96,40 @@ public class NewJOGLModelCommand implements Command {
 				save(intFrame, path, modelName);
 
 				// Opening a dialog to set the limits.
-				DrawingAreaSettingsDialog  dlg = new DrawingAreaSettingsDialog(intFrame);
+				DrawingAreaSettingsDialog dlg = new DrawingAreaSettingsDialog(intFrame);
 				dlg.setVisible(true);
 			} else {
 				this.frame.getStatusBar().addText(bundle.getString("cmdNew_msg3"));
 			}
 		} else {
-//			GeoModelListDialog dlg = new GeoModelListDialog(frame);
-//			dlg.setVisible(true);
+			// GeoModelListDialog dlg = new GeoModelListDialog(frame);
+			// dlg.setVisible(true);
 		}
 	}
 
 	/**
 	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
+	 * @param parent interface
+	 * @param path path
+	 * @param label label
 	 */
 	private void save(GeneralInternalInterfaceGeoJOGL parent, String path, String label) {
 		if (parent instanceof GeneralInternalInterfaceGeoJOGL) {
 			try {
 				File modelFile = new File(path);
 				modelFile.mkdir();
-				
-				FileOutputStream serialStream = new FileOutputStream(path + File.separator + label+".igeo");
+
+				FileOutputStream serialStream = new FileOutputStream(path + File.separator + label + ".igeo");
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-				
+
 				HalfEdgeDataStructure dataStructure = ((IViewJOGL) parent.getView()).getControllerJOGL().getDataStructure();
 				GeoJOGLViewState viewState = (GeoJOGLViewState) ((IViewJOGL) parent.getView()).getViewStateJOGL();
 				GeoJOGLFile geofile = new GeoJOGLFile(dataStructure, viewState);
-								
+
 				stream.writeObject(geofile);
 				serialStream.flush();
 				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + parent.getModelName());
+				stream.close();
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
@@ -142,8 +150,7 @@ public class NewJOGLModelCommand implements Command {
 	}
 
 	/**
-	 * @param frame
-	 *            the frame to set
+	 * @param frame the frame to set
 	 */
 	public void setFrame(InsaneInterface frame) {
 		this.frame = frame;

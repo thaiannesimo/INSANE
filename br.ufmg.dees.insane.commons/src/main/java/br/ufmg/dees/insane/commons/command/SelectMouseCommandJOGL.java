@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.view.jogl.ViewStateJOGL;
 
 /**
  * Command which prepares the Interface to receive data to add lines, it works for OpenGl.
- * @author Penna,Samuel & Cordeiro, Debora
+ * @author Penna, Samuel & Cordeiro, Debora
  * @since December 2008
  * @version 27/04/09
  */

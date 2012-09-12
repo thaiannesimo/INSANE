@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
 *
-* @author Fonseca, Flavio & Pitangueira, Roque & Ferreira Reginaldo.
+* @author Fonseca, Flavio & Pitangueira, Roque.
 * @since  April 2007
 * @version 17/08/2007
 */

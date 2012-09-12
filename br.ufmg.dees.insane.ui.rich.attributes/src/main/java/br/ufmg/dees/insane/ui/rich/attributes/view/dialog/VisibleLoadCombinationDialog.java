@@ -74,15 +74,15 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 	private ResourceBundle bundle;
 	private ResourceBundle bundle2;
 	private final int w;
-	private JList combinationsList;
-	private JList usedLoadCasesList;
-	private JList notUsedLoadCasesList;
+	private JList<String> combinationsList;
+	private JList<String> usedLoadCasesList;
+	private JList<String> notUsedLoadCasesList;
 	private Combinable combinable;
 	private LoadCombination loadCombination;
 	private int aux;
 	private AttributesViewState viewState;
-	private ArrayList<String> usedLoadCasesLabels = new ArrayList<String>();
-	private ArrayList<String> notUsedLoadCasesLabels = new ArrayList<String>();
+	private String[] usedLoadCasesLabels = new String[0];
+	private String[] notUsedLoadCasesLabels = new String[0];
 
 	/**
 	 * Default constructor.
@@ -147,7 +147,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 		this.setDimensionComponent(smallPanel3, dimSmallPanel);
 		smallPanel3.setLocation(355, 0);
 
-		combinationsList = new JList();
+		combinationsList = new JList<String>();
 		String[] combinationLabels = null;
 		try {
 			combinationLabels = new String[combinable.getLoadCombinations().size()];
@@ -193,15 +193,16 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 
 		smallPanel1.add(scrollPane1);
 
-		usedLoadCasesList = new JList();
-
+		usedLoadCasesList = new JList<String>();
+		
+		usedLoadCasesLabels = new String[viewState.getVisibleLoads().get(loadCombination.getLabel()).size()];
 		for (int i = 0; i < viewState.getVisibleLoads().get(loadCombination.getLabel()).size(); i++) {
 			if (combinable.getLoadCombinations().get(aux).getLoadCase(viewState.getVisibleLoads().get(loadCombination.getLabel()).get(i)) != null) {
-				usedLoadCasesLabels.add(viewState.getVisibleLoads().get(loadCombination.getLabel()).get(i));
+				usedLoadCasesLabels[i] = viewState.getVisibleLoads().get(loadCombination.getLabel()).get(i);
 			}
 		}
 
-		usedLoadCasesList.setListData(usedLoadCasesLabels.toArray());
+		usedLoadCasesList.setListData(usedLoadCasesLabels);
 		usedLoadCasesList.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
 		usedLoadCasesList.setAutoscrolls(true);
 		usedLoadCasesList.setForeground(Color.green);
@@ -216,7 +217,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 
 		smallPanel2.add(scrollPane2);
 
-		notUsedLoadCasesList = new JList();
+		notUsedLoadCasesList = new JList<String>();
 
 		ArrayList<LoadCase> notUsedLoadCases = new ArrayList<LoadCase>();
 
@@ -226,11 +227,12 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 			}
 		}
 
+		notUsedLoadCasesLabels = new String[notUsedLoadCases.size()];
 		for (int i = 0; i < notUsedLoadCases.size(); i++) {
-			notUsedLoadCasesLabels.add(notUsedLoadCases.get(i).getLabel());
+			notUsedLoadCasesLabels[i] = notUsedLoadCases.get(i).getLabel();
 		}
 
-		notUsedLoadCasesList.setListData(notUsedLoadCasesLabels.toArray());
+		notUsedLoadCasesList.setListData(notUsedLoadCasesLabels);
 		notUsedLoadCasesList.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
 		notUsedLoadCasesList.setAutoscrolls(true);
 		notUsedLoadCasesList.setForeground(Color.green);
@@ -339,6 +341,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 		buttonToRight.setFont(new Font("Arial", Font.PLAIN, 11));
 		buttonToRight.setBounds(35, 195, 100, 25);
 		buttonToRight.addActionListener(new ActionListener() {
+			@SuppressWarnings("deprecation")
 			public void actionPerformed(ActionEvent event) {
 
 				for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {
@@ -399,6 +402,7 @@ public class VisibleLoadCombinationDialog extends JDialog implements ActionListe
 		buttonToLeft.setFont(new Font("Arial", Font.PLAIN, 11));
 		buttonToLeft.setBounds(35, 195, 100, 25);
 		buttonToLeft.addActionListener(new ActionListener() {
+			@SuppressWarnings("deprecation")
 			public void actionPerformed(ActionEvent event) {
 
 				for (int i = 0; i < combinable.getLoadCombinations().size(); i++) {

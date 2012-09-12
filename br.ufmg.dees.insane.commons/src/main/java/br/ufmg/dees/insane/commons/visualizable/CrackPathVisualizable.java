@@ -33,7 +33,7 @@ import java.io.Serializable;
 /**
  * A class representing the visualization properties.
  * 
- * @author Samuel Penna, Roque Pitangueira & Fern�ndez, Luiz
+ * @author Samuel Penna, Roque Pitangueira
  * @since October 2007
  */
 public class CrackPathVisualizable implements Visualizable, Serializable {

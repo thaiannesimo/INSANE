@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.ui.rich.attributes.GeneralInternalInterfaceAttributes;
 import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
 
@@ -52,19 +51,14 @@ public class ProcessorCommandJOGL implements Command {
 	private final InsaneInterface frame;
 	private ResourceBundle bundle;
 
-	// ****************************************************************************
-
 	/**
 	 * This constructor receives frame.
 	 * 
-	 * @param owner
-	 *            The owner InsaneInterface
+	 * @param owner The owner InsaneInterface
 	 */
 	public ProcessorCommandJOGL(InsaneInterface owner) {
 		this.frame = owner;
 	}
-
-// ****************************************************************************
 
 	/** {@inheritDoc} */
 	public void execute() {
@@ -82,18 +76,19 @@ public class ProcessorCommandJOGL implements Command {
 
 				FemAssembler femAssembler = new FemAssembler();
 				femAssembler.setModel(femModel);
-				
+
 				Solution solution = dlg.getSolution();
 				solution.setAssembler(femAssembler);
 
-				if (dlg.getProcessorType() == 1) {        // AUTOMATIC_PROCESSOR
-					this.solver(femModel, solution,femAssembler);
-					
+				if (dlg.getProcessorType() == 1) { // AUTOMATIC_PROCESSOR
+					this.solver(femModel, solution, femAssembler);
+
 				} else if (dlg.getProcessorType() == 2) { // INTERACTIVE_PROCESSOR
-//					LearnModel learnModel = new LearnModel(femModel);
-//					InternalInterfaceLearn learnIntFrame = new InternalInterfaceLearn(learnModel, solution);
-//					learnIntFrame.setTitle((intFrame.getController()).getMeshModel().getName());
-//					intFrame.getOwner().addInternalFrame(learnIntFrame);
+				// LearnModel learnModel = new LearnModel(femModel);
+				// InternalInterfaceLearn learnIntFrame = new InternalInterfaceLearn(learnModel,
+				// solution);
+				// learnIntFrame.setTitle((intFrame.getController()).getMeshModel().getName());
+				// intFrame.getOwner().addInternalFrame(learnIntFrame);
 				}
 
 			}
@@ -106,17 +101,16 @@ public class ProcessorCommandJOGL implements Command {
 		}
 	}
 
-//  ****************************************************************************
-
 	/**
 	 * Solve the model.
 	 * @param femModel The FemModel
 	 * @param solution The Solution
+	 * @param femAssembler assembler
 	 */
-	private void solver(FemModel femModel, Solution solution, FemAssembler femAssembler ) {
+	private void solver(FemModel femModel, Solution solution, FemAssembler femAssembler) {
 		int nError = 0;
-		
-		//String aux = frame.getMeshName();
+
+		// String aux = frame.getMeshName();
 
 		PersistenceAsXML pXML = new PersistenceAsXML();
 		pXML.setModel(femModel);
@@ -125,20 +119,20 @@ public class ProcessorCommandJOGL implements Command {
 		pXML.getModel().addObserver(pXML);
 		pXML.setPath("Area de Trabalho");
 		pXML.setFileName("model");
-		//PersistenceAsXML.setPath(frame.getPath());
-		//PersistenceAsXML.setFileName(aux);
+		// PersistenceAsXML.setPath(frame.getPath());
+		// PersistenceAsXML.setFileName(aux);
 
-		
-		//PersistenceAsInsane.setPath(frame.getPath());
-		//PersistenceAsInsane.setFileName(aux);
-		//PersistenceAsInsane.setSimpleName(aux);
-		
+		// PersistenceAsInsane.setPath(frame.getPath());
+		// PersistenceAsInsane.setFileName(aux);
+		// PersistenceAsInsane.setSimpleName(aux);
+
 		final ShowConsoleWriter console = new ShowConsoleWriter(frame, pXML);
-		//final SolverClassJOGL solver = new SolverClassJOGL(intFrame.getOwner(), pXML, pInsane, femModel);
-		//final SolverClass solver = new SolverClass(intFrame.getOwner(), pXML, pInsane);
-		//final Solver solver = new Solver(pXML);
+		// final SolverClassJOGL solver = new SolverClassJOGL(intFrame.getOwner(), pXML, pInsane,
+		// femModel);
+		// final SolverClass solver = new SolverClass(intFrame.getOwner(), pXML, pInsane);
+		// final Solver solver = new Solver(pXML);
 		final Thread t1 = new Thread(console);
-		final InnerSolver s = new InnerSolver(pXML,femAssembler, intFrame);
+		final InnerSolver s = new InnerSolver(pXML, femAssembler, intFrame);
 		console.setCurrentThread(s);
 		t1.start();
 		s.start();
@@ -166,36 +160,32 @@ public class ProcessorCommandJOGL implements Command {
 		n.start();
 
 		if (nError == 0) {
-			double loadFactor = 0;
-			int stepLabel = 0;
-			if (solution instanceof StaticEquilibriumPath) {
-				loadFactor = ((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal();
-				stepLabel = ((StaticEquilibriumPath) solution).getStep().getLabel();
-			} else {
-				loadFactor = 0;
-				stepLabel = 0;
-			}
+//			double loadFactor = 0;
+//			int stepLabel = 0;
+//			if (solution instanceof StaticEquilibriumPath) {
+//				loadFactor = ((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal();
+//				stepLabel = ((StaticEquilibriumPath) solution).getStep().getLabel();
+//			} else {
+//				loadFactor = 0;
+//				stepLabel = 0;
+//			}
 
 			frame.getStatusBar().getPostBtn().setEnabled(true);
-
-			
 
 			String msg = bundle.getString("dlgProcessor_msg9");
 			frame.getStatusBar().addText(msg);
 			frame.setSolved(true);
 			intFrame.setFemModel(null);
-			//intFrame.updateMenuAndToolBarModel();
+			// intFrame.updateMenuAndToolBarModel();
 		}
 	}
-
 
 	/** {@inheritDoc} */
 	public void undo() {
 	}
 
-
 	/** {@inheritDoc} */
 	public void redo() {
 	}
-	
+
 }

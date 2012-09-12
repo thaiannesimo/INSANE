@@ -37,8 +37,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 /**
  * A class representing an axisymmetric analysis model.
  * 
- * @author Flavio Fonseca, Marco Brugiolo, Marcelo Lucas, Roque Pitangueira,
- *         Ramon Silva, Jamile Fuina, Tatiana Ribeiro
+ * @author Flavio Fonseca, Marco Brugiolo, Marcelo Lucas, Roque Pitangueira, Ramon Silva, Jamile
+ *         Fuina, Tatiana Ribeiro, Samuel Penna
  * @since September 2004, last modified June 2008
  */
 public class Axisymmetric extends Plane implements Serializable {
@@ -64,17 +64,17 @@ public class Axisymmetric extends Plane implements Serializable {
 	public IMatrix getCompliance(IMatrix e) {
 		IMatrix c = new IMatrix(4, 4);
 
-		double ex  = e.getElement(0, 0);
+		double ex = e.getElement(0, 0);
 		double vxy = e.getElement(0, 1);
 		double vxz = e.getElement(0, 2);
 
 		double vyx = e.getElement(1, 0);
-		double ey  = e.getElement(1, 1);
+		double ey = e.getElement(1, 1);
 		double vyz = e.getElement(1, 2);
 
 		double vzx = e.getElement(2, 0);
 		double vzy = e.getElement(2, 1);
-		double ez  = e.getElement(2, 2);
+		double ez = e.getElement(2, 2);
 
 		double gxy = e.getElement(3, 3);
 
@@ -95,24 +95,24 @@ public class Axisymmetric extends Plane implements Serializable {
 
 		return c;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public Tensor getComplianceTensor(IMatrix e) {
 		Tensor c = new Tensor(4);
 		c.setZero();
 
-		double ex  = e.getElement(0, 0);
+		double ex = e.getElement(0, 0);
 		double vxy = e.getElement(0, 1);
 		double vxz = e.getElement(0, 2);
 
 		double vyx = e.getElement(1, 0);
-		double ey  = e.getElement(1, 1);
+		double ey = e.getElement(1, 1);
 		double vyz = e.getElement(1, 2);
 
 		double vzx = e.getElement(2, 0);
 		double vzy = e.getElement(2, 1);
-		double ez  = e.getElement(2, 2);
+		double ez = e.getElement(2, 2);
 
 		double gxy = e.getElement(3, 3);
 
@@ -133,10 +133,10 @@ public class Axisymmetric extends Plane implements Serializable {
 		c.setElement(1, 3, 1.0 / gxy);
 		c.setElement(4, 0, 1.0 / gxy);
 		c.setElement(3, 1, 1.0 / gxy);
-		
+
 		return c;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
@@ -168,7 +168,7 @@ public class Axisymmetric extends Plane implements Serializable {
 
 		return (b);
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
@@ -273,50 +273,50 @@ public class Axisymmetric extends Plane implements Serializable {
 		s.setElement(1, 3, gxy);
 		s.setElement(0, 4, gxy);
 		s.setElement(3, 1, gxy);
-		
+
 		return s;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix s = new IMatrix(4, 4);
-		
+
 		s.setElement(0, 0, tensor.getElement(0, 0));
 		s.setElement(0, 1, tensor.getElement(1, 1));
 		s.setElement(0, 2, tensor.getElement(2, 2));
 		s.setElement(0, 3, tensor.getElement(0, 1));
-		
+
 		s.setElement(1, 0, tensor.getElement(3, 3));
 		s.setElement(1, 1, tensor.getElement(4, 4));
 		s.setElement(1, 2, tensor.getElement(5, 5));
 		s.setElement(1, 3, tensor.getElement(3, 4));
-		
+
 		s.setElement(2, 0, tensor.getElement(6, 6));
 		s.setElement(2, 1, tensor.getElement(7, 7));
 		s.setElement(2, 2, tensor.getElement(8, 8));
 		s.setElement(2, 3, tensor.getElement(6, 7));
-		
+
 		s.setElement(3, 0, tensor.getElement(0, 3));
 		s.setElement(3, 1, tensor.getElement(1, 4));
 		s.setElement(3, 2, tensor.getElement(2, 5));
 		s.setElement(3, 3, tensor.getElement(0, 4));
-		
+
 		return s;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getStrainTransformationMatrix(IMatrix eigenVectors) {
- 
-        //                [ l1    m1    n1 ] eigenvector 1
-		// eigenVectors = [ l2    m2    n2 ] eigenvector 2
-		// 				  [ l3    m3    n3 ] eigenvector 3
-		
-		// transfomation = [  l1*l1        m1*m1        n1*n1          l1*m1    ]
-		//  			   [  l2*l2        m2*m2        n2*n2          l2*m2   	]
-		//   			   [  l3*l3		   m3*m3	    n3*n3   	   l3*m3   	]
-		//				   [ 2*l1*l2	  2*m1*m2	   2*n1*n2		l1*m2+l2*m1 ]
+
+		// [ l1 m1 n1 ] eigenvector 1
+		// eigenVectors = [ l2 m2 n2 ] eigenvector 2
+		// [ l3 m3 n3 ] eigenvector 3
+
+		// transfomation = [ l1*l1 m1*m1 n1*n1 l1*m1 ]
+		// [ l2*l2 m2*m2 n2*n2 l2*m2 ]
+		// [ l3*l3 m3*m3 n3*n3 l3*m3 ]
+		// [ 2*l1*l2 2*m1*m2 2*n1*n2 l1*m2+l2*m1 ]
 
 		IMatrix te = new IMatrix(4, 4);
 
@@ -339,15 +339,15 @@ public class Axisymmetric extends Plane implements Serializable {
 		te.setElement(3, 1, 2.0 * eigenVectors.getElement(0, 1) * eigenVectors.getElement(1, 1));
 		te.setElement(3, 2, 2.0 * eigenVectors.getElement(0, 2) * eigenVectors.getElement(1, 2));
 		te.setElement(3, 3, eigenVectors.getElement(0, 0) * eigenVectors.getElement(1, 1) + eigenVectors.getElement(1, 0) * eigenVectors.getElement(0, 1));
-		
+
 		return te;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
 		// Sigma_rr, Sigma_yy, Sigma_theta_theta, Sigma_ry
-		//String[] dLabels = { "Sigma_rr", "Sigma_yy", "Sigma_theta_theta", "Sigma_ry" };
+		// String[] dLabels = { "Sigma_rr", "Sigma_yy", "Sigma_theta_theta", "Sigma_ry" };
 		String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c3\u03b8\u03b8", "\u03c3xy" };
 		return dLabels;
 	}
@@ -356,7 +356,7 @@ public class Axisymmetric extends Plane implements Serializable {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		// Epsilon_rr, Epsilon_yy, Epsilon_theta_theta, 2*Epsilon_ry
-		//String[] dLabels = { "Epsilon_rr", "Epsilon_yy", "Epsilon_theta_theta", "2*Epsilon_ry" };
+		// String[] dLabels = { "Epsilon_rr", "Epsilon_yy", "Epsilon_theta_theta", "2*Epsilon_ry" };
 		String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b5\u03b8\u03b8", "2\u03b5xy" };
 		return dLabels;
 	}
@@ -409,8 +409,7 @@ public class Axisymmetric extends Plane implements Serializable {
 	@Override
 	public boolean containsDOFlabel(String s) {
 		boolean b = false;
-		if (s.trim().equals("Dx")
-				|| s.trim().equals("Dy")) {
+		if (s.trim().equals("Dx") || s.trim().equals("Dy")) {
 			b = true;
 		}
 		return b;
@@ -452,7 +451,7 @@ public class Axisymmetric extends Plane implements Serializable {
 		tensor.setElement(1, 0, a.getElement(3) / 2.0);
 		return tensor;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IVector getActiveInternalVariablesVector(IMatrix a) {
@@ -463,7 +462,7 @@ public class Axisymmetric extends Plane implements Serializable {
 		vec.setElement(3, a.getElement(0, 1) * 2.0);
 		return vec;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
@@ -475,7 +474,7 @@ public class Axisymmetric extends Plane implements Serializable {
 		tensor.setElement(1, 0, a.getElement(3));
 		return tensor;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
@@ -508,7 +507,7 @@ public class Axisymmetric extends Plane implements Serializable {
 		vector.setElement(3, a.getElement(0, 1) * 2.0);
 		return vector;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IVector getDualInternalVariablesVector(IMatrix a, IMatrix b) {
@@ -681,7 +680,7 @@ public class Axisymmetric extends Plane implements Serializable {
 	@Override
 	public int getNumberOfDualInternalVariables() {
 		return 4;
-	}	
+	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -773,5 +772,5 @@ public class Axisymmetric extends Plane implements Serializable {
 		mat.setElement(4, 2, a.getElement(3));
 		return mat;
 	}
-	
+
 }

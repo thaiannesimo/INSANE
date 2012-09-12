@@ -41,8 +41,8 @@ import br.ufmg.dees.insane.commons.view.Interface;
 
 /**
  * A class representing console dialog on desktop.<br>
- * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since october 2006
+ * @author Vilela, Carlos Henrique Belem & Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel.
+ * @since october 2009
  */
 public class TextAreaDialog extends JDialog {
 	

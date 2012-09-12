@@ -47,8 +47,14 @@ import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportPostpXMLCommandJ
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.LoadPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
 
+/**
+ * @author Samuel Silva Penna
+ *
+ */
 public class NewStartMenuDialog extends JFrame {
+	
 	private static final long serialVersionUID = 1L;
+
 	// INSANE tools
 	private final CmdMenu toolCrossSection = new CmdMenu("Cross Section");
 	private final CmdMenu toolMesh = new CmdMenu("FEM Mesh");
@@ -567,6 +573,9 @@ public class NewStartMenuDialog extends JFrame {
     }
  
 
+	/**
+	 * @return container.
+	 */
 	private Container getPanel() {
 		return this.panel;
 	}

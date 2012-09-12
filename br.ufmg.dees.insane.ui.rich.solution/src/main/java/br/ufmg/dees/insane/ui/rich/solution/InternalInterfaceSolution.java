@@ -47,7 +47,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.postp.oldPostpModel.OldStepPostp;
 import br.ufmg.dees.insane.ui.rich.solution.view.SolutionView;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
 
@@ -107,15 +106,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	@Override
 	public int getModule() {
 		return InsaneConstants.MODULE_PROCESSOR;
-	}
-
-	/**
-	 * Sets the Model.
-	 * 
-	 * @param stepPostp The StepPostp to be set.
-	 */
-	public void setModel(OldStepPostp stepPostp) {
-
 	}
 
 	/** {@inheritDoc} */

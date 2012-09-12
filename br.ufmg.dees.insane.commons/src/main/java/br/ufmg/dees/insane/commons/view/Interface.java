@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.commons.view.jogl.IViewJOGL;
  * A class representing the main window on the screen and the manager of the program.<br>
  * All users' processes come through this class.<br>
  * It's used to manage the whole program in order to have an efficient kind of consistence.
- * @author Flavio Fonseca, Roque Pitangueira, Reginaldo Ferreira, Samuel Penna
+ * @author Fonseca, Flavio & Vilela, Carlos Henrique Belem & Pitangueira, Roque & Penna, Samuel. 
  * @version 22/05/2007
  * @since November 2003
  */

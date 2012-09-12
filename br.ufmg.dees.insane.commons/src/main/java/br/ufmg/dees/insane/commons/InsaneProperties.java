@@ -71,7 +71,6 @@ public final class InsaneProperties {
 		aboutText += "Marcos Torres da Fonseca" + "||";
 		aboutText += "Rafaela Ferraz" + "||";
 		aboutText += "Ramon Pereira da Silva" + "||";
-		aboutText += "Reginaldo Lopes Ferreira" + "||";
 		aboutText += "Renata Nicoliello Moreira" + "||";
 		aboutText += "Roque Luiz Pitangueira" + "||";
 		aboutText += "Samir Silva Saliba" + "||";

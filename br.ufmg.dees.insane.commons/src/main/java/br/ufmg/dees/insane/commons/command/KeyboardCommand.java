@@ -31,9 +31,8 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
- *
- * @author Ferreira, Reginaldo & Pitangueira, Roque & Fonseca, Flavio
- * @since november 2006 - Modified April 2007
+ *@author Vilela, Carlos Henrique Belem, Penna, Samuel & Pitangueira, Roque & Fonseca, Flavio
+ * @since november 2008
  */
 public class KeyboardCommand implements Command {
 	

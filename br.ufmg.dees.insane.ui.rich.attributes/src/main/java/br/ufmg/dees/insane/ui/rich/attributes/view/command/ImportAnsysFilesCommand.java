@@ -84,7 +84,7 @@ public class ImportAnsysFilesCommand implements Command {
 	 * 
 	 * @throws Exception
 	 */
-	
+
 	public void execute() {
 		File[] files = new File[5];
 		String path = "";
@@ -95,15 +95,15 @@ public class ImportAnsysFilesCommand implements Command {
 			if (retVal == JFileChooser.APPROVE_OPTION) {
 				// Checks if the file exists and is readable
 				path = fileChooser.getSelectedFile().getPath();
-			
+
 				files[0] = new File(path + File.separator + "ETLIST.lis");
 				files[1] = new File(path + File.separator + "MPLIST.lis");
 				files[2] = new File(path + File.separator + "NLIST.lis");
 				files[3] = new File(path + File.separator + "DLIST.lis");
 				files[4] = new File(path + File.separator + "ELIST.lis");
-//				files[5] = new File(path + File.separator + "FLIST.lis");
-				
-				for(int i=0;i<files.length;i++){
+				// files[5] = new File(path + File.separator + "FLIST.lis");
+
+				for (int i = 0; i < files.length; i++) {
 					File file = files[i];
 					if (file.exists() && file.isFile() && file.canRead()) {
 						validFile = true;
@@ -115,30 +115,30 @@ public class ImportAnsysFilesCommand implements Command {
 				return;
 			}
 		}
-		
+
 		String name = "Ansys-Insane";
-		String fileName = path + File.separator +name+".xml"; 
+		String fileName = path + File.separator + name + ".xml";
 		String elementTypeFile = files[0].getPath();
 		String materialListFile = files[1].getPath();
 		String nodeListFile = files[2].getPath();
 		String restraintsListFile = files[3].getPath();
 		String elementListFile = files[4].getPath();
-//		String loadingListFile = files[5].getPath();
-		
+		// String loadingListFile = files[5].getPath();
+
 		TranscriptionAnsysToModelData transcriptor = new TranscriptionAnsysToModelData();
 		transcriptor.setElementTypeFile(elementTypeFile);
 		transcriptor.setElementListFile(elementListFile);
 		transcriptor.setMaterialListFile(materialListFile);
 		transcriptor.setNodeListFile(nodeListFile);
 		transcriptor.setRestraintsListFile(restraintsListFile);
-//		transcriptor.setLoadingListFile(loadingListFile);
-		
+		// transcriptor.setLoadingListFile(loadingListFile);
+
 		try {
 			transcriptor.fillModelFromAnsys();
 		} catch (IOException e1) {
 			e1.printStackTrace();
 		}
-		
+
 		XMLWritterAnsysToFemModel writter = new XMLWritterAnsysToFemModel(fileName);
 		writter.setModel(transcriptor.getModel());
 		try {
@@ -146,7 +146,7 @@ public class ImportAnsysFilesCommand implements Command {
 		} catch (IOException e1) {
 			e1.printStackTrace();
 		}
-		
+
 		PersistenceHalfEdgeAsXML p = new PersistenceHalfEdgeAsXML();
 		HalfEdgeDataStructure hemodel = new HalfEdgeDataStructure();
 		try {
@@ -155,24 +155,24 @@ public class ImportAnsysFilesCommand implements Command {
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		
+
 		GFEMInternalInterfaceAttributes intFrame = new GFEMInternalInterfaceAttributes();
 		intFrame.setPath(path);
 		intFrame.setModelName(name);
 		intFrame.validate();
-		
+
 		PlaneStaticLinearAnalysis combinable = new PlaneStaticLinearAnalysis();
 		combinable.setAnalysisModel("PlaneStress");
 		intFrame.setCombinable(combinable);
-		
+
 		intFrame.setModel(hemodel);
 		intFrame.setInitialInterface();
-		intFrame.setTitle(intFrame.getLabel()+"-"+hemodel.getId());
+		intFrame.setTitle(intFrame.getLabel() + "-" + hemodel.getId());
 		this.owner.addInternalFrame(intFrame);
 		this.owner.getItemSave().setVisible(true);
 		this.owner.getItemSaveAs().setVisible(true);
 		intFrame.toFront();
-		
+
 	}
 
 	/**
@@ -187,5 +187,4 @@ public class ImportAnsysFilesCommand implements Command {
 	public void redo() {
 	}
 
-	
 }

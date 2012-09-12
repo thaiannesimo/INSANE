@@ -29,14 +29,13 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
- * NewFrameGeoModelCommand
+ * NewFrameGeoModelCommand.
  * @author Silveira, Marco Tulio
  */
-public class NewFrameGeoModelCommand implements Command{
-	
-	
+public class NewFrameGeoModelCommand implements Command {
+
 	private final InsaneInterface frame;
-	
+
 	/**
 	 * This constructor receives frame.
 	 * 
@@ -46,21 +45,28 @@ public class NewFrameGeoModelCommand implements Command{
 		this.frame = owner;
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.command.Command#execute()
+	 */
 	public void execute() {
-		
 		NewFrameGeoModelDialog dlg = new NewFrameGeoModelDialog(this.frame);
 		dlg.setVisible(true);
-		
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.command.Command#redo()
+	 */
 	public void redo() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
+	/**(non-Javadoc).
+	 * @see br.ufmg.dees.insane.commons.command.Command#undo()
+	 */
 	public void undo() {
 		// TODO Auto-generated method stub
-		
+
 	}
 
 }
