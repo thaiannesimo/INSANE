@@ -322,7 +322,7 @@ import br.ufmg.dees.insane.util.weightFunction.Wendland;
  * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca,
  *         Jamile Fuina, Samuel Penna, Luciana Camara, Anderson Wolenski
  * @since September 2003.
- * @version 07/09/2012, last modified September 2012
+ * @version 13/09/2012, last modified September 2012
  */
 public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
@@ -3207,7 +3207,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									String microplaneMaterial = "";
 									if (!(xmlElement == null)) {
 										microplaneMaterial = xmlElement.getText().trim();
-									}
+									}								
 									xmlElement = dgMPElement.getFirstChildWithName(new QName(ns, "MicroplaneContinuousPointModel"));
 									String microplaneContinuousPointModel = "";
 									if (!(xmlElement == null)) {
@@ -3219,18 +3219,19 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 										microplaneConstitutiveModel = xmlElement.getText().trim();
 									}
 									((UnifiedMicroplaneDegeneration) dg).setLabel(label);
+									((UnifiedMicroplaneDegeneration) dg).setNumMaxMicroplanes(numMicroplane);								
 									((UnifiedMicroplaneDegeneration) dg).setMaterial(model.getMaterial(microplaneMaterial));
 									((UnifiedMicroplaneDegeneration) dg).setRadius(radius);
 									((UnifiedMicroplaneDegeneration) dg).setThickness(thickness);
-									for (int i = 0; i < numMicroplane; i++) {
+									int nMaxMatPoint = dg.getNumberOfPoints();
+									for (int i = 0; i < nMaxMatPoint; i++) {
 										ContinuousPointModel continuousPM = ContinuousPointModel.createInstance(microplaneContinuousPointModel);
 										ConstitutiveModel constModel = ConstitutiveModel.createInstance(microplaneConstitutiveModel, this.model.getGlobalAnalysisModel().getClass().getSimpleName());
-										dg.add(new MicroplaneMaterialPoint(numMicroplane, symmetric, i, dg.getMaterial(), constModel, continuousPM));
+										dg.add(new MicroplaneMaterialPoint(nMaxMatPoint, symmetric, i, dg.getMaterial(), constModel, continuousPM));
 									}
 								} // end of Read "<DegenerationMicroplanePoint...>"
 							} // end of while (degenerationMicroplanePointListIter.hasNext())
 						}
-
 						
 						// Read all the "<DegenerationPoint ...>"
 						Iterator<OMElement> degenerationPointListIter = degenerationNode.getChildElements();
@@ -3554,6 +3555,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						} // end of Read "<pmaterial ...>"
 
 						model.add(dg);
+						
 					} // end of each Degeneration
 				} // end of while (DegenerationListIter.hasNext())
 			}
@@ -6657,7 +6659,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	public void fillFileFromDegenerations() {
 
 		try {
-			// Creating formator
+			// Creating format
 			DecimalFormat fmt = new DecimalFormat();
 			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 			fsym.setDecimalSeparator('.');
@@ -6692,36 +6694,57 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					degenerationPoint = pnts.next();
 
 					if (degenerationPoint instanceof MicroplaneMaterialPoint) {
-						break;
+						OMElement elmDegenerationPoint = fac.createOMElement("MicroplaneDegenerationPoint", "http://www.dees.ufmg.br", null);
+						elmDegenerationPoint.addAttribute("numMicroplanes", "" + k, null);
+						elmDegenerationPoint.addAttribute("symmetric", "" + k, null);
+						elmDegenerationPoint.addAttribute("label", "" + k, null);
+						elmDegeneration.addChild(elmDegenerationPoint);
+						// Creating element "radius"
+						OMElement elmRadius = fac.createOMElement("radius", "http://www.dees.ufmg.br", null);
+						elmRadius.addChild(fac.createOMText(degenerationPoint.getMaterial().getLabel()));
+						elmDegenerationPoint.addChild(elmRadius);
+						// Creating element "Thickness"
+						OMElement elmThickness = fac.createOMElement("Thickness", "http://www.dees.ufmg.br", null);
+						elmThickness.addChild(fac.createOMText(degenerationPoint.getMaterial().getLabel()));
+						elmDegenerationPoint.addChild(elmThickness);
+						// Creating element "MicroplaneMaterial"
+						OMElement elmMicroplaneMaterial = fac.createOMElement("MicroplaneMaterial", "http://www.dees.ufmg.br", null);
+						elmMicroplaneMaterial.addChild(fac.createOMText(degenerationPoint.getMaterial().getLabel()));
+						elmDegenerationPoint.addChild(elmMicroplaneMaterial);
+						// Creating element "MicroplaneContinuousPointModel"
+						OMElement elmMicroplaneContinuousPM = fac.createOMElement("MicroplaneContinuousPointModel", "http://www.dees.ufmg.br", null);
+						elmMicroplaneContinuousPM.addChild(fac.createOMText(degenerationPoint.getMaterial().getLabel()));
+						elmDegenerationPoint.addChild(elmMicroplaneContinuousPM);
+						// Creating element "MicroplaneConstitutiveModel"
+						OMElement elmMicroplaneContitutiveModel = fac.createOMElement("MicroplaneConstitutiveModel", "http://www.dees.ufmg.br", null);
+						elmMicroplaneContitutiveModel.addChild(fac.createOMText(degenerationPoint.getMaterial().getLabel()));
+						elmDegenerationPoint.addChild(elmMicroplaneContitutiveModel);						
+						k++;
+						
 					} else {
 						OMElement elmDegenerationPoint = fac.createOMElement("DegenerationPoint", "http://www.dees.ufmg.br", null);
 						elmDegenerationPoint.addAttribute("SectionCoord", "" + (String.valueOf(fmt.format(degenerationPoint.getPoint().getY()))) + " " + (String.valueOf(fmt.format(degenerationPoint.getPoint().getZ()))), null);
 						elmDegenerationPoint.addAttribute("label", "" + k, null);
 						elmDegeneration.addChild(elmDegenerationPoint);
-
 						// Creating element "PointMaterial"
 						OMElement elmPointMaterial = fac.createOMElement("PointMaterial", "http://www.dees.ufmg.br", null);
 						elmPointMaterial.addChild(fac.createOMText(degenerationPoint.getMaterial().getLabel()));
 						elmDegenerationPoint.addChild(elmPointMaterial);
-
 						// Creating element "PointAnalysisModel"
 						OMElement elmPointAnalysisModel = fac.createOMElement("PointAnalysisModel", "http://www.dees.ufmg.br", null);
 						elmPointAnalysisModel.addChild(fac.createOMText(degenerationPoint.getContinuousPointModel().getLabel()));
 						elmDegenerationPoint.addChild(elmPointAnalysisModel);
-
 						// Creating element "PointConstitutiveModel"
 						OMElement elmPointConstitutiveModel = fac.createOMElement("PointConstitutiveModel", "http://www.dees.ufmg.br", null);
 						elmPointConstitutiveModel.addChild(fac.createOMText(degenerationPoint.getCm().getLabel()));
 						elmDegenerationPoint.addChild(elmPointConstitutiveModel);
-
 						// Creating elements "Area"
 						OMElement elmPointArea = fac.createOMElement("Area", "http://www.dees.ufmg.br", null);
 						elmPointArea.addChild(fac.createOMText(String.valueOf(fmt.format(degenerationPoint.getVolume().getDy())) + " " + String.valueOf(fmt.format(degenerationPoint.getVolume().getDz()))));
 						elmDegenerationPoint.addChild(elmPointArea);
-
+						
 						k++;
 					}
-
 				}
 
 				if (dg instanceof CrossSection) {
@@ -6828,7 +6851,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmArea.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getArea()))));
 						elmDegeneration.addChild(elmArea);
 					}
-
 					// Creating elements "Ix"
 					if (((PrescribedDegeneration) dg).getIx() != 0) {
 						OMElement elmIx = fac.createOMElement("Ix", "http://www.dees.ufmg.br", null);
@@ -6836,7 +6858,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmIx.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getIx()))));
 						elmDegeneration.addChild(elmIx);
 					}
-
 					// Creating elements "Iy"
 					if (((PrescribedDegeneration) dg).getIy() != 0) {
 						OMElement elmIy = fac.createOMElement("Iy", "http://www.dees.ufmg.br", null);
@@ -6844,7 +6865,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmIy.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getIy()))));
 						elmDegeneration.addChild(elmIy);
 					}
-
 					// Creating elements "Iz"
 					if (((PrescribedDegeneration) dg).getIz() != 0) {
 						OMElement elmIz = fac.createOMElement("Iz", "http://www.dees.ufmg.br", null);
@@ -6852,7 +6872,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmIz.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getIz()))));
 						elmDegeneration.addChild(elmIz);
 					}
-
 					// Creating elements "Height"
 					if (((PrescribedDegeneration) dg).getHeight() != 0) {
 						OMElement elmHeight = fac.createOMElement("Height", "http://www.dees.ufmg.br", null);
@@ -6860,12 +6879,10 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmHeight.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getHeight()))));
 						elmDegeneration.addChild(elmHeight);
 					}
-
 					// Creating elements "CSMaterial"
 					OMElement elmCSMaterial = fac.createOMElement("CSMaterial", "http://www.dees.ufmg.br", null);
 					elmCSMaterial.addChild(fac.createOMText(((PrescribedDegeneration) dg).getMaterial().getLabel()));
 					elmDegeneration.addChild(elmCSMaterial);
-
 					// Creating elements "Thickness"
 					if (((PrescribedDegeneration) dg).getHeight() != 0) {
 						OMElement elmThickness = fac.createOMElement("Thickness", "http://www.dees.ufmg.br", null);
@@ -6873,7 +6890,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getThickness()))));
 						elmDegeneration.addChild(elmThickness);
 					}
-
 					// Creating elements "FormFactorY"
 					if (((PrescribedDegeneration) dg).getFormFactorY() != 0) {
 						OMElement elmFy = fac.createOMElement("FormFactorY", "http://www.dees.ufmg.br", null);
@@ -6881,7 +6897,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmFy.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getFormFactorY()))));
 						elmDegeneration.addChild(elmFy);
 					}
-
 					// Creating elements "FormFactorZ"
 					if (((PrescribedDegeneration) dg).getFormFactorZ() != 0) {
 						OMElement elmFz = fac.createOMElement("FormFactorZ", "http://www.dees.ufmg.br", null);
@@ -6898,7 +6913,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmNumMaxMicroplanes.addChild(fac.createOMText(String.valueOf(((UnifiedMicroplaneDegeneration) dg).getNumMaxMicroplanes())));
 						elmDegeneration.addChild(elmNumMaxMicroplanes);
 					}
-
 					// Creating elements "radius"
 					if (((UnifiedMicroplaneDegeneration) dg).getRadius() != 0) {
 						OMElement elmRadius = fac.createOMElement("radius", "http://www.dees.ufmg.br", null);
@@ -6906,7 +6920,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((UnifiedMicroplaneDegeneration) dg).getRadius()))));
 						elmDegeneration.addChild(elmRadius);
 					}
-
 					// Creating elements "thickness"
 					if (((UnifiedMicroplaneDegeneration) dg).getThickness() != 0) {
 						OMElement elmThickness = fac.createOMElement("Thickness", "http://www.dees.ufmg.br", null);
@@ -6914,11 +6927,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((UnifiedMicroplaneDegeneration) dg).getThickness()))));
 						elmDegeneration.addChild(elmThickness);
 					}
-
-					// Creating elements "MPmaterial"
-					OMElement elmMPmaterial = fac.createOMElement("MPmaterial", "http://www.dees.ufmg.br", null);
-					elmMPmaterial.addChild(fac.createOMText(((UnifiedMicroplaneDegeneration) dg).getMaterial().getLabel()));
-					elmDegeneration.addChild(elmMPmaterial);
 
 				} else if (dg instanceof MicroplaneDegenerationOzbolt) {
 
@@ -6928,14 +6936,12 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmNumMaxMicroplanes.addChild(fac.createOMText(String.valueOf(((MicroplaneDegenerationOzbolt) dg).getNumMaxMicroplanes())));
 						elmDegeneration.addChild(elmNumMaxMicroplanes);
 					}
-
 					// Creating elements "symmetric"
 					if (((MicroplaneDegenerationOzbolt) dg).getSymmetric()) {
 						OMElement elmSymmetric = fac.createOMElement("symmetric", "http://www.dees.ufmg.br", null);
 						elmSymmetric.addChild(fac.createOMText(String.valueOf(((MicroplaneDegenerationOzbolt) dg).getSymmetric())));
 						elmDegeneration.addChild(elmSymmetric);
 					}
-
 					// Creating elements "radius"
 					if (((MicroplaneDegenerationOzbolt) dg).getRadius() != 0) {
 						OMElement elmRadius = fac.createOMElement("radius", "http://www.dees.ufmg.br", null);
@@ -6943,7 +6949,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationOzbolt) dg).getRadius()))));
 						elmDegeneration.addChild(elmRadius);
 					}
-
 					// Creating elements "thickness"
 					if (((MicroplaneDegenerationOzbolt) dg).getThickness() != 0) {
 						OMElement elmThickness = fac.createOMElement("Thickness", "http://www.dees.ufmg.br", null);
@@ -6951,7 +6956,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationOzbolt) dg).getThickness()))));
 						elmDegeneration.addChild(elmThickness);
 					}
-
 					// Creating elements "MPmaterial"
 					OMElement elmMPmaterial = fac.createOMElement("MPmaterial", "http://www.dees.ufmg.br", null);
 					elmMPmaterial.addChild(fac.createOMText(((MicroplaneDegenerationOzbolt) dg).getMaterial().getLabel()));
@@ -6965,7 +6969,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmNumMaxMicroplanes.addChild(fac.createOMText(String.valueOf(((MicroplaneDegenerationLeukart) dg).getNumMaxMicroplanes())));
 						elmDegeneration.addChild(elmNumMaxMicroplanes);
 					}
-
 					// Creating elements "radius"
 					if (((MicroplaneDegenerationLeukart) dg).getRadius() != 0) {
 						OMElement elmRadius = fac.createOMElement("radius", "http://www.dees.ufmg.br", null);
@@ -6973,7 +6976,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationLeukart) dg).getRadius()))));
 						elmDegeneration.addChild(elmRadius);
 					}
-
 					// Creating elements "thickness"
 					if (((MicroplaneDegenerationLeukart) dg).getThickness() != 0) {
 						OMElement elmThickness = fac.createOMElement("Thickness", "http://www.dees.ufmg.br", null);
@@ -6981,7 +6983,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationLeukart) dg).getThickness()))));
 						elmDegeneration.addChild(elmThickness);
 					}
-
 					// Creating elements "MPmaterial"
 					OMElement elmMPmaterial = fac.createOMElement("MPmaterial", "http://www.dees.ufmg.br", null);
 					elmMPmaterial.addChild(fac.createOMText(((MicroplaneDegenerationLeukart) dg).getMaterial().getLabel()));
@@ -6995,7 +6996,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmNumMaxMicroplanes.addChild(fac.createOMText(String.valueOf(((MicroplaneDegenerationMicrostretch) dg).getNumMaxMicroplanes())));
 						elmDegeneration.addChild(elmNumMaxMicroplanes);
 					}
-
 					// Creating elements "radius"
 					if (((MicroplaneDegenerationMicrostretch) dg).getRadius() != 0) {
 						OMElement elmRadius = fac.createOMElement("radius", "http://www.dees.ufmg.br", null);
@@ -7003,7 +7003,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationMicrostretch) dg).getRadius()))));
 						elmDegeneration.addChild(elmRadius);
 					}
-
 					// Creating elements "thickness"
 					if (((MicroplaneDegenerationMicrostretch) dg).getThickness() != 0) {
 						OMElement elmThickness = fac.createOMElement("Thickness", "http://www.dees.ufmg.br", null);
@@ -7011,7 +7010,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationMicrostretch) dg).getThickness()))));
 						elmDegeneration.addChild(elmThickness);
 					}
-
 					// Creating elements "MPmaterial"
 					OMElement elmMPmaterial = fac.createOMElement("MPmaterial", "http://www.dees.ufmg.br", null);
 					elmMPmaterial.addChild(fac.createOMText(((MicroplaneDegenerationMicrostretch) dg).getMaterial().getLabel()));
@@ -7025,7 +7023,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmNumMaxMicroplanes.addChild(fac.createOMText(String.valueOf(((MicroplaneDegenerationMicropolar) dg).getNumMaxMicroplanes())));
 						elmDegeneration.addChild(elmNumMaxMicroplanes);
 					}
-
 					// Creating elements "radius"
 					if (((MicroplaneDegenerationMicropolar) dg).getRadius() != 0) {
 						OMElement elmRadius = fac.createOMElement("radius", "http://www.dees.ufmg.br", null);
@@ -7033,7 +7030,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationMicropolar) dg).getRadius()))));
 						elmDegeneration.addChild(elmRadius);
 					}
-
 					// Creating elements "thickness"
 					if (((MicroplaneDegenerationMicropolar) dg).getThickness() != 0) {
 						OMElement elmThickness = fac.createOMElement("Thickness", "http://www.dees.ufmg.br", null);
@@ -7041,7 +7037,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationMicropolar) dg).getThickness()))));
 						elmDegeneration.addChild(elmThickness);
 					}
-
 					// Creating elements "MPmaterial"
 					OMElement elmMPmaterial = fac.createOMElement("MPmaterial", "http://www.dees.ufmg.br", null);
 					elmMPmaterial.addChild(fac.createOMText(((MicroplaneDegenerationMicropolar) dg).getMaterial().getLabel()));
@@ -7062,7 +7057,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmSectionArea.addChild(fac.createOMText(String.valueOf(fmt.format(props.getArea()))));
 						elmSectionProps.addChild(elmSectionArea);
 					}
-
 					// Creating elements "InertiaX"
 					if (props.getInertiaX() != 0) {
 						OMElement elmSectionInertiaX = fac.createOMElement("InertiaX", "http://www.dees.ufmg.br", null);
@@ -7070,7 +7064,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmSectionInertiaX.addChild(fac.createOMText(String.valueOf(fmt.format(props.getInertiaX()))));
 						elmSectionProps.addChild(elmSectionInertiaX);
 					}
-
 					// Creating elements "InertiaY"
 					if (props.getInertiaY() != 0) {
 						OMElement elmSectionInertiaY = fac.createOMElement("InertiaY", "http://www.dees.ufmg.br", null);
@@ -7078,7 +7071,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmSectionInertiaY.addChild(fac.createOMText(String.valueOf(fmt.format(props.getInertiaY()))));
 						elmSectionProps.addChild(elmSectionInertiaY);
 					}
-
 					// Creating elements "InertiaZ"
 					if (props.getInertiaZ() != 0) {
 						OMElement elmSectionInertiaZ = fac.createOMElement("InertiaZ", "http://www.dees.ufmg.br", null);
@@ -7086,7 +7078,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmSectionInertiaZ.addChild(fac.createOMText(String.valueOf(fmt.format(props.getInertiaZ()))));
 						elmSectionProps.addChild(elmSectionInertiaZ);
 					}
-
 					// Creating elements "SectionThickness"
 					if (props.getThickness() != 0) {
 						OMElement elmThickness = fac.createOMElement("SectionThickness", "http://www.dees.ufmg.br", null);
@@ -7094,9 +7085,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(props.getThickness()))));
 						elmSectionProps.addChild(elmThickness);
 					}
-
 				}
-
 			} // End of creating elements "Degeneration"
 
 			docOutput = root;
