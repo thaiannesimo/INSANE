@@ -1574,7 +1574,7 @@ public abstract class Element implements java.io.Serializable, NonLocalApproach,
 					while (segments.hasNext()) { // && !intersects) {
 						Segment seg = segments.next();
 						if (sAB.intersects(seg)) {
-							intersects = intersects || true;
+							intersects = true; // intersects || true;
 							System.out.println("Segment (" + node.getLabel() + "," + incidence.get(i).getLabel() + ") intercepts segment ([" + seg.getFirstPoint().getX() + "," + seg.getFirstPoint().getY() + "],[" + seg.getSecondPoint().getX() + "," + seg.getSecondPoint().getY() + "])");
 						} else {
 							// System.out.println("Segment (" + node.getLabel()

@@ -283,7 +283,7 @@ public class MfreeNode extends Node implements java.io.Serializable, Comparable<
 				while (segments.hasNext() && !intersects) {
 					Segment seg = segments.next();
 					if (sAB.properIntersection(seg)) {
-						intersects = intersects || true;
+						intersects = true; // intersects || true;
 ////						System.out.println("Segment (" + node.getLabel() + "," + this.getLabel() + ") intercepts segment ([" +
 //						System.out.println("   Node " + node.getLabel() + " is inside the domain of influence of node " + this.getLabel() +
 //								" their segment intercepts segment ([" +

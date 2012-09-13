@@ -167,7 +167,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 					while (segments.hasNext() && !intersects) {
 						Segment seg = segments.next();
 						if (sAB.properIntersection(seg)) {
-							intersects = intersects || true;
+							intersects = true; // intersects || true;
 							// // System.out.println("Segment (" +
 							// node.getLabel() + "," +
 							// incidence.get(i).getLabel() +
@@ -324,7 +324,7 @@ public class QuadrilateralCell extends Quadrilateral { // implements Cell {
 				while (segments.hasNext() && !intersects) {
 					Segment seg = segments.next();
 					if (sAB.properIntersection(seg)) {
-						intersects = intersects || true;
+						intersects = true; // intersects || true;
 						// // System.out.println("Segment (" + node.getLabel() +
 						// "," + incidence.get(i).getLabel() +
 						// ") intercepts segment ([" +
