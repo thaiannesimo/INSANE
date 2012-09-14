@@ -153,4 +153,11 @@ public class ContactPointLine extends ContactAnalysisModel {
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 			return s;
 	}
+	
+	/** {@inheritDoc}*/
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
+		IMatrix d = new IMatrix(1, 1);
+		d.setElement(0, 0, e.getElement(0, 0));
+		return d;
+	}
 }

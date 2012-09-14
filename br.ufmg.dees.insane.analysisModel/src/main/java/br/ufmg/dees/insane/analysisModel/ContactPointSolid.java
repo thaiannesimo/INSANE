@@ -201,7 +201,14 @@ public class ContactPointSolid extends ContactAnalysisModel {
 	public int getNumberOfDualInternalVariables() {
 		return 3;
 	}
-
+	/** {@inheritDoc}*/
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
+		IMatrix d = new IMatrix(3, 3);
+		d.setElement(0, 0, e.getElement(0, 0));
+		d.setElement(1, 1, e.getElement(1, 1));
+		d.setElement(2, 2, e.getElement(2, 2));
+		return d;
+	}
 	/** {@inheritDoc} */
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 		return 1.0;
@@ -210,4 +217,5 @@ public class ContactPointSolid extends ContactAnalysisModel {
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 			return s;
 	}
+	
 }

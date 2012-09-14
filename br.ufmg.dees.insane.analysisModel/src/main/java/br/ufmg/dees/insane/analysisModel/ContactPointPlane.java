@@ -174,4 +174,12 @@ public class ContactPointPlane extends ContactAnalysisModel {
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 			return s;
 	}
+	
+	/** {@inheritDoc}*/
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
+		IMatrix d = new IMatrix(2, 2);
+		d.setElement(0, 0, e.getElement(0, 0));
+		d.setElement(1, 1, e.getElement(1, 1));
+		return d;
+	}
 }
