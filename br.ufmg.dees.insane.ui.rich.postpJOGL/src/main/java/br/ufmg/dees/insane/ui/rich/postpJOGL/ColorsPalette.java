@@ -119,7 +119,7 @@ public final class ColorsPalette {
 		colorsPalette.add(rangeColor);
 		rangeColor = new Color(115, 30, 45);
 		colorsPalette.add(rangeColor);
-
+		
 		return colorsPalette;
 	}
 
@@ -719,6 +719,55 @@ public final class ColorsPalette {
 		return colorsPalette;
 	}
 
+	/**
+	 * The method return a scale color.
+	 * 
+	 * @return the scale color
+	 */
+	public static LinkedList<Color> colorsPaletteFullMix12() {
+		LinkedList<Color> colorsPalette = new LinkedList<Color>();
+		Color rangeColor;
+
+		rangeColor = new Color(164, 20, 255);
+		colorsPalette.add(rangeColor);
+		
+		rangeColor = new Color(18, 20, 239);
+		colorsPalette.add(rangeColor);
+		
+		rangeColor = new Color(18, 117, 249);
+		colorsPalette.add(rangeColor);
+		
+		rangeColor = new Color(18, 253, 253);
+		colorsPalette.add(rangeColor);
+		
+		rangeColor = new Color(18, 253, 166);
+		colorsPalette.add(rangeColor);
+		
+		rangeColor = new Color(22, 255, 33);
+		colorsPalette.add(rangeColor);
+		
+		rangeColor = new Color(180, 255, 33);
+		colorsPalette.add(rangeColor);
+		
+		rangeColor = new Color(245, 255, 72);
+		colorsPalette.add(rangeColor);
+		
+		rangeColor = new Color(255, 226, 135);
+		colorsPalette.add(rangeColor);
+		
+		rangeColor = new Color(255, 175, 1);
+		colorsPalette.add(rangeColor);
+		
+		rangeColor = new Color(226, 124, 82);
+		colorsPalette.add(rangeColor);
+		
+		rangeColor = new Color(226, 8, 22);
+		colorsPalette.add(rangeColor);
+		
+		return colorsPalette;
+	}
+	
+	
 	/**
 	 * The method return the getIntesity.
 	 * 

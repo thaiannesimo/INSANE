@@ -293,14 +293,144 @@ public abstract class Material implements Serializable, Documentable {
 	 * @return A instance of Material according with its label
 	 */
 	public static Material createInstance(String mat) {
-		ArrayList<Material> all = Material.getInstanciables();
-		for (int i = 0; i < all.size(); i++) {
-			Material m = all.get(i);
-			if (m.getLabel().equals(mat.trim())) {
-				return m;
-			}
+		Material material = null;
+		if (LinearElasticIsotropic.class.getSimpleName().equals(mat)) {
+			material = new LinearElasticIsotropic();
 		}
-		return null;
+		if (PolarLinearElasticIsotropic.class.getSimpleName().equals(mat)) {
+			material = new PolarLinearElasticIsotropic();
+		}
+		if (StretchPolarLinearElasticIsotropic.class.getSimpleName().equals(mat)) {
+			material = new StretchPolarLinearElasticIsotropic();
+		}
+		if (LinearElasticOrthotropic.class.getSimpleName().equals(mat)) {
+			material = new LinearElasticOrthotropic();
+		}
+		if (LinearPlasticIsotropic.class.getSimpleName().equals(mat)) {
+			material = new LinearPlasticIsotropic();
+		}
+		if (BilinearPlasticIsotropic.class.getSimpleName().equals(mat)) {
+			material = new BilinearPlasticIsotropic();
+		}
+		if (ConcreteNB1.class.getSimpleName().equals(mat)) {
+			material = new ConcreteNB1();
+		}
+		if (ConcreteEC2.class.getSimpleName().equals(mat)) {
+			material = new ConcreteEC2();
+		}
+		if (ConcreteCarreira.class.getSimpleName().equals(mat)) {
+			material = new ConcreteCarreira();
+		}
+		if (ConcreteIzzudin2002.class.getSimpleName().equals(mat)) {
+			material = new ConcreteIzzudin2002();
+		}
+		if (ConcreteSun1993.class.getSimpleName().equals(mat)) {
+			material = new ConcreteSun1993();
+		}
+		if (VonMises.class.getSimpleName().equals(mat)) {
+			material = new VonMises();
+		}
+		if (PolarVonMises.class.getSimpleName().equals(mat)) {
+			material = new PolarVonMises();
+		}
+		if (Ozbolt.class.getSimpleName().equals(mat)) {
+			material = new Ozbolt();
+		}
+		if (Leukart.class.getSimpleName().equals(mat)) {
+			material = new Leukart();
+		}
+		if (StretchPolarMicroplaneDamage.class.getSimpleName().equals(mat)) {
+			material = new StretchPolarMicroplaneDamage();
+		}
+		if (PolarMicroplaneDamage.class.getSimpleName().equals(mat)) {
+			material = new PolarMicroplaneDamage();
+		}
+		if (FMBMBilinear.class.getSimpleName().equals(mat)) {
+			material = new FMBMBilinear();
+		}
+		if (FMBMCarreiraIngraffea.class.getSimpleName().equals(mat)) {
+			material = new FMBMCarreiraIngraffea();
+		}
+		if (FMBMCarreira.class.getSimpleName().equals(mat)) {
+			material = new FMBMCarreira();
+		}
+		if (FMBMCarreiraBilinear.class.getSimpleName().equals(mat)) {
+			material = new FMBMCarreiraBilinear();
+		}
+		if (FMBMBilinearIngraffea.class.getSimpleName().equals(mat)) {
+			material = new FMBMBilinearIngraffea();
+		}
+		if (FMBMBilinearCarreira.class.getSimpleName().equals(mat)) {
+			material = new FMBMBilinearCarreira();
+		}
+		if (StretchPolarLinearElasticIsotropic.class.getSimpleName().equals(mat)) {
+			material = new StretchPolarLinearElasticIsotropic();
+		}
+		if (FMBMTrilinear.class.getSimpleName().equals(mat)) {
+			material = new FMBMTrilinear();
+		}
+		if (FMBMStandardTrilinear.class.getSimpleName().equals(mat)) {
+			material = new FMBMStandardTrilinear();
+		}
+		if (ExponentialDamage.class.getSimpleName().equals(mat)) {
+			material = new ExponentialDamage();
+		}
+		if (ExponentialSoftening.class.getSimpleName().equals(mat)) {
+			material = new ExponentialSoftening();
+		}
+		if (ThermoForceMaterial.class.getSimpleName().equals(mat)) {
+			material = new ThermoForceMaterial();
+		}
+		if (PseudoRankineDamage.class.getSimpleName().equals(mat)) {
+			material = new PseudoRankineDamage();
+		}
+		if (MazarsDamage.class.getSimpleName().equals(mat)) {
+			material = new MazarsDamage();
+		}
+		if (SimoJuMaterial.class.getSimpleName().equals(mat)) {
+			material = new SimoJuMaterial();
+		}
+		if (LemaitreMaterial.class.getSimpleName().equals(mat)) {
+			material = new LemaitreMaterial();
+		}
+		if (IFIMaterial.class.getSimpleName().equals(mat)) {
+			material = new IFIMaterial();
+		}
+		if (JuMaterial.class.getSimpleName().equals(mat)) {
+			material = new JuMaterial();
+		}
+		if (MazarsMaterial.class.getSimpleName().equals(mat)) {
+			material = new MazarsMaterial();
+		}
+		if (MazarsLemaitreMaterial.class.getSimpleName().equals(mat)) {
+			material = new MazarsLemaitreMaterial();
+		}
+		if (DeVreeMaterial.class.getSimpleName().equals(mat)) {
+			material = new DeVreeMaterial();
+		}
+		if (LemaitreChabocheMaterial.class.getSimpleName().equals(mat)) {
+			material = new LemaitreChabocheMaterial();
+		}
+		if (BidissipativeMaterial.class.getSimpleName().equals(mat)) {
+			material = new BidissipativeMaterial();
+		}
+		if (VolumetricMaterial.class.getSimpleName().equals(mat)) {
+			material = new VolumetricMaterial();
+		}
+		if (VolumetricDeviatoricMaterial.class.getSimpleName().equals(mat)) {
+			material = new VolumetricDeviatoricMaterial();
+		}
+		if (ConcreteCohesiveCrack.class.getSimpleName().equals(mat)) {
+			material = new ConcreteCohesiveCrack();
+		}
+		if (ThermalMaterial.class.getSimpleName().equals(mat)) {
+			material = new ThermalMaterial();
+		}
+		if (BondMaterial.class.getSimpleName().equals(mat)) {
+			material = new BondMaterial();
+		}
+		
+		return material;
 	}
 	
 	

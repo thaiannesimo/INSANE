@@ -164,6 +164,7 @@
       <type>jar</type>
     </dependency>
     <!-- Axis 2 dependencies -->
+	
 <!--	
 	<dependency>
 		<groupId>org.apache.axis2</groupId>
@@ -178,12 +179,12 @@
 	<dependency>
 		<groupId>org.apache.ws.commons.axiom</groupId>
 		<artifactId>axiom-api</artifactId>
-		<version>1.2.9</version>
+		<version>1.2.13</version>
 	</dependency>
 	<dependency>
 		<groupId>org.apache.ws.commons.axiom</groupId>
 		<artifactId>axiom-impl</artifactId>
-		<version>1.2.12</version>
+		<version>1.2.13</version>
 	</dependency>
 -->
 

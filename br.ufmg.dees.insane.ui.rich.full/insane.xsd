@@ -797,7 +797,7 @@
                 <xs:element ref="PointConstitutiveModel"/>
                 <xs:element ref="Area"/>
             </xs:all>
-            <xs:attribute name="SectionCoord" use="required"/>
+            <xs:attribute name="SectionCoord"/>
             <xs:attribute name="label" type="xs:integer" use="required"/>
         </xs:complexType>
     </xs:element>

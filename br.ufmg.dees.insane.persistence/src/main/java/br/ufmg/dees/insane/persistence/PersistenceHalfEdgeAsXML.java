@@ -98,8 +98,6 @@ import br.ufmg.dees.insane.util.scalarFunction.RampFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
 /**
- * 
- * 
  * @author Samuel Silva Penna
  * @since 07/06/2010
  */
@@ -119,8 +117,6 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 	private HashMap<String, HashMap<String, Vertex>> dgGeoMap = new HashMap<String, HashMap<String, Vertex>>();
 
-	// private HalfEdgeDataStructure crossSection;
-
 	private StringPointValues dofLabels;
 
 	private static int printSteps = 1;
@@ -135,9 +131,6 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 	// Creating root element "Insane"
 	private static OMElement root;
-
-	// Creating root element "Model"
-	// private static OMElement elmModel;
 
 	/** The OMElement (root xml element=insane) which will be serialized. */
 	private static OMElement docOutput;
@@ -173,29 +166,53 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 		// ns= main namespace: needed when finding getFirstChildWithName;
 		String ns = root.getNamespace().getNamespaceURI();
-
-		fillModelFromFile(fileName, root, ns);
-		fillSolutionFromFile(fileName, root, ns);
-		fillProblemDriverFromFile(fileName, root, ns);
-		fillGlobalAnalysisModelFromFile(fileName, root, ns);
+		
+		// Read "<Model ...>"
+		OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+		fillModelFromFile(root, ns);
+		
+		// Read "<Solution ...>"
+		fillSolutionFromFile(root, ns);
+		
+		// Read "<ProblemDriver ...>"
+		OMElement problemDriverElement = modelElement.getFirstChildWithName(new QName(ns, "ProblemDriver"));
+		fillProblemDriverFromFile(problemDriverElement, ns);
+		
+		// Read "<GlobalAnalysisModel ...>"
+		OMElement globalAnlModelElement = modelElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel"));
+		fillGlobalAnalysisModelFromFile(globalAnlModelElement, ns);
+		
 		if (!heModel.getId().equals("BemModel")) {
-			fillNodesListFromFile(fileName, root, ns);
+			// Read "<NodesList ...>"
+			OMElement nodesListElement = modelElement.getFirstChildWithName(new QName(ns, "NodeList"));
+			fillNodesListFromFile(nodesListElement, ns);
 		} else {
-			fillBemNodesListFromFile(fileName, root, ns);
+			// Read "<NodesList ...>"
+			OMElement bemNodesListElement = modelElement.getFirstChildWithName(new QName(ns, "BemNodeList"));
+			fillBemNodesListFromFile(bemNodesListElement, ns);
 		}
-		fillMaterialsListFromFile(fileName, root, ns);
-		fillCrossSetionsListFromFile(fileName, root, ns);
-		fillElementsListFromFile(fileName, root, ns);
-		fillLoadingsFromFile(fileName, root, ns);
+	
+		// Read "<MaterialList ...>"
+		OMElement matListElement = modelElement.getFirstChildWithName(new QName(ns, "MaterialList"));
+		fillMaterialsListFromFile(matListElement, ns);
+		
+		// Read "<DegenerationList ...>"
+		OMElement degenerationListElement = modelElement.getFirstChildWithName(new QName(ns, "DegenerationList"));
+		fillDegenerationsListFromFile(degenerationListElement, ns);
+		
+		// Read "<ElementList ...>"
+		OMElement elementListElement = modelElement.getFirstChildWithName(new QName(ns, "ElementList"));
+		fillElementsListFromFile(elementListElement, ns);
+		
+		fillLoadingsFromFile(root, ns);
 	}
 
 	/**
-	 * @param fileName the file path
 	 * @param root oemelement
 	 * @param ns namespace
 	 * @throws Exception Exception The exception.
 	 */
-	public void fillModelFromFile(String fileName, OMElement root, String ns) throws Exception {
+	public void fillModelFromFile(OMElement root, String ns) throws Exception {
 		// All the classes which will be instantiated are declared here
 		heModel = new HalfEdgeDataStructure();
 		try {
@@ -217,13 +234,12 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 	/**
 	 * This method fill the solution.
 	 * 
-	 * @param fileName the with data.
 	 * @param root The axiom element
 	 * @param ns The name space
 	 * @throws Exception The exception.
 	 */
 	@SuppressWarnings("unchecked")
-	public void fillSolutionFromFile(String fileName, OMElement root, String ns) throws Exception {
+	public void fillSolutionFromFile(OMElement root, String ns) throws Exception {
 
 		try {
 			// Read "<Solution ...>"
@@ -541,18 +557,13 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 	/**
 	 * This method fill the problem driver.
-	 * @param fileName the with data.
-	 * @throws Exception The exception.
-	 * @param root root tag.
+	 * @param xmlElement tag.
 	 * @param ns namespace.
+	 * @throws Exception The exception.
 	 */
-	public void fillProblemDriverFromFile(String fileName, OMElement root, String ns) throws Exception {
+	public void fillProblemDriverFromFile(OMElement xmlElement, String ns) throws Exception {
 		try {
 			String text;
-			// Read "<Model ...>"
-			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
-			// Read "<ProblemDriver ...>"
-			OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "ProblemDriver"));
 			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
 				ProblemDriver probDriver = ProblemDriver.createInstance(text);
@@ -567,21 +578,13 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 	/**
 	 * This method fill the global analysis model.
-	 * @param fileName the with data.
 	 * @throws Exception The exception.
-	 * @param root root tag.
+	 * @param xmlElement tag.
 	 * @param ns namespace.
 	 */
-	public void fillGlobalAnalysisModelFromFile(String fileName, OMElement root, String ns) throws Exception {
-
+	public void fillGlobalAnalysisModelFromFile(OMElement xmlElement, String ns) throws Exception {
 		try {
 			String text;
-
-			// Read "<Model ...>"
-			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
-
-			// Read "<GlobalAnalysisModel>"
-			OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel"));
 			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
 				heModel.setValue("GlobalAnalysisModel", text);
@@ -596,26 +599,22 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 	/**
 	 * This method fill the nodes list.
-	 * @param fileName the with data.
 	 * @throws Exception The exception.
-	 * @param root root tag.
+	 * @param nodeListElement tag.
 	 * @param ns namespace.
 	 */
 	@SuppressWarnings("unchecked")
-	public void fillNodesListFromFile(String fileName, OMElement root, String ns) throws Exception {
+	public void fillNodesListFromFile(OMElement nodeListElement, String ns) throws Exception {
 		Vertex vertex;
 		IPoint3d coord;
-
+		
 		ProblemDriver prbDriver = ProblemDriver.createInstance((String) this.heModel.getValue("ProblemDriver"));
 
 		try {
 			String text;
-
-			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 			OMElement xmlElement;
 
 			// Read "<NodeList ...>"
-			OMElement nodeListElement = modelElement.getFirstChildWithName(new QName(ns, "NodeList"));
 			if (!(nodeListElement == null)) {
 				Iterator<OMElement> nodeListIter = nodeListElement.getChildElements();
 				while (nodeListIter.hasNext()) {
@@ -806,13 +805,12 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 	/**
 	 * This method fill the nodes list.
 	 * 
-	 * @param fileName the with data.
-	 * @param root root tag.
+	 * @param nodeListElement tag.
 	 * @param ns namespace.
 	 * @throws Exception The exception.
 	 */
 	@SuppressWarnings("unchecked")
-	public void fillBemNodesListFromFile(String fileName, OMElement root, String ns) throws Exception {
+	public void fillBemNodesListFromFile(OMElement nodeListElement, String ns) throws Exception {
 		Vertex vertex;
 		IPoint3d coord;
 
@@ -820,12 +818,9 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 		try {
 			String text;
-
-			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 			OMElement xmlElement;
 
 			// Read "<NodeList ...>"
-			OMElement nodeListElement = modelElement.getFirstChildWithName(new QName(ns, "BemNodeList"));
 			if (!(nodeListElement == null)) {
 				Iterator<OMElement> nodeListIter = nodeListElement.getChildElements();
 				while (nodeListIter.hasNext()) {
@@ -1019,25 +1014,21 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 	/**
 	 * This method fill the material list.
 	 * 
-	 * @param fileName the with data.
-	 * @param root root tag.
+	 * @param materialListElement tag.
 	 * @param ns namespace.
 	 * @throws Exception e.
 	 */
 	@SuppressWarnings("unchecked")
-	public void fillMaterialsListFromFile(String fileName, OMElement root, String ns) throws Exception {
+	public void fillMaterialsListFromFile(OMElement materialListElement, String ns) throws Exception {
 		// todos os labels dos materiais existentes no modelo.
 		ArrayList<String> materialsList = new ArrayList<String>();
 		String label = "";
 
 		try {
 			String text;
-
-			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 			OMElement xmlElement;
 
 			// Read "<MaterialList ...>"
-			OMElement materialListElement = modelElement.getFirstChildWithName(new QName(ns, "MaterialList"));
 			if (!(materialListElement == null)) {
 				Iterator<OMElement> materialListIter = materialListElement.getChildElements();
 				while (materialListIter.hasNext()) {
@@ -1668,25 +1659,21 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 	/**
 	 * This method fill the cross sections list.
-	 * @param fileName the with data.
-	 * @param root root tag.
+	 * @param degenerationListElement tag.
 	 * @param ns namespace.
 	 * @throws Exception The exception.
 	 */
 	@SuppressWarnings("unchecked")
-	public void fillCrossSetionsListFromFile(String fileName, OMElement root, String ns) throws Exception {
+	public void fillDegenerationsListFromFile(OMElement degenerationListElement, String ns) throws Exception {
 		// todos os labels das degeneracoes existentes no modelo.
 		ArrayList<String> degenerationsList = new ArrayList<String>();
 		String label = "";
 
 		try {
 			String text;
-
-			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 			OMElement xmlElement;
 
 			// Read "<DegenerationList ...>"
-			OMElement degenerationListElement = modelElement.getFirstChildWithName(new QName(ns, "DegenerationList"));
 			if (!(degenerationListElement == null)) {
 				Iterator<OMElement> degenerationListIter = degenerationListElement.getChildElements();
 				while (degenerationListIter.hasNext()) {
@@ -1729,12 +1716,13 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 							// read each Degeneration Point
 							if (!(dpElement == null) && (dpElement.getLocalName().trim().equals("DegenerationPoint"))) {
 								text = dpElement.getText().trim();
-								StringTokenizer stk = new StringTokenizer(dpElement.getAttributeValue(new QName(null, "SectionCoord")).trim(), " ");
-
 								String mpLabel = dpElement.getAttributeValue(new QName(null, "label")).trim();
-								double x = Double.parseDouble(stk.nextToken());
-								double y = Double.parseDouble(stk.nextToken());
-								heModel.setValue("Degeneration" + "-" + label + "-" + "MP-" + mpLabel, new IPoint3d(x, y));
+								if (dpElement.getAttributeValue(new QName(null, "SectionCoord")) != null) {
+									StringTokenizer stk = new StringTokenizer(dpElement.getAttributeValue(new QName(null, "SectionCoord")).trim(), " ");
+									double x = Double.parseDouble(stk.nextToken());
+									double y = Double.parseDouble(stk.nextToken());
+									heModel.setValue("Degeneration" + "-" + label + "-" + "MP-" + mpLabel, new IPoint3d(x, y));
+								}
 
 								// Read "<PointConstitutiveModel ...>"
 								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "PointConstitutiveModel"));
@@ -1900,13 +1888,12 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 	/**
 	 * This method fill the cross sections list.
-	 * @param fileName the with data.
 	 * @throws Exception The exception.
 	 * @param root root tag
 	 * @param ns namespace.
 	 */
 	@SuppressWarnings("unchecked")
-	public void fillDegenerationGeometryFromFile(String fileName, OMElement root, String ns) throws Exception {
+	public void fillDegenerationGeometryFromFile(OMElement root, String ns) throws Exception {
 		HashMap<String, Vertex> dgVerticesMap = new HashMap<String, Vertex>();
 		Vertex vertex;
 		IPoint3d coord;
@@ -1958,26 +1945,24 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 	/**
 	 * This method fill the cross sections list.
 	 * 
-	 * @param fileName the with data.
 	 * @throws Exception The exception.
 	 * @param fileName
 	 * @param root root tag.
 	 * @param ns namespace.
 	 */
-	public void fillMaterialPointGeometryFromFile(String fileName, OMElement root, String ns) throws Exception {
+	public void fillMaterialPointGeometryFromFile(OMElement root, String ns) throws Exception {
 
 	}
 
 	/**
 	 * This method fill the elements list.
 	 * 
-	 * @param fileName the with data.
-	 * @param root root
+	 * @param elementListElement tag
 	 * @param ns ns
 	 * @throws Exception exception
 	 */
 	@SuppressWarnings("unchecked")
-	public void fillElementsListFromFile(String fileName, OMElement root, String ns) throws Exception {
+	public void fillElementsListFromFile(OMElement elementListElement, String ns) throws Exception {
 		PlanarSubdivision solid;
 		String label = "";
 		ArrayList<String> incidence;
@@ -1987,12 +1972,9 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 		ProblemDriver prbDriver = ProblemDriver.createInstance((String) this.heModel.getValue("ProblemDriver"));
 		try {
 			String text;
-
-			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 			OMElement xmlElement;
 
 			// Read "<ElementList ...>"
-			OMElement elementListElement = modelElement.getFirstChildWithName(new QName(ns, "ElementList"));
 			if (!(elementListElement == null)) {
 
 				Iterator<OMElement> elementListIter = elementListElement.getChildElements();
@@ -3216,13 +3198,12 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 	/**
 	 * This method fill the loadings.
 	 * 
-	 * @param fileName file path
 	 * @param root oemelement
 	 * @param ns name spaca
 	 * @throws Exception The exception.
 	 */
 	@SuppressWarnings("unchecked")
-	public void fillLoadingsFromFile(String fileName, OMElement root, String ns) throws Exception {
+	public void fillLoadingsFromFile(OMElement root, String ns) throws Exception {
 		// All the classes which will be instantiated are declared here
 		ArrayList<Loading> loadingList = new ArrayList<Loading>();
 
