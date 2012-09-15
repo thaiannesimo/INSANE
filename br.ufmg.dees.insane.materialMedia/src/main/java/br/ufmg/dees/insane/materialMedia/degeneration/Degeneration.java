@@ -271,7 +271,7 @@ public abstract class Degeneration implements Serializable {
 	
 	/** 
 	 * Mounts the DualInternalVariable Vector.
-	 * @param v the InternalVariable of this Degeneration.
+	 * @param v The InternalVariable of this Degeneration.
 	 * @return The DualInternalVariable Vector of this Degeneration.
 	 * @throws Exception An Exception can be thrown
 	 */
@@ -299,7 +299,7 @@ public abstract class Degeneration implements Serializable {
 	 * Returns the Internal Variables in a provided material point.
 	 * @param mplabel The material point.
 	 * @param dgintvar The degeneration internal variables vector.
-	 * @return sigma The IVector containing the InternalVariables in a provided material point.
+	 * @return The IVector containing the InternalVariables in a provided material point.
 	 */
 	public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {
 		MaterialPoint mp = this.getMaterialPoint(mplabel);
@@ -316,7 +316,7 @@ public abstract class Degeneration implements Serializable {
 	 * @param mplabel The material point.
 	 * @param dgintvar The degeneration internal variables vector.
 	 * @param mp material point.
-	 * @return vector.
+	 * @return The IVector containing the InternalVariables in a provided material point.
 	 */
 	public IVector getMPInternalVariables(String mplabel, IVector dgintvar, MaterialPoint mp) {
 		IMatrix pointCoords = new IMatrix(3, 1);

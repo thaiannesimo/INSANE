@@ -3076,7 +3076,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						dg.setOriginalLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
 						dg.setLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
 
-						
 						if (dg instanceof UnifiedMicroplaneDegeneration) {
 							// Read all the "<DegenerationMicroplanePoint ...>"
 							Iterator<OMElement> degenerationMicroplanePointListIter = degenerationNode.getChildElements();
@@ -3118,15 +3117,17 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 											microplaneConstitutiveModel = xmlElement.getText().trim();
 										}
 										((UnifiedMicroplaneDegeneration) dg).setLabel(label);
-										((UnifiedMicroplaneDegeneration) dg).setNumMaxMicroplanes(numMicroplane);								
+										((UnifiedMicroplaneDegeneration) dg).setNumMaxMicroplanes(numMicroplane);
+										((UnifiedMicroplaneDegeneration) dg).setSymmetric(symmetric);
 										((UnifiedMicroplaneDegeneration) dg).setMaterial(model.getMaterial(microplaneMaterial));
 										((UnifiedMicroplaneDegeneration) dg).setRadius(radius);
 										((UnifiedMicroplaneDegeneration) dg).setThickness(thickness);
+										boolean sym = dg.isSymmetricMicroplanes();
 										int nMaxMatPoint = dg.getNumberOfPoints();
 										for (int i = 0; i < nMaxMatPoint; i++) {
 											ContinuousPointModel continuousPM = ContinuousPointModel.createInstance(microplaneContinuousPointModel);
 											ConstitutiveModel constModel = ConstitutiveModel.createInstance(microplaneConstitutiveModel, this.model.getGlobalAnalysisModel().getClass().getSimpleName());
-											dg.add(new MicroplaneMaterialPoint(nMaxMatPoint, symmetric, i, dg.getMaterial(), constModel, continuousPM));
+											dg.add(new MicroplaneMaterialPoint(nMaxMatPoint, sym, i, dg.getMaterial(), constModel, continuousPM));
 										}
 									} // end of Read "<DegenerationMicroplanePoint...>"
 								} // end of while (degenerationMicroplanePointListIter.hasNext())
@@ -6788,29 +6789,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						fmt.applyPattern("##0.000");
 						elmFz.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getFormFactorZ()))));
 						elmDegeneration.addChild(elmFz);
-					}
-
-				} else if (dg instanceof UnifiedMicroplaneDegeneration) {
-
-					// Creating elements "numMaxMicroplanes"
-					if (((UnifiedMicroplaneDegeneration) dg).getNumMaxMicroplanes() != 0) {
-						OMElement elmNumMaxMicroplanes = fac.createOMElement("numMaxMicroplanes", "http://www.dees.ufmg.br", null);
-						elmNumMaxMicroplanes.addChild(fac.createOMText(String.valueOf(((UnifiedMicroplaneDegeneration) dg).getNumMaxMicroplanes())));
-						elmDegeneration.addChild(elmNumMaxMicroplanes);
-					}
-					// Creating elements "radius"
-					if (((UnifiedMicroplaneDegeneration) dg).getRadius() != 0) {
-						OMElement elmRadius = fac.createOMElement("radius", "http://www.dees.ufmg.br", null);
-						fmt.applyPattern("##0.000");
-						elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((UnifiedMicroplaneDegeneration) dg).getRadius()))));
-						elmDegeneration.addChild(elmRadius);
-					}
-					// Creating elements "thickness"
-					if (((UnifiedMicroplaneDegeneration) dg).getThickness() != 0) {
-						OMElement elmThickness = fac.createOMElement("Thickness", "http://www.dees.ufmg.br", null);
-						fmt.applyPattern("##0.000");
-						elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((UnifiedMicroplaneDegeneration) dg).getThickness()))));
-						elmDegeneration.addChild(elmThickness);
 					}
 
 				} else if (dg instanceof MicroplaneDegenerationOzbolt) {

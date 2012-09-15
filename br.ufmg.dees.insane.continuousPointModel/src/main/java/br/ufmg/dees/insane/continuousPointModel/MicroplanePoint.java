@@ -112,7 +112,6 @@ public abstract class MicroplanePoint extends ContinuousPointModel implements Se
 			}
 		}
 		return t;
-		
 	}
 
 	

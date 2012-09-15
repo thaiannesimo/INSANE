@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 06/09/2012, last modified September 2012
+ * @version 15/09/2012, last modified September 2012
  */
 public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements Serializable {
 
@@ -98,6 +98,8 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		splitStrainTensor.setValue(3, 1, eD.getValue(3, 1) / 2);
 		splitStrainTensor.setValue(3, 2, eD.getValue(1, 3) / 2);
 		splitStrainTensor.setValue(2, 3, eD.getValue(3, 1) / 2);
+		cv.put(SLFMMLeukartRamm.STRAIN_TENSOR, splitStrainTensor);
+
 		// V-D Split of the Stress Tensor
 		double kMIC = ((Leukart) mat).getEvo();
 		double gMIC = ((Leukart) mat).getEdo();

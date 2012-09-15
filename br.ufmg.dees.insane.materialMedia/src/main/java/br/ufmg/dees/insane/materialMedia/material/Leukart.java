@@ -32,26 +32,25 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukartSimo;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukartVree;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.EquivalentStrain;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.InterfaceEquivStrain;
 import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
 import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLaw;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
  * A class representing Leukart's material.
- * @author Jamile Fuina
+ * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
+ * @version 15/09/2012, last modified September 2012
  */
-public class Leukart extends MicroplaneMaterial implements Damagable, InterfaceEquivStrain {
+public class Leukart extends MicroplaneMaterial implements Damagable {
 
 	private static final long serialVersionUID = 1L;
 
 	/** Parameter that represents the Evolution Damage Function.*/
 	private DamageLaw damageLaw;
 
-	/** Parameter that represents the Equivalent Strain.*/
-	private EquivalentStrain equivStrain;
+//	/** Parameter that represents the Equivalent Strain.*/
+//	private EquivalentStrain equivStrain;
 	
 	/**
 	 * Return the DamageLaw.
@@ -68,20 +67,20 @@ public class Leukart extends MicroplaneMaterial implements Damagable, InterfaceE
 		this.damageLaw = damageLaw;
 	}
 	
-	/**
-	 * Return the EquivalentStrain.
-	 * @return equivStrain The Equivalent Strain.
-	 */
-	public EquivalentStrain getEquivalentStrain() {
-		return equivStrain;
-	}
-	/**
-	 * Set the EquivalentStrain to Equivalent Strain.
-	 * @param equivStrain The Equivalent Strain.
-	 */
-	public void setEquivalentStrain(EquivalentStrain equivStrain) {
-		this.equivStrain = equivStrain;
-	}
+//	/**
+//	 * Return the EquivalentStrain.
+//	 * @return equivStrain The Equivalent Strain.
+//	 */
+//	public EquivalentStrain getEquivalentStrain() {
+//		return equivStrain;
+//	}
+//	/**
+//	 * Set the EquivalentStrain to Equivalent Strain.
+//	 * @param equivStrain The Equivalent Strain.
+//	 */
+//	public void setEquivalentStrain(EquivalentStrain equivStrain) {
+//		this.equivStrain = equivStrain;
+//	}
 	
 	/**
 	 * Return the Secant Damage.
