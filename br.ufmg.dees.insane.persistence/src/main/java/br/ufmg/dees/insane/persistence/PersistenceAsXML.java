@@ -115,11 +115,13 @@ import br.ufmg.dees.insane.materialMedia.material.EligehausenBondLaw;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialSoftening;
 import br.ufmg.dees.insane.materialMedia.material.FractureMechanicsBasedMaterials;
+import br.ufmg.dees.insane.materialMedia.material.HawkinsBondLaw;
 import br.ufmg.dees.insane.materialMedia.material.IFIMaterial;
 import br.ufmg.dees.insane.materialMedia.material.JuMaterial;
 import br.ufmg.dees.insane.materialMedia.material.LemaitreChabocheMaterial;
 import br.ufmg.dees.insane.materialMedia.material.LemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Leukart;
+import br.ufmg.dees.insane.materialMedia.material.LinearBondLaw;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MazarsLemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MazarsMaterial;
@@ -2946,8 +2948,17 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	 */
 	private BondLaw getBondLaw(String ns, OMElement xmlElement) {
 		BondLaw bl = null;
-		if (xmlElement.getAttributeValue(new QName(null, "class")).trim().equals("EligehausenBondLaw")) {
+		if (xmlElement.getAttributeValue(new QName(null, "class")).trim()
+				.equals("EligehausenBondLaw")) {
 			bl = new EligehausenBondLaw();
+		}
+		if (xmlElement.getAttributeValue(new QName(null, "class")).trim()
+				.equals("HawkinsBondLaw")) {
+			bl = new HawkinsBondLaw();
+		}
+		if (xmlElement.getAttributeValue(new QName(null, "class")).trim()
+				.equals("LinearBondLaw")) {
+			bl = new LinearBondLaw();
 		}
 		return bl;
 	}
@@ -2960,40 +2971,93 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	 */
 	private void fillBondLaw(String ns, OMElement xmlElement, Material mat, BondLaw bl) {
 		// Exponential variables to fill
-		OMElement dmlXMLElement = xmlElement.getFirstChildWithName(new QName(ns, "BondLawVariables"));
+		OMElement dmlXMLElement = xmlElement.getFirstChildWithName(new QName(
+				ns, "BondLawVariables"));
 
 		OMElement internalXMLElement;
 		String text;
 		if (bl instanceof EligehausenBondLaw) {
-			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "s1"));
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "s1"));
 			if (!(internalXMLElement == null)) {
 				text = internalXMLElement.getText().trim();
 				((EligehausenBondLaw) bl).setS1(Double.parseDouble(text));
 			}
-			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "s2"));
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "s2"));
 			if (!(internalXMLElement == null)) {
 				text = internalXMLElement.getText().trim();
 				((EligehausenBondLaw) bl).setS2(Double.parseDouble(text));
 			}
-			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "s3"));
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "s3"));
 			if (!(internalXMLElement == null)) {
 				text = internalXMLElement.getText().trim();
 				((EligehausenBondLaw) bl).setS3(Double.parseDouble(text));
 			}
-			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "TauMax"));
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "TauMax"));
 			if (!(internalXMLElement == null)) {
 				text = internalXMLElement.getText().trim();
 				((EligehausenBondLaw) bl).setTmax(Double.parseDouble(text));
 			}
-			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "TauF"));
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "TauF"));
 			if (!(internalXMLElement == null)) {
 				text = internalXMLElement.getText().trim();
 				((EligehausenBondLaw) bl).setTf(Double.parseDouble(text));
 			}
-			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(ns, "BOND_ALPHA"));
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "BOND_ALPHA"));
 			if (!(internalXMLElement == null)) {
 				text = internalXMLElement.getText().trim();
 				((EligehausenBondLaw) bl).setAlfa(Double.parseDouble(text));
+			}
+		}
+		if (bl instanceof HawkinsBondLaw) {
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "s1"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HawkinsBondLaw) bl).setS1(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "s2"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HawkinsBondLaw) bl).setS2(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "s3"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HawkinsBondLaw) bl).setS3(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "TauMax"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HawkinsBondLaw) bl).setTmax(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "TauF"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HawkinsBondLaw) bl).setTf(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "Tau1"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((HawkinsBondLaw) bl).setT1(Double.parseDouble(text));
+			}
+		}
+		if (bl instanceof LinearBondLaw) {
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "E"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((LinearBondLaw) bl).setE(Double.parseDouble(text));
 			}
 		}
 	}
@@ -6495,31 +6559,89 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 	public void fillFileFromBondLaw(OMElement elmTagBondLaw, BondLaw bondLaw) {
 		OMElement elmDLV = fac.createOMElement("BondLawVariables", "http://www.dees.ufmg.br", null);
 		if (bondLaw instanceof EligehausenBondLaw) {
-			OMElement elmBondPar = fac.createOMElement("s1", "http://www.dees.ufmg.br", null);
-			elmBondPar.addChild(fac.createOMText(String.valueOf(((EligehausenBondLaw) bondLaw).getS1())));
+			OMElement elmBondPar = fac.createOMElement("s1",
+					"http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((EligehausenBondLaw) bondLaw).getS1())));
 			elmDLV.addChild(elmBondPar);
 
-			elmBondPar = fac.createOMElement("s2", "http://www.dees.ufmg.br", null);
-			elmBondPar.addChild(fac.createOMText(String.valueOf(((EligehausenBondLaw) bondLaw).getS2())));
+			elmBondPar = fac.createOMElement("s2", "http://www.dees.ufmg.br",
+					null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((EligehausenBondLaw) bondLaw).getS2())));
 			elmDLV.addChild(elmBondPar);
 
-			elmBondPar = fac.createOMElement("s3", "http://www.dees.ufmg.br", null);
-			elmBondPar.addChild(fac.createOMText(String.valueOf(((EligehausenBondLaw) bondLaw).getS3())));
+			elmBondPar = fac.createOMElement("s3", "http://www.dees.ufmg.br",
+					null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((EligehausenBondLaw) bondLaw).getS3())));
 			elmDLV.addChild(elmBondPar);
 
-			elmBondPar = fac.createOMElement("TauMax", "http://www.dees.ufmg.br", null);
-			elmBondPar.addChild(fac.createOMText(String.valueOf(((EligehausenBondLaw) bondLaw).getTmax())));
+			elmBondPar = fac.createOMElement("TauMax",
+					"http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((EligehausenBondLaw) bondLaw).getTmax())));
 			elmDLV.addChild(elmBondPar);
 
-			elmBondPar = fac.createOMElement("TauF", "http://www.dees.ufmg.br", null);
-			elmBondPar.addChild(fac.createOMText(String.valueOf(((EligehausenBondLaw) bondLaw).getTf())));
+			elmBondPar = fac.createOMElement("TauF", "http://www.dees.ufmg.br",
+					null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((EligehausenBondLaw) bondLaw).getTf())));
 			elmDLV.addChild(elmBondPar);
 
-			elmBondPar = fac.createOMElement("BOND_ALPHA", "http://www.dees.ufmg.br", null);
-			elmBondPar.addChild(fac.createOMText(String.valueOf(((EligehausenBondLaw) bondLaw).getAlfa())));
+			elmBondPar = fac.createOMElement("BOND_ALPHA",
+					"http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((EligehausenBondLaw) bondLaw).getAlfa())));
 			elmDLV.addChild(elmBondPar);
 
 		}
+		if (bondLaw instanceof HawkinsBondLaw) {
+			OMElement elmBondPar = fac.createOMElement("s1",
+					"http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((HawkinsBondLaw) bondLaw).getS1())));
+			elmDLV.addChild(elmBondPar);
+
+			elmBondPar = fac.createOMElement("s2", "http://www.dees.ufmg.br",
+					null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((HawkinsBondLaw) bondLaw).getS2())));
+			elmDLV.addChild(elmBondPar);
+
+			elmBondPar = fac.createOMElement("s3", "http://www.dees.ufmg.br",
+					null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((HawkinsBondLaw) bondLaw).getS3())));
+			elmDLV.addChild(elmBondPar);
+
+			elmBondPar = fac.createOMElement("TauMax",
+					"http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((HawkinsBondLaw) bondLaw).getTmax())));
+			elmDLV.addChild(elmBondPar);
+
+			elmBondPar = fac.createOMElement("TauF", "http://www.dees.ufmg.br",
+					null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((HawkinsBondLaw) bondLaw).getTf())));
+			elmDLV.addChild(elmBondPar);
+
+			elmBondPar = fac.createOMElement("BOND_ALPHA",
+					"http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((HawkinsBondLaw) bondLaw).getT1())));
+			elmDLV.addChild(elmBondPar);
+
+		}
+		if (bondLaw instanceof LinearBondLaw) {
+			OMElement elmBondPar = fac.createOMElement("E",
+					"http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((LinearBondLaw) bondLaw).getE())));
+			elmDLV.addChild(elmBondPar);
+		}
+
 		elmTagBondLaw.addChild(elmDLV);
 	}
 

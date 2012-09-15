@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * A class representing an analysis model of a LinkElement.
  * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
- * @since modified July 2012
+ *  @since September 2012,last modified August 2012
  */
 public abstract class ContactAnalysisModel extends AnalysisModel implements Serializable {
 
@@ -51,13 +51,6 @@ public abstract class ContactAnalysisModel extends AnalysisModel implements Seri
 		return e;
 	}
 	
-	/** {@inheritDoc}*/
-	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
-		IMatrix d = new IMatrix(1, 1);
-		d.setElement(0, 0, e.getElement(0, 0));
-		return d;
-	}
-
 	/** {@inheritDoc}*/
 	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		return e;

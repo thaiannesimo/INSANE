@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 /**
  * A class representing a Bond analysis model in 2D.
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
- * @since August 2012,last modified July 2012
+ * @since September 2012,last modified August 2012
  */
 
 public class ContactPointPlane extends ContactAnalysisModel {

@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * A class representing a Line Contact analysis model with 2 DFO.
  * 
  * @author Saulo Silvestre, Roque Pitangueira, Samuel Penna
- * @since August 2012
+ * @since September 2012,last modified August 2012
  */
 
 public class ContactLinePlane extends ContactAnalysisModel {
@@ -192,6 +192,14 @@ public class ContactLinePlane extends ContactAnalysisModel {
 		return 2;
 	}
 
+	/** {@inheritDoc}*/
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
+		IMatrix d = new IMatrix(2, 2);
+		d.setElement(0, 0, e.getElement(0, 0));
+		d.setElement(1, 1, e.getElement(1, 1));
+		return d;
+	}
+	
 	/** {@inheritDoc} */
 	public IMatrix getGeometricOperator(IVector n1) {
 		

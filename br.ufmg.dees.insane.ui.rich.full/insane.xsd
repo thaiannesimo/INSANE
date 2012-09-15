@@ -703,19 +703,22 @@
 	<xs:element name="BondLawVariables">
 	    <xs:complexType>
 			    <xs:all>
+				    <xs:element minOccurs="0" ref="E"/>
 	                <xs:element minOccurs="0" ref="s1"/>
 	                <xs:element minOccurs="0" ref="s2"/>
 	                <xs:element minOccurs="0" ref="s3"/>
+					<xs:element minOccurs="0" ref="Tau1"/>
 					<xs:element minOccurs="0" ref="TauMax"/>
 	                <xs:element minOccurs="0" ref="TauF"/>
 	                <xs:element minOccurs="0" ref="BOND_ALPHA"/>
 	            </xs:all>
 	    </xs:complexType>
 	</xs:element>
-	
+	<xs:element name="E" type="xs:double"/>
 	<xs:element name="s1" type="xs:double"/>
 	<xs:element name="s2" type="xs:double"/>
 	<xs:element name="s3" type="xs:double"/>
+	<xs:element name="Tau1" type="xs:double"/>
 	<xs:element name="TauMax" type="xs:double"/>
 	<xs:element name="TauF" type="xs:double"/>
 	<xs:element name="BOND_ALPHA" type="xs:double"/>

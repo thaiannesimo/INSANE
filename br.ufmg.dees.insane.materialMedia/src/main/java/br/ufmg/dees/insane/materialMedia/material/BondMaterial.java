@@ -74,9 +74,9 @@ public class BondMaterial extends Material implements Serializable {
 	@Override
 	public IMatrix getPt() {
 		IMatrix pt = new IMatrix(3, 3);
-		pt.setElement(0, 0, lawX.getTangentModulus(0.0));
-		pt.setElement(0, 0, lawY.getTangentModulus(0.0));
-		pt.setElement(0, 0, lawZ.getTangentModulus(0.0));
+		pt.setElement(0, 0, this.getLawX().getTangentModulus(0.0));
+		pt.setElement(1, 1, this.getLawY().getTangentModulus(0.0));
+		pt.setElement(2, 2, this.getLawZ().getTangentModulus(0.0));
 		return pt;
 	}
 
@@ -84,30 +84,30 @@ public class BondMaterial extends Material implements Serializable {
 	@Override
 	public IMatrix getPt(IMatrix e) {
 		IMatrix pt = new IMatrix(3, 3);
-		pt.setElement(0, 0, lawX.getTangentModulus(e.getElement(0, 0)));
-		pt.setElement(0, 0, lawY.getTangentModulus(e.getElement(1, 1)));
-		pt.setElement(0, 0, lawZ.getTangentModulus(e.getElement(2, 2)));
+		pt.setElement(0, 0, this.getLawX().getTangentModulus(e.getElement(0, 0)));
+		pt.setElement(1, 1, this.getLawY().getTangentModulus(e.getElement(1, 1)));
+		pt.setElement(2, 2, this.getLawZ().getTangentModulus(e.getElement(2, 2)));
 		return pt;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPs() {
-		IMatrix pt = new IMatrix(3, 3);
-		pt.setElement(0, 0, lawX.getSecantModulus(0.0));
-		pt.setElement(0, 0, lawY.getSecantModulus(0.0));
-		pt.setElement(0, 0, lawZ.getSecantModulus(0.0));
-		return pt;
+		IMatrix ps = new IMatrix(3, 3);
+		ps.setElement(0, 0, this.getLawX().getSecantModulus(0.0));
+		ps.setElement(1, 1, this.getLawY().getSecantModulus(0.0));
+		ps.setElement(2, 2, this.getLawZ().getSecantModulus(0.0));
+		return ps;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPs(IMatrix e) {
-		IMatrix pt = new IMatrix(3, 3);
-		pt.setElement(0, 0, lawX.getSecantModulus(e.getElement(0, 0)));
-		pt.setElement(0, 0, lawY.getSecantModulus(e.getElement(1, 1)));
-		pt.setElement(0, 0, lawZ.getSecantModulus(e.getElement(2, 2)));
-		return pt;
+		IMatrix ps = new IMatrix(3, 3);
+		ps.setElement(0, 0, this.getLawX().getSecantModulus(e.getElement(0, 0)));
+		ps.setElement(1, 1, this.getLawY().getSecantModulus(e.getElement(1, 1)));
+		ps.setElement(2, 2, this.getLawZ().getSecantModulus(e.getElement(2, 2)));
+		return ps;
 	}
 
 	/**

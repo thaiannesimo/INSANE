@@ -29,9 +29,6 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.ContactAnalysisModel;
-import br.ufmg.dees.insane.analysisModel.ContactPointPlane;
-import br.ufmg.dees.insane.analysisModel.ContactPointLine;
-import br.ufmg.dees.insane.analysisModel.ContactPointSolid;
 import br.ufmg.dees.insane.materialMedia.material.BondMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -57,8 +54,6 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 
 		cv.put(ContactConstitutiveModel.SLIP_CURRENT, new IVector(nIV));
 		cv.put(ContactConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
-		cv.put(ContactConstitutiveModel.SLIP_PREVIOUS, new IVector(nIV));
-		previous.put(ContactConstitutiveModel.SLIP_CURRENT, new IVector(nIV));
 		previous.put(ContactConstitutiveModel.LOADING_FUNCTION, new Double(0.0));
 		previous.put(ContactConstitutiveModel.SLIP_PREVIOUS, new IVector(nIV));
 
@@ -87,48 +82,52 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 	/** {@inheritDoc} */
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-		ContactAnalysisModel bam = (ContactAnalysisModel) am;
-		IMatrix ct = new IMatrix(bam.getNumberOfInternalVariables(), bam.getNumberOfInternalVariables());
-		ct.setZero();
-		BondMaterial m = (BondMaterial) mat;
-
+		ContactAnalysisModel contact = (ContactAnalysisModel) am;
+		
+		BondMaterial bondMat = (BondMaterial) mat;
 		IVector b = (IVector) cv.get(ContactConstitutiveModel.SLIP_CURRENT);
+		IMatrix slip = new IMatrix(3, 3);
+
 		for (int i = 0; i < b.getSize(); i++) {
-			ct.setElement(i, i, m.getTangentModulus(b).getElement(i));
+			slip.setElement(i, i, b.getElement(i));
 		}
 
-		return ct;
+		IMatrix c = contact.getDualInternalVariablesOperator(bondMat
+				.getPt(slip));
+
+		return c;
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-		ContactAnalysisModel bam = (ContactAnalysisModel) am;
-		IMatrix cs = new IMatrix(bam.getNumberOfInternalVariables(), bam.getNumberOfInternalVariables());
-		cs.setZero();
-		BondMaterial m = (BondMaterial) mat;
-		IVector b = new IVector(bam.getNumberOfInternalVariables());
+		ContactAnalysisModel contact = (ContactAnalysisModel) am;
+		BondMaterial bondMat = (BondMaterial) mat;
+		IMatrix c = contact.getDualInternalVariablesOperator(bondMat
+				.getPs());
 
-		for (int i = 0; i < b.getSize(); i++) {
-			cs.setElement(i, i, m.getTangentModulus(b).getElement(i));
-		}
-		return cs;
+		return c;
 
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 
-		ContactAnalysisModel bam = (ContactAnalysisModel) am;
-		IMatrix cs = new IMatrix(bam.getNumberOfInternalVariables(), bam.getNumberOfInternalVariables());
-		cs.setZero();
-		BondMaterial m = (BondMaterial) mat;
-
+		ContactAnalysisModel contact = (ContactAnalysisModel) am;
+	
+		BondMaterial bondMat = (BondMaterial) mat;
 		IVector b = (IVector) cv.get(ContactConstitutiveModel.SLIP_CURRENT);
+		IMatrix slip = new IMatrix(3, 3);
+
 		for (int i = 0; i < b.getSize(); i++) {
-			cs.setElement(i, i, m.getSecantModulus(b).getElement(i));
+			slip.setElement(i, i, b.getElement(i));
 		}
-		return cs;
+
+		IMatrix c = contact.getDualInternalVariablesOperator(bondMat
+				.getPs(slip));
+
+		return c;
+		
 	}
 
 	/** {@inheritDoc} */
@@ -144,7 +143,7 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 
 	/** {@inheritDoc} */
 	public boolean isCombinable(AnalysisModel am) {
-		if (am instanceof ContactPointLine || am instanceof ContactPointPlane || am instanceof ContactPointSolid) {
+		if (am instanceof ContactAnalysisModel) {
 			return true;
 		}
 		return true;
