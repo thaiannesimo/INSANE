@@ -87,17 +87,14 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		Tensor strainTensor = new Tensor(2);
 		strainTensor.setTensor(cpm.getActiveInternalVariablesTensor(e));
 		Tensor splitStrainTensor = new Tensor(2);
-		Tensor eV = this.getVolumetricStrain(strainTensor, cpm);
-		Tensor eD = this.getDeviatoricStrain(strainTensor, cpm, cv);
-		splitStrainTensor.setValue(1, 1, eV.getValue(1, 1) / 3);
-		splitStrainTensor.setValue(2, 2, eV.getValue(2, 2) / 3);
-		splitStrainTensor.setValue(3, 3, eV.getValue(3, 3) / 3);
-		splitStrainTensor.setValue(1, 2, eD.getValue(1, 2) / 2);
-		splitStrainTensor.setValue(2, 1, eD.getValue(2, 1) / 2);
-		splitStrainTensor.setValue(1, 3, eD.getValue(1, 3) / 2);
-		splitStrainTensor.setValue(3, 1, eD.getValue(3, 1) / 2);
-		splitStrainTensor.setValue(3, 2, eD.getValue(1, 3) / 2);
-		splitStrainTensor.setValue(2, 3, eD.getValue(3, 1) / 2);
+		Tensor eV = new Tensor(0);
+		eV = this.getVolumetricStrain(strainTensor, cpm);
+		Tensor eD = new Tensor(1);
+		eD = this.getDeviatoricStrain(strainTensor, cpm, cv);
+		splitStrainTensor.setValue(1, 1, eV.getValue());
+		splitStrainTensor.setValue(1, 2, eD.getValue(1));
+		splitStrainTensor.setValue(1, 3, eD.getValue(2));
+		splitStrainTensor.setValue(2, 3, eD.getValue(3));
 		cv.put(SLFMMLeukartRamm.STRAIN_TENSOR, splitStrainTensor);
 
 		// V-D Split of the Stress Tensor
@@ -108,7 +105,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		Tensor sigmaD = new Tensor(1);
 		sigmaD = eD.scale(2.0 * gMIC).scale((1.0 - (Double) cv.get(SLFMMLeukartRamm.SDAMAGE)));
 		Tensor splitStressTensor = new Tensor(2);
-		splitStressTensor.setValue(1, 1, sigmaV.getValue()); // Verificar onde setar.
+		splitStressTensor.setValue(1, 1, sigmaV.getValue());
 		splitStressTensor.setValue(1, 2, sigmaD.getValue(1));
 		splitStressTensor.setValue(1, 3, sigmaD.getValue(2));
 		splitStressTensor.setValue(2, 3, sigmaD.getValue(3));
@@ -142,7 +139,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) cv.get(SLFMMLeukartRamm.MICROPLANE);
 		Tensor devT = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator(mp.getNormal());
 		Tensor devStress = new Tensor(1);
-		devStress.setValue(1, ((Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR)).getValue(1, 2)); // Verificar onde setar.
+		devStress.setValue(1, ((Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR)).getValue(1, 2));
 		devStress.setValue(2, ((Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR)).getValue(1, 3));
 		devStress.setValue(3, ((Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR)).getValue(2, 3));
 		Tensor aux1 = devT.pijDOTp(devStress);

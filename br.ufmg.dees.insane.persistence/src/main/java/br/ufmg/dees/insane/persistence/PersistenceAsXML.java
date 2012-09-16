@@ -747,7 +747,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 						is.setLoadFactor(Double.parseDouble(isLoadFactor));
 						isList.add(is);
 					} // end of if
-				} // enf of while (iterStragListIter.hasNext())
+				} // end of while (iterStragListIter.hasNext())
 
 				isVector = new IterativeStrategy[isList.size()];
 				for (int i = 0; i < isList.size(); i++) {
@@ -2561,7 +2561,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(LemaitreMaterial.CONSTANT_S, Double.parseDouble(text));
 						}
-						
 						// Read "<LeukartDamageLaw ...>" used in materials DamageLaw
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LeukartDamageLaw"));
 						if (!(xmlElement == null)) {
@@ -3148,11 +3147,10 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									OMElement dgMPElement = (OMElement) degenerationMicroplanePointListIter.next();
 									// Read each DegenerationMicroplanePoint
 									if (!(dgMPElement == null) && (dgMPElement.getLocalName().trim().equals("MicroplaneDegenerationPoint"))) {
-
 										int numMicroplane = Integer.parseInt(dgMPElement.getAttributeValue(new QName(null, "numMicroplanes")).trim());
 										boolean symmetric = Boolean.parseBoolean(dgMPElement.getAttributeValue(new QName(null, "symmetric")).trim());
-										String label = dgMPElement.getAttributeValue(new QName(null, "label")).trim();
-
+//										String label = dgMPElement.getAttributeValue(new QName(null, "label")).trim();
+										
 										xmlElement = dgMPElement.getFirstChildWithName(new QName(ns, "radius"));
 										double radius = 0.0;
 										if (!(xmlElement == null)) {
@@ -3180,7 +3178,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 										if (!(xmlElement == null)) {
 											microplaneConstitutiveModel = xmlElement.getText().trim();
 										}
-										((UnifiedMicroplaneDegeneration) dg).setLabel(label);
+//										((UnifiedMicroplaneDegeneration) dg).setLabel(label);
 										((UnifiedMicroplaneDegeneration) dg).setNumMaxMicroplanes(numMicroplane);
 										((UnifiedMicroplaneDegeneration) dg).setSymmetric(symmetric);
 										((UnifiedMicroplaneDegeneration) dg).setMaterial(model.getMaterial(microplaneMaterial));
