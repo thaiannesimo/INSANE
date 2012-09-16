@@ -711,6 +711,12 @@
 					<xs:element minOccurs="0" ref="TauMax"/>
 	                <xs:element minOccurs="0" ref="TauF"/>
 	                <xs:element minOccurs="0" ref="BOND_ALPHA"/>
+					<xs:element minOccurs="0" ref="BOND_ALPHA1"/>
+					<xs:element minOccurs="0" ref="BOND_ALPHA2"/>
+					<xs:element minOccurs="0" ref="BOND_ALPHA3"/>
+					<xs:element minOccurs="0" ref="BOND_ALPHA4"/>
+					<xs:element minOccurs="0" ref="fct"/>
+					<xs:element minOccurs="0" ref="sf"/>
 	            </xs:all>
 	    </xs:complexType>
 	</xs:element>
@@ -722,6 +728,12 @@
 	<xs:element name="TauMax" type="xs:double"/>
 	<xs:element name="TauF" type="xs:double"/>
 	<xs:element name="BOND_ALPHA" type="xs:double"/>
+	<xs:element name="BOND_ALPHA1" type="xs:double"/>
+	<xs:element name="BOND_ALPHA2" type="xs:double"/>
+	<xs:element name="BOND_ALPHA3" type="xs:double"/>
+	<xs:element name="BOND_ALPHA4" type="xs:double"/>
+	<xs:element name="fct" type="xs:double"/>
+	<xs:element name="sf" type="xs:double"/>
 
 	
 <!-- XML Schema for DEGENERATION_LIST -->

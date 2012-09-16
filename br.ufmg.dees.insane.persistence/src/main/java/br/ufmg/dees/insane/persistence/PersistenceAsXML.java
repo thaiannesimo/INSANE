@@ -110,6 +110,7 @@ import br.ufmg.dees.insane.materialMedia.material.BondMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Concrete;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.material.DeVreeMaterial;
+import br.ufmg.dees.insane.materialMedia.material.DoerrBondLaw;
 import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.EligehausenBondLaw;
 import br.ufmg.dees.insane.materialMedia.material.ExponentialDamage;
@@ -2959,6 +2960,12 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 				.equals("LinearBondLaw")) {
 			bl = new LinearBondLaw();
 		}
+		if (xmlElement.getAttributeValue(new QName(null, "class")).trim()
+				.equals("DoerrBondLaw")) {
+			bl = new DoerrBondLaw();
+		}
+		
+		 
 		return bl;
 	}
 
@@ -3057,6 +3064,44 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 			if (!(internalXMLElement == null)) {
 				text = internalXMLElement.getText().trim();
 				((LinearBondLaw) bl).setE(Double.parseDouble(text));
+			}
+		}
+		if (bl instanceof DoerrBondLaw) {
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "BOND_ALPHA1"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((DoerrBondLaw) bl).setAlfa1(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "BOND_ALPHA2"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((DoerrBondLaw) bl).setAlfa2(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "BOND_ALPHA3"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((DoerrBondLaw) bl).setAlfa3(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "BOND_ALPHA4"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((DoerrBondLaw) bl).setAlfa4(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "fct"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((DoerrBondLaw) bl).setFct(Double.parseDouble(text));
+			}
+			internalXMLElement = dmlXMLElement.getFirstChildWithName(new QName(
+					ns, "sf"));
+			if (!(internalXMLElement == null)) {
+				text = internalXMLElement.getText().trim();
+				((DoerrBondLaw) bl).setSf(Double.parseDouble(text));
 			}
 		}
 	}
@@ -6638,6 +6683,44 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 			elmBondPar.addChild(fac.createOMText(String
 					.valueOf(((LinearBondLaw) bondLaw).getE())));
 			elmDLV.addChild(elmBondPar);
+		}
+		if (bondLaw instanceof DoerrBondLaw) {
+			OMElement elmBondPar = fac.createOMElement("BOND_ALPHA1",
+					"http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((DoerrBondLaw) bondLaw).getAlfa1())));
+			elmDLV.addChild(elmBondPar);
+
+			elmBondPar = fac.createOMElement("BOND_ALPHA2",
+					"http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((DoerrBondLaw) bondLaw).getAlfa2())));
+			elmDLV.addChild(elmBondPar);
+
+			elmBondPar = fac.createOMElement("BOND_ALPHA3",
+					"http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((DoerrBondLaw) bondLaw).getAlfa3())));
+			elmDLV.addChild(elmBondPar);
+
+			elmBondPar = fac.createOMElement("BOND_ALPHA4",
+					"http://www.dees.ufmg.br", null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((DoerrBondLaw) bondLaw).getAlfa4())));
+			elmDLV.addChild(elmBondPar);
+
+			elmBondPar = fac.createOMElement("fct", "http://www.dees.ufmg.br",
+					null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((DoerrBondLaw) bondLaw).getFct())));
+			elmDLV.addChild(elmBondPar);
+
+			elmBondPar = fac.createOMElement("sf", "http://www.dees.ufmg.br",
+					null);
+			elmBondPar.addChild(fac.createOMText(String
+					.valueOf(((DoerrBondLaw) bondLaw).getSf())));
+			elmDLV.addChild(elmBondPar);
+
 		}
 
 		elmTagBondLaw.addChild(elmDLV);

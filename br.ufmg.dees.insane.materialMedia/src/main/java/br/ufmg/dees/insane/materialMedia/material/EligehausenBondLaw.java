@@ -40,17 +40,17 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	// escorregamento em m
+	
 	private double s1 = 0.001;
-	// escorregamento em m
+	
 	private double s2 = 0.003;
-	// escorregamento em m
+	
 	private double s3 = 0.011;
-	// par�metro adimensional
+	
 	private double alfa = 0.4;
-	// m�xima tens�o de aderencia em kN/m�
+	
 	private double tmax = 13500;
-	// m�xima tens�o residual em kN/m�
+	
 	private double tf = 5000;
 	private String label = "";
 
