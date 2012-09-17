@@ -3194,7 +3194,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 									if (!(dgMPElement == null) && (dgMPElement.getLocalName().trim().equals("MicroplaneDegenerationPoint"))) {
 										int numMicroplane = Integer.parseInt(dgMPElement.getAttributeValue(new QName(null, "numMicroplanes")).trim());
 										boolean symmetric = Boolean.parseBoolean(dgMPElement.getAttributeValue(new QName(null, "symmetric")).trim());
-//										String label = dgMPElement.getAttributeValue(new QName(null, "label")).trim();
+										String label = dgMPElement.getAttributeValue(new QName(null, "label")).trim();
 										
 										xmlElement = dgMPElement.getFirstChildWithName(new QName(ns, "radius"));
 										double radius = 0.0;
@@ -3223,7 +3223,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 										if (!(xmlElement == null)) {
 											microplaneConstitutiveModel = xmlElement.getText().trim();
 										}
-//										((UnifiedMicroplaneDegeneration) dg).setLabel(label);
+										((UnifiedMicroplaneDegeneration) dg).setLabel(label);
 										((UnifiedMicroplaneDegeneration) dg).setNumMaxMicroplanes(numMicroplane);
 										((UnifiedMicroplaneDegeneration) dg).setSymmetric(symmetric);
 										((UnifiedMicroplaneDegeneration) dg).setMaterial(model.getMaterial(microplaneMaterial));

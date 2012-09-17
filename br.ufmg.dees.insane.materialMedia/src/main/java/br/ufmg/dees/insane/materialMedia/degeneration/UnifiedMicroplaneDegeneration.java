@@ -246,12 +246,16 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 	public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
 		Tensor strainTensor = ((Tensor) mp.getConstitutiveVariables(MicroplaneConstitutiveModelFilter.STRAIN_TENSOR));
-		IMatrix aux = (IMatrix) mp.getContinuousPointModel().reduceToMatrix(strainTensor);
+//		IMatrix aux = (IMatrix) mp.getContinuousPointModel().reduceToMatrix(strainTensor);
+//		strainVector.setElement(0, aux.getElement(1, 1));
+//		strainVector.setElement(1, aux.getElement(1, 2));
+//		strainVector.setElement(2, aux.getElement(1, 3));
+//		strainVector.setElement(3, aux.getElement(2, 3));
 		IVector strainVector = new IVector(4);
-		strainVector.setElement(0, aux.getElement(1, 1));
-		strainVector.setElement(1, aux.getElement(1, 2));
-		strainVector.setElement(2, aux.getElement(1, 3));
-		strainVector.setElement(3, aux.getElement(2, 3));
+		strainVector.setElement(0, ((MicroplanePoint) mp.getContinuousPointModel()).toMatrix(strainTensor).getElement(1, 1));
+		strainVector.setElement(1, ((MicroplanePoint) mp.getContinuousPointModel()).toMatrix(strainTensor).getElement(1, 2));
+		strainVector.setElement(2, ((MicroplanePoint) mp.getContinuousPointModel()).toMatrix(strainTensor).getElement(1, 3));
+		strainVector.setElement(3, ((MicroplanePoint) mp.getContinuousPointModel()).toMatrix(strainTensor).getElement(2, 3));
 		return strainVector;
 //		IMatrix aux = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(dgintvar, mp.getMaterial().getPt());
 //		Tensor strainTensor = ((MicroplanePoint) mp.getContinuousPointModel()).toTensor(aux);

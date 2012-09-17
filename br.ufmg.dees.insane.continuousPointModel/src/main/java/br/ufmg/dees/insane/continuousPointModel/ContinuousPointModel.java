@@ -136,8 +136,9 @@ public abstract class ContinuousPointModel {
 	public abstract IMatrix getInternalVariablesTensor(IVector a, IMatrix b);
 
 	/**
-	 * @param a the internal variable vector.
-	 * @return the active internal variable tensor.
+	 * This method active the InternalVariablesVector.
+	 * @param a The internal variable vector.
+	 * @return The active internal variable tensor.
 	 */
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
 		throw new UnsupportedOperationException("Operation not supported");
