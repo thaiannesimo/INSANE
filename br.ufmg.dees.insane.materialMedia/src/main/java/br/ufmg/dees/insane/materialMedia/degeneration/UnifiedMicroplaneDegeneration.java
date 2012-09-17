@@ -268,8 +268,8 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		Representation repr = this.getRepresentation();
 		repr.setConstitutiveVariables(new HashMap<Object, Object>(2));
 		repr.setPreviousVariables(new HashMap<Object, Object>(2));
-//		repr.getConstitutiveVariables().put(Degeneration.IVAR, new IVector(repr.getAnalysisModel().getNumberOfInternalVariables()));
-//		repr.getConstitutiveVariables().put(Degeneration.DIVAR, new IVector(repr.getAnalysisModel().getNumberOfDualInternalVariables()));
+		repr.getConstitutiveVariables().put(Degeneration.IVAR, new IVector(repr.getAnalysisModel().getNumberOfInternalVariables()));
+		repr.getConstitutiveVariables().put(Degeneration.DIVAR, new IVector(repr.getAnalysisModel().getNumberOfDualInternalVariables()));
 		ListIterator<MaterialPoint> materialPointList = this.getMaterialPoints().listIterator();
 		while (materialPointList.hasNext()) {
 			MaterialPoint mp = materialPointList.next();
@@ -279,8 +279,8 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 
 	/** {@inheritDoc} */
 	public void update() {
-		Representation repr = this.getRepresentation();
-		repr.update();
+//		Representation repr = this.getRepresentation();
+//		repr.update();
 		ListIterator<MaterialPoint> materialPointList = this.getMaterialPoints().listIterator();
 		while (materialPointList.hasNext()) {
 			MaterialPoint mp = materialPointList.next();
