@@ -584,7 +584,7 @@ public class IVector implements Serializable, Cloneable {
 	}
 	
 	/**
-	 * This method evaluates the cross product of two given vectors and store in the current vector.
+	 * Evaluates the cross product of two given vectors and store in the current vector.
 	 * ONLY	FOR VECTORS WITH 3 ELEMENTS. 
 	 * @param v1 the first given vector
 	 * @param v2 the second given vector
@@ -598,6 +598,49 @@ public class IVector implements Serializable, Cloneable {
 		this.setElement(0,  v1.getElement(1) * v2.getElement(2) - v1.getElement(2) * v2.getElement(1));
 		this.setElement(1, -v1.getElement(0) * v2.getElement(2) + v1.getElement(2) * v2.getElement(0));
 		this.setElement(2,  v1.getElement(0) * v2.getElement(1) - v1.getElement(1) * v2.getElement(0));
+		
+	}
+	
+	/**
+	 * Evaluates the cross product of two vectors and returns a new vector without changing the vectors used for calculation.
+	 * Attention: ONLY FOR VECTORS WITH 3 ELEMENTS. 
+	 * @param v2 the second given vector.
+	 * @return The cross product in a new vector (new toReturn = this x v2).
+	 */
+	public IVector cross(IVector v2) {
+
+		assert (this.getSize() == 3);
+		assert (v2.getSize() == 3);
+		
+		IVector toReturn = new IVector(3);
+
+		toReturn.setElement(0,  this.getElement(1) * v2.getElement(2) - this.getElement(2) * v2.getElement(1));
+		toReturn.setElement(1, -this.getElement(0) * v2.getElement(2) + this.getElement(2) * v2.getElement(0));
+		toReturn.setElement(2,  this.getElement(0) * v2.getElement(1) - this.getElement(1) * v2.getElement(0));
+		
+		return toReturn;
+		
+	}
+	
+	/**
+	 * This method evaluates the dyadic product of two vectors and returns a new matrix without changing the vectors used for calculation.
+	 * @param v2 the second given vector.
+	 * @return The dyadic product in a new matrix (new toReturn = this (x) v2).
+	 */
+	public IMatrix dyadic(IVector v2) {
+
+		assert (this.getSize() == v2.getSize());
+		
+		IMatrix toReturn = new IMatrix(this.getSize(), this.getSize());
+		
+		
+		for (int i = 0; i < this.getSize(); i++) {
+			for (int j = 0; j < this.getSize(); j++) {
+				toReturn.setElement(i, j, this.getElement(i) * v2.getElement(j));
+			}			
+		}
+		
+		return toReturn;
 		
 	}
 	
@@ -730,23 +773,23 @@ public class IVector implements Serializable, Cloneable {
 	}
 	
 	/**
-	 * Sets the value of this vector to the vector difference of itself and vector (this = this - vector).
-	 * @param vector the other vector
-	 * @return A new vector v such as v = this - given vector.
+	 * Evaluates the difference of two vectors and returns a new vector without changing the vectors used for calculation.
+	 * @param v2 the second given vector.
+	 * @return The difference in a new vector (new toReturn = this - v2).
 	 */
-	public final IVector sub2(IVector vector) {
+	public final IVector sub2(IVector v2) {	
 		
-		IVector v = new IVector(this.getSize());
-		
-		if (this.size != vector.getSize()) {
+		if (this.size != v2.getSize()) {
 			throw (new MismatchedSizeException());
 		}
+		
+		IVector toReturn = new IVector(this.getSize());
 
 		for (int i = 0; i < this.size; i++) {
-			v.setElement(i, this.vector[i] - vector.getElement(i));
+			toReturn.setElement(i, this.vector[i] - v2.getElement(i));
 		}
 		
-		return v;
+		return toReturn;
 		
 	}
 

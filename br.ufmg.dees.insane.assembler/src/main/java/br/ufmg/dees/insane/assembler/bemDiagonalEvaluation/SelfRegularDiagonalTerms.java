@@ -44,6 +44,8 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 	/** {@inheritDoc} */
 	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
+		bemElement.getFirstBIEAdditionalCoefficients(ccp, coefficients);
+		
 		IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);
 		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 		ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
@@ -71,7 +73,9 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 	}
 
 	/** {@inheritDoc} */
-	public void contributionForInternalDisplacementsSelfRegular(IVector vInternalDisplacements, BemNode ccp, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
+	public void contributionForInternalDisplacementsSelfRegular(IVector vInternalDisplacements, BemNode ccp, BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
+		
+		bemElement.getFirstBIEAdditionalCoefficients(ccp, coefficients);
 
 		IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);
 		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
@@ -98,6 +102,8 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 	public void contributionForDiagonalTermsImplicit(IMatrix mAdisp, IMatrix mBdisp, IMatrix mAidisp, IMatrix mBidisp,
 			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
 			ArrayList<BemElement> nbnElements, int nElements) {
+		
+		bemElement.getFirstBIEAdditionalCoefficients(ccp, coefficients);
 		
 		IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);
 		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();

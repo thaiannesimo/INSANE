@@ -42,7 +42,7 @@ public class IndirectCPVDiagonalTerms extends DiagonalTerms {
 
 	/** {@inheritDoc} */
 	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
-
+		
 		for (int en = 0; en < bemElement.getIncidence().size(); en++) {
 
 			if (!bemElement.getIncidence().get(en).getNode().equals(ccp)) {
@@ -78,9 +78,7 @@ public class IndirectCPVDiagonalTerms extends DiagonalTerms {
 	public void contributionForDiagonalTermsImplicit(IMatrix mAdisp, IMatrix mBdisp, IMatrix mAidisp, IMatrix mBidisp,
 			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
 			ArrayList<BemElement> nbnElements, int nElements) {
-		if (!ccp.isInternal()) {	
-			contributionForBoundaryDiagonalTerms(mAdisp, mBdisp, ccp, bemElement, coefficients, nbnElements);
-		}
+		if (!ccp.isInternal()) { contributionForBoundaryDiagonalTerms(mAdisp, mBdisp, ccp, bemElement, coefficients, nbnElements); }
 	}
 
 }

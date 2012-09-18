@@ -51,22 +51,6 @@ public abstract class DiagonalTerms {
 			ArrayList<BemElement> nbnElements) {		
 	}
 	
-	/** Adds the contribution of the self-regular terms for the internal displacements evaluation.
-	 * @param vInternalDisplacements temp
-	 * @param ccp temp
-	 * @param nearestBoundaryNode temp
-	 * @param coefficients temp.*/
-	public void contributionForInternalDisplacementsSelfRegular(IVector vInternalDisplacements, BemNode ccp,
-			BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {		
-	}
-
-	/** Adds the contribution of the self-regular free term for the internal displacements evaluation.
-	 * @param vInternalDisplacements temp
-	 * @param nearestBoundaryNode temp.*/
-	public void contributionForInternalDisplacementsSelfRegularFreeTerm(IVector vInternalDisplacements,
-			BemNode nearestBoundaryNode) {		
-	}
-	
 	/** Adds the contribution for the matrix diagonal.
 	 * @param mAdisp temp
 	 * @param mBdisp temp
@@ -99,7 +83,20 @@ public abstract class DiagonalTerms {
 	public void contributionForBoundaryDiagonalClassicalFreeTermImplicit(IMatrix mAdisp, IMatrix mBdisp, BemNode ccp, ArrayList<BemElement> nbnElements) {		
 	}
 	
-	//------------------------------------------------------------------------------------------------
+	/** Adds the contribution of the self-regular terms for the internal displacements evaluation.
+	 * @param vInternalDisplacements temp
+	 * @param ccp temp
+	 * @param nearestBoundaryNode temp
+	 * @param coefficients temp.*/
+	public void contributionForInternalDisplacementsSelfRegular(IVector vInternalDisplacements, BemNode ccp,
+			BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {		
+	}
 
-
+	/** Adds the contribution of the self-regular free term for the internal displacements evaluation.
+	 * @param vInternalDisplacements temp
+	 * @param nearestBoundaryNode temp.*/
+	public void contributionForInternalDisplacementsSelfRegularFreeTerm(IVector vInternalDisplacements,
+			BemNode nearestBoundaryNode) {		
+	}
+	
 }

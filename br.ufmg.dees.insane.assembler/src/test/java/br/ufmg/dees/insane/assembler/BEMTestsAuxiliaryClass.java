@@ -63,78 +63,87 @@ public class BEMTestsAuxiliaryClass {
 	public static final String SECONDBIE_STRAIN = "SECONDBIE_STRAIN";
 
 	/** Write and print the solution.
-	 * @param model A BemModel. */
-	public static void writeTestSolution(BemModel model) {
+	 * @param model A BemModel.
+	 * @param write write on file, true or false. */
+	public static void writeTestSolution(BemModel model, boolean write) {
 
-		String name = model.getLabel();
+		if (write) {
 
-		if (new File("D:\\", name + ".txt").exists()) {
-			new File("D:\\", name + ".txt").delete();
-		}
+			String name = model.getLabel();
 
-		File file = new File("D:\\", name + ".txt");		
-		FileWriter fstream;
-		try {
-			fstream = new FileWriter(file);
-
-			BufferedWriter out = new BufferedWriter(fstream);		
-
-			out.write(name + "\n");
-			out.newLine();
-			out.write("STATE_VARIABLE:");
-			out.newLine();
-
-			ListIterator<Node> list1 = model.getNodesList().listIterator();
-			while (list1.hasNext()) {
-				BemNode node = (BemNode) list1.next();
-				ArrayList<Double> array = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();			
-
-				out.write(node.getLabel() + ": \t");
-				for (int i = 0; i < array.size(); i++) {				
-					out.write(array.get(i).toString());
-					out.write("\t");
-				}
-				out.newLine();
-
+			if (new File("D:\\", name + ".txt").exists()) {
+				new File("D:\\", name + ".txt").delete();
 			}
 
-			out.write("\n" + Degeneration.DIVAR + ":\n");
-			ListIterator<Node> list4 = model.getNodesList().listIterator();
-			while (list4.hasNext()) {
-				BemNode node = (BemNode) list4.next();			
-				IVector nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.DIVAR);
+			File file = new File("D:\\", name + ".txt");		
+			FileWriter fstream;
+			try {
+				fstream = new FileWriter(file);
 
-				out.write(node.getLabel() + ": \t");
-				for (int i = 0; i < nodalDualInternalVariables.getSize(); i++) {
-					Double d = nodalDualInternalVariables.getElement(i);
-					out.write(d.toString());
-					out.write("\t");
-				}
+				BufferedWriter out = new BufferedWriter(fstream);	
+
+				out.write(name);
+
+				out.write(printCoordinates(model, write));
+
+				out.write(printElementsNodesNumbers(model, write));
+
+				out.newLine();
+				out.write("STATE_VARIABLE:");
 				out.newLine();
 
-			}
+				ListIterator<Node> list1 = model.getNodesList().listIterator();
+				while (list1.hasNext()) {
+					BemNode node = (BemNode) list1.next();
+					ArrayList<Double> array = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();			
 
-			out.write("\n" + Degeneration.IVAR + ":\n");
-			ListIterator<Node> list5 = model.getNodesList().listIterator();
-			while (list5.hasNext()) {
-				BemNode node = (BemNode) list5.next();			
-				IVector nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.IVAR);
+					out.write(node.getLabel() + ": \t");
+					for (int i = 0; i < array.size(); i++) {				
+						out.write(array.get(i).toString());
+						out.write("\t");
+					}
+					out.newLine();
 
-				out.write(node.getLabel() + ": \t");
-				for (int i = 0; i < nodalDualInternalVariables.getSize(); i++) {
-					Double d = nodalDualInternalVariables.getElement(i);
-					out.write(d.toString());
-					out.write("\t");
 				}
-				out.newLine();
 
+				out.write("\n" + Degeneration.DIVAR + ":\n");
+				ListIterator<Node> list4 = model.getNodesList().listIterator();
+				while (list4.hasNext()) {
+					BemNode node = (BemNode) list4.next();			
+					IVector nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.DIVAR);
+
+					out.write(node.getLabel() + ": \t");
+					for (int i = 0; i < nodalDualInternalVariables.getSize(); i++) {
+						Double d = nodalDualInternalVariables.getElement(i);
+						out.write(d.toString());
+						out.write("\t");
+					}
+					out.newLine();
+
+				}
+
+				out.write("\n" + Degeneration.IVAR + ":\n");
+				ListIterator<Node> list5 = model.getNodesList().listIterator();
+				while (list5.hasNext()) {
+					BemNode node = (BemNode) list5.next();			
+					IVector nodalDualInternalVariables = (IVector) node.getDgn().getRepresentation().getPreviousVariables(Degeneration.IVAR);
+
+					out.write(node.getLabel() + ": \t");
+					for (int i = 0; i < nodalDualInternalVariables.getSize(); i++) {
+						Double d = nodalDualInternalVariables.getElement(i);
+						out.write(d.toString());
+						out.write("\t");
+					}
+					out.newLine();
+
+				}
+
+
+				out.close();
+
+			} catch (IOException e) {
+				throw new UnsupportedOperationException("Exception.");
 			}
-
-
-			out.close();
-
-		} catch (IOException e) {
-			throw new UnsupportedOperationException("Exception.");
 		}
 
 	}
@@ -154,13 +163,7 @@ public class BEMTestsAuxiliaryClass {
 			System.out.println("Printing results...");
 			System.out.println("-------------------");
 
-			System.out.print("\n\nCOORDINATES: ");
-			ListIterator<Node> list0 = model.getNodesList().listIterator();
-			while (list0.hasNext()) {
-				BemNode node = (BemNode) list0.next();
-				System.out.print("\n" + node.getLabel() + ": ");
-				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) { System.out.print(exp.format(node.getCoords()[i]) + " "); }
-			}
+			printCoordinates(model, print);
 
 			System.out.print("\n\nDISPLACEMENTS: ");
 			ListIterator<Node> list1 = model.getNodesList().listIterator();
@@ -204,7 +207,90 @@ public class BEMTestsAuxiliaryClass {
 			}
 
 		}
-	}	
+	}
+
+	/** Print Coordinates.
+	 * @param model A BemModel.
+	 * @param print display on console, true or false.
+	 * @return A string to be printed. */
+	public static String printCoordinates(BemModel model, boolean print) {
+		String s = "";
+		if (print) {
+			s += "\n\nCOORDINATES AND RESTRAINS: ";
+			ListIterator<Node> list0 = model.getNodesList().listIterator();
+			while (list0.hasNext()) {
+				BemNode node = (BemNode) list0.next();
+				s += "\n" + node.getLabel() + ":\t";
+				for (int i = 0; i < node.getCoords().length; i++) {
+					s += node.getCoords()[i] + "\t";
+				}
+				if (!node.isInternal()){
+					for (int i = 0; i < node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().size(); i++) {
+						s += node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i) + "\t";
+					}
+				} else {s += "(internal)";}
+			}
+		}
+		return s;
+	}
+
+	/** Print Elements Nodes Numbers.
+	 * @param model A BemModel.
+	 * @param print display on console, true or false..
+	 * @return A string to be printed. */
+	public static String printElementsNodesNumbers(BemModel model, boolean print) {
+		String s = "";
+		if (print) {
+			s += "\n\nELEMENT NODES AND TRACTIONS:";
+			ListIterator<Element> list = model.getElementsList().listIterator();
+			while (list.hasNext()) {
+				BemElement element = (BemElement) list.next();
+				s += "\n" + element.getLabel() + ": ";
+				for (int i = 0; i < element.getIncidence().size(); i++) {	
+					s += element.getIncidence().get(i).getNode().getLabel() + " ";
+				}
+				if (!element.isInternal()) {
+					for (int i = 0; i < element.getIncidence().size(); i++) {			
+						ArrayList<Double> array = element.getIncidence().get(i).getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue();
+						s += "\n" + element.getLabel() + " - " + element.getIncidence().get(i).getNode().getLabel() + ":\t";
+						for (int j = 0; j < element.getIncidence().get(i).getNode().getNumberOfDegreesOfFreedom(); j++) { s += array.get(j) + "\t"; }						
+					}			
+				} else {s += "(internal)";}
+			}			
+		}
+		return s;
+	}
+
+	/** Print Displacements.
+	 * @param model A BemModel.
+	 * @param print display on console, true or false.
+	 * @return A string to be printed. */
+	public static String printDisplacements(BemModel model, boolean print) {
+		String s = "";
+		if (print) {			
+			s += "\n\nDISPLACEMENTS: ";
+			ListIterator<Node> list1 = model.getNodesList().listIterator();
+			while (list1.hasNext()) { s += printDisplacements(list1.next(), print); }
+			System.out.println();
+			System.out.println();
+		}
+		return s;
+	}
+
+	/** Print Displacements.
+	 * @param node A BemNode.
+	 * @param print display on console, true or false.
+	 * @return A string to be printed. */
+	public static String printDisplacements(Node node, boolean print) {
+		String s = "";
+		if (print) {
+			DecimalFormat exp = new DecimalFormat("0.0000000E00");
+			ArrayList<Double> array = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue();			
+			s += "\n" + node.getLabel() + ": ";
+			for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) { s += exp.format(array.get(i)) + " "; }
+		}
+		return s;
+	}
 
 	/** Compares multiple solutions for multiple sets.
 	 * @param model temp.

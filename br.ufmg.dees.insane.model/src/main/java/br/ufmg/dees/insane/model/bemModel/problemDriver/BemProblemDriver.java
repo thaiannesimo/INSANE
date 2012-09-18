@@ -76,7 +76,7 @@ public abstract class BemProblemDriver extends ProblemDriver {
 
 	private FundamentalSolution fundamentalSolution;
 	private BemIntegrationCriteria integrationCriteria;
-
+	
 	/** @param firstBIE An int which defines the first BIE to be used. */
 	public void setFirstBIE(int firstBIE) {
 
@@ -174,7 +174,40 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	 * @param cp The current collocation node.
 	 * @param be The boundary element to be integrated.
 	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public abstract void getFirstBIEBoundaryCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients);
+	public void getFirstBIEBoundaryCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
+		
+		FundamentalSolution fs = getFundamentalSolution();
+		boolean singular = be.containNode(cp);
+
+		if (singular) {			
+
+			this.getFirstBIESecondKernelSingularCoefficients(be, cp, coefficients);
+			coefficients.put(BemElement.FIRST_BIE_FIRST_KERNEL, be.getIntWeaklySingular().integrate(this.getFirstBieFirstFundSol(), be, cp, fs));			
+			
+		} else {			
+			
+			int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);			
+			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+			integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+			integrations.put(BemElement.FIRST_BIE_FIRST_KERNEL, new int[] {this.getFirstBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});			
+			BemRegularIntegrator.integrate(coefficients, integrations, be, cp, io0, fs);
+			
+		}
+		
+	}
+	
+	/** Evaluates the first BIE strongly singular integral coefficients needed for the each formulation adding
+	 * them to the given boundary element coefficients map (IndirectCPV, DirectCPV, SelfRegular)
+	 * @param cp The current collocation node.
+	 * @param be The boundary element to be integrated.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */	
+	public abstract void getFirstBIESecondKernelSingularCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients);
+	
+	/** Evaluates the first BIE additional coefficients adding them to the given boundary element coefficients map.
+	 * @param cp The current collocation node.
+	 * @param be The boundary element to be integrated.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public abstract void getFirstBIEAdditionalCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients);
 	
 	/** Manages the different types of integration needed and returns a map with the matrices
 	 * of the given boundary element for the second BIE coefficients with the collocation point at cp.

@@ -42,7 +42,6 @@ import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.DirectCPVBem;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.IndirectCPVBem;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -495,7 +494,7 @@ public class BemAssembler implements Assembler {
 					}
 				}
 
-				diagonalTerms.contributionForInternalDisplacementsSelfRegular(vInternalDisplacements, ccp, nearestBoundaryNode, coefficients);				
+				diagonalTerms.contributionForInternalDisplacementsSelfRegular(vInternalDisplacements, ccp, element, nearestBoundaryNode, coefficients);				
 
 			} else {
 
@@ -573,7 +572,7 @@ public class BemAssembler implements Assembler {
 
 		//endTime = System.currentTimeMillis();
 		//seconds = (endTime - startTime) / 1000F;
-		//System.out.println(variable + " evaluated in " + Float.toString(seconds) + " seconds.\n");
+		//System.out.println("SecondBIE evaluated in " + Float.toString(seconds) + " seconds.\n");
 
 		return globalVector;
 
@@ -780,21 +779,22 @@ public class BemAssembler implements Assembler {
 		}
 
 		if (ccp.getDgn().getRepresentation().getPreviousVariables().containsKey("INITIALFIELD")) {
-		IMatrix mFreeTerm = ((BemProblemDriver) bemModel.getProblemDriver()).getFundamentalSolution().getSecondBIEFreeTerm(((BemProblemDriver) bemModel.getProblemDriver()).getSecondBIEFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
-		double aux = 0.0;
-		if (ccp.isInternal()) { aux = 1.0; } else { aux = 0.5; }
-		for (int i = 0; i < iDIV; i++) {
-			for (int k = 0; k < iDIV; k++) {
-				double ds = ((IVector) ccp.getDgn().getRepresentation().getPreviousVariables("INITIALFIELD")).getElement(k);					
-				double dFijkl = aux * mFreeTerm.getElement(i, k);
-				classic.addElement(i, ds * dFijkl);
+			IMatrix mFreeTerm = ((BemProblemDriver) bemModel.getProblemDriver()).getFundamentalSolution().getSecondBIEFreeTerm(((BemProblemDriver) bemModel.getProblemDriver()).getSecondBIEFreeTerm(), ccp.getDgn().getMaterial().getMaterialValues());
+			double aux = 0.0;
+			if (ccp.isInternal()) { aux = 1.0; } else { aux = 0.5; }
+			for (int i = 0; i < iDIV; i++) {
+				for (int k = 0; k < iDIV; k++) {
+					double ds = ((IVector) ccp.getDgn().getRepresentation().getPreviousVariables("INITIALFIELD")).getElement(k);					
+					double dFijkl = aux * mFreeTerm.getElement(i, k);
+					classic.addElement(i, ds * dFijkl);
+				}
 			}
 		}
-		}
 
-		nodalValue.add(recovered);
+
 		nodalValue.add(classic);			
 		nodalValue.add(selfreg);
+		nodalValue.add(recovered);
 
 		return nodalValue;
 
@@ -1344,24 +1344,26 @@ public class BemAssembler implements Assembler {
 		ListIterator<Node> nodeslist = bemModel.getNodesList().listIterator();
 		while (nodeslist.hasNext()) {
 
-			// ccp = current collocation point
+			// (* 'ccp' = current collocation point. *)		
 			BemNode ccp = (BemNode) nodeslist.next();
 
-
-			// allocating displacement BIE coefficients
 			if (!ccp.isInternal()) {
 
 				//long startTimeCP;
 				//long endTimeCP;
 				//float secondsCP;
 				//startTimeCP = System.currentTimeMillis();
-
-				ArrayList<BemElement> nbnElements = this.getBoundaryNodeElements(ccp);
+				
 				int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 				ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
+				
+				// (* 'nbnElements' = a list with all the boundary elements which share nbn. *)
+				ArrayList<BemElement> nbnElements = this.getBoundaryNodeElements(ccp);
 
+				// (* Allocating first integral equation Cij free-term coefficients. *).				
 				diagonalTerms.contributionForBoundaryDiagonalClassicalFreeTerm(mCuu, mCup, ccp, nbnElements);
-
+				
+				// (* Loop over elements. Boundary and internal elements, cells. *).
 				ListIterator<Element> elementslist = bemModel.getElementsList().listIterator();
 				while (elementslist.hasNext()) {				
 
@@ -1370,51 +1372,43 @@ public class BemAssembler implements Assembler {
 					if (!element.isInternal()) {
 
 						// (* Elements *)
-
-						int elementNodes = element.getIncidence().size();
-						int iDoFPerElemNode = element.getNode(0).getNumberOfDegreesOfFreedom();
-
+						// (* Evaluating the boundary coefficients of the first integral equation. *)
 						HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 						element.getFirstBIEBoundaryCoefficients(ccp, coefficients);
 						IMatrix mUij = coefficients.get(BemElement.FIRST_BIE_FIRST_KERNEL);
 						IMatrix mTij = coefficients.get(BemElement.FIRST_BIE_SECOND_KERNEL);
 
-						for (int i = 0; i < elementNodes; i++) {
+						for (int alpha = 0; alpha < element.getIncidence().size(); alpha++) {
 
-							// cen = current element node
-							ElementNode cen = element.getIncidence().get(i);
+							// (* 'cen' = current element node. *)
+							ElementNode cen = element.getIncidence().get(alpha);
 							int cenDoF = cen.getNumberOfDegreesOfFreedom();
 							ArrayList<Integer> cenEquations = cen.getNodeValues(Node.EQUATIONS).getIntPointValue();
 							ArrayList<Integer> cenExpEquations = cen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
 
-							for (int j = 0; j < cenDoF; j++) {
+							for (int k = 0; k < ccpDoF; k++) {
+								for (int r = 0; r < cenDoF; r++) {
 
-								for (int k = 0; k < ccpDoF; k++) {
-
-									// -------------------------------------------------------------
-									// checking node i if it is restrained in the j direction.
-									// -------------------------------------------------------------
-									if (cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
-										// >> DISPLACEMENT PRESCRIBED
-										double coefficient = mTij.getElement(k, iDoFPerElemNode * i + j);
-										mCup.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(j) - 1, coefficient);
+									// ----------------------------------------------------------------------------------------------
+									// (* Checking if the element node "alpha"'s node is restrained in the "r" DOF direction. *)
+									// ----------------------------------------------------------------------------------------------
+									if (cen.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
+										// >> (* DISPLACEMENT PRESCRIBED. *)
+										mCup.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1, mTij.getElement(k, cenDoF * alpha + r));
 									} else {
-										// >> DISPLACEMENT NOT PRESCRIBED
-										double coefficient = mTij.getElement(k, iDoFPerElemNode * i + j);
-										mCuu.addElement(ccpEquations.get(k) - 1, cenEquations.get(j) - 1, coefficient);
+										// >> (* DISPLACEMENT NOT PRESCRIBED. *)
+										mCuu.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1, mTij.getElement(k, cenDoF * alpha + r));
 									}
 
-									// -------------------------------------------------------------------------------
-									// checking element node if it has tractions prescribed in direction j.
-									// -------------------------------------------------------------------------------
-									if (cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
-										// >> TRACTION PRESCRIBED						
-										double coefficient = mUij.getElement(k, iDoFPerElemNode * i + j);
-										mCup.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(j) - 1, -coefficient);
+									// --------------------------------------------------------------------------------------------------
+									// (* Checking if the element node "alpha" has tractions prescribed in the "r" DOF direction. *)
+									// --------------------------------------------------------------------------------------------------
+									if (cen.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(r)) {
+										// >> (* TRACTION PRESCRIBED. *)
+										mCup.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(r) - 1, -mUij.getElement(k, cenDoF * alpha + r));
 									} else {
-										// >> TRACTION NOT PRESCRIBED					
-										double coefficient = mUij.getElement(k, iDoFPerElemNode * i + j);
-										mCuu.addElement(ccpEquations.get(k) - 1, cenEquations.get(j) - 1, -coefficient);
+										// >> (* TRACTION NOT PRESCRIBED. *)
+										mCuu.addElement(ccpEquations.get(k) - 1, cenEquations.get(r) - 1, -mUij.getElement(k, cenDoF * alpha + r));
 									}
 								}
 							}
@@ -1425,31 +1419,25 @@ public class BemAssembler implements Assembler {
 					} else {
 
 						// (* Cells *)
-
-						int cellNodes = element.getIncidence().size();
-						int iDIV = element.getAnalysisModel().getNumberOfDualInternalVariables();
-
+						// (* Evaluating the domain coefficients of the first integral equation. *)
 						HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 						element.getFirstBIEDomainCoefficients(ccp, coefficients);
 						IMatrix mEijk = coefficients.get(BemElement.FIRST_BIE_THIRD_KERNEL);
 
-						for (int i = 0; i < cellNodes; i++) {
+						int iDIV = element.getAnalysisModel().getNumberOfDualInternalVariables();
 
-							// ccn = current cell node
+						for (int i = 0; i < element.getIncidence().size(); i++) {
+
+							// (* 'ccn' = current cell node *)
 							ElementNode ccn = element.getIncidence().get(i);
 							ArrayList<Integer> ccnExpEquations = ccn.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
 
+							// (* Allocating first integral equation domain coefficients. *)
+							
 							for (int j = 0; j < iDIV; j++) {
 								for (int k = 0; k < ccpDoF; k++) {
-
-									int tempRow = k;
-									int tempColumn = iDIV * i + j;
-									double coefficient = mEijk.getElement(tempRow, tempColumn);
-
-									tempRow = ccpEquations.get(k) - 1;
-									tempColumn = ccnExpEquations.get(j) - 1;
-									mCup.addElement(tempRow, tempColumn, -coefficient);
-
+									double coefficient = mEijk.getElement(k, iDIV * i + j);
+									mCup.addElement(ccpEquations.get(k) - 1, ccnExpEquations.get(j) - 1, -coefficient);
 								}
 							}
 						}				
@@ -1472,14 +1460,14 @@ public class BemAssembler implements Assembler {
 	/** {@inheritDoc}. */
 	public void init() {
 
-		if (bemModel.getProblemDriver() instanceof SelfRegularBem) { diagonalTerms = new SelfRegularDiagonalTerms(); }
-		if (bemModel.getProblemDriver() instanceof DirectCPVBem) { diagonalTerms = new DirectCPVDiagonalTerms(); }
+		if (bemModel.getProblemDriver() instanceof BemProblemDriver) { diagonalTerms = new DirectCPVDiagonalTerms(); }
+		if (bemModel.getProblemDriver() instanceof SelfRegularBem) { diagonalTerms = new SelfRegularDiagonalTerms(); }		
 		if (bemModel.getProblemDriver() instanceof IndirectCPVBem) { diagonalTerms = new IndirectCPVDiagonalTerms(); }
 
-		bemModel.init();		
+		bemModel.init();
 		numberEquations();
 		assembleMatrices();
-		
+
 	}
 
 	/** {@inheritDoc} */
@@ -1634,7 +1622,7 @@ public class BemAssembler implements Assembler {
 
 	/** {@inheritDoc}. */
 	public void update() throws Exception {		
-		this.bemModel.update();		
+		this.bemModel.update();
 	}
 
 	/** {@inheritDoc}. */

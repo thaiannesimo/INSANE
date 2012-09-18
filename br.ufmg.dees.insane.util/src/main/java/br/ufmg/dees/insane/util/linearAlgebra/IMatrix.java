@@ -31,7 +31,7 @@ import java.util.ArrayList;
 import java.util.Map;
 
 /**
- * A double precision, general, dynamically-resizable, two-dimensional matrix class. Row and column
+ * A double precision, general, dynamically re-sizable, two-dimensional matrix class. Row and column
  * numbering begins with zero. The representation is row major.
  * 
  * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Samuel Silva Penna, Felipe Felix, Alexandre Lopes
@@ -99,23 +99,23 @@ public class IMatrix implements Serializable, Cloneable {
 			}
 		}
 	}
-
+	
 	/**
-	 * Sets the value of this matrix to sum of itself and matrix m1.
-	 * @param m1 the other matrix.
-	 * @return the result matrix.
+	 * Evaluates the sum two matrices and returns a new matrix without changing the matrices used for calculation.
+	 * @param m2 the second given matrix.
+	 * @return The sum in a new matrix (new toReturn = this + m2).
 	 */
-	public final IMatrix add2(IMatrix m1) {
-		IMatrix res = new IMatrix(this.getNumRow(), this.getNumCol());
-		if (m1.getNumRow() != this.numRow || m1.getNumCol() != this.numCol) {
+	public final IMatrix add2(IMatrix m2) {
+		IMatrix toReturn = new IMatrix(this.getNumRow(), this.getNumCol());
+		if (m2.getNumRow() != this.numRow || m2.getNumCol() != this.numCol) {
 			throw (new MismatchedSizeException());
 		}
 		for (int i = 0; i < this.numRow; i++) {
 			for (int j = 0; j < this.numCol; j++) {
-				res.getMatrix()[i][j] += this.matrix[i][j] + m1.getElement(i, j);
+				toReturn.getMatrix()[i][j] += this.matrix[i][j] + m2.getElement(i, j);
 			}
 		}
-		return res;
+		return toReturn;
 	}
 
 	/**
@@ -358,6 +358,19 @@ public class IMatrix implements Serializable, Cloneable {
 		}
 		return a;
 	}
+	
+	/**
+	 * Places the values of the specified row into the vector parameter.
+	 * @param row the target column number
+	 * @return A vector with the row
+	 */
+	public final IVector getRowInVectorForm(int row) {
+		IVector a = new IVector(this.getNumCol());
+		for (int j = 0; j < numCol; j++) {
+			a.setElement(j, this.matrix[row][j]);
+		}
+		return a;
+	}
 
 	/**
 	 * Retrieves the value at the specified row and column of this matrix.
@@ -370,7 +383,7 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Returns the number of colmuns in this matrix.
+	 * Returns the number of columns in this matrix.
 	 * @return number of columns in this matrix
 	 */
 	public final int getNumCol() {
@@ -1490,10 +1503,10 @@ public class IMatrix implements Serializable, Cloneable {
 	}
 
 	/**
-	 * Returns the kronecker product between this matrix and the matrix b. The kronecker product
+	 * Returns the Kronecker product between this matrix and the matrix b. The Kronecker product
 	 * creates higher dimensional objects.
 	 * @param b The other matrix
-	 * @return The kronecker product.
+	 * @return The Kronecker product.
 	 */
 	public IMatrix kroneckerProduct(IMatrix b) {
 		int m = this.numRow * b.numRow;

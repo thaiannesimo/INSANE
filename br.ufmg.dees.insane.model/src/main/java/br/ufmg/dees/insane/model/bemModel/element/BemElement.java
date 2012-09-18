@@ -436,6 +436,13 @@ public class BemElement extends ParametricElement {
 		((BemProblemDriver) this.getProblemDriver()).getFirstBIEBoundaryCoefficients(this, cp, coefficients);
 	}
 	
+	/** Get the first BIE boundary additional coefficients of this element.
+	 * @param cp The current collocation node.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public void getFirstBIEAdditionalCoefficients(BemNode cp, HashMap<String, IMatrix> coefficients) {
+		((BemProblemDriver) this.getProblemDriver()).getFirstBIEAdditionalCoefficients(this, cp, coefficients);
+	}
+	
 	/** Get the first BIE domain coefficients of this element.
 	 * @param cp The current collocation node.
 	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */

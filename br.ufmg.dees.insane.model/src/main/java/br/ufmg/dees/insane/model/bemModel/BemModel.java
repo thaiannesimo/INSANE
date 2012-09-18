@@ -68,6 +68,11 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 public class BemModel extends Model implements java.io.Serializable {	
 
 	private static final long serialVersionUID = 1L;
+	
+	/** Simple constructor. */
+	public BemModel() {
+		this.setLabel("BemModel");
+	}
 
 	/** {@inheritDoc} */
 	public void init() {

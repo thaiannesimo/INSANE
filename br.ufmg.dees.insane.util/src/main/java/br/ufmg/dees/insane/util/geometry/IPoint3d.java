@@ -281,7 +281,7 @@ public class IPoint3d implements Serializable, Cloneable {
 
 		double dR = this.distance(p1);
 
-		if (dR > 0.001) {
+		if (dR > 0.0001) {
 			for (int i = 0; i < rDirectionCos.getSize(); i++) {
 				rDirectionCos.setElement(i, (1 / dR) * (p1.getCoords()[i] - this.getCoords()[i]));			
 			}

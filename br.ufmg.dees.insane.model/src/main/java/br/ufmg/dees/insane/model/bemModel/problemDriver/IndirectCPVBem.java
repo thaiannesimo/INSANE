@@ -28,9 +28,7 @@ package br.ufmg.dees.insane.model.bemModel.problemDriver;
 
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
-import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriteria;
 import br.ufmg.dees.insane.model.bemModel.integration.BemRegularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -47,35 +45,19 @@ public class IndirectCPVBem extends BemProblemDriver {
 	public String getLabel() {
 		return this.getClass().getSimpleName();
 	}
-
+	
 	/** {@inheritDoc} */
-	public void getFirstBIEBoundaryCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
-
-		FundamentalSolution fs = getFundamentalSolution();
-		boolean singular = be.containNode(cp);				
-
-		if (singular) {			
-			
-			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-			integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});			
-			BemRegularIntegrator.integrate(coefficients, integrations, be, cp, 12, fs);
-			cancelStronglySingularContribution(be, cp, coefficients, BemElement.FIRST_BIE_SECOND_KERNEL);
-			
-			coefficients.put(BemElement.FIRST_BIE_FIRST_KERNEL, be.getIntWeaklySingular().integrate(this.getFirstBieFirstFundSol(), be, cp, fs));
-			
-		} else {
-			
-			int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);
-			
-			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
-			integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
-			integrations.put(BemElement.FIRST_BIE_FIRST_KERNEL, new int[] {this.getFirstBieFirstFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
-			BemRegularIntegrator.integrate(coefficients, integrations, be, cp, io0, fs);
-			
-		}
-
+	public void getFirstBIESecondKernelSingularCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
+		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+		integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});			
+		BemRegularIntegrator.integrate(coefficients, integrations, be, cp, 12, getFundamentalSolution());
+		cancelStronglySingularContribution(be, cp, coefficients, BemElement.FIRST_BIE_SECOND_KERNEL);
 	}
-
+	
+	/** {@inheritDoc} */
+	public void getFirstBIEAdditionalCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
+	}
+	
 	/** Cancels the coefficients regularly integrated for the singular point (used when considering rigid body motion during the matrix system formulation). 
 	 * @param cp The current collocation node.
 	 * @param be The boundary element to be integrated.
@@ -88,7 +70,6 @@ public class IndirectCPVBem extends BemProblemDriver {
 				coefficients.get(key).setElement(j, cp.getNumberOfDegreesOfFreedom() * iNodeLocId + k, 0.0);						
 			}
 		}
-
 	}
 
 }

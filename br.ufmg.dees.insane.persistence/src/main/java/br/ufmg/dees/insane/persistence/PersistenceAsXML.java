@@ -150,6 +150,7 @@ import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.NonLocalFemModel;
@@ -8037,6 +8038,11 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 					}
 					String s = elm.getClass().getSuperclass().getSimpleName() + "." + auxElm + "." + auxShape;
+					if (model instanceof BemModel) {
+						if (((BemElement) elm).isInternal()){
+							s = elm.getClass().getSuperclass().getSimpleName() + "." + "BemCell" + "." + auxShape;
+						}
+					}
 					elmElement.addAttribute("class", "" + s, null);
 				}
 				elmElement.addAttribute("label", "" + elm.getLabel(), null);
