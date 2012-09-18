@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbo
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
+import br.ufmg.dees.insane.materialMedia.degeneration.UnifiedMicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.util.extrapolation.LagrangeanExtrapolation2D;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
@@ -52,9 +53,10 @@ import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 /**
- * A class representing a quadrilateral parametric element.
- * @author Marcelo Lucas, Roque Pitangueira
+ * A class representing a Quadrilateral Parametric Element.
+ * @author Marcelo Lucas, Roque Pitangueira, Anderson Renato Vobornik Wolenski
  * @since June 2004
+ * @version 18/09/2012, last modified September 2012
  */
 
 public class Quadrilateral extends ParametricElement {
@@ -70,6 +72,21 @@ public class Quadrilateral extends ParametricElement {
 			} catch (CloneNotSupportedException e) {
 				e.printStackTrace();
 			}
+		} else if (dg instanceof UnifiedMicroplaneDegeneration)  {
+			UnifiedMicroplaneDegeneration dgn = (UnifiedMicroplaneDegeneration) dg;
+			try {
+				dgn = (UnifiedMicroplaneDegeneration) ((UnifiedMicroplaneDegeneration) dg).clone();
+				for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+					try {
+						dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+					} catch (CloneNotSupportedException e) {
+						e.printStackTrace();
+					}
+				}
+			} catch (CloneNotSupportedException e1) {
+				e1.printStackTrace();
+			}
+			this.getDegenerations().add(dgn);
 		} else if (dg instanceof MicroplaneDegenerationOzbolt)  {
 			MicroplaneDegenerationOzbolt dgn = (MicroplaneDegenerationOzbolt) dg;
 			try {

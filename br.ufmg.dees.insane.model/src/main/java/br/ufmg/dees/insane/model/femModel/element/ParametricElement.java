@@ -170,7 +170,6 @@ public abstract class ParametricElement extends Element {
 		for (int i = 1; i < dgNumber; i++) {
 			this.addDegeneration(this.getDegenerations().get(0));
 		}
-
 		super.init();
 	}
 
@@ -200,5 +199,4 @@ public abstract class ParametricElement extends Element {
 			degeneration.setIterationEnd();
 		}
 	}
-
 }
