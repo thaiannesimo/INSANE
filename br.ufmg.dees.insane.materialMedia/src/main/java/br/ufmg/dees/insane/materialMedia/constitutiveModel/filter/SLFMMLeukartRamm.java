@@ -95,7 +95,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		splitStrainTensor.setValue(1, 2, eD.getValue(1));
 		splitStrainTensor.setValue(1, 3, eD.getValue(2));
 		splitStrainTensor.setValue(2, 3, eD.getValue(3));
-		cv.put(SLFMMLeukartRamm.STRAIN_TENSOR, splitStrainTensor);
+		cv.put(SLFMMLeukartRamm.STRAINS, splitStrainTensor);
 
 		// V-D Split of the Stress Tensor
 		double kMIC = ((Leukart) mat).getEvo();

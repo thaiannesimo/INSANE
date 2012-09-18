@@ -132,7 +132,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	}
 
 	/**
-	 * Update the constituives variables.
+	 * Update the constitutives variables.
 	 * @param e A vector representing the material point internal variable.
 	 * @param am The analysis model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
@@ -146,7 +146,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	}
 
 	/**
-	 * Update the constituives variables.
+	 * Update the constitutives variables.
 	 * @param e A vector representing the material point internal variable.
 	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.

@@ -49,8 +49,8 @@ public class MicroplaneConstitutiveModelFilter extends UnifiedConstitutiveModelF
 	/** The Stress Tensor of a microplane. */
 	public static final String STRESS_TENSOR = "STRESS_TENSOR";
 
-	/** The Strain Tensor of a microplane. */
-	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+	/** The Strain Vector of a microplane. */
+	public static final String STRAINS = "STRAINS";
 
 	private EquivalentStrain equivalentStrain;
 	
