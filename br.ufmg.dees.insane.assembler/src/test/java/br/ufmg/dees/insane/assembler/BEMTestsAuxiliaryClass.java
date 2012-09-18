@@ -224,11 +224,13 @@ public class BEMTestsAuxiliaryClass {
 				for (int i = 0; i < node.getCoords().length; i++) {
 					s += node.getCoords()[i] + "\t";
 				}
-				if (!node.isInternal()){
+				if (!node.isInternal()) {
 					for (int i = 0; i < node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue().size(); i++) {
 						s += node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i) + "\t";
 					}
-				} else {s += "(internal)";}
+				} else {
+					s += "(internal)";
+				}
 			}
 		}
 		return s;
@@ -255,7 +257,9 @@ public class BEMTestsAuxiliaryClass {
 						s += "\n" + element.getLabel() + " - " + element.getIncidence().get(i).getNode().getLabel() + ":\t";
 						for (int j = 0; j < element.getIncidence().get(i).getNode().getNumberOfDegreesOfFreedom(); j++) { s += array.get(j) + "\t"; }						
 					}			
-				} else {s += "(internal)";}
+				} else {
+					s += "(internal)";
+				}
 			}			
 		}
 		return s;

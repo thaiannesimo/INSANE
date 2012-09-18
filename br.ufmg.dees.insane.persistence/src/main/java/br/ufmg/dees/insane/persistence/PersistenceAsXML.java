@@ -8039,7 +8039,7 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 					}
 					String s = elm.getClass().getSuperclass().getSimpleName() + "." + auxElm + "." + auxShape;
 					if (model instanceof BemModel) {
-						if (((BemElement) elm).isInternal()){
+						if (((BemElement) elm).isInternal()) {
 							s = elm.getClass().getSuperclass().getSimpleName() + "." + "BemCell" + "." + auxShape;
 						}
 					}

@@ -2863,9 +2863,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 							vList.add(verticesMap.get(incidence.get(17)));
 							createFace(vList, label, solid);
 
-						}
-						
-						else {
+						} else {
 							throw new Exception("Invalid Element Class");
 						}
 

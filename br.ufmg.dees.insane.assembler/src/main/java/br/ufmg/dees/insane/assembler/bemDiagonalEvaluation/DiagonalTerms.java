@@ -84,6 +84,7 @@ public abstract class DiagonalTerms {
 	}
 	
 	/** Adds the contribution of the self-regular terms for the internal displacements evaluation.
+	 * @param bemElement BemElement
 	 * @param vInternalDisplacements temp
 	 * @param ccp temp
 	 * @param nearestBoundaryNode temp
