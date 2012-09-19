@@ -534,13 +534,13 @@ public abstract class ConstitutiveModel {
 			MLFOCMFixedSCPlaneStressFilter filter = new MLFOCMFixedSCPlaneStressFilter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
-		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrain")) {
+		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrain") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_PlaneStrainMfree")) {
 			cm = new UCMMultipleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
 			MLFOCMFixedSCPlaneStrainFilter filter = new MLFOCMFixedSCPlaneStrainFilter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
-		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_Axisymmetric")) {
+		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_Axisymmetric") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_FD_AxisymmetricMfree")) {
 			cm = new UCMMultipleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_FD");
 			MLFOCMFixedSCPlaneStrainFilter filter = new MLFOCMFixedSCPlaneStrainFilter();
@@ -558,13 +558,13 @@ public abstract class ConstitutiveModel {
 			MLFOCMRotationalSCPlaneStressFilter filter = new MLFOCMRotationalSCPlaneStressFilter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
-		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStrain")) {
+		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStrain") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_PlaneStrainMfree")) {
 			cm = new UCMMultipleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD");
 			MLFOCMRotationalSCPlaneStrainFilter filter = new MLFOCMRotationalSCPlaneStrainFilter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
-		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_Axisymmetric")) {
+		if ((constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_Axisymmetric") || (constModel + "_" + anlModel).equals("MLFOCM_SCM_RD_AxisymmetricMfree")) {
 			cm = new UCMMultipleLoadingFunction();
 			((UnifiedConstitutiveModel) cm).setLabel("MLFOCM_SCM_RD");
 			MLFOCMRotationalSCAxisymmetricFilter filter = new MLFOCMRotationalSCAxisymmetricFilter();
