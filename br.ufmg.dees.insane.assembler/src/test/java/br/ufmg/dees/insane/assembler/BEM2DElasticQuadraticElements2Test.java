@@ -42,9 +42,6 @@ import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.DirectCPVBem;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.IndirectCPVBem;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
@@ -69,23 +66,18 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 public class BEM2DElasticQuadraticElements2Test extends TestCase {
 
 	private BemModel model = new BemModel();
-
 	private BemAssembler eAssembler = new BemAssembler();
 	private BemImplicitAssembler iAssembler = new BemImplicitAssembler();
-
-	private BemProblemDriver srProblemDriver = new SelfRegularBem();
-	private BemProblemDriver cProblemDriver = new DirectCPVBem();
-	private BemProblemDriver rbmProblemDriver = new IndirectCPVBem();
-
 	private FundamentalSolution fs = new Kelvin2DPlaneStrain();
+	private AnalysisModel am = new BemPlaneStrain();
 
 	private LoadCase loadCase = new LoadCase();
-	
+
 	private boolean print = false;
 
 	/**  */	
 	public void setUp() {
-		
+
 		model.setLabel((Thread.currentThread().getStackTrace())[1].getClassName());
 
 		BooleanPointValues bpvtruetrue = new BooleanPointValues();
@@ -142,7 +134,7 @@ public class BEM2DElasticQuadraticElements2Test extends TestCase {
 
 		// ------------------------------------
 
-		AnalysisModel am = new BemPlaneStrain();
+		BemProblemDriver problemDriver = new BemProblemDriver();
 
 		Material m = new LinearElasticIsotropic();
 		m.setMaterialValues(Material.ELASTICITY, 200000.0);
@@ -176,23 +168,26 @@ public class BEM2DElasticQuadraticElements2Test extends TestCase {
 		// ------------------------------------
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
+
 			String e = model.getElementsList().get(i).getLabel();
+			BemElement be = (BemElement) model.getElementsList().get(i);
+
+			be.setProblemDriver(problemDriver);
 			model.getElementsList().get(i).setAnalysisModel(am);
-			model.getElementsList().get(i).setConstitutiveModel(cm);
 
-			if (!((BemElement) model.getElementsList().get(i)).isInternal()) { model.getElementsList().get(i).setShape(shapeL3); }			
-			if (((BemElement) model.getElementsList().get(i)).isInternal()) { model.getElementsList().get(i).setShape(shapeQ8); }
+			if (!be.isInternal()) { be.setShape(shapeL3); }			
+			if (be.isInternal()) { be.setShape(shapeQ8); }
 
-			for (int j = 0; j < model.getElementsList().get(i).getIncidence().size(); j++) {				
+			for (int j = 0; j < be.getIncidence().size(); j++) {				
 				if (e == "E1") {
 					HashMap<String, Object> hashtruefalse = new HashMap<String, Object>(); hashtruefalse.put(ElementNode.TRACTION_PRESCRIBED, bpvtruefalse);	
-					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashtruefalse);
+					be.getIncidence().get(j).setElementNodeValues(hashtruefalse);
 				} else if (e == "E4") {
 					HashMap<String, Object> hashfalsetrue = new HashMap<String, Object>(); hashfalsetrue.put(ElementNode.TRACTION_PRESCRIBED, bpvfalsetrue);	
-					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashfalsetrue);					
+					be.getIncidence().get(j).setElementNodeValues(hashfalsetrue);					
 				} else {
 					HashMap<String, Object> hashtruetrue = new HashMap<String, Object>(); hashtruetrue.put(ElementNode.TRACTION_PRESCRIBED, bpvtruetrue);	
-					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashtruetrue);					
+					be.getIncidence().get(j).setElementNodeValues(hashtruetrue);					
 				}				
 			}			
 		}
@@ -244,21 +239,22 @@ public class BEM2DElasticQuadraticElements2Test extends TestCase {
 
 		// ------------------------------------
 
-		srProblemDriver.setFundamentalSolution(fs);
-		cProblemDriver.setFundamentalSolution(fs);
-		rbmProblemDriver.setFundamentalSolution(fs);
+		problemDriver.setFundamentalSolution(fs);
+		model.setProblemDriver(problemDriver);
 
 		eAssembler.setModel(model);		
-		iAssembler.setModel(model);		
+		iAssembler.setModel(model);
 
 	}
 
 	/**  */
 	public void testAssemble1() {
 
-		//System.out.println("\n------------------");
-		//System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
-		//System.out.println("------------------\n");
+		if (print) {		
+			System.out.println("\n------------------");
+			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
+			System.out.println("------------------");
+		}
 		
 		// ----------------------------------------------------------------------------------------------------------------
 		// Defining the initial fields
@@ -267,15 +263,15 @@ public class BEM2DElasticQuadraticElements2Test extends TestCase {
 
 		// ----------------------------------------------------------------------------------------------------------------
 
-		srProblemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
-		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, srProblemDriver, loadCase, initialFieldStress);
+		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
+		problemDriver.setFormulation(BemProblemDriver.SelfRegular);
+		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
+		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase, initialFieldStress);
 		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
 		IVector eSRInternalDisplacementSolution = eAssembler.evaluateInternalDisplacements();
 
-		srProblemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);		
-		IVector eSRStressSolution = eAssembler.evaluateSecondBIE();
-		
-		
+		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);		
+		IVector eSRStressSolution = eAssembler.evaluateSecondBIE();		
 
 		assertEquals("error", 1.0, eSRBoundarySolution.getElement(1)  / -1587.17 , 1e-3);		
 		assertEquals("error", 1.0, eSRBoundarySolution.getElement(3)  / -937.236 , 1e-3);
@@ -334,23 +330,23 @@ public class BEM2DElasticQuadraticElements2Test extends TestCase {
 		assertEquals("error", 1.0, eSRStressSolution.getElement(2) / -87.5082565, 1e-5);
 
 		//--------------------------------------------------------------------------------------------------
-		
-		ArrayList<Object[]> sets = new ArrayList<Object[]>();
-		
-		Object[] setA = new Object[6]; setA[0] = eAssembler; setA[1] =  srProblemDriver; setA[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setA[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setA[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setA[5] = initialFieldStress; sets.add(setA);
-		Object[] setD = new Object[6]; setD[0] = iAssembler; setD[1] =  srProblemDriver; setD[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setD[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setD[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setD[5] = initialFieldStress; sets.add(setD);
 
-		Object[] setB = new Object[6]; setB[0] = eAssembler; setB[1] =   cProblemDriver; setB[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setB[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setB[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setB[5] = initialFieldStress; sets.add(setB);
-		Object[] setE = new Object[6]; setE[0] = iAssembler; setE[1] =   cProblemDriver; setE[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setE[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setE[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setE[5] = initialFieldStress; sets.add(setE);
-		
-		Object[] setC = new Object[6]; setC[0] = eAssembler; setC[1] = rbmProblemDriver; setC[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setC[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setC[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setC[5] = initialFieldStress; sets.add(setC);		
-		Object[] setF = new Object[6]; setF[0] = iAssembler; setF[1] = rbmProblemDriver; setF[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setF[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setF[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setF[5] = initialFieldStress; sets.add(setF);
-				
+		ArrayList<Object[]> sets = new ArrayList<Object[]>();
+
+		Object[] setA = new Object[6]; setA[0] = eAssembler; setA[1] = BemProblemDriver.SelfRegular; setA[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setA[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setA[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setA[5] = initialFieldStress; sets.add(setA);
+		Object[] setD = new Object[6]; setD[0] = iAssembler; setD[1] = BemProblemDriver.SelfRegular; setD[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setD[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setD[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setD[5] = initialFieldStress; sets.add(setD);
+
+		Object[] setB = new Object[6]; setB[0] = eAssembler; setB[1] = BemProblemDriver.DirectCPV  ; setB[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setB[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setB[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setB[5] = initialFieldStress; sets.add(setB);
+		Object[] setE = new Object[6]; setE[0] = iAssembler; setE[1] = BemProblemDriver.DirectCPV  ; setE[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setE[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setE[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setE[5] = initialFieldStress; sets.add(setE);
+
+		Object[] setC = new Object[6]; setC[0] = eAssembler; setC[1] = BemProblemDriver.IndirectCPV; setC[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setC[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setC[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setC[5] = initialFieldStress; sets.add(setC);		
+		Object[] setF = new Object[6]; setF[0] = iAssembler; setF[1] = BemProblemDriver.IndirectCPV; setF[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setF[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setF[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setF[5] = initialFieldStress; sets.add(setF);
+
 		ArrayList<String> solutionsToCompare = new ArrayList<String>();
-		
+
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION);
-		
-		BEMTestsAuxiliaryClass.compareSolutions(model, solutionsToCompare, sets, loadCase, 1e-7, print);
+
+		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-7, print);
 
 	}
 
@@ -365,12 +361,12 @@ public class BEM2DElasticQuadraticElements2Test extends TestCase {
 		// Defining the initial field
 
 		int iDIV = model.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
-		
+
 		IVector vInitialField = new IVector(iDIV);
 		vInitialField.setElement(0, -800.0);
 		vInitialField.setElement(1, -800.0);
 		vInitialField.setElement(2, 0.0);
-		
+
 		HashMap<String, IVector> initialFieldStress = new HashMap<String, IVector>();
 		initialFieldStress.put("Ni1", vInitialField);
 		initialFieldStress.put("Ni3", vInitialField);
@@ -380,12 +376,14 @@ public class BEM2DElasticQuadraticElements2Test extends TestCase {
 
 		// --------------------------------------------
 
-		srProblemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
-		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, srProblemDriver, loadCase, initialFieldStress);
+		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
+		problemDriver.setFormulation(BemProblemDriver.SelfRegular);
+		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
+		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase, initialFieldStress);
 		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
 		IVector eSRInternalDisplacementSolution = eAssembler.evaluateInternalDisplacements();
-		
-		srProblemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);		
+
+		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);		
 		IVector eSRStressSolution = eAssembler.evaluateSecondBIE();
 
 		assertEquals("error", 1.0, eSRBoundarySolution.getElement(1)  / -1590.02 , 1e-3);		
@@ -443,25 +441,25 @@ public class BEM2DElasticQuadraticElements2Test extends TestCase {
 		assertEquals("error", 1.0, eSRStressSolution.getElement(19) / 54.9340 , 1e-3);
 		assertEquals("error", 1.0, eSRStressSolution.getElement(66) / 318.5927, 1e-3);
 		assertEquals("error", 1.0, eSRStressSolution.getElement(88) / 542.5610, 1e-3);
-		
-		//--------------------------------------------------------------------------------------------------
-		
-		ArrayList<Object[]> sets = new ArrayList<Object[]>();
-		
-		Object[] setA = new Object[6]; setA[0] = eAssembler; setA[1] =  srProblemDriver; setA[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setA[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setA[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setA[5] = initialFieldStress; sets.add(setA);
-		Object[] setD = new Object[6]; setD[0] = iAssembler; setD[1] =  srProblemDriver; setD[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setD[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setD[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setD[5] = initialFieldStress; sets.add(setD);
 
-		Object[] setB = new Object[6]; setB[0] = eAssembler; setB[1] =   cProblemDriver; setB[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setB[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setB[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setB[5] = initialFieldStress; sets.add(setB);
-		Object[] setE = new Object[6]; setE[0] = iAssembler; setE[1] =   cProblemDriver; setE[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setE[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setE[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setE[5] = initialFieldStress; sets.add(setE);
-		
-		Object[] setC = new Object[6]; setC[0] = eAssembler; setC[1] = rbmProblemDriver; setC[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setC[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setC[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setC[5] = initialFieldStress; sets.add(setC);		
-		Object[] setF = new Object[6]; setF[0] = iAssembler; setF[1] = rbmProblemDriver; setF[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setF[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setF[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setF[5] = initialFieldStress; sets.add(setF);
-				
+		//--------------------------------------------------------------------------------------------------
+
+		ArrayList<Object[]> sets = new ArrayList<Object[]>();
+
+		Object[] setA = new Object[6]; setA[0] = eAssembler; setA[1] = BemProblemDriver.SelfRegular; setA[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setA[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setA[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setA[5] = initialFieldStress; sets.add(setA);
+		Object[] setD = new Object[6]; setD[0] = iAssembler; setD[1] = BemProblemDriver.SelfRegular; setD[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setD[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setD[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setD[5] = initialFieldStress; sets.add(setD);
+
+		Object[] setB = new Object[6]; setB[0] = eAssembler; setB[1] = BemProblemDriver.DirectCPV  ; setB[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setB[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setB[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setB[5] = initialFieldStress; sets.add(setB);
+		Object[] setE = new Object[6]; setE[0] = iAssembler; setE[1] = BemProblemDriver.DirectCPV  ; setE[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setE[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setE[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setE[5] = initialFieldStress; sets.add(setE);
+
+		Object[] setC = new Object[6]; setC[0] = eAssembler; setC[1] = BemProblemDriver.IndirectCPV; setC[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setC[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setC[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setC[5] = initialFieldStress; sets.add(setC);		
+		Object[] setF = new Object[6]; setF[0] = iAssembler; setF[1] = BemProblemDriver.IndirectCPV; setF[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setF[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setF[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setF[5] = initialFieldStress; sets.add(setF);
+
 		ArrayList<String> solutionsToCompare = new ArrayList<String>();
-		
+
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION);
-		
-		BEMTestsAuxiliaryClass.compareSolutions(model, solutionsToCompare, sets, loadCase, 1e-7, print);
+
+		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-7, print);
 
 	}
 
@@ -476,22 +474,22 @@ public class BEM2DElasticQuadraticElements2Test extends TestCase {
 		// Defining the initial field
 
 		int iDIV = model.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
-		
+
 		IVector vInitialField1 = new IVector(iDIV);		
 		vInitialField1.setElement(0, -4000.0);
 		vInitialField1.setElement(1, 0.0);
 		vInitialField1.setElement(2, 0.0);
-		
+
 		IVector vInitialField2 = new IVector(iDIV);		
 		vInitialField2.setElement(0, 0.0);
 		vInitialField2.setElement(1, 5000.0);
 		vInitialField2.setElement(2, 0.0);
-		
+
 		IVector vInitialField3 = new IVector(iDIV);		
 		vInitialField3.setElement(0, 0.0);
 		vInitialField3.setElement(1, 0.0);
 		vInitialField3.setElement(2, -2000.0 / 2);
-		
+
 		HashMap<String, IVector> initialFieldStress = new HashMap<String, IVector>();
 		initialFieldStress.put("Ni1", vInitialField1);
 		initialFieldStress.put("Ni8", vInitialField1);
@@ -505,12 +503,14 @@ public class BEM2DElasticQuadraticElements2Test extends TestCase {
 
 		// --------------------------------------------
 
-		srProblemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
-		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, srProblemDriver, loadCase, initialFieldStress);
+		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
+		problemDriver.setFormulation(BemProblemDriver.SelfRegular);
+		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
+		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase, initialFieldStress);
 		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
 		IVector eSRInternalDisplacementSolution = eAssembler.evaluateInternalDisplacements();
-		
-		srProblemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);		
+
+		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);		
 		IVector eSRStressSolution = eAssembler.evaluateSecondBIE();
 
 		assertEquals("error", 1.0, eSRBoundarySolution.getElement(1)  / -1851.56  , 5e-3);
@@ -564,7 +564,7 @@ public class BEM2DElasticQuadraticElements2Test extends TestCase {
 		assertEquals("error", 1.0, eSRStressSolution.getElement(84) /  185.8147, 1e-3);
 		assertEquals("error", 1.0, eSRStressSolution.getElement(85) /  557.063 , 1e-3);
 		assertEquals("error", 1.0, eSRStressSolution.getElement(86) / -355.459 , 1e-3);
-		
+
 		ArrayList<String> solutionsToCompare = new ArrayList<String>();
 		ArrayList<Object[]> sets = new ArrayList<Object[]>();
 
@@ -576,38 +576,34 @@ public class BEM2DElasticQuadraticElements2Test extends TestCase {
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRESS);
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.SECONDBIE_STRAIN);
 
-		if (print) { System.out.println("\nC0 = eAssembler & iStress | C1 = eAssembler & iStrain | C2 = iAssembler & iStress | C3 = iAssembler & iStrain"); }		
-
 		if (print) { System.out.println("\n\nSelfRegular Comparisons"); }
 		sets.clear();		
-		Object[] setA = new Object[6]; setA[0] = eAssembler; setA[1] =  srProblemDriver; setA[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setA[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setA[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setA[5] = initialFieldStress; sets.add(setA);
-		Object[] setD = new Object[6]; setD[0] = iAssembler; setD[1] =  srProblemDriver; setD[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setD[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setD[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setD[5] = initialFieldStress; sets.add(setD);
-		BEMTestsAuxiliaryClass.compareSolutions(model, solutionsToCompare, sets, loadCase, 1e-9, print);
+		Object[] setA = new Object[6]; setA[0] = eAssembler; setA[1] = BemProblemDriver.SelfRegular; setA[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setA[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setA[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setA[5] = initialFieldStress; sets.add(setA);
+		Object[] setD = new Object[6]; setD[0] = iAssembler; setD[1] = BemProblemDriver.SelfRegular; setD[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setD[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setD[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setD[5] = initialFieldStress; sets.add(setD);
+		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-9, print);
 
 		if (print) { System.out.println("\n\nDirect CPV Comparisons"); }
 		sets.clear();		
-		Object[] setB = new Object[6]; setB[0] = eAssembler; setB[1] =   cProblemDriver; setB[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setB[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setB[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setB[5] = initialFieldStress; sets.add(setB);
-		Object[] setE = new Object[6]; setE[0] = iAssembler; setE[1] =   cProblemDriver; setE[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setE[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setE[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setE[5] = initialFieldStress; sets.add(setE);		
-		BEMTestsAuxiliaryClass.compareSolutions(model, solutionsToCompare, sets, loadCase, 1e-9, print);
+		Object[] setB = new Object[6]; setB[0] = eAssembler; setB[1] = BemProblemDriver.DirectCPV  ; setB[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setB[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setB[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setB[5] = initialFieldStress; sets.add(setB);
+		Object[] setE = new Object[6]; setE[0] = iAssembler; setE[1] = BemProblemDriver.DirectCPV  ; setE[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setE[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setE[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setE[5] = initialFieldStress; sets.add(setE);		
+		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-9, print);
 
 		if (print) { System.out.println("\n\nIndirect CPV Comparisons"); }
 		sets.clear();
-		Object[] setC = new Object[6]; setC[0] = eAssembler; setC[1] = rbmProblemDriver; setC[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setC[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setC[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setC[5] = initialFieldStress; sets.add(setC);		
-		Object[] setF = new Object[6]; setF[0] = iAssembler; setF[1] = rbmProblemDriver; setF[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setF[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setF[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setF[5] = initialFieldStress; sets.add(setF);
-		BEMTestsAuxiliaryClass.compareSolutions(model, solutionsToCompare, sets, loadCase, 1e-9, print);
+		Object[] setC = new Object[6]; setC[0] = eAssembler; setC[1] = BemProblemDriver.IndirectCPV; setC[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setC[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setC[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setC[5] = initialFieldStress; sets.add(setC);		
+		Object[] setF = new Object[6]; setF[0] = iAssembler; setF[1] = BemProblemDriver.IndirectCPV; setF[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setF[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setF[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setF[5] = initialFieldStress; sets.add(setF);
+		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-9, print);
 
 		// ----------------------------------------------------------------------------------------------------------------
 
 		solutionsToCompare.clear();
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION);
 
-		if (print) { System.out.println("\n\nC0 = SR & eAssembler & iStress | C1 = DCPV & eAssembler & iStress | C2 = IDCPV & eAssembler & iStress"); }
-
 		sets.clear();		
-		setA = new Object[6]; setA[0] = eAssembler; setA[1] =    srProblemDriver; setA[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setA[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setA[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setA[5] = initialFieldStress; sets.add(setA);
-		setB = new Object[6]; setB[0] = eAssembler; setB[1] =  cProblemDriver; setB[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setB[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setB[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setB[5] = initialFieldStress; sets.add(setB);
-		setC = new Object[6]; setC[0] = eAssembler; setC[1] = rbmProblemDriver; setC[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setC[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setC[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setC[5] = initialFieldStress; sets.add(setC);
-		BEMTestsAuxiliaryClass.compareSolutions(model, solutionsToCompare, sets, loadCase, 1e-5, print);
+		setA = new Object[6]; setA[0] = eAssembler; setA[1] = BemProblemDriver.SelfRegular; setA[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setA[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setA[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setA[5] = initialFieldStress; sets.add(setA);
+		setB = new Object[6]; setB[0] = eAssembler; setB[1] = BemProblemDriver.DirectCPV  ; setB[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setB[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setB[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setB[5] = initialFieldStress; sets.add(setB);
+		setC = new Object[6]; setC[0] = eAssembler; setC[1] = BemProblemDriver.IndirectCPV; setC[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; setC[3] = BemProblemDriver.STRESS_BIE_INITIAL_STRESS; setC[4] = BemProblemDriver.STRAIN_BIE_INITIAL_STRESS; setC[5] = initialFieldStress; sets.add(setC);
+		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-5, print);
 
 	}
 

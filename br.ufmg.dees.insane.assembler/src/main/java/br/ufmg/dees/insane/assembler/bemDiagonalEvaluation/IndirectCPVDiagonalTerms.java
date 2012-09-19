@@ -31,9 +31,11 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A auxiliary class to assemble the diagonal terms of the first BIE using the self-regular formulation.
  * @author Filipe Emanuel
@@ -42,43 +44,48 @@ public class IndirectCPVDiagonalTerms extends DiagonalTerms {
 
 	/** {@inheritDoc} */
 	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
-		
-		for (int en = 0; en < bemElement.getIncidence().size(); en++) {
 
-			if (!bemElement.getIncidence().get(en).getNode().equals(ccp)) {
+		if(bemElement.containNode(ccp)) {
+			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForIndirectCPV(bemElement, ccp, coefficients);
+			}
 
-				IMatrix mTij = coefficients.get(BemElement.FIRST_BIE_SECOND_KERNEL);
-				ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
+		if (!ccp.isInternal()) {
+			for (int en = 0; en < bemElement.getIncidence().size(); en++) {
+				if (!bemElement.getIncidence().get(en).getNode().equals(ccp)) {
 
-				for (int j = 0; j < ccp.getNumberOfDegreesOfFreedom(); j++) {
-					for (int k = 0; k < ccp.getNumberOfDegreesOfFreedom(); k++) {
+					IMatrix mTij = coefficients.get(BemElement.FIRST_BIE_SECOND_KERNEL);
+					ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
 
-						double coefficient = mTij.getElement(k, ccp.getNumberOfDegreesOfFreedom() * en + j);
+					for (int j = 0; j < ccp.getNumberOfDegreesOfFreedom(); j++) {
+						for (int k = 0; k < ccp.getNumberOfDegreesOfFreedom(); k++) {
 
-						if (ccp.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
-							// The following code needs checking and/or testing. Will be tested for problems with prescribed boundary state variable different from zero.
-							coefficient = coefficient / nbnElements.size();
-							for (int t = 0; t < nbnElements.size(); t++) {
-								int iNodeLocId = nbnElements.get(t).whichNode(ccp);
-								ElementNode equivalentcen = nbnElements.get(t).getIncidence().get(iNodeLocId);
-								ArrayList<Integer> equivalentcenExpEquations = equivalentcen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
-								mCup.addElement(ccpEquations.get(k) - 1, equivalentcenExpEquations.get(j) - 1, coefficient);
-							}
+							double coefficient = mTij.getElement(k, ccp.getNumberOfDegreesOfFreedom() * en + j);
 
-						} else {
-							mCuu.addElement(ccpEquations.get(k) - 1, ccpEquations.get(j) - 1, -coefficient);
-						}				
+							if (ccp.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
+								// The following code needs checking and/or testing. Will be tested for problems with prescribed boundary state variable different from zero.
+								coefficient = coefficient / nbnElements.size();
+								for (int t = 0; t < nbnElements.size(); t++) {
+									int iNodeLocId = nbnElements.get(t).whichNode(ccp);
+									ElementNode equivalentcen = nbnElements.get(t).getIncidence().get(iNodeLocId);
+									ArrayList<Integer> equivalentcenExpEquations = equivalentcen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
+									mCup.addElement(ccpEquations.get(k) - 1, equivalentcenExpEquations.get(j) - 1, coefficient);
+								}
+
+							} else {
+								mCuu.addElement(ccpEquations.get(k) - 1, ccpEquations.get(j) - 1, -coefficient);
+							}				
+						}
 					}
 				}
 			}
 		}
 	}
-
+	
 	/** {@inheritDoc} */
-	public void contributionForDiagonalTermsImplicit(IMatrix mAdisp, IMatrix mBdisp, IMatrix mAidisp, IMatrix mBidisp,
-			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
-			ArrayList<BemElement> nbnElements, int nElements) {
-		if (!ccp.isInternal()) { contributionForBoundaryDiagonalTerms(mAdisp, mBdisp, ccp, bemElement, coefficients, nbnElements); }
+	public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp, BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
+		if(bemElement.containNode(ccp)) {
+			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForIndirectCPV(bemElement, ccp, coefficients);
+		}
 	}
 
 }

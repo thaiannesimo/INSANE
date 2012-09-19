@@ -42,10 +42,6 @@ import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.DirectCPVBem;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.IndirectCPVBem;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem;
-import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
@@ -63,21 +59,16 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
-/** A test of the class BemAssembler. Check the matrices CuuXu + CupXp = Np + Ep.
+/** A test of the class BemAssembler.
  * @author Filipe Emanuel, Roque Pitangueira
  * @since August 2011 */
 public class BEM2DPotentialLinearElementsTest extends TestCase {
 
 	private BemModel model = new BemModel();
-
 	private BemAssembler eAssembler = new BemAssembler();
-
-	private BemProblemDriver srProblemDriver = new SelfRegularBem();
-	private BemProblemDriver dCPVProblemDriver = new DirectCPVBem();
-	private BemProblemDriver idCPVProblemDriver = new IndirectCPVBem();
-
 	private FundamentalSolution fs = new Potential2D();
-
+	private AnalysisModel am = new BemHeatTransfer2D();
+	
 	private LoadCase loadCase = new LoadCase();
 	
 	private boolean print = false;
@@ -107,8 +98,8 @@ public class BEM2DPotentialLinearElementsTest extends TestCase {
 		BemNode ni5 = new BemNode(new IPoint3d(5.0, 5.0)); ni5.setLabel("Ni5"); ni5.setInternal(true); model.add(ni5);
 
 		// ------------------------------------
-
-		AnalysisModel am = new BemHeatTransfer2D();
+		
+		BemProblemDriver problemDriver = new BemProblemDriver();		
 
 		Shape shapeL2 = new L2();
 
@@ -123,26 +114,29 @@ public class BEM2DPotentialLinearElementsTest extends TestCase {
 		model.setGlobalAnalysisModel(am);
 		// ------------------------------------
 
-		Element el1 = new BemElement();	el1.setLabel("E1");	el1.addNode(n1); el1.addNode(n2); model.add(el1);
-		Element el2 = new BemElement();	el2.setLabel("E2");	el2.addNode(n2); el2.addNode(n3); model.add(el2);
-		Element el3 = new BemElement();	el3.setLabel("E3");	el3.addNode(n3); el3.addNode(n4); model.add(el3);
-		Element el4 = new BemElement();	el4.setLabel("E4");	el4.addNode(n4); el4.addNode(n1); model.add(el4);
+		BemElement el1 = new BemElement();	el1.setLabel("E1");	el1.addNode(n1); el1.addNode(n2); model.add(el1);
+		BemElement el2 = new BemElement();	el2.setLabel("E2");	el2.addNode(n2); el2.addNode(n3); model.add(el2);
+		BemElement el3 = new BemElement();	el3.setLabel("E3");	el3.addNode(n3); el3.addNode(n4); model.add(el3);
+		BemElement el4 = new BemElement();	el4.setLabel("E4");	el4.addNode(n4); el4.addNode(n1); model.add(el4);
 
 		// ------------------------------------
 		
 		for (int i = 0; i < model.getElementsList().size(); i++) {
+			
 			String e = model.getElementsList().get(i).getLabel();
-			model.getElementsList().get(i).setAnalysisModel(am);
-			model.getElementsList().get(i).setConstitutiveModel(cm);
-			model.getElementsList().get(i).setShape(shapeL2);
+			BemElement be = (BemElement) model.getElementsList().get(i);
+			
+			be.setProblemDriver(problemDriver);
+			be.setAnalysisModel(am);
+			be.setShape(shapeL2);
 
-			for (int j = 0; j < model.getElementsList().get(i).getIncidence().size(); j++) {				
+			for (int j = 0; j < be.getIncidence().size(); j++) {			
 				if (e == "E4") {
 					HashMap<String, Object> hashfalse = new HashMap<String, Object>(); hashfalse.put(ElementNode.TRACTION_PRESCRIBED, bpvfalse);	
-					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashfalse);
+					be.getIncidence().get(j).setElementNodeValues(hashfalse);
 				} else {
 					HashMap<String, Object> hashtrue = new HashMap<String, Object>(); hashtrue.put(ElementNode.TRACTION_PRESCRIBED, bpvtrue);	
-					model.getElementsList().get(i).getIncidence().get(j).setElementNodeValues(hashtrue);		
+					be.getIncidence().get(j).setElementNodeValues(hashtrue);		
 				}				
 			}			
 		}
@@ -188,25 +182,25 @@ public class BEM2DPotentialLinearElementsTest extends TestCase {
 
 		// ------------------------------------
 		
-		srProblemDriver.setFundamentalSolution(fs);
-		dCPVProblemDriver.setFundamentalSolution(fs);
-		idCPVProblemDriver.setFundamentalSolution(fs);
-
+		problemDriver.setFundamentalSolution(fs);
+		model.setProblemDriver(problemDriver);
 		eAssembler.setModel(model);
 		
 	}
 
 	/**  */
-	public void testAssemble1() {
+	public void testAssemble() {
 		
-		//System.out.println("\n------------------");
-		//System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
-		//System.out.println("------------------\n");
-		
-		HashMap<String, IVector> initialFieldStress = new HashMap<String, IVector>();
+		if (print) {		
+			System.out.println("\n------------------");
+			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
+			System.out.println("------------------");
+		}
 
-		srProblemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
-		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, srProblemDriver, loadCase, initialFieldStress);
+		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
+		problemDriver.setFormulation(BemProblemDriver.SelfRegular);
+		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
+		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
 		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
 		IVector eSRInternalNodesSolution = eAssembler.evaluateInternalDisplacements();
 
@@ -223,31 +217,17 @@ public class BEM2DPotentialLinearElementsTest extends TestCase {
 		
 		//--------------------------------------------------------------------------------------------------
 		
-		ArrayList<Object[]> sets = new ArrayList<Object[]>();
-		
-		Object[] set1 = new Object[3];
-		set1[0] = eAssembler;
-		set1[1] = srProblemDriver;
-		set1[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS;
-		sets.add(set1);
-		
-		Object[] set2 = new Object[3];
-		set2[0] = eAssembler;
-		set2[1] = dCPVProblemDriver;
-		set2[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS;
-		sets.add(set2);
-		
-		Object[] set3 = new Object[3];
-		set3[0] = eAssembler;
-		set3[1] = idCPVProblemDriver;
-		set3[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS;
-		sets.add(set3);
+		ArrayList<Object[]> sets = new ArrayList<Object[]>();		
 		
 		ArrayList<String> solutionsToCompare = new ArrayList<String>();
 		
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION);
 		
-		BEMTestsAuxiliaryClass.compareSolutions(model, solutionsToCompare, sets, loadCase, 1e-8, print);
+		Object[] setA = new Object[3]; setA[0] = eAssembler; setA[1] = BemProblemDriver.SelfRegular; setA[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; sets.add(setA);
+		Object[] setB = new Object[3]; setB[0] = eAssembler; setB[1] = BemProblemDriver.DirectCPV  ; setB[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; sets.add(setB);
+		Object[] setC = new Object[3]; setC[0] = eAssembler; setC[1] = BemProblemDriver.IndirectCPV; setC[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; sets.add(setC);		
+		
+		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-8, print);
 
 	}	
 

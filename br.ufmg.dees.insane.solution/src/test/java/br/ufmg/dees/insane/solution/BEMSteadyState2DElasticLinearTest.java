@@ -42,7 +42,6 @@ import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
@@ -64,14 +63,18 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 /** A test of the solution class SteadyState with: BemAssembler + SelfRegBemProblemDriver + Kelvin2D.
  * @author Filipe Emanuel, Roque Pitangueira
  * @since October 2011 */
-public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
+public class BEMSteadyState2DElasticLinearTest extends TestCase {
 
+	private Solution solution = new SteadyState();
 	private BemModel model = new BemModel();
 	private BemAssembler assembler = new BemAssembler();
-	private BemProblemDriver problemDriver = new SelfRegularBem();
-	private Solution solution = new SteadyState();
+	private FundamentalSolution fs = new Kelvin2DPlaneStrain();
+	private AnalysisModel am = new BemPlaneStrain();
+
 	private LoadCase loadCase = new LoadCase();
 	private LoadCombination loadComb = new LoadCombination();
+	
+	private boolean print = false;
 
 	/**  */
 	public void setUp() {		
@@ -122,7 +125,7 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 
 		// ------------------------------------
 
-		AnalysisModel am = new BemPlaneStrain();
+		BemProblemDriver problemDriver = new BemProblemDriver();
 
 		Shape shapeL2 = new L2();		
 		Shape shapeQ4 = new BQ4();
@@ -250,7 +253,6 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			model.getElementsList().get(i).setAnalysisModel(am);
-			model.getElementsList().get(i).setConstitutiveModel(cm);
 			model.getElementsList().get(i).setProblemDriver(problemDriver);
 		}
 		
@@ -314,7 +316,6 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 
 		// ------------------------------------
 
-		FundamentalSolution fs = new Kelvin2DPlaneStrain();
 		problemDriver.setFundamentalSolution(fs);
 		assembler.setModel(model);
 
@@ -323,16 +324,20 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 	/**  */
 	public void testSolution1() {
 		
-		//System.out.println("\n------------------");
-		//System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
-		//System.out.println("------------------\n");
+		if (print) {		
+			System.out.println("\n------------------");
+			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
+			System.out.println("------------------");
+		}
 		
+		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
+		problemDriver.setFormulation(BemProblemDriver.SelfRegular);
 		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
 		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
-		model.setProblemDriver(problemDriver);		
+		model.setProblemDriver(problemDriver);
 		solution.setAssembler(assembler);
 		solution.setLoadCombination(loadComb);
-		assembler.setLoading(loadCase);	
+		assembler.setLoading(loadCase);
 
 		try {						
 			solution.execute();
@@ -366,16 +371,20 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 	/**  */
 	public void testSolution2() {
 		
-		//System.out.println("\n------------------");
-		//System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
-		//System.out.println("------------------\n");
+		if (print) {		
+			System.out.println("\n------------------");
+			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
+			System.out.println("------------------");
+		}
 		
+		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
+		problemDriver.setFormulation(BemProblemDriver.SelfRegular);
 		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
 		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
-		model.setProblemDriver(problemDriver);		
+		model.setProblemDriver(problemDriver);
 		solution.setAssembler(assembler);
 		solution.setLoadCombination(loadComb);
-		assembler.setLoading(loadCase);	
+		assembler.setLoading(loadCase);
 
 		//-------------------------------
 		//setting initial stresses
@@ -423,16 +432,20 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 	/**  */
 	public void testSolution3() {
 
-		//System.out.println("\n------------------");
-		//System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
-		//System.out.println("------------------\n");
+		if (print) {		
+			System.out.println("\n------------------");
+			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
+			System.out.println("------------------");
+		}
 		
+		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
+		problemDriver.setFormulation(BemProblemDriver.SelfRegular);
 		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
 		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
-		model.setProblemDriver(problemDriver);		
+		model.setProblemDriver(problemDriver);
 		solution.setAssembler(assembler);
 		solution.setLoadCombination(loadComb);
-		assembler.setLoading(loadCase);	
+		assembler.setLoading(loadCase);
 		
 		//-------------------------------
 		//setting initial stresses
@@ -482,16 +495,20 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 	/**  */
 	public void testSolution4() {
 		
-		//System.out.println("\n------------------");
-		//System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
-		//System.out.println("------------------\n");
+		if (print) {		
+			System.out.println("\n------------------");
+			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
+			System.out.println("------------------");
+		}
 		
+		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
+		problemDriver.setFormulation(BemProblemDriver.SelfRegular);
 		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
 		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
-		model.setProblemDriver(problemDriver);		
+		model.setProblemDriver(problemDriver);
 		solution.setAssembler(assembler);
 		solution.setLoadCombination(loadComb);
-		assembler.setLoading(loadCase);	
+		assembler.setLoading(loadCase);
 
 		//-------------------------------
 		//setting initial stresses
@@ -543,16 +560,20 @@ public class BEMSteadyState2DElasticLinearTest2 extends TestCase {
 	/**  */
 	public void testSolution5() {
 		
-		//System.out.println("\n------------------");
-		//System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
-		//System.out.println("------------------\n");
+		if (print) {		
+			System.out.println("\n------------------");
+			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
+			System.out.println("------------------");
+		}
 		
+		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();
+		problemDriver.setFormulation(BemProblemDriver.SelfRegular);
 		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
 		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
-		model.setProblemDriver(problemDriver);		
+		model.setProblemDriver(problemDriver);
 		solution.setAssembler(assembler);
 		solution.setLoadCombination(loadComb);
-		assembler.setLoading(loadCase);	
+		assembler.setLoading(loadCase);
 
 		//-------------------------------
 		//setting initial stresses

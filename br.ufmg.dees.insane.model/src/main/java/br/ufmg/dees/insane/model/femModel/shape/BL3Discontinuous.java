@@ -36,22 +36,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Rodrigo Peixoto, Filipe Emanuel
  * @since November 2011
  */
-public class L3Discontinuous extends NCSUnidimensional implements Serializable  {
+public class BL3Discontinuous extends NCSUnidimensional implements Serializable  {
 	
 	private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructor.
-	 */
-	public L3Discontinuous() {
-	
-	}
-	
 	/** {@inheritDoc} */
-	@Override
 	public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb)	{
 		double a = g[0];
-
+		
 		double lamb1 = lb[0];
 		double lamb2 = lb[1];
 		
@@ -69,7 +61,6 @@ public class L3Discontinuous extends NCSUnidimensional implements Serializable  
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN, double[] lb) {
 		double a = g[0];
 		double lamb1 = lb[0];
@@ -91,7 +82,6 @@ public class L3Discontinuous extends NCSUnidimensional implements Serializable  
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public IMatrix getNaturalNodalCoords() {
 		IMatrix natCoords = new IMatrix(1, 3);
 		
@@ -104,46 +94,44 @@ public class L3Discontinuous extends NCSUnidimensional implements Serializable  
 	}
 	
 	/** {@inheritDoc} */
-	@Override
 	public String getType() {
 		return "L3Discontinuous";
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public NaturalCoordsShape getLineShape() {
-		return new L3Discontinuous();
+		return new BL3Discontinuous();
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public NaturalCoordsShape getAreaShape() {
-		return new L3Discontinuous();
+		return new BL3Discontinuous();
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public NaturalCoordsShape getVolumeShape() {
-		return new L3Discontinuous();
+		return new BL3Discontinuous();
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public int getIntegrationOrder() {
 		return 3;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public int[] getDerivedIntegrationOrder() {
 		int[] a = {3};
 		return a;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public int getNumberOfNodes() {
 		return 3;
+	}
+	
+	/** {@inheritDoc} */
+	public int getNumberOfNaturalCoords() {
+		return 1;
 	}
 	
 }

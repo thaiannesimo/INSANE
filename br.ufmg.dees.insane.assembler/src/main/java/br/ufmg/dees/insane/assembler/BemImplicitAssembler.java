@@ -43,9 +43,6 @@ import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.DirectCPVBem;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.IndirectCPVBem;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
@@ -1090,7 +1087,7 @@ public class BemImplicitAssembler implements Assembler {
 
 			// (* 'nbnElements' = a list with all the boundary elements which share nbn. *)
 			ArrayList<BemElement> nbnElements = getBoundaryNodeElements(nbn);
-
+			
 			diagonalTerms.contributionForBoundaryDiagonalClassicalFreeTermImplicit(mAdisp, mBdisp, ccp, nbnElements);
 
 			// (* Referencing transformation matrices of the displacement gradient. See AnalysisModel classes. *)
@@ -1120,6 +1117,9 @@ public class BemImplicitAssembler implements Assembler {
 					HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 					element.getFirstBIEBoundaryCoefficients(ccp, coefficients);
 					element.getSecondBIEBoundaryCoefficients(ccp, coefficients);
+					
+					diagonalTerms.contributionForDiagonalTermsImplicit(mAdisp, mBdisp, mAidisp, mBidisp, ccp, nbn, element, coefficients, nbnElements, bemModel.getNumberOfBoundaryElements());
+					
 					IMatrix mUij = coefficients.get(BemElement.FIRST_BIE_FIRST_KERNEL);
 					IMatrix mTij = coefficients.get(BemElement.FIRST_BIE_SECOND_KERNEL);				
 					IMatrix mSeij = coefficients.get(BemElement.SECOND_BIE_SECOND_KERNEL);
@@ -1127,6 +1127,8 @@ public class BemImplicitAssembler implements Assembler {
 					IMatrix mSeijSR = coefficients.get(BemElement.SR_SECOND_BIE_SECOND_KERNEL);
 					IMatrix mxSeijSR = coefficients.get(BemElement.SR_COORDINATE_SECOND_BIE_SECOND_KERNEL);
 					IMatrix mnDeijSR = coefficients.get(BemElement.SR_NORMAL_SECOND_BIE_FIRST_KERNEL);
+					
+
 					
 					// (* 'sharenbn' = a boolean which informs if the element being integrated contains the 'nbn' ( = true) or not ( = false). *)
 					boolean sharenbn = element.containNode(nbn);
@@ -1255,9 +1257,7 @@ public class BemImplicitAssembler implements Assembler {
 								mAs.addElement(ccpDIVEquations.get(i) - 1, nbnEquations.get(r) - 1, mSeijSR.getElement(i, r));
 							}
 						}
-					}
-
-					diagonalTerms.contributionForDiagonalTermsImplicit(mAdisp, mBdisp, mAidisp, mBidisp, ccp, nbn, element, coefficients, nbnElements, bemModel.getNumberOfBoundaryElements()); 
+					}				 
 
 					// (* 'auxUkmNbnElements' = auxiliary list of elements which share the nearest boundary for the displacement gradient evaluation. *)
 					ArrayList<BemElement> auxUkmNbnElements = new ArrayList<BemElement>();
@@ -1390,9 +1390,9 @@ public class BemImplicitAssembler implements Assembler {
 	/** {@inheritDoc}. */
 	public void init() {
 
-		if (bemModel.getProblemDriver() instanceof SelfRegularBem) { diagonalTerms = new SelfRegularDiagonalTerms(); }
-		if (bemModel.getProblemDriver() instanceof DirectCPVBem) { diagonalTerms = new DirectCPVDiagonalTerms(); }
-		if (bemModel.getProblemDriver() instanceof IndirectCPVBem) { diagonalTerms = new IndirectCPVDiagonalTerms(); }
+		if (((BemProblemDriver) bemModel.getProblemDriver()).getFormulation().equals(BemProblemDriver.DirectCPV)) { diagonalTerms = new DirectCPVDiagonalTerms(); }
+		if (((BemProblemDriver) bemModel.getProblemDriver()).getFormulation().equals(BemProblemDriver.IndirectCPV)) { diagonalTerms = new IndirectCPVDiagonalTerms(); }
+		if (((BemProblemDriver) bemModel.getProblemDriver()).getFormulation().equals(BemProblemDriver.SelfRegular)) { diagonalTerms = new SelfRegularDiagonalTerms(); }
 
 		bemModel.init();
 		numberEquations();

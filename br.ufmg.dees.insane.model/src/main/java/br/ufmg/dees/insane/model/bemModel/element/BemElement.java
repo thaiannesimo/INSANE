@@ -40,10 +40,8 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.femModel.shape.BH20;
-import br.ufmg.dees.insane.model.femModel.shape.BH8;
 import br.ufmg.dees.insane.model.femModel.shape.BL3;
-import br.ufmg.dees.insane.model.femModel.shape.BQ4;
+import br.ufmg.dees.insane.model.femModel.shape.BL3Discontinuous;
 import br.ufmg.dees.insane.model.femModel.shape.BQ8;
 import br.ufmg.dees.insane.model.femModel.shape.L2;
 import br.ufmg.dees.insane.model.femModel.shape.Q4;
@@ -107,17 +105,7 @@ public class BemElement extends ParametricElement {
 	 * @return The smallest distance between this element and the given node. */
 	public double getMinDistance(Node node) {
 
-		// Yet to search for a reasonable way to get the intrinsic dimension iDim directly from the Shape class.
-		int iDim = 0;		
-		if (this.getShape() instanceof L2 || this.getShape() instanceof BL3) {			
-			iDim = 1;			
-		} else if (this.getShape() instanceof BQ4 || this.getShape() instanceof BQ8) {			
-			iDim = 2;		
-		} else if (this.getShape() instanceof BH8 || this.getShape() instanceof BH20) {			
-			iDim = 3;		
-		} else {			
-			System.out.print("\n Unindentified shape function!");
-		}
+		int iDim = this.getShape().getNumberOfNaturalCoords();
 
 		//System.out.println("\n\n" + node.getLabel() + "-" + this.getLabel());
 		double[] naturalGaussCoords = new double[iDim];		
@@ -306,7 +294,7 @@ public class BemElement extends ParametricElement {
 			vLength.setElement(0, distance);
 			return vLength;
 
-		} else if (this.getShape() instanceof BL3) {
+		} else if (this.getShape() instanceof BL3 || this.getShape() instanceof BL3Discontinuous) {
 
 			IVector vLength = new IVector(1);
 			double distance = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint()) + getIncidence().get(2).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
@@ -434,13 +422,6 @@ public class BemElement extends ParametricElement {
 	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
 	public void getFirstBIEBoundaryCoefficients(BemNode cp, HashMap<String, IMatrix> coefficients) {
 		((BemProblemDriver) this.getProblemDriver()).getFirstBIEBoundaryCoefficients(this, cp, coefficients);
-	}
-	
-	/** Get the first BIE boundary additional coefficients of this element.
-	 * @param cp The current collocation node.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public void getFirstBIEAdditionalCoefficients(BemNode cp, HashMap<String, IMatrix> coefficients) {
-		((BemProblemDriver) this.getProblemDriver()).getFirstBIEAdditionalCoefficients(this, cp, coefficients);
 	}
 	
 	/** Get the first BIE domain coefficients of this element.

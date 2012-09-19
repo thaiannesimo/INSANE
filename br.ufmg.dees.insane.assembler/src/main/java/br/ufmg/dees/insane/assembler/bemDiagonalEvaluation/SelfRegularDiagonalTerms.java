@@ -31,6 +31,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -42,10 +43,13 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class SelfRegularDiagonalTerms extends DiagonalTerms {
 
 	/** {@inheritDoc} */
-	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {		
 
-		bemElement.getFirstBIEAdditionalCoefficients(ccp, coefficients);
-		
+		if(bemElement.containNode(ccp)) {
+			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForSelfRegular(bemElement, ccp, coefficients);
+		}
+
+		((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelAdditionalCoefficientsForSelfRegular(bemElement, ccp, coefficients);		
 		IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);
 		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 		ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
@@ -73,38 +77,15 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 	}
 
 	/** {@inheritDoc} */
-	public void contributionForInternalDisplacementsSelfRegular(IVector vInternalDisplacements, BemNode ccp, BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
-		
-		bemElement.getFirstBIEAdditionalCoefficients(ccp, coefficients);
-
-		IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);
-		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
-
-		for (int i = 0; i < ccpDoF; i++) {
-			// EVALUATION OF + Uk(P) TikSR(p,Q) INTEGRAL TERM
-			for (int k = 0; k < ccpDoF; k++) {
-				double dTikSR = mTijSR.getElement(i, k);																					
-				double duPk = nearestBoundaryNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k);
-				vInternalDisplacements.addElement(i, duPk * dTikSR);
-			}
-		}
-
-	}
-
-	/** {@inheritDoc} */
-	public void contributionForInternalDisplacementsSelfRegularFreeTerm(IVector vInternalDisplacements, BemNode nearestBoundaryNode) {
-		for (int i = 0; i < nearestBoundaryNode.getNumberOfDegreesOfFreedom(); i++) {
-			vInternalDisplacements.addElement(i, nearestBoundaryNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
-		}
-	}
-	
-	/** {@inheritDoc} */
 	public void contributionForDiagonalTermsImplicit(IMatrix mAdisp, IMatrix mBdisp, IMatrix mAidisp, IMatrix mBidisp,
 			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
 			ArrayList<BemElement> nbnElements, int nElements) {
-		
-		bemElement.getFirstBIEAdditionalCoefficients(ccp, coefficients);
-		
+
+		if(bemElement.containNode(ccp)) {
+			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForSelfRegular(bemElement, ccp, coefficients);
+		}
+
+		((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelAdditionalCoefficientsForSelfRegular(bemElement, ccp, coefficients);		
 		IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);
 		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 		ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
@@ -157,6 +138,35 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 
 			}
 			// end line of r (DoF) loop.
+		}
+	}
+
+	/** {@inheritDoc} */
+	public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp, BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
+
+		if(bemElement.containNode(ccp)) {
+			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForSelfRegular(bemElement, ccp, coefficients);
+		}
+
+		((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelAdditionalCoefficientsForSelfRegular(bemElement, ccp, coefficients);
+		IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);
+		int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
+
+		for (int i = 0; i < ccpDoF; i++) {
+			// EVALUATION OF + Uk(P) TikSR(p,Q) INTEGRAL TERM
+			for (int k = 0; k < ccpDoF; k++) {
+				double dTikSR = mTijSR.getElement(i, k);																					
+				double duPk = nearestBoundaryNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k);
+				vInternalDisplacements.addElement(i, duPk * dTikSR);
+			}
+		}
+
+	}
+
+	/** {@inheritDoc} */
+	public void contributionForInternalDisplacementsFreeTerm(IVector vInternalDisplacements, BemNode nearestBoundaryNode) {
+		for (int i = 0; i < nearestBoundaryNode.getNumberOfDegreesOfFreedom(); i++) {
+			vInternalDisplacements.addElement(i, nearestBoundaryNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
 		}
 	}
 

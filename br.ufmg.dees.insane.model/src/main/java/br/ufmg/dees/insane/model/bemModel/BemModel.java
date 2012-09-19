@@ -52,6 +52,7 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.BH20;
 import br.ufmg.dees.insane.model.femModel.shape.BH8;
 import br.ufmg.dees.insane.model.femModel.shape.BL3;
+import br.ufmg.dees.insane.model.femModel.shape.BL3Discontinuous;
 import br.ufmg.dees.insane.model.femModel.shape.BQ4;
 import br.ufmg.dees.insane.model.femModel.shape.BQ8;
 import br.ufmg.dees.insane.model.femModel.shape.L2;
@@ -136,14 +137,14 @@ public class BemModel extends Model implements java.io.Serializable {
 			int sizes = 0;
 			
 			// Yet to see a nice place to put this initialization!!		
-			BemSingularIntegrator w1D = BemSingularIntegrator.createInstance(Weakly1DHuang.class.getSimpleName());
-			BemSingularIntegrator w2D3D = BemSingularIntegrator.createInstance(Weakly2D3DLachatWatson.class.getSimpleName());			
-			BemSingularIntegrator s1D = BemSingularIntegrator.createInstance(Strongly1DGuiggianiCasalini.class.getSimpleName());
-			BemSingularIntegrator s2D = BemSingularIntegrator.createInstance(Strongly2DGuiggianiGigante.class.getSimpleName());
-			BemSingularIntegrator s2D3D = BemSingularIntegrator.createInstance(Strongly2D3DGaoDavies.class.getSimpleName());			
+			BemSingularIntegrator w1D = new Weakly1DHuang();
+			BemSingularIntegrator w2D3D = new Weakly2D3DLachatWatson();
+			BemSingularIntegrator s1D = new Strongly1DGuiggianiCasalini();
+			BemSingularIntegrator s2D = new Strongly2DGuiggianiGigante();
+			BemSingularIntegrator s2D3D = new Strongly2D3DGaoDavies();
 			if (!element.isInternal()) {
 				sizes = element.getAnalysisModel().getNumberOfDOF(1);				
-				if (shape instanceof L2 || shape instanceof BL3) {
+				if (shape instanceof L2 || shape instanceof BL3 || shape instanceof BL3Discontinuous) {
 					element.setIntWeaklySingular(w1D);
 					element.setIntStronglySingular(s1D);
 				} else if (shape instanceof BQ4 || shape instanceof BQ8) {

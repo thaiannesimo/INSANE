@@ -42,8 +42,6 @@ import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.IndirectCPVBem;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
@@ -473,13 +471,15 @@ public class BemAssembler implements Assembler {
 
 				int elementNodes = element.getIncidence().size();
 
-				// integration matrices
 				HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 				element.getFirstBIEBoundaryCoefficients(ccp, coefficients);
+				
+				diagonalTerms.contributionForInternalDisplacements(vInternalDisplacements, ccp, element, nearestBoundaryNode, coefficients);
+				
 				IMatrix mUij = coefficients.get(BemElement.FIRST_BIE_FIRST_KERNEL);
 				IMatrix mTij = coefficients.get(BemElement.FIRST_BIE_SECOND_KERNEL);
-
-				// EVALUATION OF - Uk(Q) Tik(p,Q) + Tk(Q) Uik(p,Q) INTEGRAL TERMS
+				
+				// (* Evaluation of: - Uk(Q) Tik(p,Q) + Tk(Q) Uik(p,Q)
 				for (int i = 0; i < iDoF; i++) {
 					for (int j = 0; j < elementNodes; j++) {
 						ElementNode cen = element.getIncidence().get(j);
@@ -492,9 +492,7 @@ public class BemAssembler implements Assembler {
 							vInternalDisplacements.addElement(i, -du * dTik + dt * dUik);
 						}
 					}
-				}
-
-				diagonalTerms.contributionForInternalDisplacementsSelfRegular(vInternalDisplacements, ccp, element, nearestBoundaryNode, coefficients);				
+				}				
 
 			} else {
 
@@ -502,13 +500,11 @@ public class BemAssembler implements Assembler {
 
 				int nCellNodes = element.getIncidence().size();
 
-				// integration matrix
-
 				HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 				element.getFirstBIEDomainCoefficients(ccp, coefficients);
 				IMatrix mEijk = coefficients.get(BemElement.FIRST_BIE_THIRD_KERNEL);				
 
-				// EVALUATION OF + Sojk(Q) Eijk(p,Q) INTEGRAL TERM
+				// Evaluation of: Sjk(Q) Eijk(p,Q)
 				for (int i = 0; i < iDoF; i++) {
 					for (int j = 0; j < nCellNodes; j++) {
 						ElementNode ccn = element.getIncidence().get(j);
@@ -528,7 +524,7 @@ public class BemAssembler implements Assembler {
 
 		}
 
-		diagonalTerms.contributionForInternalDisplacementsSelfRegularFreeTerm(vInternalDisplacements, nearestBoundaryNode);		
+		diagonalTerms.contributionForInternalDisplacementsFreeTerm(vInternalDisplacements, nearestBoundaryNode);		
 
 		return vInternalDisplacements;
 
@@ -1353,16 +1349,16 @@ public class BemAssembler implements Assembler {
 				//long endTimeCP;
 				//float secondsCP;
 				//startTimeCP = System.currentTimeMillis();
-				
+
 				int ccpDoF = ccp.getNumberOfDegreesOfFreedom();
 				ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
-				
+
 				// (* 'nbnElements' = a list with all the boundary elements which share nbn. *)
 				ArrayList<BemElement> nbnElements = this.getBoundaryNodeElements(ccp);
 
 				// (* Allocating first integral equation Cij free-term coefficients. *).				
 				diagonalTerms.contributionForBoundaryDiagonalClassicalFreeTerm(mCuu, mCup, ccp, nbnElements);
-				
+
 				// (* Loop over elements. Boundary and internal elements, cells. *).
 				ListIterator<Element> elementslist = bemModel.getElementsList().listIterator();
 				while (elementslist.hasNext()) {				
@@ -1375,9 +1371,12 @@ public class BemAssembler implements Assembler {
 						// (* Evaluating the boundary coefficients of the first integral equation. *)
 						HashMap<String, IMatrix> coefficients = new HashMap<String, IMatrix>();
 						element.getFirstBIEBoundaryCoefficients(ccp, coefficients);
+						
+						diagonalTerms.contributionForBoundaryDiagonalTerms(mCuu, mCup, ccp, element, coefficients, nbnElements);
+						
 						IMatrix mUij = coefficients.get(BemElement.FIRST_BIE_FIRST_KERNEL);
 						IMatrix mTij = coefficients.get(BemElement.FIRST_BIE_SECOND_KERNEL);
-
+						
 						for (int alpha = 0; alpha < element.getIncidence().size(); alpha++) {
 
 							// (* 'cen' = current element node. *)
@@ -1412,10 +1411,8 @@ public class BemAssembler implements Assembler {
 									}
 								}
 							}
-						}						
-
-						diagonalTerms.contributionForBoundaryDiagonalTerms(mCuu, mCup, ccp, element, coefficients, nbnElements);
-
+						}
+						
 					} else {
 
 						// (* Cells *)
@@ -1433,7 +1430,7 @@ public class BemAssembler implements Assembler {
 							ArrayList<Integer> ccnExpEquations = ccn.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
 
 							// (* Allocating first integral equation domain coefficients. *)
-							
+
 							for (int j = 0; j < iDIV; j++) {
 								for (int k = 0; k < ccpDoF; k++) {
 									double coefficient = mEijk.getElement(k, iDIV * i + j);
@@ -1455,14 +1452,14 @@ public class BemAssembler implements Assembler {
 		//seconds = (endTime - startTime) / 1000F;
 		//System.out.println("Assembled in " + Float.toString(seconds) + " seconds.\n");
 
-	}
+	}	
 
 	/** {@inheritDoc}. */
 	public void init() {
 
-		if (bemModel.getProblemDriver() instanceof BemProblemDriver) { diagonalTerms = new DirectCPVDiagonalTerms(); }
-		if (bemModel.getProblemDriver() instanceof SelfRegularBem) { diagonalTerms = new SelfRegularDiagonalTerms(); }		
-		if (bemModel.getProblemDriver() instanceof IndirectCPVBem) { diagonalTerms = new IndirectCPVDiagonalTerms(); }
+		if (((BemProblemDriver) bemModel.getProblemDriver()).getFormulation().equals(BemProblemDriver.DirectCPV)) { diagonalTerms = new DirectCPVDiagonalTerms(); }
+		if (((BemProblemDriver) bemModel.getProblemDriver()).getFormulation().equals(BemProblemDriver.IndirectCPV)) { diagonalTerms = new IndirectCPVDiagonalTerms(); }
+		if (((BemProblemDriver) bemModel.getProblemDriver()).getFormulation().equals(BemProblemDriver.SelfRegular)) { diagonalTerms = new SelfRegularDiagonalTerms(); }
 
 		bemModel.init();
 		numberEquations();

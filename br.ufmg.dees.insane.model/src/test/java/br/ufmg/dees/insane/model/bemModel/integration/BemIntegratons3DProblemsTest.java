@@ -51,9 +51,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** A test of the regular integrations done for 3D problems.
  * (** All reference values based on a C++ BEM code. Error +/- 1e-5 **) 
  * @author Filipe Emanuel
- * @since July 2012
- */
-
+ * @since July 2012 */
 public class BemIntegratons3DProblemsTest extends TestCase {
 
 	private BemModel model = new BemModel();

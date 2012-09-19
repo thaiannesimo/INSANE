@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.assembler.bemDiagonalEvaluation;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
@@ -45,6 +46,13 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Filipe Emanuel
  * @since July 2012 */
 public class DirectCPVDiagonalTerms extends DiagonalTerms {
+
+	/** {@inheritDoc} */
+	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+		if(bemElement.containNode(ccp)) {
+			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForDirectCPV(bemElement, ccp, coefficients);
+		}		
+	}
 
 	/** {@inheritDoc} */
 	public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {
@@ -79,6 +87,13 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 	/** {@inheritDoc} */
 	public void contributionForBoundaryDiagonalClassicalFreeTermImplicit(IMatrix mAdisp, IMatrix mBdisp, BemNode ccp, ArrayList<BemElement> nbnElements) {
 		if (!ccp.isInternal()) { contributionForBoundaryDiagonalClassicalFreeTerm(mAdisp, mBdisp, ccp, nbnElements); }
+	}
+
+	/** {@inheritDoc} */
+	public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp, BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
+		if(bemElement.containNode(ccp)) {
+			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForDirectCPV(bemElement, ccp, coefficients);
+		}
 	}
 
 	/** Evaluates the free term Cij for the given node considering the elements which share it.

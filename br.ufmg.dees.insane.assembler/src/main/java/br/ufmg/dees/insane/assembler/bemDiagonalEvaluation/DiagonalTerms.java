@@ -64,7 +64,8 @@ public abstract class DiagonalTerms {
 	 * @param nElements temp.*/
 	public void contributionForDiagonalTermsImplicit(IMatrix mAdisp, IMatrix mBdisp, IMatrix mAidisp, IMatrix mBidisp,
 			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
-			ArrayList<BemElement> nbnElements, int nElements) {		
+			ArrayList<BemElement> nbnElements, int nElements) {
+		contributionForBoundaryDiagonalTerms(mAdisp, mBdisp, ccp, bemElement, coefficients, nbnElements);
 	}
 	
 	/** Adds the contribution of the free term Cij to the matrix diagonal.
@@ -83,21 +84,22 @@ public abstract class DiagonalTerms {
 	public void contributionForBoundaryDiagonalClassicalFreeTermImplicit(IMatrix mAdisp, IMatrix mBdisp, BemNode ccp, ArrayList<BemElement> nbnElements) {		
 	}
 	
-	/** Adds the contribution of the self-regular terms for the internal displacements evaluation.
+	/** Adds the contribution for the internal displacements evaluation.
 	 * @param bemElement BemElement
 	 * @param vInternalDisplacements temp
 	 * @param ccp temp
 	 * @param nearestBoundaryNode temp
 	 * @param coefficients temp.*/
-	public void contributionForInternalDisplacementsSelfRegular(IVector vInternalDisplacements, BemNode ccp,
-			BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {		
+	public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp, BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
 	}
 
-	/** Adds the contribution of the self-regular free term for the internal displacements evaluation.
+	/** Adds the contribution of the free term for the internal displacements evaluation.
 	 * @param vInternalDisplacements temp
 	 * @param nearestBoundaryNode temp.*/
-	public void contributionForInternalDisplacementsSelfRegularFreeTerm(IVector vInternalDisplacements,
-			BemNode nearestBoundaryNode) {		
+	public void contributionForInternalDisplacementsFreeTerm(IVector vInternalDisplacements, BemNode nearestBoundaryNode) {
 	}
+
+	
+	
 	
 }

@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** A class defining a BEM problem driver.
  * @author Filipe Emanuel, Rodrigo Peixoto
  * @since June 2011 */
-public abstract class BemProblemDriver extends ProblemDriver {
+public class BemProblemDriver extends ProblemDriver {
 
 	/** */
 	private static final long serialVersionUID = 1L;
@@ -57,6 +57,12 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	
 	public static final int STRAIN_BIE_INITIAL_STRESS = 4;
 	public static final int STRAIN_BIE_INITIAL_STRAIN = 5;
+	
+	public static final String DirectCPV = "DirectCPV";
+	public static final String IndirectCPV = "IndirectCPV";
+	public static final String SelfRegular = "SelfRegular";
+	
+	private String formulation;
 
 	private int firstBIEKey;
 	private int secondBIEKey;
@@ -73,9 +79,14 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	private String secondBIEVariableLabel;
 	private String firstBIEInitialFieldLabel;
 	private String secondBIEInitialFieldLabel;
-
+	
 	private FundamentalSolution fundamentalSolution;
 	private BemIntegrationCriteria integrationCriteria;
+	
+	/** {@inheritDoc} */
+	public String getLabel() {
+		return this.getClass().getSimpleName();		
+	}
 	
 	/** @param firstBIE An int which defines the first BIE to be used. */
 	public void setFirstBIE(int firstBIE) {
@@ -179,12 +190,11 @@ public abstract class BemProblemDriver extends ProblemDriver {
 		FundamentalSolution fs = getFundamentalSolution();
 		boolean singular = be.containNode(cp);
 
-		if (singular) {			
+		if (singular) {
 
-			this.getFirstBIESecondKernelSingularCoefficients(be, cp, coefficients);
 			coefficients.put(BemElement.FIRST_BIE_FIRST_KERNEL, be.getIntWeaklySingular().integrate(this.getFirstBieFirstFundSol(), be, cp, fs));			
 			
-		} else {			
+		} else {
 			
 			int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);			
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
@@ -196,18 +206,67 @@ public abstract class BemProblemDriver extends ProblemDriver {
 		
 	}
 	
-	/** Evaluates the first BIE strongly singular integral coefficients needed for the each formulation adding
-	 * them to the given boundary element coefficients map (IndirectCPV, DirectCPV, SelfRegular)
-	 * @param cp The current collocation node.
-	 * @param be The boundary element to be integrated.
-	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */	
-	public abstract void getFirstBIESecondKernelSingularCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients);
+	/** {@inheritDoc} */
+	public void getFirstBIESecondKernelSingularCoefficientsForSelfRegular(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
+		
+		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+		integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
+		BemRegularIntegrator.integrate(coefficients, integrations, be, cp, 12, getFundamentalSolution());
+		
+	}
 	
 	/** Evaluates the first BIE additional coefficients adding them to the given boundary element coefficients map.
 	 * @param cp The current collocation node.
 	 * @param be The boundary element to be integrated.
 	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
-	public abstract void getFirstBIEAdditionalCoefficients(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients);
+	public void getFirstBIESecondKernelAdditionalCoefficientsForSelfRegular(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
+		
+		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+		integrations.put(BemElement.SR_FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.KERNEL});
+		BemRegularIntegrator.integrate(coefficients, integrations, be, cp, 12, getFundamentalSolution());
+		
+	}
+	
+	/** Evaluates the first BIE strongly singular integral coefficients needed for the each formulation adding
+	 * them to the given boundary element coefficients map (IndirectCPV, DirectCPV, SelfRegular)
+	 * @param cp The current collocation node.
+	 * @param be The boundary element to be integrated.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public void getFirstBIESecondKernelSingularCoefficientsForDirectCPV(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
+		
+		coefficients.put(BemElement.FIRST_BIE_SECOND_KERNEL, be.getIntStronglySingular().integrate(this.getFirstBieSecondFundSol(), be, cp, getFundamentalSolution()));
+		
+	}
+	
+	/** Evaluates the first BIE strongly singular integral coefficients needed for the each formulation adding
+	 * them to the given boundary element coefficients map (IndirectCPV, DirectCPV, SelfRegular)
+	 * @param cp The current collocation node.
+	 * @param be The boundary element to be integrated.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
+	public void getFirstBIESecondKernelSingularCoefficientsForIndirectCPV(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients) {
+		
+		HashMap<String, int[]> integrations = new HashMap<String, int[]>();
+		integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});			
+		BemRegularIntegrator.integrate(coefficients, integrations, be, cp, 12, getFundamentalSolution());
+		cancelStronglySingularContribution(be, cp, coefficients, BemElement.FIRST_BIE_SECOND_KERNEL);
+		
+	}
+	
+	/** Cancels the coefficients regularly integrated for the singular point (used when considering rigid body motion during the matrix system formulation). 
+	 * @param cp The current collocation node.
+	 * @param be The boundary element to be integrated.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp.
+	 * @param key A string to identified which matrix in the map.*/
+	private void cancelStronglySingularContribution(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients, String key) {
+		
+		int iNodeLocId = be.whichNode(cp);
+		for (int j = 0; j < cp.getNumberOfDegreesOfFreedom(); j++) {
+			for (int k = 0; k < cp.getNumberOfDegreesOfFreedom(); k++) {						
+				coefficients.get(key).setElement(j, cp.getNumberOfDegreesOfFreedom() * iNodeLocId + k, 0.0);						
+			}
+		}
+		
+	}
 	
 	/** Manages the different types of integration needed and returns a map with the matrices
 	 * of the given boundary element for the second BIE coefficients with the collocation point at cp.
@@ -340,6 +399,16 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	public void setIntegrationCriteria(BemIntegrationCriteria integrationCriteria) {
 		this.integrationCriteria = integrationCriteria;
 	}
+	
+	/** @return The problemdriver's formulation*/
+	public String getFormulation() {
+		return formulation;
+	}
+	
+	/** @param formulation The key to be set*/
+	public void setFormulation(String formulation) {
+		this.formulation = formulation;
+	}
 
 	/** @return The problemdriver's firstBIEChoice*/
 	public int getFirstBieChoice() {
@@ -450,7 +519,7 @@ public abstract class BemProblemDriver extends ProblemDriver {
 	public void setSecondBIEInitialFieldLabel(String secondBIEInitialFieldLabel) {
 		this.secondBIEInitialFieldLabel = secondBIEInitialFieldLabel;
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public String getStateVariableLabel() {
@@ -618,5 +687,7 @@ public abstract class BemProblemDriver extends ProblemDriver {
 		// TODO Auto-generated method stub
 		return null;
 	}
+
+
 
 }

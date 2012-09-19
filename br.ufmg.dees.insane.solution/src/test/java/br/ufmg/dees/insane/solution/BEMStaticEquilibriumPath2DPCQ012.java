@@ -29,6 +29,9 @@ package br.ufmg.dees.insane.solution;
 import java.util.HashMap;
 
 import junit.framework.TestCase;
+
+import org.junit.Ignore;
+
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStress;
 import br.ufmg.dees.insane.assembler.BemImplicitAssembler;
@@ -45,7 +48,6 @@ import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.SelfRegularBem;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
@@ -71,6 +73,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 /** A test of the solution class EquilibriumStaticPathfor BEM.
  * @author Rodrigo Peixoto, Filipe Emanuel
  * @since September, 2012 */
+@Ignore
 public class BEMStaticEquilibriumPath2DPCQ012 extends TestCase {
 
 	private StaticEquilibriumPath solution = new StaticEquilibriumPath();
@@ -79,16 +82,15 @@ public class BEMStaticEquilibriumPath2DPCQ012 extends TestCase {
 	
 	private BemModel model = new BemModel();
 	private BemImplicitAssembler iAssembler = new BemImplicitAssembler();
-	private BemProblemDriver srProblemDriver = new SelfRegularBem();
 	private FundamentalSolution fs = new Kelvin2DPlaneStress();
 	private AnalysisModel am = new BemPlaneStress();
 	
 	private Material m = new VonMises();
 
-	private LoadCase loadCase = new LoadCase();	
-	private LoadCombination loadComb = new LoadCombination();	
+	private LoadCase loadCase = new LoadCase();
+	private LoadCombination loadComb = new LoadCombination();
 	
-	private boolean print = true;
+	private boolean print = false;
 
 	/**  */
 	@Override	
@@ -147,6 +149,8 @@ public class BEMStaticEquilibriumPath2DPCQ012 extends TestCase {
 		BemNode ni1 = new BemNode(new IPoint3d(10.6066, 10.6066)); ni1.setLabel("Ni1"); ni1.setInternal(true); model.add(ni1);
 
 		// ------------------------------------
+		
+		BemProblemDriver problemDriver = new BemProblemDriver();
 
 		m.setMaterialValues(Material.ELASTICITY, 20000.0);
 		m.setMaterialValues(Material.POISSON, 0.2);
@@ -161,6 +165,7 @@ public class BEMStaticEquilibriumPath2DPCQ012 extends TestCase {
 		model.add(shapeL3);
 		model.add(shapeQ8);
 		model.setGlobalAnalysisModel(am);
+		model.setProblemDriver(problemDriver);
 
 		// ------------------------------------
 
@@ -181,7 +186,7 @@ public class BEMStaticEquilibriumPath2DPCQ012 extends TestCase {
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			String e = model.getElementsList().get(i).getLabel();
 			model.getElementsList().get(i).setAnalysisModel(am);
-			model.getElementsList().get(i).setProblemDriver(srProblemDriver);
+			model.getElementsList().get(i).setProblemDriver(problemDriver);
 
 			if (!((BemElement) model.getElementsList().get(i)).isInternal()) { model.getElementsList().get(i).setShape(shapeL3); }			
 			if (((BemElement) model.getElementsList().get(i)).isInternal()) { model.getElementsList().get(i).setShape(shapeQ8); }
@@ -245,8 +250,8 @@ public class BEMStaticEquilibriumPath2DPCQ012 extends TestCase {
 		model.add(loadComb);
 
 		// ------------------------------------
-
-		srProblemDriver.setFundamentalSolution(fs);
+		
+		problemDriver.setFundamentalSolution(fs);
 
 		iAssembler.setModel(model);
 
@@ -261,9 +266,11 @@ public class BEMStaticEquilibriumPath2DPCQ012 extends TestCase {
 			System.out.println("------------------");
 		}
 		
-		srProblemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
-		srProblemDriver.setSecondBIE(BemProblemDriver.STRAIN_BIE_INITIAL_STRESS);
-		model.setProblemDriver(srProblemDriver);		
+		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
+		problemDriver.setFormulation(BemProblemDriver.SelfRegular);
+		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
+		problemDriver.setSecondBIE(BemProblemDriver.STRAIN_BIE_INITIAL_STRESS);
+		model.setProblemDriver(problemDriver);
 		
 		solution.setAssembler(iAssembler);
 		
