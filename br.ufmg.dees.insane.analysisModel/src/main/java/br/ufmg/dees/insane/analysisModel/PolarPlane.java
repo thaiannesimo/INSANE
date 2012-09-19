@@ -176,14 +176,14 @@ public abstract class PolarPlane extends MicromorphicPlane {
 	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
-		String[] dLabels = {"\u03b3xx", "\u03b3xy", "\u03b3yx", "\u03b3yy", "\u03b3zz", "\u03baxzLf", "\u03bayzLf", "\u03bazxLf", "\u03bazyLf"};
+		String[] dLabels = {"Strain_gxx", "Strain_gxy", "Strain_gyx", "Strain_gyy", "Strain_gzz", "Strain_kxzLf", "Strain_kyzLf", "Strain_kzxLf", "Strain_kzyLf"};
 		return dLabels;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = {"\u03c3xx", "\u03c3xy", "\u03c3yx", "\u03c3yy", "\u03c3zz", "\u03bcxz/Lf", "\u03bcyz/Lf", "\u03bczx/Lf", "\u03bczy/Lf"};
+		String[] dLabels = {"Stress_Sxx", "Stress_Sxy", "Stress_Syx", "Stress_Syy", "Stress_Szz", "Stress_Sxz/Lf", "Stress_Syz/Lf", "Stress_Szx/Lf", "Stress_Szy/Lf"};
 		return dLabels;
 	}
 

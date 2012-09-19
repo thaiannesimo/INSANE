@@ -305,20 +305,22 @@ public class PlaneStressMicroplane extends Plane implements Serializable {
 		}
 		return e;
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
-		//EPSILONxx, EPSILONyy, GAMMAxy,EPSILONzz 
-		String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b3xy", "\u03b5zz"};
+		// EPSILONxx, EPSILONyy, GAMMAxy, EPSILONzz
+		String[] dLabels = { "Strain_exx", "Strain_eyy", "Strain_2exy", "Strain_ezz"};
+//		String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b3xy", "\u03b5zz" };
 		return dLabels;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		//SIGMAxx, SIGMAyy, TAUxy, SIGMAzz
-		String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c4xy", "\u03c3zz"};
+		// SIGMAxx, SIGMAyy, TAUxy, SIGMAzz
+		String[] dLabels = { "Stress_Sxx", "Stress_Syy", "Stress_Sxy", "Stress_Szz"};
+//		String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c4xy", "\u03c3zz" };
 		return dLabels;
 	}
 	

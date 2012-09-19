@@ -124,7 +124,8 @@ public abstract class Line extends AnalysisModel {
 	@Override
 	public String[] getDualInternalVariablesLabels() {
 		//SIGMAxx
-		String[] dLabels = {"\u03c3xx"};
+		String[] dLabels = {"Stress_Sxx"};
+//		String[] dLabels = {"\u03c3xx"};
 		return dLabels;
 	}
 
@@ -132,7 +133,8 @@ public abstract class Line extends AnalysisModel {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		//EPSILONxx
-		String[] dLabels = {"\u03b5xx"};
+		String[] dLabels = {"Strain_exx"};
+//		String[] dLabels = {"\u03b5xx"};
 		return dLabels;
 	}
 

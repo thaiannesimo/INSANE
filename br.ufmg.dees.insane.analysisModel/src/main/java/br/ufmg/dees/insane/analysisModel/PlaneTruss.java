@@ -125,15 +125,16 @@ public class PlaneTruss extends FrameElmAnalysis {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		//EPSILONa, GAMAy
-		//String[] dLabels = {"Epsilon_A", "Gamma_Y"};
-		String[] dLabels = {"\u03b5a", "\u03b3y"};
+		String[] dLabels = {"GeneralizedStrain_ea", "GeneralizedStrain_gy"};
+//		String[] dLabels = {"\u03b5a", "\u03b3y"};
 		return dLabels;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = {"Nx", "Vy"};
+		String[] dLabels = {"GeneralizedStress_Nx", "GeneralizedStress_Vy"};
+//		String[] dLabels = {"Nx", "Vy"};
 		return dLabels;
 	}
 

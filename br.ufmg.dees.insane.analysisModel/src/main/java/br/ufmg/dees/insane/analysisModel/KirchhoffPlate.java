@@ -183,14 +183,14 @@ public abstract class KirchhoffPlate extends AnalysisModel {
 	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
-		String[] dLabels = {"\u03c7xx", "\u03c7yy", "2\u03c7xy"};
+		String[] dLabels = {"GeneralizedStrains_kxx", "GeneralizedStrains_kyy", "GeneralizedStrains_2kxy"};
 		return dLabels;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = {"Mxx", "Myy", "Mxy"};
+		String[] dLabels = {"GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy"};
 		return dLabels;
 	}
 

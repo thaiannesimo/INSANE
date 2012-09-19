@@ -59,7 +59,8 @@ public class BemSolid extends BemAnalysisModel {
 	@Override
 	public String[] getDualInternalVariablesLabels() {
 		// "sigmaXX", "sigmaYY", "sigmaZZ", "tauXY", "tauXZ", "tauYZ"
-		String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c3zz", "\u03c3xy", "\u03c3xz", "\u03c3yz"};
+		String[] dLabels = {"Stress_Sxx", "Stress_Syy", "Stress_Szz", "Stress_Sxy", "Stress_Sxz", "Stress_Syz"};
+//		String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c3zz", "\u03c3xy", "\u03c3xz", "\u03c3yz"};
 		return dLabels;
 	}
 
@@ -67,7 +68,8 @@ public class BemSolid extends BemAnalysisModel {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		// "epsilonXX", "epsilonYY", "epsilonZZ", "gammaXY", "gammaXZ", "gammaYZ"
-		String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b5zz", "2\u03b5xy", "2\u03b5xz", "2\u03b5yz"};
+		String[] dLabels = {"Strain_exx", "Strain_eyy", "Strain_ezz", "Strain_2exy", "Strain_2exz", "Strain_2eyz"};
+//		String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b5zz", "2\u03b5xy", "2\u03b5xz", "2\u03b5yz"};
 		return dLabels;
 	}
 

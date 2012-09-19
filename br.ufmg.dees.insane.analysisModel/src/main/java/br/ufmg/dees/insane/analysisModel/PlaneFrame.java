@@ -138,14 +138,15 @@ public class PlaneFrame extends FrameElmAnalysis {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		//EPSILONa, GAMAy, GAMAz
-		String[] dLabels = { "\u03b5a", "\u03b3y", "\u03baz" };
+		String[] dLabels = { "GeneralizedStrain_ea", "GeneralizedStrain_gy", "GeneralizedStrain_gz" };
+//		String[] dLabels = { "\u03b5a", "\u03b3y", "\u03baz" };
 		return dLabels;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = { "Nx", "Vy", "Mz" };
+		String[] dLabels = { "GeneralizeedStress_Nx", "GeneralizeedStress_Vy", "GeneralizeedStress_Mz" };
 		return dLabels;
 	}
 

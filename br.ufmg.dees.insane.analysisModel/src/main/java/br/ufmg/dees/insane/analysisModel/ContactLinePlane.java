@@ -171,14 +171,14 @@ public class ContactLinePlane extends ContactAnalysisModel {
 
 	/** {@inheritDoc} */
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = { "SIGMAxx", "SIGMAyy" };
+		String[] dLabels = { "Stress_Sxx", "Stress_Syy" };
 		return dLabels;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
-		String[] dLabels = { "EPSILONxx", "EPSILONyy" };
+		String[] dLabels = { "Strain_exx", "Strain_eyy" };
 		return dLabels;
 	}
 

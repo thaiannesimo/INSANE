@@ -123,14 +123,14 @@ public class ContactPointLine extends ContactAnalysisModel {
 
 	/** {@inheritDoc} */
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = { "SIGMAxx" };
+		String[] dLabels = { "Stress_Sxx" };
 		return dLabels;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
-		String[] dLabels = { "EPSILONxx" };
+		String[] dLabels = { "Strain_exx" };
 		return dLabels;
 	}
 

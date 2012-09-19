@@ -127,19 +127,20 @@ public class SpaceTruss extends FrameElmAnalysis {
 	public int getNumberOfDualInternalVariables() {
 		return 3;
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
 		//EPSILONa, GAMAy, GAMAz
-		String[] dLabels = {"\u03b5a", "\u03b3y", "\u03b3z"};
+		String[] dLabels = {"GeneralizedStrain_ea", "GeneralizedStrain_gy", "GeneralizedStrain_gz"};
+//		String[] dLabels = {"\u03b5a", "\u03b3y", "\u03b3z"};
 		return dLabels;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = {"Nx", "Vy", "Vz"};
+		String[] dLabels = {"GeneralizedStress_Nx", "GeneralizedStress_Vy", "GeneralizedStress_Vz"};
 		return dLabels;
 	}
 

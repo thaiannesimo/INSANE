@@ -97,14 +97,16 @@ public abstract class BemPlane extends BemAnalysisModel {
 	/** {@inheritDoc} */
 	public String[] getInternalVariablesLabels() {
 		//EPSILONxx, EPSILONyy, GAMMAxy
-		String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b3xy"};
+		String[] dLabels = {"Strain_exx", "Strain_eyy", "Strain_2exy"};
+		//String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b3xy"};
 		return dLabels;
 	}
 
 	/** {@inheritDoc} */
 	public String[] getDualInternalVariablesLabels() {
 		//SIGMAxx, SIGMAyy, TAUxy
-		String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c4xy"};
+		String[] dLabels = {"Stress_Sxx", "Stress_Syy", "Stress_Sxy"};
+		//String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c4xy"};
 		return dLabels;
 	}
 

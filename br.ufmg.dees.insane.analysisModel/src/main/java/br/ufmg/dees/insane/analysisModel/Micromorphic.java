@@ -301,10 +301,5 @@ public abstract class Micromorphic extends AnalysisModel {
 	public double modifyEvuElastic(double evu, IMatrix p) {
 		throw new UnsupportedOperationException("Operation not supported");	
 	}
-	
-	
-
-
-
 
 }

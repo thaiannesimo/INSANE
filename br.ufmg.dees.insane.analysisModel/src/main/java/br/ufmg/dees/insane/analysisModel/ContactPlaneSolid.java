@@ -152,15 +152,17 @@ public class ContactPlaneSolid extends ContactAnalysisModel {
 		return 1.0;
 	}
 
+	
 	/** {@inheritDoc} */
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = { "SIGMAxx", "SIGMAyy", "SIGMAzz" };
+		String[] dLabels = { "Stress_Sxx", "Stress_Syy", "Stress_Szz"};
 		return dLabels;
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public String[] getInternalVariablesLabels() {
-		String[] dLabels = { "EPSILONxx", "EPSILONyy", "EPSILONzz" };
+		String[] dLabels = { "Strain_exx", "Strain_eyy", "Strain_ezz" };
 		return dLabels;
 	}
 

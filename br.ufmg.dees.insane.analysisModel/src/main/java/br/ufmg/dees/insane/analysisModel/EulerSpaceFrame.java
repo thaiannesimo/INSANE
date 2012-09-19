@@ -181,14 +181,15 @@ public class EulerSpaceFrame extends AnalysisModel implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
-		String[] dLabels = {"\u03b5a", "\u03c8x", "\u03bay", "\u03baz"};
+		String[] dLabels = {"GeneralizedStrain_ea", "GeneralizedStrain_kx", "GeneralizedStrain_ky", "GeneralizedStrain_kz"};
+//		String[] dLabels = {"\u03b5a", "\u03c8x", "\u03bay", "\u03baz"};
 		return dLabels;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = {"Nx", "Tx", "My", "Mz"};
+		String[] dLabels = {"GeneralizedStress_Nx", "GeneralizedStress_Tx", "GeneralizedStress_My", "GeneralizedStress_Mz"};
 		return dLabels;
 	}
 

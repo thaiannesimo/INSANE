@@ -137,14 +137,15 @@ public class Grid extends FrameElmAnalysis {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		//GAMAy, PSIx, KAPAz
-		String[] dLabels = {"\u03b3y", "\u03c8x", "\u03baz"};
+		String[] dLabels = {"GeneralizedStrain_gy", "GeneralizedStrain_kx", "GeneralizedStrain_kz"};
+//		String[] dLabels = {"\u03b3y", "\u03c8x", "\u03baz"};
 		return dLabels;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = {"Vy", "Tx", "Mz"};
+		String[] dLabels = {"GeneralizedStress_Vy", "GeneralizedStress_Tx", "GeneralizedStress_Mz"};
 		return dLabels;
 	}
 

@@ -44,7 +44,7 @@ public class DiscreteKirchhoffQuadrilateralShell extends PlaneShell {
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = {"Nxx", "Nyy", "Nxy", "Mxx", "Myy", "Mxy"};
+		String[] dLabels = {"GeneralizedStress_Nxx", "GeneralizedStress_Nyy", "GeneralizedStress_Nxy", "GeneralizedStress_Mxx", "GeneralizedStress_Myy", "GeneralizedStress_Mxy"};
 		return dLabels;
 	}
 

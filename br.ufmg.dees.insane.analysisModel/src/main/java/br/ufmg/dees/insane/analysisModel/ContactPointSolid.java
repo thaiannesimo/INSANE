@@ -111,6 +111,7 @@ public class ContactPointSolid extends ContactAnalysisModel {
 		t.setIdentity();
 		return t;
 	}
+
 	/** {@inheritDoc} */
 	public IMatrix getTransformationMatrix(IMatrix angles) {
 
@@ -181,14 +182,14 @@ public class ContactPointSolid extends ContactAnalysisModel {
 
 	/** {@inheritDoc} */
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = { "SIGMAxx", "SIGMAyy", "SIGMAzz" };
+		String[] dLabels = { "Stress_Sxx", "Stress_Syy", "Stress_Szz" };
 		return dLabels;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
-		String[] dLabels = { "EPSILONxx", "EPSILONyy", "EPSILONzz" };
+		String[] dLabels = { "Strain_exx", "Strain_eyy", "Strain_ezz" };
 		return dLabels;
 	}
 
@@ -201,7 +202,8 @@ public class ContactPointSolid extends ContactAnalysisModel {
 	public int getNumberOfDualInternalVariables() {
 		return 3;
 	}
-	/** {@inheritDoc}*/
+
+	/** {@inheritDoc} */
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3, 3);
 		d.setElement(0, 0, e.getElement(0, 0));
@@ -209,13 +211,15 @@ public class ContactPointSolid extends ContactAnalysisModel {
 		d.setElement(2, 2, e.getElement(2, 2));
 		return d;
 	}
+
 	/** {@inheritDoc} */
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 		return 1.0;
 	}
-	/** {@inheritDoc}*/
+
+	/** {@inheritDoc} */
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
-			return s;
+		return s;
 	}
-	
+
 }

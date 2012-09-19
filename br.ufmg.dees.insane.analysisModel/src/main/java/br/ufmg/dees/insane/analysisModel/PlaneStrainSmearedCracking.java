@@ -31,8 +31,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
-/** 
+/**
  * A class representing PlaneStress.
+ * 
  * @author Jamile Fuina, Samuel Penna
  * @since 06/05/2005
  * @version 17/05/2010
@@ -136,17 +137,17 @@ public class PlaneStrainSmearedCracking extends Plane implements Serializable {
 
 		return s;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getCompliance(IMatrix e) {
 		IMatrix c = new IMatrix(3, 3);
 
-		double ex  = e.getElement(0, 0);
+		double ex = e.getElement(0, 0);
 		double vxy = e.getElement(0, 1);
 
 		double vyx = e.getElement(1, 0);
-		double ey  = e.getElement(1, 1);
+		double ey = e.getElement(1, 1);
 
 		double gxy = e.getElement(3, 3);
 
@@ -158,18 +159,18 @@ public class PlaneStrainSmearedCracking extends Plane implements Serializable {
 
 		return c;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public Tensor getComplianceTensor(IMatrix e) {
 		Tensor c = new Tensor(4);
 		c.setZero();
 
-		double ex  = e.getElement(0, 0);
+		double ex = e.getElement(0, 0);
 		double vxy = e.getElement(0, 1);
 
 		double vyx = e.getElement(1, 0);
-		double ey  = e.getElement(1, 1);
+		double ey = e.getElement(1, 1);
 
 		double gxy = e.getElement(3, 3);
 
@@ -187,34 +188,34 @@ public class PlaneStrainSmearedCracking extends Plane implements Serializable {
 
 		return c;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix s = new IMatrix(3, 3);
-		
+
 		s.setElement(0, 0, tensor.getElement(0, 0));
 		s.setElement(0, 1, tensor.getElement(1, 1));
 		s.setElement(0, 2, tensor.getElement(0, 1));
-		
+
 		s.setElement(1, 0, tensor.getElement(3, 3));
 		s.setElement(1, 1, tensor.getElement(4, 4));
 		s.setElement(1, 2, tensor.getElement(3, 4));
-		
+
 		s.setElement(2, 0, tensor.getElement(0, 3));
 		s.setElement(2, 1, tensor.getElement(1, 4));
 		s.setElement(2, 2, tensor.getElement(0, 4));
-		
+
 		return s;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getStrainTransformationMatrix(double angle) {
 
-		// 				  [   c*c      s*s       s*c    ]
-		// eigenvectors = [   s*s      c*c      -s*c    ]
-		// 				  [  -2*s*c   2*s*c    c*c-s*s  ]
+		// [ c*c s*s s*c ]
+		// eigenvectors = [ s*s c*c -s*c ]
+		// [ -2*s*c 2*s*c c*c-s*s ]
 
 		double c = Math.cos(angle);
 		double s = Math.sin(angle);
@@ -449,8 +450,9 @@ public class PlaneStrainSmearedCracking extends Plane implements Serializable {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		// EPSILONxx, EPSILONyy, GAMMAxy, EPSILONzz
-		//String[] dLabels = { "Epsilon_XX", "Epsilon_YY", "Gamma_XY"};
-		String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b3xy"};
+		String[] dLabels = { "Strain_exx", "Strain_eyy", "Strain_2exy" };
+		// String[] dLabels = { "\u03b5xx", "\u03b5yy", "\u03b3xy", "\u03b5zz"
+		// };
 		return dLabels;
 	}
 
@@ -458,8 +460,9 @@ public class PlaneStrainSmearedCracking extends Plane implements Serializable {
 	@Override
 	public String[] getDualInternalVariablesLabels() {
 		// SIGMAxx, SIGMAyy, TAUxy, SIGMAzz
-		//String[] dLabels = { "Sigma_XX", "Sigma_YY", "Tau_XY"};
-		String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c4xy" };
+		String[] dLabels = { "Stress_Sxx", "Stress_Syy", "Stress_Sxy" };
+		// String[] dLabels = { "\u03c3xx", "\u03c3yy", "\u03c4xy", "\u03c3zz"
+		// };
 		return dLabels;
 	}
 
@@ -490,18 +493,18 @@ public class PlaneStrainSmearedCracking extends Plane implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IVector getDeviatoricDualInternalVariable(IVector s) {
-		IVector deviatoric = new IVector(4);            
+		IVector deviatoric = new IVector(4);
 		double p = (s.getElement(0) + s.getElement(1) + s.getElement(3)) / 3.0;
 		deviatoric.setElement(0, s.getElement(0) - p);
 		deviatoric.setElement(1, s.getElement(1) - p);
-		deviatoric.setElement(2, s.getElement(2));    
+		deviatoric.setElement(2, s.getElement(2));
 		deviatoric.setElement(3, s.getElement(3) - p);
 		return deviatoric;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getDeviatoricInternalVariables(IVector e, IMatrix b) {	
+	public IVector getDeviatoricInternalVariables(IVector e, IMatrix b) {
 		IVector deviatoric = new IVector(4);
 		double p = (e.getElement(0) + e.getElement(1)) / 3.0;
 		deviatoric.setElement(0, e.getElement(0) - p);
@@ -510,12 +513,12 @@ public class PlaneStrainSmearedCracking extends Plane implements Serializable {
 		deviatoric.setElement(3, -p);
 		return deviatoric;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public double getJ2(IVector s) {
 		IVector dev = this.getDeviatoricDualInternalVariable(s);
-		double j2  = (dev.getElement(0) * dev.getElement(0) + dev.getElement(1) * dev.getElement(1) + dev.getElement(3) * dev.getElement(3)) / 2.0 + dev.getElement(2) * dev.getElement(2);
+		double j2 = (dev.getElement(0) * dev.getElement(0) + dev.getElement(1) * dev.getElement(1) + dev.getElement(3) * dev.getElement(3)) / 2.0 + dev.getElement(2) * dev.getElement(2);
 		return j2;
 	}
 
@@ -524,7 +527,7 @@ public class PlaneStrainSmearedCracking extends Plane implements Serializable {
 	public IVector getdJ2dSIG(IVector s) {
 		IVector derivate = new IVector(4);
 		derivate.setElement(0, (2.0 * s.getElement(0) - s.getElement(1) - s.getElement(3)) / 3.0);
-		derivate.setElement(1, (2.0 * s.getElement(1) - s.getElement(0) - s.getElement(3)) / 3.0);        
+		derivate.setElement(1, (2.0 * s.getElement(1) - s.getElement(0) - s.getElement(3)) / 3.0);
 		derivate.setElement(2, 2.0 * s.getElement(2));
 		derivate.setElement(3, (2.0 * s.getElement(3) - s.getElement(1) - s.getElement(0)) / 3.0);
 		return derivate;
@@ -534,7 +537,7 @@ public class PlaneStrainSmearedCracking extends Plane implements Serializable {
 	@Override
 	public double getJ3(IVector s) {
 		IVector dev = this.getDeviatoricDualInternalVariable(s);
-		double j3  = dev.getElement(0) * dev.getElement(1) * dev.getElement(3) - dev.getElement(2) * dev.getElement(2) * dev.getElement(3);
+		double j3 = dev.getElement(0) * dev.getElement(1) * dev.getElement(3) - dev.getElement(2) * dev.getElement(2) * dev.getElement(3);
 		return j3;
 	}
 
@@ -603,5 +606,5 @@ public class PlaneStrainSmearedCracking extends Plane implements Serializable {
 		derivate.setElement(3, s.getElement(0) * s.getElement(1) - s.getElement(2) * s.getElement(2));
 		return derivate;
 	}
-	
+
 }

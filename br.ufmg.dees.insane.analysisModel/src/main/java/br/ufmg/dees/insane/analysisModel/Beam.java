@@ -130,14 +130,15 @@ public class Beam extends FrameElmAnalysis {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		//GAMAy, KAPAz
-		String[] dLabels = {"\u03b3y", "\u03baz"};
+		String[] dLabels = {"GeneralizedStrains_Gy", "GeneralizedStrains_kz"};
+		//String[] dLabels = {"\u03b3y", "\u03baz"};
 		return dLabels;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] dLabels = {"Vy", "Mz"};
+		String[] dLabels = {"GeneralizedStress_Vy", "GeneralizedStress_Mz"};
 		return dLabels;
 	}
 
