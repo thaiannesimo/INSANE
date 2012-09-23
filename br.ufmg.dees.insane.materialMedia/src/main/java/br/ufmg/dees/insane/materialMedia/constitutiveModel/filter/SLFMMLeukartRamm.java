@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
+import br.ufmg.dees.insane.continuousPointModel.MicroplanePoint;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointLeukart;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ContinuousPointModelNotValid;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MaterialNotValid;
@@ -36,7 +37,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.equivalentStrain.EquivalentStrain;
 import br.ufmg.dees.insane.materialMedia.equivalentStrain.VDSplitEqvStrain;
 import br.ufmg.dees.insane.materialMedia.material.DeVreeMaterial;
-import br.ufmg.dees.insane.materialMedia.material.Leukart;
+import br.ufmg.dees.insane.materialMedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
@@ -98,8 +99,8 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		cv.put(SLFMMLeukartRamm.STRAINS, splitStrainTensor);
 
 		// V-D Split of the Stress Tensor
-		double kMIC = ((Leukart) mat).getEvo();
-		double gMIC = ((Leukart) mat).getEdo();
+		double kMIC = ((LeukartRammMaterial) mat).getEvo();
+		double gMIC = ((LeukartRammMaterial) mat).getEdo();
 		Tensor sigmaV = new Tensor(0);
 		sigmaV = eV.scale(kMIC).scale((1.0 - (Double) cv.get(SLFMMLeukartRamm.SDAMAGE)));
 		Tensor sigmaD = new Tensor(1);
@@ -189,14 +190,14 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 
 	/** {@inheritDoc} */
 	public void check(ContinuousPointModel cpm) throws ContinuousPointModelNotValid {
-		if (!(cpm instanceof MicroplanePointLeukart)) {
+		if (!(cpm instanceof MicroplanePoint)) {
 			throw new ContinuousPointModelNotValid(this.getLabel() + " and " + cpm.getLabel());
 		}
 	}
 
 	/** {@inheritDoc} */
 	public void check(Material mat) throws MaterialNotValid {
-		if (!(mat instanceof Leukart)) {
+		if (!(mat instanceof LeukartRammMaterial)) {
 			throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
 		}
 	}
@@ -215,7 +216,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		double curTDAMAGE = (Double) cv.get(SLFMMLeukartRamm.TDAMAGE);
 		double prevSDAMAGE = (Double) previous.get(SLFMMLeukartRamm.SDAMAGE);
 		
-		double k0 = ((Leukart) mat).getDamageLaw().getKappa0();
+		double k0 = ((LeukartRammMaterial) mat).getDamageLaw().getKappa0();
 		double kCur = (Double) cv.get(SLFMMLeukartRamm.SDAMAGE);
 		double kPrev = (Double) previous.get(SLFMMLeukartRamm.SDAMAGE);
 		double f = curEqvStrain - kCur;
@@ -271,7 +272,7 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		} catch (MaterialNotValid e) {
 			e.printStackTrace();
 		}
-		previous.put(SLFMMLeukartRamm.EQUIVALENT_STRAIN, new Double(((Leukart) mat).getDamageLaw().getKappa0()));
+		previous.put(SLFMMLeukartRamm.EQUIVALENT_STRAIN, new Double(((LeukartRammMaterial) mat).getDamageLaw().getKappa0()));
 		previous.put(SLFMMLeukartRamm.SDAMAGE, new Double(0.0));
 		previous.put(SLFMMLeukartRamm.TDAMAGE, new Double(0.0));
 		previous.put(SLFMMLeukartRamm.LOADING_FUNCTION, new Double(0.0));

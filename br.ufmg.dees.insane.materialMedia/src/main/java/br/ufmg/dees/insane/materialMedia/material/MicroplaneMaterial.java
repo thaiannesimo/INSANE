@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 /**
  * A class representing MicroplaneMaterial.
  *
- * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina, Anderson Renato Vobornik Wolenski
+ * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina
  * @since September 2007
  * @version 10/09/2012, last modified September 2012
  */

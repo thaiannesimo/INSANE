@@ -39,7 +39,7 @@ public abstract class DamageLaw implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	/* The keys for the Map. */
-	public static final String EXPONENTILAL = "EXPONENTILAL";
+	public static final String EXPONENTIAL = "EXPONENTIAL";
 	public static final String POLYNOMIAL = "POLYNOMIAL";
 	public static final String LINEAR = "LINEAR";
 	public static final String BILINEAR = "BILINEAR";
@@ -56,7 +56,7 @@ public abstract class DamageLaw implements Serializable {
 	public DamageLaw() {
 		
 	}
-
+	
 	/**(non-Javadoc).
 	 * @see br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable#getSecantDamage(double)
 	 * @param eps strain
@@ -134,6 +134,4 @@ public abstract class DamageLaw implements Serializable {
 	public void setRateThreshold(double rateThreshold) {
 		this.rateThreshold = rateThreshold;
 	}
-
-
 }

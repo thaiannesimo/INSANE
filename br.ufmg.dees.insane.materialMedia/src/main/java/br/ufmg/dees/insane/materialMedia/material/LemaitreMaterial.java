@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
-//import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -33,7 +32,6 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-//import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;;
 
 /** 
  * A class representing the Lemaitre's material.
@@ -44,15 +42,11 @@ public class LemaitreMaterial extends ElastoPlasticMaterial {
 
 	private static final long serialVersionUID = 1L;
 
-	//�������������������������������������������������������������������������������������������������������������������������������������������� 
 	//According to Neto (2008), the damage evolution constants r and s can be identified by integrating 
 	//the damage evolution law for particular cases of (constant) stress triaxiality rate as described
 	//in section 7.4 of Lemaitre and Chaboche (1990) >>> Mechanics of Solid Materials.
-	//��������������������������������������������������������������������������������������������������������������������������������������������
-
 	public static final String CONSTANT_R = "r"; // This parameter belongs to the specific material.
 	public static final String CONSTANT_S = "s"; // This parameter belongs to the specific material.
-
 
 	/**
 	 * It constructs a Lemaitre's material and sets its type to "Lemaitre".

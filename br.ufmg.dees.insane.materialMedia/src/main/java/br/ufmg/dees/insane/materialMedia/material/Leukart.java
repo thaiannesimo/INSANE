@@ -48,9 +48,6 @@ public class Leukart extends MicroplaneMaterial implements Damagable {
 
 	/** Parameter that represents the Evolution Damage Function.*/
 	private DamageLaw damageLaw;
-
-//	/** Parameter that represents the Equivalent Strain.*/
-//	private EquivalentStrain equivStrain;
 	
 	/**
 	 * Return the DamageLaw.
@@ -66,21 +63,6 @@ public class Leukart extends MicroplaneMaterial implements Damagable {
 	public void setDamageLaw(DamageLaw damageLaw) {
 		this.damageLaw = damageLaw;
 	}
-	
-//	/**
-//	 * Return the EquivalentStrain.
-//	 * @return equivStrain The Equivalent Strain.
-//	 */
-//	public EquivalentStrain getEquivalentStrain() {
-//		return equivStrain;
-//	}
-//	/**
-//	 * Set the EquivalentStrain to Equivalent Strain.
-//	 * @param equivStrain The Equivalent Strain.
-//	 */
-//	public void setEquivalentStrain(EquivalentStrain equivStrain) {
-//		this.equivStrain = equivStrain;
-//	}
 	
 	/**
 	 * Return the Secant Damage.

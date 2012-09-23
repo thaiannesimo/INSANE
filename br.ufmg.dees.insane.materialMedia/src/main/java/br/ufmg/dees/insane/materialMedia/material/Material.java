@@ -111,8 +111,6 @@ public abstract class Material implements Serializable, Documentable {
 	
 	/** The emissivity of this Material.*/
 	public static final String EMISSIVITY = "EMISSIVITY";
-	
-
 
 	/** 
 	 * Returns a matrix with the tangent material properties at zero internal variable.
@@ -145,6 +143,7 @@ public abstract class Material implements Serializable, Documentable {
 	 * @return An instance of Constitutive Model corresponding to this material.
 	 */
 	public abstract ArrayList<ConstitutiveModel> getConstitutiveModels();
+
 	/** 
 	 * Returns the material value.
 	 * @param key The key of the material value.
@@ -209,7 +208,8 @@ public abstract class Material implements Serializable, Documentable {
 	 * @return The shear modulus.
 	 */
 	public double getShearModulus() {
-		double shearModulus = this.getMaterialValues(Material.ELASTICITY).doubleValue() / (2.0 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue()));
+		double shearModulus =
+				this.getMaterialValues(Material.ELASTICITY).doubleValue() / (2.0 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue()));
 		return shearModulus;
 	}
 	
@@ -253,6 +253,7 @@ public abstract class Material implements Serializable, Documentable {
 		imats.add(new ConcreteNB1());
 		imats.add(new ConcreteSun1993());
 		imats.add(new Leukart());
+		imats.add(new LeukartRammMaterial());
 		imats.add(new LinearElasticIsotropic(0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
 		imats.add(new LinearElasticOrthotropic());
 		imats.add(new LinearPlasticIsotropic());
@@ -338,6 +339,9 @@ public abstract class Material implements Serializable, Documentable {
 		}
 		if (Leukart.class.getSimpleName().equals(mat)) {
 			material = new Leukart();
+		}
+		if (LeukartRammMaterial.class.getSimpleName().equals(mat)) {
+			material = new LeukartRammMaterial();
 		}
 		if (StretchPolarMicroplaneDamage.class.getSimpleName().equals(mat)) {
 			material = new StretchPolarMicroplaneDamage();
@@ -429,9 +433,6 @@ public abstract class Material implements Serializable, Documentable {
 		if (BondMaterial.class.getSimpleName().equals(mat)) {
 			material = new BondMaterial();
 		}
-		
 		return material;
 	}
-	
-	
 }
