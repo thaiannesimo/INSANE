@@ -35,7 +35,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * This class represents a unified constitutive model filter. '
+ * This class represents a unified constitutive model filter.
+ * 
  * @author Samuel Silva Penna
  * @since 12/05/2010
  */
@@ -48,14 +49,13 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 
 	/** Constructs this Constitutive Model. */
 	public UnifiedConstitutiveModelFilter() {
-
 	}
 
 	/**
 	 * @param am The analysis model.
 	 * @param mat The material model.
 	 * @param cv The constitutives variables.
-	 * @return the secant tensor.
+	 * @return The elastic tensor for Analysis Model.
 	 */
 	public Tensor getElasticTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
@@ -65,7 +65,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	 * @param cpm The analysis model.
 	 * @param mat The material model.
 	 * @param cv The constitutives variables.
-	 * @return the secant tensor.
+	 * @return The elastic tensor for Continuous Point Model.
 	 */
 	public Tensor getElasticTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
@@ -75,7 +75,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	 * @param am The analysis model.
 	 * @param mat The material model.
 	 * @param cv The constitutives variables.
-	 * @return the secant tensor.
+	 * @return The secant tensor for Analysis Model.
 	 */
 	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
@@ -85,7 +85,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	 * @param cpm The analysis model.
 	 * @param mat The material model.
 	 * @param cv The constitutives variables.
-	 * @return the secant tensor.
+	 * @return The secant tensor for Continuous Point Model.
 	 */
 	public Tensor getSecantTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
@@ -95,7 +95,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	 * @param am The analysis model.
 	 * @param mat The material model.
 	 * @param cv The constitutives variables.
-	 * @return the Inelastic Potential tensor.
+	 * @return The Inelastic Potential tensor.
 	 */
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
@@ -105,7 +105,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	 * @param cpm The analysis model.
 	 * @param mat The material model.
 	 * @param cv The constitutives variables.
-	 * @return the Inelastic Potential tensor.
+	 * @return The Inelastic Potential tensor.
 	 */
 	public Tensor getInelasticPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
@@ -115,7 +115,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	 * @param am The analysis model.
 	 * @param mat The material model.
 	 * @param cv The constitutives variables.
-	 * @return the loading function potential tensor.
+	 * @return The loading function potential tensor.
 	 */
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
@@ -125,7 +125,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	 * @param am The analysis model.
 	 * @param mat The material model.
 	 * @param cv The constitutives variables.
-	 * @return the Hardening/Softening Potential tensor.
+	 * @return The Hardening/Softening Potential tensor.
 	 */
 	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		throw new UnsupportedOperationException("This is not a valid operation!");
@@ -199,7 +199,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 
 	/**
 	 * Return the boolean.
-	 * @return the isSymmetrized the boolean.
+	 * @return The isSymmetrized the boolean.
 	 */
 	public boolean isSymmetrized() {
 		return isSymmetrized;
@@ -212,5 +212,4 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	public void setSymmetrized(boolean isSymmetrized) {
 		this.isSymmetrized = isSymmetrized;
 	}
-
 }

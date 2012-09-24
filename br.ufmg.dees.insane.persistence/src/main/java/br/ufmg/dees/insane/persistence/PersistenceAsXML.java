@@ -3795,7 +3795,6 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 		} catch (Exception e) {
 			System.out.println("Error fill Elements list.");
 		}
-
 	}
 
 	/**

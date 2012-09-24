@@ -172,7 +172,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
 	/** {@inheritDoc} */

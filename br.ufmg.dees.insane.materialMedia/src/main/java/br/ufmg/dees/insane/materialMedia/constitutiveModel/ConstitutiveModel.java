@@ -93,7 +93,7 @@ public abstract class ConstitutiveModel {
 	 *         system.exit)
 	 */
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
 	/**
@@ -108,7 +108,7 @@ public abstract class ConstitutiveModel {
 	 *         system.exit)
 	 */
 	public IMatrix mountC(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
 	/**
@@ -123,7 +123,7 @@ public abstract class ConstitutiveModel {
 	 *         system.exit)
 	 */
 	public Tensor mountCTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
 	/**
@@ -139,7 +139,7 @@ public abstract class ConstitutiveModel {
 	 *         system.exit)
 	 */
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
 	/**
@@ -156,7 +156,7 @@ public abstract class ConstitutiveModel {
 	 *         system.exit)
 	 */
 	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
 	/**
@@ -172,7 +172,7 @@ public abstract class ConstitutiveModel {
 	 *         system.exit)
 	 */
 	public Tensor mountCtTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
 	/**
@@ -187,7 +187,7 @@ public abstract class ConstitutiveModel {
 	 *         system.exit)
 	 */
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
 	/**
@@ -202,7 +202,7 @@ public abstract class ConstitutiveModel {
 	 *         system.exit)
 	 */
 	public IMatrix mountCs(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
 	/**
@@ -235,7 +235,7 @@ public abstract class ConstitutiveModel {
 	 *         system.exit)
 	 */
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
 	/**
@@ -253,7 +253,7 @@ public abstract class ConstitutiveModel {
 	 *         system.exit)
 	 */
 	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
 	/**
@@ -264,7 +264,7 @@ public abstract class ConstitutiveModel {
 	 *         ConstitutiveModel
 	 */
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
 	/**
@@ -275,7 +275,7 @@ public abstract class ConstitutiveModel {
 	 *         ContinuousPointModel for the ConstitutiveModel
 	 */
 	public void check(ContinuousPointModel cpm) throws ContinuousPointModelNotValid {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
 	/**
@@ -312,7 +312,7 @@ public abstract class ConstitutiveModel {
 	 * 
 	 */
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
 	/**
@@ -325,7 +325,7 @@ public abstract class ConstitutiveModel {
 	 * 
 	 */
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel cpm, Material mat) {
-		throw new UnsupportedOperationException("Constituive model not valid!");
+		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
 	/**

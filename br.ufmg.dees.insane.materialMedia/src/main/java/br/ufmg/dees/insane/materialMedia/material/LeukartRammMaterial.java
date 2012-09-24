@@ -153,8 +153,8 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Damagable
 		pt.setElement(0, 0, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
 		pt.setElement(0, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(0, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(0, 3, (this.getDamageLawExponential().getAlpha()));
-		pt.setElement(0, 4, (this.getDamageLawExponential().getBetha()));
+//		pt.setElement(0, 3, (this.getDamageLawExponential().getAlpha()));
+//		pt.setElement(0, 4, (this.getDamageLawExponential().getBetha()));
 		pt.setElement(0, 5, (this.getDamageLaw().getKappa0()));
 		pt.setElement(1, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(1, 1, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
@@ -163,10 +163,10 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Damagable
 		pt.setElement(2, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(2, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(2, 2, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-		pt.setElement(3, 0, (this.getDamageLawExponential().getAlpha()));
+//		pt.setElement(3, 0, (this.getDamageLawExponential().getAlpha()));
 		pt.setElement(3, 1, (this.getMaterialValues(MicroplaneMaterial.RATIO).doubleValue()));
 		pt.setElement(3, 3, (this.getShearModulus()));
-		pt.setElement(4, 0, (this.getDamageLawExponential().getBetha()));
+//		pt.setElement(4, 0, (this.getDamageLawExponential().getBetha()));
 		pt.setElement(4, 4, (this.getShearModulus()));
 		pt.setElement(5, 0, (this.getDamageLaw().getKappa0()));
 		pt.setElement(5, 5, (this.getShearModulus()));

@@ -83,7 +83,7 @@ public abstract class ParametricElement extends Element {
 	}
 
 	/** 
-	 * Returns the Cacuhy Dual Internal Variables in a degeneration.
+	 * Returns the Cauchy Dual Internal Variables in a degeneration.
 	 * @param dg The degeneration.
 	 * @return The IVector containing the Cauchy Dual Internal Variables in a material point
 	 * @throws Exception An Exception can be thrown
