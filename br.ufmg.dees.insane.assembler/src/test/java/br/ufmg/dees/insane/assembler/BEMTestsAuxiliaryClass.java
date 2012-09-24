@@ -333,9 +333,9 @@ public class BEMTestsAuxiliaryClass {
 		BemProblemDriver problemDriver = (BemProblemDriver) ((Assembler) set[0]).getModel().getProblemDriver();		
 		problemDriver.setFormulation((String) set[1]);
 		
-		if (set[0] instanceof BemAssembler) {
+		if (set[0] instanceof BemExplicitAssembler) {
 
-			BemAssembler eAssembler = (BemAssembler) set[0];		
+			BemExplicitAssembler eAssembler = (BemExplicitAssembler) set[0];		
 			int firstBieKey = (Integer) set[2];
 			problemDriver.setFirstBIE(firstBieKey);
 
@@ -426,7 +426,7 @@ public class BEMTestsAuxiliaryClass {
 	 * @param problemDriver temp.
 	 * @param loadCase temp.
 	 * @return A vector with the solution. */
-	public static IVector evaluateSolutionVector(BemAssembler eAssembler, BemProblemDriver problemDriver, LoadCase loadCase) {
+	public static IVector evaluateSolutionVector(BemExplicitAssembler eAssembler, BemProblemDriver problemDriver, LoadCase loadCase) {
 		HashMap<String, IVector> initialFieldStress = new HashMap<String, IVector>();
 		return evaluateSolutionVector(eAssembler, problemDriver, loadCase, initialFieldStress);
 	}
@@ -437,7 +437,7 @@ public class BEMTestsAuxiliaryClass {
 	 * @param loadCase temp.
 	 * @param initialField temp.
 	 * @return A vector with the solution. */
-	public static IVector evaluateSolutionVector(BemAssembler eAssembler, BemProblemDriver problemDriver, LoadCase loadCase, HashMap<String, IVector> initialField) {
+	public static IVector evaluateSolutionVector(BemExplicitAssembler eAssembler, BemProblemDriver problemDriver, LoadCase loadCase, HashMap<String, IVector> initialField) {
 		eAssembler.init();
 		eAssembler.setLoading(loadCase);
 		addInitialField(eAssembler.getModel(), initialField);
@@ -447,7 +447,7 @@ public class BEMTestsAuxiliaryClass {
 	/** Evaluate the result vector for the given matrix system (Used for Explicit Assemblers).
 	 * @param eAssembler temp.
 	 * @return A vector with the solution. */
-	public static IVector evaluateSolutionVector(BemAssembler eAssembler) {
+	public static IVector evaluateSolutionVector(BemExplicitAssembler eAssembler) {
 		IVector fed = new IVector(eAssembler.getCup().getNumRow());
 		fed.mul(eAssembler.getCup(), eAssembler.getXp());
 		fed.negate();

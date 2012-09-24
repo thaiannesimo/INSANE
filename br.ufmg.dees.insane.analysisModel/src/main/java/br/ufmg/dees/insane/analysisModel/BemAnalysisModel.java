@@ -155,32 +155,6 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 		throw new UnsupportedOperationException("Operation not supported");	
 	}
 	
-	/** Get the matrix which relates the displacement gradient to the reduced stress vector.
-	 * @param matValues A map containing the material properties values.
-	 * @return The correspondent matrix. */ 
-	public IMatrix getDisplacementGradientReducedStressRelationMatrix(HashMap<String, Double> matValues) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-	
-	/** Get the matrix which relates the displacement gradient to the stress tensor.
-	 * @param matValues A map containing the material properties values.
-	 * @return The correspondent matrix. */ 
-	public IMatrix getDisplacementGradientExpandedStressRelationMatrix(HashMap<String, Double> matValues) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-	
-	/** Get the matrix which relates the displacement gradient to the reduced strain vector.
-	 * @return The correspondent matrix. */ 
-	public IMatrix getDisplacementGradientReducedStrainRelationMatrix() {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-	
-	/** Get the matrix which relates the displacement gradient to the strain tensor.
-	 * @return The correspondent matrix. */ 
-	public IMatrix getDisplacementGradientExpandedStrainRelationMatrix() {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-	
 	/** Returns the stress recovery terms due to prescribed initial stresses. Used for the local recovery approach.
 	 * (YET TO EVALUATE THE POSSIBILITY OF A BETTER WAY)
 	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
@@ -217,23 +191,46 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 
-	/**
-	 * Get the displacement gradient Akmi matrix for special local coordinates.
-	 * @param matValues A map containing the material properties values.
-	 * @return The displacement gradient Akmi matrix. 
-	 */ 
-	public IMatrix getDisplacementGradientMatrixAkmi(HashMap<String, Double> matValues) {
+	/** Get the displacement gradient A matrix in local coordinates.
+	 * @param matValues A HashMap containing the material properties values.
+	 * @return The displacement gradient A matrix. */ 
+	public IMatrix getDisplacementGradientAMatrix(HashMap<String, Double> matValues) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 
-	/**
-	 * Get the displacement gradient Bkmi matrix for special local coordinates.
-	 * @param matValues A map containing the material properties values.
-	 * @param dl The matrix containing local derivatives of shape functions.
-	 * @param cN The matrix containing the nodal coordinates in Cartesian system.
-	 * @return The displacement gradient Bkmi matrix. 
-	 */ 
-	public IMatrix getDisplacementGradientMatrixBkmia(HashMap<String, Double> matValues, IMatrix dl, IMatrix cN) {
+	/** Get the displacement gradient B matrix in local coordinates.
+	 * @param matValues A HashMap containing the material properties values.
+	 * @param dl A matrix containing local derivatives of shape functions.
+	 * @param cN A matrix containing the nodal coordinates in Cartesian system.
+	 * @return The displacement gradient B matrix. */ 
+	public IMatrix getDisplacementGradientBMatrix(HashMap<String, Double> matValues, IMatrix dl, IMatrix cN) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** Get the T matrix which relates the stress with the displacement gradient.
+	 * @param matValues A HashMap containing the material properties values.
+	 * @return The T matrix. */
+	public IMatrix getDisplacementGradientTStressMatrix(HashMap<String, Double> matValues) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** Get the T matrix which relates the strain with the displacement gradient.
+	 * @return The T matrix. */
+	public IMatrix getDisplacementGradientTStrainMatrix() {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+
+	/** Get the X matrix which relates the displacements with the displacement gradient.
+	 * @param x A array with the Cartesian coordinates.
+	 * @return The X matrix. */
+	public IMatrix getDisplacementGradientXMatrix(double[] x) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/** Get the N matrix which relates the stress with the tractions. Used with the displacement gradient.
+	 * @param n A IVector with the outward normal components.
+	 * @return The N matrix. */
+	public IMatrix getDisplacementGradientNMatrix(IVector n) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	

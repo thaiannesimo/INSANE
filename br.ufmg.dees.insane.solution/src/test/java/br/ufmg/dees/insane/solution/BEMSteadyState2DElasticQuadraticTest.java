@@ -31,7 +31,7 @@ import java.util.HashMap;
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
-import br.ufmg.dees.insane.assembler.BemAssembler;
+import br.ufmg.dees.insane.assembler.BemExplicitAssembler;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStrain;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
@@ -67,7 +67,7 @@ public class BEMSteadyState2DElasticQuadraticTest extends TestCase {
 
 	private Solution solution = new SteadyState();
 	private BemModel model = new BemModel();
-	private BemAssembler assembler = new BemAssembler();
+	private BemExplicitAssembler assembler = new BemExplicitAssembler();
 	private FundamentalSolution fs = new Kelvin2DPlaneStrain();
 	private AnalysisModel am = new BemPlaneStrain();
 
@@ -379,7 +379,7 @@ public class BEMSteadyState2DElasticQuadraticTest extends TestCase {
 		}
 		
 		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
-		problemDriver.setFormulation(BemProblemDriver.SelfRegular);
+		problemDriver.setFormulation(BemProblemDriver.SELFREGULAR);
 		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
 		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
 		model.setProblemDriver(problemDriver);		
@@ -434,7 +434,7 @@ public class BEMSteadyState2DElasticQuadraticTest extends TestCase {
 		}
 		
 		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
-		problemDriver.setFormulation(BemProblemDriver.SelfRegular);
+		problemDriver.setFormulation(BemProblemDriver.SELFREGULAR);
 		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
 		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
 		model.setProblemDriver(problemDriver);		
@@ -503,7 +503,7 @@ public class BEMSteadyState2DElasticQuadraticTest extends TestCase {
 		}
 		
 		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
-		problemDriver.setFormulation(BemProblemDriver.SelfRegular);
+		problemDriver.setFormulation(BemProblemDriver.SELFREGULAR);
 		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
 		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
 		model.setProblemDriver(problemDriver);		

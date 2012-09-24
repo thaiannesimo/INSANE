@@ -170,125 +170,7 @@ public class BemSolid extends BemAnalysisModel {
 		}
 		return al;
 	}
-
-	/** {@inheritDoc}*/
-	@Override
-	public IMatrix getDisplacementGradientMatrixAkmi(HashMap<String, Double> matValues) {
-
-		double dE = matValues.get("ELASTICITY");
-		double dNu = matValues.get("POISSON");
-		double dMi	= dE / (2.0 * (1.0 + dNu));
-		double dLambda	= (dNu * dE) / ((1.0 + dNu) * (1.0 - 2.0 * dNu));
-
-		IMatrix mAklr = new IMatrix(9, 3);
-
-		mAklr.setElement(0, 0, 0);
-		mAklr.setElement(1, 0, 0);
-		mAklr.setElement(2, 0, 1 / dMi);
-		mAklr.setElement(3, 0, 0);
-		mAklr.setElement(4, 0, 0);
-		mAklr.setElement(5, 0, 0);
-		mAklr.setElement(6, 0, 0);
-		mAklr.setElement(7, 0, 0);
-		mAklr.setElement(8, 0, 0);
-
-		mAklr.setElement(0, 1, 0);
-		mAklr.setElement(1, 1, 0);
-		mAklr.setElement(2, 1, 0);
-		mAklr.setElement(3, 1, 0);
-		mAklr.setElement(4, 1, 0);
-		mAklr.setElement(5, 1, 1 / dMi);
-		mAklr.setElement(6, 1, 0);
-		mAklr.setElement(7, 1, 0);
-		mAklr.setElement(8, 1, 0);
-
-		mAklr.setElement(0, 2, 0);
-		mAklr.setElement(1, 2, 0);
-		mAklr.setElement(2, 2, 0);
-		mAklr.setElement(3, 2, 0);
-		mAklr.setElement(4, 2, 0);
-		mAklr.setElement(5, 2, 0);
-		mAklr.setElement(6, 2, 0);
-		mAklr.setElement(7, 2, 0);
-		mAklr.setElement(8, 2, 1 / (dLambda + 2 * dMi));
-
-		return mAklr;
-
-	}
-
-	/** {@inheritDoc}*/
-	@Override
-	public IMatrix getDisplacementGradientMatrixBkmia(HashMap<String, Double> matValues, IMatrix dl, IMatrix cN) {
-
-		int iNodesPerElem = cN.getNumRow();
-		int iDoF = cN.getNumCol();
-		double dE = matValues.get("ELASTICITY");
-		double dNu = matValues.get("POISSON");
-		double dMi	= dE / (2.0 * (1.0 + dNu));
-		double dLambda	= (dNu * dE) / ((1.0 + dNu) * (1.0 - 2.0 * dNu));
-
-		IMatrix mJac = dl.mul2(cN);
-
-		double jac11 = mJac.getElement(0, 0); // x1/xsi1
-		double jac21 = mJac.getElement(0, 1); // x2/xsi1
-		double jac31 = mJac.getElement(0, 2); // x3/xsi1
-
-		double m1 = Math.pow(jac11 * jac11 + jac21 * jac21 + jac31 * jac31, 0.5);
-
-		double jac12 = mJac.getElement(1, 0); // x1/xsi2
-		double jac22 = mJac.getElement(1, 1); // x2/xsi2
-		double jac32 = mJac.getElement(1, 2); // x3/xsi2
-
-		double m2 = Math.pow(jac12 * jac12 + jac22 * jac22 + jac32 * jac32, 0.5);
-
-		double cos = (1 / (m1 * m2)) * (jac11 * jac12 + jac21 * jac22 + jac31 * jac31);
-
-		double sin = Math.sin(Math.acos(cos));
-
-		double xsi1xl1 = 1 / m1;
-		double xsi1xl2 = -cos / (m1 * sin);
-		double xsi2xl1 = 0;
-		double xsi2xl2 = 1 / (m2 * sin);
-
-		IMatrix mBkmia = new IMatrix(iDoF * iDoF, iDoF * iNodesPerElem);
-
-		for (int alpha = 0; alpha < iNodesPerElem; alpha++) {
-
-			mBkmia.setElement(0, alpha * iDoF, xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha));
-			mBkmia.setElement(1, alpha * iDoF, xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha));
-			mBkmia.setElement(2, alpha * iDoF, 0);
-			mBkmia.setElement(3, alpha * iDoF, 0);
-			mBkmia.setElement(4, alpha * iDoF, 0);
-			mBkmia.setElement(5, alpha * iDoF, 0);
-			mBkmia.setElement(6, alpha * iDoF, 0);
-			mBkmia.setElement(7, alpha * iDoF, 0);
-			mBkmia.setElement(8, alpha * iDoF, -(dLambda / (dLambda + 2 * dMi)) * (xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha)));
-
-			mBkmia.setElement(0, alpha * iDoF + 1, 0);
-			mBkmia.setElement(1, alpha * iDoF + 1, 0);
-			mBkmia.setElement(2, alpha * iDoF + 1, 0);
-			mBkmia.setElement(3, alpha * iDoF + 1, xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha));
-			mBkmia.setElement(4, alpha * iDoF + 1, xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha));
-			mBkmia.setElement(5, alpha * iDoF + 1, 0);
-			mBkmia.setElement(6, alpha * iDoF + 1, 0);
-			mBkmia.setElement(7, alpha * iDoF + 1, 0);
-			mBkmia.setElement(8, alpha * iDoF + 1, -(dLambda / (dLambda + 2 * dMi)) * (xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha)));
-
-			mBkmia.setElement(0, alpha * iDoF + 2, 0);
-			mBkmia.setElement(1, alpha * iDoF + 2, 0);
-			mBkmia.setElement(2, alpha * iDoF + 2, -(xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha)));
-			mBkmia.setElement(3, alpha * iDoF + 2, 0);
-			mBkmia.setElement(4, alpha * iDoF + 2, 0);
-			mBkmia.setElement(5, alpha * iDoF + 2, -(xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha)));
-			mBkmia.setElement(6, alpha * iDoF + 2, xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha));
-			mBkmia.setElement(7, alpha * iDoF + 2, xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha));
-			mBkmia.setElement(8, alpha * iDoF + 2, 0);
-
-		}
-
-		return mBkmia;		
-	}
-
+	
 	/** {@inheritDoc} */
 	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {		
 
@@ -358,6 +240,342 @@ public class BemSolid extends BemAnalysisModel {
 		c.setElement(5, 5, 1.0 / gyz);
 
 		return c;
+	}
+
+	/** {@inheritDoc}*/
+	public IMatrix getDisplacementGradientAMatrix(HashMap<String, Double> matValues) {
+
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double dMi	= dE / (2.0 * (1.0 + dNu));
+		double dLambda	= (dNu * dE) / ((1.0 + dNu) * (1.0 - 2.0 * dNu));
+
+		IMatrix mAklr = new IMatrix(9, 3);
+
+		mAklr.setElement(0, 0, 0);
+		mAklr.setElement(1, 0, 0);
+		mAklr.setElement(2, 0, 1 / dMi);
+		mAklr.setElement(3, 0, 0);
+		mAklr.setElement(4, 0, 0);
+		mAklr.setElement(5, 0, 0);
+		mAklr.setElement(6, 0, 0);
+		mAklr.setElement(7, 0, 0);
+		mAklr.setElement(8, 0, 0);
+
+		mAklr.setElement(0, 1, 0);
+		mAklr.setElement(1, 1, 0);
+		mAklr.setElement(2, 1, 0);
+		mAklr.setElement(3, 1, 0);
+		mAklr.setElement(4, 1, 0);
+		mAklr.setElement(5, 1, 1 / dMi);
+		mAklr.setElement(6, 1, 0);
+		mAklr.setElement(7, 1, 0);
+		mAklr.setElement(8, 1, 0);
+
+		mAklr.setElement(0, 2, 0);
+		mAklr.setElement(1, 2, 0);
+		mAklr.setElement(2, 2, 0);
+		mAklr.setElement(3, 2, 0);
+		mAklr.setElement(4, 2, 0);
+		mAklr.setElement(5, 2, 0);
+		mAklr.setElement(6, 2, 0);
+		mAklr.setElement(7, 2, 0);
+		mAklr.setElement(8, 2, 1 / (dLambda + 2 * dMi));
+
+		return mAklr;
+
+	}
+
+	/** {@inheritDoc}*/
+	public IMatrix getDisplacementGradientBMatrix(HashMap<String, Double> matValues, IMatrix dl, IMatrix cN) {
+
+		int iNodesPerElem = cN.getNumRow();
+		int iDoF = cN.getNumCol();
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double dMi	= dE / (2.0 * (1.0 + dNu));
+		double dLambda	= (dNu * dE) / ((1.0 + dNu) * (1.0 - 2.0 * dNu));
+
+		IMatrix mJac = dl.mul2(cN);
+
+		double jac11 = mJac.getElement(0, 0); // x1/xsi1
+		double jac21 = mJac.getElement(0, 1); // x2/xsi1
+		double jac31 = mJac.getElement(0, 2); // x3/xsi1
+
+		double m1 = Math.pow(jac11 * jac11 + jac21 * jac21 + jac31 * jac31, 0.5);
+
+		double jac12 = mJac.getElement(1, 0); // x1/xsi2
+		double jac22 = mJac.getElement(1, 1); // x2/xsi2
+		double jac32 = mJac.getElement(1, 2); // x3/xsi2
+
+		double m2 = Math.pow(jac12 * jac12 + jac22 * jac22 + jac32 * jac32, 0.5);
+
+		double cos = (1 / (m1 * m2)) * (jac11 * jac12 + jac21 * jac22 + jac31 * jac31);
+
+		double sin = Math.sin(Math.acos(cos));
+
+		double xsi1xl1 = 1 / m1;
+		double xsi1xl2 = -cos / (m1 * sin);
+		double xsi2xl1 = 0;
+		double xsi2xl2 = 1 / (m2 * sin);
+
+		IMatrix mBkmia = new IMatrix(iDoF * iDoF, iDoF * iNodesPerElem);
+
+		for (int alpha = 0; alpha < iNodesPerElem; alpha++) {
+
+			mBkmia.setElement(0, alpha * iDoF, xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha));
+			mBkmia.setElement(1, alpha * iDoF, xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha));
+			mBkmia.setElement(2, alpha * iDoF, 0);
+			mBkmia.setElement(3, alpha * iDoF, 0);
+			mBkmia.setElement(4, alpha * iDoF, 0);
+			mBkmia.setElement(5, alpha * iDoF, 0);
+			mBkmia.setElement(6, alpha * iDoF, 0);
+			mBkmia.setElement(7, alpha * iDoF, 0);
+			mBkmia.setElement(8, alpha * iDoF, -(dLambda / (dLambda + 2 * dMi)) * (xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha)));
+
+			mBkmia.setElement(0, alpha * iDoF + 1, 0);
+			mBkmia.setElement(1, alpha * iDoF + 1, 0);
+			mBkmia.setElement(2, alpha * iDoF + 1, 0);
+			mBkmia.setElement(3, alpha * iDoF + 1, xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha));
+			mBkmia.setElement(4, alpha * iDoF + 1, xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha));
+			mBkmia.setElement(5, alpha * iDoF + 1, 0);
+			mBkmia.setElement(6, alpha * iDoF + 1, 0);
+			mBkmia.setElement(7, alpha * iDoF + 1, 0);
+			mBkmia.setElement(8, alpha * iDoF + 1, -(dLambda / (dLambda + 2 * dMi)) * (xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha)));
+
+			mBkmia.setElement(0, alpha * iDoF + 2, 0);
+			mBkmia.setElement(1, alpha * iDoF + 2, 0);
+			mBkmia.setElement(2, alpha * iDoF + 2, -(xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha)));
+			mBkmia.setElement(3, alpha * iDoF + 2, 0);
+			mBkmia.setElement(4, alpha * iDoF + 2, 0);
+			mBkmia.setElement(5, alpha * iDoF + 2, -(xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha)));
+			mBkmia.setElement(6, alpha * iDoF + 2, xsi1xl1 * dl.getElement(0, alpha) + xsi2xl1 * dl.getElement(1, alpha));
+			mBkmia.setElement(7, alpha * iDoF + 2, xsi1xl2 * dl.getElement(0, alpha) + xsi2xl2 * dl.getElement(1, alpha));
+			mBkmia.setElement(8, alpha * iDoF + 2, 0);
+
+		}
+
+		return mBkmia;		
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getDisplacementGradientTStressMatrix(HashMap<String, Double> matValues) {
+
+		double dE = matValues.get("ELASTICITY");
+		double dNu = matValues.get("POISSON");
+		double dMi	= dE / (2.0 * (1.0 + dNu));
+		double dLambda	= (dNu * dE) / ((1.0 + dNu) * (1.0 - 2.0 * dNu));
+
+		IMatrix coefficients = new IMatrix(6, 9);
+
+		coefficients.setElement(0, 0, dLambda + 2.0 * dMi);
+		coefficients.setElement(0, 1, 0.0);
+		coefficients.setElement(0, 2, 0.0);
+		coefficients.setElement(0, 3, 0.0);
+		coefficients.setElement(0, 4, dLambda);
+		coefficients.setElement(0, 5, 0.0);
+		coefficients.setElement(0, 6, 0.0);
+		coefficients.setElement(0, 7, 0.0);
+		coefficients.setElement(0, 8, dLambda);
+		
+		coefficients.setElement(1, 0, dLambda);
+		coefficients.setElement(1, 1, 0.0);
+		coefficients.setElement(1, 2, 0.0);
+		coefficients.setElement(1, 3, 0.0);
+		coefficients.setElement(1, 4, dLambda + 2.0 * dMi);
+		coefficients.setElement(1, 5, 0.0);
+		coefficients.setElement(1, 6, 0.0);
+		coefficients.setElement(1, 7, 0.0);
+		coefficients.setElement(1, 8, dLambda);
+		
+		coefficients.setElement(2, 0, dLambda);
+		coefficients.setElement(2, 1, 0.0);
+		coefficients.setElement(2, 2, 0.0);
+		coefficients.setElement(2, 3, 0.0);
+		coefficients.setElement(2, 4, dLambda);
+		coefficients.setElement(2, 5, 0.0);
+		coefficients.setElement(2, 6, 0.0);
+		coefficients.setElement(2, 7, 0.0);
+		coefficients.setElement(2, 8, dLambda + 2.0 * dMi);
+		
+		coefficients.setElement(3, 0, 0.0);
+		coefficients.setElement(3, 1, dMi);
+		coefficients.setElement(3, 2, 0.0);
+		coefficients.setElement(3, 3, dMi);
+		coefficients.setElement(3, 4, 0.0);
+		coefficients.setElement(3, 5, 0.0);
+		coefficients.setElement(3, 6, 0.0);
+		coefficients.setElement(3, 7, 0.0);
+		coefficients.setElement(3, 8, 0.0);
+		
+		coefficients.setElement(4, 0, 0.0);
+		coefficients.setElement(4, 1, 0.0);
+		coefficients.setElement(4, 2, dMi);
+		coefficients.setElement(4, 3, 0.0);
+		coefficients.setElement(4, 4, 0.0);
+		coefficients.setElement(4, 5, 0.0);
+		coefficients.setElement(4, 6, dMi);
+		coefficients.setElement(4, 7, 0.0);
+		coefficients.setElement(4, 8, 0.0);
+		
+		coefficients.setElement(5, 0, 0.0);
+		coefficients.setElement(5, 1, 0.0);
+		coefficients.setElement(5, 2, 0.0);
+		coefficients.setElement(5, 3, 0.0);
+		coefficients.setElement(5, 4, 0.0);
+		coefficients.setElement(5, 5, dMi);
+		coefficients.setElement(5, 6, 0.0);
+		coefficients.setElement(5, 7, dMi);
+		coefficients.setElement(5, 8, 0.0);
+
+		return coefficients;		
+
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getDisplacementGradientTStrainMatrix() {
+
+		IMatrix coefficients = new IMatrix(6, 9);
+
+		coefficients.setElement(0, 0, 1.0);
+		coefficients.setElement(0, 1, 0.0);
+		coefficients.setElement(0, 2, 0.0);
+		coefficients.setElement(0, 3, 0.0);
+		coefficients.setElement(0, 4, 0.0);
+		coefficients.setElement(0, 5, 0.0);
+		coefficients.setElement(0, 6, 0.0);
+		coefficients.setElement(0, 7, 0.0);
+		coefficients.setElement(0, 8, 0.0);
+		
+		coefficients.setElement(1, 0, 0.0);
+		coefficients.setElement(1, 1, 0.0);
+		coefficients.setElement(1, 2, 0.0);
+		coefficients.setElement(1, 3, 0.0);
+		coefficients.setElement(1, 4, 1.0);
+		coefficients.setElement(1, 5, 0.0);
+		coefficients.setElement(1, 6, 0.0);
+		coefficients.setElement(1, 7, 0.0);
+		coefficients.setElement(1, 8, 0.0);
+		
+		coefficients.setElement(2, 0, 0.0);
+		coefficients.setElement(2, 1, 0.0);
+		coefficients.setElement(2, 2, 0.0);
+		coefficients.setElement(2, 3, 0.0);
+		coefficients.setElement(2, 4, 0.0);
+		coefficients.setElement(2, 5, 0.0);
+		coefficients.setElement(2, 6, 0.0);
+		coefficients.setElement(2, 7, 0.0);
+		coefficients.setElement(2, 8, 1.0);
+		
+		coefficients.setElement(3, 0, 0.0);
+		coefficients.setElement(3, 1, 0.5);
+		coefficients.setElement(3, 2, 0.0);
+		coefficients.setElement(3, 3, 0.5);
+		coefficients.setElement(3, 4, 0.0);
+		coefficients.setElement(3, 5, 0.0);
+		coefficients.setElement(3, 6, 0.0);
+		coefficients.setElement(3, 7, 0.0);
+		coefficients.setElement(3, 8, 0.0);
+		
+		coefficients.setElement(4, 0, 0.0);
+		coefficients.setElement(4, 1, 0.0);
+		coefficients.setElement(4, 2, 0.5);
+		coefficients.setElement(4, 3, 0.0);
+		coefficients.setElement(4, 4, 0.0);
+		coefficients.setElement(4, 5, 0.0);
+		coefficients.setElement(4, 6, 0.5);
+		coefficients.setElement(4, 7, 0.0);
+		coefficients.setElement(4, 8, 0.0);
+		
+		coefficients.setElement(5, 0, 0.0);
+		coefficients.setElement(5, 1, 0.0);
+		coefficients.setElement(5, 2, 0.0);
+		coefficients.setElement(5, 3, 0.0);
+		coefficients.setElement(5, 4, 0.0);
+		coefficients.setElement(5, 5, 0.5);
+		coefficients.setElement(5, 6, 0.0);
+		coefficients.setElement(5, 7, 0.5);
+		coefficients.setElement(5, 8, 0.0);
+
+		return coefficients;		
+
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getDisplacementGradientXMatrix(double[] x) {
+
+		double dx1 = x[0];
+		double dx2 = x[1];
+		double dx3 = x[2];
+
+		IMatrix coefficients = new IMatrix(3, 9);
+
+		coefficients.setElement(0, 0, dx1);
+		coefficients.setElement(0, 1, dx2);
+		coefficients.setElement(0, 2, dx3);
+		coefficients.setElement(0, 3, 0.0);
+		coefficients.setElement(0, 4, 0.0);
+		coefficients.setElement(0, 5, 0.0);
+		coefficients.setElement(0, 6, 0.0);
+		coefficients.setElement(0, 7, 0.0);
+		coefficients.setElement(0, 8, 0.0);
+		
+		coefficients.setElement(1, 0, 0.0);
+		coefficients.setElement(1, 1, 0.0);
+		coefficients.setElement(1, 2, 0.0);
+		coefficients.setElement(1, 3, dx1);
+		coefficients.setElement(1, 4, dx2);
+		coefficients.setElement(1, 5, dx3);
+		coefficients.setElement(1, 6, 0.0);
+		coefficients.setElement(1, 7, 0.0);
+		coefficients.setElement(1, 8, 0.0);
+		
+		coefficients.setElement(2, 0, 0.0);
+		coefficients.setElement(2, 1, 0.0);
+		coefficients.setElement(2, 2, 0.0);
+		coefficients.setElement(2, 3, 0.0);
+		coefficients.setElement(2, 4, 0.0);
+		coefficients.setElement(2, 5, 0.0);
+		coefficients.setElement(2, 6, dx1);
+		coefficients.setElement(2, 7, dx2);
+		coefficients.setElement(2, 8, dx3);
+
+		return coefficients;		
+
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getDisplacementGradientNMatrix(IVector n) {
+
+		double dn1 = n.getElement(0);
+		double dn2 = n.getElement(1);
+		double dn3 = n.getElement(2);
+
+		IMatrix coefficients = new IMatrix(3, 6);
+
+		coefficients.setElement(0, 0, dn1);
+		coefficients.setElement(0, 1, 0.0);
+		coefficients.setElement(0, 2, 0.0);
+		coefficients.setElement(0, 3, dn2);
+		coefficients.setElement(0, 4, dn3);
+		coefficients.setElement(0, 5, 0.0);
+		
+		coefficients.setElement(1, 0, 0.0);
+		coefficients.setElement(1, 1, dn2);
+		coefficients.setElement(1, 2, 0.0);
+		coefficients.setElement(1, 3, dn1);
+		coefficients.setElement(1, 4, 0.0);
+		coefficients.setElement(1, 5, dn3);
+		
+		coefficients.setElement(2, 0, 0.0);
+		coefficients.setElement(2, 1, 0.0);
+		coefficients.setElement(2, 2, dn3);
+		coefficients.setElement(2, 3, 0.0);
+		coefficients.setElement(2, 4, dn1);
+		coefficients.setElement(2, 5, dn2);
+
+		return coefficients;		
+
 	}
 
 	/** {@inheritDoc} */
@@ -584,182 +802,6 @@ public class BemSolid extends BemAnalysisModel {
 	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		// TODO Auto-generated method stub
 		return e;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getDisplacementGradientReducedStressRelationMatrix(HashMap<String, Double> matValues) {
-
-		double dE = matValues.get("ELASTICITY");
-		double dNu = matValues.get("POISSON");
-		double dMi = dE / (2.0 * (1.0 + dNu));
-		double dLa = (dNu * dE) / ((1.0 + dNu) * (1.0 - 2.0 * dNu));		
-		double ca1 = dLa + 2 * dMi;
-
-		IMatrix m = new IMatrix(18, 3);
-
-		m.setElement(0, 0, ca1); m.setElement(0, 1, 0.0); m.setElement(0, 2, 0.0);				
-		m.setElement(1, 0, 0.0); m.setElement(1, 1, dLa); m.setElement(1, 2, 0.0);
-		m.setElement(2, 0, 0.0); m.setElement(2, 1, 0.0); m.setElement(2, 2, dLa);
-
-		m.setElement(3, 0, dLa); m.setElement(3, 1, 0.0); m.setElement(3, 2, 0.0);
-		m.setElement(4, 0, 0.0); m.setElement(4, 1, ca1); m.setElement(4, 2, 0.0);
-		m.setElement(5, 0, 0.0); m.setElement(5, 1, 0.0); m.setElement(5, 2, dLa);
-
-		m.setElement(6, 0, dLa); m.setElement(6, 1, 0.0); m.setElement(6, 2, 0.0);
-		m.setElement(7, 0, 0.0); m.setElement(7, 1, dLa); m.setElement(7, 2, 0.0);
-		m.setElement(8, 0, 0.0); m.setElement(8, 1, 0.0); m.setElement(8, 2, ca1);
-
-		m.setElement(9, 0, 0.0); m.setElement(9, 1, dMi); m.setElement(9, 2, 0.0);
-		m.setElement(10, 0, dMi); m.setElement(10, 1, 0.0); m.setElement(10, 2, 0.0);
-		m.setElement(11, 0, 0.0); m.setElement(11, 1, 0.0); m.setElement(11, 2, 0.0);
-
-		m.setElement(12, 0, 0.0); m.setElement(12, 1, 0.0); m.setElement(12, 2, dMi);
-		m.setElement(13, 0, 0.0); m.setElement(13, 1, 0.0); m.setElement(13, 2, 0.0);
-		m.setElement(14, 0, dMi); m.setElement(14, 1, 0.0); m.setElement(14, 2, 0.0);
-
-		m.setElement(15, 0, 0.0); m.setElement(15, 1, 0.0); m.setElement(15, 2, 0.0);
-		m.setElement(16, 0, 0.0); m.setElement(16, 1, 0.0); m.setElement(16, 2, dMi);
-		m.setElement(17, 0, 0.0); m.setElement(17, 1, dMi); m.setElement(17, 2, 0.0);
-
-		return m;		
-
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getDisplacementGradientExpandedStressRelationMatrix(HashMap<String, Double> matValues) {
-
-		double dE = matValues.get("ELASTICITY");
-		double dNu = matValues.get("POISSON");
-		double dMi = dE / (2.0 * (1.0 + dNu));
-		double dLa = (dNu * dE) / ((1.0 + dNu) * (1.0 - 2.0 * dNu));		
-		double ca1 = dLa + 2 * dMi;
-
-		IMatrix m = new IMatrix(9, 9);
-
-		m.setElement(0, 0, ca1); m.setElement(0, 1, 0.0); m.setElement(0, 2, 0.0);				
-		m.setElement(1, 0, 0.0); m.setElement(1, 1, dLa); m.setElement(1, 2, 0.0);
-		m.setElement(2, 0, 0.0); m.setElement(2, 1, 0.0); m.setElement(2, 2, dLa);
-
-		m.setElement(3, 0, 0.0); m.setElement(3, 1, dMi); m.setElement(3, 2, 0.0);
-		m.setElement(4, 0, dMi); m.setElement(4, 1, 0.0); m.setElement(4, 2, 0.0);
-		m.setElement(5, 0, 0.0); m.setElement(5, 1, 0.0); m.setElement(5, 2, 0.0);
-
-		m.setElement(6, 0, 0.0); m.setElement(6, 1, 0.0); m.setElement(6, 2, dMi);
-		m.setElement(7, 0, 0.0); m.setElement(7, 1, 0.0); m.setElement(7, 2, 0.0);
-		m.setElement(8, 0, dMi); m.setElement(8, 1, 0.0); m.setElement(8, 2, 0.0);		
-
-		//-------------------------------------------------------
-
-		m.setElement(0, 3, 0.0); m.setElement(0, 4, dMi); m.setElement(0, 5, 0.0);
-		m.setElement(1, 3, dMi); m.setElement(1, 4, 0.0); m.setElement(1, 5, 0.0);
-		m.setElement(2, 3, 0.0); m.setElement(2, 4, 0.0); m.setElement(2, 5, 0.0);
-
-		m.setElement(3, 3, dLa); m.setElement(3, 4, 0.0); m.setElement(3, 5, 0.0);
-		m.setElement(4, 3, 0.0); m.setElement(4, 4, ca1); m.setElement(4, 5, 0.0);
-		m.setElement(5, 3, 0.0); m.setElement(5, 4, 0.0); m.setElement(5, 5, dLa);		
-
-		m.setElement(6, 3, 0.0); m.setElement(6, 4, 0.0); m.setElement(6, 5, 0.0);
-		m.setElement(7, 3, 0.0); m.setElement(7, 4, 0.0); m.setElement(7, 5, dMi);
-		m.setElement(8, 3, 0.0); m.setElement(8, 4, dMi); m.setElement(8, 5, 0.0);
-
-		//-------------------------------------------------------
-
-		m.setElement(0, 6, 0.0); m.setElement(0, 7, 0.0); m.setElement(0, 8, dMi);
-		m.setElement(1, 6, 0.0); m.setElement(1, 7, 0.0); m.setElement(1, 8, 0.0);
-		m.setElement(2, 6, dMi); m.setElement(2, 7, 0.0); m.setElement(2, 8, 0.0);
-
-		m.setElement(3, 6, 0.0); m.setElement(3, 7, 0.0); m.setElement(3, 8, 0.0);
-		m.setElement(4, 6, 0.0); m.setElement(4, 7, 0.0); m.setElement(4, 8, dMi);
-		m.setElement(5, 6, 0.0); m.setElement(5, 7, dMi); m.setElement(5, 8, 0.0);
-
-		m.setElement(6, 6, dLa); m.setElement(6, 7, 0.0); m.setElement(6, 8, 0.0);
-		m.setElement(7, 6, 0.0); m.setElement(7, 7, dLa); m.setElement(7, 8, 0.0);
-		m.setElement(8, 6, 0.0); m.setElement(8, 7, 0.0); m.setElement(8, 8, ca1);
-
-		return m;		
-
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getDisplacementGradientReducedStrainRelationMatrix() {
-
-		IMatrix m = new IMatrix(18, 3);
-
-		m.setElement(0, 0, 1.0); m.setElement(0, 1, 0.0); m.setElement(0, 2, 0.0);				
-		m.setElement(1, 0, 0.0); m.setElement(1, 1, 0.0); m.setElement(1, 2, 0.0);
-		m.setElement(2, 0, 0.0); m.setElement(2, 1, 0.0); m.setElement(2, 2, 0.0);
-
-		m.setElement(3, 0, 0.0); m.setElement(3, 1, 0.0); m.setElement(3, 2, 0.0);
-		m.setElement(4, 0, 0.0); m.setElement(4, 1, 1.0); m.setElement(4, 2, 0.0);
-		m.setElement(5, 0, 0.0); m.setElement(5, 1, 0.0); m.setElement(5, 2, 0.0);
-
-		m.setElement(6, 0, 0.0); m.setElement(6, 1, 0.0); m.setElement(6, 2, 0.0);
-		m.setElement(7, 0, 0.0); m.setElement(7, 1, 0.0); m.setElement(7, 2, 0.0);
-		m.setElement(8, 0, 0.0); m.setElement(8, 1, 0.0); m.setElement(8, 2, 1.0);
-
-		m.setElement(9, 0, 0.0); m.setElement(9, 1, 0.5); m.setElement(9, 2, 0.0);
-		m.setElement(10, 0, 0.5); m.setElement(10, 1, 0.0); m.setElement(10, 2, 0.0);
-		m.setElement(11, 0, 0.0); m.setElement(11, 1, 0.0); m.setElement(11, 2, 0.0);
-
-		m.setElement(12, 0, 0.0); m.setElement(12, 1, 0.0); m.setElement(12, 2, 0.5);
-		m.setElement(13, 0, 0.0); m.setElement(13, 1, 0.0); m.setElement(13, 2, 0.0);
-		m.setElement(14, 0, 0.5); m.setElement(14, 1, 0.0); m.setElement(14, 2, 0.0);
-
-		m.setElement(15, 0, 0.0); m.setElement(15, 1, 0.0); m.setElement(15, 2, 0.0);
-		m.setElement(16, 0, 0.0); m.setElement(16, 1, 0.0); m.setElement(16, 2, 0.5);
-		m.setElement(17, 0, 0.0); m.setElement(17, 1, 0.5); m.setElement(17, 2, 0.0);
-
-		return m;	
-
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getDisplacementGradientExpandedStrainRelationMatrix() {
-
-		IMatrix m = new IMatrix(9, 9);
-
-		m.setElement(0, 0, 1.0); m.setElement(0, 1, 0.0); m.setElement(0, 2, 0.0);				
-		m.setElement(1, 0, 0.0); m.setElement(1, 1, 0.0); m.setElement(1, 2, 0.0);
-		m.setElement(2, 0, 0.0); m.setElement(2, 1, 0.0); m.setElement(2, 2, 0.0);
-
-		m.setElement(3, 0, 0.0); m.setElement(3, 1, 0.5); m.setElement(3, 2, 0.0);
-		m.setElement(4, 0, 0.5); m.setElement(4, 1, 0.0); m.setElement(4, 2, 0.0);
-		m.setElement(5, 0, 0.0); m.setElement(5, 1, 0.0); m.setElement(5, 2, 0.0);
-
-		m.setElement(6, 0, 0.0); m.setElement(6, 1, 0.0); m.setElement(6, 2, 0.5);
-		m.setElement(7, 0, 0.0); m.setElement(7, 1, 0.0); m.setElement(7, 2, 0.0);
-		m.setElement(8, 0, 0.5); m.setElement(8, 1, 0.0); m.setElement(8, 2, 0.0);		
-
-		//-------------------------------------------------------
-
-		m.setElement(0, 3, 0.0); m.setElement(0, 4, 0.5); m.setElement(0, 5, 0.0);
-		m.setElement(1, 3, 0.5); m.setElement(1, 4, 0.0); m.setElement(1, 5, 0.0);
-		m.setElement(2, 3, 0.0); m.setElement(2, 4, 0.0); m.setElement(2, 5, 0.0);
-
-		m.setElement(3, 3, 0.0); m.setElement(3, 4, 0.0); m.setElement(3, 5, 0.0);
-		m.setElement(4, 3, 0.0); m.setElement(4, 4, 1.0); m.setElement(4, 5, 0.0);
-		m.setElement(5, 3, 0.0); m.setElement(5, 4, 0.0); m.setElement(5, 5, 0.0);		
-
-		m.setElement(6, 3, 0.0); m.setElement(6, 4, 0.0); m.setElement(6, 5, 0.0);
-		m.setElement(7, 3, 0.0); m.setElement(7, 4, 0.0); m.setElement(7, 5, 0.5);
-		m.setElement(8, 3, 0.0); m.setElement(8, 4, 0.5); m.setElement(8, 5, 0.0);
-
-		//-------------------------------------------------------
-
-		m.setElement(0, 6, 0.0); m.setElement(0, 7, 0.0); m.setElement(0, 8, 0.5);
-		m.setElement(1, 6, 0.0); m.setElement(1, 7, 0.0); m.setElement(1, 8, 0.0);
-		m.setElement(2, 6, 0.5); m.setElement(2, 7, 0.0); m.setElement(2, 8, 0.0);
-
-		m.setElement(3, 6, 0.0); m.setElement(3, 7, 0.0); m.setElement(3, 8, 0.0);
-		m.setElement(4, 6, 0.0); m.setElement(4, 7, 0.0); m.setElement(4, 8, 0.5);
-		m.setElement(5, 6, 0.0); m.setElement(5, 7, 0.5); m.setElement(5, 8, 0.0);
-
-		m.setElement(6, 6, 0.0); m.setElement(6, 7, 0.0); m.setElement(6, 8, 0.0);
-		m.setElement(7, 6, 0.0); m.setElement(7, 7, 0.0); m.setElement(7, 8, 0.0);
-		m.setElement(8, 6, 0.0); m.setElement(8, 7, 0.0); m.setElement(8, 8, 1.0);
-
-		return m;	
-
 	}
 
 	/** {@inheritDoc} */

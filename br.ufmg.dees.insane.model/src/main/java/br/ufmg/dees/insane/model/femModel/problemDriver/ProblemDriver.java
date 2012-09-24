@@ -389,7 +389,7 @@ public abstract class ProblemDriver implements Serializable {
 		
 		if (s.equals("SelfRegularBem.Kelvin2DPlaneStress.StressInitialStress")) {
 			BemProblemDriver pd = new BemProblemDriver();
-			pd.setFormulation(BemProblemDriver.SelfRegular);
+			pd.setFormulation(BemProblemDriver.SELFREGULAR);
 			pd.setFundamentalSolution(new Kelvin2DPlaneStress());
 			pd.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
 			pd.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
@@ -397,7 +397,7 @@ public abstract class ProblemDriver implements Serializable {
 		}
 		if (s.equals("SelfRegularBem.Kelvin2DPlaneStrain.StressInitialStress")) {
 			BemProblemDriver pd = new BemProblemDriver();
-			pd.setFormulation(BemProblemDriver.SelfRegular);
+			pd.setFormulation(BemProblemDriver.SELFREGULAR);
 			pd.setFundamentalSolution(new Kelvin2DPlaneStrain());
 			pd.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
 			pd.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
@@ -405,7 +405,7 @@ public abstract class ProblemDriver implements Serializable {
 		}
 		if (s.equals("SelfRegularBem.Kelvin3D.StressInitialStress")) {
 			BemProblemDriver pd = new BemProblemDriver();
-			pd.setFormulation(BemProblemDriver.SelfRegular);
+			pd.setFormulation(BemProblemDriver.SELFREGULAR);
 			pd.setFundamentalSolution(new Kelvin3D());
 			pd.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
 			pd.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);

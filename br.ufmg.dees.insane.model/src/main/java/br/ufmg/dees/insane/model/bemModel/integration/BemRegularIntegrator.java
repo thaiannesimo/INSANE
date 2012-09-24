@@ -92,7 +92,7 @@ public abstract class BemRegularIntegrator {
 				IMatrix kernel = fs.getKernel(kernelkey, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
 				kernel.scale(jac * gaussWeight);
 
-				integrationType(typekey, coefficients, kernel, shapeFunction, vNormal, cartesianGaussPoint);
+				integrationType(typekey, coefficients, analysisModel, kernel, shapeFunction, vNormal, cartesianGaussPoint);
 
 			}
 		}
@@ -109,8 +109,6 @@ public abstract class BemRegularIntegrator {
 
 			int kernelkey = integrations.get(integrations.keySet().toArray()[r])[0];
 			int typekey = integrations.get(integrations.keySet().toArray()[r])[1];
-			int iDoF = e.getAnalysisModel().getDOFLabels().getSize();
-			int iNodesPerElem = e.getIncidence().size();
 
 			IMatrix coefficients = fs.getKernelSize(kernelkey);			
 
@@ -120,15 +118,15 @@ public abstract class BemRegularIntegrator {
 				break;
 
 			case BemRegularIntegrator.SHAPE_KERNEL:
-				coefficients.setSize(coefficients.getNumRow(), coefficients.getNumCol() * iNodesPerElem);				
+				coefficients.setSize(coefficients.getNumRow(), coefficients.getNumCol() * e.getIncidence().size());				
 				break;
 
 			case BemRegularIntegrator.NORMAL_KERNEL:
-				coefficients.setSize(coefficients.getNumRow(), coefficients.getNumCol() * iDoF);			
+				coefficients.setSize(coefficients.getNumRow(), coefficients.getNumRow());
 				break;
 
 			case BemRegularIntegrator.COORDINATE_KERNEL:
-				coefficients.setSize(coefficients.getNumRow(), coefficients.getNumCol() * iDoF);				
+				coefficients.setSize(coefficients.getNumRow(), e.getAnalysisModel().getDominion() * e.getAnalysisModel().getDominion());
 				break;
 
 			default:
@@ -146,11 +144,12 @@ public abstract class BemRegularIntegrator {
 	 * @param typekey An id key tag for which type of regular integration been performed (see the static key integers defined in BemRegularIntegrator class).
 	 * @param coefficients The matrix to hold the integration coefficients.
 	 * @param kernel The kernel being integrated.
+	 * @param am The element's analysis model.
 	 * @param shapeFunction The integration point shape function values.
 	 * @param vNormal The integration point outward normal.
 	 * @param cartesianGaussPoint The integration point Cartesian coordinates.
 	 * @return The coefficients matrix. */
-	private static IMatrix integrationType(int typekey, IMatrix coefficients, IMatrix kernel, IVector shapeFunction, IVector vNormal, IPoint3d cartesianGaussPoint) {
+	private static IMatrix integrationType(int typekey, IMatrix coefficients, BemAnalysisModel am, IMatrix kernel, IVector shapeFunction, IVector vNormal, IPoint3d cartesianGaussPoint) {
 
 		switch (typekey) {
 
@@ -163,17 +162,12 @@ public abstract class BemRegularIntegrator {
 				coefficients.add(kernel.scale2(shapeFunction.getElement(k)), 0, kernel.getNumCol() * k);
 			}
 			break;
-
 		case BemRegularIntegrator.NORMAL_KERNEL:
-			for (int k = 0; k < vNormal.getSize(); k++) {
-				coefficients.add(kernel.scale2(vNormal.getElement(k)), 0, kernel.getNumCol() * k);
-			}
+			coefficients.add(kernel.mul2(am.getDisplacementGradientNMatrix(vNormal)));			
 			break;
 
 		case BemRegularIntegrator.COORDINATE_KERNEL:
-			for (int k = 0; k < vNormal.getSize(); k++) {
-				coefficients.add(kernel.scale2(cartesianGaussPoint.getCoords()[k]), 0, kernel.getNumCol() * k);
-			}
+			coefficients.add(kernel.mul2(am.getDisplacementGradientXMatrix(cartesianGaussPoint.getCoords())));
 			break;
 
 		default:

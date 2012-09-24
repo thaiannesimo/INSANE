@@ -41,22 +41,19 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class Kelvin2DPlaneStress extends Kelvin2D {
 	
 	/** {@inheritDoc} */
-	public double getPoissonCoefficient(HashMap<String, Double> matValues) {
-		double dNu = matValues.get("POISSON");
-		return dNu / (1.0 + dNu);	
+	public double getPoissonCoefficient(double dNu) {
+		return dNu / (1.0 + dNu);
 	}
 	
 	/** {@inheritDoc} */
-	public double getYoungModulus(HashMap<String, Double> matValues) {
-		double dE = matValues.get("ELASTICITY");
-		double dNu = matValues.get("POISSON");
-		return dE * (1 - (dNu / (1 + dNu)) * (dNu / (1 + dNu)));	
+	public double getYoungModulus(double dE, double dNu) {
+		return dE * (1.0 - (dNu / (1.0 + dNu)) * (dNu / (1.0 + dNu)));
 	}
 
 	/** {@inheritDoc} */	
 	public IMatrix getRKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
 
-		double dNu = getPoissonCoefficient(matValues);
+		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 
 		IMatrix statRijk = new IMatrix(2, 3);
 		IVector vDrDx = new IVector(2);   // rDirectionCos vDrDx
@@ -83,7 +80,7 @@ public class Kelvin2DPlaneStress extends Kelvin2D {
 	/** {@inheritDoc} */
 	public IMatrix getVeKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
 
-		double dNu = getPoissonCoefficient(matValues);
+		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 
 		IVector vDrDx = new IVector(2); // rDirectionCos vDrDx
 		double dR = nodeP.computeRadiusAndDirectionData(nodeQ, vDrDx);
@@ -119,8 +116,8 @@ public class Kelvin2DPlaneStress extends Kelvin2D {
 	/** {@inheritDoc} */
 	public IMatrix getVKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
 
-		double dNu = getPoissonCoefficient(matValues);
-		double dE = getYoungModulus(matValues);
+		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
+		double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));
 		double dG	= dE / (2.0 * (1.0 + dNu));
 
 		IVector vDrDx = new IVector(2); // rDirectionCos vDrDx
@@ -157,7 +154,7 @@ public class Kelvin2DPlaneStress extends Kelvin2D {
 	/** {@inheritDoc} */
 	public IMatrix getNonLinearFreeTermHe(HashMap<String, Double> matValues) {
 
-		double dNu = getPoissonCoefficient(matValues);
+		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 		
 		// auxiliary constants
 		double c14 = 1.0 / (8.0 * (1.0 - dNu));
@@ -186,8 +183,8 @@ public class Kelvin2DPlaneStress extends Kelvin2D {
 	/** {@inheritDoc} */
 	public IMatrix getNonLinearFreeTermH(HashMap<String, Double> matValues) {
 
-		double dNu = getPoissonCoefficient(matValues);
-		double dE = getYoungModulus(matValues);
+		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
+		double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));
 		double dG	= dE / (2.0 * (1.0 + dNu));
 		
 		// auxiliary constants

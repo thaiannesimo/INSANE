@@ -40,8 +40,8 @@ public abstract class Kelvin2D extends FundamentalSolution {
 	/** {@inheritDoc} */
 	public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
 
-		double dE = getYoungModulus(matValues);
-		double dNu = getPoissonCoefficient(matValues);
+		double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));
+		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 		double dG = dE / (2.0 * (1.0 + dNu));
 
 		IVector vDrDx = new  IVector(2);
@@ -256,8 +256,8 @@ public abstract class Kelvin2D extends FundamentalSolution {
 	/** {@inheritDoc} */
 	public IMatrix getSecondBIEFreeTerm(int key, HashMap<String, Double> matValues) {
 
-		double dE = getYoungModulus(matValues);
-		double dNu = getPoissonCoefficient(matValues);
+		double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));
+		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 		double dG = dE / (2.0 * (1.0 + dNu));
 
 		double c1 = 0.0;
@@ -320,8 +320,8 @@ public abstract class Kelvin2D extends FundamentalSolution {
 	/** {@inheritDoc} */
 	public IMatrix getKernelRegularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues, double dNonSing) {
 
-		double dNu = getPoissonCoefficient(matValues);
-		double dE = getYoungModulus(matValues);
+		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
+		double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));
 		double dG = dE / (2.0 * (1.0 + dNu));
 		
 		IVector vDrDx = new  IVector(2);
@@ -345,8 +345,8 @@ public abstract class Kelvin2D extends FundamentalSolution {
 	/** {@inheritDoc} */
 	public IMatrix getKernelSingularPartFor1DWeaklyIntegration(int key, HashMap<String, Double> matValues) {
 		
-		double dNu = getPoissonCoefficient(matValues);
-		double dE = getYoungModulus(matValues);
+		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
+		double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));
 		double dG = dE / (2.0 * (1.0 + dNu));
 		
 		switch (key) {
@@ -366,7 +366,7 @@ public abstract class Kelvin2D extends FundamentalSolution {
 	/** {@inheritDoc} */
 	public IMatrix getKernelPartFor1DStronglyIntegration(int key, HashMap<String, Double> matValues) {
 		
-		double dNu = getPoissonCoefficient(matValues);
+		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 		
 		switch (key) {
 		case FundamentalSolution.T:
@@ -382,15 +382,16 @@ public abstract class Kelvin2D extends FundamentalSolution {
 		
 	}
 
-	/** Gets the Poisson's coefficient from the HashMap altered due to plane stress state or plane strain state analysis.
-	 * @param matValues A map containing the material properties values
+	/** Gets the altered Poisson's coefficient due to plane stress state or plane strain state analysis.
+	 *  * @param dNu The unaltered Poisson's coefficient.
 	 * @return The altered Poisson's coefficient as a double. */
-	public abstract double getPoissonCoefficient(HashMap<String, Double> matValues);
+	public abstract double getPoissonCoefficient(double dNu);
 
-	/** Gets the Young's modulus from the HashMap altered due to plane stress state or plane strain state analysis.
-	 * @param matValues A map containing the material properties values
+	/** Gets the altered Young's modulus due to plane stress state or plane strain state analysis.
+	 * @param dE The unaltered Young's modulus.
+	 * @param dNu The unaltered Poisson's coefficient.
 	 * @return The altered Young's modulus as a double. */
-	public abstract double getYoungModulus(HashMap<String, Double> matValues);
+	public abstract double getYoungModulus(double dE, double dNu);
 
 	/** Returns the R term of the State Variable Boundary Integral Equation.
 	 * @param nodeP The collocation point.

@@ -44,6 +44,21 @@ public class BemPlaneStrain extends BemPlane {
 	}
 	
 	/** {@inheritDoc} */
+	public double getPoissonCoefficient(double dNu) {
+		return dNu;
+	}
+
+	/** {@inheritDoc} */
+	public double getYoungModulus(double dE, double dNu) {
+		return dE;
+	}
+	
+	/** {@inheritDoc} */
+	public double getLambda(double dE, double dNu) {
+		return (dNu * dE) / ((1.0 + dNu) * (1.0 - 2.0 * dNu));
+	}
+	
+	/** {@inheritDoc} */
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 
 		IMatrix d = new IMatrix(3, 3);
@@ -216,10 +231,5 @@ public class BemPlaneStrain extends BemPlane {
 
 		return s;
 	}
-
-	/** {@inheritDoc} */
-	public double getPoissonCoefficient(double dNu) {
-		return dNu;
-	}
-
+	
 }

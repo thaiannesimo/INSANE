@@ -58,9 +58,9 @@ public class BemProblemDriver extends ProblemDriver {
 	public static final int STRAIN_BIE_INITIAL_STRESS = 4;
 	public static final int STRAIN_BIE_INITIAL_STRAIN = 5;
 	
-	public static final String DirectCPV = "DirectCPV";
-	public static final String IndirectCPV = "IndirectCPV";
-	public static final String SelfRegular = "SelfRegular";
+	public static final String DIRECTCPV = "DirectCPV";
+	public static final String INDIRECTCPV = "IndirectCPV";
+	public static final String SELFREGULAR = "SelfRegular";
 	
 	private String formulation;
 
@@ -228,7 +228,7 @@ public class BemProblemDriver extends ProblemDriver {
 	}
 	
 	/** Evaluates the first BIE strongly singular integral coefficients needed for the each formulation adding
-	 * them to the given boundary element coefficients map (IndirectCPV, DirectCPV, SelfRegular)
+	 * them to the given boundary element coefficients map (IndirectCPV, DirectCPV, SelfRegular).
 	 * @param cp The current collocation node.
 	 * @param be The boundary element to be integrated.
 	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
@@ -239,7 +239,7 @@ public class BemProblemDriver extends ProblemDriver {
 	}
 	
 	/** Evaluates the first BIE strongly singular integral coefficients needed for the each formulation adding
-	 * them to the given boundary element coefficients map (IndirectCPV, DirectCPV, SelfRegular)
+	 * them to the given boundary element coefficients map (IndirectCPV, DirectCPV, SelfRegular).
 	 * @param cp The current collocation node.
 	 * @param be The boundary element to be integrated.
 	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
@@ -344,11 +344,11 @@ public class BemProblemDriver extends ProblemDriver {
 	 * @param n A BemNode.
 	 * @param am A BemAnalysisModel.
 	 * @return The correspondent matrix. */ 	
-	public IMatrix getDisplacementGradientReducedSecondBIEVariableRelationMatrix(BemNode n, BemAnalysisModel am) {		
+	public IMatrix getDisplacementGradientSecondBIETMatrix(BemNode n, BemAnalysisModel am) {		
 		if (secondBIEVariableLabel.equals(Degeneration.DIVAR)) {
-			return am.getDisplacementGradientReducedStressRelationMatrix(n.getDgn().getMaterial().getMaterialValues());			
+			return am.getDisplacementGradientTStressMatrix(n.getDgn().getMaterial().getMaterialValues());			
 		} else if (secondBIEVariableLabel.equals(Degeneration.IVAR)) {			
-			return am.getDisplacementGradientReducedStrainRelationMatrix();			
+			return am.getDisplacementGradientTStrainMatrix();			
 		} else {			
 			throw new UnsupportedOperationException("Operation not supported");			
 		}		

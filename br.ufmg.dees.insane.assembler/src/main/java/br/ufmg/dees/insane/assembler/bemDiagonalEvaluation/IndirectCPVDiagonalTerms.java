@@ -45,7 +45,7 @@ public class IndirectCPVDiagonalTerms extends DiagonalTerms {
 	/** {@inheritDoc} */
 	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
-		if(bemElement.containNode(ccp)) {
+		if (bemElement.containNode(ccp)) {
 			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForIndirectCPV(bemElement, ccp, coefficients);
 			}
 
@@ -83,7 +83,7 @@ public class IndirectCPVDiagonalTerms extends DiagonalTerms {
 	
 	/** {@inheritDoc} */
 	public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp, BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
-		if(bemElement.containNode(ccp)) {
+		if (bemElement.containNode(ccp)) {
 			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForIndirectCPV(bemElement, ccp, coefficients);
 		}
 	}

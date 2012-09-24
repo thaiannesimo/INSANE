@@ -57,39 +57,39 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class BemElement extends ParametricElement {
 
 	private static final long serialVersionUID = 1L;	
-	
+
 	// (* The possible keys for (HashMap) matrices. *)
 	// (* SR implies terms used for the SELF REGULAR formulation. *)
-	
+
 	public static final String FIRST_BIE_FIRST_KERNEL = "FIRST_BIE_FIRST_KERNEL";
 	public static final String FIRST_BIE_SECOND_KERNEL = "FIRST_BIE_SECOND_KERNEL";
 	public static final String FIRST_BIE_THIRD_KERNEL = "FIRST_BIE_THIRD_KERNEL";
-	
+
 	public static final String SECOND_BIE_FIRST_KERNEL = "SECOND_BIE_FIRST_KERNEL";
 	public static final String SECOND_BIE_SECOND_KERNEL = "SECOND_BIE_SECOND_KERNEL";
 	public static final String SECOND_BIE_THIRD_KERNEL = "SECOND_BIE_THIRD_KERNEL";
-	
+
 	public static final String SR_FIRST_BIE_SECOND_KERNEL = "SR_FIRST_BIE_SECOND_KERNEL";
 	public static final String SR_SECOND_BIE_SECOND_KERNEL = "SR_SECOND_BIE_SECOND_KERNEL";
 	public static final String SR_NORMAL_SECOND_BIE_FIRST_KERNEL = "SR_NORMAL_SECOND_BIE_FIRST_KERNEL";
 	public static final String SR_COORDINATE_SECOND_BIE_SECOND_KERNEL = "SR_COORDINATE_SECOND_BIE_SECOND_KERNEL";	
-	
+
 	// (* Displacement gradient matrices. *)
-	
+
 	public static final String GRADIENT_A = "GRADIENT_A";
 	public static final String GRADIENT_B = "GRADIENT_B";
-	
+
 	// (* This element singular integrations techniques. *)
-	
+
 	private BemSingularIntegrator intWeaklySingular;
 	private BemSingularIntegrator intStronglySingular;
-	
+
 	// (* Key to identify if its a 'domain cell' or an 'boundary element'. *)
-	
+
 	private boolean internal = false;
-	
+
 	// --------------------------------------------------------------------
-	
+
 	/** Get the element's shift lambda.
 	 * @return The element's shift lambda. */
 	public double[] getShiftLambda() {
@@ -132,7 +132,7 @@ public class BemElement extends ParametricElement {
 		}	
 
 	}
-	
+
 	/** Get the Cartesian Coordinates of the point defined by the given natural coords.
 	 * @param point the given natural coords.
 	 * @return A IVector containing the respective Cartesian coordinates. */ 
@@ -168,40 +168,36 @@ public class BemElement extends ParametricElement {
 
 	/** Evaluate the displacement gradient at given boundary node.
 	 * @param nbn A boundary node.
-	 * @return A IMatrix containing the displacement gradient values.*/
-	public IMatrix getDisplacementGradient(BemNode nbn) {
+	 * @return A IVector containing the displacement gradient values.*/
+	public IVector getDisplacementGradient(BemNode nbn) {
 
 		int iDoF = nbn.getNumberOfDegreesOfFreedom();
-		int loc = this.whichNode(nbn);
-		ElementNode nbnElementNode = this.getIncidence().get(loc);
-		int iNodesPerElem = this.getShape().getNumberOfNodes();
+		ElementNode nbnElementNode = this.getIncidence().get(this.whichNode(nbn));
 
 		HashMap<String, IMatrix> displacementGradientMatrices = this.getDisplacementGradientMatrices(nbn);
-		IMatrix mArsj = displacementGradientMatrices.get(BemElement.GRADIENT_A);
-		IMatrix mBrsja = displacementGradientMatrices.get(BemElement.GRADIENT_B);
+		IMatrix mAij = displacementGradientMatrices.get(BemElement.GRADIENT_A);
+		IMatrix mBija = displacementGradientMatrices.get(BemElement.GRADIENT_B);
 
-		IMatrix mdurs = new IMatrix(iDoF, iDoF);
+		IVector dGrad = new IVector(iDoF * iDoF);
 
-		for (int r = 0; r < iDoF; r++) {
-			for (int s = 0; s < iDoF; s++) {
-				for (int j = 0; j < iDoF; j++) {
+		for (int i = 0; i < iDoF * iDoF; i++) {
+			for (int j = 0; j < iDoF; j++) {
 
-					double dtj =  nbnElementNode.getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue(j);
-					double dAkmr = mArsj.getElement(iDoF * r + s, j);
-					mdurs.addElement(r, s, dAkmr * dtj);
+				double dAij = mAij.getElement(i, j);
+				double dtj = nbnElementNode.getElementNodeValues(ElementNode.DUAL_VARIABLE).getDoublePointValue(j);
+				dGrad.addElement(i, dAij * dtj);
 
-					for (int alpha = 0; alpha < iNodesPerElem; alpha++) {
+				for (int alpha = 0; alpha < this.getShape().getNumberOfNodes(); alpha++) {
 
-						double duja = this.getIncidence().get(alpha).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j);
-						double dBkmralpha = mBrsja.getElement(iDoF * r + s, iDoF * alpha + j);
-						mdurs.addElement(r, s, dBkmralpha * duja);	
-
-					}
+					double dBija = mBija.getElement(i, iDoF * alpha + j);
+					double duja = this.getIncidence().get(alpha).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j);
+					dGrad.addElement(i, dBija * duja);	
+					
 				}
 			}
 		}
 
-		return mdurs;
+		return dGrad;
 
 	}
 
@@ -227,8 +223,8 @@ public class BemElement extends ParametricElement {
 		IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
 		IMatrix derivedShapeFunction = this.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix, lb);
 
-		IMatrix mAkmi = analysisModel.getDisplacementGradientMatrixAkmi(matValues);		
-		IMatrix mBkmia = analysisModel.getDisplacementGradientMatrixBkmia(matValues, derivedShapeFunction, cartesianNodalCoordsMatrix);
+		IMatrix mAkmi = analysisModel.getDisplacementGradientAMatrix(matValues);		
+		IMatrix mBkmia = analysisModel.getDisplacementGradientBMatrix(matValues, derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 		IMatrix mLij = analysisModel.getRotationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
@@ -423,7 +419,7 @@ public class BemElement extends ParametricElement {
 	public void getFirstBIEBoundaryCoefficients(BemNode cp, HashMap<String, IMatrix> coefficients) {
 		((BemProblemDriver) this.getProblemDriver()).getFirstBIEBoundaryCoefficients(this, cp, coefficients);
 	}
-	
+
 	/** Get the first BIE domain coefficients of this element.
 	 * @param cp The current collocation node.
 	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
@@ -437,14 +433,14 @@ public class BemElement extends ParametricElement {
 	public void getSecondBIEBoundaryCoefficients(BemNode cp, HashMap<String, IMatrix> coefficients) {
 		((BemProblemDriver) this.getProblemDriver()).getSecondBIEBoundaryCoefficients(this, cp, coefficients);
 	}
-	
+
 	/** Get the second BIE domain coefficients of this element.
 	 * @param cp The current collocation node.
 	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp. */
 	public void getSecondBIEDomainCoefficients(BemNode cp, HashMap<String, IMatrix> coefficients) {
 		((BemProblemDriver) this.getProblemDriver()).getSecondBIEDomainCoefficients(this, cp, coefficients);
 	}
-	
+
 	/** Get if this element is internal or not.
 	 *  @return This element internal status (true/false). */	
 	public boolean isInternal() {
@@ -484,65 +480,65 @@ public class BemElement extends ParametricElement {
 		// TODO Auto-generated method stub
 		return false;
 	}
-	
+
 	/** Instantiate an array of elements corresponding to the boundaries of this element.
 	 * @return An array list of elements. */
 	public ArrayList<BemElement> instanciateElementBoundaries() {
-		
+
 		ArrayList<BemElement> eBoundaries = new ArrayList<BemElement>();		
-		
+
 		assert (this.getShape() instanceof SubElementable);
 		ArrayList<ArrayList<Integer>> nodesCoords = ((SubElementable) this.getShape()).getBoundariesNodesNumbers();
-		
+
 		ListIterator<ArrayList<Integer>> nodesIterator = nodesCoords.listIterator();
 		while (nodesIterator.hasNext()) {					
-		
+
 			ArrayList<Integer> nodes = nodesIterator.next();
 			BemElement be = new BemElement();
 			be.setShape(((SubElementable) this.getShape()).getBoundaryShape());			
-			
+
 			for (int i = 0; i < nodes.size(); i++) {
 				be.addNode(this.getIncidence().get(nodes.get(i) - 1).getNode());
 			}
-			
+
 			eBoundaries.add(be);
-			
+
 		}
-		
+
 		return eBoundaries;
-		
+
 	}
-	
+
 	/** Instantiate an array of sub-elements corresponding to the incidence given.
 	 * @param n The reference incidence.
 	 * @param coords A IMatrix with the original coordinates (Cartesian or Natural).
 	 * @return An array list of sub-elements. */
 	public ArrayList<BemElement> instanciateSubElements(int n, IMatrix coords) {
-		
+
 		ArrayList<BemElement> eSubElements = new ArrayList<BemElement>();		
-		
+
 		assert (this.getShape() instanceof SubElementable);
 		ArrayList<ArrayList<Integer>> nodesCoords = ((SubElementable) this.getShape()).getSubElementsNodesNumbers(n + 1);
-		
+
 		ListIterator<ArrayList<Integer>> nodesIterator = nodesCoords.listIterator();
 		while (nodesIterator.hasNext()) {					
-		
+
 			ArrayList<Integer> nodes = nodesIterator.next();
 			BemElement be = new BemElement();
 			be.setShape(((SubElementable) this.getShape()).getSubElementShape());						
-			
+
 			for (int i = 0; i < nodes.size(); i++) {
 				be.addNode(new Node(new IPoint3d(coords.getColumn(nodes.get(i) - 1).toDoubleArray())));
 			}
-			
+
 			eSubElements.add(be);
-			
+
 		}
-		
+
 		return eSubElements;
-		
+
 	}
-	
+
 	/** Get the element's BemSingularIntegrator responsible for the weakly singular integration.
 	 * @return The element's BemRegularIntegrator. */
 	public BemSingularIntegrator getIntWeaklySingular() {
@@ -566,5 +562,5 @@ public class BemElement extends ParametricElement {
 	public void setIntStronglySingular(BemSingularIntegrator intStronglySingular) {
 		this.intStronglySingular = intStronglySingular;
 	}
-	
+
 }

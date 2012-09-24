@@ -45,7 +45,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 	/** {@inheritDoc} */
 	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {		
 
-		if(bemElement.containNode(ccp)) {
+		if (bemElement.containNode(ccp)) {
 			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForSelfRegular(bemElement, ccp, coefficients);
 		}
 
@@ -81,7 +81,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
 			ArrayList<BemElement> nbnElements, int nElements) {
 
-		if(bemElement.containNode(ccp)) {
+		if (bemElement.containNode(ccp)) {
 			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForSelfRegular(bemElement, ccp, coefficients);
 		}
 
@@ -144,7 +144,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 	/** {@inheritDoc} */
 	public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp, BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
 
-		if(bemElement.containNode(ccp)) {
+		if (bemElement.containNode(ccp)) {
 			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForSelfRegular(bemElement, ccp, coefficients);
 		}
 

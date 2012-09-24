@@ -49,7 +49,7 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 
 	/** {@inheritDoc} */
 	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
-		if(bemElement.containNode(ccp)) {
+		if (bemElement.containNode(ccp)) {
 			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForDirectCPV(bemElement, ccp, coefficients);
 		}		
 	}
@@ -91,7 +91,7 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 
 	/** {@inheritDoc} */
 	public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp, BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
-		if(bemElement.containNode(ccp)) {
+		if (bemElement.containNode(ccp)) {
 			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForDirectCPV(bemElement, ccp, coefficients);
 		}
 	}
@@ -175,7 +175,7 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 				}
 
 				// (* OBS. Considering the altered Nu (Poisson's coefficient) to evaluate the Cij taking in account Plane Stress. *)
-				double dNu	= fs.getPoissonCoefficient(ccp.getDgn().getMaterial().getMaterialValues());
+				double dNu	= fs.getPoissonCoefficient(ccp.getDgn().getMaterial().getMaterialValues().get(Material.POISSON));
 				double aux = -1.0 / (8.0 * Math.PI * (1.0 - dNu));				
 
 				mFreeTerm.setElement(0, 0, 1.0 + aux * (4.0 * (1.0 - dNu) * (Math.PI + dTheta) + Math.sin(2.0 * dTheta1) - Math.sin(2.0 * dTheta2)));

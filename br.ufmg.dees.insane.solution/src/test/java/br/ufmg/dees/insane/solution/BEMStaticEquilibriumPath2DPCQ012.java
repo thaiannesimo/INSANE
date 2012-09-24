@@ -267,7 +267,7 @@ public class BEMStaticEquilibriumPath2DPCQ012 extends TestCase {
 		}
 		
 		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
-		problemDriver.setFormulation(BemProblemDriver.SelfRegular);
+		problemDriver.setFormulation(BemProblemDriver.SELFREGULAR);
 		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
 		problemDriver.setSecondBIE(BemProblemDriver.STRAIN_BIE_INITIAL_STRESS);
 		model.setProblemDriver(problemDriver);
