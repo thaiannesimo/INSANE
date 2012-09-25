@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * A class representing Leukart's and Ramm's material.
  * @author Anderson Renato Vobornik Wolenski
  * @since 18/09/2012
- * @version 23/09/2012, last modified September 2012
+ * @version 24/09/2012, last modified September 2012
  */
 public class LeukartRammMaterial extends MicroplaneMaterial implements Damagable {
 
@@ -173,25 +173,6 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Damagable
 		return pt;
 	}
 	
-	/** 
-	 * Returns one from the parameters that defines the equivalent strain described for modified von Mises.
-	 * @return One from the parameters that defines the equivalent strain described for modified von Mises.
-	 */
-	public double getK0K1() {
-		double k0 = (this.getMaterialValues(MicroplaneMaterial.RATIO) - 1.0) / (2.0 * this.getMaterialValues(MicroplaneMaterial.RATIO)
-				* (1.0 - 2.0 * this.getMaterialValues(Material.POISSON)));
-		return k0;
-	}
-
-	/** 
-	 * Returns one from the parameters that defines the equivalent strain described for modified von Mises.
-	 * @return One from the parameters that defines the equivalent strain described for modified von Mises.
-	 */
-	public double getK2() {
-		double k2 = (3.0) / (this.getMaterialValues(MicroplaneMaterial.RATIO) * Math.pow(1.0 + this.getMaterialValues(Material.POISSON), 2));
-		return k2;
-	}
-
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<ConstitutiveModel> getConstitutiveModels() {

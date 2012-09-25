@@ -77,7 +77,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Marcos Fonseca, Roque Pitangueira, Samuel Penna, Anderson Wolenski
  * @since 04/05/2005
- * @version 11/09/2012, last modified September 2012
+ * @version 24/09/2012, last modified September 2012
  */
 public abstract class ConstitutiveModel {
 
@@ -239,8 +239,7 @@ public abstract class ConstitutiveModel {
 	}
 
 	/**
-	 * Mounts the matrix of the dual internal variable for the informed internal
-	 * variable.
+	 * Mounts the matrix of the dual internal variable for the informed internal variable.
 	 * 
 	 * @param e A vector representing the material point internal variable.
 	 * @param cpm The continuous point model of the constitutiveModel owner.
@@ -252,10 +251,11 @@ public abstract class ConstitutiveModel {
 	 *         execution when runned by web Service - substitution of
 	 *         system.exit)
 	 */
-	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat,
+			HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
-
+	
 	/**
 	 * Checks the AnalysisModel of the constitutiveModel owner.
 	 * 
@@ -576,7 +576,6 @@ public abstract class ConstitutiveModel {
 			MLFOCMRotationalSCSolidFilter filter = new MLFOCMRotationalSCSolidFilter();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 		}
-		
 		//*********************************************************
 		// Initializing Constitutive models of degeneration models.
 		//*********************************************************

@@ -30,13 +30,14 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.materialMedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents the de Vree's Equivalent Strain.
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 02/08/2012
- * @version 23/09/2012, last modified September 2012
+ * @version 24/09/2012, last modified September 2012
  */
 public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -50,8 +51,10 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 
 	/** {@inheritDoc} */
 	public double getEquivalentStrain(Tensor splitStrainTensor, Material mat) {
-		double k0k1 = ((LeukartRammMaterial) mat).getK0K1(); // Declarar este método aqui dentro ao invés de declará-lo no material.
-		double k2 = ((LeukartRammMaterial) mat).getK2();
+		double ratio = ((LeukartRammMaterial) mat).getMaterialValues(MicroplaneMaterial.RATIO);
+		double poisson = ((LeukartRammMaterial) mat).getMaterialValues(Material.POISSON);
+		double k0k1 = (ratio - 1.0) / (2.0 * ratio * (1.0 - 2.0 * poisson));
+		double k2 = 3.0 / (ratio * Math.pow(1.0 + poisson, 2));
 
 		double eV = splitStrainTensor.getValue(1, 1);
 		double aux0 = (3.0 * k0k1 * eV);
@@ -70,8 +73,10 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 	
 	/** {@inheritDoc} */
 	public double getDerEqvStrainEv(Tensor splitStrainTensor, Material mat) {
-		double k0k1 = ((LeukartRammMaterial) mat).getK0K1();
-		double k2 = ((LeukartRammMaterial) mat).getK2();
+		double ratio = ((LeukartRammMaterial) mat).getMaterialValues(MicroplaneMaterial.RATIO);
+		double poisson = ((LeukartRammMaterial) mat).getMaterialValues(Material.POISSON);
+		double k0k1 = (ratio - 1.0) / (2.0 * ratio * (1.0 - 2.0 * poisson));
+		double k2 = 3.0 / (ratio * Math.pow(1.0 + poisson, 2));
 
 		double eV = splitStrainTensor.getValue(1, 1);
 
@@ -90,8 +95,10 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 
 	/** {@inheritDoc} */
 	public Tensor getDerEqvStrainEd(Tensor splitStrainTensor, Material mat) {
-		double k0k1 = ((LeukartRammMaterial) mat).getK0K1();
-		double k2 = ((LeukartRammMaterial) mat).getK2();
+		double ratio = ((LeukartRammMaterial) mat).getMaterialValues(MicroplaneMaterial.RATIO);
+		double poisson = ((LeukartRammMaterial) mat).getMaterialValues(Material.POISSON);
+		double k0k1 = (ratio - 1.0) / (2.0 * ratio * (1.0 - 2.0 * poisson));
+		double k2 = 3.0 / (ratio * Math.pow(1.0 + poisson, 2));
 
 		double eV = splitStrainTensor.getValue(1, 1);
 

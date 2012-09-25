@@ -225,7 +225,6 @@ public class PlaneStressMicroplane extends Plane implements Serializable {
 		return tensor;
 	}
 
-
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix expandDualInternalVariablesOperator(IMatrix a) {

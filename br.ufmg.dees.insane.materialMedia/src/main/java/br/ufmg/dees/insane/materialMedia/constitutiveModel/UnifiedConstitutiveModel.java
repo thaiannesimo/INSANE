@@ -75,7 +75,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This class represents a unified constitutive model.
  * @author Samuel Silva Penna
  * @since 12/05/2010
- * @version 07/09/2012, last modified September 2012
+ * @version 24/09/2012, last modified September 2012
  */
 public class UnifiedConstitutiveModel extends ConstitutiveModel implements Serializable {
 
@@ -86,7 +86,6 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 
 	/** Constructs this Constitutive Model. */
 	public UnifiedConstitutiveModel() {
-
 	}
 
 	/** {@inheritDoc} */
@@ -101,7 +100,54 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	public void setLabel(String label) {
 		this.label = label;
 	}
+	
+	// Begin Methods for UnifiedMicroplaneDegeneration
+	/**
+	 * Mounts the constitutive matrix for the non-informed internal variable.
+	 * 
+	 * @param am The analysis model of the constitutiveModel owner.
+	 * @param mat The material of the constitutiveModel owner.
+	 * @return The constitutive matrix for the non-informed internal variable.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
+	 */
+	public IMatrix mountC(AnalysisModel am, Material mat) throws Exception {
+		return (am.getDualInternalVariablesOperator(mat.getPs()));
+	}
 
+	/**
+	 * Mounts the secant constitutive tensor for the informed internal variable.
+	 * 
+	 * @param cpm The continuous point model of the constitutiveModel owner.
+	 * @param mat The material of the constitutiveModel owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @return The secant constitutive tensor for the informed internal variable.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
+	 */
+	public Tensor mountCsTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
+		Tensor secantTensor = this.filter.getSecantTensor(cpm, mat, cv);
+		return secantTensor;
+	}
+	
+	/**
+	 * Mounts the tangent constitutive tensor for the informed internal variable.
+	 * 
+	 * @param cpm The continuous point model of the constitutiveModel owner.
+	 * @param mat The material of the constitutiveModel owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @return The tangent constitutive tensor for the informed internal variable.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+	 *         execution when runned by web Service - substitution of
+	 *         system.exit)
+	 */
+	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
+		throw new UnsupportedOperationException("Constitutive model not valid!");
+	}
+	// End Methods for UnifiedMicroplaneDegeneration
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
@@ -177,7 +223,8 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat,
+			HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.getFilter().updateConstitutivesVariables(e, am, mat, cv, previous);
 		IVector stress = null;
 		if (this.getFilter() instanceof ElastoPlasticConstitutiveModelFilter) {
@@ -196,7 +243,8 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat,
+			HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
 		IMatrix secantTensor = cpm.reduceToMatrix(this.getFilter().getSecantTensor(cpm, mat, cv));
 		IVector stress = secantTensor.mul(e);

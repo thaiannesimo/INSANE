@@ -62,7 +62,7 @@ import java.io.Serializable;
  *
  * @author Jamile Fuina, Samuel Penna, Anderson Renato Vobornik Wolenski
  * @since 22/04/2008
- * @version 04/08/2012, last modified August 2012
+ * @version 24/09/2012, last modified August 2012
  */                                                                                                                   
 public class Tensor implements Serializable {
 
@@ -1489,7 +1489,7 @@ public class Tensor implements Serializable {
 		for (int p = 1; p <= 3; p++) {
 			double value = 0.0;
 			for (int l = 1; l <= 3; l++) {
-				value +=  this.getValue(p) * t0.getValue(l);
+				value +=  this.getValue(p) * t1.getValue(l);
 			}
 			t0.setValue(value);
 		}

@@ -30,6 +30,8 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.EquivalentStrain;
+import br.ufmg.dees.insane.materialMedia.equivalentStrain.VDSplitEqvStrain;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
@@ -211,5 +213,22 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	 */
 	public void setSymmetrized(boolean isSymmetrized) {
 		this.isSymmetrized = isSymmetrized;
+	}
+
+	/**
+	 * Update the constitutives variables. ///////////////// Criado para SLFMMLeukarRamm.
+	 * @param e A vector representing the material point internal variable.
+	 * @param cpm The continuous point model of the constitutiveModel owner.
+	 * @param mat The material of the constitutiveModel owner.
+	 * @param eqv The Equivalent Strain of the constitutiveModel owner.
+	 * @param derEqvStrain The derived Equivalent Strain of the constitutiveModel owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @param previous A HashMap with constitutive variables that must be stored.
+	 * @throws Exception
+	 * @throws Exception unsupported operation exception.
+	 */
+	public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat,
+			EquivalentStrain eqv, VDSplitEqvStrain derEqvStrain, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 }

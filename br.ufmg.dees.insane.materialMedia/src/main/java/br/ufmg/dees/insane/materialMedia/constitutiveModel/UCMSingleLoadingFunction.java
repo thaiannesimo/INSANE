@@ -31,8 +31,10 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFMMLeukartRamm;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSpaceFrameFilter;
+import br.ufmg.dees.insane.materialMedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -50,7 +52,6 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 
 	/**Constructs this Constitutive Model.*/
 	public UCMSingleLoadingFunction() {
-
 	}
 
 	/** {@inheritDoc} */
@@ -77,7 +78,6 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 			tangentOperator = new Tensor(secantOperator.add2(delta.scale2(hardSoft)));
 			r = am.reduceToMatrix(tangentOperator);
 		}
-
 		if (cv.containsKey(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX)) {
 			IMatrix t = new IMatrix((IMatrix) cv.get(SLFOCMSODamageDeBorstFilter.TRANSFORMATION_MATRIX));
 			IMatrix tt = new IMatrix(t);
@@ -86,7 +86,6 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 			tt.mul(t);
 			r = tt;
 		}
-		
 		return r;
 	}
 	
@@ -102,7 +101,6 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 		Tensor deltaL = new Tensor(delta.scale(hardSoft));
 		tangentOperator = new Tensor(secantOperator.add2(deltaL));
 		IMatrix r = cpm.reduceToMatrix(tangentOperator);
-			
 		if (this.getFilter() instanceof SLFOCMSpaceFrameFilter) {
 			IMatrix pointCoords = new IMatrix(3, 1);
 			IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
@@ -111,16 +109,23 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 			pointCoords.setElement(2, 0, mpCoords.getZ());
 			IMatrix l = cpm.getInternalVariableOperator(null, null, null, pointCoords);
 			IMatrix matProps = mat.getPt(cpm.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
-			
 			IMatrix ct = new IMatrix(l.getNumCol(), l.getNumCol());
 			IMatrix aux = new IMatrix(l.getNumCol(), l.getNumRow());
 			aux.mulTransposeLeft(l, r);
 			ct.mul(aux, l);
 			cpm.modifyInternalVariableOperator(ct, matProps);
 			return ct;
+		} else {
+			if (this.getFilter() instanceof SLFMMLeukartRamm) {
+				if ((Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN) < mat.getMaterialValues(LeukartRammMaterial.KAPPA_0)) {
+					tangentOperator = new Tensor(secantOperator);
+					r = cpm.reduceToMatrix(tangentOperator); // Implementar método reduceToMatrix em MicroplanePointLeukart
+					return r;
+				} else {
+					return r;
+				}
+			}
 		}
-		
-		
 		return r;
 	}
 

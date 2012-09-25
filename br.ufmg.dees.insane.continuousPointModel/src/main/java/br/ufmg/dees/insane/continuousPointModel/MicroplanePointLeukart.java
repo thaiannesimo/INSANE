@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * A class representing MicroplanePointModel.
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 10/09/2012, last modified September 2012
+ * @version 24/09/2012, last modified September 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -125,8 +125,35 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix reduceToMatrix(Tensor tensor) {
-		return null;
+	public IMatrix reduceToMatrix(Tensor tensor) { // Verificar implementação!!!!
+		IMatrix s = new IMatrix(3, 3);
+		s.setElement(0, 0, tensor.getElement(0, 0));
+		s.setElement(0, 1, tensor.getElement(1, 1));
+		s.setElement(0, 2, tensor.getElement(0, 1));
+
+		s.setElement(1, 0, tensor.getElement(3, 3));
+		s.setElement(1, 1, tensor.getElement(4, 4));
+		s.setElement(1, 2, tensor.getElement(3, 4));
+
+		s.setElement(2, 0, tensor.getElement(0, 3));
+		s.setElement(2, 1, tensor.getElement(1, 4));
+		s.setElement(2, 2, tensor.getElement(0, 4));
+		return s;
+	}
+	
+	/** {@inheritDoc} */ // Verificar implementação!!!
+	@Override
+	public IMatrix getActiveInternalVariablesTensor(IVector a) {
+		IMatrix tensor = new IMatrix(3, 3);
+		tensor.setElement(0, 0, a.getElement(0));
+		tensor.setElement(0, 1, a.getElement(1));
+		tensor.setElement(0, 2, a.getElement(2));
+		tensor.setElement(1, 2, a.getElement(3));
+//		tensor.setElement(1, 2, a.getElement(3));
+//		tensor.setElement(2, 0, a.getElement(3));
+//		tensor.setElement(1, 2, a.getElement(4));
+//		tensor.setElement(2, 1, a.getElement(4));
+		return tensor;
 	}
 	
 	/** 
