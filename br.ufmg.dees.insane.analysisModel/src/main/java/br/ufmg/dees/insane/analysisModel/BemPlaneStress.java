@@ -82,7 +82,7 @@ public class BemPlaneStress extends BemPlane {
 		d.setElement(1, 2, 0.0);
 		d.setElement(2, 0, 0.0);
 		d.setElement(2, 1, 0.0);
-		d.setElement(2, 2, k * (1.0 - vxy * vyx) * gxy);
+		d.setElement(2, 2, 2 * k * (1.0 - vxy * vyx) * gxy);
 		return d;
 	}
 	
@@ -105,10 +105,10 @@ public class BemPlaneStress extends BemPlane {
 		s.setElement(1, 1, k * vxy * ex);
 		s.setElement(3, 3, k * vyx * ey);
 		s.setElement(4, 4, k * ey);
-		s.setElement(0, 4, gxy);
-		s.setElement(1, 3, gxy);
-		s.setElement(4, 0, gxy);
-		s.setElement(3, 1, gxy);
+		s.setElement(0, 4, 2 * gxy);
+		s.setElement(1, 3, 2 * gxy);
+		s.setElement(4, 0, 2 * gxy);
+		s.setElement(3, 1, 2 * gxy);
 		return s;
 	}
 	

@@ -31,6 +31,7 @@ import java.util.HashMap;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFEPCMVonMises;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
@@ -125,7 +126,7 @@ public class BemModel extends Model implements java.io.Serializable {
 			node.getDgn().getRepresentation().setPreviousVariables("COEFFICIENTS", nodalMapOfCofficients);
 			node.getDgn().getRepresentation().setPreviousVariables("EQUIVALENTNODALFORCES", nodalEquivalentForces);
 			node.getDgn().getRepresentation().setPreviousVariables(Degeneration.IVAR, internal);
-			node.getDgn().getRepresentation().setPreviousVariables(Degeneration.DIVAR, dualInternal);			
+			node.getDgn().getRepresentation().setPreviousVariables(Degeneration.DIVAR, dualInternal);
 
 		}
 
@@ -345,6 +346,23 @@ public class BemModel extends Model implements java.io.Serializable {
 			}
 			node.getDgn().getRepresentation().setPreviousVariables(variable, vDualInternalVariables);
 		}	
+	}
+	
+	/** @param The vector containing the solution.
+	 *  @param variable The key where to store. */
+	public void addIncrementalStrainSolutionToCM(IVector vINcrementalSolution) {
+		
+		ListIterator<Node> nodes = this.getNodesList().listIterator();		
+		while (nodes.hasNext()) {
+			BemNode node = (BemNode) nodes.next();
+			int iDIV = this.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
+			IVector vNodalVariables = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR);
+			for (int j = 0; j < iDIV; j++) {
+				int tempRow = node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue(j) - 1;
+				double s = vINcrementalSolution.getElement(tempRow);
+				vNodalVariables.addElement(j, s);
+			}
+		}		
 	}
 
 

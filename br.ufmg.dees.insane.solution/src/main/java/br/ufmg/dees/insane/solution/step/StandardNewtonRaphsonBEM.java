@@ -104,9 +104,8 @@ public class StandardNewtonRaphsonBEM extends Observable implements Step, Clonea
 	
 	/** {@inheritDoc} */
 	public IVector getXQ() throws Exception {
-		throw new UnsupportedOperationException("Operation not supported");
-		//dxq = this.solverAdapter.getXP(this.cuu, this.q);
-		//return dxq;		
+		dxq = this.solverAdapter.getXP(this.cuu, this.q);
+		return dxq;		
 	}
 
 	/** {@inheritDoc} */
@@ -120,7 +119,7 @@ public class StandardNewtonRaphsonBEM extends Observable implements Step, Clonea
 		//dx.add(aux2, dxq);
 		//x.add(x, dx);
 		//assembler.setXu(x);
-		assembler.setXu(dxp);
+		assembler.setXu(dxq);
 	}
 
 	/** {@inheritDoc} */
@@ -410,34 +409,14 @@ public class StandardNewtonRaphsonBEM extends Observable implements Step, Clonea
 		dxq.zero();
 		currentIteration = 1;
 		
-		for (int j = 0; j < numMaxIterations; j++) {
-			if (toleranceControl.isControled()) {
-				tolerance = toleranceControl.getTolerance(tolerance, j);
-			}
-			if (equilibriumType == (byte) 1) {
-				this.cuu = assembler.getIncrementalCuu();
-			} else if (equilibriumType == (byte) 2) {
-				this.cuu = assembler.getCuu();
-			} else {
-				this.cuu = assembler.getIncrementalCuu();
-			}
+		for (int j = 0; j < numMaxIterations; j++) {			
 			
-			this.getXP();
-			// this.getXQ();
-			// double lf;
-			// if (currentIteration == 1) {
-			//		lf = is.getPredictor();
-			// } else {
-			//		lf = is.getCorrector();
-			// }
-			// this.assignStepState(lf);
-			this.assignStepState(this.loadFactorTotal);
+			// (* B *)
 			this.f = assembler.getFp();
 			q.sub(r, this.f);
+			
+			// (* C e D*)
 			setConvergence();
-			this.hasChanged();
-			this.setChanged();
-			this.notifyObservers();
 			if (!convResult) {
 				currentIteration++;
 			} else {
@@ -445,6 +424,20 @@ public class StandardNewtonRaphsonBEM extends Observable implements Step, Clonea
 				this.initialX = this.x;
 				return;
 			}
+			
+			// (* E e F *)
+			this.cuu = assembler.getIncrementalCuu();
+			
+			// (* G *)
+			this.getXQ();
+			
+			// (* H *)
+			this.assignStepState(this.loadFactorTotal);				
+			
+			this.hasChanged();
+			this.setChanged();
+			this.notifyObservers();
+
 		}
 	}
 	

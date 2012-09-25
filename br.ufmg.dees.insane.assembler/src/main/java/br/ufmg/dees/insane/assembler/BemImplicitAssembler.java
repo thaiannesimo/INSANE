@@ -412,23 +412,12 @@ public class BemImplicitAssembler implements Assembler {
 	
 	/** {@inheritDoc}. */
 	public void setXu(IVector vXu) {
-		// TODO Auto-generated method stub
-	}
-
-	/** This method erases the accumulated Xu of the last step. */
-	public void zeroXu() {
-		BemNode node;
-		ListIterator<Node> nodes = bemModel.getNodesList().listIterator();
-		while (nodes.hasNext()) {
-			node = (BemNode) nodes.next();
-			node.getDgn().getRepresentation().setConstitutiveVariables("VAR", new IVector(bemModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables()));
-		}
+		bemModel.addIncrementalStrainSolutionToCM(vXu);
 	}
 
 	/** {@inheritDoc}. */
 	public void update() throws Exception {
 		this.bemModel.update();
-		zeroXu();
 	}
 
 	/** {@inheritDoc}. */
@@ -507,7 +496,9 @@ public class BemImplicitAssembler implements Assembler {
 		while (nodes.hasNext()) {
 			BemNode node;
 			node = (BemNode) nodes.next();
-			IVector nodalDEn = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables("VAR");
+			IVector nodalEnn = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR);
+			IVector nodalEn = (IVector) node.getDgn().getRepresentation().getPreviousVariables(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR);
+			IVector nodalDEn = nodalEnn.sub2(nodalEn);
 			vDEn.add(nodalDEn , node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
 		}
 		return vDEn;
@@ -520,9 +511,7 @@ public class BemImplicitAssembler implements Assembler {
 		while (nodes.hasNext()) {
 			BemNode node;
 			node = (BemNode) nodes.next();
-			IVector nodalEn = (IVector) node.getDgn().getRepresentation().getPreviousVariables(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR);
-			IVector nodalDEn = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables("VAR");
-			IVector nodalEnn = nodalEn.add2(nodalDEn);
+			IVector nodalEnn = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR);
 			IVector nodalSnn = (IVector) node.getDgn().mountDualInternalVariableVector(nodalEnn);
 			IVector nodalSn = ((BemAnalysisModel) bemModel.getGlobalAnalysisModel()).reduceToVector((Tensor) node.getDgn().getRepresentation().getPreviousVariables(SLFEPCMVonMises.STRESS_TENSOR));
 			IVector nodalDSn = nodalSnn.sub2(nodalSn);

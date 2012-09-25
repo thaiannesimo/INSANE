@@ -58,6 +58,7 @@ import br.ufmg.dees.insane.model.femModel.shape.BQ8;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.iterativeStrategy.LoadControl;
+import br.ufmg.dees.insane.solution.solverAdapter.FEMSolverAdapter;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphsonBEM;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -102,6 +103,7 @@ public class BEMStaticEquilibriumPath2DPCQ012 extends TestCase {
 		step.setNumMaxIterations(200);
 		step.setTolerance(1e-5);
 		step.setConvType((byte) 1);
+		step.setSolverAdapter(new FEMSolverAdapter());
 		
 		solution.setIterativeStrategy(its);
 		its[0] = new LoadControl();

@@ -232,6 +232,53 @@ public abstract class BemPlane extends BemAnalysisModel {
 
 		return c;
 	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getActiveInternalVariablesTensor(IVector a) {
+		IMatrix tensor = new IMatrix(3, 3);
+		tensor.setElement(0, 0, a.getElement(0));
+		tensor.setElement(0, 1, a.getElement(2));
+		tensor.setElement(1, 1, a.getElement(1));
+		tensor.setElement(1, 0, a.getElement(2));
+		return tensor;
+	}
+	
+	/** {@inheritDoc} */
+	public IVector getActiveInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(3);
+		vec.setElement(0, a.getElement(0, 0));
+		vec.setElement(1, a.getElement(1, 1));
+		vec.setElement(2, a.getElement(0, 1));
+		return vec;
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
+		IMatrix tensor = new IMatrix(3, 3);
+		tensor.setElement(0, 0, a.getElement(0));
+		tensor.setElement(0, 1, a.getElement(2));
+		tensor.setElement(1, 1, a.getElement(1));
+		tensor.setElement(1, 0, a.getElement(2));
+		return tensor;
+	}
+	
+	/** {@inheritDoc} */
+	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
+		IVector vec = new IVector(3);
+		vec.setElement(0, a.getElement(0, 0));
+		vec.setElement(1, a.getElement(1, 1));
+		vec.setElement(2, a.getElement(0, 1));
+		return vec;
+	}
+	
+	/** {@inheritDoc} */
+	public IVector reduceToVector(Tensor tensor) {
+		IVector vector = new IVector(3);
+		vector.setElement(0, tensor.getElement(0, 0));
+		vector.setElement(1, tensor.getElement(1, 1));
+		vector.setElement(2, tensor.getElement(0, 1));
+		return vector;				
+	}
 
 	/** {@inheritDoc}*/
 	public IMatrix getDisplacementGradientAMatrix(HashMap<String, Double> matValues) {
