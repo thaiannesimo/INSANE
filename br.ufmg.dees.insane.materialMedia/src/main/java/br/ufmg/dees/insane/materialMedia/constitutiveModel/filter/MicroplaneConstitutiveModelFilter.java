@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
  * This class represents a Microplane Constitutive Model Filter.
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 24/09/2012, last modified August 2012
+ * @version 25/09/2012, last modified August 2012
  */
 public class MicroplaneConstitutiveModelFilter extends UnifiedConstitutiveModelFilter implements Serializable {
 
@@ -49,8 +49,8 @@ public class MicroplaneConstitutiveModelFilter extends UnifiedConstitutiveModelF
 	/** The Stress Tensor of a microplane. */
 	public static final String STRESS_TENSOR = "STRESS_TENSOR";
 
-	/** The Strain Vector of a microplane. */
-	public static final String STRAINS = "STRAINS";
+	/** The Strain Tensor of a microplane. */
+	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
 
 	/** The Equivalent Strain of a microplane. */
 	private EquivalentStrain equivalentStrain;

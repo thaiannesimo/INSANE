@@ -1749,5 +1749,4 @@ public class Tensor implements Serializable {
 		Tensor iVol = this.volumetricIdentity();
 		return this.sub(iSym, iVol);
 	}
-
 }

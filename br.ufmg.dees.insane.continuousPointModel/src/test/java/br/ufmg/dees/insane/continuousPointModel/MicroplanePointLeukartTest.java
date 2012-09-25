@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * A test of class MicroplanePointLeukartTest.
  * @author Anderson Renato Vobornik Wolenski
  * @since 31/08/2012
- * @version 10/09/2012, last modified September 2012
+ * @version 25/09/2012, last modified September 2012
  */
 public class MicroplanePointLeukartTest extends TestCase {
 

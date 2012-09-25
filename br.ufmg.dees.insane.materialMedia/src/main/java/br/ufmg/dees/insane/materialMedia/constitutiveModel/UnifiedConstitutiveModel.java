@@ -75,7 +75,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This class represents a unified constitutive model.
  * @author Samuel Silva Penna
  * @since 12/05/2010
- * @version 24/09/2012, last modified September 2012
+ * @version 25/09/2012, last modified September 2012
  */
 public class UnifiedConstitutiveModel extends ConstitutiveModel implements Serializable {
 
@@ -113,7 +113,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	 *         system.exit)
 	 */
 	public IMatrix mountC(AnalysisModel am, Material mat) throws Exception {
-		return (am.getDualInternalVariablesOperator(mat.getPs()));
+		return (am.getDualInternalVariablesOperator(mat.getPt()));
 	}
 
 	/**
@@ -128,23 +128,10 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	 *         system.exit)
 	 */
 	public Tensor mountCsTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
+		this.check(cpm);
+		this.check(mat);
 		Tensor secantTensor = this.filter.getSecantTensor(cpm, mat, cv);
 		return secantTensor;
-	}
-	
-	/**
-	 * Mounts the tangent constitutive tensor for the informed internal variable.
-	 * 
-	 * @param cpm The continuous point model of the constitutiveModel owner.
-	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
-	 * @return The tangent constitutive tensor for the informed internal variable.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-	 *         execution when runned by web Service - substitution of
-	 *         system.exit)
-	 */
-	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
-		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 	// End Methods for UnifiedMicroplaneDegeneration
 	
@@ -281,6 +268,12 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		return this.getFilter().getNumberOfVariables();
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public void check(ContinuousPointModel cpm) throws ContinuousPointModelNotValid {
+		throw new UnsupportedOperationException("This is not a valid parameter!");
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {

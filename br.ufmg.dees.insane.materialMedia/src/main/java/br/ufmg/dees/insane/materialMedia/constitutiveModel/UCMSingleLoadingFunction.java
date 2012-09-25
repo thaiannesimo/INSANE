@@ -43,8 +43,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents a unified constitutive model with a single loading function. 
- * @author Samuel Silva Penna  
+ * @author Samuel Silva Penna 
  * @since 12/05/2010
+ * @version 25/09/2012, last modified September 2012
  */
 public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implements Serializable {
 
@@ -146,5 +147,4 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 	public boolean isCombinable(AnalysisModel am) {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
-
 }

@@ -42,14 +42,14 @@ public interface Damagable {
 	
 	/**
 	 * Return an specified secant material properties.
-	 * @param eps equivalente strain.
+	 * @param eps Equivalent Strain.
 	 * @return an secant material properties
 	 */
 	public double getSecantDamage(double eps); 
 
 	/**
 	 * Return an specified tangent material properties.
-	 * @param eps equivalente strain.
+	 * @param eps Equivalent Strain.
 	 * @return an tangent material properties
 	 */
 	public double getTangentDamage(double eps);	

@@ -57,7 +57,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 30/08/2012
- * @version 24/09/2012, last modified September 2012
+ * @version 25/09/2012, last modified September 2012
  */
 public class UnifiedMicroplaneDegeneration extends Degeneration {
 
@@ -234,7 +234,7 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		while (materialPointList.hasNext()) {
 			MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) materialPointList.next();
 			IVector strains = this.getMPInternalVariables(mp.getLabel(), v);
-			mp.setConstitutiveVariables(MicroplaneConstitutiveModelFilter.STRAINS, strains);
+			mp.setConstitutiveVariables(MicroplaneConstitutiveModelFilter.STRAIN_TENSOR, strains);
 			mp.getCm().mountDualInternalVariableVector(strains, mp.getContinuousPointModel(), mp.getMaterial(),
 					mp.getConstitutiveVariablesMap(), mp.getPreviousVariablesMap());
 		}
@@ -340,15 +340,15 @@ public class UnifiedMicroplaneDegeneration extends Degeneration {
 		return false;
 	}
 	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix internalVariableOperatorModifier(IMatrix b) {
-		return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, this.getMaterial().getPt());
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix nonLinearInternalVariableOperatorModifier(IMatrix b) {
-		return this.getRepresentation().getAnalysisModel().modifyNonLinearInternalVariablesOperator(b, this.getMaterial().getPt());
-	}
+//	/** {@inheritDoc} */
+//	@Override
+//	public IMatrix internalVariableOperatorModifier(IMatrix b) {
+//		return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, this.getMaterial().getPt());
+//	}
+//
+//	/** {@inheritDoc} */
+//	@Override
+//	public IMatrix nonLinearInternalVariableOperatorModifier(IMatrix b) {
+//		return this.getRepresentation().getAnalysisModel().modifyNonLinearInternalVariablesOperator(b, this.getMaterial().getPt());
+//	}
 }

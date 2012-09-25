@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * A class representing MicroplanePointModel.
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 24/09/2012, last modified September 2012
+ * @version 25/09/2012, last modified September 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -81,17 +81,20 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	
 	/** 
 	 * Returns the deviatoric projection third order tensor.
-	 * @param normal A vector representing the normal to microplane.
+	 * @param normal A vector representing the normal of one microplane.
 	 * @return The deviatoric projection third order tensor.
 	 */
 	public Tensor getDevInternalVariableOperator(IVector normal) {
 		Tensor dev = new Tensor(3);
 		Tensor n = new Tensor(1);
-		n.setElement(0, 0, normal.getElement(0));
-		n.setElement(1, 0, normal.getElement(1));
-		n.setElement(2, 0, normal.getElement(2));
+		n.setValue(1, normal.getElement(0));
+		n.setValue(2, normal.getElement(1));
+		n.setValue(3, normal.getElement(2));
+//		n.setElement(0, 0, normal.getElement(0));
+//		n.setElement(1, 0, normal.getElement(1));
+//		n.setElement(2, 0, normal.getElement(2));
 		Tensor iDev = dev.deviatoricIdentity();
-		dev = dev.iDOTimno(n, iDev);		
+		dev = dev.iDOTimno(n, iDev);
 		return dev;
 	}
 	
@@ -117,16 +120,16 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	 */
 	public Tensor getVolInternalVariableOperator() {
 		Tensor v = new Tensor(2);
-		v.setElement(0, 0, 1.0 / 3.0);
-		v.setElement(1, 1, 1.0 / 3.0);
-		v.setElement(2, 2, 1.0 / 3.0);
+		v.setValue(1, 1, 1.0 / 3.0);
+		v.setValue(2, 2, 1.0 / 3.0);
+		v.setValue(3, 3, 1.0 / 3.0);
 		return v;
 	}
 	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) { // Verificar implementação!!!!
-		IMatrix s = new IMatrix(3, 3);
+		IMatrix s = new IMatrix(4, 4);
 		s.setElement(0, 0, tensor.getElement(0, 0));
 		s.setElement(0, 1, tensor.getElement(1, 1));
 		s.setElement(0, 2, tensor.getElement(0, 1));
@@ -143,16 +146,20 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	
 	/** {@inheritDoc} */ // Verificar implementação!!!
 	@Override
-	public IMatrix getActiveInternalVariablesTensor(IVector a) {
+	public IMatrix getActiveInternalVariablesTensor(IVector e) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setElement(0, 0, a.getElement(0));
-		tensor.setElement(0, 1, a.getElement(1));
-		tensor.setElement(0, 2, a.getElement(2));
-		tensor.setElement(1, 2, a.getElement(3));
-//		tensor.setElement(1, 2, a.getElement(3));
-//		tensor.setElement(2, 0, a.getElement(3));
-//		tensor.setElement(1, 2, a.getElement(4));
-//		tensor.setElement(2, 1, a.getElement(4));
+		tensor.setElement(0, 0, e.getElement(0) / 3.0);
+		tensor.setElement(1, 1, e.getElement(0) / 3.0);
+		tensor.setElement(2, 2, e.getElement(0) / 3.0);
+
+		tensor.setElement(0, 1, e.getElement(1) / 2.0);
+		tensor.setElement(1, 0, e.getElement(1) / 2.0);
+
+		tensor.setElement(0, 2, e.getElement(2) / 2.0);
+		tensor.setElement(2, 0, e.getElement(2) / 2.0);
+
+		tensor.setElement(1, 2, e.getElement(3) / 2.0);
+		tensor.setElement(2, 1, e.getElement(3) / 2.0);
 		return tensor;
 	}
 	

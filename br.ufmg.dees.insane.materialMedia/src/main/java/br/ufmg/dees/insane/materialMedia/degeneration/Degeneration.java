@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * Class representing Degeneration.
  * @author Roque Pitangueira, Marcos Fonseca, Anderson Renato Vobornik Wolenski
  * @since Aug 2, 2005
- * @version 10/09/2012, last modified September 2012
+ * @version 25/09/2012, last modified September 2012
  */
 public abstract class Degeneration implements Serializable {
 
@@ -248,6 +248,7 @@ public abstract class Degeneration implements Serializable {
 
 	/** 
 	 * Mounts the constitutive matrix.
+	 * 
 	 * @return The constitutive matrix.
 	 * @throws Exception An Exception can be thrown
 	 */
@@ -255,6 +256,7 @@ public abstract class Degeneration implements Serializable {
 
 	/** 
 	 * Mounts the tangent constitutive matrix.
+	 * 
 	 * @return The tangent constitutive matrix.
 	 * @throws Exception An Exception can be thrown
 	 */
@@ -262,6 +264,7 @@ public abstract class Degeneration implements Serializable {
 
 	/** 
 	 * Mounts the secant constitutive matrix.
+	 * 
 	 * @return The secant constitutive matrix.
 	 * @throws Exception An Exception can be thrown
 	 */
@@ -271,6 +274,7 @@ public abstract class Degeneration implements Serializable {
 	
 	/** 
 	 * Mounts the DualInternalVariable Vector.
+	 * 
 	 * @param v The InternalVariable of this Degeneration.
 	 * @return The DualInternalVariable Vector of this Degeneration.
 	 * @throws Exception An Exception can be thrown

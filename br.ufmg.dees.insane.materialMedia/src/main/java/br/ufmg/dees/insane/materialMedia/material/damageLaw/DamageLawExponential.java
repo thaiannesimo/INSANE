@@ -50,8 +50,8 @@ public class DamageLawExponential extends DamageLaw implements Serializable {
 
 	/**
 	 * Return an specified secant material properties.
-	 * @param eps equivalente strain.
-	 * @return an secant material properties
+	 * @param eps Equivalent Strain.
+	 * @return The secant material properties.
 	 */
 	public double getSecantDamage(double eps) {
 		double w = 0.0;
@@ -81,8 +81,8 @@ public class DamageLawExponential extends DamageLaw implements Serializable {
 
 	/**
 	 * Return an specified tangent material properties.
-	 * @param eps equivalente strain.
-	 * @return an tangent material properties
+	 * @param eps Equivalent Strain.
+	 * @return The tangent material properties
 	 */
 	public double getTangentDamage(double eps) {
 		double dw = 0.0;
@@ -154,5 +154,4 @@ public class DamageLawExponential extends DamageLaw implements Serializable {
 	public void setKappa(double kappa) {
 		this.kappa = kappa;
 	}
-
 }

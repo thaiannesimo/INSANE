@@ -84,7 +84,9 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	}
 
 	/**
-	 * @param cpm The analysis model.
+	 * Mounts the secant constitutive tensor for the informed internal variable.
+	 * 
+	 * @param cpm The ContinuousPointModel.
 	 * @param mat The material model.
 	 * @param cv The constitutives variables.
 	 * @return The secant tensor for Continuous Point Model.
