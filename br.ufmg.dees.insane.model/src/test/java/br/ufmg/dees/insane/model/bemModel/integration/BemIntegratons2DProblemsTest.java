@@ -29,6 +29,9 @@ package br.ufmg.dees.insane.model.bemModel.integration;
 import java.util.HashMap;
 
 import junit.framework.TestCase;
+
+import org.junit.Ignore;
+
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
@@ -53,6 +56,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * (** All reference values based on a C++ BEM code. Error +/- 1e-5 **)
  * @author Filipe Emanuel
  * @since July 2012 */
+@Ignore
 public class BemIntegratons2DProblemsTest extends TestCase {
 
 	private BemModel model = new BemModel();
