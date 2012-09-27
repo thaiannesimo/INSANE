@@ -71,11 +71,11 @@ public class BEMTestsAuxiliaryClass {
 
 			String name = model.getLabel();
 
-			if (new File("D:\\", name + ".txt").exists()) {
-				new File("D:\\", name + ".txt").delete();
+			if (new File("D:\\Filipe\\Documents\\RESULTS\\XMLs\\", name + ".txt").exists()) {
+				new File("D:\\Filipe\\Documents\\RESULTS\\XMLs\\", name + ".txt").delete();
 			}
 
-			File file = new File("D:\\", name + ".txt");		
+			File file = new File("D:\\Filipe\\Documents\\RESULTS\\XMLs\\", name + ".txt");		
 			FileWriter fstream;
 			try {
 				fstream = new FileWriter(file);

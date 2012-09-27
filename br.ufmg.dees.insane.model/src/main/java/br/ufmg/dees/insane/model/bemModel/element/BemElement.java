@@ -93,11 +93,28 @@ public class BemElement extends ParametricElement {
 	/** Get the element's shift lambda.
 	 * @return The element's shift lambda. */
 	public double[] getShiftLambda() {
-		double[] lb = new double[0];
+		double[] lb = null;
 		if (this.getElementValues().containsKey(Element.LAMBDA)) {
 			lb = (double []) this.getElementValues(Element.LAMBDA);
 		}
 		return lb;
+	}
+	
+	/** Returns the 'geometric' Cartesian nodal coordinates matrix of this Element.
+	 * @return The 'geometric' Cartesian nodal coordinates matrix. */
+	public IMatrix getGeometricCartesianNodalCoordsMatrix() {
+		IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getDominion());
+		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+		int position = 0;
+		while (nds.hasNext()) {
+			Node node = nds.next();
+			for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
+				//cN.setElement((position), i, node.getCoords()[i]);
+				cN.setElement((position), i, node.getNodeValues(BemNode.GEOMETRIC_COORDS).getDoublePointValue(i));
+			}
+			position++;
+		}
+		return (cN);
 	}
 
 	/** Evaluate the minimum distance between this element and the given node. 

@@ -68,7 +68,7 @@ public abstract class BemRegularIntegrator {
 		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
 		Shape shape = e.getShape();
 		double[] lb = e.getShiftLambda();
-		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
+		IMatrix geometricCartesianNodalCoordsMatrix = e.getGeometricCartesianNodalCoordsMatrix();
 		HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
 
 		for (int i = 0; i < gaussPoints.size(); i++) {
@@ -76,10 +76,10 @@ public abstract class BemRegularIntegrator {
 			double[] gaussPoint = gaussPoints.get(i);
 			double gaussWeight = gaussWeights.get(i);
 
-			IVector shapeFunction = shape.getShapeFunction(gaussPoint, cartesianNodalCoordsMatrix, lb);
-			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(gaussPoint, cartesianNodalCoordsMatrix, lb);
-			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-			IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+			IVector fieldShapeFunction = shape.getShapeFunction(gaussPoint, geometricCartesianNodalCoordsMatrix, lb);
+			IMatrix geometricDerivedShapeFunction = shape.getDerivedShapeFunction(gaussPoint, geometricCartesianNodalCoordsMatrix);
+			double jac = analysisModel.getJacobianTransformation(geometricDerivedShapeFunction, geometricCartesianNodalCoordsMatrix);
+			IVector vNormal = analysisModel.getNormal(geometricDerivedShapeFunction, geometricCartesianNodalCoordsMatrix);
 
 			IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(gaussPoint).toDoubleArray());
 
@@ -92,7 +92,7 @@ public abstract class BemRegularIntegrator {
 				IMatrix kernel = fs.getKernel(kernelkey, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
 				kernel.scale(jac * gaussWeight);
 
-				integrationType(typekey, coefficients, analysisModel, kernel, shapeFunction, vNormal, cartesianGaussPoint);
+				integrationType(typekey, coefficients, analysisModel, kernel, fieldShapeFunction, vNormal, cartesianGaussPoint);
 
 			}
 		}

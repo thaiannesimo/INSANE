@@ -39,6 +39,26 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class BL3Discontinuous extends NCSUnidimensional implements Serializable  {
 	
 	private static final long serialVersionUID = 1L;
+	
+	/** {@inheritDoc} */
+	public IVector getShapeFunction(double[] g, IMatrix cN)	{
+		
+		double[] lb = new double[2];
+		lb[0] = 1.0;
+		lb[1] = 1.0;
+
+		return getShapeFunction(g, cN, lb);
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN)	{
+		
+		double[] lb = new double[2];
+		lb[0] = 1.0;
+		lb[1] = 1.0;
+
+		return getDerivedShapeFunction(g, cN, lb);
+	}
 
 	/** {@inheritDoc} */
 	public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb)	{

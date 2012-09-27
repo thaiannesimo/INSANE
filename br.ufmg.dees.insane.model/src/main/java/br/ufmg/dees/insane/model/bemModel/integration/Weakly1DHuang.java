@@ -119,7 +119,7 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 			}
 			break;
 
-		case 1:        	
+		case 1:      	
 			// (* Second Node Singular. *)
 			for (int k = 0; k < iIntegrationOrder; k++) {
 

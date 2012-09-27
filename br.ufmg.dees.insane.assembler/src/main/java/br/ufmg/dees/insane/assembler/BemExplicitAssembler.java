@@ -75,18 +75,6 @@ public class BemExplicitAssembler implements Assembler {
 	 * for the boundary nodes. */
 	private IMatrix mCup;
 
-	/** Represents the matrix Cuu in the smaller equation: CuuXu + CupXp = Np + Ep, derived from the state
-	 * variable boundary integral equation. Holds the coefficients relatives to
-	 * the UNKNOWN state variable and dual variable at the boundary of the model
-	 * for the domain (internal) nodes. */
-	private IMatrix mCpu;
-
-	/** Represents the matrix Cup in the smaller equation: CpuXu + CppXp = Nu + Eu, derived from the state
-	 * variable boundary integral equation. Holds the coefficients relatives to
-	 * the KNOWN state variable and dual variable at the boundary of the model
-	 * for the domain (internal) nodes. */
-	private IMatrix mCpp;
-
 	/** Holds the equations numbers of vXu. */
 	private IVector vXuEquations;
 
@@ -216,22 +204,14 @@ public class BemExplicitAssembler implements Assembler {
 
 	/** {@inheritDoc}. */
 	public IMatrix getCpu() {
-		return mCpu;
+		return new IMatrix(getSizeOfXu(), getSizeOfXu());
 	}
-	/** {@inheritDoc}. */
-	public void setCpu(IMatrix mCpu) {
-		this.mCpu = mCpu;
-	}
-
+	
 	/** {@inheritDoc}. */
 	public IMatrix getCpp() {
-		return mCpp;
+		return new IMatrix(getSizeOfXu(), getSizeOfXp());
 	}
-	/** {@inheritDoc}. */
-	public void setCpp(IMatrix mCpp) {
-		this.mCpp = mCpp;
-	}
-
+	
 	/** {@inheritDoc}. */
 	public IVector getNp() {
 		return new IVector(getSizeOfXu());
@@ -239,6 +219,16 @@ public class BemExplicitAssembler implements Assembler {
 
 	/** {@inheritDoc} */
 	public IVector getEp() {
+		return new IVector(getSizeOfXu());
+	}
+	
+	/** {@inheritDoc}. */
+	public IVector getEu() {
+		return new IVector(getSizeOfXu());
+	}
+	
+	/** {@inheritDoc}. */
+	public IVector getNu() {
 		return new IVector(getSizeOfXu());
 	}
 
@@ -266,6 +256,16 @@ public class BemExplicitAssembler implements Assembler {
 	/** {@inheritDoc} */
 	public void setvXuEquations(IVector vXuEquations) {
 		this.vXuEquations = vXuEquations;
+	}
+	
+	/** {@inheritDoc}. */
+	public void setCpu(IMatrix mCpu) {
+		// TODO Auto-generated method stub
+	}
+	
+	/** {@inheritDoc}. */
+	public void setCpp(IMatrix mCpp) {
+		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
@@ -337,18 +337,6 @@ public class BemExplicitAssembler implements Assembler {
 	/** {@inheritDoc}. */
 	public void setNu(IVector ru) {
 		// TODO Auto-generated method stub		
-	}
-
-	/** {@inheritDoc}. */
-	public IVector getNu() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc}. */
-	public IVector getEu() {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 	/** {@inheritDoc}. */

@@ -411,9 +411,9 @@ public abstract class ProblemDriver implements Serializable {
 			pd.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
 			return pd;
 		}
-		if (s.equals("SelfRegularBem")) {
+		if (s.equals("BemProblemDriver")) {
 			BemProblemDriver pd = new BemProblemDriver();
-			pd.setFormulation("SelfRegularBem");
+			pd.setFormulation("BemProblemDriver");
 			return pd;
 		}
 		

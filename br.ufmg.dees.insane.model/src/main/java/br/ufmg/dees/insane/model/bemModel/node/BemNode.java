@@ -42,6 +42,9 @@ public class BemNode extends Node {
 
 	private static final long serialVersionUID = 1L;	
 	private Degeneration dgn;
+	
+	public static final String GEOMETRIC_COORDS = "GEOMETRIC_COORDS";
+	
 	private boolean internal = false;
 
 	/** Constructs a BemNode settings its point and initializing the map.
