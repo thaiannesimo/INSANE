@@ -98,7 +98,7 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 		}
 
 		cv.put(ContactConstitutiveModel.ELASTIC_MODULUS, elasticModulus);
-		cv.put(ContactConstitutiveModel.SLIP_REFERENCE,slipRef);
+		cv.put(ContactConstitutiveModel.SLIP_REFERENCE, slipRef);
 
 	};
 			
@@ -111,7 +111,7 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 		this.unLoadLaw(cv, previous, mat);
 		IMatrix cs = this.mountCs(contact, mat, cv);
 		IVector stress = cs.mul(e);
-		
+
 		IVector slipRef = (IVector) cv.get(ContactConstitutiveModel.SLIP_REFERENCE);
 		IVector stressRef = (IVector) cv.get(ContactConstitutiveModel.STRESS_REFERENCE);
 
@@ -119,7 +119,7 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 			if (slipRef.getElement(i) > e.getElement(i)) {
 				double delta = Math.abs(slipRef.getElement(i)) - Math.abs(e.getElement(i));
 				double aux = stressRef.getElement(i) - Math.abs(delta * cs.getElement(i, i));
-				
+
 				if (aux < 0.0) {
 					aux = 0.0;
 				}
@@ -183,7 +183,7 @@ public class ContactConstitutiveModel extends ConstitutiveModel {
 
 		ContactAnalysisModel contact = (ContactAnalysisModel) am;
 		IVector elasticModulus = (IVector) cv.get(ContactConstitutiveModel.ELASTIC_MODULUS);
-		IMatrix k = new IMatrix(elasticModulus.getSize(),elasticModulus.getSize());
+		IMatrix k = new IMatrix(elasticModulus.getSize(), elasticModulus.getSize());
 		for (int i = 0; i < elasticModulus.getSize(); i++) {
 			k.setElement(i, i, elasticModulus.getElement(i));
 		}
