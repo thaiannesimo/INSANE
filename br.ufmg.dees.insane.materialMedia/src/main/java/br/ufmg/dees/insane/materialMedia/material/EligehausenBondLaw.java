@@ -41,6 +41,12 @@ public class EligehausenBondLaw implements BondLaw, Serializable {
 	private static final long serialVersionUID = 1L;
 
 	
+	private double ciclo = 1;
+
+	private double sh = 0;
+
+	private double th = 0;
+	
 	private double s1 = 0.001;
 	
 	private double s2 = 0.003;

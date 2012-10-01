@@ -109,6 +109,21 @@ public class BondMaterial extends Material implements Serializable {
 		ps.setElement(2, 2, this.getLawZ().getSecantModulus(e.getElement(2, 2)));
 		return ps;
 	}
+	
+	/** {@inheritDoc} */
+	public IVector getPs(IVector e) {
+		IVector ps = new IVector(e.getSize());
+		ps.setElement(0, this.getLawX().getSecantModulus(e.getElement(0)));
+		
+		if (ps.getSize() > 1) {
+			ps.setElement(1, this.getLawY().getSecantModulus(e.getElement(1)));
+		}
+		if (ps.getSize() > 2) {
+			ps.setElement(2, this.getLawZ().getSecantModulus(e.getElement(2)));
+		}
+
+		return ps;
+	}
 
 	/**
 	 * @return the lawX
