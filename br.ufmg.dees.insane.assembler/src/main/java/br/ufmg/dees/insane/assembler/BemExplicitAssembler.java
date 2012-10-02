@@ -108,6 +108,15 @@ public class BemExplicitAssembler implements Assembler {
 
 	/** Indicates if the equation system is singular or not.*/
 	private boolean isSingular = false;
+	
+	/** Temporary. For timing test purposes.*/
+	private boolean print = false;
+	private long startTime;
+	private long endTime;
+	private float seconds;
+	private long startTimeCP;
+	private long endTimeCP;
+	private float secondsCP;
 
 	/**For the diagonal terms evaluation. It is defined and set in init() method.*/
 	private DiagonalTerms diagonalTerms;
@@ -115,6 +124,11 @@ public class BemExplicitAssembler implements Assembler {
 	/** {@inheritDoc} */
 	public void setSingular(boolean a) {
 		isSingular = a;
+	}
+	
+	/** {@inheritDoc} */
+	public void setPrint(boolean a) {
+		print = a;
 	}
 
 	/** @return The diagonalTerms attribute.*/	
@@ -183,7 +197,7 @@ public class BemExplicitAssembler implements Assembler {
 	public void setiSizeEqInternalDoF(int iSizeEqInternalDoF) {
 		this.iSizeEqInternalDoF = iSizeEqInternalDoF;
 	}
-	
+
 	/** {@inheritDoc}. */
 	public IMatrix getCuu() {
 		return mCuu;
@@ -206,12 +220,12 @@ public class BemExplicitAssembler implements Assembler {
 	public IMatrix getCpu() {
 		return new IMatrix(getSizeOfXu(), getSizeOfXu());
 	}
-	
+
 	/** {@inheritDoc}. */
 	public IMatrix getCpp() {
 		return new IMatrix(getSizeOfXu(), getSizeOfXp());
 	}
-	
+
 	/** {@inheritDoc}. */
 	public IVector getNp() {
 		return new IVector(getSizeOfXu());
@@ -221,12 +235,12 @@ public class BemExplicitAssembler implements Assembler {
 	public IVector getEp() {
 		return new IVector(getSizeOfXu());
 	}
-	
+
 	/** {@inheritDoc}. */
 	public IVector getEu() {
 		return new IVector(getSizeOfXu());
 	}
-	
+
 	/** {@inheritDoc}. */
 	public IVector getNu() {
 		return new IVector(getSizeOfXu());
@@ -257,12 +271,12 @@ public class BemExplicitAssembler implements Assembler {
 	public void setvXuEquations(IVector vXuEquations) {
 		this.vXuEquations = vXuEquations;
 	}
-	
+
 	/** {@inheritDoc}. */
 	public void setCpu(IMatrix mCpu) {
 		// TODO Auto-generated method stub
 	}
-	
+
 	/** {@inheritDoc}. */
 	public void setCpp(IMatrix mCpp) {
 		// TODO Auto-generated method stub
@@ -333,7 +347,7 @@ public class BemExplicitAssembler implements Assembler {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/** {@inheritDoc}. */
 	public void setNu(IVector ru) {
 		// TODO Auto-generated method stub		
@@ -353,10 +367,7 @@ public class BemExplicitAssembler implements Assembler {
 	 * @return A vector with the displacements at internal nodes.*/
 	public IVector evaluateInternalDisplacements() {
 
-		//long startTime;
-		//long endTime;
-		//float seconds;		
-		//startTime = System.currentTimeMillis();
+		startTime = System.currentTimeMillis();
 
 		int iDoF = bemModel.getGlobalAnalysisModel().getDOFLabels().getSize();
 		int nNodes = bemModel.getNumberOfInternalNodes();
@@ -369,10 +380,7 @@ public class BemExplicitAssembler implements Assembler {
 
 			if (ccp.isInternal()) {
 
-				//long startTimeCP;
-				//long endTimeCP;
-				//float secondsCP;			
-				//startTimeCP = System.currentTimeMillis();			
+				startTimeCP = System.currentTimeMillis();
 
 				IVector localVector = evaluateInternalDisplacementsForGivenNode(ccp);
 				for (int j = 0; j < iDoF; j++) {
@@ -380,17 +388,17 @@ public class BemExplicitAssembler implements Assembler {
 					double ds = localVector.getElement(j);
 					globalVector.setElement(tempRow, ds);		
 				}
-
-				//endTimeCP = System.currentTimeMillis();
-				//secondsCP = (endTimeCP - startTimeCP) / 1000F;			
-				//System.out.print("CP: " + ccp.getLabel() + " [" + Float.toString(secondsCP) + " seconds]\n");
+				
+				endTimeCP = System.currentTimeMillis();
+				secondsCP = (endTimeCP - startTimeCP) / 1000F;			
+				if (print) { System.out.print("CP: " + ccp.getLabel() + " [" + Float.toString(secondsCP) + " seconds]\n"); }
 			}
 
 		}
 
-		//endTime = System.currentTimeMillis();
-		//seconds = (endTime - startTime) / 1000F;		
-		//System.out.println("Internal displacements evaluated in " + Float.toString(seconds) + " seconds.\n");
+		endTime = System.currentTimeMillis();
+		seconds = (endTime - startTime) / 1000F;		
+		if (print) { System.out.println("Internal displacements evaluated in " + Float.toString(seconds) + " seconds.\n"); }
 
 		return globalVector;
 
@@ -405,7 +413,7 @@ public class BemExplicitAssembler implements Assembler {
 
 		IVector vInternalDisplacements = new IVector(iDoF);
 
-		BemNode nearestBoundaryNode = getNearestBoundaryNode(ccp);
+		BemNode nearestBoundaryNode = bemModel.getNearestBoundaryNode(ccp);
 
 		//----------------------------------------------------------------------------------
 		// CLASSIC AND SELF-REG FORMULATION TERMS
@@ -481,11 +489,7 @@ public class BemExplicitAssembler implements Assembler {
 	 * @return A vector with the requested variable evaluated.*/
 	public IVector evaluateSecondBIE() {
 
-		//long startTime;
-		//long endTime;
-		//float seconds;		
-		//startTime = System.currentTimeMillis();
-		//System.out.println();
+		if (print) { startTime = System.currentTimeMillis(); }
 
 		int iDIV = bemModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
 		int nNodes = bemModel.getNumberOfNodes();		
@@ -496,10 +500,7 @@ public class BemExplicitAssembler implements Assembler {
 
 			BemNode ccp = (BemNode) nodeslist.next();
 
-			//long startTimeCP;
-			//long endTimeCP;
-			//float secondsCP;			
-			//startTimeCP = System.currentTimeMillis();
+			if (print) { startTimeCP = System.currentTimeMillis(); }
 
 			IVector localVector = evaluateSecondBIEForGivenNode(ccp);
 			for (int j = 0; j < iDIV; j++) {
@@ -508,15 +509,15 @@ public class BemExplicitAssembler implements Assembler {
 				globalVector.setElement(tempRow, ds);		
 			}
 
-			//endTimeCP = System.currentTimeMillis();
-			//secondsCP = (endTimeCP - startTimeCP) / 1000F;			
-			//System.out.print("CP: " + ccp.getLabel() + " [" + Float.toString(secondsCP) + " seconds]\n");
+			endTimeCP = System.currentTimeMillis();
+			secondsCP = (endTimeCP - startTimeCP) / 1000F;			
+			if (print) { System.out.print("CP: " + ccp.getLabel() + " [" + Float.toString(secondsCP) + " seconds]\n"); }
 
 		}
 
-		//endTime = System.currentTimeMillis();
-		//seconds = (endTime - startTime) / 1000F;
-		//System.out.println("SecondBIE evaluated in " + Float.toString(seconds) + " seconds.\n");
+		endTime = System.currentTimeMillis();
+		seconds = (endTime - startTime) / 1000F;
+		if (print) { System.out.println("SecondBIE evaluated in " + Float.toString(seconds) + " seconds.\n"); }
 
 		return globalVector;
 
@@ -535,8 +536,8 @@ public class BemExplicitAssembler implements Assembler {
 
 		IVector nodalValue = new IVector(nSBVar);
 
-		BemNode nearestBoundaryNode = getNearestBoundaryNode(ccp);
-		ArrayList<BemElement> nbnElements = getBoundaryNodeElements(nearestBoundaryNode);
+		BemNode nearestBoundaryNode = bemModel.getNearestBoundaryNode(ccp);
+		ArrayList<BemElement> nbnElements = bemModel.getNodeBoundaryElements(nearestBoundaryNode);
 
 		HashMap<String, IVector> boundaryNormal = new HashMap<String, IVector>();
 		IVector vNormal = new IVector(nDoF);
@@ -557,7 +558,7 @@ public class BemExplicitAssembler implements Assembler {
 		boundaryNormal.put("AVERAGE", vNormal);
 		dGrad.scale(1.0 / nbnElements.size());
 		nodalDisplacementGradient.put("AVERAGE", dGrad);
-		
+
 		IMatrix mT = am.getDisplacementGradientTStressMatrix(ccp.getDgn().getMaterial().getMaterialValues());
 
 		// --------------------------------------------------
@@ -717,10 +718,7 @@ public class BemExplicitAssembler implements Assembler {
 	 * @return A vector with the requested variable evaluated.*/
 	public IVector evaluateSecondBIEviaLocalRecovery() {
 
-		//long startTime;
-		//long endTime;
-		//float seconds;		
-		//startTime = System.currentTimeMillis();
+		startTime = System.currentTimeMillis();
 
 		int iDIV = bemModel.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
 		int nNodes = bemModel.getNumberOfNodes();		
@@ -731,10 +729,7 @@ public class BemExplicitAssembler implements Assembler {
 
 			BemNode ccp = (BemNode) nodeslist.next();
 
-			//long startTimeCP;
-			//long endTimeCP;
-			//float secondsCP;			
-			//startTimeCP = System.currentTimeMillis();
+			startTimeCP = System.currentTimeMillis();
 
 			IVector localVector = new IVector(iDIV);
 
@@ -746,15 +741,15 @@ public class BemExplicitAssembler implements Assembler {
 				globalVector.setElement(tempRow, ds);		
 			}
 
-			//endTimeCP = System.currentTimeMillis();
-			//secondsCP = (endTimeCP - startTimeCP) / 1000F;			
-			//System.out.print("CP: " + ccp.getLabel() + " [" + Float.toString(secondsCP) + " seconds]\n");
+			endTimeCP = System.currentTimeMillis();
+			secondsCP = (endTimeCP - startTimeCP) / 1000F;
+			if (print) { System.out.print("CP: " + ccp.getLabel() + " [" + Float.toString(secondsCP) + " seconds]\n"); }
 		}
 
 
-		//endTime = System.currentTimeMillis();
-		//seconds = (endTime - startTime) / 1000F;
-		//System.out.println(variable + " evaluated in " + Float.toString(seconds) + " seconds.\n");
+		endTime = System.currentTimeMillis();
+		seconds = (endTime - startTime) / 1000F;
+		if (print) { System.out.println("SecondBIE evaluated in " + Float.toString(seconds) + " seconds.\n"); }
 
 		return globalVector;
 
@@ -773,8 +768,8 @@ public class BemExplicitAssembler implements Assembler {
 
 		IVector nodalValue = new IVector(nSBVar);
 
-		BemNode nearestBoundaryNode = getNearestBoundaryNode(ccp);
-		ArrayList<BemElement> nbnElements = getBoundaryNodeElements(nearestBoundaryNode);
+		BemNode nearestBoundaryNode = bemModel.getNearestBoundaryNode(ccp);
+		ArrayList<BemElement> nbnElements = bemModel.getNodeBoundaryElements(nearestBoundaryNode);
 
 		HashMap<String, IVector> boundaryNormal = new HashMap<String, IVector>();
 		IVector vNormal = new IVector(nDoF);
@@ -1205,11 +1200,7 @@ public class BemExplicitAssembler implements Assembler {
 	 * */	
 	public void assembleMatrices() {
 
-		//long startTime;
-		//long endTime;
-		//float seconds;
-		//startTime = System.currentTimeMillis();
-		//System.out.println();
+		if (print) { startTime = System.currentTimeMillis(); }
 
 		ListIterator<Node> nodeslist = bemModel.getNodesList().listIterator();
 		while (nodeslist.hasNext()) {
@@ -1219,23 +1210,20 @@ public class BemExplicitAssembler implements Assembler {
 
 			if (!ccp.isInternal()) {
 
-				//long startTimeCP;
-				//long endTimeCP;
-				//float secondsCP;
-				//startTimeCP = System.currentTimeMillis();
+				startTimeCP = System.currentTimeMillis();
 
 				assembleMatricesForGivenNode(ccp);
 
-				//endTimeCP = System.currentTimeMillis();
-				//secondsCP = (endTimeCP - startTimeCP) / 1000F;			
-				//System.out.println("CP: " + ccp.getLabel() + " [" + Float.toString(secondsCP) + " seconds]");
+				endTimeCP = System.currentTimeMillis();
+				secondsCP = (endTimeCP - startTimeCP) / 1000F;			
+				if (print) { System.out.println("CP: " + ccp.getLabel() + " [" + Float.toString(secondsCP) + " seconds]"); }
 
 			}
 		}
 
-		//endTime = System.currentTimeMillis();
-		//seconds = (endTime - startTime) / 1000F;
-		//System.out.println("Assembled in " + Float.toString(seconds) + " seconds.\n");
+		endTime = System.currentTimeMillis();
+		seconds = (endTime - startTime) / 1000F;
+		if (print) { System.out.println("Assembled in " + Float.toString(seconds) + " seconds.\n"); }
 
 	}
 
@@ -1253,7 +1241,7 @@ public class BemExplicitAssembler implements Assembler {
 		ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
 
 		// (* 'nbnElements' = a list with all the boundary elements which share nbn. *)
-		ArrayList<BemElement> nbnElements = this.getBoundaryNodeElements(ccp);
+		ArrayList<BemElement> nbnElements = bemModel.getNodeBoundaryElements(ccp);
 
 		// (* Allocating first integral equation Cij free-term coefficients. *).				
 		diagonalTerms.contributionForBoundaryDiagonalClassicalFreeTerm(mCuu, mCup, ccp, nbnElements);
@@ -1437,54 +1425,11 @@ public class BemExplicitAssembler implements Assembler {
 
 	}
 
-	/** @param n A Node
-	 * @return The nearest boundary node (self-regular BIEs)  */
-	private BemNode getNearestBoundaryNode(BemNode n) {
-		if (!n.isInternal()) {
-			return n;
-		} else {
-			BemNode nearestBoundaryNode = null;
-			boolean firstcheck = false; 
-			double distance = 0.0;
-			ListIterator<Node> nodeslist = bemModel.getNodesList().listIterator();
-			while (nodeslist.hasNext()) {
-				BemNode tempNode = (BemNode) nodeslist.next();
-				if (!tempNode.isInternal()) {
-					double tempDistance = n.getPoint().distance(tempNode.getPoint());			
-					if (distance > tempDistance || !firstcheck) {
-						nearestBoundaryNode = tempNode;
-						distance = tempDistance;
-						firstcheck = true;
-					}
-				}
-			}		
-			return nearestBoundaryNode;
-		}
-	}
-
-	/** @param boundaryNode A BemNode
-	 * @return The boundary node's boundary elements  */
-	public ArrayList<BemElement> getBoundaryNodeElements(BemNode boundaryNode) {
-
-		ArrayList<BemElement> bes = new ArrayList<BemElement>();
-		ListIterator<Element> elementslist = bemModel.getElementsList().listIterator();
-		while (elementslist.hasNext()) {
-			BemElement element = (BemElement) elementslist.next();
-			if (!element.isInternal()) {
-				if (element.containNode(boundaryNode)) {
-					bes.add(element);
-				}
-			}
-		}
-		return bes;
-
-	}
-	
 	/** {@inheritDoc}. */
 	public void update() throws Exception {		
 		this.bemModel.update();
 	}
-	
+
 	/** {@inheritDoc} */
 	public void initEquations() {
 		// TODO Auto-generated method stub

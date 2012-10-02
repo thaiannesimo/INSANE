@@ -36,9 +36,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Rodrigo Peixoto, Filipe Emanuel
  * @since November 2011
  */
-public class BL3Discontinuous extends NCSUnidimensional implements Serializable  {
+public class BL3D extends NCSUnidimensional implements Serializable  {
 	
 	private static final long serialVersionUID = 1L;
+	
+	/** {@inheritDoc} */
+	public String getType() {
+		return "BL3D";
+	}
 	
 	/** {@inheritDoc} */
 	public IVector getShapeFunction(double[] g, IMatrix cN)	{
@@ -114,23 +119,18 @@ public class BL3Discontinuous extends NCSUnidimensional implements Serializable 
 	}
 	
 	/** {@inheritDoc} */
-	public String getType() {
-		return "L3Discontinuous";
-	}
-
-	/** {@inheritDoc} */
 	public NaturalCoordsShape getLineShape() {
-		return new BL3Discontinuous();
+		return new BL3D();
 	}
 
 	/** {@inheritDoc} */
 	public NaturalCoordsShape getAreaShape() {
-		return new BL3Discontinuous();
+		return new BL3D();
 	}
 
 	/** {@inheritDoc} */
 	public NaturalCoordsShape getVolumeShape() {
-		return new BL3Discontinuous();
+		return new BL3D();
 	}
 
 	/** {@inheritDoc} */

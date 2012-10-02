@@ -2722,7 +2722,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								v.getFacesID().add(label);
 								vList.add(v);
 							}
-							//createFace(vList, label, solid);
+							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemElement.BQ8")) {
 							solid.setValue("Shape", "BQ8");
 
@@ -2741,7 +2741,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 							vList.add(verticesMap.get(incidence.get(3)));
 							vList.add(verticesMap.get(incidence.get(7)));
 
-							//createFace(vList, label, solid);
+							createFace(vList, label, solid);
 							
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.L2")) {
 							solid.setValue("Shape", "L2");

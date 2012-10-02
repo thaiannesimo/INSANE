@@ -34,22 +34,33 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.bemModel.integration.BemSingularIntegrator;
+import br.ufmg.dees.insane.model.bemModel.integration.Strongly1DGuiggianiCasalini;
+import br.ufmg.dees.insane.model.bemModel.integration.Strongly2D3DGaoDavies;
+import br.ufmg.dees.insane.model.bemModel.integration.Strongly2DGuiggianiGigante;
+import br.ufmg.dees.insane.model.bemModel.integration.Weakly1DHuang;
+import br.ufmg.dees.insane.model.bemModel.integration.Weakly2D3DLachatWatson;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.BH20;
+import br.ufmg.dees.insane.model.femModel.shape.BH8;
 import br.ufmg.dees.insane.model.femModel.shape.BL3;
-import br.ufmg.dees.insane.model.femModel.shape.BL3Discontinuous;
+import br.ufmg.dees.insane.model.femModel.shape.BL3D;
+import br.ufmg.dees.insane.model.femModel.shape.BQ4;
 import br.ufmg.dees.insane.model.femModel.shape.BQ8;
 import br.ufmg.dees.insane.model.femModel.shape.L2;
-import br.ufmg.dees.insane.model.femModel.shape.Q4;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.femModel.shape.SubElementable;
+import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
 /** A class representing a BEM elements (Domain or boundary).
  * @author Filipe Emanuel
@@ -90,6 +101,123 @@ public class BemElement extends ParametricElement {
 
 	// --------------------------------------------------------------------
 
+
+	/** {@inheritDoc} */
+	public void init() {
+
+		Shape shape = this.getShape();
+		int sizes = 0;
+
+		int dominion = this.getAnalysisModel().getDominion();
+
+		// Yet to see a nice place to put this initialization!!		
+		BemSingularIntegrator w1D = new Weakly1DHuang();
+		BemSingularIntegrator w2D3D = new Weakly2D3DLachatWatson();
+		BemSingularIntegrator s1D = new Strongly1DGuiggianiCasalini();
+		BemSingularIntegrator s2D = new Strongly2DGuiggianiGigante();
+		BemSingularIntegrator s2D3D = new Strongly2D3DGaoDavies();
+		if (!this.isInternal()) {
+			sizes = this.getAnalysisModel().getNumberOfDOF(1);				
+			if (shape instanceof L2 || shape instanceof BL3 || shape instanceof BL3D) {
+				this.setIntWeaklySingular(w1D);
+				this.setIntStronglySingular(s1D);
+			} else if (shape instanceof BQ4 || shape instanceof BQ8 || shape instanceof T3) {
+				this.setIntWeaklySingular(w2D3D);
+				this.setIntStronglySingular(s2D);
+			} else {
+				throw new UnsupportedOperationException("Could not instantiate integration technique!");
+			}
+		} else {
+			sizes = this.getAnalysisModel().getNumberOfDualInternalVariables();
+			if (shape instanceof BQ4 || shape instanceof BQ8) {
+				this.setIntWeaklySingular(w2D3D);
+				this.setIntStronglySingular(s2D3D);
+			} else if (shape instanceof BH8 || shape instanceof BH20) {
+				this.setIntWeaklySingular(w2D3D);
+				this.setIntStronglySingular(s2D3D);
+			} else {
+				throw new UnsupportedOperationException("Could not instantiate integration technique!");
+			}
+		}
+
+		//---------------------------------------------------------------------
+
+		// initiating the two ELEMENTNODE needed keys for BEM analysis technique.
+		for (int n = 0; n < this.getIncidence().size(); n++) {
+			ElementNode elmnode = this.getIncidence().get(n);
+			DoublePointValues dualVar = new DoublePointValues();
+			IntPointValues  equations = new IntPointValues();
+
+			for (int k = 0; k < sizes; k++) {
+				dualVar.addPointValue(0.0);
+				equations.addPointValue(0);					
+			}
+			elmnode.getElementNodeValues().put(ElementNode.EQUATIONS, equations);
+			elmnode.getElementNodeValues().put(ElementNode.DUAL_VARIABLE, dualVar);			
+
+		}
+
+		for (int n = 0; n < this.getIncidence().size(); n++) {
+
+			BemNode node = (BemNode) this.getIncidence().get(n).getNode();
+
+			this.addDegeneration(node.getDgn());
+
+			DoublePointValues dpv = new DoublePointValues();
+			double[] coords = node.getCoords();
+			for (int i = 0; i < dominion; i++) {
+				dpv.addPointValue(coords[i]);
+			}
+
+			node.setNodeValues(BemNode.GEOMETRIC_COORDS, dpv);
+
+		}			
+
+		if (this.getElementValues().containsKey(Element.LAMBDA)) {
+
+			IMatrix cartesianNodalCoordsMatrix = this.getCartesianNodalCoordsMatrix();
+
+			// Still specific for L3Discontinuous.
+
+			double[] lb = this.getShiftLambda();
+
+			double[] firstNaturalCoords = new double[1];
+			firstNaturalCoords[0] = -lb[0];
+
+			IVector firstShapeFunction = shape.getShapeFunction(firstNaturalCoords, cartesianNodalCoordsMatrix);
+
+			IVector firstNewCoord = new IVector(dominion);
+
+			for (int j = 0; j < cartesianNodalCoordsMatrix.getNumCol(); j++) {
+				for (int i = 0; i < firstShapeFunction.getSize(); i++) {
+					firstNewCoord.addElement(j, firstShapeFunction.getElement(i) * cartesianNodalCoordsMatrix.getElement(i, j));
+				}
+			}
+
+			this.getIncidence().get(0).getNode().getPoint().setX(firstNewCoord.getElement(0));
+			this.getIncidence().get(0).getNode().getPoint().setY(firstNewCoord.getElement(1));				
+
+			double[] secondNaturalCoords = new double[1];
+			secondNaturalCoords[0] = lb[1];
+
+			IVector secondShapeFunction = shape.getShapeFunction(secondNaturalCoords, cartesianNodalCoordsMatrix);
+
+			IVector secondNewCoord = new IVector(dominion);
+
+			for (int i = 0; i < secondShapeFunction.getSize(); i++) {
+				for (int j = 0; j < cartesianNodalCoordsMatrix.getNumCol(); j++) {
+					secondNewCoord.addElement(j, secondShapeFunction.getElement(i) * cartesianNodalCoordsMatrix.getElement(i, j));
+				}
+			}
+
+			this.getIncidence().get(1).getNode().getPoint().setX(secondNewCoord.getElement(0));
+			this.getIncidence().get(1).getNode().getPoint().setY(secondNewCoord.getElement(1));				
+
+		}
+
+	}
+
+
 	/** Get the element's shift lambda.
 	 * @return The element's shift lambda. */
 	public double[] getShiftLambda() {
@@ -99,7 +227,7 @@ public class BemElement extends ParametricElement {
 		}
 		return lb;
 	}
-	
+
 	/** Returns the 'geometric' Cartesian nodal coordinates matrix of this Element.
 	 * @return The 'geometric' Cartesian nodal coordinates matrix. */
 	public IMatrix getGeometricCartesianNodalCoordsMatrix() {
@@ -209,7 +337,7 @@ public class BemElement extends ParametricElement {
 					double dBija = mBija.getElement(i, iDoF * alpha + j);
 					double duja = this.getIncidence().get(alpha).getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j);
 					dGrad.addElement(i, dBija * duja);	
-					
+
 				}
 			}
 		}
@@ -307,14 +435,14 @@ public class BemElement extends ParametricElement {
 			vLength.setElement(0, distance);
 			return vLength;
 
-		} else if (this.getShape() instanceof BL3 || this.getShape() instanceof BL3Discontinuous) {
+		} else if (this.getShape() instanceof BL3 || this.getShape() instanceof BL3D) {
 
 			IVector vLength = new IVector(1);
 			double distance = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint()) + getIncidence().get(2).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
 			vLength.setElement(0, distance);
 			return vLength;
 
-		} else if (this.getShape() instanceof Q4) {
+		} else if (this.getShape() instanceof BQ4) {
 
 			double distance1 = 0;
 			double distance2 = 0;
@@ -322,7 +450,7 @@ public class BemElement extends ParametricElement {
 			IVector vLength = new IVector(2);
 
 			distance1 = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
-			distance1 = getIncidence().get(3).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
+			distance2 = getIncidence().get(3).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
 
 			if (distance1 > distance2) {
 				vLength.setElement(0, distance1);
@@ -331,12 +459,40 @@ public class BemElement extends ParametricElement {
 			}
 
 			distance1 = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(3).getNode().getPoint());
-			distance1 = getIncidence().get(1).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
+			distance2 = getIncidence().get(1).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
 
 			if (distance1 > distance2) {
 				vLength.setElement(1, distance1);
 			} else {
 				vLength.setElement(1, distance2);
+			}
+
+			return vLength;
+
+		} else if (this.getShape() instanceof T3) {
+
+			double distance1 = 0;
+			double distance2 = 0;
+			double distance3 = 0;
+
+			IVector vLength = new IVector(2);
+
+			distance1 = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
+			distance2 = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
+			distance3 = getIncidence().get(1).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
+
+			if (distance1 > distance2) {
+				if (distance1 > distance3) {
+					vLength.setElement(0, distance1);
+				} else {
+					vLength.setElement(0, distance3);
+				}
+			} else {
+				if (distance2 > distance3) {
+					vLength.setElement(0, distance2);
+				} else {
+					vLength.setElement(0, distance3);
+				}
 			}
 
 			return vLength;
@@ -349,7 +505,7 @@ public class BemElement extends ParametricElement {
 			IVector vLength = new IVector(2);
 
 			distance1 = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(4).getNode().getPoint()) + getIncidence().get(4).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
-			distance1 = getIncidence().get(3).getNode().getPoint().distance(getIncidence().get(6).getNode().getPoint()) + getIncidence().get(6).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
+			distance2 = getIncidence().get(3).getNode().getPoint().distance(getIncidence().get(6).getNode().getPoint()) + getIncidence().get(6).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
 
 			if (distance1 > distance2) {
 				vLength.setElement(0, distance1);
@@ -358,7 +514,7 @@ public class BemElement extends ParametricElement {
 			}
 
 			distance1 = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(7).getNode().getPoint()) + getIncidence().get(7).getNode().getPoint().distance(getIncidence().get(3).getNode().getPoint());
-			distance1 = getIncidence().get(1).getNode().getPoint().distance(getIncidence().get(5).getNode().getPoint()) + getIncidence().get(5).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
+			distance2 = getIncidence().get(1).getNode().getPoint().distance(getIncidence().get(5).getNode().getPoint()) + getIncidence().get(5).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint());
 
 			if (distance1 > distance2) {
 				vLength.setElement(1, distance1);

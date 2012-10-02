@@ -1067,7 +1067,7 @@ public class BemImplicitAssembler implements Assembler {
 
 
 			// (* 'nbn' = the nearest boundary node from 'ccp'. If 'ccp' is a boundary node, 'nbn' = 'ccp'. *)
-			BemNode nbn = getNearestBoundaryNode(ccp);			
+			BemNode nbn = bemModel.getNearestBoundaryNode(ccp);			
 			ArrayList<Integer> nbnEquations = nbn.getNodeValues(Node.EQUATIONS).getIntPointValue();
 
 			BemAnalysisModel am = (BemAnalysisModel) bemModel.getGlobalAnalysisModel();
@@ -1075,7 +1075,7 @@ public class BemImplicitAssembler implements Assembler {
 			int ccpDIV = am.getNumberOfDualInternalVariables();			
 
 			// (* 'nbnElements' = a list with all the boundary elements which share nbn. *)
-			ArrayList<BemElement> nbnElements = getBoundaryNodeElements(nbn);
+			ArrayList<BemElement> nbnElements = bemModel.getNodeBoundaryElements(nbn);
 
 			diagonalTerms.contributionForBoundaryDiagonalClassicalFreeTermImplicit(mAdisp, mBdisp, ccp, nbnElements);
 
@@ -1454,49 +1454,6 @@ public class BemImplicitAssembler implements Assembler {
 		setiSizeEqBoundaryDoF(nunEqBoundaryDoF);
 		setiSizeEqInternalDoF(nunEqInternalDoF);
 		setiSizeExpEqBoundaryElementNodesDoF(nunExpEqBoundaryElementNodesDoF);
-
-	}
-
-	/** @param n A Node
-	 * @return The nearest boundary node (self-regular BIEs)  */
-	private BemNode getNearestBoundaryNode(BemNode n) {
-		if (!n.isInternal()) {
-			return n;
-		} else {
-			BemNode nearestBoundaryNode = null;
-			boolean firstcheck = false; 
-			double distance = 0.0;
-			ListIterator<Node> nodeslist = bemModel.getNodesList().listIterator();
-			while (nodeslist.hasNext()) {
-				BemNode tempNode = (BemNode) nodeslist.next();
-				if (!tempNode.isInternal()) {
-					double tempDistance = n.getPoint().distance(tempNode.getPoint());			
-					if (distance > tempDistance || !firstcheck) {
-						nearestBoundaryNode = tempNode;
-						distance = tempDistance;
-						firstcheck = true;
-					}
-				}
-			}		
-			return nearestBoundaryNode;
-		}
-	}
-
-	/** @param boundaryNode A BemNode
-	 * @return The boundary node's boundary elements  */
-	public ArrayList<BemElement> getBoundaryNodeElements(BemNode boundaryNode) {
-
-		ArrayList<BemElement> bes = new ArrayList<BemElement>();
-		ListIterator<Element> elementslist = bemModel.getElementsList().listIterator();
-		while (elementslist.hasNext()) {
-			BemElement element = (BemElement) elementslist.next();
-			if (!element.isInternal()) {
-				if (element.containNode(boundaryNode)) {
-					bes.add(element);
-				}
-			}
-		}
-		return bes;
 
 	}
 

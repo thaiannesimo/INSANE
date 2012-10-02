@@ -357,8 +357,8 @@ public abstract class Shape {
 		if (s.equals(ContactQ4.class.getSimpleName())) {
 			return new ContactQ4();
 		}
-		if (s.equals(BL3Discontinuous.class.getSimpleName())) {
-			return new BL3Discontinuous();
+		if (s.equals(BL3D.class.getSimpleName())) {
+			return new BL3D();
 		}
 		if (s.equals(L4.class.getSimpleName())) {
 			return new L4();

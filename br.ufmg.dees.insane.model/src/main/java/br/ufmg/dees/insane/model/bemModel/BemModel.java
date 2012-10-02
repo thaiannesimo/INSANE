@@ -39,29 +39,13 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriterionBeer;
-import br.ufmg.dees.insane.model.bemModel.integration.BemSingularIntegrator;
-import br.ufmg.dees.insane.model.bemModel.integration.Strongly1DGuiggianiCasalini;
-import br.ufmg.dees.insane.model.bemModel.integration.Strongly2D3DGaoDavies;
-import br.ufmg.dees.insane.model.bemModel.integration.Strongly2DGuiggianiGigante;
-import br.ufmg.dees.insane.model.bemModel.integration.Weakly1DHuang;
-import br.ufmg.dees.insane.model.bemModel.integration.Weakly2D3DLachatWatson;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.femModel.shape.BH20;
-import br.ufmg.dees.insane.model.femModel.shape.BH8;
-import br.ufmg.dees.insane.model.femModel.shape.BL3;
-import br.ufmg.dees.insane.model.femModel.shape.BL3Discontinuous;
-import br.ufmg.dees.insane.model.femModel.shape.BQ4;
-import br.ufmg.dees.insane.model.femModel.shape.BQ8;
-import br.ufmg.dees.insane.model.femModel.shape.L2;
-import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** A class representing a BEM model.
@@ -97,10 +81,13 @@ public class BemModel extends Model implements java.io.Serializable {
 			dgn.setMaterial(this.getMaterialsList().get(0));
 			Representation rep = new Representation(this.getConstitutiveModelsList().get(0), am);
 			rep.init();
+			rep.setCartesianCoords(node.getPoint());
 			rep.getCm().init(rep.getPreviousVariables(), rep.getConstitutiveVariables(), am, mat);
 			dgn.setRepresentation(rep);
 
 			node.setDgn(dgn);
+
+			this.add(dgn);
 
 			// ----------------------------------------
 
@@ -132,111 +119,7 @@ public class BemModel extends Model implements java.io.Serializable {
 
 		ListIterator<Element> elemList = this.getElementsList().listIterator();
 		while (elemList.hasNext()) {
-
-			BemElement element = (BemElement) elemList.next();
-			Shape shape = element.getShape();
-			int sizes = 0;
-
-			int dominion = element.getAnalysisModel().getDominion();
-
-			// Yet to see a nice place to put this initialization!!		
-			BemSingularIntegrator w1D = new Weakly1DHuang();
-			BemSingularIntegrator w2D3D = new Weakly2D3DLachatWatson();
-			BemSingularIntegrator s1D = new Strongly1DGuiggianiCasalini();
-			BemSingularIntegrator s2D = new Strongly2DGuiggianiGigante();
-			BemSingularIntegrator s2D3D = new Strongly2D3DGaoDavies();
-			if (!element.isInternal()) {
-				sizes = element.getAnalysisModel().getNumberOfDOF(1);				
-				if (shape instanceof L2 || shape instanceof BL3 || shape instanceof BL3Discontinuous) {
-					element.setIntWeaklySingular(w1D);
-					element.setIntStronglySingular(s1D);
-				} else if (shape instanceof BQ4 || shape instanceof BQ8) {
-					element.setIntWeaklySingular(w2D3D);
-					element.setIntStronglySingular(s2D);
-				} else {
-					throw new UnsupportedOperationException("Could not instantiate integration technique!");
-				}
-			} else {
-				sizes = element.getAnalysisModel().getNumberOfDualInternalVariables();
-				if (shape instanceof BQ4 || shape instanceof BQ8) {
-					element.setIntWeaklySingular(w2D3D);
-					element.setIntStronglySingular(s2D3D);
-				} else if (shape instanceof BH8 || shape instanceof BH20) {
-					element.setIntWeaklySingular(w2D3D);
-					element.setIntStronglySingular(s2D3D);
-				} else {
-					throw new UnsupportedOperationException("Could not instantiate integration technique!");
-				}
-			}
-
-			//---------------------------------------------------------------------
-
-			// initiating the two ELEMENTNODE needed keys for BEM analysis technique.
-			for (int n = 0; n < element.getIncidence().size(); n++) {
-				ElementNode elmnode = element.getIncidence().get(n);
-				DoublePointValues dualVar = new DoublePointValues();
-				IntPointValues  equations = new IntPointValues();
-
-				for (int k = 0; k < sizes; k++) {
-					dualVar.addPointValue(0.0);
-					equations.addPointValue(0);					
-				}
-				elmnode.getElementNodeValues().put(ElementNode.EQUATIONS, equations);
-				elmnode.getElementNodeValues().put(ElementNode.DUAL_VARIABLE, dualVar);			
-
-			}
-
-			for (int n = 0; n < element.getIncidence().size(); n++) {
-				Node node = element.getIncidence().get(n).getNode();
-				DoublePointValues dpv = new DoublePointValues();
-				double[] coords = node.getCoords();
-				for (int i = 0; i < dominion; i++) {
-					dpv.addPointValue(coords[i]);
-				}
-				node.setNodeValues(BemNode.GEOMETRIC_COORDS, dpv);
-			}			
-
-			if (element.getElementValues().containsKey(Element.LAMBDA)) {
-
-				IMatrix cartesianNodalCoordsMatrix = element.getCartesianNodalCoordsMatrix();
-
-				// Still specific for L3Discontinuous.
-
-				double[] lb = element.getShiftLambda();
-
-				double[] firstNaturalCoords = new double[1];
-				firstNaturalCoords[0] = -lb[0];
-
-				IVector firstShapeFunction = shape.getShapeFunction(firstNaturalCoords, cartesianNodalCoordsMatrix);
-
-				IVector firstNewCoord = new IVector(dominion);
-
-				for (int j = 0; j < cartesianNodalCoordsMatrix.getNumCol(); j++) {
-					for (int i = 0; i < firstShapeFunction.getSize(); i++) {
-						firstNewCoord.addElement(j, firstShapeFunction.getElement(i) * cartesianNodalCoordsMatrix.getElement(i, j));
-					}
-				}
-
-				element.getIncidence().get(0).getNode().getPoint().setX(firstNewCoord.getElement(0));
-				element.getIncidence().get(0).getNode().getPoint().setY(firstNewCoord.getElement(1));				
-
-				double[] secondNaturalCoords = new double[1];
-				secondNaturalCoords[0] = lb[1];
-
-				IVector secondShapeFunction = shape.getShapeFunction(secondNaturalCoords, cartesianNodalCoordsMatrix);
-
-				IVector secondNewCoord = new IVector(dominion);
-
-				for (int i = 0; i < secondShapeFunction.getSize(); i++) {
-					for (int j = 0; j < cartesianNodalCoordsMatrix.getNumCol(); j++) {
-						secondNewCoord.addElement(j, secondShapeFunction.getElement(j) * cartesianNodalCoordsMatrix.getElement(i, j));
-					}
-				}
-
-				element.getIncidence().get(1).getNode().getPoint().setX(secondNewCoord.getElement(0));
-				element.getIncidence().get(1).getNode().getPoint().setY(secondNewCoord.getElement(1));				
-
-			}
+			elemList.next().init();
 		}
 
 		// Yet to see a nice place to put this initialization!!
@@ -337,6 +220,65 @@ public class BemModel extends Model implements java.io.Serializable {
 		return size;		
 	}
 
+	/** @param n A Node
+	 * @return The nearest boundary node (self-regular BIEs)  */
+	public BemNode getNearestBoundaryNode(BemNode n) {
+		if (!n.isInternal()) {
+			return n;
+		} else {
+			BemNode nearestBoundaryNode = null;
+			boolean firstcheck = false; 
+			double distance = 0.0;
+			ListIterator<Node> nodeslist = this.getNodesList().listIterator();
+			while (nodeslist.hasNext()) {
+				BemNode tempNode = (BemNode) nodeslist.next();
+				if (!tempNode.isInternal()) {
+					double tempDistance = n.getPoint().distance(tempNode.getPoint());			
+					if (distance > tempDistance || !firstcheck) {
+						nearestBoundaryNode = tempNode;
+						distance = tempDistance;
+						firstcheck = true;
+					}
+				}
+			}		
+			return nearestBoundaryNode;
+		}
+	}
+
+	/** @param node A BemNode
+	 * @return The boundary node's boundary elements  */
+	public ArrayList<BemElement> getNodeBoundaryElements(BemNode node) {
+
+		ArrayList<BemElement> bes = new ArrayList<BemElement>();
+		ListIterator<Element> elementslist = this.getElementsList().listIterator();
+		while (elementslist.hasNext()) {
+			BemElement element = (BemElement) elementslist.next();
+			if (!element.isInternal()) {
+				if (element.containNode(node)) {
+					bes.add(element);
+				}
+			}
+		}
+		return bes;
+
+	}
+
+	/** @param node A BemNode
+	 * @return The node's boundary or domain elements  */
+	public ArrayList<BemElement> getNodeElements(BemNode node) {
+
+		ArrayList<BemElement> bes = new ArrayList<BemElement>();
+		ListIterator<Element> elementslist = this.getElementsList().listIterator();
+		while (elementslist.hasNext()) {
+			BemElement element = (BemElement) elementslist.next();
+			if (element.containNode(node)) {
+				bes.add(element);
+			}
+		}
+		return bes;
+
+	}
+
 	/** Sets the boundary solution results on the respective nodes. It's stored on:
 		 - the calculated displacements values, in the correspondent NODE'S map with the key "STATE VARIABLE".
 		 - the calculated tractions values, in the correspondent ELEMENTNODE'S map with the key "DUAL VARIABLE".
@@ -401,8 +343,7 @@ public class BemModel extends Model implements java.io.Serializable {
 		}	
 	}
 
-	/** @param The vector containing the solution.
-	 *  @param variable The key where to store. */
+	/** @param vINcrementalSolution The vector containing the solution. */
 	public void addIncrementalStrainSolutionToCM(IVector vINcrementalSolution) {
 
 		ListIterator<Node> nodes = this.getNodesList().listIterator();		
