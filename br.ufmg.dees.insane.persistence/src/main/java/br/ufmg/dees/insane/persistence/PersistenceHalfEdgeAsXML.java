@@ -166,22 +166,22 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 		// ns= main namespace: needed when finding getFirstChildWithName;
 		String ns = root.getNamespace().getNamespaceURI();
-		
+
 		// Read "<Model ...>"
 		OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 		fillModelFromFile(root, ns);
-		
+
 		// Read "<Solution ...>"
 		fillSolutionFromFile(root, ns);
-		
+
 		// Read "<ProblemDriver ...>"
 		OMElement problemDriverElement = modelElement.getFirstChildWithName(new QName(ns, "ProblemDriver"));
 		fillProblemDriverFromFile(problemDriverElement, ns);
-		
+
 		// Read "<GlobalAnalysisModel ...>"
 		OMElement globalAnlModelElement = modelElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel"));
 		fillGlobalAnalysisModelFromFile(globalAnlModelElement, ns);
-		
+
 		if (!heModel.getId().equals("BemModel")) {
 			// Read "<NodesList ...>"
 			OMElement nodesListElement = modelElement.getFirstChildWithName(new QName(ns, "NodeList"));
@@ -191,19 +191,19 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 			OMElement bemNodesListElement = modelElement.getFirstChildWithName(new QName(ns, "BemNodeList"));
 			fillBemNodesListFromFile(bemNodesListElement, ns);
 		}
-	
+
 		// Read "<MaterialList ...>"
 		OMElement matListElement = modelElement.getFirstChildWithName(new QName(ns, "MaterialList"));
 		fillMaterialsListFromFile(matListElement, ns);
-		
+
 		// Read "<DegenerationList ...>"
 		OMElement degenerationListElement = modelElement.getFirstChildWithName(new QName(ns, "DegenerationList"));
 		fillDegenerationsListFromFile(degenerationListElement, ns);
-		
+
 		// Read "<ElementList ...>"
 		OMElement elementListElement = modelElement.getFirstChildWithName(new QName(ns, "ElementList"));
 		fillElementsListFromFile(elementListElement, ns);
-		
+
 		fillLoadingsFromFile(root, ns);
 	}
 
@@ -557,6 +557,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 	/**
 	 * This method fill the problem driver.
+	 * 
 	 * @param xmlElement tag.
 	 * @param ns namespace.
 	 * @throws Exception The exception.
@@ -578,6 +579,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 	/**
 	 * This method fill the global analysis model.
+	 * 
 	 * @throws Exception The exception.
 	 * @param xmlElement tag.
 	 * @param ns namespace.
@@ -599,6 +601,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 	/**
 	 * This method fill the nodes list.
+	 * 
 	 * @throws Exception The exception.
 	 * @param nodeListElement tag.
 	 * @param ns namespace.
@@ -607,7 +610,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 	public void fillNodesListFromFile(OMElement nodeListElement, String ns) throws Exception {
 		Vertex vertex;
 		IPoint3d coord;
-		
+
 		ProblemDriver prbDriver = ProblemDriver.createInstance((String) this.heModel.getValue("ProblemDriver"));
 
 		try {
@@ -1659,6 +1662,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 	/**
 	 * This method fill the cross sections list.
+	 * 
 	 * @param degenerationListElement tag.
 	 * @param ns namespace.
 	 * @throws Exception The exception.
@@ -1750,7 +1754,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 								} // end of Read "<Area ...>"
-								
+
 							} // end of Read each "<DegenerationPoint ...>"
 						} // end of while (DegenerationPointListIter.hasNext())
 
@@ -1888,6 +1892,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 	/**
 	 * This method fill the cross sections list.
+	 * 
 	 * @throws Exception The exception.
 	 * @param root root tag
 	 * @param ns namespace.
@@ -2006,10 +2011,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								vList.add(v);
 							}
 							createFace(vList, label, solid);
-						} else if (elementNode
-								.getAttributeValue(new QName(null, "class"))
-								.trim()
-								.equals("ParametricElement.Quadrilateral.ContactQ4")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.ContactQ4")) {
 							solid.setValue("Shape", "ContactQ4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
@@ -2018,10 +2020,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								vList.add(v);
 							}
 							createFace(vList, label, solid);
-						} else if (elementNode
-								.getAttributeValue(new QName(null, "class"))
-								.trim()
-								.equals("ParametricElement.Quadrilateral.ContactQ8")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.ContactQ8")) {
 							solid.setValue("Shape", "ContactQ8");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
@@ -2581,14 +2580,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								vList.add(v);
 							}
 							createFace(vList, label, solid);
-						} else if (elementNode
-								.getAttributeValue(new QName(null, "class"))
-								.trim()
-								.equals("ParametricElement.Bar.ContactL2")
-								|| elementNode
-										.getAttributeValue(
-												new QName(null, "class"))
-										.trim().equals("ContactL2")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.ContactL2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ContactL2")) {
 							solid.setValue("Shape", "ContactL2");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
@@ -2597,14 +2589,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								vList.add(v);
 							}
 							createFace(vList, label, solid);
-						} else if (elementNode
-								.getAttributeValue(new QName(null, "class"))
-								.trim()
-								.equals("ParametricElement.Bar.ContactL3")
-								|| elementNode
-										.getAttributeValue(
-												new QName(null, "class"))
-										.trim().equals("ContactL3")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.ContactL3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ContactL3")) {
 							solid.setValue("Shape", "ContactL3");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
@@ -2613,14 +2598,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 								vList.add(v);
 							}
 							createFace(vList, label, solid);
-						} else if (elementNode
-								.getAttributeValue(new QName(null, "class"))
-								.trim()
-								.equals("ParametricElement.Bar.ContactL4")
-								|| elementNode
-										.getAttributeValue(
-												new QName(null, "class"))
-										.trim().equals("ContactL4")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.ContactL4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ContactL4")) {
 							solid.setValue("Shape", "ContactL4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							for (int i = 0; i < incidence.size(); i++) {
@@ -2703,6 +2681,10 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemElement.BL3")) {
 							solid.setValue("Shape", "L3type2");
+
+							verticesMap.get(incidence.get(0)).getFacesID().add(label);
+							verticesMap.get(incidence.get(2)).getFacesID().add(label);
+							verticesMap.get(incidence.get(1)).getFacesID().add(label);
 							
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(0)));
@@ -2713,7 +2695,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 							vList.add(verticesMap.get(incidence.get(2)));
 							vList.add(verticesMap.get(incidence.get(1)));
 							createFace(vList, label, solid);
-							
+
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemElement.BQ4")) {
 							solid.setValue("Shape", "BQ4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
@@ -2742,7 +2724,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 							vList.add(verticesMap.get(incidence.get(7)));
 
 							createFace(vList, label, solid);
-							
+
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.L2")) {
 							solid.setValue("Shape", "L2");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
@@ -2754,6 +2736,10 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 							createFace(vList, label, solid);
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BL3")) {
 							solid.setValue("Shape", "L3type2");
+
+							verticesMap.get(incidence.get(0)).getFacesID().add(label);
+							verticesMap.get(incidence.get(2)).getFacesID().add(label);
+							verticesMap.get(incidence.get(1)).getFacesID().add(label);
 							
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
 							vList.add(verticesMap.get(incidence.get(0)));
@@ -2764,7 +2750,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 							vList.add(verticesMap.get(incidence.get(2)));
 							vList.add(verticesMap.get(incidence.get(1)));
 							createFace(vList, label, solid);
-							
+
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BQ4")) {
 							solid.setValue("Shape", "BQ4");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();
@@ -2793,10 +2779,10 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 							vList.add(verticesMap.get(incidence.get(7)));
 
 							createFace(vList, label, solid);
-							
+
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BH8")) {
 							solid.setValue("Shape", "BH8");
-							
+
 							for (int i = 0; i < incidence.size(); i++) {
 								Vertex v = verticesMap.get(incidence.get(i));
 								v.getFacesID().add(label);
@@ -3057,6 +3043,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 											for (int i = 0; i < cont; i++) {
 												String key = intDualVar.getPointValue(i);
 												double token = Double.parseDouble(stk.nextToken());
+												
 												if (v.getValues().containsKey(key)) {
 													double value = (Double) v.getValue(key) + token;
 													v.setValue(key, value);
@@ -3677,6 +3664,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 	/**
 	 * Return the specified ScalarFunction.
+	 * 
 	 * @param scalarFunctions the of scalar functions
 	 * @param label the label of the specific scalar function.
 	 * @return ScalarFunction
@@ -3798,6 +3786,7 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 	 * in the planar subdivision. Edges list of the face are filled, as well as
 	 * the half-Edges list and Loops list. At last the face is added in the
 	 * model.
+	 * 
 	 * @param vertices The List of vertices of this face.
 	 * @param faceId The identification of this face.
 	 * @param planarSubdivision heds.
@@ -3868,7 +3857,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 	/**
 	 * Returns the vertex.
-	 * @param solid The heds. 
+	 * 
+	 * @param solid The heds.
 	 * @param id The vertex identification.
 	 * @return the specified vertex
 	 */
