@@ -29,21 +29,18 @@ package br.ufmg.dees.insane.model.bemModel.integration;
 import java.util.HashMap;
 
 import junit.framework.TestCase;
-
-import org.junit.Ignore;
-
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemSolid;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin3D;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.shape.BH8;
 import br.ufmg.dees.insane.model.femModel.shape.BQ4;
 import br.ufmg.dees.insane.model.femModel.shape.BQ8;
@@ -55,7 +52,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * (** All reference values based on a C++ BEM code. Error +/- 1e-5 **) 
  * @author Filipe Emanuel
  * @since July 2012 */
-@Ignore
 public class BemIntegratons3DProblemsTest extends TestCase {
 
 	private BemModel model = new BemModel();
@@ -101,34 +97,19 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 		e1.setShape(new BQ4());
 		e2.setShape(new BQ8());		
 		c1.setShape(new BH8());
-		
-		BemSingularIntegrator w2D = new Weakly2D3DLachatWatson();
-		BemSingularIntegrator s2D = new Strongly2DGuiggianiGigante();
-		
-		BemSingularIntegrator w3D = new Weakly2D3DLachatWatson();
-		BemSingularIntegrator s3D = new Strongly2D3DGaoDavies();
 
+		BemProblemDriver problemDriver = new BemProblemDriver();
+		
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			model.getElementsList().get(i).setAnalysisModel(am);
-			model.getElementsList().get(i).setConstitutiveModel(cm);			
-			
-			if (!((BemElement) model.getElementsList().get(i)).isInternal()) {				
-				((BemElement) model.getElementsList().get(i)).setIntWeaklySingular(w2D);
-				((BemElement) model.getElementsList().get(i)).setIntStronglySingular(s2D);			
-				}			
-			if (((BemElement) model.getElementsList().get(i)).isInternal()) {				
-				((BemElement) model.getElementsList().get(i)).setIntWeaklySingular(w3D);
-				((BemElement) model.getElementsList().get(i)).setIntStronglySingular(s3D);					
-			}
-			
+			model.getElementsList().get(i).setProblemDriver(problemDriver);			
 		}
-
-		for (int i = 0; i < model.getNodesList().size(); i++) {		
-			PrescribedDegeneration dgn = new PrescribedDegeneration();
-			dgn.setThickness(1.0);
-			dgn.setMaterial(mat);
-			((BemNode) model.getNodesList().get(i)).setDgn(dgn);
-		}
+				
+		model.setProblemDriver(problemDriver);
+		model.setGlobalAnalysisModel(am);
+		model.add(cm);
+		model.add(mat);
+		model.init();
 
 	}
 

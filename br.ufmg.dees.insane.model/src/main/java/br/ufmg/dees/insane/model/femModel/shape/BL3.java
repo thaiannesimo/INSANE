@@ -26,20 +26,17 @@
 package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/** A class representing a shape function for the SEL3 element.
+/** A class representing a shape function for L3 discontinuous elements. When lambda = 1.0 behave as continuous. 
  * OBS. Nodes numbered differently from L3.
- * @author Filipe Emanuel, Roque Pitangueira
+ * @author Rodrigo Peixoto, Filipe Emanuel 
  * @since June 2011 */
-public class BL3 extends NCSUnidimensional implements Serializable  {
+public class BL3 extends L3 implements Serializable  {
 	
 	private static final long serialVersionUID = 1L;
-	
-	private L3 l3 = new L3();
 	
 	/** {@inheritDoc} */
 	public String getType() {
@@ -49,63 +46,80 @@ public class BL3 extends NCSUnidimensional implements Serializable  {
 	/** {@inheritDoc} */
 	public IVector getShapeFunction(double[] g, IMatrix cN)	{
 		
-		IVector temp = l3.getShapeFunction(g, cN);
+		double[] lb = new double[2];
+		lb[0] = 1.0;
+		lb[1] = 1.0;
+
+		return getShapeFunction(g, cN, lb);
 		
-		IVector n = new IVector(3);
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN)	{
+		
+		double[] lb = new double[2];
+		lb[0] = 1.0;
+		lb[1] = 1.0;
 
-		n.setElement(0, temp.getElement(0));
-		n.setElement(1, temp.getElement(2));
-		n.setElement(2, temp.getElement(1));
-
-		return (n);
+		return getDerivedShapeFunction(g, cN, lb);
+		
 	}
 
 	/** {@inheritDoc} */
-	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
+	public IVector getShapeFunction(double[] g, IMatrix cN, double[] lb)	{
 		
-		IMatrix temp = l3.getDerivedShapeFunction(g, cN);
+		double xi = g[0];
+		
+		double lamb1 = lb[0];
+		double lamb2 = lb[1];
+		
+		IVector n = new IVector(3);
+
+		double n0 = ((1 / (lamb1 * (lamb1 + lamb2))) * (xi) * (xi - lamb2));
+		double n1 = ((1 / (lamb2 * (lamb1 + lamb2))) * (xi) * (xi + lamb1));
+		double n2 = ((1 / (lamb1 * lamb2)) * (xi + lamb1) * (lamb2 - xi));
+
+		n.setElement(0, n0);
+		n.setElement(1, n1);
+		n.setElement(2, n2);
+
+		return (n);
+		
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN, double[] lb) {
+		
+		double xi = g[0];
+		
+		double lamb1 = lb[0];
+		double lamb2 = lb[1];
 		
 		IMatrix dl = new IMatrix(1, 3);
 
-		dl.setElement(0, 0, temp.getElement(0, 0));
-		dl.setElement(0, 1, temp.getElement(0, 2));
-		dl.setElement(0, 2, temp.getElement(0, 1));
+		double dl0 = ((1 / (lamb1 * (lamb1 + lamb2))) * (2 * xi - lamb2));
+		double dl1 = ((1 / (lamb2 * (lamb1 + lamb2))) * (2 * xi + lamb1));
+		double dl2 = ((1 / (lamb1 * lamb2)) * (lamb2 - lamb1 - 2 * xi));
+
+		dl.setElement(0, 0, dl0);
+		dl.setElement(0, 1, dl1);
+		dl.setElement(0, 2, dl2);
 
 		return (dl);
+		
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix getNaturalNodalCoords() {
 		
-		IMatrix temp = l3.getNaturalNodalCoords();
-		
 		IMatrix natCoords = new IMatrix(1, 3);
-
-		natCoords.setElement(0, 0, temp.getElement(0, 0));
-		natCoords.setElement(0, 1, temp.getElement(0, 2));
-		natCoords.setElement(0, 2, temp.getElement(0, 1));
+		
+		natCoords.setElement(0, 0, -1);
+		natCoords.setElement(0, 1, 1);
+		natCoords.setElement(0, 2, 0);
 
 		return natCoords;
-	}
-
-	/** {@inheritDoc} */
-	public int getIntegrationOrder() {
-		return l3.getIntegrationOrder();
-	}
-
-	/** {@inheritDoc} */
-	public int[] getDerivedIntegrationOrder() {
-		return l3.getDerivedIntegrationOrder();
-	}
-
-	/** {@inheritDoc} */
-	public int getNumberOfNodes() {
-		return l3.getNumberOfNodes();
-	}
-	
-	/** {@inheritDoc} */
-	public int getNumberOfNaturalCoords() {
-		return l3.getNumberOfNaturalCoords();
+		
 	}
 	
 	/** {@inheritDoc} */
@@ -121,26 +135,6 @@ public class BL3 extends NCSUnidimensional implements Serializable  {
 	/** {@inheritDoc} */
 	public NaturalCoordsShape getVolumeShape() {
 		return new BL3();
-	}
-
-	/** {@inheritDoc} */
-	public Shape getSubElementShape() {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-	
-	/** {@inheritDoc} */
-	public ArrayList<ArrayList<Integer>> getSubElementsNodesNumbers(int n) {
-		throw new UnsupportedOperationException("Operation not supported");			
-	}
-	
-	/** {@inheritDoc} */
-	public Shape getBoundaryShape() {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
-	
-	/** {@inheritDoc} */
-	public ArrayList<ArrayList<Integer>> getBoundariesNodesNumbers() {
-		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
 }

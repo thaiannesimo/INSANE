@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.femModel.shape.L2;
+import br.ufmg.dees.insane.model.femModel.shape.BL2;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -65,7 +65,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 public class BEM2DPotentialLinearElementsTest extends TestCase {
 
 	private BemModel model = new BemModel();
-	private BemExplicitAssembler eAssembler = new BemExplicitAssembler();
+	private BemExplicit eAssembler = new BemExplicit();
 	private FundamentalSolution fs = new Potential2D();
 	private AnalysisModel am = new BemHeatTransfer2D();
 	
@@ -101,7 +101,7 @@ public class BEM2DPotentialLinearElementsTest extends TestCase {
 		
 		BemProblemDriver problemDriver = new BemProblemDriver();		
 
-		Shape shapeL2 = new L2();
+		Shape shapeL2 = new BL2();
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
 

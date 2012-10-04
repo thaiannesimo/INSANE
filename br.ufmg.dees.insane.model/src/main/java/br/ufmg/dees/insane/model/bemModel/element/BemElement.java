@@ -47,11 +47,11 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.BH20;
 import br.ufmg.dees.insane.model.femModel.shape.BH8;
+import br.ufmg.dees.insane.model.femModel.shape.BL2;
 import br.ufmg.dees.insane.model.femModel.shape.BL3;
-import br.ufmg.dees.insane.model.femModel.shape.BL3D;
 import br.ufmg.dees.insane.model.femModel.shape.BQ4;
 import br.ufmg.dees.insane.model.femModel.shape.BQ8;
-import br.ufmg.dees.insane.model.femModel.shape.L2;
+import br.ufmg.dees.insane.model.femModel.shape.BU1;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.femModel.shape.SubElementable;
 import br.ufmg.dees.insane.model.femModel.shape.T3;
@@ -107,36 +107,38 @@ public class BemElement extends ParametricElement {
 
 		Shape shape = this.getShape();
 		int sizes = 0;
-
-		int dominion = this.getAnalysisModel().getDominion();
-
+		
 		// Yet to see a nice place to put this initialization!!		
 		BemSingularIntegrator w1D = new Weakly1DHuang();
 		BemSingularIntegrator w2D3D = new Weakly2D3DLachatWatson();
 		BemSingularIntegrator s1D = new Strongly1DGuiggianiCasalini();
 		BemSingularIntegrator s2D = new Strongly2DGuiggianiGigante();
 		BemSingularIntegrator s2D3D = new Strongly2D3DGaoDavies();
+
 		if (!this.isInternal()) {
-			sizes = this.getAnalysisModel().getNumberOfDOF(1);				
-			if (shape instanceof L2 || shape instanceof BL3 || shape instanceof BL3D) {
+			sizes = this.getAnalysisModel().getNumberOfDOF(1);
+			if (shape instanceof BL2 || shape instanceof BL3) {
 				this.setIntWeaklySingular(w1D);
 				this.setIntStronglySingular(s1D);
 			} else if (shape instanceof BQ4 || shape instanceof BQ8 || shape instanceof T3) {
 				this.setIntWeaklySingular(w2D3D);
 				this.setIntStronglySingular(s2D);
 			} else {
-				throw new UnsupportedOperationException("Could not instantiate integration technique!");
+				throw new UnsupportedOperationException("Could not instantiate integration technique for boundary element!");
 			}
+
 		} else {
 			sizes = this.getAnalysisModel().getNumberOfDualInternalVariables();
-			if (shape instanceof BQ4 || shape instanceof BQ8) {
+			if (shape instanceof BU1) {
+				// Instantiate no objects for singular integration since it is undefined.
+			} else if (shape instanceof BQ4 || shape instanceof BQ8) {
 				this.setIntWeaklySingular(w2D3D);
 				this.setIntStronglySingular(s2D3D);
 			} else if (shape instanceof BH8 || shape instanceof BH20) {
 				this.setIntWeaklySingular(w2D3D);
 				this.setIntStronglySingular(s2D3D);
 			} else {
-				throw new UnsupportedOperationException("Could not instantiate integration technique!");
+				throw new UnsupportedOperationException("Could not instantiate integration technique for internal cell!");
 			}
 		}
 
@@ -152,97 +154,40 @@ public class BemElement extends ParametricElement {
 				dualVar.addPointValue(0.0);
 				equations.addPointValue(0);					
 			}
+
 			elmnode.getElementNodeValues().put(ElementNode.EQUATIONS, equations);
 			elmnode.getElementNodeValues().put(ElementNode.DUAL_VARIABLE, dualVar);			
 
 		}
 
-		for (int n = 0; n < this.getIncidence().size(); n++) {
-
-			BemNode node = (BemNode) this.getIncidence().get(n).getNode();
-
-			this.addDegeneration(node.getDgn());
-
-			DoublePointValues dpv = new DoublePointValues();
-			double[] coords = node.getCoords();
-			for (int i = 0; i < dominion; i++) {
-				dpv.addPointValue(coords[i]);
-			}
-
-			node.setNodeValues(BemNode.GEOMETRIC_COORDS, dpv);
-
-		}			
-
-		if (this.getElementValues().containsKey(Element.LAMBDA)) {
-
-			IMatrix cartesianNodalCoordsMatrix = this.getCartesianNodalCoordsMatrix();
-
-			// Still specific for L3Discontinuous.
-
-			double[] lb = this.getShiftLambda();
-
-			double[] firstNaturalCoords = new double[1];
-			firstNaturalCoords[0] = -lb[0];
-
-			IVector firstShapeFunction = shape.getShapeFunction(firstNaturalCoords, cartesianNodalCoordsMatrix);
-
-			IVector firstNewCoord = new IVector(dominion);
-
-			for (int j = 0; j < cartesianNodalCoordsMatrix.getNumCol(); j++) {
-				for (int i = 0; i < firstShapeFunction.getSize(); i++) {
-					firstNewCoord.addElement(j, firstShapeFunction.getElement(i) * cartesianNodalCoordsMatrix.getElement(i, j));
-				}
-			}
-
-			this.getIncidence().get(0).getNode().getPoint().setX(firstNewCoord.getElement(0));
-			this.getIncidence().get(0).getNode().getPoint().setY(firstNewCoord.getElement(1));				
-
-			double[] secondNaturalCoords = new double[1];
-			secondNaturalCoords[0] = lb[1];
-
-			IVector secondShapeFunction = shape.getShapeFunction(secondNaturalCoords, cartesianNodalCoordsMatrix);
-
-			IVector secondNewCoord = new IVector(dominion);
-
-			for (int i = 0; i < secondShapeFunction.getSize(); i++) {
-				for (int j = 0; j < cartesianNodalCoordsMatrix.getNumCol(); j++) {
-					secondNewCoord.addElement(j, secondShapeFunction.getElement(i) * cartesianNodalCoordsMatrix.getElement(i, j));
-				}
-			}
-
-			this.getIncidence().get(1).getNode().getPoint().setX(secondNewCoord.getElement(0));
-			this.getIncidence().get(1).getNode().getPoint().setY(secondNewCoord.getElement(1));				
-
-		}
-
 	}
-
+	
+	/** Initializes the lambda values considering the element to be continuous, i.e. lambda values = 1.0. */
+	public void initLambdaValues() {
+		
+		Shape shape = this.getShape();
+		
+		if (this.getElementValues().get(Element.LAMBDA) == null) {
+			double[] lb = null;
+			if (shape instanceof BL2 || shape instanceof BL3) {
+				lb = new double[2];
+				for (int i = 0; i < 2; i++) { lb[i] = 1.0; }
+			} else if (shape instanceof BQ4 || shape instanceof BQ8 || shape instanceof T3) {
+				lb = new double[4];
+				for (int i = 0; i < 4; i++) { lb[i] = 1.0; }
+			} else if (shape instanceof BH8 || shape instanceof BH20) {
+				lb = new double[8];
+				for (int i = 0; i < 8; i++) { lb[i] = 1.0; }
+			}
+			this.getElementValues().put(Element.LAMBDA, lb);
+		}
+		
+	}
 
 	/** Get the element's shift lambda.
 	 * @return The element's shift lambda. */
 	public double[] getShiftLambda() {
-		double[] lb = null;
-		if (this.getElementValues().containsKey(Element.LAMBDA)) {
-			lb = (double []) this.getElementValues(Element.LAMBDA);
-		}
-		return lb;
-	}
-
-	/** Returns the 'geometric' Cartesian nodal coordinates matrix of this Element.
-	 * @return The 'geometric' Cartesian nodal coordinates matrix. */
-	public IMatrix getGeometricCartesianNodalCoordsMatrix() {
-		IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getDominion());
-		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
-		int position = 0;
-		while (nds.hasNext()) {
-			Node node = nds.next();
-			for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
-				//cN.setElement((position), i, node.getCoords()[i]);
-				cN.setElement((position), i, node.getNodeValues(BemNode.GEOMETRIC_COORDS).getDoublePointValue(i));
-			}
-			position++;
-		}
-		return (cN);
+		return (double []) this.getElementValues(Element.LAMBDA);
 	}
 
 	/** Evaluate the minimum distance between this element and the given node. 
@@ -274,15 +219,15 @@ public class BemElement extends ParametricElement {
 		} else {
 			//System.out.print("\n" + node.getLabel() + "-" + this.getLabel() + "It.needed");
 			return 0.0;
-		}	
+		}
 
 	}
-
+	
 	/** Get the Cartesian Coordinates of the point defined by the given natural coords.
 	 * @param point the given natural coords.
-	 * @return A IVector containing the respective Cartesian coordinates. */ 
-	public IVector getCartesianPointCoords(double[] point) {		
-		double[] lb = this.getShiftLambda();		
+	 * @return A IVector containing the respective Cartesian coordinates.
+	 * @param lb The shift parameter. */ 
+	public IVector getCartesianPointCoords(double[] point, double [] lb) {
 		IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix(), lb));
 		IVector pointCoords = new IVector(matrixN.getNumRow());
 		pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
@@ -426,16 +371,22 @@ public class BemElement extends ParametricElement {
 
 	/** Evaluate the length of this element.
 	 * @return The length of this element. */
-	public IVector getElementLength() {		
-
-		if (this.getShape() instanceof L2) {
+	public IVector getElementLength() {
+		
+		if (this.getShape() instanceof BU1) {
+			
+			IVector vLength = new IVector(1);
+			vLength.setElement(0, 0);
+			return vLength;
+			
+		} else if (this.getShape() instanceof BL2) {
 
 			IVector vLength = new IVector(1);
 			double distance = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
 			vLength.setElement(0, distance);
 			return vLength;
 
-		} else if (this.getShape() instanceof BL3 || this.getShape() instanceof BL3D) {
+		} else if (this.getShape() instanceof BL3) {
 
 			IVector vLength = new IVector(1);
 			double distance = getIncidence().get(0).getNode().getPoint().distance(getIncidence().get(2).getNode().getPoint()) + getIncidence().get(2).getNode().getPoint().distance(getIncidence().get(1).getNode().getPoint());
@@ -672,8 +623,11 @@ public class BemElement extends ParametricElement {
 
 			for (int i = 0; i < nodes.size(); i++) {
 				be.addNode(this.getIncidence().get(nodes.get(i) - 1).getNode());
-			}
-
+				}
+			
+			be.setAnalysisModel(getAnalysisModel());
+			be.init();
+			
 			eBoundaries.add(be);
 
 		}
@@ -702,7 +656,11 @@ public class BemElement extends ParametricElement {
 
 			for (int i = 0; i < nodes.size(); i++) {
 				be.addNode(new Node(new IPoint3d(coords.getColumn(nodes.get(i) - 1).toDoubleArray())));
-			}
+				}
+			
+			be.setInternal(this.isInternal());
+			be.setAnalysisModel(getAnalysisModel());
+			be.init();
 
 			eSubElements.add(be);
 

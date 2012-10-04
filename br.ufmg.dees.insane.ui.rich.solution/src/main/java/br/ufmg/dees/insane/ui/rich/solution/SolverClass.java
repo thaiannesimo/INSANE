@@ -34,7 +34,7 @@ import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.BemExplicitAssembler;
+import br.ufmg.dees.insane.assembler.BemExplicit;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.assembler.GFemAssembler;
 import br.ufmg.dees.insane.assembler.MfreeAssembler;
@@ -89,7 +89,7 @@ public class SolverClass implements Runnable {
 			} else if (p.getModel() instanceof MfreeModel) {
 				a = new MfreeAssembler();
 			} else if (p.getModel() instanceof BemModel) {
-				a = new BemExplicitAssembler();
+				a = new BemExplicit();
 			} else {
 				a = new FemAssembler();
 			}

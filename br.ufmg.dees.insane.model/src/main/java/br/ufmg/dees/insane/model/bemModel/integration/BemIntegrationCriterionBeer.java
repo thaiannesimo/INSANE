@@ -89,6 +89,8 @@ public class BemIntegrationCriterionBeer extends BemIntegrationCriteria {
 
 	/** {@inheritDoc} */
 	public int getNumberOfGaussPoints(BemElement be, BemNode cp, int kernelType, int singularityOrder) {
+		
+		if (be.getShape().getNumberOfNaturalCoords() == 0) { return 1; }
 
 		double dR = be.getMinDistance(cp);
 		

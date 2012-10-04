@@ -82,40 +82,57 @@ public class BemHeatTransfer2D extends BemAnalysisModel {
 	}
 
 	/** {@inheritDoc}*/
-	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {		
-		IMatrix tangentVectors = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
-		IVector vNormal = new IVector(2);
-		vNormal.setElement(0, tangentVectors.getElement(0, 1));
-		vNormal.setElement(1, -tangentVectors.getElement(0, 0));
-		vNormal.scale(1 / vNormal.norm());
-		return vNormal;		
+	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {
+
+		if (cartesianNodalCoordsMatrix.getNumRow() == 1) {
+
+			IVector vNormal = new IVector(2);
+			return vNormal;
+
+		} else {
+
+
+			IMatrix tangentVectors = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
+			IVector vNormal = new IVector(2);
+			vNormal.setElement(0, tangentVectors.getElement(0, 1));
+			vNormal.setElement(1, -tangentVectors.getElement(0, 0));
+			vNormal.scale(1 / vNormal.norm());
+			return vNormal;
+
+		}
 	}
 
 	/** {@inheritDoc}*/
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 
-		int nIntrinsicCoords = dl.getNumRow();
-		
 		IMatrix jacobian;
 
-		switch (nIntrinsicCoords) {
+		switch (dl.getNumRow()) {
 
 		case 1:
-			
-			jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
-			jacobian.mul(dl, cN);
-			double j = 0;
-			for (int i = 0; i < jacobian.getNumCol(); i++) {
-				j += jacobian.getElement(0, i) * jacobian.getElement(0, i);
-			}		
-			return Math.sqrt(j);
+
+			if (cN.getNumRow() == 1) {
+
+				return 1.0;
+
+			} else {				
+
+				jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
+				jacobian.mul(dl, cN);
+				double j = 0;
+				for (int i = 0; i < jacobian.getNumCol(); i++) {
+					j += jacobian.getElement(0, i) * jacobian.getElement(0, i);
+				}		
+				return Math.sqrt(j);
+
+			}
 
 		case 2:
-			
+
 			jacobian = dl.mul2(cN);
 			double detJ = jacobian.determinantLU();
 			return detJ;
-			
+
 		default:
 			throw new UnsupportedOperationException("Operation not supported");
 

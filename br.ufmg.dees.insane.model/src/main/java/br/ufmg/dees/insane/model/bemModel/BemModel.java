@@ -44,6 +44,9 @@ import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.BL2;
+import br.ufmg.dees.insane.model.femModel.shape.BL3;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
@@ -65,10 +68,12 @@ public class BemModel extends Model implements java.io.Serializable {
 
 		this.initKeys();
 
-		ListIterator<Node> nodes = this.getNodesList().listIterator();
-		while (nodes.hasNext()) {
+		discontinuousElementsInitialization();		
 
-			BemNode node = (BemNode) nodes.next();
+		ListIterator<Node> nodesList = this.getNodesList().listIterator();
+		while (nodesList.hasNext()) {
+
+			BemNode node = (BemNode) nodesList.next();
 
 			AnalysisModel am = this.getGlobalAnalysisModel();
 			Material mat = this.getMaterialsList().get(0);
@@ -116,15 +121,80 @@ public class BemModel extends Model implements java.io.Serializable {
 			node.getDgn().getRepresentation().setPreviousVariables(Degeneration.DIVAR, dualInternal);
 
 		}
-
-		ListIterator<Element> elemList = this.getElementsList().listIterator();
-		while (elemList.hasNext()) {
-			elemList.next().init();
+		
+		ListIterator<Element> elementsList = this.getElementsList().listIterator();
+		while (elementsList.hasNext()) {
+			BemElement be = (BemElement) elementsList.next();
+			for (int n = 0; n < be.getIncidence().size(); n++) {
+				be.addDegeneration(((BemNode) be.getIncidence().get(n).getNode()).getDgn());
+			}
 		}
 
 		// Yet to see a nice place to put this initialization!!
 		((BemProblemDriver) this.getProblemDriver()).setIntegrationCriteria(new BemIntegrationCriterionBeer());
 
+	}
+
+	/** Run all initialization procedures for discontinuous elements treatment. */
+	public void discontinuousElementsInitialization() {
+
+		ListIterator<Element> elementsList = this.getElementsList().listIterator();
+		while (elementsList.hasNext()) {
+
+			BemElement be = (BemElement) elementsList.next();
+
+			be.initLambdaValues();
+
+			double[] lb = be.getShiftLambda();
+
+			// (* ATTENTION! Still only for 2D boundary elements. *)
+
+			if (be.getShape() instanceof BL2 || be.getShape() instanceof BL3) {
+
+				double[] naturalCoords = new double[1];
+
+				naturalCoords[0] = -lb[0];
+				ElementNode newElementNode0 = new ElementNode(new BemNode(new IPoint3d(be.getCartesianPointCoords(naturalCoords).toDoubleArray())));
+
+				naturalCoords[0] = lb[1];		
+				ElementNode newElementNode1 = new ElementNode(new BemNode(new IPoint3d(be.getCartesianPointCoords(naturalCoords).toDoubleArray())));
+
+				if (lb[0] != 1.0) {
+
+					newElementNode0.getNode().setLabel(be.getIncidence().get(0).getNode().getLabel() + be.getLabel());
+					newElementNode0.getNode().setNodeValues(be.getIncidence().get(0).getNode().getNodeValues());
+					this.add(newElementNode0.getNode());
+
+					newElementNode0.setElementNodeValues(be.getIncidence().get(0).getNodeValues());
+					be.getIncidence().set(0, newElementNode0);
+
+				}
+
+				if (lb[1] != 1.0) {
+
+					newElementNode1.getNode().setLabel(be.getIncidence().get(1).getNode().getLabel() + be.getLabel());
+					newElementNode1.getNode().setNodeValues(be.getIncidence().get(1).getNode().getNodeValues());
+					this.add(newElementNode1.getNode());
+
+					newElementNode1.setElementNodeValues(be.getIncidence().get(1).getNodeValues());
+					be.getIncidence().set(1, newElementNode1);
+
+				}
+			}
+			
+			be.init();
+			
+		}		
+
+		//removeNodesWithoutElements();
+
+	}
+
+	/** Checks and removes nodes which don't belong to any element. */
+	public void removeNodesWithoutElements() {
+		for (int i = 0; i < this.getNodesList().size(); i++) {		
+			if (getNodeElements((BemNode) this.getNodesList().get(i)).size() == 0) { this.getNodesList().remove(i); }			
+		}		
 	}
 
 	/** Initiates the static variables of the node, according the Model Problem Driver. */
@@ -194,12 +264,12 @@ public class BemModel extends Model implements java.io.Serializable {
 
 	/** Returns the number of boundary nodes.
 	 *  @return The number of boundary nodes. */
-	public int getNumberOfBoundaryNodes() {
+	public int getNumberOfActiveBoundaryNodes() {
 		int size = 0;
 		ListIterator<Node> nodes = this.getNodesList().listIterator();
 		while (nodes.hasNext()) {
 			BemNode node = (BemNode) nodes.next();
-			if (!node.isInternal()) {
+			if (!node.isInternal() && node.isActiveAsCP()) {
 				size++;
 			}
 		}
@@ -208,12 +278,12 @@ public class BemModel extends Model implements java.io.Serializable {
 
 	/** Returns the number of internal nodes.
 	 *  @return The number of internal nodes. */
-	public int getNumberOfInternalNodes() {
+	public int getNumberOfActiveInternalNodes() {
 		int size = 0;
 		ListIterator<Node> nodes = this.getNodesList().listIterator();
 		while (nodes.hasNext()) {
 			BemNode node = (BemNode) nodes.next();
-			if (node.isInternal()) {
+			if (node.isInternal() && node.isActiveAsCP()) {
 				size++;
 			}
 		}
@@ -316,7 +386,7 @@ public class BemModel extends Model implements java.io.Serializable {
 		ListIterator<Node> nodes = this.getNodesList().listIterator();
 		while (nodes.hasNext()) {
 			BemNode node = (BemNode) nodes.next();
-			if (node.isInternal()) {
+			if (node.isInternal() && node.isActiveAsCP()) {
 				for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
 					int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
 					double du = vIDisp.getElement(tempRow);
@@ -331,14 +401,19 @@ public class BemModel extends Model implements java.io.Serializable {
 	public void setSecondVariableSolutionOnNodes(IVector vSecondVariableVector, String variable) {
 		ListIterator<Node> nodes = this.getNodesList().listIterator();
 		while (nodes.hasNext()) {
+
 			BemNode node = (BemNode) nodes.next();
 			int iDIV = this.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
 			IVector vDualInternalVariables = new IVector(iDIV);
-			for (int j = 0; j < iDIV; j++) {
-				int tempRow = node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue(j) - 1;
-				double s = vSecondVariableVector.getElement(tempRow);
-				vDualInternalVariables.setElement(j, s);
+
+			if (node.isActiveAsCP()) {
+				for (int j = 0; j < iDIV; j++) {
+					int tempRow = node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue(j) - 1;
+					double s = vSecondVariableVector.getElement(tempRow);
+					vDualInternalVariables.setElement(j, s);
+				}
 			}
+
 			node.getDgn().getRepresentation().setPreviousVariables(variable, vDualInternalVariables);
 		}	
 	}
@@ -351,10 +426,13 @@ public class BemModel extends Model implements java.io.Serializable {
 			BemNode node = (BemNode) nodes.next();
 			int iDIV = this.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
 			IVector vNodalVariables = (IVector) node.getDgn().getRepresentation().getConstitutiveVariables(SLFEPCMVonMises.TOTAL_STRAIN_VECTOR);
-			for (int j = 0; j < iDIV; j++) {
-				int tempRow = node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue(j) - 1;
-				double s = vINcrementalSolution.getElement(tempRow);
-				vNodalVariables.addElement(j, s);
+
+			if (node.isActiveAsCP()) {
+				for (int j = 0; j < iDIV; j++) {
+					int tempRow = node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue(j) - 1;
+					double s = vINcrementalSolution.getElement(tempRow);
+					vNodalVariables.addElement(j, s);
+				}
 			}
 		}		
 	}
@@ -362,7 +440,7 @@ public class BemModel extends Model implements java.io.Serializable {
 
 	/** @return A vector with the boundary unknowns solution. */
 	public IVector getBoundaryUnknownsSolutionFromNodesAsVector() {
-		int nBoundaryNodes = this.getNumberOfBoundaryNodes();
+		int nBoundaryNodes = this.getNumberOfActiveBoundaryNodes();
 		int iDoF = this.getGlobalAnalysisModel().getDOFLabels().getSize();
 		IVector vXu = new IVector(nBoundaryNodes * iDoF);
 		ListIterator<Element> elements = this.getElementsList().listIterator();
@@ -393,13 +471,13 @@ public class BemModel extends Model implements java.io.Serializable {
 
 	/** @return A vector with the displacements of all internal nodes. */
 	public IVector getInternalDisplacementSolutionFromNodesAsVector() {
-		int nInternalNodes = this.getNumberOfInternalNodes();
+		int nInternalNodes = this.getNumberOfActiveInternalNodes();
 		int iDoF = this.getGlobalAnalysisModel().getDOFLabels().getSize();
 		IVector vIDisp = new IVector(nInternalNodes * iDoF);
 		ListIterator<Node> nodes = this.getNodesList().listIterator();
 		while (nodes.hasNext()) {
 			BemNode node = (BemNode) nodes.next();
-			if (node.isInternal()) {
+			if (node.isInternal() && node.isActiveAsCP()) {
 				for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
 					int tempRow = node.getNodeValues(Node.EQUATIONS).getIntPointValue(j) - 1;
 					double du = (Double) node.getNodeValues(ElementNode.STATE_VARIABLE).getPointValue(j);
@@ -418,13 +496,18 @@ public class BemModel extends Model implements java.io.Serializable {
 		IVector globalVector = new IVector(nNodes * iDIV);
 		ListIterator<Node> nodes = this.getNodesList().listIterator();
 		while (nodes.hasNext()) {
-			BemNode node = (BemNode) nodes.next();			
-			IVector localVector = (IVector) node.getDgn().getRepresentation().getPreviousVariables(variable);
-			for (int j = 0; j < iDIV; j++) {
-				int tempRow = node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue(j) - 1;
-				double ds = localVector.getElement(j);
-				globalVector.setElement(tempRow, ds);				
+			BemNode node = (BemNode) nodes.next();
+
+			if (node.isActiveAsCP()) {
+
+				IVector localVector = (IVector) node.getDgn().getRepresentation().getPreviousVariables(variable);
+				for (int j = 0; j < iDIV; j++) {
+					int tempRow = node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue(j) - 1;
+					double ds = localVector.getElement(j);
+					globalVector.setElement(tempRow, ds);				
+				}
 			}
+
 		}
 		return globalVector;
 	}

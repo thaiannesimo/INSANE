@@ -65,7 +65,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 public class BEM2DPotentialQuadraticElementsTest extends TestCase {
 
 	private BemModel model = new BemModel();
-	private BemExplicitAssembler eAssembler = new BemExplicitAssembler();
+	private BemExplicit eAssembler = new BemExplicit();
 	private FundamentalSolution fs = new Potential2D();
 	private AnalysisModel am = new BemHeatTransfer2D();
 

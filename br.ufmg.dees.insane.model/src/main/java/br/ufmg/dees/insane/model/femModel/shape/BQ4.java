@@ -110,7 +110,7 @@ public class BQ4 extends Q4 implements SubElementable, Serializable  {
 	
 	/** {@inheritDoc} */
 	public Shape getBoundaryShape() {
-		return new L2();
+		return new BL2();
 	}
 	
 	/** {@inheritDoc} */

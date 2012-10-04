@@ -333,9 +333,9 @@ public class BEMTestsAuxiliaryClass {
 		BemProblemDriver problemDriver = (BemProblemDriver) ((Assembler) set[0]).getModel().getProblemDriver();		
 		problemDriver.setFormulation((String) set[1]);
 		
-		if (set[0] instanceof BemExplicitAssembler) {
+		if (set[0] instanceof BemExplicit) {
 
-			BemExplicitAssembler eAssembler = (BemExplicitAssembler) set[0];		
+			BemExplicit eAssembler = (BemExplicit) set[0];		
 			int firstBieKey = (Integer) set[2];
 			problemDriver.setFirstBIE(firstBieKey);
 
@@ -365,9 +365,9 @@ public class BEMTestsAuxiliaryClass {
 
 		}
 
-		if (set[0] instanceof BemImplicitAssembler) {
+		if (set[0] instanceof BemImplicit) {
 
-			BemImplicitAssembler iAssembler = (BemImplicitAssembler) set[0];			
+			BemImplicit iAssembler = (BemImplicit) set[0];			
 			int firstBieKey = (Integer) set[2];
 			int secondBieKey = (Integer) set[3];
 			problemDriver.setFirstBIE(firstBieKey);
@@ -426,7 +426,7 @@ public class BEMTestsAuxiliaryClass {
 	 * @param problemDriver temp.
 	 * @param loadCase temp.
 	 * @return A vector with the solution. */
-	public static IVector evaluateSolutionVector(BemExplicitAssembler eAssembler, BemProblemDriver problemDriver, LoadCase loadCase) {
+	public static IVector evaluateSolutionVector(BemExplicit eAssembler, BemProblemDriver problemDriver, LoadCase loadCase) {
 		HashMap<String, IVector> initialFieldStress = new HashMap<String, IVector>();
 		return evaluateSolutionVector(eAssembler, problemDriver, loadCase, initialFieldStress);
 	}
@@ -437,7 +437,7 @@ public class BEMTestsAuxiliaryClass {
 	 * @param loadCase temp.
 	 * @param initialField temp.
 	 * @return A vector with the solution. */
-	public static IVector evaluateSolutionVector(BemExplicitAssembler eAssembler, BemProblemDriver problemDriver, LoadCase loadCase, HashMap<String, IVector> initialField) {
+	public static IVector evaluateSolutionVector(BemExplicit eAssembler, BemProblemDriver problemDriver, LoadCase loadCase, HashMap<String, IVector> initialField) {
 		eAssembler.init();
 		eAssembler.setLoading(loadCase);
 		addInitialField(eAssembler.getModel(), initialField);
@@ -447,7 +447,7 @@ public class BEMTestsAuxiliaryClass {
 	/** Evaluate the result vector for the given matrix system (Used for Explicit Assemblers).
 	 * @param eAssembler temp.
 	 * @return A vector with the solution. */
-	public static IVector evaluateSolutionVector(BemExplicitAssembler eAssembler) {
+	public static IVector evaluateSolutionVector(BemExplicit eAssembler) {
 		IVector fed = new IVector(eAssembler.getCup().getNumRow());
 		fed.mul(eAssembler.getCup(), eAssembler.getXp());
 		fed.negate();

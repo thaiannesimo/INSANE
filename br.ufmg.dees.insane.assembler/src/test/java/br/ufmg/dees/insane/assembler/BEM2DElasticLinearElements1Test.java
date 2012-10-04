@@ -47,8 +47,8 @@ import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.BL2;
 import br.ufmg.dees.insane.model.femModel.shape.BQ4;
-import br.ufmg.dees.insane.model.femModel.shape.L2;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -66,8 +66,8 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 public class BEM2DElasticLinearElements1Test extends TestCase {
 
 	private BemModel model = new BemModel();
-	private BemExplicitAssembler eAssembler = new BemExplicitAssembler();
-	private BemImplicitAssembler iAssembler = new BemImplicitAssembler();
+	private BemExplicit eAssembler = new BemExplicit();
+	private BemImplicit iAssembler = new BemImplicit();
 	private FundamentalSolution fs = new Kelvin2DPlaneStrain();
 	private AnalysisModel am = new BemPlaneStrain();
 
@@ -106,9 +106,11 @@ public class BEM2DElasticLinearElements1Test extends TestCase {
 		BemNode n6 = new BemNode(new IPoint3d(10.0, 10.0)); n6.setLabel("N6"); n6.setNodeValues(Node.RESTRAINTS, bpvfalsefalse); model.add(n6);
 		BemNode n7 = new BemNode(new IPoint3d(5.0, 10.0)); n7.setLabel("N7"); n7.setNodeValues(Node.RESTRAINTS, bpvfalsefalse); model.add(n7);
 		BemNode n8 = new BemNode(new IPoint3d(0.0, 10.0)); n8.setLabel("N8"); n8.setNodeValues(Node.RESTRAINTS, bpvtruetrue); model.add(n8);
-		BemNode n9 = new BemNode(new IPoint3d(0.0, 5.0)); n9.setLabel("N9"); n9.setNodeValues(Node.RESTRAINTS, bpvtruetrue); model.add(n9);
+		BemNode n9 = new BemNode(new IPoint3d(0.0, 5.0)); n9.setLabel("N9"); n9.setNodeValues(Node.RESTRAINTS, bpvtruetrue); model.add(n9);	
 
 		BemNode ni1 = new BemNode(new IPoint3d(5.0, 5.0)); ni1.setLabel("Ni1"); ni1.setInternal(true); model.add(ni1);
+		
+		//BemNode ni2 = new BemNode(new IPoint3d(10.0, 5.0)); ni2.setLabel("Ni2"); ni2.setInternal(true); ni2.setActiveAsCP(false); model.add(ni2);
 
 		// ------------------------------------
 
@@ -120,32 +122,41 @@ public class BEM2DElasticLinearElements1Test extends TestCase {
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
 
-		Shape shapeL2 = new L2();
+		Shape shapeL2 = new BL2();
 		Shape shapeQ4 = new BQ4();
+		//Shape shapeU1 = new BU1();
 
 		model.add(m);
 		model.add(cm);
 		model.add(shapeL2);
 		model.add(shapeQ4);
+		//model.add(shapeU1);
 		model.setGlobalAnalysisModel(am);
 
 		// ------------------------------------
 
-		BemElement el1 = new BemElement();	el1.setLabel("E1");	el1.addNode(n1); el1.addNode(n2); model.add(el1);
-		BemElement el2 = new BemElement();	el2.setLabel("E2");	el2.addNode(n2); el2.addNode(n3); model.add(el2);
-		BemElement el3 = new BemElement();	el3.setLabel("E3");	el3.addNode(n3); el3.addNode(n4); model.add(el3);
-		BemElement el4 = new BemElement();	el4.setLabel("E4");	el4.addNode(n4); el4.addNode(n5); model.add(el4);
-		BemElement el5 = new BemElement();	el5.setLabel("E5");	el5.addNode(n5); el5.addNode(n6); model.add(el5);
+		BemElement el1 = new BemElement(); el1.setLabel("E1");	el1.addNode(n1); el1.addNode(n2); model.add(el1);
+		BemElement el2 = new BemElement(); el2.setLabel("E2");	el2.addNode(n2); el2.addNode(n3); model.add(el2);
+		BemElement el3 = new BemElement(); el3.setLabel("E3");	el3.addNode(n3); el3.addNode(n4); model.add(el3);
+		BemElement el4 = new BemElement(); el4.setLabel("E4");	el4.addNode(n4); el4.addNode(n5); model.add(el4);
+		BemElement el5 = new BemElement(); el5.setLabel("E5");	el5.addNode(n5); el5.addNode(n6); model.add(el5);
 		BemElement el6 = new BemElement(); el6.setLabel("E6");	el6.addNode(n6); el6.addNode(n7); model.add(el6);
 		BemElement el7 = new BemElement(); el7.setLabel("E7");	el7.addNode(n7); el7.addNode(n8); model.add(el7);
-		BemElement el8 = new BemElement();	el8.setLabel("E8");	el8.addNode(n8); el8.addNode(n9); model.add(el8);
+		BemElement el8 = new BemElement(); el8.setLabel("E8");	el8.addNode(n8); el8.addNode(n9); model.add(el8);
 		BemElement el9 = new BemElement(); el9.setLabel("E9");	el9.addNode(n9); el9.addNode(n1); model.add(el9);
 
 		// ------------------------------------
 
 		BemElement cell1 = new BemElement(); cell1.setLabel("C1"); cell1.addNode(n9); cell1.addNode(ni1); cell1.addNode(n7); cell1.addNode(n8); cell1.setInternal(true); model.add(cell1);
+		cell1.setShape(shapeQ4);
 		BemElement cell2 = new BemElement(); cell2.setLabel("C2"); cell2.addNode(n1); cell2.addNode(n2); cell2.addNode(ni1); cell2.addNode(n9); cell2.setInternal(true); model.add(cell2);
+		cell2.setShape(shapeQ4);
 
+		// ------------------------------------
+		
+		//BemElement cell3 = new BemElement(); cell3.setLabel("C3"); cell3.addNode(ni2); cell3.setInternal(true); model.add(cell3);
+		//cell3.setShape(shapeU1);
+		
 		// ------------------------------------
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
@@ -156,8 +167,7 @@ public class BEM2DElasticLinearElements1Test extends TestCase {
 			be.setProblemDriver(problemDriver);
 			model.getElementsList().get(i).setAnalysisModel(am);
 
-			if (!be.isInternal()) { be.setShape(shapeL2); }			
-			if (be.isInternal()) { be.setShape(shapeQ4); }
+			if (!be.isInternal()) { be.setShape(shapeL2); }
 
 			for (int j = 0; j < be.getIncidence().size(); j++) {
 				if (e == "E8" || e == "E9") {

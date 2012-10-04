@@ -43,10 +43,9 @@ import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
+import br.ufmg.dees.insane.model.femModel.shape.BL2;
 import br.ufmg.dees.insane.model.femModel.shape.BL3;
-import br.ufmg.dees.insane.model.femModel.shape.BL3D;
 import br.ufmg.dees.insane.model.femModel.shape.BQ4;
-import br.ufmg.dees.insane.model.femModel.shape.L2;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
@@ -86,9 +85,8 @@ public class BemIntegratons2DEquivalenceTest extends TestCase {
 		m.setMaterialValues(Material.ELASTICITY, 26710.3);
 		m.setMaterialValues(Material.POISSON, 0.245);
 
-		Shape shapeL2 = new L2();
+		Shape shapeL2 = new BL2();
 		Shape shapeL3 = new BL3();
-		Shape shapeL3D = new BL3D();
 
 		Shape shapeT3 = new T3();
 		Shape shapeQ4 = new BQ4();		
@@ -97,7 +95,6 @@ public class BemIntegratons2DEquivalenceTest extends TestCase {
 		model.add(cm);
 		model.add(shapeL2);
 		model.add(shapeL3);
-		model.add(shapeL3D);
 		model.add(shapeT3);
 		model.add(shapeQ4);
 		model.setGlobalAnalysisModel(am);
@@ -153,23 +150,29 @@ public class BemIntegratons2DEquivalenceTest extends TestCase {
 		BemNode nB = new BemNode(new IPoint3d(0.0, 2.0)); nB.setLabel("NB"); model.add(nB);
 		BemNode nC = new BemNode(new IPoint3d(2.0, 3.0)); nC.setLabel("NC"); model.add(nC);
 
-		BemNode nAdisc = new BemNode(new IPoint3d(-2.0, 1.0)); nA.setLabel("NA"); model.add(nA);
-		BemNode nCdisc = new BemNode(new IPoint3d(2.0, 3.0)); nC.setLabel("NC"); model.add(nC);
-
 		BemElement eLC1 = new BemElement(); eLC1.setLabel("eLC1"); eLC1.addNode(nA); eLC1.addNode(nC); model.add(eLC1);
+		
 		BemElement eLC1a = new BemElement(); eLC1a.setLabel("eLC1a"); eLC1a.addNode(nA); eLC1a.addNode(nB); model.add(eLC1a);
 		BemElement eLC1b = new BemElement(); eLC1b.setLabel("eLC1b"); eLC1b.addNode(nB); eLC1b.addNode(nC); model.add(eLC1b);
+		
+		BemElement eLD1 = new BemElement(); eLD1.setLabel("eLD1"); eLD1.addNode(nA); eLD1.addNode(nC); model.add(eLD1);
+		
 		BemElement eQC1 = new BemElement(); eQC1.setLabel("eQC1"); eQC1.addNode(nA); eQC1.addNode(nC); eQC1.addNode(nB); model.add(eQC1);
-		BemElement eLD1 = new BemElement(); eLD1.setLabel("eLD1"); eLD1.addNode(nAdisc); eLD1.addNode(nCdisc); eLD1.addNode(nB); model.add(eLD1);
+		
+		BemElement eQD1 = new BemElement(); eQD1.setLabel("eQD1"); eQD1.addNode(nA); eQD1.addNode(nC); eQD1.addNode(nB); model.add(eQD1);
 
-		eLC1.setShape(model.getShape("L2"));
-		eLC1a.setShape(model.getShape("L2"));
-		eLC1b.setShape(model.getShape("L2"));
+		eLC1.setShape(model.getShape("BL2"));
+		eLC1a.setShape(model.getShape("BL2"));
+		eLC1b.setShape(model.getShape("BL2"));
 		eQC1.setShape(model.getShape("BL3"));
+		
+		double[] lblN1 = new double[2]; lblN1[0] = 0.6; lblN1[1] = 0.6;
+		eLD1.setElementValues(BemElement.LAMBDA, lblN1);
+		eLD1.setShape(model.getShape("BL2"));
 
-		double[] lbN1 = new double[2]; lbN1[0] = 0.5; lbN1[1] = 0.5;
-		eLD1.setElementValues(BemElement.LAMBDA, lbN1);
-		eLD1.setShape(model.getShape("BL3D"));
+		double[] lbqN1 = new double[2]; lbqN1[0] = 1.0; lbqN1[1] = 0.1;
+		eQD1.setElementValues(BemElement.LAMBDA, lbqN1);
+		eQD1.setShape(model.getShape("BL3"));
 
 		// -------------------------------------------
 
@@ -190,18 +193,24 @@ public class BemIntegratons2DEquivalenceTest extends TestCase {
 		set2[1] = new BemElement[] {element("eLC1a"), element("eLC1b")};
 		set2[2] = new Object[] {new IVector[] {au1, at1, au1, at1}, new IVector[] {au1, at1, au1, at1}};
 		sets.add(set2);
-
+		
 		Object[] set3 = new Object[3];
 		set3[0] = node("N1");
-		set3[1] = new BemElement[] {element("eQC1")};
-		set3[2] = new Object[] {new IVector[] {au1, at1, au1, at1, au1, at1}};
+		set3[1] = new BemElement[] {element("eLD1")};
+		set3[2] = new Object[] {new IVector[] {au1, at1, au1, at1}};
 		sets.add(set3);
 
 		Object[] set4 = new Object[3];
 		set4[0] = node("N1");
-		set4[1] = new BemElement[] {element("eLD1")};
+		set4[1] = new BemElement[] {element("eQC1")};
 		set4[2] = new Object[] {new IVector[] {au1, at1, au1, at1, au1, at1}};
 		sets.add(set4);
+
+		Object[] set5 = new Object[3];
+		set5[0] = node("N1");
+		set5[1] = new BemElement[] {element("eQD1")};
+		set5[2] = new Object[] {new IVector[] {au1, at1, au1, at1, au1, at1}};
+		sets.add(set5);
 
 		compareSolutions(sets, 1e-8, print);
 
@@ -234,7 +243,7 @@ public class BemIntegratons2DEquivalenceTest extends TestCase {
 
 		double[] lbN1 = new double[2]; lbN1[0] = 0.5; lbN1[1] = 0.5;
 		eLD1.setElementValues(BemElement.LAMBDA, lbN1);
-		eLD1.setShape(model.getShape("BL3D"));
+		eLD1.setShape(model.getShape("BL3"));
 
 		// -------------------------------------------
 

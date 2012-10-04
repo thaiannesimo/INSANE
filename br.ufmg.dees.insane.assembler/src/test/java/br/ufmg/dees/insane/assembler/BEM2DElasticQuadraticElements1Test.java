@@ -66,8 +66,8 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 public class BEM2DElasticQuadraticElements1Test extends TestCase {
 
 	private BemModel model = new BemModel();
-	private BemExplicitAssembler eAssembler = new BemExplicitAssembler();
-	private BemImplicitAssembler iAssembler = new BemImplicitAssembler();
+	private BemExplicit eAssembler = new BemExplicit();
+	private BemImplicit iAssembler = new BemImplicit();
 	private FundamentalSolution fs = new Kelvin2DPlaneStrain();
 	private AnalysisModel am = new BemPlaneStrain();
 
@@ -224,7 +224,9 @@ public class BEM2DElasticQuadraticElements1Test extends TestCase {
 		model.setProblemDriver(problemDriver);
 
 		eAssembler.setModel(model);		
-		iAssembler.setModel(model);		
+		eAssembler.setPrint(print);
+		iAssembler.setModel(model);
+		iAssembler.setPrint(print);
 
 	}
 

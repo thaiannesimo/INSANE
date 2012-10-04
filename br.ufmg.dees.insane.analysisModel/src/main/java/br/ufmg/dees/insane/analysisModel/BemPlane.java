@@ -112,39 +112,55 @@ public abstract class BemPlane extends BemAnalysisModel {
 
 	/** {@inheritDoc}*/
 	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {		
-		IMatrix tangentVectors = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
-		IVector vNormal = new IVector(2);
-		vNormal.setElement(0, tangentVectors.getElement(0, 1));
-		vNormal.setElement(1, -tangentVectors.getElement(0, 0));
-		vNormal.scale(1 / vNormal.norm());
-		return vNormal;		
+
+		if (cartesianNodalCoordsMatrix.getNumRow() == 1) {
+
+			IVector vNormal = new IVector(2);
+			return vNormal;
+
+		} else {
+
+			IMatrix tangentVectors = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
+			IVector vNormal = new IVector(2);
+			vNormal.setElement(0, tangentVectors.getElement(0, 1));
+			vNormal.setElement(1, -tangentVectors.getElement(0, 0));
+			vNormal.scale(1 / vNormal.norm());
+			return vNormal;
+
+		}
 	}
 
 	/** {@inheritDoc}*/
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 
-		int nIntrinsicCoords = dl.getNumRow();
-		
 		IMatrix jacobian;
 
-		switch (nIntrinsicCoords) {
+		switch (dl.getNumRow()) {
 
 		case 1:
-			
-			jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
-			jacobian.mul(dl, cN);
-			double j = 0;
-			for (int i = 0; i < jacobian.getNumCol(); i++) {
-				j += jacobian.getElement(0, i) * jacobian.getElement(0, i);
-			}		
-			return Math.sqrt(j);
+
+			if (cN.getNumRow() == 1) {
+
+				return 1.0;
+
+			} else {
+
+				jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
+				jacobian.mul(dl, cN);
+				double j = 0;
+				for (int i = 0; i < jacobian.getNumCol(); i++) {
+					j += jacobian.getElement(0, i) * jacobian.getElement(0, i);
+				}		
+				return Math.sqrt(j);
+
+			}
 
 		case 2:
-			
+
 			jacobian = dl.mul2(cN);
 			double detJ = jacobian.determinantLU();
 			return detJ;
-			
+
 		default:
 			throw new UnsupportedOperationException("Operation not supported");
 
@@ -178,12 +194,12 @@ public abstract class BemPlane extends BemAnalysisModel {
 
 		return ml;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public Tensor getComplianceTensor(IMatrix e) {
 		Tensor c = new Tensor(4);
-		
+
 		// Need to verify the non isotropic modification of the Poisson C.
 
 		double ex  = e.getElement(0, 0);
@@ -232,7 +248,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 
 		return c;
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getActiveInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
@@ -242,7 +258,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 		tensor.setElement(1, 0, a.getElement(2));
 		return tensor;
 	}
-	
+
 	/** {@inheritDoc} */
 	public IVector getActiveInternalVariablesVector(IMatrix a) {
 		IVector vec = new IVector(3);
@@ -251,7 +267,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 		vec.setElement(2, a.getElement(0, 1));
 		return vec;
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getActiveDualInternalVariablesTensor(IVector a) {
 		IMatrix tensor = new IMatrix(3, 3);
@@ -261,7 +277,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 		tensor.setElement(1, 0, a.getElement(2));
 		return tensor;
 	}
-	
+
 	/** {@inheritDoc} */
 	public IVector getActiveDualInternalVariablesVector(IMatrix a) {
 		IVector vec = new IVector(3);
@@ -270,7 +286,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 		vec.setElement(2, a.getElement(0, 1));
 		return vec;
 	}
-	
+
 	/** {@inheritDoc} */
 	public IVector reduceToVector(Tensor tensor) {
 		IVector vector = new IVector(3);
@@ -342,7 +358,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 
 		return mBkmia;		
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getDisplacementGradientTStressMatrix(HashMap<String, Double> matValues) {
 
@@ -357,12 +373,12 @@ public abstract class BemPlane extends BemAnalysisModel {
 		coefficients.setElement(0, 1, 0.0);
 		coefficients.setElement(0, 2, 0.0);
 		coefficients.setElement(0, 3, dLambdal);
-		
+
 		coefficients.setElement(1, 0, dLambdal);
 		coefficients.setElement(1, 1, 0.0);
 		coefficients.setElement(1, 2, 0.0);
 		coefficients.setElement(1, 3, dLambdal + 2.0 * dMi);
-		
+
 		coefficients.setElement(2, 0, 0.0);
 		coefficients.setElement(2, 1, dMi);
 		coefficients.setElement(2, 2, dMi);
@@ -371,7 +387,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 		return coefficients;		
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getDisplacementGradientTStrainMatrix() {
 
@@ -381,12 +397,12 @@ public abstract class BemPlane extends BemAnalysisModel {
 		coefficients.setElement(0, 1, 0.0);
 		coefficients.setElement(0, 2, 0.0);
 		coefficients.setElement(0, 3, 0.0);
-		
+
 		coefficients.setElement(1, 0, 0.0);
 		coefficients.setElement(1, 1, 0.0);
 		coefficients.setElement(1, 2, 0.0);
 		coefficients.setElement(1, 3, 1.0);
-		
+
 		coefficients.setElement(2, 0, 0.0);
 		coefficients.setElement(2, 1, 0.5);
 		coefficients.setElement(2, 2, 0.5);
@@ -395,7 +411,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 		return coefficients;		
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getDisplacementGradientXMatrix(double[] x) {
 
@@ -408,7 +424,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 		coefficients.setElement(0, 1, dx2);
 		coefficients.setElement(0, 2, 0.0);
 		coefficients.setElement(0, 3, 0.0);
-		
+
 		coefficients.setElement(1, 0, 0.0);
 		coefficients.setElement(1, 1, 0.0);
 		coefficients.setElement(1, 2, dx1);
@@ -417,7 +433,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 		return coefficients;		
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getDisplacementGradientNMatrix(IVector n) {
 
@@ -429,7 +445,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 		coefficients.setElement(0, 0, dn1);
 		coefficients.setElement(0, 1, 0.0);
 		coefficients.setElement(0, 2, dn2);
-		
+
 		coefficients.setElement(1, 0, 0.0);
 		coefficients.setElement(1, 1, dn2);
 		coefficients.setElement(1, 2, dn1);
@@ -442,7 +458,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 	public IMatrix getStressRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
 
 		// (* Yet to check. *)
-		
+
 		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 		double dc1 = 1 / (1 - dNu);
 		double n0 = vNormal.getElement(0);
@@ -465,15 +481,15 @@ public abstract class BemPlane extends BemAnalysisModel {
 		return coefficients;
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getStressRecoveryInitialStrainTerms(IVector vNormal, HashMap<String, Double> matValues) {
-	throw new UnsupportedOperationException("TO DO!");
+		throw new UnsupportedOperationException("TO DO!");
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix getStrainRecoveryInitialStressTerms(IVector vNormal, HashMap<String, Double> matValues) {
-		
+
 		// (* Yet to check. *)
 
 		double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));
@@ -501,10 +517,10 @@ public abstract class BemPlane extends BemAnalysisModel {
 		return coefficients;
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getStrainRecoveryInitialStrainTerms(IVector vNormal, HashMap<String, Double> matValues) {
-	throw new UnsupportedOperationException("TO DO!");
+		throw new UnsupportedOperationException("TO DO!");
 	}
 
 	/** {@inheritDoc} */
@@ -516,7 +532,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		return e;
 	}
-	
+
 	/** Gets the altered Poisson's coefficient due to plane stress state or plane strain state analysis.
 	 *  * @param dNu The unaltered Poisson's coefficient.
 	 * @return The altered Poisson's coefficient as a double. */
@@ -527,7 +543,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 	 * @param dNu The unaltered Poisson's coefficient.
 	 * @return The altered Young's modulus as a double. */
 	public abstract double getYoungModulus(double dE, double dNu);
-	
+
 	/** Gets the altered Lamé Parameter \lambda due to plane stress state or plane strain state analysis.
 	 * @param dE The unaltered Young's modulus.
 	 * @param dNu The unaltered Poisson's coefficient.

@@ -79,7 +79,6 @@ public class Strongly2D3DGaoDavies extends BemSingularIntegrator {
 		while (subElementsIterator.hasNext()) {
 
 			BemElement subElement = subElementsIterator.next();
-			subElement.setAnalysisModel(analysisModel);
 			Shape subShape = subElement.getShape();
 			IMatrix subCartesianNodalCoordsMatrix = subElement.getCartesianNodalCoordsMatrix();			
 
@@ -122,7 +121,6 @@ public class Strongly2D3DGaoDavies extends BemSingularIntegrator {
 
 			if (!cOuterBoundary.containNode(cp)) {
 
-				cOuterBoundary.setAnalysisModel(analysisModel);
 				Shape outerShape = cOuterBoundary.getShape();
 				IMatrix outerCartesianNodalCoordsMatrix = cOuterBoundary.getCartesianNodalCoordsMatrix();
 

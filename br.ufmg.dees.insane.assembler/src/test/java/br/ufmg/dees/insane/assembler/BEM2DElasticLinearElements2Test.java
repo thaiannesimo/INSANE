@@ -47,8 +47,8 @@ import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.BL2;
 import br.ufmg.dees.insane.model.femModel.shape.BQ4;
-import br.ufmg.dees.insane.model.femModel.shape.L2;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -66,8 +66,8 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 public class BEM2DElasticLinearElements2Test extends TestCase {
 
 	private BemModel model = new BemModel();
-	private BemExplicitAssembler eAssembler = new BemExplicitAssembler();
-	private BemImplicitAssembler iAssembler = new BemImplicitAssembler();
+	private BemExplicit eAssembler = new BemExplicit();
+	private BemImplicit iAssembler = new BemImplicit();
 	private FundamentalSolution fs = new Kelvin2DPlaneStrain();
 	private AnalysisModel am = new BemPlaneStrain();
 
@@ -125,7 +125,7 @@ public class BEM2DElasticLinearElements2Test extends TestCase {
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
 
-		Shape shapeL2 = new L2();		
+		Shape shapeL2 = new BL2();		
 		Shape shapeQ4 = new BQ4();
 
 		model.add(m);

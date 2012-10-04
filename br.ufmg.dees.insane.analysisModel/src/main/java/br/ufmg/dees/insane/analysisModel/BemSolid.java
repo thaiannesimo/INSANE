@@ -60,7 +60,7 @@ public class BemSolid extends BemAnalysisModel {
 	public String[] getDualInternalVariablesLabels() {
 		// "sigmaXX", "sigmaYY", "sigmaZZ", "tauXY", "tauXZ", "tauYZ"
 		String[] dLabels = {"Stress_Sxx", "Stress_Syy", "Stress_Szz", "Stress_Sxy", "Stress_Sxz", "Stress_Syz"};
-//		String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c3zz", "\u03c3xy", "\u03c3xz", "\u03c3yz"};
+		//		String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c3zz", "\u03c3xy", "\u03c3xz", "\u03c3yz"};
 		return dLabels;
 	}
 
@@ -69,7 +69,7 @@ public class BemSolid extends BemAnalysisModel {
 	public String[] getInternalVariablesLabels() {
 		// "epsilonXX", "epsilonYY", "epsilonZZ", "gammaXY", "gammaXZ", "gammaYZ"
 		String[] dLabels = {"Strain_exx", "Strain_eyy", "Strain_ezz", "Strain_2exy", "Strain_2exz", "Strain_2eyz"};
-//		String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b5zz", "2\u03b5xy", "2\u03b5xz", "2\u03b5yz"};
+		//		String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b5zz", "2\u03b5xy", "2\u03b5xz", "2\u03b5yz"};
 		return dLabels;
 	}
 
@@ -110,13 +110,22 @@ public class BemSolid extends BemAnalysisModel {
 	@Override
 	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {
 
-		IMatrix tangentVectors3D = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
-		IVector vNormal3D = new IVector(3);
-		IVector tg1 = new IVector(3); tangentVectors3D.getRow(0, tg1);
-		IVector tg2 = new IVector(3); tangentVectors3D.getRow(1, tg2);
-		vNormal3D.cross(tg1, tg2);
-		vNormal3D.scale(1 / vNormal3D.norm());
-		return vNormal3D;
+		if (cartesianNodalCoordsMatrix.getNumRow() == 1) {
+
+			IVector vNormal3D = new IVector(3);
+			return vNormal3D;
+
+		} else {
+
+			IMatrix tangentVectors3D = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
+			IVector vNormal3D = new IVector(3);
+			IVector tg1 = new IVector(3); tangentVectors3D.getRow(0, tg1);
+			IVector tg2 = new IVector(3); tangentVectors3D.getRow(1, tg2);
+			vNormal3D.cross(tg1, tg2);
+			vNormal3D.scale(1 / vNormal3D.norm());
+			return vNormal3D;
+
+		}
 
 	}
 
@@ -124,19 +133,25 @@ public class BemSolid extends BemAnalysisModel {
 	/** {@inheritDoc}*/
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 
-		int nIntrinsicCoords = dl.getNumRow();
-
-		switch (nIntrinsicCoords) {
+		switch (dl.getNumRow()) {
 
 		case 1:
 
-			IMatrix jacobian1D = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
-			jacobian1D.mul(dl, cN);
-			double j = 0;
-			for (int i = 0; i < jacobian1D.getNumCol(); i++) {
-				j += jacobian1D.getElement(0, i) * jacobian1D.getElement(0, i);
-			}		
-			return Math.sqrt(j);
+			if (cN.getNumRow() == 1) {
+
+				return 1.0;
+
+			} else {				
+
+				IMatrix jacobian1D = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
+				jacobian1D.mul(dl, cN);
+				double j = 0;
+				for (int i = 0; i < jacobian1D.getNumCol(); i++) {
+					j += jacobian1D.getElement(0, i) * jacobian1D.getElement(0, i);
+				}		
+				return Math.sqrt(j);
+				
+			}
 
 		case 2:
 
@@ -170,7 +185,7 @@ public class BemSolid extends BemAnalysisModel {
 		}
 		return al;
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {		
 
@@ -200,7 +215,7 @@ public class BemSolid extends BemAnalysisModel {
 
 		return ml;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getCompliance(IMatrix e) {
@@ -357,7 +372,7 @@ public class BemSolid extends BemAnalysisModel {
 
 		return mBkmia;		
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getDisplacementGradientTStressMatrix(HashMap<String, Double> matValues) {
 
@@ -377,7 +392,7 @@ public class BemSolid extends BemAnalysisModel {
 		coefficients.setElement(0, 6, 0.0);
 		coefficients.setElement(0, 7, 0.0);
 		coefficients.setElement(0, 8, dLambda);
-		
+
 		coefficients.setElement(1, 0, dLambda);
 		coefficients.setElement(1, 1, 0.0);
 		coefficients.setElement(1, 2, 0.0);
@@ -387,7 +402,7 @@ public class BemSolid extends BemAnalysisModel {
 		coefficients.setElement(1, 6, 0.0);
 		coefficients.setElement(1, 7, 0.0);
 		coefficients.setElement(1, 8, dLambda);
-		
+
 		coefficients.setElement(2, 0, dLambda);
 		coefficients.setElement(2, 1, 0.0);
 		coefficients.setElement(2, 2, 0.0);
@@ -397,7 +412,7 @@ public class BemSolid extends BemAnalysisModel {
 		coefficients.setElement(2, 6, 0.0);
 		coefficients.setElement(2, 7, 0.0);
 		coefficients.setElement(2, 8, dLambda + 2.0 * dMi);
-		
+
 		coefficients.setElement(3, 0, 0.0);
 		coefficients.setElement(3, 1, dMi);
 		coefficients.setElement(3, 2, 0.0);
@@ -407,7 +422,7 @@ public class BemSolid extends BemAnalysisModel {
 		coefficients.setElement(3, 6, 0.0);
 		coefficients.setElement(3, 7, 0.0);
 		coefficients.setElement(3, 8, 0.0);
-		
+
 		coefficients.setElement(4, 0, 0.0);
 		coefficients.setElement(4, 1, 0.0);
 		coefficients.setElement(4, 2, dMi);
@@ -417,7 +432,7 @@ public class BemSolid extends BemAnalysisModel {
 		coefficients.setElement(4, 6, dMi);
 		coefficients.setElement(4, 7, 0.0);
 		coefficients.setElement(4, 8, 0.0);
-		
+
 		coefficients.setElement(5, 0, 0.0);
 		coefficients.setElement(5, 1, 0.0);
 		coefficients.setElement(5, 2, 0.0);
@@ -431,7 +446,7 @@ public class BemSolid extends BemAnalysisModel {
 		return coefficients;		
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getDisplacementGradientTStrainMatrix() {
 
@@ -446,7 +461,7 @@ public class BemSolid extends BemAnalysisModel {
 		coefficients.setElement(0, 6, 0.0);
 		coefficients.setElement(0, 7, 0.0);
 		coefficients.setElement(0, 8, 0.0);
-		
+
 		coefficients.setElement(1, 0, 0.0);
 		coefficients.setElement(1, 1, 0.0);
 		coefficients.setElement(1, 2, 0.0);
@@ -456,7 +471,7 @@ public class BemSolid extends BemAnalysisModel {
 		coefficients.setElement(1, 6, 0.0);
 		coefficients.setElement(1, 7, 0.0);
 		coefficients.setElement(1, 8, 0.0);
-		
+
 		coefficients.setElement(2, 0, 0.0);
 		coefficients.setElement(2, 1, 0.0);
 		coefficients.setElement(2, 2, 0.0);
@@ -466,7 +481,7 @@ public class BemSolid extends BemAnalysisModel {
 		coefficients.setElement(2, 6, 0.0);
 		coefficients.setElement(2, 7, 0.0);
 		coefficients.setElement(2, 8, 1.0);
-		
+
 		coefficients.setElement(3, 0, 0.0);
 		coefficients.setElement(3, 1, 0.5);
 		coefficients.setElement(3, 2, 0.0);
@@ -476,7 +491,7 @@ public class BemSolid extends BemAnalysisModel {
 		coefficients.setElement(3, 6, 0.0);
 		coefficients.setElement(3, 7, 0.0);
 		coefficients.setElement(3, 8, 0.0);
-		
+
 		coefficients.setElement(4, 0, 0.0);
 		coefficients.setElement(4, 1, 0.0);
 		coefficients.setElement(4, 2, 0.5);
@@ -486,7 +501,7 @@ public class BemSolid extends BemAnalysisModel {
 		coefficients.setElement(4, 6, 0.5);
 		coefficients.setElement(4, 7, 0.0);
 		coefficients.setElement(4, 8, 0.0);
-		
+
 		coefficients.setElement(5, 0, 0.0);
 		coefficients.setElement(5, 1, 0.0);
 		coefficients.setElement(5, 2, 0.0);
@@ -500,7 +515,7 @@ public class BemSolid extends BemAnalysisModel {
 		return coefficients;		
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getDisplacementGradientXMatrix(double[] x) {
 
@@ -519,7 +534,7 @@ public class BemSolid extends BemAnalysisModel {
 		coefficients.setElement(0, 6, 0.0);
 		coefficients.setElement(0, 7, 0.0);
 		coefficients.setElement(0, 8, 0.0);
-		
+
 		coefficients.setElement(1, 0, 0.0);
 		coefficients.setElement(1, 1, 0.0);
 		coefficients.setElement(1, 2, 0.0);
@@ -529,7 +544,7 @@ public class BemSolid extends BemAnalysisModel {
 		coefficients.setElement(1, 6, 0.0);
 		coefficients.setElement(1, 7, 0.0);
 		coefficients.setElement(1, 8, 0.0);
-		
+
 		coefficients.setElement(2, 0, 0.0);
 		coefficients.setElement(2, 1, 0.0);
 		coefficients.setElement(2, 2, 0.0);
@@ -543,7 +558,7 @@ public class BemSolid extends BemAnalysisModel {
 		return coefficients;		
 
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getDisplacementGradientNMatrix(IVector n) {
 
@@ -559,14 +574,14 @@ public class BemSolid extends BemAnalysisModel {
 		coefficients.setElement(0, 3, dn2);
 		coefficients.setElement(0, 4, dn3);
 		coefficients.setElement(0, 5, 0.0);
-		
+
 		coefficients.setElement(1, 0, 0.0);
 		coefficients.setElement(1, 1, dn2);
 		coefficients.setElement(1, 2, 0.0);
 		coefficients.setElement(1, 3, dn1);
 		coefficients.setElement(1, 4, 0.0);
 		coefficients.setElement(1, 5, dn3);
-		
+
 		coefficients.setElement(2, 0, 0.0);
 		coefficients.setElement(2, 1, 0.0);
 		coefficients.setElement(2, 2, dn3);
@@ -686,7 +701,7 @@ public class BemSolid extends BemAnalysisModel {
 
 		return (d);
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public Tensor getComplianceTensor(IMatrix e) {

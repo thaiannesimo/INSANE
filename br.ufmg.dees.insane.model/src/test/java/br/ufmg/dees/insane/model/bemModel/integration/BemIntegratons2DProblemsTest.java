@@ -29,25 +29,22 @@ package br.ufmg.dees.insane.model.bemModel.integration;
 import java.util.HashMap;
 
 import junit.framework.TestCase;
-
-import org.junit.Ignore;
-
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemPlaneStrain;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2DPlaneStrain;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
+import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
+import br.ufmg.dees.insane.model.femModel.shape.BL2;
 import br.ufmg.dees.insane.model.femModel.shape.BL3;
 import br.ufmg.dees.insane.model.femModel.shape.BQ4;
 import br.ufmg.dees.insane.model.femModel.shape.BQ8;
-import br.ufmg.dees.insane.model.femModel.shape.L2;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -56,7 +53,6 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * (** All reference values based on a C++ BEM code. Error +/- 1e-5 **)
  * @author Filipe Emanuel
  * @since July 2012 */
-@Ignore
 public class BemIntegratons2DProblemsTest extends TestCase {
 
 	private BemModel model = new BemModel();
@@ -93,37 +89,23 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		BemElement c1 = new BemElement(); c1.setLabel("C1"); c1.addNode(n2); c1.addNode(n1); c1.addNode(n4); c1.addNode(n5); c1.setInternal(true); model.add(c1);
 		BemElement c2 = new BemElement(); c2.setLabel("C2"); c2.addNode(n2); c2.addNode(n1); c2.addNode(n4); c2.addNode(n5); c2.addNode(n6); c2.addNode(n7); c2.addNode(n8); c2.addNode(n9); c2.setInternal(true); model.add(c2);			
 
-		e1.setShape(new L2());
+		e1.setShape(new BL2());
 		e2.setShape(new BL3());
 		c1.setShape(new BQ4());
 		c2.setShape(new BQ8());
-		
-		BemSingularIntegrator w1D = new Weakly1DHuang();
-		BemSingularIntegrator s1D = new Strongly1DGuiggianiCasalini();		
-		BemSingularIntegrator w2D = new Weakly2D3DLachatWatson();
-		BemSingularIntegrator s2D = new Strongly2D3DGaoDavies();
+
+		BemProblemDriver problemDriver = new BemProblemDriver();
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			model.getElementsList().get(i).setAnalysisModel(am);
-			model.getElementsList().get(i).setConstitutiveModel(cm);
-			
-			if (!((BemElement) model.getElementsList().get(i)).isInternal()) {				
-				((BemElement) model.getElementsList().get(i)).setIntWeaklySingular(w1D);
-				((BemElement) model.getElementsList().get(i)).setIntStronglySingular(s1D);			
-				}			
-			if (((BemElement) model.getElementsList().get(i)).isInternal()) {				
-				((BemElement) model.getElementsList().get(i)).setIntWeaklySingular(w2D);
-				((BemElement) model.getElementsList().get(i)).setIntStronglySingular(s2D);					
-			}
-			
+			model.getElementsList().get(i).setProblemDriver(problemDriver);			
 		}
 
-		for (int i = 0; i < model.getNodesList().size(); i++) {		
-			PrescribedDegeneration dgn = new PrescribedDegeneration();
-			dgn.setThickness(1.0);
-			dgn.setMaterial(mat);
-			((BemNode) model.getNodesList().get(i)).setDgn(dgn);
-		}
+		model.setProblemDriver(problemDriver);
+		model.setGlobalAnalysisModel(am);
+		model.add(cm);
+		model.add(mat);
+		model.init();
 
 	}
 
@@ -751,7 +733,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		IMatrix m;
 		BemNode cp;
 		BemElement e;
-		
+
 		double diff = 1e-6;
 
 		// --------------------------------------------------------
@@ -997,7 +979,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N2");
 
 		m = c.getIntWeaklySingular().integrate(FundamentalSolution.E, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, -0.00000205835573909 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, 0.000000631185411276 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, -0.00000212306932018 / m.getElement(0, 2), diff);
@@ -1052,7 +1034,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N1");
 
 		m = c.getIntWeaklySingular().integrate(FundamentalSolution.E, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, -0.000000606574509004 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, -0.000000649154236088 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, 0.00000248191252717 / m.getElement(0, 2), diff);
@@ -1107,7 +1089,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N4");
 
 		m = c.getIntWeaklySingular().integrate(FundamentalSolution.E, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, -0.00000270576851249 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, 0.000000696448071576 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, -0.0000023852742608 / m.getElement(0, 2), diff);
@@ -1156,13 +1138,13 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		assertEquals("error", 1.0, 0.000000152822231204 / m.getElement(1, 21), diff);
 		assertEquals("error", 1.0, 0.00000488714860558 / m.getElement(1, 22), diff);
 		assertEquals("error", 0.5, 0.00000740001376691 / m.getElement(1, 23), diff);
-		
+
 		// --------------------------------------------------------
 
 		cp = (BemNode) model.getNode("N5");
 
 		m = c.getIntWeaklySingular().integrate(FundamentalSolution.E, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, 0.00000316738532291 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, -0.00000068643686024 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, -0.00000292726531987 / m.getElement(0, 2), diff);
@@ -1217,7 +1199,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N6");
 
 		m = c.getIntWeaklySingular().integrate(FundamentalSolution.E, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, 0.00000483672080557 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, -0.00000210431108031 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, 0.00000267190132155 / m.getElement(0, 2), diff);
@@ -1272,7 +1254,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N7");
 
 		m = c.getIntWeaklySingular().integrate(FundamentalSolution.E, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, -0.00000537467236774 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, 0.00000201742588851 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, -0.000000200265124124 / m.getElement(0, 2), diff);
@@ -1327,7 +1309,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N8");
 
 		m = c.getIntWeaklySingular().integrate(FundamentalSolution.E, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, -0.000000471899566453 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, 0.000000681962944453 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, -0.00000366705801095 / m.getElement(0, 2), diff);
@@ -1382,7 +1364,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N9");
 
 		m = c.getIntWeaklySingular().integrate(FundamentalSolution.E, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, 0.00000561223319589 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, -0.00000295470943239 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, 0.00000266094774268 / m.getElement(0, 2), diff);
@@ -1440,7 +1422,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		IMatrix m;
 		BemNode cp;
 		BemElement e;
-		
+
 		double diff = 1e-6;
 
 		// --------------------------------------------------------
@@ -1558,7 +1540,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N2");
 
 		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, -0.0394732439307 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, 0.0205651331556 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, -0.0202518470311 / m.getElement(0, 2), diff);
@@ -1601,7 +1583,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N1");
 
 		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, -0.0219368961716 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, -0.00212018337998 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, 0.0744572356474 / m.getElement(0, 2), diff);
@@ -1644,7 +1626,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N4");
 
 		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, 0.00969506779677 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, -0.0124671317278 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, -0.0372678537632 / m.getElement(0, 2), diff);
@@ -1687,7 +1669,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N5");
 
 		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, 0.0659354991136 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, -0.0137177812328 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, 0.0242317709599 / m.getElement(0, 2), diff);
@@ -1734,7 +1716,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N2");
 
 		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, -0.119994232794 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, 0.0400805866826 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, 0.0969103884345 / m.getElement(0, 2), diff);
@@ -1813,7 +1795,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N1");
 
 		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, -0.0363234168718 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, 0.0258226011269 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, -0.0199926079381 / m.getElement(0, 2), diff);
@@ -1892,7 +1874,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N4");
 
 		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, -0.00953910325756 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, 0.00393926451196 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, 0.0310869602361 / m.getElement(0, 2), diff);
@@ -1971,7 +1953,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N5");
 
 		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, -0.0322588437423 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, 0.0202491814739 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, -0.0422300031733 / m.getElement(0, 2), diff);
@@ -2044,13 +2026,13 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		assertEquals("error", 1.0, 0.0601768766655 / m.getElement(2, 21), diff);
 		assertEquals("error", 1.0, 0.0408770217137 / m.getElement(2, 22), diff);
 		assertEquals("error", 0.5, 0.0258839906343 / m.getElement(2, 23), diff);
-		
+
 		// --------------------------------------------------------
 
 		cp = (BemNode) model.getNode("N6");
 
 		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, -0.0633480156874 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, 0.0212221996187 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, 0.0673714403089 / m.getElement(0, 2), diff);
@@ -2129,7 +2111,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N7");
 
 		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, 0.0520543840139 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, -0.0183391690944 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, 0.000952451414348 / m.getElement(0, 2), diff);
@@ -2208,7 +2190,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N8");
 
 		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, -0.0589322150219 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, 0.0225296824148 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, 0.0124433116307 / m.getElement(0, 2), diff);
@@ -2287,7 +2269,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		cp = (BemNode) model.getNode("N9");
 
 		m = c.getIntStronglySingular().integrate(FundamentalSolution.W, c, cp, fs);
-		
+
 		assertEquals("error", 1.0, 0.0944086227732 / m.getElement(0, 0), diff);
 		assertEquals("error", 1.0, -0.0314414567424 / m.getElement(0, 1), diff);
 		assertEquals("error", 0.5, 0.0315943764625 / m.getElement(0, 2), diff);
@@ -2365,7 +2347,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 
 	/**  */
 	public void testIntegrationsRelations() {
-		
+
 		int iDIV = 3;
 
 		BemElement c = (BemElement) model.getElement("C1");

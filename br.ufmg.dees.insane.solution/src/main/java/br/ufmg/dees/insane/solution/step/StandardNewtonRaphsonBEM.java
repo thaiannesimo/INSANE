@@ -409,7 +409,7 @@ public class StandardNewtonRaphsonBEM extends Observable implements Step, Clonea
 		dxq.zero();
 		currentIteration = 1;
 		
-		for (int j = 0; j < numMaxIterations; j++) {			
+		for (int j = 0; j < numMaxIterations; j++) {
 			
 			// (* B *)
 			this.f = assembler.getFp();

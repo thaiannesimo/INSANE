@@ -182,11 +182,11 @@ public class ContoursNodalResultsComposer implements Composable {
 				isLine = true;
 			} else if (aux1.trim().equals("BL3") && aux.trim().equals("BemPlaneStrain")) {
 				isLine = true;
-			} else if (aux1.trim().equals("L2") && aux.trim().equals("BemPlaneStrain")) {
+			} else if (aux1.trim().equals("BL2") && aux.trim().equals("BemPlaneStrain")) {
 				isLine = true;
 			} else if (aux1.trim().equals("BL3") && aux.trim().equals("BemPlaneStress")) {
 				isLine = true;
-			} else if (aux1.trim().equals("L2") && aux.trim().equals("BemPlaneStress")) {
+			} else if (aux1.trim().equals("BL2") && aux.trim().equals("BemPlaneStress")) {
 				isLine = true;
 			}
 			// else if (aux1.trim().equals("Q4")&&

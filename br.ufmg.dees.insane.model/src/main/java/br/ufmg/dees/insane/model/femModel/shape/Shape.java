@@ -46,9 +46,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public abstract class Shape {
 
 	/** 
-	 * Returns the IVector containing the values of shape function evalueted in provided points.
+	 * Returns the IVector containing the values of shape function evaluated in provided points.
 	 * @param g The array containing the natural coordinates in which the shape function will be evaluated.
-	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @param cN The matrix containing nodal coordinates in Cartesian system.
 	 * @return The IVector containing the values of shape function evaluated in provided points.
 	 */
 	public IVector getShapeFunction(double[] g, IMatrix cN) {
@@ -56,9 +56,9 @@ public abstract class Shape {
 	}
 
 	/** 
-	 * Returns the IMatrix containing the values of shape function derived and evalueted in provided points.
+	 * Returns the IMatrix containing the values of shape function derived and evaluated in provided points.
 	 * @param g The array containing the natural coordinates in which the shape function will be evaluated.
-	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @param cN The matrix containing nodal coordinates in Cartesian system.
 	 * @return The IMatrix containing the values of shape function derived in and evaluated in provided points.
 	 */
 	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN) {
@@ -66,9 +66,9 @@ public abstract class Shape {
 	}
 	
 	/** 
-	 * Returns the IVector containing the values of shape function evalueted in provided points.
+	 * Returns the IVector containing the values of shape function evaluated in provided points.
 	 * @param g The array containing the natural coordinates in which the shape function will be evaluated.
-	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @param cN The matrix containing nodal coordinates in Cartesian system.
 	 * @param lb The shift parameter.
 	 * @return The IVector containing the values of shape function evaluated in provided points.
 	 */
@@ -77,9 +77,9 @@ public abstract class Shape {
 	}
 
 	/** 
-	 * Returns the IMatrix containing the values of shape function derived and evalueted in provided points.
+	 * Returns the IMatrix containing the values of shape function derived and evaluated in provided points.
 	 * @param g The array containing the natural coordinates in which the shape function will be evaluated.
-	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @param cN The matrix containing nodal coordinates in Cartesian system.
 	 * @param lb The shift parameter.
 	 * @return The IMatrix containing the values of shape function derived in and evaluated in provided points.
 	 */
@@ -88,9 +88,9 @@ public abstract class Shape {
 	}
 
 	/** 
-	 * Returns the IMatrix containing the values of shape function derived twice and evalueted in provided points.
+	 * Returns the IMatrix containing the values of shape function derived twice and evaluated in provided points.
 	 * @param g The array containing the natural coordinates in which the shape function will be evaluated.
-	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @param cN The matrix containing nodal coordinates in Cartesian system.
 	 * @return The IMatrix containing the values of shape function derived twice in and evaluated in provided points.
 	 */
 	public abstract IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN);
@@ -357,9 +357,6 @@ public abstract class Shape {
 		if (s.equals(ContactQ4.class.getSimpleName())) {
 			return new ContactQ4();
 		}
-		if (s.equals(BL3D.class.getSimpleName())) {
-			return new BL3D();
-		}
 		if (s.equals(L4.class.getSimpleName())) {
 			return new L4();
 		}
@@ -407,6 +404,9 @@ public abstract class Shape {
 		}
 		if (s.equals(BH8.class.getSimpleName())) {
 			return new BH8();
+		}
+		if (s.equals(BL2.class.getSimpleName())) {
+			return new BL2();
 		}
 		if (s.equals(BL3.class.getSimpleName())) {
 			return new BL3();

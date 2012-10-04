@@ -139,6 +139,16 @@ public class IntegrationPoint {
 		gaussWeights.clear();		
 
 		switch (iNumberNaturalCoords) {
+		
+		case 0:
+			for (int i = 0; i < integrationOrder; i++) {
+				double[] point = new double[1];
+				point[0] = 1.0;
+				gaussPoints.add(point);
+				double weight = 1.0;
+				gaussWeights.add(weight);
+			}
+			break;
 
 		case 1:
 			for (int i = 0; i < integrationOrder; i++) {
