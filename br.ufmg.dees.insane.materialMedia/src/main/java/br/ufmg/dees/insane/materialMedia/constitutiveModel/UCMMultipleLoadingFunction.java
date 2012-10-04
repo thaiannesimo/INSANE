@@ -87,9 +87,9 @@ public class UCMMultipleLoadingFunction extends UnifiedConstitutiveModel impleme
 	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor tangentOperator; 
 		Tensor secantOperator = new Tensor(this.getFilter().getSecantTensor(cpm, mat, cv)); 
-		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(null, mat, cv));
+		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv)); // Acresci como parâmetro o cpm, antes era null!!!
 		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
-		Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(null, mat, cv);
+		Tensor hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv); // Acresci como parâmetro o cpm, antes era null!!!
 		Tensor delta = new Tensor(damageGrad.mijVECnkl(loadingGrad));
 		Tensor deltaL = new Tensor(hardSoft.nmDOTnmijkl(delta));
 		tangentOperator = new Tensor(secantOperator.add2(deltaL));

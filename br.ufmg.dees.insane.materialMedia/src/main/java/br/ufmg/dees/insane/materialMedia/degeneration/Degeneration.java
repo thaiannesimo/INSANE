@@ -184,8 +184,8 @@ public abstract class Degeneration implements Serializable {
 	}
 
 	/** 
-	 * Returns the number of materialpoints of this Degeneration.
-	 * @return The number of materialpoints of this Degeneration.
+	 * Returns the number of material points of this Degeneration.
+	 * @return The number of material points of this Degeneration.
 	 */
 	public int getNumberOfPoints() {
 		return this.materialPoints.size();
@@ -216,9 +216,9 @@ public abstract class Degeneration implements Serializable {
 	}
 
 	/** 
-	 * Returns a materialpoint of this Degeneration.
+	 * Returns a material point of this Degeneration.
 	 * @param i The index of the material point.
-	 * @return A materialpoint of this Degeneration.
+	 * @return A material point of this Degeneration.
 	 */
 	public MaterialPoint getMaterialPoint(int i) {
 		return this.materialPoints.get(i);

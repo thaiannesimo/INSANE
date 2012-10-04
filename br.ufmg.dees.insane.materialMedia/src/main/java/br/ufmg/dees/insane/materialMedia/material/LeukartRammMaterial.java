@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -33,39 +34,20 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.UnifiedConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.material.damageLaw.Damagable;
 import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLaw;
-import br.ufmg.dees.insane.materialMedia.material.damageLaw.DamageLawExponential;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
  * A class representing Leukart's and Ramm's material.
  * @author Anderson Renato Vobornik Wolenski
  * @since 18/09/2012
- * @version 24/09/2012, last modified September 2012
+ * @version 04/10/2012, last modified October 2012
  */
-public class LeukartRammMaterial extends MicroplaneMaterial implements Damagable {
+public class LeukartRammMaterial extends MicroplaneMaterial implements Serializable, Damagable {
 
 	private static final long serialVersionUID = 1L;
 
 	/** Parameter that represents the Evolution Damage Function.*/
 	private DamageLaw damageLaw;
-
-	/** Parameter that represents the Evolution Damage Function.*/
-	private DamageLawExponential damageLawExponential;
-	
-	/**
-	 * Return the DamageLawExponential.
-	 * @return damageLawExponential The Evolution Damage Function.
-	 */
-	public DamageLawExponential getDamageLawExponential() {
-		return damageLawExponential;
-	}
-	/**
-	 * Set the DamageLawExponential to damageLaw.
-	 * @param damageLawExponential The Evolution Damage Function.
-	 */
-	public void setDamageLawExponential(DamageLawExponential damageLawExponential) {
-		this.damageLawExponential = damageLawExponential;
-	}
 	
 	/**
 	 * Return the DamageLaw.
@@ -104,7 +86,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Damagable
 	 */
 	public LeukartRammMaterial() {
 		this.setLabel("LeukartRammMaterial");
-		this.setMaterialValues(new HashMap<String, Double>(13));
+		this.setMaterialValues(new HashMap<String, Double>(3));
 	}
 
 	/**
@@ -115,7 +97,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Damagable
 	 */
 	public LeukartRammMaterial(double elast, double nu, double ratio) {
 		this.setLabel("LeukartRammMaterial");
-		this.setMaterialValues(new HashMap<String, Double>(13));
+		this.setMaterialValues(new HashMap<String, Double>(3));
 		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(Material.POISSON, nu);
 		this.setMaterialValues(MicroplaneMaterial.RATIO, ratio);
@@ -124,7 +106,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Damagable
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPs(IMatrix e) {
-		return this.getPs();
+		return this.getPt();
 	}
 	
 	/** 
@@ -155,20 +137,20 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Damagable
 		pt.setElement(0, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
 //		pt.setElement(0, 3, (this.getDamageLawExponential().getAlpha()));
 //		pt.setElement(0, 4, (this.getDamageLawExponential().getBetha()));
-		pt.setElement(0, 5, (this.getDamageLaw().getKappa0()));
+//		pt.setElement(0, 5, (this.getDamageLaw().getKappa0()));
 		pt.setElement(1, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(1, 1, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
 		pt.setElement(1, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-		pt.setElement(1, 3, (this.getMaterialValues(MicroplaneMaterial.RATIO).doubleValue()));
+//		pt.setElement(1, 3, (this.getMaterialValues(MicroplaneMaterial.RATIO).doubleValue()));
 		pt.setElement(2, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(2, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(2, 2, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
 //		pt.setElement(3, 0, (this.getDamageLawExponential().getAlpha()));
-		pt.setElement(3, 1, (this.getMaterialValues(MicroplaneMaterial.RATIO).doubleValue()));
+//		pt.setElement(3, 1, (this.getMaterialValues(MicroplaneMaterial.RATIO).doubleValue()));
 		pt.setElement(3, 3, (this.getShearModulus()));
 //		pt.setElement(4, 0, (this.getDamageLawExponential().getBetha()));
 		pt.setElement(4, 4, (this.getShearModulus()));
-		pt.setElement(5, 0, (this.getDamageLaw().getKappa0()));
+//		pt.setElement(5, 0, (this.getDamageLaw().getKappa0()));
 		pt.setElement(5, 5, (this.getShearModulus()));
 		return pt;
 	}

@@ -30,7 +30,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointLeukart;
-import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 10/09/2012, last modified September 2012
+ * @version 04/10/2012, last modified October 2012
  */
 public abstract class VDSplitToMicroplaneModelFilter extends MicroplaneConstitutiveModelFilter implements Serializable {
 
@@ -53,27 +53,28 @@ public abstract class VDSplitToMicroplaneModelFilter extends MicroplaneConstitut
 	/** 
 	 * This method calculated the Volumetric Parcel of the Strain Tensor, and throws the exception, if necessary.
 	 * @param cpm The ContinuousPointModel.
-	 * @param strainTensor The Strain Tensor.
-	 * @return eV Returns the Volumetric Parcel of the Strain Tensor.
+	 * @param strainTensor The Second Order Strain Tensor.
+	 * @return eV Returns the Volumetric Parcel of the Zero Order Strain Tensor.
 	 * @throws Exception - An Exception can be thrown.
 	 */
 	public Tensor getVolumetricStrain(Tensor strainTensor, ContinuousPointModel cpm) throws Exception {
-		Tensor vol = ((MicroplanePointLeukart) cpm).getVolInternalVariableOperator();
+		Tensor vol = new Tensor(2);
+		vol = ((MicroplanePointLeukart) cpm).getVolInternalVariableOperator();
 		Tensor eV = vol.ijDOTji(strainTensor);
 		return eV;
 	}
 
 	/** 
 	 * This method calculated the Deviatoric Parcel of the Strain Tensor, and throws the exception, if necessary.
-	 * @param cpm The ContinuousPointModel.
-	 * @param strainTensor The Strain Tensor.
+	 * @param cpm The Continuous Point Model.
+	 * @param strainTensor The Second Order Strain Tensor.
 	 * @param cv Constitutive Variables.
-	 * @return eD Returns the Deviatoric Parcel of the Strain Tensor.
+	 * @return eD Returns the Deviatoric Parcel of the First Order Strain Tensor.
 	 * @throws Exception - An Exception can be thrown.
 	 */
 	public Tensor getDeviatoricStrain(Tensor strainTensor, ContinuousPointModel cpm, HashMap<Object, Object> cv) throws Exception {
-		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) cv.get(SLFMMLeukartRamm.MICROPLANE);
-		Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator(mp.getNormal());
+		Tensor dev = new Tensor(3);
+		dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator((IVector) cv.get(SLFMMLeukartRamm.NORMAL));
 		Tensor eD = dev.ijkDOTji(strainTensor);
 		return eD;
 	}

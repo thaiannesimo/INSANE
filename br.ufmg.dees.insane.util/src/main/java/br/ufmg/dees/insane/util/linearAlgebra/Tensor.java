@@ -1500,7 +1500,7 @@ public class Tensor implements Serializable {
 	 * Returns the contractions between a second order tensor with another second order tensor, resulting in a first order tensor.
 	 * Unit testing performed in this method. (Making test!!!! Equal the method ijDOTij)
 	 * @param t2 The second order tensor.
-	 * @return The first order tensor.
+	 * @return The zero order tensor.
 	 */
 	public Tensor ijDOTji(Tensor t2) {
 		Tensor t0 = new Tensor(0);

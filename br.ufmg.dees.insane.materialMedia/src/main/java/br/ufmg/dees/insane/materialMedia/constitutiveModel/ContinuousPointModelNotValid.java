@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
 /**
- * Class representing AnalysisModelNotValid.
+ * Class representing ContinuousPointModelNotValid.
  * @author Flavio Fonseca
  * @since October 2006
  */

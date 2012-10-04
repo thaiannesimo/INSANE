@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * A class representing MicroplanePointModel.
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 25/09/2012, last modified September 2012
+ * @version 04/10/2012, last modified October 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -90,9 +90,6 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		n.setValue(1, normal.getElement(0));
 		n.setValue(2, normal.getElement(1));
 		n.setValue(3, normal.getElement(2));
-//		n.setElement(0, 0, normal.getElement(0));
-//		n.setElement(1, 0, normal.getElement(1));
-//		n.setElement(2, 0, normal.getElement(2));
 		Tensor iDev = dev.deviatoricIdentity();
 		dev = dev.iDOTimno(n, iDev);
 		return dev;
@@ -126,40 +123,70 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		return v;
 	}
 	
-	/** {@inheritDoc} */
+	/** {@inheritDoc} */ // ?????????????
 	@Override
-	public IMatrix reduceToMatrix(Tensor tensor) { // Verificar implementação!!!!
+	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix s = new IMatrix(4, 4);
 		s.setElement(0, 0, tensor.getElement(0, 0));
 		s.setElement(0, 1, tensor.getElement(1, 1));
 		s.setElement(0, 2, tensor.getElement(0, 1));
-
+		s.setElement(0, 3, tensor.getElement(0, 2));
+		
 		s.setElement(1, 0, tensor.getElement(3, 3));
 		s.setElement(1, 1, tensor.getElement(4, 4));
 		s.setElement(1, 2, tensor.getElement(3, 4));
-
+		s.setElement(1, 3, tensor.getElement(3, 5));
+		
 		s.setElement(2, 0, tensor.getElement(0, 3));
 		s.setElement(2, 1, tensor.getElement(1, 4));
 		s.setElement(2, 2, tensor.getElement(0, 4));
+		s.setElement(2, 3, tensor.getElement(0, 5));
+		
+		s.setElement(3, 0, tensor.getElement(0, 6));
+		s.setElement(3, 1, tensor.getElement(1, 7));
+		s.setElement(3, 2, tensor.getElement(0, 7));
+		s.setElement(3, 3, tensor.getElement(0, 8));
 		return s;
 	}
 	
-	/** {@inheritDoc} */ // Verificar implementação!!!
+//	/** {@inheritDoc} */  // Ver necessidade do método!!! Apagá-lo na superclasse.
+//	@Override
+//	public Tensor getInternalVariablesTensor(IVector v) {
+//		Tensor tensor = new Tensor(2);
+//		tensor.setValue(1, 1, v.getElement(0));
+//		tensor.setValue(1, 2, v.getElement(2) / 2.0);
+//		tensor.setValue(2, 2, v.getElement(1));
+//		tensor.setValue(2, 1, v.getElement(2) / 2.0);
+//		tensor.setValue(3, 3, v.getElement(3));
+//		return tensor;
+//	}
+	
+	/** {@inheritDoc} */ // ?????
 	@Override
-	public IMatrix getActiveInternalVariablesTensor(IVector e) {
+	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix m) {
+		return e;
+	}
+	
+	/** {@inheritDoc} */ // ???????????????
+	@Override
+	public IVector getActiveDualInternalVariablesVector(Tensor stressTensor) {
+		IVector stressVector = new IVector(4);
+		stressVector.setElement(0, (stressTensor.getValue(1, 1) + stressTensor.getValue(2, 2) + stressTensor.getValue(3, 3)));
+		stressVector.setElement(1, (stressTensor.getValue(1, 2) / 2.0 + stressTensor.getValue(2, 1) / 2.0));
+		stressVector.setElement(2, (stressTensor.getValue(1, 3) / 2.0 + stressTensor.getValue(3, 1) / 2.0));
+		stressVector.setElement(3, (stressTensor.getValue(2, 3) / 2.0 + stressTensor.getValue(3, 2) / 2.0));
+		return stressVector;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getActiveInternalVariablesTensor(IVector eMac) {
 		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setElement(0, 0, e.getElement(0) / 3.0);
-		tensor.setElement(1, 1, e.getElement(0) / 3.0);
-		tensor.setElement(2, 2, e.getElement(0) / 3.0);
-
-		tensor.setElement(0, 1, e.getElement(1) / 2.0);
-		tensor.setElement(1, 0, e.getElement(1) / 2.0);
-
-		tensor.setElement(0, 2, e.getElement(2) / 2.0);
-		tensor.setElement(2, 0, e.getElement(2) / 2.0);
-
-		tensor.setElement(1, 2, e.getElement(3) / 2.0);
-		tensor.setElement(2, 1, e.getElement(3) / 2.0);
+		tensor.setElement(0, 0, eMac.getElement(0));
+		tensor.setElement(0, 1, eMac.getElement(2) / 2.0);
+		tensor.setElement(1, 1, eMac.getElement(1));
+		tensor.setElement(1, 0, eMac.getElement(2) / 2.0);
+		tensor.setElement(2, 2, eMac.getElement(3));
 		return tensor;
 	}
 	

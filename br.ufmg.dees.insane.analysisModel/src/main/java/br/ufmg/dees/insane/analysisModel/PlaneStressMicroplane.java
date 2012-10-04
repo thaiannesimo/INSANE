@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
- * A class representing PlaneStress.
+ * A class representing PlaneStressMicroplane.
  * @author Jamile Fuina
  * @since 04/09/2008
  */
@@ -120,7 +120,7 @@ public class PlaneStressMicroplane extends Plane implements Serializable {
 		tensor.setElement(1, 1, a.getElement(1));
 		tensor.setElement(1, 0, a.getElement(2) / 2.0);
 		tensor.setElement(2, 2, a.getElement(3));
-		return tensor;	
+		return tensor;
 	}
 
 	/** {@inheritDoc} */

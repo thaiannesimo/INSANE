@@ -30,8 +30,6 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.EquivalentStrain;
-import br.ufmg.dees.insane.materialMedia.equivalentStrain.VDSplitEqvStrain;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
@@ -39,8 +37,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 /**
  * This class represents a unified constitutive model filter.
  * 
- * @author Samuel Silva Penna
+ * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
+ * @version 04/10/2012, last modified October 2012
  */
 public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter implements Serializable {
 
@@ -64,7 +63,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	}
 
 	/**
-	 * @param cpm The analysis model.
+	 * @param cpm The Continuous Point Model.
 	 * @param mat The material model.
 	 * @param cv The constitutives variables.
 	 * @return The elastic tensor for Continuous Point Model.
@@ -126,6 +125,30 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	}
 
 	/**
+	 * This method calculated the Loading Function Potential.
+	 * 
+	 * @param cpm The Continuous Point Model.
+	 * @param mat The material model.
+	 * @param cv The constitutives variables.
+	 * @return The loading function potential tensor.
+	 */
+	public Tensor getLoadingFunctionPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+		throw new UnsupportedOperationException("This is not a valid operation!");
+	}
+
+	/**
+	 * This method calculated the Hardening Softening Potential.
+	 * 
+	 * @param cpm The Continuous Point Model.
+	 * @param mat The material model.
+	 * @param cv The constitutives variables.
+	 * @return The Hardening/Softening Potential tensor.
+	 */
+	public Tensor getHardeningSofteningPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
+		throw new UnsupportedOperationException("This is not a valid operation!");
+	}
+
+	/**
 	 * @param am The analysis model.
 	 * @param mat The material model.
 	 * @param cv The constitutives variables.
@@ -137,6 +160,7 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 
 	/**
 	 * Update the constitutives variables.
+	 * 
 	 * @param e A vector representing the material point internal variable.
 	 * @param am The analysis model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
@@ -145,12 +169,14 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	 * @throws Exception
 	 * @throws Exception unsupported operation exception.
 	 */
-	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv,
+			HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
 	/**
 	 * Update the constitutives variables.
+	 * 
 	 * @param e A vector representing the material point internal variable.
 	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
@@ -159,7 +185,8 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	 * @throws Exception
 	 * @throws Exception unsupported operation exception.
 	 */
-	public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv,
+			HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 
@@ -215,22 +242,5 @@ public class UnifiedConstitutiveModelFilter extends ConstitutiveModelFilter impl
 	 */
 	public void setSymmetrized(boolean isSymmetrized) {
 		this.isSymmetrized = isSymmetrized;
-	}
-
-	/**
-	 * Update the constitutives variables. ///////////////// Criado para SLFMMLeukarRamm.
-	 * @param e A vector representing the material point internal variable.
-	 * @param cpm The continuous point model of the constitutiveModel owner.
-	 * @param mat The material of the constitutiveModel owner.
-	 * @param eqv The Equivalent Strain of the constitutiveModel owner.
-	 * @param derEqvStrain The derived Equivalent Strain of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
-	 * @param previous A HashMap with constitutive variables that must be stored.
-	 * @throws Exception
-	 * @throws Exception unsupported operation exception.
-	 */
-	public void updateConstitutivesVariables(IVector e, ContinuousPointModel cpm, Material mat,
-			EquivalentStrain eqv, VDSplitEqvStrain derEqvStrain, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		throw new UnsupportedOperationException("Constituive model not valid!");
 	}
 }

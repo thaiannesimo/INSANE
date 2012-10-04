@@ -27,17 +27,13 @@ package br.ufmg.dees.insane.materialMedia.constitutiveModel.filter;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ContinuousPointModelNotValid;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.MaterialNotValid;
 import br.ufmg.dees.insane.materialMedia.equivalentStrain.EquivalentStrain;
-import br.ufmg.dees.insane.materialMedia.material.Material;
 
 /**
  * This class represents a Microplane Constitutive Model Filter.
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 25/09/2012, last modified August 2012
+ * @version 04/10/2012, last modified October 2012
  */
 public class MicroplaneConstitutiveModelFilter extends UnifiedConstitutiveModelFilter implements Serializable {
 
@@ -51,6 +47,9 @@ public class MicroplaneConstitutiveModelFilter extends UnifiedConstitutiveModelF
 
 	/** The Strain Tensor of a microplane. */
 	public static final String STRAIN_TENSOR = "STRAIN_TENSOR";
+
+	/** The normal vector of a microplane.*/
+	public static final String NORMAL = "NORMAL";
 
 	/** The Equivalent Strain of a microplane. */
 	private EquivalentStrain equivalentStrain;
@@ -74,23 +73,5 @@ public class MicroplaneConstitutiveModelFilter extends UnifiedConstitutiveModelF
 	 */
 	public void setEquivalentStrain(EquivalentStrain equivalentStrain) {
 		this.equivalentStrain = equivalentStrain;
-	}
-	
-	/** 
-	 * Checks the ContinuousPointModel and Material of the constitutiveModel owner, and throws the exception, if necessary.
-	 * @param cpm The ContinuousPointModel to check.
-	 * @param mat The Material to check.
-	 * @throws Exception - An exception to the not valid materials.
-	 */
-	public void check(ContinuousPointModel cpm, Material mat) throws Exception {
-		try {
-			this.check(cpm, mat);
-		} catch (ContinuousPointModelNotValid e) {
-			e.printStackTrace();
-			throw new Exception("Error ContinuousPointModelNotValid: " + e.getLocalizedMessage());
-		} catch (MaterialNotValid e) {
-			e.printStackTrace();
-			throw new Exception("Error MaterialNotValid: " + e.getLocalizedMessage());
-		}
 	}
 }

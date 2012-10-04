@@ -34,7 +34,6 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticC
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFMMLeukartRamm;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSpaceFrameFilter;
-import br.ufmg.dees.insane.materialMedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -43,9 +42,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents a unified constitutive model with a single loading function. 
- * @author Samuel Silva Penna 
+ * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
- * @version 25/09/2012, last modified September 2012
+ * @version 04/10/2012, last modified October 2012
  */
 public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implements Serializable {
 
@@ -92,12 +91,13 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 	
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv,
+			HashMap<Object, Object> previous) throws Exception { // Precisa deixar como parâmetro a variável previous???
 		Tensor tangentOperator;
 		Tensor secantOperator = this.getFilter().getSecantTensor(cpm, mat, cv);
-		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(null, mat, cv));
+		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv)); // Acresci o parâmetro cpm, antes era null!!!
 		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
-		double hardSoft = this.getFilter().getHardeningSofteningPotential(null, mat, cv).getElement(0, 0);
+		double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getElement(0, 0);  // Acresci o parâmetro cpm, antes era null!!!
 		Tensor delta = new Tensor(damageGrad.ijVECkl(loadingGrad));
 		Tensor deltaL = new Tensor(delta.scale(hardSoft));
 		tangentOperator = new Tensor(secantOperator.add2(deltaL));
@@ -116,18 +116,41 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 			ct.mul(aux, l);
 			cpm.modifyInternalVariableOperator(ct, matProps);
 			return ct;
-		} else {
-			if (this.getFilter() instanceof SLFMMLeukartRamm) {
-				if ((Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN) < mat.getMaterialValues(LeukartRammMaterial.KAPPA_0)) {
-					tangentOperator = new Tensor(secantOperator);
-					r = cpm.reduceToMatrix(tangentOperator); // Implementar método reduceToMatrix em MicroplanePointLeukart
-					return r;
-				} else {
-					return r;
-				}
-			}
+//		} else {
+//			if (this.getFilter() instanceof SLFMMLeukartRamm) {
+//				if ((Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN) < (Double) cv.get(SLFMMLeukartRamm.KAPPA)) {
+//					tangentOperator = new Tensor(secantOperator);
+//					r = cpm.reduceToMatrix(tangentOperator);
+//					return r;
+//				} else {
+//					return r;
+//				}
+//			}
 		}
 		return r;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public Tensor mountCtTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
+		this.check(cpm, mat);
+		Tensor tangentOperator;
+		Tensor secantOperator = this.getFilter().getSecantTensor(cpm, mat, cv);
+		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
+		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
+		double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getElement(0, 0);
+		Tensor delta = new Tensor(damageGrad.ijVECkl(loadingGrad));
+		Tensor deltaL = new Tensor(delta.scale(hardSoft));
+		tangentOperator = new Tensor(secantOperator.add2(deltaL));
+		if (this.getFilter() instanceof SLFMMLeukartRamm) {
+			if ((Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN) < (Double) cv.get(SLFMMLeukartRamm.KAPPA)) {
+				tangentOperator = new Tensor(secantOperator);
+				return tangentOperator;
+			} else {
+				return tangentOperator;
+			}
+		}
+		return tangentOperator;
 	}
 
 	/** {@inheritDoc} */
@@ -135,13 +158,7 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void check(Material mat) throws MaterialNotValid {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
-
+		
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel am) {

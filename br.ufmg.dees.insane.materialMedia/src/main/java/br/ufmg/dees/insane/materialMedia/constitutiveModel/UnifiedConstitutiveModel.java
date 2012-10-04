@@ -30,6 +30,11 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
+import br.ufmg.dees.insane.continuousPointModel.EulerPoint;
+import br.ufmg.dees.insane.continuousPointModel.KirchhoffPlatePoint;
+import br.ufmg.dees.insane.continuousPointModel.MicroplanePoint;
+import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
+import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.ElastoPlasticConstitutiveModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMBiDissipativeDamageModelFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.MLFICMVolumetricDamageKirchhoffPlateFilter;
@@ -65,6 +70,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMPseudoRa
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSODamageDeBorstFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.SLFOCMSpaceFrameFilter;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.filter.UnifiedConstitutiveModelFilter;
+import br.ufmg.dees.insane.materialMedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -73,9 +79,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * This class represents a unified constitutive model.
- * @author Samuel Silva Penna
+ * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
- * @version 25/09/2012, last modified September 2012
+ * @version 04/10/2012, last modified October 2012
  */
 public class UnifiedConstitutiveModel extends ConstitutiveModel implements Serializable {
 
@@ -101,39 +107,22 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		this.label = label;
 	}
 	
-	// Begin Methods for UnifiedMicroplaneDegeneration
-	/**
-	 * Mounts the constitutive matrix for the non-informed internal variable.
-	 * 
-	 * @param am The analysis model of the constitutiveModel owner.
-	 * @param mat The material of the constitutiveModel owner.
-	 * @return The constitutive matrix for the non-informed internal variable.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-	 *         execution when runned by web Service - substitution of
-	 *         system.exit)
-	 */
-	public IMatrix mountC(AnalysisModel am, Material mat) throws Exception {
-		return (am.getDualInternalVariablesOperator(mat.getPt()));
-	}
-
-	/**
-	 * Mounts the secant constitutive tensor for the informed internal variable.
-	 * 
-	 * @param cpm The continuous point model of the constitutiveModel owner.
-	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
-	 * @return The secant constitutive tensor for the informed internal variable.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-	 *         execution when runned by web Service - substitution of
-	 *         system.exit)
-	 */
-	public Tensor mountCsTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
-		this.check(cpm);
-		this.check(mat);
-		Tensor secantTensor = this.filter.getSecantTensor(cpm, mat, cv);
-		return secantTensor;
+//	/** {@inheritDoc} */
+//	@Override
+//	public Tensor mountCsTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
+//		this.check(cpm, mat);
+//		Tensor secantTensor = this.filter.getSecantTensor(cpm, mat, cv);
+//		return secantTensor;
+//	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public Tensor mountCtTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
+		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 	// End Methods for UnifiedMicroplaneDegeneration
+	
+	
 	
 	/** {@inheritDoc} */
 	@Override
@@ -145,23 +134,28 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountC(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
-		IMatrix pointCoords = new IMatrix(3, 1);
-		IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
-		pointCoords.setElement(0, 0, mpCoords.getX());
-		pointCoords.setElement(1, 0, mpCoords.getY());
-		pointCoords.setElement(2, 0, mpCoords.getZ());
-		IMatrix l = cpm.getInternalVariableOperator(null, null, null, pointCoords);
-
-		Tensor elasticTensor = this.filter.getElasticTensor(cpm, mat, cv);
-
-		IMatrix c = new IMatrix(l.getNumCol(), l.getNumCol());
-		IMatrix aux = new IMatrix(l.getNumCol(), l.getNumRow());
-
-		IMatrix matProps = mat.getPs();
-		aux.mulTransposeLeft(l, cpm.reduceToMatrix(elasticTensor));
-		c.mul(aux, l);
-		cpm.modifyInternalVariableOperator(c, matProps);
-		return c;
+		this.check(cpm, mat);
+		if (this.getFilter() instanceof SLFMMLeukartRamm) {
+			Tensor cTensor = new Tensor(2);
+			cTensor = this.getFilter().getElasticTensor(cpm, mat, cv);
+			IMatrix c = cpm.reduceToMatrix(cTensor); // Ver método reduceToMatrix em MicroplanePointLeukart!!!!
+			return cpm.modifyInternalVariableOperator(c, mat.getPs());
+		} else {
+			IMatrix pointCoords = new IMatrix(3, 1);
+			IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
+			pointCoords.setElement(0, 0, mpCoords.getX());
+			pointCoords.setElement(1, 0, mpCoords.getY());
+			pointCoords.setElement(2, 0, mpCoords.getZ());
+			IMatrix l = cpm.getInternalVariableOperator(null, null, null, pointCoords);
+			Tensor elasticTensor = this.filter.getElasticTensor(cpm, mat, cv);
+			IMatrix c = new IMatrix(l.getNumCol(), l.getNumCol());
+			IMatrix aux = new IMatrix(l.getNumCol(), l.getNumRow());
+			IMatrix matProps = mat.getPs();
+			aux.mulTransposeLeft(l, cpm.reduceToMatrix(elasticTensor));
+			c.mul(aux, l);
+			cpm.modifyInternalVariableOperator(c, matProps);
+			return c;
+		}
 	}
 
 	/** {@inheritDoc} */
@@ -207,6 +201,13 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv,
+			HashMap<Object, Object> previous) throws Exception {
+		throw new UnsupportedOperationException("Constitutive model not valid!");
+	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -230,14 +231,18 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel cpm, Material mat,
+	public IVector mountDualInternalVariableVector(IVector eMac, ContinuousPointModel cpm, Material mat,
 			HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		this.getFilter().updateConstitutivesVariables(e, cpm, mat, cv, previous);
-		IMatrix secantTensor = cpm.reduceToMatrix(this.getFilter().getSecantTensor(cpm, mat, cv));
-		IVector stress = secantTensor.mul(e);
-		return stress;
+		this.getFilter().updateConstitutivesVariables(eMac, cpm, mat, cv, previous);
+		IVector stressVector = null;
+		if (this.getFilter() instanceof SLFMMLeukartRamm) {
+			Tensor stressTensor = new Tensor(2);
+			stressTensor = (Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR);
+			stressVector = cpm.getActiveDualInternalVariablesVector(stressTensor);
+		}
+		return stressVector;
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
@@ -267,25 +272,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	public int getNumberOfVariables() {
 		return this.getFilter().getNumberOfVariables();
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void check(ContinuousPointModel cpm) throws ContinuousPointModelNotValid {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
 	
-	/** {@inheritDoc} */
-	@Override
-	public void check(AnalysisModel am) throws AnalysisModelNotValid {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void check(Material mat) throws MaterialNotValid {
-		throw new UnsupportedOperationException("This is not a valid parameter!");
-	}
-
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel am) {
@@ -424,5 +411,59 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			filter = null;
 		}
 		return null;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public void check(AnalysisModel am) throws AnalysisModelNotValid {
+		throw new UnsupportedOperationException("This is not a valid parameter!");
+	}
+	
+//	/** {@inheritDoc} */
+//	@Override
+//	public void check(Material mat) throws MaterialNotValid {
+//		throw new UnsupportedOperationException("This is not a valid parameter!");
+//	}
+	
+	/** 
+	 * Checks the ContinuousPointModel and Material of the constitutiveModel owner, and throws the exception, if necessary.
+	 * @param cpm The ContinuousPointModel to check.
+	 * @param mat The Material to check.
+	 * @throws Exception - An exception to the not valid materials
+	 */
+	public void check(ContinuousPointModel cpm, Material mat) throws Exception {
+		try {
+			this.check(cpm);
+			this.check(mat);
+		} catch (ContinuousPointModelNotValid e) {
+			e.printStackTrace();
+			throw new Exception("Error ContinuousPointModelNotValid: " + e.getLocalizedMessage());
+		} catch (MaterialNotValid e) {
+			e.printStackTrace();
+			throw new Exception("Error MaterialNotValid: " + e.getLocalizedMessage());
+		}
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public void check(ContinuousPointModel cpm)throws ContinuousPointModelNotValid {
+		if (!(cpm instanceof EulerPoint
+				|| cpm instanceof KirchhoffPlatePoint
+				|| cpm instanceof MicroplanePoint
+				|| cpm instanceof ReissnerMindlinPlatePoint
+				// Including the others ContinuousPointModel.
+				|| cpm instanceof TimoPoint)) {
+			throw new ContinuousPointModelNotValid(this.getLabel() + " and " + cpm.getLabel());
+		}
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void check(Material mat) throws MaterialNotValid {
+		if (!(mat instanceof Material
+				// Including the others Materials.
+				|| mat instanceof LeukartRammMaterial)) {
+			throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
+		}
 	}
 }

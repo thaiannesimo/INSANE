@@ -77,7 +77,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Marcos Fonseca, Roque Pitangueira, Samuel Penna, Anderson Wolenski
  * @since 04/05/2005
- * @version 24/09/2012, last modified September 2012
+ * @version 04/10/2012, last modified October 2012
  */
 public abstract class ConstitutiveModel {
 
@@ -112,23 +112,7 @@ public abstract class ConstitutiveModel {
 	}
 
 	/**
-	 * Mounts the constitutive tensor for the non-informed internal variable.
-	 * 
-	 * @param cpm The Continuous Point Model of the constitutiveModel owner.
-	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
-	 * @return The constitutive tensor for the non-informed internal variable.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
-	 *         execution when runned by web Service - substitution of
-	 *         system.exit)
-	 */
-	public Tensor mountCTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
-		throw new UnsupportedOperationException("Constitutive model not valid!");
-	}
-
-	/**
-	 * Mounts the tangent constitutive matrix for the informed internal
-	 * variable.
+	 * Mounts the tangent constitutive matrix for the informed internal variable.
 	 * 
 	 * @param am The analysis model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
@@ -143,8 +127,7 @@ public abstract class ConstitutiveModel {
 	}
 
 	/**
-	 * Mounts the tangent constitutive matrix for the informed internal
-	 * variable.
+	 * Mounts the tangent constitutive matrix for the informed internal variable.
 	 * 
 	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
@@ -155,13 +138,13 @@ public abstract class ConstitutiveModel {
 	 *         execution when runned by web Service - substitution of
 	 *         system.exit)
 	 */
-	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv,
+			HashMap<Object, Object> previous) throws Exception { // O parâmetro previus não é utilizado nos métodos das classes filhas.
 		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
 	/**
-	 * Mounts the tangent constitutive tensor for the informed internal
-	 * variable.
+	 * Mounts the tangent constitutive tensor for the informed internal variable.
 	 * 
 	 * @param cpm The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
@@ -221,8 +204,7 @@ public abstract class ConstitutiveModel {
 	}
 
 	/**
-	 * Mounts the matrix of the dual internal variable for the informed internal
-	 * variable.
+	 * Mounts the matrix of the dual internal variable for the informed internal variable.
 	 * 
 	 * @param e A vector representing the material point internal variable.
 	 * @param am The analysis model of the constitutiveModel owner.
@@ -234,7 +216,8 @@ public abstract class ConstitutiveModel {
 	 *         execution when runned by web Service - substitution of
 	 *         system.exit)
 	 */
-	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat,
+			HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 
@@ -255,7 +238,25 @@ public abstract class ConstitutiveModel {
 			HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
-	
+
+//	/**
+//	 * Mounts the tensor of the dual internal variable for the informed internal variable. // VERRRRRRRRRRR!!!
+//	 *
+//	 * @param e A vector representing the material point internal variable.
+//	 * @param cpm The continuous point model of the constitutiveModel owner.
+//	 * @param mat The material of the constitutiveModel owner.
+//	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+//	 * @param previous a HashMap with the previous constitutive variables
+//	 * @return The tensor of the dual internal variable for the informed internal variable.
+//	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the
+//	 *         execution when runned by web Service - substitution of
+//	 *         system.exit)
+//	 */
+//	public Tensor mountDualInternalVariableTensor(IVector e, ContinuousPointModel cpm, Material mat,
+//			HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+//		throw new UnsupportedOperationException("Constitutive model not valid!");
+//	}
+
 	/**
 	 * Checks the AnalysisModel of the constitutiveModel owner.
 	 * 
@@ -628,41 +629,41 @@ public abstract class ConstitutiveModel {
 			EquivalentStrain eqvs = EquivalentStrain.createInstance(JuVDEquivStrain.class.getSimpleName());
 			filter.setEquivalentStrain(eqvs);
 		}
-		if ((constModel).equals("SLFMM_LeukartRamm_LemaitreVDEquivStrain")) {
+		if ((constModel).equals("SLFMMLeukartRamm_LemaitreVDEquivStrain")) {
 			cm = new UCMSingleLoadingFunction();
-			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_LemaitreVDEquivStrain");
+			((UnifiedConstitutiveModel) cm).setLabel("SLFMMLeukartRamm_LemaitreVDEquivStrain");
 			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 			EquivalentStrain eqvs = EquivalentStrain.createInstance(LemaitreVDEquivStrain.class.getSimpleName());
 			filter.setEquivalentStrain(eqvs);
 		}
-		if ((constModel).equals("SLFMM_LeukartRamm_MazarsVDEquivStrain")) {
+		if ((constModel).equals("SLFMMLeukartRamm_MazarsVDEquivStrain")) {
 			cm = new UCMSingleLoadingFunction();
-			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_MazarsVDEquivStrain");
+			((UnifiedConstitutiveModel) cm).setLabel("SLFMMLeukartRamm_MazarsVDEquivStrain");
 			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 			EquivalentStrain eqvs = EquivalentStrain.createInstance(MazarsVDEquivStrain.class.getSimpleName());
 			filter.setEquivalentStrain(eqvs);
 		}
-		if ((constModel).equals("SLFMM_LeukartRamm_SimoJuVDEquivStrain")) {
+		if ((constModel).equals("SLFMMLeukartRamm_SimoJuVDEquivStrain")) {
 			cm = new UCMSingleLoadingFunction();
-			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_SimoJuVDEquivStrain");
+			((UnifiedConstitutiveModel) cm).setLabel("SLFMMLeukartRamm_SimoJuVDEquivStrain");
 			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 			EquivalentStrain eqvs = EquivalentStrain.createInstance(SimoJuVDEquivStrain.class.getSimpleName());
 			filter.setEquivalentStrain(eqvs);
 		}
-		if ((constModel).equals("SLFMM_LeukartRamm_ThermodynamicVDEquivStrain")) {
+		if ((constModel).equals("SLFMMLeukartRamm_ThermodynamicVDEquivStrain")) {
 			cm = new UCMSingleLoadingFunction();
-			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_ThermodynamicVDEquivStrain");
+			((UnifiedConstitutiveModel) cm).setLabel("SLFMMLeukartRamm_ThermodynamicVDEquivStrain");
 			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 			EquivalentStrain eqvs = EquivalentStrain.createInstance(ThermodynamicVDEquivStrain.class.getSimpleName());
 			filter.setEquivalentStrain(eqvs);
 		}
-		if ((constModel).equals("SLFMM_LeukartRamm_VreeVDEquivStrain")) {
+		if ((constModel).equals("SLFMMLeukartRamm_VreeVDEquivStrain")) {
 			cm = new UCMSingleLoadingFunction();
-			((UnifiedConstitutiveModel) cm).setLabel("SLFMM_LeukartRamm_VreeVDEquivStrain");
+			((UnifiedConstitutiveModel) cm).setLabel("SLFMMLeukartRamm_VreeVDEquivStrain");
 			SLFMMLeukartRamm filter = new SLFMMLeukartRamm();
 			((UnifiedConstitutiveModel) cm).setFilter(filter);
 			EquivalentStrain eqvs = EquivalentStrain.createInstance(VreeVDEquivStrain.class.getSimpleName());
