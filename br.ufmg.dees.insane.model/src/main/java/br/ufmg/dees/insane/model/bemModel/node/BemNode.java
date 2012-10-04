@@ -46,6 +46,8 @@ public class BemNode extends Node {
 	public static final String GEOMETRIC_COORDS = "GEOMETRIC_COORDS";
 	
 	private boolean internal = false;
+	
+	private boolean activeAsCP = true;
 
 	/** Constructs a BemNode settings its point and initializing the map.
 	 * @param p The point of this Node. */	
@@ -81,11 +83,23 @@ public class BemNode extends Node {
 	public boolean isInternal() {
 		return internal;
 	}
-
+	
 	/** Set this node internal status (true/false).
 	 *  @param internal The boolean value to be set. */	
 	public void setInternal(boolean internal) {
 		this.internal = internal;
+	}
+	
+	/** Get if this node is active-as-collocation-point or not.
+	 *  @return This node internal status (true/false). */
+	public boolean isActiveAsCP() {
+		return activeAsCP;
+	}
+	
+	/** Set this node active-as-collocation-point status (true/false).
+	 *  @param activeAsCP The boolean value to be set. */	
+	public void setActiveAsCP(boolean activeAsCP) {
+		this.activeAsCP = activeAsCP;
 	}
 
 	/** {@inheritDoc} */

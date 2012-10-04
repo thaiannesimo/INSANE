@@ -370,7 +370,7 @@ public class BemExplicitAssembler implements Assembler {
 		startTime = System.currentTimeMillis();
 
 		int iDoF = bemModel.getGlobalAnalysisModel().getDOFLabels().getSize();
-		int nNodes = bemModel.getNumberOfInternalNodes();
+		int nNodes = bemModel.getNumberOfActiveInternalNodes();
 		IVector globalVector = new IVector(iDoF * nNodes);
 
 		ListIterator<Node> nodeslist = bemModel.getNodesList().listIterator();
