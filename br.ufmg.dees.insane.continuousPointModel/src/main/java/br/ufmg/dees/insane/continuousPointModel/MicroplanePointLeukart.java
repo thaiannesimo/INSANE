@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * A class representing MicroplanePointModel.
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 04/10/2012, last modified October 2012
+ * @version 08/10/2012, last modified October 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -81,6 +81,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	
 	/** 
 	 * Returns the deviatoric projection third order tensor.
+	 * 
 	 * @param normal A vector representing the normal of one microplane.
 	 * @return The deviatoric projection third order tensor.
 	 */
@@ -97,6 +98,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	
 	/** 
 	 * Returns the deviatoric projection transpose third order tensor.
+	 * 
 	 * @param normal A vector representing the normal to microplane.
 	 * @return The deviatoric projection transpose third order tensor.
 	 */
@@ -113,6 +115,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	
 	/** 
 	 * Returns the volumetric projection tensor.
+	 * 
 	 * @return The volumetric projection tensor.
 	 */
 	public Tensor getVolInternalVariableOperator() {
@@ -123,45 +126,35 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		return v;
 	}
 	
-	/** {@inheritDoc} */ // ?????????????
+//	/** {@inheritDoc} */ // Como chegar nesta redução?????????
+//	@Override
+//	public IVector reducedVector(IVector a) {
+//		IVector vector = new IVector(4);
+//		vector.setElement(0, a.getElement(0));
+//		vector.setElement(1, a.getElement(1));
+//		vector.setElement(2, a.getElement(3));
+//		vector.setElement(3, a.getElement(2));
+//		return vector;
+//	}
+
+	/** {@inheritDoc} */ // Como chegar nesta redução?????????
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
-		IMatrix s = new IMatrix(4, 4);
-		s.setElement(0, 0, tensor.getElement(0, 0));
-		s.setElement(0, 1, tensor.getElement(1, 1));
-		s.setElement(0, 2, tensor.getElement(0, 1));
-		s.setElement(0, 3, tensor.getElement(0, 2));
-		
-		s.setElement(1, 0, tensor.getElement(3, 3));
-		s.setElement(1, 1, tensor.getElement(4, 4));
-		s.setElement(1, 2, tensor.getElement(3, 4));
-		s.setElement(1, 3, tensor.getElement(3, 5));
-		
-		s.setElement(2, 0, tensor.getElement(0, 3));
-		s.setElement(2, 1, tensor.getElement(1, 4));
-		s.setElement(2, 2, tensor.getElement(0, 4));
-		s.setElement(2, 3, tensor.getElement(0, 5));
-		
-		s.setElement(3, 0, tensor.getElement(0, 6));
-		s.setElement(3, 1, tensor.getElement(1, 7));
-		s.setElement(3, 2, tensor.getElement(0, 7));
-		s.setElement(3, 3, tensor.getElement(0, 8));
-		return s;
+		IMatrix r = new IMatrix(4, 4);
+		r.setElement(0, 0, tensor.getValue(1, 1));
+		r.setElement(0, 1, tensor.getValue(1, 2));
+		r.setElement(1, 0, tensor.getValue(2, 1));
+		r.setElement(1, 1, tensor.getValue(2, 2));		
+		r.setElement(0, 3, tensor.getValue(1, 3));
+		r.setElement(3, 0, tensor.getValue(3, 1));
+		r.setElement(3, 3, tensor.getValue(3, 3));
+		r.setElement(1, 3, tensor.getValue(2, 3));
+		r.setElement(3, 1, tensor.getValue(3, 2));
+		r.setElement(2, 2, tensor.getValue(4, 4));
+		return r;
 	}
 	
-//	/** {@inheritDoc} */  // Ver necessidade do método!!! Apagá-lo na superclasse.
-//	@Override
-//	public Tensor getInternalVariablesTensor(IVector v) {
-//		Tensor tensor = new Tensor(2);
-//		tensor.setValue(1, 1, v.getElement(0));
-//		tensor.setValue(1, 2, v.getElement(2) / 2.0);
-//		tensor.setValue(2, 2, v.getElement(1));
-//		tensor.setValue(2, 1, v.getElement(2) / 2.0);
-//		tensor.setValue(3, 3, v.getElement(3));
-//		return tensor;
-//	}
-	
-	/** {@inheritDoc} */ // ?????
+	/** {@inheritDoc} */ // Pode ser excluído, caso o mountC do UnifiedConstitutiveModel não for necessário para LeukartRamm.
 	@Override
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix m) {
 		return e;
@@ -192,6 +185,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	
 	/** 
 	 * Returns the product between two volumetric projection tensors.
+	 * 
 	 * Unit test realized.
 	 * @return The fourth order volumetric tensor.
 	 */
@@ -205,6 +199,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	
 	/** 
 	 * Returns product between two deviatoric projection tensors.
+	 * 
 	 * Unit test not realized.
 	 * @param normal A vector representing the normal to microplane.
 	 * @return The fourth order deviatoric tensor.

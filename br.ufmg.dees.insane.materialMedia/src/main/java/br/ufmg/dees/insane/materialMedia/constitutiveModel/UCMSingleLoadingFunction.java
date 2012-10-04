@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This class represents a unified constitutive model with a single loading function. 
  * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
- * @version 04/10/2012, last modified October 2012
+ * @version 08/10/2012, last modified October 2012
  */
 public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implements Serializable {
 
@@ -134,20 +134,18 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 	@Override
 	public Tensor mountCtTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(cpm, mat);
-		Tensor tangentOperator;
+		Tensor tangentOperator = new Tensor(4);
 		Tensor secantOperator = this.getFilter().getSecantTensor(cpm, mat, cv);
-		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
-		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
-		double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getElement(0, 0);
-		Tensor delta = new Tensor(damageGrad.ijVECkl(loadingGrad));
-		Tensor deltaL = new Tensor(delta.scale(hardSoft));
-		tangentOperator = new Tensor(secantOperator.add2(deltaL));
 		if (this.getFilter() instanceof SLFMMLeukartRamm) {
 			if ((Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN) < (Double) cv.get(SLFMMLeukartRamm.KAPPA)) {
 				tangentOperator = new Tensor(secantOperator);
-				return tangentOperator;
 			} else {
-				return tangentOperator;
+				Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
+				Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
+				double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getValue();
+				Tensor delta = new Tensor(damageGrad.ijVECkl(loadingGrad));
+				Tensor deltaL = delta.scale2(hardSoft);
+				tangentOperator = new Tensor(secantOperator.add2(deltaL));
 			}
 		}
 		return tangentOperator;

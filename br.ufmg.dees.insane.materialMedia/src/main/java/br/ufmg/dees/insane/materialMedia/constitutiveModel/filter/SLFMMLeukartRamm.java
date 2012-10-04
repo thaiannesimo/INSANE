@@ -172,10 +172,12 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		Tensor vol = ((MicroplanePointLeukart) cpm).getVolInternalVariableOperator();
 		Tensor dev = ((MicroplanePointLeukart) cpm).getDevInternalVariableOperator((IVector) cv.get(SLFMMLeukartRamm.NORMAL));
 		double derEqvStrainEv = ((Double) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_EV));
-		Tensor derEqvStrainEd = new Tensor(1);
-		derEqvStrainEd.setValue(1, ((Tensor) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED)).getValue(1));
-		derEqvStrainEd.setValue(2, ((Tensor) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED)).getValue(2));
-		derEqvStrainEd.setValue(3, ((Tensor) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED)).getValue(3));
+		Tensor derEqvStrainEd = new Tensor(1);		
+		derEqvStrainEd = (Tensor) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED);		
+//		Tensor derEqvStrainEd = new Tensor(1);		
+//		derEqvStrainEd.setValue(1, ((Tensor) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED)).getValue(1));
+//		derEqvStrainEd.setValue(2, ((Tensor) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED)).getValue(2));
+//		derEqvStrainEd.setValue(3, ((Tensor) cv.get(SLFMMLeukartRamm.DER_EQUIV_STRAIN_ED)).getValue(3));
 		Tensor aux = vol.scale(derEqvStrainEv).add2(derEqvStrainEd.pDOTpkl(dev));
 		return aux;
 	}
@@ -184,7 +186,8 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 	@Override
 	public Tensor getHardeningSofteningPotential(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) {
 		Tensor h = new Tensor(0);
-		double dkdfiMIC = (1.0 / (Double) cv.get(SLFMMLeukartRamm.TDAMAGE)); // VERIFIED 1/H
+		double dkdfiMIC = (Double) cv.get(SLFMMLeukartRamm.TDAMAGE); // VERIFIED 1/H
+//		double dkdfiMIC = (1.0 / (Double) cv.get(SLFMMLeukartRamm.TDAMAGE));
 		h.setValue(dkdfiMIC);
 		return h;
 	}
@@ -328,5 +331,5 @@ public class SLFMMLeukartRamm extends VDSplitToMicroplaneModelFilter implements 
 		previous.put(SLFMMLeukartRamm.TDAMAGE, cv.get(SLFMMLeukartRamm.TDAMAGE));
 		previous.put(SLFMMLeukartRamm.LOADING_FUNCTION, cv.get(SLFMMLeukartRamm.LOADING_FUNCTION));
 		previous.put(SLFMMLeukartRamm.STRESS_TENSOR, cv.get(SLFMMLeukartRamm.STRESS_TENSOR));
-	}	
+	}
 }

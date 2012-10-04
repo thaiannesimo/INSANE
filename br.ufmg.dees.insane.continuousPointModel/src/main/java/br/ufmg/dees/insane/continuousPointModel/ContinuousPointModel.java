@@ -93,6 +93,7 @@ public abstract class ContinuousPointModel {
 
 	/**
 	 * Expands a variable vector to the 3D size.
+	 * 
 	 * @param a A variable vector to be expanded
 	 * @return The expanded vector
 	 */
@@ -100,8 +101,9 @@ public abstract class ContinuousPointModel {
 
 	/**
 	 * Put a variable into a Tensor format.
+	 * 
 	 * @param a A variable in the vector format 
-	 * @return The tensor format
+	 * @return The values of a tensor allocated on a vector.
 	 */
 	public IMatrix toTensor(IVector a) {
 		throw new UnsupportedOperationException("Operation not supported");
@@ -109,6 +111,7 @@ public abstract class ContinuousPointModel {
 
 	/**
 	 * Reduces a variable vector to the smaller size.
+	 * 
 	 * @param a The 3D vector to be reduced
 	 * @return The reduced vector
 	 */
@@ -136,19 +139,10 @@ public abstract class ContinuousPointModel {
 	 * @return The internal variable tensor
 	 */
 	public abstract IMatrix getInternalVariablesTensor(IVector a, IMatrix b);
-
-	/**
-	 * Obtains the internal variable in tensor format.
-	 * 
-	 * @param v The vector containing internal variables of the point.
-	 * @return The internal variable tensor.
-	 */
-	public Tensor getInternalVariablesTensor(IVector v) {
-		throw new UnsupportedOperationException("Operation not supported");
-	}
 	
 	/**
 	 * This method return the Dual Internal Variables Vector.
+	 * 
 	 * @param strain The internal variable tensor.
 	 * @return The dual internal variable vector.
 	 */
@@ -158,6 +152,7 @@ public abstract class ContinuousPointModel {
 	
 	/**
 	 * This method active the InternalVariablesVector.
+	 * 
 	 * @param a The internal variable vector.
 	 * @return The active internal variable tensor.
 	 */
@@ -174,6 +169,7 @@ public abstract class ContinuousPointModel {
 	}
 	
 	/** Reduce a tensor to a matrix.
+	 * 
 	 * @param tensor the tensor to be reduced.
 	 * @return the matrix correspondent to tensor
 	 */

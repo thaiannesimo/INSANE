@@ -69,7 +69,7 @@ public abstract class MicroplaneDegenerationLeukart extends MicroplaneDegenerati
 		stress =  this.getRepresentation().getAnalysisModel().reducedVector(aux);
 		this.getRepresentation().getConstitutiveVariables().put(Degeneration.IVAR, v);
 		this.getRepresentation().getConstitutiveVariables().put(Degeneration.DIVAR, stress);
-		return stress;	
+		return stress;
 		}
 
 	/** {@inheritDoc} */

@@ -618,8 +618,8 @@ public abstract class AnalysisModel implements Serializable {
 	}
 
 	/**
-	 * Transforms the Tensor(3x3) into a vector(6) containing dual internal variables, also the
-	 * energetically inactive ones.
+	 * Transforms the Tensor(2) into a vector(6) containing dual internal variables, also the energetically inactive ones.
+	 * 
 	 * @param a The IMatrix(3x3) containing dual internal variables of the point.
 	 * @param b The Material that will be used to obtain material properties.
 	 * @return The IVector(6) according this Analysis Model.
@@ -629,7 +629,6 @@ public abstract class AnalysisModel implements Serializable {
 	}
 
 	// Methods for nonlinear analysis
-
 	/**
 	 * Returns the Non-Linear Internal Variable Operator matrix related to analysis model type (Ex:
 	 * matrix B).

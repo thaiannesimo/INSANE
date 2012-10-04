@@ -33,8 +33,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /** 
  * A class representing MicroplanePointModel.
- * @author Jamile Fuina
- * @since 26/09/2007, last modified October 2007
+ * 
+ * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
+ * @since 08/10/2007, last modified October 2007
  */
 public abstract class MicroplanePoint extends ContinuousPointModel implements Serializable {
 
@@ -66,8 +67,9 @@ public abstract class MicroplanePoint extends ContinuousPointModel implements Se
 	
 	/**
 	 * Places the tensor values into this matrix.
-	 * @param t the tensor.
-	 * @return the matrix.
+	 * 
+	 * @param t The tensor.
+	 * @return The values of a matrix allocated on a tensor.
 	 */
 	public IMatrix toMatrix(Tensor t) {
 		IMatrix matrix = new IMatrix(t.getTensor());
@@ -76,8 +78,9 @@ public abstract class MicroplanePoint extends ContinuousPointModel implements Se
 	
 	/**
 	 * Places the matrix values into this tensor.
-	 * @param m the matrix.
-	 * @return the tensor.
+	 * 
+	 * @param m The matrix.
+	 * @return The values of a tensor allocated on a matrix.
 	 */
 	public Tensor toTensor(IMatrix m) {
 		Tensor t = null;
@@ -113,7 +116,6 @@ public abstract class MicroplanePoint extends ContinuousPointModel implements Se
 		}
 		return t;
 	}
-
 	
 	/** {@inheritDoc} */ 
 	@Override
@@ -133,6 +135,5 @@ public abstract class MicroplanePoint extends ContinuousPointModel implements Se
 	
 	/** {@inheritDoc} */ 
 	@Override
-	public abstract String getLabel();
-	
+	public abstract String getLabel();	
 }
