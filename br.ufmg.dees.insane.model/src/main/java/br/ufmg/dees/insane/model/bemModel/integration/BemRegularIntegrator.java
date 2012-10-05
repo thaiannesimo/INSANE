@@ -59,10 +59,12 @@ public abstract class BemRegularIntegrator {
 	 * @param fs The fundamental solution. */
 	public static void integrate(HashMap<String, IMatrix> coefficientsMap, HashMap<String, int[]> integrations, BemElement e, BemNode cp, int io, FundamentalSolution fs) {
 
+		int nNCoords = e.getShape().getNumberOfNaturalCoords();
+
 		ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
 		ArrayList<Double> gaussWeights = new ArrayList<Double>();		
-		IntegrationPoint.fillArrayWithIntegrationPoints(e.getShape().getNumberOfNaturalCoords(), io, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
-		
+		IntegrationPoint.fillArrayWithIntegrationPoints(nNCoords, io, IntegrationPoint.GAUSS, gaussPoints, gaussWeights);
+
 		initMatrices(coefficientsMap, integrations, e, fs);
 
 		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();
@@ -70,6 +72,13 @@ public abstract class BemRegularIntegrator {
 		double[] lb = e.getShiftLambda();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 		HashMap<String, Double> materialvalues = cp.getDgn().getMaterial().getMaterialValues();
+
+		boolean bNormal = true;
+		IVector vNormal = null;
+		if (nNCoords == 0 || nNCoords == 3) {
+			bNormal = false;
+			vNormal = new IVector(analysisModel.getDominion());
+		}
 
 		for (int i = 0; i < gaussPoints.size(); i++) {
 
@@ -79,7 +88,7 @@ public abstract class BemRegularIntegrator {
 			IVector shapeFunction = shape.getShapeFunction(gaussPoint, cartesianNodalCoordsMatrix, lb);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(gaussPoint, cartesianNodalCoordsMatrix, lb);
 			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-			IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+			if (bNormal) { vNormal = shape.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix); }
 
 			IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(gaussPoint, lb).toDoubleArray());
 

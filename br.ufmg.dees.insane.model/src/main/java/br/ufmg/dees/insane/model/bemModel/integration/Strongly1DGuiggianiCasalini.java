@@ -119,7 +119,7 @@ public class Strongly1DGuiggianiCasalini extends BemSingularIntegrator {
 						IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords, lb).toDoubleArray());
 						double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, i);
 						double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-						IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+						IVector vNormal = shape.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 						IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
 
@@ -157,7 +157,7 @@ public class Strongly1DGuiggianiCasalini extends BemSingularIntegrator {
 					IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords, lb).toDoubleArray());
 					double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, i);
 					double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-					IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+					IVector vNormal = shape.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 					IMatrix kernel = fs.getKernel(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
 					IMatrix scaledKernel = kernel.scale2(shapeFunction.getElement(k) * jac * weight);

@@ -143,17 +143,7 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 	public boolean containsDOFlabel(String d) {
 		// TODO Auto-generated method stub
 		return false;
-	}
-	
-	/**
-	 * Get the value of the outward normal of the boundary of the corresponding point considering an element.
-	 * @param derivedShapeFunction The derivative of the shape function on the corresponding point.
-	 * @param cartesianNodalCoordsMatrix The coordinates of the nodal point of the considered element.
-	 * @return A IVector containing the values of the outward normal. 
-	 */ 
-	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {
-		throw new UnsupportedOperationException("Operation not supported");	
-	}
+	}	
 	
 	/** Returns the stress recovery terms due to prescribed initial stresses. Used for the local recovery approach.
 	 * (YET TO EVALUATE THE POSSIBILITY OF A BETTER WAY)
@@ -234,11 +224,20 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	
+	/** Get the L rotation matrix. Used with the displacement gradient.
+	 * @param dl A matrix containing local derivatives of shape functions.
+	 * @param cN A matrix containing the nodal coordinates in Cartesian system.
+	 * @param n A IVector with the outward normal components.
+	 * @return The L matrix. */
+	public IMatrix getDisplacementGradientLMatrix(IMatrix dl, IMatrix cN, IVector n) {
+		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
 	/** Reduce the given tensor to the vector format.
 	 * @param e The tensor to be reduced.
 	 * @return A vector. */
 	public IVector reduceToVector(Tensor e) {
 		throw new UnsupportedOperationException("Operation not supported");
-	}
+	}	
 
 }

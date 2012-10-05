@@ -48,6 +48,8 @@ public class Strongly2D3DGaoDavies extends BemSingularIntegrator {
 
 	/** {@inheritDoc} */
 	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
+		
+		int nNCoords = e.getShape().getNumberOfNaturalCoords();
 
 		ArrayList<double[]> gaussPoints = new ArrayList<double[]>();
 		ArrayList<Double> gaussWeights = new ArrayList<Double>();
@@ -65,6 +67,13 @@ public class Strongly2D3DGaoDavies extends BemSingularIntegrator {
 		coefficients.setSize(numRow, numCol * iNodesPerElem);
 
 		int iSingularNode = e.whichNode(cp);
+		
+		boolean bNormal = true;
+		IVector vNormal = null;
+		if (nNCoords == 0 || nNCoords == 3) {
+			bNormal = false;
+			vNormal = new IVector(analysisModel.getDominion());
+		}
 		
 		IVector vKroneckerDelta = new IVector(iNodesPerElem);
 		vKroneckerDelta.setElement(iSingularNode, 1);
@@ -94,7 +103,7 @@ public class Strongly2D3DGaoDavies extends BemSingularIntegrator {
 
 				IVector shapeFunction = shape.getShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix);
 				IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(modifiedNaturalCoords, cartesianNodalCoordsMatrix, lb);
-				IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+				if (bNormal) { vNormal = shape.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix); }
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(modifiedNaturalCoords).toDoubleArray());
 				double elementJacobian = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
@@ -131,7 +140,7 @@ public class Strongly2D3DGaoDavies extends BemSingularIntegrator {
 
 					IMatrix outerDerivedShapeFunction = outerShape.getDerivedShapeFunction(gaussPoint, outerCartesianNodalCoordsMatrix, lb);
 					double jac = analysisModel.getJacobianTransformation(outerDerivedShapeFunction, outerCartesianNodalCoordsMatrix);
-					IVector outerNormal = analysisModel.getNormal(outerDerivedShapeFunction, outerCartesianNodalCoordsMatrix);
+					IVector outerNormal = outerShape.getNormal(outerDerivedShapeFunction, outerCartesianNodalCoordsMatrix);
 
 					IPoint3d cartesianGaussPoint = new IPoint3d(cOuterBoundary.getCartesianPointCoords(gaussPoint).toDoubleArray());	
 

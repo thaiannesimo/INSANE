@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.analysisModel;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** A class representing an two-dimensional Heat Transfer analysis model for line elements.
@@ -79,27 +78,6 @@ public class BemHeatTransfer2D extends BemAnalysisModel {
 	/** {@inheritDoc} */
 	public int getNumberOfDOF(int n) {
 		return 1 * n;
-	}
-
-	/** {@inheritDoc}*/
-	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {
-
-		if (cartesianNodalCoordsMatrix.getNumRow() == 1) {
-
-			IVector vNormal = new IVector(2);
-			return vNormal;
-
-		} else {
-
-
-			IMatrix tangentVectors = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
-			IVector vNormal = new IVector(2);
-			vNormal.setElement(0, tangentVectors.getElement(0, 1));
-			vNormal.setElement(1, -tangentVectors.getElement(0, 0));
-			vNormal.scale(1 / vNormal.norm());
-			return vNormal;
-
-		}
 	}
 
 	/** {@inheritDoc}*/

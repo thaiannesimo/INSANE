@@ -323,5 +323,18 @@ public class BQ8 extends NCSQuadrilateral implements SubElementable, Serializabl
 		return eBoundary;
 
 	}
+	
+	/** {@inheritDoc} */
+	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {
+
+			IMatrix tangentVectors = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
+			IVector vNormal = new IVector(3);
+			IVector tg1 = new IVector(3); tangentVectors.getRow(0, tg1);
+			IVector tg2 = new IVector(3); tangentVectors.getRow(1, tg2);
+			vNormal.cross(tg1, tg2);
+			vNormal.scale(1 / vNormal.norm());
+			return vNormal;
+
+	}
 
 }

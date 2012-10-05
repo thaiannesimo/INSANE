@@ -91,7 +91,7 @@ public class Strongly2DGuiggianiGigante extends BemSingularIntegrator {
 				double[] intrPt = new double[2];
 				shape.getNaturalNodalCoords().getColumn(iSingularNode, intrPt);
 				IMatrix singDerivedShapeFunction = shape.getDerivedShapeFunction(intrPt, cartesianNodalCoordsMatrix, lb);
-				IVector singNormal = analysisModel.getNormal(singDerivedShapeFunction, cartesianNodalCoordsMatrix);
+				IVector singNormal = shape.getNormal(singDerivedShapeFunction, cartesianNodalCoordsMatrix);
 				double singJac = analysisModel.getJacobianTransformation(singDerivedShapeFunction, cartesianNodalCoordsMatrix);
 
 				IVector vAngles = new IVector(2);
@@ -151,7 +151,7 @@ public class Strongly2DGuiggianiGigante extends BemSingularIntegrator {
 							IVector shapeFunction = shape.getShapeFunction(intrPt, cartesianNodalCoordsMatrix, lb);			
 							IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(intrPt, cartesianNodalCoordsMatrix, lb);
 							double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-							IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+							IVector vNormal = shape.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 							IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(intrPt).toDoubleArray());							
 
@@ -192,7 +192,7 @@ public class Strongly2DGuiggianiGigante extends BemSingularIntegrator {
 							double dModifiedJacobian = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 							double dJacobian = triangle.getJacobian(naturalGaussCoords);
 							double jac = dModifiedJacobian * dJacobian;
-							IVector vNormal = analysisModel.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+							IVector vNormal = shape.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 							IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(modifiedNaturalCoords).toDoubleArray());
 

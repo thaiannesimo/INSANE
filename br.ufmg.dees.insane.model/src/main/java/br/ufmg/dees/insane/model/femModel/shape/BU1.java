@@ -40,45 +40,45 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Filipe Emanuel 
  * @since October 2012 */
 public class BU1 extends NaturalCoordsShape implements Serializable  {
-	
+
 	private static final long serialVersionUID = 1L;
-	
+
 	/** {@inheritDoc} */
 	public String getType() {
 		return "BU1";
 	}
-	
+
 	/** {@inheritDoc} */
 	public IVector getShapeFunction(double[] g, IMatrix cN)	{
-		
+
 		IVector n = new IVector(1);
 
 		n.setElement(0, 1.0);
-		
+
 		return (n);
-		
+
 	}
-	
+
 	/** {@inheritDoc} */
 	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cN)	{
-		
+
 		IMatrix dl = new IMatrix(1, 1);
 
 		dl.setElement(0, 0, 0.0);
 
 		return (dl);
-		
+
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix getNaturalNodalCoords() {
-		
+
 		IMatrix natCoords = new IMatrix(1, 1);
-		
+
 		natCoords.setElement(0, 0, 1);
 
 		return natCoords;
-		
+
 	}
 
 	/** {@inheritDoc} */
@@ -95,7 +95,7 @@ public class BU1 extends NaturalCoordsShape implements Serializable  {
 	public NaturalCoordsShape getVolumeShape() {
 		return new BU1();
 	}
-	
+
 	/** {@inheritDoc} */
 	public int getNumberOfNodes() {
 		return 0;
@@ -105,7 +105,7 @@ public class BU1 extends NaturalCoordsShape implements Serializable  {
 	public int getIntegrationOrder() {
 		return 0;
 	}
-	
+
 	/** {@inheritDoc} */
 	public int getNumberOfNaturalCoords() {
 		return 0;
@@ -177,5 +177,4 @@ public class BU1 extends NaturalCoordsShape implements Serializable  {
 		return false;
 	}
 
-	
 }

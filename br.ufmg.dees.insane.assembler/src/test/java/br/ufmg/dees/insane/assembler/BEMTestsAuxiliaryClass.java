@@ -64,18 +64,19 @@ public class BEMTestsAuxiliaryClass {
 
 	/** Write and print the solution.
 	 * @param model A BemModel.
-	 * @param write write on file, true or false. */
-	public static void writeTestSolution(BemModel model, boolean write) {
+	 * @param write write on file, true or false.
+	 * @param mainFolder The disk folder address to create \RESULTS\XMLs\ */
+	public static void writeTestSolution(BemModel model, boolean write, String mainFolder) {
 
 		if (write) {
 
 			String name = model.getLabel();
 
-			if (new File("D:\\Filipe\\Documents\\RESULTS\\XMLs\\", name + ".txt").exists()) {
-				new File("D:\\Filipe\\Documents\\RESULTS\\XMLs\\", name + ".txt").delete();
+			if (new File(mainFolder + "RESULTS\\XMLs\\", name + ".txt").exists()) {
+				new File(mainFolder + "RESULTS\\XMLs\\", name + ".txt").delete();
 			}
 
-			File file = new File("D:\\Filipe\\Documents\\RESULTS\\XMLs\\", name + ".txt");		
+			File file = new File(mainFolder + "RESULTS\\XMLs\\", name + ".txt");		
 			FileWriter fstream;
 			try {
 				fstream = new FileWriter(file);

@@ -111,26 +111,6 @@ public abstract class BemPlane extends BemAnalysisModel {
 	}
 
 	/** {@inheritDoc}*/
-	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {		
-
-		if (cartesianNodalCoordsMatrix.getNumRow() == 1) {
-
-			IVector vNormal = new IVector(2);
-			return vNormal;
-
-		} else {
-
-			IMatrix tangentVectors = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
-			IVector vNormal = new IVector(2);
-			vNormal.setElement(0, tangentVectors.getElement(0, 1));
-			vNormal.setElement(1, -tangentVectors.getElement(0, 0));
-			vNormal.scale(1 / vNormal.norm());
-			return vNormal;
-
-		}
-	}
-
-	/** {@inheritDoc}*/
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 
 		IMatrix jacobian;
@@ -177,22 +157,6 @@ public abstract class BemPlane extends BemAnalysisModel {
 			al.add(i, spv);
 		}
 		return al;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {		
-
-		IVector vNormal = this.getNormal(dl, cN);
-		double n1 = vNormal.getElement(0);
-		double n2 = vNormal.getElement(1);
-
-		IMatrix ml = new IMatrix(2, 2);
-		ml.setElement(0, 0, -n2);
-		ml.setElement(0, 1, n1);
-		ml.setElement(1, 0, n1);
-		ml.setElement(1, 1, n2);
-
-		return ml;
 	}
 
 	/** {@inheritDoc} */
@@ -286,7 +250,7 @@ public abstract class BemPlane extends BemAnalysisModel {
 		vec.setElement(2, a.getElement(0, 1));
 		return vec;
 	}
-
+	
 	/** {@inheritDoc} */
 	public IVector reduceToVector(Tensor tensor) {
 		IVector vector = new IVector(3);
@@ -452,6 +416,22 @@ public abstract class BemPlane extends BemAnalysisModel {
 
 		return coefficients;		
 
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getDisplacementGradientLMatrix(IMatrix dl, IMatrix cN, IVector n) {	
+
+		double n1 = n.getElement(0);
+		double n2 = n.getElement(1);
+
+		IMatrix coefficients = new IMatrix(2, 2);
+		coefficients.setElement(0, 0, -n2);
+		coefficients.setElement(0, 1, n1);
+		coefficients.setElement(1, 0, n1);
+		coefficients.setElement(1, 1, n2);
+
+		return coefficients;
+		
 	}
 
 	/** {@inheritDoc} */

@@ -107,30 +107,6 @@ public class BemSolid extends BemAnalysisModel {
 	}
 
 	/** {@inheritDoc}*/
-	@Override
-	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {
-
-		if (cartesianNodalCoordsMatrix.getNumRow() == 1) {
-
-			IVector vNormal3D = new IVector(3);
-			return vNormal3D;
-
-		} else {
-
-			IMatrix tangentVectors3D = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
-			IVector vNormal3D = new IVector(3);
-			IVector tg1 = new IVector(3); tangentVectors3D.getRow(0, tg1);
-			IVector tg2 = new IVector(3); tangentVectors3D.getRow(1, tg2);
-			vNormal3D.cross(tg1, tg2);
-			vNormal3D.scale(1 / vNormal3D.norm());
-			return vNormal3D;
-
-		}
-
-	}
-
-
-	/** {@inheritDoc}*/
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 
 		switch (dl.getNumRow()) {
@@ -184,36 +160,6 @@ public class BemSolid extends BemAnalysisModel {
 			al.add(i, spv);
 		}
 		return al;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {		
-
-		IVector vNormal = this.getNormal(dl, cN);
-		double n1 = vNormal.getElement(0);
-		double n2 = vNormal.getElement(1);
-		double n3 = vNormal.getElement(2);
-
-		IMatrix mJac = dl.mul2(cN);
-
-		double jac11 = mJac.getElement(0, 0); // x1/xsi1
-		double jac21 = mJac.getElement(0, 1); // x2/xsi1
-		double jac31 = mJac.getElement(0, 2); // x3/xsi1
-
-		double m1 = Math.pow(jac11 * jac11 + jac21 * jac21 + jac31 * jac31, 0.5);
-
-		IMatrix ml = new IMatrix(3, 3);
-		ml.setElement(0, 0, (1 / m1) * jac11);
-		ml.setElement(0, 1, (1 / m1) * jac21);
-		ml.setElement(0, 2, (1 / m1) * jac31);
-		ml.setElement(1, 0, n2 * ml.getElement(0, 2) - n3 * ml.getElement(0, 1));
-		ml.setElement(1, 1, n3 * ml.getElement(0, 0) - n1 * ml.getElement(0, 2));
-		ml.setElement(1, 2, n1 * ml.getElement(0, 1) - n2 * ml.getElement(0, 0));
-		ml.setElement(2, 0, n1);
-		ml.setElement(2, 1, n2);
-		ml.setElement(2, 2, n3);
-
-		return ml;
 	}
 
 	/** {@inheritDoc} */
@@ -591,6 +537,36 @@ public class BemSolid extends BemAnalysisModel {
 
 		return coefficients;		
 
+	}
+	
+	/** {@inheritDoc} */
+	public IMatrix getDisplacementGradientLMatrix(IMatrix dl, IMatrix cN, IVector n) {
+		
+		double n1 = n.getElement(0);
+		double n2 = n.getElement(1);
+		double n3 = n.getElement(2);
+
+		IMatrix mJac = dl.mul2(cN);
+
+		double jac11 = mJac.getElement(0, 0); // x1/xsi1
+		double jac21 = mJac.getElement(0, 1); // x2/xsi1
+		double jac31 = mJac.getElement(0, 2); // x3/xsi1
+
+		double m1 = Math.pow(jac11 * jac11 + jac21 * jac21 + jac31 * jac31, 0.5);
+
+		IMatrix coefficients = new IMatrix(3, 3);
+		coefficients.setElement(0, 0, (1 / m1) * jac11);
+		coefficients.setElement(0, 1, (1 / m1) * jac21);
+		coefficients.setElement(0, 2, (1 / m1) * jac31);
+		coefficients.setElement(1, 0, n2 * coefficients.getElement(0, 2) - n3 * coefficients.getElement(0, 1));
+		coefficients.setElement(1, 1, n3 * coefficients.getElement(0, 0) - n1 * coefficients.getElement(0, 2));
+		coefficients.setElement(1, 2, n1 * coefficients.getElement(0, 1) - n2 * coefficients.getElement(0, 0));
+		coefficients.setElement(2, 0, n1);
+		coefficients.setElement(2, 1, n2);
+		coefficients.setElement(2, 2, n3);
+
+		return coefficients;
+		
 	}
 
 	/** {@inheritDoc} */

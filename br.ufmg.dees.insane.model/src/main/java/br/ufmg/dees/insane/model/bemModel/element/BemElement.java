@@ -252,7 +252,7 @@ public class BemElement extends ParametricElement {
 		IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
 		IMatrix derivedShapeFunction = this.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix, lb);
 
-		return ((BemAnalysisModel) this.getAnalysisModel()).getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+		return this.getShape().getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 	}
 
@@ -312,11 +312,12 @@ public class BemElement extends ParametricElement {
 		double[] lb = this.getShiftLambda();		
 		IMatrix cartesianNodalCoordsMatrix = this.getLocalCartesianNodalCoordsMatrix();
 		IMatrix derivedShapeFunction = this.getShape().getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix, lb);
+		IVector normal = this.getShape().getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 		IMatrix mAkmi = analysisModel.getDisplacementGradientAMatrix(matValues);		
 		IMatrix mBkmia = analysisModel.getDisplacementGradientBMatrix(matValues, derivedShapeFunction, cartesianNodalCoordsMatrix);
 
-		IMatrix mLij = analysisModel.getRotationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+		IMatrix mLij = analysisModel.getDisplacementGradientLMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix, normal);
 
 		IMatrix mArsj = new IMatrix(mAkmi.getNumRow(), mAkmi.getNumCol());
 		IMatrix mNsBrsj = new IMatrix(mBkmia.getNumRow(), mBkmia.getNumCol());

@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.assembler.bemDiagonalEvaluation;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.analysisModel.BemAnalysisModel;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin3D;
 import br.ufmg.dees.insane.fundamentalSolution.Potential2D;
@@ -350,13 +349,12 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 		for (int i = 0; i < nbnElements.size(); i++) {
 
 			BemElement be = nbnElements.get(i);
-			BemAnalysisModel am = (BemAnalysisModel) be.getAnalysisModel();
-
+			
 			double[] nodeNaturalCoords = be.getShape().getNaturalNodalCoords().getColumn(i).toDoubleArray();			
 			IMatrix cartesianNodalCoordsMatrix = be.getCartesianNodalCoordsMatrix();
 			IMatrix derivedShapeFunction = be.getShape().getDerivedShapeFunction(nodeNaturalCoords, cartesianNodalCoordsMatrix);
 
-			IVector nodalNormalVector = am.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+			IVector nodalNormalVector = be.getShape().getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			vNormal.add(nodalNormalVector);
 
 

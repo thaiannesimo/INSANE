@@ -125,10 +125,22 @@ public abstract class Shape {
 	 */
 	public abstract int getNumberOfNodes();
 	
-	/** Returns the number of natural coords of this shape.
-	 * @return The number of natural coords of this shape. */
+	/**
+	 * Returns the number of natural coords of this shape.
+	 * @return The number of natural coords of this shape.
+	 * */
 	public int getNumberOfNaturalCoords() {
 		throw new UnsupportedOperationException("Operation not supported");
+	}
+	
+	/**
+	 * Get the value of the outward normal of the shape at a point.
+	 * @param derivedShapeFunction The derivative of the shape function at the corresponding point.
+	 * @param cartesianNodalCoordsMatrix The matrix containing nodal coordinates in Cartesian system.
+	 * @return A IVector containing the values of the outward normal. 
+	 */ 
+	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {
+		throw new UnsupportedOperationException("Operation not supported");	
 	}
 
 	/**
