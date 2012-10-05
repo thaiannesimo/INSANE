@@ -269,19 +269,19 @@ public abstract class Model extends Observable {
 	 * @param a The Loading to be added to the Loading list.
 	 */
 	public void add(FEMLoading a) {
-		if (loadings.isEmpty()) {
+		FEMLoading lc;
+		ListIterator<FEMLoading> lcs = loadings.listIterator();
+
+		if (!lcs.hasNext()) {
 			loadings.add(a);
-			return;
 		} else {
-			FEMLoading lc;
-			ListIterator<FEMLoading> lcs = loadings.listIterator();
 			while (lcs.hasNext()) {
 				lc = lcs.next();
-				if (!lc.getLabel().equals(a.getLabel())) {
-					loadings.add(a);
+				if (lc.getLabel().equals(a.getLabel())) {
 					return;
 				}
 			}
+			loadings.add(a);
 		}
 	}
 
