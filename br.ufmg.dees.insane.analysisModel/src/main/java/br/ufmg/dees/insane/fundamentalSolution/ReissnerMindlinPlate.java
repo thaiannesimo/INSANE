@@ -33,8 +33,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A class containing the ReissnerMindlinPlate set of fundamental solutions.
- * @author Adimar Maia.
- * @since July 2011. */
+ * @author Adimar Fernandes Maia.
+ * @since September 2012. */
 public class ReissnerMindlinPlate extends FundamentalSolution {
 	
 	public static final int U1 = 21;

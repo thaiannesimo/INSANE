@@ -100,7 +100,7 @@ public class BemIntegrationCriterionBeer extends BemIntegrationCriteria {
 			
 		} else {
 			//System.out.print(" 3");
-			return 3;			
+			return 4;			
 
 		}
 		

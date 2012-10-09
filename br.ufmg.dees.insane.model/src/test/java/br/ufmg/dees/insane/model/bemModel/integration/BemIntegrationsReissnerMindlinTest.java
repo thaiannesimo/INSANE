@@ -46,11 +46,9 @@ import br.ufmg.dees.insane.model.femModel.shape.BL3;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
-/** A test of the integrations made by class SelfRegBemProblemDriver.
- * @author Filipe Emanuel
- * @since June 2011
- */
-
+/** A test of the integrations for ReissnerMindlin solutions.
+ * @author Adimar Fernandes Maia.
+ * @since September 2012. */
 public class BemIntegrationsReissnerMindlinTest extends TestCase {
 
 	private BemModel model = new BemModel();

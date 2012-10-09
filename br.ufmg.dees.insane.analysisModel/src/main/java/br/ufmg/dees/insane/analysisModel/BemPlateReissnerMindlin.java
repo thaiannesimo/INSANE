@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.analysisModel;
 
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
-/** A class representing an BemPlateReissnerMindlin analysis model.
- * @author Adimar Maia.
- * @since July 2012. */
+/** A class representing a BemPlateReissnerMindlin analysis model.
+ * @author Adimar Fernandes Maia.
+ * @since September 2012. */
 public class BemPlateReissnerMindlin extends BemPlane {
 
 	private static final long serialVersionUID = 1L;

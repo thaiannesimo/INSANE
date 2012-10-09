@@ -156,7 +156,7 @@ public class BemProblemDriver extends ProblemDriver {
 			coefficients.put(BemElement.FIRST_BIE_FIRST_KERNEL, be.getIntWeaklySingular().integrate(this.getFirstBieFirstFundSol(), be, cp, fs));			
 
 		} else {
-
+			
 			int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);			
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 			integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});

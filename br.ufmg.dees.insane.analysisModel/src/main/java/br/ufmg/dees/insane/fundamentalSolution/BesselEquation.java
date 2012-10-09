@@ -26,18 +26,14 @@
 
 package br.ufmg.dees.insane.fundamentalSolution;
 
-/**
- * A class containing the Bessel Function.
- * @author Adimar Fernandes Maia
- * @since May 2012
- */
+/** A class containing the Bessel Function.
+ * @author Adimar Fernandes Maia.
+ * @since September 2012. */
 public class BesselEquation {
 
-	/** 
-	 * Returns the AZ and BZ Bessel Equation values.
+	/** Returns the AZ and BZ Bessel Equation values.
 	 * @param z - Bessel Function Parameter
-	 * @return A double array containing the AZ and BZ Bessel Funcitons values.
-	 */
+	 * @return A double array containing the AZ and BZ Bessel Functions values. */
 	public static double[] getBesselValues(double z) {
 
 		double k0z = 0;

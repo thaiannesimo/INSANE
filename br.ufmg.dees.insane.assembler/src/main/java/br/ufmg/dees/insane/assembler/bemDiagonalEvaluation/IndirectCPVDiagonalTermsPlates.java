@@ -32,6 +32,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
 import br.ufmg.dees.insane.fundamentalSolution.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.integration.BemIntegrationCriteria;
 import br.ufmg.dees.insane.model.bemModel.integration.BemRegularIntegrator;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
@@ -51,7 +52,7 @@ public class IndirectCPVDiagonalTermsPlates extends IndirectCPVDiagonalTerms {
 			FundamentalSolution fs = pd.getFundamentalSolution();
 			boolean singular = bemElement.containNode(ccp);
 
-			int io0 = 12;			
+			int io0 = pd.getIntegrationCriteria().getNumberOfGaussPoints(bemElement, ccp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 			
 			integrations.put("TD", new int[] {ReissnerMindlinPlate.T_D, BemRegularIntegrator.SHAPE_KERNEL});			

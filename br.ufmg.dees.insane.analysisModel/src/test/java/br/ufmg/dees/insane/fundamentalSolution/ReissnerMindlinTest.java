@@ -33,9 +33,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/** A test of class ReissnerMindlinPlate set of fundamental solutions.
- * @author Adimar Maia.
- * @since August 2011. */
+/** A test of the class ReissnerMindlinPlate.
+ * @author Adimar Fernandes Maia.
+ * @since September 2012. */
 public class ReissnerMindlinTest extends TestCase {
 
 	private FundamentalSolution fundSol;
