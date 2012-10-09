@@ -142,8 +142,9 @@ public class ContactPlanePlane extends ContactAnalysisModel {
 
 	/** {@inheritDoc} */
 	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
-		return 1.0;
+	return gps.getArea();
 	}
+
 
 	/** {@inheritDoc} */
 	public String[] getDualInternalVariablesLabels() {
@@ -217,5 +218,6 @@ public class ContactPlanePlane extends ContactAnalysisModel {
 		geoOp.scale(0.5);
 		return geoOp;
 	};
-
+	
+	
 }

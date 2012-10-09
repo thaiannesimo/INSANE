@@ -166,7 +166,7 @@ public class ContactLinePlane extends ContactAnalysisModel {
 
 	/** {@inheritDoc} */
 	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
-		return 1.0;
+	return gps.getArea();
 	}
 
 	/** {@inheritDoc} */
