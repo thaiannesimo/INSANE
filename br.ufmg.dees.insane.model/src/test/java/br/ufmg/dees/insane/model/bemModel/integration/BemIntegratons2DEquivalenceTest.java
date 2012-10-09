@@ -76,8 +76,8 @@ public class BemIntegratons2DEquivalenceTest extends TestCase {
 
 		problemDriver.setFundamentalSolution(fs);
 		problemDriver.setFormulation(BemProblemDriver.SELFREGULAR);
-		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
-		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
+		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE);
+		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE);
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
 

@@ -149,7 +149,10 @@ public class BEM2DPotentialQuadraticElementsTest extends TestCase {
 					HashMap<String, Object> hashtrue = new HashMap<String, Object>(); hashtrue.put(ElementNode.TRACTION_PRESCRIBED, bpvtrue);	
 					be.getIncidence().get(j).setElementNodeValues(hashtrue);		
 				}				
-			}			
+			}
+			
+			if (!be.isInternal()) { be.setActive(true); }
+			
 		}
 
 		// ------------------------------------
@@ -214,7 +217,7 @@ public class BEM2DPotentialQuadraticElementsTest extends TestCase {
 
 		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
 		problemDriver.setFormulation(BemProblemDriver.SELFREGULAR);
-		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
+		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE);
 		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
 		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
 		IVector eSRInternalNodesSolution = eAssembler.evaluateInternalDisplacements();
@@ -246,9 +249,9 @@ public class BEM2DPotentialQuadraticElementsTest extends TestCase {
 		
 		solutionsToCompare.add(BEMTestsAuxiliaryClass.BOUNDARYSOLUTION);
 		
-		Object[] setA = new Object[3]; setA[0] = eAssembler; setA[1] = BemProblemDriver.SELFREGULAR; setA[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; sets.add(setA);
-		Object[] setB = new Object[3]; setB[0] = eAssembler; setB[1] = BemProblemDriver.DIRECTCPV; setB[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; sets.add(setB);
-		Object[] setC = new Object[3]; setC[0] = eAssembler; setC[1] = BemProblemDriver.INDIRECTCPV; setC[2] = BemProblemDriver.DISP_BIE_INITIAL_STRESS; sets.add(setC);		
+		Object[] setA = new Object[3]; setA[0] = eAssembler; setA[1] = BemProblemDriver.SELFREGULAR; setA[2] = BemProblemDriver.DISP_BIE; sets.add(setA);
+		Object[] setB = new Object[3]; setB[0] = eAssembler; setB[1] = BemProblemDriver.DIRECTCPV; setB[2] = BemProblemDriver.DISP_BIE; sets.add(setB);
+		Object[] setC = new Object[3]; setC[0] = eAssembler; setC[1] = BemProblemDriver.INDIRECTCPV; setC[2] = BemProblemDriver.DISP_BIE; sets.add(setC);		
 		
 		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-8, print);
 

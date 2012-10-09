@@ -43,11 +43,12 @@ public class BemNode extends Node {
 	private static final long serialVersionUID = 1L;	
 	private Degeneration dgn;
 	
-	public static final String GEOMETRIC_COORDS = "GEOMETRIC_COORDS";
+	public static final String NON_LINEAR_FIELD_EQS = "NON_LINEAR_FIELD_EQS";
 	
-	private boolean internal = false;
+	// (* Key to identify if its a internal or boundary node. *)
 	
-	private boolean activeAsCP = true;
+	private boolean internal = false;	
+	private boolean active = true;
 
 	/** Constructs a BemNode settings its point and initializing the map.
 	 * @param p The point of this Node. */	
@@ -92,14 +93,14 @@ public class BemNode extends Node {
 	
 	/** Get if this node is active-as-collocation-point or not.
 	 *  @return This node internal status (true/false). */
-	public boolean isActiveAsCP() {
-		return activeAsCP;
+	public boolean isActive() {
+		return active;
 	}
 	
 	/** Set this node active-as-collocation-point status (true/false).
-	 *  @param activeAsCP The boolean value to be set. */	
-	public void setActiveAsCP(boolean activeAsCP) {
-		this.activeAsCP = activeAsCP;
+	 *  @param active The boolean value to be set. */	
+	public void setActive(boolean active) {
+		this.active = active;
 	}
 
 	/** {@inheritDoc} */

@@ -49,9 +49,7 @@ public abstract class BemIntegrationCriteria {
 	public static final int SINGULARITY_O2 = 2;
 	public static final int SINGULARITY_O3 = 3;
 	
-	public static final int TOTAL_ORDERS = 3;
-	
-	
+	public static final int TOTAL_ORDERS = 3;	
 	
 	/**
 	 * Get the gauss quadrature order for regular integration for given minimum distance and singularity order.

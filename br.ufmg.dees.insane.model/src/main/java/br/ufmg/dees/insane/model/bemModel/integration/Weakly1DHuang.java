@@ -41,10 +41,9 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 /** A class which is responsible for 1D weakly singular integrations.
  * @author Filipe Emanuel
  * @since August 2012 */
-public class Weakly1DHuang extends BemSingularIntegrator {
+public class Weakly1DHuang extends BemSingularIntegrator {	
 	
-	
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
 		// (*  Q. Huang and T. A. Cruse. Some notes on singular integral techniques in boundary
@@ -85,6 +84,7 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords, lb).toDoubleArray());
 				double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
 				double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+				IVector vNormal = shape.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 				IVector vgx = new IVector(2);
 				vgx.setElement(0, cartesianGaussPoint.getX() - e.getIncidence().get(0).getX());
@@ -94,7 +94,7 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 				vgx.setElement(1, Math.pow(vgx.getElement(1), 2));
 
 				double dNonSing = -0.5 * Math.log(vgx.getElement(0) + vgx.getElement(1));				
-				IMatrix regKernel = fs.getKernelRegularPartFor1DWeaklyIntegration(key, cp.getPoint(), cartesianGaussPoint, materialvalues, dNonSing);
+				IMatrix regKernel = fs.getKernelRegularPartFor1DWeaklyIntegration(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues, dNonSing);
 
 				// (* Evaluation of the singular part of the integrand using Gauss logarithmic quadrature. *)
 
@@ -108,7 +108,7 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 				double logWeight = iLogarithmicIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
 				double logJac = analysisModel.getJacobianTransformation(logDerivedShapeFunction, cartesianNodalCoordsMatrix);
 
-				IMatrix singKernel = fs.getKernelSingularPartFor1DWeaklyIntegration(key, materialvalues);				
+				IMatrix singKernel = fs.getKernelSingularPartFor1DWeaklyIntegration(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);				
 				
 				for (int i = 0; i < iNodesPerElem; i++) {
 					IMatrix scaledRegKernel = regKernel.scale2(shapeFunction.getElement(i) * jac * weight);					
@@ -133,6 +133,7 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords, lb).toDoubleArray());
 				double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
 				double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+				IVector vNormal = shape.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 				IVector vgx = new IVector(2);
 				vgx.setElement(0, cartesianGaussPoint.getX() - e.getIncidence().get(1).getX());
@@ -142,7 +143,7 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 				vgx.setElement(1, Math.pow(vgx.getElement(1), 2));
 
 				double dNonSing = -0.5 * Math.log(vgx.getElement(0) + vgx.getElement(1));				
-				IMatrix regKernel = fs.getKernelRegularPartFor1DWeaklyIntegration(key, cp.getPoint(), cartesianGaussPoint, materialvalues, dNonSing);
+				IMatrix regKernel = fs.getKernelRegularPartFor1DWeaklyIntegration(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues, dNonSing);
 
 				// (* Evaluation of the singular part of the integrand using Gauss logarithmic quadrature. *)
 
@@ -156,7 +157,7 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 				double logWeight = iLogarithmicIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
 				double logJac = analysisModel.getJacobianTransformation(logDerivedShapeFunction, cartesianNodalCoordsMatrix);
 
-				IMatrix singKernel = fs.getKernelSingularPartFor1DWeaklyIntegration(key, materialvalues);				
+				IMatrix singKernel = fs.getKernelSingularPartFor1DWeaklyIntegration(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);				
 				
 				for (int i = 0; i < iNodesPerElem; i++) {
 					IMatrix scaledRegKernel = regKernel.scale2(shapeFunction.getElement(i) * jac * weight);					
@@ -181,6 +182,7 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords, lb).toDoubleArray());
 				double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
 				double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
+				IVector vNormal = shape.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 				IVector vgx = new IVector(2);
 				vgx.setElement(0, cartesianGaussPoint.getX() - e.getIncidence().get(2).getX());
@@ -190,7 +192,7 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 				vgx.setElement(1, Math.pow(vgx.getElement(1), 2));
 
 				double dNonSing = -0.5 * Math.log(vgx.getElement(0) + vgx.getElement(1));
-				IMatrix regKernel = fs.getKernelRegularPartFor1DWeaklyIntegration(key, cp.getPoint(), cartesianGaussPoint, materialvalues, dNonSing);
+				IMatrix regKernel = fs.getKernelRegularPartFor1DWeaklyIntegration(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues, dNonSing);
 
 				// (* Evaluation of the singular part of the integrand using Gauss logarithmic quadrature. *)
 				
@@ -210,7 +212,7 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 				double logJac1 = analysisModel.getJacobianTransformation(logDerivedShapeFunction1, cartesianNodalCoordsMatrix);
 				double logJac2 = analysisModel.getJacobianTransformation(logDerivedShapeFunction2, cartesianNodalCoordsMatrix);
 
-				IMatrix singKernel = fs.getKernelSingularPartFor1DWeaklyIntegration(key, materialvalues);
+				IMatrix singKernel = fs.getKernelSingularPartFor1DWeaklyIntegration(key, cp.getPoint(), cartesianGaussPoint, vNormal, materialvalues);
 
 				for (int i = 0; i < iNodesPerElem; i++) {
 					IMatrix scaledRegKernel = regKernel.scale2(shapeFunction.getElement(i) * jac * weight);

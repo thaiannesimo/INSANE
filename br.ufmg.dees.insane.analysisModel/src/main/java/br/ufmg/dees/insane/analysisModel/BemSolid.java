@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.analysisModel;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
@@ -35,59 +34,26 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
-/**
- * A class representing a BemAnalysisModel for Plane problems.
- * Temporary.
- * @author Filipe Emanuel
- * @since September 2011
- */
-
+/** A abstract class for BemSolid analysis models.
+ * @author Filipe Emanuel.
+ * @since September 2011. */
 public class BemSolid extends BemAnalysisModel {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc}*/
 	@Override
 	public String getLabel() {
-		return "BemSolid";
+		return this.getClass().getSimpleName();
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public String[] getDualInternalVariablesLabels() {
-		// "sigmaXX", "sigmaYY", "sigmaZZ", "tauXY", "tauXZ", "tauYZ"
-		String[] dLabels = {"Stress_Sxx", "Stress_Syy", "Stress_Szz", "Stress_Sxy", "Stress_Sxz", "Stress_Syz"};
-		//		String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c3zz", "\u03c3xy", "\u03c3xz", "\u03c3yz"};
-		return dLabels;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public String[] getInternalVariablesLabels() {
-		// "epsilonXX", "epsilonYY", "epsilonZZ", "gammaXY", "gammaXZ", "gammaYZ"
-		String[] dLabels = {"Strain_exx", "Strain_eyy", "Strain_ezz", "Strain_2exy", "Strain_2exz", "Strain_2eyz"};
-		//		String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b5zz", "2\u03b5xy", "2\u03b5xz", "2\u03b5yz"};
-		return dLabels;
-	}
-
-	/** {@inheritDoc} */
 	@Override
 	public int getDominion() {
 		return 3;
 	}
 
-
-	/** {@inheritDoc}*/
 	@Override
-	public StringPointValues getDOFLabels() {
-		StringPointValues spv = new StringPointValues();
-		spv.addPointValue("Dx");
-		spv.addPointValue("Dy");
-		spv.addPointValue("Dz");
-		return spv;
+	public int getNumberOfDOF(int n) {
+		return 3 * n;
 	}
 
 	@Override
@@ -100,110 +66,28 @@ public class BemSolid extends BemAnalysisModel {
 		return 6;
 	}
 
-	/** {@inheritDoc} */
 	@Override
-	public int getNumberOfDOF(int n) {
-		return 3 * n;
+	public StringPointValues getDOFLabels() {
+		StringPointValues spv = new StringPointValues();
+		spv.addPointValue("Dx");
+		spv.addPointValue("Dy");
+		spv.addPointValue("Dz");
+		return spv;
 	}
 
-	/** {@inheritDoc}*/
-	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
-
-		switch (dl.getNumRow()) {
-
-		case 1:
-
-			if (cN.getNumRow() == 1) {
-
-				return 1.0;
-
-			} else {				
-
-				IMatrix jacobian1D = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
-				jacobian1D.mul(dl, cN);
-				double j = 0;
-				for (int i = 0; i < jacobian1D.getNumCol(); i++) {
-					j += jacobian1D.getElement(0, i) * jacobian1D.getElement(0, i);
-				}		
-				return Math.sqrt(j);
-				
-			}
-
-		case 2:
-
-			IMatrix tangentVectors = dl.mul2(cN);
-			IVector vNormal = new IVector(3);
-			IVector tg1 = new IVector(3); tangentVectors.getRow(0, tg1);
-			IVector tg2 = new IVector(3); tangentVectors.getRow(1, tg2);
-			vNormal.cross(tg1, tg2);
-			return vNormal.norm();	
-
-		case 3:
-
-			IMatrix jacobian3D = dl.mul2(cN);
-			double detJ = jacobian3D.determinantLU();
-			return detJ;
-
-		default:
-			throw new UnsupportedOperationException("Operation not supported");
-
-		}
-
-	}
-
-	/** {@inheritDoc}*/
 	@Override
-	public ArrayList<StringPointValues> getDOFLabels(int n) {
-		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-		StringPointValues spv = this.getDOFLabels();
-		for (int i = 0; i < n; i++) {
-			al.add(i, spv);
-		}
-		return al;
+	public String[] getDualInternalVariablesLabels() {
+		String[] dLabels = {"Stress_Sxx", "Stress_Syy", "Stress_Szz", "Stress_Sxy", "Stress_Sxz", "Stress_Syz"};
+		return dLabels;
 	}
 
-	/** {@inheritDoc} */
 	@Override
-	public IMatrix getCompliance(IMatrix e) {
-		IMatrix c = new IMatrix(6, 6);
-
-		double ex  = e.getElement(0, 0);
-		double vxy = e.getElement(0, 1);
-		double vxz = e.getElement(0, 2);
-
-		double vyx = e.getElement(1, 0);
-		double ey  = e.getElement(1, 1);
-		double vyz = e.getElement(1, 2);
-
-		double vzx = e.getElement(2, 0);
-		double vzy = e.getElement(2, 1);
-		double ez  = e.getElement(2, 2);
-
-		double gxy = e.getElement(3, 3);
-		double gxz = e.getElement(4, 4);
-		double gyz = e.getElement(5, 5);
-
-		// all non-zero elastic constants are set
-		c.setElement(0, 0, 1.0 / ex);
-		c.setElement(0, 1, -vyx / ey);
-		c.setElement(0, 2, -vzx / ez);
-
-		c.setElement(1, 0, -vxy / ex);
-		c.setElement(1, 1, 1.0 / ey);
-		c.setElement(1, 2, -vzy / ez);
-
-		c.setElement(2, 0, -vxz / ex);
-		c.setElement(2, 1, -vyz / ey);
-		c.setElement(2, 2, 1.0 / ey);
-
-		c.setElement(3, 3, 1.0 / gxy);
-		c.setElement(4, 4, 1.0 / gxz);
-		c.setElement(5, 5, 1.0 / gyz);
-
-		return c;
+	public String[] getInternalVariablesLabels() {
+		String[] dLabels = {"Strain_exx", "Strain_eyy", "Strain_ezz", "Strain_2exy", "Strain_2exz", "Strain_2eyz"};
+		return dLabels;
 	}
 
-	/** {@inheritDoc}*/
+	@Override
 	public IMatrix getDisplacementGradientAMatrix(HashMap<String, Double> matValues) {
 
 		double dE = matValues.get("ELASTICITY");
@@ -247,7 +131,7 @@ public class BemSolid extends BemAnalysisModel {
 
 	}
 
-	/** {@inheritDoc}*/
+	@Override
 	public IMatrix getDisplacementGradientBMatrix(HashMap<String, Double> matValues, IMatrix dl, IMatrix cN) {
 
 		int iNodesPerElem = cN.getNumRow();
@@ -319,7 +203,7 @@ public class BemSolid extends BemAnalysisModel {
 		return mBkmia;		
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix getDisplacementGradientTStressMatrix(HashMap<String, Double> matValues) {
 
 		double dE = matValues.get("ELASTICITY");
@@ -393,7 +277,7 @@ public class BemSolid extends BemAnalysisModel {
 
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix getDisplacementGradientTStrainMatrix() {
 
 		IMatrix coefficients = new IMatrix(6, 9);
@@ -462,7 +346,7 @@ public class BemSolid extends BemAnalysisModel {
 
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix getDisplacementGradientXMatrix(double[] x) {
 
 		double dx1 = x[0];
@@ -505,7 +389,7 @@ public class BemSolid extends BemAnalysisModel {
 
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix getDisplacementGradientNMatrix(IVector n) {
 
 		double dn1 = n.getElement(0);
@@ -538,10 +422,10 @@ public class BemSolid extends BemAnalysisModel {
 		return coefficients;		
 
 	}
-	
-	/** {@inheritDoc} */
+
+	@Override
 	public IMatrix getDisplacementGradientLMatrix(IMatrix dl, IMatrix cN, IVector n) {
-		
+
 		double n1 = n.getElement(0);
 		double n2 = n.getElement(1);
 		double n3 = n.getElement(2);
@@ -566,8 +450,95 @@ public class BemSolid extends BemAnalysisModel {
 		coefficients.setElement(2, 2, n3);
 
 		return coefficients;
-		
+
 	}
+
+	@Override
+	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
+
+		switch (dl.getNumRow()) {
+
+		case 1:
+
+			if (cN.getNumRow() == 1) {
+
+				return 1.0;
+
+			} else {				
+
+				IMatrix jacobian1D = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
+				jacobian1D.mul(dl, cN);
+				double j = 0;
+				for (int i = 0; i < jacobian1D.getNumCol(); i++) {
+					j += jacobian1D.getElement(0, i) * jacobian1D.getElement(0, i);
+				}		
+				return Math.sqrt(j);
+
+			}
+
+		case 2:
+
+			IMatrix tangentVectors = dl.mul2(cN);
+			IVector vNormal = new IVector(3);
+			IVector tg1 = new IVector(3); tangentVectors.getRow(0, tg1);
+			IVector tg2 = new IVector(3); tangentVectors.getRow(1, tg2);
+			vNormal.cross(tg1, tg2);
+			return vNormal.norm();	
+
+		case 3:
+
+			IMatrix jacobian3D = dl.mul2(cN);
+			double detJ = jacobian3D.determinantLU();
+			return detJ;
+
+		default:
+			throw new UnsupportedOperationException("Operation not supported");
+
+		}
+
+	}
+
+	/** {@inheritDoc} */
+	public IMatrix getCompliance(IMatrix e) {
+		IMatrix c = new IMatrix(6, 6);
+
+		double ex  = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+		double vxz = e.getElement(0, 2);
+
+		double vyx = e.getElement(1, 0);
+		double ey  = e.getElement(1, 1);
+		double vyz = e.getElement(1, 2);
+
+		double vzx = e.getElement(2, 0);
+		double vzy = e.getElement(2, 1);
+		double ez  = e.getElement(2, 2);
+
+		double gxy = e.getElement(3, 3);
+		double gxz = e.getElement(4, 4);
+		double gyz = e.getElement(5, 5);
+
+		// all non-zero elastic constants are set
+		c.setElement(0, 0, 1.0 / ex);
+		c.setElement(0, 1, -vyx / ey);
+		c.setElement(0, 2, -vzx / ez);
+
+		c.setElement(1, 0, -vxy / ex);
+		c.setElement(1, 1, 1.0 / ey);
+		c.setElement(1, 2, -vzy / ez);
+
+		c.setElement(2, 0, -vxz / ex);
+		c.setElement(2, 1, -vyz / ey);
+		c.setElement(2, 2, 1.0 / ey);
+
+		c.setElement(3, 3, 1.0 / gxy);
+		c.setElement(4, 4, 1.0 / gxz);
+		c.setElement(5, 5, 1.0 / gyz);
+
+		return c;
+	}
+
+
 
 	/** {@inheritDoc} */
 	public IMatrix reduceToMatrix(Tensor tensor) {
@@ -622,7 +593,6 @@ public class BemSolid extends BemAnalysisModel {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(6, 6);
 
@@ -679,7 +649,6 @@ public class BemSolid extends BemAnalysisModel {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public Tensor getComplianceTensor(IMatrix e) {
 		Tensor c = new Tensor(4);
 
@@ -731,7 +700,6 @@ public class BemSolid extends BemAnalysisModel {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
 		Tensor s = new Tensor(4);
 

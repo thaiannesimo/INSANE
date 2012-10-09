@@ -32,26 +32,23 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/**
- * A class containing the set of Kelvin's 2D Plane Stress exclusive Fundamental Solutions and methods to access them.
- * @author Filipe Emanuel, Rodrigo Peixoto 
- * @since May 2012
- */
-
+/** A class containing the Kelvin2DPlaneStress set of fundamental solutions.
+ * @author Filipe Emanuel, Rodrigo Peixoto.
+ * @since May 2012. */
 public class Kelvin2DPlaneStress extends Kelvin2D {
 	
-	/** {@inheritDoc} */
-	public double getPoissonCoefficient(double dNu) {
+	@Override
+	protected double getPoissonCoefficient(double dNu) {
 		return dNu / (1.0 + dNu);
 	}
 	
-	/** {@inheritDoc} */
-	public double getYoungModulus(double dE, double dNu) {
+	@Override
+	protected double getYoungModulus(double dE, double dNu) {
 		return dE * (1.0 - (dNu / (1.0 + dNu)) * (dNu / (1.0 + dNu)));
 	}
 
-	/** {@inheritDoc} */	
-	public IMatrix getRKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
+	@Override	
+	protected IMatrix getRKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
 
 		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 
@@ -77,8 +74,8 @@ public class Kelvin2DPlaneStress extends Kelvin2D {
 		return statRijk;
 	}
 	
-	/** {@inheritDoc} */
-	public IMatrix getVeKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
+	@Override
+	protected IMatrix getVeKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
 
 		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 
@@ -113,8 +110,8 @@ public class Kelvin2DPlaneStress extends Kelvin2D {
 		return statVeijkl;
 	}
 	
-	/** {@inheritDoc} */
-	public IMatrix getVKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
+	@Override
+	protected IMatrix getVKernel(IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues) {
 
 		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 		double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));
@@ -151,8 +148,8 @@ public class Kelvin2DPlaneStress extends Kelvin2D {
 		return statVijkl;
 	}
 	
-	/** {@inheritDoc} */
-	public IMatrix getNonLinearFreeTermHe(HashMap<String, Double> matValues) {
+	@Override
+	protected IMatrix getNonLinearFreeTermHe(HashMap<String, Double> matValues) {
 
 		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 		
@@ -180,8 +177,8 @@ public class Kelvin2DPlaneStress extends Kelvin2D {
 
 	}
 	
-	/** {@inheritDoc} */
-	public IMatrix getNonLinearFreeTermH(HashMap<String, Double> matValues) {
+	@Override
+	protected IMatrix getNonLinearFreeTermH(HashMap<String, Double> matValues) {
 
 		double dNu = getPoissonCoefficient(matValues.get("POISSON"));
 		double dE = getYoungModulus(matValues.get("ELASTICITY"), matValues.get("POISSON"));

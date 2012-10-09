@@ -147,7 +147,10 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 					HashMap<String, Object> hashtruetruetrue = new HashMap<String, Object>(); hashtruetruetrue.put(ElementNode.TRACTION_PRESCRIBED, bpvtruetruetrue);	
 					be.getIncidence().get(j).setElementNodeValues(hashtruetruetrue);				
 				}
-			}			
+			}
+			
+			if (!be.isInternal()) { be.setActive(true); }
+			
 		}
 
 		// ------------------------------------
@@ -207,8 +210,8 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 
 		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
 		problemDriver.setFormulation(BemProblemDriver.SELFREGULAR);
-		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE_INITIAL_STRESS);
-		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE_INITIAL_STRESS);
+		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE);
+		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE);
 		
 		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(assembler, problemDriver, loadCase);
 		model.setBoundarySolutionOnNodes(eSRBoundarySolution);

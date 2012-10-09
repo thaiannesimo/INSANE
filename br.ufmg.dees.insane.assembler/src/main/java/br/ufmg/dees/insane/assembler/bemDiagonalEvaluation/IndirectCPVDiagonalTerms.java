@@ -31,29 +31,25 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
-import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/** A auxiliary class to assemble the diagonal terms of the first BIE using the self-regular formulation.
+/** A auxiliary class to assemble the diagonal terms of the first BIE using the indirect formulation.
  * @author Filipe Emanuel
  * @since July 2012 */
-public class IndirectCPVDiagonalTerms extends DiagonalTerms {
+public abstract class IndirectCPVDiagonalTerms extends DiagonalTerms {
 
-	/** {@inheritDoc} */
+	@Override
 	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 
-		if (bemElement.containNode(ccp)) {
-			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForIndirectCPV(bemElement, ccp, coefficients);
-			}
+		String coefficientsLabel = contributionForBoundaryDiagonalTermsDueToProblem(ccp, bemElement, coefficients, nbnElements);
 
 		if (!ccp.isInternal()) {
 			for (int en = 0; en < bemElement.getIncidence().size(); en++) {
 				if (!bemElement.getIncidence().get(en).getNode().equals(ccp)) {
 
-					IMatrix mTij = coefficients.get(BemElement.FIRST_BIE_SECOND_KERNEL);
+					IMatrix mTij = coefficients.get(coefficientsLabel);
 					ArrayList<Integer> ccpEquations = ccp.getNodeValues(Node.EQUATIONS).getIntPointValue();
 
 					for (int j = 0; j < ccp.getNumberOfDegreesOfFreedom(); j++) {
@@ -80,12 +76,29 @@ public class IndirectCPVDiagonalTerms extends DiagonalTerms {
 			}
 		}
 	}
+
+	/** Adds the contribution due to the type of problem.
+	 * @param ccp temp.
+	 * @param bemElement temp.
+	 * @param coefficients temp.
+	 * @param nbnElements temp.
+	 * @return The matrix to be added to the diagonal. */
+	public abstract String contributionForBoundaryDiagonalTermsDueToProblem(BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements);
+
 	
-	/** {@inheritDoc} */
-	public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp, BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
-		if (bemElement.containNode(ccp)) {
-			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForIndirectCPV(bemElement, ccp, coefficients);
+	/** Cancels the coefficients regularly integrated for the singular point (used when considering rigid body motion during the matrix system formulation). 
+	 * @param cp The current collocation node.
+	 * @param be The boundary element to be integrated.
+	 * @param coefficients A matrix to hold the coefficients with the collocation point at cp.
+	 * @param key A string to identified which matrix in the map.*/
+	protected void cancelStronglySingularContribution(BemElement be, BemNode cp, HashMap<String, IMatrix> coefficients, String key) {
+		int iNodeLocId = be.whichNode(cp);
+		for (int j = 0; j < cp.getNumberOfDegreesOfFreedom(); j++) {
+			for (int k = 0; k < cp.getNumberOfDegreesOfFreedom(); k++) {						
+				coefficients.get(key).setElement(j, cp.getNumberOfDegreesOfFreedom() * iNodeLocId + k, 0.0);						
+			}
 		}
+
 	}
 
 }

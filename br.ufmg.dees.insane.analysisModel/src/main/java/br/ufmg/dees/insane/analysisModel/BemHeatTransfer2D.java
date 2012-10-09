@@ -26,98 +26,40 @@
 
 package br.ufmg.dees.insane.analysisModel;
 
-import java.util.ArrayList;
-
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
-/** A class representing an two-dimensional Heat Transfer analysis model for line elements.
- * @author Filipe Emanuel
- * @since August 2011 */
-public class BemHeatTransfer2D extends BemAnalysisModel {
+/** A abstract class for BemHeatTransfer2D analysis models.
+ * @author Filipe Emanuel.
+ * @since August 2011. */
+public class BemHeatTransfer2D extends BemPlane {
 
 	private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
-		return "BemPlaneHeatTransfer";
+		return this.getClass().getSimpleName();
+	}
+	
+	@Override
+	public int getNumberOfDOF(int n) {
+		return 1 * n;
 	}
 
-	/** {@inheritDoc} */
-	public int getDominion() {
-		return 2;
+	@Override
+	public int getNumberOfInternalVariables() {
+		return 1;
 	}
 
-	/** {@inheritDoc} */
+	@Override
+	public int getNumberOfDualInternalVariables() {
+		return 1;
+	}
+
+	@Override
 	public StringPointValues getDOFLabels() {
 		StringPointValues spv = new StringPointValues();
 		spv.addPointValue("T");
 		return spv;
 	}
-
-	/** {@inheritDoc}*/
-	public ArrayList<StringPointValues> getDOFLabels(int n) {
-		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-		StringPointValues spv = this.getDOFLabels();
-		for (int i = 0; i < n; i++) {
-			al.add(i, spv);
-		}
-		return al;
-	}
-
-	/** {@inheritDoc} */
-	public int getNumberOfInternalVariables() {
-		return 1;
-	}
-
-	/** {@inheritDoc} */
-	public int getNumberOfDualInternalVariables() {
-		return 1;
-	}
-
-	/** {@inheritDoc} */
-	public int getNumberOfDOF(int n) {
-		return 1 * n;
-	}
-
-	/** {@inheritDoc}*/
-	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
-
-		IMatrix jacobian;
-
-		switch (dl.getNumRow()) {
-
-		case 1:
-
-			if (cN.getNumRow() == 1) {
-
-				return 1.0;
-
-			} else {				
-
-				jacobian = new IMatrix(dl.getNumRow(), cN.getNumCol()); 
-				jacobian.mul(dl, cN);
-				double j = 0;
-				for (int i = 0; i < jacobian.getNumCol(); i++) {
-					j += jacobian.getElement(0, i) * jacobian.getElement(0, i);
-				}		
-				return Math.sqrt(j);
-
-			}
-
-		case 2:
-
-			jacobian = dl.mul2(cN);
-			double detJ = jacobian.determinantLU();
-			return detJ;
-
-		default:
-			throw new UnsupportedOperationException("Operation not supported");
-
-		}
-
-	}
-
-
 
 }

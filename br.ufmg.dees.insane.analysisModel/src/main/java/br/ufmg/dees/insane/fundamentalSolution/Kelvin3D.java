@@ -32,12 +32,12 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/** A class containing the set of Kelvin's 3D Fundamental Solutions and methods to access them.
- * @author Luiza Barroso, Carolina Resende, Filipe Emanuel
- * @since May 2011 */
+/** A class containing the Kelvin3D set of fundamental solutions.
+ * @author Luiza Barroso, Carolina Resende, Filipe Emanuel.
+ * @since May 2011. */
 public class Kelvin3D extends FundamentalSolution {
 
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
 
 		double dE = matValues.get("ELASTICITY");
@@ -485,12 +485,12 @@ public class Kelvin3D extends FundamentalSolution {
 			return statVijkl;	
 
 		default: 
-			throw new UnsupportedOperationException("Operation not supported");
+			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 		}
 
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix getKernelSize(int key) {
 
 		IMatrix kernel = new IMatrix(0, 0);
@@ -511,14 +511,40 @@ public class Kelvin3D extends FundamentalSolution {
 		case FundamentalSolution.V: kernel.setSize(6, 6); break;
 		case FundamentalSolution.F: kernel.setSize(6, 6); break;
 		case FundamentalSolution.H: kernel.setSize(6, 6); break;
-		default: throw new UnsupportedOperationException("Operation not supported");
+		default: throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 		}
-		kernel.setZero();
+		return kernel;
+
+	}
+	
+	@Override
+	public int getKernelSingularityOrder(int key) {
+
+		int kernel = 0;
+		switch (key) {
+		case FundamentalSolution.U:	kernel = 2; break;
+		case FundamentalSolution.T:	kernel = 3; break;
+		case FundamentalSolution.E:	kernel = 3; break;
+		case FundamentalSolution.R:	kernel = 3; break;
+		case FundamentalSolution.DE: kernel = 3; break;
+		case FundamentalSolution.SE: kernel = 4; break;
+		case FundamentalSolution.WE: kernel = 4; break;
+		case FundamentalSolution.VE: kernel = 4; break;
+		case FundamentalSolution.FE: kernel = 0; break;
+		case FundamentalSolution.HE: kernel = 0; break;
+		case FundamentalSolution.D: kernel = 3; break;
+		case FundamentalSolution.S: kernel = 4; break;
+		case FundamentalSolution.W: kernel = 4; break;
+		case FundamentalSolution.V: kernel = 4; break;
+		case FundamentalSolution.F: kernel = 0; break;
+		case FundamentalSolution.H: kernel = 0; break;
+		default: throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+		}
 		return kernel;
 
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix getSecondBIEFreeTerm(int key, HashMap<String, Double> matValues) {
 
 		double dE = matValues.get("ELASTICITY");
@@ -735,7 +761,7 @@ public class Kelvin3D extends FundamentalSolution {
 			return statHijkl;
 
 		default: 
-			throw new UnsupportedOperationException("Operation not supported");
+			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 		}
 
 	}

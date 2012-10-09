@@ -35,9 +35,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** An interface for the auxiliary classes to assemble the diagonal terms of the first BIE using different formulations.
- * @author Filipe Emanuel
- * @since July 2012 */
-public abstract class DiagonalTerms {	
+ * @author Filipe Emanuel.
+ * @since July 2012. */
+public abstract class DiagonalTerms {
 
 	/** Adds the contribution for the matrix diagonal.
 	 * @param mCuu temp
@@ -97,9 +97,6 @@ public abstract class DiagonalTerms {
 	 * @param vInternalDisplacements temp
 	 * @param nearestBoundaryNode temp.*/
 	public void contributionForInternalDisplacementsFreeTerm(IVector vInternalDisplacements, BemNode nearestBoundaryNode) {
-	}
-
-	
-	
+	}	
 	
 }

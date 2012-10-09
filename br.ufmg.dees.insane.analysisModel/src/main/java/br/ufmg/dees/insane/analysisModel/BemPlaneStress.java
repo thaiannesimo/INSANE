@@ -23,43 +23,42 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.analysisModel;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
-
-/** A class representing a BEM Plane Stress analysis model.
- * @author Filipe Emanuel
- * @since August 2011 */
-public class BemPlaneStress extends BemPlane {
+/** A class representing an BemPlaneStress analysis model.
+ * @author Filipe Emanuel, Rodrigo Peixoto.
+ * @since August 2011. */
+public class BemPlaneStress extends BemPlaneElasticity {
 
 	private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc}*/
+	@Override
 	public String getLabel() {
-		return "BemPlaneStress";
+		return this.getClass().getSimpleName();
 	}
 	
-	/** {@inheritDoc} */
+	@Override
 	public double getPoissonCoefficient(double dNu) {
 		return dNu / (1.0 + dNu);
 	}
 	
-	/** {@inheritDoc} */
+	@Override
 	public double getYoungModulus(double dE, double dNu) {
 		return dE * (1.0 - (dNu / (1.0 + dNu)) * (dNu / (1.0 + dNu)));
 	}
 	
-	/** {@inheritDoc} */
+	@Override
 	public double getLambda(double dE, double dNu) {
 		double dMi	= dE / (2.0 * (1.0 + dNu));
 		double dLambda	= (dNu * dE) / ((1.0 + dNu) * (1.0 - 2.0 * dNu));
 		return (2 * dLambda * dMi) / (dLambda + 2.0 * dMi);
 	}
 	
-	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3, 3);
@@ -86,7 +85,6 @@ public class BemPlaneStress extends BemPlane {
 		return d;
 	}
 	
-	/** {@inheritDoc} */
 	@Override
 	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
 		Tensor s = new Tensor(4);
@@ -112,7 +110,7 @@ public class BemPlaneStress extends BemPlane {
 		return s;
 	}
 	
-	/** {@inheritDoc} */
+	@Override
 	public IVector getActiveInternalVariablesVector(IMatrix a) {
 		IVector vec = new IVector(3);
 		vec.setElement(0, a.getElement(0, 0));
@@ -121,7 +119,7 @@ public class BemPlaneStress extends BemPlane {
 		return vec;
 	}
 	
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix getCompliance(IMatrix e) {
 		IMatrix c = new IMatrix(3, 3);
 
@@ -144,7 +142,7 @@ public class BemPlaneStress extends BemPlane {
 		return c;
 	}
 	
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix s = new IMatrix(3, 3);
 		

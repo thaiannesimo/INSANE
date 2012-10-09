@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @since August 2012 */
 public class Strongly2DGuiggianiGigante extends BemSingularIntegrator {
 
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 
 		BemAnalysisModel analysisModel = (BemAnalysisModel) e.getAnalysisModel();

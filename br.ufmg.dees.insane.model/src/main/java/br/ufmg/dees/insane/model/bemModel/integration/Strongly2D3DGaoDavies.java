@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @since August 2012 */
 public class Strongly2D3DGaoDavies extends BemSingularIntegrator {
 
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs) {
 		
 		int nNCoords = e.getShape().getNumberOfNaturalCoords();

@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since July 2012 */
 public class SelfRegularDiagonalTerms extends DiagonalTerms {
 
-	/** {@inheritDoc} */
+	@Override
 	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {		
 
 		if (bemElement.containNode(ccp)) {
@@ -76,7 +76,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 		}
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public void contributionForDiagonalTermsImplicit(IMatrix mAdisp, IMatrix mBdisp, IMatrix mAidisp, IMatrix mBidisp,
 			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
 			ArrayList<BemElement> nbnElements, int nElements) {
@@ -141,7 +141,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 		}
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp, BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
 
 		if (bemElement.containNode(ccp)) {
@@ -163,7 +163,7 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public void contributionForInternalDisplacementsFreeTerm(IVector vInternalDisplacements, BemNode nearestBoundaryNode) {
 		for (int i = 0; i < nearestBoundaryNode.getNumberOfDegreesOfFreedom(); i++) {
 			vInternalDisplacements.addElement(i, nearestBoundaryNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));

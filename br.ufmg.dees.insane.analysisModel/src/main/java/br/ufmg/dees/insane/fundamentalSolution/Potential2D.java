@@ -32,12 +32,12 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/** A class containing the set of Potential's 2D Fundamental Solutions.
- * @author Filipe Emanuel, Roque Pitangueira, Tatiana Ribeiro
+/** A class containing the Potential2D set of fundamental solutions.
+ * @author Filipe Emanuel.
  * @since July 2011 */
 public class Potential2D extends FundamentalSolution {
 
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix getKernel(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
 
 		IVector vDrDx = new  IVector(2);
@@ -58,50 +58,62 @@ public class Potential2D extends FundamentalSolution {
 			return statT;
 
 		default:
-			throw new UnsupportedOperationException("Operation not supported");
+			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 		}
 
 	}
 	
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix getKernelSize(int key) {
 		
 		IMatrix kernel = new IMatrix(0, 0);
 		switch (key) {
 		case FundamentalSolution.U: kernel.setSize(1, 1); break;
 		case FundamentalSolution.T:	kernel.setSize(1, 1); break;
-		default: throw new UnsupportedOperationException("Operation not supported");	
+		default: throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 		}		
-		kernel.setZero();		
 		return kernel;
 
 	}
 	
-	/** {@inheritDoc} */
-	public IMatrix getKernelRegularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues, double dNonSing) {
+	@Override
+	public int getKernelSingularityOrder(int key) {
+
+		int kernel = 0;
+		switch (key) {
+		case FundamentalSolution.U:	kernel = 1; break;
+		case FundamentalSolution.T:	kernel = 2; break;
+		default: throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
+		}
+		return kernel;
+
+	}
+	
+	@Override
+	public IMatrix getKernelRegularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues, double dNonSing) {
 		switch (key) {
 		case FundamentalSolution.U:
 			IMatrix kernelPart = new IMatrix(1, 1);
 			kernelPart.getMatrix()[0][0] = (1.0 / (2 * Math.PI * matValues.get("CONDUCTIVITY"))) * dNonSing;
 			return kernelPart;
 		default:
-			throw new UnsupportedOperationException("Operation not supported");
+			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 		}		
 	}
 	
-	/** {@inheritDoc} */
-	public IMatrix getKernelSingularPartFor1DWeaklyIntegration(int key, HashMap<String, Double> matValues) {
+	@Override
+	public IMatrix getKernelSingularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
 		switch (key) {
 		case FundamentalSolution.U:
 			IMatrix kernelPart = new IMatrix(1, 1);
 			kernelPart.getMatrix()[0][0] = 1.0 / (Math.PI * matValues.get("CONDUCTIVITY"));
 			return kernelPart;
 		default:
-			throw new UnsupportedOperationException("Operation not supported");
+			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 		}		
 	}
 	
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix getKernelPartFor1DStronglyIntegration(int key, HashMap<String, Double> matValues) {
 		switch (key) {
 		case FundamentalSolution.T:
@@ -109,7 +121,7 @@ public class Potential2D extends FundamentalSolution {
 			kernelPart.getMatrix()[0][0] = 0.0;
 			return kernelPart;
 		default:
-			throw new UnsupportedOperationException("Operation not supported");
+			throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 		}
 		
 	}

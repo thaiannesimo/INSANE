@@ -35,8 +35,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** A test of class Kelvin2D EPT.
- * @author Luiza Barroso, Carolina Resende, Filipe Emanuel, Rodrigo Peixoto
- * @since May 2011 */
+ * @author Luiza Barroso, Carolina Resende, Filipe Emanuel, Rodrigo Peixoto.
+ * @since May 2011. */
 public class Kelvin2DPlaneStressTest extends TestCase {
 	
 	private double diff = 1e-9;

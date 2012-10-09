@@ -34,7 +34,10 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 /** An interface for singular integration classes.
  * @author Filipe Emanuel
  * @since August 2012 */
-public abstract class BemSingularIntegrator {	
+public abstract class BemSingularIntegrator {
+
+	public static final String WEAKLY_SINGULAR = "WEAKLY_SINGULAR";
+	public static final String STRONGLY_SINGULAR = "STRONGLY_SINGULAR";
 
 	/** Evaluate BEM singular integrations.
 	 * @param key An id key tag for which kernel to integrate.
@@ -45,27 +48,45 @@ public abstract class BemSingularIntegrator {
 	public abstract IMatrix integrate(int key, BemElement e, BemNode cp, FundamentalSolution fs);
 
 	/** Returns an instance of BemSingularIntegrator according with its label.
-	 * @param s The label of the BemSingularIntegrator to be created.
+	 * @param singularity Kernel singularity order.
+	 * @param nNaturalCoords Number of natural coordinates used for discretization.
+	 * @param domain Problem domain.
 	 * @return An instance of BemSingularIntegrator according with its label. */
-	public static BemSingularIntegrator createInstance(String s) {
-		
-		if (s.equals(Weakly1DHuang.class.getSimpleName())) {
-			return new Weakly1DHuang();
+	public static BemSingularIntegrator createInstance(String singularity, int nNaturalCoords, int domain) {
+
+		if (nNaturalCoords == 0) { return null; }
+
+		if (singularity.equals(WEAKLY_SINGULAR)) {
+			switch (nNaturalCoords) {
+			case 1: return new Weakly1DHuang();
+			case 2: return new Weakly2D3DLachatWatson();
+			case 3: return new Weakly2D3DLachatWatson();
+			default: throw new UnsupportedOperationException("Error defining singular integration technique.");
+			}
 		}
-		if (s.equals(Weakly2D3DLachatWatson.class.getSimpleName())) {
-			return new Weakly2D3DLachatWatson();
+
+		if (singularity.equals(STRONGLY_SINGULAR)) {
+			switch (domain) {
+			case 2:
+				switch (nNaturalCoords) {
+				case 1: return new Strongly1DGuiggianiCasalini();
+				case 2: return new Strongly2D3DGaoDavies();
+				default: throw new UnsupportedOperationException("Error defining singular integration technique.");
+				}
+			case 3:
+				switch (nNaturalCoords) {
+				case 1: return new Strongly1DGuiggianiCasalini();
+				case 2: return new Strongly2DGuiggianiGigante();
+				case 3: return new Strongly2D3DGaoDavies();
+				default: throw new UnsupportedOperationException("Error defining singular integration technique.");
+				}
+			default:
+				throw new UnsupportedOperationException("Error defining singular integration technique: Undefined domain.");
+			}
 		}
-		if (s.equals(Strongly1DGuiggianiCasalini.class.getSimpleName())) {
-			return new Strongly1DGuiggianiCasalini();
-		}
-		if (s.equals(Strongly2DGuiggianiGigante.class.getSimpleName())) {
-			return new Strongly2DGuiggianiGigante();
-		}
-		if (s.equals(Strongly2D3DGaoDavies.class.getSimpleName())) {
-			return new Strongly2D3DGaoDavies();
-		}
-		throw new UnsupportedOperationException("Could not instantiate integration technique!");
-		
+
+		throw new UnsupportedOperationException("Error defining singular integration technique: Undefined type of singularity.");
+
 	}
 
 }

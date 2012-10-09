@@ -23,42 +23,41 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.analysisModel;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
-
-/** A class representing a BEM Plane Strain analysis model.
- * Temporary.
- * @author Filipe Emanuel
- * @since August 2011 */
-public class BemPlaneStrain extends BemPlane {
+/** A class representing an BemPlaneStrain analysis model.
+ * @author Filipe Emanuel, Rodrigo Peixoto.
+ * @since August 2011. */
+public class BemPlaneStrain extends BemPlaneElasticity {
 
 	private static final long serialVersionUID = 1L;
 
-	/** {@inheritDoc}*/
+	@Override
 	public String getLabel() {
-		return "BemPlaneStrain";
+		return this.getClass().getSimpleName();
 	}
 	
-	/** {@inheritDoc} */
+	@Override
 	public double getPoissonCoefficient(double dNu) {
 		return dNu;
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public double getYoungModulus(double dE, double dNu) {
 		return dE;
 	}
 	
-	/** {@inheritDoc} */
+	@Override
 	public double getLambda(double dE, double dNu) {
 		return (dNu * dE) / ((1.0 + dNu) * (1.0 - 2.0 * dNu));
 	}
 	
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 
 		IMatrix d = new IMatrix(3, 3);
@@ -103,7 +102,6 @@ public class BemPlaneStrain extends BemPlane {
 
 	}	
 	
-	/** {@inheritDoc} */
 	@Override
 	public Tensor getDualInternalVariablesOperatorTensor(IMatrix e) {
 		Tensor s = new Tensor(4);
@@ -156,7 +154,7 @@ public class BemPlaneStrain extends BemPlane {
 		return s;
 	}
 	
-	/** {@inheritDoc} */
+	@Override
 	public IVector getActiveInternalVariablesVector(IMatrix a) {
 		IVector vec = new IVector(4);
 		vec.setElement(0, a.getElement(0, 0));
@@ -166,7 +164,7 @@ public class BemPlaneStrain extends BemPlane {
 		return vec;
 	}
 	
-	/** {@inheritDoc} */
+	@Override
 	public IMatrix getCompliance(IMatrix e) {
 		IMatrix c = new IMatrix(4, 4);
 
@@ -204,7 +202,6 @@ public class BemPlaneStrain extends BemPlane {
 		return c;
 	}
 	
-	/** {@inheritDoc} */
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix s = new IMatrix(4, 4);

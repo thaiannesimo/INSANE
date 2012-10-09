@@ -123,8 +123,12 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 
 	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
-		// TODO Auto-generated method stub
-		return null;
+		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+		StringPointValues spv = this.getDOFLabels();
+		for (int i = 0; i < n; i++) {
+			al.add(i, spv);
+		}
+		return al;
 	}
 
 	@Override

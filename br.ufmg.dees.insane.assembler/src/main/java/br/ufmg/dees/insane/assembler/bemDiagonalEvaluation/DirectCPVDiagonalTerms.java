@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.assembler.bemDiagonalEvaluation;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.analysisModel.BemPlaneElasticity;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin3D;
 import br.ufmg.dees.insane.fundamentalSolution.Potential2D;
@@ -46,14 +47,14 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since July 2012 */
 public class DirectCPVDiagonalTerms extends DiagonalTerms {
 
-	/** {@inheritDoc} */
+	@Override
 	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 		if (bemElement.containNode(ccp)) {
 			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForDirectCPV(bemElement, ccp, coefficients);
 		}		
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public void contributionForBoundaryDiagonalClassicalFreeTerm(IMatrix mCuu, IMatrix mCup, BemNode ccp, ArrayList<BemElement> nbnElements) {
 
 		IMatrix mCij = this.getFreeTermCij(ccp, nbnElements);
@@ -83,12 +84,12 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 		}		
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public void contributionForBoundaryDiagonalClassicalFreeTermImplicit(IMatrix mAdisp, IMatrix mBdisp, BemNode ccp, ArrayList<BemElement> nbnElements) {
 		if (!ccp.isInternal()) { contributionForBoundaryDiagonalClassicalFreeTerm(mAdisp, mBdisp, ccp, nbnElements); }
 	}
 
-	/** {@inheritDoc} */
+	@Override
 	public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp, BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
 		if (bemElement.containNode(ccp)) {
 			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForDirectCPV(bemElement, ccp, coefficients);
@@ -141,8 +142,6 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 
 		if (((BemProblemDriver) nbnElements.get(0).getProblemDriver()).getFundamentalSolution() instanceof Kelvin2D) {
 
-			Kelvin2D fs = ((Kelvin2D) ((BemProblemDriver) nbnElements.get(0).getProblemDriver()).getFundamentalSolution());
-
 			double nElements = nbnElements.size();
 
 			IMatrix mFreeTerm = new IMatrix(2, 2);
@@ -173,8 +172,13 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 					}
 				}
 
+				double dNu = ccp.getDgn().getMaterial().getMaterialValues().get(Material.POISSON);
+				
 				// (* OBS. Considering the altered Nu (Poisson's coefficient) to evaluate the Cij taking in account Plane Stress. *)
-				double dNu	= fs.getPoissonCoefficient(ccp.getDgn().getMaterial().getMaterialValues().get(Material.POISSON));
+				if (nbnElements.get(0).getAnalysisModel() instanceof BemPlaneElasticity) {
+					dNu = ((BemPlaneElasticity) nbnElements.get(0).getAnalysisModel()).getPoissonCoefficient(dNu);
+				}				
+				
 				double aux = -1.0 / (8.0 * Math.PI * (1.0 - dNu));				
 
 				mFreeTerm.setElement(0, 0, 1.0 + aux * (4.0 * (1.0 - dNu) * (Math.PI + dTheta) + Math.sin(2.0 * dTheta1) - Math.sin(2.0 * dTheta2)));
@@ -201,7 +205,7 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 			// (* Yet to check this case where the node is located on a 'truncated border'. *)
 
 			// (* Calculation of the free term according to: *)
-			// (* V. Mantic, A new formula for the C-matrix in the Somigliana identity. Journal of Elasticity, 1993. *)			
+			// (* V. Mantic, A new formula for the C-matrix in the Somigliana identity. Journal of Elasticity, 1993. *)
 			// (* Yet to re-check reference. *)
 
 			ArrayList<IVector> vNormal = new ArrayList<IVector>();

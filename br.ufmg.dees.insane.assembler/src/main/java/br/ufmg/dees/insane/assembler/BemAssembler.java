@@ -32,9 +32,11 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Set;
 
+import br.ufmg.dees.insane.analysisModel.BemPlateReissnerMindlin;
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DiagonalTerms;
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.DirectCPVDiagonalTerms;
-import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.IndirectCPVDiagonalTerms;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.IndirectCPVDiagonalTermsElasticity;
+import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.IndirectCPVDiagonalTermsPlates;
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.SelfRegularDiagonalTerms;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
@@ -58,28 +60,6 @@ public abstract class BemAssembler implements Assembler {
 	/**The BemModel of this Assembler.*/
 	private BemModel bemModel;
 
-	/** Represents the matrix Cuu in the smaller equation: CuuXu + CupXp = Np + Ep, derived from the state
-	 * variable boundary integral equation. Holds the coefficients relatives to
-	 * the UNKNOWN state variable and dual variable at the boundary of the model
-	 * for the boundary nodes. */
-	private IMatrix mCuu;
-
-	/** Represents the matrix Cup in the smaller equation: CuuXu + CupXp = Np + Ep, derived from the state
-	 * variable boundary integral equation. Holds the coefficients relatives to
-	 * the KNOWN state variable and dual variable at the boundary of the model
-	 * for the boundary nodes. */
-	private IMatrix mCup;
-
-	/** Represents the vector Xu in the smaller equation: CpuXu + CppXp = Nu + Eu, derived from the state
-	 * variable boundary integral equation. May hold the values of the UNKNOWN boundary values after the solution
-	 * of this assembler for the state variable and dual variable at the boundary of the model. */
-	private IVector vXu;
-
-	/** Represents the vector Xp in the smaller equation: CuuXu + CupXp = Np + Ep, derived from the state
-	 * variable boundary integral equation. Holds the KNOWN boundary values of this assembler for
-	 * the state variable and dual variable at the boundary of the model. */
-	private IVector vXp;
-
 	/** The number of EqBoundaryDoF. */
 	private int iSizeEqBoundaryDoF;
 
@@ -89,6 +69,9 @@ public abstract class BemAssembler implements Assembler {
 	/** The number of ExpEqBoundaryElementNodesDoF. */
 	private int iSizeExpEqBoundaryElementNodesDoF;
 
+	/** The number of ExpEqDomainElementNodesDIV. */
+	private int iSizeExpEqDomainElementNodesDIV;
+
 	/** The size of the vector Xu 
 	 * It is the same of the number of unknown degrees of freedom of the getModel(). */
 	private int sizeOfXu;
@@ -97,147 +80,88 @@ public abstract class BemAssembler implements Assembler {
 	 * It is the same of the number of prescribed degrees of freedom of the getModel(). */
 	private int sizeOfXp;
 
-	/** The size of the vector X 
-	 * It is the same of the number of total degrees of freedom of the getModel(). */
-	private int sizeOfX;
-
 	/** Indicates if the equation system is singular or not.*/
 	private boolean isSingular = false;	
 
 	/**For the diagonal terms evaluation. It is defined and set in init() method.*/
 	private DiagonalTerms diagonalTerms;
-	
+
 	/** Temporary. For timing tests.*/
-	private boolean print = false;	
-	private long firstStartingTime;	
+	private boolean print = false;
+
+	/** Temporary. For timing tests.*/
+	private long firstStartingTime;
+
+	/** Temporary. For timing tests.*/
 	private long secondStartingTime;
-	
-	/** {@inheritDoc} */
-	public Model getModel() { return this.bemModel; }
 
 	/** {@inheritDoc} */
-	public void setModel(Model a) { this.bemModel = (BemModel) a; }
-	
-	/** @return The diagonalTerms attribute.*/	
-	public DiagonalTerms getDiagonalTerms() { return diagonalTerms; }
-
-	/** @param diagonalTerms The diagonalTerms to be set as attribute.*/
-	public void setDiagonalTerms(DiagonalTerms diagonalTerms) { this.diagonalTerms = diagonalTerms; }
-	
-	/** Gets the print variable current value.
-	 * @return The print variable current value.*/
-	public boolean getPrintStatus() { return print; }
-	
-	/** Sets the print variable value.
-	 * @param a A boolean. */
-	public void setPrint(boolean a) { print = a; }
-	
-	/** {@inheritDoc} */
-	public boolean isSingular() { return isSingular; }
-	
-	/** {@inheritDoc} */
-	public void setSingular(boolean a) { isSingular = a; }	
-
-	/** {@inheritDoc} */
-	public int getSizeOfX() { return this.sizeOfX; }	
+	public boolean isSingular() { return isSingular; }	
 
 	/** {@inheritDoc} */
 	public int getSizeOfXu() { return this.sizeOfXu; }
 
 	/** {@inheritDoc} */
 	public int getSizeOfXp() { return this.sizeOfXp; }
-	
+
 	/** {@inheritDoc} */
-	public void setSizeOfX(int a) { this.sizeOfX = a; }
-	
+	public void setSingular(boolean a) { isSingular = a; }	
+
 	/** {@inheritDoc} */
 	public void setSizeOfXu(int a) { this.sizeOfXu = a; }
-	
+
 	/** {@inheritDoc} */
-	public void setSizeOfXp(int a) { this.sizeOfXp = a; }	
-	
+	public void setSizeOfXp(int a) { this.sizeOfXp = a; }
+
+
 	/** @return The matrix iSizeEqBoundaryDoF.*/
 	public int getiSizeEqBoundaryDoF() { return iSizeEqBoundaryDoF; }
-
-	/** @param iSizeEqBoundaryDoF The number of equations.*/
-	public void setiSizeEqBoundaryDoF(int iSizeEqBoundaryDoF) { this.iSizeEqBoundaryDoF = iSizeEqBoundaryDoF; }
 
 	/** @return The matrix iSizeEqInternalDoF.*/
 	public int getiSizeEqInternalDoF() { return iSizeEqInternalDoF; }
 
-	/** @param iSizeEqInternalDoF The number of equations.*/
-	public void setiSizeEqInternalDoF(int iSizeEqInternalDoF) { this.iSizeEqInternalDoF = iSizeEqInternalDoF; }
-	
 	/** @return The matrix iSizeExpEqBoundaryElementNodesDoF.*/
 	public int getiSizeExpEqBoundaryElementNodesDoF() { return iSizeExpEqBoundaryElementNodesDoF; }
-	
+
+	/** @return The matrix iSizeExpEqDomainElementNodesDIV.*/
+	public int getiSizeExpEqDomainElementNodesDIV() { return iSizeExpEqDomainElementNodesDIV; }
+
+
+	/** @param iSizeEqBoundaryDoF The number of equations.*/
+	public void setiSizeEqBoundaryDoF(int iSizeEqBoundaryDoF) { this.iSizeEqBoundaryDoF = iSizeEqBoundaryDoF; }
+
+	/** @param iSizeEqInternalDoF The number of equations.*/
+	public void setiSizeEqInternalDoF(int iSizeEqInternalDoF) { this.iSizeEqInternalDoF = iSizeEqInternalDoF; }
+
 	/** @param iSizeExpEqBoundaryElementNodesDoF The number of equations.*/
-	public void setiSizeExpEqBoundaryElementNodesDoF(int iSizeExpEqBoundaryElementNodesDoF) { this.iSizeExpEqBoundaryElementNodesDoF = iSizeExpEqBoundaryElementNodesDoF; }	
+	public void setiSizeExpEqBoundaryElementNodesDoF(int iSizeExpEqBoundaryElementNodesDoF) { this.iSizeExpEqBoundaryElementNodesDoF = iSizeExpEqBoundaryElementNodesDoF; }
 
-	/** {@inheritDoc}. */
-	public IMatrix getCuu() {
-		return mCuu;
-	}
-	/** {@inheritDoc}. */
-	public void setCuu(IMatrix mCuu) {
-		this.mCuu = mCuu;
-	}
+	/** @param iSizeExpEqDomainElementNodesDIV The number of equations.*/
+	public void setiSizeExpEqDomainElementNodesDIV(int iSizeExpEqDomainElementNodesDIV) { this.iSizeExpEqDomainElementNodesDIV = iSizeExpEqDomainElementNodesDIV; }
 
-	/** {@inheritDoc}. */
-	public IMatrix getCup() {
-		return mCup;
-	}
-	/** {@inheritDoc}. */
-	public void setCup(IMatrix mCup) {
-		this.mCup = mCup;
-	}
-
-	/** {@inheritDoc}. */
-	public IMatrix getCpu() {
-		return new IMatrix(getSizeOfXu(), getSizeOfXu());
-	}
-
-	/** {@inheritDoc}. */
-	public IMatrix getCpp() {
-		return new IMatrix(getSizeOfXu(), getSizeOfXp());
-	}
-
-	/** {@inheritDoc}. */
-	public IVector getNp() {
-		return new IVector(getSizeOfXu());
-	}
 
 	/** {@inheritDoc} */
-	public IVector getEp() {
-		return new IVector(getSizeOfXu());
-	}
+	public Model getModel() { return this.bemModel; }
 
-	/** {@inheritDoc}. */
-	public IVector getEu() {
-		return new IVector(getSizeOfXu());
-	}
+	/** @return The diagonalTerms attribute.*/	
+	public DiagonalTerms getDiagonalTerms() { return diagonalTerms; }
 
-	/** {@inheritDoc}. */
-	public IVector getNu() {
-		return new IVector(getSizeOfXu());
-	}
+	/** @return The print variable current value.*/
+	public boolean getPrintStatus() { return print; }
 
-	/** {@inheritDoc}. */
-	public IVector getXu() {
-		return vXu;
-	}
+	/** {@inheritDoc} */
+	public void setModel(Model a) { this.bemModel = (BemModel) a; }
 
-	/** {@inheritDoc}. */
-	public void zeroXu(IVector vXu) {
-		this.vXu = vXu;
-	}
-	
+	/** @param diagonalTerms The diagonalTerms to be set as attribute.*/
+	public void setDiagonalTerms(DiagonalTerms diagonalTerms) { this.diagonalTerms = diagonalTerms; }	
+
+	/** @param a The boolean to be set as attribute. */
+	public void setPrint(boolean a) { print = a; }	
+
 	/** {@inheritDoc}. */
 	public void init() {
 
-		if (((BemProblemDriver) bemModel.getProblemDriver()).getFormulation().equals(BemProblemDriver.DIRECTCPV)) { diagonalTerms = new DirectCPVDiagonalTerms(); }
-		if (((BemProblemDriver) bemModel.getProblemDriver()).getFormulation().equals(BemProblemDriver.INDIRECTCPV)) { diagonalTerms = new IndirectCPVDiagonalTerms(); }
-		if (((BemProblemDriver) bemModel.getProblemDriver()).getFormulation().equals(BemProblemDriver.SELFREGULAR)) { diagonalTerms = new SelfRegularDiagonalTerms(); }
+		setDiagonalTerms();
 
 		bemModel.init();
 		numberEquations();
@@ -247,47 +171,141 @@ public abstract class BemAssembler implements Assembler {
 	
 	/** Assemble the matrix system. */
 	public abstract void assembleMatrices();
-	
+
 	/** {@inheritDoc}. */
 	public void update() throws Exception {		
 		this.bemModel.update();
 	}
 	
+	/** Instantiate the diagonal term of this assembler. */
+	private void setDiagonalTerms() {
+		
+		BemProblemDriver pd = (BemProblemDriver) bemModel.getProblemDriver();
+		if (pd.getFormulation().equals(BemProblemDriver.DIRECTCPV)) {
+			diagonalTerms = new DirectCPVDiagonalTerms();
+			}	
+		if (pd.getFormulation().equals(BemProblemDriver.SELFREGULAR)) {
+			diagonalTerms = new SelfRegularDiagonalTerms();
+			}
+		if (pd.getFormulation().equals(BemProblemDriver.INDIRECTCPV)) {
+			if (bemModel.getGlobalAnalysisModel() instanceof BemPlateReissnerMindlin) {
+				diagonalTerms = new IndirectCPVDiagonalTermsPlates();
+			} else {
+				diagonalTerms = new IndirectCPVDiagonalTermsElasticity();
+			}
+		}
+		
+	}
+
 	/** Start timer (and print a heading if variable print is true). */	 
 	public void startFirstTimer() {
 		firstStartingTime = System.currentTimeMillis();
 	}
-	
+
 	/** End timer (and print the time spent (difference) if variable print is true).
-	* @param s A string containing the header to be printed. */
+	 * @param s A string containing the header to be printed. */
 	public void endFirstTimer(String s) {
 		long end = System.currentTimeMillis();
 		float seconds = (end - firstStartingTime) / 1000F;				
 		if (print) { System.out.print(s + " [" + Float.toString(seconds) + " seconds]\n\n"); }
 	}
-	
+
 	/** Start timer (and print a heading if variable print is true).
 	 * @param s A string containing the header to be printed. */
 	public void startSecondTimer(String s) {
 		secondStartingTime = System.currentTimeMillis();
 		if (print) { System.out.print(s); }
 	}
-	
+
 	/** End timer (and print the time spent (difference) if variable print is true). */
 	public void endSecondTimer() {
 		long end = System.currentTimeMillis();
 		float seconds = (end - secondStartingTime) / 1000F;				
 		if (print) { System.out.print(" [" + Float.toString(seconds) + " seconds]\n"); }
 	}
-	
+
+	/** {@inheritDoc}. */
+	public int getSizeOfX() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	/** {@inheritDoc}. */
+	public void setSizeOfX(int a) {
+		// TODO Auto-generated method stub		
+	}
+
+	/** {@inheritDoc}. */
+	public IMatrix getCpu() throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc}. */
+	public IMatrix getCpp() throws Exception {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc}. */
+	public IVector getNp() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc}. */
+	public IVector getNu() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc}. */
+	public IVector getEp() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc}. */
+	public IVector getEu() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc}. */
+	public IVector getXu() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 	/** {@inheritDoc} */
 	public IVector getXp() {
-		return this.vXp;
+		// TODO Auto-generated method stub
+		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	public void setXp() {
 		// TODO Auto-generated method stub		
+	}
+
+	/** {@inheritDoc}. */
+	public IMatrix getCuu() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	/** {@inheritDoc}. */
+	public void setCuu(IMatrix mCuu) {
+		// TODO Auto-generated method stub
+	}
+
+	/** {@inheritDoc}. */
+	public IMatrix getCup() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	/** {@inheritDoc}. */
+	public void setCup(IMatrix mCup) {
+		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc}. */
@@ -370,7 +388,7 @@ public abstract class BemAssembler implements Assembler {
 	public void setNu(IVector ru) {
 		// TODO Auto-generated method stub		
 	}
-	
+
 	/** {@inheritDoc}. */
 	public IVector getX() {
 		// TODO Auto-generated method stub
@@ -698,7 +716,7 @@ public abstract class BemAssembler implements Assembler {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/** {@inheritDoc}. */
 	public void addLoading(LoadCombination lc) {
 		addLoading(lc, 0.0);
@@ -746,10 +764,7 @@ public abstract class BemAssembler implements Assembler {
 				}
 				elm.getElementValues().put(Element.AREA_DUAL_VARIABLE, elAreaList);
 			}
-
-
 		}
-
 	}
 
 	/** {@inheritDoc}. */

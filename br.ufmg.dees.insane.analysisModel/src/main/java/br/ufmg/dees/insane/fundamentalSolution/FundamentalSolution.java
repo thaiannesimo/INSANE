@@ -32,9 +32,9 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
-/** A interface containing the signatures of methods to access the main Fundamental Solutions.
- * @author Filipe Emanuel, Roque Pitangueira, Tatiana Ribeiro
- * @since May 2011 */
+/** An abstract class containing the signatures of the methods to access the fundamental solutions.
+ * @author Filipe Emanuel, Roque Pitangueira, Tatiana Ribeiro.
+ * @since May 2011. */
 public abstract class FundamentalSolution {
 
 	// (* State Variable BIE coefficients. *)
@@ -73,31 +73,44 @@ public abstract class FundamentalSolution {
 	 * @return The zeros matrix with the size of the requested kernel. */
 	public abstract IMatrix getKernelSize(int key);
 	
+	/** Returns the requested kernel singularity order.
+	 * - O(ln r) = 1
+	 * - O(r-1) = 2
+	 * - O(r-2) = 3
+	 * - O(r-3) = 4
+	 * @param key The id key tag of the requested kernel size.
+	 * @return The singularity order. */
+	public abstract int getKernelSingularityOrder(int key);
+	
 	/** Returns the requested free term.
 	 * @param key The id key tag of the requested kernel part.
 	 * @param matValues A map containing the material properties values.
 	 * @return The matrix containing the requested free term. */
 	public IMatrix getSecondBIEFreeTerm(int key, HashMap<String, Double> matValues) {
-		throw new UnsupportedOperationException("Operation not supported");
+		throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 	}
 	
 	/** Returns the requested kernel part.
 	 * @param key The id key tag of the requested kernel part.
 	 * @param nodeP The collocation point.
 	 * @param nodeQ The field point.
+	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
 	 * @param matValues A map containing the material properties values.
 	 * @param dNonSing A constant to evaluate the part of the kernel.
 	 * @return The matrix containing the requested kernel part. */
-	public IMatrix getKernelRegularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, HashMap<String, Double> matValues, double dNonSing) {
-		throw new UnsupportedOperationException("Operation not supported");
+	public IMatrix getKernelRegularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues, double dNonSing) {
+		throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 	}
 	
 	/** Returns the requested kernel part.
 	 * @param key The id key tag of the requested kernel part.
+	 * @param nodeP The collocation point.
+	 * @param nodeQ The field point.
+	 * @param vNormal A vector containing the normal direction cosines of the surface at the field point.
 	 * @param matValues A map containing the material properties values.
 	 * @return The matrix containing the requested kernel part. */
-	public IMatrix getKernelSingularPartFor1DWeaklyIntegration(int key, HashMap<String, Double> matValues) {
-		throw new UnsupportedOperationException("Operation not supported");
+	public IMatrix getKernelSingularPartFor1DWeaklyIntegration(int key, IPoint3d nodeP, IPoint3d nodeQ, IVector vNormal, HashMap<String, Double> matValues) {
+		throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 	}
 	
 	/** Returns the requested kernel part.
@@ -105,7 +118,7 @@ public abstract class FundamentalSolution {
 	 * @param matValues A map containing the material properties values.
 	 * @return The matrix containing the requested kernel part. */
 	public IMatrix getKernelPartFor1DStronglyIntegration(int key, HashMap<String, Double> matValues) {
-		throw new UnsupportedOperationException("Operation not supported");
+		throw new UnsupportedOperationException("Undefined fundamental solution kernel.");
 	}
 	
 	/** The method is a factory of the INSANE fundamental solutions.
@@ -124,7 +137,10 @@ public abstract class FundamentalSolution {
 		if (s.equals(Kelvin3D.class.getSimpleName())) {
 			return new Kelvin3D();
 		}
-		throw new UnsupportedOperationException("Undefined Fundamental Solution!");
+		if (s.equals(ReissnerMindlinPlate.class.getSimpleName())) {
+			return new ReissnerMindlinPlate();
+		}
+		throw new UnsupportedOperationException("Undefined fundamental solution.");
 	}
 	
 }
