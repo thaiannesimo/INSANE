@@ -143,7 +143,6 @@ public class EdgesSettingsDialog extends JDialog {
 		this.setPreferredSize(new Dimension(515, 270));
 		this.setMaximumSize(new Dimension(515, 270));
 		this.setMinimumSize(new Dimension(515, 270));
-		this.setAlwaysOnTop(true);
 		this.setResizable(false);
 		this.setTitle(bundle.getString("dlgEdgesSettingsTitle"));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
@@ -351,7 +350,7 @@ public class EdgesSettingsDialog extends JDialog {
 		edgesSettingsPanel.add(edgeLineWidthTextField);
 		edgeLineWidthTextField.setBounds(70, 20, 55, 25);
 		
-		jLabel10.setText(bundle.getString("dlgEdgesSettingsLineIntesity"));
+		jLabel10.setText("Blend");
 		jLabel10.setFont(new Font("Arial", 0, 11));
 		edgesSettingsPanel.add(jLabel10);
 		jLabel10.setBounds(140, 20, 55, 25);
@@ -401,7 +400,7 @@ public class EdgesSettingsDialog extends JDialog {
 		stateEdgesSettingsPanel.add(stateEdgeLineWidthTextField);
 		stateEdgeLineWidthTextField.setBounds(70, 20, 60, 25);
 
-		jLabel11.setText(bundle.getString("dlgEdgesSettingsLineIntesity"));
+		jLabel11.setText("Blend");
 		jLabel11.setFont(new Font("Arial", 0, 11));
 		stateEdgesSettingsPanel.add(jLabel11);
 		jLabel11.setBounds(140, 20, 55, 25);

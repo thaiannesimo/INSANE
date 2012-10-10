@@ -106,7 +106,6 @@ public class DrawingAreaSettingsDialog extends JDialog implements ActionListener
 
 		this.setDimensionComponent(this, new Dimension(270, 367));
 		this.setLocationRelativeTo(this.intFrame.getOwner());
-		this.setAlwaysOnTop(true);
 		this.setResizable(false);
 		this.setVisible(true);
 		this.validate();

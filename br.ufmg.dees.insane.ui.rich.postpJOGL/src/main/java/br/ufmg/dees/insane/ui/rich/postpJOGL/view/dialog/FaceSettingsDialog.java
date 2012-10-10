@@ -140,7 +140,6 @@ public class FaceSettingsDialog extends JDialog {
 		this.setPreferredSize(dim);
 		this.setMaximumSize(dim);
 		this.setMinimumSize(dim);
-		this.setAlwaysOnTop(true);
 		this.setResizable(false);
 		this.setTitle(bundle.getString("dlgFaceSettingsTitle") + this.intFrame.getPostpModel().getLabel());
 		this.setLocationRelativeTo(this.intFrame.getOwner());

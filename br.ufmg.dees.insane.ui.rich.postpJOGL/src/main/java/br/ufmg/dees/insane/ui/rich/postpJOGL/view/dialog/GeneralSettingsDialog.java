@@ -150,7 +150,6 @@ public final class GeneralSettingsDialog extends JDialog {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		this.setResizable(false);
-		this.setAlwaysOnTop(true);
 
 		setUpFormat();
 
