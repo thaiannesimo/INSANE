@@ -20,8 +20,8 @@
 	<xs:element name="Solution">
 		<xs:complexType>
 			<xs:all>
-					<xs:element minOccurs="0" ref="Increment"/>
-					<xs:element minOccurs="0" ref="LoadingPath"/>
+			<xs:element minOccurs="0" ref="Increment"/>
+			<xs:element minOccurs="0" ref="LoadingPath"/>
 					<xs:element minOccurs="0" ref="ElementSectionsList"/>
 					<xs:element minOccurs="0" ref="CurrentPath"/>
 					<xs:element minOccurs="0" ref="ElementSections"/>
@@ -1103,8 +1103,8 @@
 	<xs:element name="SectionPoint">
     		<xs:complexType>
         		<xs:all>
-            		<xs:element ref="Strains"/>
-            		<xs:element ref="Stresses"/>
+            		<xs:element minOccurs="0" ref="Strains"/>
+            		<xs:element minOccurs="0" ref="Stresses"/>
         		</xs:all>
         			<xs:attribute name="label" type="xs:string" use="required"/>
     		</xs:complexType>
@@ -1116,7 +1116,7 @@
 	<xs:element name="ElementNodeValues">
     		<xs:complexType>
         		<xs:sequence>
-				<xs:element minOccurs="0" maxOccurs="unbounded" ref="ElmNode"/>
+			<xs:element minOccurs="0" maxOccurs="unbounded" ref="ElmNode"/>
             		<xs:element minOccurs="0" maxOccurs="unbounded" ref="Liberations"/>
             		<xs:element minOccurs="0" maxOccurs="unbounded" ref="ElmPreDisplacements"/>
             		<xs:element minOccurs="0" maxOccurs="unbounded" ref="ElmPreTemperature"/>
