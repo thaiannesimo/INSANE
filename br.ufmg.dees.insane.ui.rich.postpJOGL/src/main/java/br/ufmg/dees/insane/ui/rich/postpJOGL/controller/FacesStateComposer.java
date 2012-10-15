@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.postpJOGL.controller;
 
+import java.awt.Color;
 import java.awt.Point;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -42,6 +43,7 @@ import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.drawJOGL.Draw;
 import br.ufmg.dees.insane.drawJOGL.FaceDraw;
+import br.ufmg.dees.insane.drawJOGL.LineDraw;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -63,6 +65,7 @@ public class FacesStateComposer implements Composable {
 
 	private IViewJOGL view;
 	private ArrayList<Draw> faceOnMeshStateDraw = new ArrayList<Draw>();
+	private ArrayList<Draw> faceOnMeshStateDraw2 = new ArrayList<Draw>();
 	private HalfEdgeDataStructure modelFemMesh;
 	private LinkedList<Face> faces;
 	private FaceStateVisualizable faceStateVisualizable;
@@ -106,54 +109,96 @@ public class FacesStateComposer implements Composable {
 	}
 
 	/**
-	 * Compose the faces.
+	 * The method compose the faces.
 	 */
 	private synchronized void facesCompose() {
 		String keyX = meshVisualizable.getXKey();
 		String keyY = meshVisualizable.getYKey();
 		String keyZ = meshVisualizable.getZKey();
 		this.faceOnMeshStateDraw = new ArrayList<Draw>();
+		this.faceOnMeshStateDraw2 = new ArrayList<Draw>();
 
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
-			if (!faceVisualizable.getInvisibleList().contains(face)) {
-				LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
-				LinkedList<Vertex> deformedFacePoints = new LinkedList<Vertex>();
-				for (int j = 0; j < verticesList.size(); j++) {
-					Vertex v = verticesList.get(j);
+			
+			boolean isLine = false;
+			String aux = (String) face.getPlanarSubdivision().getValue("AnalysisModel");
+			if (aux.trim().equals("TimoshenkoSpaceFrame")) {
+				isLine = true;
+			} else if (aux.trim().equals("EulerSpaceFrame")) {
+				isLine = true;
+			} else if (aux.trim().equals("LineStretch")) {
+				isLine = true;
+			} else if (aux.trim().equals("PlaneTruss")) {
+				isLine = true;
+			} else if (aux.trim().equals("Beam")) {
+				isLine = true;
+			} else if (aux.trim().equals("Grid")) {
+				isLine = true;
+			} else if (aux.trim().equals("PlaneFrame")) {
+				isLine = true;
+			} else if (aux.trim().equals("SpaceTruss")) {
+				isLine = true;
+			} else if (aux.trim().equals("SpaceFrame")) {
+				isLine = true;
+			} else if (aux.trim().equals("Line_1D")) {
+				isLine = true;
+			} else if (aux.trim().equals("Line_2D")) {
+				isLine = true;
+			} else if (aux.trim().equals("Line_3D")) {
+				isLine = true;
+			} else if (aux.trim().equals("HeatTransfer_1D")) {
+				isLine = true;
+			}
 
-					double valueX = 0.0;
-					double valueY = 0.0;
-					double valueZ = 0.0;
+			LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
+			LinkedList<Vertex> deformedFacePoints = new LinkedList<Vertex>();
+			for (int j = 0; j < verticesList.size(); j++) {
+				Vertex v = verticesList.get(j);
 
-					if (v.getValues().containsKey(keyX)) {
-						valueX = (Double) v.getValue(keyX);
-					}
-					if (v.getValues().containsKey(keyY)) {
-						valueY = (Double) v.getValue(keyY);
-					}
-					if (v.getValues().containsKey(keyZ)) {
-						valueZ = (Double) v.getValue(keyZ);
-					}
+				double valueX = 0.0;
+				double valueY = 0.0;
+				double valueZ = 0.0;
 
-					double x = v.getCoords().getX() + valueX * meshVisualizable.getXScale();
-					double y = v.getCoords().getY() + valueY * meshVisualizable.getYScale();
-					double z = v.getCoords().getZ() + valueZ * meshVisualizable.getZScale();
-
-					deformedFacePoints.add(new Vertex(v.getId(), new IPoint3d(x, y, z)));
+				if (v.getValues().containsKey(keyX)) {
+					valueX = (Double) v.getValue(keyX);
+				}
+				if (v.getValues().containsKey(keyY)) {
+					valueY = (Double) v.getValue(keyY);
+				}
+				if (v.getValues().containsKey(keyZ)) {
+					valueZ = (Double) v.getValue(keyZ);
 				}
 
-				Vertex v1 = deformedFacePoints.get(0);
-				Vertex v2 = deformedFacePoints.get(1);
-				Vertex v3 = deformedFacePoints.get(verticesList.size() - 1);
-				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
-				FaceDraw draw = new FaceDraw(deformedFacePoints, this.view, face);
-				draw.setIntensity(this.view.getViewStateJOGL().getFaceStateVisualizable().getIntensity());
-				draw.setNormal(normal);
-				this.faceOnMeshStateDraw.add(draw);
+				double x = v.getCoords().getX() + valueX * meshVisualizable.getXScale();
+				double y = v.getCoords().getY() + valueY * meshVisualizable.getYScale();
+				double z = v.getCoords().getZ() + valueZ * meshVisualizable.getZScale();
+
+				deformedFacePoints.add(new Vertex(v.getId(), new IPoint3d(x, y, z)));
 			}
+			
+			if (!faceVisualizable.getInvisibleList().contains(face)) {
+				if (!isLine) {
+					if (verticesList.size() > 1) {
+						Vertex v1 = deformedFacePoints.get(0);
+						Vertex v2 = deformedFacePoints.get(1);
+						Vertex v3 = deformedFacePoints.get(deformedFacePoints.size() - 1);
+						double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
+						FaceDraw draw = new FaceDraw(verticesList, this.view, face);
+						draw.setNormal(normal);
+						this.faceOnMeshStateDraw.add(draw);
+					}
+				} else {
+					LineDraw line = new LineDraw(deformedFacePoints.get(0).getCoords(), deformedFacePoints.get(1).getCoords());
+					line.setColor(new Color(0, 0, 255));
+					this.faceOnMeshStateDraw2.add(line);
+				}
+
+			}
+
 		}
 	}
+
 
 	/**
 	 * Compose the faces.
@@ -163,44 +208,86 @@ public class FacesStateComposer implements Composable {
 		String keyY = meshVisualizable.getYKey();
 		String keyZ = meshVisualizable.getZKey();
 		this.faceOnMeshStateDraw = new ArrayList<Draw>();
+		this.faceOnMeshStateDraw2 = new ArrayList<Draw>();
 
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
-			if (((PostpJOGLController) ((IViewJOGL) view).getControllerJOGL()).getVisibleFacesList().contains(face)) {
-				LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
-				LinkedList<Vertex> deformedFacePoints = new LinkedList<Vertex>();
-				for (int j = 0; j < verticesList.size(); j++) {
-					Vertex v = verticesList.get(j);
+			
+			boolean isLine = false;
+			String aux = (String) face.getPlanarSubdivision().getValue("AnalysisModel");
+			if (aux.trim().equals("TimoshenkoSpaceFrame")) {
+				isLine = true;
+			} else if (aux.trim().equals("EulerSpaceFrame")) {
+				isLine = true;
+			} else if (aux.trim().equals("LineStretch")) {
+				isLine = true;
+			} else if (aux.trim().equals("PlaneTruss")) {
+				isLine = true;
+			} else if (aux.trim().equals("Beam")) {
+				isLine = true;
+			} else if (aux.trim().equals("Grid")) {
+				isLine = true;
+			} else if (aux.trim().equals("PlaneFrame")) {
+				isLine = true;
+			} else if (aux.trim().equals("SpaceTruss")) {
+				isLine = true;
+			} else if (aux.trim().equals("SpaceFrame")) {
+				isLine = true;
+			} else if (aux.trim().equals("Line_1D")) {
+				isLine = true;
+			} else if (aux.trim().equals("Line_2D")) {
+				isLine = true;
+			} else if (aux.trim().equals("Line_3D")) {
+				isLine = true;
+			} else if (aux.trim().equals("HeatTransfer_1D")) {
+				isLine = true;
+			}
 
-					double valueX = 0.0;
-					double valueY = 0.0;
-					double valueZ = 0.0;
+			LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
+			LinkedList<Vertex> deformedFacePoints = new LinkedList<Vertex>();
+			for (int j = 0; j < verticesList.size(); j++) {
+				Vertex v = verticesList.get(j);
 
-					if (v.getValues().containsKey(keyX)) {
-						valueX = (Double) v.getValue(keyX);
-					}
-					if (v.getValues().containsKey(keyY)) {
-						valueY = (Double) v.getValue(keyY);
-					}
-					if (v.getValues().containsKey(keyZ)) {
-						valueZ = (Double) v.getValue(keyZ);
-					}
+				double valueX = 0.0;
+				double valueY = 0.0;
+				double valueZ = 0.0;
 
-					double x = v.getCoords().getX() + valueX * meshVisualizable.getXScale();
-					double y = v.getCoords().getY() + valueY * meshVisualizable.getYScale();
-					double z = v.getCoords().getZ() + valueZ * meshVisualizable.getZScale();
-
-					deformedFacePoints.add(new Vertex(v.getId(), new IPoint3d(x, y, z)));
+				if (v.getValues().containsKey(keyX)) {
+					valueX = (Double) v.getValue(keyX);
+				}
+				if (v.getValues().containsKey(keyY)) {
+					valueY = (Double) v.getValue(keyY);
+				}
+				if (v.getValues().containsKey(keyZ)) {
+					valueZ = (Double) v.getValue(keyZ);
 				}
 
-				Vertex v1 = deformedFacePoints.get(0);
-				Vertex v2 = deformedFacePoints.get(1);
-				Vertex v3 = deformedFacePoints.get(verticesList.size() - 1);
-				double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
-				FaceDraw draw = new FaceDraw(deformedFacePoints, this.view, face);
-				draw.setNormal(normal);
-				this.faceOnMeshStateDraw.add(draw);
+				double x = v.getCoords().getX() + valueX * meshVisualizable.getXScale();
+				double y = v.getCoords().getY() + valueY * meshVisualizable.getYScale();
+				double z = v.getCoords().getZ() + valueZ * meshVisualizable.getZScale();
+
+				deformedFacePoints.add(new Vertex(v.getId(), new IPoint3d(x, y, z)));
 			}
+			
+			if (!faceVisualizable.getInvisibleList().contains(face)) {
+				if (!isLine) {
+					if (verticesList.size() > 1) {
+						Vertex v1 = deformedFacePoints.get(0);
+						Vertex v2 = deformedFacePoints.get(1);
+						Vertex v3 = deformedFacePoints.get(deformedFacePoints.size() - 1);
+						double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
+						FaceDraw draw = new FaceDraw(verticesList, this.view, face);
+						draw.setNormal(normal);
+						this.faceOnMeshStateDraw.add(draw);
+					}
+				} else {
+					LineDraw line = new LineDraw(deformedFacePoints.get(0).getCoords(), deformedFacePoints.get(1).getCoords());
+					line.setColor(new Color(0, 0, 255));
+					this.faceOnMeshStateDraw2.add(line);
+				}
+
+			}
+
 		}
 	}
 

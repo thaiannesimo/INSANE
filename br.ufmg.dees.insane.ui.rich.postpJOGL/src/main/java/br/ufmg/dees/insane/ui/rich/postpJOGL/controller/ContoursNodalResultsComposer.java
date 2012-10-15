@@ -180,23 +180,16 @@ public class ContoursNodalResultsComposer implements Composable {
 				isLine = true;
 			} else if (aux.trim().equals("HeatTransfer_1D")) {
 				isLine = true;
-			} else if (aux1.trim().equals("BL3") && aux.trim().equals("BemPlaneStrain")) {
+			} else if (aux1.trim().equals("BL3") || aux.trim().equals("BemPlaneStrain")) {
 				isLine = true;
-			} else if (aux1.trim().equals("BL2") && aux.trim().equals("BemPlaneStrain")) {
+			} else if (aux1.trim().equals("BL2") || aux.trim().equals("BemPlaneStrain")) {
 				isLine = true;
-			} else if (aux1.trim().equals("BL3") && aux.trim().equals("BemPlaneStress")) {
+			} else if (aux1.trim().equals("BL3") || aux.trim().equals("BemPlaneStress")) {
 				isLine = true;
-			} else if (aux1.trim().equals("BL2") && aux.trim().equals("BemPlaneStress")) {
+			} else if (aux1.trim().equals("BL2") || aux.trim().equals("BemPlaneStress")) {
 				isLine = true;
 			}
-			// else if (aux1.trim().equals("Q4")&&
-			// aux.trim().equals("BemSolid")) {
-			// isLine = true;
-			// } else if (aux1.trim().equals("Q8type2")&&
-			// aux.trim().equals("BemSolid")) {
-			// isLine = true;
-			// }
-
+			
 			if (!postpViewState.getFaceVisualizable().getInvisibleList().contains(t)) {
 				Loop loop = t.getLoopList().get(0);
 				ContourCalculator.setDigits(((PostpViewStateJOGL) this.view.getViewStateJOGL()).getFracDigits());
@@ -453,6 +446,7 @@ public class ContoursNodalResultsComposer implements Composable {
 
 			boolean isLine = false;
 			String aux = (String) t.getPlanarSubdivision().getValue("AnalysisModel");
+			String aux1 = (String) t.getPlanarSubdivision().getValue("Shape");
 			if (aux.trim().equals("TimoshenkoSpaceFrame")) {
 				isLine = true;
 			} else if (aux.trim().equals("EulerSpaceFrame")) {
@@ -478,6 +472,14 @@ public class ContoursNodalResultsComposer implements Composable {
 			} else if (aux.trim().equals("Line_3D")) {
 				isLine = true;
 			} else if (aux.trim().equals("HeatTransfer_1D")) {
+				isLine = true;
+			} else if (aux1.trim().equals("BL3") || aux.trim().equals("BemPlaneStrain")) {
+				isLine = true;
+			} else if (aux1.trim().equals("BL2") || aux.trim().equals("BemPlaneStrain")) {
+				isLine = true;
+			} else if (aux1.trim().equals("BL3") || aux.trim().equals("BemPlaneStress")) {
+				isLine = true;
+			} else if (aux1.trim().equals("BL2") || aux.trim().equals("BemPlaneStress")) {
 				isLine = true;
 			}
 
@@ -551,7 +553,6 @@ public class ContoursNodalResultsComposer implements Composable {
 
 				// This "for" is in regressive way
 				// Bidimensional faces
-
 				for (int j = (contoursList.size() - 2); j > 0; j--) {
 					Contour contour = contoursList.get(j - 1);
 					if (!contour.isLine()) {
@@ -560,7 +561,6 @@ public class ContoursNodalResultsComposer implements Composable {
 						gl.glPolygonMode(GL.GL_FRONT_AND_BACK, GL.GL_FILL);
 						gl.glEnable(GL.GL_POLYGON_OFFSET_FILL);
 						gl.glPolygonOffset(inc, inc);
-
 						gl.glBegin(GL.GL_POLYGON);
 						float[] colorsB = new float[3];
 						color.getRGBColorComponents(colorsB);
@@ -572,7 +572,7 @@ public class ContoursNodalResultsComposer implements Composable {
 						gl.glEnd();
 						gl.glFlush();
 						gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-						inc -= 0.01;
+						inc -= 0.001;
 					}
 				}
 
@@ -628,7 +628,7 @@ public class ContoursNodalResultsComposer implements Composable {
 					gl.glEnd();
 					gl.glFlush();
 					gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-					inc -= 0.01;
+					inc -= 0.001;
 				}
 
 				// This "for" is in regressive way
@@ -654,7 +654,7 @@ public class ContoursNodalResultsComposer implements Composable {
 						gl.glEnd();
 						gl.glFlush();
 						gl.glDisable(GL.GL_POLYGON_OFFSET_FILL);
-						inc -= 0.01;
+						inc -= 0.001;
 					}
 				}
 

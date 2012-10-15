@@ -2725,6 +2725,8 @@ public class PersistenceHalfEdgeAsXML implements Persistence, Observer, Serializ
 
 							createFace(vList, label, solid);
 
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BU1")) {
+
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.BemCell.BL2")) {
 							solid.setValue("Shape", "BL2");
 							LinkedList<Vertex> vList = new LinkedList<Vertex>();

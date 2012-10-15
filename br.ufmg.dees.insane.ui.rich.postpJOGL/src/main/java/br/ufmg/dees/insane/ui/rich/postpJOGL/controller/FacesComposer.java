@@ -158,13 +158,15 @@ public class FacesComposer implements Composable {
 			LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
 			if (!faceVisualizable.getInvisibleList().contains(face)) {
 				if (!isLine) {
-					Vertex v1 = verticesList.get(0);
-					Vertex v2 = verticesList.get(1);
-					Vertex v3 = verticesList.get(verticesList.size() - 1);
-					double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
-					FaceDraw draw = new FaceDraw(verticesList, this.view, face);
-					draw.setNormal(normal);
-					this.facesDraw.add(draw);
+					if (verticesList.size() > 1) {
+						Vertex v1 = verticesList.get(0);
+						Vertex v2 = verticesList.get(1);
+						Vertex v3 = verticesList.get(verticesList.size() - 1);
+						double[] normal = ComputationalGeometry.crossProductSpaceNormalized(v3, v1, v2);
+						FaceDraw draw = new FaceDraw(verticesList, this.view, face);
+						draw.setNormal(normal);
+						this.facesDraw.add(draw);
+					}
 				} else {
 					LineDraw line = new LineDraw(verticesList.get(0).getCoords(), verticesList.get(1).getCoords());
 					line.setColor(new Color(0, 0, 255));
