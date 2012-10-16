@@ -20,8 +20,8 @@
 	<xs:element name="Solution">
 		<xs:complexType>
 			<xs:all>
-			<xs:element minOccurs="0" ref="Increment"/>
-			<xs:element minOccurs="0" ref="LoadingPath"/>
+					<xs:element minOccurs="0" ref="Increment"/>
+					<xs:element minOccurs="0" ref="LoadingPath"/>
 					<xs:element minOccurs="0" ref="ElementSectionsList"/>
 					<xs:element minOccurs="0" ref="CurrentPath"/>
 					<xs:element minOccurs="0" ref="ElementSections"/>
@@ -1116,7 +1116,7 @@
 	<xs:element name="ElementNodeValues">
     		<xs:complexType>
         		<xs:sequence>
-			<xs:element minOccurs="0" maxOccurs="unbounded" ref="ElmNode"/>
+				<xs:element minOccurs="0" maxOccurs="unbounded" ref="ElmNode"/>
             		<xs:element minOccurs="0" maxOccurs="unbounded" ref="Liberations"/>
             		<xs:element minOccurs="0" maxOccurs="unbounded" ref="ElmPreDisplacements"/>
             		<xs:element minOccurs="0" maxOccurs="unbounded" ref="ElmPreTemperature"/>
@@ -1357,7 +1357,7 @@
 	<xs:element name="LoadingList">
     		<xs:complexType>
         		<xs:sequence>
-            			<xs:element maxOccurs="unbounded" minOccurs="0" ref="Loading"/>
+            		<xs:element maxOccurs="unbounded" minOccurs="0" ref="Loading"/>
         		</xs:sequence>
     		</xs:complexType>
 	</xs:element>
