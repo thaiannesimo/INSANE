@@ -93,12 +93,12 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv,
-			HashMap<Object, Object> previous) throws Exception { // Precisa deixar como parâmetro a variável previous???
+			HashMap<Object, Object> previous) throws Exception { // Precisa deixar como parï¿½metro a variï¿½vel previous???
 		Tensor tangentOperator;
 		Tensor secantOperator = this.getFilter().getSecantTensor(cpm, mat, cv);
-		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv)); // Acresci o parâmetro cpm, antes era null!!!
+		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv)); // Acresci o parï¿½metro cpm, antes era null!!!
 		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
-		double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getElement(0, 0);  // Acresci o parâmetro cpm, antes era null!!!
+		double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getElement(0, 0);  // Acresci o parï¿½metro cpm, antes era null!!!
 		Tensor delta = new Tensor(damageGrad.ijVECkl(loadingGrad));
 		Tensor deltaL = new Tensor(delta.scale(hardSoft));
 		tangentOperator = new Tensor(secantOperator.add2(deltaL));
@@ -141,17 +141,17 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 			if ((Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN) < (Double) cv.get(SLFMMLeukartRamm.KMIC)) {
 				tangentOperator = new Tensor(secantOperator);
 			} else {
-				Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
 				Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
+				Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
 				double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getValue();
-				Tensor delta = new Tensor(damageGrad.ijVECkl(loadingGrad));
+				Tensor delta = new Tensor(damageGrad.ijVECkl2(loadingGrad));
 				Tensor deltaL = delta.scale2(hardSoft);
 				tangentOperator = new Tensor(secantOperator.add2(deltaL));
 			}
 		}
 		return tangentOperator;
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {

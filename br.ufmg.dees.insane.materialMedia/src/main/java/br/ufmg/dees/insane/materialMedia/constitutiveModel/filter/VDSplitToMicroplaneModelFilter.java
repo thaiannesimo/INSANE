@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 19/07/2012
- * @version 04/10/2012, last modified October 2012
+ * @version 16/10/2012, last modified October 2012
  */
 public abstract class VDSplitToMicroplaneModelFilter extends MicroplaneConstitutiveModelFilter implements Serializable {
 
@@ -52,6 +52,7 @@ public abstract class VDSplitToMicroplaneModelFilter extends MicroplaneConstitut
 
 	/** 
 	 * This method calculated the Volumetric Parcel of the Strain Tensor, and throws the exception, if necessary.
+	 * 
 	 * @param cpm The ContinuousPointModel.
 	 * @param strainTensor The Second Order Strain Tensor.
 	 * @return eV Returns the Volumetric Parcel of the Zero Order Strain Tensor.
@@ -66,6 +67,7 @@ public abstract class VDSplitToMicroplaneModelFilter extends MicroplaneConstitut
 
 	/** 
 	 * This method calculated the Deviatoric Parcel of the Strain Tensor, and throws the exception, if necessary.
+	 * 
 	 * @param cpm The Continuous Point Model.
 	 * @param strainTensor The Second Order Strain Tensor.
 	 * @param cv Constitutive Variables.

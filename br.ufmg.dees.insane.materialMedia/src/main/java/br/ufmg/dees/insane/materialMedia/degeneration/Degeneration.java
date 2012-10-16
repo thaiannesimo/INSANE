@@ -336,9 +336,8 @@ public abstract class Degeneration implements Serializable {
 	 * 
 	 * @param mplabel The material point.
 	 * @param mpintvar The material point internal variables vector.
-	 * @return sigma The IVector containing the DualInternalVariables in a provided material point.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @return The IVector containing the DualInternalVariables in a provided material point.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned by web Service)
 	 */
 	public IVector getMPDualInternalVariables(String mplabel, IVector mpintvar) throws Exception {
 		return this.getMaterialPoint(mplabel).getDualInternalVariables(mpintvar);

@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * 
  * @author Anderson Renato Vobornik Wolenski
  * @since 18/09/2012
- * @version 16/10/2012, last modified October 2012
+ * @version 18/10/2012, last modified October 2012
  */
 public class LeukartRammMaterial extends MicroplaneMaterial implements Serializable, Damagable {
 
@@ -92,6 +92,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 
 	/**
 	 * Constructs a material used in the microplane constitutive model and sets its type to "LeukartRammMaterial".
+	 * 
 	 * @param elast The modulus of elasticity of this Material.
 	 * @param nu The modulus of Poisson of this Material.
 	 * @param ratio Parameter that represents the ratio between the uniaxial compressive and tensile strength.
@@ -112,20 +113,22 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 	
 	/** 
 	 * Returns the initial volumetric elasticity module.
+	 * 
 	 * @return The initial volumetric elasticity module.
 	 */
 	public double getEvo() {
-		double k =  this.getMaterialValues(Material.ELASTICITY) / (1.0 - 2.0 * this.getMaterialValues(Material.POISSON));
-		return k;
+		double kMIC =  this.getMaterialValues(Material.ELASTICITY) / (1.0 - 2.0 * this.getMaterialValues(Material.POISSON));
+		return kMIC;
 	}
 
 	/**
 	 * Returns the initial deviatoric elasticity module.
+	 * 
 	 * @return The initial deviatoric elasticity module.
 	 */
 	public double getEdo() {
-		double edo = this.getMaterialValues(Material.ELASTICITY) / (1.0 + this.getMaterialValues(Material.POISSON));
-		return edo;
+		double gMIC = this.getMaterialValues(Material.ELASTICITY) / (1.0 + this.getMaterialValues(Material.POISSON));
+		return gMIC;
 	}
 	
 	/** {@inheritDoc} */
@@ -138,7 +141,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 		pt.setElement(0, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
 //		pt.setElement(3, 0, (this.getDamageLaw().getAlpha()));
 //		pt.setElement(4, 0, (this.getDamageLaw().getBetha()));
-//		pt.setElement(0, 5, (this.getDamageLaw().getKappa0()));
+		pt.setElement(0, 5, (this.getDamageLaw().getKappa0()));
 		pt.setElement(1, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(1, 1, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
 		pt.setElement(1, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
@@ -151,7 +154,7 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 		pt.setElement(3, 3, (this.getShearModulus()));
 //		pt.setElement(4, 0, (this.getDamageLaw().getBetha()));
 		pt.setElement(4, 4, (this.getShearModulus()));
-//		pt.setElement(5, 0, (this.getDamageLaw().getKappa0()));
+		pt.setElement(5, 0, (this.getDamageLaw().getKappa0()));
 		pt.setElement(5, 5, (this.getShearModulus()));
 		return pt;
 	}

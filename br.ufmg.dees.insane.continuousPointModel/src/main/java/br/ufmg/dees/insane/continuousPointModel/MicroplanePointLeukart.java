@@ -83,6 +83,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	/** 
 	 * Returns the deviatoric projection third order tensor.
 	 * 
+	 * Unit test not realized. VER!!!!!!!!!
 	 * @param normal A vector representing the normal of one microplane.
 	 * @return The deviatoric projection third order tensor.
 	 */
@@ -92,7 +93,10 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		n.setValue(1, normal.getElement(0));
 		n.setValue(2, normal.getElement(1));
 		n.setValue(3, normal.getElement(2));
-		Tensor iDev = dev.deviatoricIdentity();
+//		Tensor iDev = dev.deviatoricIdentity();
+//		dev = dev.iDOTimno(n, iDev);
+		Tensor iDev = new Tensor(4);
+		iDev.deviatoricIdentity();
 		dev = dev.iDOTimno(n, iDev);
 		return dev;
 	}
@@ -127,18 +131,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		return v;
 	}
 	
-//	/** {@inheritDoc} */ // Como chegar nesta redução?????????
-//	@Override
-//	public IVector reducedVector(IVector a) {
-//		IVector vector = new IVector(4);
-//		vector.setElement(0, a.getElement(0));
-//		vector.setElement(1, a.getElement(1));
-//		vector.setElement(2, a.getElement(3));
-//		vector.setElement(3, a.getElement(2));
-//		return vector;
-//	}
-	
-	/** {@inheritDoc} */ // Como chegar nesta redução????????? // Busquei em PlaneStressMicroplane (reducedDualInternalVariablesOperator)
+	/** {@inheritDoc} */ // Como chegar nesta reducao????????? // PlaneStressMicroplane (reducedDualInternalVariablesOperator)
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix r = new IMatrix(4, 4);
@@ -195,7 +188,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	/** 
 	 * Returns product between two deviatoric projection tensors.
 	 * 
-	 * Unit test not realized.
+	 * Unit test not realized. VER!!!!!!!!!
 	 * @param normal A vector representing the normal to microplane.
 	 * @return The fourth order deviatoric tensor.
 	 */
@@ -207,7 +200,8 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		n.setValue(1, normal.getElement(0));
 		n.setValue(2, normal.getElement(1));
 		n.setValue(3, normal.getElement(2));
-		Tensor iDev = dev.deviatoricFourOrderTensor();
+		Tensor iDev = new Tensor(4);
+		iDev.deviatoricFourOrderTensor();
 		dev = iDev.ijklDOTl(n);
 		devT = n.iDOTijkl(iDev);
 		productDev = devT.pijDOTpkl(dev);

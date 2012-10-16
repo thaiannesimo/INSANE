@@ -277,6 +277,7 @@ public class Tensor implements Serializable {
 	
 	/**
 	 * Return the  order this tensor.
+	 * 
 	 * @return order the order this tensor.
 	 */
 	public int getOrder() {
@@ -458,6 +459,7 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the sum of this tensor and t2.
+	 * 
 	 * @param t2 the second tensor
 	 * @return the sum of this tensor and t2.
 	 */
@@ -586,6 +588,7 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the value of the scalar multiplication of the scale factor with the this tensor.
+	 * 
 	 * @param s the scalar value
 	 * @return the value of the scalar multiplication of the scale factor with the this tensor.
 	 */
@@ -596,6 +599,7 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the value of the scalar multiplication of the scale factor with the this tensor.
+	 * 
 	 * @param s the scalar value
 	 * @return the value of the scalar multiplication of the scale factor with the this tensor.
 	 */
@@ -1372,6 +1376,7 @@ public class Tensor implements Serializable {
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	/**
 	 * Returns the contractions between a third order tensor with another third order tensor, resulting in a fourth order tensor.
+	 * 
 	 * Unit testing performed in this method. (OK!!!!)
 	 * @param t3 The third order tensor.
 	 * @return The fourth order tensor.
@@ -1396,6 +1401,7 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the contractions between a third order tensor with another first order tensor, resulting in a second order tensor.
+	 * 
 	 * Unit testing performed in this method. (OK!!!!)
 	 * @param t1 The first order tensor.
 	 * @return The second order tensor.
@@ -1416,6 +1422,7 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the contractions between a first order tensor with another third order tensor, resulting in a second order tensor.
+	 * 
 	 * Unit testing performed in this method. (OK!!!!)
 	 * @param t3 The third order tensor.
 	 * @return The second order tensor.
@@ -1436,6 +1443,7 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the contractions between a fourth order tensor with another first order tensor, resulting in a third order tensor.
+	 * 
 	 * Unit testing performed in this method. (OK!!!!)
 	 * @param t4 The fourth order tensor.
 	 * @return The third order tensor.
@@ -1458,6 +1466,7 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the contractions between a fourth order tensor with another first order tensor, resulting in a transpose third order tensor.
+	 * 
 	 * Unit testing performed in this method. (OK!!!!)
 	 * @param t1 The first order tensor.
 	 * @return The transpose third order tensor.
@@ -1498,6 +1507,7 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the contractions between a second order tensor with another second order tensor, resulting in a first order tensor.
+	 * 
 	 * Unit testing performed in this method. (Making test!!!! Equal the method ijDOTij)
 	 * @param t2 The second order tensor.
 	 * @return The zero order tensor.
@@ -1520,6 +1530,7 @@ public class Tensor implements Serializable {
 	
 	/**
 	 * Returns the contractions between a third order tensor with another second order tensor, resulting in a first order tensor.
+	 * 
 	 * Unit testing performed in this method. (Making test!!!! Equal the method ijkDOTij)
 	 * @param t2 The second order tensor.
 	 * @return The first order tensor.
@@ -1545,6 +1556,7 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the Deviatoric part of the Fourth Order Tensor.
+	 * 
 	 * Unit testing performed in this method. (Making test!!!! Equal the method deviatoricIdentity)
 	 * @return The Deviatoric part of the the Fourth Order Tensor.
 	 */
@@ -1567,6 +1579,7 @@ public class Tensor implements Serializable {
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	/**
 	 * This method return the result of a product between two second order tensor resulting in a fourth order tensor: Rijkl = Pij x Qkl.
+	 * 
 	 * @param m2 The second order tensor.
 	 * @return The fourth order tensor.
 	 */
@@ -1696,6 +1709,7 @@ public class Tensor implements Serializable {
 
 	/**
 	 * This method return the result of a product between two second order tensor resulting in a fourth order tensor: Rijkl = Pij x Qkl.
+	 * 
 	 * @param m2 a second order tensor.
 	 * @return a fourth order tensor.
 	 */
@@ -1742,6 +1756,7 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the deviatoric part of the fourth order identity tensor.
+	 * 
 	 * @return the deviatoric part of the fourth order identity tensor.
 	 */
 	public Tensor deviatoricIdentity() {
