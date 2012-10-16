@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialMedia.equivalentStrain;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.materialMedia.material.LeukartRammMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -36,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This class represents the Simo's and Ju's Equivalent Strain.
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 26/07/2012
- * @version 23/09/2012, last modified September 2012
+ * @version 15/10/2012, last modified October 2012
  */
 public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -83,7 +84,7 @@ public class SimoJuVDEquivStrain extends VDSplitEqvStrain implements Serializabl
 	}
 
 	/** {@inheritDoc} */
-	public Tensor getDerEqvStrainEd(Tensor splitStrainTensor, Material mat) {
+	public Tensor getDerEqvStrainEd(Tensor splitStrainTensor, Material mat, HashMap<Object, Object> cv) {
 		double gMIC = ((LeukartRammMaterial) mat).getEdo();
 
 		Tensor eD = new Tensor(1);

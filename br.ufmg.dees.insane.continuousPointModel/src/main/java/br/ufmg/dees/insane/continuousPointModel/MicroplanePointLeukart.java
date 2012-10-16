@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * A class representing MicroplanePointModel.
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 08/10/2012, last modified October 2012
+ * @version 16/10/2012, last modified October 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -61,7 +61,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	@Override
 	public String[] getInternalVariablesLabels() {
 		//EPSILONvol, EPSILONdev, EPSILONtan1, EPSILONtan2, EPSILONtan3
-		String[] dlabels = {"\u03b5vol", "\u03b5dev1", "\u03b5dev2", "\u03b5dev3"};
+		String[] dlabels = {"Strain_Evol", "Strain_Edev1", "Strain_Edev2", "Strain_Edev3"};
 		return dlabels;
 	}
 
@@ -69,7 +69,8 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	@Override
 	public String[] getDualInternalVariablesLabels() {
 		//SIGMAvol, SIGMAdev, SIGMAtan1, SIGMAtan2, SIGMAtan3
-		String[] tlabels =  {"\u03c3vol", "\u03c3dev1", "\u03c3dev2", "\u03c3dev3"};
+		String[] tlabels =  {"Stress_Svol", "Stress_Sdev1", "Stress_Sdev2", "Stress_Sdev3"};
+		// String[] tlabels =  {"\u03c3vol", "\u03c3dev1", "\u03c3dev2", "\u03c3dev3"};
 		return tlabels;
 	}
 	
@@ -136,8 +137,8 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 //		vector.setElement(3, a.getElement(2));
 //		return vector;
 //	}
-
-	/** {@inheritDoc} */ // Como chegar nesta redução?????????
+	
+	/** {@inheritDoc} */ // Como chegar nesta redução????????? // Busquei em PlaneStressMicroplane (reducedDualInternalVariablesOperator)
 	@Override
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		IMatrix r = new IMatrix(4, 4);
@@ -152,12 +153,6 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		r.setElement(3, 1, tensor.getValue(3, 2));
 		r.setElement(2, 2, tensor.getValue(4, 4));
 		return r;
-	}
-	
-	/** {@inheritDoc} */ // Pode ser excluído, caso o mountC do UnifiedConstitutiveModel não for necessário para LeukartRamm.
-	@Override
-	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix m) {
-		return e;
 	}
 	
 	/** {@inheritDoc} */ // ???????????????

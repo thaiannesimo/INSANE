@@ -41,10 +41,11 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * This class represents a unified constitutive model with a single loading function. 
+ * This class represents a unified constitutive model with a single loading function.
+ * 
  * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
- * @version 08/10/2012, last modified October 2012
+ * @version 15/10/2012, last modified October 2012
  */
 public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implements Serializable {
 
@@ -137,7 +138,7 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 		Tensor tangentOperator = new Tensor(4);
 		Tensor secantOperator = this.getFilter().getSecantTensor(cpm, mat, cv);
 		if (this.getFilter() instanceof SLFMMLeukartRamm) {
-			if ((Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN) < (Double) cv.get(SLFMMLeukartRamm.KAPPA)) {
+			if ((Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN) < (Double) cv.get(SLFMMLeukartRamm.KMIC)) {
 				tangentOperator = new Tensor(secantOperator);
 			} else {
 				Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));

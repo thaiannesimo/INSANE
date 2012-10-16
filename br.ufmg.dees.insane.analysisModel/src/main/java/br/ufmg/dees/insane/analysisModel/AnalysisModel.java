@@ -99,9 +99,9 @@ public abstract class AnalysisModel implements Serializable {
 
 	/**
 	 * Mounts the matrix of the material properties for the analysis model type.
+	 * 
 	 * @param tensor The tensor to be reduced.
-	 * @return The matrix representing the transformation between dual internal variable and the
-	 *         internal variable (D)
+	 * @return The matrix representing the transformation between dual internal variable and the internal variable (D)
 	 */
 	public IMatrix reduceToMatrix(Tensor tensor) {
 		throw new UnsupportedOperationException("Operation not supported");
@@ -538,8 +538,8 @@ public abstract class AnalysisModel implements Serializable {
 	}
 
 	/**
-	 * Reduces the matrix 6x6 (solid case with symmetry) to a matrix with the lines and columns
-	 * corresponding to the dual internal variables.
+	 * Reduces the matrix 6x6 (solid case with symmetry) to a matrix with the lines and columns corresponding to the dual internal variables.
+	 * 
 	 * @param a The matrix(6x6).
 	 * @return The matrix according this Analysis Model.
 	 */

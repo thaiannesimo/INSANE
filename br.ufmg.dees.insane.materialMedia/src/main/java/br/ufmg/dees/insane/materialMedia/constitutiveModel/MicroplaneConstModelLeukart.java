@@ -261,9 +261,4 @@ public abstract class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 		}
 		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(3, devStress3);
 	}
-
-
-
-
-
 }

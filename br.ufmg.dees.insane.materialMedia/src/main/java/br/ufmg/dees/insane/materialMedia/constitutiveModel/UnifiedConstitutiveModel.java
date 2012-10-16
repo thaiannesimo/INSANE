@@ -81,7 +81,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This class represents a unified constitutive model.
  * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
- * @version 08/10/2012, last modified October 2012
+ * @version 16/10/2012, last modified October 2012
  */
 public class UnifiedConstitutiveModel extends ConstitutiveModel implements Serializable {
 
@@ -119,12 +119,12 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	@Override
 	public IMatrix mountC(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(cpm, mat);
-//		if (this.getFilter() instanceof SLFMMLeukartRamm) {
-//			Tensor cTensor = new Tensor(2);
-//			cTensor = this.getFilter().getElasticTensor(cpm, mat, cv);
-//			IMatrix c = cpm.reduceToMatrix(cTensor);
-//			return cpm.modifyInternalVariableOperator(c, mat.getPs());
-//		} else {
+		if (this.getFilter() instanceof SLFMMLeukartRamm) {
+			Tensor cTensor = new Tensor(2);
+			cTensor = this.getFilter().getElasticTensor(cpm, mat, cv);
+			IMatrix c = cpm.reduceToMatrix(cTensor);
+			return cpm.modifyInternalVariableOperator(c, mat.getPs());
+		} else {
 			IMatrix pointCoords = new IMatrix(3, 1);
 			IPoint3d mpCoords = ((IPoint3d) cv.get(OnePointConstModel.COORDS));
 			pointCoords.setElement(0, 0, mpCoords.getX());
@@ -139,7 +139,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 			c.mul(aux, l);
 			cpm.modifyInternalVariableOperator(c, matProps);
 			return c;
-//		}
+		}
 	}
 
 	/** {@inheritDoc} */

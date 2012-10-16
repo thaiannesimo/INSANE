@@ -49,7 +49,7 @@ public abstract class DamageLaw implements Serializable {
 	private double rateThreshold = 1.0;
 	
 	protected static final double ZERO = 0.000000001;
-
+	
 	/**
 	 * Constructs a Concrete bilinear Material.
 	 */

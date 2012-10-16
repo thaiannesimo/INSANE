@@ -333,6 +333,7 @@ public abstract class Degeneration implements Serializable {
 
 	/** 
 	 * Returns the Dual Internal Variables in a provided material point.
+	 * 
 	 * @param mplabel The material point.
 	 * @param mpintvar The material point internal variables vector.
 	 * @return sigma The IVector containing the DualInternalVariables in a provided material point.
@@ -497,5 +498,4 @@ public abstract class Degeneration implements Serializable {
 	public void setMeshFreeValues(HashMap<String, Object> map) {
 		meshFreeValues = map;
 	}
-
 }

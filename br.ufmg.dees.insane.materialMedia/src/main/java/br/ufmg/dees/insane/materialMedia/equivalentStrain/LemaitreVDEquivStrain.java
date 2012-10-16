@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.materialMedia.equivalentStrain;
 
 import java.io.Serializable;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
@@ -35,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This class represents the Lemaitre's Equivalent Strain.
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 18/08/2012
- * @version 23/09/2012, last modified September 2012
+ * @version 15/10/2012, last modified October 2012
  */
 public class LemaitreVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -72,7 +73,7 @@ public class LemaitreVDEquivStrain extends VDSplitEqvStrain implements Serializa
 	}
 
 	/** {@inheritDoc} */
-	public Tensor getDerEqvStrainEd(Tensor splitStrainTensor, Material mat) {
+	public Tensor getDerEqvStrainEd(Tensor splitStrainTensor, Material mat, HashMap<Object, Object> cv) {
 		Tensor eD = new Tensor(1);
 		eD.setValue(1, splitStrainTensor.getValue(1, 2));
 		eD.setValue(2, splitStrainTensor.getValue(1, 3));

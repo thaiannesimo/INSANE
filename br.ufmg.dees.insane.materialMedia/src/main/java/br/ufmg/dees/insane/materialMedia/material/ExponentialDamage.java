@@ -188,9 +188,9 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 	}
 
 	/**
-	 * Return an specified secant material properties.
-	 * @param eps equivalente strain.
-	 * @return an secant material properties
+	 * Return an Specified secant material properties.
+	 * @param eps Equivalent Strain.
+	 * @return an Secant material properties
 	 */
 	public double getSecantDamage(double eps) {
 		double alpha = this.getMaterialValues(ExponentialDamage.ALPHA).doubleValue();
@@ -219,9 +219,9 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 	}
 
 	/**
-	 * Return an specified tangent material properties.
-	 * @param eps equivalente strain.
-	 * @return an tangent material properties
+	 * Return an Specified tangent material properties.
+	 * @param eps Equivalent Strain.
+	 * @return an Tangent material properties
 	 */
 	public double getTangentDamage(double eps) {
 		double alpha = this.getMaterialValues(ExponentialDamage.ALPHA).doubleValue();
@@ -234,7 +234,8 @@ public class ExponentialDamage extends Material implements Damagable, Serializab
 				w = 0.0;
 			}
 			if (eps > ko) {
-				w = (ko / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - ko)))) + (ko / eps) * (alpha * betha * Math.exp((-betha * (eps - ko))));
+				w = (ko / Math.pow(eps, 2.0)) * (1.0 - alpha + alpha * Math.exp((-betha * (eps - ko))))
+						+ (ko / eps) * (alpha * betha * Math.exp((-betha * (eps - ko))));
 			}
 		}
 

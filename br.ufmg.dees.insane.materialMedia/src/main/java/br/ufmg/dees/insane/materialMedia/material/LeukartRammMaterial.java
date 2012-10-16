@@ -38,9 +38,10 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
  * A class representing Leukart's and Ramm's material.
+ * 
  * @author Anderson Renato Vobornik Wolenski
  * @since 18/09/2012
- * @version 04/10/2012, last modified October 2012
+ * @version 16/10/2012, last modified October 2012
  */
 public class LeukartRammMaterial extends MicroplaneMaterial implements Serializable, Damagable {
 
@@ -135,20 +136,20 @@ public class LeukartRammMaterial extends MicroplaneMaterial implements Serializa
 		pt.setElement(0, 0, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
 		pt.setElement(0, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(0, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-//		pt.setElement(0, 3, (this.getDamageLawExponential().getAlpha()));
-//		pt.setElement(0, 4, (this.getDamageLawExponential().getBetha()));
+//		pt.setElement(3, 0, (this.getDamageLaw().getAlpha()));
+//		pt.setElement(4, 0, (this.getDamageLaw().getBetha()));
 //		pt.setElement(0, 5, (this.getDamageLaw().getKappa0()));
 		pt.setElement(1, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(1, 1, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
 		pt.setElement(1, 2, (this.getMaterialValues(Material.POISSON).doubleValue()));
-//		pt.setElement(1, 3, (this.getMaterialValues(MicroplaneMaterial.RATIO).doubleValue()));
+		pt.setElement(1, 3, (this.getMaterialValues(MicroplaneMaterial.RATIO).doubleValue()));
 		pt.setElement(2, 0, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(2, 1, (this.getMaterialValues(Material.POISSON).doubleValue()));
 		pt.setElement(2, 2, (this.getMaterialValues(Material.ELASTICITY).doubleValue()));
-//		pt.setElement(3, 0, (this.getDamageLawExponential().getAlpha()));
-//		pt.setElement(3, 1, (this.getMaterialValues(MicroplaneMaterial.RATIO).doubleValue()));
+//		pt.setElement(3, 0, (this.getDamageLaw().getAlpha()));
+		pt.setElement(3, 1, (this.getMaterialValues(MicroplaneMaterial.RATIO).doubleValue()));
 		pt.setElement(3, 3, (this.getShearModulus()));
-//		pt.setElement(4, 0, (this.getDamageLawExponential().getBetha()));
+//		pt.setElement(4, 0, (this.getDamageLaw().getBetha()));
 		pt.setElement(4, 4, (this.getShearModulus()));
 //		pt.setElement(5, 0, (this.getDamageLaw().getKappa0()));
 		pt.setElement(5, 5, (this.getShearModulus()));
