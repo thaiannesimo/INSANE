@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * This class represents the de Vree's Equivalent Strain.
  * @author Anderson Renato Vobornik Wolenski, Samuel Penna, Roque Pitangueira
  * @since 02/08/2012
- * @version 15/10/2012, last modified October 2012
+ * @version 18/10/2012, last modified October 2012
  */
 public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable {
 
@@ -49,76 +49,92 @@ public class VreeVDEquivStrain extends VDSplitEqvStrain implements Serializable 
 	public VreeVDEquivStrain() {
 	}
 
-	/** {@inheritDoc} */
-	public double getEquivalentStrain(Tensor splitStrainTensor, Material mat) {
+	/** 
+	 * Returns one from the parameters that defines the equivalent strain described for modified von Mises.
+	 * 
+	 * @param mat Material
+	 * @return One from the parameters that defines the equivalent strain described for modified von Mises.
+	 */
+	private double getk0k1(Material mat) {
 		double ratio = mat.getMaterialValues(MicroplaneMaterial.RATIO);
 		double poisson = mat.getMaterialValues(Material.POISSON);
 		double k0k1 = (ratio - 1.0) / (2.0 * ratio * (1.0 - 2.0 * poisson));
-		double k2 = 3.0 / (ratio * Math.pow(1.0 + poisson, 2));
-
-		double eV = (splitStrainTensor.getValue(1, 1) + splitStrainTensor.getValue(2, 2) + splitStrainTensor.getValue(3, 3));
-//		double eV = splitStrainTensor.getValue(1, 1);
+		return k0k1;
+	}
+	
+	/** 
+	 * Returns one from the parameters that defines the equivalent strain described for modified von Mises.
+	 * 
+	 * @param mat Material
+	 * @return One from the parameters that defines the equivalent strain described for modified von Mises.
+	 */
+	private double getk2(Material mat) {
+		double ratio = mat.getMaterialValues(MicroplaneMaterial.RATIO);
+		double poisson = mat.getMaterialValues(Material.POISSON);
+		double k2 = 3.0 / (ratio * Math.pow((1.0 + poisson), 2));
+		return k2;
+	}
+	
+	/** {@inheritDoc} */
+	public double getEquivalentStrain(Tensor splitStrainTensor, Material mat) {
+		double k0k1 = this.getk0k1(mat);
+		double k2 = this.getk2(mat);
+		
+		double eV = splitStrainTensor.getValue(1, 1);
+//		double eV = (splitStrainTensor.getValue(1, 1) + splitStrainTensor.getValue(2, 2) + splitStrainTensor.getValue(3, 3));
 		double aux0 = (3.0 * k0k1 * eV);
 		double aux1 = (9.0 * k0k1 * k0k1 * eV * eV);
 
 		Tensor eD = new Tensor(1);
-		eD.setValue(1, (splitStrainTensor.getValue(1, 2) / 2.0 + splitStrainTensor.getValue(2, 1) / 2.0));
-		eD.setValue(2, (splitStrainTensor.getValue(1, 3) / 2.0 + splitStrainTensor.getValue(3, 1) / 2.0));
-		eD.setValue(3, (splitStrainTensor.getValue(2, 3) / 2.0 + splitStrainTensor.getValue(3, 2) / 2.0));
-//		eD.setValue(1, splitStrainTensor.getValue(1, 2));
-//		eD.setValue(2, splitStrainTensor.getValue(1, 3));
-//		eD.setValue(3, splitStrainTensor.getValue(2, 3));
+		eD.setValue(1, splitStrainTensor.getValue(2, 2));
+		eD.setValue(2, (splitStrainTensor.getValue(1, 2) / 2.0 + splitStrainTensor.getValue(2, 1) / 2.0));
+		eD.setValue(3, splitStrainTensor.getValue(3, 3));
+//		eD.setValue(1, (splitStrainTensor.getValue(1, 2) / 2.0 + splitStrainTensor.getValue(2, 1) / 2.0));
+//		eD.setValue(2, (splitStrainTensor.getValue(1, 3) / 2.0 + splitStrainTensor.getValue(3, 1) / 2.0));
+//		eD.setValue(3, (splitStrainTensor.getValue(2, 3) / 2.0 + splitStrainTensor.getValue(3, 2) / 2.0));
 		
 		Tensor aux2 = (eD.pDOTp(eD));
 		double aux3 = (1.5 * k2 * aux2.getValue());
-		double aux4 = aux0 * Math.sqrt(aux1 + aux3);
+		double aux4 = aux0 * Math.sqrt(aux3 + aux1);
 		return (Double) aux4; // Implementing Unit Test
 	}
 	
 	/** {@inheritDoc} */
 	public double getDerEqvStrainEv(Tensor splitStrainTensor, Material mat) {
-		double ratio = mat.getMaterialValues(MicroplaneMaterial.RATIO);
-		double poisson = mat.getMaterialValues(Material.POISSON);
-		double k0k1 = (ratio - 1.0) / (2.0 * ratio * (1.0 - 2.0 * poisson));
-		double k2 = 3.0 / (ratio * Math.pow(1.0 + poisson, 2));
+		double k0k1 = this.getk0k1(mat);
+		double k2 = this.getk2(mat);
 
-		double eV = (splitStrainTensor.getValue(1, 1) + splitStrainTensor.getValue(2, 2) + splitStrainTensor.getValue(3, 3));
+		double eV = splitStrainTensor.getValue(1, 1);
 
 		Tensor eD = new Tensor(1);
-		eD.setValue(1, (splitStrainTensor.getValue(1, 2) / 2.0 + splitStrainTensor.getValue(2, 1) / 2.0));
-		eD.setValue(2, (splitStrainTensor.getValue(1, 3) / 2.0 + splitStrainTensor.getValue(3, 1) / 2.0));
-		eD.setValue(3, (splitStrainTensor.getValue(2, 3) / 2.0 + splitStrainTensor.getValue(3, 2) / 2.0));
-		Tensor tEd = (eD.pDOTp(eD));
+		eD.setValue(1, splitStrainTensor.getValue(2, 2));
+		eD.setValue(2, (splitStrainTensor.getValue(1, 2) / 2.0 + splitStrainTensor.getValue(2, 1) / 2.0));
+		eD.setValue(3, splitStrainTensor.getValue(3, 3));
+		Tensor tEd = eD.pDOTp(eD);
 
 		double aux0 = 3.0 * k0k1 * (k2 * tEd.getValue() + (12 * k0k1 * k0k1 * eV * eV));
-		double aux1 = ((2.0 / 3.0) * k2 * tEd.getValue());
-		double aux2 = (4.0 * k0k1 * k0k1 * eV * eV);
-		double aux3 =  aux0 / Math.sqrt(aux1 + aux2);	
+		double aux1 = (2.0 / 3.0) * k2 * tEd.getValue();
+		double aux2 = 4.0 * k0k1 * k0k1 * eV * eV;
+		double aux3 =  aux0 / Math.sqrt(aux1 + aux2);
 		return (Double) aux3; // Implementing Unit Test
 	}
 
 	/** {@inheritDoc} */
-	public Tensor getDerEqvStrainEd(Tensor splitStrainTensor, Material mat, HashMap<Object, Object> cv) { // Retirar parâmetro cv
-		double ratio = mat.getMaterialValues(MicroplaneMaterial.RATIO);
-		double poisson = mat.getMaterialValues(Material.POISSON);
-		double k0k1 = (ratio - 1.0) / (2.0 * ratio * (1.0 - 2.0 * poisson));
-		double k2 = 3.0 / (ratio * Math.pow(1.0 + poisson, 2));
+	public Tensor getDerEqvStrainEd(Tensor splitStrainTensor, Material mat, HashMap<Object, Object> cv) { // Retirar parametro cv
+		double k0k1 = this.getk0k1(mat);
+		double k2 = this.getk2(mat);
 		
-		double eV = (splitStrainTensor.getValue(1, 1) + splitStrainTensor.getValue(2, 2) + splitStrainTensor.getValue(3, 3));
+		double eV = splitStrainTensor.getValue(1, 1);
 		
 		Tensor eD = new Tensor(1);
-		eD.setValue(1, (splitStrainTensor.getValue(1, 2) / 2.0 + splitStrainTensor.getValue(2, 1) / 2.0));
-		eD.setValue(2, (splitStrainTensor.getValue(1, 3) / 2.0 + splitStrainTensor.getValue(3, 1) / 2.0));
-		eD.setValue(3, (splitStrainTensor.getValue(2, 3) / 2.0 + splitStrainTensor.getValue(3, 2) / 2.0));
-		Tensor tEd = (eD.pDOTp(eD));
+		eD.setValue(1, splitStrainTensor.getValue(2, 2));
+		eD.setValue(2, (splitStrainTensor.getValue(1, 2) / 2.0 + splitStrainTensor.getValue(2, 1) / 2.0));
+		eD.setValue(3, splitStrainTensor.getValue(3, 3));
 		
 		Tensor aux0 = eD.scale2(9.0 * k2 * k0k1 * eV);
-//		double equivStrain = (Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN);
-//		double aux1 = (2.0 / (3.0 * k0k1 * eV)) * equivStrain;
-		double aux1 = (1.5 * k2 * tEd.getValue());
-		double aux2 = (9.0 * k0k1 * k0k1 * eV * eV);
-		double aux3 = (2.0 * Math.sqrt(aux1 + aux2));
-		Tensor aux4 = aux0.scale2(1.0 / aux3);
-		return (Tensor) aux4; // Implementing Unit Test
+		double aux1 = (2.0 / (3.0 * k0k1 * eV));
+		double aux2 = this.getEquivalentStrain(splitStrainTensor, mat);
+		Tensor aux3 = aux0.scale2(aux1 / aux2);
+		return (Tensor) aux3; // Implementing Unit Test
 	}
 }

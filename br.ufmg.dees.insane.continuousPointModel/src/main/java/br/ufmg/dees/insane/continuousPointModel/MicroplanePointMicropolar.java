@@ -178,4 +178,4 @@ public class MicroplanePointMicropolar extends MicroplanePoint {
 		return null;
 	}
 
-	}
+}

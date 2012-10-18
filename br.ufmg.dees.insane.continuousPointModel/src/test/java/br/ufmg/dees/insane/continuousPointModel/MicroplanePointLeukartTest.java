@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * A test of class MicroplanePointLeukartTest.
  * @author Anderson Renato Vobornik Wolenski
  * @since 31/08/2012
- * @version 25/09/2012, last modified September 2012
+ * @version 17/10/2012, last modified October 2012
  */
 public class MicroplanePointLeukartTest extends TestCase {
 
@@ -55,9 +55,9 @@ public class MicroplanePointLeukartTest extends TestCase {
 		t4.setValue(1, 1, 3, 3, (1.0 / 9.0));  t4.setValue(2, 2, 3, 3, (1.0 / 9.0));   t4.setValue(3, 3, 3, 3, (1.0 / 9.0));
 
 		v3 = new IVector(3);
-		v3.setElement(0, 0);
-		v3.setElement(1, 0);
-		v3.setElement(2, 0);
+		v3.setElement(0, 1);
+		v3.setElement(1, 1);
+		v3.setElement(2, 1);
 	}
 	
 	/**
@@ -75,47 +75,65 @@ public class MicroplanePointLeukartTest extends TestCase {
 	}
 	
 	/**
-	 * Test getDevInternalVariableOperator. VER no MATHEMATICA!!!!!!
+	 * Test getDevInternalVariableOperator. Its Method by Fuina. // Excluir!
 	 */
 	public void testGetDevInternalVariableOperator() {
-		for (int i = 1; i < 3; i++) {
-			for (int j = 1; j < 3; j++) {
-				for (int k = 1; k < 3; k++) {
-					if (i == j && j == k) {
-						assertEquals("error", 0.0, micPointLeukart.getDevInternalVariableOperator(v3).getValue(i, j, k), 0.0);
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				for (int k = 1; k <= 3; k++) {
+					if (i == j & j == k & i == k) {
+						assertEquals("error", 2.0 / 3.0, micPointLeukart.getDevInternalVariableOperator(v3).getValue(i, j, k), 0.00001);
+					} else {
+						if (i != j && j == k) {
+							assertEquals("error", -1.0 / 3.0, micPointLeukart.getDevInternalVariableOperator(v3).getValue(i, j, k), 0.00001);								
+						} else {
+							if (i == j & i != k | i == k & i != j) {
+								assertEquals("error", 0.5, micPointLeukart.getDevInternalVariableOperator(v3).getValue(i, j, k), 0.00001);
+							} else {
+								assertEquals("error", 0.0, micPointLeukart.getDevInternalVariableOperator(v3).getValue(i, j, k), 0.00001);								
+							}
+						}
 					}
 				}
 			}
 		}
 	}
 	
-	/**
-	 * Test getDevTransposeInternalVariableOperator. VER no MATHEMATICA!!!!!!
-	 */
-	public void testGetDevTransposeInternalVariableOperator() {
-		for (int i = 1; i < 3; i++) {
-			for (int j = 1; j < 3; j++) {
-				for (int k = 1; k < 3; k++) {
-					if (i == j && j == k) {
-						assertEquals("error", 0.0, micPointLeukart.getDevTransposeInternalVariableOperator(v3).getValue(i, j, k), 0.0);
-					}
-				}
-			}
-		}
-	}
+//	/**
+//	 * Test getDevInternalVariableOperator2.
+//	 */
+//	public void testGetDevInternalVariableOperator2() {
+//		for (int i = 1; i <= 3; i++) {
+//			for (int j = 1; j <= 3; j++) {
+//				for (int k = 1; k <= 3; k++) {
+//					if (i == j & j == k & i == k) {
+//						assertEquals("error", 2.0 / 3.0, micPointLeukart.getDevInternalVariableOperator2(v3).getValue(i, j, k), 0.00001);
+//					} else {
+//						if (i != j & j == k) {
+//							assertEquals("error", -1.0 / 3.0, micPointLeukart.getDevInternalVariableOperator2(v3).getValue(i, j, k), 0.00001);								
+//						} else {
+//							if (i == j & i != k | i == k & i != j) {
+//								assertEquals("error", 0.5, micPointLeukart.getDevInternalVariableOperator2(v3).getValue(i, j, k), 0.00001);
+//							} else {
+//								assertEquals("error", 0.0, micPointLeukart.getDevInternalVariableOperator2(v3).getValue(i, j, k), 0.00001);								
+//							}
+//						}
+//					}
+//				}
+//			}
+//		}
+//	}
 
 	/**
 	 * Test getVolInternalVariableOperator.
 	 */
 	public void testGetVolInternalVariableOperator() {
-		for (int i = 1; i < 3; i++) {
-			for (int j = 1; j < 3; j++) {
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
 				if (i == j) {
 					assertEquals("error", 1.0 / 3.0, micPointLeukart.getVolInternalVariableOperator().getValue(i, j), 0.0);
 				} else {
-					if (i != j) {
-						assertEquals("error", 0.0, micPointLeukart.getVolInternalVariableOperator().getValue(i, j), 0.0);						
-					}
+					assertEquals("error", 0.0, micPointLeukart.getVolInternalVariableOperator().getValue(i, j), 0.0);						
 				}
 			}
 		}
@@ -125,16 +143,14 @@ public class MicroplanePointLeukartTest extends TestCase {
 	 * Test getVolFourthOrderInternalVariableOperator.
 	 */
 	public void testGetVolFourthOrderInternalVariableOperator() {
-		for (int i = 1; i < 3; i++) {
-			for (int j = 1; j < 3; j++) {
-				for (int k = 1; k < 3; k++) {
-					for (int l = 1; l < 3; l++) {
+		for (int i = 1; i <= 3; i++) {
+			for (int j = 1; j <= 3; j++) {
+				for (int k = 1; k <= 3; k++) {
+					for (int l = 1; l <= 3; l++) {
 						if (i == j && k == l) {
 							assertEquals("error", 1.0 / 9.0, micPointLeukart.getVolFourthOrderInternalVariableOperator().getValue(i, j, k, l), 0.0);
 						} else {
-							if (i != j || k != l) {
-								assertEquals("error", 0.0, micPointLeukart.getVolFourthOrderInternalVariableOperator().getValue(i, j, k, l), 0.0);								
-							}
+							assertEquals("error", 0.0, micPointLeukart.getVolFourthOrderInternalVariableOperator().getValue(i, j, k, l), 0.0);								
 						}
 					}
 				}
@@ -142,26 +158,29 @@ public class MicroplanePointLeukartTest extends TestCase {
 		}
 	}
 	
-	/**
-	 * Test getDeviatoricFourthOrderOperator.
-	 */
-	public void testGetDeviatoricFourthOrderOperator() {
-		for (int i = 1; i < 3; i++) {
-			for (int j = 1; j < 3; j++) {
-				for (int k = 1; k < 3; k++) {
-					for (int l = 1; l < 3; l++) {
-						if (i == j && k == l) {
-							assertEquals("error", 0.0, micPointLeukart.getDeviatoricFourthOrderOperator(v3).getValue(i, j, k, l), 0.0);
-						} else {
-							if (i != j || k != l) {
-								assertEquals("error", 0.0, micPointLeukart.getDeviatoricFourthOrderOperator(v3).getValue(i, j, k, l), 0.0);								
-							}
-						}
-					}
-				}
-			}
-		}
-	}
+//	/**
+//	 * Test getDeviatoricFourthOrderOperator. See!!!!!!!!
+//	 */
+//	public void testGetDeviatoricFourthOrderOperator() {
+//		for (int i = 1; i <= 3; i++) {
+//			for (int j = 1; j <= 3; j++) {
+//				for (int k = 1; k <= 3; k++) {
+//					for (int l = 1; l <= 3; l++) {
+//						if (i == j & k == l & j == k) {
+//							assertEquals("error", 2.0 / 3.0, micPointLeukart.getDeviatoricFourthOrderOperator(v3).getValue(i, j, k, l), 0.00001);
+//						} else {
+//							if (i == j & k == l & j != k) {
+//								assertEquals("error", -1.0 / 3.0, micPointLeukart.getDeviatoricFourthOrderOperator(v3).getValue(i, j, k, l), 0.00001);
+//							} else {
+//								if (i == k & j == l | i == l & j == k) {
+//									assertEquals("error", 1.0 / 2.0, micPointLeukart.getDeviatoricFourthOrderOperator(v3).getValue(i, j, k, l), 0.00001);
+//								}
+//							}
+//						}
+//					}
+//				}
+//			}
+//		}
+//	}
 	
-		
 }

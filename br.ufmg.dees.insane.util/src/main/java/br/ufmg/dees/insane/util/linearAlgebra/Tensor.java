@@ -174,6 +174,7 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the scalar product of a first order tensor with another one of fourth order, resulting in a third order tensor.
+	 * 
 	 * @param m1 The first order tensor.
 	 * @param m2 The fourth order tensor.
 	 * @return the third order tensor.
@@ -380,31 +381,18 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the fourth order symmetric identity tensor.
-	 * Unit Testing performed in this method.
+	 * 
+	 * The Unit Testing was performed in this method. (OK!!!!)
 	 * @return the fourth order symmetric identity tensor.
 	 */
 	public Tensor symmetricIdentity() {
 		Tensor iSym = new Tensor(4);
-//		iSym.setElement(0, 0, 1.0);
-//		iSym.setElement(0, 4, 0.5);
-//		iSym.setElement(0, 8, 0.5);
-//		iSym.setElement(1, 3, 0.5);
-//		iSym.setElement(2, 6, 0.5);
-//		iSym.setElement(3, 1, 0.5);
-//		iSym.setElement(4, 0, 0.5);
-//		iSym.setElement(4, 4, 1.0);
-//		iSym.setElement(4, 8, 0.5);
-//		iSym.setElement(5, 7, 0.5);
-//		iSym.setElement(6, 2, 0.5);
-//		iSym.setElement(7, 5, 0.5);
-//		iSym.setElement(8, 0, 0.5);
-//		iSym.setElement(8, 4, 0.5);
-//		iSym.setElement(8, 8, 1.0);
-		iSym.setValue(1, 1, 1, 1, 1.0);			iSym.setValue(2, 2, 2, 2, 1.0);			iSym.setValue(3, 3, 3, 3, 1.0);
-		iSym.setValue(1, 2, 2, 1, 1.0 / 2.0);	iSym.setValue(2, 1, 1, 2, 1.0 / 2.0);   iSym.setValue(3, 1, 1, 3, 1.0 / 2.0);
-		iSym.setValue(1, 2, 1, 2, 1.0 / 2.0);	iSym.setValue(2, 1, 2, 1, 1.0 / 2.0);   iSym.setValue(3, 1, 3, 1, 1.0 / 2.0);
-		iSym.setValue(1, 3, 1, 3, 1.0 / 2.0);	iSym.setValue(2, 3, 2, 3, 1.0 / 2.0);   iSym.setValue(3, 2, 3, 2, 1.0 / 2.0);
-		iSym.setValue(1, 3, 3, 1, 1.0 / 2.0);	iSym.setValue(2, 3, 3, 2, 1.0 / 2.0);   iSym.setValue(3, 2, 2, 3, 1.0 / 2.0);
+		iSym.setZero();
+		iSym.setValue(1, 1, 1, 1, 1.0);			iSym.setValue(2, 2, 2, 2, 1.0);			 iSym.setValue(3, 3, 3, 3, 1.0);
+		iSym.setValue(1, 2, 2, 1, 0.5);			iSym.setValue(2, 1, 1, 2, 0.5);			 iSym.setValue(3, 1, 1, 3, 0.5);
+		iSym.setValue(1, 2, 1, 2, 0.5);			iSym.setValue(2, 1, 2, 1, 0.5);  		 iSym.setValue(3, 1, 3, 1, 0.5);
+		iSym.setValue(1, 3, 1, 3, 0.5);			iSym.setValue(2, 3, 2, 3, 0.5);  		 iSym.setValue(3, 2, 3, 2, 0.5);
+		iSym.setValue(1, 3, 3, 1, 0.5);			iSym.setValue(2, 3, 3, 2, 0.5);  		 iSym.setValue(3, 2, 2, 3, 0.5);
 		return iSym;
 	}
 
@@ -431,29 +419,22 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the volumetric part of the fourth order identity tensor.
-	 * Unit Testing performed in this method.
+	 * 
+	 * The Unit Testing was performed in this method. (OK!!!!)
 	 * @return The volumetric part of the fourth order identity tensor.
 	 */
 	public Tensor volumetricIdentity() {
 		Tensor iVol = new Tensor(4);
-//		iVol.setElement(0, 0, 1.0 / 3.0);
-//		iVol.setElement(1, 1, 1.0 / 3.0);
-//		iVol.setElement(2, 2, 1.0 / 3.0);
-//		iVol.setElement(3, 3, 1.0 / 3.0);
-//		iVol.setElement(4, 4, 1.0 / 3.0);
-//		iVol.setElement(5, 5, 1.0 / 3.0);
-//		iVol.setElement(6, 6, 1.0 / 3.0);
-//		iVol.setElement(7, 7, 1.0 / 3.0);
-//		iVol.setElement(8, 8, 1.0 / 3.0);
+		iVol.setZero();
 		iVol.setValue(1, 1, 1, 1, 1.0 / 3.0);
+		iVol.setValue(1, 1, 2, 2, 1.0 / 3.0);
+		iVol.setValue(1, 1, 3, 3, 1.0 / 3.0);
+		iVol.setValue(2, 2, 1, 1, 1.0 / 3.0);
 		iVol.setValue(2, 2, 2, 2, 1.0 / 3.0);
+		iVol.setValue(2, 2, 3, 3, 1.0 / 3.0);
+		iVol.setValue(3, 3, 1, 1, 1.0 / 3.0);
+		iVol.setValue(3, 3, 2, 2, 1.0 / 3.0);
 		iVol.setValue(3, 3, 3, 3, 1.0 / 3.0);
-		iVol.setValue(4, 4, 4, 4, 1.0 / 3.0);
-		iVol.setValue(5, 5, 5, 5, 1.0 / 3.0);
-		iVol.setValue(6, 6, 6, 6, 1.0 / 3.0);
-		iVol.setValue(7, 7, 7, 7, 1.0 / 3.0);
-		iVol.setValue(8, 8, 8, 8, 1.0 / 3.0);
-		iVol.setValue(9, 9, 9, 9, 1.0 / 3.0);
 		return iVol;
 	}
 
@@ -682,8 +663,8 @@ public class Tensor implements Serializable {
 	}
 
 	/**
-	 * This method return the result of a product between two second order tensor resulting in a fourth order tensor: Rijkl = Pij x Qkl.
-	 * @param t a second order tensor.
+	 * This method return the result of a product between two fourth order tensor resulting in a fourth order tensor: Rijkl = Pijnm x Qnmkl.
+	 * @param t a fourth order tensor.
 	 * @return a fourth order tensor.
 	 */
 	public Tensor ijnmDOTnmkl(Tensor t) {
@@ -1377,7 +1358,7 @@ public class Tensor implements Serializable {
 	/**
 	 * Returns the contractions between a third order tensor with another third order tensor, resulting in a fourth order tensor.
 	 * 
-	 * Unit testing performed in this method. (OK!!!!)
+	 * The Unit Testing was performed in this method. (1-OK!!!!)
 	 * @param t3 The third order tensor.
 	 * @return The fourth order tensor.
 	 */
@@ -1386,10 +1367,10 @@ public class Tensor implements Serializable {
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
 				for (int k = 1; k <= 3; k++) {
-					for (int l = 1; l <= 3; l++) {			
+					for (int l = 1; l <= 3; l++) {		
 						double value = 0.0;
 						for (int p = 1; p <= 3; p++) {
-							value +=  this.getValue(i, j) * t3.getValue(p, k, l);
+							value += this.getValue(p, i, j) * t3.getValue(p, k, l);
 						}
 						t4.setValue(i, j, k, l, value);
 					}
@@ -1402,7 +1383,7 @@ public class Tensor implements Serializable {
 	/**
 	 * Returns the contractions between a third order tensor with another first order tensor, resulting in a second order tensor.
 	 * 
-	 * Unit testing performed in this method. (OK!!!!)
+	 * Unit testing performed in this method. (2-OK!!!!)
 	 * @param t1 The first order tensor.
 	 * @return The second order tensor.
 	 */
@@ -1412,7 +1393,7 @@ public class Tensor implements Serializable {
 			for (int j = 1; j <= 3; j++) {
 				double value = 0.0;
 				for (int p = 1; p <= 3; p++) {
-					value +=  this.getValue(i, j) * t1.getValue(p);
+					value +=  this.getValue(p, i, j) * t1.getValue(p);
 				}
 				t2.setValue(i, j, value);
 			}
@@ -1423,7 +1404,7 @@ public class Tensor implements Serializable {
 	/**
 	 * Returns the contractions between a first order tensor with another third order tensor, resulting in a second order tensor.
 	 * 
-	 * Unit testing performed in this method. (OK!!!!)
+	 * Unit testing performed in this method. (OK!!!!) VER!!!!!!
 	 * @param t3 The third order tensor.
 	 * @return The second order tensor.
 	 */
@@ -1444,7 +1425,7 @@ public class Tensor implements Serializable {
 	/**
 	 * Returns the contractions between a fourth order tensor with another first order tensor, resulting in a third order tensor.
 	 * 
-	 * Unit testing performed in this method. (OK!!!!)
+	 * Unit testing performed in this method. (3-OK!!!!)
 	 * @param t4 The fourth order tensor.
 	 * @return The third order tensor.
 	 */
@@ -1467,7 +1448,7 @@ public class Tensor implements Serializable {
 	/**
 	 * Returns the contractions between a fourth order tensor with another first order tensor, resulting in a transpose third order tensor.
 	 * 
-	 * Unit testing performed in this method. (OK!!!!)
+	 * The Unit Testing was performed in this method. (4-OK!!!!)
 	 * @param t1 The first order tensor.
 	 * @return The transpose third order tensor.
 	 */
@@ -1478,7 +1459,7 @@ public class Tensor implements Serializable {
 				for (int k = 1; k <= 3; k++) {
 					double value = 0.0;
 					for (int l = 1; l <= 3; l++) {
-						value +=  this.getValue(i, j, k) * t1.getValue(l);
+						value +=  this.getValue(i, j, k, l) * t1.getValue(l);
 					}
 					t3.setValue(i, j, k, value);
 				}
@@ -1489,75 +1470,65 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the contractions between a first order tensor with another first order tensor, resulting in a zero order tensor.
-	 * Unit testing performed in this method. (Making test!!!! Equal the method iDOTi)
+	 * 
+	 * The Unit Testing was performed in this method. (5-OK!!!!) Its method is equal the method iDOTi
 	 * @param t1 The first order tensor.
 	 * @return The zero order tensor.
 	 */
 	public Tensor pDOTp(Tensor t1) {
 		Tensor t0 = new Tensor(0);
+		double value = 0.0;
 		for (int p = 1; p <= 3; p++) {
-			double value = 0.0;
-			for (int l = 1; l <= 3; l++) {
-				value +=  this.getValue(p) * t1.getValue(l);
-			}
-			t0.setValue(value);
+			value +=  this.getValue(p) * t1.getValue(p);
 		}
-		return t0; // VERIFIED METHOD.
+		t0.setValue(value);
+		return t0;
 	}
 
 	/**
 	 * Returns the contractions between a second order tensor with another second order tensor, resulting in a first order tensor.
 	 * 
-	 * Unit testing performed in this method. (Making test!!!! Equal the method ijDOTij)
+	 * The Unit Testing was performed in this method. (6-OK!!!!) Its method is equal the method ijDOTij
 	 * @param t2 The second order tensor.
 	 * @return The zero order tensor.
 	 */
 	public Tensor ijDOTji(Tensor t2) {
 		Tensor t0 = new Tensor(0);
+		double value = 0.0;
 		for (int i = 1; i <= 3; i++) {
 			for (int j = 1; j <= 3; j++) {
-				double value = 0.0;
-				for (int m = 1; m <= 3; m++) {
-					for (int n = 1; n <= 3; n++) {
-						value +=  this.getValue(i, j) * t2.getValue(m, n);
-					}
-				}
-				t0.setValue(value);
+				value +=  this.getValue(i, j) * t2.getValue(j, i);
 			}
 		}
-		return t0; // VERIFIED METHOD.
+		t0.setValue(value);
+		return t0;
 	}
 	
 	/**
 	 * Returns the contractions between a third order tensor with another second order tensor, resulting in a first order tensor.
 	 * 
-	 * Unit testing performed in this method. (Making test!!!! Equal the method ijkDOTij)
+	 * The Unit Testing was performed in this method. (7-OK!!!!) Its method is equal the method ijkDOTij
 	 * @param t2 The second order tensor.
 	 * @return The first order tensor.
 	 */
 	public Tensor ijkDOTji(Tensor t2) {
 		Tensor t1 = new Tensor(1);
-		for (int i = 1; i <= 3; i++) {
+		for (int k = 1; k <= 3; k++) {
+			double value = 0.0;
 			for (int j = 1; j <= 3; j++) {
-				for (int k = 1; k <= 3; k++) {
-					double value = 0.0;
-					for (int m = 1; m <= 3; m++) {
-						for (int n = 1; n <= 3; n++) {
-							value +=  this.getValue(i, j, k) * t2.getValue(m, n);
-						}
-					}
-					t1.setValue(k, value);
+				for (int i = 1; i <= 3; i++) {
+					value +=  this.getValue(i, j, k) * t2.getValue(j, i);
 				}
 			}
+			t1.setValue(k, value);
 		}
-		return t1; // VERIFIED METHOD.
+		return t1;
 	}
-
 
 	/**
 	 * Returns the Deviatoric part of the Fourth Order Tensor.
 	 * 
-	 * Unit testing performed in this method. (Making test!!!! Equal the method deviatoricIdentity)
+	 * The Unit Testing was performed in this method. (8-OK!!!!) Its method is equal the method "deviatoricIdentity()"
 	 * @return The Deviatoric part of the the Fourth Order Tensor.
 	 */
 	public Tensor deviatoricFourOrderTensor() {
@@ -1566,20 +1537,23 @@ public class Tensor implements Serializable {
 		iDev.setValue(1, 1, 1, 1, +2.0 / 3.0);  iDev.setValue(2, 2, 1, 1, -1.0 / 3.0);   iDev.setValue(3, 3, 1, 1, -1.0 / 3.0);
 		iDev.setValue(1, 1, 2, 2, -1.0 / 3.0);  iDev.setValue(2, 2, 2, 2, +2.0 / 3.0);   iDev.setValue(3, 3, 2, 2, -1.0 / 3.0);
 		iDev.setValue(1, 1, 3, 3, -1.0 / 3.0);  iDev.setValue(2, 2, 3, 3, -1.0 / 3.0);   iDev.setValue(3, 3, 3, 3, +2.0 / 3.0);
-
-		iDev.setValue(1, 2, 1, 2, 1.0 / 2.0);  iDev.setValue(2, 1, 1, 2, 1.0 / 2.0);   iDev.setValue(3, 1, 1, 3, 1.0 / 2.0);
-		iDev.setValue(1, 2, 2, 1, 1.0 / 2.0);  iDev.setValue(2, 1, 2, 1, 1.0 / 2.0);   iDev.setValue(3, 1, 3, 1, 1.0 / 2.0);
-		iDev.setValue(1, 3, 1, 3, 1.0 / 2.0);  iDev.setValue(2, 3, 2, 3, 1.0 / 2.0);   iDev.setValue(3, 2, 2, 3, 1.0 / 2.0);
-		iDev.setValue(1, 3, 3, 1, 1.0 / 2.0);  iDev.setValue(2, 3, 3, 2, 1.0 / 2.0);   iDev.setValue(3, 2, 3, 2, 1.0 / 2.0);
+		iDev.setValue(1, 2, 1, 2, 0.5);			iDev.setValue(2, 1, 1, 2, 0.5);   		iDev.setValue(3, 1, 1, 3, 0.5);
+		iDev.setValue(1, 2, 2, 1, 0.5); 		iDev.setValue(2, 1, 2, 1, 0.5);   		iDev.setValue(3, 1, 3, 1, 0.5);
+		iDev.setValue(1, 3, 1, 3, 0.5); 		iDev.setValue(2, 3, 2, 3, 0.5);   		iDev.setValue(3, 2, 2, 3, 0.5);
+		iDev.setValue(1, 3, 3, 1, 0.5);  		iDev.setValue(2, 3, 3, 2, 0.5);   		iDev.setValue(3, 2, 3, 2, 0.5);
 		return iDev;
 	}
-
+	
+	
+	
+	
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	// The Unit Test didn't went to realized in next methods.
 	//------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	/**
 	 * This method return the result of a product between two second order tensor resulting in a fourth order tensor: Rijkl = Pij x Qkl.
 	 * 
+	 * The Unit Testing was performed in this method. (OK!!!!) Its method is equal the method "ijVECkl" ! Excluded ijVECkl.
 	 * @param m2 The second order tensor.
 	 * @return The fourth order tensor.
 	 */
@@ -1600,6 +1574,7 @@ public class Tensor implements Serializable {
 
 	/**
 	 * Returns the scalar product of a fourth order tensor with another one of second order, resulting in a second order tensor.
+	 * 
 	 * @param m2 The second third order tensor.
 	 * @return The second order tensor.
 	 */
@@ -1621,6 +1596,7 @@ public class Tensor implements Serializable {
 	
 	/**
 	 * Returns the scalar product of a fourth order tensor with another one of second order, resulting in a second order tensor.
+	 * 
 	 * @param m2 The second third order tensor.
 	 * @return the second order tensor.
 	 */
@@ -1678,6 +1654,7 @@ public class Tensor implements Serializable {
 	
 	/**
 	 * Returns the scalar product of a third order tensor (this) with another one of second order, resulting in a first order tensor.
+	 * 
 	 * @param m2 The second order tensor.
 	 * @return the first order tensor.
 	 */
@@ -1713,7 +1690,7 @@ public class Tensor implements Serializable {
 	 * @param m2 a second order tensor.
 	 * @return a fourth order tensor.
 	 */
-	public Tensor ijVECkl(Tensor m2) {
+	public Tensor ijVECkl(Tensor m2) { // Its method is equal the ijVECkl2. Excluded!
 		Tensor r = new Tensor(4);
 		IMatrix p = this.secondOrderToVector();
 		IMatrix q = m2.secondOrderToVector();
@@ -1757,6 +1734,7 @@ public class Tensor implements Serializable {
 	/**
 	 * Returns the deviatoric part of the fourth order identity tensor.
 	 * 
+	 * The Unit Testing was performed in this method. (OK!!!!) Its method is equal the method "deviatoricFourOrderTensor()". Excluir!
 	 * @return the deviatoric part of the fourth order identity tensor.
 	 */
 	public Tensor deviatoricIdentity() {

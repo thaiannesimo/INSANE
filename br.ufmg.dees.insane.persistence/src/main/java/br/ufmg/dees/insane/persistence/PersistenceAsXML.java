@@ -6295,10 +6295,10 @@ public class PersistenceAsXML implements Persistence, Observer, Serializable {
 
 				if (material instanceof Leukart) {
 					OMElement elmTagDamLaw = fac.createOMElement("LeukartDamageLaw", "http://www.dees.ufmg.br", null);
-					elmTagDamLaw.addAttribute("class", "" + ((Leukart) material).getDamageLaw().getClass().getSimpleName(), null);
+					elmTagDamLaw.addAttribute("class", "" + ((LeukartRammMaterial) material).getDamageLaw().getClass().getSimpleName(), null);
 					elmMaterial.addChild(elmTagDamLaw);
 
-					DamageLaw damLaw = ((Leukart) material).getDamageLaw();
+					DamageLaw damLaw = ((LeukartRammMaterial) material).getDamageLaw();
 					fillFileFromDamageLaw(elmTagDamLaw, damLaw);
 				}
 

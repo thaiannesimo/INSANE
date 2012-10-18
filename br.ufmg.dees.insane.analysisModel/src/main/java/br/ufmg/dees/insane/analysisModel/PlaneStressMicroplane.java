@@ -253,31 +253,6 @@ public class PlaneStressMicroplane extends Plane implements Serializable {
 		tensor.setElement(2, 2, a.getElement(3, 3));
 		return tensor;
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix reduceToMatrix(Tensor tensor) { // VER!!!!!! Metodo criado a partir de "IMatrix reduceMatrix (IMatrix a)"
-		IMatrix s = new IMatrix(4, 4);
-		s.setElement(0, 0, tensor.getElement(0, 0));
-		s.setElement(0, 1, tensor.getElement(0, 1));
-		s.setElement(1, 0, tensor.getElement(1, 0));
-		s.setElement(1, 1, tensor.getElement(1, 1));		
-		s.setElement(0, 3, tensor.getElement(0, 2));
-		s.setElement(3, 0, tensor.getElement(2, 0));
-		s.setElement(3, 3, tensor.getElement(2, 2));
-		s.setElement(1, 3, tensor.getElement(1, 2));
-		s.setElement(3, 1, tensor.getElement(2, 1));
-		
-		s.setElement(0, 2, tensor.getElement(0, 3));
-		s.setElement(1, 2, tensor.getElement(1, 3));
-		s.setElement(3, 2, tensor.getElement(2, 3));
-		s.setElement(2, 0, tensor.getElement(3, 0));
-		s.setElement(2, 1, tensor.getElement(3, 1));
-		s.setElement(2, 3, tensor.getElement(3, 2));
-		
-		s.setElement(2, 2, tensor.getElement(3, 3));
-		return s;
-	}
 	
 	/** {@inheritDoc} */
 	@Override

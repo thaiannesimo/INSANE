@@ -82,7 +82,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
- * @version 16/10/2012, last modified October 2012
+ * @version 18/10/2012, last modified October 2012
  */
 public class UnifiedConstitutiveModel extends ConstitutiveModel implements Serializable {
 
@@ -113,7 +113,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	@Override
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		if (this.getFilter() instanceof SLFMMLeukartRamm) {
-			return (am.getDualInternalVariablesOperator(mat.getPs()));
+			return am.getDualInternalVariablesOperator(mat.getPs());
 		} else {
 			Tensor secantOperator = new Tensor(am.getDualInternalVariablesOperatorTensor(mat.getPs()));
 			return am.reduceToMatrix(secantOperator);
@@ -187,11 +187,11 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv,
-			HashMap<Object, Object> previous) throws Exception { // Nao utiliza o parametro previous nas classes filhas.
+			HashMap<Object, Object> previous) throws Exception {
 		throw new UnsupportedOperationException("Constitutive model not valid!");
 	}
 	
-	/** {@inheritDoc} */ // Ver necessidade deste metodo.
+	/** {@inheritDoc} */
 	@Override
 	public Tensor mountCtTensor(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv) throws Exception {
 		throw new UnsupportedOperationException("Constitutive model not valid!");
@@ -226,7 +226,7 @@ public class UnifiedConstitutiveModel extends ConstitutiveModel implements Seria
 		if (this.getFilter() instanceof SLFMMLeukartRamm) {
 			Tensor stressTensor = new Tensor(2);
 			stressTensor = (Tensor) cv.get(SLFMMLeukartRamm.STRESS_TENSOR);
-			stressVector = cpm.getActiveDualInternalVariablesVector(stressTensor);
+			stressVector = cpm.reducedVector((cpm.getActiveDualInternalVariablesVector(stressTensor))); // VER!!!
 		}
 		return stressVector;
 	}

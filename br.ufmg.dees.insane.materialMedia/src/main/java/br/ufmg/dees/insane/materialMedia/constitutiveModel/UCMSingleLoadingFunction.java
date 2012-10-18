@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * 
  * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
- * @version 15/10/2012, last modified October 2012
+ * @version 18/10/2012, last modified October 2012
  */
 public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implements Serializable {
 
@@ -93,12 +93,12 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv,
-			HashMap<Object, Object> previous) throws Exception { // Precisa deixar como par�metro a vari�vel previous???
+			HashMap<Object, Object> previous) throws Exception {
 		Tensor tangentOperator;
 		Tensor secantOperator = this.getFilter().getSecantTensor(cpm, mat, cv);
-		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv)); // Acresci o par�metro cpm, antes era null!!!
+		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
 		Tensor damageGrad = new Tensor(this.getFilter().getInelasticPotential(cpm, mat, cv));
-		double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getElement(0, 0);  // Acresci o par�metro cpm, antes era null!!!
+		double hardSoft = this.getFilter().getHardeningSofteningPotential(cpm, mat, cv).getElement(0, 0);
 		Tensor delta = new Tensor(damageGrad.ijVECkl(loadingGrad));
 		Tensor deltaL = new Tensor(delta.scale(hardSoft));
 		tangentOperator = new Tensor(secantOperator.add2(deltaL));
@@ -117,16 +117,6 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 			ct.mul(aux, l);
 			cpm.modifyInternalVariableOperator(ct, matProps);
 			return ct;
-//		} else {
-//			if (this.getFilter() instanceof SLFMMLeukartRamm) {
-//				if ((Double) cv.get(SLFMMLeukartRamm.EQUIVALENT_STRAIN) < (Double) cv.get(SLFMMLeukartRamm.KAPPA)) {
-//					tangentOperator = new Tensor(secantOperator);
-//					r = cpm.reduceToMatrix(tangentOperator);
-//					return r;
-//				} else {
-//					return r;
-//				}
-//			}
 		}
 		return r;
 	}

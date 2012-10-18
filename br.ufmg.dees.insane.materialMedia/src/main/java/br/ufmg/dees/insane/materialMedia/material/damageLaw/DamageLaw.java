@@ -50,6 +50,33 @@ public abstract class DamageLaw implements Serializable {
 	
 	protected static final double ZERO = 0.000000001;
 	
+//	private double betha;
+//	private double alpha;
+//	/**
+//	 * @return the alpha
+//	 */
+//	public double getAlpha() {
+//		return alpha;
+//	}
+//	/**
+//	 * @param alpha the alpha to set
+//	 */
+//	public void setAlpha(double alpha) {
+//		this.alpha = alpha;
+//	}
+//	/**
+//	 * @return the betha
+//	 */
+//	public double getBetha() {
+//		return betha;
+//	}
+//	/**
+//	 * @param betha the betha to set
+//	 */
+//	public void setBetha(double betha) {
+//		this.betha = betha;
+//	}
+	
 	/**
 	 * Constructs a Concrete bilinear Material.
 	 */

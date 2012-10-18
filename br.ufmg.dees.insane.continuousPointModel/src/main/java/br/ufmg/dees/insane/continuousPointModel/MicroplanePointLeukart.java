@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
  * A class representing MicroplanePointModel.
  * @author Jamile Fuina, Anderson Renato Vobornik Wolenski
  * @since 15/04/2008
- * @version 16/10/2012, last modified October 2012
+ * @version 18/10/2012, last modified October 2012
  */
 public class MicroplanePointLeukart extends MicroplanePoint {
 
@@ -83,7 +83,7 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	/** 
 	 * Returns the deviatoric projection third order tensor.
 	 * 
-	 * Unit test not realized. VER!!!!!!!!!
+	 * The Unit Testing was performed in this method. (OK!!!!) Its method by Fuina! Its method is equal "getDevInternalVariableOperator". Excluir!
 	 * @param normal A vector representing the normal of one microplane.
 	 * @return The deviatoric projection third order tensor.
 	 */
@@ -93,17 +93,57 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 		n.setValue(1, normal.getElement(0));
 		n.setValue(2, normal.getElement(1));
 		n.setValue(3, normal.getElement(2));
-//		Tensor iDev = dev.deviatoricIdentity();
-//		dev = dev.iDOTimno(n, iDev);
-		Tensor iDev = new Tensor(4);
-		iDev.deviatoricIdentity();
+		Tensor iDev = dev.deviatoricIdentity();
 		dev = dev.iDOTimno(n, iDev);
 		return dev;
+	}
+	
+//	/**
+//	 * Returns the deviatoric projection third order tensor.
+//	 * 
+//	 * The Unit Testing was performed in this method. (OK!!!!)
+//	 * @param normal A vector representing the normal of one microplane.
+//	 * @return The deviatoric projection third order tensor.
+//	 */
+//	public Tensor getDevInternalVariableOperator2(IVector normal) {
+//		Tensor dev = new Tensor(3);
+//		Tensor n = new Tensor(1);
+//		n.setValue(1, normal.getElement(0));
+//		n.setValue(2, normal.getElement(1));
+//		n.setValue(3, normal.getElement(2));
+//		Tensor iDev = new Tensor(4);
+//		dev = n.iDOTijkl(iDev.deviatoricFourOrderTensor());
+//		return dev;
+//	}
+	
+	/** 
+	 * Returns product between two deviatoric projection tensors.
+	 * 
+	 * The Unit Testing was performed in this method. (Failure!!!!) See!!!
+	 * @param normal A vector representing the normal to microplane.
+	 * @return The fourth order deviatoric tensor.
+	 */
+	public Tensor getDeviatoricFourthOrderOperator(IVector normal) {
+		Tensor n = new Tensor(1);
+		n.setValue(1, normal.getElement(0));
+		n.setValue(2, normal.getElement(1));
+		n.setValue(3, normal.getElement(2));
+//		Tensor iDev = new Tensor(4);
+		Tensor devT = new Tensor(3);
+		Tensor iDev = devT.deviatoricIdentity();
+		devT = n.iDOTijkl(iDev);
+		Tensor dev = new Tensor(3);
+		iDev = dev.deviatoricIdentity();
+		dev = iDev.ijklDOTl(n);
+		Tensor productDev = new Tensor(4);
+		productDev = devT.pijDOTpkl(dev);
+		return productDev;
 	}
 	
 	/** 
 	 * Returns the deviatoric projection transpose third order tensor.
 	 * 
+	 * Unit test not realized. Its method by Fuina!
 	 * @param normal A vector representing the normal to microplane.
 	 * @return The deviatoric projection transpose third order tensor.
 	 */
@@ -121,90 +161,107 @@ public class MicroplanePointLeukart extends MicroplanePoint {
 	/** 
 	 * Returns the volumetric projection tensor.
 	 * 
+	 * The Unit Testing was performed in this method. (OK!!!!)
 	 * @return The volumetric projection tensor.
 	 */
 	public Tensor getVolInternalVariableOperator() {
 		Tensor v = new Tensor(2);
+		v.setZero();
 		v.setValue(1, 1, 1.0 / 3.0);
 		v.setValue(2, 2, 1.0 / 3.0);
 		v.setValue(3, 3, 1.0 / 3.0);
 		return v;
 	}
 	
-	/** {@inheritDoc} */ // Como chegar nesta reducao????????? // PlaneStressMicroplane (reducedDualInternalVariablesOperator)
-	@Override
-	public IMatrix reduceToMatrix(Tensor tensor) {
-		IMatrix r = new IMatrix(4, 4);
-		r.setElement(0, 0, tensor.getValue(1, 1));
-		r.setElement(0, 1, tensor.getValue(1, 2));
-		r.setElement(1, 0, tensor.getValue(2, 1));
-		r.setElement(1, 1, tensor.getValue(2, 2));		
-		r.setElement(0, 3, tensor.getValue(1, 3));
-		r.setElement(3, 0, tensor.getValue(3, 1));
-		r.setElement(3, 3, tensor.getValue(3, 3));
-		r.setElement(1, 3, tensor.getValue(2, 3));
-		r.setElement(3, 1, tensor.getValue(3, 2));
-		r.setElement(2, 2, tensor.getValue(4, 4));
-		return r;
-	}
-	
-	/** {@inheritDoc} */ // ???????????????
-	@Override
-	public IVector getActiveDualInternalVariablesVector(Tensor stressTensor) {
-		IVector stressVector = new IVector(4);
-		stressVector.setElement(0, (stressTensor.getValue(1, 1) + stressTensor.getValue(2, 2) + stressTensor.getValue(3, 3)));
-		stressVector.setElement(1, (stressTensor.getValue(1, 2) / 2.0 + stressTensor.getValue(2, 1) / 2.0));
-		stressVector.setElement(2, (stressTensor.getValue(1, 3) / 2.0 + stressTensor.getValue(3, 1) / 2.0));
-		stressVector.setElement(3, (stressTensor.getValue(2, 3) / 2.0 + stressTensor.getValue(3, 2) / 2.0));
-		return stressVector;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getActiveInternalVariablesTensor(IVector eMac) {
-		IMatrix tensor = new IMatrix(3, 3);
-		tensor.setElement(0, 0, eMac.getElement(0));
-		tensor.setElement(0, 1, eMac.getElement(2) / 2.0);
-		tensor.setElement(1, 1, eMac.getElement(1));
-		tensor.setElement(1, 0, eMac.getElement(2) / 2.0);
-		tensor.setElement(2, 2, eMac.getElement(3));
-		return tensor;
-	}
-	
 	/** 
 	 * Returns the product between two volumetric projection tensors.
 	 * 
-	 * Unit test realized.
+	 * The Unit Testing was performed in this method. (OK!!!!)
 	 * @return The fourth order volumetric tensor.
 	 */
 	public Tensor getVolFourthOrderInternalVariableOperator() {
 		Tensor productVol = new Tensor(4);
-		productVol.setValue(1, 1, 1, 1, 1.0 / 9.0);  productVol.setValue(2, 2, 1, 1, 1.0 / 9.0);   productVol.setValue(3, 3, 1, 1, 1.0 / 9.0);
-		productVol.setValue(1, 1, 2, 2, 1.0 / 9.0);  productVol.setValue(2, 2, 2, 2, 1.0 / 9.0);   productVol.setValue(3, 3, 2, 2, 1.0 / 9.0);
-		productVol.setValue(1, 1, 3, 3, 1.0 / 9.0);  productVol.setValue(2, 2, 3, 3, 1.0 / 9.0);   productVol.setValue(3, 3, 3, 3, 1.0 / 9.0);
+		productVol.setZero();
+		productVol.setValue(1, 1, 1, 1, 1.0 / 9.0);
+		productVol.setValue(1, 1, 2, 2, 1.0 / 9.0);
+		productVol.setValue(1, 1, 3, 3, 1.0 / 9.0);
+		productVol.setValue(2, 2, 1, 1, 1.0 / 9.0);
+		productVol.setValue(2, 2, 2, 2, 1.0 / 9.0);
+		productVol.setValue(2, 2, 3, 3, 1.0 / 9.0);
+		productVol.setValue(3, 3, 1, 1, 1.0 / 9.0);
+		productVol.setValue(3, 3, 2, 2, 1.0 / 9.0);
+		productVol.setValue(3, 3, 3, 3, 1.0 / 9.0);
 		return productVol;
 	}
 	
-	/** 
-	 * Returns product between two deviatoric projection tensors.
-	 * 
-	 * Unit test not realized. VER!!!!!!!!!
-	 * @param normal A vector representing the normal to microplane.
-	 * @return The fourth order deviatoric tensor.
-	 */
-	public Tensor getDeviatoricFourthOrderOperator(IVector normal) {
-		Tensor dev = new Tensor(3);
-		Tensor devT = new Tensor(3);
-		Tensor productDev = new Tensor(4);
-		Tensor n = new Tensor(1);
-		n.setValue(1, normal.getElement(0));
-		n.setValue(2, normal.getElement(1));
-		n.setValue(3, normal.getElement(2));
-		Tensor iDev = new Tensor(4);
-		iDev.deviatoricFourOrderTensor();
-		dev = iDev.ijklDOTl(n);
-		devT = n.iDOTijkl(iDev);
-		productDev = devT.pijDOTpkl(dev);
-		return productDev;
+	/** {@inheritDoc} */ // Como chegar nesta reducao?????????
+	@Override
+	public IMatrix reduceToMatrix(Tensor tensor) {
+		IMatrix s = new IMatrix(4, 4);
+		s.setElement(0, 0, tensor.getElement(0, 0));
+		s.setElement(0, 1, tensor.getElement(0, 1));
+		s.setElement(1, 0, tensor.getElement(1, 0));
+		s.setElement(1, 1, tensor.getElement(1, 1));		
+		s.setElement(0, 3, tensor.getElement(0, 2));
+		s.setElement(3, 0, tensor.getElement(2, 0));
+		s.setElement(3, 3, tensor.getElement(2, 2));
+		s.setElement(1, 3, tensor.getElement(1, 2));
+		s.setElement(3, 1, tensor.getElement(2, 1));
+		s.setElement(2, 2, tensor.getElement(3, 3));
+		
+		s.setElement(0, 2, tensor.getElement(0, 3));
+		s.setElement(1, 2, tensor.getElement(1, 3));
+		s.setElement(3, 2, tensor.getElement(2, 3));
+		s.setElement(2, 0, tensor.getElement(3, 0));
+		s.setElement(2, 1, tensor.getElement(3, 1));
+		s.setElement(2, 3, tensor.getElement(3, 2));
+		return s;
+//		IMatrix r = new IMatrix(4, 4);
+//		r.setElement(0, 0, tensor.getValue(1, 1));
+//		r.setElement(0, 1, tensor.getValue(1, 2));
+//		r.setElement(1, 0, tensor.getValue(2, 1));
+//		r.setElement(1, 1, tensor.getValue(2, 2));		
+//		r.setElement(0, 3, tensor.getValue(1, 3));
+//		r.setElement(3, 0, tensor.getValue(3, 1));
+//		r.setElement(3, 3, tensor.getValue(3, 3));
+//		r.setElement(1, 3, tensor.getValue(2, 3));
+//		r.setElement(3, 1, tensor.getValue(3, 2));
+//		r.setElement(2, 2, tensor.getValue(4, 4));
+//		return r;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getActiveDualInternalVariablesVector(Tensor stressTensor) { // Correspondente a "IVector getDualInternalVariablesVector" em PlaneStressMicroplane
+		IVector stressVector = new IVector(6);
+		stressVector.setElement(0, stressTensor.getValue(1, 1));
+		stressVector.setElement(1, stressTensor.getValue(2, 2));
+		stressVector.setElement(2, stressTensor.getValue(3, 3));
+		stressVector.setElement(3, stressTensor.getValue(1, 2));
+		return stressVector;		
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getActiveInternalVariablesTensor(IVector eMac) { // Correspondente a "IMatrix getInternalVariablesTensor" em PlaneStressMicroplane
+		IMatrix strain = new IMatrix(3, 3);
+		strain.setElement(0, 0, eMac.getElement(0));
+		strain.setElement(0, 1, eMac.getElement(2) / 2.0);
+		strain.setElement(1, 1, eMac.getElement(1));
+		strain.setElement(1, 0, eMac.getElement(2) / 2.0);
+		strain.setElement(2, 2, eMac.getElement(3));
+		return strain;
+	}
+	
+	/** {@inheritDoc} */ 
+	@Override
+	public IVector reducedVector(IVector a) { // Correspondente a "IVector reducedVector" em PlaneStressMicroplane
+		IVector vector = new IVector(4);
+		vector.setElement(0, a.getElement(0));
+		vector.setElement(1, a.getElement(1));
+		vector.setElement(2, a.getElement(3));
+		vector.setElement(3, a.getElement(2));
+		return vector;
+	}
+
 }
