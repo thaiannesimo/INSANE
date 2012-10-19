@@ -424,7 +424,7 @@ public class BemSolid extends BemAnalysisModel {
 	}
 
 	@Override
-	public IMatrix getDisplacementGradientLMatrix(IMatrix dl, IMatrix cN, IVector n) {
+	public IMatrix getLocalSystemRotationLMatrix(IMatrix dl, IMatrix cN, IVector n) {
 
 		double n1 = n.getElement(0);
 		double n2 = n.getElement(1);

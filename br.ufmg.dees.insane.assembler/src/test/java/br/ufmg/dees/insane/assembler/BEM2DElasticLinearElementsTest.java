@@ -226,10 +226,11 @@ public class BEM2DElasticLinearElementsTest extends TestCase {
 
 		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
 		problemDriver.setFormulation(BemProblemDriver.SELFREGULAR);
-		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE);
+		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE);
 		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
 		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
-		IVector eSRInternalDisplacementSolution = eAssembler.evaluateInternalDisplacements();
+		eAssembler.evaluateInternalDisplacements();
+		IVector eSRInternalDisplacementSolution = model.getInternalDisplacementSolutionFromNodesAsVector();
 
 		assertEquals("error", 1.0, -22.4093    / eSRBoundarySolution.getElement(14), 1e-3);
 		assertEquals("error", 1.0,  5.58836    / eSRBoundarySolution.getElement(15), 1e-3);
@@ -283,35 +284,29 @@ public class BEM2DElasticLinearElementsTest extends TestCase {
 			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
 			System.out.println("------------------");
 		}
-
+		
 		// ----------------------------------------------------------------------------------------------------------------
-		// Defining the initial fields
-
-		int iDIV = model.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
-
-		IVector vInitialField = new IVector(iDIV);
-		vInitialField.setElement(0, -400.0);
-		vInitialField.setElement(1, 190.0);
-		vInitialField.setElement(2, 230.0 / 2);
-
-		HashMap<String, IVector> initialFieldStress = new HashMap<String, IVector>();
-		initialFieldStress.put("Ni1", vInitialField);
+		// Applying a stress field.
 		
 		String stressField = BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD;
 		
-		for (int i = 0; i < model.getElementsList().size(); i++) {
-			BemElement be = (BemElement) model.getElementsList().get(i);
-			if (be.isInternal()) { be.setActive(true); }			
-		}
-
+		HashMap<String, DoublePointValues> initialFieldNodesMap = new HashMap<String, DoublePointValues>();
+		DoublePointValues stress1 = new DoublePointValues(); stress1.addPointValue(-400.0); stress1.addPointValue(190.0);  stress1.addPointValue(230.0 / 2.0);
+		
+		initialFieldNodesMap.put("Ni1", stress1);
+		
+		BEMTestsAuxiliaryClass.applyDomainField("C1", initialFieldNodesMap, model, stressField);
+		BEMTestsAuxiliaryClass.applyDomainField("C2", initialFieldNodesMap, model, stressField);
+		
 		// ----------------------------------------------------------------------------------------------------------------
 
 		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
 		problemDriver.setFormulation(BemProblemDriver.SELFREGULAR);
-		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE);
-		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase, initialFieldStress, stressField);
+		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE);
+		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
 		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
-		IVector eSRInternalDisplacementSolution = eAssembler.evaluateInternalDisplacements();
+		eAssembler.evaluateInternalDisplacements();
+		IVector eSRInternalDisplacementSolution = model.getInternalDisplacementSolutionFromNodesAsVector();
 
 		assertEquals("error", 1.0,  80.6368    / eSRBoundarySolution.getElement(14), 1e-3);
 		assertEquals("error", 1.0, -42.0639    / eSRBoundarySolution.getElement(15), 1e-3);
@@ -352,7 +347,6 @@ public class BEM2DElasticLinearElementsTest extends TestCase {
 		Object[] setE = new Object[7]; setE[0] = iAssembler; setE[1] = BemProblemDriver.DIRECTCPV; sets.add(setE);
 		Object[] setC = new Object[7]; setC[0] = eAssembler; setC[1] = BemProblemDriver.INDIRECTCPV; sets.add(setC);
 		Object[] setF = new Object[7]; setF[0] = iAssembler; setF[1] = BemProblemDriver.INDIRECTCPV; sets.add(setF);
-		BEMTestsAuxiliaryClass.setInitialField(sets, initialFieldStress, stressField);
 		BEMTestsAuxiliaryClass.setThreeBIEs(sets);
 		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-9, print);
 
@@ -366,42 +360,32 @@ public class BEM2DElasticLinearElementsTest extends TestCase {
 			System.out.println((Thread.currentThread().getStackTrace())[1].getMethodName());
 			System.out.println("------------------");
 		}
-
+		
 		// ----------------------------------------------------------------------------------------------------------------
-		// Defining the initial fields
-
-		int iDIV = model.getGlobalAnalysisModel().getNumberOfDualInternalVariables();
-
-		IVector vInitialField1 = new IVector(iDIV);		
-		vInitialField1.setElement(0, 0.0);
-		vInitialField1.setElement(1, 200.0);
-		vInitialField1.setElement(2, 0.0);
-
-		IVector vInitialField2 = new IVector(iDIV);
-		vInitialField2.setElement(0, 0.0);
-		vInitialField2.setElement(1, -200.0);
-		vInitialField2.setElement(2, 0.0);	
-
-		HashMap<String, IVector> initialFieldStress = new HashMap<String, IVector>();
-		initialFieldStress.put("N2", vInitialField1);
-		initialFieldStress.put("N7", vInitialField1);
-		initialFieldStress.put("Ni1", vInitialField2);
+		// Applying a stress field.
 		
 		String stressField = BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD;
 		
-		for (int i = 0; i < model.getElementsList().size(); i++) {
-			BemElement be = (BemElement) model.getElementsList().get(i);
-			if (be.isInternal()) { be.setActive(true); }			
-		}
-
+		HashMap<String, DoublePointValues> initialFieldNodesMap = new HashMap<String, DoublePointValues>();
+		DoublePointValues stress1 = new DoublePointValues(); stress1.addPointValue(0.0); stress1.addPointValue(200.0);  stress1.addPointValue(0.0);
+		DoublePointValues stress2 = new DoublePointValues(); stress2.addPointValue(0.0); stress2.addPointValue(-200.0);  stress2.addPointValue(0.0);
+		
+		initialFieldNodesMap.put("Ni1", stress2);
+		initialFieldNodesMap.put("N2", stress1);
+		initialFieldNodesMap.put("N7", stress1);
+		
+		BEMTestsAuxiliaryClass.applyDomainField("C1", initialFieldNodesMap, model, stressField);
+		BEMTestsAuxiliaryClass.applyDomainField("C2", initialFieldNodesMap, model, stressField);
+		
 		// ----------------------------------------------------------------------------------------------------------------
 
 		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
 		problemDriver.setFormulation(BemProblemDriver.SELFREGULAR);
-		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE);
-		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase, initialFieldStress, stressField);
+		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE);
+		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(eAssembler, problemDriver, loadCase);
 		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
-		IVector eSRInternalDisplacementSolution = eAssembler.evaluateInternalDisplacements();
+		eAssembler.evaluateInternalDisplacements();
+		IVector eSRInternalDisplacementSolution = model.getInternalDisplacementSolutionFromNodesAsVector();
 
 		assertEquals("error", 1.0, -56.1537    / eSRBoundarySolution.getElement(14), 1e-3);
 		assertEquals("error", 1.0,  18.9532    / eSRBoundarySolution.getElement(15), 1e-3);
@@ -441,7 +425,6 @@ public class BEM2DElasticLinearElementsTest extends TestCase {
 		sets.clear();	
 		Object[] setA = new Object[7]; setA[0] = eAssembler; setA[1] = BemProblemDriver.SELFREGULAR; sets.add(setA);
 		Object[] setD = new Object[7]; setD[0] = iAssembler; setD[1] = BemProblemDriver.SELFREGULAR; sets.add(setD);
-		BEMTestsAuxiliaryClass.setInitialField(sets, initialFieldStress, stressField);
 		BEMTestsAuxiliaryClass.setThreeBIEs(sets);
 		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-9, print);
 
@@ -450,7 +433,6 @@ public class BEM2DElasticLinearElementsTest extends TestCase {
 		sets.clear();
 		Object[] setB = new Object[7]; setB[0] = eAssembler; setB[1] = BemProblemDriver.DIRECTCPV; sets.add(setB);
 		Object[] setE = new Object[7]; setE[0] = iAssembler; setE[1] = BemProblemDriver.DIRECTCPV; sets.add(setE);
-		BEMTestsAuxiliaryClass.setInitialField(sets, initialFieldStress, stressField);
 		BEMTestsAuxiliaryClass.setThreeBIEs(sets);
 		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-9, print);
 		
@@ -459,7 +441,6 @@ public class BEM2DElasticLinearElementsTest extends TestCase {
 		sets.clear();
 		Object[] setC = new Object[7]; setC[0] = eAssembler; setC[1] = BemProblemDriver.INDIRECTCPV; sets.add(setC);
 		Object[] setF = new Object[7]; setF[0] = iAssembler; setF[1] = BemProblemDriver.INDIRECTCPV; sets.add(setF);
-		BEMTestsAuxiliaryClass.setInitialField(sets, initialFieldStress, stressField);
 		BEMTestsAuxiliaryClass.setThreeBIEs(sets);
 		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-9, print);
 
@@ -475,7 +456,6 @@ public class BEM2DElasticLinearElementsTest extends TestCase {
 		setA = new Object[7]; setA[0] = eAssembler; setA[1] = BemProblemDriver.SELFREGULAR; sets.add(setA);
 		setB = new Object[7]; setB[0] = eAssembler; setB[1] = BemProblemDriver.DIRECTCPV; sets.add(setB);
 		setC = new Object[7]; setC[0] = eAssembler; setC[1] = BemProblemDriver.INDIRECTCPV; sets.add(setC);
-		BEMTestsAuxiliaryClass.setInitialField(sets, initialFieldStress, stressField);
 		BEMTestsAuxiliaryClass.setThreeBIEs(sets);
 		BEMTestsAuxiliaryClass.compareSolutions(solutionsToCompare, sets, loadCase, 1e-6, print);
 

@@ -55,13 +55,13 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 /** A test of the equivalence of integrations.
  * @author Filipe Emanuel
  * @since September 2012 */
-public class BemIntegratons2DEquivalenceTest extends TestCase {
+public class Bem2DEquivalenceTest extends TestCase {
 
 	private BemModel model = new BemModel();
 	private BemProblemDriver problemDriver = new BemProblemDriver();
 	private AnalysisModel am = new BemPlaneStrain();
 
-	private boolean print = true;
+	private boolean print = false;
 
 	private IVector au1;
 	private IVector au2;
@@ -76,8 +76,8 @@ public class BemIntegratons2DEquivalenceTest extends TestCase {
 
 		problemDriver.setFundamentalSolution(fs);
 		problemDriver.setFormulation(BemProblemDriver.SELFREGULAR);
-		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE);
-		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE);
+		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE);
+		problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
 
 		ConstitutiveModel cm = new LinearElasticConstModel();
 
@@ -144,7 +144,7 @@ public class BemIntegratons2DEquivalenceTest extends TestCase {
 
 		// -------------------------------------------
 
-		BemNode n1 = new BemNode(new IPoint3d(4.0, -3.0)); n1.setLabel("N1"); model.add(n1);
+		BemNode n1 = new BemNode(new IPoint3d(4.0, -3.0)); n1.setLabel("N1"); n1.setInternal(true); model.add(n1);
 
 		BemNode nA = new BemNode(new IPoint3d(-2.0, 1.0)); nA.setLabel("NA"); model.add(nA);
 		BemNode nB = new BemNode(new IPoint3d(0.0, 2.0)); nB.setLabel("NB"); model.add(nB);
@@ -227,7 +227,7 @@ public class BemIntegratons2DEquivalenceTest extends TestCase {
 
 		// -------------------------------------------
 
-		BemNode n1 = new BemNode(new IPoint3d(1.0, -4.0)); n1.setLabel("N1"); model.add(n1);
+		BemNode n1 = new BemNode(new IPoint3d(1.0, -4.0)); n1.setLabel("N1"); n1.setInternal(true); model.add(n1);
 
 		BemNode nA = new BemNode(new IPoint3d(-2.0, 0.0)); nA.setLabel("NA"); model.add(nA);
 		BemNode nB = new BemNode(new IPoint3d(0.0, 2.0)); nB.setLabel("NB"); model.add(nB);
@@ -280,7 +280,7 @@ public class BemIntegratons2DEquivalenceTest extends TestCase {
 
 		// -------------------------------------------
 
-		BemNode n1 = new BemNode(new IPoint3d(10.0, -1.0)); n1.setLabel("N1"); model.add(n1);
+		BemNode n1 = new BemNode(new IPoint3d(10.0, -1.0)); n1.setLabel("N1"); n1.setInternal(true); model.add(n1);
 
 		BemNode nA = new BemNode(new IPoint3d(-2.0, -2.0)); nA.setLabel("NA"); model.add(nA);
 		BemNode nB = new BemNode(new IPoint3d(2.0, -2.0)); nB.setLabel("NB"); model.add(nB);

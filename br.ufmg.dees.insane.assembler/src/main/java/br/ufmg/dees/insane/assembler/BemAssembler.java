@@ -40,11 +40,13 @@ import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.IndirectCPVDiagonalTe
 import br.ufmg.dees.insane.assembler.bemDiagonalEvaluation.SelfRegularDiagonalTerms;
 import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.bemModel.BemModel;
+import br.ufmg.dees.insane.model.bemModel.element.BemElement;
+import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -68,10 +70,7 @@ public abstract class BemAssembler implements Assembler {
 
 	/** The number of ExpEqBoundaryElementNodesDoF. */
 	private int iSizeExpEqBoundaryElementNodesDoF;
-
-	/** The number of ExpEqDomainElementNodesDIV. */
-	private int iSizeExpEqDomainElementNodesDIV;
-
+	
 	/** The size of the vector Xu 
 	 * It is the same of the number of unknown degrees of freedom of the getModel(). */
 	private int sizeOfXu;
@@ -112,6 +111,7 @@ public abstract class BemAssembler implements Assembler {
 
 	/** {@inheritDoc} */
 	public void setSizeOfXp(int a) { this.sizeOfXp = a; }
+	
 
 
 	/** @return The matrix iSizeEqBoundaryDoF.*/
@@ -121,10 +121,8 @@ public abstract class BemAssembler implements Assembler {
 	public int getiSizeEqInternalDoF() { return iSizeEqInternalDoF; }
 
 	/** @return The matrix iSizeExpEqBoundaryElementNodesDoF.*/
-	public int getiSizeExpEqBoundaryElementNodesDoF() { return iSizeExpEqBoundaryElementNodesDoF; }
-
-	/** @return The matrix iSizeExpEqDomainElementNodesDIV.*/
-	public int getiSizeExpEqDomainElementNodesDIV() { return iSizeExpEqDomainElementNodesDIV; }
+	public int getiSizeExpEqElementNodes() { return iSizeExpEqBoundaryElementNodesDoF; }
+	
 
 
 	/** @param iSizeEqBoundaryDoF The number of equations.*/
@@ -134,12 +132,42 @@ public abstract class BemAssembler implements Assembler {
 	public void setiSizeEqInternalDoF(int iSizeEqInternalDoF) { this.iSizeEqInternalDoF = iSizeEqInternalDoF; }
 
 	/** @param iSizeExpEqBoundaryElementNodesDoF The number of equations.*/
-	public void setiSizeExpEqBoundaryElementNodesDoF(int iSizeExpEqBoundaryElementNodesDoF) { this.iSizeExpEqBoundaryElementNodesDoF = iSizeExpEqBoundaryElementNodesDoF; }
+	public void setiSizeExpEqElementNodesDoF(int iSizeExpEqBoundaryElementNodesDoF) { this.iSizeExpEqBoundaryElementNodesDoF = iSizeExpEqBoundaryElementNodesDoF; }
 
-	/** @param iSizeExpEqDomainElementNodesDIV The number of equations.*/
-	public void setiSizeExpEqDomainElementNodesDIV(int iSizeExpEqDomainElementNodesDIV) { this.iSizeExpEqDomainElementNodesDIV = iSizeExpEqDomainElementNodesDIV; }
+	
+	
+	/** {@inheritDoc}. */
+	public IMatrix getCpu() { return new IMatrix(getSizeOfXu(), getSizeOfXu()); }
 
+	/** {@inheritDoc}. */
+	public IMatrix getCpp() { return new IMatrix(getSizeOfXu(), getSizeOfXu()); }
 
+	/** {@inheritDoc}. */
+	public IVector getNp() { return new IVector(getSizeOfXu()); }
+
+	/** {@inheritDoc} */
+	public IVector getEp() { return new IVector(getSizeOfXu()); }
+
+	/** {@inheritDoc}. */
+	public IVector getEu() { return new IVector(getSizeOfXu()); }
+
+	/** {@inheritDoc}. */
+	public IVector getNu() { return new IVector(getSizeOfXu()); }
+
+	/** {@inheritDoc}. */
+	public IVector getXu() { return new IVector(getSizeOfXu()); }
+	
+	/** {@inheritDoc} */
+	public IVector getXp() { return new IVector(getSizeOfXu()); }
+
+	/** {@inheritDoc}. */
+	public IMatrix getCup() { return new IMatrix(getSizeOfXu(), getSizeOfXu()); }
+
+	/** {@inheritDoc}. */
+	public IMatrix getCuu() { return null; }
+
+	
+	
 	/** {@inheritDoc} */
 	public Model getModel() { return this.bemModel; }
 
@@ -223,6 +251,72 @@ public abstract class BemAssembler implements Assembler {
 		float seconds = (end - secondStartingTime) / 1000F;				
 		if (print) { System.out.print(" [" + Float.toString(seconds) + " seconds]\n"); }
 	}
+	
+	/** This method sets up the assembler y vector which holds all prescribed boundary and domain values.
+	 <p> Also sets up:
+	 <p> - the prescribed displacements values in the correspondent NODE'S map with the key "STATE VARIABLE".
+	 <p> - the prescribed boundary tractions and body forces values in the correspondent ELEMENTNODE'S map with the key "DUAL VARIABLE".
+	 <p> OBS. this procedure is done for the model unknowns values in the sister method setXu(), after the solving of the system.
+	 @return The IVector to be populated with the prescribed values. */
+	protected IVector getvY() {
+
+		IVector vY = new IVector(getiSizeExpEqElementNodes());
+
+		ListIterator<Element> elements = getModel().getElementsList().listIterator();
+		while (elements.hasNext()) {
+
+			BemElement element = (BemElement) elements.next();
+			
+			element.setElementPrescribedConditionsOnMapElementNodesMap();
+
+			if (element.isActive()) {
+				if (!element.isInternal()) {
+					
+					for (int i = 0; i < element.getIncidence().size(); i++) {
+						ElementNode elmnode = element.getIncidence().get(i);
+						BemNode node = (BemNode) elmnode.getNode();
+
+						for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+							
+							if (elmnode.getElementNodeValues(ElementNode.TRACTION_PRESCRIBED).getBooleanPointValue(j)) {
+								double dt = ((DoublePointValues) elmnode.getElementNodeValues().get(ElementNode.DUAL_VARIABLE)).getDoublePointValue(j);
+								int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
+								vY.setElement(tempRow - 1, dt);
+							}
+							
+							if (node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
+								double du = 0.0;
+								if (node.getNodeValues().containsKey(Node.PRE_STATE_VARIABLE)) {										
+									du = ((DoublePointValues) node.getNodeValues().get(Node.PRE_STATE_VARIABLE)).getDoublePointValue(j);									
+								}
+								node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, du);
+								
+								int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
+								vY.setElement(tempRow - 1, du);
+								
+							}
+						}
+					}
+
+				} else {
+
+					for (int i = 0; i < element.getIncidence().size(); i++) {
+						ElementNode elmnode = element.getIncidence().get(i);
+						ArrayList<Double> dpv = element.getElementNodeInternalElementField(elmnode);
+						if (dpv != null) {
+							for (int j = 0; j < dpv.size(); j++) {
+								int tempRow = elmnode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue(j);
+								vY.setElement(tempRow - 1, dpv.get(j));
+							}
+						}
+					}
+				}
+			}
+		}
+		
+		return vY;
+		
+	}
 
 	/** {@inheritDoc}. */
 	public int getSizeOfX() {
@@ -235,74 +329,16 @@ public abstract class BemAssembler implements Assembler {
 		// TODO Auto-generated method stub		
 	}
 
-	/** {@inheritDoc}. */
-	public IMatrix getCpu() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc}. */
-	public IMatrix getCpp() throws Exception {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc}. */
-	public IVector getNp() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc}. */
-	public IVector getNu() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc}. */
-	public IVector getEp() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc}. */
-	public IVector getEu() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc}. */
-	public IVector getXu() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IVector getXp() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
 	/** {@inheritDoc} */
 	public void setXp() {
 		// TODO Auto-generated method stub		
 	}
 
 	/** {@inheritDoc}. */
-	public IMatrix getCuu() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	/** {@inheritDoc}. */
 	public void setCuu(IMatrix mCuu) {
 		// TODO Auto-generated method stub
 	}
 
-	/** {@inheritDoc}. */
-	public IMatrix getCup() {
-		// TODO Auto-generated method stub
-		return null;
-	}
 	/** {@inheritDoc}. */
 	public void setCup(IMatrix mCup) {
 		// TODO Auto-generated method stub
@@ -747,23 +783,6 @@ public abstract class BemAssembler implements Assembler {
 				}
 				elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elLineList);
 			}
-
-			//Setting element area loads
-			HashMap<Element, ArrayList<ElementLoad>> eamap = this.getModel().getLoading(lcase.getLabel()).getElmAreaLoads();
-			Set<Element> elmAreaKeys = eamap.keySet();
-			Iterator<Element> elmAreaIter = elmAreaKeys.iterator();
-			while (elmAreaIter.hasNext()) {
-				Element elm = elmAreaIter.next();
-				ArrayList<ElementLoad> elList = eamap.get(elm);
-				ListIterator<ElementLoad> elIter = elList.listIterator();
-				ArrayList<ElementLoad> elAreaList = new ArrayList<ElementLoad>();
-				while (elIter.hasNext()) {
-					ElementAreaLoad el = new ElementAreaLoad(elIter.next());
-					el.scale(lcase.getValue(time));
-					elAreaList.add(el);
-				}
-				elm.getElementValues().put(Element.AREA_DUAL_VARIABLE, elAreaList);
-			}
 		}
 	}
 
@@ -795,24 +814,6 @@ public abstract class BemAssembler implements Assembler {
 			elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elLineList);
 		}
 
-		//Setting element area loads
-		HashMap<Element, ArrayList<ElementLoad>> eamap = this.getModel().getLoading(lcase.getLabel()).getElmAreaLoads();
-		Set<Element> elmAreaKeys = eamap.keySet();
-		Iterator<Element> elmAreaIter = elmAreaKeys.iterator();
-		while (elmAreaIter.hasNext()) {
-			Element elm = elmAreaIter.next();
-			ArrayList<ElementLoad> elList = eamap.get(elm);
-			ListIterator<ElementLoad> elIter = elList.listIterator();
-			ArrayList<ElementLoad> elAreaList = new ArrayList<ElementLoad>();
-			while (elIter.hasNext()) {
-				ElementAreaLoad el = new ElementAreaLoad(elIter.next());
-				//el.setShape(this.getAreaLoadFunction(el.getNumberOfLoads()));
-				el.scale(lcase.getValue(time));
-				elAreaList.add(el);
-			}
-			elm.getElementValues().put(Element.AREA_DUAL_VARIABLE, elAreaList);
-		}
-
 	}
 
 	/** {@inheritDoc} */
@@ -832,7 +833,6 @@ public abstract class BemAssembler implements Assembler {
 			Element elm = iteratorElm.next();
 			elm.getElementValues().remove(Element.POINT_DUAL_VARIABLE);
 			elm.getElementValues().remove(Element.LINE_DUAL_VARIABLE);
-			elm.getElementValues().remove(Element.AREA_DUAL_VARIABLE);
 		}
 	}
 

@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 /** A test of the integrations for ReissnerMindlin solutions.
  * @author Adimar Fernandes Maia.
  * @since September 2012. */
-public class BemIntegrationsReissnerMindlinTest extends TestCase {
+public class BemReissnerMindlinTest extends TestCase {
 
 	private BemModel model = new BemModel();
 
@@ -68,11 +68,11 @@ public class BemIntegrationsReissnerMindlinTest extends TestCase {
 		BemNode n8 = new BemNode(new IPoint3d(6.2, 10.1));  n8.setLabel("N5"); model.add(n8);
 		BemNode n9 = new BemNode(new IPoint3d(11.2, 17.1)); n9.setLabel("N6"); model.add(n9);
 
-		BemNode cp1 = new BemNode(new IPoint3d(6.35, 2.13)); cp1.setLabel("CP1"); model.add(cp1);
-		BemNode cp2 = new BemNode(new IPoint3d(13.1, 10.9)); cp2.setLabel("CP2"); model.add(cp2);
-		BemNode cp3 = new BemNode(new IPoint3d(1.1, 4.7));   cp3.setLabel("CP3"); model.add(cp3);
-		BemNode cp4 = new BemNode(new IPoint3d(21.5, 9.9));  cp4.setLabel("CP4"); model.add(cp4);
-		BemNode cp5 = new BemNode(new IPoint3d(11.2, 3.1));  cp5.setLabel("CP5"); model.add(cp5);
+		BemNode cp1 = new BemNode(new IPoint3d(6.35, 2.13)); cp1.setLabel("CP1"); cp1.setInternal(true); model.add(cp1);
+		BemNode cp2 = new BemNode(new IPoint3d(13.1, 10.9)); cp2.setLabel("CP2"); cp2.setInternal(true); model.add(cp2);
+		BemNode cp3 = new BemNode(new IPoint3d(1.1, 4.7));   cp3.setLabel("CP3"); cp3.setInternal(true); model.add(cp3);
+		BemNode cp4 = new BemNode(new IPoint3d(21.5, 9.9));  cp4.setLabel("CP4"); cp4.setInternal(true); model.add(cp4);
+		BemNode cp5 = new BemNode(new IPoint3d(11.2, 3.1));  cp5.setLabel("CP5"); cp5.setInternal(true); model.add(cp5);
 
 		AnalysisModel am = new BemPlateReissnerMindlin();
 
@@ -96,7 +96,7 @@ public class BemIntegrationsReissnerMindlinTest extends TestCase {
 
 		BemProblemDriver problemDriver = new BemProblemDriver();
 		problemDriver.setFundamentalSolution(fs);
-		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE);
+		problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			BemElement e =  ((BemElement) model.getElementsList().get(i));

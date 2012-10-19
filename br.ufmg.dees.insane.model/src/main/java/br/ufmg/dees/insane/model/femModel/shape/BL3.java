@@ -137,16 +137,4 @@ public class BL3 extends L3 implements Serializable  {
 		return new BL3();
 	}
 	
-	/** {@inheritDoc} */
-	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {
-
-			IMatrix tangentVectors = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
-			IVector vNormal = new IVector(2);
-			vNormal.setElement(0, tangentVectors.getElement(0, 1));
-			vNormal.setElement(1, -tangentVectors.getElement(0, 0));
-			vNormal.scale(1 / vNormal.norm());
-			return vNormal;		
-		
-	}
-	
 }

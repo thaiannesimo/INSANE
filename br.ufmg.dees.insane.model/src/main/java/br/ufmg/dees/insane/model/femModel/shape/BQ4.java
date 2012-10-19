@@ -28,9 +28,6 @@ package br.ufmg.dees.insane.model.femModel.shape;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-
 /** A class representing a shape function for the SEQ4 element.
  * @author Filipe Emanuel, Roque Pitangueira
  * @since August 2012 */
@@ -143,19 +140,6 @@ public class BQ4 extends Q4 implements SubElementable, Serializable  {
 		
 		return eBoundary;
 		
-	}	
-
-	/** {@inheritDoc} */
-	public IVector getNormal(IMatrix derivedShapeFunction, IMatrix cartesianNodalCoordsMatrix) {
-
-			IMatrix tangentVectors = derivedShapeFunction.mul2(cartesianNodalCoordsMatrix);
-			IVector vNormal = new IVector(3);
-			IVector tg1 = new IVector(3); tangentVectors.getRow(0, tg1);
-			IVector tg2 = new IVector(3); tangentVectors.getRow(1, tg2);
-			vNormal.cross(tg1, tg2);
-			vNormal.scale(1 / vNormal.norm());
-			return vNormal;
-
 	}
 
 }

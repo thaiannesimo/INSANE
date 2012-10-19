@@ -661,11 +661,11 @@ public class IMatrix implements Serializable, Cloneable {
 		return det;
 	}
 
+	
 	/**
-	 * Sets the value of this matrix to the result of multiplying itself with vector v1 (this = this
-	 * * v1).
-	 * @param v1 the vector
-	 * @return The result vector
+	 * Evaluates the multiplication of this matrix with an IVector, returning a new vector without changing the matrix or the vector used for calculation.
+	 * @param v1 the given vector.
+	 * @return The result in a new IVector (new IVector toReturn = this * v1).
 	 */
 	public final IVector mul(IVector v1) {
 		if (this.numCol != v1.getSize()) {

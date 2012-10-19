@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.bemModel.node;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -42,11 +43,11 @@ public class BemNode extends Node {
 
 	private static final long serialVersionUID = 1L;	
 	private Degeneration dgn;
-	
+
 	public static final String NON_LINEAR_FIELD_EQS = "NON_LINEAR_FIELD_EQS";
-	
+
 	// (* Key to identify if its a internal or boundary node. *)
-	
+
 	private boolean internal = false;	
 	private boolean active = true;
 
@@ -84,19 +85,19 @@ public class BemNode extends Node {
 	public boolean isInternal() {
 		return internal;
 	}
-	
+
 	/** Set this node internal status (true/false).
 	 *  @param internal The boolean value to be set. */	
 	public void setInternal(boolean internal) {
 		this.internal = internal;
 	}
-	
+
 	/** Get if this node is active-as-collocation-point or not.
 	 *  @return This node internal status (true/false). */
 	public boolean isActive() {
 		return active;
 	}
-	
+
 	/** Set this node active-as-collocation-point status (true/false).
 	 *  @param active The boolean value to be set. */	
 	public void setActive(boolean active) {
@@ -125,6 +126,53 @@ public class BemNode extends Node {
 		this.setNodeValues(Node.STATE_VARIABLE, stateVar);
 		this.setNodeValues(Node.EQUATIONS, equations);
 		this.setNodeValues(Node.DIVEQUATIONS, divequations);
+
+	}
+
+	@Override
+	public String toString() {
+		String s = "\n";
+		
+		s += this.getLabel();
+		
+		if (this.isActive()) { s += " >> Active"; } else { s += " >> Inactive"; }
+		if (this.isInternal()) { s += " >> Internal"; }
+		
+		s += "\nCoordinates:\t";
+		for (int i = 0; i < this.getCoords().length; i++) {
+			s += this.getCoords()[i] + "   ";
+		}
+		
+		if (!this.isInternal()) {
+			if (this.getNodeValues().containsKey(Node.RESTRAINTS)) {	
+				s += "\nRESTRAINTS: \t";
+				ArrayList<Boolean> bpv = this.getNodeValues(Node.RESTRAINTS).getBooleanPointValue();
+				for (int i = 0; i < bpv.size(); i++) {
+					s += bpv.get(i) + "   ";
+				}
+			}
+			if (this.getNodeValues().containsKey(Node.EQUATIONS)) {	
+				s += "\nEQUATIONS:  ";
+				ArrayList<Integer> ipv = this.getNodeValues(Node.EQUATIONS).getIntPointValue();
+				for (int i = 0; i < ipv.size(); i++) {
+					s += "\t" + ipv.get(i);
+				}
+			}
+		}		
+		
+		if (this.getNodeValues().containsKey(Node.DIVEQUATIONS)) {	
+			s += "\nDIVEQUATIONS:";
+			ArrayList<Integer> ipv = this.getNodeValues(Node.DIVEQUATIONS).getIntPointValue();
+			for (int i = 0; i < ipv.size(); i++) {
+				s += "\t" + ipv.get(i);
+			}
+		}
+
+		
+		
+		s += "\n";
+		
+		return s;
 
 	}
 

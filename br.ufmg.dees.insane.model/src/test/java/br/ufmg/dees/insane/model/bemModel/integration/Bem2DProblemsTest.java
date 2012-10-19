@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * (** All reference values based on a C++ BEM code. Error +/- 1e-5 **)
  * @author Filipe Emanuel
  * @since July 2012 */
-public class BemIntegratons2DProblemsTest extends TestCase {
+public class Bem2DProblemsTest extends TestCase {
 
 	private BemModel model = new BemModel();
 
@@ -67,15 +67,15 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		BemNode n1 = new BemNode(new IPoint3d(5.23, 0.98)); n1.setLabel("N1"); model.add(n1);
 		BemNode n2 = new BemNode(new IPoint3d(0.53, 1.79)); n2.setLabel("N2"); model.add(n2);
 		BemNode n3 = new BemNode(new IPoint3d(-0.88, -0.93)); n3.setLabel("N3"); model.add(n3);
-		BemNode n4 = new BemNode(new IPoint3d(4.79, 4.82)); n4.setLabel("N4"); model.add(n4);
-		BemNode n5 = new BemNode(new IPoint3d(0.99, 5.07)); n5.setLabel("N5"); model.add(n5);
-		BemNode n6 = new BemNode(new IPoint3d(3.13, 1.69)); n6.setLabel("N6"); model.add(n6);
-		BemNode n7 = new BemNode(new IPoint3d(5.19, 3.53)); n7.setLabel("N7"); model.add(n7);
-		BemNode n8 = new BemNode(new IPoint3d(3.07, 4.85)); n8.setLabel("N8"); model.add(n8);
-		BemNode n9 = new BemNode(new IPoint3d(0.41, 3.51)); n9.setLabel("N9"); model.add(n9);
+		BemNode n4 = new BemNode(new IPoint3d(4.79, 4.82)); n4.setLabel("N4"); n4.setInternal(true); model.add(n4);
+		BemNode n5 = new BemNode(new IPoint3d(0.99, 5.07)); n5.setLabel("N5"); n5.setInternal(true); model.add(n5);
+		BemNode n6 = new BemNode(new IPoint3d(3.13, 1.69)); n6.setLabel("N6"); n6.setInternal(true); model.add(n6);
+		BemNode n7 = new BemNode(new IPoint3d(5.19, 3.53)); n7.setLabel("N7"); n7.setInternal(true); model.add(n7);
+		BemNode n8 = new BemNode(new IPoint3d(3.07, 4.85)); n8.setLabel("N8"); n8.setInternal(true); model.add(n8);
+		BemNode n9 = new BemNode(new IPoint3d(0.41, 3.51)); n9.setLabel("N9"); n9.setInternal(true); model.add(n9);
 
-		BemNode cp1 = new BemNode(new IPoint3d(-15.0, 15.0)); cp1.setLabel("CP1"); model.add(cp1);
-		BemNode cp2 = new BemNode(new IPoint3d(-2.01, -1.02)); cp2.setLabel("CP2"); model.add(cp2);		
+		BemNode cp1 = new BemNode(new IPoint3d(-15.0, 15.0)); cp1.setLabel("CP1"); cp1.setInternal(true); model.add(cp1);
+		BemNode cp2 = new BemNode(new IPoint3d(-2.01, -1.02)); cp2.setLabel("CP2"); cp2.setInternal(true); model.add(cp2);		
 
 		AnalysisModel am = new BemPlaneStrain();
 
@@ -96,7 +96,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 
 		BemProblemDriver problemDriver = new BemProblemDriver();
 		problemDriver.setFundamentalSolution(fs);
-		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE);
+		problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			BemElement e =  ((BemElement) model.getElementsList().get(i));
@@ -2417,7 +2417,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		
 		//-------------------------------------------------------------------------		
 		
-		pd.setSecondBIE(BemProblemDriver.STRESS_BIE);
+		pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
 		
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.SECOND_BIE_CONTRIBUTION);
@@ -2433,7 +2433,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		
 		//-------------------------------------------------------------------------
 		
-		pd.setSecondBIE(BemProblemDriver.STRAIN_BIE);
+		pd.setSecondBIE(BemProblemDriver.INTERNAL_VARIABLE_BIE);
 
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.SECOND_BIE_CONTRIBUTION);
@@ -2482,7 +2482,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		
 		//-------------------------------------------------------------------------		
 		
-		pd.setSecondBIE(BemProblemDriver.STRESS_BIE);
+		pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
 		
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.SECOND_BIE_CONTRIBUTION);
@@ -2498,7 +2498,7 @@ public class BemIntegratons2DProblemsTest extends TestCase {
 		
 		//-------------------------------------------------------------------------
 		
-		pd.setSecondBIE(BemProblemDriver.STRAIN_BIE);
+		pd.setSecondBIE(BemProblemDriver.INTERNAL_VARIABLE_BIE);
 
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.SECOND_BIE_CONTRIBUTION);

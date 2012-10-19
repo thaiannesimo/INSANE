@@ -29,9 +29,6 @@ package br.ufmg.dees.insane.assembler;
 import java.util.HashMap;
 
 import junit.framework.TestCase;
-
-import org.junit.Ignore;
-
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BemSolid;
 import br.ufmg.dees.insane.fundamentalSolution.FundamentalSolution;
@@ -44,7 +41,7 @@ import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
-import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.FEMLoading;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -64,7 +61,6 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 /** A test of the class BemAssembler.
  * @author Filipe Emanuel
  * @since April 2012 */
-@Ignore
 public class BEM3DElasticLinearElementsTest extends TestCase {
 
 	private BemModel model = new BemModel();
@@ -168,7 +164,7 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 
 		// ------------------------------------	
 
-		ElementLoad elmLoadL1 = new ElementAreaLoad();
+		ElementLoad elmLoadL1 = new ElementLineLoad();
 		PointLoad ptLoadL11 = new PointLoad(); ptLoadL11.setLoad(dpvL1); elmLoadL1.add(ptLoadL11);
 		PointLoad ptLoadL12 = new PointLoad(); ptLoadL12.setLoad(dpvL1); elmLoadL1.add(ptLoadL12);
 		PointLoad ptLoadL13 = new PointLoad(); ptLoadL13.setLoad(dpvL1); elmLoadL1.add(ptLoadL13);
@@ -214,20 +210,20 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 
 		BemProblemDriver problemDriver = (BemProblemDriver) model.getProblemDriver();		
 		problemDriver.setFormulation(BemProblemDriver.SELFREGULAR);
-		problemDriver.setFirstBIE(BemProblemDriver.DISP_BIE);
-		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE);
+		problemDriver.setFirstBIE(BemProblemDriver.STATE_VARIABLE_BIE);
+		problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
 		
 		IVector eSRBoundarySolution = BEMTestsAuxiliaryClass.evaluateSolutionVector(assembler, problemDriver, loadCase);
 		model.setBoundarySolutionOnNodes(eSRBoundarySolution);
-		BEMTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eSRBoundarySolution, 1e-8, print);
+		BEMTestsAuxiliaryClass.compareTwoVectors(getBoundarySolutionReference(), eSRBoundarySolution, 1e-7, print);
 		
-		IVector eSRInternalDisplacementSolution = assembler.evaluateInternalDisplacements();
-		model.setInternalDisplacementSolutionOnNodes(eSRInternalDisplacementSolution);
-		BEMTestsAuxiliaryClass.compareTwoVectors(getInternalSolutionReference(), eSRInternalDisplacementSolution, 1e-8, print);
+		assembler.evaluateInternalDisplacements();
+		IVector eSRInternalDisplacementSolution = model.getInternalDisplacementSolutionFromNodesAsVector();
+		BEMTestsAuxiliaryClass.compareTwoVectors(getInternalSolutionReference(), eSRInternalDisplacementSolution, 1e-7, print);
 		
-		IVector eSRStressSolution = assembler.evaluateSecondBIE();
-		model.setSecondVariableSolutionOnNodes(eSRStressSolution, problemDriver.getSecondBIEVariableLabel());
-		BEMTestsAuxiliaryClass.compareTwoVectors(getStressSolutionReference(), eSRStressSolution, 1e-8, print);
+		assembler.evaluateSecondBIE();
+		IVector eSRStressSolution =  model.getSecondVariableSolutionFromNodesAsVector(problemDriver.getSecondBIEVariableLabel());
+		BEMTestsAuxiliaryClass.compareTwoVectors(getStressSolutionReference(), eSRStressSolution, 1e-7, print);
 
 	}
 	
@@ -236,30 +232,30 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 		
 		IVector v = new IVector(24);
 		
-		v.setElement(0, -66.703993448771);
-		v.setElement(1, -156.368005813038);
-		v.setElement(2, -34.2097652220439);
-		v.setElement(3, 66.7039934487696);
-		v.setElement(4, -156.368005813025);
-		v.setElement(5, -34.2097652220399);
-		v.setElement(6, -66.7039934487717);
-		v.setElement(7, 156.368005813039);
-		v.setElement(8, -34.2097652220437);
-		v.setElement(9, 66.7039934487693);
-		v.setElement(10, 156.368005813025);
-		v.setElement(11, -34.2097652220401);
-		v.setElement(12, 0.00153455337634723);
-		v.setElement(13, 0.0704231585079869);
-		v.setElement(14, 0.664641563954464);
-		v.setElement(15, -0.00153455337631141);
-		v.setElement(16, 0.0704231585079855);
-		v.setElement(17, 0.664641563954461);
-		v.setElement(18, 0.0015345533763558);
-		v.setElement(19, -0.070423158507988);
-		v.setElement(20, 0.664641563954461);
-		v.setElement(21, -0.00153455337630271);
-		v.setElement(22, -0.0704231585079846);
-		v.setElement(23, 0.664641563954465);
+		v.setElement(0, -66.7039459161529);
+		v.setElement(1, -156.367895128896);
+		v.setElement(2, -34.2097412739418);
+		v.setElement(3, 66.7039459161538);
+		v.setElement(4, -156.367895128899);
+		v.setElement(5, -34.2097412739423);
+		v.setElement(6, -66.7039459161535);
+		v.setElement(7, 156.367895128896);
+		v.setElement(8, -34.2097412739415);
+		v.setElement(9, 66.7039459161534);
+		v.setElement(10, 156.367895128898);
+		v.setElement(11, -34.2097412739425);
+		v.setElement(12, 0.00153455218302104);
+		v.setElement(13, 0.0704231054163365);
+		v.setElement(14, 0.66464109275045);
+		v.setElement(15, -0.00153455218303765);
+		v.setElement(16, 0.0704231054163382);
+		v.setElement(17, 0.664641092750447);
+		v.setElement(18, 0.00153455218302934);
+		v.setElement(19, -0.0704231054163374);
+		v.setElement(20, 0.664641092750447);
+		v.setElement(21, -0.00153455218302929);
+		v.setElement(22, -0.0704231054163368);
+		v.setElement(23, 0.66464109275045);
 		
 		return v;
 		
@@ -270,15 +266,15 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 		
 		IVector v = new IVector(9);
 		
-		v.setElement(0, -0.00568972161654591);
-		v.setElement(1, 0.0224625393111283);
-		v.setElement(2, 0.657166749228465);
-		v.setElement(3, -0.00845094662459046);
-		v.setElement(4, 0.0514251751890981);
-		v.setElement(5, 0.664814249129979);
-		v.setElement(6, -0.00859005172548035);
-		v.setElement(7, 0.0530038759497535);
-		v.setElement(8, 0.664905338266758);
+		v.setElement(0, -0.00568971731955418);
+		v.setElement(1, 0.022462522375105);
+		v.setElement(2, 0.657166283412557);
+		v.setElement(3, -0.00845094022692946);
+		v.setElement(4, 0.0514251364152658);
+		v.setElement(5, 0.664813777826925);
+		v.setElement(6, -0.00859004522221541);
+		v.setElement(7, 0.0530038359857324);
+		v.setElement(8, 0.664904866901608);
 		
 		return v;
 		
@@ -289,72 +285,72 @@ public class BEM3DElasticLinearElementsTest extends TestCase {
 		
 		IVector v = new IVector(66);
 		
-		v.setElement(0, 44.5682331352788);
-		v.setElement(1, 48.4601629052634);
-		v.setElement(2, 29.6425433906765);
-		v.setElement(3, 18.4940657205805);
-		v.setElement(4, 7.07809315585833);
-		v.setElement(5, 26.2763957255692);
-		v.setElement(6, 44.5682331352768);
-		v.setElement(7, 48.4601629052599);
-		v.setElement(8, 29.6425433906735);
-		v.setElement(9, -18.4940657205791);
-		v.setElement(10, -7.07809315585806);
-		v.setElement(11, 26.2763957255678);
-		v.setElement(12, -44.568233135279);
-		v.setElement(13, -48.4601629052636);
-		v.setElement(14, -29.6425433906765);
-		v.setElement(15, 18.4940657205809);
-		v.setElement(16, -7.07809315585843);
-		v.setElement(17, 26.2763957255688);
-		v.setElement(18, -44.5682331352767);
-		v.setElement(19, -48.4601629052598);
-		v.setElement(20, -29.6425433906735);
-		v.setElement(21, -18.4940657205787);
-		v.setElement(22, 7.07809315585799);
-		v.setElement(23, 26.2763957255681);
-		v.setElement(24, -2.41989980110556);
-		v.setElement(25, 8.88730723671064);
-		v.setElement(26, 0.717958700397693);
-		v.setElement(27, 0.48120216421464);
-		v.setElement(28, -0.644863761353856);
-		v.setElement(29, 0.804643297640893);
-		v.setElement(30, -2.41989980110619);
-		v.setElement(31, 8.88730723670847);
-		v.setElement(32, 0.717958700394161);
-		v.setElement(33, -0.48120216421535);
-		v.setElement(34, 0.644863761354215);
-		v.setElement(35, 0.804643297633262);
-		v.setElement(36, 2.41989980110606);
-		v.setElement(37, -8.88730723670887);
-		v.setElement(38, -0.717958700394129);
-		v.setElement(39, 0.481202164214344);
-		v.setElement(40, 0.644863761354713);
-		v.setElement(41, 0.804643297631443);
-		v.setElement(42, 2.41989980110571);
-		v.setElement(43, -8.88730723671061);
-		v.setElement(44, -0.717958700397148);
-		v.setElement(45, -0.481202164214734);
-		v.setElement(46, -0.644863761353358);
-		v.setElement(47, 0.804643297635429);
-		v.setElement(48, 0.903637950994665);
-		v.setElement(49, 3.38715434058652);
-		v.setElement(50, 1.58293343370108);
-		v.setElement(51, -2.97185032751679);
-		v.setElement(52, 0.547412911609923);
-		v.setElement(53, 1.30085781623738);
-		v.setElement(54, -1.71323774186287);
-		v.setElement(55, 7.39583432574554);
-		v.setElement(56, 0.591620225481486);
-		v.setElement(57, -2.60574285152134);
-		v.setElement(58, 0.911141175977106);
-		v.setElement(59, 0.785154302836232);
-		v.setElement(60, -1.96361724284497);
-		v.setElement(61, 7.64591607915977);
-		v.setElement(62, 0.841772580915497);
-		v.setElement(63, -2.57785887102646);
-		v.setElement(64, 0.920770336200191);
-		v.setElement(65, 0.742946904988272);
+		v.setElement(0, 44.5682013932682);
+		v.setElement(1, 48.4601284633458);
+		v.setElement(2, 29.642522160326);
+		v.setElement(3, 18.4940525857695);
+		v.setElement(4, 7.07808812616588);
+		v.setElement(5, 26.2763772392329);
+		v.setElement(6, 44.5682013932687);
+		v.setElement(7, 48.4601284633466);
+		v.setElement(8, 29.6425221603265);
+		v.setElement(9, -18.4940525857702);
+		v.setElement(10, -7.07808812616602);
+		v.setElement(11, 26.2763772392328);
+		v.setElement(12, -44.5682013932684);
+		v.setElement(13, -48.4601284633459);
+		v.setElement(14, -29.642522160326);
+		v.setElement(15, 18.4940525857699);
+		v.setElement(16, -7.07808812616596);
+		v.setElement(17, 26.2763772392325);
+		v.setElement(18, -44.5682013932686);
+		v.setElement(19, -48.4601284633463);
+		v.setElement(20, -29.6425221603265);
+		v.setElement(21, -18.4940525857698);
+		v.setElement(22, 7.07808812616593);
+		v.setElement(23, 26.2763772392331);
+		v.setElement(24, -2.41989793013686);
+		v.setElement(25, 8.88730133069186);
+		v.setElement(26, 0.717957630563125);
+		v.setElement(27, 0.481201728337131);
+		v.setElement(28, -0.644863358908859);
+		v.setElement(29, 0.804645214889816);
+		v.setElement(30, -2.41989793013644);
+		v.setElement(31, 8.88730133069043);
+		v.setElement(32, 0.717957630559459);
+		v.setElement(33, -0.481201728337632);
+		v.setElement(34, 0.644863358909849);
+		v.setElement(35, 0.804645214885809);
+		v.setElement(36, 2.41989793013725);
+		v.setElement(37, -8.887301330689);
+		v.setElement(38, -0.717957630559816);
+		v.setElement(39, 0.481201728336782);
+		v.setElement(40, 0.644863358909928);
+		v.setElement(41, 0.804645214878547);
+		v.setElement(42, 2.41989793013676);
+		v.setElement(43, -8.88730133069202);
+		v.setElement(44, -0.717957630562691);
+		v.setElement(45, -0.48120172833707);
+		v.setElement(46, -0.644863358909007);
+		v.setElement(47, 0.804645214884359);
+		v.setElement(48, 0.903637062880042);
+		v.setElement(49, 3.38715181015351);
+		v.setElement(50, 1.58293200211074);
+		v.setElement(51, -2.97184814458797);
+		v.setElement(52, 0.547412651257507);
+		v.setElement(53, 1.3008596594275);
+		v.setElement(54, -1.71323660358028);
+		v.setElement(55, 7.39582878467746);
+		v.setElement(56, 0.591619580253694);
+		v.setElement(57, -2.6057409748481);
+		v.setElement(58, 0.911140646677102);
+		v.setElement(59, 0.785156504128522);
+		v.setElement(60, -1.9636159123502);
+		v.setElement(61, 7.64591034892977);
+		v.setElement(62, 0.841771750559189);
+		v.setElement(63, -2.57785701538244);
+		v.setElement(64, 0.920769799589668);
+		v.setElement(65, 0.742949136222037);
 		
 		return v;
 		

@@ -94,13 +94,27 @@ public class IVector implements Serializable, Cloneable {
 		return vector;
 	}
 
+	/**
+	 * This method returns an IVector which is part of this IVector. This method does not change the original IVector.
+	 * @param iRow An integer which marks the initial row. (Starts from 0).
+	 * @param size An integer which informs the size of the output Vector which is the number of rows to copy.
+	 * @return A new IVector(size).
+	 */
+	public IVector getVector(int iRow, int size) {
+		IVector toReturn = new IVector(size);
+		for (int i = 0; i < size; i++) {
+			toReturn.setElement(i, this.getElement(iRow + i));
+		}
+		return toReturn;
+	}
+
 	/** This method sets the Vector.
 	 * @param vector the vector to set
 	 */
 	public void setVector(double[] vector) {
 		this.vector = vector;
 	}
-	
+
 	/** This method returns the maximum value of the vector.
 	 * @return the maximum value
 	 */
@@ -113,7 +127,7 @@ public class IVector implements Serializable, Cloneable {
 		}		
 		return max;
 	}
-	
+
 	/**
 	 * Sets the value of this vector to sum of itself and the specified vector.
 	 * @param vector the second vector
@@ -128,7 +142,7 @@ public class IVector implements Serializable, Cloneable {
 			this.vector[i] = this.vector[i] + vector.getElement(i);
 		}
 	}
-	
+
 	/**
 	 * @param vector vector.
 	 * @return result vector.
@@ -167,9 +181,9 @@ public class IVector implements Serializable, Cloneable {
 		}
 	}
 
-	
-	
-	
+
+
+
 	/**
 	 * Sets the value of this vector to sum of itself and the specified vector.
 	 * @param vector the second vector
@@ -181,7 +195,7 @@ public class IVector implements Serializable, Cloneable {
 			this.vector[i] = this.vector[i] + vector.getElement(i);
 		}
 	}	
-	
+
 	/**
 	 * Adds to this vector at the specified row the given vector.
 	 * @param v the vector to be added.
@@ -194,7 +208,7 @@ public class IVector implements Serializable, Cloneable {
 			a++;
 		}
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public Object clone() {
@@ -264,8 +278,8 @@ public class IVector implements Serializable, Cloneable {
 	public int getSize() {
 		return this.size;
 	}
-	
-	
+
+
 	/**
 	 * LU Decomposition Back Solve; this method takes the LU matrix and the permutation vector produced by the IMatrix method LUD and solves the
 	 * equation (LU)*x = b by placing the solution vector x into this vector. This vector should be the same length or longer than b.
@@ -309,8 +323,8 @@ public class IVector implements Serializable, Cloneable {
 		}
 	}
 
-	
-	
+
+
 	/**
 	 * Cholesky Decomposition Back Solve;
 	 * This method takes the L matrix produced by the IMatrix method CholeskyD
@@ -345,7 +359,7 @@ public class IVector implements Serializable, Cloneable {
 		// Solving the system L.transpose()*x=y
 		IMatrix ll = (IMatrix) l.clone();
 		ll.transpose2();
-		
+
 		this.setElement(n, y.getElement(n) / ll.getElement(n, n));
 		for (int i = n - 1; i >= 0; i--) {
 			double sum = 0;
@@ -402,7 +416,7 @@ public class IVector implements Serializable, Cloneable {
 			this.vector[i] = sum;
 		}
 	}
-	
+
 	/**
 	 * Multiplies the transpose of vector v1 (ie, v1 becomes a row vector with respect to the multiplication) times matrix m1 and places the result into this vector (this = transpose(v1)*m1).
 	 * !!! See the differences from .mul(IVector v1, IMatrix m1) !!!
@@ -511,7 +525,7 @@ public class IVector implements Serializable, Cloneable {
 			this.vector[i] = this.vector[i] * s;
 		}
 	}
-	
+
 	/**
 	 * Scales this vector by the scale factor s.
 	 * @param s the scalar value
@@ -582,7 +596,7 @@ public class IVector implements Serializable, Cloneable {
 			this.setElement(i, v.getElement(i) * v1.getElement(i));
 		}
 	}
-	
+
 	/**
 	 * Evaluates the cross product of two given vectors and store in the current vector.
 	 * ONLY	FOR VECTORS WITH 3 ELEMENTS. 
@@ -598,9 +612,9 @@ public class IVector implements Serializable, Cloneable {
 		this.setElement(0,  v1.getElement(1) * v2.getElement(2) - v1.getElement(2) * v2.getElement(1));
 		this.setElement(1, -v1.getElement(0) * v2.getElement(2) + v1.getElement(2) * v2.getElement(0));
 		this.setElement(2,  v1.getElement(0) * v2.getElement(1) - v1.getElement(1) * v2.getElement(0));
-		
+
 	}
-	
+
 	/**
 	 * Evaluates the cross product of two vectors and returns a new vector without changing the vectors used for calculation.
 	 * Attention: ONLY FOR VECTORS WITH 3 ELEMENTS. 
@@ -611,17 +625,17 @@ public class IVector implements Serializable, Cloneable {
 
 		assert (this.getSize() == 3);
 		assert (v2.getSize() == 3);
-		
+
 		IVector toReturn = new IVector(3);
 
 		toReturn.setElement(0,  this.getElement(1) * v2.getElement(2) - this.getElement(2) * v2.getElement(1));
 		toReturn.setElement(1, -this.getElement(0) * v2.getElement(2) + this.getElement(2) * v2.getElement(0));
 		toReturn.setElement(2,  this.getElement(0) * v2.getElement(1) - this.getElement(1) * v2.getElement(0));
-		
+
 		return toReturn;
-		
+
 	}
-	
+
 	/**
 	 * This method evaluates the dyadic product of two vectors and returns a new matrix without changing the vectors used for calculation.
 	 * @param v2 the second given vector.
@@ -630,20 +644,20 @@ public class IVector implements Serializable, Cloneable {
 	public IMatrix dyadic(IVector v2) {
 
 		assert (this.getSize() == v2.getSize());
-		
+
 		IMatrix toReturn = new IMatrix(this.getSize(), this.getSize());
-		
-		
+
+
 		for (int i = 0; i < this.getSize(); i++) {
 			for (int j = 0; j < this.getSize(); j++) {
 				toReturn.setElement(i, j, this.getElement(i) * v2.getElement(j));
 			}			
 		}
-		
+
 		return toReturn;
-		
+
 	}
-	
+
 	/**
 	 * This method divides the terms of the current vector by terms of the diagonal of the matrix given as parameter,
 	 * term by term.
@@ -652,10 +666,10 @@ public class IVector implements Serializable, Cloneable {
 	 */
 	public void divideBy(IMatrix m) {
 		for (int i = 0; i < this.getSize(); i++) {
-				if (m.getMatrix()[i][i] != 0) {
-					this.getVector()[i] = this.getVector()[i]	/ m.getMatrix()[i][i];
-				} else {
-					this.getVector()[i] = 0;
+			if (m.getMatrix()[i][i] != 0) {
+				this.getVector()[i] = this.getVector()[i]	/ m.getMatrix()[i][i];
+			} else {
+				this.getVector()[i] = 0;
 			}
 		}
 	}
@@ -715,7 +729,7 @@ public class IVector implements Serializable, Cloneable {
 	public final void setElement(int index, double value) {
 		this.vector[index] = value;
 	}
-	
+
 	/**
 	 * Adds the value at the specified index of this vector.
 	 * @param index the index if the element to modify (zero indexed)
@@ -734,7 +748,7 @@ public class IVector implements Serializable, Cloneable {
 			this.vector[i] = value;
 		}
 	}
-	
+
 	/**
 	 * Changes the size of this vector dynamically.<br>
 	 * If the size is increased no data values will be lost.<br>
@@ -771,26 +785,26 @@ public class IVector implements Serializable, Cloneable {
 			this.vector[i] = this.vector[i] - vector.getElement(i);
 		}
 	}
-	
+
 	/**
 	 * Evaluates the difference of two vectors and returns a new vector without changing the vectors used for calculation.
 	 * @param v2 the second given vector.
 	 * @return The difference in a new vector (new toReturn = this - v2).
 	 */
 	public final IVector sub2(IVector v2) {	
-		
+
 		if (this.size != v2.getSize()) {
 			throw (new MismatchedSizeException());
 		}
-		
+
 		IVector toReturn = new IVector(this.getSize());
 
 		for (int i = 0; i < this.size; i++) {
 			toReturn.setElement(i, this.vector[i] - v2.getElement(i));
 		}
-		
+
 		return toReturn;
-		
+
 	}
 
 	/**
@@ -886,7 +900,7 @@ public class IVector implements Serializable, Cloneable {
 				 * Places the vector values into this column matrix.
 				 * @return The column matrix containing the vector (but not modified)
 				 */
-				
+
 				this.setSize(this.getSize() + rows);
 			}
 		}
@@ -912,7 +926,7 @@ public class IVector implements Serializable, Cloneable {
 
 		return aux;
 	}
-	
+
 	/**
 	 * This method verifies if the terms of the vector are smaller than the given precision.
 	 * @param precision The precision needed
@@ -930,7 +944,7 @@ public class IVector implements Serializable, Cloneable {
 		}
 		return bool;
 	}
-	
+
 	/**
 	 * This method verifies if the terms of the vector are smaller than the given precision in
 	 * relation with the given vector.
@@ -1020,7 +1034,7 @@ public class IVector implements Serializable, Cloneable {
 		for (int i = 0; i < this.getSize(); i++) {
 			fVector.setElement(i, this.getElement(i));
 		}
-		
+
 		for (int i = 0; i < v.getSize(); i++) {
 			fVector.setElement(initialSize + i, v.getElement(i));
 		}
@@ -1043,7 +1057,7 @@ public class IVector implements Serializable, Cloneable {
 			System.out.print(text);
 			for (int i = 0; i < this.getSize(); i++) {
 				System.out.format("  %12.9f  ", this.getElement(i));
-//				System.out.print(this.getElement(i) + ", ");
+				//				System.out.print(this.getElement(i) + ", ");
 			}
 			System.out.println();
 		}

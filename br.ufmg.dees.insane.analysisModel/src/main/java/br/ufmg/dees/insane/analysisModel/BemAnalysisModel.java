@@ -233,7 +233,7 @@ public abstract class BemAnalysisModel extends AnalysisModel {
 	 * @param cN A matrix containing the nodal coordinates in Cartesian system.
 	 * @param n A IVector with the outward normal components.
 	 * @return The L matrix. */
-	public IMatrix getDisplacementGradientLMatrix(IMatrix dl, IMatrix cN, IVector n) {
+	public IMatrix getLocalSystemRotationLMatrix(IMatrix dl, IMatrix cN, IVector n) {
 		throw new UnsupportedOperationException("Operation not supported");
 	}
 	

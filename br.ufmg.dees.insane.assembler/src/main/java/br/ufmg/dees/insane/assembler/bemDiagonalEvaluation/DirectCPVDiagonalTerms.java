@@ -34,6 +34,7 @@ import br.ufmg.dees.insane.fundamentalSolution.Kelvin2D;
 import br.ufmg.dees.insane.fundamentalSolution.Kelvin3D;
 import br.ufmg.dees.insane.fundamentalSolution.Potential2D;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
@@ -48,10 +49,17 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class DirectCPVDiagonalTerms extends DiagonalTerms {
 
 	@Override
-	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
+	public void contributionForBoundaryDiagonalTerms(BemModel model, IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {
 		if (bemElement.containNode(ccp)) {
 			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForDirectCPV(bemElement, ccp, coefficients);
 		}		
+	}
+	
+	@Override
+	public void contributionForDiagonalTermsImplicit(BemModel model, IMatrix mAdisp, IMatrix mBdisp, IMatrix mAidisp, IMatrix mBidisp,
+			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
+			ArrayList<BemElement> nbnElements) {
+		contributionForBoundaryDiagonalTerms(model, mAdisp, mBdisp, ccp, bemElement, coefficients, nbnElements);
 	}
 
 	@Override
@@ -68,13 +76,17 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 				double coefficient = mCij.getElement(k, j);
 
 				if (ccp.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
-					// The following code needs checking and/or testing. Will be tested for problems with prescribed boundary state variable different from zero.
+					
 					coefficient = coefficient / nbnElements.size();
+					
 					for (int t = 0; t < nbnElements.size(); t++) {
+						
 						int iNodeLocId = nbnElements.get(t).whichNode(ccp);
-						ElementNode equivalentcen = nbnElements.get(t).getIncidence().get(iNodeLocId);
-						ArrayList<Integer> equivalentcenExpEquations = equivalentcen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
-						mCup.addElement(ccpEquations.get(k) - 1, equivalentcenExpEquations.get(j) - 1, coefficient);
+						ElementNode cen = nbnElements.get(t).getIncidence().get(iNodeLocId);
+						ArrayList<Integer> cenExpEquations = cen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();						
+						
+						mCup.addElement(ccpEquations.get(k) - 1, cenExpEquations.get(j) - 1, coefficient);
+						
 					}
 
 				} else {
@@ -90,7 +102,9 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 	}
 
 	@Override
-	public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp, BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
+	public void contributionForInternalDisplacements(BemModel model, IVector vInternalDisplacements, BemNode ccp,
+			BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients,
+			ArrayList<BemElement> nbnElements) {
 		if (bemElement.containNode(ccp)) {
 			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForDirectCPV(bemElement, ccp, coefficients);
 		}
@@ -155,7 +169,7 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 
 			} else {
 
-				this.boundaryElementsCounterClockwiseOrdering2D(ccp, nbnElements);
+				boundaryElementsCounterClockwiseOrdering2D(ccp, nbnElements);
 
 				IVector vNormal1 = nbnElements.get(0).getNodeNormal(ccp);
 				IVector vNormal2 = nbnElements.get(1).getNodeNormal(ccp);
@@ -254,7 +268,7 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 	/** Reorganizes the boundary elements which share the collocation point in an counterclockwise sense. Attention: 2D boundary elements.
 	 * @param ccp temp
 	 * @param nbnElements temp. */	
-	private void boundaryElementsCounterClockwiseOrdering2D(BemNode ccp, ArrayList<BemElement> nbnElements) {
+	public void boundaryElementsCounterClockwiseOrdering2D(BemNode ccp, ArrayList<BemElement> nbnElements) {
 
 		if (nbnElements.size() == 2) {
 			int[] localNumbers = new int[nbnElements.size()];
@@ -268,7 +282,9 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 				nbnElements.set(0, dummy.get(0));
 				nbnElements.set(1, dummy.get(1));				
 			}
-		} else { throw new UnsupportedOperationException("Operation not supported"); }
+		} else {
+			throw new UnsupportedOperationException("Operation not supported");
+			}
 
 	}
 
@@ -358,7 +374,7 @@ public class DirectCPVDiagonalTerms extends DiagonalTerms {
 			IMatrix cartesianNodalCoordsMatrix = be.getCartesianNodalCoordsMatrix();
 			IMatrix derivedShapeFunction = be.getShape().getDerivedShapeFunction(nodeNaturalCoords, cartesianNodalCoordsMatrix);
 
-			IVector nodalNormalVector = be.getShape().getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+			IVector nodalNormalVector = be.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			vNormal.add(nodalNormalVector);
 
 

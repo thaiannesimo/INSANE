@@ -49,28 +49,37 @@ public class BemProblemDriver extends ProblemDriver {
 	/** */
 	private static final long serialVersionUID = 1L;
 
-	public static final String DISP_BIE = "DISP_BIE";
-
-	public static final String STRESS_BIE = "STRESS_BIE";
-
-	public static final String STRAIN_BIE = "STRAIN_BIE";
-
-	public static final String DIRECTCPV = "DirectCPV";
-	public static final String INDIRECTCPV = "IndirectCPV";
-	public static final String SELFREGULAR = "SelfRegular";
+	public static final String DIRECTCPV = "DCPV";
+	public static final String INDIRECTCPV = "ICPV";
+	public static final String SELFREGULAR = "SR";
 
 	private String formulation;
 
-	private String firstBIEKey;
-	private String secondBIEKey;
+	//---------------------------------------------------------
 
+	public static final String STATE_VARIABLE_BIE = "SBIE";
+
+	public static final String DUAL_INTERNAL_VARIABLE_BIE = "DIVBIE";
+	public static final String INTERNAL_VARIABLE_BIE = "IVBIE";
+
+	public static final String DUAL_INTERNAL_VARIABLE_BOUNDARY_RECOVERY = "DIVBR";	
+	public static final String INTERNAL_VARIABLE_BOUNDARY_RECOVERY = "IVBR";
+
+	public static final String NONE = "NONE";
+
+	private String firstBIEKey;	
 	private int dispBieFirstFundSol;
 	private int dispBieSecondFundSol;
 
+	private String secondBIEKey;	
 	private int secondBieFirstFundSol;
 	private int secondBieSecondFundSol;
 
+	//---------------------------------------------------------
+
 	private String secondBIEVariableLabel;
+
+	private String initialFieldLabel;
 
 	private FundamentalSolution fundamentalSolution;
 	private BemIntegrationCriteria integrationCriteria;
@@ -85,7 +94,7 @@ public class BemProblemDriver extends ProblemDriver {
 
 		firstBIEKey = firstBIE;		
 
-		if (firstBIE.equals(BemProblemDriver.DISP_BIE)) {
+		if (firstBIE.equals(BemProblemDriver.STATE_VARIABLE_BIE)) {
 
 			this.setDispBieFirstFundSol(FundamentalSolution.U);
 			this.setDispBieSecondFundSol(FundamentalSolution.T);
@@ -93,31 +102,40 @@ public class BemProblemDriver extends ProblemDriver {
 		}
 
 	}
-	
+
 	/** @return The problemdriver's firstBIEChoice*/
 	public String getFirstBieChoice() { return firstBIEKey; }
 
 	/** @param secondBIE An String which defines the second BIE to be used. */
-	public void setSecondBIE(String secondBIE) { secondBIEKey = secondBIE;
+	public void setSecondBIE(String secondBIE) {
 
-		if (secondBIE.equals(BemProblemDriver.STRESS_BIE)) {
+		secondBIEKey = secondBIE;
 
+		if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) {
 			this.setSecondBieFirstFundSol(FundamentalSolution.D);
 			this.setSecondBieSecondFundSol(FundamentalSolution.S);
 			this.setSecondBIEVariableLabel(Degeneration.DIVAR);
 		}
 
-		if (secondBIE.equals(BemProblemDriver.STRAIN_BIE)) {
+		if (secondBIE.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BOUNDARY_RECOVERY)) {
+			this.setSecondBieFirstFundSol(FundamentalSolution.D);
+			this.setSecondBieSecondFundSol(FundamentalSolution.S);
+			this.setSecondBIEVariableLabel(Degeneration.DIVAR);
+		}
 
+		if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) {
+			this.setSecondBieFirstFundSol(FundamentalSolution.DE);
+			this.setSecondBieSecondFundSol(FundamentalSolution.SE);
+			this.setSecondBIEVariableLabel(Degeneration.IVAR);
+		}
+
+		if (secondBIE.equals(BemProblemDriver.INTERNAL_VARIABLE_BOUNDARY_RECOVERY)) {
 			this.setSecondBieFirstFundSol(FundamentalSolution.DE);
 			this.setSecondBieSecondFundSol(FundamentalSolution.SE);
 			this.setSecondBIEVariableLabel(Degeneration.IVAR);
 		}
 
 	}
-	
-	/** @return The problemdriver's secondBIEChoice*/
-	public String getSecondBieChoice() { return secondBIEKey; }
 
 	/** Integrates the coefficients of a internal element the given set:.
 	 * @param e The internal element to be integrated.
@@ -156,7 +174,7 @@ public class BemProblemDriver extends ProblemDriver {
 			coefficients.put(BemElement.FIRST_BIE_FIRST_KERNEL, be.getIntWeaklySingular().integrate(this.getFirstBieFirstFundSol(), be, cp, fs));			
 
 		} else {
-			
+
 			int io0 = getIntegrationCriteria().getNumberOfGaussPoints(be, cp, BemIntegrationCriteria.ELASTICITY_KERNELS, BemIntegrationCriteria.SINGULARITY_O1);			
 			HashMap<String, int[]> integrations = new HashMap<String, int[]>();
 			integrations.put(BemElement.FIRST_BIE_SECOND_KERNEL, new int[] {this.getFirstBieSecondFundSol(), BemRegularIntegrator.SHAPE_KERNEL});
@@ -228,11 +246,11 @@ public class BemProblemDriver extends ProblemDriver {
 	public IMatrix getDisplacementGradientSecondBIETMatrix(BemNode n, BemAnalysisModel am) {		
 		if (secondBIEVariableLabel.equals(Degeneration.DIVAR)) {
 			return am.getDisplacementGradientTStressMatrix(n.getDgn().getMaterial().getMaterialValues());			
-		} else if (secondBIEVariableLabel.equals(Degeneration.IVAR)) {			
-			return am.getDisplacementGradientTStrainMatrix();			
-		} else {			
-			throw new UnsupportedOperationException("Operation not supported");			
-		}		
+		} else if (secondBIEVariableLabel.equals(Degeneration.IVAR)) {
+			return am.getDisplacementGradientTStrainMatrix();
+		} else {
+			throw new UnsupportedOperationException("Operation not supported");
+		}
 	}
 
 	/** Get the matrix which relates the locally recovered second variable to the initial field at the evaluation point.
@@ -242,14 +260,14 @@ public class BemProblemDriver extends ProblemDriver {
 	 * @return The correspondent matrix. */ 	
 	public IMatrix getRecoveryDueToInitialFieldTerms(BemNode n, IVector vNormal, BemAnalysisModel am) {
 
-		if (secondBIEKey.equals(BemProblemDriver.STRESS_BIE)) {
+		if (secondBIEKey.equals(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE)) {
 			return am.getStressRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues());
 		}
-                   if (secondBIEKey.equals(BemProblemDriver.STRAIN_BIE)) {
+		if (secondBIEKey.equals(BemProblemDriver.INTERNAL_VARIABLE_BIE)) {
 			return am.getStrainRecoveryInitialStressTerms(vNormal, n.getDgn().getMaterial().getMaterialValues());
-                   }
-                   
-throw new UnsupportedOperationException("Operation not supported");
+		}
+
+		throw new UnsupportedOperationException("Operation not supported");
 
 	}
 
@@ -281,6 +299,21 @@ throw new UnsupportedOperationException("Operation not supported");
 	/** @param formulation The key to be set*/
 	public void setFormulation(String formulation) {
 		this.formulation = formulation;
+	}
+
+	/** @return The problemdriver's secondBIEChoice*/
+	public String getSecondBieChoice() {
+		return secondBIEKey;
+	}
+
+	/** @return The problemdriver's initialFieldLabel*/
+	public String getInitialFieldLabel() {
+		return initialFieldLabel;
+	}
+
+	/** @param initialFieldLabel The key to be set*/
+	public void setInitialFieldLabel(String initialFieldLabel) {
+		this.initialFieldLabel = initialFieldLabel;
 	}
 
 	/** @return The problemdriver's dispBieFirstFundSol*/

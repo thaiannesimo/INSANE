@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * (** All reference values based on a C++ BEM code. Error +/- 1e-5 **) 
  * @author Filipe Emanuel
  * @since July 2012 */
-public class BemIntegratons3DProblemsTest extends TestCase {
+public class Bem3DProblemsTest extends TestCase {
 
 	private BemModel model = new BemModel();
 
@@ -74,14 +74,14 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 		BemNode n9 = new BemNode(new IPoint3d(-1.01, 14.31, -3.01)); n9.setLabel("N9"); model.add(n9);
 		BemNode n10 = new BemNode(new IPoint3d(3.04, 13.07, -3.51)); n10.setLabel("N10"); model.add(n10);
 
-		BemNode nc1 = new BemNode(new IPoint3d(0, 2, 1)); nc1.setLabel("NC1"); model.add(nc1);
-		BemNode nc2 = new BemNode(new IPoint3d(8, 1, 0)); nc2.setLabel("NC2"); model.add(nc2);
-		BemNode nc3 = new BemNode(new IPoint3d(6, 8, -1)); nc3.setLabel("NC3"); model.add(nc3);
-		BemNode nc4 = new BemNode(new IPoint3d(-1, 7, -1)); nc4.setLabel("NC4"); model.add(nc4);
-		BemNode nc5 = new BemNode(new IPoint3d(1, 1, 9)); nc5.setLabel("NC5"); model.add(nc5);
-		BemNode nc6 = new BemNode(new IPoint3d(8, 2, 8)); nc6.setLabel("NC6"); model.add(nc6);
-		BemNode nc7 = new BemNode(new IPoint3d(7, 7, 8)); nc7.setLabel("NC7"); model.add(nc7);
-		BemNode nc8 = new BemNode(new IPoint3d(0, 8, 9)); nc8.setLabel("NC8"); model.add(nc8);
+		BemNode nc1 = new BemNode(new IPoint3d(0, 2, 1)); nc1.setLabel("NC1"); nc1.setInternal(true); model.add(nc1);
+		BemNode nc2 = new BemNode(new IPoint3d(8, 1, 0)); nc2.setLabel("NC2"); nc2.setInternal(true); model.add(nc2);
+		BemNode nc3 = new BemNode(new IPoint3d(6, 8, -1)); nc3.setLabel("NC3"); nc3.setInternal(true); model.add(nc3);
+		BemNode nc4 = new BemNode(new IPoint3d(-1, 7, -1)); nc4.setLabel("NC4"); nc4.setInternal(true); model.add(nc4);
+		BemNode nc5 = new BemNode(new IPoint3d(1, 1, 9)); nc5.setLabel("NC5"); nc5.setInternal(true); model.add(nc5);
+		BemNode nc6 = new BemNode(new IPoint3d(8, 2, 8)); nc6.setLabel("NC6"); nc6.setInternal(true); model.add(nc6);
+		BemNode nc7 = new BemNode(new IPoint3d(7, 7, 8)); nc7.setLabel("NC7"); nc7.setInternal(true); model.add(nc7);
+		BemNode nc8 = new BemNode(new IPoint3d(0, 8, 9)); nc8.setLabel("NC8"); nc8.setInternal(true); model.add(nc8);
 
 		AnalysisModel am = new BemSolid();
 
@@ -100,7 +100,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 
 		BemProblemDriver problemDriver = new BemProblemDriver();
 		problemDriver.setFundamentalSolution(fs);
-		problemDriver.setSecondBIE(BemProblemDriver.STRESS_BIE);
+		problemDriver.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
 
 		for (int i = 0; i < model.getElementsList().size(); i++) {
 			BemElement e =  ((BemElement) model.getElementsList().get(i));
@@ -1696,7 +1696,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 		
 		//-------------------------------------------------------------------------		
 		
-		pd.setSecondBIE(BemProblemDriver.STRESS_BIE);
+		pd.setSecondBIE(BemProblemDriver.DUAL_INTERNAL_VARIABLE_BIE);
 		
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.SECOND_BIE_CONTRIBUTION);
@@ -1712,7 +1712,7 @@ public class BemIntegratons3DProblemsTest extends TestCase {
 		
 		//-------------------------------------------------------------------------
 		
-		pd.setSecondBIE(BemProblemDriver.STRAIN_BIE);
+		pd.setSecondBIE(BemProblemDriver.INTERNAL_VARIABLE_BIE);
 
 		c.setFieldLabel(BemElement.PRESCRIBED_DUAL_INTERNAL_VARIABLE_FIELD);
 		c.setCurrentBIE(BemElement.SECOND_BIE_CONTRIBUTION);

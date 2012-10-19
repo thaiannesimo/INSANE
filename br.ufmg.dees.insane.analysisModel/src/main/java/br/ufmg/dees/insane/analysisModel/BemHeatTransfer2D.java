@@ -47,12 +47,12 @@ public class BemHeatTransfer2D extends BemPlane {
 
 	@Override
 	public int getNumberOfInternalVariables() {
-		return 1;
+		return 0;
 	}
 
 	@Override
 	public int getNumberOfDualInternalVariables() {
-		return 1;
+		return 0;
 	}
 
 	@Override
@@ -60,6 +60,18 @@ public class BemHeatTransfer2D extends BemPlane {
 		StringPointValues spv = new StringPointValues();
 		spv.addPointValue("T");
 		return spv;
+	}
+	
+	@Override
+	public String[] getInternalVariablesLabels() {
+		String[] dLabels = {};
+		return dLabels;
+	}
+
+	@Override
+	public String[] getDualInternalVariablesLabels() {
+		String[] dLabels = {};
+		return dLabels;
 	}
 
 }

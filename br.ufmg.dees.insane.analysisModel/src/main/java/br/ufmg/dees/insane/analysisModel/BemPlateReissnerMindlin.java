@@ -60,7 +60,7 @@ public class BemPlateReissnerMindlin extends BemPlane {
 		StringPointValues spv = new StringPointValues();
 		spv.addPointValue("Rx");
 		spv.addPointValue("Ry");
-		spv.addPointValue("W");
+		spv.addPointValue("Dz");
 		return spv;
 	}
 

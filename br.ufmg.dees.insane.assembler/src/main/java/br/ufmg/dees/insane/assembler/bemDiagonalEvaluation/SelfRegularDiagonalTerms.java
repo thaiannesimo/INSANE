@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.assembler.bemDiagonalEvaluation;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.model.bemModel.BemModel;
 import br.ufmg.dees.insane.model.bemModel.element.BemElement;
 import br.ufmg.dees.insane.model.bemModel.node.BemNode;
 import br.ufmg.dees.insane.model.bemModel.problemDriver.BemProblemDriver;
@@ -43,7 +44,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class SelfRegularDiagonalTerms extends DiagonalTerms {
 
 	@Override
-	public void contributionForBoundaryDiagonalTerms(IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {		
+	public void contributionForBoundaryDiagonalTerms(BemModel model, IMatrix mCuu, IMatrix mCup, BemNode ccp, BemElement bemElement, HashMap<String, IMatrix> coefficients, ArrayList<BemElement> nbnElements) {		
 
 		if (bemElement.containNode(ccp)) {
 			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForSelfRegular(bemElement, ccp, coefficients);
@@ -59,14 +60,16 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 
 				double coefficient = mTijSR.getElement(k, j);
 
+				if (model.isInfiniteDomain()) { coefficient *= -1.0; }
+
 				if (ccp.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(j)) {
-					// The following code needs checking and/or testing. Will be tested for problems with prescribed boundary state variable different from zero.
+
 					coefficient = coefficient / nbnElements.size();
 					for (int t = 0; t < nbnElements.size(); t++) {
 						int iNodeLocId = nbnElements.get(t).whichNode(ccp);
 						ElementNode equivalentcen = nbnElements.get(t).getIncidence().get(iNodeLocId);
 						ArrayList<Integer> equivalentcenExpEquations = equivalentcen.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
-						mCup.addElement(ccpEquations.get(k) - 1, equivalentcenExpEquations.get(j) - 1, coefficient);
+						mCup.addElement(ccpEquations.get(k) - 1, equivalentcenExpEquations.get(j) - 1, -coefficient);
 					}
 
 				} else {
@@ -77,13 +80,15 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 	}
 
 	@Override
-	public void contributionForDiagonalTermsImplicit(IMatrix mAdisp, IMatrix mBdisp, IMatrix mAidisp, IMatrix mBidisp,
+	public void contributionForDiagonalTermsImplicit(BemModel model, IMatrix mAdisp, IMatrix mBdisp, IMatrix mAidisp, IMatrix mBidisp,
 			BemNode ccp, BemNode nbn, BemElement bemElement, HashMap<String, IMatrix> coefficients,
-			ArrayList<BemElement> nbnElements, int nElements) {
+			ArrayList<BemElement> nbnElements) {
 
 		if (bemElement.containNode(ccp)) {
 			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForSelfRegular(bemElement, ccp, coefficients);
 		}
+
+		int nElements = model.getNumberOfActiveBoundaryElements();
 
 		((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelAdditionalCoefficientsForSelfRegular(bemElement, ccp, coefficients);		
 		IMatrix mTijSR = coefficients.get(BemElement.SR_FIRST_BIE_SECOND_KERNEL);
@@ -93,56 +98,65 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 
 		for (int r = 0; r < ccpDoF; r++) {
 			if (nbn.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(r)) {
-				// The following code needs checking and/or testing. Will be tested for problems with prescribed boundary state variable different from zero.
-				// in this case, displacement is prescribed in the current DOF of the regularizing boundary point P of self-regular formulation
+
 				for (int t = 0; t < nbnElements.size(); t++) {
-					// loop t on boundary elements that share P
-					// nearestBoundaryElementNode = P
+
 					ElementNode nearestBoundaryElementNode = nbnElements.get(t).getIncidence().get(nbnElements.get(t).whichNode(nbn));
 					ArrayList<Integer> nbenExpEquations = nearestBoundaryElementNode.getElementNodeValues(ElementNode.EQUATIONS).getIntPointValue();
-					// allocating displacement SR BIE coefficients
+
 					for (int k = 0; k < ccpDoF; k++) {								
 						double coefficient = mTijSR.getElement(k, r);
+
+						if (model.isInfiniteDomain()) { coefficient *= -1.0; }
+
 						if (ccp.isInternal()) {
-							// in this case, the collocation point is an internal point
+
 							IMatrix mAux = new IMatrix(ccpDoF, ccpDoF);
 							mAux.setIdentity();
 							mAux.scale(1.0 / nElements);
-							// [nAux] = [I] / (Total number of boundary elements)
+
 							coefficient = coefficient + mAux.getElement(k, r);
-							// coefficient --> u(P) + u(P) * Sum (Tij)e
+
 							mBidisp.addElement(ccpEquations.get(k) - 1, nbenExpEquations.get(r) - 1, coefficient / nbnElements.size());
+							
 						} else {
-							// in this case, the collocation point is a boundary point
+
 							mBdisp.addElement(ccpEquations.get(k) - 1, nbenExpEquations.get(r) - 1, -coefficient / nbnElements.size());												
 						}											
 					}
 				}
 			} else {
-				// in this case, traction is prescribed in the current DOF of the regularizing boundary point P of self-regular formulation
-				// allocating displacement SR BIE coefficients
+
+				
 				for (int k = 0; k < ccpDoF; k++) {
 					double coefficient = mTijSR.getElement(k, r);
+
+					if (model.isInfiniteDomain()) { coefficient *= -1.0; }
+
 					if (ccp.isInternal()) {
-						// in this case, the collocation point is an internal point
+
+						
 						IMatrix mAux = new IMatrix(ccpDoF, ccpDoF);
 						mAux.setIdentity();
 						mAux.scale(1.0 / nElements);
 						coefficient = coefficient + mAux.getElement(k, r);											
 						mAidisp.addElement(ccpEquations.get(k) - 1, nbnEquations.get(r) - 1, coefficient);
 					} else {
-						// in this case, the collocation point is a boundary point
+
+						
 						mAdisp.addElement(ccpEquations.get(k) - 1, nbnEquations.get(r) - 1, -coefficient);
 					}
 				}
 
 			}
-			// end line of r (DoF) loop.
+
 		}
 	}
 
 	@Override
-	public void contributionForInternalDisplacements(IVector vInternalDisplacements, BemNode ccp, BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients) {
+	public void contributionForInternalDisplacements(BemModel model, IVector vInternalDisplacements, BemNode ccp,
+			BemElement bemElement, BemNode nearestBoundaryNode, HashMap<String, IMatrix> coefficients,
+			ArrayList<BemElement> nbnElements) {
 
 		if (bemElement.containNode(ccp)) {
 			((BemProblemDriver) bemElement.getProblemDriver()).getFirstBIESecondKernelSingularCoefficientsForSelfRegular(bemElement, ccp, coefficients);
@@ -155,7 +169,10 @@ public class SelfRegularDiagonalTerms extends DiagonalTerms {
 		for (int i = 0; i < ccpDoF; i++) {
 			// EVALUATION OF + Uk(P) TikSR(p,Q) INTEGRAL TERM
 			for (int k = 0; k < ccpDoF; k++) {
-				double dTikSR = mTijSR.getElement(i, k);																					
+				double dTikSR = mTijSR.getElement(i, k);
+
+				if (model.isInfiniteDomain()) { dTikSR *= -1.0; }
+
 				double duPk = nearestBoundaryNode.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(k);
 				vInternalDisplacements.addElement(i, duPk * dTikSR);
 			}

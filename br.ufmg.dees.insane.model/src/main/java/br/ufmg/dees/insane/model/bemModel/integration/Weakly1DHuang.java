@@ -84,7 +84,7 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords, lb).toDoubleArray());
 				double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
 				double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-				IVector vNormal = shape.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+				IVector vNormal = e.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 				IVector vgx = new IVector(2);
 				vgx.setElement(0, cartesianGaussPoint.getX() - e.getIncidence().get(0).getX());
@@ -133,7 +133,7 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords, lb).toDoubleArray());
 				double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
 				double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-				IVector vNormal = shape.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+				IVector vNormal = e.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 				IVector vgx = new IVector(2);
 				vgx.setElement(0, cartesianGaussPoint.getX() - e.getIncidence().get(1).getX());
@@ -182,7 +182,7 @@ public class Weakly1DHuang extends BemSingularIntegrator {
 				IPoint3d cartesianGaussPoint = new IPoint3d(e.getCartesianPointCoords(naturalGaussCoords, lb).toDoubleArray());
 				double weight = iGaussIntegrationPoints.getWeight(iIntegrationOrder - 1, k);
 				double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
-				IVector vNormal = shape.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
+				IVector vNormal = e.getNormal(derivedShapeFunction, cartesianNodalCoordsMatrix);
 
 				IVector vgx = new IVector(2);
 				vgx.setElement(0, cartesianGaussPoint.getX() - e.getIncidence().get(2).getX());
