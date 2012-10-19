@@ -633,7 +633,7 @@ public class XYZPlotControllerJOGL extends ControllerJOGL {
 			double yi = this.yMin - 5.0 * dy;
 			IPoint3d position = toView(new IPoint3d(xi - 3 * dx, yi, 0.0));
 
-			gl.glLoadIdentity();
+			//gl.glLoadIdentity();
 			gl.glRasterPos3d(position.getX(), position.getY(), position.getZ());
 			String o = fmt.format((xmn + xGridInc * cont));
 			glut.glutBitmapString(GLUT.BITMAP_HELVETICA_10, o);

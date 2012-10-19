@@ -212,9 +212,9 @@ public abstract class ControllerJOGL {
 		double oY = 0.0;
 		double oZ = 0.0;
 
-		this.view.getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
-		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
-		this.view.getViewStateJOGL().setLimitsHasChanged(true);
+		this.getView().getViewStateJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
+		((IViewJOGL) this.getView()).getDrawingAreaJOGL().setLimits(oX, oY, oZ, limX, limY, limZ);
+		this.getView().getViewStateJOGL().setLimitsHasChanged(true);
 
 	}
 

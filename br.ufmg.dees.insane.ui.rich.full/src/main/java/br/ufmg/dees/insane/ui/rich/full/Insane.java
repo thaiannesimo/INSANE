@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.ui.rich.geoJOGL.view.command.OpenGeoCommand;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.ImportPostpXMLCommandJOGL;
 import br.ufmg.dees.insane.ui.rich.postpJOGL.view.command.LoadPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
+import br.ufmg.dees.insane.xyzPlotJOGL.view.command.LoadXYZPlotCommand;
 
 /**
  * This is the main class of INSANE. Sets Look and Feel, validates and centers interface.
@@ -142,7 +143,7 @@ public class Insane {
 		frame.getToolCrossSection().setCommand(new OpenCrossSectionCommand(frame));
 		frame.getToolPosFromFile().setCommand(new ImportPostpXMLCommandJOGL(frame));
 		frame.getToolPosFromFile().setCommand(new LoadPostpXMLCommand(frame));
-		frame.getToolLearn().setCommand(null);
+		frame.getToolXYZPlot().setCommand(new LoadXYZPlotCommand(frame));
 		frame.getToolMesh().setCommand(null);
 	}
 

@@ -133,7 +133,7 @@ public class InsaneInterface extends Interface {
 	private final CmdMenu toolMesh = new CmdMenu("FEM Mesh");
 	private final CmdMenu toolSolverFromFile = new CmdMenu("Solver");
 	private final CmdMenu toolPosFromFile = new CmdMenu("View Results");
-	private final CmdMenu toolLearn = new CmdMenu("Learn FEM");
+	private final CmdMenu toolXYZPlot = new CmdMenu("XYZPlot");
 
 	// INSANE Models
 	private final CmdMenu toolLinearFrameModels = new CmdMenu("Frames");
@@ -753,14 +753,14 @@ public class InsaneInterface extends Interface {
 		ico55.setBounds(950, 470, 50, 50);
 		this.getDesktop().add(ico55);
 
-		this.getToolLearn().setBounds(1005, 480, 90, 30);
-		this.getToolLearn().setBackground(backColor);
-		this.getToolLearn().setBorderPainted(false);
-		this.getToolLearn().setFont(toolFont);
-		this.getToolLearn().removeListeners();
-		this.getToolLearn().addActionListener(this);
-		this.getToolLearn().setEnabled(false);
-		this.getDesktop().add(this.getToolLearn());
+		this.getToolXYZPlot().setBounds(1005, 480, 90, 30);
+		this.getToolXYZPlot().setBackground(backColor);
+		this.getToolXYZPlot().setBorderPainted(false);
+		this.getToolXYZPlot().setFont(toolFont);
+		this.getToolXYZPlot().removeListeners();
+		this.getToolXYZPlot().addActionListener(this);
+		this.getToolXYZPlot().setEnabled(true);
+		this.getDesktop().add(this.getToolXYZPlot());
 
 	}
 
@@ -1435,8 +1435,8 @@ public class InsaneInterface extends Interface {
 	/**
 	 * @return the toolLearn
 	 */
-	public CmdMenu getToolLearn() {
-		return toolLearn;
+	public CmdMenu getToolXYZPlot() {
+		return toolXYZPlot;
 	}
 
 	/**

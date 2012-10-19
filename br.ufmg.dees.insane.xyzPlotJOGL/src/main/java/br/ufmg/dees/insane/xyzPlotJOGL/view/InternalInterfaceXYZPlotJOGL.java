@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.xyzPlotJOGL.view;
 
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -50,6 +51,15 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.command.LastZoomCommand;
+import br.ufmg.dees.insane.commons.command.RedrawCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetMoveMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.SetRotationMouseCommandJOGL;
+import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
+import br.ufmg.dees.insane.commons.command.ZoomCommand;
+import br.ufmg.dees.insane.commons.command.ZoomExtentsCommandJOGL;
+import br.ufmg.dees.insane.commons.command.ZoomInJOGLCommand;
+import br.ufmg.dees.insane.commons.command.ZoomOutJOGLCommand;
 import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
@@ -59,6 +69,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.util.plotModel.PlotModel;
 import br.ufmg.dees.insane.xyzPlotJOGL.controller.XYZPlotControllerJOGL;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.command.AddSequencesCommand;
+import br.ufmg.dees.insane.xyzPlotJOGL.view.command.ControlSequenceDialogCommand;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.command.ListDataCommand;
 import br.ufmg.dees.insane.xyzPlotJOGL.view.command.SaveSequencesAsCommand;
 
@@ -80,12 +91,50 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	private final Command saveSequencesAsCommandCmd = new SaveSequencesAsCommand(this);
 	private final Command addSequencesCommandCmd = new AddSequencesCommand(this);
 	private final Command listDataCmd = new ListDataCommand(this);
+	private final Command controlSeqsCmd = new ControlSequenceDialogCommand(this);
 
+	// Command Zoom
+	private Command redrawCmd = new RedrawCommandJOGL(this);
+	private Command zoomCmd = new ZoomCommand(this);
+	private Command zoomInCmd = new ZoomInJOGLCommand(this);
+	private Command zoomOutCmd = new ZoomOutJOGLCommand(this);
+	private Command fitCmd = new ZoomExtentsCommandJOGL(this);
+	private Command zoomAllCmd = new ZoomAllCommand(this);
+	private Command lastZoomCmd = new LastZoomCommand(this);
+	
+//	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
+	private Command setRotationMouseCmd = new SetRotationMouseCommandJOGL(this);
+//	private Command setSpinMouseCmd = new SetSpinMouseCommand(this);
+	private Command setMoveMouseCmd = new SetMoveMouseCommandJOGL(this);
+	
+	
 	private static JToolBar settingsBar = new JToolBar();
 	// Buttons
 	private static CmdButton saveSeqs = new CmdButton("SaveSeqs");
 	private static CmdButton addSeqs = new CmdButton("LoadSeqs");
 	private static CmdButton listData = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/iNotePadIcon.gif")));
+	private static CmdButton controlSeqs = new CmdButton("ControlSeqs");
+	
+	// Tool bar zoom
+	private static JToolBar zoomToolBar = new JToolBar();
+	private static CmdButton fit = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
+	private static CmdButton zoom = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
+	private static CmdButton zoomIn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
+	private static CmdButton zoomOut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
+	private static CmdButton zoomAll = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
+	private static CmdButton zoomPrevious = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+	private static CmdButton redraw = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
+	
+	
+	// Tool bar plan
+	private static JToolBar mouseToolBar = new JToolBar();
+	private static CmdButton moveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
+	private static CmdButton scaleButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
+	private static CmdButton spinButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
+	private static CmdButton rotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
+	
+	
+	
 
 	/**
 	 * The constructor method. <br>
@@ -127,7 +176,7 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	public void setModel(PlotModel mdl) {
 		this.model = mdl;
 		((XYZPlotControllerJOGL) ((XYZPlotViewJOGL) this.view).getControllerJOGL()).setPlotModel(mdl);
-
+		((XYZPlotControllerJOGL) ((XYZPlotViewJOGL) this.view).getControllerJOGL()).setView(view);
 		((IViewJOGL) this.view).getControllerJOGL().init();
 		Rectangle2D.Double limits = ((IViewJOGL) this.view).getControllerJOGL().findMinMax();
 		double w = Math.abs(limits.width - limits.x);
@@ -141,49 +190,14 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		((IViewJOGL) this.view).getViewStateJOGL().setLimits(1.1 * w, 1.1 * h, 10 * d);
 		((IViewJOGL) this.view).getDrawingAreaJOGL().setLimits(1.1 * w, 1.1 * h, 10 * d);
 
-		// IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-		// Point auxView = ((IViewJOGL)this.getView()).getDrawingAreaJOGL().getViewUnity(aux);
-		// Point auxView2 = new Point(auxView.x + 1, auxView.y + 1);
-		// IPoint3d aux2 = ((IViewJOGL)this.getView()).getDrawingAreaJOGL().getWorldUnity(auxView2);
-		// double delta = aux2.distance(aux);
-
 		((IViewJOGL) this.view).getViewStateJOGL().getGeneralVisualizable().setDrawUnit(d / 800.0);
 
-		// /((XYZPlotControllerJOGL) this.view.getControllerJOGL()).init();
-		// ((XYPlotController) this.view.getController()).setDefaultView();
 
 		this.view.getDrawingAreaJOGL().setWheelCommand(new ZoomWheelCommand(this));
-		// this.view.getDrawingAreaJOGL().setMouseWheelDraggedCmd(new
-		// SetWheelMoveMouseCommand(this));
-		//
-		// this.view.getDrawingArea().setClickedCommand(new SelectCommand(this));
-		// this.view.getDrawingArea().setRightClickedCommand(new RedrawCommand(this));
-		//
-		// Rectangle2D.Double limits = ((XYPlotViewState) this.view.getViewState()).getLimits();
-		// this.view.getViewState().setInitialLimits(new Rectangle2D.Double(limits.x + 0.1 *
-		// limits.x, limits.y + 0.1 * limits.x, 1.1 * limits.width, 1.1 * limits.height));
-		// this.view.getDrawingArea().setZoom(limits);
-		//
-		// (this.view).getDrawingArea().setPrecision(((XYPlotViewState)
-		// this.view.getViewState()).getPrecision());
-		// (this.view).getDrawingArea().setSnap(false);
-		// (this.view).getDrawingArea().setGridColor(((XYPlotViewState)
-		// this.view.getViewState()).getGridColor());
-		// (this.view).getDrawingArea().setGrid(((XYPlotViewState)
-		// this.view.getViewState()).isGridOn());
-		// (this.view).getDrawingArea().setGrid(false);
-		// (this.view).getDrawingArea().setGridIncs(((XYPlotViewState)
-		// this.view.getViewState()).getGridXInc(), ((XYPlotViewState)
-		// this.view.getViewState()).getGridYInc());
-		// (this.view).getDrawingArea().setBackground(((XYPlotViewState)
-		// this.view.getViewState()).getBgcolor());
-
-		// ((IViewJOGL) this.view).getViewStateJOGL().setBgcolor(Color.white);
-		// ((PrintableGridCanvasJOGL) ((XYZPlotViewJOGL)
-		// this.view).getDrawingAreaJOGL()).setBackground(Color.WHITE);
+		
 		((PrintableGridCanvasJOGL) ((XYZPlotViewJOGL) this.view).getDrawingAreaJOGL()).setDistort(true);
 		((XYZPlotViewJOGL) this.view).getDrawingAreaJOGL().display();
-		// ((XYZPlotControllerJOGL) this.view.getControllerJOGL()))mdl;
+		
 
 	}
 
@@ -304,6 +318,95 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 	@Override
 	public ArrayList<JToolBar> getEastToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
+
+		// Setting Zoom bar
+		zoomToolBar.removeAll();
+		zoomToolBar.setFloatable(true);
+
+		zoomToolBar.add(redraw);
+		setDimensionButtons(redraw);
+		redraw.setToolTipText("Redraw");
+		redraw.setCommand(redrawCmd);
+		redraw.removeListeners();
+		redraw.addActionListener(this);
+
+		zoomToolBar.add(zoom);
+		setDimensionButtons(zoom);
+		zoom.setToolTipText("Zoom Window");
+		zoom.setCommand(zoomCmd);
+		zoom.removeListeners();
+		zoom.addActionListener(this);
+
+		zoomToolBar.add(zoomIn);
+		setDimensionButtons(zoomIn);
+		zoomIn.setToolTipText("Zoom In");
+		zoomIn.setCommand(zoomInCmd);
+		zoomIn.removeListeners();
+		zoomIn.addActionListener(this);
+
+		zoomToolBar.add(zoomOut);
+		setDimensionButtons(zoomOut);
+		zoomOut.setToolTipText("Zoom Out");
+		zoomOut.setCommand(zoomOutCmd);
+		zoomOut.removeListeners();
+		zoomOut.addActionListener(this);
+
+		zoomToolBar.add(zoomAll);
+		setDimensionButtons(zoomAll);
+		zoomAll.setToolTipText("Zoom All");
+		zoomAll.setCommand(zoomAllCmd);
+		zoomAll.removeListeners();
+		zoomAll.addActionListener(this);
+
+		zoomToolBar.add(fit);
+		setDimensionButtons(fit);
+		fit.setToolTipText("Zoom Extents");
+		fit.setCommand(fitCmd);
+		fit.removeListeners();
+		fit.addActionListener(this);
+
+		zoomToolBar.add(zoomPrevious);
+		setDimensionButtons(zoomPrevious);
+		zoomPrevious.setToolTipText("Zoom Last");
+		zoomPrevious.setCommand(lastZoomCmd);
+		zoomPrevious.removeListeners();
+		zoomPrevious.addActionListener(this);
+
+		// Setting tool bar
+		mouseToolBar.removeAll();
+		mouseToolBar.setFloatable(true);
+
+		mouseToolBar.add(scaleButton);
+		setDimensionButtons(scaleButton);
+		scaleButton.setToolTipText("Scale");
+//		scaleButton.setCommand(setScaleMouseCmd);
+		scaleButton.removeListeners();
+		scaleButton.addActionListener(this);
+
+		mouseToolBar.add(spinButton);
+		setDimensionButtons(spinButton);
+		spinButton.setToolTipText("Spin");
+//		spinButton.setCommand(setSpinMouseCmd);
+		spinButton.removeListeners();
+		spinButton.addActionListener(this);
+
+		mouseToolBar.add(rotationButton);
+		setDimensionButtons(rotationButton);
+		rotationButton.setToolTipText("Rotate");
+		rotationButton.setCommand(setRotationMouseCmd);
+		rotationButton.removeListeners();
+		rotationButton.addActionListener(this);
+
+		mouseToolBar.add(moveButton);
+		setDimensionButtons(moveButton);
+		moveButton.setToolTipText("Move");
+		moveButton.setCommand(setMoveMouseCmd);
+		moveButton.removeListeners();
+		moveButton.addActionListener(this);
+
+		tbs.add(zoomToolBar);
+		tbs.add(mouseToolBar);
+
 		return tbs;
 	}
 
@@ -342,12 +445,30 @@ public class InternalInterfaceXYZPlotJOGL extends InsaneInternalInterface implem
 		listData.setCommand(listDataCmd);
 		listData.removeListeners();
 		listData.addActionListener(this);
+		
+		settingsBar.add(controlSeqs);
+		controlSeqs.setToolTipText("Control Sequences");
+		controlSeqs.setCommand(controlSeqsCmd);
+		controlSeqs.removeListeners();
+		controlSeqs.addActionListener(this);
 
 		tbs.add(settingsBar);
 
 		return tbs;
 	}
 
+	/**
+	 * The method set the dimensions of a button.
+	 * @param btn The button.
+	 */
+	private void setDimensionButtons(CmdButton btn) {
+		Dimension dim = new Dimension(30, 30);
+		btn.setSize(dim);
+		btn.setPreferredSize(dim);
+		btn.setMinimumSize(dim);
+		btn.setMaximumSize(dim);
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<JToolBar> getWestToolBarList() {
