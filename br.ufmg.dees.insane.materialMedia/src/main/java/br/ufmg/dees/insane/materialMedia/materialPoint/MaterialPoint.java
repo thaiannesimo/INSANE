@@ -406,10 +406,9 @@ public class MaterialPoint implements Cloneable, Serializable {
      * @return The vector DualInternalVariable of this MaterialPoint.
      * @throws Exception To prevent invalid data
      */
-    public IVector getDualInternalVariables(IVector v) throws Exception {
-        return this.getCm().mountDualInternalVariableVector(v, this.getContinuousPointModel(),
-        		this.getMaterial(), this.getConstitutiveVariables(), this.getPreviousVariables());
-    }
+	public IVector getDualInternalVariables(IVector v) throws Exception {
+		return this.getCm().mountDualInternalVariableVector(v, this.getContinuousPointModel(), this.getMaterial(), this.getConstitutiveVariables(), this.getPreviousVariables());
+	}
     
     /**
      * @return Returns the constitutiveVariables.

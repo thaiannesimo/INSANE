@@ -41,7 +41,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
- * This class represents a unified constitutive model with a single loading function.
+ * This class represents a unified constitutive model with a single loading
+ * function.
  * 
  * @author Samuel Silva Penna, Anderson Renato Vobornik Wolenski
  * @since 12/05/2010
@@ -51,7 +52,7 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 
 	private static final long serialVersionUID = 1L;
 
-	/**Constructs this Constitutive Model.*/
+	/** Constructs this Constitutive Model. */
 	public UCMSingleLoadingFunction() {
 	}
 
@@ -89,11 +90,10 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 		}
 		return r;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv,
-			HashMap<Object, Object> previous) throws Exception {
+	public IMatrix mountCt(ContinuousPointModel cpm, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		Tensor tangentOperator;
 		Tensor secantOperator = this.getFilter().getSecantTensor(cpm, mat, cv);
 		Tensor loadingGrad = new Tensor(this.getFilter().getLoadingFunctionPotential(cpm, mat, cv));
@@ -141,13 +141,13 @@ public class UCMSingleLoadingFunction extends UnifiedConstitutiveModel implement
 		}
 		return tangentOperator;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {
 		throw new UnsupportedOperationException("This is not a valid parameter!");
 	}
-		
+
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel am) {
