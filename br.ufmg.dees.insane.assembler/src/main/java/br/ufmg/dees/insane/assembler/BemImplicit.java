@@ -815,8 +815,6 @@ public class BemImplicit extends BemAssembler {
 		setmMs(mMs);
 		endSecondTimer();
 		
-		System.out.print("\n");
-		
 		//		int iDIV = getModel().getGlobalAnalysisModel().getNumberOfDualInternalVariables();
 		//		int mReducedSize = ((BemModel) getModel()).getNumberOfActiveNodesWhichBelongToAInternalElement() * iDIV;
 		//		startSecondTimer("Allocating reduced BIE variables' in Mreduced matrix...");
