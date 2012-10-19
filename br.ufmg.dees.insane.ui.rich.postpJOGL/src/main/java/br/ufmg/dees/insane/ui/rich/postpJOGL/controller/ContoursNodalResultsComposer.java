@@ -180,15 +180,19 @@ public class ContoursNodalResultsComposer implements Composable {
 				isLine = true;
 			} else if (aux.trim().equals("HeatTransfer_1D")) {
 				isLine = true;
-			} else if (aux1.trim().equals("BL3") || aux.trim().equals("BemPlaneStrain")) {
+			} else if (aux1.trim().equals("BL3") && aux.trim().equals("BemPlaneStrain")) {
 				isLine = true;
-			} else if (aux1.trim().equals("BL2") || aux.trim().equals("BemPlaneStrain")) {
+			} else if (aux1.trim().equals("BL2") && aux.trim().equals("BemPlaneStrain")) {
 				isLine = true;
-			} else if (aux1.trim().equals("BL3") || aux.trim().equals("BemPlaneStress")) {
+			} else if (aux1.trim().equals("BL3") && aux.trim().equals("BemPlaneStress")) {
 				isLine = true;
-			} else if (aux1.trim().equals("BL2") || aux.trim().equals("BemPlaneStress")) {
+			} else if (aux1.trim().equals("BL2") && aux.trim().equals("BemPlaneStress")) {
 				isLine = true;
-			}
+			} else if (aux1.trim().equals("BL2") && aux.trim().equals("BemHeatTransfer2D")) {
+				isLine = true;
+			} else if (aux1.trim().equals("BL3") && aux.trim().equals("BemHeatTransfer2D")) {
+				isLine = true;
+			} 
 			
 			if (!postpViewState.getFaceVisualizable().getInvisibleList().contains(t)) {
 				Loop loop = t.getLoopList().get(0);
