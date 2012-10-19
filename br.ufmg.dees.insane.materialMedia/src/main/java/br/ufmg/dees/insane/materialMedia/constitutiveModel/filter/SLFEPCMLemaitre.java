@@ -31,6 +31,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.material.ElastoPlasticMaterial;
 import br.ufmg.dees.insane.materialMedia.material.LemaitreMaterial;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -68,6 +69,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 * @param cv The constitutive variables.
 	 * @return The secant tensor.
 	 */
+	@Override
 	public Tensor getSecantTensor(AnalysisModel am, Material mat, HashMap<Object, Object> cv) { 
 		double d = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE)); 
 		return this.getElasticTensor(am, mat, cv).scale(1.0 - d); 
@@ -84,7 +86,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 * @return The thermodynamical force coupled with the damage variable (Y)
 	 */
 	private IMatrix getY(AnalysisModel am, Material mat, HashMap<Object, Object> cv) { 
-		Tensor stressTensor = new Tensor(((Tensor) cv.get(SLFEPCMLemaitre.STRESS_TENSOR)));
+		Tensor stressTensor = new Tensor(((Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR)));
 		Tensor complianceTensor = this.getComplianceTensor(am, mat, cv); 
 		double d = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE)); 
 		double v1 = 1.0 / (1.0 - d); 
@@ -128,7 +130,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 * @return m It returns the inelastic potential stress based
 	 */
 	private Tensor getStressBasedInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) { 
-		Tensor stressTensor = new Tensor(((Tensor) cv.get(SLFEPCMLemaitre.STRESS_TENSOR)));
+		Tensor stressTensor = new Tensor(((Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR)));
 		Tensor complianceTensor = this.getComplianceTensor(am, mat, cv); 
 		double d = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE)); 
 		double r = mat.getMaterialValues(LemaitreMaterial.CONSTANT_R); 
@@ -152,6 +154,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 * @param cv Constitutive variables
 	 * @return mb It returns the inelastic potential strain based
 	 */
+	@Override
 	public Tensor getInelasticPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) { 
 		Tensor elasticTensor = this.getElasticTensor(am, mat, cv); 
 		Tensor mb = new Tensor(elasticTensor); 
@@ -170,7 +173,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 * @return n It returns the loading function potential stress based
 	 */
 	private Tensor getStressBasedLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMLemaitre.STRESS_TENSOR));
+		Tensor sig = new Tensor((Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR));
 		double trSig = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
 		if (trSig != 0) {
 			Tensor dev = new Tensor(2); 
@@ -195,6 +198,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 * @param cv Constitutive variables
 	 * @return nb It returns the loading function potential strain based
 	 */
+	@Override
 	public Tensor getLoadingFunctionPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor nb = new Tensor(2); 
 		nb = this.getSecantTensor(am, mat, cv).ijklDOTkl(this.getStressBasedLoadingFunctionPotential(am, mat, cv)); 
@@ -206,6 +210,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	// 05/09/2012
 	//..........................................................................................
 	/** {@inheritDoc} */
+	@Override
 	public Tensor getHardeningSofteningPotential(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		Tensor m = this.getStressBasedInelasticPotential(am, mat, cv);
 		Tensor n = this.getStressBasedLoadingFunctionPotential(am, mat, cv);
@@ -214,7 +219,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 		Tensor dH = n.ijDOTij(elasticTensor.ijklDOTkl(m));
 
 		Tensor h = new Tensor(0); // h = 1 / h 
-		double hsModulus = mat.getMaterialValues(LemaitreMaterial.HARDENING_MODULUS);
+		double hsModulus = mat.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS);
 		h.setElement(0, 0, hsModulus);
 
 
@@ -237,7 +242,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 * @return j2.
 	 */
 	private double getJ2(HashMap<Object, Object> cv) {
-		Tensor sig = new Tensor((Tensor) cv.get(SLFEPCMLemaitre.STRESS_TENSOR));
+		Tensor sig = new Tensor((Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR));
 		double tr = sig.getElement(0, 0) + sig.getElement(1, 1) + sig.getElement(2, 2);
 		Tensor aux = new Tensor(2);
 		aux.setElement(0, 0, -(1.0 / 3.0) * tr);
@@ -261,12 +266,13 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 * @param previous pr
 	 * @return Loading function F
 	 */
+	@Override
 	protected double getLoadingFunction(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		double j2 = this.getJ2(cv);
 		double d = ((Double) cv.get(SLFEPCMLemaitre.SCALAR_DAMAGE));
 		double v1 = 1.0 / (1.0 - d); 
-		double q = ((IVector) cv.get(SLFEPCMLemaitre.INTERNAL_VARIABLES)).getElement(0); 
-		double s0 = mat.getMaterialValues(LemaitreMaterial.YIELDING); 
+		double q = ((IVector) cv.get(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES)).getElement(0); 
+		double s0 = mat.getMaterialValues(ElastoPlasticMaterial.YIELDING); 
 		double f = (Math.sqrt(3.0 * j2) * v1) - s0 - q; 
 		return f; 
 	}
@@ -306,10 +312,11 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 * @param previous pr
 	 * @return vector.
 	 */
+	@Override
 	protected IVector getInternalVariables(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector q = new IVector(1);
-		double h = mat.getMaterialValues(LemaitreMaterial.HARDENING_MODULUS);    
-		double alpha = ((IVector) cv.get(SLFEPCMLemaitre.ALPHA)).getElement(0); 
+		double h = mat.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS);    
+		double alpha = ((IVector) cv.get(ElastoPlasticConstitutiveModelFilter.ALPHA)).getElement(0); 
 		double kappa = -alpha * h; // Check the sign
 		q.setElement(0, kappa);
 		return q;
@@ -397,6 +404,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 * @param previous pr
 	 * @return Function F's yield gradient
 	 */
+	@Override
 	protected IVector getYieldGrad(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IVector dfds = this.getYieldGradStress(am, mat, cv, previous); 
 		IVector dfdp = this.getYieldGradInternalVar(am, mat, cv, previous); 
@@ -427,17 +435,18 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 * @param previous pr
 	 * @return vector
 	 */
+	@Override
 	protected IVector getResidualPlasticFlow(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		double dGamma = (Double) cv.get(SLFEPCMLemaitre.PLASTIC_MULTIPLIER);
+		double dGamma = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER);
 		IVector fYG = this.getYieldGrad(am, mat, cv, previous);
 		fYG.scale(dGamma);
 
-		IVector pPS = am.getActiveInternalVariablesVector(((Tensor) previous.get(SLFEPCMLemaitre.PLASTIC_STRAIN)).getTensor()); 
-		IVector cPS = am.getActiveInternalVariablesVector(((Tensor) cv.get(SLFEPCMLemaitre.PLASTIC_STRAIN)).getTensor()); 
+		IVector pPS = am.getActiveInternalVariablesVector(((Tensor) previous.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN)).getTensor()); 
+		IVector cPS = am.getActiveInternalVariablesVector(((Tensor) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN)).getTensor()); 
 		cPS = cPS.scale2(-1.0);
 
-		IVector pAlpha = (IVector) previous.get(SLFEPCMLemaitre.ALPHA); 
-		IVector cAlpha = (IVector) cv.get(SLFEPCMLemaitre.ALPHA); 
+		IVector pAlpha = (IVector) previous.get(ElastoPlasticConstitutiveModelFilter.ALPHA); 
+		IVector cAlpha = (IVector) cv.get(ElastoPlasticConstitutiveModelFilter.ALPHA); 
 		cAlpha = cAlpha.scale2(-1.0);
 
 		double pD = (Double) previous.get(SLFEPCMLemaitre.SCALAR_DAMAGE); 
@@ -676,10 +685,11 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 * @param previous pr
 	 * @return matrix
 	 */
+	@Override
 	protected IMatrix getModuliTangentConsistent(AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IMatrix d = new IMatrix(this.getNumHardeningInternalVariables(), this.getNumHardeningInternalVariables());
 		if (this.getNumHardeningInternalVariables() != 0) {
-			double h = mat.getMaterialValues(LemaitreMaterial.HARDENING_MODULUS);
+			double h = mat.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS);
 			d.setElement(0, 0, h);
 		}
 		return d;
@@ -698,12 +708,13 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 * @param previous pr
 	 * @return matrix
 	 */
+	@Override
 	protected IMatrix getHeissianMatrix(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IMatrix compliance = am.getCompliance(mat.getPs());
 		IMatrix y = this.getY(am, mat, cv);
 		int size = compliance.getNumCol() + d.getNumCol() + y.getNumCol();
 
-		double dGamma = (Double) cv.get(SLFEPCMLemaitre.PLASTIC_MULTIPLIER);
+		double dGamma = (Double) cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER);
 		IMatrix d2fds2 = this.getD2FDS2(am, mat, cv, previous);
 
 		IMatrix heissian = new IMatrix(size, size);
@@ -753,6 +764,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 * @param previous pr
 	 * @return matrix
 	 */
+	@Override
 	protected IMatrix getOperator(IMatrix d, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		IMatrix compliance = am.getCompliance(mat.getPs());
 		IMatrix y = this.getY(am, mat, cv); 
@@ -811,6 +823,7 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	 * {@inheritDoc}
 	 * @throws Exception
 	 */
+	@Override
 	public void updateConstitutivesVariables(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		// this.unLoadLaw(e, am, mat, cv, previous);
 		
@@ -837,11 +850,13 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public int getNumberOfPreviousVariables() { // verificar quais e quantas s�o as vari�veis pr�vias do modelo
 		return 6;
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public int getNumberOfVariables() {
 		return 6;
 	}
@@ -863,32 +878,33 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
 	
 	/** {@inheritDoc} */
+	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-		if (mat.getMaterialValues(LemaitreMaterial.HARDENING_MODULUS) == 0.0) {
+		if (mat.getMaterialValues(ElastoPlasticMaterial.HARDENING_MODULUS) == 0.0) {
 			this.numHardeningInternalVar = 0;
 		}
 		Tensor strp = new Tensor(2); 
 		IVector aux = new IVector(getNumHardeningInternalVariables() + getNumDamageInternalVariables());
-		previous.put(SLFEPCMLemaitre.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
-		previous.put(SLFEPCMLemaitre.STRESS_TENSOR, strp); 
-		previous.put(SLFEPCMLemaitre.PLASTIC_STRAIN, strp);
-		previous.put(SLFEPCMLemaitre.INTERNAL_VARIABLES, new IVector(getNumHardeningInternalVariables()));
-		previous.put(SLFEPCMLemaitre.ALPHA, aux);
-		previous.put(SLFEPCMLemaitre.PLASTIC_MULTIPLIER, 0.0); 
-		previous.put(SLFEPCMLemaitre.LOADING_FUNCTION, new Double(0.0)); 
+		previous.put(ElastoPlasticConstitutiveModelFilter.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
+		previous.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, strp); 
+		previous.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, strp);
+		previous.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, new IVector(getNumHardeningInternalVariables()));
+		previous.put(ElastoPlasticConstitutiveModelFilter.ALPHA, aux);
+		previous.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, 0.0); 
+		previous.put(ElastoPlasticConstitutiveModelFilter.LOADING_FUNCTION, new Double(0.0)); 
 		previous.put(SLFEPCMLemaitre.SCALAR_DAMAGE, 0.0);
-		double k0 = ((LemaitreMaterial) mat).getMaterialValues(LemaitreMaterial.YIELDING); 
-		previous.put(SLFEPCMLemaitre.KAPPA, k0);
+		double k0 = ((LemaitreMaterial) mat).getMaterialValues(ElastoPlasticMaterial.YIELDING); 
+		previous.put(ElastoPlasticConstitutiveModelFilter.KAPPA, k0);
 
-		cv.put(SLFEPCMLemaitre.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
-		cv.put(SLFEPCMLemaitre.STRESS_TENSOR, strp);
-		cv.put(SLFEPCMLemaitre.PLASTIC_STRAIN, strp);
-		cv.put(SLFEPCMLemaitre.INTERNAL_VARIABLES, new IVector(getNumHardeningInternalVariables()));
-		cv.put(SLFEPCMLemaitre.ALPHA, aux);
-		cv.put(SLFEPCMLemaitre.PLASTIC_MULTIPLIER, 0.0);
-		cv.put(SLFEPCMLemaitre.LOADING_FUNCTION, new Double(0.0));
+		cv.put(ElastoPlasticConstitutiveModelFilter.TOTAL_STRAIN_VECTOR, new IVector(am.getNumberOfInternalVariables()));
+		cv.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, strp);
+		cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, strp);
+		cv.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, new IVector(getNumHardeningInternalVariables()));
+		cv.put(ElastoPlasticConstitutiveModelFilter.ALPHA, aux);
+		cv.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, 0.0);
+		cv.put(ElastoPlasticConstitutiveModelFilter.LOADING_FUNCTION, new Double(0.0));
 		cv.put(SLFEPCMLemaitre.SCALAR_DAMAGE, 0.0);
-		cv.put(SLFEPCMLemaitre.KAPPA, k0);
+		cv.put(ElastoPlasticConstitutiveModelFilter.KAPPA, k0);
 
 		// cv.put(Degeneration.DAMAGE_VALUES, new IVector(getNumDamageInternalVariables()));
 		cv.put(Degeneration.IVAR, new IVector(am.getNumberOfInternalVariables()));
@@ -899,15 +915,16 @@ public class SLFEPCMLemaitre extends ElastoPlasticConstitutiveModelFilter implem
 
 
 	/** {@inheritDoc} */
+	@Override
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
-		previous.put(SLFEPCMLemaitre.LOADING_FUNCTION, cv.get(SLFEPCMLemaitre.LOADING_FUNCTION));
-		previous.put(SLFEPCMLemaitre.KAPPA, cv.get(SLFEPCMLemaitre.KAPPA));
-		previous.put(SLFEPCMLemaitre.PLASTIC_MULTIPLIER, cv.get(SLFEPCMLemaitre.PLASTIC_MULTIPLIER));
-		previous.put(SLFEPCMLemaitre.ALPHA, cv.get(SLFEPCMLemaitre.ALPHA));
-		previous.put(SLFEPCMLemaitre.INTERNAL_VARIABLES, cv.get(SLFEPCMLemaitre.INTERNAL_VARIABLES));
-		previous.put(SLFEPCMLemaitre.PLASTIC_STRAIN, cv.get(SLFEPCMLemaitre.PLASTIC_STRAIN));
-		previous.put(SLFEPCMLemaitre.STRESS_TENSOR, cv.get(SLFEPCMLemaitre.STRESS_TENSOR));
-		previous.put(SLFEPCMLemaitre.TOTAL_STRAIN_VECTOR, cv.get(SLFEPCMLemaitre.TOTAL_STRAIN_VECTOR));
+		previous.put(ElastoPlasticConstitutiveModelFilter.LOADING_FUNCTION, cv.get(ElastoPlasticConstitutiveModelFilter.LOADING_FUNCTION));
+		previous.put(ElastoPlasticConstitutiveModelFilter.KAPPA, cv.get(ElastoPlasticConstitutiveModelFilter.KAPPA));
+		previous.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER, cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_MULTIPLIER));
+		previous.put(ElastoPlasticConstitutiveModelFilter.ALPHA, cv.get(ElastoPlasticConstitutiveModelFilter.ALPHA));
+		previous.put(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES, cv.get(ElastoPlasticConstitutiveModelFilter.INTERNAL_VARIABLES));
+		previous.put(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN, cv.get(ElastoPlasticConstitutiveModelFilter.PLASTIC_STRAIN));
+		previous.put(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR, cv.get(ElastoPlasticConstitutiveModelFilter.STRESS_TENSOR));
+		previous.put(ElastoPlasticConstitutiveModelFilter.TOTAL_STRAIN_VECTOR, cv.get(ElastoPlasticConstitutiveModelFilter.TOTAL_STRAIN_VECTOR));
 	}
 
 }
