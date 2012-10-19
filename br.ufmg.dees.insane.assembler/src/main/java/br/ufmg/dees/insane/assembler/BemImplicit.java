@@ -138,8 +138,8 @@ public class BemImplicit extends BemAssembler {
 
 	/** {@inheritDoc} */
 	public IMatrix getIncrementalCuu() throws Exception {
-
-		// strain 2ndBIE with initial stress Mukherjee (22) 		
+		
+		// strain 2ndBIE with initial stress Mukherjee (22)
 
 		IMatrix mC = getmC();
 
@@ -155,9 +155,40 @@ public class BemImplicit extends BemAssembler {
 		IMatrix auxII = mMs.mul2(auxI);
 
 		IMatrix c = auxII.sub2(mI);
-
+		
 		return c;
 
+	}
+	
+	/** This method returns the assembler mE matrix (initial stiffness matrix).
+	 * @return mE Matrix. */
+	public IMatrix getmC() {
+
+		IMatrix mC = new IMatrix(getSizeOfXu(), getSizeOfXu());
+		BemNode node;
+		ListIterator<Node> nodes = getModel().getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			node = (BemNode) nodes.next();
+			IMatrix initialElastic = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(node.getDgn().getMaterial().getPs());
+			mC.add(initialElastic, node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1, node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+		}
+		return mC;
+
+	}
+
+	/** @return The matrix mdSde.of the tangent operator. 
+	 * @throws Exception */
+	public IMatrix getmdSde() throws Exception {
+
+		IMatrix mdSde = new IMatrix(getSizeOfXu(), getSizeOfXu());
+		ListIterator<Node> nodes = getModel().getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			BemNode node;
+			node = (BemNode) nodes.next();
+			IMatrix nodaldSde = node.getDgn().mountCt();
+			mdSde.add(nodaldSde, node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1, node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
+		}
+		return mdSde;
 	}
 
 	/** {@inheritDoc} */
@@ -167,14 +198,14 @@ public class BemImplicit extends BemAssembler {
 
 		IVector vDEn = getDEn();
 
-		IVector vSo = getvSo();
-
+		IVector vSo = getSo();
+				
 		IMatrix mMs = getmMs();
 
 		IVector fp = (mMs.mul(vSo)).add2(vDEn);
 
 		fp.scale(-1.0);
-
+		
 		return fp;
 		
 	}
@@ -195,7 +226,7 @@ public class BemImplicit extends BemAssembler {
 	}
 
 	/** {@inheritDoc} */
-	public IVector getvSo() throws Exception {
+	public IVector getSo() throws Exception {
 
 		IVector vSo = new IVector(getSizeOfXu());
 
@@ -222,6 +253,7 @@ public class BemImplicit extends BemAssembler {
 						IMatrix nodalC = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(node.getDgn().getMaterial().getPs());
 
 						IVector nodalSnn = (IVector) node.getDgn().mountDualInternalVariableVector(nodalEnn);
+						
 						IVector nodalSn = ((BemAnalysisModel) getModel().getGlobalAnalysisModel()).reduceToVector((Tensor) node.getDgn().getRepresentation().getPreviousVariables(SLFEPCMVonMises.STRESS_TENSOR));
 						IVector nodalDSn = nodalSnn.sub2(nodalSn);
 
@@ -235,39 +267,6 @@ public class BemImplicit extends BemAssembler {
 		}
 
 		return vSo;
-
-	}
-
-
-
-	/** @return The matrix mdSde.of the tangent operator. 
-	 * @throws Exception */
-	public IMatrix getmdSde() throws Exception {
-
-		IMatrix mdSde = new IMatrix(getSizeOfXu(), getSizeOfXu());
-		ListIterator<Node> nodes = getModel().getNodesList().listIterator();
-		while (nodes.hasNext()) {
-			BemNode node;
-			node = (BemNode) nodes.next();
-			IMatrix nodaldSde = node.getDgn().mountCt();
-			mdSde.add(nodaldSde, node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1, node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
-		}
-		return mdSde;
-	}
-
-	/** This method returns the assembler mE matrix (initial stiffness matrix).
-	 * @return mE Matrix. */
-	public IMatrix getmC() {
-
-		IMatrix mC = new IMatrix(getSizeOfXu(), getSizeOfXu());
-		BemNode node;
-		ListIterator<Node> nodes = getModel().getNodesList().listIterator();
-		while (nodes.hasNext()) {
-			node = (BemNode) nodes.next();
-			IMatrix initialElastic = getModel().getGlobalAnalysisModel().getDualInternalVariablesOperator(node.getDgn().getMaterial().getPs());
-			mC.add(initialElastic, node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1, node.getNodeValues(Node.DIVEQUATIONS).getIntPointValue().get(0) - 1);
-		}
-		return mC;
 
 	}
 

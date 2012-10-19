@@ -1742,4 +1742,12 @@ public class Tensor implements Serializable {
 		Tensor iVol = this.volumetricIdentity();
 		return this.sub(iSym, iVol);
 	}
+	
+	@Override
+	public String toString() {
+		String s = "\n"; 
+		s += "Order: " + order + "\n";
+		s += tensor.toString() + "\n";		
+		return s;		
+	}
 }

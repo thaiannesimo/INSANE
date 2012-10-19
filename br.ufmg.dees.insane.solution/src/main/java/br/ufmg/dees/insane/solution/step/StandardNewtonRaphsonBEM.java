@@ -410,33 +410,55 @@ public class StandardNewtonRaphsonBEM extends Observable implements Step, Clonea
 		currentIteration = 1;
 		
 		for (int j = 0; j < numMaxIterations; j++) {
+		
+			System.out.print("\n\n << ITERATION: " + currentIteration + " >>\n");
+			
 			
 			// (* B *)
+			System.out.print(" - Evaluating (Q) vector [may use a return algorithm]... ");
 			this.f = assembler.getFp();
 			q.sub(r, this.f);
+			System.out.print(" Ok!\n");			
+			
 			
 			// (* C e D*)
+			System.out.print(" - Checking convergence... ");
 			setConvergence();
 			if (!convResult) {
-				currentIteration++;
+				System.out.print(" ...Yet to converge!\n");
+				currentIteration++;				
 			} else {
+				System.out.print(" ...Converged!\n");
 				this.initialLoadFactor = this.loadFactorTotal;
 				this.initialX = this.x;
 				return;
 			}
 			
+			
 			// (* E e F *)
+			System.out.print(" - Evaluating global tangent operator (incrementalCuu) matrix [using dS/dE]... ");
 			this.cuu = assembler.getIncrementalCuu();
+			System.out.print(" Ok!\n");
+			
 			
 			// (* G *)
-			this.getXQ();
+			System.out.print(" - Evaluating and strain increment (dE) solution vector... ");
+			dxq = this.solverAdapter.getXP(this.cuu, this.q);
+			System.out.print(" Ok!\n");
+			
 			
 			// (* H *)
-			this.assignStepState(this.loadFactorTotal);				
+			System.out.print(" - Adding strain increment (dE) solution... ");
+			assembler.setXu(dxq);
+			System.out.print(" Ok!\n");
 			
+			
+			System.out.print(" - Updating... ");
 			this.hasChanged();
 			this.setChanged();
 			this.notifyObservers();
+			System.out.print(" Ok!\n");
+			
 
 		}
 	}

@@ -44,26 +44,16 @@ public class BEMSolverAdapter extends SolverAdapter {
 		this.setLinearEquationSystems(new LinearEquationSystems());
 	}
 
-	/**
-	 * (non-Javadoc).
-	 * 
-	 * @param c IMatrix
-	 * @param p IVector
-	 * @return IVector
-	 */
+	@Override
 	public IVector getXP(IMatrix c, IVector p) {
-		return null;
+		throw new UnsupportedOperationException();
 	}
 
-	/**
-	 * (non-Javadoc).
-	 * 
-	 * @param c IMatrix
-	 * @param q IVector
-	 * @return IVector
-	 */
+	@Override
 	public IVector getXQ(IMatrix c, IVector q) {
-		return null;
+		LinearEquationSystems sel = this.getLinearEquationSystems();
+		IVector res = sel.croutSolver(c, q);
+		return res;
 	}
 
 }

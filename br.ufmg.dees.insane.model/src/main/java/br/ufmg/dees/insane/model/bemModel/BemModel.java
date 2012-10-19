@@ -101,10 +101,13 @@ public class BemModel extends Model implements java.io.Serializable {
 			dgn.setRepresentation(rep);
 
 			node.setDgn(dgn);
-			
-			// Temporary.
-			if (this.getDegenerationsList().size() == 0) { this.add(dgn); }
-			
+
+			// Temporary, yet to see a better way to initialize it.
+			if (this.getDegenerationsList().size() == 0) {
+				this.add(dgn);
+				this.getDegenerationsList().get(0).setLabel("D1");
+			}
+
 
 			// ----------------------------------------
 
@@ -526,7 +529,7 @@ public class BemModel extends Model implements java.io.Serializable {
 			}
 		}
 	}
-	
+
 	/**@param node A BemNode.
 	 * @param nodalSolution The vector containing the nodal solution.
 	 * @param key A string defining where to store the nodal solution.*/
@@ -538,7 +541,7 @@ public class BemModel extends Model implements java.io.Serializable {
 		}
 
 	}
-	
+
 	/**@param node A BemNode.
 	 * @param nodalSolution The vector containing the nodal solution.
 	 * @param key A string defining where to store the nodal solution.*/
@@ -547,7 +550,7 @@ public class BemModel extends Model implements java.io.Serializable {
 		node.getDgn().getRepresentation().setPreviousVariables(key, nodalSolution);
 
 	}
-	
+
 	/**@param vIDisp The vector containing the solution for internal displacements. */
 	public void setInternalDisplacementSolutionOnNodes(IVector vIDisp) {
 
@@ -584,11 +587,11 @@ public class BemModel extends Model implements java.io.Serializable {
 				IVector vNodalSecondVariables = vSecondVariableVector.getVector(iRow, size);
 
 				setSolutionOnNodeDegenerationPreviousVariables(node, vNodalSecondVariables, key);
-				
+
 			}
 		}
 	}
-	
+
 	/**@return A vector with the boundary unknowns solution. */
 	public IVector getBoundaryUnknownsSolutionFromNodesAsVector() {
 		int nBoundaryNodes = this.getNumberOfActiveBoundaryNodes();
@@ -628,50 +631,50 @@ public class BemModel extends Model implements java.io.Serializable {
 	public IVector getInternalDisplacementSolutionFromNodesAsVector() {		
 
 		IVector vIDisp = new IVector(0);
-		
+
 		ListIterator<Node> nodes = this.getNodesList().listIterator();
 		while (nodes.hasNext()) {
-			
+
 			BemNode node = (BemNode) nodes.next();
 
 			if (node.isActive() && node.isInternal()) {
-				
+
 				int size = node.getNodeValues(ElementNode.STATE_VARIABLE).getSize();
 				IVector vNodalDisp = new IVector(size);
 
 				for (int j = 0; j < size; j++) {
 					vNodalDisp.setElement(j, (Double) node.getNodeValues(ElementNode.STATE_VARIABLE).getPointValue(j));
 				}
-				
+
 				vIDisp.expands(vNodalDisp);
-				
+
 			}
 		}		
-		
+
 		return vIDisp;
 	}
-	
+
 	/**@param key A string defining which solution (Degeneration.IVAR or Degeneration.DIVAR).
 	 * @return A vector with the solution of all nodes.
 	 * Attention: The order of the values follows the NodesList order! Not any numbered equation. */
 	public IVector getSecondVariableSolutionFromNodesAsVector(String key) {		
 
 		IVector vSecondVariables = new IVector(0);
-		
+
 		ListIterator<Node> nodes = this.getNodesList().listIterator();
 		while (nodes.hasNext()) {
-			
+
 			BemNode node = (BemNode) nodes.next();
 
 			if (node.isActive()) {
-				
+
 				IVector vNodalSecondVariable = (IVector) node.getDgn().getRepresentation().getPreviousVariables(key);
-				
+
 				vSecondVariables.expands(vNodalSecondVariable);
-				
+
 			}
 		}		
-		
+
 		return vSecondVariables;
 	}
 
